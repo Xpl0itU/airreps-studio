@@ -560,6 +560,8 @@ boot_0800b5e8:
  * boot_0800b634 — flash 0x0800b634 (phys 0x0b634), 28 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
+        /* boot_0800b634 (0x0800b634): C-semantic source at boot_0800b634.c (Task HN);
+     * the .byte body below remains the build input. */
     .section .text.func_0800b634, "ax", %progbits
     .global boot_0800b634
     .type boot_0800b634, %function

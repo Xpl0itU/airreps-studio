@@ -35,6 +35,8 @@
  * boot_0800a30a — flash 0x0800a30a (phys 0x0a30a), 62 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
+        /* boot_0800a30a (0x0800a30a): C-semantic source at boot_0800a30a.c (Task HN);
+     * the .byte body below remains the build input. */
     .section .text.func_0800a30a, "ax", %progbits
     .global boot_0800a30a
     .type boot_0800a30a, %function
@@ -76,6 +78,8 @@ boot_0800a30a:
      * cbuild.json (gcc13 -Os, byte-identical) and linked at
      * this VMA by tools/bootregion_build.py; the former .byte
      * body was removed so the C source is the only form. */
+        /* boot_0800a360 (0x0800a360): C-semantic source at boot_0800a360.c (Task HN);
+     * the .byte body below remains the build input. */
     .section .text.func_0800a360, "ax", %progbits
     .global boot_0800a360
     .type boot_0800a360, %function
@@ -257,6 +261,8 @@ boot_0800a47c:
      * cbuild.json (gcc13 -Os, byte-identical) and linked at
      * this VMA by tools/bootregion_build.py; the former .byte
      * body was removed so the C source is the only form. */
+        /* boot_0800a4b4 (0x0800a4b4): C-semantic source at boot_0800a4b4.c (Task HN);
+     * the .byte body below remains the build input. */
     .section .text.func_0800a4b4, "ax", %progbits
     .global boot_0800a4b4
     .type boot_0800a4b4, %function
@@ -433,6 +439,8 @@ boot_0800a5c4:
  * boot_0800a60c — flash 0x0800a60c (phys 0x0a60c), 56 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
+        /* boot_0800a60c (0x0800a60c): C-semantic source at boot_0800a60c.c (Task HN);
+     * the .byte body below remains the build input. */
     .section .text.func_0800a60c, "ax", %progbits
     .global boot_0800a60c
     .type boot_0800a60c, %function
@@ -581,6 +589,8 @@ boot_0800a644:
  * boot_0800a75c — flash 0x0800a75c (phys 0x0a75c), 132 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
+        /* boot_0800a75c (0x0800a75c): C-semantic source at boot_0800a75c.c (Task HN);
+     * the .byte body below remains the build input. */
     .section .text.func_0800a75c, "ax", %progbits
     .global boot_0800a75c
     .type boot_0800a75c, %function

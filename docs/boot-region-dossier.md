@@ -1134,3 +1134,39 @@ asm-bytes.** Gates after integration:
 grep is clean; the emulator bootregion tests pass 3/3;
 all promoted sources spot-compile. Full records:
 `decomp/cwork/results-bootregion-cn.json`.
+
+### 9.5 C promotion, tranche 4 — the standalone remainder (Task HN, 2026-12-27)
+
+Population: the 15 standalone callable units whose tranche-1
+outcome was a known-fix candidate defect or a compare-model
+artefact — the 2 CE-downgraded functions, 10 register-residue
+stays, 2 INCONCLUSIVE, and the 0x0800A360 offset memcpy.
+All 15 are hand-written transcriptions of the band-file
+disassembly, probed through the call-stubbing runner with
+directed cases added where seeded families cannot reach the
+deciding state. **Results: 15 C-semantic, 0 C-byte.**
+
+Both CE refutations are discharged with corrected
+candidates: 0x08003230's TBB index is arg−1 (cases 7/8 were
+swapped at the top end), and 0x0800326E gains the base==0
+arm the original's UDIV-by-zero semantics require. One gate
+fix landed on the way: `_tbb_targets` over-read short tables
+into the following code and invented a target at the
+literal pool (0x08003230's 0x3268 block, unexecutable);
+the parse is now capped by the compare bound on the index
+register, with 0x0800495A's CFG verified unchanged.
+0x0800A360's semantics are now measured, not guessed: the
+word/halfword paths copy ceil(len/4)*4 bytes, and the byte
+path flushes full words from a persistent stack buffer
+initialised to the entry src pointer (tail bytes carry
+between chunks). 0x080031FC is promoted on its entry
+routine; its extent's second routine (from 0x08003214) is
+recorded in RESULTS-HN as an open split question in the
+A4FA pattern.
+
+**Running total: 9 C-byte + 59 C-semantic of 150; 82 remain
+asm-bytes.** Gates after integration:
+`bootregion_build.py --verify` **PASS**; the no-dependency
+grep is clean; the emulator bootregion tests pass 3/3.
+Full records: `decomp/cwork/results-bootregion-hn.json`,
+write-up `decomp/cwork/RESULTS-HN.md`.

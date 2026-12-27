@@ -202,6 +202,8 @@ boot_0800304e:
  * boot_08003110 — flash 0x08003110 (phys 0x03110), 100 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
+        /* boot_08003110 (0x08003110): C-semantic source at boot_08003110.c (Task HN);
+     * the .byte body below remains the build input. */
     .section .text.func_08003110, "ax", %progbits
     .global boot_08003110
     .type boot_08003110, %function
@@ -337,6 +339,8 @@ boot_080031b0:
  * Tier asm-bytes (see file header).
  * Bytes settled by the corrected re-capture: phys 0x031ff = 0x46 (first-capture choice 0x00 was wrong)
  */
+        /* boot_080031fc (0x080031fc): C-semantic source at boot_080031fc.c (Task HN);
+     * the .byte body below remains the build input. */
     .section .text.func_080031fc, "ax", %progbits
     .global boot_080031fc
     .type boot_080031fc, %function
@@ -368,6 +372,8 @@ boot_080031fc:
  * boot_08003230 — flash 0x08003230 (phys 0x03230), 60 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
+        /* boot_08003230 (0x08003230): C-semantic source at boot_08003230.c (Task HN);
+     * the .byte body below remains the build input. */
     .section .text.func_08003230, "ax", %progbits
     .global boot_08003230
     .type boot_08003230, %function
@@ -416,6 +422,8 @@ boot_0800326c:
  * boot_0800326e — flash 0x0800326e (phys 0x0326e), 102 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
+        /* boot_0800326e (0x0800326e): C-semantic source at boot_0800326e.c (Task HN);
+     * the .byte body below remains the build input. */
     .section .text.func_0800326e, "ax", %progbits
     .global boot_0800326e
     .type boot_0800326e, %function
@@ -1668,6 +1676,8 @@ boot_08003f3e:
  * boot_08003fc4 — flash 0x08003fc4 (phys 0x03fc4), 48 bytes, leaf.
  * Tier asm-bytes (see file header).
  */
+        /* boot_08003fc4 (0x08003fc4): C-semantic source at boot_08003fc4.c (Task HN);
+     * the .byte body below remains the build input. */
     .section .text.func_08003fc4, "ax", %progbits
     .global boot_08003fc4
     .type boot_08003fc4, %function
@@ -1700,6 +1710,8 @@ boot_08003fc4:
  * Tier asm-bytes (see file header).
  * Bytes settled by the corrected re-capture: phys 0x03fff = 0x7c (first-capture choice 0x7c was right)
  */
+        /* boot_08003ff4 (0x08003ff4): C-semantic source at boot_08003ff4.c (Task HN);
+     * the .byte body below remains the build input. */
     .section .text.func_08003ff4, "ax", %progbits
     .global boot_08003ff4
     .type boot_08003ff4, %function
