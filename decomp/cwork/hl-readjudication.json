@@ -6,5 +6,13 @@
   "blocks_total": 12,
   "fail_detail": null,
   "size": 348
+ },
+ "0x08301ef8": {
+  "verdict": "coverage-partial",
+  "comparable": 101,
+  "blocks_covered": 70,
+  "blocks_total": 165,
+  "fail_detail": null,
+  "size": 2250
  }
 }

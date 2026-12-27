@@ -1161,16 +1161,34 @@ _translate_cache = {}
 def _span_callsites(code, addr):
     """{target: [site addresses ascending]} for BL/BLX
     immediate calls in the span whose target lies outside
-    the span (only those are abstracted by the runner)."""
+    the span (only those are abstracted by the runner).
+
+    Task HL: the sweep RESYNCS on a disassembly stall
+    (skip 2 bytes and resume). A plain linear sweep stops
+    at the first literal-pool / data word and silently
+    misses every call after it — convicted on 0x08301ef8,
+    whose sweep stalled at 0x083021a4 and missed the
+    0x8302810 / 0x8302834 / 0x8302880 declarations; the
+    undeclared targets fall inside the longer candidate
+    blob, the candidate executes its own bytes there,
+    and the record reads as candidate non-completion."""
     out = {}
     lo, hi = addr, addr + len(code)
-    for ins in MD.disasm(code, addr):
-        if ins.id in (ARM_INS_BL, ARM_INS_BLX) and \
-                ins.operands and \
-                ins.operands[0].type == ARM_OP_IMM:
-            tgt = ins.operands[0].imm
-            if not (lo <= tgt < hi):
-                out.setdefault(tgt, []).append(ins.address)
+    off = 0
+    n = len(code)
+    while off < n - 1:
+        progressed = False
+        for ins in MD.disasm(code[off:], addr + off):
+            progressed = True
+            if ins.id in (ARM_INS_BL, ARM_INS_BLX) and \
+                    ins.operands and \
+                    ins.operands[0].type == ARM_OP_IMM:
+                tgt = ins.operands[0].imm
+                if not (lo <= tgt < hi):
+                    out.setdefault(tgt, []).append(ins.address)
+            off = ins.address - addr + ins.size
+        if not progressed:
+            off += 2
     return out
 
 
