@@ -131,6 +131,14 @@ export class Cm4Core {
   private traceHead = 0; // next write slot
   private traceLen = 0; // entries currently valid (<= capacity)
 
+  // Per-PC executed-instruction histogram (debug tooling, Task
+  // ID). Null = off; when set, stepInner counts every executed
+  // instruction by PC at the same point `instructions` is
+  // incremented, so the map always sums to the instruction
+  // counter. Read-only like the trace ring — pinned runs are
+  // bit-identical with the facility present, on or off.
+  pcHist: Map<number, number> | null = null;
+
   /** Start recording the last `capacity` executed instructions. */
   startTrace(capacity: number): void {
     this.traceBuf = new Array(Math.max(1, capacity | 0));
@@ -472,6 +480,7 @@ export class Cm4Core {
     const hw1 = is32 ? this.bus.fetch16(pc0 + 2) : 0;
     if (traceEntry) traceEntry.hw = (hw0 | (hw1 << 16)) >>> 0;
     this.instructions++;
+    if (this.pcHist !== null) this.pcHist.set(pc0, (this.pcHist.get(pc0) ?? 0) + 1);
     if (inIt && !this.condPassed(itCond)) {
       // Condition failed inside an IT block: instruction is a NOP, 1 cycle.
       this.cycles += 1;
