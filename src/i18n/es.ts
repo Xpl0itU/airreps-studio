@@ -708,6 +708,13 @@ export const ES: Dictionary = {
     "Si un dato es más largo de lo que acepta el firmware, los auriculares descartan los ocho y no le dicen nada al iPhone. Entonces el iPhone muestra “Desconocido” y puede que oculte funciones.",
   "identity.check.tooLongFix":
     "Para solucionarlo, abre “Dispositivo” → “Número de serie” y guarda uno de 10 caracteres. Pon los dos auriculares en el estuche, cierra la tapa durante unos 10 segundos y vuelve a conectarlos al iPhone.",
+  "identity.check.budTooShort": "{bud}, demasiado corto: {list}",
+  "identity.check.cellTooShort": "Caracteres: {n}, se necesitan {min}",
+  "identity.check.tooShortTitle": "Algunos textos son demasiado cortos",
+  "identity.check.tooShortBody":
+    "Los auriculares envían cada uno de estos textos con una longitud fija. Si uno es más corto, todo lo que va detrás se desplaza y un Mac muestra números de serie o una versión incorrectos. Puede que un iPhone también.",
+  "identity.check.tooShortFix":
+    "Para solucionarlo, abre “Dispositivo” → “Laboratorio avanzado” → “{tool}”. Escribe el número de cada entrada, léela y complétala, en los dos auriculares. Después pon los dos en el estuche unos 10 segundos.",
   "identity.check.budModeOff": "{bud}: el modo Apple está desactivado",
   "identity.check.noRepair":
     "Studio todavía no puede reparar esto. Envía un informe para que podamos reunir casos como el tuyo. Contiene este resultado, pero ningún número de serie.",
@@ -776,6 +783,8 @@ export const ES: Dictionary = {
   "lab.qkAacCodec": "Códec AAC",
   "lab.f204Notice":
     "0xF204 es el interruptor del códec AAC. No es el ajuste para usar dos dispositivos a la vez. Si lo desactivas, los auriculares usan el códec SBC, que suena peor, hasta que lo vuelvas a activar. Leerlo es seguro. Anota el valor actual antes de cambiarlo. Aquí cada escritura necesita una segunda pulsación en el botón “Escribir”.",
+  "lab.fc06Notice":
+    "Studio reconoce tu modelo por este texto. Si lo cambias, Studio ya no podrá ofrecer firmware ni comprobaciones para estos auriculares. Anota el valor actual antes de cambiarlo.",
   "lab.qkBtName": "Nombre de Bluetooth",
   "lab.qkModel": "Modelo",
   "lab.emptyBytes": "Vacío (0 bytes)",
@@ -803,6 +812,9 @@ export const ES: Dictionary = {
   "lab.identityLengthChange":
     "La longitud es distinta. Bytes en {key} antes: {from}. Bytes en el valor nuevo: {to}. Teclea {key} para confirmar la longitud nueva.",
   "lab.identityTypeKey": "Teclea {key} para confirmar",
+  "lab.identityTooShort":
+    "{key} necesita {n} caracteres en estos auriculares. Con menos, o con 00 al final, un Mac muestra números de serie incorrectos.",
+  "lab.identityFill": "Completar con espacios",
   "lab.nvkeyRejected": "Los auriculares rechazaron la escritura en {key}",
   "lab.liveTransTitle": "Nuevo en 865.10 y todavía sin explicar",
   "lab.liveTransBody":

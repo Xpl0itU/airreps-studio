@@ -1,4 +1,7 @@
 import type { MessageKey } from "../../i18n";
+import { extractProjectCode } from "../../lib/airohaProject";
+import { iphoneIdentityCheckApplies } from "../../lib/appleModeBuilds";
+import { IDENTITY_RECORDS, filledLength, identityRules } from "../../lib/iphoneIdentity";
 import { isIdentityNvkey, type CustomNvkeyWriteResult } from "../../lib/yfy";
 
 export const QUICK_KEYS: Array<{ key: number; label?: MessageKey }> = [
@@ -17,6 +20,7 @@ export const QUICK_KEYS: Array<{ key: number; label?: MessageKey }> = [
 /** Caution shown in the inspector while a key with a known side effect is selected. */
 export function nvkeyCautionKey(key: number | null): MessageKey | null {
   if (key === 0xf204) return "lab.f204Notice";
+  if (key === 0xfc06) return "lab.fc06Notice";
   if (isIdentityNvkey(key)) return "lab.identityKeyNotice";
   return null;
 }
@@ -51,6 +55,25 @@ export function identityWriteGate(i: {
   const want = (i.key ?? 0).toString(16).toUpperCase().padStart(4, "0");
   const got = i.typed.trim().toUpperCase().replace(/^0X/, "");
   return { needsRead: false, needsTyped: true, cleared: got === want };
+}
+
+/**
+ * How many characters this text needs on the connected earbuds when `bytes` has fewer, otherwise
+ * null: a short one shifts the serial numbers a Mac shows (see `IdentityRules.fullLength`).
+ */
+export function lengthNeeded(key: number | null, bytes: Uint8Array | null, firmwareVersion: string | null): number | null {
+  const project = extractProjectCode(firmwareVersion);
+  const id = IDENTITY_RECORDS.find((r) => r.key === key)?.id;
+  if (!id || !bytes?.length || !iphoneIdentityCheckApplies(project)) return null;
+  const needed = identityRules(project).fullLength[id];
+  return needed && filledLength(bytes) < needed ? needed : null;
+}
+
+/** The same text with spaces behind it. That is how the maker fills up a short one. */
+export function filledUp(bytes: Uint8Array, length: number): Uint8Array {
+  const out = new Uint8Array(length).fill(0x20);
+  out.set(bytes.subarray(0, Math.min(length, filledLength(bytes))));
+  return out;
 }
 
 /** Toast copy for a Lab NVKEY write, from what the partner really holds afterwards. */

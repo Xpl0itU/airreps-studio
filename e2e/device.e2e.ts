@@ -723,6 +723,51 @@ describe("Lab", () => {
     await close();
   });
 
+  it("finds a text that is too short, and fills it up", async () => {
+    const { page, errors, close } = await openStudio({ demo: "705.59-ultra", tab: "lab" });
+    const list = page.getByRole("navigation", { name: EN["device.listAria"] });
+    const key = page.getByLabel(EN["lab.keyLabel"], { exact: true });
+    const value = page.getByRole("textbox", { name: EN["lab.writeValue"], exact: true });
+    const notice = page.locator("[data-too-short]");
+    const write = async () => {
+      await button(page, "common.write").click();
+      // The second press counts only after a moment.
+      await page.waitForTimeout(800);
+      await button(page, "lab.clickAgainWrite", { key: "0xFB07" }).click();
+      await button(page, "common.write").waitFor();
+    };
+    const checkup = async () => {
+      await page.getByRole("banner").getByText(EN["tabs.device"], { exact: true }).click();
+      await row(page, titleOf("iphone")).click();
+      await page.getByRole("button", { name: new RegExp(`^(${EN["identity.check.run"]}|${EN["common.checkAgain"]})$`) }).click();
+    };
+
+    await key.fill("FB07");
+    await key.press("Enter");
+    await expect.poll(() => value.inputValue()).not.toBe("");
+    expect(await notice.count()).toBe(0);
+    await page.getByText("ASCII", { exact: true }).click();
+    await value.fill("Maker");
+    await notice.waitFor();
+    await page.locator("[data-identity-typed] input").fill("FB07");
+    await write();
+    await checkup();
+    await page.getByText(EN["identity.check.tooShortTitle"], { exact: true }).waitFor();
+
+    await list.getByText(EN["tabs.lab"], { exact: true }).click();
+    await key.fill("FB07");
+    await key.press("Enter");
+    await notice.waitFor();
+    await button(page, "lab.identityFill").click();
+    await expect.poll(() => notice.count()).toBe(0);
+    await page.locator("[data-identity-typed] input").fill("FB07");
+    await write();
+    await checkup();
+    await page.getByText(EN["identity.check.okTitle"], { exact: true }).waitFor();
+    expect(errors).toEqual([]);
+    await close();
+  });
+
   it("asks on the Back button of the browser too", async () => {
     const { page, close } = await openStudio({ demo: "tb", tab: "identity" });
     await page.getByRole("navigation", { name: EN["device.listAria"] }).getByText(EN["tabs.lab"], { exact: true }).click();

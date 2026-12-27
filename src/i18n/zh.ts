@@ -627,6 +627,13 @@ export const ZH: Record<MessageKey, string> = {
     "只要有一项超过固件接受的长度，耳机就会丢弃全部八项，什么都不告诉 iPhone。这时 iPhone 会显示“未知”，并可能隐藏功能。",
   "identity.check.tooLongFix":
     "解决方法：打开“设备 → 序列号”，保存一个 10 个字符的序列号。把两只耳机放入充电盒，合上盒盖约 10 秒，然后重新连接 iPhone。",
+  "identity.check.budTooShort": "{bud}，太短：{list}",
+  "identity.check.cellTooShort": "字符：{n}，需要 {min}",
+  "identity.check.tooShortTitle": "有些内容太短",
+  "identity.check.tooShortBody":
+    "耳机会以固定长度发送这些内容。如果其中一项太短，后面的内容都会错位，Mac 就会显示错误的序列号或版本。iPhone 也可能如此。",
+  "identity.check.tooShortFix":
+    "解决方法：打开“设备 → 高级实验室 → {tool}”。逐项输入上面的编号，读取后补足长度，两只耳机都要写入。然后把两只耳机放入充电盒约 10 秒。",
   "identity.check.budModeOff": "{bud}：Apple 模式已关闭",
   "identity.check.noRepair": "Studio 目前还不能修复这个问题。请发送反馈，帮助我们收集类似的情况。其中包含这个结果，但不含任何序列号。",
   "identity.check.enableAppleModeBtn": "开启 Apple 模式",
@@ -686,6 +693,7 @@ export const ZH: Record<MessageKey, string> = {
   "lab.qkAacCodec": "AAC 编码",
   "lab.f204Notice":
     "0xF204 是 AAC 编码开关，不是“同时连接两台设备”的设置。关闭后，耳机会改用音质较差的 SBC 编码，直到你重新开启。读取是安全的。更改之前请先记下当前值。这里的每次写入都需要在“写入”按钮上再按一次确认。",
+  "lab.fc06Notice": "Studio 靠这段文字识别你的型号。改动后，Studio 就无法再为这副耳机提供固件和检查。改动前请先记下当前的值。",
   "lab.qkBtName": "蓝牙名称",
   "lab.qkModel": "型号",
   "lab.emptyBytes": "空（0 字节）",
@@ -707,6 +715,8 @@ export const ZH: Record<MessageKey, string> = {
   "lab.identityReadFirst": "请先从这副耳机读取 {key}，然后才能写入。",
   "lab.identityLengthChange": "长度不同。{key} 原来的字节数：{from}。新值的字节数：{to}。请输入 {key} 以确认新的长度。",
   "lab.identityTypeKey": "输入 {key} 以确认",
+  "lab.identityTooShort": "在这副耳机上，{key} 需要 {n} 个字符。字符不够，或末尾是 00，Mac 就会显示错误的序列号。",
+  "lab.identityFill": "用空格补足",
   "lab.nvkeyRejected": "耳机拒绝写入 {key}",
   "lab.liveTransTitle": "865.10 新增，作用尚不清楚",
   "lab.liveTransBody":

@@ -26,6 +26,7 @@ import {
   identityRules,
   isIdentityRecordOptional,
   isIdentityRecordTooLong,
+  isIdentityRecordTooShort,
   runIphoneIdentityCheck,
   summarizeIdentityResult,
   type AppleModeRepairEligibility,
@@ -99,6 +100,10 @@ function RecordCell({
       n: record.length ?? 0,
       max: rules.maxLength[record.id],
     });
+  } else if (isIdentityRecordTooShort(record, rules)) {
+    Icon = TriangleAlert;
+    tone = "text-warn";
+    text = t("identity.check.cellTooShort", { n: record.filled ?? 0, min: rules.fullLength[record.id] ?? 0 });
   } else if (record.id === "mode" && bud.mode !== null) {
     const off = bud.mode === 0;
     if (off) {
@@ -172,9 +177,9 @@ function Verdict({
     [t("identity.check.colConnected"), result.connected],
     [t("identity.check.colPartner"), result.partner],
   ];
-  const recordName = (key: number) => {
+  const recordName = (key: number, withNumber = techNames) => {
     const id = IDENTITY_RECORDS.find((r) => r.key === key)!.id;
-    return techNames ? `${t(RECORD_LABEL[id])} (${hex16(key)})` : t(RECORD_LABEL[id]);
+    return withNumber ? `${t(RECORD_LABEL[id])} (${hex16(key)})` : t(RECORD_LABEL[id]);
   };
 
   // What was found, per bud. Record names only: there are no values to show.
@@ -187,7 +192,7 @@ function Verdict({
       findings.push(
         t("identity.check.budMissing", {
           bud: label,
-          list: bud.missing.map(recordName).join(t("common.listSep")),
+          list: bud.missing.map((key) => recordName(key)).join(t("common.listSep")),
         }),
       );
     }
@@ -195,7 +200,16 @@ function Verdict({
       findings.push(
         t("identity.check.budTooLong", {
           bud: label,
-          list: bud.tooLong.map(recordName).join(t("common.listSep")),
+          list: bud.tooLong.map((key) => recordName(key)).join(t("common.listSep")),
+        }),
+      );
+    }
+    if (bud.tooShort.length) {
+      findings.push(
+        t("identity.check.budTooShort", {
+          bud: label,
+          // The way to fix it starts with this number.
+          list: bud.tooShort.map((key) => recordName(key, true)).join(t("common.listSep")),
         }),
       );
     }
@@ -205,6 +219,27 @@ function Verdict({
   const report = (variant: "button" | "link") => <ReportResult result={result} variant={variant} />;
 
   if (result.verdict === "ok") {
+    if (hasShortText(result)) {
+      return (
+        <div className="notice notice-warn">
+          <TriangleAlert size={17} className="mt-0.5 flex-none" />
+          <div className="min-w-0">
+            <div className="font-medium text-[#f6d48f]">{t("identity.check.tooShortTitle")}</div>
+            <ul className="mt-1.5 grid gap-1 text-ink">
+              {findings.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+            <div className="mt-2 opacity-85">{t("identity.check.tooShortBody")}</div>
+            {!partnerChecked && (
+              <div className="mt-1.5 opacity-85">{t("identity.check.partnerNotChecked")}</div>
+            )}
+            <div className="mt-2 opacity-85">{t("identity.check.tooShortFix", { tool: t("lab.nvkeyTitle") })}</div>
+            <div className="mt-3">{report("button")}</div>
+          </div>
+        </div>
+      );
+    }
     if (repairDone) {
       return (
         <div className="notice notice-ok">
@@ -663,12 +698,18 @@ export function IPhoneIdentityCard({
   );
 }
 
+/** One of the earbuds sends a text that moves the ones behind it. */
+function hasShortText(result: IphoneIdentityResult): boolean {
+  return [result.connected, result.partner].some((bud) => bud?.tooShort.length);
+}
+
 /** What the check found, short enough for the row that opens it. */
 export function iphoneRowState(
   session: Session,
   result: IphoneIdentityResult | null,
   t: I18nContextValue["t"],
 ): string | undefined {
+  if (result?.verdict === "ok" && hasShortText(result)) return t("identity.check.rowProblem");
   // "All fine" is about both earbuds, so not after a check that reached only one.
   if (result?.verdict === "ok") return result.partner ? t("identity.check.rowOk") : undefined;
   if (session.chipset === "yfy" && session.info.appleModeOff) return t("identity.check.modeOffTitle");

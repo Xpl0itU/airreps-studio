@@ -74,15 +74,24 @@ export interface IdentityRecordResult {
   state: IdentityRecordState;
   /** Stored length in bytes: 0 when missing, null when it could not be read. */
   length: number | null;
+  /** How many of them come before the first NUL. */
+  filled: number | null;
 }
 
 export interface IdentityRules {
   /**
    * Room for each record in the firmware's copy of the set. When a stored value is longer the
    * read fails, exactly as if the record were missing. Followed in the 865.10 and 705.59 code and
-   * run in an emulator: 12 bytes in `0xFB01` are sent, 13 are not.
+   * run in an emulator: 12 bytes in `0xFB01` are accepted, of which 10 are sent. 13 are not.
    */
   maxLength: Record<IdentityRecordId, number>;
+  /**
+   * How many characters the message holds for each text. A shorter one is filled up with NUL, and
+   * a Mac takes every extra NUL for an empty entry, so all the later ones move: the right serial
+   * number becomes the version text, for example. Run in an emulator on 705.59, 865.10 and ULTRA, and
+   * read from macOS 27.2. All 27 real pairs that sent a report have exactly these lengths.
+   */
+  fullLength: Partial<Record<IdentityRecordId, number>>;
   /**
    * True for ULTRA v1.7.0 and later. They need only the records in `REQUIRED_RECORDS` and send a
    * built-in default for any other one that is missing or too long. Every other firmware drops the
@@ -110,12 +119,24 @@ export function identityRules(
       build: 8,
       extra: 2,
     },
+    fullLength: { serial: 10, serialLeft: side, serialRight: side, model: 5, maker: 10 },
     fillsGaps: /^V?310\.1\.(865\.10|705\.59)\.ULTRA\.v1\.[7-9]/i.test((firmwareVersion ?? "").trim()),
   };
 }
 
 export function isIdentityRecordTooLong(record: IdentityRecordResult, rules: IdentityRules): boolean {
   return record.length !== null && record.length > rules.maxLength[record.id];
+}
+
+/** A record that is sent, but moves everything behind it (see `IdentityRules.fullLength`). */
+export function isIdentityRecordTooShort(record: IdentityRecordResult, rules: IdentityRules): boolean {
+  return record.state === "present" && (record.filled ?? Infinity) < (rules.fullLength[record.id] ?? 0);
+}
+
+/** How many of these bytes come before the first NUL. */
+export function filledLength(bytes: Uint8Array): number {
+  const end = bytes.indexOf(0);
+  return end === -1 ? bytes.length : end;
 }
 
 /** A record this firmware can do without: it sends a default in its place. */
@@ -141,6 +162,8 @@ export interface BudIdentity {
   missing: number[];
   /** Records that do not fit (see `IdentityRules.maxLength`). */
   tooLong: number[];
+  /** Records that are sent but move what follows (see `IdentityRules.fullLength`). No verdict of its own. */
+  tooShort: number[];
   unreadable: number[];
   verdict: IdentityVerdict;
 }
@@ -285,6 +308,7 @@ async function readBud(
   for (const { key, id } of IDENTITY_RECORDS) {
     let state: IdentityRecordState = "unreadable";
     let length: number | null = null;
+    let filled: number | null = null;
     if (!relayRefused && failedInARow < GIVE_UP_AFTER) {
       for (let attempt = 0; attempt < READ_ATTEMPTS; attempt++) {
         if (shouldStop()) throw new IdentityCheckStoppedError();
@@ -302,6 +326,7 @@ async function readBud(
         if (bytes === null) continue;
         answered = true;
         length = bytes.length;
+        filled = filledLength(bytes);
         state = length > 0 ? "present" : "missing";
         if (state === "present" && key === MODE_KEY) mode = bytes[0];
         if (state === "present" && key === MODEL_KEY) model = modelText(bytes);
@@ -310,7 +335,7 @@ async function readBud(
       }
     }
     failedInARow = state === "unreadable" ? failedInARow + 1 : 0;
-    records.push({ key, id, state, length });
+    records.push({ key, id, state, length, filled });
   }
 
   return {
@@ -320,6 +345,7 @@ async function readBud(
       model,
       missing: records.filter((r) => r.state === "missing").map((r) => r.key),
       tooLong: records.filter((r) => isIdentityRecordTooLong(r, rules)).map((r) => r.key),
+      tooShort: records.filter((r) => isIdentityRecordTooShort(r, rules)).map((r) => r.key),
       unreadable: records.filter((r) => r.state === "unreadable").map((r) => r.key),
       verdict: classifyBud(records, mode, rules),
     },
@@ -401,6 +427,7 @@ export function summarizeIdentityResult(result: IphoneIdentityResult): string {
     const parts: string[] = [];
     if (b.missing.length) parts.push(`missing ${hex(b.missing)}`);
     if (b.tooLong.length) parts.push(`too long ${hex(b.tooLong)}`);
+    if (b.tooShort.length) parts.push(`too short ${hex(b.tooShort)}`);
     if (b.mode === 0) parts.push("mode off");
     if (b.unreadable.length) parts.push(`could not read ${hex(b.unreadable)}`);
     return parts.length ? parts.join(", ") : "ok";

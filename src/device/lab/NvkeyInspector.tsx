@@ -8,7 +8,15 @@ import { asYfy, useSession, type YfySession } from "../../session";
 import { copyText, cx, hex16, parseNvkeyId } from "../../util";
 import { MAKER_KEYS } from "../qcCardContent";
 import { HexDump } from "./HexDump";
-import { QUICK_KEYS, identityWriteGate, nvkeyCautionKey, nvkeyWriteOutcome, type NvkeyRead } from "./nvkey";
+import {
+  QUICK_KEYS,
+  filledUp,
+  identityWriteGate,
+  lengthNeeded,
+  nvkeyCautionKey,
+  nvkeyWriteOutcome,
+  type NvkeyRead,
+} from "./nvkey";
 
 type Mode = "hex" | "ascii";
 
@@ -65,6 +73,7 @@ function Inspector({ session }: { session: YfySession }) {
   const newLength = editBytes?.length ?? 0;
   const gate = identityWriteGate({ sessionId: session.id, key, lastRead: read, newLength, typed: typedKey });
   const blocked = key === null || newLength === 0 || !gate.cleared;
+  const needed = lengthNeeded(key, editBytes, session.info.firmwareVersion);
 
   const retarget = (text: string) => {
     if (parseNvkeyId(text) !== key) {
@@ -216,6 +225,27 @@ function Inspector({ session }: { session: YfySession }) {
       <p className={cx("mt-1.5 text-[12.5px]", editBytes ? "text-ink-3" : "text-bad")}>
         {editBytes ? t("lab.bytesCount", { n: newLength }) : t("lab.hexInvalid")}
       </p>
+
+      {needed !== null && editBytes && (
+        <div className="notice notice-warn mt-3" data-too-short>
+          <TriangleAlert size={15} className="mt-0.5 flex-none" />
+          <div>
+            <p>{t("lab.identityTooShort", { key: keyName, n: needed })}</p>
+            <Button
+              size="sm"
+              className="mt-2"
+              onClick={() => {
+                const full = filledUp(editBytes, needed);
+                setEdit(mode === "hex" ? toHex(full) : new TextDecoder().decode(full));
+                setFromRead(false);
+                setArmed(false);
+              }}
+            >
+              {t("lab.identityFill")}
+            </Button>
+          </div>
+        </div>
+      )}
 
       {gate.needsRead && (
         <p className="mt-3 text-[13px] text-warn" data-identity-needs-read>

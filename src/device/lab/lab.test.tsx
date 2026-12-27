@@ -13,7 +13,7 @@ import { CustomDumpRangeFields } from "./CustomDumpRangeFields";
 import { buildPartialDumpFilename, customDumpPresetId, dumpRegionText, formatHexLength, formatHexStart } from "./dumpFiles";
 import { buildInterruptedDumpState, cancelDump, clearDump, currentDump, runDump } from "./dumpJob";
 import { DumpOutcomeNotice } from "./DumpOutcomeNotice";
-import { identityWriteGate, nvkeyCautionKey, nvkeyWriteOutcome } from "./nvkey";
+import { filledUp, identityWriteGate, lengthNeeded, nvkeyCautionKey, nvkeyWriteOutcome } from "./nvkey";
 import { PacketConsole } from "./PacketConsole";
 
 const state = vi.hoisted(() => ({
@@ -114,6 +114,30 @@ describe("Lab NVKEY inspector: identity keys 0xFB00–0xFB24", () => {
     expect(gate({ newLength: 10 }).cleared).toBe(true);
     // Other keys are not gated.
     expect(gate({ key: 0xf204, lastRead: null }).cleared).toBe(true);
+  });
+
+  it("says how long a text has to be on this model, and fills it up with spaces, never with NUL", () => {
+    const S705 = "V310.1.705.59";
+    const text = (s: string) => new TextEncoder().encode(s);
+    expect(lengthNeeded(0xfb07, text("Maker"), S705)).toBe(10);
+    expect(lengthNeeded(0xfb17, text("SYNLEFT001"), S705)).toBe(12);
+    expect(lengthNeeded(0xfb17, text("SYNLEFT001\0\0"), S705)).toBe(12);
+    expect(lengthNeeded(0xfb17, text("SYNLEFT00001"), S705)).toBeNull();
+    expect(lengthNeeded(0xfb17, text("SYNLEFT00001"), S865.firmwareVersion)).toBe(18);
+    // Nothing typed yet, a value with no fixed length, and models this isn't known for.
+    expect(lengthNeeded(0xfb07, new Uint8Array(0), S705)).toBeNull();
+    expect(lengthNeeded(0xfb07, null, S705)).toBeNull();
+    expect(lengthNeeded(0xfb00, new Uint8Array([1]), S705)).toBeNull();
+    expect(lengthNeeded(0xf204, new Uint8Array([1]), S705)).toBeNull();
+    expect(lengthNeeded(0xfb07, text("Maker"), "V1.0.0")).toBeNull();
+    expect(lengthNeeded(0xfb07, text("Maker"), null)).toBeNull();
+
+    expect(filledUp(text("Maker"), 10)).toEqual(text("Maker     "));
+    expect(filledUp(text("SYNLEFT001\0\0"), 12)).toEqual(text("SYNLEFT001  "));
+  });
+
+  it("warns that Studio goes by the version text", () => {
+    expect(nvkeyCautionKey(0xfc06)).toBe("lab.fc06Notice");
   });
 
   it("does not count a value read from the pair that was connected before", () => {

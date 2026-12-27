@@ -691,6 +691,13 @@ export const VI: Dictionary = {
     "Nếu một mục dài hơn mức firmware chấp nhận, tai nghe sẽ bỏ cả tám mục và không cho iPhone biết gì cả. Khi đó iPhone hiện “Không xác định” và có thể ẩn một số tính năng.",
   "identity.check.tooLongFix":
     "Để khắc phục, mở “Thiết bị” → “Số sê-ri” và lưu một số có 10 ký tự. Đặt cả hai tai nghe vào hộp sạc, đóng nắp trong khoảng 10 giây, rồi kết nối lại tai nghe với iPhone.",
+  "identity.check.budTooShort": "{bud}, quá ngắn: {list}",
+  "identity.check.cellTooShort": "Ký tự: {n}, cần {min}",
+  "identity.check.tooShortTitle": "Một số nội dung quá ngắn",
+  "identity.check.tooShortBody":
+    "Tai nghe gửi từng nội dung này với độ dài cố định. Nếu một mục ngắn hơn, mọi thứ phía sau sẽ bị lệch, và máy Mac hiện sai số sê-ri hoặc phiên bản. iPhone cũng có thể như vậy.",
+  "identity.check.tooShortFix":
+    "Để khắc phục, mở “Thiết bị” → “Lab nâng cao” → “{tool}”. Nhập số của từng mục, đọc rồi điền cho đủ, trên cả hai bên tai nghe. Sau đó đặt cả hai vào hộp sạc khoảng 10 giây.",
   "identity.check.budModeOff": "{bud}: chế độ Apple đang tắt",
   "identity.check.noRepair":
     "Studio chưa khắc phục được vấn đề này. Vui lòng gửi báo cáo để chúng tôi thu thập thêm những trường hợp tương tự. Báo cáo có kết quả này nhưng không có số sê-ri nào.",
@@ -759,6 +766,8 @@ export const VI: Dictionary = {
   "lab.qkAacCodec": "Codec AAC",
   "lab.f204Notice":
     "0xF204 là công tắc của codec AAC. Đây không phải là cài đặt “Hai thiết bị cùng lúc”. Nếu bạn tắt AAC, tai nghe sẽ dùng codec SBC, âm thanh kém hơn, cho đến khi bạn bật lại. Chỉ đọc thì an toàn. Chép lại giá trị hiện tại trước khi thay đổi. Mỗi lần ghi ở đây, bạn cần bấm nút “Ghi” thêm một lần nữa.",
+  "lab.fc06Notice":
+    "Studio nhận ra mẫu tai nghe của bạn nhờ dòng chữ này. Nếu bạn đổi nó, Studio không thể đề xuất firmware hay kiểm tra cho tai nghe này nữa. Hãy ghi lại giá trị hiện tại trước khi đổi.",
   "lab.qkBtName": "Tên Bluetooth",
   "lab.qkModel": "Số kiểu máy",
   "lab.emptyBytes": "Trống (0 byte)",
@@ -784,6 +793,9 @@ export const VI: Dictionary = {
   "lab.identityLengthChange":
     "Độ dài không giống nhau. {key} trước đây: {from} byte. Giá trị mới: {to} byte. Nhập {key} để xác nhận độ dài mới.",
   "lab.identityTypeKey": "Nhập {key} để xác nhận",
+  "lab.identityTooShort":
+    "Trên tai nghe này, {key} cần {n} ký tự. Nếu ít hơn, hoặc có 00 ở cuối, máy Mac sẽ hiện sai số sê-ri.",
+  "lab.identityFill": "Điền thêm dấu cách",
   "lab.nvkeyRejected": "Tai nghe đã từ chối ghi {key}",
   "lab.liveTransTitle": "Mới có trong 865.10 và chưa rõ công dụng",
   "lab.liveTransBody":

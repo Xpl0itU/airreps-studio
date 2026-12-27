@@ -703,6 +703,13 @@ export const IT: Dictionary = {
     "Se un dato è più lungo di quanto accetta il firmware, gli auricolari scartano tutti e otto i dati e non comunicano nulla all’iPhone. In quel caso l’iPhone mostra “Sconosciuto” e potrebbe nascondere alcune funzioni.",
   "identity.check.tooLongFix":
     "Per risolvere, apri “Dispositivo” → “Numero di serie” e salvane uno di 10 caratteri. Metti entrambi gli auricolari nella custodia e tieni chiuso il coperchio per circa 10 secondi, poi riconnettili all’iPhone.",
+  "identity.check.budTooShort": "{bud}, troppo corto: {list}",
+  "identity.check.cellTooShort": "Caratteri: {n}, ne servono {min}",
+  "identity.check.tooShortTitle": "Alcuni testi sono troppo corti",
+  "identity.check.tooShortBody":
+    "Gli auricolari inviano ognuno di questi testi con una lunghezza fissa. Se uno è più corto, tutto ciò che segue si sposta e un Mac mostra numeri di serie o una versione sbagliati. Forse anche un iPhone.",
+  "identity.check.tooShortFix":
+    "Per risolvere, apri “Dispositivo” → “Laboratorio avanzato” → “{tool}”. Scrivi il numero di ogni voce, leggila e completala, su entrambi gli auricolari. Poi metti entrambi nella custodia per circa 10 secondi.",
   "identity.check.budModeOff": "{bud}: la modalità Apple non è attiva",
   "identity.check.noRepair":
     "Studio non può ancora risolvere questo problema. Invia una segnalazione, così possiamo raccogliere casi come il tuo. Contiene questo risultato, ma nessun numero di serie.",
@@ -772,6 +779,8 @@ export const IT: Dictionary = {
   "lab.qkAacCodec": "Codec AAC",
   "lab.f204Notice":
     "0xF204 è l’interruttore del codec AAC. Non è l’impostazione “Due dispositivi insieme”. Se lo disattivi, gli auricolari usano il codec SBC, che suona peggio, finché non lo attivi di nuovo. Leggerlo è sicuro. Annota il valore attuale prima di modificarlo. Qui, per ogni scrittura, devi premere “Scrivi” una seconda volta.",
+  "lab.fc06Notice":
+    "Studio riconosce il tuo modello da questo testo. Se lo cambi, Studio non può più offrire firmware o controlli per questi auricolari. Annota il valore attuale prima di cambiarlo.",
   "lab.qkBtName": "Nome Bluetooth",
   "lab.qkModel": "Modello",
   "lab.emptyBytes": "Vuoto (0 byte)",
@@ -799,6 +808,9 @@ export const IT: Dictionary = {
   "lab.identityLengthChange":
     "La lunghezza è diversa. Byte in {key} prima: {from}. Byte nel nuovo valore: {to}. Digita {key} per confermare la nuova lunghezza.",
   "lab.identityTypeKey": "Digita {key} per confermare",
+  "lab.identityTooShort":
+    "Su questi auricolari {key} deve avere {n} caratteri. Se sono meno, o se alla fine c’è 00, un Mac mostra numeri di serie sbagliati.",
+  "lab.identityFill": "Completa con spazi",
   "lab.nvkeyRejected": "Gli auricolari hanno rifiutato la scrittura di {key}",
   "lab.liveTransTitle": "Novità del firmware 865.10, ancora da chiarire",
   "lab.liveTransBody":

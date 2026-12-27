@@ -748,6 +748,13 @@ export const EN = {
     "If one entry is longer than the firmware accepts, the earbuds drop all eight and tell the iPhone nothing. The iPhone then shows “Unknown” and may hide features.",
   "identity.check.tooLongFix":
     "To fix it, open Device → Serial number and save one with 10 characters. Put both earbuds in the case, close the lid for about 10 seconds, then connect them to the iPhone again.",
+  "identity.check.budTooShort": "{bud}, too short: {list}",
+  "identity.check.cellTooShort": "Characters: {n}, needed {min}",
+  "identity.check.tooShortTitle": "Some of the text is too short",
+  "identity.check.tooShortBody":
+    "The earbuds send each of these with a fixed length. If one is shorter, everything behind it moves, and a Mac shows wrong serial numbers or a wrong version. An iPhone may too.",
+  "identity.check.tooShortFix":
+    "To fix it, open Device → Advanced Lab → {tool}. Type in the number of each entry, read it and fill it up, on both earbuds. Then put both in the case for about 10 seconds.",
   "identity.check.budModeOff": "{bud}: Apple mode is off",
   "identity.check.noRepair":
     "Studio can’t repair this yet. Please send a report, so we can collect cases like yours. It contains this result, but no serial numbers.",
@@ -817,6 +824,8 @@ export const EN = {
   "lab.qkAacCodec": "AAC codec",
   "lab.f204Notice":
     "0xF204 is the AAC codec switch. It is not the setting for two devices at once. If you turn it off, the earbuds use the SBC codec, which sounds worse, until you turn it back on. Reading it is safe. Note the current value before you change it. Every write here needs a second press on the Write button.",
+  "lab.fc06Notice":
+    "Studio recognises your model by this text. If you change it, Studio can’t offer firmware or checks for these earbuds any more. Note the current value before you change it.",
   "lab.qkBtName": "Bluetooth name",
   "lab.qkModel": "Model",
   "lab.emptyBytes": "Empty (0 bytes)",
@@ -843,6 +852,9 @@ export const EN = {
   "lab.identityLengthChange":
     "The length differs. Bytes in {key} before: {from}. Bytes in the new value: {to}. Type {key} to confirm the new length.",
   "lab.identityTypeKey": "Type {key} to confirm",
+  "lab.identityTooShort":
+    "{key} needs {n} characters on these earbuds. With fewer, or with 00 at the end, a Mac shows wrong serial numbers.",
+  "lab.identityFill": "Fill up with spaces",
   "lab.nvkeyRejected": "The earbuds rejected the write to {key}",
   "lab.liveTransTitle": "New in 865.10 and not explained yet",
   "lab.liveTransBody":
