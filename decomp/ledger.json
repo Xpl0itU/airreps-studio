@@ -299,10 +299,12 @@
  "0x081ca518": {
   "address": 136095000,
   "c_conversion": {
-   "by": "Task HQ",
+   "by": "Task HT",
    "date": "2026-12-27",
-   "form": "asm",
-   "reason": "STAY asm: divergence (formed chain, Task HQ) \u2014 first candidate ever generated for this record (pre-HO gen_band had no umlal/smlal/umaal emission; GT-era verdict was no-candidate, both backends unsupported). Re-classed no-candidate -> divergence stay: case arg1=0x0: r0 differs. The umlal sites themselves are exonerated by the isolation control in hq_isolation_control (7 cases fail only under the buggy render); the residual divergence is the FP-cluster entry-state class of RESULTS-HP, outside this sweep."
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task HT)",
+   "size_correction": "census span 586 -> adjudicated 596 (Task HT)",
+   "source": "src/app/081c/app_fn_081ca518.c"
   },
   "caller_count": 3,
   "calls": [
@@ -315,16 +317,16 @@
   ],
   "leaf": false,
   "name": null,
-  "size": 586,
+  "size": 596,
   "tier": "identified/bounded"
  },
  "0x081ca6f4": {
   "address": 136095476,
   "c_conversion": {
-   "by": "Task GX",
-   "date": "2026-12-26",
+   "by": "Task HT",
+   "date": "2026-12-27",
    "form": "asm",
-   "reason": "STAY asm: no-comparable (formed chain, Task GX) \u2014 no comparable formed cases; the standing divergence does not reproduce as a divergence"
+   "reason": "STAY asm: no-comparable (formed chain, Task GX) \u2014 no comparable formed cases; the standing divergence does not reproduce as a divergence. Task HT: this row is the special-case continuation of 0x081ca518 (its only caller), entered mid-frame under a non-AAPCS contract; it is exercised as fold-internal blocks inside 0x081ca518's unit proof (Task HT promotion) but is not itself converted \u2014 a unit promotion converts only the head row (the Task GY rule), and its standalone entry state is not an AAPCS entry state."
   },
   "caller_count": 1,
   "calls": [],
@@ -340,10 +342,10 @@
  "0x081ca76c": {
   "address": 136095596,
   "c_conversion": {
-   "by": "Task HM",
+   "by": "Task HT",
    "date": "2026-12-27",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 35 comparable, blocks 10/12"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 35 comparable, blocks 10/12. Task HT: same FP-cluster family as 0x081ca518 (helper 0x081ca8da, non-AAPCS callee-saved results); a folded candidate was generated and passed gates A-F, but its adjudication is refused as evidence: the unit's shared tails (0x081ca6b4, 0x081ca710, 0x081ca74c, 0x081ca762) lie BELOW this record's entry, outside the pair runner's entry-anchored original blob, so the original side's helper execution is truncated at the first below-blob branch and completed by the callee abstraction while the candidate executes the true tails (traced: ht-trace-0x081ca76c.json \u2014 the folded run FAILs 'case arg1=0x0: r0 differs' on exactly the special-operand cases). The fold is sound only for entry-anchored units; the HM standing above remains the verdict of record and the census span stays 348."
   },
   "caller_count": 2,
   "calls": [
@@ -362,10 +364,10 @@
  "0x081ca8da": {
   "address": 136095962,
   "c_conversion": {
-   "by": "Task GX",
-   "date": "2026-12-26",
+   "by": "Task HT",
+   "date": "2026-12-27",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GX) \u2014 35 comparable cases, zero failures, coverage 1/12."
+   "reason": "STAY asm: coverage-partial (formed chain, Task GX) \u2014 35 comparable cases, zero failures, coverage 1/12. Task HT: this row is the special-case continuation of 0x081ca76c (its only caller), a mid-frame entry with no bx lr of its own \u2014 it branches into shared tails below the caller's entry; same family class as 0x081ca6f4, and its unit's fold was refused at the chain level (see 0x081ca76c)."
   },
   "caller_count": 1,
   "calls": [],
@@ -251922,10 +251924,10 @@
  "0x08342b10": {
   "address": 137636624,
   "c_conversion": {
-   "by": "Task GE",
-   "date": "2026-12-23",
+   "by": "Task HT",
+   "date": "2026-12-27",
    "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: no-comparable-cases (formed chain) \u2014 the formed seeder produced no case the original completes; the record's input structure is outside the seeder's derived shapes (named ceilings in RESULTS-GE)"
+   "reason": "STAY asm: no-comparable-cases (formed chain, Task GE) \u2014 the formed seeder produced no case the original completes. Task HT: screened OUT of the FP-cluster family with evidence \u2014 this row is a Cortex-M exception-dispatch stub (mov ip, lr; bl context-save prologue 0x08342a48; mov r1, #code; blx through a vector); the screen's unsaved-write signature matched the prologue, but the operative class is exception entry state (EXC_RETURN in lr/ip, stacked frame), which the formed model's entry model does not form \u2014 a different class from the FP-cluster helper contract."
   },
   "caller_count": 0,
   "calls": [
@@ -251943,10 +251945,10 @@
  "0x08342b1e": {
   "address": 137636638,
   "c_conversion": {
-   "by": "Task GE",
-   "date": "2026-12-23",
+   "by": "Task HT",
+   "date": "2026-12-27",
    "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: no-comparable-cases (formed chain) \u2014 the formed seeder produced no case the original completes; the record's input structure is outside the seeder's derived shapes (named ceilings in RESULTS-GE)"
+   "reason": "STAY asm: no-comparable-cases (formed chain, Task GE) \u2014 the formed seeder produced no case the original completes. Task HT: screened OUT of the FP-cluster family with evidence \u2014 this row is a Cortex-M exception-dispatch stub (mov ip, lr; bl context-save prologue 0x08342a48; mov r1, #code; blx through a vector); the screen's unsaved-write signature matched the prologue, but the operative class is exception entry state (EXC_RETURN in lr/ip, stacked frame), which the formed model's entry model does not form \u2014 a different class from the FP-cluster helper contract."
   },
   "caller_count": 0,
   "calls": [
@@ -251964,10 +251966,10 @@
  "0x08342b2c": {
   "address": 137636652,
   "c_conversion": {
-   "by": "Task GE",
-   "date": "2026-12-23",
+   "by": "Task HT",
+   "date": "2026-12-27",
    "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: no-comparable-cases (formed chain) \u2014 the formed seeder produced no case the original completes; the record's input structure is outside the seeder's derived shapes (named ceilings in RESULTS-GE)"
+   "reason": "STAY asm: no-comparable-cases (formed chain, Task GE) \u2014 the formed seeder produced no case the original completes. Task HT: screened OUT of the FP-cluster family with evidence \u2014 this row is a Cortex-M exception-dispatch stub (mov ip, lr; bl context-save prologue 0x08342a48; mov r1, #code; blx through a vector); the screen's unsaved-write signature matched the prologue, but the operative class is exception entry state (EXC_RETURN in lr/ip, stacked frame), which the formed model's entry model does not form \u2014 a different class from the FP-cluster helper contract."
   },
   "caller_count": 0,
   "calls": [
@@ -251985,10 +251987,10 @@
  "0x08342b3a": {
   "address": 137636666,
   "c_conversion": {
-   "by": "Task GE",
-   "date": "2026-12-23",
+   "by": "Task HT",
+   "date": "2026-12-27",
    "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: no-comparable-cases (formed chain) \u2014 the formed seeder produced no case the original completes; the record's input structure is outside the seeder's derived shapes (named ceilings in RESULTS-GE)"
+   "reason": "STAY asm: no-comparable-cases (formed chain, Task GE) \u2014 the formed seeder produced no case the original completes. Task HT: screened OUT of the FP-cluster family with evidence \u2014 this row is a Cortex-M exception-dispatch stub (mov ip, lr; bl context-save prologue 0x08342a48; mov r1, #code; blx through a vector); the screen's unsaved-write signature matched the prologue, but the operative class is exception entry state (EXC_RETURN in lr/ip, stacked frame), which the formed model's entry model does not form \u2014 a different class from the FP-cluster helper contract."
   },
   "caller_count": 0,
   "calls": [
@@ -252006,10 +252008,10 @@
  "0x08342b48": {
   "address": 137636680,
   "c_conversion": {
-   "by": "Task GE",
-   "date": "2026-12-23",
+   "by": "Task HT",
+   "date": "2026-12-27",
    "form": "asm",
-   "reason": "Task GE (2026-12-23): STAY asm: no-comparable-cases (formed chain) \u2014 the formed seeder produced no case the original completes; the record's input structure is outside the seeder's derived shapes (named ceilings in RESULTS-GE)"
+   "reason": "STAY asm: no-comparable-cases (formed chain, Task GE) \u2014 the formed seeder produced no case the original completes. Task HT: screened OUT of the FP-cluster family with evidence \u2014 this row is a Cortex-M exception-dispatch stub (mov ip, lr; bl context-save prologue 0x08342a48; mov r1, #code; blx through a vector); the screen's unsaved-write signature matched the prologue, but the operative class is exception entry state (EXC_RETURN in lr/ip, stacked frame), which the formed model's entry model does not form \u2014 a different class from the FP-cluster helper contract."
   },
   "caller_count": 0,
   "calls": [
