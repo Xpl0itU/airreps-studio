@@ -4551,10 +4551,11 @@
  "0x081cf478": {
   "address": 136115320,
   "c_conversion": {
-   "by": "Task FZ",
-   "date": "2026-12-22",
+   "by": "Task IE",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "probe_semantic_build": "gcc13@-Os",
+   "proof": "PROMOTE C-semantic: standing restated under Task IE fw-opt source-variant keep (hand-minimised render, gcc13@-Os): daemon verdict C-semantic, 36 comparable, 0 failures, blocks 3/3, candidate .text 52 -> 20 B (config sweep: 52 B at gcc15@-Os, gcc13@-O2 and gcc15@-O2 alike)",
    "source": "src/app/081c/app_fn_081cf478.c"
   },
   "caller_count": 2,
@@ -23782,10 +23783,11 @@
  "0x081e6378": {
   "address": 136209272,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task IE",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "probe_semantic_build": "gcc13@-Os",
+   "proof": "PROMOTE C-semantic: standing restated under Task IE fw-opt source-variant keep (hand-minimised render, gcc13@-Os): daemon verdict C-semantic, 103 comparable, 0 failures, blocks 8/8, candidate .text 180 -> 124 B (config sweep shrank nothing: gcc15@-Os 184, gcc13@-O2 188, gcc15@-O2 204; llvm-et@-Os not applicable under the standing recipe)",
    "source": "src/app/081e/app_fn_081e6378.c"
   },
   "caller_count": 1,
@@ -24010,10 +24012,11 @@
  "0x081e6658": {
   "address": 136210008,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task IE",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "probe_semantic_build": "gcc15@-Os",
+   "proof": "PROMOTE C-semantic: standing restated under Task IE fw-opt config keep (gcc13@-Os -> gcc15@-Os): daemon verdict C-semantic, 36 comparable, 0 failures, blocks 6/6, candidate .text 296 -> 292 B",
    "source": "src/app/081e/app_fn_081e6658.c"
   },
   "caller_count": 1,
@@ -25444,10 +25447,11 @@
  "0x081e9310": {
   "address": 136221456,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task IE",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "probe_semantic_build": "gcc13@-O2",
+   "proof": "PROMOTE C-semantic: standing restated under Task IE fw-opt config keep (gcc13@-Os -> gcc13@-O2): daemon verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 42 -> 40 B",
    "source": "src/app/081e/app_fn_081e9310.c"
   },
   "caller_count": 1,
@@ -114978,10 +114982,11 @@
  "0x082665ee": {
   "address": 136734190,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task IE",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "probe_semantic_build": "gcc15@-Os",
+   "proof": "PROMOTE C-semantic: standing restated under Task IE fw-opt config keep (gcc13@-Os -> gcc15@-Os): daemon verdict C-semantic, 9 comparable, 0 failures, blocks 9/9, candidate .text 204 -> 202 B",
    "source": "src/app/0826/app_fn_082665ee.c"
   },
   "caller_count": 1,
@@ -209560,10 +209565,11 @@
  "0x08308e80": {
   "address": 137399936,
   "c_conversion": {
-   "by": "Task GT",
-   "date": "2026-12-25",
+   "by": "Task IE",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "probe_semantic_build": "gcc13@-O2",
+   "proof": "PROMOTE C-semantic: standing restated under Task IE fw-opt config keep (gcc13@-Os -> gcc13@-O2): daemon verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 34 -> 28 B (gcc15@-O2 also 28 B; gcc13@-O2 recorded)",
    "source": "src/app/0830/app_fn_08308e80.c"
   },
   "caller_count": 2,
@@ -214599,10 +214605,11 @@
  "0x08309fb0": {
   "address": 137404336,
   "c_conversion": {
-   "by": "Task GT",
-   "date": "2026-12-25",
+   "by": "Task IE",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "probe_semantic_build": "gcc13@-O2",
+   "proof": "PROMOTE C-semantic: standing restated under Task IE fw-opt config keep (gcc13@-Os -> gcc13@-O2): daemon verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 34 -> 28 B (gcc15@-O2 also 28 B; gcc13@-O2 recorded)",
    "source": "src/app/0830/app_fn_08309fb0.c"
   },
   "caller_count": 18,
@@ -214925,10 +214932,11 @@
  "0x0830a0c0": {
   "address": 137404608,
   "c_conversion": {
-   "by": "Task GT",
-   "date": "2026-12-25",
+   "by": "Task IE",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "probe_semantic_build": "gcc13@-O2",
+   "proof": "PROMOTE C-semantic: standing restated under Task IE fw-opt config keep (gcc13@-Os -> gcc13@-O2): daemon verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 34 -> 28 B (gcc15@-O2 also 28 B; gcc13@-O2 recorded)",
    "source": "src/app/0830/app_fn_0830a0c0.c"
   },
   "caller_count": 3,
@@ -215775,10 +215783,11 @@
  "0x0830a390": {
   "address": 137405328,
   "c_conversion": {
-   "by": "Task GT",
-   "date": "2026-12-25",
+   "by": "Task IE",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "probe_semantic_build": "gcc13@-O2",
+   "proof": "PROMOTE C-semantic: standing restated under Task IE fw-opt config keep (gcc13@-Os -> gcc13@-O2): daemon verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 34 -> 28 B (gcc15@-O2 also 28 B; gcc13@-O2 recorded)",
    "source": "src/app/0830/app_fn_0830a390.c"
   },
   "caller_count": 18,
