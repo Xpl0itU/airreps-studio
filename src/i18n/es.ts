@@ -194,7 +194,7 @@ export const ES: Dictionary = {
   "guide.winRepair":
     "Elige “Quitar dispositivo” en los ajustes de Bluetooth de Windows y vuelve a emparejar los auriculares. Luego cierra el navegador y ábrelo de nuevo. Esto también ayuda cuando la lista dice que no encontró dispositivos compatibles.",
   "guide.winOthers":
-    "En los ajustes de Bluetooth de Windows, quita también otros dispositivos que ya no uses, como auriculares viejos, mandos o teléfonos. Un solo dispositivo viejo puede impedir que el navegador muestre todos los demás. Luego cierra el navegador y ábrelo de nuevo.",
+    "En los ajustes de Bluetooth de Windows, quita también otros dispositivos que ya no uses, como auriculares viejos, mandos o teléfonos. Un solo dispositivo viejo puede impedir que el navegador muestre todos los demás.",
   "guide.linuxPickerSummary":
     "Esta lista solo muestra auriculares que están emparejados y conectados en los ajustes de Bluetooth de esta computadora.",
   "guide.linuxPair":

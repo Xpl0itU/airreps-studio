@@ -191,7 +191,7 @@ export const VI: Dictionary = {
   "guide.winRepair":
     "Chọn “Xóa thiết bị” trong cài đặt Bluetooth của Windows rồi ghép đôi lại tai nghe. Sau đó đóng trình duyệt và mở lại. Cách này cũng có ích khi danh sách báo “Không tìm thấy thiết bị tương thích nào”.",
   "guide.winOthers":
-    "Trong cài đặt Bluetooth của Windows, hãy xóa cả những thiết bị khác bạn không dùng nữa, như tai nghe cũ, tay cầm chơi game hoặc điện thoại. Chỉ một thiết bị cũ cũng có thể khiến trình duyệt không hiện được các thiết bị còn lại. Sau đó đóng trình duyệt và mở lại.",
+    "Trong cài đặt Bluetooth của Windows, hãy xóa cả những thiết bị khác bạn không dùng nữa, như tai nghe cũ, tay cầm chơi game hoặc điện thoại. Chỉ một thiết bị cũ cũng có thể khiến trình duyệt không hiện được các thiết bị còn lại.",
   "guide.linuxPickerSummary":
     "Danh sách này chỉ hiện những tai nghe đã ghép đôi và kết nối trong cài đặt Bluetooth của máy tính này.",
   "guide.linuxPair":

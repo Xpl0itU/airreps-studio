@@ -267,10 +267,6 @@ export function useConnection(host: ConnectionHost) {
         window.setTimeout(() => setConnectPaused(false), REST_MS);
       } else if (cancelled) {
         reportLog.event("connect.cancelled", `${plan.kind}: device picker closed without a choice after ${ms} ms`);
-        // The serial list is just as empty while Bluetooth is off.
-        if (plan.kind === "webserial") {
-          void probeBluetoothAvailability().then((bluetooth) => reportLog.event("connect.bluetooth", bluetooth));
-        }
       } else {
         reportLog.error(`connect.${plan.kind}`, `${messageOf(e)} (after ${ms} ms)`);
       }

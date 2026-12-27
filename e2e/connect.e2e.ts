@@ -200,6 +200,13 @@ describe("the step-by-step help", () => {
     await heading(page, "Forget them and pair again").waitFor();
     expect(await fake.lists(page)).toBe(2);
 
+    // The step is to close the browser, and a new tab goes on from there as well.
+    const later = await page.context().newPage();
+    await later.goto(page.url());
+    await press(later, "Connect earbuds");
+    await heading(later, "Forget them and pair again").waitFor();
+    await later.close();
+
     await press(page, "Previous step");
     await first.waitFor();
     // The second tap of a double tap is not an answer to the step that has just appeared.

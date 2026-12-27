@@ -600,7 +600,8 @@ function awayGuidance(i: ConnectGuidanceInput): ConnectGuidance {
  *
  * `guide.winOthers`: Chromium on Windows reads the stored services of every Bluetooth device Windows
  * remembers, and lists none of them when that fails for one (`DiscoverServices` in its
- * bluetooth_task_manager_win.cc, read 2026-12-27, #104). Not yet confirmed on a real PC.
+ * bluetooth_task_manager_win.cc, read 2026-12-27, #104). It looks again twice a second, so nothing
+ * has to be restarted. Not yet confirmed on a real PC.
  */
 function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
   const win = i.os === "windows";

@@ -193,7 +193,7 @@ export const IT: Dictionary = {
   "guide.winRepair":
     "Scegli “Rimuovi dispositivo” nelle impostazioni Bluetooth di Windows e abbina di nuovo gli auricolari. Poi chiudi il browser e riaprilo. Aiuta anche quando l’elenco dice “Nessun dispositivo compatibile trovato”.",
   "guide.winOthers":
-    "Nelle impostazioni Bluetooth di Windows rimuovi anche gli altri dispositivi che non usi più, come vecchie cuffie, controller o telefoni. Un solo vecchio dispositivo può impedire al browser di mostrare tutti gli altri. Poi chiudi il browser e riaprilo.",
+    "Nelle impostazioni Bluetooth di Windows rimuovi anche gli altri dispositivi che non usi più, come vecchie cuffie, controller o telefoni. Un solo vecchio dispositivo può impedire al browser di mostrare tutti gli altri.",
   "guide.linuxPickerSummary":
     "Questo elenco mostra solo gli auricolari abbinati e connessi nelle impostazioni Bluetooth di questo computer.",
   "guide.linuxPair":

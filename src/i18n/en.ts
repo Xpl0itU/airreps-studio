@@ -226,7 +226,7 @@ export const EN = {
   "guide.winRepair":
     "Choose “Remove device” in the Windows Bluetooth settings and pair the earbuds again. Then close the browser and open it again. This also helps when the list says “No compatible devices found”.",
   "guide.winOthers":
-    "In the Windows Bluetooth settings, also remove other devices you no longer use, such as old headphones, controllers or phones. One old device can keep the browser from listing all the others. Then close the browser and open it again.",
+    "In the Windows Bluetooth settings, also remove other devices you no longer use, such as old headphones, controllers or phones. One old device can keep the browser from listing all the others.",
   "guide.linuxPickerSummary":
     "This list only shows earbuds that are paired and connected in this computer’s Bluetooth settings.",
   "guide.linuxPair":
