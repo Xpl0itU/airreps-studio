@@ -2643,6 +2643,111 @@ def _4a_variant(keys=None, writes=None, pokes=None):
             "plan": plan}
 
 
+# Task HV2 directed cases: 0x080032fc (arithmetic-coder body,
+# leaf). The seeded families agree everywhere but the arms
+# sit behind exact struct-field relations (phase selector
+# [obj+0x40], range [obj+0x20] vs the 0x1000000 renormalise
+# threshold, value [obj+0x24] vs table products, the
+# [obj+0x18]==0 arm, the [obj+0x28]|[obj+0x2c]==0 arm).
+# Planted struct at S+0x1000, input at S+0x2000, end-pointer
+# slot at S+0x3000, halfword model table at S+0x4000, byte
+# tables at S+0x5000.
+_32_obj = _S + 0x1000
+_32_in = _S + 0x2000
+_32_end = _S + 0x3000
+_32_tab = _S + 0x4000
+_32_btab = _S + 0x5000
+
+
+def _32_case(label, ip=3, rng=0x800, val=0, sb0=0, orr=0,
+             cnt=5, sub=0, tabw=0x40004000, inbyte=0xA5,
+             shifts=(0, 0, 0), tabmix=None):
+    pokes = [(_32_obj + 0x0C, 4, _32_tab),
+             (_32_obj + 0x10, 4, _32_btab),
+             (_32_obj + 0x14, 4, _32_btab),
+             (_32_obj + 0x18, 4, cnt),
+             (_32_obj + 0x20, 4, rng),
+             (_32_obj + 0x24, 4, val),
+             (_32_obj + 0x28, 4, sb0),
+             (_32_obj + 0x2C, 4, orr),
+             (_32_obj + 0x30, 4, sub),
+             (_32_obj + 0x40, 4, ip),
+             (_32_obj + 0x00, 1, shifts[0]),
+             (_32_obj + 0x01, 1, shifts[1]),
+             (_32_obj + 0x02, 1, shifts[2]),
+             (_32_end, 4, _32_in + 0x40)]
+    pokes += [(_32_tab + 4 * k, 4, tabw) for k in range(64)]
+    pokes += [(_32_in + 4 * k, 4, inbyte * 0x01010101)
+              for k in range(16)]
+    pokes += [(_32_btab + 4 * k, 4, 0x80402010) for k in range(16)]
+    for idx, hw in (tabmix or {}).items():
+        pokes.append((_32_tab + 2 * idx, 2, hw))
+    return {"label": label, "regs": [_32_obj, _32_in, _32_end],
+            "pokes": pokes}
+
+
+DIRECTED_CASES[0x080032FC] = [
+    _32_case("directed HV2: ip<=6 small range, orr==0 arm"),
+    _32_case("directed HV2: ip<=6 range at threshold",
+             rng=0x1000000),
+    _32_case("directed HV2: ip<=6 value over product",
+             rng=0x12345678, val=0x7FFFFFFF, tabw=0x00010001),
+    _32_case("directed HV2: cnt==0 arm ([obj+0x18]==0)",
+             rng=0x800, val=0, sb0=1, orr=0, cnt=0),
+    _32_case("directed HV2: ip>6 phase, small range",
+             ip=7, rng=0x800, cnt=3, sub=0),
+    _32_case("directed HV2: ip>6 phase, large range",
+             ip=7, rng=0x12345678, val=0x1000, cnt=3, sub=1),
+    _32_case("directed HV2: ip<=6 zero input bytes",
+             rng=0x800, inbyte=0x00),
+    _32_case("directed HV2: ip<=6 ff input bytes",
+             rng=0x800, inbyte=0xFF),
+    _32_case("directed HV2: ip=6 boundary, shifts",
+             ip=6, rng=0xF000000, val=0x80000000,
+             shifts=(3, 5, 2)),
+    _32_case("directed HV2: ip>6 cnt< sub arm",
+             ip=9, rng=0x800, cnt=1, sub=4),
+    # Index-controlled phase chain (HV2): sb0/byte2 place the
+    # first table index at halfword 3 (see the scan notes in
+    # RESULTS-HV); tab[3]=0x800 makes the first product track
+    # the range (remainder 0xa5 -> the 0x800347e feed arm),
+    # tab[19]=0x100 keeps the 0x80035ec range small, and
+    # tab[31]=0x810 makes the 0x800360e product land between
+    # value and the renormalise threshold (0x8003628 arm).
+    # The next two replicate, with explicit pokes, the
+    # seeded struct shift bytes (168, 192, 85) under which
+    # the orig-only coverage scan found these arms; with
+    # zeroed shift bytes the first table index moves and
+    # the phases are not reached.
+    _32_case("directed HV2: phase-3532 feed arm (seeded shifts)",
+             ip=7, rng=0xFFFFFF, val=0x7FFFFFFF,
+             tabw=0xFFFFFFFF, sb0=1, orr=0, cnt=3, sub=0,
+             shifts=(168, 192, 85)),
+    _32_case("directed HV2: phase-35a4 feed arm (seeded shifts)",
+             ip=3, rng=0x1000000, val=0x7FFFFFFF,
+             tabw=0x40004000, sb0=1, orr=0, cnt=3, sub=0,
+             shifts=(168, 192, 85)),
+    _32_case("directed HV2: index-controlled phase chain",
+             ip=3, rng=0x100000, val=0x100000,
+             sb0=0x08000010, orr=0, cnt=3, sub=0,
+             shifts=(0, 0, 31),
+             tabmix={3: 0x0800, 19: 0x0100, 31: 0x0810}),
+    # Second chain tuning (HV2): a small post-feed range
+    # (0x80000) makes the product granularity 0x100, so
+    # tab[3]=0x7f0 leaves remainder 0x1000; after the 0x800347e
+    # feed the range is 0x100000, tab[19]=0x10 keeps the
+    # 0x80035ec entry at 0xfe000, and tab[31]=0x60 puts the
+    # 0x800360e product (0xbf8000) between the value and the
+    # threshold — the 0x8003628 feed arm. Derived from traced
+    # runs of the chain case above.
+    _32_case("directed HV2: index-controlled chain, small range",
+             ip=3, rng=0x800, val=0x7F0,
+             sb0=0x08000010, orr=0, cnt=3, sub=0,
+             shifts=(0, 0, 31),
+             tabmix={3: 0x07F0, 19: 0x0010, 31: 0x0060}),
+]
+
+
 DIRECTED_CASES[0x08004A9C] = [
     {"label": "directed HV: id 2 full create path",
      "regs": [2, 0x30000600, 0x40], **_4a_variant()},
