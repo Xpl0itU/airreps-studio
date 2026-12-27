@@ -1,0 +1,224 @@
+{
+ "0x8004ce0": {
+  "entry": "0x8004ce0",
+  "verdict": "INCONCLUSIVE",
+  "detail": "candidate did not return (instruction cap or wild branch) where original completed",
+  "coverage": null,
+  "candidate": "gcc13@-Os",
+  "meta": {
+   "entry": "0x8004ce0",
+   "span": [
+    "0x8004ce0",
+    "0x8004d80"
+   ],
+   "descent": [
+    "0x8004ce0",
+    "0x8004d6e"
+   ],
+   "blocks": 16,
+   "insns": 56,
+   "ext_calls": [
+    "0x80045e0",
+    "0x8004c88"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08004ce0.c"
+  }
+ },
+ "0x800a40c": {
+  "entry": "0x800a40c",
+  "verdict": "INCONCLUSIVE",
+  "detail": "candidate did not return (instruction cap or wild branch) where original completed",
+  "coverage": null,
+  "candidate": "gcc13@-Os",
+  "meta": {
+   "entry": "0x800a40c",
+   "span": [
+    "0x800a40c",
+    "0x800a47c"
+   ],
+   "descent": [
+    "0x800a40c",
+    "0x800a472"
+   ],
+   "blocks": 11,
+   "insns": 39,
+   "ext_calls": [
+    "0x800b5e8",
+    "0x800b634"
+   ],
+   "returns_value": false,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800a40c.c"
+  }
+ },
+ "0x800b8d4": {
+  "entry": "0x800b8d4",
+  "verdict": "INCONCLUSIVE",
+  "detail": "only 0 comparable cases completed (104 skipped)",
+  "coverage": {
+   "blocks_total": 6,
+   "blocks_covered": 5,
+   "hit_addrs": [
+    134265044,
+    134265046,
+    134265048,
+    134265050,
+    134265052,
+    134265054,
+    134265056,
+    134265058,
+    134265062,
+    134265064,
+    134265066,
+    134265070,
+    134265072,
+    134265074,
+    134265076,
+    134265078,
+    134265080,
+    134265082,
+    134265088,
+    134265090,
+    134265092
+   ],
+   "cfg_complete": true,
+   "even_call_abstracts": 0,
+   "uncovered": [
+    "0x800b8fc"
+   ],
+   "steered_plans": [],
+   "frame_caveat_delta": null
+  },
+  "candidate": "gcc13@-Os",
+  "meta": {
+   "entry": "0x800b8d4",
+   "span": [
+    "0x800b8d4",
+    "0x800b910"
+   ],
+   "descent": [
+    "0x800b8d4",
+    "0x800b906"
+   ],
+   "blocks": 6,
+   "insns": 23,
+   "ext_calls": [
+    "0x800b8c0"
+   ],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800b8d4.c"
+  }
+ },
+ "0x800c140": {
+  "entry": "0x800c140",
+  "verdict": "FAIL",
+  "detail": "r6 differs (orig r0=0x0000002B cand r0=0x0000002B)",
+  "coverage": null,
+  "candidate": "gcc13@-Os",
+  "meta": {
+   "entry": "0x800c140",
+   "span": [
+    "0x800c140",
+    "0x800c150"
+   ],
+   "descent": [
+    "0x800c140",
+    "0x800c150"
+   ],
+   "blocks": 2,
+   "insns": 7,
+   "ext_calls": [],
+   "returns_value": true,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_0800c140.c"
+  }
+ },
+ "0x8008a28": {
+  "entry": "0x8008a28",
+  "verdict": "INCONCLUSIVE",
+  "detail": "differential agrees on 104 cases but block coverage is 8/17 \u2014 uncovered: ['0x8008a50', '0x8008a56', '0x8008a5e', '0x8008a74', '0x8008a7a', '0x8008a7e', '0x8008aa8', '0x8008ad8']",
+  "coverage": {
+   "blocks_total": 17,
+   "blocks_covered": 8,
+   "hit_addrs": [
+    134253096,
+    134253098,
+    134253100,
+    134253104,
+    134253106,
+    134253108,
+    134253110,
+    134253114,
+    134253118,
+    134253120,
+    134253122,
+    134253124,
+    134253128,
+    134253130,
+    134253132,
+    134253134,
+    134253144,
+    134253146,
+    134253148,
+    134253154,
+    134253156,
+    134253158,
+    134253162,
+    134253164,
+    134253168,
+    134253170,
+    134253202,
+    134253204,
+    134253208,
+    134253212,
+    134253220,
+    134253222,
+    134253258,
+    134253262,
+    134253264,
+    134253266,
+    134253270,
+    134253280,
+    134253284
+   ],
+   "cfg_complete": true,
+   "even_call_abstracts": 0,
+   "uncovered": [
+    "0x8008a50",
+    "0x8008a56",
+    "0x8008a5e",
+    "0x8008a74",
+    "0x8008a7a",
+    "0x8008a7e",
+    "0x8008aa8",
+    "0x8008ad8",
+    "0x8008ae6"
+   ],
+   "steered_plans": [],
+   "frame_caveat_delta": null
+  },
+  "candidate": "gcc13@-Os",
+  "meta": {
+   "entry": "0x8008a28",
+   "span": [
+    "0x8008a28",
+    "0x8008af8"
+   ],
+   "descent": [
+    "0x8008a28",
+    "0x8008aec"
+   ],
+   "blocks": 17,
+   "insns": 82,
+   "ext_calls": [
+    "0x8008970"
+   ],
+   "returns_value": false,
+   "exit_r1_writes": [],
+   "source": "decomp/cwork/boot-ho/cand/boot_08008a28.c"
+  }
+ }
+}

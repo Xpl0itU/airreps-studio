@@ -820,6 +820,16 @@ MMIO_POLL_MODELS = {
         for off in (0x250, 0x254, 0x258, 0x260, 0x264, 0x268)),
     0x0800C008: (
         {"addr": 0xA2130418, "advance_step": 0x100000},),
+    # Task HV: 0x0800b8d4 (delay wait): spins at 0x0800b900 on
+    # the GPT2 counter word [0xA2130200 + 0x18] until the elapsed
+    # count (now - start) exceeds the r0 argument — the same
+    # free-running-counter shape as 0x0800c008, one instance
+    # over. The stride crosses any u32 argument within the
+    # runner's instruction cap (~4096 reads worst case); the
+    # function commits nothing derived from the counter value,
+    # it only waits on it.
+    0x0800B8D4: (
+        {"addr": 0xA2130218, "advance_step": 0x100000},),
 }
 
 ENTRY_POKES = {
