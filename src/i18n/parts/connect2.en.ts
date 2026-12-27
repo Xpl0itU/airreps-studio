@@ -70,6 +70,7 @@ export const CONNECT2_EN = {
   "connect2.listAgain": "Open the list again",
   "connect2.askListTitle": "Were your earbuds in the list?",
   "connect2.askListBody": "Look for their Bluetooth name. Your answer decides what to try next.",
+  "connect2.askListHuilian": "Huilian earbuds are called “StarFun BLE” in the list.",
   "connect2.askListNo": "No, they were missing",
   "connect2.askListYes": "Yes, they were there",
   "connect2.tryChannel": "Try the other channel",

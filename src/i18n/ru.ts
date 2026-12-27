@@ -2868,6 +2868,7 @@ export const RU: Dictionary = {
   "connect2.askListTitle": "Ваши наушники были в списке?",
   "connect2.askListBody":
     "Ищите их по имени в Bluetooth. От вашего ответа зависит, что попробовать дальше.",
+  "connect2.askListHuilian": "Наушники Huilian в списке называются «StarFun BLE».",
   "connect2.askListNo": "Нет, их там не было",
   "connect2.askListYes": "Да, они там были",
   "connect2.tryChannel": "Попробовать другой канал",

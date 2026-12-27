@@ -2823,6 +2823,7 @@ export const VI: Dictionary = {
   "connect2.askListTitle": "Tai nghe của bạn có trong danh sách không?",
   "connect2.askListBody":
     "Tìm tên Bluetooth của tai nghe. Studio dựa vào câu trả lời của bạn để gợi ý bước tiếp theo.",
+  "connect2.askListHuilian": "Tai nghe Huilian hiện trong danh sách với tên “StarFun BLE”.",
   "connect2.askListNo": "Không, tôi không thấy",
   "connect2.askListYes": "Có, tôi thấy",
   "connect2.tryChannel": "Thử kênh khác",

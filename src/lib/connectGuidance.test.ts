@@ -919,7 +919,7 @@ describe("Huilian over BLE copy", () => {
 
   it("says what Huilian earbuds are called in the list, wherever a row has to be picked", () => {
     for (const messages of Object.values(MESSAGES)) {
-      for (const key of ["guide.iosPickName", "guide.bleStepName", "guide.iosNothingFoundSummary", "connect.iosTilePickBody"] as const) {
+      for (const key of ["guide.iosPickName", "guide.bleStepName", "guide.iosNothingFoundSummary", "connect.iosTilePickBody", "connect2.askListHuilian"] as const) {
         expect(messages[key], key).toMatch(/Huilian|慧联/);
         expect(messages[key], key).toContain("StarFun BLE");
       }

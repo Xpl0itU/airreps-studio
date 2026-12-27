@@ -59,6 +59,7 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.listAgain": "再次打开列表",
   "connect2.askListTitle": "列表里有你的耳机吗？",
   "connect2.askListBody": "请查找它们的蓝牙名称。你的回答决定接下来怎么做。",
+  "connect2.askListHuilian": "慧联耳机在列表中显示为“StarFun BLE”。",
   "connect2.askListNo": "没有看到",
   "connect2.askListYes": "有，看到了",
   "connect2.tryChannel": "尝试另一个通道",

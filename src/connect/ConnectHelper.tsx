@@ -142,6 +142,8 @@ export function ConnectHelper({
           }
         >
           <p>{t("connect2.askListBody")}</p>
+          {/* Over Bluetooth LE they don't use the name people look for. */}
+          {transport === "webbluetooth" && <p className="mt-1.5">{t("connect2.askListHuilian")}</p>}
         </Frame>
       );
     }

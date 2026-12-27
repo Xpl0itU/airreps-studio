@@ -2904,6 +2904,7 @@ export const IT: Dictionary = {
   "connect2.askListTitle": "I tuoi auricolari erano nell’elenco?",
   "connect2.askListBody":
     "Cerca il loro nome Bluetooth. Dalla tua risposta dipende cosa provare dopo.",
+  "connect2.askListHuilian": "Gli auricolari Huilian compaiono nell’elenco come “StarFun BLE”.",
   "connect2.askListNo": "No, non c’erano",
   "connect2.askListYes": "Sì, c’erano",
   "connect2.tryChannel": "Prova l’altro canale",
