@@ -11,7 +11,7 @@ import { textOf } from "../lib/say";
 import { openReport } from "../report/store";
 import { useSession, type YfySession } from "../session";
 import { cx } from "../util";
-import { OLDER_CHIMES, SIDES, TEST_VERSION } from "./files";
+import { SIDES, TEST_VERSION } from "./files";
 import {
   check,
   copy,
@@ -26,7 +26,7 @@ import {
   verdictFor,
   type Flow,
 } from "./flow";
-import { CHECK_IDS, hasOlderChimes, noteOf, type Inspection, type Verdict, type Way } from "./inspect";
+import { cameWithOlder, CHECK_IDS, hasOlderChimes, noteOf, type Inspection, type Verdict, type Way } from "./inspect";
 import {
   answer,
   didNotInstall,
@@ -355,14 +355,15 @@ function AgreeStep({ pair, flow, journal, verdict }: View) {
   const [ticked, setTicked] = useState<string[]>([]);
   if (!pair || !verdict) return <Connect text={t("s52.connect.again")} />;
   // The pairs that have done it started from the version the test version is made of.
-  const first = flow.inspection!.earbuds.map((e) => e.header.version).find((v) => v !== TEST_VERSION);
+  const versions = flow.inspection!.earbuds.map((e) => e.header.version).filter((v) => v !== TEST_VERSION);
+  const first = versions.length > 0;
   // Short, like the texts have it: ".29".
-  const from = first?.slice(first.lastIndexOf(".")) ?? "";
+  const from = [...new Set(versions.map((v) => v.slice(v.lastIndexOf("."))))].join(" / ");
   const points: MessageKey[] = [
     ...(first ? [] : (["s52.agree.tried"] as const)),
     "s52.agree.worst",
     "s52.agree.erases",
-    ...(first && OLDER_CHIMES.includes(first) ? (["s52.agree.olderChimes"] as const) : []),
+    ...(cameWithOlder(flow.inspection!) ? (["s52.agree.olderChimes"] as const) : []),
     "s52.agree.resets",
     first ? "s52.agree.noWayBackFrom" : "s52.agree.noWayBack",
     "s52.agree.time",

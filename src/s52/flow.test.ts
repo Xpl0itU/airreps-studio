@@ -207,6 +207,10 @@ async function goOn(owner: Page) {
     expect(await owner.check(), owner.problem() ?? "").toBe(true);
     const { next } = owner.verdict()!;
     if (next === "done") return;
+    if (next === "install" && owner.verdict()!.older.length > 0 && owner.step() === "save") {
+      expect(await owner.copy(), owner.problem() ?? "").toBe(true);
+      owner.keep();
+    }
     if (next === "install") expect(await owner.install(), owner.problem() ?? "").toBe(true);
     else if (next === "sounds") expect(await owner.putBack(), owner.problem() ?? "").toBe(true);
     else throw new Error(`stuck: ${JSON.stringify(owner.verdict())}`);
@@ -250,7 +254,7 @@ describe("the whole way", () => {
     expect(owner.step()).toBe("check");
     owner.connect();
     expect(await owner.check(), owner.problem() ?? "").toBe(true);
-    expect(owner.verdict()).toEqual({ next: "install", or: null, installed: 0, begun: false, failed: [], blocked: [], toSave: {} });
+    expect(owner.verdict()).toEqual({ next: "install", or: null, installed: 0, begun: false, failed: [], blocked: [], toSave: {}, older: [] });
 
     expect(owner.step()).toBe("save");
     expect(await owner.copy()).toBe(true);
@@ -474,7 +478,7 @@ describe("the pair of the first volunteer", () => {
       "left (connected): S52_cc pro AB1562F_L 130.6.52.128, update state 0xffff, update area 0x138000+0x0c7000 storage 0, sound area 0x138000+0x0b9000 storage 0, sounds present, 0 of 97 sectors differ, runs maker, battery 80",
       "right (other): S52_cc pro AB1562F_R 130.6.52.128, update state 0xffff, update area 0x138000+0x0c7000 storage 0, sound area 0x138000+0x0b9000 storage 0, sounds present, 0 of 97 sectors differ, runs maker, battery 80",
     ]);
-    expect(owner.verdict()).toEqual({ next: "install", or: null, installed: 0, begun: false, failed: [], blocked: [], toSave: {} });
+    expect(owner.verdict()).toEqual({ next: "install", or: null, installed: 0, begun: false, failed: [], blocked: [], toSave: {}, older: [] });
 
     // The long read that this link did not survive is not needed: the file is the same.
     expect(owner.step()).toBe("save");
@@ -785,6 +789,54 @@ describe("a pair that came with older chimes", () => {
     await goOn(owner);
     expectFinished(buds);
     expectInside(owner, 0x138000);
+  });
+
+  it("has to be saved first, whatever was begun before", async () => {
+    // One earbud runs the test version already, and this browser knows nothing about it.
+    const half = olderPair();
+    half.install(1, "R");
+    half.flash[1].fill(0xff, SOUND_START, SOUND_END);
+    const owner = await openPage(half);
+    owner.connect();
+    expect(await owner.check()).toBe(true);
+    expect(owner.verdict()).toMatchObject({ next: "install", or: null, begun: true, installed: 1, older: ["left"] });
+    expect(owner.step()).toBe("save");
+    expect(owner.steps()).toContain("save");
+    expect(await owner.install()).toBe(false);
+    expect(owner.link.changes).toEqual([]);
+    expect(await owner.check()).toBe(true);
+    owner.keep();
+    expect(owner.step()).toBe("agree");
+    await goOn(owner);
+    expectFinished(half);
+
+    // Another pair comes while the first one is still expected back from the installation.
+    stored.clear();
+    const one = await openPage(olderPair());
+    one.connect();
+    expect(await one.check()).toBe(true);
+    one.keep();
+    expect(await one.install(), one.problem() ?? "").toBe(true);
+    const buds = olderPair();
+    buds.serial = "H1TEST00Q1L3";
+    for (const flash of buds.flash) flash[SOUND_START + 0x3900] ^= 1;
+    const next = await openPage(buds);
+    next.connect();
+    expect(await next.check()).toBe(true);
+    expect(next.page.readJournal().pair).toHaveLength(2);
+    expect(next.verdict()).toMatchObject({ next: "install", older: ["left", "right"] });
+    expect(next.step()).toBe("save");
+    expect(await next.install()).toBe(false);
+    expect(next.link.changes).toEqual([]);
+  });
+
+  it("is not offered the chimes of the newer version alone", async () => {
+    const buds = olderPair();
+    for (const flash of buds.flash) flash.fill(0xff, SOUND_START, SOUND_START + 0x1000);
+    const owner = await openPage(buds);
+    owner.connect();
+    expect(await owner.check()).toBe(true);
+    expect(owner.verdict()).toMatchObject({ next: "install", or: null, begun: false, older: [] });
   });
 
   it("goes on when the earbuds trade places in the middle", async () => {

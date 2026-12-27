@@ -20,12 +20,20 @@ export function waysOf(verdict: Verdict, prefer: Flow["prefer"]): Pick<Verdict, 
 }
 
 /**
+ * The owner has a copy of every older set of chimes that is still there. Also when an install was
+ * begun: the other earbud can have all of its set, and a journal can go on with another pair.
+ */
+export const isOlderSaved = (j: Journal, { older, toSave }: Verdict): boolean =>
+  older.every((side) => toSave[side] === j.kept?.[side]);
+
+/**
  * The owner has been at "Save a copy" and has a copy of all that is on the earbuds only. Or an
  * installation has begun to erase it: then there is nothing left to save.
  */
-const isSaved = (j: Journal, { begun, toSave }: Verdict): boolean =>
-  begun || installBegun(j) ||
-  (j.kept !== null && SIDES.every((side) => toSave[side] === undefined || toSave[side] === j.kept?.[side]));
+const isSaved = (j: Journal, verdict: Verdict): boolean =>
+  isOlderSaved(j, verdict) &&
+  (verdict.begun || installBegun(j) ||
+    (j.kept !== null && SIDES.every((side) => verdict.toSave[side] === undefined || verdict.toSave[side] === j.kept?.[side])));
 
 /** The questions at the end. They need no connection: the earbuds are in the case, or with the iPhone. */
 function question(j: Journal, installed: boolean): StepId {
@@ -53,5 +61,5 @@ export function stepsFor(flow: Pick<Flow, "job" | "prefer">, j: Journal, verdict
     ? verdict.installed < 2 && (waysOf(verdict, flow.prefer).next === "sounds" || (chimesWritten(j) && !verdict.begun))
     : onlyChimes(j);
   if (chimesOnly && !waitsForEarbuds(j)) return ONLY_CHIMES;
-  return j.kept !== null || !verdict?.begun ? WHOLE_TEST : WHOLE_TEST.filter((id) => id !== "save");
+  return j.kept !== null || !verdict?.begun || !isSaved(j, verdict) ? WHOLE_TEST : WHOLE_TEST.filter((id) => id !== "save");
 }

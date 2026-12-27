@@ -251,6 +251,10 @@ function mayInstallAfter(e: TestEarbud, begunHere: boolean): boolean {
 export const hasOlderChimes = ({ found, header }: EarbudSounds) =>
   found === "other" && OLDER_CHIMES.includes(header.version);
 
+/** Whether one of them still runs such a version, whatever is left of its chimes. */
+export const cameWithOlder = ({ earbuds }: Pick<Inspection, "earbuds">) =>
+  earbuds.some((e) => OLDER_CHIMES.includes(e.header.version));
+
 const CHECKS: Record<CheckId, (i: Inspection) => boolean> = {
   model: ({ earbuds, soundRefusal }) =>
     earbuds.every((e) => e.header.company === "S52_cc pro") &&
@@ -326,6 +330,8 @@ export interface Verdict {
   blocked: ChimesBlock[];
   /** Earbuds with something else than the maker's chimes, and its checksum: it is nowhere else. */
   toSave: Partial<Pair<string>>;
+  /** Of those, the earbuds that still have the older set they came with. An install erases it for good. */
+  older: Side[];
 }
 
 export function decide(i: Inspection): Verdict {
@@ -334,7 +340,8 @@ export function decide(i: Inspection): Verdict {
   const installed = i.earbuds.filter((e) => e.runs === "test").length as 0 | 1 | 2;
   const begun = installed === 1 || i.earbuds.some((e) => e.holdsPackage && e.runs !== "test");
   const toSave = Object.fromEntries(i.earbuds.filter((e) => e.found !== "present").map((e) => [e.side, e.chimes]));
-  const verdict = { installed, begun, failed, blocked, toSave };
+  const older = i.earbuds.filter(hasOlderChimes).map((e) => e.side);
+  const verdict = { installed, begun, failed, blocked, toSave, older };
   const install = failed.length === 0 ? "install" : null;
   const sounds = !i.soundsComplete && blocked.length === 0 ? "sounds" : null;
   // Whatever their notes say, installing the same once more would only cost them their chimes.
@@ -342,12 +349,12 @@ export function decide(i: Inspection): Verdict {
     return { ...verdict, begun: false, next: i.soundsComplete ? "done" : sounds, or: null };
   }
   // Half an update comes before everything else: two earbuds need the same version. One with a
-  // complete copy can still install it, whatever it runs now. And the chimes that Studio has
-  // belong to `.128`, not to a version that came with others.
-  const older = i.earbuds.some((e) => OLDER_CHIMES.includes(e.header.version));
-  if (begun || older || i.earbuds.some((e) => noteOf(e) !== "rest")) {
-    return { ...verdict, next: install ?? sounds, or: install && sounds };
+  // complete copy can still install it, whatever it runs now.
+  if (begun || i.earbuds.some((e) => noteOf(e) !== "rest")) {
+    return { ...verdict, next: install ?? sounds, or: install && !cameWithOlder(i) ? sounds : null };
   }
+  // The chimes that Studio has belong to `.128`, not to a version that came with others.
+  if (cameWithOlder(i)) return { ...verdict, next: install ?? sounds, or: null };
   if (i.soundsComplete) return { ...verdict, next: install, or: null };
   return { ...verdict, next: sounds ?? install, or: sounds && install };
 }

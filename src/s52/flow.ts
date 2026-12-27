@@ -49,6 +49,7 @@ import {
   waitsForEarbuds,
 } from "./journal";
 import { takeBack, type S52Pass } from "./pass";
+import { isOlderSaved } from "./steps";
 
 /** What the guided page itself has to say. `detail` is for logs and reports, where there is more. */
 export class TestError extends DetailedError {
@@ -339,7 +340,8 @@ export const install = (session: YfySession, { setFotaLock, expectRestart }: Hos
       const [connected, other] = found.earbuds;
       pass = passFor(found, race, session);
       const start = connected.updateArea?.start;
-      if (!pass || start === undefined || other.updateArea?.start !== start) {
+      const saved = isOlderSaved(readJournal(), decide(found));
+      if (!pass || !saved || start === undefined || other.updateArea?.start !== start) {
         // The page shows what is in the way now.
         set({ inspection: found });
         throw new TestError("s52.err.changed");
