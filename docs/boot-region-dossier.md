@@ -1287,3 +1287,53 @@ remain asm-bytes.** Gates after integration:
 bootregion tests 3/3. Full records:
 `decomp/cwork/results-bootregion-hr.json`, write-up
 `decomp/cwork/RESULTS-HR.md`.
+
+### 9.9 Tranche 8 — the parser's two mechanism gaps (Task HS, 2026-12-27)
+
+No row promotes. The parser 0x08006BA8 stays asm with
+its gate baseline raised from 159/401 to **288/401**
+(207 compared cases, 0 divergences), and both
+mechanism gaps §9.8 named are closed in
+`bootregion_probe.py`. (1) Directed cases carry a
+per-case `"seed"` (default unchanged), and the
+diff_run poke order is fixed — entry pokes land first;
+the old order let this entry's page-zeroing entry pokes
+wipe the segment tables its directed shapes plant
+inside the zeroed pages, which was part of what §9.8
+attributed to seed variance alone. A greedy set cover
+over (shape, seeded case) gains added 14 seeded entries.
+(2) The even-target call abstraction
+(`CALL_ABSTRACT_EVEN`, this entry only): a
+register-indirect call whose target has bit0 clear can
+never execute on M-class hardware (INVSTATE), so when a
+run stops at such a target with LR pointing back at a
+bl/blx to exactly it, the call is abstracted with the
+standard stub contract and execution resumes at LR —
+this carries runs past the blx at 0x08007DC8, whose
+target is the data word the apply body's own memset
+wrote over the callback table at 0x040093B0 (28
+abstractions in the final gate, all in agreeing runs).
+The session magic-byte chain is closed as coverage: the
+record index is the low halfword of the matched name
+pointer (28293 for the encoded case), the record is
+planted at 0x040070F4 + 0x48×28293, and the expected
+bytes are planted directly — nothing overwrites them
+before the check on this path. The 113 remaining blocks
+are classed: 4 model-unreachable (the [sl] MMIO
+read-back arm, whose only writer under the model is an
+abstracted callee no argument register can address),
+6 foreclosed from this entry (the ldrd pair compared
+at 0x08007D76 is written as unequal constants by the
+only setup that reaches it), 2 unformed field
+combinations, and 101 behind phase evolution of
+[sp+0xF4] (the reaching setup writes only 0x114).
+Regression set reproduces every recorded outcome
+(HP's regress.py set; 0x080068E0 re-probe 212 cases,
+65/72 verbatim).
+
+**Running total: 9 C-byte + 107 C-semantic of 154; 38
+remain asm-bytes.** Gates after integration:
+`bootregion_build.py --verify` **PASS**; emulator
+bootregion tests 3/3. Full records:
+`decomp/cwork/results-bootregion-hs.json`, write-up
+`decomp/cwork/RESULTS-HS.md`.

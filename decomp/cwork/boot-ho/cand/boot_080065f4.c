@@ -1,6 +1,6 @@
 /*
  * boot_080065f4 — boot region, flash 0x080065F4, entry of shared-body
- * unit span [0x080065F4, 0x08006692).
+ * unit span [0x080065F4, 0x08006834).
  * GENERATED candidate (Task HO, gen_band.py sim backend with the
  * descent floor at the unit base) from the original:
  *   0x080065f4  lsl.w r2, r1, #1
