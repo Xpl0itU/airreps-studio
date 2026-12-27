@@ -783,6 +783,10 @@ describe("Pro 2 V5.3 TB (S705)", () => {
     expect(short.verdict).toBe("ok");
     expect(summarizeIdentityResult(short)).toContain("too short 0xFB17, 0xFB07");
 
+    // Too long as well: it is never sent, so it moves nothing, and ULTRA sends its default.
+    const both = await run(V170, bud({ 0xfb17: new Uint8Array([...ascii("SYNLEFT001"), 0, 0, 0]) }));
+    expect(both.connected).toMatchObject({ tooLong: [0xfb17], tooShort: [] });
+
     // The build number may end in NUL, and nothing is said about the switch or the last record.
     const build = await run(V170, bud({ 0xfb19: new Uint8Array([...ascii("SYNBLD1"), 0]) }));
     expect(build.connected.tooShort).toEqual([]);

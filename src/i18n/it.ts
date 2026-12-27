@@ -709,7 +709,7 @@ export const IT: Dictionary = {
   "identity.check.tooShortBody":
     "Gli auricolari inviano ognuno di questi testi con una lunghezza fissa. Se uno è più corto, tutto ciò che segue si sposta e un Mac mostra numeri di serie o una versione sbagliati. Forse anche un iPhone.",
   "identity.check.tooShortFix":
-    "Per risolvere, apri “Dispositivo” → “Laboratorio avanzato” → “{tool}”. Scrivi il numero di ogni voce, leggila e completala, su entrambi gli auricolari. Poi metti entrambi nella custodia per circa 10 secondi.",
+    "Per risolvere, apri “Dispositivo” → “Laboratorio avanzato” → “{tool}”. Per ogni voce qui sopra, scrivi il numero, leggila e premi “{fill}” se Studio lo propone. Attiva “{both}”, così entrambi hanno lo stesso testo, poi premi “{write}” due volte. Alla fine metti entrambi nella custodia per circa 10 secondi.",
   "identity.check.budModeOff": "{bud}: la modalità Apple non è attiva",
   "identity.check.noRepair":
     "Studio non può ancora risolvere questo problema. Invia una segnalazione, così possiamo raccogliere casi come il tuo. Contiene questo risultato, ma nessun numero di serie.",

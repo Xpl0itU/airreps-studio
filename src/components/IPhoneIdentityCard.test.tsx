@@ -380,7 +380,14 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
     const html = render(locale, await check({ 0xfb07: ascii("TESTM") }));
     expect(has(html, "identity.check.tooShortTitle")).toBe(true);
     expect(has(html, "identity.check.tooShortBody")).toBe(true);
-    expect(html).toContain(fill(m["identity.check.tooShortFix"], { tool: m["lab.nvkeyTitle"] }));
+    expect(html).toContain(
+      fill(m["identity.check.tooShortFix"], {
+        tool: m["lab.nvkeyTitle"],
+        fill: m["lab.identityFill"],
+        both: m["lab.relayPartner"],
+        write: m["common.write"],
+      }),
+    );
     expect(html).toContain(fill(m["identity.check.cellTooShort"], { n: 5, min: 10 }));
     // The way to fix it starts with this number.
     expect(html).toContain(`${m["identity.check.rec.maker"]} (0xFB07)`);

@@ -128,9 +128,10 @@ export function isIdentityRecordTooLong(record: IdentityRecordResult, rules: Ide
   return record.length !== null && record.length > rules.maxLength[record.id];
 }
 
-/** A record that is sent, but moves everything behind it (see `IdentityRules.fullLength`). */
+/** A record that is sent, but moves everything behind it (see `IdentityRules.fullLength`). One too long is not sent. */
 export function isIdentityRecordTooShort(record: IdentityRecordResult, rules: IdentityRules): boolean {
-  return record.state === "present" && (record.filled ?? Infinity) < (rules.fullLength[record.id] ?? 0);
+  if (record.state !== "present" || isIdentityRecordTooLong(record, rules)) return false;
+  return (record.filled ?? Infinity) < (rules.fullLength[record.id] ?? 0);
 }
 
 /** How many of these bytes come before the first NUL. */

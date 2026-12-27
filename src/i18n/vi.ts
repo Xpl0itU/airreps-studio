@@ -697,7 +697,7 @@ export const VI: Dictionary = {
   "identity.check.tooShortBody":
     "Tai nghe gửi từng nội dung này với độ dài cố định. Nếu một mục ngắn hơn, mọi thứ phía sau sẽ bị lệch, và máy Mac hiện sai số sê-ri hoặc phiên bản. iPhone cũng có thể như vậy.",
   "identity.check.tooShortFix":
-    "Để khắc phục, mở “Thiết bị” → “Lab nâng cao” → “{tool}”. Nhập số của từng mục, đọc rồi điền cho đủ, trên cả hai bên tai nghe. Sau đó đặt cả hai vào hộp sạc khoảng 10 giây.",
+    "Để khắc phục, mở “Thiết bị” → “Lab nâng cao” → “{tool}”. Với mỗi mục ở trên, nhập số của mục, đọc rồi nhấn “{fill}” nếu Studio đưa ra nút này. Bật “{both}” để cả hai bên có cùng nội dung, rồi nhấn “{write}” hai lần. Cuối cùng, đặt cả hai vào hộp sạc khoảng 10 giây.",
   "identity.check.budModeOff": "{bud}: chế độ Apple đang tắt",
   "identity.check.noRepair":
     "Studio chưa khắc phục được vấn đề này. Vui lòng gửi báo cáo để chúng tôi thu thập thêm những trường hợp tương tự. Báo cáo có kết quả này nhưng không có số sê-ri nào.",

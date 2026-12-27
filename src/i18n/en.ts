@@ -754,7 +754,7 @@ export const EN = {
   "identity.check.tooShortBody":
     "The earbuds send each of these with a fixed length. If one is shorter, everything behind it moves, and a Mac shows wrong serial numbers or a wrong version. An iPhone may too.",
   "identity.check.tooShortFix":
-    "To fix it, open Device → Advanced Lab → {tool}. Type in the number of each entry, read it and fill it up, on both earbuds. Then put both in the case for about 10 seconds.",
+    "To fix it, open Device → Advanced Lab → {tool}. For each entry above, type in its number, read it, and press “{fill}” if Studio offers it. Turn on “{both}”, so that both hold the same text, then press “{write}” twice. At the end, put both in the case for about 10 seconds.",
   "identity.check.budModeOff": "{bud}: Apple mode is off",
   "identity.check.noRepair":
     "Studio can’t repair this yet. Please send a report, so we can collect cases like yours. It contains this result, but no serial numbers.",

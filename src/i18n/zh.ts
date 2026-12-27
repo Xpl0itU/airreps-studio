@@ -633,7 +633,7 @@ export const ZH: Record<MessageKey, string> = {
   "identity.check.tooShortBody":
     "耳机会以固定长度发送这些内容。如果其中一项太短，后面的内容都会错位，Mac 就会显示错误的序列号或版本。iPhone 也可能如此。",
   "identity.check.tooShortFix":
-    "解决方法：打开“设备 → 高级实验室 → {tool}”。逐项输入上面的编号，读取后补足长度，两只耳机都要写入。然后把两只耳机放入充电盒约 10 秒。",
+    "解决方法：打开“设备 → 高级实验室 → {tool}”。对上面的每一项：输入编号并读取，如果出现“{fill}”就按下。打开“{both}”，让两只耳机保存相同的内容，然后按两次“{write}”。最后把两只耳机放入充电盒约 10 秒。",
   "identity.check.budModeOff": "{bud}：Apple 模式已关闭",
   "identity.check.noRepair": "Studio 目前还不能修复这个问题。请发送反馈，帮助我们收集类似的情况。其中包含这个结果，但不含任何序列号。",
   "identity.check.enableAppleModeBtn": "开启 Apple 模式",

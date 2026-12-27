@@ -234,7 +234,14 @@ function Verdict({
             {!partnerChecked && (
               <div className="mt-1.5 opacity-85">{t("identity.check.partnerNotChecked")}</div>
             )}
-            <div className="mt-2 opacity-85">{t("identity.check.tooShortFix", { tool: t("lab.nvkeyTitle") })}</div>
+            <div className="mt-2 opacity-85">
+              {t("identity.check.tooShortFix", {
+                tool: t("lab.nvkeyTitle"),
+                fill: t("lab.identityFill"),
+                both: t("lab.relayPartner"),
+                write: t("common.write"),
+              })}
+            </div>
             <div className="mt-3">{report("button")}</div>
           </div>
         </div>
