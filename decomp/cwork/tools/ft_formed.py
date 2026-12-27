@@ -249,6 +249,55 @@ DIRECTED_REGS = {
         ("ht-denorm-pair", (0x00000001, 0x00000000,
                             0x00000001, 0x00000000)),
     ],
+    # Task HX: 0x081ca76c (soft-float double divide;
+    # helper 0x081ca8da folded per Task HT, extent span
+    # per Task HW). The three arms HW left uncovered,
+    # derived from the code (see RESULTS-HX):
+    #  * 0x081ca8b0: gate at 0x081ca79c is
+    #    r2 | (r3 << 12) == 0 -- the divisor's 52-bit
+    #    mantissa is zero, i.e. the divisor is +/-0 or
+    #    an exact power of two. The joint solver does
+    #    not invert that logic/shift result.
+    #  * 0x081ca8c8: fall-through of the 0x081ca8b0
+    #    block when its predicated GT arm fails:
+    #    exp_a - exp_b + 0x3FF <= 0 (signed) with a
+    #    nonzero power-of-two divisor (a zero divisor
+    #    makes the sum >= 0x400, GT always taken).
+    #  * 0x081ca880: gate at 0x081ca84c is the loop
+    #    remainder (r5:r6) == 0 after a quotient group;
+    #    identical operands leave remainder 0 after
+    #    the initial aligned subtraction and every
+    #    trial subtraction then borrows.
+    0x081CA76C: [
+        # 0x081ca8b0: zero-mantissa divisor (the GT arm
+        # returns inside the block)
+        ("hx-pow2-b", (0x00000000, 0x3FF80000,
+                       0x00000000, 0x40000000)),   # 1.5 / 2.0
+        ("hx-div0", (0x00000000, 0x3FF80000,
+                     0x00000000, 0x00000000)),     # 1.5 / +0.0
+        ("hx-pow2-neg", (0x00000000, 0x3FF80000,
+                         0x00000000, 0xBFE00000)),  # 1.5 / -0.5
+        ("hx-pow2-a", (0x00000000, 0xC0080000,
+                       0x00000000, 0x40100000)),   # -3.0 / 4.0
+        # 0x081ca8c8: zero-mantissa divisor, exponent
+        # gap >= 0x3FF so the GT arm falls through
+        ("hx-uf-min", (0x00000000, 0x00100000,
+                       0x00000000, 0x7FE00000)),   # 2^-1022 / 2^1023
+        ("hx-uf-edge", (0x00000000, 0x3FF00000,
+                        0x00000000, 0x7FE00000)),  # 1.0 / 2^1023 (sum == 0)
+        ("hx-uf-deep", (0x00000000, 0x01700000,
+                        0x00000000, 0x7E700000)),  # 2^-1000 / 2^1000
+        # 0x081ca880: identical operands -> remainder
+        # exactly zero at the first group check
+        ("hx-exact-1", (0x00000000, 0x3FF80000,
+                        0x00000000, 0x3FF80000)),  # 1.5 / 1.5
+        ("hx-exact-2", (0x00000000, 0x400C0000,
+                        0x00000000, 0x400C0000)),  # 3.5 / 3.5
+        ("hx-exact-3", (0x9999999A, 0x3FF19999,
+                        0x9999999A, 0x3FF19999)),  # 1.1 bits / same
+        ("hx-exact-neg", (0x00000000, 0xBFF80000,
+                          0x00000000, 0xBFF80000)),  # -1.5 / -1.5
+    ],
 }
 
 
