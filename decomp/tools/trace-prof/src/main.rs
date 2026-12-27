@@ -13,7 +13,10 @@
 //!     known function entry <= PC, where entries are the
 //!     union of the drives' own call-log targets and the
 //!     drive entry points. PCs below the smallest entry are
-//!     reported as an explicit unattributed bucket.
+//!     reported as an explicit unattributed bucket. A row's
+//!     `calls` is the call total on the drive's own path
+//!     across the whole recipe (the gate itself uses the
+//!     per-window call slices, which are stricter).
 //!   cm4 --hist <cm4-boot-hist.json> --ledger <ledger.json>
 //!       --size-ledger <size-ledger-s865.json>
 //!       --out <ranking.json> [--top N]
@@ -180,17 +183,28 @@ fn run_dsp(args: &[String]) {
     // the drive entry points (from the drive recipe of record).
     let mut entries: Vec<u32> = vec![0x0806_5130, 0x0806_7368, 0x0804_4068, 0x0805_d18c, 0x0806_7608];
     let ct = obj(prof.get("callTargets").unwrap_or_else(|| fail("prof: no callTargets")), "callTargets");
-    let mut call_counts: BTreeMap<u32, u64> = BTreeMap::new();
     for path in ["A", "B"] {
         let m = obj(ct.get(path).unwrap_or_else(|| fail("callTargets: path missing")), "callTargets.path");
-        for (a, n) in m {
-            let addr = hex_key(a);
-            *call_counts.entry(addr).or_insert(0) += jnum(n, "call count");
-            entries.push(addr);
+        for (a, _) in m {
+            entries.push(hex_key(a));
         }
     }
     entries.sort_unstable();
     entries.dedup();
+
+    // Per-path call totals from the windows' own call slices
+    // (a ranking row's `calls` is its own path's total, never
+    // a cross-path sum).
+    let mut call_counts_by_path: BTreeMap<String, BTreeMap<u32, u64>> = BTreeMap::new();
+    for w in arr(prof.get("windows").unwrap_or_else(|| fail("prof: no windows")), "prof.windows") {
+        let path = w.get("path").and_then(|v| v.as_str()).unwrap_or("").to_string();
+        if let Some(calls) = w.get("calls") {
+            let acc = call_counts_by_path.entry(path).or_default();
+            for (a, v) in obj(calls, "window.calls") {
+                *acc.entry(hex_key(a)).or_insert(0) += jnum(&arr(v, "call entry")[0], "calls");
+            }
+        }
+    }
 
     // GATE 2: each pinned window's histogram reconciles with
     // its drive count; the two boot windows (same recipe on
@@ -252,8 +266,10 @@ fn run_dsp(args: &[String]) {
             continue;
         }
         let (mut fns, unattr) = attribute(&hist, &entries);
-        for (a, st) in fns.iter_mut() {
-            st.calls = call_counts.get(a).copied().unwrap_or(0);
+        if let Some(acc) = call_counts_by_path.get(&path) {
+            for (a, st) in fns.iter_mut() {
+                st.calls = acc.get(a).copied().unwrap_or(0);
+            }
         }
         let rk = ranked(&fns);
         for (a, st) in rk.iter().take(5) {
@@ -455,6 +471,10 @@ fn run_cm4(args: &[String]) {
     let mut rows: Vec<(u32, u64)> = fn_insns.iter().map(|(a, n)| (*a, *n)).collect();
     rows.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
 
+    // Size fields are null when the row has no size-ledger
+    // measurement (not converted, or not produced there) —
+    // never a substitute number.
+    let opt_i64 = |v: i64| if v < 0 { Json::Null } else { Json::Int(v) };
     let mut fn_json: Vec<Json> = Vec::new();
     for (a, n) in rows.iter().take(top) {
         let (stock, build, delta, form) = sizes.get(a).cloned().unwrap_or((-1, -1, 0, String::new()));
@@ -465,9 +485,9 @@ fn run_cm4(args: &[String]) {
             ("entry".into(), Json::Str(format!("0x{:x}", a))),
             ("insns".into(), Json::Int(*n as i64)),
             ("share_pct".into(), Json::Float(pct(*n, boot_total))),
-            ("stock_bytes".into(), Json::Int(stock)),
-            ("build_bytes".into(), Json::Int(build)),
-            ("delta_bytes".into(), Json::Int(delta)),
+            ("stock_bytes".into(), opt_i64(stock)),
+            ("build_bytes".into(), opt_i64(build)),
+            ("delta_bytes".into(), if build < 0 { Json::Null } else { Json::Int(delta) }),
             ("form".into(), Json::Str(form)),
             (
                 "top_pcs".into(),
