@@ -1221,6 +1221,7 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
       ["s705-705.59-ultra-v180t8-tester", "V310.1.705.59.ULTRA.v1.8T8"],
       ["s705-705.59-ultra-v180t9-tester", "V310.1.705.59.ULTRA.v1.8T9"],
       ["s705-705.59-ultra-v180t10-tester", "V310.1.705.59.ULTRA.v1.8T10"],
+      ["s705-705.59-ultra-v190t1-tester", "V310.1.705.59.ULTRA.v1.9T1"],
       // The same code and sounds as Test 5: only the version tells these two apart.
       ["s705-705.59-ultra-v180", "V310.1.705.59.ULTRA.v1.8.0"],
     ] as const) {

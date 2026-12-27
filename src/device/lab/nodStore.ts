@@ -1,23 +1,30 @@
 /**
- * The head gestures test: what the owner set, and what the earbuds said last. Only for the build in
- * `lib/nodCorrection.ts`. The earbuds forget their values in the case, so Studio keeps them in this
- * browser for each pair and sends them again after connecting.
+ * The head gestures test: what the owner set, and what the earbuds said last. Only for the builds in
+ * `lib/nodCorrection.ts`. Studio keeps the values in this browser for each pair and sends them again
+ * after connecting, because the earbuds forget them in the case. Where they can save them, what they
+ * have counts, and Studio's note is only for after an update, which resets it.
  */
 import { useSyncExternalStore } from "react";
 import { oneAtATime } from "../../controls/deviceValue";
 import { stableDeviceKey } from "../../lib/deviceKey";
 import {
   NOD_ASK,
+  NOD_CLEAR,
   NOD_MAX,
   NOD_OFF,
+  NOD_SAVE,
   NOD_STEP,
   NOD_TEST,
   isNodOff,
   nodCommands,
   nodDifference,
+  parseNodReport,
+  savesNods,
   type NodReport,
+  type NodSaved,
   type NodSetting,
 } from "../../lib/nodCorrection";
+import { RACE_CMD } from "../../lib/race";
 import { reportLog } from "../../report/sessionLog";
 import type { YfySession } from "../../session";
 import { readStore, writeStore } from "../../util";
@@ -41,6 +48,8 @@ export interface NodState {
 let state: NodState | null = null;
 const listeners = new Set<() => void>();
 const inTurn = oneAtATime();
+/** Commands on their way. Their lines are answers, all others come by themselves. */
+let asking = 0;
 
 const isAngle = (v: unknown): v is number =>
   typeof v === "number" && Math.abs(v) <= NOD_MAX && Number.isInteger(v / NOD_STEP);
@@ -57,6 +66,9 @@ function notes(): Record<string, Note> {
     return {};
   }
 }
+
+/** Whether these earbuds can keep the values themselves. */
+export const canSave = (session: YfySession): boolean => savesNods(session.info.firmwareVersion);
 
 /** Without a stable key the values last as long as the connection. */
 export const isKept = (session: YfySession): boolean => stableDeviceKey(session) !== null;
@@ -85,8 +97,35 @@ function update(session: YfySession, change: Partial<NodState>): void {
   listeners.forEach((l) => l());
 }
 
-const inWords = ({ side, upright, settled, right, left, changed }: NodReport): string =>
-  `${side} earbud answers: upright ${upright ? (settled ? "on" : "on, not settled") : "off"}, right ${right}, left ${left}, ${changed} changed`;
+const inWords = ({ side, upright, settled, right, left, changed, saved }: NodReport): string =>
+  `${side} earbud answers: upright ${upright ? (settled ? "on" : "on, not settled") : "off"}, right ${right}, left ${left}, ${changed} changed` +
+  (saved ? `; saved: ${savedInWords(saved.own)}, other earbud: ${savedInWords(saved.other)}` : "");
+
+const savedInWords = (saved: NodSaved | null): string =>
+  !saved ? "unknown" : (saved.failed ? "failed, " : "") + (saved.any ? "yes" : "nothing") + (saved.same ? "" : ", not what is in use");
+
+async function command(session: YfySession, code: number): Promise<NodReport> {
+  asking++;
+  try {
+    return await session.yfy.testCommand(NOD_TEST, code);
+  } finally {
+    asking--;
+  }
+}
+
+/** Whether earbuds that can save have anything. If not, they are fresh from an update or never had it. */
+const holds = ({ saved, ...values }: NodReport): boolean => saved !== null && (saved.own.any || !isNodOff(values));
+
+/** What earbuds that can save have is what counts, also when another browser set it. */
+function take(session: YfySession, report: NodReport, change: Partial<NodState> = {}): void {
+  const { wanted } = stateOf(session);
+  if (holds(report) && Object.keys(nodDifference(wanted, report)).length) {
+    const { upright, left, right } = report;
+    change = { ...change, wanted: { upright, left, right } };
+    keep(session, { upright, left, right });
+  }
+  update(session, { ...change, report });
+}
 
 /** Sends `change`, then whatever else the answer shows to be missing: a fresh earbud has nothing. */
 async function bring(
@@ -99,7 +138,7 @@ async function bring(
   const send = async (part: Partial<NodSetting>) => {
     for (const code of nodCommands(part)) {
       if (isLocked()) throw new Error("An update is being installed.");
-      report = await session.yfy.testCommand(NOD_TEST, code);
+      report = await command(session, code);
     }
   };
   try {
@@ -128,15 +167,30 @@ export const sendNodAgain = (session: YfySession, isLocked?: () => boolean): Pro
     return bring(session, wanted, wanted, isLocked);
   });
 
-export const turnNodOff = (session: YfySession): Promise<void> => setNod(session, NOD_OFF);
+/** What is set now, into both earbuds for good. All of it goes along: an earbud may have come from the case. */
+export const saveNod = (session: YfySession): Promise<void> =>
+  inTurn(async () => {
+    const { wanted } = stateOf(session);
+    await bring(session, wanted, wanted);
+    update(session, { report: await command(session, NOD_SAVE), counted: false });
+    keep(session, wanted);
+  });
+
+export const turnNodOff = (session: YfySession): Promise<void> =>
+  !canSave(session)
+    ? setNod(session, NOD_OFF)
+    : inTurn(async () => {
+        update(session, { report: await command(session, NOD_CLEAR), wanted: NOD_OFF, counted: false });
+        keep(session, NOD_OFF);
+      });
 
 export const askNod = (session: YfySession): Promise<void> =>
-  inTurn(async () => update(session, { report: await session.yfy.testCommand(NOD_TEST, NOD_ASK), counted: true }));
+  inTurn(async () => take(session, await command(session, NOD_ASK), { counted: true }));
 
 /** The first time the page is open: what the earbuds have. */
 export const meetNod = (session: YfySession): Promise<void> =>
   inTurn(async () => {
-    if (!stateOf(session).report) update(session, { report: await session.yfy.testCommand(NOD_TEST, NOD_ASK) });
+    if (!stateOf(session).report) take(session, await command(session, NOD_ASK));
   });
 
 /**
@@ -144,7 +198,26 @@ export const meetNod = (session: YfySession): Promise<void> =>
  * Quiet: when it fails, the page says that the earbuds do not have the values.
  */
 export async function restoreNod(session: YfySession, isLocked: () => boolean): Promise<void> {
-  if (!isNodOff(stateOf(session).wanted)) await sendNodAgain(session, isLocked);
+  if (isNodOff(stateOf(session).wanted)) return;
+  if (canSave(session)) {
+    if (isLocked()) return;
+    await meetNod(session);
+    const { report } = stateOf(session);
+    if (report && holds(report)) return;
+  }
+  await sendNodAgain(session, isLocked);
+}
+
+/**
+ * From connecting until the returned function is called. The other earbud may answer late, and one that
+ * was in the case may bring something newer.
+ */
+export function watchNod(session: YfySession, isLocked: () => boolean): () => void {
+  void restoreNod(session, isLocked).catch(() => {});
+  return session.race.onFrame((frame) => {
+    const report = !asking && frame.cmd === RACE_CMD.YFY_VENDOR ? parseNodReport(frame.payload) : null;
+    if (report) take(session, report);
+  });
 }
 
 export type NodStatus = "none" | "others" | "allOff" | "wrongSide" | "now" | "works" | "nothing";
@@ -157,6 +230,18 @@ export function nodStatus({ wanted, report, counted }: NodState): NodStatus {
   if (!report.upright && report[report.side] === 0) return "wrongSide";
   if (!counted) return "now";
   return report.changed > 0 ? "works" : "nothing";
+}
+
+export type NodSaving = "nothing" | "not" | "one" | "both" | "failed";
+
+/** Where what is in use is saved. Null for earbuds that can't save, or haven't answered. */
+export function nodSaving({ report }: NodState): NodSaving | null {
+  if (!report?.saved) return null;
+  const { own, other } = report.saved;
+  if (own.failed || other?.failed) return "failed";
+  if (!own.same) return "not";
+  if (!own.any) return other?.any ? "one" : "nothing";
+  return other?.any && other.same ? "both" : "one";
 }
 
 function subscribe(cb: () => void): () => void {

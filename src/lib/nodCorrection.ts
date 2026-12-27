@@ -1,10 +1,11 @@
 /**
- * Correction of head gestures in one test build: ULTRA v1.8T8 for Pro 2 V5.3 TB (S705). On some pairs
- * iOS does not recognise a straight nod (#76), because each earbud sits in the ear at another angle.
- * This build can turn the head movement that the earbuds send to the iPhone.
+ * Correction of head gestures in two test builds for Pro 2 V5.3 TB (S705): ULTRA v1.8T8 and v1.9T1.
+ * On some pairs iOS does not recognise a straight nod (#76), because each earbud sits in the ear at
+ * another angle. These builds can turn the head movement that the earbuds send to the iPhone.
  *
  * How the commands are sent is in `testBuild.ts`. In front of the usual answer the earbuds send a
- * report, `0D 43`. Everything is kept in RAM: in the case, or switched off, it is gone.
+ * report, `0D 43`. What is set stays in RAM: in the case, or switched off, it is gone. v1.9T1 can also
+ * save it in both earbuds. Then only a firmware update resets it.
  */
 import { isNodTestBuild, type TestBuild } from "./testBuild";
 
@@ -16,6 +17,16 @@ export interface NodSetting {
   right: number;
 }
 
+/** What one earbud has saved. */
+export interface NodSaved {
+  /** There is a correction. */
+  any: boolean;
+  /** What it uses is what it has saved, which may be nothing. */
+  same: boolean;
+  /** The last time it was told to save, it couldn't. */
+  failed: boolean;
+}
+
 export interface NodReport extends NodSetting {
   /** The main earbud: it answers, and it is the one that sends head movement to the iPhone. */
   side: "left" | "right";
@@ -23,6 +34,8 @@ export interface NodReport extends NodSetting {
   settled: boolean;
   /** Movements this earbud changed since the last command of any kind. */
   changed: number;
+  /** Null for a build that can't save. The other earbud is null while it has not said anything. */
+  saved: { own: NodSaved; other: NodSaved | null } | null;
 }
 
 export const NOD_OFF: NodSetting = { upright: false, left: 0, right: 0 };
@@ -31,6 +44,12 @@ export const NOD_STEP = 5;
 
 /** Changes nothing, only answers. The answering earbud also passes its values to the other one again. */
 export const NOD_ASK = 0xc0;
+/** Both earbuds save what is in use. */
+export const NOD_SAVE = 0xc1;
+/** Everything off in both earbuds, and nothing saved any more. */
+export const NOD_CLEAR = 0xc2;
+
+export const savesNods = (version: string | null | undefined): boolean => /\.v1\.9T1$/i.test(version?.trim() ?? "");
 
 const REPORT = [0x0d, 0x43, 0x01];
 const SETTLED = 8;
@@ -56,7 +75,16 @@ export function nodDifference(wanted: NodSetting, held: NodSetting): Partial<Nod
 
 export const isNodOff = (s: NodSetting): boolean => !s.upright && s.left === 0 && s.right === 0;
 
-/** `0D 43 01 <side> <formula> <right> <left> <calm> <changed, 2 bytes>`, or null for anything else. */
+const saved = (byte: number): NodSaved => ({
+  any: (byte & 0x01) !== 0,
+  same: (byte & 0x02) !== 0,
+  failed: (byte & 0x80) !== 0,
+});
+
+/**
+ * `0D 43 01 <side> <formula> <right> <left> <calm> <changed, 2 bytes>`, or null for anything else. From
+ * v1.9T1 also `<saved here> <saved in the other earbud>`, where `FF` means that nobody knows.
+ */
 export function parseNodReport(payload: Uint8Array): NodReport | null {
   if (payload.length < 10 || REPORT.some((byte, i) => payload[i] !== byte)) return null;
   const signed = (byte: number) => (byte << 24) >> 24;
@@ -67,7 +95,14 @@ export function parseNodReport(payload: Uint8Array): NodReport | null {
     left: signed(payload[6]),
     settled: payload[7] >= SETTLED,
     changed: payload[8] | (payload[9] << 8),
+    saved:
+      payload.length < 12 ? null : { own: saved(payload[10]), other: payload[11] === 0xff ? null : saved(payload[11]) },
   };
 }
 
-export const NOD_TEST: TestBuild<NodReport> = { name: "nod", runs: isNodTestBuild, answer: parseNodReport };
+export const NOD_TEST: TestBuild<NodReport> = {
+  name: "nod",
+  runs: isNodTestBuild,
+  answer: parseNodReport,
+  more: ({ saved }, code) => code >= NOD_ASK && saved?.other === null,
+};

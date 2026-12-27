@@ -2,12 +2,25 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { I18nProvider, type Locale } from "../../i18n";
 import { NOD_OFF, type NodReport, type NodSetting } from "../../lib/nodCorrection";
+import { fromHex } from "../../lib/race";
 import { reportLog } from "../../report/sessionLog";
 import type { YfySession } from "../../session";
 import { LabTab } from "../../tabs/LabTab";
 import { tigerBuilderDemo } from "../../testing/demo";
 import { MESSAGES } from "../../testing/messages";
-import { askNod, meetNod, nodStatus, restoreNod, sendNodAgain, setNod, turnNodOff } from "./nodStore";
+import {
+  askNod,
+  meetNod,
+  nodSaving,
+  nodStatus,
+  restoreNod,
+  saveNod,
+  sendNodAgain,
+  setNod,
+  turnNodOff,
+  watchNod,
+  type NodState,
+} from "./nodStore";
 
 const state = vi.hoisted(() => ({
   session: null as unknown,
@@ -147,6 +160,167 @@ describe("the values for nods", () => {
   });
 });
 
+describe("earbuds that save the values themselves", () => {
+  const V19 = "705.59-v19t1";
+  const saving = (html: string) => /data-nod-saved="(\w+)"/.exec(html)?.[1];
+  const status = (html: string) => /data-nod-status="(\w+)"/.exec(html)?.[1];
+  /** The same earbuds after the case: only what they saved is left, and it is in use at once. */
+  function fromCase(from: Awaited<ReturnType<typeof connect>>, to: Awaited<ReturnType<typeof connect>>) {
+    Object.assign(to.transport.savedNod, structuredClone(from.transport.savedNod));
+    Object.assign(to.transport.nod, from.transport.savedNod.own);
+  }
+
+  it("only do so when asked, and then in both", async () => {
+    const { session, transport, sent } = await connect(V19);
+    await meetNod(session);
+    expect(saving(lab(session))).toBe("nothing");
+    await setNod(session, { upright: true });
+    await setNod(session, { left: -35 });
+    expect(transport.savedNod.own).toEqual({ upright: 0, right: 0, left: 0 });
+    expect(saving(lab(session))).toBe("not");
+    expect(text(lab(session))).toContain("The earbuds forget this in the case, unless you press “Save in the earbuds”.");
+    sent.length = 0;
+    await saveNod(session);
+    // All of it once more in front: this earbud may have come from the case in the meantime.
+    expect(sent).toEqual([0x81, 0x4c, 0x65, 0xc1]);
+    expect(transport.savedNod).toEqual({ own: { upright: 1, right: 0, left: -35 }, other: { upright: 1, right: 0, left: -35 } });
+    expect(saving(lab(session))).toBe("both");
+    expect(text(lab(session))).toContain(MESSAGES.en["lab.nod.savedBoth"]);
+    // What is only said to people whose earbuds forget it.
+    for (const key of ["lab.nod.forgets", "lab.nod.kept", "sounds.check.sendAgain"] as const) {
+      expect(text(lab(session)), key).not.toContain(MESSAGES.en[key]);
+    }
+    await setNod(session, { left: -30 });
+    expect(saving(lab(session))).toBe("not");
+    expect(transport.savedNod.own.left).toBe(-35);
+  });
+
+  it("come out of the case with them, and Studio sends nothing", async () => {
+    const first = await connect(V19);
+    await setNod(first.session, { upright: true, left: -35 });
+    await saveNod(first.session);
+    // Tried afterwards and not saved: what the earbuds have counts.
+    await setNod(first.session, { left: -50 });
+    const again = await connect(V19);
+    fromCase(first, again);
+    await restoreNod(again.session, () => false);
+    expect(again.sent).toEqual([0xc0]);
+    expect(kept()).toMatchObject([{ upright: true, left: -35, right: 0 }]);
+    const html = lab(again.session);
+    expect(saving(html)).toBe("both");
+    expect(status(html)).toBe("now");
+    expect(html).toContain('aria-valuetext="−35°, 10:50 to 4:50"');
+
+    // Also in a browser that knows nothing about them.
+    store.clear();
+    const other = await connect(V19);
+    fromCase(first, other);
+    await meetNod(other.session);
+    expect(saving(lab(other.session))).toBe("both");
+    expect(kept()).toMatchObject([{ upright: true, left: -35, right: 0 }]);
+  });
+
+  it("get them again after an update, or from Test 8, and are not told to save by themselves", async () => {
+    const old = await connect("705.59-t8");
+    await setNod(old.session, { upright: true, left: -35 });
+    const { session, transport, sent } = await connect(V19);
+    await restoreNod(session, () => false);
+    expect(sent).toEqual([0xc0, 0x81, 0x4c, 0x65]);
+    expect(transport.nod).toMatchObject({ upright: 1, left: -35 });
+    expect(transport.savedNod.own).toEqual({ upright: 0, right: 0, left: 0 });
+    expect(saving(lab(session))).toBe("not");
+
+    const locked = await connect(V19);
+    await restoreNod(locked.session, () => true);
+    expect(locked.sent).toEqual([]);
+  });
+
+  it("have nothing left after Everything off", async () => {
+    const { session, transport, sent } = await connect(V19);
+    await setNod(session, { right: 15 });
+    await saveNod(session);
+    sent.length = 0;
+    await turnNodOff(session);
+    expect(sent).toEqual([0xc2]);
+    expect(transport.nod).toMatchObject({ upright: 0, left: 0, right: 0 });
+    expect(transport.savedNod.other).toEqual({ upright: 0, right: 0, left: 0 });
+    expect(kept()).toEqual([]);
+    const html = lab(session);
+    expect(saving(html)).toBe("nothing");
+    expect(status(html)).toBe("allOff");
+  });
+
+  it("say so when one is in the case, and when saving fails", async () => {
+    const { session, transport } = await connect(V19);
+    transport.peerConnected = false;
+    await setNod(session, { right: 15 });
+    await saveNod(session);
+    expect(saving(lab(session))).toBe("one");
+    expect(text(lab(session))).toContain("take it out of the case and press “Ask the earbuds”");
+    transport.peerConnected = true;
+    await askNod(session);
+    expect(saving(lab(session))).toBe("both");
+    transport.nodSaveFails = true;
+    await setNod(session, { right: 20 });
+    await saveNod(session);
+    expect(saving(lab(session))).toBe("failed");
+    expect(transport.savedNod.own.right).toBe(15);
+    expect(kept()).toMatchObject([{ right: 20 }]);
+  });
+
+  it("are heard when they say something by themselves, until the connection ends", async () => {
+    const { session, transport } = await connect(V19);
+    const stop = watchNod(session, () => false);
+    await meetNod(session);
+    const listeners = (transport as unknown as { dataListeners: Set<(chunk: Uint8Array) => void> }).dataListeners;
+    const say = (line: string) => listeners.forEach((l) => l(fromHex(`05 5b 0e 00 00 21 ${line}`)));
+    // The other earbud came from the case with something newer.
+    say("0d 43 01 01 01 00 dd 00 00 00 03 03");
+    expect(saving(lab(session))).toBe("both");
+    expect(lab(session)).toContain('aria-valuetext="−35°, 10:50 to 4:50"');
+    expect(kept()).toMatchObject([{ upright: true, left: -35, right: 0 }]);
+    // Not another line for the log.
+    say("0d 41 01 01 01 00 00 00 00 00 03 03");
+    expect(lab(session)).toContain('aria-valuetext="−35°, 10:50 to 4:50"');
+    stop();
+    say("0d 43 01 01 00 00 00 00 00 00 02 02");
+    expect(saving(lab(session))).toBe("both");
+  });
+
+  it("are in the log with what they have saved", async () => {
+    const { session, transport } = await connect(V19);
+    reportLog.clear();
+    transport.peerConnected = false;
+    await setNod(session, { left: -35 });
+    transport.peerConnected = true;
+    await saveNod(session);
+    const log = reportLog.snapshot();
+    reportLog.clear();
+    expect(log.filter((e) => e.tag === "nod.report").map((e) => e.text?.split("; ")[1])).toEqual([
+      "saved: nothing, not what is in use, other earbud: unknown",
+      "saved: nothing, not what is in use, other earbud: unknown",
+      "saved: yes, other earbud: yes",
+    ]);
+  });
+
+  it("are described by what both have", () => {
+    const own = { any: true, same: true, failed: false };
+    const none = { any: false, same: true, failed: false };
+    const say = (o: typeof own, other: typeof own | null) =>
+      nodSaving({ sessionId: 1, wanted: NOD_OFF, counted: false, report: { saved: { own: o, other } } } as NodState);
+    expect(nodSaving({ sessionId: 1, wanted: NOD_OFF, counted: false, report: null })).toBeNull();
+    expect(say(none, null)).toBe("nothing");
+    expect(say(none, none)).toBe("nothing");
+    // Everything off while the other one was in the case: it still has the old values.
+    expect(say(none, { ...own, same: false })).toBe("one");
+    expect(say(own, null)).toBe("one");
+    expect(say(own, { ...own, same: false })).toBe("one");
+    expect(say(own, own)).toBe("both");
+    expect(say({ ...none, same: false }, own)).toBe("not");
+    expect(say(own, { ...own, failed: true })).toBe("failed");
+  });
+});
+
 describe("a problem report", () => {
   it("has every answer in words, also when the packets are folded", async () => {
     const { session } = await connect();
@@ -165,7 +339,7 @@ describe("a problem report", () => {
 });
 
 describe("what the answer means", () => {
-  const report: NodReport = { ...NOD_OFF, side: "right", settled: false, changed: 0 };
+  const report: NodReport = { ...NOD_OFF, side: "right", settled: false, changed: 0, saved: null };
   const status = (held: Partial<NodReport>, counted: boolean, wanted: Partial<NodSetting> = held) =>
     nodStatus({ sessionId: 1, wanted: { ...NOD_OFF, ...pick(wanted) }, report: { ...report, ...held }, counted });
   const pick = ({ upright = false, left = 0, right = 0 }: Partial<NodSetting>) => ({ upright, left, right });
@@ -185,10 +359,12 @@ describe("what the answer means", () => {
 });
 
 describe("the page for it in the Lab", () => {
-  it("is there for this one build and for nobody else", async () => {
+  it("is there for the builds that know it and for nobody else", async () => {
     for (const locale of ["en", "zh", "es", "it", "ru", "vi"] as const) {
       const { session } = await connect();
       expect(lab(session, locale), locale).toContain(MESSAGES[locale]["lab.nod.title"]);
+      const saves = await connect("705.59-v19t1");
+      expect(lab(saves.session, locale), locale).toContain(MESSAGES[locale]["lab.nod.save"]);
     }
     for (const profile of ["705.59", "705.59-ultra", "865.10-ultra", "865.8", "505.190"] as const) {
       const { session } = await connect(profile);

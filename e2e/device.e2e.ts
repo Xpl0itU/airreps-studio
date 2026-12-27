@@ -600,7 +600,7 @@ describe("Lab", () => {
     await close();
   });
 
-  it("corrects nods on the one test build that can, and nowhere else", async () => {
+  it("corrects nods on the test builds that can, and nowhere else", async () => {
     for (const width of [320, 1280]) {
       const phone = width < 700;
       const { page, errors, close } = await openStudio({ demo: "705.59-t8", tab: "lab", width, height: 800, touch: phone, locale: "ru-RU" });
@@ -623,6 +623,26 @@ describe("Lab", () => {
       await says("works");
       await page.getByRole("button", { name: "Выключить всё", exact: true }).click();
       await says("allOff");
+      expect(errors).toEqual([]);
+      await close();
+    }
+    for (const width of [320, 1280]) {
+      const { page, errors, close } = await openStudio({ demo: "705.59-v19t1", tab: "lab", width, height: 800, touch: width < 700 });
+      const saved = (what: string) => expect.poll(() => page.locator("[data-nod-saved]").getAttribute("data-nod-saved"), until).toBe(what);
+      const press = (key: "lab.nod.save" | "lab.nod.off") => page.getByRole("button", { name: EN[key], exact: true }).click();
+      await saved("nothing");
+      await page.getByRole("switch", { name: EN["lab.nod.upright"], exact: true }).click();
+      await saved("not");
+      await press("lab.nod.save");
+      await saved("both");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      // Demo earbuds have nothing after a reload, like real ones after an update. Studio has kept it.
+      await page.reload();
+      await saved("not");
+      await press("lab.nod.save");
+      await saved("both");
+      await press("lab.nod.off");
+      await saved("nothing");
       expect(errors).toEqual([]);
       await close();
     }

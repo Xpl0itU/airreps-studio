@@ -110,7 +110,7 @@ export function identityRules(
       build: 8,
       extra: 2,
     },
-    fillsGaps: /^V?310\.1\.(865\.10|705\.59)\.ULTRA\.v1\.[78]/i.test((firmwareVersion ?? "").trim()),
+    fillsGaps: /^V?310\.1\.(865\.10|705\.59)\.ULTRA\.v1\.[7-9]/i.test((firmwareVersion ?? "").trim()),
   };
 }
 

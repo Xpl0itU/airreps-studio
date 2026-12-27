@@ -2445,6 +2445,7 @@ export const IT: Dictionary = {
     "Quando premi play dovresti sentire subito l’audio, anche se sta suonando un altro dispositivo",
   "fw.benefit.nodCorrection":
     "Dovrebbe permetterti di correggere i sì con la testa che l’iPhone non riconosce",
+  "fw.benefit.nodsKept": "Dovrebbe conservare questa correzione negli auricolari, anche dopo la custodia",
   "fw.benefit.twoDevicesLog": "Registra come si alternano due dispositivi, per trovare un difetto",
   "fw.benefit.iosPairing": "Corregge l’abbinamento e la riproduzione con iOS 27",
   "fw.benefit.newerIphonesTest": "Dovrebbe permettere l’abbinamento agli iPhone con iOS 26 e 27",
@@ -4505,6 +4506,14 @@ export const IT: Dictionary = {
   "lab.nod.wrongSide": "Ora non viene corretto nulla, perché l’auricolare che risponde ha un angolo di 0°.",
   "lab.nod.ask": "Chiedi agli auricolari",
   "lab.nod.off": "Disattiva tutto",
+  "lab.nod.save": "Salva negli auricolari",
+  "lab.nod.savedNothing": "Non è ancora salvato nulla. Trova i valori che funzionano, poi premi “{button}”.",
+  "lab.nod.savedNot": "Non salvato. Nella custodia gli auricolari lo dimenticano, a meno che tu non prema “{button}”.",
+  "lab.nod.savedOne":
+    "L’auricolare che risponde l’ha salvato. Per controllare l’altro, toglilo dalla custodia e premi “{button}”.",
+  "lab.nod.savedBoth":
+    "Salvato in entrambi gli auricolari. Lo conservano anche nella custodia. Un aggiornamento del firmware lo cancella.",
+  "lab.nod.savedFailed": "Il salvataggio non è riuscito. Premi di nuovo “{button}”.",
   "lab.two.title": "Test con due dispositivi",
   "lab.two.intro":
     "Per chi ci aiuta perché glielo abbiamo chiesto su GitHub. Gli auricolari registrano come iPhone e computer si alternano nell’audio. Connetti entrambi agli auricolari, indossa tutti e due gli auricolari e lascia aperta questa pagina finché non hai inviato il risultato.",

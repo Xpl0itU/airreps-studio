@@ -1,4 +1,4 @@
-import { CircleCheck, MessageCircleQuestion, PersonStanding, Power, RotateCw } from "lucide-react";
+import { CircleCheck, MessageCircleQuestion, PersonStanding, Power, RotateCw, Save, TriangleAlert } from "lucide-react";
 import { useEffect } from "react";
 import { BudGlyph } from "../../components/Earbuds";
 import { Button, Card, RangeSlider, SettingRow, Switch } from "../../components/ui";
@@ -7,9 +7,21 @@ import { useI18n } from "../../i18n";
 import { NOD_MAX, NOD_STEP } from "../../lib/nodCorrection";
 import { isNodTestBuild } from "../../lib/testBuild";
 import { asYfy, useSession, type YfySession } from "../../session";
-import { askNod, isKept, meetNod, nodStatus, sendNodAgain, setNod, turnNodOff, useNod } from "./nodStore";
+import {
+  askNod,
+  canSave,
+  isKept,
+  meetNod,
+  nodSaving,
+  nodStatus,
+  saveNod,
+  sendNodAgain,
+  setNod,
+  turnNodOff,
+  useNod,
+} from "./nodStore";
 
-/** Only for earbuds with the one test build that can correct nods. Nobody else sees any of it. */
+/** Only for earbuds with a test build that can correct nods. Nobody else sees any of it. */
 export function NodPanel() {
   const { session } = useSession();
   if (session?.chipset !== "yfy" || !isNodTestBuild(session.info.firmwareVersion)) return null;
@@ -61,20 +73,36 @@ function NodTest({ session }: { session: YfySession }) {
         </div>
         <div className="grid min-w-0 grid-cols-1 content-start gap-4 lg:pt-3">
           <Answer session={session} />
-          <p className="text-[13px] leading-relaxed text-ink-3">
-            {[t("lab.nod.forgets"), isKept(session) && t("lab.nod.kept"), t("lab.nod.swap", { button: again })]
-              .filter(Boolean)
-              .join(" ")}
-          </p>
+          {canSave(session) ? (
+            <Saved session={session} />
+          ) : (
+            <p className="text-[13px] leading-relaxed text-ink-3">
+              {[t("lab.nod.forgets"), isKept(session) && t("lab.nod.kept"), t("lab.nod.swap", { button: again })]
+                .filter(Boolean)
+                .join(" ")}
+            </p>
+          )}
           <div className="flex flex-wrap gap-2.5">
-            <Button
-              icon={RotateCw}
-              className="grow"
-              loading={pending.nodAgain}
-              onClick={() => void act("nodAgain", () => sendNodAgain(session))}
-            >
-              {again}
-            </Button>
+            {canSave(session) ? (
+              <Button
+                variant={nodSaving(nod) === "both" ? undefined : "primary"}
+                icon={Save}
+                className="grow"
+                loading={pending.nodSave}
+                onClick={() => void act("nodSave", () => saveNod(session))}
+              >
+                {t("lab.nod.save")}
+              </Button>
+            ) : (
+              <Button
+                icon={RotateCw}
+                className="grow"
+                loading={pending.nodAgain}
+                onClick={() => void act("nodAgain", () => sendNodAgain(session))}
+              >
+                {again}
+              </Button>
+            )}
             <Button
               icon={Power}
               className="grow"
@@ -156,6 +184,30 @@ function ClockLine({ degrees }: { degrees: number }) {
   );
 }
 
+/** What the earbuds keep in the case. */
+function Saved({ session }: { session: YfySession }) {
+  const { t } = useI18n();
+  const saving = nodSaving(useNod(session));
+  if (!saving) return null;
+  const button = t("lab.nod.save");
+  const words = {
+    nothing: () => t("lab.nod.savedNothing", { button }),
+    not: () => t("lab.nod.savedNot", { button }),
+    one: () => t("lab.nod.savedOne", { button: t("lab.nod.ask") }),
+    both: () => t("lab.nod.savedBoth"),
+    failed: () => t("lab.nod.savedFailed", { button }),
+  }[saving]();
+  const Icon = { both: CircleCheck, failed: TriangleAlert, nothing: null, not: null, one: null }[saving];
+  return (
+    <p role="status" data-nod-saved={saving} className="flex gap-2 text-[13.5px] leading-relaxed text-ink-2">
+      {Icon && (
+        <Icon size={16} aria-hidden className={`mt-[3px] flex-none ${saving === "both" ? "text-ok" : "text-warn"}`} />
+      )}
+      <span className="min-w-0">{words}</span>
+    </p>
+  );
+}
+
 function Answer({ session }: { session: YfySession }) {
   const { act, pending } = useSession();
   const { t } = useI18n();
@@ -165,7 +217,7 @@ function Answer({ session }: { session: YfySession }) {
   const ask = t("lab.nod.ask");
   const words = {
     none: () => t("lab.nod.none"),
-    others: () => t("lab.nod.others", { button: t("sounds.check.sendAgain") }),
+    others: () => t("lab.nod.others", { button: t(canSave(session) ? "lab.nod.save" : "sounds.check.sendAgain") }),
     allOff: () => t("lab.nod.allOff"),
     wrongSide: () => t("lab.nod.wrongSide"),
     now: () => t("lab.nod.now", { button: ask }),
@@ -197,7 +249,7 @@ function Answer({ session }: { session: YfySession }) {
         <span className="min-w-0">{words}</span>
       </p>
       <Button
-        variant="primary"
+        variant={canSave(session) ? undefined : "primary"}
         icon={MessageCircleQuestion}
         loading={pending.nodAsk}
         onClick={() => void act("nodAsk", () => askNod(session))}

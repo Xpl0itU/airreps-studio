@@ -33,8 +33,11 @@ export type DemoFirmwareProfile =
   | "705.59"
   | "705.59-ultra"
   | "705.59-t8"
+  | "705.59-v19t1"
   | "705.59-t10"
   | "505.190";
+
+const NO_NOD = { upright: 0, right: 0, left: 0 };
 
 /**
  * Full binary-accurate virtual V7 TB earbuds simulator.
@@ -145,6 +148,13 @@ export class DemoTransport implements ByteTransport {
    * `side` (0 left, 1 right), the earbud that answers. All of it is lost with the connection.
    */
   readonly nod = { upright: 0, right: 0, left: 0, side: 1 };
+  /**
+   * ULTRA v1.9T1 also saves them: what the answering earbud and the other one (`peerConnected`) have.
+   * Unlike `nod`, the case doesn't clear it.
+   */
+  readonly savedNod = { own: { ...NO_NOD }, other: { ...NO_NOD } };
+  /** Test hook: the memory can't be written. */
+  nodSaveFails = false;
   /** Test hook: head movements sent between two commands. 0: the iPhone does not ask for any. */
   headMovements = 214;
   /** Two devices taking turns, as ULTRA v1.8T10 for S705 reports it. */
@@ -225,15 +235,37 @@ export class DemoTransport implements ByteTransport {
   /** Whether `value` is one of the nod commands. Then the report goes out, in front of the usual answer. */
   private nodCommand(value: number): boolean {
     const step = value & 0x1f;
-    if (value < 0x40 || value > 0xc0 || step > 24) return false;
-    const { nod } = this;
+    if (value < 0x40 || value > 0xc2 || step > 24) return false;
+    const { nod, savedNod } = this;
     const angle = nod.side === 0 ? nod.left : nod.right;
     const changed = nod.upright || angle ? this.headMovements : 0;
     const calm = nod.upright && this.headMovements ? 8 : 0;
     if (value < 0x80) nod[value < 0x60 ? "right" : "left"] = (step - 12) * 5;
     else if (value <= 0x81) nod.upright = step;
     const report = [0x0d, 0x43, 0x01, nod.side, nod.upright, nod.right, nod.left, calm, changed, changed >> 8];
-    this.emit(buildRaceFrame(RACE_CMD.YFY_VENDOR, new Uint8Array(report), RACE_TYPE_RESPONSE));
+    const say = (...more: number[]) =>
+      this.emit(buildRaceFrame(RACE_CMD.YFY_VENDOR, new Uint8Array([...report, ...more]), RACE_TYPE_RESPONSE));
+    if (this.profile === "705.59-t8") {
+      say();
+      return true;
+    }
+    if (value === 0xc2) {
+      Object.assign(nod, NO_NOD);
+      report.fill(0, 4, 7);
+    }
+    const fails = value > 0xc0 && this.nodSaveFails;
+    const { upright, right, left } = nod;
+    if (value > 0xc0 && !fails) savedNod.own = { upright, right, left };
+    const flags = (saved: typeof NO_NOD) =>
+      (saved.upright || saved.right || saved.left ? 1 : 0) |
+      (saved.upright === nod.upright && saved.right === nod.right && saved.left === nod.left ? 2 : 0) |
+      (fails ? 0x80 : 0);
+    say(flags(savedNod.own), 0xff);
+    if (value >= 0xc0 && this.peerConnected) {
+      savedNod.other = { ...savedNod.own };
+      // The other earbud answers a moment later, and the line comes again with its part.
+      setTimeout(() => say(flags(savedNod.own), flags(savedNod.other)), 30);
+    }
     return true;
   }
 
@@ -283,6 +315,8 @@ export class DemoTransport implements ByteTransport {
                 ? "V310.1.705.59.ULTRA.v1.8.0"
                 : profile === "705.59-t8"
                   ? "V310.1.705.59.ULTRA.v1.8T8"
+                  : profile === "705.59-v19t1"
+                  ? "V310.1.705.59.ULTRA.v1.9T1"
                   : profile === "705.59-t10"
                     ? "V310.1.705.59.ULTRA.v1.8T10"
                     : "V310.1.865.10";
@@ -308,6 +342,7 @@ export class DemoTransport implements ByteTransport {
       "705.59": "s705-705.59-official",
       "705.59-ultra": "s705-705.59-ultra-v180",
       "705.59-t8": "s705-705.59-ultra-v180t8-tester",
+      "705.59-v19t1": "s705-705.59-ultra-v190t1-tester",
       "705.59-t10": "s705-705.59-ultra-v180t10-tester",
     };
     const entryId = catalogIdByProfile[profile];
@@ -393,7 +428,8 @@ export class DemoTransport implements ByteTransport {
         const val = payload[4];
         const isTest =
           id === TEST_SETTING_ID &&
-          ((this.profile === "705.59-t8" && this.nodCommand(val)) ||
+          ((this.profile === "705.59-t8" && val <= 0xc0 && this.nodCommand(val)) ||
+            (this.profile === "705.59-v19t1" && this.nodCommand(val)) ||
             (this.profile === "705.59-t10" && this.twoDevices.command(val)));
         // Simulate unpatched 865.10 ignoring popup flag writes!
         const ignored = isTest || (this.profile === "865.10" && id === 3);

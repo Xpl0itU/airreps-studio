@@ -2447,6 +2447,7 @@ export const ES: Dictionary = {
     "Al pulsar reproducir deberías oír el sonido al instante, aunque suene otro dispositivo",
   "fw.benefit.nodCorrection":
     "Debería permitirte corregir los gestos de asentir que tu iPhone no reconoce",
+  "fw.benefit.nodsKept": "Debería guardar esa corrección en los auriculares, también después del estuche",
   "fw.benefit.twoDevicesLog": "Registra cómo se turnan dos dispositivos, para encontrar un fallo",
   "fw.benefit.iosPairing": "Corrige el emparejamiento y la reproducción con iOS 27",
   "fw.benefit.newerIphonesTest": "Debería permitir que los iPhone con iOS 26 y 27 se emparejen",
@@ -4504,6 +4505,14 @@ export const ES: Dictionary = {
   "lab.nod.wrongSide": "Ahora no se corrige nada, porque el auricular que responde tiene un ángulo de 0°.",
   "lab.nod.ask": "Preguntar a los auriculares",
   "lab.nod.off": "Desactivar todo",
+  "lab.nod.save": "Guardar en los auriculares",
+  "lab.nod.savedNothing": "Aún no hay nada guardado. Busca los valores que funcionan y pulsa “{button}”.",
+  "lab.nod.savedNot": "Sin guardar. Los auriculares olvidarán esto en el estuche si no pulsas “{button}”.",
+  "lab.nod.savedOne":
+    "El auricular que responde ya lo ha guardado. Para comprobar el otro, sácalo del estuche y pulsa “{button}”.",
+  "lab.nod.savedBoth":
+    "Guardado en los dos auriculares. Lo conservan también en el estuche. Una actualización del firmware lo borra.",
+  "lab.nod.savedFailed": "No se ha podido guardar. Pulsa “{button}” otra vez.",
   "lab.two.title": "Prueba con dos dispositivos",
   "lab.two.intro":
     "Para quienes nos ayudan porque se lo pedimos en GitHub. Los auriculares registran cómo se turnan el sonido tu iPhone y tu computadora. Conecta los dos a los auriculares, ponte ambos auriculares y deja esta página abierta hasta que hayas enviado el resultado.",

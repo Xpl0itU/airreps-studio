@@ -457,6 +457,7 @@ export type FirmwareBenefit =
   | "musicPlaysOn"
   | "playTakesOver"
   | "nodCorrection"
+  | "nodsKept"
   | "twoDevicesLog"
   | "iosPairing"
   | "newerIphonesTest"
@@ -827,6 +828,21 @@ export const S705_ULTRA_V180_TEST8_BUILD = {
 } as const;
 
 /**
+ * The first test build of ULTRA v1.9.0 for Pro 2 V5.3 TB (S705): v1.8.0 plus the correction of
+ * `S705_ULTRA_V180_TEST8_BUILD`, which the earbuds can now save (NVKEY `FC23`, five bytes, in the area an
+ * update resets). Everything is off until Studio sets it, and nothing is written before that. The log line
+ * for nods that v1.8.0 has, `0D 41`, is out to make room.
+ * The earbuds report `V310.1.705.59.ULTRA.v1.9T1`. Never run on real earbuds when it was added.
+ */
+export const S705_ULTRA_V190_TEST1_BUILD = {
+  file: "V310.1.705.59_ultra_v1.9T1_TEST1_fota.bin",
+  fileSha256: "596a28e67104ad74466bad5beff8eef00c402fe9c5e7829c8f6c414b0050344f",
+  headerSha256: "99d20bd4a277c9b6bdfc401fee69d8c0fec886afd7dc79af91b0847ed8fa85ef",
+  cm4Sha256: "5c08ce347a9c441f68b3dd33b4c88236712227f85cfd6ff09d1bee4b6e889e0a",
+  rofsSha256: S705_ULTRA_V170_BUILD.rofsSha256,
+} as const;
+
+/**
  * Measuring build for Pro 2 V5.3 TB (S705), next to `S705_ULTRA_V180_BUILD`: its code, plus a line `0D 44`
  * for every step of the connected devices. The two changes of `S705_ULTRA_V180_TEST9_BUILD` are in it too,
  * switched off until Studio switches them on one by one (`src/lib/twoDevices.ts`). It is there to find
@@ -979,6 +995,32 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     bundledUrl: `./firmware/${S705_ULTRA_V180_TEST9_BUILD.file}?v=${S705_ULTRA_V180_TEST9_BUILD.headerSha256.slice(0, 8)}`,
     chimePreviews: V170_CHIMES,
     benefits: ["playTakesOver", "appleTvVolume", "recordsAtOnce", "twoAppleDevices"],
+  },
+  {
+    id: "s705-705.59-ultra-v190t1-tester",
+    modelId: "pro2-v53-tb",
+    version: "V310.1.705.59.ULTRA.v1.9T1 (ULTRA v1.9.0 · Test 1)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["310.1.705.59"] },
+    advisories: ["testerBuild"],
+    sha256: S705_ULTRA_V190_TEST1_BUILD.headerSha256,
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x00195000,
+        sha256: S705_ULTRA_V190_TEST1_BUILD.cm4Sha256,
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256: S705_ULTRA_V190_TEST1_BUILD.rofsSha256,
+      },
+    },
+    bundledUrl: `./firmware/${S705_ULTRA_V190_TEST1_BUILD.file}?v=${S705_ULTRA_V190_TEST1_BUILD.headerSha256.slice(0, 8)}`,
+    chimePreviews: V170_CHIMES,
+    benefits: ["nodCorrection", "nodsKept", "recordsWell", "appleTvFollows"],
   },
   {
     id: "s705-705.59-ultra-v180t8-tester",

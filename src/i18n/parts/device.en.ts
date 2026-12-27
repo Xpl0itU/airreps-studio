@@ -585,6 +585,13 @@ export const DEVICE_EN = {
   "lab.nod.wrongSide": "Nothing is corrected now, because the earbud that answers has an angle of 0°.",
   "lab.nod.ask": "Ask the earbuds",
   "lab.nod.off": "Everything off",
+  "lab.nod.save": "Save in the earbuds",
+  "lab.nod.savedNothing": "Nothing is saved yet. Find the values that work, then press “{button}”.",
+  "lab.nod.savedNot": "Not saved. The earbuds forget this in the case, unless you press “{button}”.",
+  "lab.nod.savedOne":
+    "The earbud that answers has saved this. To check the other one, take it out of the case and press “{button}”.",
+  "lab.nod.savedBoth": "Saved in both earbuds. They keep it in the case too. A firmware update resets it.",
+  "lab.nod.savedFailed": "Saving didn’t work. Press “{button}” again.",
   "lab.two.title": "Two devices test",
   "lab.two.intro":
     "For people we asked on GitHub. The earbuds record how your iPhone and your computer take turns with the sound. Connect both to the earbuds, put both earbuds in, and keep this page open until you have sent the result.",

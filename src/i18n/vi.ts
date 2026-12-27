@@ -2373,6 +2373,7 @@ export const VI: Dictionary = {
     "Dự kiến khi bạn nhấn phát, âm thanh sẽ có ngay, kể cả khi thiết bị khác đang phát",
   "fw.benefit.nodCorrection":
     "Dự kiến bạn chỉnh lại được cử chỉ gật đầu mà iPhone không nhận ra",
+  "fw.benefit.nodsKept": "Dự kiến tai nghe giữ được phần chỉnh này, kể cả sau khi vào hộp sạc",
   "fw.benefit.twoDevicesLog": "Ghi lại cách hai thiết bị thay nhau dùng âm thanh để tìm lỗi",
   "fw.benefit.iosPairing": "Sửa lỗi ghép đôi và phát âm thanh trên iOS 27",
   "fw.benefit.newerIphonesTest": "Dự kiến iPhone chạy iOS 26 và 27 sẽ ghép đôi được",
@@ -4387,6 +4388,14 @@ export const VI: Dictionary = {
   "lab.nod.wrongSide": "Hiện không chỉnh chuyển động nào, vì bên tai nghe trả lời có góc 0°.",
   "lab.nod.ask": "Hỏi tai nghe",
   "lab.nod.off": "Tắt tất cả",
+  "lab.nod.save": "Lưu vào tai nghe",
+  "lab.nod.savedNothing": "Chưa lưu gì. Hãy tìm các giá trị phù hợp rồi nhấn “{button}”.",
+  "lab.nod.savedNot": "Chưa lưu. Tai nghe sẽ quên khi vào hộp sạc nếu bạn không nhấn “{button}”.",
+  "lab.nod.savedOne":
+    "Bên tai nghe trả lời đã lưu. Để kiểm tra bên kia, hãy lấy nó ra khỏi hộp sạc rồi nhấn “{button}”.",
+  "lab.nod.savedBoth":
+    "Đã lưu vào cả hai bên tai nghe. Vào hộp sạc vẫn còn. Cập nhật firmware sẽ xóa các giá trị này.",
+  "lab.nod.savedFailed": "Không lưu được. Hãy nhấn lại “{button}”.",
   "lab.two.title": "Thử với hai thiết bị",
   "lab.two.intro":
     "Dành cho những người chúng tôi đã nhờ trên GitHub. Tai nghe ghi lại cách iPhone và máy tính thay nhau dùng âm thanh. Hãy kết nối cả hai với tai nghe, đeo cả hai bên và giữ trang này mở cho đến khi bạn gửi kết quả.",

@@ -1192,6 +1192,11 @@ export class YfyDevice {
       line = said;
       heard();
     });
+    const next = (ms: number) =>
+      new Promise<void>((resolve) => {
+        heard = resolve;
+        setTimeout(resolve, ms);
+      });
     try {
       await this.race.request(
         // Always the single write. The old way sends every setting along.
@@ -1203,12 +1208,8 @@ export class YfyDevice {
         2000,
       );
       // The line comes just before the usual answer or a moment after it.
-      if (!line) {
-        await new Promise<void>((resolve) => {
-          heard = resolve;
-          setTimeout(resolve, 500);
-        });
-      }
+      if (!line) await next(500);
+      if (line && build.more?.(line, code)) await next(1000);
     } finally {
       stopListening();
     }
