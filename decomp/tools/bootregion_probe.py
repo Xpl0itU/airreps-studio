@@ -2541,6 +2541,65 @@ DIRECTED_CASES[0x08005564] = [
 ]
 
 
+# Task HV directed cases: 0x08003720. Four blocks fell to
+# seed variants of the standard seeded cases (the HS per-case
+# seed mechanism; configs found by a completing-run scan over
+# seeds 777000-777019, recorded in boot-hv/scan-3720.json).
+# The remaining arms sit inside an arithmetic-coder init
+# whose gates are the fields of the config struct at arg r0;
+# the formed cases plant a coherent struct (small symbol
+# count in r1, mode sb in {2, 5}, fp = 0 for the 0x80037f4
+# arm, zeroed bitstream) in scratch.
+DIRECTED_CASES[0x08003720] = [
+    {"label": "directed HV: seed variant 777014 (3cbc/3e8a)",
+     "regs": [199, 184, 241, 5], "seed": 777014},
+    {"label": "directed HV: seed variant 777014 (3e8a)",
+     "regs": [1769847617, 3571583268, 805310318, 2520318001],
+     "seed": 777014},
+    {"label": "directed HV: seed variant 777005 (3ea8)",
+     "regs": [805306834, 805307072, 1416949805, 805310320],
+     "seed": 777005},
+    {"label": "directed HV: seed variant 777012 (3c4e)",
+     "regs": [64, 805306628, 805306632, 805306636],
+     "seed": 777012},
+]
+_37_obj = 0x30000100
+_37_pokes = [(_37_obj + 0x00, 1, 1), (_37_obj + 0x01, 1, 1),
+             (_37_obj + 0x02, 1, 3), (_37_obj + 0x04, 4, 0x1000),
+             (_37_obj + 0x0C, 4, 0x30000200),
+             (_37_obj + 0x10, 4, 0x30000300),
+             (_37_obj + 0x14, 4, 0x20), (_37_obj + 0x18, 4, 0),
+             (_37_obj + 0x1C, 4, 0x30000400),
+             (_37_obj + 0x20, 4, 0x800),
+             (_37_obj + 0x24, 4, 0x40), (_37_obj + 0x28, 4, 0),
+             (_37_obj + 0x2C, 4, 1), (_37_obj + 0x30, 4, 0x30000500),
+             (_37_obj + 0x34, 4, 0x30000600),
+             (_37_obj + 0x38, 4, 0x30000700),
+             (_37_obj + 0x3C, 4, 0x30000800)]
+_37_stream = [(0x30000400 + 4 * i, 4, 0) for i in range(16)]
+_37_table = [(0x30000200 + 2 * i, 2, 0x400 + 16 * i)
+             for i in range(32)]
+for _mode in (2, 5):
+    DIRECTED_CASES[0x08003720].append(
+        {"label": f"directed HV: formed struct, mode {_mode}",
+         "regs": [_37_obj, 4, 0, 0],
+         "pokes": _37_pokes + [(_37_obj + 0x40, 4, _mode)]
+         + _37_stream + _37_table})
+# F2C ([+0x2C]) == 0 selects the entry clamp arm at 0x800373c
+# and the save-back clamp at 0x8003e7a; the bitstream is left
+# to the case seed (config found by scan, seed 910000).
+_37_pokes_f0 = [(a, s, 0 if a == _37_obj + 0x2C else v)
+                for a, s, v in _37_pokes]
+DIRECTED_CASES[0x08003720].append(
+    {"label": "directed HV: formed struct, F2C=0 clamp arms",
+     "regs": [_37_obj, 4, 0, 0], "seed": 910000,
+     "pokes": _37_pokes_f0 + [(_37_obj + 0x40, 4, 2)] + _37_table})
+DIRECTED_CASES[0x08003720].append(
+    {"label": "directed HV: formed struct, F2C=0 count 2 (3af6)",
+     "regs": [_37_obj, 2, 0, 0], "seed": 920237,
+     "pokes": _37_pokes_f0 + [(_37_obj + 0x40, 4, 2)] + _37_table})
+
+
 if __name__ == "__main__":
     sys.exit(main())
 

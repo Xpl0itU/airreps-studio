@@ -60,13 +60,16 @@ def explore(entry, lo, hi, extra_seeds=range(30), steer=True):
                 for regs, seed in cases[:8]:
                     run(regs, seed, plan=plan)
     unc = sorted(set(blocks) - union)
+    out_first = {}
+    for b, cfg in first.items():
+        out_first[f"{b:#x}"] = {"regs": list(cfg[0][:4]),
+                                "seed": cfg[1],
+                                "plan": cfg[2], "pokes": len(cfg[3]),
+                                "completed": cfg[4]}
     return {"entry": f"{entry:#x}", "blocks": len(blocks),
             "complete": complete, "union": len(union),
             "uncovered": [f"{b:#x}" for b in unc],
-            "first": {f"{b:#x}": {"regs": f[b][0][:4], "seed": f[b][1],
-                                  "plan": f[b][2], "pokes": len(f[b][3]),
-                                  "completed": f[b][4]}
-                      for b in unc if b in first}}
+            "first": out_first}
 
 if __name__ == '__main__':
     e, lo, hi = (int(x,16) for x in sys.argv[1:4])
