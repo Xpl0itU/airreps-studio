@@ -299,10 +299,10 @@
  "0x081ca518": {
   "address": 136095000,
   "c_conversion": {
-   "by": "Task GT",
-   "date": "2026-12-25",
+   "by": "Task HQ",
+   "date": "2026-12-27",
    "form": "asm",
-   "reason": "STAY asm: no-candidate \u2014 generator produced no candidate for the adjudicated span; refusal recorded in the probe detail"
+   "reason": "STAY asm: divergence (formed chain, Task HQ) \u2014 first candidate ever generated for this record (pre-HO gen_band had no umlal/smlal/umaal emission; GT-era verdict was no-candidate, both backends unsupported). Re-classed no-candidate -> divergence stay: case arg1=0x0: r0 differs. The umlal sites themselves are exonerated by the isolation control in hq_isolation_control (7 cases fail only under the buggy render); the residual divergence is the FP-cluster entry-state class of RESULTS-HP, outside this sweep."
   },
   "caller_count": 3,
   "calls": [
