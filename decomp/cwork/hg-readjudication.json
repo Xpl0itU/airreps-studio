@@ -32,19 +32,19 @@
   "size": 154
  },
  "0x08342dd8": {
-  "verdict": "FAIL",
-  "comparable": 1,
-  "blocks_covered": 4,
+  "verdict": "C-semantic",
+  "comparable": 36,
+  "blocks_covered": 5,
   "blocks_total": 5,
-  "fail_detail": "case all-one: memory writes differ (['scratch'])",
+  "fail_detail": null,
   "size": 56
  },
  "0x08342ea8": {
-  "verdict": "FAIL",
-  "comparable": 0,
-  "blocks_covered": 0,
+  "verdict": "C-semantic",
+  "comparable": 36,
+  "blocks_covered": 5,
   "blocks_total": 5,
-  "fail_detail": "case all-zero: memory writes differ (['scratch'])",
+  "fail_detail": null,
   "size": 62
  }
 }

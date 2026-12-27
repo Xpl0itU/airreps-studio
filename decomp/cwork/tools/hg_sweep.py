@@ -7,6 +7,16 @@ gx_run/gu_run; gw adds M1, hb adds HA_EXT + the per-record
 ha_produce entry table) so the callees declaration is the
 only changed variable.
 
+Each record is adjudicated in a subprocess (hg_one.py)
+with a hard wall-clock budget enforced from outside:
+in-process signal budgets fail here — the formed chain
+is exception-tolerant per case (it swallows timer
+exceptions and keeps steering) and ae2run_client retries
+a dropped daemon once. First specimen of the pathological
+class: 0x0826f72c, >700 s without a verdict, CPU-bound in
+the steering loop. A timeout is recorded as such — the
+standing verdict is NOT re-classed on a non-result.
+
 Resumable: results append to hg-sweep-results.json keyed
 by address; records already present are skipped. The
 population file is ordered critical-first (current C
@@ -14,6 +24,9 @@ forms, then coverage-partial, then stays).
 Usage: hg_sweep.py [workers]
 """
 import json
+import os
+import signal
+import subprocess
 import sys
 import time
 from multiprocessing import Pool
@@ -25,68 +38,32 @@ CWORK = DECOMP / "cwork"
 sys.path.insert(0, str(HERE))
 
 OUT = CWORK / "hg-sweep-results.json"
-_W = {}
-
-
-def _setup():
-    if "gi" not in _W:
-        import fw_readjudicate as fwr
-        import gi_formed
-        ft = gi_formed.ft
-        ft.BUILD_EXTRA_FLAGS = [
-            "-fno-isolate-erroneous-paths-dereference",
-            "-fno-delete-null-pointer-checks"]
-        ft.PREFIX_MOD4_2 = True
-        ft.VMA_LINK = True
-        ft.FRAME_RELATIVIZE = True
-        ft.ENTRY_APSR = 0
-        ft.JOINT_STEERING = True
-        ft.JOINT_MAX_DEPTH = 12
-        ft.JOINT_BUDGET = 48
-        ft.GI_EXT = True
-        _W["gi"] = gi_formed
-        _W["ft"] = ft
-        _W["md"] = fwr.MD
-        _W["img"] = ft.IMAGE.read_bytes()
-    return _W["gi"], _W["ft"], _W["md"], _W["img"]
-
-
-def verdict_of(res):
-    if res["fail_detail"]:
-        return "FAIL"
-    if res["comparable"] == 0:
-        return "no-comparable"
-    if res["blocks_covered"] >= res["blocks_total"]:
-        return "C-semantic"
-    return "coverage-partial"
+RECORD_BUDGET_S = 300
 
 
 def one(task):
     addr, prior, cfg, size = task
-    gi_formed, ft, md, img = _setup()
-    ft.M1 = cfg == "gw"
-    ft.HA_EXT = cfg == "hb"
-    if cfg == "hb":
-        import ha_produce
-        sc = prior.get("size_correction")
-        sz = (sc.get("adjudicated_span") or size) if sc else size
-        try:
-            table, _p, _e = ha_produce.analyse(
-                int(addr, 16), sz, img)
-        except Exception:
-            table = {}
-        ft.HA_ENTRY = table
+    p = subprocess.Popen(
+        [sys.executable, str(HERE / "hg_one.py"), addr,
+         json.dumps(prior), cfg, str(size)],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        text=True, start_new_session=True)
     try:
-        res = gi_formed.adjudicate_sized(addr, prior, img, md,
-                                          size)
-    except Exception as e:  # keep the sweep moving
-        return addr, {"error": f"{type(e).__name__}: {e}"}
-    return addr, {"verdict": verdict_of(res),
-                  "comparable": res["comparable"],
-                  "blocks_covered": res["blocks_covered"],
-                  "blocks_total": res["blocks_total"],
-                  "fail_detail": res["fail_detail"],
-                  "size": res["size"]}
+        out, err = p.communicate(timeout=RECORD_BUDGET_S)
+    except subprocess.TimeoutExpired:
+        os.killpg(p.pid, signal.SIGKILL)
+        p.wait()
+        return addr, {"verdict": "timeout",
+                      "budget_s": RECORD_BUDGET_S}
+    if p.returncode != 0:
+        return addr, {"error":
+                      (err or "").strip().splitlines()[-1]
+                      if (err or "").strip() else
+                      f"exit {p.returncode}"}
+    try:
+        return addr, json.loads(out.strip().splitlines()[-1])
+    except Exception as e:
+        return addr, {"error": f"bad child output: {e}"}
 
 
 def main():
@@ -104,10 +81,10 @@ def main():
     n = 0
     with Pool(workers) as pool:
         for addr, res in pool.imap_unordered(one, tasks,
-                                             chunksize=4):
+                                             chunksize=2):
             done[addr] = res
             n += 1
-            if n % 25 == 0:
+            if n % 10 == 0:
                 OUT.write_text(json.dumps(done, indent=1))
                 print(f"{n}/{len(tasks)} "
                       f"({(time.time()-t0)/n:.1f}s/rec)",

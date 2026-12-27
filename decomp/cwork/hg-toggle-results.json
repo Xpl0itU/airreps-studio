@@ -1,0 +1,949 @@
+{
+ "0x081d9a04": {
+  "verdict": "C-semantic",
+  "comparable": 28,
+  "blocks_covered": 4,
+  "blocks_total": 4,
+  "fail_detail": null,
+  "size": 22
+ },
+ "0x081dad28": {
+  "verdict": "C-semantic",
+  "comparable": 37,
+  "blocks_covered": 7,
+  "blocks_total": 7,
+  "fail_detail": null,
+  "size": 46
+ },
+ "0x081cad98": {
+  "verdict": "FAIL",
+  "comparable": 35,
+  "blocks_covered": 5,
+  "blocks_total": 11,
+  "fail_detail": "joint steering joint@081cad9c:arg2=0x0,arg3=0x0: r0 differs",
+  "size": 160
+ },
+ "0x081cf5a8": {
+  "verdict": "coverage-partial",
+  "comparable": 38,
+  "blocks_covered": 3,
+  "blocks_total": 11,
+  "fail_detail": null,
+  "size": 104
+ },
+ "0x081ddb54": {
+  "verdict": "C-semantic",
+  "comparable": 36,
+  "blocks_covered": 6,
+  "blocks_total": 6,
+  "fail_detail": null,
+  "size": 56
+ },
+ "0x081ddb8c": {
+  "verdict": "C-semantic",
+  "comparable": 36,
+  "blocks_covered": 6,
+  "blocks_total": 6,
+  "fail_detail": null,
+  "size": 56
+ },
+ "0x081d1f6c": {
+  "verdict": "coverage-partial",
+  "comparable": 113,
+  "blocks_covered": 4,
+  "blocks_total": 5,
+  "fail_detail": null,
+  "size": 96
+ },
+ "0x081d719c": {
+  "verdict": "FAIL",
+  "comparable": 79,
+  "blocks_covered": 3,
+  "blocks_total": 7,
+  "fail_detail": "joint steering joint@081d71aa:ret0x8309060=0x0: candidate did not return at cap 300000",
+  "size": 120
+ },
+ "0x081e3ea0": {
+  "verdict": "coverage-partial",
+  "comparable": 82,
+  "blocks_covered": 19,
+  "blocks_total": 20,
+  "fail_detail": null,
+  "size": 326
+ },
+ "0x081e4824": {
+  "verdict": "coverage-partial",
+  "comparable": 105,
+  "blocks_covered": 10,
+  "blocks_total": 11,
+  "fail_detail": null,
+  "size": 82
+ },
+ "0x081e4880": {
+  "verdict": "coverage-partial",
+  "comparable": 104,
+  "blocks_covered": 8,
+  "blocks_total": 9,
+  "fail_detail": null,
+  "size": 72
+ },
+ "0x081e57f8": {
+  "verdict": "coverage-partial",
+  "comparable": 79,
+  "blocks_covered": 6,
+  "blocks_total": 9,
+  "fail_detail": null,
+  "size": 106
+ },
+ "0x081e8b04": {
+  "verdict": "coverage-partial",
+  "comparable": 80,
+  "blocks_covered": 4,
+  "blocks_total": 6,
+  "fail_detail": null,
+  "size": 120
+ },
+ "0x081ed854": {
+  "verdict": "coverage-partial",
+  "comparable": 112,
+  "blocks_covered": 6,
+  "blocks_total": 8,
+  "fail_detail": null,
+  "size": 74
+ },
+ "0x081f98dc": {
+  "verdict": "coverage-partial",
+  "comparable": 35,
+  "blocks_covered": 7,
+  "blocks_total": 8,
+  "fail_detail": null,
+  "size": 62
+ },
+ "0x081fc368": {
+  "verdict": "coverage-partial",
+  "comparable": 36,
+  "blocks_covered": 10,
+  "blocks_total": 12,
+  "fail_detail": null,
+  "size": 72
+ },
+ "0x081edf74": {
+  "verdict": "coverage-partial",
+  "comparable": 139,
+  "blocks_covered": 11,
+  "blocks_total": 12,
+  "fail_detail": null,
+  "size": 64
+ },
+ "0x081f0efc": {
+  "verdict": "coverage-partial",
+  "comparable": 54,
+  "blocks_covered": 9,
+  "blocks_total": 10,
+  "fail_detail": null,
+  "size": 56
+ },
+ "0x081fd5b8": {
+  "verdict": "C-semantic",
+  "comparable": 2,
+  "blocks_covered": 3,
+  "blocks_total": 3,
+  "fail_detail": null,
+  "size": 40
+ },
+ "0x081fd5e8": {
+  "verdict": "C-semantic",
+  "comparable": 3,
+  "blocks_covered": 3,
+  "blocks_total": 3,
+  "fail_detail": null,
+  "size": 30
+ },
+ "0x081fd60c": {
+  "verdict": "C-semantic",
+  "comparable": 3,
+  "blocks_covered": 3,
+  "blocks_total": 3,
+  "fail_detail": null,
+  "size": 28
+ },
+ "0x081fd630": {
+  "verdict": "C-semantic",
+  "comparable": 3,
+  "blocks_covered": 3,
+  "blocks_total": 3,
+  "fail_detail": null,
+  "size": 40
+ },
+ "0x081fd660": {
+  "verdict": "C-semantic",
+  "comparable": 3,
+  "blocks_covered": 3,
+  "blocks_total": 3,
+  "fail_detail": null,
+  "size": 28
+ },
+ "0x081fd680": {
+  "verdict": "C-semantic",
+  "comparable": 3,
+  "blocks_covered": 3,
+  "blocks_total": 3,
+  "fail_detail": null,
+  "size": 42
+ },
+ "0x081fd6b0": {
+  "verdict": "C-semantic",
+  "comparable": 3,
+  "blocks_covered": 3,
+  "blocks_total": 3,
+  "fail_detail": null,
+  "size": 48
+ },
+ "0x081fd730": {
+  "verdict": "C-semantic",
+  "comparable": 3,
+  "blocks_covered": 3,
+  "blocks_total": 3,
+  "fail_detail": null,
+  "size": 28
+ },
+ "0x081fd798": {
+  "verdict": "C-semantic",
+  "comparable": 3,
+  "blocks_covered": 3,
+  "blocks_total": 3,
+  "fail_detail": null,
+  "size": 44
+ },
+ "0x081fd7cc": {
+  "verdict": "C-semantic",
+  "comparable": 3,
+  "blocks_covered": 3,
+  "blocks_total": 3,
+  "fail_detail": null,
+  "size": 34
+ },
+ "0x081fd7f8": {
+  "verdict": "C-semantic",
+  "comparable": 3,
+  "blocks_covered": 3,
+  "blocks_total": 3,
+  "fail_detail": null,
+  "size": 34
+ },
+ "0x081fd824": {
+  "verdict": "C-semantic",
+  "comparable": 3,
+  "blocks_covered": 3,
+  "blocks_total": 3,
+  "fail_detail": null,
+  "size": 34
+ },
+ "0x081fd850": {
+  "verdict": "C-semantic",
+  "comparable": 3,
+  "blocks_covered": 3,
+  "blocks_total": 3,
+  "fail_detail": null,
+  "size": 34
+ },
+ "0x08206ab8": {
+  "verdict": "coverage-partial",
+  "comparable": 103,
+  "blocks_covered": 9,
+  "blocks_total": 10,
+  "fail_detail": null,
+  "size": 78
+ },
+ "0x08208604": {
+  "verdict": "coverage-partial",
+  "comparable": 113,
+  "blocks_covered": 10,
+  "blocks_total": 11,
+  "fail_detail": null,
+  "size": 82
+ },
+ "0x082087c4": {
+  "verdict": "coverage-partial",
+  "comparable": 107,
+  "blocks_covered": 9,
+  "blocks_total": 10,
+  "fail_detail": null,
+  "size": 186
+ },
+ "0x082094f0": {
+  "verdict": "C-semantic",
+  "comparable": 142,
+  "blocks_covered": 14,
+  "blocks_total": 14,
+  "fail_detail": null,
+  "size": 92
+ },
+ "0x08209d50": {
+  "verdict": "coverage-partial",
+  "comparable": 54,
+  "blocks_covered": 9,
+  "blocks_total": 10,
+  "fail_detail": null,
+  "size": 58
+ },
+ "0x0820a090": {
+  "verdict": "coverage-partial",
+  "comparable": 113,
+  "blocks_covered": 11,
+  "blocks_total": 12,
+  "fail_detail": null,
+  "size": 84
+ },
+ "0x0820a930": {
+  "verdict": "C-semantic",
+  "comparable": 79,
+  "blocks_covered": 8,
+  "blocks_total": 8,
+  "fail_detail": null,
+  "size": 108
+ },
+ "0x0820e9e4": {
+  "verdict": "coverage-partial",
+  "comparable": 121,
+  "blocks_covered": 7,
+  "blocks_total": 8,
+  "fail_detail": null,
+  "size": 84
+ },
+ "0x0820ed80": {
+  "verdict": "C-semantic",
+  "comparable": 29,
+  "blocks_covered": 3,
+  "blocks_total": 3,
+  "fail_detail": null,
+  "size": 24
+ },
+ "0x08210e70": {
+  "verdict": "coverage-partial",
+  "comparable": 35,
+  "blocks_covered": 5,
+  "blocks_total": 6,
+  "fail_detail": null,
+  "size": 58
+ },
+ "0x0821265c": {
+  "verdict": "coverage-partial",
+  "comparable": 104,
+  "blocks_covered": 7,
+  "blocks_total": 10,
+  "fail_detail": null,
+  "size": 110
+ },
+ "0x08218f68": {
+  "verdict": "coverage-partial",
+  "comparable": 35,
+  "blocks_covered": 7,
+  "blocks_total": 8,
+  "fail_detail": null,
+  "size": 76
+ },
+ "0x082197b8": {
+  "error": "RuntimeError: undefined symbol thunk_FUN_08309de0 is not an ext_<addr> binding or the record's own func_ self-call"
+ },
+ "0x082172a4": {
+  "verdict": "C-semantic",
+  "comparable": 103,
+  "blocks_covered": 1,
+  "blocks_total": 1,
+  "fail_detail": null,
+  "size": 78
+ },
+ "0x0821736c": {
+  "verdict": "C-semantic",
+  "comparable": 103,
+  "blocks_covered": 1,
+  "blocks_total": 1,
+  "fail_detail": null,
+  "size": 78
+ },
+ "0x0821be18": {
+  "verdict": "coverage-partial",
+  "comparable": 90,
+  "blocks_covered": 7,
+  "blocks_total": 9,
+  "fail_detail": null,
+  "size": 84
+ },
+ "0x0821bfc4": {
+  "verdict": "coverage-partial",
+  "comparable": 82,
+  "blocks_covered": 5,
+  "blocks_total": 7,
+  "fail_detail": null,
+  "size": 90
+ },
+ "0x0821de9c": {
+  "verdict": "coverage-partial",
+  "comparable": 80,
+  "blocks_covered": 16,
+  "blocks_total": 18,
+  "fail_detail": null,
+  "size": 310
+ },
+ "0x082262b8": {
+  "verdict": "coverage-partial",
+  "comparable": 104,
+  "blocks_covered": 5,
+  "blocks_total": 9,
+  "fail_detail": null,
+  "size": 78
+ },
+ "0x0822a28c": {
+  "verdict": "coverage-partial",
+  "comparable": 113,
+  "blocks_covered": 11,
+  "blocks_total": 14,
+  "fail_detail": null,
+  "size": 72
+ },
+ "0x08230c5e": {
+  "verdict": "coverage-partial",
+  "comparable": 37,
+  "blocks_covered": 11,
+  "blocks_total": 15,
+  "fail_detail": null,
+  "size": 82
+ },
+ "0x08244d64": {
+  "verdict": "coverage-partial",
+  "comparable": 35,
+  "blocks_covered": 7,
+  "blocks_total": 8,
+  "fail_detail": null,
+  "size": 80
+ },
+ "0x08245498": {
+  "verdict": "C-semantic",
+  "comparable": 28,
+  "blocks_covered": 3,
+  "blocks_total": 3,
+  "fail_detail": null,
+  "size": 42
+ },
+ "0x082337e4": {
+  "verdict": "coverage-partial",
+  "comparable": 115,
+  "blocks_covered": 17,
+  "blocks_total": 22,
+  "fail_detail": null,
+  "size": 304
+ },
+ "0x08235f54": {
+  "verdict": "C-semantic",
+  "comparable": 2,
+  "blocks_covered": 5,
+  "blocks_total": 5,
+  "fail_detail": null,
+  "size": 140
+ },
+ "0x0823197c": {
+  "verdict": "C-semantic",
+  "comparable": 103,
+  "blocks_covered": 4,
+  "blocks_total": 4,
+  "fail_detail": null,
+  "size": 62
+ },
+ "0x08232fb0": {
+  "verdict": "coverage-partial",
+  "comparable": 90,
+  "blocks_covered": 18,
+  "blocks_total": 19,
+  "fail_detail": null,
+  "size": 254
+ },
+ "0x08249ea0": {
+  "verdict": "coverage-partial",
+  "comparable": 121,
+  "blocks_covered": 5,
+  "blocks_total": 7,
+  "fail_detail": null,
+  "size": 96
+ },
+ "0x0824a4cc": {
+  "verdict": "coverage-partial",
+  "comparable": 44,
+  "blocks_covered": 7,
+  "blocks_total": 8,
+  "fail_detail": null,
+  "size": 86
+ },
+ "0x08251738": {
+  "verdict": "coverage-partial",
+  "comparable": 39,
+  "blocks_covered": 17,
+  "blocks_total": 19,
+  "fail_detail": null,
+  "size": 132
+ },
+ "0x08259e30": {
+  "verdict": "C-semantic",
+  "comparable": 131,
+  "blocks_covered": 7,
+  "blocks_total": 7,
+  "fail_detail": null,
+  "size": 92
+ },
+ "0x0825bf00": {
+  "verdict": "C-semantic",
+  "comparable": 104,
+  "blocks_covered": 13,
+  "blocks_total": 13,
+  "fail_detail": null,
+  "size": 226
+ },
+ "0x0825c84c": {
+  "verdict": "coverage-partial",
+  "comparable": 110,
+  "blocks_covered": 11,
+  "blocks_total": 15,
+  "fail_detail": null,
+  "size": 212
+ },
+ "0x0825e3fc": {
+  "verdict": "coverage-partial",
+  "comparable": 115,
+  "blocks_covered": 23,
+  "blocks_total": 26,
+  "fail_detail": null,
+  "size": 220
+ },
+ "0x08264730": {
+  "verdict": "coverage-partial",
+  "comparable": 88,
+  "blocks_covered": 8,
+  "blocks_total": 9,
+  "fail_detail": null,
+  "size": 120
+ },
+ "0x08259e98": {
+  "verdict": "C-semantic",
+  "comparable": 132,
+  "blocks_covered": 7,
+  "blocks_total": 7,
+  "fail_detail": null,
+  "size": 80
+ },
+ "0x0825b2c4": {
+  "verdict": "coverage-partial",
+  "comparable": 41,
+  "blocks_covered": 11,
+  "blocks_total": 13,
+  "fail_detail": null,
+  "size": 122
+ },
+ "0x08267818": {
+  "verdict": "C-semantic",
+  "comparable": 35,
+  "blocks_covered": 6,
+  "blocks_total": 6,
+  "fail_detail": null,
+  "size": 68
+ },
+ "0x0826be34": {
+  "verdict": "C-semantic",
+  "comparable": 28,
+  "blocks_covered": 4,
+  "blocks_total": 4,
+  "fail_detail": null,
+  "size": 34
+ },
+ "0x0827a060": {
+  "verdict": "coverage-partial",
+  "comparable": 31,
+  "blocks_covered": 5,
+  "blocks_total": 6,
+  "fail_detail": null,
+  "size": 44
+ },
+ "0x0827a094": {
+  "verdict": "coverage-partial",
+  "comparable": 30,
+  "blocks_covered": 5,
+  "blocks_total": 6,
+  "fail_detail": null,
+  "size": 42
+ },
+ "0x082647b4": {
+  "verdict": "coverage-partial",
+  "comparable": 80,
+  "blocks_covered": 6,
+  "blocks_total": 9,
+  "fail_detail": null,
+  "size": 152
+ },
+ "0x08264aa8": {
+  "verdict": "coverage-partial",
+  "comparable": 89,
+  "blocks_covered": 11,
+  "blocks_total": 14,
+  "fail_detail": null,
+  "size": 178
+ },
+ "0x0827220c": {
+  "verdict": "coverage-partial",
+  "comparable": 103,
+  "blocks_covered": 7,
+  "blocks_total": 10,
+  "fail_detail": null,
+  "size": 122
+ },
+ "0x0827a028": {
+  "verdict": "coverage-partial",
+  "comparable": 37,
+  "blocks_covered": 7,
+  "blocks_total": 8,
+  "fail_detail": null,
+  "size": 46
+ },
+ "0x0827d38c": {
+  "verdict": "coverage-partial",
+  "comparable": 44,
+  "blocks_covered": 9,
+  "blocks_total": 10,
+  "fail_detail": null,
+  "size": 114
+ },
+ "0x0827dd3e": {
+  "verdict": "C-semantic",
+  "comparable": 29,
+  "blocks_covered": 5,
+  "blocks_total": 5,
+  "fail_detail": null,
+  "size": 58
+ },
+ "0x0827a10c": {
+  "verdict": "coverage-partial",
+  "comparable": 29,
+  "blocks_covered": 5,
+  "blocks_total": 6,
+  "fail_detail": null,
+  "size": 42
+ },
+ "0x0827c8c4": {
+  "verdict": "coverage-partial",
+  "comparable": 112,
+  "blocks_covered": 8,
+  "blocks_total": 10,
+  "fail_detail": null,
+  "size": 52
+ },
+ "0x08281cfc": {
+  "verdict": "coverage-partial",
+  "comparable": 62,
+  "blocks_covered": 7,
+  "blocks_total": 10,
+  "fail_detail": null,
+  "size": 158
+ },
+ "0x08282f68": {
+  "verdict": "coverage-partial",
+  "comparable": 55,
+  "blocks_covered": 7,
+  "blocks_total": 8,
+  "fail_detail": null,
+  "size": 64
+ },
+ "0x0828bdfc": {
+  "verdict": "coverage-partial",
+  "comparable": 2,
+  "blocks_covered": 3,
+  "blocks_total": 5,
+  "fail_detail": null,
+  "size": 56
+ },
+ "0x0828cc18": {
+  "verdict": "coverage-partial",
+  "comparable": 89,
+  "blocks_covered": 14,
+  "blocks_total": 16,
+  "fail_detail": null,
+  "size": 214
+ },
+ "0x0828e9dc": {
+  "verdict": "coverage-partial",
+  "comparable": 93,
+  "blocks_covered": 10,
+  "blocks_total": 11,
+  "fail_detail": null,
+  "size": 110
+ },
+ "0x0828f1a8": {
+  "verdict": "C-semantic",
+  "comparable": 4,
+  "blocks_covered": 6,
+  "blocks_total": 6,
+  "fail_detail": null,
+  "size": 80
+ },
+ "0x08294370": {
+  "verdict": "C-semantic",
+  "comparable": 2,
+  "blocks_covered": 6,
+  "blocks_total": 6,
+  "fail_detail": null,
+  "size": 104
+ },
+ "0x082949a4": {
+  "verdict": "coverage-partial",
+  "comparable": 103,
+  "blocks_covered": 7,
+  "blocks_total": 8,
+  "fail_detail": null,
+  "size": 82
+ },
+ "0x08287b80": {
+  "verdict": "coverage-partial",
+  "comparable": 62,
+  "blocks_covered": 6,
+  "blocks_total": 10,
+  "fail_detail": null,
+  "size": 58
+ },
+ "0x08288188": {
+  "verdict": "C-semantic",
+  "comparable": 28,
+  "blocks_covered": 5,
+  "blocks_total": 5,
+  "fail_detail": null,
+  "size": 34
+ },
+ "0x082a0080": {
+  "verdict": "coverage-partial",
+  "comparable": 89,
+  "blocks_covered": 9,
+  "blocks_total": 10,
+  "fail_detail": null,
+  "size": 84
+ },
+ "0x082a00dc": {
+  "verdict": "coverage-partial",
+  "comparable": 89,
+  "blocks_covered": 7,
+  "blocks_total": 8,
+  "fail_detail": null,
+  "size": 58
+ },
+ "0x082b07d4": {
+  "verdict": "coverage-partial",
+  "comparable": 40,
+  "blocks_covered": 8,
+  "blocks_total": 9,
+  "fail_detail": null,
+  "size": 86
+ },
+ "0x082b2cc0": {
+  "verdict": "C-semantic",
+  "comparable": 35,
+  "blocks_covered": 8,
+  "blocks_total": 8,
+  "fail_detail": null,
+  "size": 88
+ },
+ "0x082a0158": {
+  "verdict": "coverage-partial",
+  "comparable": 88,
+  "blocks_covered": 8,
+  "blocks_total": 9,
+  "fail_detail": null,
+  "size": 92
+ },
+ "0x082a12b4": {
+  "verdict": "coverage-partial",
+  "comparable": 31,
+  "blocks_covered": 14,
+  "blocks_total": 15,
+  "fail_detail": null,
+  "size": 214
+ },
+ "0x082ba358": {
+  "verdict": "FAIL",
+  "comparable": 3,
+  "blocks_covered": 13,
+  "blocks_total": 28,
+  "fail_detail": "case count2: r0 differs",
+  "size": 286
+ },
+ "0x082bbfec": {
+  "verdict": "coverage-partial",
+  "comparable": 39,
+  "blocks_covered": 4,
+  "blocks_total": 5,
+  "fail_detail": null,
+  "size": 80
+ },
+ "0x082c2dd0": {
+  "verdict": "C-semantic",
+  "comparable": 47,
+  "blocks_covered": 6,
+  "blocks_total": 6,
+  "fail_detail": null,
+  "size": 42
+ },
+ "0x082c2f50": {
+  "verdict": "C-semantic",
+  "comparable": 47,
+  "blocks_covered": 6,
+  "blocks_total": 6,
+  "fail_detail": null,
+  "size": 42
+ },
+ "0x082cc0ba": {
+  "verdict": "C-semantic",
+  "comparable": 38,
+  "blocks_covered": 6,
+  "blocks_total": 6,
+  "fail_detail": null,
+  "size": 32
+ },
+ "0x082ce68c": {
+  "verdict": "coverage-partial",
+  "comparable": 48,
+  "blocks_covered": 20,
+  "blocks_total": 21,
+  "fail_detail": null,
+  "size": 296
+ },
+ "0x082c52ec": {
+  "verdict": "coverage-partial",
+  "comparable": 97,
+  "blocks_covered": 16,
+  "blocks_total": 17,
+  "fail_detail": null,
+  "size": 206
+ },
+ "0x082c5460": {
+  "verdict": "coverage-partial",
+  "comparable": 88,
+  "blocks_covered": 12,
+  "blocks_total": 13,
+  "fail_detail": null,
+  "size": 174
+ },
+ "0x082d22a8": {
+  "verdict": "coverage-partial",
+  "comparable": 46,
+  "blocks_covered": 7,
+  "blocks_total": 9,
+  "fail_detail": null,
+  "size": 104
+ },
+ "0x082d2e18": {
+  "verdict": "C-semantic",
+  "comparable": 79,
+  "blocks_covered": 3,
+  "blocks_total": 3,
+  "fail_detail": null,
+  "size": 28
+ },
+ "0x082d2e3c": {
+  "verdict": "C-semantic",
+  "comparable": 79,
+  "blocks_covered": 3,
+  "blocks_total": 3,
+  "fail_detail": null,
+  "size": 28
+ },
+ "0x082d2f44": {
+  "verdict": "coverage-partial",
+  "comparable": 58,
+  "blocks_covered": 2,
+  "blocks_total": 3,
+  "fail_detail": null,
+  "size": 50
+ },
+ "0x082d6580": {
+  "verdict": "coverage-partial",
+  "comparable": 36,
+  "blocks_covered": 5,
+  "blocks_total": 7,
+  "fail_detail": null,
+  "size": 94
+ },
+ "0x082f91f0": {
+  "verdict": "coverage-partial",
+  "comparable": 42,
+  "blocks_covered": 2,
+  "blocks_total": 4,
+  "fail_detail": null,
+  "size": 34
+ },
+ "0x08343218": {
+  "verdict": "C-semantic",
+  "comparable": 35,
+  "blocks_covered": 1,
+  "blocks_total": 1,
+  "fail_detail": null,
+  "size": 66
+ },
+ "0x08346e74": {
+  "verdict": "coverage-partial",
+  "comparable": 38,
+  "blocks_covered": 8,
+  "blocks_total": 9,
+  "fail_detail": null,
+  "size": 136
+ },
+ "0x0834b914": {
+  "verdict": "coverage-partial",
+  "comparable": 37,
+  "blocks_covered": 5,
+  "blocks_total": 6,
+  "fail_detail": null,
+  "size": 66
+ },
+ "0x0834f6e4": {
+  "verdict": "coverage-partial",
+  "comparable": 65,
+  "blocks_covered": 10,
+  "blocks_total": 12,
+  "fail_detail": null,
+  "size": 84
+ },
+ "0x083570dc": {
+  "verdict": "coverage-partial",
+  "comparable": 55,
+  "blocks_covered": 16,
+  "blocks_total": 18,
+  "fail_detail": null,
+  "size": 382
+ },
+ "0x08357b2c": {
+  "verdict": "coverage-partial",
+  "comparable": 31,
+  "blocks_covered": 5,
+  "blocks_total": 6,
+  "fail_detail": null,
+  "size": 68
+ },
+ "0x08362654": {
+  "verdict": "coverage-partial",
+  "comparable": 36,
+  "blocks_covered": 4,
+  "blocks_total": 5,
+  "fail_detail": null,
+  "size": 84
+ },
+ "0x0835c960": {
+  "verdict": "coverage-partial",
+  "comparable": 98,
+  "blocks_covered": 6,
+  "blocks_total": 10,
+  "fail_detail": null,
+  "size": 110
+ },
+ "0x0835f188": {
+  "verdict": "coverage-partial",
+  "comparable": 42,
+  "blocks_covered": 6,
+  "blocks_total": 7,
+  "fail_detail": null,
+  "size": 86
+ }
+}

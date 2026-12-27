@@ -1,0 +1,72 @@
+{
+ "adjudications": {
+  "0x0825ceec": {
+   "task": "HG",
+   "band": "daemon-divergence",
+   "census_row": true,
+   "prior_reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 daemon pair-runner divergence (compare-environment): the wired ae2run daemon FAILs this record on drawn extreme cases (all-one / all-zero / arg=0 patterns driving wild addresses at the address-space edges) where the Python ground-truth reference adjudicates it coverage-partial (comparable 114, blocks 15/18, zero failures). Convicted head-to-head on 0x082d4fac case 1001 (daemon: r0 differs; reference: pass). The record's verdict awaits the daemon fix (pair-runner demand-page / wild-address semantics at the top page) plus the GV admission re-gate; no verdict in this payload rests on a Python adjudication. Trace: he-trace-0x0825ceec.json.",
+   "verdict": "STAY asm: coverage-partial confirmed on the fixed daemon (Task HG item 1): comparable 114, blocks 15/18; matches the Python reference exactly; the pre-fix daemon FAIL was pooled-state residue, not a property of the record (Task HG)",
+   "hg_class": "coverage-partial"
+  },
+  "0x082cbe78": {
+   "task": "HG",
+   "band": "daemon-divergence",
+   "census_row": true,
+   "prior_reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 daemon pair-runner divergence (compare-environment): the wired ae2run daemon FAILs this record on drawn extreme cases (all-one / all-zero / arg=0 patterns driving wild addresses at the address-space edges) where the Python ground-truth reference adjudicates it coverage-partial (comparable 112, blocks 3/34, zero failures). Convicted head-to-head on 0x082d4fac case 1001 (daemon: r0 differs; reference: pass). The record's verdict awaits the daemon fix (pair-runner demand-page / wild-address semantics at the top page) plus the GV admission re-gate; no verdict in this payload rests on a Python adjudication. Trace: he-trace-0x082cbe78.json.",
+   "verdict": "STAY asm: coverage-partial confirmed on the fixed daemon (Task HG item 1): comparable 112, blocks 3/34; matches the Python reference exactly; the pre-fix daemon FAIL was pooled-state residue, not a property of the record (Task HG)",
+   "hg_class": "coverage-partial"
+  },
+  "0x082d4fac": {
+   "task": "HG",
+   "band": "daemon-divergence",
+   "census_row": true,
+   "prior_reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 daemon pair-runner divergence (compare-environment): the wired ae2run daemon FAILs this record on drawn extreme cases (all-one / all-zero / arg=0 patterns driving wild addresses at the address-space edges) where the Python ground-truth reference adjudicates it coverage-partial (comparable 81, blocks 2/3, zero failures). Convicted head-to-head on 0x082d4fac case 1001 (daemon: r0 differs; reference: pass). The record's verdict awaits the daemon fix (pair-runner demand-page / wild-address semantics at the top page) plus the GV admission re-gate; no verdict in this payload rests on a Python adjudication. Trace: he-trace-0x082d4fac.json.",
+   "verdict": "STAY asm: coverage-partial confirmed on the fixed daemon (Task HG item 1): comparable 81, blocks 2/3; matches the Python reference exactly; the pre-fix daemon FAIL was pooled-state residue, not a property of the record (Task HG)",
+   "hg_class": "coverage-partial"
+  },
+  "0x08359f4c": {
+   "task": "HG",
+   "band": "daemon-divergence",
+   "census_row": true,
+   "prior_reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 daemon pair-runner divergence (compare-environment): the wired ae2run daemon FAILs this record on drawn extreme cases (all-one / all-zero / arg=0 patterns driving wild addresses at the address-space edges) where the Python ground-truth reference adjudicates it C-semantic (comparable 36, blocks 6/6, zero failures). Convicted head-to-head on 0x082d4fac case 1001 (daemon: r0 differs; reference: pass). The record's verdict awaits the daemon fix (pair-runner demand-page / wild-address semantics at the top page) plus the GV admission re-gate; no verdict in this payload rests on a Python adjudication. Trace: he-trace-0x08359f4c.json.",
+   "verdict": "PROMOTE C-semantic: re-adjudicated on the fixed daemon (Task HG item 1, pooled code-overlay residue (Task HG mechanism A)): comparable 36, blocks 6/6, fail_detail None; figures match the Python reference exactly (Task HG)",
+   "source": "src/app/0835/app_fn_08359f4c.c",
+   "hg_class": "promoted"
+  },
+  "0x08342dd8": {
+   "task": "HG",
+   "band": "daemon-divergence",
+   "census_row": true,
+   "prior_reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 daemon pair-runner divergence (compare-environment): the wired ae2run daemon FAILs this record on drawn extreme cases (all-one / all-zero / arg=0 patterns driving wild addresses at the address-space edges) where the Python ground-truth reference adjudicates it C-semantic with the HE entry-LR candidate (comparable 36, blocks 5/5, zero failures). Convicted head-to-head on 0x082d4fac case 1001 (daemon: r0 differs; reference: pass). The record's verdict awaits the daemon fix (pair-runner demand-page / wild-address semantics at the top page) plus the GV admission re-gate; no verdict in this payload rests on a Python adjudication. Trace: he-trace-0x08342dd8.json.",
+   "verdict": "PROMOTE C-semantic: re-adjudicated on the fixed daemon (Task HG item 1, pooled BASEPRI residue (Task HG mechanism B)): comparable 36, blocks 5/5, fail_detail None; figures match the Python reference exactly (Task HG)",
+   "source": "src/app/0834/app_fn_08342dd8.c",
+   "hg_class": "promoted"
+  },
+  "0x08342ea8": {
+   "task": "HG",
+   "band": "daemon-divergence",
+   "census_row": true,
+   "prior_reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 daemon pair-runner divergence (compare-environment): the wired ae2run daemon FAILs this record on drawn extreme cases (all-one / all-zero / arg=0 patterns driving wild addresses at the address-space edges) where the Python ground-truth reference adjudicates it C-semantic with the HE entry-LR candidate (comparable 36, blocks 5/5, zero failures). Convicted head-to-head on 0x082d4fac case 1001 (daemon: r0 differs; reference: pass). The record's verdict awaits the daemon fix (pair-runner demand-page / wild-address semantics at the top page) plus the GV admission re-gate; no verdict in this payload rests on a Python adjudication. Trace: he-trace-0x08342ea8.json.",
+   "verdict": "PROMOTE C-semantic: re-adjudicated on the fixed daemon (Task HG item 1, pooled BASEPRI residue (Task HG mechanism B)): comparable 36, blocks 5/5, fail_detail None; figures match the Python reference exactly (Task HG)",
+   "source": "src/app/0834/app_fn_08342ea8.c",
+   "hg_class": "promoted"
+  },
+  "0x081d719c": {
+   "task": "HG",
+   "band": "callees-sweep",
+   "census_row": true,
+   "prior_reason": "STAY asm: divergence CONVICTED (Task GX) \u2014 undeclared-callee asymmetry (compare-environment): under the declared model (all out-of-span direct call targets abstracted identically on both sides, frame relativized; daemon semantic check) the record PASSes 128 cases; coverage 3/7 under the flat case set, so it stays as a coverage-partial under the declared model. In the formed run the original executed real in-image callee code while the candidate took the harness stub (the Task GU \u00a74 shape)",
+   "verdict": "PROMOTE C-semantic: callees-declaration sweep (Task HG item 2): with HE's corrected declaration, comparable 83, blocks 7/7, fail_detail None; with the declaration suppressed the same run FAILs (steered case through the declared callee does not return at cap) -- the declaration is the single changed variable (Task HG)",
+   "source": "src/app/081d/app_fn_081d719c.c",
+   "hg_class": "promoted"
+  },
+  "0x081cad98": {
+   "task": "HG",
+   "band": "callees-sweep",
+   "census_row": true,
+   "prior_reason": "STAY asm: divergence CONVICTED (Task GX) \u2014 undeclared-callee asymmetry (compare-environment): under the declared model (all out-of-span direct call targets abstracted identically on both sides, frame relativized; daemon semantic check) the record PASSes 128 cases; coverage 8/11 under the flat case set, so it stays as a coverage-partial under the declared model. In the formed run the original executed real in-image callee code while the candidate took the harness stub (the Task GU \u00a74 shape)",
+   "verdict": "STAY asm: verdict re-classed coverage-partial -> FAIL (Task HG item 2): on the current chain the record FAILs a joint case (comparable 35, blocks 5/11, fail_detail: joint steering joint@081cad9c:arg2=0x0,arg3=0x0: r0 differs); the flip is identical with the pair-job callees declaration suppressed, so it rides with the ext-target-in-blob half of HE's fix, not the declaration; the GX coverage-partial pass was unsound, as HE disclosed (Task HG)",
+   "hg_class": "reclassed-fail"
+  }
+ }
+}
