@@ -706,6 +706,20 @@ pub struct Core {
     pub a8_override: Option<crate::assumptions::A8Semantics>,
     /// Executions of the word 0x00842F under `a8_override`.
     pub a8_execs: u64,
+    /// ASSUMPTION TRACK only (A9, Task IP): candidate semantics
+    /// for the second vendor word on export[2]'s executed path,
+    /// 0x42FC24 at 0x04694622 (unassigned MAC16 slot). Default
+    /// None: the word keeps its current decode (unassigned,
+    /// faulting at exec).
+    pub a9_override: Option<crate::assumptions::A9Semantics>,
+    /// Executions of the word 0x42FC24 under `a9_override`.
+    pub a9_execs: u64,
+    /// Experiment support (Task IP): when Some, step_one halts
+    /// with status "stopped" BEFORE executing the instruction
+    /// at this PC (a breakpoint the io/ip drives use to end a
+    /// period at export[2]'s Item-1 call site). None in every
+    /// production path; the pinned drives never set it.
+    pub stop_pc: Option<u32>,
     /// Store trace (Task IK experiment support): when Some, every
     /// successful core store appends (pc, addr, size, value).
     /// Capped; `store_log_truncated` records an overflow. None in
@@ -768,6 +782,9 @@ impl Core {
             fe_override_execs: 0,
             a8_override: None,
             a8_execs: 0,
+            a9_override: None,
+            a9_execs: 0,
+            stop_pc: None,
             store_log: None,
             store_log_truncated: false,
             assumption_exec_counts: AssumptionExecCounts::default(),
@@ -1314,6 +1331,31 @@ impl Core {
                 }
             }
             0x4 => {
+                // ASSUMPTION TRACK only (A9, Task IP): the vendor
+                // word 0x42FC24 on export[2]'s executed path.
+                // With no override set the decode below is
+                // unchanged (unassigned MAC16 slot).
+                if self.a9_override.is_some() && w == 0x42fc_24 {
+                    match self.a9_override.unwrap() {
+                        crate::assumptions::A9Semantics::UmulLdinc => {
+                            // The MacInfo the decoder builds for a
+                            // documented word of this shape: kind
+                            // from the op1 slot (0..=3 = Umul),
+                            // fam from op2 (4 = DA), suffix op1&3,
+                            // ldinc from op2=4, imm bits as in the
+                            // documented construction for op1=2.
+                            ins.mac = Some(MacInfo { kind: MacKind::Umul, fam: 2, suffix: op1 & 3, ld: 4 });
+                            ins.sr = 2;
+                            ins.imm = (2 | ((op1 & 1) << 4) | (((op1 >> 1) & 1) << 5)) as i64;
+                            ins.literal_address = 4;
+                            ins.r = (w >> 12) & 3;
+                        }
+                        crate::assumptions::A9Semantics::Nop => {
+                            ins.mnemonic = "tiea9.nop";
+                        }
+                    }
+                    return Ok(ins);
+                }
                 // MAC16
                 if op1 == 0 && ((w >> 14) & 3) == 0 && t == 0 && (op2 == 8 || op2 == 9) {
                     ins.mnemonic = if op2 == 8 { "ldinc" } else { "lddec" };
@@ -1811,6 +1853,12 @@ impl Core {
 
         // MAC16 family (mul./mula./muls./umul. with .ldinc/.lddec forms)
         if ins.mac.is_some() {
+            // ASSUMPTION (A9a, Task IP): the only way a mac is
+            // built for the word 0x42FC24 is the A9 override
+            // branch in decode; count its executions.
+            if ins.raw == 0x42fc_24 && self.a9_override.is_some() {
+                self.a9_execs += 1;
+            }
             let fam = ins.sr;
             let accumulate = (ins.imm & 1) != 0;
             let unsigned = (ins.imm & 2) != 0;
@@ -2333,6 +2381,16 @@ impl Core {
                         self.set_a(r, v);
                     }
                     Nop => {}
+                }
+                Ok(())
+            }
+            "tiea9.nop" => {
+                // ASSUMPTION (A9b, Task IP): candidate semantics
+                // for the vendor word 0x42FC24 — no architectural
+                // state change. Reachable only with the A9
+                // override set (the decode branch is gated on it).
+                if self.a9_override.is_some() {
+                    self.a9_execs += 1;
                 }
                 Ok(())
             }
@@ -3069,6 +3127,10 @@ impl Core {
     /// Execute one instruction; returns cycles consumed (0 when halted/faulted).
     pub fn step_one(&mut self) -> u32 {
         if self.halted.is_some() {
+            return 0;
+        }
+        if self.stop_pc == Some(self.pc) {
+            self.halted = Some("stopped".to_string());
             return 0;
         }
         if self.pc == self.return_trap {

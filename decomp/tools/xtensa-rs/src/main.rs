@@ -25,6 +25,7 @@ mod ik;
 mod im;
 mod r#in;
 mod io;
+mod ip;
 mod xtensa;
 
 use assumptions::{Assumptions, DensExtension, MaddnFormula};
@@ -572,6 +573,52 @@ fn run(args: &[String]) -> Result<(), String> {
                 .map_err(|_| "bad --periods".to_string())?;
             let silence = args.iter().any(|a| a == "--silence");
             println!("{}", io::run_drive(&segment, a8, &probe, periods, silence));
+            Ok(())
+        }
+        "ip-census" => {
+            // Task IP Part 1: the vendor wall census on the
+            // genuine stream-open state. Raw facts only; the
+            // branch decision is made by run-ip.ts.
+            let probe_path = arg(args, "--probe")?;
+            let probe_text = std::fs::read_to_string(&probe_path)
+                .map_err(|e| format!("read {}: {}", probe_path, e))?;
+            let probe = ik::read_probe(&probe_text)?;
+            println!("{}", ip::run_census(&segment, &probe));
+            Ok(())
+        }
+        "ip-drive" => {
+            // Task IP Part 2: export[2] under one A8 override
+            // (word 1) and one A9 override (word 2), the period
+            // stopped at the Item-1 call site. Raw facts only;
+            // the gates are evaluated by run-ip.ts.
+            let a8_name = arg(args, "--a8")?;
+            let a8 = if a8_name == "identity" {
+                None
+            } else {
+                Some(
+                    assumptions::A8Semantics::parse(&a8_name)
+                        .ok_or_else(|| format!("bad --a8 '{}'", a8_name))?,
+                )
+            };
+            let a9_name = arg(args, "--a9")?;
+            let a9 = if a9_name == "identity" {
+                None
+            } else {
+                Some(
+                    assumptions::A9Semantics::parse(&a9_name)
+                        .ok_or_else(|| format!("bad --a9 '{}'", a9_name))?,
+                )
+            };
+            let probe_path = arg(args, "--probe")?;
+            let probe_text = std::fs::read_to_string(&probe_path)
+                .map_err(|e| format!("read {}: {}", probe_path, e))?;
+            let probe = ik::read_probe(&probe_text)?;
+            let periods: usize = arg(args, "--periods")
+                .map_err(|_| "missing --periods".to_string())?
+                .parse()
+                .map_err(|_| "bad --periods".to_string())?;
+            let silence = args.iter().any(|a| a == "--silence");
+            println!("{}", ip::run_drive(&segment, a8, a9, &probe, periods, silence));
             Ok(())
         }
         "ik-handlers" => {

@@ -210,6 +210,63 @@ impl A8Semantics {
     }
 }
 
+/// A9 candidate semantics for the second vendor word on
+/// export[2]'s executed path (Task IP stacked search): the
+/// loaded word 0x42FC24 at 0x04694622 — op0=4 (MAC16 space),
+/// op2=4, op1=2, fields r=15 (mw=3), s=12, t=2. It is
+/// byte-identical to the documented muls.da.hh.ldinc word
+/// 0x4FFC24 (stream_init, implemented on the verified track in
+/// Task DK) except the op1 field: op1=2 falls in the MAC16
+/// rows' UMUL slot (op1 0..=3), which the public tables assign
+/// only for the AA operand family (op2=7); for the DA family
+/// (op2=4) the slot is unassigned. Classes eliminated BEFORE
+/// running, on the documented slot assignments: signed MUL in
+/// this slot (MUL is op1 4..=7 in every documented row), MULS
+/// in this slot (MULS is op1 12..=15; the kernel window's own
+/// muls word uses op1=15), an LDINC-only reading (no documented
+/// MAC16 op performs the .ldinc load except as the suffix of a
+/// multiply op), and a register-move reading (the op0=4 row has
+/// no move member in any public table). Two candidates remain,
+/// each an ASSUMPTION behind a default-off override independent
+/// of A1–A8: with no override set, the word keeps its current
+/// decode (unassigned, faulting at exec). One implementation
+/// per candidate, as written; the pre-stated falsification
+/// gates and verdicts are in decomp/cwork/RESULTS-IP.md.
+/// Assumption-track only: never evidence, never a D-claim.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum A9Semantics {
+    /// A9a: UMUL.DA.LH.LDINC — the row's own pattern completed
+    /// with the row's own kind for the op1 slot: unsigned
+    /// multiply, no accumulate, ACC := (M[bit14] low half) x
+    /// (a_t high half) — suffix lh from op1&3 = 2 — with the
+    /// .ldinc load op2=4 carries in every documented row
+    /// (M[mw] := mem32[a_s + 4]; a_s := a_s + 4), executed by
+    /// the core's existing MAC16 machinery with exactly the
+    /// MacInfo the decoder would build for a documented word
+    /// of this shape. Grade: analogous.
+    UmulLdinc,
+    /// A9b: no operation — the word is a vendor marker with no
+    /// architectural effect (the A5-identity / A6 / A8f
+    /// precedent for vendor-row words). Grade: analogous.
+    Nop,
+}
+
+impl A9Semantics {
+    pub fn parse(s: &str) -> Option<Self> {
+        match s {
+            "a9a" => Some(Self::UmulLdinc),
+            "a9b" => Some(Self::Nop),
+            _ => None,
+        }
+    }
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::UmulLdinc => "a9a",
+            Self::Nop => "a9b",
+        }
+    }
+}
+
 /// Apply an assumed density-extension semantics to a register value.
 /// Mirrors xtensaDensExtend in the TS module exactly.
 pub fn dens_extend(kind: DensExtension, v: u32) -> u32 {
