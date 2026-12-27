@@ -1,0 +1,18 @@
+[package]
+name = "size-ledger"
+version = "0.1.0"
+edition = "2021"
+
+# Per-function size accounting for the S865 CM4 C conversions
+# (Task IC; HZ ranked plan item 3). A Rust driver around the
+# build artefacts of record: build_segment.py's link map and
+# report (segment-placed evidence) and the chain's own cprobe
+# section compile (candidate-compile evidence, via the
+# size_compile.py helper). Std-only, no native code, no
+# target-cpu flags: portable by construction, like fw-opt —
+# no host stamp or admission layer of its own.
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

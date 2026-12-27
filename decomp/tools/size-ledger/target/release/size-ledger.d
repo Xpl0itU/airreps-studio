@@ -1,0 +1,1 @@
+/home/hatch/workspace/airreps/fork-rewrite/decomp/tools/size-ledger/target/release/size-ledger: /home/hatch/workspace/airreps/fork-rewrite/decomp/tools/size-ledger/src/json.rs /home/hatch/workspace/airreps/fork-rewrite/decomp/tools/size-ledger/src/main.rs
