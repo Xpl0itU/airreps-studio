@@ -464,13 +464,15 @@ export class HrClient {
     return this.transport.write(bytes);
   }
 
+  /** With several expected prefixes, the first line that has one of them is the answer. */
   sendAt(
     cmd: string,
-    expectedPrefix?: string,
+    expectedPrefix?: string | readonly string[],
     timeoutMs = 1500,
   ): Promise<string | null> {
     const run = async (): Promise<string | null> => {
-      if (!expectedPrefix) {
+      const expected = typeof expectedPrefix === "string" ? [expectedPrefix] : expectedPrefix;
+      if (!expected) {
         await this.sendLine(cmd);
         await new Promise((r) => setTimeout(r, 80));
         return null;
@@ -488,7 +490,7 @@ export class HrClient {
           reject(noReply(`HR AT command "${cmd}" timed out`));
         }, timeoutMs);
         entry = {
-          match: (line) => line.includes(expectedPrefix),
+          match: (line) => expected.some((prefix) => line.includes(prefix)),
           resolve,
           reject,
           timer,
@@ -555,8 +557,11 @@ export class HrClient {
   }> {
     this.kvCache.clear();
     this.unanswered.clear();
+    // The first one gets no answer after the Huilian probe on the same link: that is binary without a
+    // line end, so to the earbuds it all is one unknown command. The second one has to take either
+    // line, because some send CB= at once and VER= more than a second later (AR-DZQDPW).
     const cbLine = await this.sendAt("AT+CB", "CB=", 1800).catch(async () =>
-      this.sendAt("AT+CB", "VER=", 1200),
+      this.sendAt("AT+CB", ["CB=", "VER="], 1800),
     );
     if (!cbLine) {
       throw new Error(
