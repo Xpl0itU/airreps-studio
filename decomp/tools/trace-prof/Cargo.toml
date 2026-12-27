@@ -1,0 +1,21 @@
+[package]
+name = "trace-prof"
+version = "0.1.0"
+edition = "2021"
+
+# Hot-path ranking from execution traces on both cores
+# (Task ID; HZ ranked plan item 4). DSP: per-PC histograms
+# from xtensa-rs' prof mode over the pinned audio-loop
+# drives. CM4: per-PC histogram of the honest SoC boot
+# (cm4-boot-hist.ts) attributed through the census ledger
+# and joined with size-ledger deltas. Std-only, portable
+# by construction like fw-opt / size-ledger: no host stamp
+# or admission layer of its own — the reconciliation gates
+# below are its admission: a trace whose totals do not
+# reconcile with its drive's pinned counts aborts the
+# ranking, and no ranking file is written.
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

@@ -47,13 +47,32 @@ pub struct FirmwareDrives {
     pub assumption_exec_counts: crate::xtensa::AssumptionExecCounts,
 }
 
+/// Count call-log records in `slice` by target:
+/// [total, non-stubbed]. Used for the prof windows' call slices.
+fn count_calls(slice: &[crate::xtensa::CallRecord]) -> std::collections::BTreeMap<u32, [u64; 2]> {
+    let mut m = std::collections::BTreeMap::new();
+    for r in slice {
+        let e = m.entry(r.target).or_insert([0, 0]);
+        e[0] += 1;
+        if !r.stubbed {
+            e[1] += 1;
+        }
+    }
+    m
+}
+
 fn drive(core: &mut Core, label: &str, entry: u32, args: &[u32], max_instructions: u64) -> DriveOutcome {
     let ins0 = core.instructions;
     let cyc0 = core.cycles;
+    let cl0 = core.call_log.len();
     core.prof_begin();
     let opts = RunOptions { max_instructions: Some(max_instructions), ..Default::default() };
     let r = core.call_live(entry, args, &opts);
     core.prof_end(label);
+    if core.prof_hist.is_some() {
+        let counts = count_calls(&core.call_log[cl0..]);
+        core.prof_window_calls.push((label.to_string(), counts));
+    }
     let (fp, fa, fm) = if r.status == "fault" {
         match &core.last_fault {
             Some(f) => (Some(f.pc), f.addr, f.mnemonic.clone()),
@@ -77,6 +96,10 @@ fn boot_outcome(core: &mut Core) -> DriveOutcome {
     core.prof_begin();
     let r = core.boot(3_000_000);
     core.prof_end("boot");
+    if core.prof_hist.is_some() {
+        let counts = count_calls(&core.call_log.clone());
+        core.prof_window_calls.push(("boot".to_string(), counts));
+    }
     let (fp, fa, fm) = if r.status == "fault" {
         match &core.last_fault {
             Some(f) => (Some(f.pc), f.addr, f.mnemonic.clone()),
@@ -221,6 +244,8 @@ pub fn run_firmware_drives(segment: &[u8], assumptions: Option<Assumptions>) -> 
 pub struct ProfData {
     pub windows_a: Vec<(String, std::collections::HashMap<u32, [u64; 2]>)>,
     pub windows_b: Vec<(String, std::collections::HashMap<u32, [u64; 2]>)>,
+    pub window_calls_a: Vec<(String, std::collections::BTreeMap<u32, [u64; 2]>)>,
+    pub window_calls_b: Vec<(String, std::collections::BTreeMap<u32, [u64; 2]>)>,
     pub call_targets_a: std::collections::BTreeMap<u32, u64>,
     pub call_targets_b: std::collections::BTreeMap<u32, u64>,
 }
@@ -238,6 +263,8 @@ pub fn run_drives_prof(segment: &[u8], assumptions: Option<Assumptions>) -> (Fir
     (drives, ProfData {
         windows_a: core_a.prof_windows.clone(),
         windows_b: core_b.prof_windows.clone(),
+        window_calls_a: core_a.prof_window_calls.clone(),
+        window_calls_b: core_b.prof_window_calls.clone(),
         call_targets_a,
         call_targets_b,
     })

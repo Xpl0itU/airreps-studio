@@ -163,10 +163,17 @@ fn run(args: &[String]) -> Result<(), String> {
             let assumptions = parse_assumptions(&spec)?;
             let (d, prof) = drives::run_drives_prof(&segment, assumptions);
             let windows_json = |path: &str,
-                                windows: &[(String, std::collections::HashMap<u32, [u64; 2]>)]|
-             -> String {
+                                windows: &[(String, std::collections::HashMap<u32, [u64; 2]>)],
+                                window_calls: &[(String, std::collections::BTreeMap<u32, [u64; 2]>)]|
+             -> Result<String, String> {
+                if windows.len() != window_calls.len() {
+                    return Err("prof: window/calls length mismatch".into());
+                }
                 let mut parts = Vec::new();
-                for (label, hist) in windows {
+                for ((label, hist), (clabel, calls)) in windows.iter().zip(window_calls.iter()) {
+                    if label != clabel {
+                        return Err(format!("prof: window label {} != calls label {}", label, clabel));
+                    }
                     let mut pcs: Vec<(&u32, &[u64; 2])> = hist.iter().collect();
                     pcs.sort_by_key(|(a, _)| **a);
                     let ti: u64 = pcs.iter().map(|(_, v)| v[0]).sum();
@@ -178,12 +185,19 @@ fn run(args: &[String]) -> Result<(), String> {
                         }
                         body.push_str(&format!("\"0x{:x}\": [{},{}]", a, v[0], v[1]));
                     }
+                    let mut cbody = String::new();
+                    for (i, (a, v)) in calls.iter().enumerate() {
+                        if i > 0 {
+                            cbody.push(',');
+                        }
+                        cbody.push_str(&format!("\"0x{:x}\": [{},{}]", a, v[0], v[1]));
+                    }
                     parts.push(format!(
-                        "{{\"path\":\"{}\",\"label\":\"{}\",\"instructions\":{},\"cycles\":{},\"pcs\":{{{}}}}}",
-                        path, label, ti, tc, body
+                        "{{\"path\":\"{}\",\"label\":\"{}\",\"instructions\":{},\"cycles\":{},\"pcs\":{{{}}},\"calls\":{{{}}}}}",
+                        path, label, ti, tc, body, cbody
                     ));
                 }
-                parts.join(",")
+                Ok(parts.join(","))
             };
             let targets_json = |m: &std::collections::BTreeMap<u32, u64>| -> String {
                 m.iter()
@@ -200,8 +214,8 @@ fn run(args: &[String]) -> Result<(), String> {
                 outcome_json(&d.peq_handler),
                 outcome_json(&d.anc_gain_handler),
                 outcome_json(&d.process_entry),
-                windows_json("A", &prof.windows_a),
-                windows_json("B", &prof.windows_b),
+                windows_json("A", &prof.windows_a, &prof.window_calls_a)?,
+                windows_json("B", &prof.windows_b, &prof.window_calls_b)?,
                 targets_json(&prof.call_targets_a),
                 targets_json(&prof.call_targets_b)
             );

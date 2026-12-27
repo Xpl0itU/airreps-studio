@@ -1,0 +1,1 @@
+/home/hatch/workspace/airreps/fork-rewrite/decomp/tools/trace-prof/target/release/trace-prof: /home/hatch/workspace/airreps/fork-rewrite/decomp/tools/trace-prof/src/json.rs /home/hatch/workspace/airreps/fork-rewrite/decomp/tools/trace-prof/src/main.rs

@@ -696,6 +696,10 @@ pub struct Core {
     pub prof_hist: Option<HashMap<u32, [u64; 2]>>,
     /// Completed (label, histogram) windows, in execution order.
     pub prof_windows: Vec<(String, HashMap<u32, [u64; 2]>)>,
+    /// Per-window call-target counts, parallel to prof_windows:
+    /// target -> [total calls, non-stubbed calls] recorded by
+    /// the drives layer for the same window span.
+    pub prof_window_calls: Vec<(String, std::collections::BTreeMap<u32, [u64; 2]>)>,
 }
 
 impl Core {
@@ -739,6 +743,7 @@ impl Core {
             assumption_exec_counts: AssumptionExecCounts::default(),
             prof_hist: None,
             prof_windows: Vec::new(),
+            prof_window_calls: Vec::new(),
         };
         core.reset();
         core
@@ -932,6 +937,7 @@ impl Core {
             h.clear();
         }
         self.prof_windows.clear();
+        self.prof_window_calls.clear();
         self.memory.reset_mmio();
     }
 
