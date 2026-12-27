@@ -1,41 +1,24 @@
 /*
  * app_fn_082D5858 -- S865 stock function at 0x082D5858.
  *
- * C conversion (Task FX, 2026-12-21) -- promoted to C-semantic
- * under the no-assembly rule. Acceptance is behavioural
- * equivalence on the emulator differential runner, NOT byte
- * identity.
- * Proof (ae2_probe VMA runner, formed-input cases, fresh
- * Task FX run, 2026-12-21): this record was one of the
- * 2,552 band-4 rows whose original faulted / never
- * returned on the flat synthetic inputs of Task FV's
- * dual-source probe (no-comparable-cases). Formed-input
- * generation (tools/ft_formed.py, Task FT's mechanism at
- * stratum scale): the input structure was derived from
- * the function's own instruction stream
- * (0 pointer-arg accesses, 0 arg fields, 3 global fields); pointer arguments were seeded
- * with self-consistent formed buffers (pointer fields at
- * formed sub-buffers, scalar/count fields at small
- * profile values, counts matching touched extents,
- * global state fields seeded by absolute pokes where the
- * function's contract reads them). The candidate was
- * built with the Task FW fixes enabled
- * (-fno-isolate-erroneous-paths-dereference and
- * -fno-delete-null-pointer-checks, so GCC does not trap
- * a rendered dereference it can prove invalid; the
- * 2-mod-4 literal-pool prefix surgery where the address
- * requires it; and the VMA link build, so relocations
- * are applied instead of silently dropped by unlinked
- * section extraction). 35 formed cases
- * completed on the original and compared identical on
- * the candidate (r0, r4-r11, SP, non-stack memory);
- * cases where the original faulted or did not return
- * were discarded as malformed, never counted. Block
- * coverage 1/1 (full).
- * Candidate of record from Task FV's dual-source probe
- * (winning source: gen_band); source of record for the
- * proof is cwork/fv/cand/sim/fn_082d5858__082d5858.c.
- */#include <stdint.h>
+ * C conversion (Task HM, 2026-12-27) -- promoted to
+ * C-semantic under the no-assembly rule. Acceptance is
+ * behavioural equivalence on the emulator differential
+ * runner, NOT byte identity.
+ * Proof (ae2_probe VMA runner via the wired ae2run
+ * daemon, formed-input cases, fresh Task HM run,
+ * 2026-12-27): 35 formed cases completed on
+ * the original and compared identical on the candidate
+ * (r0, r4-r11, SP, non-stack memory); cases where the
+ * original faulted or did not return were discarded as
+ * malformed, never counted. Block coverage
+ * 1/1 (full).
+ * Mechanism: promoted under the Task HM chain (see RESULTS-HM for the item census this record belongs to).
+ * Candidate generated locally by tools/gen_band.py
+ * (sim backend); source of record for the proof is
+ * cwork/hm-gen/sim/fn_082d5858__082d5858.c.
+ */
+#include <stdint.h>
 #include <stddef.h>
 
 uint32_t ext_081cad98(uint32_t, uint32_t, uint32_t, uint32_t);
@@ -121,9 +104,7 @@ L082d5858:
     fN = (int)(_res >> 31); fZ = (_res == 0);
     r2 = _res;
     { uint64_t _s = (uint64_t)(r3) + (0x00000000u) + fC;
-      _res = (uint32_t)_s; fC = (int)((_s >> 32) & 1u);
-      fV = (int)((((r3) ^ _res) & ((0x00000000u) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
+      _res = (uint32_t)_s; }
     r3 = _res;
     r4 = sh_lsr(r2, 0x00000001u);
     _res = r4;
@@ -147,9 +128,7 @@ L082d5858:
     r4 = _res;
     r3 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r3));
     { uint64_t _s = (uint64_t)(r1) + (r5) + fC;
-      _res = (uint32_t)_s; fC = (int)((_s >> 32) & 1u);
-      fV = (int)((((r1) ^ _res) & ((r5) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
+      _res = (uint32_t)_s; }
     r5 = _res;
     r7 = sh_asr(r3, 0x0000001Fu);
     _res = r7;
@@ -172,9 +151,7 @@ L082d5858:
     fN = (int)(_res >> 31); fZ = (_res == 0);
     r0 = _res;
     { uint64_t _s = (uint64_t)(r5) + (r1) + fC;
-      _res = (uint32_t)_s; fC = (int)((_s >> 32) & 1u);
-      fV = (int)((((r5) ^ _res) & ((r1) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
+      _res = (uint32_t)_s; }
     r1 = _res;
     r3 = *(uint32_t *)(_frame + 1000);
     r4 = *(uint32_t *)(_frame + 1004);

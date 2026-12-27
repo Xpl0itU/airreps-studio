@@ -119,6 +119,7 @@ def adjudicate_sized(addr_s, prior, img, md, size, trace=None):
     sc = prior.get("size_correction")
     if sc:
         size = sc.get("adjudicated_span") or size
+    ft.CURRENT_FN = (addr, size)
     orig = img[addr - FLASH: addr - FLASH + size]
     src = DECOMP / prior["probe_source"]
     cname, opt = prior["probe_semantic_build"].split("@")

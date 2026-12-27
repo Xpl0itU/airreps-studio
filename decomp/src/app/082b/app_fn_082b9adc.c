@@ -1,18 +1,22 @@
 /*
- * app_fn_082b9adc -- S865 stock function at 0x082B9ADC.
+ * app_fn_082B9ADC -- S865 stock function at 0x082B9ADC.
  *
- * C conversion (Task GJ, 2026-12-23) -- promoted to C-semantic
- * under the no-assembly rule. Acceptance is behavioural
- * equivalence on the emulator differential runner, NOT byte
- * identity.
- * Proof (ae2_probe ladder + verify_band coverage adjudication,
- * fresh Task GJ run, 2026-12-23): semantic PASS
- * (gcc13@-Os, 32 seeded cases, probe) and
- * extended differential PASS (128 seeded cases); block
- * coverage 1/1 (full).
- * Candidate generated locally by tools/gen_band.py (sim backend);
- * source of record for the proof is
- * cwork/fp-band1/sim/fn_082b9adc__082b9adc.c.
+ * C conversion (Task HM, 2026-12-27) -- promoted to
+ * C-semantic under the no-assembly rule. Acceptance is
+ * behavioural equivalence on the emulator differential
+ * runner, NOT byte identity.
+ * Proof (ae2_probe VMA runner via the wired ae2run
+ * daemon, formed-input cases, fresh Task HM run,
+ * 2026-12-27): 21 formed cases completed on
+ * the original and compared identical on the candidate
+ * (r0, r4-r11, SP, non-stack memory); cases where the
+ * original faulted or did not return were discarded as
+ * malformed, never counted. Block coverage
+ * 1/1 (full).
+ * Mechanism: promoted under the Task HM chain (see RESULTS-HM for the item census this record belongs to).
+ * Candidate generated locally by tools/gen_band.py
+ * (sim backend); source of record for the proof is
+ * cwork/hm-gen/sim/fn_082b9adc__082b9adc.c.
  */
 #include <stdint.h>
 #include <stddef.h>
@@ -136,9 +140,7 @@ L082b9adc:
     r2 = _res;
     r1 = r6 & 0xFFu;
     { uint64_t _s = (uint64_t)(r2) + (r12) + fC;
-      _res = (uint32_t)_s; fC = (int)((_s >> 32) & 1u);
-      fV = (int)((((r2) ^ _res) & ((r12) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
+      _res = (uint32_t)_s; }
     r2 = _res;
     r1 = (r1 & 0x00000001u);
     r1 = (r1 | sh_lsl(r2, 1u));

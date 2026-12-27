@@ -1,19 +1,19 @@
 /*
  * app_fn_082D5578 -- S865 stock function at 0x082D5578.
  *
- * C conversion (Task HB, 2026-12-26) -- promoted to
+ * C conversion (Task HM, 2026-12-27) -- promoted to
  * C-semantic under the no-assembly rule. Acceptance is
  * behavioural equivalence on the emulator differential
  * runner, NOT byte identity.
  * Proof (ae2_probe VMA runner via the wired ae2run
- * daemon, formed-input cases, fresh Task HB run,
- * 2026-12-26): 36 formed cases completed on
+ * daemon, formed-input cases, fresh Task HM run,
+ * 2026-12-27): 36 formed cases completed on
  * the original and compared identical on the candidate
  * (r0, r4-r11, SP, non-stack memory); cases where the
  * original faulted or did not return were discarded as
  * malformed, never counted. Block coverage
  * 11/11 (full).
- * HA production (tools/ha_produce.py): deciding cases drew produced locations of class(es): entry.
+ * Mechanism: promoted under the Task HM chain (see RESULTS-HM for the item census this record belongs to).
  * Candidate generated locally by tools/gen_band.py
  * (sim backend); source of record for the proof is
  * cwork/fv/cand/sim/fn_082d5578__082d5578.c.

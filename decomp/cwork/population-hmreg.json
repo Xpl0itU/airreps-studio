@@ -1,0 +1,176 @@
+{
+ "functions": [
+  {
+   "address": "0x081cb7c8",
+   "size": 148,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081cb7c8__081cb7c8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "regression"
+  },
+  {
+   "address": "0x081e0498",
+   "size": 288,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081e0498__081e0498.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "regression"
+  },
+  {
+   "address": "0x081f1a14",
+   "size": 402,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f1a14__081f1a14.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "regression"
+  },
+  {
+   "address": "0x0820afcc",
+   "size": 274,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0820afcc__0820afcc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 238,
+     "adjudicated_span": 274,
+     "note": "Task GJ extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "hm_item": "regression"
+  },
+  {
+   "address": "0x08222334",
+   "size": 186,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08222334__08222334.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "regression"
+  },
+  {
+   "address": "0x0823b92c",
+   "size": 122,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0823b92c__0823b92c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "regression"
+  },
+  {
+   "address": "0x08254e2c",
+   "size": 414,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08254e2c__08254e2c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "regression"
+  },
+  {
+   "address": "0x0826ed48",
+   "size": 276,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0826ed48__0826ed48.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "regression"
+  },
+  {
+   "address": "0x0828ef2c",
+   "size": 232,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0828ef2c__0828ef2c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "regression"
+  },
+  {
+   "address": "0x082a85a0",
+   "size": 178,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a85a0__082a85a0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "regression"
+  },
+  {
+   "address": "0x082ba224",
+   "size": 294,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082ba224__082ba224.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "regression"
+  },
+  {
+   "address": "0x082d04f0",
+   "size": 52,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_082d04f0__082d04f0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "regression"
+  },
+  {
+   "address": "0x082f8200",
+   "size": 146,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082f8200__082f8200.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "regression"
+  },
+  {
+   "address": "0x08346004",
+   "size": 150,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08346004__08346004.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "hm_item": "regression"
+  }
+ ]
+}

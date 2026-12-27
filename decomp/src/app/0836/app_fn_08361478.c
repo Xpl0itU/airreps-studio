@@ -1,20 +1,22 @@
 /*
  * app_fn_08361478 -- S865 stock function at 0x08361478.
  *
- * C conversion (Task FR, 2026-12-20) -- promoted to C-semantic
- * under the no-assembly rule. Acceptance is behavioural
- * equivalence on the emulator differential runner, NOT byte
- * identity.
- * Proof (ae2_probe ladder + verify_band coverage adjudication,
- * fresh Task FR run, 2026-12-20): byte ladder across GCC
- * 13.2.1 / GCC 15.2.1 / system clang / LLVM-ET 19.1.5 at
- * -Os/-O2/-O1/-O0 (no byte-identical build); semantic PASS
- * (gcc13@-Os, 32 seeded cases, probe) and
- * extended differential PASS (128 seeded cases); block
- * coverage 1/1 (full).
- * Candidate generated locally by tools/gen_band.py (sim backend);
- * source of record for the proof is
- * cwork/fp-band1/sim/fn_08361478__08361478.c.
+ * C conversion (Task HM, 2026-12-27) -- promoted to
+ * C-semantic under the no-assembly rule. Acceptance is
+ * behavioural equivalence on the emulator differential
+ * runner, NOT byte identity.
+ * Proof (ae2_probe VMA runner via the wired ae2run
+ * daemon, formed-input cases, fresh Task HM run,
+ * 2026-12-27): 21 formed cases completed on
+ * the original and compared identical on the candidate
+ * (r0, r4-r11, SP, non-stack memory); cases where the
+ * original faulted or did not return were discarded as
+ * malformed, never counted. Block coverage
+ * 1/1 (full).
+ * Mechanism: promoted under the Task HM chain (see RESULTS-HM for the item census this record belongs to).
+ * Candidate generated locally by tools/gen_band.py
+ * (sim backend); source of record for the proof is
+ * cwork/hm-gen/sim/fn_08361478__08361478.c.
  */
 #include <stdint.h>
 #include <stddef.h>
@@ -98,9 +100,7 @@ L08361478:
     fN = (int)(_res >> 31); fZ = (_res == 0);
     r4 = _res;
     { uint64_t _s = (uint64_t)(r5) + (sh_asr(r7, 31u)) + fC;
-      _res = (uint32_t)_s; fC = (int)((_s >> 32) & 1u);
-      fV = (int)((((r5) ^ _res) & ((sh_asr(r7, 31u)) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
+      _res = (uint32_t)_s; }
     r5 = _res;
     *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r2)) = r4;
     *(volatile uint32_t *)((uint8_t *)(((uint8_t *)(uintptr_t)r2)) + 4) = r5;
@@ -115,9 +115,7 @@ L08361478:
     fN = (int)(_res >> 31); fZ = (_res == 0);
     r4 = _res;
     { uint64_t _s = (uint64_t)(r5) + (sh_asr(r6, 31u)) + fC;
-      _res = (uint32_t)_s; fC = (int)((_s >> 32) & 1u);
-      fV = (int)((((r5) ^ _res) & ((sh_asr(r6, 31u)) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
+      _res = (uint32_t)_s; }
     r5 = _res;
     r0 = r3 - r1 * r0;
     *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r2)) = r4;

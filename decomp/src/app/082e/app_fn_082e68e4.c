@@ -1,28 +1,22 @@
 /*
- * app_fn_082e68e4 -- S865 stock function at 0x082E68E4.
+ * app_fn_082E68E4 -- S865 stock function at 0x082E68E4.
  *
- * C conversion (Task GJ, 2026-12-23) -- promoted to C-semantic
- * under the no-assembly rule. Acceptance is behavioural
- * equivalence on the emulator differential runner, NOT byte
- * identity.
- * Proof (ae2_probe VMA runner, formed-input cases, fresh
- * Task GJ run, 2026-12-23): the seeded flat-fill corpora
- * produced no comparable case for this record (the
- * original faults / never returns on flat inputs), or
- * left its coverage partial. Formed-input generation
- * (tools/ft_formed.py, with the Task FW build fixes, the
- * Task FY compare fixes, Task FZ joint steering and the
- * Task GI steering-vocabulary extensions enabled): the
- * input structure was derived from the function's own
- * instruction stream (4 pointer-arg accesses, 4 arg fields, 0 global fields); 31 formed
- * cases completed on the original and compared identical
- * on the candidate (r0, r4-r11, SP, non-stack memory);
- * cases where the original faulted or did not return
- * were discarded as malformed, never counted. Block
- * coverage 3/3 (full).
- * Candidate generated locally by tools/gen_band.py (sim backend);
- * source of record for the proof is
- * cwork/fp-band1/sim/fn_082e68e4__082e68e4.c.
+ * C conversion (Task HM, 2026-12-27) -- promoted to
+ * C-semantic under the no-assembly rule. Acceptance is
+ * behavioural equivalence on the emulator differential
+ * runner, NOT byte identity.
+ * Proof (ae2_probe VMA runner via the wired ae2run
+ * daemon, formed-input cases, fresh Task HM run,
+ * 2026-12-27): 31 formed cases completed on
+ * the original and compared identical on the candidate
+ * (r0, r4-r11, SP, non-stack memory); cases where the
+ * original faulted or did not return were discarded as
+ * malformed, never counted. Block coverage
+ * 3/3 (full).
+ * Mechanism: promoted under the Task HM chain (see RESULTS-HM for the item census this record belongs to).
+ * Candidate generated locally by tools/gen_band.py
+ * (sim backend); source of record for the proof is
+ * cwork/hm-gen/sim/fn_082e68e4__082e68e4.c.
  */
 #include <stdint.h>
 #include <stddef.h>
@@ -146,9 +140,7 @@ L082e68e4:
     fN = (int)(_res >> 31); fZ = (_res == 0);
     r11 = _res;
     { int64_t _d = (int64_t)(r5) - (r1) - (1 - fC);
-      _res = (uint32_t)_d; fC = (_d >= 0);
-      fV = (int)((((r5) ^ (r1)) & ((r5) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
+      _res = (uint32_t)_d; }
     r5 = _res;
     r2 = 0x04E2u;
     r3 = 0x00000000u;

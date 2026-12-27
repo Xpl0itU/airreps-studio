@@ -1,0 +1,40 @@
+/*
+ * fn_082953ac — S865 CM4 image, flash 0x082953AC, 5100 bytes.
+ * GENERATED candidate (tools/gen_band.py, sim backend) from
+ * the original:
+ *   0x082953ac  b.w #0x8296794
+ *   0x08296794  ldr r0, [pc, #0]
+ *   0x08296796  bx lr
+ * Proof decides: this file converts nothing until the ae2_probe
+ * ladder records C-byte or C-semantic for it.
+ */
+#include <stdint.h>
+#include <stddef.h>
+
+uint32_t fn_082953ac(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+{
+    uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
+    uint32_t r4 = 0;
+    uint32_t r5 = 0;
+    uint32_t r6 = 0;
+    uint32_t r7 = 0;
+    uint32_t r8 = 0;
+    uint32_t r9 = 0;
+    uint32_t r10 = 0;
+    uint32_t r11 = 0;
+    uint32_t r12 = 0;
+    uint32_t lr_ = 0, _res = 0;
+    uintptr_t _ea = 0; (void)_ea;
+    int fN = 0, fZ = 0, fC = 0, fV = 0;
+    int fpN = 0, fpZ = 0, fpC = 0, fpV = 0;
+    uint8_t _frame[2048];
+    for (volatile uint8_t *_p = _frame; _p < _frame + 1024; _p++) *_p = 0;
+    (void)_frame; (void)lr_;
+    goto L082953ac;
+L082953ac:
+    goto L08296794;
+L08296794:
+    r0 = 0x0832E4DCu;
+    return r0;
+    return r0;
+}
