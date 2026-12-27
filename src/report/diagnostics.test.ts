@@ -640,8 +640,8 @@ describe("collectDiagnostics: addresses the app was told about", () => {
       "055b100000210d4201021a045d012b0100013c02",
       // How nods are corrected (v1.8T8 for S705): side, formula, right, left, calm, movements.
       "055b0c0000210d430101010fdd08d600",
-      // A step of two connected devices (v1.8T10 for S705), and what Studio sent for the round.
-      "055b140000210d4401071027000501002e79a58500320103",
+      // A step of two connected devices (v1.8T11 for S705), and what Studio sent for the round.
+      "055b140000210d4402071027000501002e79e5c5007f0103",
       "055a080000210f210000d100",
     ];
     lines.forEach((hex, i) => log.packet({ ts: NOW + i, dir: "rx", cmd: 0x2100, hex, proto: "race" }));

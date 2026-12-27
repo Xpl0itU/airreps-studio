@@ -652,10 +652,10 @@ describe("Lab", () => {
     await close();
   });
 
-  it("measures two devices on the one test build that can, and sends the measurement along", async () => {
+  it("tries repairs for two devices on the one test build that has them, and sends the measurement along", async () => {
     for (const width of [320, 1280]) {
       const phone = width < 700;
-      const { page, errors, close } = await openStudio({ demo: "705.59-t10", tab: "lab", width, height: 800, touch: phone });
+      const { page, errors, close } = await openStudio({ demo: "705.59-t11", tab: "lab", width, height: 800, touch: phone });
       const bodies: string[] = [];
       await page.route("https://reports.airpodsreplicas.com/**", (route) => {
         const headers = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type" };
@@ -672,9 +672,9 @@ describe("Lab", () => {
       await expect.poll(count, until).toBeGreaterThan(0);
       expect(await page.getByRole("radio", { name: /^Round/, checked: true }).count()).toBe(0);
 
-      // The demo ends round 4 with one silent earbud. Studio asks once and then says so.
-      await page.getByRole("radio", { name: /^Round 4/ }).check();
-      await page.getByText(/^The two earbuds follow different devices/).waitFor();
+      // The demo ends round 2 with one silent earbud. Studio asks once and then says so.
+      await page.getByRole("radio", { name: /^Round 2/ }).check();
+      await page.getByText(/^The other earbud isn’t connected to the device/).waitFor();
       await button(page, "lab.two.heard.oneSide").click();
       await page.getByText(/^Noted at \d\d:\d\d:\d\d: Only one earbud played$/).waitFor();
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -699,12 +699,12 @@ describe("Lab", () => {
       const file = await saving;
       expect(file.suggestedFilename()).toMatch(/^airreps-two-devices-\d{8}-\d{4}\.txt$/);
       const saved = readFileSync(await file.path(), "utf8");
-      expect(saved).toMatch(/\| Round 4: A on, B on\n/);
+      expect(saved).toMatch(/\| Round 2: A on, B off\n/);
       expect(saved).toMatch(/\| HEARD: only one earbud played\n/);
 
       await button(page, "lab.two.send").click();
       const dialog = page.getByRole("dialog");
-      expect(await dialog.locator("textarea").inputValue()).toBe("Result of the two devices test. Rounds: 4.");
+      expect(await dialog.locator("textarea").inputValue()).toBe("Result of the two devices test. Rounds: 2.");
       expect(await dialog.getByRole("checkbox", { name: EN["reports2.measurement.label"] }).isChecked()).toBe(true);
       await dialog.getByRole("button", { name: EN["reports2.measurement.show"] }).click();
       const shown = await dialog.getByLabel(EN["reports2.measurement.aria"]).innerText();

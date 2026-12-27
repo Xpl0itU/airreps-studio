@@ -251,8 +251,10 @@ describe("a test build", () => {
     for (const old of [".8T8", ".9T1"]) {
       expect(page(await earbuds({ firmwareVersion: `V310.1.705.59.ULTRA.v1${old}` })), old).toContain("Get ULTRA 1.9.0");
     }
-    // That one is only for nods and Test 10 only measures, so they stay as they are.
-    for (const current of [".9.0", ".8T10"]) {
+    // Studio's page for two devices works with Test 11 only.
+    expect(page(await earbuds({ firmwareVersion: "V310.1.705.59.ULTRA.v1.8T10" }))).toContain("Get ULTRA 1.8 Test 11");
+    // One is only for nods and the other for two devices, so they stay as they are.
+    for (const current of [".9.0", ".8T11"]) {
       const html = page(await earbuds({ firmwareVersion: `V310.1.705.59.ULTRA.v1${current}` }));
       expect(html, current).toContain("Go back to ULTRA 1.8.0");
       expect(html, current).not.toContain(`>${en["fw.status.get"]}<`);

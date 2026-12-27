@@ -111,19 +111,21 @@ describe("recommendation", () => {
     // The release they were tests of is out.
     for (const test of ["1.8T5", "1.8T4", "1.8T1", "1.7T1"]) expect(state(s705, `V310.1.705.59.ULTRA.v${test}`), test).toBe("update");
     // These have something that didn't become part of it, so they are still in the list.
-    for (const test of [10, 6]) {
+    for (const test of [11, 6]) {
       expect(recommendFor(s705, `V310.1.705.59.ULTRA.v1.8T${test}`), String(test)).toEqual({
         state: "testing",
         build: pick,
         test: build(`s705-705.59-ultra-v180t${test}-tester`),
       });
     }
-    // Another test build took this one's place, so the release would take the correction for nods away.
-    expect(recommendFor(s705, "V310.1.705.59.ULTRA.v1.8T8")).toEqual({
-      state: "testing",
-      build: pick,
-      test: COMMUNITY_FIRMWARES.find((b) => b.id === "s705-705.59-ultra-v180t8-tester")!,
-    });
+    // Another test build took their place, so the release would take away what they are for.
+    for (const test of [8, 10]) {
+      expect(recommendFor(s705, `V310.1.705.59.ULTRA.v1.8T${test}`), String(test)).toEqual({
+        state: "testing",
+        build: pick,
+        test: COMMUNITY_FIRMWARES.find((b) => b.id === `s705-705.59-ultra-v180t${test}-tester`)!,
+      });
+    }
     expect(recommendFor(s865, "V310.1.865.10.ULTRA.v1.8T5")).toEqual({
       state: "testing",
       build: ultra,

@@ -858,7 +858,7 @@ export const S705_ULTRA_V190_BUILD = {
 /**
  * Measuring build for Pro 2 V5.3 TB (S705), next to `S705_ULTRA_V180_BUILD`: its code, plus a line `0D 44`
  * for every step of the connected devices. The two changes of `S705_ULTRA_V180_TEST9_BUILD` are in it too,
- * switched off until Studio switches them on one by one (`src/lib/twoDevices.ts`). It is there to find
+ * switched off until Studio switches them on one by one. It is there to find
  * out why switching goes wrong on real pairs (#80, #84), and will not become a release.
  * The earbuds report `V310.1.705.59.ULTRA.v1.8T10`. Never run on real earbuds when it was added.
  */
@@ -867,6 +867,22 @@ export const S705_ULTRA_V180_TEST10_BUILD = {
   fileSha256: "405baaaf0ac83f63a9c56f7a6540df54f6f8c3a54c8ddf8c29a95aee564b7a33",
   headerSha256: "a41cd777bedb5b02f9ec87e61f17059ef660dd558c63026fbf07f0ab6dce76fb",
   cm4Sha256: "6844a217aa661275d0e172d135b09eb121485513da4b56e7764a6e1996cea6bd",
+  rofsSha256: S705_ULTRA_V170_BUILD.rofsSha256,
+} as const;
+
+/**
+ * Test build for Pro 2 V5.3 TB (S705) in place of `S705_ULTRA_V180_TEST10_BUILD`, after what that one
+ * measured (#84): v1.8.0 with a longer line `0D 44` and two repairs for two devices, both off until Studio
+ * switches them on (`src/lib/twoDevices.ts`). For room it lost the Apple TV level of
+ * `S705_ULTRA_V180_TEST5_BUILD`, so an Apple TV behaves as with `S705_ULTRA_V180_TEST4_BUILD`. It will not
+ * become a release as it is. The earbuds report `V310.1.705.59.ULTRA.v1.8T11`. Never run on real earbuds
+ * when it was added.
+ */
+export const S705_ULTRA_V180_TEST11_BUILD = {
+  file: "V310.1.705.59_ultra_v1.8T11_TEST11_fota.bin",
+  fileSha256: "a110f0246088fe882d66a9cbc9ec9ee5d3dda2c04ab3b47d80a16d52d5633287",
+  headerSha256: "0c866fdc7e314d60280e48bd059c165b6b854e66015dcd19805f24d33eb66d11",
+  cm4Sha256: "bd42fcf486f3b589b8fad1bb27a7ff37a894000d53e869d312f31e2691a99aa3",
   rofsSha256: S705_ULTRA_V170_BUILD.rofsSha256,
 } as const;
 
@@ -1093,6 +1109,32 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     benefits: ["nodCorrection", "appleTvVolume", "recordsAtOnce", "twoAppleDevices"],
   },
   {
+    id: "s705-705.59-ultra-v180t11-tester",
+    modelId: "pro2-v53-tb",
+    version: "V310.1.705.59.ULTRA.v1.8T11 (ULTRA v1.8.0 · Test 11)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["310.1.705.59"] },
+    advisories: ["testerBuild", "appleTvFullVolume"],
+    sha256: S705_ULTRA_V180_TEST11_BUILD.headerSha256,
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x00195000,
+        sha256: S705_ULTRA_V180_TEST11_BUILD.cm4Sha256,
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256: S705_ULTRA_V180_TEST11_BUILD.rofsSha256,
+      },
+    },
+    bundledUrl: `./firmware/${S705_ULTRA_V180_TEST11_BUILD.file}?v=${S705_ULTRA_V180_TEST11_BUILD.headerSha256.slice(0, 8)}`,
+    chimePreviews: V170_CHIMES,
+    benefits: ["twoDevicesLog", "appleTvVolume", "recordsAtOnce", "twoAppleDevices"],
+  },
+  {
     id: "s705-705.59-ultra-v180t10-tester",
     modelId: "pro2-v53-tb",
     version: "V310.1.705.59.ULTRA.v1.8T10 (ULTRA v1.8.0 · Test 10)",
@@ -1102,6 +1144,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["310.1.705.59"] },
     // One owner, 2026-12-27 (#84, 8126619922, AR-PA8DBR): all four rounds, no line lost.
     advisories: ["testerBuildOne"],
+    supersededBy: "s705-705.59-ultra-v180t11-tester",
     sha256: S705_ULTRA_V180_TEST10_BUILD.headerSha256,
     activePartitions: {
       cm4: {

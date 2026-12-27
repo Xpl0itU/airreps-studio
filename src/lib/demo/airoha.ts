@@ -34,7 +34,7 @@ export type DemoFirmwareProfile =
   | "705.59-ultra"
   | "705.59-t8"
   | "705.59-v190"
-  | "705.59-t10"
+  | "705.59-t11"
   | "505.190";
 
 const NO_NOD = { upright: 0, right: 0, left: 0 };
@@ -159,7 +159,7 @@ export class DemoTransport implements ByteTransport {
   private nodSaveFailed = false;
   /** Test hook: head movements sent between two commands. 0: the iPhone does not ask for any. */
   headMovements = 214;
-  /** Two devices taking turns, as ULTRA v1.8T10 for S705 reports it. */
+  /** Two devices taking turns, as ULTRA v1.8T11 for S705 reports it. */
   readonly twoDevices = new TwoDevicesDemo((payload) =>
     this.emit(buildRaceFrame(RACE_CMD.YFY_VENDOR, payload, RACE_TYPE_RESPONSE)),
   );
@@ -321,8 +321,8 @@ export class DemoTransport implements ByteTransport {
                   ? "V310.1.705.59.ULTRA.v1.8T8"
                   : profile === "705.59-v190"
                   ? "V310.1.705.59.ULTRA.v1.9.0"
-                  : profile === "705.59-t10"
-                    ? "V310.1.705.59.ULTRA.v1.8T10"
+                  : profile === "705.59-t11"
+                    ? "V310.1.705.59.ULTRA.v1.8T11"
                     : "V310.1.865.10";
     this.nvkeys.set(0xfc06, enc.encode(fwTag));
     const defaultName = isS705 || isS505 ? "AirPods Pro" : "AirPods Pro 3";
@@ -347,7 +347,7 @@ export class DemoTransport implements ByteTransport {
       "705.59-ultra": "s705-705.59-ultra-v180",
       "705.59-t8": "s705-705.59-ultra-v180t8-tester",
       "705.59-v190": "s705-705.59-ultra-v190",
-      "705.59-t10": "s705-705.59-ultra-v180t10-tester",
+      "705.59-t11": "s705-705.59-ultra-v180t11-tester",
     };
     const entryId = catalogIdByProfile[profile];
     if (entryId) {
@@ -434,7 +434,7 @@ export class DemoTransport implements ByteTransport {
           id === TEST_SETTING_ID &&
           ((this.profile === "705.59-t8" && val <= 0xc0 && this.nodCommand(val)) ||
             (this.profile === "705.59-v190" && this.nodCommand(val)) ||
-            (this.profile === "705.59-t10" && this.twoDevices.command(val)));
+            (this.profile === "705.59-t11" && this.twoDevices.command(val)));
         // Simulate unpatched 865.10 ignoring popup flag writes!
         const ignored = isTest || (this.profile === "865.10" && id === 3);
         if (!ignored && id > 0 && id < this.settings.length) {

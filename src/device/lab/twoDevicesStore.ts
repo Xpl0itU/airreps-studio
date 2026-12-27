@@ -5,7 +5,7 @@
  *
  * Studio itself says as little as possible, so that it does not disturb what is measured. It sends a
  * round when one is chosen, again when the earbuds turn out to have forgotten it, and one question when
- * the two earbuds seem to follow different devices.
+ * the other earbud seems to have no link to the sound.
  */
 import { useSyncExternalStore } from "react";
 import { oneAtATime } from "../../controls/deviceValue";
@@ -39,10 +39,11 @@ export const HEARD = {
   gap: "the music paused for a moment",
   silent: "no sound",
   oneSide: "only one earbud played",
+  itself: "something played or paused by itself",
 } as const;
 export type Heard = keyof typeof HEARD;
 
-/** The two earbuds may differ this long while the sound moves from one device to the other. */
+/** The other earbud may be without the sound this long while the sound moves from one device to the other. */
 const APART_MS = 1000;
 
 export interface TwoDevicesState {
@@ -172,7 +173,7 @@ function productsAfter(before: TwoDevicesState, line: TwoDevicesLine): readonly 
 }
 
 /**
- * Listens until the returned function is called. What was chosen before goes to the earbuds again:
+ * Listens until the returned function is called. What was chosen before goes to the earbuds again when
  * they have forgotten it in the case. Quiet when that fails, the page shows what they really have.
  */
 export function watchTwoDevices(session: YfySession, updateRuns: () => boolean): () => void {
@@ -213,7 +214,7 @@ export function watchTwoDevices(session: YfySession, updateRuns: () => boolean):
     // Another earbud has another clock.
     if (!measurement.add(line, frame.payload, at)) apartSince = null;
     const apart = followApart(line);
-    if (apart && !before.apart) note("The two earbuds follow different devices for more than a second");
+    if (apart && !before.apart) note("The other earbud is not linked to the sound for more than a second");
     update(session, { last: { line, at }, products: productsAfter(before, line), apart });
     // The other earbud is the main one now, or it was in the case: its own switches count.
     const after = stateOf(session);
@@ -229,7 +230,8 @@ export function watchTwoDevices(session: YfySession, updateRuns: () => boolean):
   if (measurement.lines && !key) note("These may be other earbuds than before");
   offerMeasurement(() => measured(ATTACHMENT_KINDS.measurement.maxBytes));
   update(session, {});
-  quietly(() => sendRoundAgain(session));
+  // Switching Bluetooth off at the computer ends the connection, but the earbuds go on with the round.
+  if (stateOf(session).round) quietly(() => askTwoDevices(session));
 
   return () => {
     stopListening();

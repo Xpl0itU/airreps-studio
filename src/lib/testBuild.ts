@@ -25,5 +25,5 @@ const isVersion =
 // Here and not with their commands: Studio asks this for every pair that connects.
 /** ULTRA v1.8T8, v1.9T1 and v1.9.0 for Pro 2 V5.3 TB (S705), which correct nods: `nodCorrection.ts`. */
 export const isNodTestBuild = isVersion(/^V?310\.1\.705\.59\.ULTRA\.v1\.(8T8|9T1|9\.0)$/i);
-/** ULTRA v1.8T10 for the same earbuds, which measures two devices: `twoDevices.ts`. */
-export const isTwoDevicesBuild = isVersion(/^V?310\.1\.705\.59\.ULTRA\.v1\.8T10$/i);
+/** ULTRA v1.8T11 for the same earbuds, which tries two repairs for two devices: `twoDevices.ts`. */
+export const isTwoDevicesBuild = isVersion(/^V?310\.1\.705\.59\.ULTRA\.v1\.8T11$/i);
