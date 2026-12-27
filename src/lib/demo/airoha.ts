@@ -153,9 +153,9 @@ export class DemoTransport implements ByteTransport {
    * Unlike `nod`, the case doesn't clear it.
    */
   readonly savedNod = { own: { ...NO_NOD }, other: { ...NO_NOD } };
-  /** Test hook: the memory can't be written. */
+  /** Test hook: the memory of the earbud that answers can't be written. */
   nodSaveFails = false;
-  /** How the last attempt went. The earbuds keep saying so until the next one. */
+  /** How its last attempt went. It keeps saying so until the next one. */
   private nodSaveFailed = false;
   /** Test hook: head movements sent between two commands. 0: the iPhone does not ask for any. */
   headMovements = 214;
@@ -262,13 +262,13 @@ export class DemoTransport implements ByteTransport {
     }
     const flags = (saved: typeof NO_NOD) =>
       (saved.upright || saved.right || saved.left ? 1 : 0) |
-      (saved.upright === nod.upright && saved.right === nod.right && saved.left === nod.left ? 2 : 0) |
-      (this.nodSaveFailed ? 0x80 : 0);
-    say(flags(savedNod.own), 0xff);
+      (saved.upright === nod.upright && saved.right === nod.right && saved.left === nod.left ? 2 : 0);
+    const own = flags(savedNod.own) | (this.nodSaveFailed ? 0x80 : 0);
+    say(own, 0xff);
     if (value >= 0xc0 && this.peerConnected) {
       savedNod.other = { ...savedNod.own };
       // The other earbud answers a moment later, and the line comes again with its part.
-      setTimeout(() => say(flags(savedNod.own), flags(savedNod.other)), 30);
+      setTimeout(() => say(own, flags(savedNod.other)), 30);
     }
     return true;
   }
