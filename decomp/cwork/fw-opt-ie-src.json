@@ -1,0 +1,15 @@
+{
+ "comment": "Task IE source-level variants (one per record, recorded config gcc13@-Os): hand-minimised renders for 0x081cf478 and 0x081e6378, whose config sweeps shrank nothing.",
+ "records": [
+  {
+   "address": "0x081cf478",
+   "build": "gcc13@-Os",
+   "variant_source": "/home/hatch/workspace/airreps/fork-rewrite/decomp/cwork/ie-variants/fn_081cf478.c"
+  },
+  {
+   "address": "0x081e6378",
+   "build": "gcc13@-Os",
+   "variant_source": "/home/hatch/workspace/airreps/fork-rewrite/decomp/cwork/ie-variants/fn_081e6378.c"
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "0x081e6378": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task IE fw-opt source-variant keep (hand-minimised render, gcc13@-Os): daemon verdict C-semantic, 103 comparable, 0 failures, blocks 8/8, candidate .text 180 -> 124 B (config sweep shrank nothing: gcc15@-Os 184, gcc13@-O2 188, gcc15@-O2 204; llvm-et@-Os not applicable under the standing recipe)",
+  "census_row": true,
+  "source": "src/app/081e/app_fn_081e6378.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "by": "Task IE",
+  "date": "2026-12-27"
+ },
+ "0x081e6658": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task IE fw-opt config keep (gcc13@-Os -> gcc15@-Os): daemon verdict C-semantic, 36 comparable, 0 failures, blocks 6/6, candidate .text 296 -> 292 B",
+  "census_row": true,
+  "source": "src/app/081e/app_fn_081e6658.c",
+  "probe_semantic_build": "gcc15@-Os",
+  "by": "Task IE",
+  "date": "2026-12-27"
+ },
+ "0x082665ee": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task IE fw-opt config keep (gcc13@-Os -> gcc15@-Os): daemon verdict C-semantic, 9 comparable, 0 failures, blocks 9/9, candidate .text 204 -> 202 B",
+  "census_row": true,
+  "source": "src/app/0826/app_fn_082665ee.c",
+  "probe_semantic_build": "gcc15@-Os",
+  "by": "Task IE",
+  "date": "2026-12-27"
+ },
+ "0x0830a0c0": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task IE fw-opt config keep (gcc13@-Os -> gcc13@-O2): daemon verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 34 -> 28 B (gcc15@-O2 also 28 B; gcc13@-O2 recorded)",
+  "census_row": true,
+  "source": "src/app/0830/app_fn_0830a0c0.c",
+  "probe_semantic_build": "gcc13@-O2",
+  "by": "Task IE",
+  "date": "2026-12-27"
+ },
+ "0x081cf478": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task IE fw-opt source-variant keep (hand-minimised render, gcc13@-Os): daemon verdict C-semantic, 36 comparable, 0 failures, blocks 3/3, candidate .text 52 -> 20 B (config sweep: 52 B at gcc15@-Os, gcc13@-O2 and gcc15@-O2 alike)",
+  "census_row": true,
+  "source": "src/app/081c/app_fn_081cf478.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "by": "Task IE",
+  "date": "2026-12-27"
+ },
+ "0x08308e80": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task IE fw-opt config keep (gcc13@-Os -> gcc13@-O2): daemon verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 34 -> 28 B (gcc15@-O2 also 28 B; gcc13@-O2 recorded)",
+  "census_row": true,
+  "source": "src/app/0830/app_fn_08308e80.c",
+  "probe_semantic_build": "gcc13@-O2",
+  "by": "Task IE",
+  "date": "2026-12-27"
+ },
+ "0x081e9310": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task IE fw-opt config keep (gcc13@-Os -> gcc13@-O2): daemon verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 42 -> 40 B",
+  "census_row": true,
+  "source": "src/app/081e/app_fn_081e9310.c",
+  "probe_semantic_build": "gcc13@-O2",
+  "by": "Task IE",
+  "date": "2026-12-27"
+ },
+ "0x08309fb0": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task IE fw-opt config keep (gcc13@-Os -> gcc13@-O2): daemon verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 34 -> 28 B (gcc15@-O2 also 28 B; gcc13@-O2 recorded)",
+  "census_row": true,
+  "source": "src/app/0830/app_fn_08309fb0.c",
+  "probe_semantic_build": "gcc13@-O2",
+  "by": "Task IE",
+  "date": "2026-12-27"
+ },
+ "0x0830a390": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task IE fw-opt config keep (gcc13@-Os -> gcc13@-O2): daemon verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 34 -> 28 B (gcc15@-O2 also 28 B; gcc13@-O2 recorded)",
+  "census_row": true,
+  "source": "src/app/0830/app_fn_0830a390.c",
+  "probe_semantic_build": "gcc13@-O2",
+  "by": "Task IE",
+  "date": "2026-12-27"
+ }
+}

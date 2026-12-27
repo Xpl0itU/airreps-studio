@@ -1,0 +1,55 @@
+{
+ "comment": "Task IE config sweep: variant gcc15@-O2 vs recorded gcc13@-Os",
+ "records": [
+  {
+   "address": "0x081e6378",
+   "build": "gcc13@-Os",
+   "variant_build": "gcc15@-O2"
+  },
+  {
+   "address": "0x081e6658",
+   "build": "gcc13@-Os",
+   "variant_build": "gcc15@-O2"
+  },
+  {
+   "address": "0x082665ee",
+   "build": "gcc13@-Os",
+   "variant_build": "gcc15@-O2"
+  },
+  {
+   "address": "0x081cee50",
+   "build": "gcc13@-Os",
+   "variant_build": "gcc15@-O2"
+  },
+  {
+   "address": "0x0830a0c0",
+   "build": "gcc13@-Os",
+   "variant_build": "gcc15@-O2"
+  },
+  {
+   "address": "0x081cf478",
+   "build": "gcc13@-Os",
+   "variant_build": "gcc15@-O2"
+  },
+  {
+   "address": "0x08308e80",
+   "build": "gcc13@-Os",
+   "variant_build": "gcc15@-O2"
+  },
+  {
+   "address": "0x081e9310",
+   "build": "gcc13@-Os",
+   "variant_build": "gcc15@-O2"
+  },
+  {
+   "address": "0x08309fb0",
+   "build": "gcc13@-Os",
+   "variant_build": "gcc15@-O2"
+  },
+  {
+   "address": "0x0830a390",
+   "build": "gcc13@-Os",
+   "variant_build": "gcc15@-O2"
+  }
+ ]
+}

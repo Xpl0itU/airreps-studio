@@ -1,0 +1,41 @@
+{
+ "comment": "Task IE keeps of record: per-record build configs after the fw-opt pass (config keeps name their new config; source-variant keeps stay at gcc13@-Os). See RESULTS-IE.md.",
+ "records": [
+  {
+   "address": "0x081e6378",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x081e6658",
+   "build": "gcc15@-Os"
+  },
+  {
+   "address": "0x082665ee",
+   "build": "gcc15@-Os"
+  },
+  {
+   "address": "0x0830a0c0",
+   "build": "gcc13@-O2"
+  },
+  {
+   "address": "0x081cf478",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x08308e80",
+   "build": "gcc13@-O2"
+  },
+  {
+   "address": "0x081e9310",
+   "build": "gcc13@-O2"
+  },
+  {
+   "address": "0x08309fb0",
+   "build": "gcc13@-O2"
+  },
+  {
+   "address": "0x0830a390",
+   "build": "gcc13@-O2"
+  }
+ ]
+}
