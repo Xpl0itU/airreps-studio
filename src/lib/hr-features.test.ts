@@ -397,10 +397,11 @@ describe("HR (BullSuper) full command suite against HrDemoTransport", () => {
     await vi.advanceTimersByTimeAsync(1_800 + 720);
     expect(sent).toEqual(["AT+CB", "AT+CB"]);
     transport.push("CB=05E,1");
-    await vi.advanceTimersByTimeAsync(1_500);
-    transport.push("VER=1.2.3");
+    await vi.advanceTimersByTimeAsync(1_200);
+    transport.push("VER=A5G_BY_G23_M05_ST_100");
     await vi.advanceTimersByTimeAsync(20_000);
-    expect(await handshake).toMatchObject({ info: { chipCode: "05E", chipset: "hr" } });
+    // The version names the board, which decides what updates fit. So Studio waits for it.
+    expect(await handshake).toMatchObject({ info: { chipCode: "05E", otaVersion: "A5G_BY_G23_M05_ST_100" } });
     await hr.close();
   });
 

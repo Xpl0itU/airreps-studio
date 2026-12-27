@@ -605,6 +605,10 @@ export class HrClient {
       if (raw === null) this.unanswered.set(key, 1);
       take(key, raw);
     }
+    // It names the board, which decides what updates fit, and there is no way to ask for it.
+    for (let waited = 0; !this.kvCache.has("VER") && waited < 1500; waited += 50) {
+      await new Promise((r) => setTimeout(r, 50));
+    }
     // YES last: it decides when the two disagree.
     for (const key of ["VAD", "HEAD", "NO", "YES"]) take(key, this.kvCache.get(key));
 
