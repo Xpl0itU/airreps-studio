@@ -3928,10 +3928,10 @@
  "0x081ceac8": {
   "address": 136112840,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 91 comparable, 0 failures, blocks 5/5, candidate .text 104 -> 64 B; rewrite holds the standing exactly (baseline 91 comparable, 0 failures, blocks 5/5)",
    "source": "src/app/081c/app_fn_081ceac8.c"
   },
   "caller_count": 1,
@@ -10939,10 +10939,10 @@
  "0x081d7460": {
   "address": 136148064,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 88 -> 58 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1)",
    "source": "src/app/081d/app_fn_081d7460.c"
   },
   "caller_count": 1,
@@ -11394,10 +11394,10 @@
  "0x081d7d6e": {
   "address": 136150382,
   "c_conversion": {
-   "by": "Task HM",
+   "by": "Task IJ",
    "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task HM)",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, candidate .text 34 -> 2 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1)",
    "source": "src/app/081d/app_fn_081d7d6e.c"
   },
   "caller_count": 0,
@@ -23784,11 +23784,10 @@
  "0x081e6378": {
   "address": 136209272,
   "c_conversion": {
-   "by": "Task IE",
+   "by": "Task IJ",
    "date": "2026-12-27",
    "form": "C-semantic",
-   "probe_semantic_build": "gcc13@-Os",
-   "proof": "PROMOTE C-semantic: standing restated under Task IE fw-opt source-variant keep (hand-minimised render, gcc13@-Os): daemon verdict C-semantic, 103 comparable, 0 failures, blocks 8/8, candidate .text 180 -> 124 B (config sweep shrank nothing: gcc15@-Os 184, gcc13@-O2 188, gcc15@-O2 204; llvm-et@-Os not applicable under the standing recipe)",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (driver route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 8/8, candidate .text 124 -> 124 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 8/8)",
    "source": "src/app/081e/app_fn_081e6378.c"
   },
   "caller_count": 1,
@@ -25784,10 +25783,10 @@
  "0x081e95cc": {
   "address": 136222156,
   "c_conversion": {
-   "by": "Task GC",
-   "date": "2026-12-22",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 45 comparable, 0 failures, blocks 8/8, candidate .text 192 -> 172 B; rewrite holds the standing exactly (baseline 45 comparable, 0 failures, blocks 8/8)",
    "source": "src/app/081e/app_fn_081e95cc.c"
   },
   "caller_count": 0,
@@ -27873,10 +27872,10 @@
  "0x081ec070": {
   "address": 136233072,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 30 comparable, 0 failures, blocks 7/7, candidate .text 124 -> 82 B; rewrite holds the standing exactly (baseline 30 comparable, 0 failures, blocks 7/7)",
    "source": "src/app/081e/app_fn_081ec070.c"
   },
   "caller_count": 1,
@@ -44969,10 +44968,10 @@
  "0x082006a4": {
   "address": 136316580,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain)",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 83 comparable, 0 failures, blocks 20/20, candidate .text 652 -> 628 B; rewrite holds the standing exactly (baseline 83 comparable, 0 failures, blocks 20/20)",
    "source": "src/app/0820/app_fn_082006a4.c"
   },
   "caller_count": 1,
@@ -49573,10 +49572,10 @@
  "0x082075e8": {
   "address": 136345064,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 79 comparable, 0 failures, blocks 5/5, candidate .text 152 -> 120 B; rewrite holds the standing exactly (baseline 79 comparable, 0 failures, blocks 5/5)",
    "source": "src/app/0820/app_fn_082075e8.c"
   },
   "caller_count": 1,
@@ -50452,10 +50451,10 @@
  "0x082091d8": {
   "address": 136352216,
   "c_conversion": {
-   "by": "Task GC",
-   "date": "2026-12-22",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 80 comparable, 0 failures, blocks 3/3, candidate .text 92 -> 60 B; rewrite holds the standing exactly (baseline 80 comparable, 0 failures, blocks 3/3)",
    "source": "src/app/0820/app_fn_082091d8.c"
   },
   "caller_count": 0,
@@ -51278,10 +51277,10 @@
  "0x08209fbc": {
   "address": 136355772,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain)",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 114 comparable, 0 failures, blocks 15/15, candidate .text 360 -> 316 B; rewrite holds the standing exactly (baseline 114 comparable, 0 failures, blocks 15/15)",
    "source": "src/app/0820/app_fn_08209fbc.c"
   },
   "caller_count": 1,
@@ -52615,10 +52614,10 @@
  "0x0820c358": {
   "address": 136364888,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 4/4, candidate .text 164 -> 144 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 4/4)",
    "source": "src/app/0820/app_fn_0820c358.c"
   },
   "caller_count": 1,
@@ -64601,10 +64600,10 @@
  "0x0821e0c0": {
   "address": 136437952,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, candidate .text 88 -> 60 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1)",
    "source": "src/app/0821/app_fn_0821e0c0.c"
   },
   "caller_count": 0,
@@ -66811,10 +66810,10 @@
  "0x082201ac": {
   "address": 136446380,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 8 comparable, 0 failures, blocks 8/8, candidate .text 324 -> 220 B; rewrite holds the standing exactly (baseline 8 comparable, 0 failures, blocks 8/8)",
    "source": "src/app/0822/app_fn_082201ac.c"
   },
   "caller_count": 1,
@@ -66971,10 +66970,10 @@
  "0x08220810": {
   "address": 136448016,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain)",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 105 comparable, 0 failures, blocks 10/10, candidate .text 340 -> 308 B; rewrite holds the standing exactly (baseline 105 comparable, 0 failures, blocks 10/10)",
    "source": "src/app/0822/app_fn_08220810.c"
   },
   "caller_count": 1,
@@ -79799,10 +79798,10 @@
  "0x08238dbc": {
   "address": 136547772,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 21 comparable, 0 failures, blocks 5/5, candidate .text 244 -> 212 B; rewrite holds the standing exactly (baseline 21 comparable, 0 failures, blocks 5/5)",
    "source": "src/app/0823/app_fn_08238dbc.c"
   },
   "caller_count": 0,
@@ -81456,10 +81455,10 @@
  "0x0823abf4": {
   "address": 136555508,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 9/9, candidate .text 100 -> 56 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 9/9)",
    "source": "src/app/0823/app_fn_0823abf4.c"
   },
   "caller_count": 1,
@@ -89887,10 +89886,10 @@
  "0x082454dc": {
   "address": 136598748,
   "c_conversion": {
-   "by": "Task FZ",
-   "date": "2026-12-22",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 38 comparable, 0 failures, blocks 6/6, candidate .text 192 -> 144 B; rewrite holds the standing exactly (baseline 38 comparable, 0 failures, blocks 6/6)",
    "source": "src/app/0824/app_fn_082454dc.c"
   },
   "caller_count": 1,
@@ -90139,10 +90138,10 @@
  "0x08245a30": {
   "address": 136600112,
   "c_conversion": {
-   "by": "Task GE",
-   "date": "2026-12-23",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 54 comparable, 0 failures, blocks 4/4, candidate .text 192 -> 152 B; rewrite holds the standing exactly (baseline 54 comparable, 0 failures, blocks 4/4)",
    "source": "src/app/0824/app_fn_08245a30.c"
   },
   "caller_count": 0,
@@ -91835,10 +91834,10 @@
  "0x08248088": {
   "address": 136609928,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 4/4, candidate .text 128 -> 84 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 4/4)",
    "source": "src/app/0824/app_fn_08248088.c"
   },
   "caller_count": 1,
@@ -93713,10 +93712,10 @@
  "0x0824b828": {
   "address": 136624168,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, candidate .text 88 -> 80 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1)",
    "source": "src/app/0824/app_fn_0824b828.c"
   },
   "caller_count": 1,
@@ -103565,10 +103564,10 @@
  "0x0825a02c": {
   "address": 136683564,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 79 comparable, 0 failures, blocks 9/9, candidate .text 276 -> 220 B; rewrite holds the standing exactly (baseline 79 comparable, 0 failures, blocks 9/9)",
    "source": "src/app/0825/app_fn_0825a02c.c"
   },
   "caller_count": 0,
@@ -105574,10 +105573,10 @@
  "0x0825c210": {
   "address": 136692240,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 6/6, candidate .text 368 -> 344 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 6/6)",
    "source": "src/app/0825/app_fn_0825c210.c"
   },
   "caller_count": 1,
@@ -116214,10 +116213,10 @@
  "0x08267e78": {
   "address": 136740472,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GU)",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 114 comparable, 0 failures, blocks 5/5, candidate .text 120 -> 68 B; rewrite holds the standing exactly (baseline 114 comparable, 0 failures, blocks 5/5)",
    "source": "src/app/0826/app_fn_08267e78.c"
   },
   "caller_count": 1,
@@ -118066,10 +118065,10 @@
  "0x0826c8e8": {
   "address": 136759528,
   "c_conversion": {
-   "by": "Task FZ",
-   "date": "2026-12-22",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 104 comparable, 0 failures, blocks 6/6, candidate .text 192 -> 180 B; rewrite holds the standing exactly (baseline 104 comparable, 0 failures, blocks 6/6)",
    "source": "src/app/0826/app_fn_0826c8e8.c"
   },
   "caller_count": 1,
@@ -120226,10 +120225,10 @@
  "0x08270490": {
   "address": 136774800,
   "c_conversion": {
-   "by": "Task GE",
-   "date": "2026-12-23",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 115 comparable, 0 failures, blocks 6/6, candidate .text 112 -> 84 B; rewrite holds the standing exactly (baseline 115 comparable, 0 failures, blocks 6/6)",
    "source": "src/app/0827/app_fn_08270490.c"
   },
   "caller_count": 0,
@@ -126694,10 +126693,10 @@
  "0x0827902c": {
   "address": 136810540,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 56 comparable, 0 failures, blocks 3/3, candidate .text 252 -> 176 B; rewrite holds the standing exactly (baseline 56 comparable, 0 failures, blocks 3/3)",
    "source": "src/app/0827/app_fn_0827902c.c"
   },
   "caller_count": 0,
@@ -126814,10 +126813,10 @@
  "0x0827923c": {
   "address": 136811068,
   "c_conversion": {
-   "by": "Task GC",
-   "date": "2026-12-22",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 79 comparable, 0 failures, blocks 5/5, candidate .text 140 -> 108 B; rewrite holds the standing exactly (baseline 79 comparable, 0 failures, blocks 5/5)",
    "source": "src/app/0827/app_fn_0827923c.c"
   },
   "caller_count": 0,
@@ -134761,10 +134760,10 @@
  "0x08283940": {
   "address": 136853824,
   "c_conversion": {
-   "by": "Task GH",
-   "date": "2026-12-23",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 58 comparable, 0 failures, blocks 8/8, candidate .text 200 -> 160 B; rewrite holds the standing exactly (baseline 58 comparable, 0 failures, blocks 8/8)",
    "source": "src/app/0828/app_fn_08283940.c"
   },
   "caller_count": 0,
@@ -135554,11 +135553,10 @@
  "0x08285538": {
   "address": 136860984,
   "c_conversion": {
-   "by": "Task IH",
+   "by": "Task IJ",
    "date": "2026-12-27",
    "form": "C-semantic",
-   "probe_semantic_build": "gcc13@-Os",
-   "proof": "PROMOTE C-semantic: standing restated under Task IH corrected source (unprototyped declaration 'uint32_t ext_082853bc();' given the prototype 'uint32_t ext_082853bc(uint32_t)' derived from the callee's shipped definition fn_082853bc(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3) in src/app/0828/app_fn_082853bc.c -- the prototype carries the one word argument the call actually passes, the definition's leading parameter, per the Task IG 0x08267e20 derivation; the definition's remaining bank parameters are the chain's universal entry render, not call-passed values -- with Task IG-precedent casts at the 2 pointer-valued call sites). The correction is candidate-neutral: the corrected candidate's .text is byte-identical to the shipped candidate's under gcc13@-Os (44 B, sha256 70da4299b708af43...), while the shipped source does not compile under gcc15 at all (C23: '()' declares (void); both calls error 'too many arguments'). Re-adjudication via fw_opt_driver (fw-opt entry-finder refusal, IB S6 class) holds the standing exactly: C-semantic, 32 comparable, 0 failures, blocks 7/7, 44 B at gcc13@-Os and identically at gcc15@-Os.",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (driver route, gcc13@-Os): verdict C-semantic, 32 comparable, 0 failures, blocks 7/7, candidate .text 44 -> 44 B; rewrite holds the standing exactly (baseline 32 comparable, 0 failures, blocks 7/7)",
    "source": "src/app/0828/app_fn_08285538.c"
   },
   "caller_count": 0,
@@ -146275,10 +146273,10 @@
  "0x082925a4": {
   "address": 136914340,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain)",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 81 comparable, 0 failures, blocks 12/12, candidate .text 492 -> 412 B; rewrite holds the standing exactly (baseline 81 comparable, 0 failures, blocks 12/12)",
    "source": "src/app/0829/app_fn_082925a4.c"
   },
   "caller_count": 0,
@@ -146928,10 +146926,10 @@
  "0x08294340": {
   "address": 136921920,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 79 comparable, 0 failures, blocks 1/1, candidate .text 88 -> 60 B; rewrite holds the standing exactly (baseline 79 comparable, 0 failures, blocks 1/1)",
    "source": "src/app/0829/app_fn_08294340.c"
   },
   "caller_count": 1,
@@ -158137,10 +158135,10 @@
  "0x082a13e4": {
   "address": 136975332,
   "c_conversion": {
-   "by": "Task GC",
-   "date": "2026-12-22",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 30 comparable, 0 failures, blocks 8/8, candidate .text 162 -> 114 B; rewrite holds the standing exactly (baseline 30 comparable, 0 failures, blocks 8/8)",
    "source": "src/app/082a/app_fn_082a13e4.c"
   },
   "caller_count": 0,
@@ -159447,10 +159445,10 @@
  "0x082a2608": {
   "address": 136979976,
   "c_conversion": {
-   "by": "Task GC",
-   "date": "2026-12-22",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 22 comparable, 0 failures, blocks 4/4, candidate .text 112 -> 80 B; rewrite holds the standing exactly (baseline 22 comparable, 0 failures, blocks 4/4)",
    "source": "src/app/082a/app_fn_082a2608.c"
   },
   "caller_count": 0,
@@ -162028,10 +162026,10 @@
  "0x082a5d48": {
   "address": 136994120,
   "c_conversion": {
-   "by": "Task GI",
-   "date": "2026-12-23",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 44 comparable, 0 failures, blocks 10/10, candidate .text 196 -> 132 B; rewrite holds the standing exactly (baseline 44 comparable, 0 failures, blocks 10/10)",
    "source": "src/app/082a/app_fn_082a5d48.c"
   },
   "caller_count": 0,
@@ -163243,10 +163241,10 @@
  "0x082a6ea4": {
   "address": 136998564,
   "c_conversion": {
-   "by": "Task GC",
-   "date": "2026-12-22",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 29 comparable, 0 failures, blocks 4/4, candidate .text 116 -> 84 B; rewrite holds the standing exactly (baseline 29 comparable, 0 failures, blocks 4/4)",
    "source": "src/app/082a/app_fn_082a6ea4.c"
   },
   "caller_count": 0,
@@ -169766,10 +169764,10 @@
  "0x082afe70": {
   "address": 137035376,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 7 comparable, 0 failures, blocks 6/6, candidate .text 126 -> 96 B; rewrite holds the standing exactly (baseline 7 comparable, 0 failures, blocks 6/6)",
    "source": "src/app/082a/app_fn_082afe70.c"
   },
   "caller_count": 1,
@@ -171714,11 +171712,10 @@
  "0x082b2a48": {
   "address": 137046600,
   "c_conversion": {
-   "by": "Task IH",
+   "by": "Task IJ",
    "date": "2026-12-27",
    "form": "C-semantic",
-   "probe_semantic_build": "gcc13@-Os",
-   "proof": "PROMOTE C-semantic: standing restated under Task IH corrected source (two unprototyped declarations prototyped from the callees' definitions: 'uint32_t ext_082d189e(uint32_t, uint32_t)' from the shipped definition fn_082d189e(uint32_t a0..a3) in src/app/082d/app_fn_082d189e.c at the call's arity of 2; 'void ext_082d18d0(int, int, int *)' taken verbatim from the callee's Ghidra decompiled definition (cwork/fv/ghidra/fn_082d18d0__082d18d0.c -- the callee has no shipped source, an asm stay since Task FV, and its body dereferences param_3 as int *), with a cast on the pointer-valued third argument; the declared return type follows that definition (void, where the unprototyped declaration said uint32_t -- the caller discards the return, and the candidate bytes prove nothing at the call changed). Candidate-neutral: corrected .text byte-identical to shipped under gcc13@-Os (52 B, sha256 1476d0c45b39aa2a...); shipped source uncompilable under gcc15 (C23 too-many-arguments at both calls). Re-adjudication via fw_opt_driver (fw-opt entry-finder refusal, IB S6 class): C-semantic, 45 comparable, 0 failures, blocks 3/3, 52 B at gcc13@-Os and identically at gcc15@-Os (verdict and full coverage agree with the FV standing; the formed recipe's case corpus differs from FV's ladder corpus, and shipped-vs-corrected equality within the recipe is exact).",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (driver route, gcc13@-Os): verdict C-semantic, 45 comparable, 0 failures, blocks 3/3, candidate .text 52 -> 56 B; rewrite holds the standing exactly (baseline 45 comparable, 0 failures, blocks 3/3)",
    "source": "src/app/082b/app_fn_082b2a48.c"
   },
   "caller_count": 1,
@@ -181522,10 +181519,10 @@
  "0x082c2154": {
   "address": 137109844,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain)",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 98 comparable, 0 failures, blocks 17/17, candidate .text 296 -> 200 B; rewrite holds the standing exactly (baseline 98 comparable, 0 failures, blocks 17/17)",
    "source": "src/app/082c/app_fn_082c2154.c"
   },
   "caller_count": 0,
@@ -182154,10 +182151,10 @@
  "0x082c3820": {
   "address": 137115680,
   "c_conversion": {
-   "by": "Task GC",
-   "date": "2026-12-22",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 112 -> 100 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1)",
    "source": "src/app/082c/app_fn_082c3820.c"
   },
   "caller_count": 0,
@@ -183550,10 +183547,10 @@
  "0x082c7ce8": {
   "address": 137133288,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain)",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 79 comparable, 0 failures, blocks 10/10, candidate .text 260 -> 244 B; rewrite holds the standing exactly (baseline 79 comparable, 0 failures, blocks 10/10)",
    "source": "src/app/082c/app_fn_082c7ce8.c"
   },
   "caller_count": 0,
@@ -186279,10 +186276,10 @@
  "0x082ce82c": {
   "address": 137160748,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain)",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 79 comparable, 0 failures, blocks 13/13, candidate .text 324 -> 280 B; rewrite holds the standing exactly (baseline 79 comparable, 0 failures, blocks 13/13)",
    "source": "src/app/082c/app_fn_082ce82c.c"
   },
   "caller_count": 0,
@@ -195298,10 +195295,10 @@
  "0x082dd6a0": {
   "address": 137221792,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain)",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 72 comparable, 0 failures, blocks 15/15, candidate .text 412 -> 200 B; rewrite holds the standing exactly (baseline 72 comparable, 0 failures, blocks 15/15)",
    "source": "src/app/082d/app_fn_082dd6a0.c"
   },
   "caller_count": 1,
@@ -198632,10 +198629,10 @@
  "0x082e4570": {
   "address": 137250160,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 8 comparable, 0 failures, blocks 6/6, candidate .text 464 -> 424 B; rewrite holds the standing exactly (baseline 8 comparable, 0 failures, blocks 6/6)",
    "source": "src/app/082e/app_fn_082e4570.c"
   },
   "caller_count": 1,
@@ -199872,10 +199869,10 @@
  "0x082e6690": {
   "address": 137258640,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GU)",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 29 comparable, 0 failures, blocks 4/4, candidate .text 136 -> 104 B; rewrite holds the standing exactly (baseline 29 comparable, 0 failures, blocks 4/4)",
    "source": "src/app/082e/app_fn_082e6690.c"
   },
   "caller_count": 1,
@@ -200447,10 +200444,10 @@
  "0x082e8370": {
   "address": 137266032,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 50 comparable, 0 failures, blocks 18/18, candidate .text 296 -> 182 B; rewrite holds the standing exactly (baseline 50 comparable, 0 failures, blocks 18/18)",
    "source": "src/app/082e/app_fn_082e8370.c"
   },
   "caller_count": 1,
@@ -201264,10 +201261,10 @@
  "0x082eb60e": {
   "address": 137278990,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 3/3, candidate .text 116 -> 58 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 3/3)",
    "source": "src/app/082e/app_fn_082eb60e.c"
   },
   "caller_count": 1,
@@ -202424,10 +202421,10 @@
  "0x082f3108": {
   "address": 137310472,
   "c_conversion": {
-   "by": "Task FS",
-   "date": "2026-12-20",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 55 comparable, 0 failures, blocks 4/4, candidate .text 728 -> 612 B; rewrite holds the standing exactly (baseline 55 comparable, 0 failures, blocks 4/4)",
    "source": "src/app/082f/app_fn_082f3108.c"
   },
   "caller_count": 1,
@@ -204202,10 +204199,10 @@
  "0x082fcedc": {
   "address": 137350876,
   "c_conversion": {
-   "by": "Task FZ",
-   "date": "2026-12-22",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 45 comparable, 0 failures, blocks 7/7, candidate .text 128 -> 80 B; rewrite holds the standing exactly (baseline 45 comparable, 0 failures, blocks 7/7)",
    "source": "src/app/082f/app_fn_082fcedc.c"
   },
   "caller_count": 1,
@@ -247122,10 +247119,10 @@
  "0x0833e464": {
   "address": 137618532,
   "c_conversion": {
-   "by": "Task GE",
-   "date": "2026-12-23",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 36 comparable, 0 failures, blocks 5/5, candidate .text 88 -> 48 B; rewrite holds the standing exactly (baseline 36 comparable, 0 failures, blocks 5/5)",
    "source": "src/app/0833/app_fn_0833e464.c"
   },
   "caller_count": 0,
@@ -258134,10 +258131,10 @@
  "0x0834b6d0": {
   "address": 137672400,
   "c_conversion": {
-   "by": "Task GC",
-   "date": "2026-12-22",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 104 -> 54 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1)",
    "source": "src/app/0834/app_fn_0834b6d0.c"
   },
   "caller_count": 1,
@@ -263248,10 +263245,10 @@
  "0x08357fac": {
   "address": 137723820,
   "c_conversion": {
-   "by": "Task GC",
-   "date": "2026-12-22",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 22 comparable, 0 failures, blocks 7/7, candidate .text 152 -> 112 B; rewrite holds the standing exactly (baseline 22 comparable, 0 failures, blocks 7/7)",
    "source": "src/app/0835/app_fn_08357fac.c"
   },
   "caller_count": 1,
@@ -268518,10 +268515,10 @@
  "0x083616c0": {
   "address": 137762496,
   "c_conversion": {
-   "by": "Task GC",
-   "date": "2026-12-22",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 29 comparable, 0 failures, blocks 5/5, candidate .text 178 -> 156 B; rewrite holds the standing exactly (baseline 29 comparable, 0 failures, blocks 5/5)",
    "source": "src/app/0836/app_fn_083616c0.c"
   },
   "caller_count": 1,
@@ -268776,10 +268773,10 @@
  "0x08361ab4": {
   "address": 137763508,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 15 comparable, 0 failures, blocks 1/1, candidate .text 208 -> 180 B; rewrite holds the standing exactly (baseline 15 comparable, 0 failures, blocks 1/1)",
    "source": "src/app/0836/app_fn_08361ab4.c"
   },
   "caller_count": 0,
@@ -270717,10 +270714,10 @@
  "0x083635d8": {
   "address": 137770456,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 100 -> 64 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1)",
    "source": "src/app/0836/app_fn_083635d8.c"
   },
   "caller_count": 1,
@@ -272557,10 +272554,10 @@
  "0x08365cf4": {
   "address": 137780468,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task IJ",
+   "date": "2026-12-27",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 73 comparable, 0 failures, blocks 8/8, candidate .text 208 -> 156 B; rewrite holds the standing exactly (baseline 73 comparable, 0 failures, blocks 8/8)",
    "source": "src/app/0836/app_fn_08365cf4.c"
   },
   "caller_count": 1,
