@@ -1361,6 +1361,68 @@ PREFIX_MOD4_2 = False
 VMA_LINK = False
 
 
+# Task HF: the pristine run_case, captured before any
+# driver/harness can rebind the module global. run_all's
+# batch path engages only while the global is still this
+# function — a harness that wraps run_case (timing, trace
+# capture) gets the serial loop it wrapped, unchanged.
+_RUN_CASE_IMPL = run_case
+
+
+def _run_cases(orig, cand, addr, case_list, cap, start_idx):
+    """run_all's case executor: [(status, detail)] in list
+    order. On the daemon path the whole list goes in one
+    pair_batch job (ae2run_formed.run_cases_rs); per-case
+    error entries get run_case's own conversion (oversize
+    formed image -> "skip", anything else raises). Off the
+    daemon path — or when run_case has been rebound — this
+    is exactly the serial run_case loop it replaces."""
+    import os as _os
+    if globals().get("run_case") is not _RUN_CASE_IMPL or \
+            _os.environ.get("AE2RUN_CHAIN", "1") == "0":
+        return [run_case(orig, cand, addr, cs["regs"], cs["image"],
+                         cs["pokes"], start_idx + i, cap=cap)
+                for i, cs in enumerate(case_list)]
+    sys.path.insert(0, str(DECOMP / "tools" / "gl"))
+    from ae2run_formed import run_cases_rs
+    batch = [(cs["regs"], cs["image"], cs["pokes"], start_idx + i)
+             for i, cs in enumerate(case_list)]
+    # Task HE, carried through the batch by Task HH: run_case
+    # declares the original's callees and seeds the entry-LR
+    # page on every case (see the Task HE block at run_case);
+    # the batch must carry the same declaration or it would
+    # silently drop that model. Both are functions of
+    # (orig, addr) only, so they are computed once here,
+    # exactly as run_case computes them.
+    callees = _callees_for(orig, addr)
+    er_addr = None
+    if addr in ENTRY_LR_RECORDS:
+        gen_band.ENTRY_REGS.add(addr)
+        er_addr = gen_band.ENTRY_REGS_ADDR
+    raw = run_cases_rs(orig, cand, addr, batch, cap=cap,
+                       entry_apsr=ENTRY_APSR,
+                       frame_relativize=FRAME_RELATIVIZE,
+                       callees=callees or None,
+                       entry_regs_addr=er_addr)
+    out = []
+    for (st, detail), cs in zip(raw, case_list):
+        if st == "error":
+            # run_case's conversion of the daemon's job
+            # error (see run_case's RuntimeError handler).
+            if "UC_ERR_WRITE_UNMAPPED" in detail and \
+                    len(cs["image"]) > 0x10000:
+                out.append((
+                    "skip",
+                    f"formed scratch image {len(cs['image'])} "
+                    f"bytes exceeds the 64 KB modelled "
+                    f"window (setup write fault, both "
+                    f"backends)"))
+                continue
+            raise RuntimeError(detail)
+        out.append((st, detail))
+    return out
+
+
 def _link_extract(cfg, obj, symbol, addr, span, tag, base):
     """Link obj with .text.<symbol> placed at `base`,
     extract that section. Mirrors cprobe.vma_bytes' script
@@ -2684,11 +2746,11 @@ def adjudicate(addr_s, prior, img, md):
 
     def run_all(case_list, cap, tag, start_idx):
         nonlocal comparable, fail_detail, nonreturn_detail
+        outcomes = _run_cases(orig, cand, addr, case_list, cap,
+                              start_idx)
         for i, cs in enumerate(case_list):
             idx = start_idx + i
-            st, detail = run_case(orig, cand, addr, cs["regs"],
-                                  cs["image"], cs["pokes"], idx,
-                                  cap=cap)
+            st, detail = outcomes[i]
             results.append({"case": cs["name"] + tag,
                             "status": st, "detail": detail})
             if st == "pass":

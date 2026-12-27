@@ -193,6 +193,62 @@ pub fn seeded_window(wbase: u32, wsize: u32, case: u32) -> Vec<u8> {
     out
 }
 
+/// Task HF: case-level parallelism and window generation
+/// must not multiply each other (nested scoped threads on a
+/// small core count just thrash the scheduler). While a
+/// job's case-parallel section is active it sets this flag
+/// and generation runs single-threaded inside each worker;
+/// the byte stream is identical either way.
+pub static GEN_SERIAL: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(false);
+
+/// Worker count for case-level parallel sections: env
+/// AE2RUN_JOBS_PAR (0/1 = serial, the parity configuration),
+/// default available_parallelism capped at 4.
+pub fn jobs_par() -> usize {
+    if let Ok(v) = std::env::var("AE2RUN_JOBS_PAR") {
+        if let Ok(n) = v.parse::<usize>() {
+            return n.min(64);
+        }
+    }
+    std::thread::available_parallelism()
+        .map(|n| n.get())
+        .unwrap_or(1)
+        .min(4)
+}
+
+/// Run `f` over `0..n` on scoped worker threads (indexed
+/// chunks), returning results in index order. With par <= 1
+/// or n < 2 this is the plain serial loop. `f` must be
+/// deterministic per index: callers replay order-sensitive
+/// decisions over the indexed results, so the parallel form
+/// is observationally identical to the serial one.
+pub fn run_indexed<T, F>(n: usize, par: usize, f: F) -> Vec<T>
+where
+    T: Send,
+    F: Fn(usize) -> T + Sync,
+{
+    if par <= 1 || n < 2 {
+        return (0..n).map(f).collect();
+    }
+    let chunk = n.div_ceil(par);
+    let mut out: Vec<Option<T>> = Vec::new();
+    out.resize_with(n, || None);
+    GEN_SERIAL.store(true, std::sync::atomic::Ordering::Relaxed);
+    std::thread::scope(|s| {
+        for (ci, slots) in out.chunks_mut(chunk).enumerate() {
+            let f = &f;
+            s.spawn(move || {
+                for (j, slot) in slots.iter_mut().enumerate() {
+                    *slot = Some(f(ci * chunk + j));
+                }
+            });
+        }
+    });
+    GEN_SERIAL.store(false, std::sync::atomic::Ordering::Relaxed);
+    out.into_iter().map(|o| o.expect("worker result")).collect()
+}
+
 /// seeded_window written into a caller buffer (Task GS
 /// item 1): each page is seeded and generated in place —
 /// the old path allocated one Vec per page (3,072
@@ -204,7 +260,9 @@ pub fn seeded_window(wbase: u32, wsize: u32, case: u32) -> Vec<u8> {
 pub fn seeded_window_into(wbase: u32, wsize: u32, case: u32, out: &mut [u8]) {
     debug_assert_eq!(out.len(), wsize as usize);
     let pages = out.len() / 4096;
-    let threads = if pages >= 64 {
+    let threads = if GEN_SERIAL.load(std::sync::atomic::Ordering::Relaxed) {
+        1
+    } else if pages >= 64 {
         std::thread::available_parallelism()
             .map(|n| n.get())
             .unwrap_or(1)

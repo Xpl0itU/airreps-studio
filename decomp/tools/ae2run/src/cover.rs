@@ -79,24 +79,54 @@ pub(crate) mod wincache {
     /// on every hit, once per case in the check driver and
     /// again inside the pools.
     static CACHE: OnceLock<Mutex<HashMap<(u32, u32), Arc<Vec<u8>>>>> = OnceLock::new();
+    /// Task HF: per-case last-use ticks for LRU eviction.
+    /// The old policy cleared the WHOLE cache when a new
+    /// case arrived past MAX_SETS — a mixed session (std
+    /// cases 0..127 + formed cases 1000..1111 + retries at
+    /// 5000+) holds more sets than the bound, so it thrashed:
+    /// every clear cost a full regeneration of every set
+    /// still in use (~35 ms per 12 MB set). LRU evicts only
+    /// the coldest set; the bytes served are the same pure
+    /// function of (wbase, case) either way.
+    static USE_TICK: OnceLock<Mutex<HashMap<u32, u64>>> = OnceLock::new();
+    static TICK: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
     const MAX_SETS: usize = 144;
+
+    fn touch(case: u32) {
+        let ticks = USE_TICK.get_or_init(|| Mutex::new(HashMap::new()));
+        let t = TICK.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        ticks.lock().unwrap().insert(case, t);
+    }
 
     pub fn window(wbase: u32, wsize: u32, case: u32) -> Arc<Vec<u8>> {
         let cache = CACHE.get_or_init(|| Mutex::new(HashMap::new()));
         {
             let map = cache.lock().unwrap();
             if let Some(v) = map.get(&(wbase, case)) {
-                return v.clone();
+                let v = v.clone();
+                drop(map);
+                touch(case);
+                return v;
             }
         }
         let v = Arc::new(seeded_window(wbase, wsize, case));
         let mut map = cache.lock().unwrap();
         let sets: std::collections::HashSet<u32> =
             map.keys().map(|k| k.1).collect();
-        if sets.len() > MAX_SETS && !sets.contains(&case) {
-            map.clear();
+        if sets.len() >= MAX_SETS && !sets.contains(&case) {
+            let ticks = USE_TICK.get_or_init(|| Mutex::new(HashMap::new()));
+            let ticks = ticks.lock().unwrap();
+            let coldest = sets
+                .iter()
+                .min_by_key(|c| ticks.get(c).copied().unwrap_or(0))
+                .copied();
+            if let Some(cold) = coldest {
+                map.retain(|k, _| k.1 != cold);
+            }
         }
         map.insert((wbase, case), v.clone());
+        drop(map);
+        touch(case);
         v
     }
 

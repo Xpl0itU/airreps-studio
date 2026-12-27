@@ -148,6 +148,11 @@ fn run_cover_job(image: &[u8], job: &Value) -> Value {
     };
     let mut results = Vec::new();
     if let Some(cases) = job.get("cases").and_then(|v| v.as_array()) {
+        // Parse every case up front (Task HF: the runs then
+        // execute indexed, optionally in parallel; results
+        // are assembled in case order either way). A job
+        // carrying any traced case keeps the serial path.
+        let mut parsed: Vec<(cover::CovCase, bool)> = Vec::new();
         for c in cases {
             let mut regs = [0u32; 13];
             if let Some(r) = c.get("regs").and_then(|v| v.as_array()) {
@@ -181,15 +186,32 @@ fn run_cover_job(image: &[u8], job: &Value) -> Value {
                 zero_ram,
             };
             let trace = c.get("trace").and_then(|v| v.as_bool()).unwrap_or(false);
-            let ((completed, hits), out) = if trace {
-                cover::run_cov_traced(image, &code, addr, &case, &opts)
+            parsed.push((case, trace));
+        }
+        let any_trace = parsed.iter().any(|(_, t)| *t);
+        let runs: Vec<((bool, std::collections::HashSet<u32>), Vec<(u32, u32, u32, u32)>)> =
+            if any_trace {
+                parsed
+                    .iter()
+                    .map(|(case, trace)| {
+                        if *trace {
+                            cover::run_cov_traced(image, &code, addr, case, &opts)
+                        } else {
+                            (cover::run_cov(image, &code, addr, case, &opts), Vec::new())
+                        }
+                    })
+                    .collect()
             } else {
-                (cover::run_cov(image, &code, addr, &case, &opts), Vec::new())
+                crate::mt::run_indexed(parsed.len(), crate::mt::jobs_par(), |i| {
+                    (cover::run_cov(image, &code, addr, &parsed[i].0, &opts),
+                     Vec::new())
+                })
             };
+        for (((completed, hits), out), (_, trace)) in runs.into_iter().zip(parsed.iter()) {
             let mut hits: Vec<u32> = hits.into_iter().collect();
             hits.sort_unstable();
             let mut res = json!({"completed": completed, "hits": hits});
-            if trace {
+            if *trace {
                 res["out"] = json!(out
                     .iter()
                     .map(|(a, lr, pc, sp)| json!([a, lr, pc, sp]))
@@ -203,6 +225,67 @@ fn run_cover_job(image: &[u8], job: &Value) -> Value {
         "results": results,
         "elapsed_ms": t0.elapsed().as_secs_f64() * 1000.0,
     })
+}
+
+/// The (orig-side, cand-side) RunOpts a pair-shaped job
+/// carries — shared by run_pair_job and run_pair_batch_job.
+fn pair_opts(job: &Value) -> (RunOpts, RunOpts) {
+    let arms = |key: &str| -> HashSet<u32> {
+        job.get(key)
+            .and_then(|v| v.as_array())
+            .map(|a| a.iter().map(as_u32).collect())
+            .unwrap_or_default()
+    };
+    let base = RunOpts {
+        cap: job.get("cap").and_then(|v| v.as_u64()).unwrap_or(40000),
+        lo: None,
+        call_model: job.get("call_model").and_then(parse_call_model),
+        env_advance: None,
+        // Task HE: the pair job honours the same "callees"
+        // declaration as the semantic job — out-of-span
+        // direct call targets of the original are abstracted
+        // on BOTH sides (before HE they were abstracted only
+        // for the original, so a target falling inside a
+        // longer candidate blob executed the candidate's own
+        // bytes there: the 0x081ca76c shape). Preserved
+        // verbatim when Task HF extracted pair_opts from
+        // run_pair_job (Task HH).
+        callees: job
+            .get("callees")
+            .and_then(|v| v.as_array())
+            .map(|a| a.iter().map(as_u32).collect())
+            .unwrap_or_default(),
+        pokes: parse_pokes(job.get("pokes")),
+        sp_shift: 0,
+        entry_apsr: job
+            .get("entry_apsr")
+            .and_then(|v| v.as_u64())
+            .map(|x| x as u32),
+        observe_s0: false,
+        // Task HE: likewise the entry-register page (the
+        // ENTRY_REGS / entry-LR model), previously dropped
+        // by the pair job. Preserved under HF/HH as above.
+        entry_regs_addr: job
+            .get("entry_regs_addr")
+            .and_then(|v| v.as_u64())
+            .map(|x| x as u32),
+        it_arms: HashSet::new(),
+    };
+    let mut o_opts = base.clone();
+    o_opts.it_arms = arms("it_arms_orig");
+    let mut c_opts = base;
+    c_opts.it_arms = arms("it_arms_cand");
+    // Task GW (M1 fix): a pair job may carry a separate
+    // candidate-side call model ("call_model_cand") — the
+    // steering layer's per-callsite specs translated to
+    // the candidate's own callsite addresses (callsite
+    // keys are layout-variant; see ft_formed's
+    // _translate_model). Absent = the shared model, as
+    // before.
+    if let Some(cm) = job.get("call_model_cand") {
+        c_opts.call_model = parse_call_model(cm);
+    }
+    (o_opts, c_opts)
 }
 
 /// {"kind":"pair", "orig": hex, "cand": hex, "addr",
@@ -229,59 +312,7 @@ fn run_pair_job(image: &[u8], job: &Value) -> Value {
             "elapsed_ms": t0.elapsed().as_secs_f64() * 1000.0,
         });
     }
-    let arms = |key: &str| -> HashSet<u32> {
-        job.get(key)
-            .and_then(|v| v.as_array())
-            .map(|a| a.iter().map(as_u32).collect())
-            .unwrap_or_default()
-    };
-    let base = RunOpts {
-        cap: job.get("cap").and_then(|v| v.as_u64()).unwrap_or(40000),
-        lo: None,
-        call_model: job.get("call_model").and_then(parse_call_model),
-        env_advance: None,
-        // Task HE: the pair job honours the same "callees"
-        // declaration as the semantic job — out-of-span
-        // direct call targets of the original are abstracted
-        // on BOTH sides (before HE they were abstracted only
-        // for the original, so a target falling inside a
-        // longer candidate blob executed the candidate's own
-        // bytes there: the 0x081ca76c shape).
-        callees: job
-            .get("callees")
-            .and_then(|v| v.as_array())
-            .map(|a| a.iter().map(as_u32).collect())
-            .unwrap_or_default(),
-        pokes: parse_pokes(job.get("pokes")),
-        sp_shift: 0,
-        entry_apsr: job
-            .get("entry_apsr")
-            .and_then(|v| v.as_u64())
-            .map(|x| x as u32),
-        observe_s0: false,
-        // Task HE: likewise the entry-register page (the
-        // ENTRY_REGS / entry-LR model), previously dropped
-        // by the pair job.
-        entry_regs_addr: job
-            .get("entry_regs_addr")
-            .and_then(|v| v.as_u64())
-            .map(|x| x as u32),
-        it_arms: HashSet::new(),
-    };
-    let mut o_opts = base.clone();
-    o_opts.it_arms = arms("it_arms_orig");
-    let mut c_opts = base;
-    c_opts.it_arms = arms("it_arms_cand");
-    // Task GW (M1 fix): a pair job may carry a separate
-    // candidate-side call model ("call_model_cand") — the
-    // steering layer's per-callsite specs translated to
-    // the candidate's own callsite addresses (callsite
-    // keys are layout-variant; see ft_formed's
-    // _translate_model). Absent = the shared model, as
-    // before.
-    if let Some(cm) = job.get("call_model_cand") {
-        c_opts.call_model = parse_call_model(cm);
-    }
+    let (o_opts, c_opts) = pair_opts(job);
     let res = formed::run_pair(
         image,
         &orig,
@@ -300,6 +331,71 @@ fn run_pair_job(image: &[u8], job: &Value) -> Value {
         "id": job.get("id").cloned().unwrap_or(Value::Null),
         "status": res.status,
         "detail": res.detail,
+        "elapsed_ms": t0.elapsed().as_secs_f64() * 1000.0,
+    })
+}
+
+/// {"kind":"pair_batch", ...same shared fields as "pair"
+/// (minus regs/scratch/case), "cases":[{"regs":[13],
+/// "scratch": hex, "case": int, "pokes"?}, ...]}
+/// -> {"results":[{"status","detail"} | {"error": msg}]}
+/// Task HF: ft_formed's run_all loop is list-driven — the
+/// whole case list crosses the wire once and the cases run
+/// indexed (optionally in parallel); per-case results come
+/// back in list order, each exactly a "pair" job's result
+/// for that case (an oversize scratch is that case's error
+/// entry, as run_pair_job's job-level error).
+fn run_pair_batch_job(image: &[u8], job: &Value) -> Value {
+    let t0 = Instant::now();
+    let orig = hex_decode(job["orig"].as_str().unwrap_or(""));
+    let cand = hex_decode(job["cand"].as_str().unwrap_or(""));
+    let addr = as_u32(&job["addr"]);
+    let (o_opts, c_opts) = pair_opts(job);
+    let frame_relativize = job
+        .get("frame_relativize")
+        .and_then(|v| v.as_bool())
+        .unwrap_or(false);
+    let empty: Vec<Value> = Vec::new();
+    let cases = job.get("cases").and_then(|v| v.as_array()).unwrap_or(&empty);
+    // Parse up front: (regs, scratch, case, per-case pokes)
+    let mut parsed: Vec<([u32; 13], Vec<u8>, u32, Option<Vec<(u32, Vec<u8>)>>)> =
+        Vec::new();
+    for c in cases {
+        let mut regs = [0u32; 13];
+        if let Some(r) = c.get("regs").and_then(|v| v.as_array()) {
+            for (i, x) in r.iter().take(13).enumerate() {
+                regs[i] = as_u32(x);
+            }
+        }
+        let scratch = hex_decode(c.get("scratch").and_then(|v| v.as_str()).unwrap_or(""));
+        let case = c.get("case").and_then(|v| v.as_u64()).unwrap_or(0) as u32;
+        let pokes = c.get("pokes").map(|_| parse_pokes(c.get("pokes")));
+        parsed.push((regs, scratch, case, pokes));
+    }
+    let results = crate::mt::run_indexed(parsed.len(), crate::mt::jobs_par(), |i| {
+        let (regs, scratch, case, pokes) = &parsed[i];
+        if scratch.len() > 0x10000 {
+            return json!({"error": "Invalid memory write (UC_ERR_WRITE_UNMAPPED)"});
+        }
+        let (oo, co) = match pokes {
+            Some(p) => {
+                let mut oo = o_opts.clone();
+                let mut co = c_opts.clone();
+                oo.pokes = p.clone();
+                co.pokes = p.clone();
+                (oo, co)
+            }
+            None => (o_opts.clone(), c_opts.clone()),
+        };
+        let res = formed::run_pair(
+            image, &orig, &cand, addr, regs, scratch, *case, &oo, &co,
+            frame_relativize,
+        );
+        json!({"status": res.status, "detail": res.detail})
+    });
+    json!({
+        "id": job.get("id").cloned().unwrap_or(Value::Null),
+        "results": results,
         "elapsed_ms": t0.elapsed().as_secs_f64() * 1000.0,
     })
 }
@@ -529,6 +625,7 @@ fn main() {
         let resp = match job.get("kind").and_then(|v| v.as_str()) {
             Some("cover") => run_cover_job(&image, &job),
             Some("pair") => run_pair_job(&image, &job),
+            Some("pair_batch") => run_pair_batch_job(&image, &job),
             Some("probe") => probe::run_probe_job(&job),
             _ => run_job(&image, &job),
         };

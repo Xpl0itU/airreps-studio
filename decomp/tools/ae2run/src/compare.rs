@@ -333,9 +333,25 @@ pub fn semantic_check(
     c_opts.sp_shift = opts.cand_sp_shift;
     c_opts.it_arms = opts.it_arms_cand.clone();
 
+    // Task HF: the cases are independent runs. They now
+    // execute (optionally in parallel, AE2RUN_JOBS_PAR) into
+    // indexed outcomes first; the decision loop below then
+    // replays over the outcomes in case order, so every
+    // verdict, detail string, trace entry and early return
+    // is the old interleaved loop's, byte for byte. (On a
+    // FAIL/INCONCLUSIVE record the parallel form runs cases
+    // past the decision point that the serial loop would
+    // not have reached — wasted work, no observable
+    // difference: verdicts are taken only from the replay.)
+    let mut inputs: Vec<([u32; 13], Vec<u8>, bool)> =
+        Vec::with_capacity(opts.cases as usize);
     for case in 0..opts.cases {
-        let (regs, scratch, zero_ram) = gen_case(&mut master, case);
-        let fills: [std::sync::Arc<Vec<u8>>; 3] = if zero_ram {
+        inputs.push(gen_case(&mut master, case));
+    }
+    let run_one = |idx: usize| {
+        let (regs, scratch, zero_ram) = &inputs[idx];
+        let case = idx as u32;
+        let fills: [std::sync::Arc<Vec<u8>>; 3] = if *zero_ram {
             [
                 std::sync::Arc::new(Vec::new()),
                 std::sync::Arc::new(Vec::new()),
@@ -344,9 +360,29 @@ pub fn semantic_check(
         } else {
             RAM_WINDOWS.map(|(wb, ws)| crate::cover::wincache::window(wb, ws, case))
         };
-        let fills_ref = if zero_ram { None } else { Some(&fills) };
-        let o = match run_vma_orig_cached(image, orig, addr, &regs, &scratch, case, zero_ram, &o_opts, fills_ref) {
-            Ok(s) => s,
+        let fills_ref = if *zero_ram { None } else { Some(&fills) };
+        let o = run_vma_orig_cached(
+            image, orig, addr, regs, scratch, case, *zero_ram, &o_opts, fills_ref,
+        );
+        let c = if o.is_ok() {
+            Some(run_vma_filled(
+                image, cand, addr, regs, scratch, case, *zero_ram, &c_opts, fills_ref,
+            ))
+        } else {
+            None
+        };
+        (o, c)
+    };
+    let outcomes = crate::mt::run_indexed(
+        opts.cases as usize,
+        crate::mt::jobs_par(),
+        run_one,
+    );
+    for case in 0..opts.cases {
+        let regs = &inputs[case as usize].0;
+        let (o_res, c_res) = &outcomes[case as usize];
+        let o = match o_res {
+            Ok(s) => s.clone(),
             Err(_) => {
                 skipped += 1;
                 if opts.trace {
@@ -363,9 +399,9 @@ pub fn semantic_check(
                 continue;
             }
         };
-        let mut c = match run_vma_filled(image, cand, addr, &regs, &scratch, case, zero_ram, &c_opts, fills_ref) {
-            Ok(s) => s,
-            Err(e) => {
+        let mut c = match c_res {
+            Some(Ok(s)) => s.clone(),
+            Some(Err(e)) => {
                 if opts.trace {
                     trace.push(CaseTrace {
                         case,
@@ -381,11 +417,12 @@ pub fn semantic_check(
                     verdict: "INCONCLUSIVE".to_string(),
                     detail: format!(
                         "candidate {} where original completed (case {case})",
-                        err_text(&e)
+                        err_text(e)
                     ),
                     trace,
                 };
             }
+            None => unreachable!("cand runs whenever orig does"),
         };
         if opts.cand_sp_shift != 0 {
             c.sp = (c.sp as i64 - opts.cand_sp_shift) as u32;
