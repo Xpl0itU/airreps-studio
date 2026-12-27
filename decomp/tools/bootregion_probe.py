@@ -678,6 +678,23 @@ def _obj_pokes(x=0x11223344, extra=()):
             (_OBJ + 0xB0, 4, _CFG), (_OBJ + 0xAC, 4, _STAT)] + list(extra)
 
 
+# Task HP: entry pokes applied to EVERY run of an entry (identity,
+# steering and directed alike), for entries whose argument model
+# the plain seeded stack cannot represent. 0x080068e0 (64-bit
+# division) reads its fifth argument — the remainder pointer —
+# from [entry_sp]; the original reads the harness stack-pattern
+# word there while the compiled candidate reads the corresponding
+# slot of its _frame model (gcc13 -Os build: push 0x24 + sub
+# 0x804, the arg word is loaded from [sp, #1024], i.e. the real
+# stack address entry_sp - 0x428). Both slots are seeded with one
+# scratch pointer so the remainder write lands identically. If a
+# future build moves the candidate's slot, this entry's gate
+# fails loudly as a memory divergence, not silently.
+ENTRY_POKES = {
+    0x080068E0: [(STUB_STACK + 0x8000, 4, STUB_SCRATCH + 0x400),
+                 (STUB_STACK + 0x8000 - 0x428, 4, STUB_SCRATCH + 0x400)],
+}
+
 DIRECTED_CASES = {
     # byte[0x04015449]==0 gate, then table pointer word==0 reaches
     # the log+return-0xff blocks
@@ -1230,10 +1247,14 @@ def semantic_check_nonleaf(orig: bytes, cand: bytes, addr: int,
     stack_diffs = 0
     caveat_deltas = set()
 
+    entry_pokes = ENTRY_POKES.get(
+        entry_addr if entry_addr is not None else addr, ())
+
     def diff_run(plan, case_list, collect_hit):
         nonlocal compared, skipped, stack_diffs
         comp = skip = 0
-        pokes = plan.get("pokes", ()) if plan else ()
+        pokes = tuple(plan.get("pokes", ()) if plan else ()) \
+            + tuple(entry_pokes)
         for regs, seed in case_list:
             o, oerr = _run_stubbed(orig, addr, region, regs, seed,
                                    callees, plan,
@@ -1316,7 +1337,7 @@ def semantic_check_nonleaf(orig: bytes, cand: bytes, addr: int,
                 h2 = set()
                 for regs, seed in probe_cases:
                     _run_stubbed(orig, addr, region, regs, seed,
-                                 callees, plan, h2, start=entry_addr)
+                                 callees, plan, h2, pokes=entry_pokes, start=entry_addr)
                 new = {b for b, e in blocks.items()
                        if b not in covered and
                        any(b <= h < e for h in h2)}
@@ -1345,7 +1366,7 @@ def semantic_check_nonleaf(orig: bytes, cand: bytes, addr: int,
                     h2 = set()
                     for regs, seed in probe_cases:
                         _run_stubbed(orig, addr, region, regs, seed,
-                                     callees, plan, h2, start=entry_addr)
+                                     callees, plan, h2, pokes=entry_pokes, start=entry_addr)
                     new = {b for b, e in blocks.items()
                            if b not in covered and
                            any(b <= h < e for h in h2)}
@@ -1710,6 +1731,40 @@ for _a, _b in (((0x00000000, 0x1A700000), (0x00000000, 0x23D00000)),
 # cases run with r4-r12 zeroed, which is also the entry model
 # its identity family needs (see RESULTS-HP item 1).
 DIRECTED_CASES[0x08006424] = list(DIRECTED_CASES[0x080061D0])
+# Task HP: 0x080068e0 (64-bit unsigned division): the seeded
+# families cover only its main line; its normalization, quotient-
+# correction and small-divisor arms need directed operand pairs
+# (r0:r1 = dividend, r2:r3 = divisor). The remainder write goes
+# through the ENTRY_POKES pointer above.
+_DIVIDENDS = ((0x00000000, 0x00000000), (0x00000001, 0x00000000),
+              (0xFFFFFFFF, 0x00000000), (0x00000000, 0x00000001),
+              (0xFFFFFFFF, 0xFFFFFFFF), (0x00000000, 0x80000000),
+              (0x12345678, 0x9ABCDEF0), (0x00000000, 0x00010000),
+              (0x00010000, 0x00000000), (0x00000005, 0x00000000))
+_DIVISORS = ((0x00000001, 0x00000000), (0x00000002, 0x00000000),
+             (0x00000003, 0x00000000), (0xFFFFFFFF, 0x00000000),
+             (0x00000000, 0x00000001), (0x00000001, 0x00000001),
+             (0x00010001, 0x00000000), (0x00000000, 0x80000000),
+             (0xFFFFFFFF, 0xFFFFFFFF), (0x00000007, 0x00000000))
+DIRECTED_CASES[0x080068E0] = [
+    {"label": f"directed: uldiv {a[1]:#x}:{a[0]:#x} / "
+              f"{b[1]:#x}:{b[0]:#x}",
+     "regs": [a[0], a[1], b[0], b[1]]}
+    for a in _DIVIDENDS for b in _DIVISORS]
+# Search-found pairs (Task HP randomized hit search over the
+# original, biased to small/edge divisors): each reaches a
+# quotient-correction arm the pattern cross misses.
+for _regs in ((0xF9D5926B, 0x20BB8055, 0x002088B0, 0x00000000),
+              (0x07B6306D, 0x5F18034C, 0x000058E1, 0x00000004),
+              (0xA75571AB, 0x64A590CC, 0x8000C6B5, 0x00000000),
+              (0xB1C52DB1, 0xF06089E3, 0x0008E8CF, 0x00000000),
+              (0x5DBC6B7A, 0x2C4E4491, 0x8000D50B, 0x00000000),
+              (0xB2C599E8, 0x6539A43D, 0xFFFF2FB7, 0x0000837D)):
+    DIRECTED_CASES[0x080068E0].append(
+        {"label": f"directed: uldiv search "
+                  f"{_regs[1]:#x}:{_regs[0]:#x} / "
+                  f"{_regs[3]:#x}:{_regs[2]:#x}",
+         "regs": list(_regs)})
 
 # Task HO directed cases, round 4 (split pieces).
 # 0x0800b16c pieces: the object at r0 must satisfy the magic

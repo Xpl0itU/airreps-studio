@@ -1203,3 +1203,49 @@ Gates after integration: `bootregion_build.py --verify`
 **PASS**; emulator bootregion tests 3/3. Full records:
 `decomp/cwork/results-bootregion-ho.json`, write-up
 `decomp/cwork/RESULTS-HO.md`.
+
+### 9.7 C promotion, tranche 6 — the carry-chain divergences and the parser family (Task HP, 2026-12-27)
+
+HO's four divergence records and the parser family are
+adjudicated. Two tooling defects are convicted and fixed:
+the shared generator's umlal/smlal/umaal render dropped the
+low word's carry into the high word (unparenthesised
+accumulator — the HM-class flag defect is NOT in the boot
+path; the boot candidates were generated with HM's fixed
+generator), and the stub runner executed a candidate's own
+bytes at a callee address inside its compiled span instead
+of abstracting the call (fixed: call-exit arrivals at
+declared callees are abstracted before the span test).
+**3 rows promote**: 0x080061D0 (standard gate, 207 cases,
+15/15, directed double-pattern family for its shift arms),
+0x08006424 (assembled proof: the identity family's only 2
+divergences in 104 cases are mechanically attributed to the
+entry value of r5 read across the stubbed, never-returning
+call to 0x08006592; r5-zeroed family 104/104, directed
+103/103, steered 224/224, coverage 20/20), and 0x080068B0
+(standard gate, 104 cases, 5/5). The tail entries
+0x080063AC / 0x08006592 stay asm, re-classed: not AAPCS
+entries (no prologue; exits are the caller's shared pop
+sites or shared tails); standalone entry diverges only on
+callee-saved r5/r6 residue and does not return at all in 56
+of 104 seeded cases. 0x080068E0 stays asm,
+agreement-proven: its FAIL was a stack-argument entry-model
+artefact, fixed by the probe's new ENTRY_POKES model (both
+sides' fifth-argument slots seeded with one pointer);
+identity + directed agree on 210 cases, coverage 63/72
+after 25,000+ search cases — the second-correction arms,
+an alternate-entry tail and the udf trap arm stay
+uncovered, route recorded. The parser 0x08006BA8 stays asm
+with CN's baseline corrected: with the sysram state pages
+zeroed by entry pokes all 104 seeded cases complete and
+agree (unpoked only 20 complete); coverage 91/401, the
+remaining ~309 blocks classed per cluster behind the
+registry-dispatch loop's carried state, with the
+planted-registry route recorded as a tranche of its own.
+
+**Running total: 9 C-byte + 106 C-semantic of 154; 39
+remain asm-bytes.** Gates after integration:
+`bootregion_build.py --verify` **PASS**; emulator
+bootregion tests 3/3. Full records:
+`decomp/cwork/results-bootregion-hp.json`, write-up
+`decomp/cwork/RESULTS-HP.md`.

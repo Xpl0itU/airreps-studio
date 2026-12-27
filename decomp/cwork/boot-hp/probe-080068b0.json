@@ -1,0 +1,51 @@
+{
+ "entry": "0x80068b0",
+ "verdict": "PASS",
+ "detail": "104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 5/5; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+ "coverage": {
+  "blocks_total": 5,
+  "blocks_covered": 5,
+  "hit_addrs": [
+   134244528,
+   134244530,
+   134244532,
+   134244534,
+   134244538,
+   134244540,
+   134244544,
+   134244548,
+   134244552,
+   134244556,
+   134244560,
+   134244564,
+   134244568,
+   134244572,
+   134244574,
+   134245284
+  ],
+  "cfg_complete": true,
+  "uncovered": [],
+  "steered_plans": [],
+  "frame_caveat_delta": null
+ },
+ "candidate": "gcc13@-Os",
+ "meta": {
+  "entry": "0x80068b0",
+  "span": [
+   "0x80068b0",
+   "0x8006ba8"
+  ],
+  "descent": [
+   "0x80068b0",
+   "0x8006ba6"
+  ],
+  "blocks": 5,
+  "insns": 17,
+  "ext_calls": [
+   "0x80068e0"
+  ],
+  "returns_value": true,
+  "exit_r1_writes": [],
+  "source": "decomp/cwork/boot-ho/cand/boot_080068b0.c"
+ }
+}

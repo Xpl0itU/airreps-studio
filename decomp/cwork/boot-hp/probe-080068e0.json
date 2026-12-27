@@ -1,0 +1,28 @@
+{
+ "entry": "0x80068e0",
+ "verdict": "FAIL",
+ "detail": "memory writes differ (pages ['0x3020000']) (orig r0=0x00000008 cand r0=0x00000008)",
+ "coverage": null,
+ "candidate": "gcc13@-Os",
+ "meta": {
+  "entry": "0x80068e0",
+  "span": [
+   "0x80068b0",
+   "0x8006ba8"
+  ],
+  "descent": [
+   "0x80068e0",
+   "0x8006ba2"
+  ],
+  "blocks": 72,
+  "insns": 250,
+  "ext_calls": [],
+  "returns_value": true,
+  "exit_r1_writes": [
+   "0x8006980:mov",
+   "0x8006a08:mov",
+   "0x8006b5c:mov"
+  ],
+  "source": "decomp/cwork/boot-ho/cand/boot_080068e0.c"
+ }
+}
