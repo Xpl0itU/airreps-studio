@@ -135,14 +135,17 @@ struct Ctx {
 
 impl Ctx {
     fn load(cfg: &Cfg) -> Result<Ctx, String> {
-        let decomp = cfg.repo.join("decomp");
+        let repo = cfg
+            .repo
+            .canonicalize()
+            .map_err(|e| format!("repo path: {e}"))?;
+        let decomp = repo.join("decomp");
         let ledger = load_json(&decomp.join("ledger.json"))?;
         let modules = load_json(&decomp.join("src/modules.json"))?;
         let python = match std::env::var("FWOPT_PYTHON") {
             Ok(p) => p,
             Err(_) => {
-                let venv = cfg
-                    .repo
+                let venv = repo
                     .parent()
                     .map(|p| {
                         p.join("decomp-tools/venv/bin/python3")
@@ -156,7 +159,7 @@ impl Ctx {
         };
         Ok(Ctx {
             driver: decomp.join("tools/fw-opt/fw_opt_driver.py"),
-            repo: cfg.repo.clone(),
+            repo,
             decomp,
             python,
             ledger,

@@ -1,0 +1,1 @@
+{"comment":"fw-opt demonstration iteration (Task IB): compiler-flag variant of the mid-size C-semantic function 0x0823ae2a (354-byte stock span) - baseline gcc13@-Os (its shipped build), variant gcc13@-O2, source unchanged.","records":[{"address":"0x0823ae2a","build":"gcc13@-Os","variant_build":"gcc13@-O2"}]}
