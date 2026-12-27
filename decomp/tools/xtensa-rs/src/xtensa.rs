@@ -690,6 +690,12 @@ pub struct Core {
     pub assumptions: Option<Assumptions>,
     /// Per-item execution counts, assumption track only.
     pub assumption_exec_counts: AssumptionExecCounts,
+    /// trace-prof (Task ID): per-PC [instructions, cycles] histogram
+    /// for the current drive window. None = profiling off (the
+    /// production drives path); Some = step_one accumulates.
+    pub prof_hist: Option<HashMap<u32, [u64; 2]>>,
+    /// Completed (label, histogram) windows, in execution order.
+    pub prof_windows: Vec<(String, HashMap<u32, [u64; 2]>)>,
 }
 
 impl Core {
@@ -731,6 +737,8 @@ impl Core {
             waiti_level: None,
             assumptions,
             assumption_exec_counts: AssumptionExecCounts::default(),
+            prof_hist: None,
+            prof_windows: Vec::new(),
         };
         core.reset();
         core
@@ -920,6 +928,10 @@ impl Core {
         self.window_underflows = 0;
         self.assumption_exec_counts = AssumptionExecCounts::default();
         self.waiti_level = None;
+        if let Some(h) = &mut self.prof_hist {
+            h.clear();
+        }
+        self.prof_windows.clear();
         self.memory.reset_mmio();
     }
 
@@ -2911,6 +2923,22 @@ impl Core {
         }
     }
 
+    /// trace-prof window control: begin() clears the live histogram
+    /// (no-op when profiling is off); end(label) moves it into
+    /// prof_windows and starts a fresh one.
+    pub fn prof_begin(&mut self) {
+        if let Some(h) = &mut self.prof_hist {
+            h.clear();
+        }
+    }
+
+    pub fn prof_end(&mut self, label: &str) {
+        if let Some(h) = &mut self.prof_hist {
+            let done = std::mem::take(h);
+            self.prof_windows.push((label.to_string(), done));
+        }
+    }
+
     /// Execute one instruction; returns cycles consumed (0 when halted/faulted).
     pub fn step_one(&mut self) -> u32 {
         if self.halted.is_some() {
@@ -2944,6 +2972,11 @@ impl Core {
         let cost = cycle_cost(&ins.name());
         self.cycles += cost as u64;
         self.instructions += 1;
+        if let Some(h) = &mut self.prof_hist {
+            let e = h.entry(ins.addr).or_insert([0, 0]);
+            e[0] += 1;
+            e[1] += cost as u64;
+        }
         self.loop_fall_next = Some(ins.addr.wrapping_add(ins.size));
         if self.pc == self.return_trap {
             self.halted = Some("returned".to_string());

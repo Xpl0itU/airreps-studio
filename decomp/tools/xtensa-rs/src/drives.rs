@@ -47,11 +47,13 @@ pub struct FirmwareDrives {
     pub assumption_exec_counts: crate::xtensa::AssumptionExecCounts,
 }
 
-fn drive(core: &mut Core, entry: u32, args: &[u32], max_instructions: u64) -> DriveOutcome {
+fn drive(core: &mut Core, label: &str, entry: u32, args: &[u32], max_instructions: u64) -> DriveOutcome {
     let ins0 = core.instructions;
     let cyc0 = core.cycles;
+    core.prof_begin();
     let opts = RunOptions { max_instructions: Some(max_instructions), ..Default::default() };
     let r = core.call_live(entry, args, &opts);
+    core.prof_end(label);
     let (fp, fa, fm) = if r.status == "fault" {
         match &core.last_fault {
             Some(f) => (Some(f.pc), f.addr, f.mnemonic.clone()),
@@ -72,7 +74,9 @@ fn drive(core: &mut Core, entry: u32, args: &[u32], max_instructions: u64) -> Dr
 }
 
 fn boot_outcome(core: &mut Core) -> DriveOutcome {
+    core.prof_begin();
     let r = core.boot(3_000_000);
+    core.prof_end("boot");
     let (fp, fa, fm) = if r.status == "fault" {
         match &core.last_fault {
             Some(f) => (Some(f.pc), f.addr, f.mnemonic.clone()),
@@ -92,8 +96,11 @@ fn boot_outcome(core: &mut Core) -> DriveOutcome {
     }
 }
 
-fn seg_core(segment: &[u8], assumptions: Option<Assumptions>) -> Core {
+fn seg_core(segment: &[u8], assumptions: Option<Assumptions>, prof: bool) -> Core {
     let mut core = Core::new(416_000_000, assumptions);
+    if prof {
+        core.prof_hist = Some(std::collections::HashMap::new());
+    }
     core.load_segment(segment);
     core
 }
@@ -102,12 +109,13 @@ fn seg_core(segment: &[u8], assumptions: Option<Assumptions>) -> Core {
 pub fn stream_path(
     segment: &[u8],
     assumptions: Option<Assumptions>,
+    prof: bool,
 ) -> (DriveOutcome, DriveOutcome, StreamInitOutcome, Core) {
-    let mut core = seg_core(segment, assumptions);
+    let mut core = seg_core(segment, assumptions, prof);
     let boot = boot_outcome(&mut core);
-    let anc_init = drive(&mut core, 0x0806_5130, &[], 2_000_000);
-    drive(&mut core, 0x0803_fd50, &[], 20_000_000); // preloader module-table init
-    drive(&mut core, 0x0805_9574, &[], 20_000_000); // region registration
+    let anc_init = drive(&mut core, "anc_init", 0x0806_5130, &[], 2_000_000);
+    drive(&mut core, "preloader", 0x0803_fd50, &[], 20_000_000); // preloader module-table init
+    drive(&mut core, "region_reg", 0x0805_9574, &[], 20_000_000); // region registration
     let snap_ar = core.ar_phys;
     let snap_fr = core.fr;
     let snap_br = core.br;
@@ -116,7 +124,7 @@ pub fn stream_path(
     let snap_pc = core.pc;
     let snap_loop_armed = core.loop_armed;
     let snap_loop_fall = core.loop_fall_next;
-    drive(&mut core, 0x0806_7ae0, &[], 100_000_000); // library_load: ends on the cust0 fault, as pinned
+    drive(&mut core, "library_load", 0x0806_7ae0, &[], 100_000_000); // library_load: ends on the cust0 fault, as pinned
     let h = core.mem_read(0x0456_dc80 + 8, 4).expect("drive: H read");
     let qb = 0x0454_5f60u32;
     for i in 0..3u32 {
@@ -149,7 +157,7 @@ pub fn stream_path(
     core.pc = snap_pc;
     core.loop_armed = snap_loop_armed;
     core.loop_fall_next = snap_loop_fall;
-    let si = drive(&mut core, 0x0806_7368, &[], 20_000_000);
+    let si = drive(&mut core, "stream_init", 0x0806_7368, &[], 20_000_000);
     let guard = core.mem_read(0x0456_c9dc, 4).expect("drive: guard read");
     (boot, anc_init, StreamInitOutcome { base: si, work_buffer_guard: guard }, core)
 }
@@ -158,10 +166,11 @@ pub fn stream_path(
 pub fn handler_path(
     segment: &[u8],
     assumptions: Option<Assumptions>,
+    prof: bool,
 ) -> (DriveOutcome, DriveOutcome, DriveOutcome, Core) {
-    let mut core = seg_core(segment, assumptions);
+    let mut core = seg_core(segment, assumptions, prof);
     boot_outcome(&mut core);
-    drive(&mut core, 0x0806_5130, &[], 2_000_000);
+    drive(&mut core, "anc_init", 0x0806_5130, &[], 2_000_000);
 
     // PEQ handler via its registered thunk, constructed descriptor.
     let desc = 0x0456_2000u32;
@@ -174,7 +183,7 @@ pub fn handler_path(
     core.mem_write(desc + 7, 1, 0).expect("drive: DESC+7");
     core.mem_write(desc + 12, 1, 1).expect("drive: DESC+12");
     core.mem_write(desc + 13, 1, 2).expect("drive: DESC+13");
-    let peq_handler = drive(&mut core, 0x0804_4068, &[desc], 5_000_000);
+    let peq_handler = drive(&mut core, "peq_handler", 0x0804_4068, &[desc], 5_000_000);
 
     // ANC gain handler, harness-constructed frame and gain block.
     let gainblk = 0x0457_3000u32;
@@ -183,6 +192,7 @@ pub fn handler_path(
     }
     let anc_gain_handler = drive(
         &mut core,
+        "anc_gain_handler",
         0x0805_d18c,
         &[(0x0d33 << 16) | 0x063f, gainblk],
         2_000_000,
@@ -197,14 +207,45 @@ pub fn handler_path(
     core.mem_write(ctx + 80, 4, 0x0457_1000).expect("drive: CTX+80");
     core.mem_write(ctx + 84, 4, 0x0457_2000).expect("drive: CTX+84");
     core.mem_write(ctx + 126, 2, 0).expect("drive: CTX+126");
-    let process_entry = drive(&mut core, 0x0806_7608, &[ctx], 5_000_000);
+    let process_entry = drive(&mut core, "process_entry", 0x0806_7608, &[ctx], 5_000_000);
 
     (peq_handler, anc_gain_handler, process_entry, core)
 }
 
 pub fn run_firmware_drives(segment: &[u8], assumptions: Option<Assumptions>) -> FirmwareDrives {
-    let (boot, anc_init, stream_init, core_a) = stream_path(segment, assumptions);
-    let (peq_handler, anc_gain_handler, process_entry, core_b) = handler_path(segment, assumptions);
+    run_drives(segment, assumptions, false).0
+}
+
+/// trace-prof (Task ID): per-drive PC histograms + call-target
+/// counts from the same recipe, profiling enabled.
+pub struct ProfData {
+    pub windows_a: Vec<(String, std::collections::HashMap<u32, [u64; 2]>)>,
+    pub windows_b: Vec<(String, std::collections::HashMap<u32, [u64; 2]>)>,
+    pub call_targets_a: std::collections::BTreeMap<u32, u64>,
+    pub call_targets_b: std::collections::BTreeMap<u32, u64>,
+}
+
+pub fn run_drives_prof(segment: &[u8], assumptions: Option<Assumptions>) -> (FirmwareDrives, ProfData) {
+    let (drives, core_a, core_b) = run_drives(segment, assumptions, true);
+    let mut call_targets_a = std::collections::BTreeMap::new();
+    for r in &core_a.call_log {
+        *call_targets_a.entry(r.target).or_insert(0) += 1;
+    }
+    let mut call_targets_b = std::collections::BTreeMap::new();
+    for r in &core_b.call_log {
+        *call_targets_b.entry(r.target).or_insert(0) += 1;
+    }
+    (drives, ProfData {
+        windows_a: core_a.prof_windows.clone(),
+        windows_b: core_b.prof_windows.clone(),
+        call_targets_a,
+        call_targets_b,
+    })
+}
+
+fn run_drives(segment: &[u8], assumptions: Option<Assumptions>, prof: bool) -> (FirmwareDrives, Core, Core) {
+    let (boot, anc_init, stream_init, core_a) = stream_path(segment, assumptions, prof);
+    let (peq_handler, anc_gain_handler, process_entry, core_b) = handler_path(segment, assumptions, prof);
     let digest_a = crate::digest::core_digest(&core_a);
     let digest_b = crate::digest::core_digest(&core_b);
     let (x, y) = (core_a.assumption_exec_counts, core_b.assumption_exec_counts);
@@ -217,7 +258,7 @@ pub fn run_firmware_drives(segment: &[u8], assumptions: Option<Assumptions>) -> 
         fe_vendor: x.fe_vendor + y.fe_vendor,
         trace_hook: x.trace_hook + y.trace_hook,
     };
-    FirmwareDrives {
+    (FirmwareDrives {
         boot,
         anc_init,
         stream_init,
@@ -227,5 +268,5 @@ pub fn run_firmware_drives(segment: &[u8], assumptions: Option<Assumptions>) -> 
         digest_a,
         digest_b,
         assumption_exec_counts,
-    }
+    }, core_a, core_b)
 }

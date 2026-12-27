@@ -120,7 +120,7 @@ fn main() {
 }
 
 fn run(args: &[String]) -> Result<(), String> {
-    let mode = args.first().ok_or("usage: xtensa-rs <drives|decode|bench-boot> ...")?;
+    let mode = args.first().ok_or("usage: xtensa-rs <drives|decode|bench-boot|prof> ...")?;
     let segment_path = arg(args, "--segment")?;
     let segment = std::fs::read(&segment_path).map_err(|e| format!("read {}: {}", segment_path, e))?;
     match mode.as_str() {
@@ -152,6 +152,60 @@ fn run(args: &[String]) -> Result<(), String> {
                 d.digest_a,
                 d.digest_b
             );
+            Ok(())
+        }
+        "prof" => {
+            // trace-prof (Task ID): the pinned drive recipe with
+            // per-PC histograms per drive window + call-target
+            // counts, written as JSON to --out.
+            let spec = arg(args, "--assumptions")?;
+            let out_path = arg(args, "--out")?;
+            let assumptions = parse_assumptions(&spec)?;
+            let (d, prof) = drives::run_drives_prof(&segment, assumptions);
+            let windows_json = |path: &str,
+                                windows: &[(String, std::collections::HashMap<u32, [u64; 2]>)]|
+             -> String {
+                let mut parts = Vec::new();
+                for (label, hist) in windows {
+                    let mut pcs: Vec<(&u32, &[u64; 2])> = hist.iter().collect();
+                    pcs.sort_by_key(|(a, _)| **a);
+                    let ti: u64 = pcs.iter().map(|(_, v)| v[0]).sum();
+                    let tc: u64 = pcs.iter().map(|(_, v)| v[1]).sum();
+                    let mut body = String::new();
+                    for (i, (a, v)) in pcs.iter().enumerate() {
+                        if i > 0 {
+                            body.push(',');
+                        }
+                        body.push_str(&format!("\"0x{:x}\": [{},{}]", a, v[0], v[1]));
+                    }
+                    parts.push(format!(
+                        "{{\"path\":\"{}\",\"label\":\"{}\",\"instructions\":{},\"cycles\":{},\"pcs\":{{{}}}}}",
+                        path, label, ti, tc, body
+                    ));
+                }
+                parts.join(",")
+            };
+            let targets_json = |m: &std::collections::BTreeMap<u32, u64>| -> String {
+                m.iter()
+                    .map(|(a, n)| format!("\"0x{:x}\":{}", a, n))
+                    .collect::<Vec<_>>()
+                    .join(",")
+            };
+            let out = format!(
+                "{{\"assumptions\":{},\"drives\":{{\"boot\":{},\"ancInit\":{},\"streamInit\":{},\"peqHandler\":{},\"ancGainHandler\":{},\"processEntry\":{}}},\"windows\":[{},{}],\"callTargets\":{{\"A\":{{{}}},\"B\":{{{}}}}}}}",
+                assumptions_json(&assumptions),
+                outcome_json(&d.boot),
+                outcome_json(&d.anc_init),
+                outcome_json(&d.stream_init.base),
+                outcome_json(&d.peq_handler),
+                outcome_json(&d.anc_gain_handler),
+                outcome_json(&d.process_entry),
+                windows_json("A", &prof.windows_a),
+                windows_json("B", &prof.windows_b),
+                targets_json(&prof.call_targets_a),
+                targets_json(&prof.call_targets_b)
+            );
+            std::fs::write(&out_path, out).map_err(|e| format!("write {}: {}", out_path, e))?;
             Ok(())
         }
         "decode" => {
@@ -262,8 +316,8 @@ fn run(args: &[String]) -> Result<(), String> {
         "debug-sections" => {
             let spec = arg(args, "--assumptions")?;
             let assumptions = parse_assumptions(&spec)?;
-            let (_, _, _, core_a) = drives::stream_path(&segment, assumptions);
-            let (_, _, _, core_b) = drives::handler_path(&segment, assumptions);
+            let (_, _, _, core_a) = drives::stream_path(&segment, assumptions, false);
+            let (_, _, _, core_b) = drives::handler_path(&segment, assumptions, false);
             for (label, core) in [("A", &core_a), ("B", &core_b)] {
                 for (name, hex) in digest::core_digest_sections(core) {
                     println!("{} {} {}", label, name, hex);
@@ -274,8 +328,8 @@ fn run(args: &[String]) -> Result<(), String> {
         "debug-state" => {
             let spec = arg(args, "--assumptions")?;
             let assumptions = parse_assumptions(&spec)?;
-            let (_, _, _, core_a) = drives::stream_path(&segment, assumptions);
-            let (_, _, _, core_b) = drives::handler_path(&segment, assumptions);
+            let (_, _, _, core_a) = drives::stream_path(&segment, assumptions, false);
+            let (_, _, _, core_b) = drives::handler_path(&segment, assumptions, false);
             for (label, core) in [("A", &core_a), ("B", &core_b)] {
                 let m = &core.memory;
                 println!(
