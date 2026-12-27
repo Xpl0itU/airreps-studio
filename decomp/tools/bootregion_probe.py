@@ -2271,6 +2271,44 @@ for _e in (0x0800616C, 0x0800617C):
                        (0xFFFFFFFF, 0x7FFFFFFF), (0x80000000, 0))]
 
 
+# Task HU directed cases: 0x0800BB28's descriptor family
+# (reconstructed from the code; CN's family was recorded only in
+# its results notes and never committed). The entry gates on a
+# per-(op, pin) descriptor table at 0x04006F00, stride 14: the
+# byte at [base + 14*op + pin] is a class byte (>>6: 0 = return
+# -2, 1/3 = proceed, 2 = the b . hang at 0x0800bb42, whose block
+# is covered by the hanging run's pre-hang hits); the byte at
+# [base + 14*op + 8] == 0 selects the 0x0800a644 call chain; the
+# byte at [base + 14*op + 0xc] == 1 with the halfword at +0xa in
+# [0xD2, 0xD6] selects the byte-clear arm at 0x0800bb7e. Per op:
+# a full-path case (pin 1, config registers zeroed so no field
+# equals the pin) and an early-exit case (pin 0, fields 0).
+_BB28_DESC = 0x04006F00
+_BB28_CFG0 = [(0xA2020230, 4, 0), (0xA2020234, 4, 0),
+              (0xA2020238, 4, 0)]
+
+
+def _bb28_case(op, pin, cls, b8, bc, extra=()):
+    pokes = [(_BB28_DESC + 14 * op + pin, 1, cls),
+             (_BB28_DESC + 14 * op + 8, 1, b8),
+             (_BB28_DESC + 14 * op + 0xC, 1, bc)]
+    pokes += list(extra) + list(_BB28_CFG0)
+    return {"label": f"directed HU: op {op} pin {pin} cls {cls:#x}",
+            "regs": [op, pin, 0, 0], "pokes": pokes}
+
+
+DIRECTED_CASES[0x0800BB28] = (
+    [_bb28_case(op, 1, 0x40, 1, 0) for op in range(22)] +
+    [_bb28_case(op, 0, 0x40, 1, 0) for op in range(22)] +
+    [_bb28_case(0, 1, 0x40, 0, 0),          # the a644 call chain
+     _bb28_case(0, 1, 0x40, 1, 1,           # the bb7e byte-clear arm
+                extra=[(_BB28_DESC + 0xA, 2, 0xD2)]),
+     _bb28_case(0, 0, 0x00, 1, 0),          # class 0: return -2
+     _bb28_case(0, 0, 0x80, 1, 0),          # class 2: the b . hang
+     _bb28_case(25, 1, 0x40, 1, 0),         # op 22..30 store arm
+     _bb28_case(40, 1, 0x40, 1, 0)])        # op > 30: fall through
+
+
 if __name__ == "__main__":
     sys.exit(main())
 
