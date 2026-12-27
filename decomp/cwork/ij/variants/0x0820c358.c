@@ -23,7 +23,8 @@ uint32_t ext_08309de0(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t fn_0820c358(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     (void)a2;
-    uint8_t buf[24] = { 0 };
+    uint8_t buf[24];
+    for (volatile uint8_t *zp = buf; zp < buf + 24; zp++) *zp = 0;
     uint32_t bufaddr = (uint32_t)(uintptr_t)buf;
     buf[15] = (uint8_t)a1;
     ext_082665c0(bufaddr + 0x14u, 0u, 0x1Cu, a3);
