@@ -338,10 +338,10 @@ describe("firmware catalog honesty", () => {
       expect(count("firmware.advisoryChimesOnly"), locale).toBe(7);
       expect(count("firmware.advisoryNameFixOnly"), locale).toBe(3);
       const lines = (key: keyof typeof MESSAGES.en) => html.split(MESSAGES[locale][key].slice(0, 50)).length - 1;
-      // ULTRA v1.8.0 on S865 (two) and S705 (Test 8 and Test 10), five sound packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
-      expect(lines("firmware.advisoryTester"), locale).toBe(9);
-      // ULTRA v1.8.0 Test 6 on S705, and the S52 build for iOS 27.
-      expect(lines("firmware.advisoryTesterOne"), locale).toBe(2);
+      // ULTRA v1.8.0 on S865 (two) and S705 (Test 10), five sound packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
+      expect(lines("firmware.advisoryTester"), locale).toBe(8);
+      // ULTRA v1.8.0 Test 6 and Test 8 on S705, and the S52 build for iOS 27.
+      expect(lines("firmware.advisoryTesterOne"), locale).toBe(3);
       expect(lines("firmware.advisoryErasesChimes"), locale).toBe(1);
       expect(lines("firmware.advisoryTesterMax"), locale).toBe(2);
       expect(lines("firmware.advisoryTesterMaxFew"), locale).toBe(1);
@@ -358,10 +358,10 @@ describe("tester builds", () => {
   const ROUGH = "s505-505.190-icloud-tester";
   // Two owners run this one and confirmed what it is for (#36), so its text says that.
   const FEW_REAL = "h22-22.131-ios27-tester";
-  // Test 6: two owners run it, its change needs two devices (#80, #84).
+  // Test 6: two owners run it, its change needs two devices (#80, #84). Test 8: one owner nods with it (#76).
   // S52: one owner went all the way with it, from .128 (#78).
   const S52 = "s52-52.128-ios27-tester";
-  const ONE_REAL = ["s705-705.59-ultra-v180t6-tester", S52];
+  const ONE_REAL = ["s705-705.59-ultra-v180t6-tester", "s705-705.59-ultra-v180t8-tester", S52];
   const testers = OFFERED_FIRMWARES.filter((f) => f.tester && f.id !== ROUGH);
 
   it("lists exactly the fourteen builds for testers, each marked with what is known", () => {
@@ -1191,7 +1191,7 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     }
   });
 
-  it("offers Test 8 for nods that are not recognised, beside the build it comes from and untested", async () => {
+  it("offers Test 8 for nods that are not recognised, beside the build it comes from", async () => {
     const id = "s705-705.59-ultra-v180t8-tester";
     const build = S705_ULTRA_V180_TEST8_BUILD;
     const item = entry(id);
@@ -1241,13 +1241,14 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
       "s705-705.59-ultra-v180t10-tester",
       "s705-705.59-ultra-v180t6-tester",
     ]);
-    // Nobody has run it when it was added, and the notes say what it lacks and how to test it.
-    expect(item.advisories).toEqual(["testerBuild"]);
+    // It works on one real pair (#76). The notes say what was found there and how to test it.
+    expect(item.advisories).toEqual(["testerBuildOne"]);
     expect(item.recommended).toBeFalsy();
     const text = catalogText(id);
     expect(text).toMatch(/only for people whose iPhone doesn't recognise their nods/);
-    expect(text).toMatch(/not a candidate for the final v1\.8\.0/);
-    expect(text).toMatch(/Nobody has run it on real earbuds yet/);
+    expect(text).toMatch(/It works on one real pair/);
+    expect(text).toMatch(/An angle of -35 solved that/);
+    expect(text).toMatch(/leave the upright correction on and set an angle for that earbud/);
     expect(text).toMatch(/Everything is off until you switch it on in Studio/);
     expect(text).toMatch(/12:30 to 6:30 is \+15/);
     expect(text).toMatch(/one earbud at a time/);

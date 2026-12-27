@@ -4483,7 +4483,7 @@ export const ES: Dictionary = {
     "Los auriculares detectan cómo están colocados en el oído y corrigen el movimiento. Prueba esto primero.",
   "lab.nod.angle": "Ángulo de cada auricular",
   "lab.nod.angleHelp":
-    "Imagina un reloj delante de tu cara. ¿En qué línea funciona hoy el gesto de asentir? De 12:30 a 6:30 es +15°, de 10:30 a 4:30 es −45°.",
+    "Solo para un auricular al que no le baste la corrección de arriba. Déjala activada. Imagina un reloj delante de tu cara. ¿En qué línea funciona hoy el gesto de asentir? De 12:30 a 6:30 es +15°, de 10:30 a 4:30 es −45°.",
   "lab.nod.line": "de {from} a {to}",
   "lab.nod.toZero": "Poner a 0°",
   "lab.nod.forgets": "Los auriculares olvidan esto en el estuche.",

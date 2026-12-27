@@ -170,26 +170,28 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
   },
   "s705-705.59-ultra-v180t8-tester": {
     notes:
-      "Test build only for people whose iPhone doesn't recognise their nods. If nodding works for you, take v1.8.0 instead. It is Test 5, which has the same code as v1.8.0 and runs on the earbuds of two owners, plus a correction for nods and shakes that you switch on and set in Studio. Until you do, everything is as in Test 5. It is not a candidate for the final v1.8.0. Nobody has run it on real earbuds yet. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.8.0, v1.7.0 or the official firmware.",
+      "Test build only for people whose iPhone doesn't recognise their nods. If nodding works for you, take v1.8.0 instead. It is Test 5, which has the same code as v1.8.0 and runs on the earbuds of two owners, plus a correction for nods and shakes that you switch on and set in Studio. Until you do, everything is as in Test 5. It works on one real pair: natural nods and shakes now count with both earbuds, where only slanted nods did before. The earbuds forget the correction in the case, so it is still a test. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.8.0, v1.7.0 or the official firmware.",
     features: [
       "Everything in ULTRA v1.8.0 Test 5",
-      "Lets you correct nods that your iPhone doesn't recognise (untested)",
+      "Lets you correct nods that your iPhone doesn't recognise (works on one real pair)",
     ],
     releaseNotes: [
       {
         title: "What is new",
         items: [
-          "On some pairs a straight nod is not recognised, but a slanted one is, and each earbud needs a different slant. This build can turn the head movement that the earbuds send to the iPhone, so that a straight nod should count.",
+          "On some pairs a straight nod is not recognised, but a slanted one is, and each earbud needs a different slant. This build can turn the head movement that the earbuds send to the iPhone, so that a straight nod counts.",
           "Upright correction: the earbuds work out for themselves how they sit, also when you turn the stem forward. You set nothing.",
           "An angle for each earbud, from -60 to +60 degrees in steps of 5. It is the direction in which a nod works today: with a clock in front of your face, 12:30 to 6:30 is +15, and 10:30 to 4:30 is -45.",
           "Everything is off until you switch it on in Studio, under Device, Advanced Lab, Head gestures test. The earbuds forget it in the case. Studio remembers it and sends it again when they connect.",
         ],
       },
       {
-        title: "What nobody knows yet",
+        title: "What the first owner found (#76)",
         items: [
-          "How the iPhone reads the movement. If the upright correction fixes one earbud but not the other, the angle is the better way.",
-          "Whether plus and minus are the right way round. If an angle makes it worse, try the same number with the other sign once.",
+          "Right earbud: the upright correction alone was enough. One small nod or shake counts, also with the head turned to the side.",
+          "Left earbud: with the upright correction alone, nods still failed and shakes worked. An angle of -35 solved that.",
+          "Both earbuds in, upright correction on and -35 on the left: nods and shakes count at once.",
+          "Another pair can sit in the ear differently, so your angle may be another one. We'd like to know which one you end up with.",
         ],
       },
       {
@@ -207,7 +209,8 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
           "Test one earbud at a time and leave the other in the case. On the iPhone, open Head Gestures in the settings of the earbuds, or let someone call you. In Studio, open Device, Advanced Lab.",
           "First the upright correction: switch it on, then nod and shake ten times each, straight and gently. Then the same with the stem turned forward.",
           "Change to the other earbud, press Send again, and do the same. If both work now, you are done.",
-          "If not, switch the upright correction off and set the angles. Good values to start with are +15 on the right and -35 on the left. Then try 10 degrees more and 10 less.",
+          "If one of them doesn't, leave the upright correction on and set an angle for that earbud. Good values to start with are -35 on the left and +15 on the right. Then try 10 degrees more and 10 less. If it gets worse, try the same number with the other sign once.",
+          "At last with both earbuds in.",
           "At the end press Ask the earbuds, then Send your result. Say what worked on which side: how many of ten nods and of ten shakes. The log comes with it.",
         ],
       },
@@ -258,7 +261,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
         title: "Not better than before",
         items: [
           "Switching between two devices: the device that starts last gets the sound. When a PC or Mac has taken over and you press play on the iPhone again, the iPhone can stay silent until about 10 seconds after the other device has stopped. The official firmware does that too. Test 9 tried to change that, but made switching between an iPhone and a Mac worse.",
-          "Nodding: the iPhone gets head movement more often, but that has not made straight nods count for everyone.",
+          "Nodding: the iPhone gets head movement more often, but that has not made straight nods count for everyone. If yours don't, Test 8 can correct that.",
           "Personalized Volume, Pause Media When Falling Asleep, the Ear Tip Fit Test and the Hearing Test don't work on these earbuds, with any firmware.",
         ],
       },

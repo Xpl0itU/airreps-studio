@@ -4366,7 +4366,7 @@ export const VI: Dictionary = {
     "Tai nghe tự xác định vị trí của mình trong tai và chỉnh lại chuyển động. Hãy thử mục này trước.",
   "lab.nod.angle": "Góc cho từng bên tai nghe",
   "lab.nod.angleHelp":
-    "Hãy hình dung một chiếc đồng hồ trước mặt bạn. Hiện giờ gật đầu theo đường nào thì được nhận ra? Từ 12:30 đến 6:30 là +15°, từ 10:30 đến 4:30 là −45°.",
+    "Chỉ dành cho bên tai nghe mà mục chỉnh ở trên chưa đủ. Hãy để mục đó bật. Hãy hình dung một chiếc đồng hồ trước mặt bạn. Hiện giờ gật đầu theo đường nào thì được nhận ra? Từ 12:30 đến 6:30 là +15°, từ 10:30 đến 4:30 là −45°.",
   "lab.nod.line": "từ {from} đến {to}",
   "lab.nod.toZero": "Đặt về 0°",
   "lab.nod.forgets": "Tai nghe sẽ quên các giá trị này khi vào hộp sạc.",

@@ -564,7 +564,7 @@ export const DEVICE_EN = {
     "The earbuds find out how they sit in your ear and correct the movement themselves. Try this first.",
   "lab.nod.angle": "Angle for each earbud",
   "lab.nod.angleHelp":
-    "Imagine a clock in front of your face. Along which line does a nod work today? 12:30 to 6:30 is +15°, 10:30 to 4:30 is −45°.",
+    "Only for an earbud that needs more than the correction above. Leave that on. Imagine a clock in front of your face. Along which line does a nod work today? 12:30 to 6:30 is +15°, 10:30 to 4:30 is −45°.",
   "lab.nod.line": "{from} to {to}",
   "lab.nod.toZero": "Set to 0°",
   "lab.nod.forgets": "The earbuds forget this in the case.",

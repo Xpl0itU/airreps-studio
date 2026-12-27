@@ -500,7 +500,7 @@ export const DEVICE_ZH: Record<keyof typeof DEVICE_EN, string> = {
   "lab.nod.upright": "竖直校正",
   "lab.nod.uprightHelp": "耳机会自己判断在耳中的角度，并校正头部动作。请先试这个。",
   "lab.nod.angle": "每只耳机的角度",
-  "lab.nod.angleHelp": "想象脸前有一个时钟。现在沿哪条线点头有效？12:30 到 6:30 是 +15°，10:30 到 4:30 是 −45°。",
+  "lab.nod.angleHelp": "只有上面的校正对某只耳机还不够时才需要。请让上面的校正保持开启。想象脸前有一个时钟。现在沿哪条线点头有效？12:30 到 6:30 是 +15°，10:30 到 4:30 是 −45°。",
   "lab.nod.line": "{from} 到 {to}",
   "lab.nod.toZero": "设为 0°",
   "lab.nod.forgets": "放回充电盒后，耳机会忘记这些设置。",

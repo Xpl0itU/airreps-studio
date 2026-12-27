@@ -988,7 +988,8 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     channel: "community-mod",
     experimental: true,
     tester: { fromVersions: ["310.1.705.59"] },
-    advisories: ["testerBuild"],
+    // One owner, 2026-12-27 (#76, 8118131940): natural nods and shakes count, upright on and left -35.
+    advisories: ["testerBuildOne"],
     sha256: S705_ULTRA_V180_TEST8_BUILD.headerSha256,
     activePartitions: {
       cm4: {
