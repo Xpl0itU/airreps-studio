@@ -6,7 +6,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import type { Plugin } from "vite";
+import { normalizePath, type Plugin } from "vite";
 import { reachableFrom } from "./modules";
 
 type AllTexts = typeof import("./allTexts").ALL_TEXTS;
@@ -14,6 +14,8 @@ type AllTexts = typeof import("./allTexts").ALL_TEXTS;
 const FOLDER = "src/i18n";
 /** `zh-more` is the rest of the Chinese dictionary. */
 const MORE = "\0studio-texts/";
+/** The name Vite has for a file: with "/" on Windows too. */
+const moduleIdOf = (file: string) => normalizePath(path.resolve(file));
 
 /** The keys this code names: written out, or put together as in t(`bar.${tab}`). */
 export function keysNamedIn(code: string, keys: readonly string[]): Set<string> {
@@ -23,7 +25,7 @@ export function keysNamedIn(code: string, keys: readonly string[]): Set<string> 
 }
 
 export function keysOfTheStart(keys: readonly string[]): Set<string> {
-  const files = [...reachableFrom("src/main.tsx")].filter((file) => path.dirname(file) !== path.join(FOLDER, "parts"));
+  const files = [...reachableFrom("src/main.tsx")].filter((file) => path.posix.dirname(file) !== `${FOLDER}/parts`);
   // The dictionaries name every key there is.
   const dictionaries = new Set(Object.values(dictionaryFiles()));
   const code = files.filter((file) => !dictionaries.has(file)).map((file) => fs.readFileSync(file, "utf8"));
@@ -55,11 +57,11 @@ export function splitTexts(readTexts: () => Promise<AllTexts>): Plugin {
         if (!name) this.error(`${FOLDER}/locales.ts: no dictionary found for "${id}"`);
         const part = (which: Iterable<string>) =>
           JSON.stringify(Object.fromEntries(Array.from(which, (key) => [key, texts[key as keyof typeof texts]])));
-        code.set(path.resolve(file), `export const ${name} = ${part(start)};`);
+        code.set(moduleIdOf(file), `export const ${name} = ${part(start)};`);
         code.set(`${MORE}${id}-more`, `export default ${part(more)};`);
       }
       const loads = languages.map(({ id }) => `${JSON.stringify(id)}: () => import(${JSON.stringify(`${MORE}${id}-more`)})`);
-      code.set(path.resolve(FOLDER, "more.ts"), `export const MORE_TEXTS = { ${loads.join(", ")} };`);
+      code.set(moduleIdOf(`${FOLDER}/more.ts`), `export const MORE_TEXTS = { ${loads.join(", ")} };`);
     },
     resolveId: (id) => (id.startsWith(MORE) ? id : null),
     load: (id) => code.get(id) ?? null,
@@ -85,4 +87,4 @@ export const isOtherLanguage = (moduleId: string | null): boolean =>
   !!moduleId &&
   (moduleId.startsWith(MORE)
     ? moduleId !== `${MORE}en-more`
-    : Object.values(dictionaryFiles()).some((file) => moduleId === path.resolve(file)));
+    : Object.values(dictionaryFiles()).some((file) => moduleId === moduleIdOf(file)));

@@ -430,6 +430,7 @@ describe("putting the sounds back", () => {
   it("is the work of the guided page for S52 earbuds and of nothing else", () => {
     const files = fs
       .readdirSync("src", { recursive: true, encoding: "utf8" })
+      .map((f) => f.replaceAll("\\", "/"))
       .filter((f) => /\.tsx?$/.test(f) && !/\.test\.tsx?$/.test(f) && !/lib.(soundRestore\.ts|testing)/.test(f));
     expect(files.length).toBeGreaterThan(100);
     const users = files.filter((f) =>

@@ -141,7 +141,7 @@ it("the maker's own updates for these earbuds stay blocked too", () => {
 
 /** A new way to start an update has to be added above first. */
 describe("the code", () => {
-  const code = [...fs.readdirSync("src", { recursive: true, encoding: "utf8" }).map((f) => `src/${f}`), ...fs.readdirSync("scripts").map((f) => `scripts/${f}`)]
+  const code = [...fs.readdirSync("src", { recursive: true, encoding: "utf8" }).map((f) => `src/${f.replaceAll("\\", "/")}`), ...fs.readdirSync("scripts").map((f) => `scripts/${f}`)]
     .filter((f) => /\.tsx?$/.test(f) && !/\.test\.tsx?$|\/testing\//.test(f))
     .map((file) => ({ file, text: fs.readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, "") }));
   const using = (pattern: RegExp) => code.filter(({ text }) => pattern.test(text)).map(({ file }) => file).sort();
