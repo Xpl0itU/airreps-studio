@@ -287,3 +287,35 @@ since their tranches' RESULTS cite tools selectively.
   advisory scan over everything LT committed: 0 hits.
   py_compile clean on every committed `.py`; no `.sh` in
   LT's commit set.
+
+## Closing addendum — Task MA (2026-12-28)
+
+The 18 files §4 listed (FY 4, GH 5, GJ 9) are now committed,
+closing the last open item of this RESULTS. Basis, per the
+parent decision: they are substantive tranche tooling from
+real, completed tranches (FY/GH/GJ) whose RESULTS cite tools
+selectively — they failed only the documentary-reference test
+(LT measured 0 references across committed and uncommitted
+cwork artefacts, with control probes proving the search
+works), and §3's SHA-256 pass already proved none is a
+byte-duplicate of any committed file or of each other.
+Leaving them uncommitted perpetuated the pristine-checkout
+gap this task was commissioned to close, so they commit on
+family shape, with that basis recorded here.
+
+- FY: `fy_assemble.py`, `fy_probe1.py`, `fy_trace1.py`,
+  `fy_trace2.py`.
+- GH: `gh_assemble.py`, `gh_trace.py`, `gh_diag2.py`,
+  `gh_diag3.py`, `gh_walk_verdict.py`.
+- GJ: `gj_assemble.py`, `gj_band6.py`, `gj_formed_run.py`,
+  `gj_probe_each.py`, `gj_singles.py`, `gj_singles_loop.sh`,
+  `gj_steer_run.py`, `gj_batch_loop.sh`, `gj_batch_loop2.sh`.
+- Exclusions: none — all 18 passed every gate.
+- §gates for this set: copies SHA-256-verified byte-identical
+  to the shared-tree originals (18/18); py_compile clean on
+  all 15 `.py`, `bash -n` clean on all 3 `.sh`; name scrub 0;
+  KP hand-list advisory scan 0 hits over 2,425 lines.
+- Import closure: §6 describes its checker procedurally
+  (whole-tree AST import scan) but names and commits no
+  script, so it was not re-run here.
+- Ledgers: neither ledger was touched.
