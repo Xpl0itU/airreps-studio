@@ -1,0 +1,146 @@
+[
+ {
+  "address": "0x082d93dc",
+  "standing": "C-semantic",
+  "measured_verdict": "coverage-partial",
+  "comparable": 132,
+  "failures": 0,
+  "blocks": "8/10"
+ },
+ {
+  "address": "0x0830816a",
+  "standing": "C-semantic",
+  "measured_verdict": "coverage-partial",
+  "comparable": 45,
+  "failures": 0,
+  "blocks": "11/13"
+ },
+ {
+  "address": "0x0825fb04",
+  "standing": "C-semantic",
+  "measured_verdict": "coverage-partial",
+  "comparable": 139,
+  "failures": 0,
+  "blocks": "5/14"
+ },
+ {
+  "address": "0x08226990",
+  "standing": "C-semantic",
+  "measured_verdict": "coverage-partial",
+  "comparable": 113,
+  "failures": 0,
+  "blocks": "12/13"
+ },
+ {
+  "address": "0x0827d2b4",
+  "standing": "C-semantic",
+  "measured_verdict": "coverage-partial",
+  "comparable": 37,
+  "failures": 0,
+  "blocks": "11/16"
+ },
+ {
+  "address": "0x082fd8c8",
+  "standing": "C-semantic",
+  "measured_verdict": "no-comparable",
+  "comparable": 0,
+  "failures": 0,
+  "blocks": "0/7"
+ },
+ {
+  "address": "0x0822c2b4",
+  "standing": "C-semantic",
+  "measured_verdict": "coverage-partial",
+  "comparable": 63,
+  "failures": 0,
+  "blocks": "4/14"
+ },
+ {
+  "address": "0x0825a42c",
+  "standing": "C-semantic",
+  "measured_verdict": "coverage-partial",
+  "comparable": 104,
+  "failures": 0,
+  "blocks": "2/3"
+ },
+ {
+  "address": "0x0827db50",
+  "standing": "C-semantic",
+  "measured_verdict": "coverage-partial",
+  "comparable": 37,
+  "failures": 0,
+  "blocks": "7/11"
+ },
+ {
+  "address": "0x08282f68",
+  "standing": "C-semantic",
+  "measured_verdict": "coverage-partial",
+  "comparable": 55,
+  "failures": 0,
+  "blocks": "7/8"
+ },
+ {
+  "address": "0x083633b4",
+  "standing": "C-semantic",
+  "measured_verdict": "coverage-partial",
+  "comparable": 28,
+  "failures": 0,
+  "blocks": "9/11"
+ },
+ {
+  "address": "0x082034c8",
+  "standing": "C-semantic",
+  "measured_verdict": "coverage-partial",
+  "comparable": 85,
+  "failures": 0,
+  "blocks": "5/8"
+ },
+ {
+  "address": "0x081ccde0",
+  "standing": "C-semantic",
+  "measured_verdict": "coverage-partial",
+  "comparable": 103,
+  "failures": 0,
+  "blocks": "4/6"
+ },
+ {
+  "address": "0x083056c4",
+  "standing": "C-semantic",
+  "measured_verdict": "coverage-partial",
+  "comparable": 7,
+  "failures": 0,
+  "blocks": "5/9"
+ },
+ {
+  "address": "0x082a0158",
+  "standing": "C-semantic",
+  "measured_verdict": "coverage-partial",
+  "comparable": 88,
+  "failures": 0,
+  "blocks": "8/9"
+ },
+ {
+  "address": "0x0825fa8c",
+  "standing": "C-semantic",
+  "measured_verdict": "coverage-partial",
+  "comparable": 126,
+  "failures": 0,
+  "blocks": "5/10"
+ },
+ {
+  "address": "0x081fc368",
+  "standing": "C-semantic",
+  "measured_verdict": "coverage-partial",
+  "comparable": 38,
+  "failures": 0,
+  "blocks": "10/12"
+ },
+ {
+  "address": "0x081f3004",
+  "standing": "C-semantic",
+  "measured_verdict": "coverage-partial",
+  "comparable": 35,
+  "failures": 0,
+  "blocks": "3/4"
+ }
+]
