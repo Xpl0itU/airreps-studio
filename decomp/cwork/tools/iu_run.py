@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """iu_run — Task IU orchestrator: C-vs-Rust executed-
-instruction benchmarks over the IR/IR2/IR3 ported
-population (149 records).
+instruction benchmarks over the integrated ported
+population (snapshot 1: IR/IR2/IR3/IR4 = 209 records;
+the selection is built from the adjudication-ir*.json
+payloads, so a later snapshot tranche re-runs this
+unchanged against its larger population).
 
 Per record, two adjudications through iu_driver.py (the
 standing fw-opt drivers + a capture wrapper), both legs
@@ -58,16 +61,21 @@ DAEMON = DECOMP / "tools" / "ae2run" / "target-iu" / \
 
 def load_selection():
     keeps = []
-    for name in ("adjudication-ir.json",
-                 "adjudication-ir2.json",
-                 "adjudication-ir3.json"):
+    port_tranche = {}
+    for name, tag in (("adjudication-ir.json", "IR"),
+                      ("adjudication-ir2.json", "IR2"),
+                      ("adjudication-ir3.json", "IR3"),
+                      ("adjudication-ir4.json", "IR4")):
         p = json.loads((DECOMP / "cwork" / name).read_text())
-        keeps += list(p.get("adjudications", p).keys())
+        for a in p.get("adjudications", p).keys():
+            keeps.append(a)
+            port_tranche[a] = tag
     sel = {}
     import glob
     files = [DECOMP / "cwork" / "ir-selection.json"]
     files += sorted((DECOMP / "cwork" / "ir2").glob("sel-*.json"))
     files += sorted((DECOMP / "cwork" / "ir3").glob("sel-*.json"))
+    files += sorted((DECOMP / "cwork" / "ir4").glob("sel-*.json"))
     for f in files:
         for r in json.loads(f.read_text()):
             sel[r["address"]] = r
@@ -86,6 +94,7 @@ def load_selection():
             "rs_source": rs_src,
             "rs_symbol": rs_src[len("src/rust/"):-len(".rs")],
             "tranche": s.get("tranche"),
+            "port_tranche": port_tranche[addr],
         })
     return out
 
@@ -96,6 +105,7 @@ def load_ir_tables():
     files = sorted((DECOMP / "cwork").glob("ir-table-*.json"))
     files += sorted((DECOMP / "cwork" / "ir2").glob("table-*.json"))
     files += sorted((DECOMP / "cwork" / "ir3").glob("table-*.json"))
+    files += sorted((DECOMP / "cwork" / "ir4").glob("table-*.json"))
     for f in files:
         t = json.loads(f.read_text())
         for r in t["rows"]:
@@ -166,6 +176,7 @@ def analyse(rec, c_drv, c_cap, rs_drv, rs_cap, tab):
            "build": rec["build"], "c_symbol": rec["c_symbol"],
            "rs_symbol": rec["rs_symbol"],
            "tranche": rec.get("tranche"),
+           "port_tranche": rec.get("port_tranche"),
            "c_text_bytes": c_drv["cand_text_bytes"],
            "rs_text_bytes": rs_drv["cand_text_bytes"],
            "blocks_covered": c_drv["blocks_covered"],
