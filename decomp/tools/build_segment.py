@@ -127,6 +127,7 @@ import hashlib
 import json
 import os
 import re
+import struct
 import subprocess
 import sys
 from pathlib import Path
@@ -614,6 +615,139 @@ RUSTC = str(Path.home() / ".cargo" / "bin" / "rustc")
 RUST_OPT_MAP = {"-Os": "s", "-O2": "2", "-O1": "1", "-O0": "0"}
 
 
+# ---- contained-entry guard helpers (Task LW) ------------------------
+# LO convicted five placed Rust records of a placement-mechanics
+# defect guard A cannot see: the port's audited span straddles an
+# independent census function (a residue entry with its own ledger
+# conversion), and placement overwrites the contained function's
+# head bytes. The contained-entry guard refuses such a port BY
+# NAME unless the contained entry is provably reachable only from
+# inside the span. Reference sites are found in the STOCK segment
+# image two ways: 4-byte-aligned literal/pointer words equal to
+# the entry address or its Thumb form, and direct-branch sites
+# from a linear Thumb decode (hand-rolled — no capstone in this
+# environment). Fail-closed: a contained entry is admissible only
+# on positive evidence (at least one site, every site inside the
+# span); no findable sites refuses, as does any outside site.
+
+def _sext(v, bits):
+    return v - (1 << bits) if v & (1 << (bits - 1)) else v
+
+
+def thumb_branch_target(hws, i, base):
+    """Target address of the direct branch at halfword index i of
+    the segment image hws (little-endian halfwords; base is the
+    image's load address), else None. Forms: B T1/T2, CBZ/CBNZ,
+    BL, B.W T3/T4, BLX (immediate forms only). Validated against
+    arm-none-eabi-objdump over the whole S865 stock image:
+    120,173 decoded branch sites, 0 disagreements (RESULTS-LW).
+    """
+    hw = hws[i]
+    pc = base + 2 * i
+    if hw >> 12 == 0xD:  # B T1 (cond<0xE); 0xE UDF, 0xF SVC
+        if (hw >> 8) & 0xF < 0xE:
+            return pc + 4 + (_sext(hw & 0xFF, 8) << 1)
+        return None
+    if hw & 0xF800 == 0xE000:  # B T2
+        return pc + 4 + (_sext(hw & 0x7FF, 11) << 1)
+    if hw & 0xF500 == 0xB100:  # CBZ / CBNZ
+        imm6 = (((hw >> 9) & 1) << 5) | ((hw >> 3) & 0x1F)
+        return pc + 4 + (imm6 << 1)
+    if (hw >> 11) >= 0x1D and i + 1 < len(hws):  # 32-bit forms
+        hw2 = hws[i + 1]
+        if hw & 0xF800 != 0xF000:
+            return None
+        s = (hw >> 10) & 1
+        j1 = (hw2 >> 13) & 1
+        j2 = (hw2 >> 11) & 1
+        i1 = 1 - (j1 ^ s)
+        i2 = 1 - (j2 ^ s)
+        if hw2 & 0xD000 == 0xD000:  # BL
+            imm = (s << 24) | (i1 << 23) | (i2 << 22) \
+                | ((hw & 0x3FF) << 12) | ((hw2 & 0x7FF) << 1)
+            return pc + 4 + _sext(imm, 25)
+        if hw2 & 0xD000 == 0xC000:  # BLX (immediate)
+            imm = (s << 24) | (i1 << 23) | (i2 << 22) \
+                | ((hw & 0x3FF) << 12) | ((hw2 & 0x7FE) << 1)
+            return ((pc + 4) & ~3) + _sext(imm, 25)
+        if hw2 & 0xC000 == 0x8000:  # B.W: hw2 bit12 splits T4/T3
+            if hw2 & 0x1000:  # T4 (imm10 form, inverted J bits)
+                imm = (s << 24) | (i1 << 23) | (i2 << 22) \
+                    | ((hw & 0x3FF) << 12) | ((hw2 & 0x7FF) << 1)
+                return pc + 4 + _sext(imm, 25)
+            if (hw >> 6) & 0xF < 0xE:  # T3 (imm6 form, raw J2:J1)
+                imm = (s << 20) | (j2 << 19) | (j1 << 18) \
+                    | ((hw & 0x3F) << 12) | ((hw2 & 0x7FF) << 1)
+                return pc + 4 + _sext(imm, 21)
+    return None
+
+
+def reference_site_index(seg, base):
+    """(word_sites, branch_sites) over the stock segment image:
+    dicts mapping a target address to the sorted list of site
+    addresses that reference it. Word sites are 4-byte-aligned
+    words equal to the target or its Thumb form (target | 1);
+    branch sites come from the linear Thumb decode."""
+    words = {}
+    for off in range(0, len(seg) - 3, 4):
+        v = int.from_bytes(seg[off:off + 4], "little")
+        words.setdefault(v, []).append(base + off)
+    hws = struct.unpack(f"<{len(seg) // 2}H",
+                        seg[:len(seg) // 2 * 2])
+    branches = {}
+    i, n = 0, len(hws)
+    while i < n:
+        t = thumb_branch_target(hws, i, base)
+        if t is not None:
+            branches.setdefault(t, []).append(base + 2 * i)
+        i += 2 if (hws[i] >> 11) >= 0x1D else 1
+    return words, branches
+
+
+def contained_entry_violations(entries, census, ledger, seg, base):
+    """Inadmissible (entry, victim) pairs for the contained-entry
+    guard. A victim is a census entry strictly inside an accepted
+    Rust entry's audited span that carries its own ledger
+    conversion — a C-semantic/C-byte standing (an "asm" STAY row
+    is an adjudication, not a conversion; LO's victims are all
+    C-semantic residue entries) — and is not itself a Rust
+    candidate. A victim is admissible only if at least one
+    reference site exists in the stock image and every site lies
+    inside the span. Returns a list of
+    {"addr", "victim", "sites", "outside"} dicts (int addresses;
+    sites/outside are sorted site-address lists)."""
+    by_addr = {int(k, 16): row for k, row in ledger.items()}
+    rust_cands = {a for a, row in by_addr.items()
+                  if ((row.get("c_conversion") or {})
+                      .get("source") or "").endswith(".rs")}
+    census_addrs = sorted(census)
+    pairs = []
+    for e in entries:
+        espan = e.get("audited_span") or e["span"]
+        lo, hi = e["addr"], e["addr"] + espan
+        for v in census_addrs:
+            if not lo < v < hi:
+                continue
+            cc = (by_addr.get(v) or {}).get("c_conversion")
+            if not cc or v in rust_cands:
+                continue
+            if not str(cc.get("form") or "").startswith("C-"):
+                continue
+            pairs.append((e, v, lo, hi))
+    if not pairs:
+        return []
+    words, branches = reference_site_index(seg, base)
+    out = []
+    for e, v, lo, hi in pairs:
+        sites = sorted(words.get(v, []) + words.get(v | 1, [])
+                       + branches.get(v, []))
+        outside = [s for s in sites if not lo <= s < hi]
+        if not sites or outside:
+            out.append({"addr": e["addr"], "victim": v,
+                        "sites": sites, "outside": outside})
+    return out
+
+
 def rust_port_entries(work):
     """(entries, placed, refused) for ledger Rust-sourced records.
 
@@ -903,6 +1037,59 @@ def main():
                                     and p["addr"] == e["addr"])]
             else:
                 accepted.append(e)
+        # Contained-entry guard (Task LW, fail-closed): guard A
+        # protects promoted entries and other Rust candidates,
+        # but not residue census entries contained in a Rust
+        # entry's audited span — placement overwrites the
+        # contained function's head bytes, and LO boot-convicted
+        # five records of exactly that (RESULTS-LO §4.1–§4.5).
+        # A contained entry with its own ledger conversion is
+        # admissible only on positive evidence that every
+        # reference site in the stock image lies inside the span;
+        # no findable sites, or any site outside, refuses the
+        # container BY NAME.
+        cg_census = {f["address"]: f for f in
+                     json.loads(P.CENSUS.read_text())["functions"]}
+        cg_ledger = json.loads(P.LEDGER.read_text())
+        violations = contained_entry_violations(
+            accepted, cg_census, cg_ledger, residue_seg, APP_BASE)
+        if violations:
+            by_entry = {}
+            for vio in violations:
+                by_entry.setdefault(vio["addr"], []).append(vio)
+            kept = []
+            for e in accepted:
+                vios = by_entry.get(e["addr"])
+                if not vios:
+                    kept.append(e)
+                    continue
+                parts = []
+                for vio in vios:
+                    if not vio["sites"]:
+                        parts.append(
+                            f"{hex(vio['victim'])} (no findable "
+                            f"reference sites, fail-closed)")
+                    else:
+                        extra = (f" (+{len(vio['outside']) - 1} "
+                                 f"more)"
+                                 if len(vio["outside"]) > 1
+                                 else "")
+                        parts.append(
+                            f"{hex(vio['victim'])} (referenced "
+                            f"from outside the span at "
+                            f"{hex(vio['outside'][0])}{extra})")
+                rust_report["refused"].append(
+                    {"addr": hex(e["addr"]),
+                     "reason": "contained-entry guard: audited "
+                               "span contains converted census "
+                               "entry " + "; ".join(parts)})
+                rust_report["placed"] = [
+                    x for x in rust_report["placed"]
+                    if int(x["addr"], 16) != e["addr"]]
+                promoted = [p for p in promoted
+                            if not (p.get("rust")
+                                    and p["addr"] == e["addr"])]
+            accepted = kept
 
     # ULTRA v1.5.0 profile: the MagicPairing module and its sites are
     # placed by the segment link, from source — nothing is written
