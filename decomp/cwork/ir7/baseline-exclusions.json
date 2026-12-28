@@ -1,0 +1,7 @@
+[
+ {
+  "address": "0x08209d9c",
+  "symbol": "mode_set_state_byte",
+  "reason": "baseline leg does not reproduce under the current chain: fw_opt_driver.py fails in ft_formed._link_extract with \"undefined symbol build_and_send_record_3 is not an ext_<addr> binding, a registered clean name, or the record's own func_ self-call\" (re-run for IR7, 2026-12-28). Registry check before excluding: build_and_send_record_3 appears in neither name-registry.json by_clean_name, nor any entry's symbol, nor ambiguous_clean_names — Task IT2 has not named the callee since IR6 recorded the same exclusion. The ledger row's calls field names 0x08271cdc (the already-ported build_and_send_record) as this record's call target, but the shipped C declares a distinct four-argument callee under the _3 name and no source binds that name to the address; guessing the binding is exactly what IR6 declined to do. Standing untouched, shipped C kept, no port written. Portable once the registry names the callee (IT2/JM territory)."
+ }
+]
