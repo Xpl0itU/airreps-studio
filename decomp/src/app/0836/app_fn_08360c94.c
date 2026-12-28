@@ -1,255 +1,115 @@
 /*
- * app_fn_08360c94 -- S865 stock function at 0x08360C94.
+ * app_fn_08360C94 -- S865 stock function at 0x08360c94.
  *
- * C conversion (Task GJ, 2026-12-23) -- promoted to C-semantic
- * under the no-assembly rule. Acceptance is behavioural
- * equivalence on the emulator differential runner, NOT byte
- * identity.
- * Proof (ae2_probe VMA runner, formed-input cases, fresh
- * Task GJ run, 2026-12-23): the seeded flat-fill corpora
- * produced no comparable case for this record (the
- * original faults / never returns on flat inputs), or
- * left its coverage partial. Formed-input generation
- * (tools/ft_formed.py, with the Task FW build fixes, the
- * Task FY compare fixes, Task FZ joint steering and the
- * Task GI steering-vocabulary extensions enabled): the
- * input structure was derived from the function's own
- * instruction stream (31 pointer-arg accesses, 10 arg fields, 0 global fields); 25 formed
- * cases completed on the original and compared identical
- * on the candidate (r0, r4-r11, SP, non-stack memory);
- * cases where the original faulted or did not return
- * were discarded as malformed, never counted. Block
- * coverage 11/11 (full).
- * Candidate generated locally by tools/gen_band.py (sim backend);
- * source of record for the proof is
- * cwork/fp-band1/sim/fn_08360c94__08360c94.c.
+ * Task IJ4 (2026-12-28) readability rewrite of the shipped
+ * gen_band register-machine render: flag bookkeeping and
+ * the IT-block arms transcribed to the plain conditionals
+ * they evaluate to; behaviour transcribed block by block.
+ * The frame is retained for the two words at frame + 1000
+ * and frame + 1004 (the first is passed to the callee and
+ * conditionally rewritten). The three range arms and the
+ * two tail arms are transcribed with their exact
+ * argument registers; the render's division zero guards
+ * are vacuous (constant nonzero divisors) and the
+ * divisions are written plainly.
+ * Proof is the fw-opt adjudication of this source (see
+ * RESULTS-IJ4 / adjudication-ij4.json).
  */
 #include <stdint.h>
 #include <stddef.h>
 
 uint32_t ext_08342ba0(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_0835e764(uint32_t, uint32_t, uint32_t, uint32_t);
-
-static int _shc;
-static inline __attribute__((always_inline)) uint32_t sh_lsl(uint32_t v, uint32_t n)
-{   n &= 0xFFu;
-    if (n == 0) { _shc = -1; return v; }
-    if (n < 32) { _shc = (int)((v >> (32 - n)) & 1u); return v << n; }
-    if (n == 32) { _shc = (int)(v & 1u); return 0; }
-    _shc = 0; return 0; }
-static inline __attribute__((always_inline)) uint32_t sh_lsr(uint32_t v, uint32_t n)
-{   n &= 0xFFu;
-    if (n == 0) { _shc = -1; return v; }
-    if (n < 32) { _shc = (int)((v >> (n - 1)) & 1u); return v >> n; }
-    if (n == 32) { _shc = (int)((v >> 31) & 1u); return 0; }
-    _shc = 0; return 0; }
-static inline __attribute__((always_inline)) uint32_t sh_asr(uint32_t v, uint32_t n)
-{   n &= 0xFFu;
-    if (n == 0) { _shc = -1; return (uint32_t)(int32_t)v; }
-    if (n < 32) { _shc = (int)(((int32_t)v >> (n - 1)) & 1); return (uint32_t)((int32_t)v >> n); }
-    _shc = (int)((v >> 31) & 1u); return (uint32_t)((int32_t)v >> 31); }
-static inline __attribute__((always_inline)) uint32_t sh_rrx(uint32_t v, uint32_t c)
-{   _shc = (int)(v & 1u); return (c << 31) | (v >> 1); }
-static inline __attribute__((always_inline)) uint32_t sh_ror(uint32_t v, uint32_t n)
-{   uint32_t m;
-    n &= 0xFFu;
-    if (n == 0) { _shc = -1; return v; }
-    m = n & 31u;
-    if (m == 0) { _shc = (int)((v >> 31) & 1u); return v; }
-    v = (v >> m) | (v << (32 - m)); _shc = (int)((v >> 31) & 1u); return v; }
 uint32_t fn_08360c94(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
-    uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
-    uint32_t r4 = 0;
-    uint32_t r5 = 0;
-    uint32_t r6 = 0;
-    uint32_t r7 = 0;
-    uint32_t r8 = 0;
-    uint32_t r9 = 0;
-    uint32_t r10 = 0;
-    uint32_t r11 = 0;
-    uint32_t r12 = 0;
-    uint32_t lr_ = 0, _res = 0;
-    uintptr_t _ea = 0; (void)_ea;
-    int fN = 0, fZ = 0, fC = 0, fV = 0;
-    int fpN = 0, fpZ = 0, fpC = 0, fpV = 0;
+    (void)a3;
     uint8_t _frame[2048];
     for (volatile uint8_t *_p = _frame; _p < _frame + 1024; _p++) *_p = 0;
-    (void)_frame; (void)lr_;
-    goto L08360c94;
-L08360c94:
-    *(uint32_t *)(_frame + 1000) = r0;
-    *(uint32_t *)(_frame + 1004) = r1;
-    *(uint32_t *)(_frame + 1008) = r2;
-    *(uint32_t *)(_frame + 1012) = r4;
-    *(uint32_t *)(_frame + 1016) = r5;
-    *(uint32_t *)(_frame + 1020) = lr_;
-    r5 = r2;
-    r3 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r2 + 64));
-    r2 = *(volatile uint16_t *)(((uint8_t *)(uintptr_t)r2 + 68));
-    *(volatile uint16_t *)((_frame + 1004)) = (uint16_t)r2;
-    r4 = r0;
-    r2 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r5 + 32));
-    *(volatile uint32_t *)((_frame + 1000)) = (uint32_t)r3;
-    r0 = r1;
-    r1 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r1));
-    r2 = *(volatile uint16_t *)(((uint8_t *)(uintptr_t)r2 + 10));
-    { int64_t _d = (int64_t)(r1) - (r3);
-      _res = (uint32_t)_d; fC = (_d >= 0);
-      fV = (int)((((r1) ^ (r3)) & ((r1) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r1 = _res;
-    r1 = sh_lsl(r1, 0x00000004u);
-    _res = r1;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    if (_shc >= 0) fC = _shc;
-    /* ittte: IT block — the arm conditions below evaluate against the live flags (Task DY) */
-    if (!fN) {
-        r2 = r2 + 0x00000001u;
+    *(uint32_t *)(_frame + 1000) = a0;
+    *(uint32_t *)(_frame + 1004) = a1;
+    *(uint32_t *)(_frame + 1008) = a2;
+    uint32_t w64 = *(volatile uint32_t *)((uint8_t *)(uintptr_t)a2 + 64);
+    *(volatile uint16_t *)(_frame + 1004) =
+        *(volatile uint16_t *)((uint8_t *)(uintptr_t)a2 + 68);
+    *(volatile uint32_t *)(_frame + 1000) = w64;
+    uint32_t p32 = *(volatile uint32_t *)((uint8_t *)(uintptr_t)a2 + 32);
+    uint32_t h10 = *(volatile uint16_t *)((uint8_t *)(uintptr_t)p32 + 10);
+    uint32_t diff = *(volatile uint32_t *)(uintptr_t)a1 - w64;
+    uint32_t v2, v3;
+    if ((int32_t)(diff << 4) >= 0) {
+        uint32_t nb = h10 + 0x00000001u;
+        *(volatile uint16_t *)((uint8_t *)(uintptr_t)a0 + 16) = (uint16_t)nb;
+        uint32_t h54 = *(volatile uint16_t *)((uint8_t *)(uintptr_t)a2 + 54);
+        v3 = (w64 + (h54 << 2)) & ~0xF0000000u;
+        *(volatile uint32_t *)(_frame + 1000) = v3;
+        v2 = h54;
+    } else {
+        *(volatile uint16_t *)((uint8_t *)(uintptr_t)a0 + 16) = (uint16_t)h10;
+        v2 = h10;
+        v3 = w64;
     }
-    if (!fN) {
-        *(volatile uint16_t *)(((uint8_t *)(uintptr_t)r4 + 16)) = (uint16_t)r2;
+    uint32_t e = ext_0835e764(a1, (uint32_t)(uintptr_t)(_frame + 1000), v2, v3);
+    if (e > 0x0003BFC3u) {
+        if (e > 0x004AFED4u) {
+            *(volatile uint8_t *)(uintptr_t)a0 = (uint8_t)0u;
+            uint32_t b = *(volatile uint8_t *)((uint8_t *)(uintptr_t)a0 + 1)
+                & ~0x0000001Fu;
+            *(volatile uint8_t *)((uint8_t *)(uintptr_t)a0 + 1) = (uint8_t)b;
+        } else {
+            uint32_t rem = e - 0x00258000u * (e / 0x00258000u);
+            uint32_t q8 = rem / 0x0000012Cu;
+            *(volatile uint8_t *)(uintptr_t)a0 = (uint8_t)q8;
+            uint32_t byte1 = (((q8 >> 8) & 0x0000001Fu) | 0x00000020u)
+                | (((e > 0x00258000u) ? 1u : 0u) << 6);
+            uint32_t b = *(volatile uint8_t *)((uint8_t *)(uintptr_t)a0 + 1)
+                & ~0x0000007Fu;
+            *(volatile uint8_t *)((uint8_t *)(uintptr_t)a0 + 1) =
+                (uint8_t)(byte1 | b);
+        }
+    } else {
+        uint32_t b1 = *(volatile uint8_t *)((uint8_t *)(uintptr_t)a0 + 1)
+            & 0x000000C0u;
+        uint32_t q = e / 0x0000001Eu;
+        *(volatile uint8_t *)(uintptr_t)a0 = (uint8_t)q;
+        *(volatile uint8_t *)((uint8_t *)(uintptr_t)a0 + 1) =
+            (uint8_t)(((q >> 8) & 0x0000001Fu) | b1);
     }
-    if (!fN) {
-        r2 = *(volatile uint16_t *)(((uint8_t *)(uintptr_t)r5 + 54));
+    *(volatile uint16_t *)((uint8_t *)(uintptr_t)a0 + 2) =
+        *(volatile uint16_t *)((uint8_t *)(uintptr_t)a2 + 54);
+    *(volatile uint32_t *)((uint8_t *)(uintptr_t)a0 + 9) =
+        *(volatile uint32_t *)(uintptr_t)
+            *(volatile uint32_t *)((uint8_t *)(uintptr_t)a2 + 32);
+    *(volatile uint8_t *)((uint8_t *)(uintptr_t)a0 + 13) = *(volatile uint8_t *)
+        ((uint8_t *)(uintptr_t)
+            *(volatile uint32_t *)((uint8_t *)(uintptr_t)a2 + 32) + 4);
+    *(volatile uint8_t *)((uint8_t *)(uintptr_t)a0 + 14) = *(volatile uint8_t *)
+        ((uint8_t *)(uintptr_t)
+            *(volatile uint32_t *)((uint8_t *)(uintptr_t)a2 + 32) + 5);
+    *(volatile uint8_t *)((uint8_t *)(uintptr_t)a0 + 15) = *(volatile uint8_t *)
+        ((uint8_t *)(uintptr_t)
+            *(volatile uint32_t *)((uint8_t *)(uintptr_t)a2 + 32) + 6);
+    uint32_t mode = *(volatile uint8_t *)((uint8_t *)(uintptr_t)a2 + 40);
+    uint32_t res;
+    if (mode == 2) {
+        uint32_t d = *(volatile uint16_t *)((uint8_t *)(uintptr_t)a0 + 16)
+            - *(volatile uint16_t *)((uint8_t *)(uintptr_t)a2 + 46);
+        uint32_t dsh = d << 0x10u;
+        if ((int32_t)dsh >= 0) {
+            res = ext_08342ba0(a0 + 0x00000004u, a2 + 0x00000029u,
+                               0x00000005u, dsh);
+        } else {
+            res = ext_08342ba0(a0 + 0x00000004u,
+                *(volatile uint32_t *)((uint8_t *)(uintptr_t)a2 + 32)
+                    + 0x0000000Cu,
+                0x00000005u, dsh);
+        }
+    } else {
+        res = ext_08342ba0(a0 + 0x00000004u,
+            *(volatile uint32_t *)((uint8_t *)(uintptr_t)a2 + 32) + 0x0000000Cu,
+            0x00000005u, mode);
     }
-    if (fN) {
-        *(volatile uint16_t *)(((uint8_t *)(uintptr_t)r4 + 16)) = (uint16_t)r2;
-    }
-    /* itt: IT block — the arm conditions below evaluate against the live flags (Task DY) */
-    if (!fN) {
-        r3 = r3 + sh_lsl(r2, 2u);
-    }
-    if (!fN) {
-        r3 = (r3 & ~0xF0000000u);
-    }
-    r1 = (uint32_t)(uintptr_t)(_frame + 1000);
-    /* it: IT block — the arm conditions below evaluate against the live flags (Task DY) */
-    if (!fN) {
-        *(volatile uint32_t *)((_frame + 1000)) = (uint32_t)r3;
-    }
-    r0 = ext_0835e764(r0, r1, r2, r3);
-    r3 = 0x0003BFC3u;
-    { int64_t _d = (int64_t)(r0) - (r3);
-      _res = (uint32_t)_d; fC = (_d >= 0);
-      fV = (int)((((r0) ^ (r3)) & ((r0) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    if ((fC && !fZ)) goto L08360d38;
-L08360cd6:
-    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 1));
-    r2 = 0x0000001Eu;
-    _res = r2;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r3 = (r3 & 0x000000C0u);
-    r0 = r2 ? (r0 / r2) : 0;
-    *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4)) = (uint8_t)r0;
-    r0 = (r0 >> 8) & 0x0000001Fu;
-L08360ce8:
-    r0 = (r0 | r3);
-    _res = r0;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 1)) = (uint8_t)r0;
-L08360cec:
-    r3 = *(volatile uint16_t *)(((uint8_t *)(uintptr_t)r5 + 54));
-    *(volatile uint16_t *)(((uint8_t *)(uintptr_t)r4 + 2)) = (uint16_t)r3;
-    r3 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r5 + 32));
-    r3 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r3));
-    *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r4 + 9)) = (uint32_t)r3;
-    r3 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r5 + 32));
-    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r3 + 4));
-    *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 13)) = (uint8_t)r3;
-    r3 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r5 + 32));
-    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r3 + 5));
-    *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 14)) = (uint8_t)r3;
-    r3 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r5 + 32));
-    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r3 + 6));
-    *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 15)) = (uint8_t)r3;
-    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r5 + 40));
-    { int64_t _d = (int64_t)(r3) - (0x00000002u);
-      _res = (uint32_t)_d; fC = (_d >= 0);
-      fV = (int)((((r3) ^ (0x00000002u)) & ((r3) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r0 = r4 + 0x00000004u;
-    if (!fZ) goto L08360d80;
-L08360d16:
-    r3 = *(volatile uint16_t *)(((uint8_t *)(uintptr_t)r4 + 16));
-    r2 = *(volatile uint16_t *)(((uint8_t *)(uintptr_t)r5 + 46));
-    { int64_t _d = (int64_t)(r3) - (r2);
-      _res = (uint32_t)_d; fC = (_d >= 0);
-      fV = (int)((((r3) ^ (r2)) & ((r3) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r3 = _res;
-    r3 = sh_lsl(r3, 0x00000010u);
-    _res = r3;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    if (_shc >= 0) fC = _shc;
-    if (fN) goto L08360d80;
-L08360d20:
-    r2 = 0x00000005u;
-    _res = r2;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r1 = r5 + 0x00000029u;
-L08360d26:
-    r0 = ext_08342ba0(r0, r1, r2, r3);
-    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 8));
-    r2 = 0x00000001u;
-    _res = r2;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r3 = (r3 & ~0x000000E0u) | ((r2 << 5) & 0x000000E0u);
-    *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 8)) = (uint8_t)r3;
-    r4 = *(uint32_t *)(_frame + 1012);
-    r5 = *(uint32_t *)(_frame + 1016);
-    return r0;
-L08360d38:
-    r3 = 0x004AFED4u;
-    { int64_t _d = (int64_t)(r0) - (r3);
-      _res = (uint32_t)_d; fC = (_d >= 0);
-      fV = (int)((((r0) ^ (r3)) & ((r0) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    if ((fC && !fZ)) goto L08360d72;
-L08360d3e:
-    r2 = 0x00258000u;
-    { int64_t _d = (int64_t)(r0) - (0x00258000u);
-      _res = (uint32_t)_d; fC = (_d >= 0);
-      fV = (int)((((r0) ^ (0x00258000u)) & ((r0) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r3 = r2 ? (r0 / r2) : 0;
-    r3 = r0 - r2 * r3;
-    r2 = 0x0000012Cu;
-    r3 = r2 ? (r3 / r2) : 0;
-    *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4)) = (uint8_t)r3;
-    r3 = (r3 >> 8) & 0x0000001Fu;
-    r3 = (r3 | 0x00000020u);
-    /* ite: IT block — the arm conditions below evaluate against the live flags (Task DY) */
-    if ((!fC || fZ)) {
-        r0 = 0x00000000u;
-    }
-    if ((fC && !fZ)) {
-        r0 = 0x00000001u;
-    }
-    r0 = (r3 | sh_lsl(r0, 6u));
-    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 1));
-    r3 = (r3 & ~0x0000007Fu);
-    goto L08360ce8;
-L08360d72:
-    r3 = 0x00000000u;
-    _res = r3;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4)) = (uint8_t)r3;
-    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 1));
-    r3 = (r3 & ~0x0000001Fu);
-    *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 1)) = (uint8_t)r3;
-    goto L08360cec;
-L08360d80:
-    r1 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r5 + 32));
-    r2 = 0x00000005u;
-    _res = r2;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    { uint64_t _s = (uint64_t)(r1) + (0x0000000Cu);
-      _res = (uint32_t)_s; fC = (int)((_s >> 32) & 1u);
-      fV = (int)((((r1) ^ _res) & ((0x0000000Cu) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r1 = _res;
-    goto L08360d26;
-    return r0;
+    uint32_t b8 = *(volatile uint8_t *)((uint8_t *)(uintptr_t)a0 + 8);
+    *(volatile uint8_t *)((uint8_t *)(uintptr_t)a0 + 8) = (uint8_t)
+        ((b8 & ~0x000000E0u) | ((0x00000001u << 5) & 0x000000E0u));
+    return res;
 }
