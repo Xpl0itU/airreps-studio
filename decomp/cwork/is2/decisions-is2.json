@@ -205,7 +205,7 @@
    "body extracts bit fields from the a1 bytes +3..+8 and writes them into the a0 record: type byte 2 at +0, b6>>7 at +4, (b3>>1)&0x7F at +6, b5&0xF at +7, the packed halfword (b5>>4)|(b4<<4) at +8 and the packed word (b7<<8)|((b6&0x7F)<<16)|b8 at +12; returns the log call ext_08309260"
   ],
   "0x082d4994": [
-   "append_record_from_linked_fields",
+   "append_record14_from_linked",
    "body appends at a1 + *(uint16)a1: header bytes 0x14 at +4 and 0x10 at +6, then fields copied from the record pointed to by a0+684 (word +20 to +11, bytes +13/+16/+17 to +8/+9/+10, byte +12 to +15, bytes +14/+15 to +16/+17, and the halfword through its +8 pointer to +18); returns a1"
   ],
   "0x081f2e9c": [
@@ -259,6 +259,178 @@
   "0x08265d38": [
    "format_pointer_table_log",
    "body fills a static frame table with a1 and the pointers a2+0/6/12/18/24/30 in permuted slots and passes it to the log callee ext_08309260 twice (7 fields, then 8 after re-shuffling the slots), returning 3"
+  ],
+  "0x0835f558": [
+   "update_record_field_conditional_submit",
+   "body computes the record at 0x04025B98 + 0x1B4*b (b = byte at the a0 record end - 2), stores (halfword at the record end +2) << 1 at *(record+1412) + 192, and when the signed byte at 0x04025B98+340 is negative builds a buffer via ext_08364e20 (header word 0x00090008, tag byte 0x23) and submits it via ext_08347138"
+  ],
+  "0x0824511c": [
+   "pack_bits_send_pair",
+   "body packs a0..a3 and the saved byte at frame+1024 (clamped to 3) into one byte and the saved bytes at frame+1028 (clamped to 0x1F) / frame+1032 (clamped to 7) into a second, and sends both via ext_08247060 with ids 0x53 and 0x54"
+  ],
+  "0x08245a30": [
+   "init_config_block_mode0",
+   "body initialises the fixed block 0x1423A6B0 (parameter pair 0x40/9, or 0x50/6 when the state at 0x1423A680 has byte +8 set and word 0 clear; halfwords 0x102 / 0xD3F / 0x101 at +950/+954/+10/+12, flag bytes at +158/+160/+162/+163/+952) and runs the three apply callees ext_08245604 / ext_082458c8 / ext_0824554c with selector 0"
+  ],
+  "0x08245aa4": [
+   "init_config_block_mode2",
+   "twin of 0x08245a30 with selector 2: body initialises the fixed block 0x1423A6B0 (parameter pair 0x50/6 only when the state byte at 0x1423A680+8 is set and its word equals 0xA, else 0x40/9; same field pattern) and runs ext_08245604 / ext_082458c8 / ext_0824554c with selector 2"
+  ],
+  "0x08355214": [
+   "program_mailbox_kick_transfer",
+   "body inserts the field at 0x0402445C+32 into the mailbox word 0xB0010000+436 bits 16..27; when the status halfwords at mailbox +1536/+1544 allow it takes the ext_0835ec28 path (setting state 0xFF / 0), else runs ext_0835e5b8 / ext_08365b34 on the current record, writes the trigger 0x2B at mailbox +416 with flag byte 1 at +420, and publishes the result word from 0x14245CB0+4 into the record"
+  ],
+  "0x0823920c": [
+   "measure_fields_align_total",
+   "body calls a walker (ext_082ee9b8, or ext_082ee9d8 when the word at a0+56 is 0) over the field pointers a0+0x30/+0x24/+0x28 producing a count, rounds the count and the fields at +36/+40/+48 up to multiples of 4 storing them back at +44/+36/+40/+48, and writes their sum to *a1; 0xFFFFFFFF when a0 is null or its byte +52 is 0"
+  ],
+  "0x082433ca": [
+   "update_two_bits_send_sequence",
+   "body runs the callee sequence ext_08242f58 / ext_08242f66 / ext_08243082 with ids 0x56 and 0x17 over the frame record {a0,a1,a2}, patching bit 0 of its first byte from a1 bit 0 and bit 7 of its fifth byte from a1 bit 1 between calls, returning the first nonzero result"
+  ],
+  "0x0829d42c": [
+   "build_status_buffer_consume_pending",
+   "body obtains a buffer via ext_0829b5b2(0xFF, 3, 0x1A, a3), appends tag 0x2A at its length, a flag byte for the pending bytes at 0x14242404+19/+20, and conditionally copies the 5-byte block at +0xE and the 0x10-byte block at 0x1424246A, clearing the source bytes at +19/+118 as it consumes them; returns the buffer"
+  ],
+  "0x082a2698": [
+   "dispatch_known_code_forward",
+   "body matches the halfword at the record end +4 against {0x206E, 0xFE05, 0x206F, 0xFE06, 0xFE38, 0xFE39}: on a match it obtains a buffer via ext_082abdb2(code, 3, ...) and forwards the record\u2019s byte +6 and halfword +2 into it before the ext_08309150 / ext_082abc2c pair; unmatched codes notify via ext_08309150 and return 0"
+  ],
+  "0x08233944": [
+   "alloc_init_object_on_mode",
+   "body (only when the byte at a0+16 is 1) allocates a 0x408-byte object via ext_08309830, clears it via ext_082665c0, writes 0x40 at +1028, and passes it to ext_0822b1f4 / ext_08309e90, bracketing the work with the flag byte at 0x14235524"
+  ],
+  "0x08236a6c": [
+   "submit_parameter_block_arg96",
+   "third sibling of the parameter-block family (0x08236162 / 0x082369f8): body zeroes a 0x34-byte frame record via ext_082665c0, fills the constants (3, 1, 0xE, 0x300, 0x258, halfword 0x96), passes it to ext_081d96b0(record, 0x34, 0xB, 0x96) and returns ext_081d9428(0x40, 0, result, 1); a null a0 returns a log call"
+  ],
+  "0x0828bf00": [
+   "consume_budget_across_record",
+   "body loops over the record at a0+31: need = (halfword +4 - 1) - halfword +6 (16-bit); when the a1 budget covers need it calls ext_08281eba / ext_0826be5c, deducts and logs via ext_081fc2e4, otherwise it advances the +6 counter by the remaining budget and stops"
+  ],
+  "0x082d5760": [
+   "init_fixed_byte_block",
+   "body writes a constant byte pattern (zeros, 0xFF at +0x1043..+0x1045, 0x7F at +0x1046, 1 at +0x1057 and +0x1081) into the block at 0x04025B98 offsets 0x103B..0x1082 and returns 1; no argument is used"
+  ],
+  "0x08346874": [
+   "claim_channel_program_value",
+   "body computes bit = 1 << a0 and reports an error via ext_08366848 when a0 > 0x1F or the bit is already claimed in the mask at 0x04024B70 with a different value (table 0x142087BC + 4*a0); otherwise it stores a1 in the table and a2 at 0x1420883C + a0, and sets the bit in the mailbox mask (0xB0010000+476 and 0x04024B70)"
+  ],
+  "0x08245b18": [
+   "init_config_block_dual",
+   "third sibling of the config-block family: body initialises two field groups of the fixed block 0x1423A6B0 (at +158.. with parameter halfword 0x940, at +554.., plus the +950 group 0x102/0xD3F) with mode 1 or 3 taken from the block\u2019s first byte, running ext_08245604 / ext_082455be / ext_082458c8 / ext_0824554c"
+  ],
+  "0x08283940": [
+   "build_command_record_by_mode",
+   "body dispatches on a0 (0/1/2): logs via ext_081fc310, packs a 4-word stack record from a1\u2019s halfword at +0, word at +4 and a2 in mode-dependent slots, and submits via ext_081fd558 with command word 0x28000000 | a0; other a0 values return a0"
+  ],
+  "0x082de568": [
+   "init_descriptor_from_record",
+   "body builds the descriptor at 0x04297720 from the record fields at a0 + *(uint16)a0 (bytes +5..+12, halfwords +2/+8/+10), stores the descriptor address at *(0x04297350), and writes derived words into the block at 0x04025B98 (field + ret9 and ret9 + (byte+4 << 12), both masked to 28 bits, where ret9 = ext_08308bd0(9, a1, a2, a3))"
+  ],
+  "0x082f7ec0": [
+   "read_key_reconcile_outputs",
+   "body reads key 0xE1F1 via ext_082357ec into two frame words, logs via ext_08235958 when the read fails or the words differ, writes back via ext_082357e4, stores the resulting word to *a0 (when nonzero) and the halfword \u2014 clamped below at 0x64 \u2014 to *a1 (when nonzero)"
+  ],
+  "0x0823e438": [
+   "copy_span_between_positions",
+   "body obtains two positions va/vb in a0 via ext_083063e4 / ext_0830647e (after probing via ext_0823a03c / ext_08306348 at 0x1C and 0x2E with three fixed strings), copies the (vb - va)-byte span at va+1 to a1 via ext_083062e0, and finishes via ext_08306348(a2, 0x0832D4F3, vb + 1, a3)"
+  ],
+  "0x0825f67c": [
+   "build_and_submit_chain",
+   "body assembles a descriptor chain at frame+920 (data at frame+968: 16 bytes copied from 0x08317FCA plus three bytes from 0x14208183+16..+18; sizes 0x10 / 0x20), submits it via ext_081fc5bc, and copies 0x10 bytes from 0x14208183+0xF into the tail descriptor via ext_08309de0"
+  ],
+  "0x082e5e74": [
+   "unpack_bits_to_block",
+   "body scatters a0\u2019s bits into the fixed block 0x1424603C: word +4 = a0, halfword +8 = bits 10..18, byte +10 = bits 23..27, byte +11 = bits 19..22, bytes +12/+13 = two interleaved bit gathers from a0\u2019s low bits; returns the second gather\u2019s upper bits"
+  ],
+  "0x0823cb08": [
+   "gather_fields_to_block",
+   "body copies halfwords from 0x14209E82 (and byte pairs combined from 0x14209E96) into 0x14239D48 at offsets +0/+4/+8/+10/+104..+112, stores the ext_0823d38c(a0, ...) result at 0x14239D1C+36, stages the gathered fields into frame words and logs 8 values via ext_08309260"
+  ],
+  "0x082bd16c": [
+   "build_small_response_buffer",
+   "body (gated on (byte at a1+5 & 0xD0) == 0x10 and a3 == 0) obtains a buffer via ext_082abd14(0xB, 3, a2, m), writes length halfword 0xC, field bytes {3, 0xB, a0, ~0x7E, a3} at +12, copies 6 bytes from 0x14242F14 at +0x11 via ext_08309de0, and sets the mark byte (0x81 when a2 nonzero, else 0x01) at +23; returns the buffer"
+  ],
+  "0x082d4914": [
+   "append_record17_from_linked",
+   "sibling of 0x082d4994 on the same source record (word at a0+684): body appends at a1 + *(uint16)a1 the header bytes 9 at +2, 0x10 at +4, 0x17 at +6, then some fifteen fields copied from the source record (+28 word, bytes +12..+24, halfwords +20/+22, and the halfword through its +8 pointer at +25); returns a1"
+  ],
+  "0x081d5cf0": [
+   "read_modify_write_keyed_values",
+   "body reads key 0x2007 via ext_081d4cd8 and key 0x15B via ext_081d4da8 into a frame record; when the second returns 1 and the byte at 0x14209EF1+3 is 0, it computes a replacement from the halfword at 0x14209EF1+4 (above 0x1068: +0x1A4, else 0x120C) and an ext_081d4c04 result clamped to 7, writes back via ext_081d4d40, and returns ext_081d1588(0x326, 7, 0xC, value)"
+  ],
+  "0x0823cce8": [
+   "advance_state_and_notify",
+   "body dispatches on the state byte at 0x14239D1C+35: value 5 sets byte +32 to 7 and returns 5; value 0x14 advances the state to 0x15 and runs the notify/log chain (ext_08309850, ext_081e0f0c, ext_08309260, ext_081d0f02, ext_081d0efe, ext_0823cc20); value 3 returns as-is; other values log via ext_08309260"
+  ],
+  "0x08262d04": [
+   "read_words_into_buffer",
+   "body loops the callee ext_081d719c(&slot, ...) \u2014 31 iterations, then (a1+3)>>2 iterations \u2014 storing each returned word little-endian at a0 + 4*ctr, logging nonzero results via ext_08309260 with alternating string arguments, and finishes via ext_081d717c; an initial ext_081d7148 result selects the log arguments"
+  ],
+  "0x081dece0": [
+   "program_register_sequence",
+   "body performs a staged sequence on the block at 0xA2080000: writes x|0x2000 then x|0x3000 through ext_081dec34 (x = word at +80 with bit 0x2000 cleared, masked to 16 bits), interleaves ext_08308fc0 / ext_081de158 steps, then iterates the code table {0x22, 0x23, 0x27, 0x25, 0x2D} storing each code at +132 with paired ext_081de118 / ext_081de158 calls"
+  ],
+  "0x082d0d90": [
+   "stamp_sequence_and_dispatch",
+   "body increments the counter halfword at 0x14242FCC, stamps byte a1 and the counter into the a2 record trailer (at its length offset -7 / -6), and dispatches on the byte at a0: 0 routes to ext_083090a0 at a0+0x334, 1 routes to a0+0x19C or a0+0x190 depending on the trailer byte at -8, other values report an error via ext_08267dd4"
+  ],
+  "0x08353534": [
+   "accumulate_delta_update_register",
+   "body computes d = (ext_0835e52c result - word at 0x14245CB0+4) & 0xFFFF and accumulates it into the halfword at 0x04025B98+126 via ext_0834b484(0xA, d, ...); when the selector halfword at +174/+176 is set it computes a masked register value (limit 0x3FF when the +180 field >= 0x800, else 0x7F) stored at +168, and sets the state bytes at +92 and 0x0402445C+28/+20"
+  ],
+  "0x0826ef6c": [
+   "submit_count_checked_descriptor",
+   "body (gated on the word at a0+57 == 0x20060000) computes the element count n from a2 and the stride (0x12 when the a1 byte +1 is 2, else 4), fetches the current count via ext_08283798 into a 24-byte frame record, and submits via ext_081fd558 either the matching descriptor (count at a0+85 equal) or a corrected one (count+1, after ext_0826ec20)"
+  ],
+  "0x0827acc0": [
+   "fetch_blocks_send_record5",
+   "body obtains a buffer via ext_082822e4(0, a2+6, 0x0832C8DD, 0x348) (0x03FFFFF2 when null), fills it from a1 \u2014 6 bytes then a2 bytes from *(a1+6) \u2014 via ext_08283798, and sends a frame record {5, byte at a0+32, a2+6, buffer} via ext_0827aa78, finishing via ext_082824b0; asserts via ext_081fc7fc on null a0/a1"
+  ],
+  "0x082de19c": [
+   "init_mailbox_record_once",
+   "body (guarded by the flag byte at 0x04025B98+224) obtains a record via ext_08309180(0x40, ...), fills its head bytes from the mailbox blocks 0xB0010188 / 0xB0010190, publishes it at base+228 together with fields from the a0 record trailer (word +4, byte +1, halfwords +2/+8), stores the ext_08308bd0 result at +240/+244, and sets the flag byte"
+  ],
+  "0x08361334": [
+   "compute_scaled_value_fields",
+   "body computes sum = ext_0835e764 result * (byte at a0+202 + 0xFA) / 0xF4240 + halfword at a0+200 + adjustment (0x10 when the result exceeds 0x1388, else 0x08), clamps sum to half the field at a0+124 (error report via ext_08366848 when that field <= 0x15), passes sum to ext_0835e6f4 / ext_0835e6c4, and stores the quotient (<< 2) and remainder (<< 1) of ((0x40 >> bit) + 2*sum) / 0x4E2 at a0+184 / a0+188"
+  ],
+  "0x082bef30": [
+   "step_state_build_node",
+   "state machine on the byte at a0 against the global at 0x14242DCC (base = global + 0x2E8): state 0 registers via ext_082d31c8(base, a0, 1, 0x54) and moves to 1 returning 1; state 1 allocates a node via ext_082abd14(0x15, 0xD, a2, 1) (returns 2 when null), fills its tail fields from the global (halfword through the +680 pointer, bytes +559/+560, words +564..+576) and submits it via ext_082abc2c(node, 0xD, last, dst) returning 0; other states report an error via ext_08267dd4"
+  ],
+  "0x08361ab4": [
+   "compute_dsp_block_outputs",
+   "body packs the arguments into a 48-byte frame record, merges bit fields between the a0 and a1 records (byte at p+8 = byte at a0 & 0x3F; bits of byte at a1+8 from byte at a0+2), loads a word/halfword pair from the mailbox at 0xB0010000+1632/+1636, computes prod = ((word at a0 >> 8) & 0x1FFF) * (0x12C when the a0 low byte is negative as int8, else 0x1E) through ext_0835e6c4 / ext_0835e7b8, and stores the resulting block fields into a2 (+0 halfword, +4, +12, +16)"
+  ],
+  "0x082030dc": [
+   "switch_handler_entry",
+   "body checks the current handler entry pointer at 0x14232034 and its mask word against bit (a0 & 0xFF) \u2014 returning 0xFFFFFFFF via ext_082030b8 / ext_08267e20 when the mask rejects \u2014 then installs the entry at 0x0830FDD8 + 24*a0 as current, invokes the old entry callback at +8 (when present) and the new entry callback at +4 indirectly with the ext_082030b8 result, and returns 0"
+  ],
+  "0x081e7abc": [
+   "consume_next_table_entry",
+   "body walks the table block at 0x14230368: with the index at +20 and the cursor at +24 bounded by the span between consecutive entries of the pointer array at +28, it reads the (h0, h1) halfword pair from the array at +32, advances the cursor by 1, resolves a record address as 0x1C*h0 + word at +8, offset by the field at +16 + 5*h1, and emits two ext_081e85e0 calls built from its fields; error returns ~4 / ~3 / 0xFFFFFFFF on the guards"
+  ],
+  "0x081f0b4c": [
+   "validate_and_submit_request",
+   "body validates the a0 request through ext_081effd4 / ext_081f0142 / ext_081f0514 against the global at 0x14230E48 (returns 0xB when the global or a0 is null; error 9 when the third check fails), packs the request bytes (+5, +0, +6) into a frame record with a conditional ext_081f4646 branch on the first result == 3, and submits a ten-word frame record via ext_081f7474 when the halfword at a0+2 is nonzero; returns the error code"
+  ],
+  "0x082c5d40": [
+   "step_state_seq_0_5",
+   "state machine on the byte at a0 against the global at 0x14242DCC (base = global + 0x2E8): 0 registers via ext_082d32dc(base, a0, 3, W), clears byte W+206, sets W+208 = 2 and moves to 2; 2 calls ext_082d31c8(base, a0, 1, 0x2C) -> 3; 3 waits while byte W+206 is set (clearing W+208, returning 0) else calls ext_082d3114(a0, 9, 0, 2) -> 4 returning 3; 4 calls ext_082d31c8(base, a0, 1, 0x2D) -> 5; 5 returns 0; other values report an error via ext_08267dd4"
+  ],
+  "0x0828b604": [
+   "dispatch_subcommand_fields",
+   "body dispatches on (byte at a1 - 6) in 0..13: cases 0 / 7 / 12 / 13 submit the {a0, value at a1+4} pair via ext_081fd558 with tags 0x30000009 / 0x30000008 / 0x3000001C / 0x3000001D; case 2 stores the byte at a0+100 and copies 9 bytes from a0+0x5B via ext_08289520; case 10 stores it at a0+90 and calls ext_0828b32c(a0, 0x400, 1, b4); case 3 forwards to ext_0828b488; out-of-range returns 0"
+  ],
+  "0x082c7ce8": [
+   "run_two_phase_lookup",
+   "body validates via ext_082d2d38(byte at global 0x14242DCC +4, a0, a2, g) (returns 1 when it yields 0); state byte 0 obtains a halfword via ext_082cf654(2, 0x060C8B28, 1, 0) stored at a0+8 and sets the state to 1; state byte 1 looks up a record via ext_082d287c(g+0x334, byte at a0+1 | 0x1E, 1, 0), publishes a byte from it at g+471, and runs the ext_082d2e18 / ext_082bb5fc / ext_08309150 chain with tag 0xF; returns 2; other states report an error via ext_08267dd4"
+  ],
+  "0x08365c28": [
+   "lookup_scaled_index_outputs",
+   "body computes q = clamp(a0 / divisor, cap) with divisor / cap bytes at 0x1420891D / 0x14208924 (the mode pair at 0x14245EE4 can substitute divisor byte 0x14208925 >> 2), then writes three outputs for index q: the halfword from the table at *(0x14241D8C) + 2q to dst+20, a mode-dependent byte (table byte at *(0x14241DC8)+q transformed (b << 1) | ~0x5E, or constants 0xE1 / 0xF7) to dst+36 (dst = *(0x14208948)), and the packed halfword pair from the table at *(0x14241D50) + 2q into mailbox 0xB1000034 with control bits 0x30 set or cleared in 0xB1000000 by the a1 pattern; returns the sign-extended index"
   ]
  },
  "skipped": {
@@ -271,6 +443,11 @@
   "0x08264e64": "multi-callee record processing with mutated shared arguments (copy / search / read / finalise); callee roles not demonstrated",
   "0x082867b0": "assert-guarded orchestration over two unnamed callees (ext_08281ef2 / ext_08281eba) with three assert sites; no demonstrated state action of its own",
   "0x082128a4": "ten-callee orchestration chain with early exits; callee roles not demonstrated",
-  "0x08251c2c": "multi-callee record processing with mutated shared arguments (clear / search / read / finalise over a frame-16 record); callee roles not demonstrated \u2014 same class as 0x08264e64"
+  "0x08251c2c": "multi-callee record processing with mutated shared arguments (clear / search / read / finalise over a frame-16 record); callee roles not demonstrated \u2014 same class as 0x08264e64",
+  "0x0826eba0": "eight-callee orchestration over string/record pointers with result codes 0x15/7; callee roles not demonstrated",
+  "0x082a5498": "clears seven global flag bytes, then a five-callee conditional chain with error-report argument substitution; callee roles not demonstrated",
+  "0x081d6a90": "straight-line pipeline threading one value through 27 callees; the body has no action of its own beyond the threading",
+  "0x08204fc4": "one-shot initialisation orchestration over nine unnamed callees (flag-guarded string registrations and handler installs); no single demonstrated action",
+  "0x081dd85c": "fixed initialisation sequence over some thirteen unnamed callees with one branch on a global byte; no single demonstrated action beyond sequencing"
  }
 }
