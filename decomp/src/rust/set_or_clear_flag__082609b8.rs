@@ -1,9 +1,16 @@
-//! S865 stock function at 0x082609b8 — Rust port (Task IR3)
-//! of the Task IJ2 readability rewrite in
-//! `src/app/0826/app_fn_082609b8.c`. Behaviour transcribed
-//! statement by statement; proof is the fw-opt adjudication
-//! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR3 / adjudication-ir3.json).
+//! S865 stock function at 0x082609b8 — Rust port (Task IR3),
+//! refactored under Task IV to the human-written bar.
+//! Original: the Task IJ2 readability rewrite in
+//! `src/app/0826/app_fn_082609b8.c`.
+//!
+//! What it does (traced from the body): drives the flag
+//! byte at 0x1423B45B toward the requested state —
+//! `set_request` non-zero sets it, zero clears it —
+//! notifying the change helper only when the flag
+//! actually flips, with trace-helper calls before and
+//! after carrying the flag value of the moment. The flag
+//! is reloaded before each use, exactly as the C performs
+//! it; returns the final trace call's result.
 
 #![no_std]
 
@@ -13,29 +20,24 @@ extern "C" {
 }
 
 #[no_mangle]
-pub extern "C" fn set_or_clear_flag__082609b8(a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
-    const G: u32 = 0x1423B45B;
+pub extern "C" fn set_or_clear_flag__082609b8(set_request: u32, _unused1: u32, _unused2: u32, _unused3: u32) -> u32 {
+    const FLAG: u32 = 0x1423B45B;
     // FFI calls and the volatile flag-byte accesses: the
-    // unsafe boundary. The flag is reloaded before each
-    // use, as the C performs it; the middle callee's
-    // result is computed and discarded in the C, so it
-    // is discarded here too.
+    // unsafe boundary.
     unsafe {
-        let flag = core::ptr::read_volatile(G as *const u8) as u32;
-        ext_08309260(0x08339008, 0x060BD4A9, 2, flag);
-        let flag2 = core::ptr::read_volatile(G as *const u8) as u32;
-        if a0 == 0 {
-            if flag2 != 0 {
-                core::ptr::write_volatile(G as *mut u8, 0u8);
-                ext_081d6b70(2, 0, 2, flag2);
+        let flag_entry = core::ptr::read_volatile(FLAG as *const u8) as u32;
+        ext_08309260(0x08339008, 0x060BD4A9, 2, flag_entry);
+        let flag_now = core::ptr::read_volatile(FLAG as *const u8) as u32;
+        if set_request == 0 {
+            if flag_now != 0 {
+                core::ptr::write_volatile(FLAG as *mut u8, 0u8);
+                ext_081d6b70(2, 0, 2, flag_now);
             }
-        } else {
-            if flag2 == 0 {
-                core::ptr::write_volatile(G as *mut u8, 1u8);
-                ext_081d6b70(2, 1, 2, flag2);
-            }
+        } else if flag_now == 0 {
+            core::ptr::write_volatile(FLAG as *mut u8, 1u8);
+            ext_081d6b70(2, 1, 2, flag_now);
         }
-        let flag3 = core::ptr::read_volatile(G as *const u8) as u32;
-        ext_08309260(0x08339008, 0x060BD507, 3, flag3)
+        let flag_final = core::ptr::read_volatile(FLAG as *const u8) as u32;
+        ext_08309260(0x08339008, 0x060BD507, 3, flag_final)
     }
 }

@@ -1,0 +1,452 @@
+{
+ "0x081cc090": {
+  "base_symbol": "fn_081cc090",
+  "var_symbol": "store_value_split_bytes__081cc090",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 26,
+  "variant_text": 26
+ },
+ "0x081ccf70": {
+  "base_symbol": "set_bit_in_register__081ccf70",
+  "var_symbol": "set_bit_in_register__081ccf70",
+  "unsafe_before": 2,
+  "unsafe_after": 2,
+  "delta_text_bytes": 0,
+  "baseline_text": 196,
+  "variant_text": 196
+ },
+ "0x081d1138": {
+  "base_symbol": "fn_081d1138",
+  "var_symbol": "poll_status_until_clear__081d1138",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 4,
+  "baseline_text": 102,
+  "variant_text": 106
+ },
+ "0x081e4fc8": {
+  "base_symbol": "report_status_bits__081e4fc8",
+  "var_symbol": "report_status_bits__081e4fc8",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 272,
+  "variant_text": 272
+ },
+ "0x081e61a8": {
+  "base_symbol": "fn_081e61a8",
+  "var_symbol": "fn_081e61a8",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 74,
+  "variant_text": 74
+ },
+ "0x081ed070": {
+  "base_symbol": "fn_081ed070",
+  "var_symbol": "fn_081ed070",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 60,
+  "variant_text": 60
+ },
+ "0x081ed7f0": {
+  "base_symbol": "copy_table_to_record__081ed7f0",
+  "var_symbol": "copy_table_to_record__081ed7f0",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 172,
+  "variant_text": 172
+ },
+ "0x081f4618": {
+  "base_symbol": "build_and_send_record__081f4618",
+  "var_symbol": "get_buffer_write_two_byte_header__081f4618",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 76,
+  "variant_text": 76
+ },
+ "0x081f470c": {
+  "base_symbol": "build_and_send_record__081f470c",
+  "var_symbol": "get_buffer_write_two_byte_header__081f470c",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 94,
+  "variant_text": 94
+ },
+ "0x081f7560": {
+  "base_symbol": "pack_frame_record__081f7560",
+  "var_symbol": "pack_frame_record__081f7560",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 78,
+  "variant_text": 78
+ },
+ "0x081fb3b6": {
+  "base_symbol": "fn_081fb3b6",
+  "var_symbol": "fn_081fb3b6",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 96,
+  "variant_text": 96
+ },
+ "0x08202fd0": {
+  "base_symbol": "fn_08202fd0",
+  "var_symbol": "fn_08202fd0",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 84,
+  "variant_text": 84
+ },
+ "0x082096c0": {
+  "base_symbol": "fn_082096c0",
+  "var_symbol": "fn_082096c0",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 80,
+  "variant_text": 80
+ },
+ "0x0820c358": {
+  "base_symbol": "build_and_send_message__0820c358",
+  "var_symbol": "build_and_send_message__0820c358",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 166,
+  "variant_text": 166
+ },
+ "0x0820ecd4": {
+  "base_symbol": "fn_0820ecd4",
+  "var_symbol": "fn_0820ecd4",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 64,
+  "variant_text": 64
+ },
+ "0x08233574": {
+  "base_symbol": "fn_08233574",
+  "var_symbol": "fn_08233574",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 56,
+  "variant_text": 56
+ },
+ "0x0823d220": {
+  "base_symbol": "fn_0823d220",
+  "var_symbol": "fn_0823d220",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 70,
+  "variant_text": 70
+ },
+ "0x08243124": {
+  "base_symbol": "fn_08243124",
+  "var_symbol": "indexed_byte_low_nibble_update__08243124",
+  "unsafe_before": 1,
+  "unsafe_after": 2,
+  "delta_text_bytes": -6,
+  "baseline_text": 84,
+  "variant_text": 78
+ },
+ "0x082431ae": {
+  "base_symbol": "fn_082431ae",
+  "var_symbol": "fn_082431ae",
+  "unsafe_before": 1,
+  "unsafe_after": 2,
+  "delta_text_bytes": -6,
+  "baseline_text": 84,
+  "variant_text": 78
+ },
+ "0x08255fd8": {
+  "base_symbol": "fn_08255fd8",
+  "var_symbol": "state_byte_clamp_transition__08255fd8",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 106,
+  "variant_text": 106
+ },
+ "0x0825c210": {
+  "base_symbol": "build_and_send_two_messages__0825c210",
+  "var_symbol": "build_and_send_two_messages__0825c210",
+  "unsafe_before": 3,
+  "unsafe_after": 3,
+  "delta_text_bytes": 0,
+  "baseline_text": 362,
+  "variant_text": 362
+ },
+ "0x082609b8": {
+  "base_symbol": "set_or_clear_flag__082609b8",
+  "var_symbol": "set_or_clear_flag__082609b8",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 104,
+  "variant_text": 104
+ },
+ "0x08271cdc": {
+  "base_symbol": "build_and_send_record__08271cdc",
+  "var_symbol": "build_and_send_record__08271cdc",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 150,
+  "variant_text": 150
+ },
+ "0x0827b290": {
+  "base_symbol": "build_and_send_record__0827b290",
+  "var_symbol": "build_and_send_record__0827b290",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 104,
+  "variant_text": 104
+ },
+ "0x082827a8": {
+  "base_symbol": "fn_082827a8",
+  "var_symbol": "checked_end_pointer__082827a8",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 92,
+  "variant_text": 92
+ },
+ "0x08294ecc": {
+  "base_symbol": "fn_08294ecc",
+  "var_symbol": "fn_08294ecc",
+  "unsafe_before": 2,
+  "unsafe_after": 2,
+  "delta_text_bytes": 0,
+  "baseline_text": 62,
+  "variant_text": 62
+ },
+ "0x08296b54": {
+  "base_symbol": "lookup_and_fill_record__08296b54",
+  "var_symbol": "lookup_and_fill_record__08296b54",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 114,
+  "variant_text": 114
+ },
+ "0x082a0c48": {
+  "base_symbol": "fn_082a0c48",
+  "var_symbol": "fn_082a0c48",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 64,
+  "variant_text": 64
+ },
+ "0x082a6a00": {
+  "base_symbol": "fn_082a6a00",
+  "var_symbol": "fn_082a6a00",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 86,
+  "variant_text": 86
+ },
+ "0x082abfb8": {
+  "base_symbol": "build_message__082abfb8",
+  "var_symbol": "build_message__082abfb8",
+  "unsafe_before": 1,
+  "unsafe_after": 2,
+  "delta_text_bytes": 0,
+  "baseline_text": 50,
+  "variant_text": 50
+ },
+ "0x082afe70": {
+  "base_symbol": "shift_words_left__082afe70",
+  "var_symbol": "shift_words_left__082afe70",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 136,
+  "variant_text": 136
+ },
+ "0x082b5b2c": {
+  "base_symbol": "pick_table_slot__082b5b2c",
+  "var_symbol": "pick_table_slot__082b5b2c",
+  "unsafe_before": 1,
+  "unsafe_after": 3,
+  "delta_text_bytes": 0,
+  "baseline_text": 58,
+  "variant_text": 58
+ },
+ "0x082cacec": {
+  "base_symbol": "fn_082cacec",
+  "var_symbol": "state_byte_transition__082cacec",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 94,
+  "variant_text": 94
+ },
+ "0x082cc010": {
+  "base_symbol": "fn_082cc010",
+  "var_symbol": "fn_082cc010",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 50,
+  "variant_text": 50
+ },
+ "0x082cf578": {
+  "base_symbol": "build_record__082cf578",
+  "var_symbol": "build_record__082cf578",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 88,
+  "variant_text": 88
+ },
+ "0x082d52e8": {
+  "base_symbol": "fn_082d52e8",
+  "var_symbol": "fn_082d52e8",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 78,
+  "variant_text": 78
+ },
+ "0x082d591c": {
+  "base_symbol": "clamp_value__082d591c",
+  "var_symbol": "clamp_value__082d591c",
+  "unsafe_before": 1,
+  "unsafe_after": 2,
+  "delta_text_bytes": 0,
+  "baseline_text": 70,
+  "variant_text": 70
+ },
+ "0x082de130": {
+  "base_symbol": "fn_082de130",
+  "var_symbol": "fn_082de130",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 66,
+  "variant_text": 66
+ },
+ "0x082dec90": {
+  "base_symbol": "fn_082dec90",
+  "var_symbol": "copy_halfwords_to_indexed_slot__082dec90",
+  "unsafe_before": 1,
+  "unsafe_after": 3,
+  "delta_text_bytes": 0,
+  "baseline_text": 46,
+  "variant_text": 46
+ },
+ "0x082eb4f2": {
+  "base_symbol": "fn_082eb4f2",
+  "var_symbol": "fn_082eb4f2",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 52,
+  "variant_text": 52
+ },
+ "0x082ee9f8": {
+  "base_symbol": "init_header_block__082ee9f8",
+  "var_symbol": "init_buffer_descriptor__082ee9f8",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 58,
+  "variant_text": 58
+ },
+ "0x08303694": {
+  "base_symbol": "init_register_block__08303694",
+  "var_symbol": "init_register_block__08303694",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 62,
+  "variant_text": 62
+ },
+ "0x08339684": {
+  "base_symbol": "read_field_by_index__08339684",
+  "var_symbol": "read_field_by_index__08339684",
+  "unsafe_before": 2,
+  "unsafe_after": 2,
+  "delta_text_bytes": 0,
+  "baseline_text": 370,
+  "variant_text": 370
+ },
+ "0x0833fa28": {
+  "base_symbol": "fn_0833fa28",
+  "var_symbol": "fn_0833fa28",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 58,
+  "variant_text": 58
+ },
+ "0x0834460e": {
+  "base_symbol": "fn_0834460e",
+  "var_symbol": "ring_buffer_advance_count__0834460e",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 52,
+  "variant_text": 52
+ },
+ "0x0834b6d0": {
+  "base_symbol": "fn_0834b6d0",
+  "var_symbol": "fn_0834b6d0",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 62,
+  "variant_text": 62
+ },
+ "0x0835e978": {
+  "base_symbol": "sample_counter__0835e978",
+  "var_symbol": "hw_timestamp_read_add__0835e978",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 74,
+  "variant_text": 74
+ },
+ "0x0835ead4": {
+  "base_symbol": "fn_0835ead4",
+  "var_symbol": "hw_field_table_select__0835ead4",
+  "unsafe_before": 1,
+  "unsafe_after": 3,
+  "delta_text_bytes": -18,
+  "baseline_text": 92,
+  "variant_text": 74
+ },
+ "0x0836248c": {
+  "base_symbol": "fn_0836248c",
+  "var_symbol": "fn_0836248c",
+  "unsafe_before": 1,
+  "unsafe_after": 1,
+  "delta_text_bytes": 0,
+  "baseline_text": 46,
+  "variant_text": 46
+ },
+ "0x08364e20": {
+  "base_symbol": "alloc_and_init_block__08364e20",
+  "var_symbol": "get_record_init_fields__08364e20",
+  "unsafe_before": 1,
+  "unsafe_after": 2,
+  "delta_text_bytes": 0,
+  "baseline_text": 74,
+  "variant_text": 74
+ }
+}

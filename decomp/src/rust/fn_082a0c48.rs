@@ -1,9 +1,14 @@
-//! S865 stock function at 0x082a0c48 — Rust port (Task IR3)
-//! of the Task IJ2 readability rewrite in
-//! `src/app/082a/app_fn_082a0c48.c`. Behaviour transcribed
-//! statement by statement; proof is the fw-opt adjudication
-//! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR3 / adjudication-ir3.json).
+//! S865 stock function at 0x082a0c48 — Rust port (Task IR3),
+//! refactored under Task IV to the human-written bar.
+//! Original: the readability rewrite in
+//! `src/app/082a/app_fn_082a0c48.c`.
+//!
+//! What it does (traced from the body): reads the gate
+//! byte at record + 4 and passes it (kind 3) to the first
+//! helper; scales `scaled` by the C's signed
+//! (0x271 * scaled) / 1000 and passes both results to the
+//! second helper with record + 0x84; returns 1 when the
+//! word at record + 132 is non-zero, else 0.
 
 #![no_std]
 
@@ -13,18 +18,18 @@ extern "C" {
 }
 
 #[no_mangle]
-pub extern "C" fn fn_082a0c48(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
+pub extern "C" fn fn_082a0c48(record: u32, scaled: u32, ctx2: u32, ctx3: u32) -> u32 {
     // FFI calls and volatile accesses: the unsafe boundary.
     unsafe {
-        let b = core::ptr::read_volatile(a0.wrapping_add(4) as *const u8) as u32;
-        let v = ext_082d189e(b, 3, a2, a3);
-        // The C's signed (0x271 * a1) / 1000; the divisor
+        let gate = core::ptr::read_volatile(record.wrapping_add(4) as *const u8) as u32;
+        let first = ext_082d189e(gate, 3, ctx2, ctx3);
+        // The C's signed (0x271 * scaled) / 1000; the divisor
         // is the constant 1000, so no Rust division panic
         // path is reachable.
-        let q = ((0x271u32.wrapping_mul(a1) as i32) / 1000) as u32;
-        ext_082d18d0(v, q, a0.wrapping_add(0x84), 1000);
-        let w = core::ptr::read_volatile(a0.wrapping_add(132) as *const u32);
-        if w != 0 {
+        let quotient = ((0x271u32.wrapping_mul(scaled) as i32) / 1000) as u32;
+        ext_082d18d0(first, quotient, record.wrapping_add(0x84), 1000);
+        let flag_word = core::ptr::read_volatile(record.wrapping_add(132) as *const u32);
+        if flag_word != 0 {
             1
         } else {
             0

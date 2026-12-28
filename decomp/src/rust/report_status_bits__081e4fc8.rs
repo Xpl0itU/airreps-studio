@@ -1,9 +1,16 @@
-//! S865 stock function at 0x081e4fc8 — Rust port (Task IR3)
-//! of the Task IJ4 readability rewrite in
-//! `src/app/081e/app_fn_081e4fc8.c`. Behaviour transcribed
-//! statement by statement; proof is the fw-opt adjudication
-//! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR3 / adjudication-ir3.json).
+//! S865 stock function at 0x081e4fc8 — Rust port (Task IR3),
+//! refactored under Task IV to the human-written bar.
+//! Original: the Task IJ4 readability rewrite in
+//! `src/app/081e/app_fn_081e4fc8.c`.
+//!
+//! What it does (traced from the body): parks the three
+//! argument words in the frame record at +992..+1000,
+//! overwrites the second word with 4, logs the status
+//! word at 0x04024404, runs the status helper over the
+//! record, then logs each of the eight status bits
+//! individually (the status byte is reloaded for each, as
+//! the C performs it) and the full word once more.
+//! Returns the status helper's result.
 
 #![no_std]
 
@@ -13,7 +20,7 @@ extern "C" {
 }
 
 #[no_mangle]
-pub extern "C" fn report_status_bits__081e4fc8(a0: u32, a1: u32, a2: u32, _a3: u32) -> u32 {
+pub extern "C" fn report_status_bits__081e4fc8(word0: u32, word1: u32, word2: u32, _unused3: u32) -> u32 {
     const BASE: u32 = 0x04024404;
     const LOGF: u32 = 0x08339318;
     const NAMES: u32 = 0x0601A37E;
@@ -22,21 +29,22 @@ pub extern "C" fn report_status_bits__081e4fc8(a0: u32, a1: u32, a2: u32, _a3: u
     // below touch it, exactly as the C does.
     let mut frame = core::mem::MaybeUninit::<[u32; 512]>::uninit();
     let bp = frame.as_mut_ptr() as *mut u8;
-    // FFI calls and volatile accesses: the unsafe boundary.
+    // FFI calls and volatile accesses: the unsafe boundary
+    // (the chain's frame model).
     unsafe {
         let mut zp = bp;
         while zp < bp.add(1024) {
             core::ptr::write_volatile(zp, 0);
             zp = zp.add(1);
         }
-        core::ptr::write(bp.add(992) as *mut u32, a0);
-        core::ptr::write(bp.add(996) as *mut u32, a1);
-        core::ptr::write(bp.add(1000) as *mut u32, a2);
+        core::ptr::write(bp.add(992) as *mut u32, word0);
+        core::ptr::write(bp.add(996) as *mut u32, word1);
+        core::ptr::write(bp.add(1000) as *mut u32, word2);
         core::ptr::write_volatile(bp.add(996) as *mut u32, 4);
         let frame_addr = bp as u32;
-        let w = core::ptr::read_volatile(BASE as *const u32);
-        ext_08309260(LOGF, NAMES, 1, w);
-        let v = ext_081e63e0(0x0000F080, BASE, frame_addr.wrapping_add(996), w);
+        let status_word = core::ptr::read_volatile(BASE as *const u32);
+        ext_08309260(LOGF, NAMES, 1, status_word);
+        let result = ext_081e63e0(0x0000F080, BASE, frame_addr.wrapping_add(996), status_word);
         // One log call per status bit; the status byte is
         // reloaded for each, as the C performs it.
         let bit = |shift: u32| -> u32 {
@@ -57,6 +65,6 @@ pub extern "C" fn report_status_bits__081e4fc8(a0: u32, a1: u32, a2: u32, _a3: u
             1,
             core::ptr::read_volatile(BASE as *const u32),
         );
-        v
+        result
     }
 }
