@@ -1,0 +1,32 @@
+{
+ "0x082263f0": {
+  "file": "ensure_global_initialised__082263f0.rs",
+  "symbol": "ensure_global_initialised__082263f0",
+  "understanding": "full",
+  "unsafe_blocks": 3
+ },
+ "0x08226c14": {
+  "file": "build_descriptor_submit__08226c14.rs",
+  "symbol": "build_descriptor_submit__08226c14",
+  "understanding": "partial",
+  "unsafe_blocks": 3
+ },
+ "0x08233944": {
+  "file": "fn_08233944.rs",
+  "symbol": "fn_08233944",
+  "understanding": "partial",
+  "unsafe_blocks": 6
+ },
+ "0x0823cb08": {
+  "file": "fn_0823cb08.rs",
+  "symbol": "fn_0823cb08",
+  "understanding": "partial",
+  "unsafe_blocks": 3
+ },
+ "0x0823ff24": {
+  "file": "fn_0823ff24.rs",
+  "symbol": "fn_0823ff24",
+  "understanding": "partial",
+  "unsafe_blocks": 6
+ }
+}
