@@ -1,12 +1,28 @@
-//! S865 stock function at 0x081d4440 — Rust port (Task IR3)
-//! of the Task IJ3 readability rewrite in
-//! `src/app/081d/app_fn_081d4440.c`. Behaviour transcribed
-//! statement by statement; proof is the fw-opt adjudication
-//! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR3 / adjudication-ir3.json).
+//! S865 stock function at 0x081d4440 — Rust port (Task IR3),
+//! refactored under Task IV batch 2 to idiom standard v2
+//! (docs/rust-idiom-standard.md). Original: the Task IJ3
+//! readability rewrite in `src/app/081d/app_fn_081d4440.c`.
+//!
+//! What it does (traced from the body): a mode dispatch
+//! with reporting. A first callee runs on all four
+//! arguments and a reporting callee's result becomes the
+//! running result. For mode 5 and for modes 3..4 (the
+//! fall-through arm), two fixed values gate the rest: the
+//! byte at 0x14209B0A must be nonzero and the halfword at
+//! 0x14209E70 + 4 nonzero, else the log result is returned.
+//! Mode 5 then runs a callee with the halfword; if the
+//! first result was nonzero that callee's result is
+//! returned, else a final callee's. Modes above 4 (the
+//! (mode − 3) > 1 arm) run three callees with (mode − 4) as
+//! the tail and finish with the mode-5 callee (first slot
+//! 1) when the first result was nonzero, else the third
+//! callee's result. Modes 3..4 with both gates open end
+//! with the mode-5 callee's result (first slot 0).
 
 #![no_std]
 
+// The chain binds each ext_ name to the stock callee at
+// the address in its name.
 extern "C" {
     fn ext_081d341c(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_081d3af4(_: u32, _: u32, _: u32, _: u32) -> u32;
@@ -17,43 +33,64 @@ extern "C" {
     fn ext_0830a300(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
-#[no_mangle]
-pub extern "C" fn fn_081d4440(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
-    // FFI calls and volatile loads: the unsafe boundary.
-    unsafe {
-        let v = ext_081d341c(a0, a1, a2, a3);
-        let mut ret = ext_08309260(0x08339318, 0x06007AE0, 2, a0);
-        if a0 == 5 {
-            if core::ptr::read_volatile(0x14209B0A as *const u8) == 0 {
-                return ret;
-            }
-            let hw = core::ptr::read_volatile((0x14209E70 + 4) as *const u16) as u32;
-            if hw == 0 {
-                return ret;
-            }
-            ret = ext_081d40b0(0, 0x06007AE0, 2, hw);
-            if v != 0 {
-                return ret;
-            }
-            return ext_0830a300(0x08339318, 0x06007B29, v, hw);
-        }
-        let d = a0.wrapping_sub(3);
-        if d > 1 {
-            ext_081d4004(a0, 0x06007AE0, 2, d.wrapping_sub(1));
-            ext_081d3af4(a0, 0x06007AE0, 2, d.wrapping_sub(1));
-            ret = ext_081d3c24(a0, 0x06007AE0, 2, d.wrapping_sub(1));
-            if v == 0 {
-                return ret;
-            }
-            return ext_081d40b0(1, 0x06007AE0, 2, d.wrapping_sub(1));
-        }
-        if core::ptr::read_volatile(0x14209B0A as *const u8) == 0 {
-            return ret;
-        }
-        let hw = core::ptr::read_volatile((0x14209E70 + 4) as *const u16) as u32;
-        if hw == 0 {
-            return ret;
-        }
-        ext_081d40b0(0, 0x06007AE0, 2, hw)
+// Scoped volatile helpers: one raw operation each,
+// mirroring the C's accesses.
+#[inline(always)]
+fn read_gate_byte() -> u8 {
+    unsafe { core::ptr::read_volatile(0x14209B0A as *const u8) }
+}
+
+#[inline(always)]
+fn read_gate_halfword() -> u32 {
+    unsafe { core::ptr::read_volatile((0x14209E70 + 4) as *const u16) as u32 }
+}
+
+// The two fixed gates both mode arms share: returns the
+// gate halfword when both are open, None when either is
+// closed.
+#[inline(always)]
+fn gates_open() -> Option<u32> {
+    if read_gate_byte() == 0 {
+        return None;
     }
+    let half = read_gate_halfword();
+    if half == 0 {
+        return None;
+    }
+    Some(half)
+}
+
+#[no_mangle]
+pub extern "C" fn fn_081d4440(mode: u32, word1: u32, word2: u32, word3: u32) -> u32 {
+    let first = unsafe { ext_081d341c(mode, word1, word2, word3) };
+    let mut result = unsafe { ext_08309260(0x08339318, 0x06007AE0, 2, mode) };
+    if mode == 5 {
+        let Some(half) = gates_open() else {
+            return result;
+        };
+        result = unsafe { ext_081d40b0(0, 0x06007AE0, 2, half) };
+        if first != 0 {
+            return result;
+        }
+        return unsafe { ext_0830a300(0x08339318, 0x06007B29, first, half) };
+    }
+    let shifted = mode.wrapping_sub(3);
+    if shifted > 1 {
+        let tail = shifted.wrapping_sub(1);
+        // The high-mode triple: one scoped block for the
+        // call group.
+        result = unsafe {
+            ext_081d4004(mode, 0x06007AE0, 2, tail);
+            ext_081d3af4(mode, 0x06007AE0, 2, tail);
+            ext_081d3c24(mode, 0x06007AE0, 2, tail)
+        };
+        if first == 0 {
+            return result;
+        }
+        return unsafe { ext_081d40b0(1, 0x06007AE0, 2, tail) };
+    }
+    let Some(half) = gates_open() else {
+        return result;
+    };
+    unsafe { ext_081d40b0(0, 0x06007AE0, 2, half) }
 }
