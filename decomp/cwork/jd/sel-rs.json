@@ -1,0 +1,195 @@
+[
+ {
+  "address": "0x082d5f30",
+  "file": "fn_082d5f30.rs",
+  "size": 88,
+  "symbol": "fn_082d5f30",
+  "helpers": {
+   "read_word": "read_word",
+   "write_word": "write_word",
+   "read_halfword": "read_halfword_wide"
+  }
+ },
+ {
+  "address": "0x082d890c",
+  "file": "fn_082d890c.rs",
+  "size": 90,
+  "symbol": "fn_082d890c",
+  "helpers": {
+   "read_halfword": "read_halfword_wide",
+   "write_halfword": "write_halfword_wide",
+   "read_byte": "read_byte",
+   "write_byte": "write_byte_wide"
+  }
+ },
+ {
+  "address": "0x081f67d4",
+  "file": "fn_081f67d4.rs",
+  "size": 96,
+  "symbol": "fn_081f67d4",
+  "helpers": {
+   "read_byte": "read_byte",
+   "read_halfword": "read_halfword_wide",
+   "write_frame_word": "write_frame_word",
+   "write_frame_byte": "write_frame_byte"
+  }
+ },
+ {
+  "address": "0x08249c34",
+  "file": "fn_08249c34.rs",
+  "size": 96,
+  "symbol": "fn_08249c34",
+  "helpers": {
+   "read_byte": "read_byte",
+   "write_byte": "write_byte_wide",
+   "read_word": "read_word"
+  }
+ },
+ {
+  "address": "0x081e95cc",
+  "file": "fn_081e95cc.rs",
+  "size": 98,
+  "symbol": "fn_081e95cc",
+  "helpers": {
+   "read_byte": "read_byte",
+   "read_word": "read_word",
+   "read_halfword": "read_halfword",
+   "write_byte": "write_byte",
+   "write_word": "write_word",
+   "write_halfword": "write_halfword"
+  }
+ },
+ {
+  "address": "0x0826c8e8",
+  "file": "fn_0826c8e8.rs",
+  "size": 100,
+  "symbol": "fn_0826c8e8",
+  "helpers": {
+   "read_byte": "read_byte",
+   "read_halfword": "read_halfword",
+   "read_word": "read_word"
+  }
+ },
+ {
+  "address": "0x08355554",
+  "file": "fn_08355554.rs",
+  "size": 100,
+  "symbol": "fn_08355554",
+  "helpers": {
+   "read_byte": "read_byte",
+   "read_word": "read_word",
+   "read_halfword": "read_halfword_wide",
+   "write_byte": "write_byte",
+   "write_word": "write_word"
+  }
+ },
+ {
+  "address": "0x082b2c50",
+  "file": "fn_082b2c50.rs",
+  "size": 102,
+  "symbol": "fn_082b2c50",
+  "helpers": {
+   "read_byte": "read_byte",
+   "read_word": "read_word"
+  }
+ },
+ {
+  "address": "0x08201074",
+  "file": "fn_08201074.rs",
+  "size": 106,
+  "symbol": "fn_08201074",
+  "helpers": {
+   "read_byte": "read_byte",
+   "read_word": "read_word",
+   "write_frame_word": "write_frame_word"
+  }
+ },
+ {
+  "address": "0x082afc58",
+  "file": "fn_082afc58.rs",
+  "size": 112,
+  "symbol": "fn_082afc58",
+  "helpers": {
+   "write_byte": "write_byte",
+   "write_word": "write_word",
+   "write_halfword": "write_halfword",
+   "read_halfword": "read_halfword_wide"
+  }
+ },
+ {
+  "address": "0x082110e0",
+  "file": "fn_082110e0.rs",
+  "size": 114,
+  "symbol": "fn_082110e0",
+  "helpers": {
+   "read_word": "read_word",
+   "write_frame_word": "write_frame_word",
+   "write_frame_byte": "write_frame_byte"
+  }
+ },
+ {
+  "address": "0x0828f67c",
+  "file": "fn_0828f67c.rs",
+  "size": 114,
+  "symbol": "fn_0828f67c",
+  "helpers": {
+   "read_byte": "read_byte",
+   "read_halfword": "read_halfword",
+   "write_halfword": "write_halfword",
+   "write_frame_word": "write_frame_word",
+   "write_frame_byte": "write_frame_byte",
+   "write_frame_halfword": "write_frame_halfword"
+  }
+ },
+ {
+  "address": "0x08266534",
+  "file": "fn_08266534.rs",
+  "size": 118,
+  "symbol": "fn_08266534",
+  "helpers": {
+   "read_byte": "read_byte",
+   "write_byte": "write_byte"
+  }
+ },
+ {
+  "address": "0x0835b994",
+  "file": "fn_0835b994.rs",
+  "size": 118,
+  "symbol": "fn_0835b994",
+  "helpers": {
+   "read_word": "read_word",
+   "read_halfword": "read_halfword_wide",
+   "write_word": "write_word",
+   "write_halfword": "write_halfword",
+   "write_byte": "write_byte"
+  }
+ },
+ {
+  "address": "0x08270758",
+  "file": "fn_08270758.rs",
+  "size": 120,
+  "symbol": "fn_08270758",
+  "helpers": {
+   "read_byte": "read_byte",
+   "read_word": "read_word",
+   "read_halfword": "read_halfword_wide",
+   "write_halfword": "write_halfword",
+   "write_frame_word": "write_frame_word",
+   "write_frame_halfword": "write_frame_halfword"
+  }
+ },
+ {
+  "address": "0x08365cf4",
+  "file": "fn_08365cf4.rs",
+  "size": 120,
+  "symbol": "fn_08365cf4",
+  "helpers": {
+   "read_byte": "read_byte",
+   "read_word": "read_word",
+   "read_halfword": "read_halfword_wide",
+   "write_byte": "write_byte",
+   "write_word": "write_word",
+   "write_halfword": "write_halfword"
+  }
+ }
+]
