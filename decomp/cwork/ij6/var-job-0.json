@@ -1,0 +1,35 @@
+{
+ "comment": "Task IJ6 variant batch 0 (leftover part 2)",
+ "records": [
+  {
+   "address": "0x082aebb0",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij6/variants/0x082aebb0.c"
+  },
+  {
+   "address": "0x082e53e4",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij6/variants/0x082e53e4.c"
+  },
+  {
+   "address": "0x08212870",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij6/variants/0x08212870.c"
+  },
+  {
+   "address": "0x08249534",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij6/variants/0x08249534.c"
+  },
+  {
+   "address": "0x08239004",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij6/variants/0x08239004.c"
+  },
+  {
+   "address": "0x081ce3d8",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij6/variants/0x081ce3d8.c"
+  }
+ ]
+}

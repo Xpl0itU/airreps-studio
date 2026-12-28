@@ -1,0 +1,9 @@
+{
+ "comment": "IJ6 smoke baseline (leftover)",
+ "records": [
+  {
+   "address": "0x082a9cf8",
+   "build": "gcc13@-Os"
+  }
+ ]
+}
