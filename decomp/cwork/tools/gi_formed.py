@@ -150,7 +150,7 @@ def adjudicate_sized(addr_s, prior, img, md, size, trace=None):
         for _m2 in _re.finditer(
                 r"^(?:uint32_t|void) (\w+)\(uint32_t a0",
                 src.read_text(), _re.M):
-            if _m2.group(1).endswith(f"__{addr:08x}"):
+            if _m2.group(1).endswith(f"_{addr:08x}"):
                 symbol = _m2.group(1)
                 break
     cand = compile_candidate(cfg, src, opt, symbol, addr, size,
