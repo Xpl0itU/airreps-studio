@@ -19,6 +19,8 @@
  ],
  "by_clean_name": {
   "advance_wrapping_cursor": "0x081e31bc",
+  "alloc_and_init_block": "0x08364e20",
+  "alloc_and_init_object": "0x0820f2dc",
   "alloc_buffer_0x408_init": "0x08264bd4",
   "alloc_first_free_slot": "0x081f7074",
   "alloc_five_word_table_slot": "0x082fcedc",
@@ -27,6 +29,7 @@
   "append_byte_fill_tail_fields": "0x0829bda2",
   "append_byte_pair_at_offset": "0x08361df4",
   "append_bytes_and_forward_block": "0x082b08f8",
+  "append_tag_and_submit": "0x082aeae2",
   "append_three_trailer_bytes": "0x082ac034",
   "append_two_trailer_bytes": "0x082cab84",
   "apple_mode_gate": "0x08263b0c",
@@ -108,12 +111,16 @@
   "call_table_handlers": "0x0821fd24",
   "callback_table_dispatch": "0x08296754",
   "checked_decrement_word": "0x081ecfe8",
+  "claim_byte_slot": "0x082045e0",
   "claim_object_init_fields": "0x082d17e0",
   "clamp_value": "0x082d591c",
   "clear_table_bytes": "0x082ade88",
   "cm_rho_addr_lookup": "0x082789a0",
   "cm_rho_buffer_alloc": "0x08279140",
+  "copy_adjust_table": "0x081fcf2c",
+  "copy_header_and_forward": "0x082a2608",
   "copy_record": "0x082dc472",
+  "copy_record_to_slot": "0x08256e44",
   "copy_split_for_short_lengths": "0x082e6690",
   "copy_strided_word_pairs": "0x082e8c66",
   "copy_table_to_record": "0x081ed7f0",
@@ -123,6 +130,7 @@
   "dm2l_evt_fn": "0x0829f684",
   "dm2l_fn": "0x082d1b4c",
   "dm2l_fn_2": "0x082d2d38",
+  "drain_callbacks": "0x082e28c4",
   "dual_lookup_hit_code": "0x08214188",
   "enable_six_hw_channels": "0x082ddb98",
   "ensure_global_initialised": "0x082263f0",
@@ -173,11 +181,14 @@
   "fill_loop_bt": "0x08302b78",
   "find_active_entry": "0x08206cd0",
   "find_entry_by_key": "0x0823abf4",
+  "find_free_slot": "0x0821480c",
   "find_nearest_entry_above": "0x081fcb3c",
   "find_record_by_mask": "0x082124a4",
   "find_set_bit": "0x08290f52",
+  "find_table_entry": "0x08210a60",
   "find_table_index": "0x0823d668",
   "first_set_bit": "0x08364062",
+  "fixedpoint_transform3": "0x082f3108",
   "gap_auth_complete_proc": "0x0827801c",
   "gap_config_read": "0x082651f4",
   "gap_conn_event_proc": "0x0827928c",
@@ -198,11 +209,12 @@
   "gap_write_entry": "0x0827761c",
   "gather_copy_records": "0x082476bc",
   "get_buffer_fill_tail_fields": "0x082b4a98",
-  "get_buffer_write_header": "0x082abea4",
-  "get_buffer_write_header_2": "0x082abfe4",
-  "get_buffer_write_header_3": "0x082d4b00",
+  "get_buffer_write_header_app": "0x082abea4",
+  "get_buffer_write_header_app_2": "0x082d4b00",
+  "get_buffer_write_header_rust": "0x082abfe4",
   "get_buffer_write_one_byte_header": "0x081f46e4",
   "get_buffer_write_three_byte_header": "0x081f05d4",
+  "grow_buffer": "0x08308ad0",
   "hci_fn": "0x082aaf50",
   "hci_rho_rx_enqueue": "0x0826e2a8",
   "header_check_map_byte_outputs": "0x082383c8",
@@ -214,12 +226,15 @@
   "index_code_table_write": "0x082aeb40",
   "indexed_byte_bit7_update": "0x08244bec",
   "indexed_entry_flag_check": "0x083644d0",
+  "init_chain": "0x0835e2b0",
   "init_entry_table": "0x081eaea8",
   "init_fixed_struct": "0x0835be7c",
   "init_fixed_struct_links": "0x082d4d18",
+  "init_header_block": "0x082ee9f8",
   "init_hw_limit_registers": "0x082dde84",
   "init_pointer_table_slots": "0x082ddf38",
   "init_record_ffff_fields": "0x081f4838",
+  "init_record_from": "0x08238dbc",
   "init_register_block": "0x08303694",
   "init_struct_fields": "0x081cf78c",
   "init_two_fixed_buffers": "0x08281f64",
@@ -384,6 +399,7 @@
   "leaf_teq_itt_mov_bx_2": "0x081ca444",
   "leaf_uxtb_bx": "0x081ece72",
   "leaf_vmov_bic_vmov_bx": "0x08303ab0",
+  "link_node_and_count": "0x08346e0c",
   "list_find_node_by_probe": "0x081ec024",
   "ll_fn": "0x082b3600",
   "ll_fn_2": "0x082b506c",
@@ -404,6 +420,7 @@
   "log_dump_four_records": "0x081d8d58",
   "lookup_and_fill_record": "0x08296b54",
   "lookup_code": "0x082d4e24",
+  "lookup_with_fallbacks": "0x082a13e4",
   "map_arg_one_to_four_else_neg1": "0x081d9e5c",
   "mode_set_state_byte": "0x08209d9c",
   "nvdm_cksum_section": "0x081e64c0",
@@ -415,6 +432,8 @@
   "parallel_table_first_mismatch": "0x081fc234",
   "pick_table_slot": "0x082b5b2c",
   "popup_is_enabled": "0x0825cdb4",
+  "post_table_record": "0x081faf6c",
+  "process_table_entry": "0x082075e8",
   "profile_msg_send": "0x08293718",
   "profile_state_dispatch": "0x08291f68",
   "range_check_or_report": "0x081df6e0",
@@ -426,6 +445,7 @@
   "register_four_handlers": "0x0823ca1c",
   "register_value_two_slot_table": "0x0835b94c",
   "report_status_bits": "0x081e4fc8",
+  "resolve_and_dispatch": "0x082a1484",
   "ret_const_0_app": "0x081ce834",
   "ret_const_0_app_10": "0x081e9540",
   "ret_const_0_app_11": "0x081e9f08",
@@ -568,6 +588,7 @@
   "rhos_schedule": "0x081fa608",
   "ring_buffer_push_word": "0x083445d8",
   "round_robin_dispatch_40": "0x083635d8",
+  "sample_counter": "0x0835e978",
   "scan_entries_any_flagged_active": "0x08217578",
   "scan_loop_app": "0x081cb170",
   "scan_loop_app_10": "0x0823fcb2",
@@ -604,9 +625,12 @@
   "set_register_field_from_arg": "0x081d7228",
   "shift_words_left": "0x082afe70",
   "sink_status_dispatch": "0x082512ac",
+  "stage_frame_copy": "0x0834615c",
   "startup_fn": "0x081ca1ac",
-  "state_byte_transition": "0x082b109c",
-  "state_byte_transition_2": "0x082b8a94",
+  "state_byte_transition_app": "0x082b109c",
+  "state_byte_transition_rust": "0x082b8a94",
+  "state_transition": "0x082c2154",
+  "store_diff_halfword": "0x0834a2cc",
   "stride_record_fields_fill": "0x082454dc",
   "struct_init_fields_app": "0x081cc0c6",
   "struct_init_fields_app_2": "0x081cc1d4",
@@ -630,6 +654,7 @@
   "update_cached_byte_and_key": "0x0825319c",
   "update_cached_byte_if_changed": "0x0820ebcc",
   "update_cached_byte_if_changed_2": "0x0825ef5c",
+  "update_counter": "0x08346da8",
   "volume_swipe_prompts": "0x0824fe24",
   "word_copy_loop_app": "0x081cc1ca",
   "word_copy_loop_app_10": "0x08279c94",
@@ -653,7 +678,7 @@
   "word_copy_loop_bt_7": "0x083063fe",
   "write_record_tail_fields": "0x082d49f8"
  },
- "count": 7223,
+ "count": 7238,
  "entries": {
   "0x081ca180": {
    "basis": "symbol",
@@ -1324,8 +1349,8 @@
    "clean_name": "hw_channel_kick_wait_clear",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/081c/hw_channel_kick_wait_clear__081cd39c.c",
-   "symbol": "hw_channel_kick_wait_clear__081cd39c"
+   "source": "src/app/081c/hw_channel_kick_wait_clear.c",
+   "symbol": "hw_channel_kick_wait_clear"
   },
   "0x081cd3d0": {
    "basis": "symbol",
@@ -1604,8 +1629,8 @@
    "clean_name": "table_bit_mask_apply",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/081c/table_bit_mask_apply__081ceac8.c",
-   "symbol": "table_bit_mask_apply__081ceac8"
+   "source": "src/app/081c/table_bit_mask_apply.c",
+   "symbol": "table_bit_mask_apply"
   },
   "0x081ceaf8": {
    "basis": null,
@@ -1820,8 +1845,8 @@
    "clean_name": "init_struct_fields",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/rust/init_struct_fields__081cf78c.rs",
-   "symbol": "init_struct_fields__081cf78c"
+   "source": "src/rust/init_struct_fields.rs",
+   "symbol": "init_struct_fields"
   },
   "0x081cf7e0": {
    "basis": null,
@@ -2578,10 +2603,10 @@
   "0x081d1738": {
    "basis": "symbol",
    "clean_name": "return_first_arg",
-   "disambiguation": "numeric",
+   "disambiguation": "clean",
    "named": true,
-   "source": "src/app/081d/return_first_arg__081d1738.c",
-   "symbol": "return_first_arg__081d1738"
+   "source": "src/app/081d/return_first_arg.c",
+   "symbol": "return_first_arg"
   },
   "0x081d1784": {
    "basis": null,
@@ -3151,6 +3176,14 @@
    "source": "src/app/081d/app_fn_081d57d0.c",
    "symbol": "fn_081d57d0"
   },
+  "0x081d5808": {
+   "basis": null,
+   "clean_name": "fn_081d5808",
+   "disambiguation": "placeholder",
+   "named": false,
+   "source": "src/rust/fn_081d5808.rs",
+   "symbol": "fn_081d5808"
+  },
   "0x081d5868": {
    "basis": null,
    "clean_name": "fn_081d5868",
@@ -3292,7 +3325,7 @@
    "clean_name": "fn_081d6d98",
    "disambiguation": "placeholder",
    "named": false,
-   "source": "src/app/081d/app_fn_081d6d98.c",
+   "source": "src/rust/fn_081d6d98.rs",
    "symbol": "fn_081d6d98"
   },
   "0x081d6e64": {
@@ -3364,8 +3397,8 @@
    "clean_name": "set_register_field_from_arg",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/081d/set_register_field_from_arg__081d7228.c",
-   "symbol": "set_register_field_from_arg__081d7228"
+   "source": "src/app/081d/set_register_field_from_arg.c",
+   "symbol": "set_register_field_from_arg"
   },
   "0x081d7254": {
    "basis": null,
@@ -3452,8 +3485,8 @@
    "clean_name": "bitmask_gated_byte_stores",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/081d/bitmask_gated_byte_stores__081d7508.c",
-   "symbol": "bitmask_gated_byte_stores__081d7508"
+   "source": "src/app/081d/bitmask_gated_byte_stores.c",
+   "symbol": "bitmask_gated_byte_stores"
   },
   "0x081d7544": {
    "basis": null,
@@ -3546,10 +3579,10 @@
   "0x081d7d6e": {
    "basis": "symbol",
    "clean_name": "return_first_arg_2",
-   "disambiguation": "numeric",
+   "disambiguation": "clean",
    "named": true,
-   "source": "src/app/081d/return_first_arg__081d7d6e.c",
-   "symbol": "return_first_arg__081d7d6e"
+   "source": "src/app/081d/return_first_arg_2.c",
+   "symbol": "return_first_arg_2"
   },
   "0x081d7d72": {
    "basis": null,
@@ -3932,7 +3965,7 @@
    "clean_name": "map_arg_one_to_four_else_neg1",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/081d/map_arg_one_to_four_else_neg1__081d9e5c.c",
+   "source": "src/rust/map_arg_one_to_four_else_neg1__081d9e5c.rs",
    "symbol": "map_arg_one_to_four_else_neg1__081d9e5c"
   },
   "0x081d9f5e": {
@@ -4094,6 +4127,14 @@
    "named": false,
    "source": "src/app/081d/app_fn_081dab50.c",
    "symbol": "fn_081dab50"
+  },
+  "0x081dab64": {
+   "basis": null,
+   "clean_name": "fn_081dab64",
+   "disambiguation": "placeholder",
+   "named": false,
+   "source": "src/rust/fn_081dab64.rs",
+   "symbol": "fn_081dab64"
   },
   "0x081dabac": {
    "basis": null,
@@ -4556,7 +4597,7 @@
    "clean_name": "fn_081dc5ec",
    "disambiguation": "placeholder",
    "named": false,
-   "source": "src/app/081d/app_fn_081dc5ec.c",
+   "source": "src/rust/fn_081dc5ec.rs",
    "symbol": "fn_081dc5ec"
   },
   "0x081dc63c": {
@@ -5804,8 +5845,8 @@
    "clean_name": "advance_wrapping_cursor",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/081e/advance_wrapping_cursor__081e31bc.c",
-   "symbol": "advance_wrapping_cursor__081e31bc"
+   "source": "src/app/081e/advance_wrapping_cursor.c",
+   "symbol": "advance_wrapping_cursor"
   },
   "0x081e31ec": {
    "basis": null,
@@ -6436,7 +6477,7 @@
    "clean_name": "fn_081e5378",
    "disambiguation": "placeholder",
    "named": false,
-   "source": "src/app/081e/app_fn_081e5378.c",
+   "source": "src/rust/fn_081e5378.rs",
    "symbol": "fn_081e5378"
   },
   "0x081e5448": {
@@ -7324,7 +7365,7 @@
    "clean_name": "fn_081e9ff8",
    "disambiguation": "placeholder",
    "named": false,
-   "source": "src/app/081e/app_fn_081e9ff8.c",
+   "source": "src/rust/fn_081e9ff8.rs",
    "symbol": "fn_081e9ff8"
   },
   "0x081ea204": {
@@ -7452,7 +7493,7 @@
    "clean_name": "count_matching_records",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/081e/count_matching_records__081eb1b8.c",
+   "source": "src/rust/count_matching_records__081eb1b8.rs",
    "symbol": "count_matching_records__081eb1b8"
   },
   "0x081eb280": {
@@ -7604,8 +7645,8 @@
    "clean_name": "list_find_node_by_probe",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/081e/list_find_node_by_probe__081ec024.c",
-   "symbol": "list_find_node_by_probe__081ec024"
+   "source": "src/app/081e/list_find_node_by_probe.c",
+   "symbol": "list_find_node_by_probe"
   },
   "0x081ec050": {
    "basis": null,
@@ -8884,7 +8925,7 @@
    "clean_name": "init_record_ffff_fields",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/081f/init_record_ffff_fields__081f4838.c",
+   "source": "src/rust/init_record_ffff_fields__081f4838.rs",
    "symbol": "init_record_ffff_fields__081f4838"
   },
   "0x081f4884": {
@@ -9832,12 +9873,12 @@
    "symbol": "fn_081faf4c"
   },
   "0x081faf6c": {
-   "basis": null,
-   "clean_name": "fn_081faf6c",
-   "disambiguation": "placeholder",
-   "named": false,
-   "source": "src/app/081f/app_fn_081faf6c.c",
-   "symbol": "fn_081faf6c"
+   "basis": "symbol",
+   "clean_name": "post_table_record",
+   "disambiguation": "clean",
+   "named": true,
+   "source": "src/rust/post_table_record__081faf6c.rs",
+   "symbol": "post_table_record__081faf6c"
   },
   "0x081faf9c": {
    "basis": null,
@@ -10060,8 +10101,8 @@
    "clean_name": "parallel_table_first_mismatch",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/081f/parallel_table_first_mismatch__081fc234.c",
-   "symbol": "parallel_table_first_mismatch__081fc234"
+   "source": "src/app/081f/parallel_table_first_mismatch.c",
+   "symbol": "parallel_table_first_mismatch"
   },
   "0x081fc270": {
    "basis": null,
@@ -10308,8 +10349,8 @@
    "clean_name": "find_nearest_entry_above",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/081f/find_nearest_entry_above__081fcb3c.c",
-   "symbol": "find_nearest_entry_above__081fcb3c"
+   "source": "src/app/081f/find_nearest_entry_above.c",
+   "symbol": "find_nearest_entry_above"
   },
   "0x081fcb74": {
    "basis": null,
@@ -10368,12 +10409,12 @@
    "symbol": "fn_081fcef8"
   },
   "0x081fcf2c": {
-   "basis": null,
-   "clean_name": "fn_081fcf2c",
-   "disambiguation": "placeholder",
-   "named": false,
-   "source": "src/app/081f/app_fn_081fcf2c.c",
-   "symbol": "fn_081fcf2c"
+   "basis": "symbol",
+   "clean_name": "copy_adjust_table",
+   "disambiguation": "clean",
+   "named": true,
+   "source": "src/rust/copy_adjust_table__081fcf2c.rs",
+   "symbol": "copy_adjust_table__081fcf2c"
   },
   "0x081fd07c": {
    "basis": null,
@@ -12032,12 +12073,12 @@
    "symbol": "fn_08204588"
   },
   "0x082045e0": {
-   "basis": null,
-   "clean_name": "fn_082045e0",
-   "disambiguation": "placeholder",
-   "named": false,
-   "source": "src/app/0820/app_fn_082045e0.c",
-   "symbol": "fn_082045e0"
+   "basis": "symbol",
+   "clean_name": "claim_byte_slot",
+   "disambiguation": "clean",
+   "named": true,
+   "source": "src/rust/claim_byte_slot__082045e0.rs",
+   "symbol": "claim_byte_slot__082045e0"
   },
   "0x08204654": {
    "basis": null,
@@ -12440,12 +12481,12 @@
    "symbol": "fn_0820756c"
   },
   "0x082075e8": {
-   "basis": null,
-   "clean_name": "fn_082075e8",
-   "disambiguation": "placeholder",
-   "named": false,
-   "source": "src/app/0820/app_fn_082075e8.c",
-   "symbol": "fn_082075e8"
+   "basis": "symbol",
+   "clean_name": "process_table_entry",
+   "disambiguation": "clean",
+   "named": true,
+   "source": "src/rust/process_table_entry__082075e8.rs",
+   "symbol": "process_table_entry__082075e8"
   },
   "0x0820763c": {
    "basis": null,
@@ -12748,8 +12789,8 @@
    "clean_name": "mode_set_state_byte",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/0820/mode_set_state_byte__08209d9c.c",
-   "symbol": "mode_set_state_byte__08209d9c"
+   "source": "src/app/0820/mode_set_state_byte.c",
+   "symbol": "mode_set_state_byte"
   },
   "0x08209e6c": {
    "basis": null,
@@ -13030,6 +13071,14 @@
    "named": false,
    "source": "src/app/0820/app_fn_0820c2a0.c",
    "symbol": "fn_0820c2a0"
+  },
+  "0x0820c2ec": {
+   "basis": null,
+   "clean_name": "fn_0820c2ec",
+   "disambiguation": "placeholder",
+   "named": false,
+   "source": "src/rust/fn_0820c2ec.rs",
+   "symbol": "fn_0820c2ec"
   },
   "0x0820c358": {
    "basis": "symbol",
@@ -13656,12 +13705,12 @@
    "symbol": "fn_0820f298"
   },
   "0x0820f2dc": {
-   "basis": null,
-   "clean_name": "fn_0820f2dc",
-   "disambiguation": "placeholder",
-   "named": false,
-   "source": "src/app/0820/app_fn_0820f2dc.c",
-   "symbol": "fn_0820f2dc"
+   "basis": "symbol",
+   "clean_name": "alloc_and_init_object",
+   "disambiguation": "clean",
+   "named": true,
+   "source": "src/rust/alloc_and_init_object__0820f2dc.rs",
+   "symbol": "alloc_and_init_object__0820f2dc"
   },
   "0x0820f348": {
    "basis": null,
@@ -13784,12 +13833,12 @@
    "symbol": "fn_082109f4"
   },
   "0x08210a60": {
-   "basis": null,
-   "clean_name": "fn_08210a60",
-   "disambiguation": "placeholder",
-   "named": false,
-   "source": "src/app/0821/app_fn_08210a60.c",
-   "symbol": "fn_08210a60"
+   "basis": "symbol",
+   "clean_name": "find_table_entry",
+   "disambiguation": "clean",
+   "named": true,
+   "source": "src/rust/find_table_entry__08210a60.rs",
+   "symbol": "find_table_entry__08210a60"
   },
   "0x08210ab8": {
    "basis": null,
@@ -14454,6 +14503,14 @@
    "named": false,
    "source": "src/app/0821/app_fn_0821477c.c",
    "symbol": "app_fn_0821477c"
+  },
+  "0x0821480c": {
+   "basis": "symbol",
+   "clean_name": "find_free_slot",
+   "disambiguation": "clean",
+   "named": true,
+   "source": "src/rust/find_free_slot__0821480c.rs",
+   "symbol": "find_free_slot__0821480c"
   },
   "0x0821484c": {
    "basis": null,
@@ -17132,7 +17189,7 @@
    "clean_name": "fn_08228ea0",
    "disambiguation": "placeholder",
    "named": false,
-   "source": "src/app/0822/app_fn_08228ea0.c",
+   "source": "src/rust/fn_08228ea0.rs",
    "symbol": "fn_08228ea0"
   },
   "0x08228f20": {
@@ -17690,10 +17747,10 @@
   "0x08230b68": {
    "basis": "symbol",
    "clean_name": "ret_const_neg1_app_5",
-   "disambiguation": "numeric",
+   "disambiguation": "clean",
    "named": true,
-   "source": "src/app/0823/ret_const_neg1__08230b68.c",
-   "symbol": "ret_const_neg1__08230b68"
+   "source": "src/app/0823/ret_const_neg1_app_5.c",
+   "symbol": "ret_const_neg1_app_5"
   },
   "0x08230bc2": {
    "basis": null,
@@ -17708,8 +17765,8 @@
    "clean_name": "bytes_to_hex_ascii",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/0823/bytes_to_hex_ascii__08230c26.c",
-   "symbol": "bytes_to_hex_ascii__08230c26"
+   "source": "src/app/0823/bytes_to_hex_ascii.c",
+   "symbol": "bytes_to_hex_ascii"
   },
   "0x08230c5c": {
    "basis": null,
@@ -18892,8 +18949,8 @@
    "clean_name": "header_check_map_byte_outputs",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/0823/header_check_map_byte_outputs__082383c8.c",
-   "symbol": "header_check_map_byte_outputs__082383c8"
+   "source": "src/app/0823/header_check_map_byte_outputs.c",
+   "symbol": "header_check_map_byte_outputs"
   },
   "0x0823844c": {
    "basis": null,
@@ -18934,6 +18991,14 @@
    "named": false,
    "source": "src/app/0823/app_fn_08238ad0.c",
    "symbol": "fn_08238ad0"
+  },
+  "0x08238dbc": {
+   "basis": "symbol",
+   "clean_name": "init_record_from",
+   "disambiguation": "clean",
+   "named": true,
+   "source": "src/rust/init_record_from__08238dbc.rs",
+   "symbol": "init_record_from__08238dbc"
   },
   "0x08238e90": {
    "basis": "symbol",
@@ -20020,8 +20085,8 @@
    "clean_name": "sum_strided_words",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/0823/sum_strided_words__0823f23c.c",
-   "symbol": "sum_strided_words__0823f23c"
+   "source": "src/app/0823/sum_strided_words.c",
+   "symbol": "sum_strided_words"
   },
   "0x0823f31c": {
    "basis": null,
@@ -20236,7 +20301,7 @@
    "clean_name": "fn_08240a0c",
    "disambiguation": "placeholder",
    "named": false,
-   "source": "src/app/0824/app_fn_08240a0c.c",
+   "source": "src/rust/fn_08240a0c.rs",
    "symbol": "fn_08240a0c"
   },
   "0x08240ac4": {
@@ -21372,8 +21437,8 @@
    "clean_name": "stride_record_fields_fill",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/0824/stride_record_fields_fill__082454dc.c",
-   "symbol": "stride_record_fields_fill__082454dc"
+   "source": "src/app/0824/stride_record_fields_fill.c",
+   "symbol": "stride_record_fields_fill"
   },
   "0x082455ba": {
    "basis": "symbol",
@@ -23260,7 +23325,7 @@
    "clean_name": "fn_08254a44",
    "disambiguation": "placeholder",
    "named": false,
-   "source": "src/app/0825/app_fn_08254a44.c",
+   "source": "src/rust/fn_08254a44.rs",
    "symbol": "fn_08254a44"
   },
   "0x08254a7c": {
@@ -23391,6 +23456,14 @@
    "source": "src/app/0825/app_fn_08255394.c",
    "symbol": "fn_08255394"
   },
+  "0x08255668": {
+   "basis": null,
+   "clean_name": "fn_08255668",
+   "disambiguation": "placeholder",
+   "named": false,
+   "source": "src/rust/fn_08255668.rs",
+   "symbol": "fn_08255668"
+  },
   "0x082556fc": {
    "basis": null,
    "clean_name": "fn_082556fc",
@@ -23470,6 +23543,14 @@
    "named": false,
    "source": "src/app/0825/app_fn_08255d18.c",
    "symbol": "fn_08255d18"
+  },
+  "0x08255fd8": {
+   "basis": null,
+   "clean_name": "fn_08255fd8",
+   "disambiguation": "placeholder",
+   "named": false,
+   "source": "src/rust/fn_08255fd8.rs",
+   "symbol": "fn_08255fd8"
   },
   "0x08256030": {
    "basis": null,
@@ -23656,12 +23737,12 @@
    "symbol": "fn_08256e10"
   },
   "0x08256e44": {
-   "basis": null,
-   "clean_name": "fn_08256e44",
-   "disambiguation": "placeholder",
-   "named": false,
-   "source": "src/app/0825/app_fn_08256e44.c",
-   "symbol": "fn_08256e44"
+   "basis": "symbol",
+   "clean_name": "copy_record_to_slot",
+   "disambiguation": "clean",
+   "named": true,
+   "source": "src/rust/copy_record_to_slot__08256e44.rs",
+   "symbol": "copy_record_to_slot__08256e44"
   },
   "0x08256e70": {
    "basis": null,
@@ -24212,7 +24293,7 @@
    "clean_name": "fn_0825a0fc",
    "disambiguation": "placeholder",
    "named": false,
-   "source": "src/app/0825/app_fn_0825a0fc.c",
+   "source": "src/rust/fn_0825a0fc.rs",
    "symbol": "fn_0825a0fc"
   },
   "0x0825a288": {
@@ -25132,7 +25213,7 @@
    "clean_name": "fn_0825e0ec",
    "disambiguation": "placeholder",
    "named": false,
-   "source": "src/app/0825/app_fn_0825e0ec.c",
+   "source": "src/rust/fn_0825e0ec.rs",
    "symbol": "fn_0825e0ec"
   },
   "0x0825e1dc": {
@@ -26324,7 +26405,7 @@
    "clean_name": "fn_0826369c",
    "disambiguation": "placeholder",
    "named": false,
-   "source": "src/app/0826/app_fn_0826369c.c",
+   "source": "src/rust/fn_0826369c.rs",
    "symbol": "fn_0826369c"
   },
   "0x08263764": {
@@ -26340,7 +26421,7 @@
    "clean_name": "fn_0826378c",
    "disambiguation": "placeholder",
    "named": false,
-   "source": "src/app/0826/app_fn_0826378c.c",
+   "source": "src/rust/fn_0826378c.rs",
    "symbol": "fn_0826378c"
   },
   "0x08263814": {
@@ -29108,7 +29189,7 @@
    "clean_name": "fn_082777dc",
    "disambiguation": "placeholder",
    "named": false,
-   "source": "src/app/0827/app_fn_082777dc.c",
+   "source": "src/rust/fn_082777dc.rs",
    "symbol": "fn_082777dc"
   },
   "0x08277834": {
@@ -33103,6 +33184,14 @@
    "source": "src/app/0828/app_fn_0828ca5c.c",
    "symbol": "fn_0828ca5c"
   },
+  "0x0828ca60": {
+   "basis": null,
+   "clean_name": "fn_0828ca60",
+   "disambiguation": "placeholder",
+   "named": false,
+   "source": "src/rust/fn_0828ca60.rs",
+   "symbol": "fn_0828ca60"
+  },
   "0x0828cb44": {
    "basis": null,
    "clean_name": "fn_0828cb44",
@@ -35660,8 +35749,8 @@
    "clean_name": "hw_block_init_wait_ready",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/0829/hw_block_init_wait_ready__08298d18.c",
-   "symbol": "hw_block_init_wait_ready__08298d18"
+   "source": "src/app/0829/hw_block_init_wait_ready.c",
+   "symbol": "hw_block_init_wait_ready"
   },
   "0x08298d4c": {
    "basis": null,
@@ -37232,12 +37321,12 @@
    "symbol": "fn_082a13c8"
   },
   "0x082a13e4": {
-   "basis": null,
-   "clean_name": "fn_082a13e4",
-   "disambiguation": "placeholder",
-   "named": false,
-   "source": "src/app/082a/app_fn_082a13e4.c",
-   "symbol": "fn_082a13e4"
+   "basis": "symbol",
+   "clean_name": "lookup_with_fallbacks",
+   "disambiguation": "clean",
+   "named": true,
+   "source": "src/rust/lookup_with_fallbacks__082a13e4.rs",
+   "symbol": "lookup_with_fallbacks__082a13e4"
   },
   "0x082a143e": {
    "basis": null,
@@ -37256,12 +37345,12 @@
    "symbol": "fn_082a145a"
   },
   "0x082a1484": {
-   "basis": null,
-   "clean_name": "fn_082a1484",
-   "disambiguation": "placeholder",
-   "named": false,
-   "source": "src/app/082a/app_fn_082a1484.c",
-   "symbol": "fn_082a1484"
+   "basis": "symbol",
+   "clean_name": "resolve_and_dispatch",
+   "disambiguation": "clean",
+   "named": true,
+   "source": "src/rust/resolve_and_dispatch__082a1484.rs",
+   "symbol": "resolve_and_dispatch__082a1484"
   },
   "0x082a1528": {
    "basis": null,
@@ -37560,12 +37649,12 @@
    "symbol": "fn_082a25e4"
   },
   "0x082a2608": {
-   "basis": null,
-   "clean_name": "fn_082a2608",
-   "disambiguation": "placeholder",
-   "named": false,
-   "source": "src/app/082a/app_fn_082a2608.c",
-   "symbol": "fn_082a2608"
+   "basis": "symbol",
+   "clean_name": "copy_header_and_forward",
+   "disambiguation": "clean",
+   "named": true,
+   "source": "src/rust/copy_header_and_forward__082a2608.rs",
+   "symbol": "copy_header_and_forward__082a2608"
   },
   "0x082a2648": {
    "basis": null,
@@ -38569,8 +38658,8 @@
   },
   "0x082abea4": {
    "basis": "symbol",
-   "clean_name": "get_buffer_write_header",
-   "disambiguation": "numeric",
+   "clean_name": "get_buffer_write_header_app",
+   "disambiguation": "subsystem",
    "named": true,
    "source": "src/app/082a/get_buffer_write_header__082abea4.c",
    "symbol": "get_buffer_write_header__082abea4"
@@ -38617,10 +38706,10 @@
   },
   "0x082abfe4": {
    "basis": "symbol",
-   "clean_name": "get_buffer_write_header_2",
-   "disambiguation": "numeric",
+   "clean_name": "get_buffer_write_header_rust",
+   "disambiguation": "subsystem",
    "named": true,
-   "source": "src/app/082a/get_buffer_write_header__082abfe4.c",
+   "source": "src/rust/get_buffer_write_header__082abfe4.rs",
    "symbol": "get_buffer_write_header__082abfe4"
   },
   "0x082ac00c": {
@@ -38784,20 +38873,20 @@
    "symbol": "scan_loop__082aeac8"
   },
   "0x082aeae2": {
-   "basis": null,
-   "clean_name": "fn_082aeae2",
-   "disambiguation": "placeholder",
-   "named": false,
-   "source": "src/app/082a/app_fn_082aeae2.c",
-   "symbol": "fn_082aeae2"
+   "basis": "symbol",
+   "clean_name": "append_tag_and_submit",
+   "disambiguation": "clean",
+   "named": true,
+   "source": "src/rust/append_tag_and_submit__082aeae2.rs",
+   "symbol": "append_tag_and_submit__082aeae2"
   },
   "0x082aeb40": {
    "basis": "symbol",
    "clean_name": "index_code_table_write",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/082a/index_code_table_write__082aeb40.c",
-   "symbol": "index_code_table_write__082aeb40"
+   "source": "src/app/082a/index_code_table_write.c",
+   "symbol": "index_code_table_write"
   },
   "0x082aeb7c": {
    "basis": null,
@@ -39252,7 +39341,7 @@
    "clean_name": "append_bytes_and_forward_block",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/082b/append_bytes_and_forward_block__082b08f8.c",
+   "source": "src/rust/append_bytes_and_forward_block__082b08f8.rs",
    "symbol": "append_bytes_and_forward_block__082b08f8"
   },
   "0x082b0938": {
@@ -39337,8 +39426,8 @@
   },
   "0x082b109c": {
    "basis": "symbol",
-   "clean_name": "state_byte_transition",
-   "disambiguation": "numeric",
+   "clean_name": "state_byte_transition_app",
+   "disambiguation": "subsystem",
    "named": true,
    "source": "src/app/082b/state_byte_transition__082b109c.c",
    "symbol": "state_byte_transition__082b109c"
@@ -39908,7 +39997,7 @@
    "clean_name": "get_buffer_fill_tail_fields",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/082b/get_buffer_fill_tail_fields__082b4a98.c",
+   "source": "src/rust/get_buffer_fill_tail_fields__082b4a98.rs",
    "symbol": "get_buffer_fill_tail_fields__082b4a98"
   },
   "0x082b4ad0": {
@@ -40108,8 +40197,8 @@
    "clean_name": "distribute_offsets_four_records",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/082b/distribute_offsets_four_records__082b5eee.c",
-   "symbol": "distribute_offsets_four_records__082b5eee"
+   "source": "src/app/082b/distribute_offsets_four_records.c",
+   "symbol": "distribute_offsets_four_records"
   },
   "0x082b5f34": {
    "basis": "symbol",
@@ -40300,8 +40389,8 @@
    "clean_name": "record_field_product_sum",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/082b/record_field_product_sum__082b7c4c.c",
-   "symbol": "record_field_product_sum__082b7c4c"
+   "source": "src/app/082b/record_field_product_sum.c",
+   "symbol": "record_field_product_sum"
   },
   "0x082b7c76": {
    "basis": null,
@@ -40377,10 +40466,10 @@
   },
   "0x082b8a94": {
    "basis": "symbol",
-   "clean_name": "state_byte_transition_2",
-   "disambiguation": "numeric",
+   "clean_name": "state_byte_transition_rust",
+   "disambiguation": "subsystem",
    "named": true,
-   "source": "src/app/082b/state_byte_transition__082b8a94.c",
+   "source": "src/rust/state_byte_transition__082b8a94.rs",
    "symbol": "state_byte_transition__082b8a94"
   },
   "0x082b8adc": {
@@ -41392,12 +41481,12 @@
    "symbol": "lm_fn_082c1650"
   },
   "0x082c2154": {
-   "basis": null,
-   "clean_name": "fn_082c2154",
-   "disambiguation": "placeholder",
-   "named": false,
-   "source": "src/app/082c/app_fn_082c2154.c",
-   "symbol": "fn_082c2154"
+   "basis": "symbol",
+   "clean_name": "state_transition",
+   "disambiguation": "clean",
+   "named": true,
+   "source": "src/rust/state_transition__082c2154.rs",
+   "symbol": "state_transition__082c2154"
   },
   "0x082c2220": {
    "basis": null,
@@ -41972,8 +42061,16 @@
    "clean_name": "fn_082cac18",
    "disambiguation": "placeholder",
    "named": false,
-   "source": "src/app/082c/app_fn_082cac18.c",
+   "source": "src/rust/fn_082cac18.rs",
    "symbol": "fn_082cac18"
+  },
+  "0x082cacec": {
+   "basis": null,
+   "clean_name": "fn_082cacec",
+   "disambiguation": "placeholder",
+   "named": false,
+   "source": "src/rust/fn_082cacec.rs",
+   "symbol": "fn_082cacec"
   },
   "0x082cad48": {
    "basis": null,
@@ -42620,7 +42717,7 @@
    "clean_name": "fn_082d057c",
    "disambiguation": "placeholder",
    "named": false,
-   "source": "src/app/082d/app_fn_082d057c.c",
+   "source": "src/rust/fn_082d057c.rs",
    "symbol": "fn_082d057c"
   },
   "0x082d05f8": {
@@ -43473,7 +43570,7 @@
   },
   "0x082d4b00": {
    "basis": "symbol",
-   "clean_name": "get_buffer_write_header_3",
+   "clean_name": "get_buffer_write_header_app_2",
    "disambiguation": "numeric",
    "named": true,
    "source": "src/app/082d/get_buffer_write_header__082d4b00.c",
@@ -43532,8 +43629,8 @@
    "clean_name": "init_fixed_struct_links",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/082d/init_fixed_struct_links__082d4d18.c",
-   "symbol": "init_fixed_struct_links__082d4d18"
+   "source": "src/app/082d/init_fixed_struct_links.c",
+   "symbol": "init_fixed_struct_links"
   },
   "0x082d4d48": {
    "basis": null,
@@ -44420,8 +44517,8 @@
    "clean_name": "init_hw_limit_registers",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/082d/init_hw_limit_registers__082dde84.c",
-   "symbol": "init_hw_limit_registers__082dde84"
+   "source": "src/app/082d/init_hw_limit_registers.c",
+   "symbol": "init_hw_limit_registers"
   },
   "0x082dded0": {
    "basis": null,
@@ -44436,8 +44533,8 @@
    "clean_name": "init_pointer_table_slots",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/082d/init_pointer_table_slots__082ddf38.c",
-   "symbol": "init_pointer_table_slots__082ddf38"
+   "source": "src/app/082d/init_pointer_table_slots.c",
+   "symbol": "init_pointer_table_slots"
   },
   "0x082ddf70": {
    "basis": null,
@@ -44944,12 +45041,12 @@
    "symbol": "fn_082e2734"
   },
   "0x082e28c4": {
-   "basis": null,
-   "clean_name": "fn_082e28c4",
-   "disambiguation": "placeholder",
-   "named": false,
-   "source": "src/app/082e/app_fn_082e28c4.c",
-   "symbol": "fn_082e28c4"
+   "basis": "symbol",
+   "clean_name": "drain_callbacks",
+   "disambiguation": "clean",
+   "named": true,
+   "source": "src/rust/drain_callbacks__082e28c4.rs",
+   "symbol": "drain_callbacks__082e28c4"
   },
   "0x082e296c": {
    "basis": null,
@@ -45732,8 +45829,8 @@
    "clean_name": "copy_strided_word_pairs",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/082e/copy_strided_word_pairs__082e8c66.c",
-   "symbol": "copy_strided_word_pairs__082e8c66"
+   "source": "src/app/082e/copy_strided_word_pairs.c",
+   "symbol": "copy_strided_word_pairs"
   },
   "0x082eb030": {
    "basis": null,
@@ -46047,6 +46144,14 @@
    "source": "src/bt/lc/leaf_push_mov_str_mov__082ee9d8.c",
    "symbol": "leaf_push_mov_str_mov__082ee9d8"
   },
+  "0x082ee9f8": {
+   "basis": "symbol",
+   "clean_name": "init_header_block",
+   "disambiguation": "clean",
+   "named": true,
+   "source": "src/rust/init_header_block__082ee9f8.rs",
+   "symbol": "init_header_block__082ee9f8"
+  },
   "0x082eea38": {
    "basis": null,
    "clean_name": "fn_082eea38",
@@ -46088,12 +46193,12 @@
    "symbol": "app_fn_082f2d80"
   },
   "0x082f3108": {
-   "basis": null,
-   "clean_name": "fn_082f3108",
-   "disambiguation": "placeholder",
-   "named": false,
-   "source": "src/app/082f/app_fn_082f3108.c",
-   "symbol": "fn_082f3108"
+   "basis": "symbol",
+   "clean_name": "fixedpoint_transform3",
+   "disambiguation": "clean",
+   "named": true,
+   "source": "src/rust/fixedpoint_transform3__082f3108.rs",
+   "symbol": "fixedpoint_transform3__082f3108"
   },
   "0x082f3290": {
    "basis": null,
@@ -46260,7 +46365,7 @@
    "clean_name": "fn_082f7fec",
    "disambiguation": "placeholder",
    "named": false,
-   "source": "src/app/082f/app_fn_082f7fec.c",
+   "source": "src/rust/fn_082f7fec.rs",
    "symbol": "fn_082f7fec"
   },
   "0x082f808c": {
@@ -46932,7 +47037,7 @@
    "clean_name": "fn_08306348",
    "disambiguation": "placeholder",
    "named": false,
-   "source": "src/app/0830/app_fn_08306348.c",
+   "source": "src/rust/fn_08306348.rs",
    "symbol": "fn_08306348"
   },
   "0x08306388": {
@@ -47240,12 +47345,12 @@
    "symbol": "fn_08308a5c"
   },
   "0x08308ad0": {
-   "basis": null,
-   "clean_name": "fn_08308ad0",
-   "disambiguation": "placeholder",
-   "named": false,
-   "source": "src/app/0830/app_fn_08308ad0.c",
-   "symbol": "fn_08308ad0"
+   "basis": "symbol",
+   "clean_name": "grow_buffer",
+   "disambiguation": "clean",
+   "named": true,
+   "source": "src/rust/grow_buffer__08308ad0.rs",
+   "symbol": "grow_buffer__08308ad0"
   },
   "0x08308b44": {
    "basis": null,
@@ -50847,6 +50952,14 @@
    "source": "src/app/0833/app_fn_0833be84.c",
    "symbol": "fn_0833be84"
   },
+  "0x0833bed8": {
+   "basis": null,
+   "clean_name": "fn_0833bed8",
+   "disambiguation": "placeholder",
+   "named": false,
+   "source": "src/rust/fn_0833bed8.rs",
+   "symbol": "fn_0833bed8"
+  },
   "0x0833c294": {
    "basis": null,
    "clean_name": "fn_0833c294",
@@ -52572,8 +52685,8 @@
    "clean_name": "leaf_movs_ldr_ldr_subs",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/bt/lc/leaf_movs_ldr_ldr_subs__0834312a.c",
-   "symbol": "leaf_movs_ldr_ldr_subs__0834312a"
+   "source": "src/bt/lc/leaf_movs_ldr_ldr_subs.c",
+   "symbol": "leaf_movs_ldr_ldr_subs"
   },
   "0x08343148": {
    "basis": null,
@@ -52676,7 +52789,7 @@
    "clean_name": "fn_083439e0",
    "disambiguation": "placeholder",
    "named": false,
-   "source": "src/app/0834/app_fn_083439e0.c",
+   "source": "src/rust/fn_083439e0.rs",
    "symbol": "fn_083439e0"
   },
   "0x08343a70": {
@@ -52836,8 +52949,16 @@
    "clean_name": "ring_buffer_push_word",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/0834/ring_buffer_push_word__083445d8.c",
-   "symbol": "ring_buffer_push_word__083445d8"
+   "source": "src/app/0834/ring_buffer_push_word.c",
+   "symbol": "ring_buffer_push_word"
+  },
+  "0x0834460e": {
+   "basis": null,
+   "clean_name": "fn_0834460e",
+   "disambiguation": "placeholder",
+   "named": false,
+   "source": "src/rust/fn_0834460e.rs",
+   "symbol": "fn_0834460e"
   },
   "0x08344890": {
    "basis": null,
@@ -53256,12 +53377,12 @@
    "symbol": "fn_08345fb8"
   },
   "0x0834615c": {
-   "basis": null,
-   "clean_name": "fn_0834615c",
-   "disambiguation": "placeholder",
-   "named": false,
-   "source": "src/app/0834/app_fn_0834615c.c",
-   "symbol": "fn_0834615c"
+   "basis": "symbol",
+   "clean_name": "stage_frame_copy",
+   "disambiguation": "clean",
+   "named": true,
+   "source": "src/rust/stage_frame_copy__0834615c.rs",
+   "symbol": "stage_frame_copy__0834615c"
   },
   "0x08346198": {
    "basis": null,
@@ -53399,6 +53520,14 @@
    "source": "src/app/0834/app_fn_083469dc.c",
    "symbol": "fn_083469dc"
   },
+  "0x08346da8": {
+   "basis": "symbol",
+   "clean_name": "update_counter",
+   "disambiguation": "clean",
+   "named": true,
+   "source": "src/rust/update_counter__08346da8.rs",
+   "symbol": "update_counter__08346da8"
+  },
   "0x08346df4": {
    "basis": "symbol",
    "clean_name": "field32_load_off0",
@@ -53416,12 +53545,12 @@
    "symbol": "leaf_cbz_ldrh_bx_movw__08346dfc"
   },
   "0x08346e0c": {
-   "basis": null,
-   "clean_name": "fn_08346e0c",
-   "disambiguation": "placeholder",
-   "named": false,
-   "source": "src/app/0834/app_fn_08346e0c.c",
-   "symbol": "fn_08346e0c"
+   "basis": "symbol",
+   "clean_name": "link_node_and_count",
+   "disambiguation": "clean",
+   "named": true,
+   "source": "src/rust/link_node_and_count__08346e0c.rs",
+   "symbol": "link_node_and_count__08346e0c"
   },
   "0x08346e74": {
    "basis": null,
@@ -53728,12 +53857,12 @@
    "symbol": "fn_083499a4"
   },
   "0x0834a2cc": {
-   "basis": null,
-   "clean_name": "fn_0834a2cc",
-   "disambiguation": "placeholder",
-   "named": false,
-   "source": "src/app/0834/app_fn_0834a2cc.c",
-   "symbol": "fn_0834a2cc"
+   "basis": "symbol",
+   "clean_name": "store_diff_halfword",
+   "disambiguation": "clean",
+   "named": true,
+   "source": "src/rust/store_diff_halfword__0834a2cc.rs",
+   "symbol": "store_diff_halfword__0834a2cc"
   },
   "0x0834a9a4": {
    "basis": null,
@@ -55100,8 +55229,8 @@
    "clean_name": "init_fixed_struct",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/rust/init_fixed_struct__0835be7c.rs",
-   "symbol": "init_fixed_struct__0835be7c"
+   "source": "src/rust/init_fixed_struct.rs",
+   "symbol": "init_fixed_struct"
   },
   "0x0835beb0": {
    "basis": null,
@@ -55240,12 +55369,12 @@
    "symbol": "fn_0835e26c"
   },
   "0x0835e2b0": {
-   "basis": null,
-   "clean_name": "fn_0835e2b0",
-   "disambiguation": "placeholder",
-   "named": false,
-   "source": "src/app/0835/app_fn_0835e2b0.c",
-   "symbol": "fn_0835e2b0"
+   "basis": "symbol",
+   "clean_name": "init_chain",
+   "disambiguation": "clean",
+   "named": true,
+   "source": "src/rust/init_chain__0835e2b0.rs",
+   "symbol": "init_chain__0835e2b0"
   },
   "0x0835e2e8": {
    "basis": null,
@@ -55447,6 +55576,14 @@
    "source": "src/app/0835/app_fn_0835e968.c",
    "symbol": "fn_0835e968"
   },
+  "0x0835e978": {
+   "basis": "symbol",
+   "clean_name": "sample_counter",
+   "disambiguation": "clean",
+   "named": true,
+   "source": "src/rust/sample_counter__0835e978.rs",
+   "symbol": "sample_counter__0835e978"
+  },
   "0x0835e9b8": {
    "basis": null,
    "clean_name": "fn_0835e9b8",
@@ -55468,7 +55605,7 @@
    "clean_name": "timestamp_pair_difference",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/0835/timestamp_pair_difference__0835ea44.c",
+   "source": "src/rust/timestamp_pair_difference__0835ea44.rs",
    "symbol": "timestamp_pair_difference__0835ea44"
   },
   "0x0835ea84": {
@@ -56588,7 +56725,7 @@
    "clean_name": "fn_0836382c",
    "disambiguation": "placeholder",
    "named": false,
-   "source": "src/app/0836/app_fn_0836382c.c",
+   "source": "src/rust/fn_0836382c.rs",
    "symbol": "fn_0836382c"
   },
   "0x083638dc": {
@@ -56716,8 +56853,8 @@
    "clean_name": "first_set_bit",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/rust/first_set_bit__08364062.rs",
-   "symbol": "first_set_bit__08364062"
+   "source": "src/rust/first_set_bit.rs",
+   "symbol": "first_set_bit"
   },
   "0x08364244": {
    "basis": null,
@@ -56844,8 +56981,8 @@
    "clean_name": "indexed_entry_flag_check",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/app/0836/indexed_entry_flag_check__083644d0.c",
-   "symbol": "indexed_entry_flag_check__083644d0"
+   "source": "src/app/0836/indexed_entry_flag_check.c",
+   "symbol": "indexed_entry_flag_check"
   },
   "0x0836457c": {
    "basis": null,
@@ -56966,6 +57103,14 @@
    "named": false,
    "source": "src/app/0836/app_fn_08364d4c.c",
    "symbol": "fn_08364d4c"
+  },
+  "0x08364e20": {
+   "basis": "symbol",
+   "clean_name": "alloc_and_init_block",
+   "disambiguation": "clean",
+   "named": true,
+   "source": "src/rust/alloc_and_init_block__08364e20.rs",
+   "symbol": "alloc_and_init_block__08364e20"
   },
   "0x08364e58": {
    "basis": null,

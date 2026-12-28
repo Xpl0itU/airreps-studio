@@ -155,8 +155,17 @@ def main():
     census_path = None
     if "--census" in sys.argv:
         census_path = sys.argv[sys.argv.index("--census") + 1]
+    # --ledger <path>: read an overlay ledger instead of the
+    # tree ledger. Used at migration staging time, when sources
+    # have been renamed in the tree but the ledger repoint is
+    # still a pending restatement payload: the overlay is the
+    # ledger with the payload's source paths applied, so the
+    # generated registry describes the post-integration state.
+    ledger_path = LEDGER
+    if "--ledger" in sys.argv:
+        ledger_path = Path(sys.argv[sys.argv.index("--ledger") + 1])
 
-    led = json.loads(LEDGER.read_text())
+    led = json.loads(ledger_path.read_text())
     rmap = {e["address"].lower(): e
             for e in json.loads(RENAME_MAP.read_text())["entries"]}
 

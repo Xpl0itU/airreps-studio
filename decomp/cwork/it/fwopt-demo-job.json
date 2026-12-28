@@ -1,0 +1,10 @@
+{
+ "comment": "Task IT fw-opt limitation demo: variant is the clean-name migrated source of 0x081ec024; fw-opt derives ONE symbol from the shipped source and uses it for both legs, so the variant leg cannot adjudicate a renamed entry.",
+ "records": [
+  {
+   "address": "0x081ec024",
+   "build": "gcc13@-Os",
+   "variant_source": "/home/hatch/workspace/airreps/fork-rewrite/decomp/cwork/it/variants/0x081ec024.c"
+  }
+ ]
+}

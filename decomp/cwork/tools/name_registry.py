@@ -60,11 +60,17 @@ def _load():
     return _cache
 
 
+def _norm(addr):
+    if isinstance(addr, str):
+        return int(addr, 16)
+    return addr
+
+
 def entry_for(addr):
     entries, _ = _load()
     if entries is None:
         return None
-    return entries.get(f"0x{addr:08x}")
+    return entries.get(f"0x{_norm(addr):08x}")
 
 
 def addr_for_clean(name):
@@ -75,6 +81,7 @@ def addr_for_clean(name):
 
 
 def binding_for(sym, own_addr, own_symbol):
+    own_addr = _norm(own_addr)
     m = re.fullmatch(r"ext_([0-9a-f]{8})", sym)
     if m:
         return f"{sym} = 0x{m.group(1)};"
