@@ -181,3 +181,109 @@ Run against a fresh worktree of the post-LR origin/main
   checks and verified by content on origin/main.
 - Ledgers: neither `decomp/ledger.json` nor
   `decomp/ledger-bootregion.json` was touched.
+
+## Completion addendum — Task LT (2026-12-28)
+
+LT closed the two open items above (§4's LD flag, §5's fy_gates)
+and re-ran §4's reference test over the wider artefact set.
+All counts below are from LT's own runs; nothing in either
+ledger was touched.
+
+### Part 1 — LD landing audit: the fix was missing; now landed
+
+Audit of Task LD's full deliverable set against origin/main
+before LT (by content, not by hash):
+
+| deliverable | on origin/main |
+|---|---|
+| `decomp/tools/bootregion_probe.py` caveat closure | **ABSENT** — no `BOOTREGION_CAVEAT_RESEARCH` marker, no refusal code; the remote file was the pre-fix version |
+| `decomp/cwork/tools/test_ld.py` | ABSENT |
+| `decomp/cwork/RESULTS-LD.md` | ABSENT |
+| `decomp/cwork/ld/ld_census.py`, `ld-census.json` | ABSENT |
+
+So LD's delivery had landed nowhere: the safety-relevant
+closure existed only as an uncommitted modification in the
+shared tree. All five files were copied from the shared tree
+into a scratch worktree, SHA-256-verified byte-identical to
+the shared-tree originals (5/5), and committed. The probe
+diff against the old remote file is exactly **+54/−14**,
+matching RESULTS-LD's recorded fix size. Name scrub over the
+five files: 0. KP hand-list advisory scan: 0 hits.
+
+Regression evidence re-run from the landed tree
+(`test_ld.py`, decomp-tools venv python, baseline artefact
+copied from the shared tree as LC did): **3/3 PASS** — T1 the
+seeded caveat case 0x08004a00 refuses in normal mode (FAIL,
+tier asm, `r0 differs (orig r0=0x20007FEC cand
+r0=0x20007BD4)` — the daemon's figures), T3 route control
+0x08005dc6 adjudicates normally (PASS, C-semantic, 16/16),
+T2 research mode reproduces the era diagnosis (delta 1048,
+6/6) as INCONCLUSIVE with tier asm and the loud per-case
+log, so it can never be written as a standing.
+
+### Part 2 — fy_gates.py: §5's named gap is closed
+
+Line 34's literal needle now uses the sibling gates shape
+(fw/fz/gd): the value is built from two concatenated parts,
+with the same two-line comment, so the scrub cannot match
+the file's own source. Proven both directions: the name
+scrub over the fixed file returns **0**; the constructed
+value still equals the pattern exactly (checked in-process,
+never printed) and the gate's membership test finds a seeded
+occurrence in a synthetic file while a clean file does not
+match. Diff against the shared-tree original is the one line
+(plus its comment continuation); py_compile clean; KP
+advisory scan 0 hits. Committed — FY's gates script can now
+run from a pristine checkout.
+
+### Part 3 — the 18 remaining files: no reference anywhere
+
+Method: LR's pass covered committed files. LT additionally
+searched **all uncommitted cwork artefacts** in both working
+trees (the shared tree and the lk-wt checkout) — every
+`.md` / `.json` / `.jsonl` / `.txt` / `.csv` under
+`decomp/cwork`, excluding the `tools/` directory itself
+(tool-internal mentions are not documentary references) and
+excluding this file (LR's own listing is the thing under
+audit, not evidence). The search was validated with control
+probes: `fy_gates`, `fy_classify`, `gj_gates` and `gh_walk`
+all hit in the same corpus (RESULTS-FY.md, RESULTS-GJ.md,
+RESULTS-GH.md, adjudication-gh.json), so the negative below
+is measured, not a broken search.
+
+Result: **0 documentary references for all 18 files**, in
+committed files (LR) and in uncommitted artefacts (LT).
+None is committed by LT. Listed again, with the negative
+evidence stated per file — no committed or uncommitted
+results JSON, batch table, payload or RESULTS file names it:
+
+- FY (4): `fy_assemble.py`, `fy_probe1.py`, `fy_trace1.py`,
+  `fy_trace2.py` — 0 references.
+- GH (5): `gh_assemble.py`, `gh_trace.py`, `gh_diag2.py`,
+  `gh_diag3.py`, `gh_walk_verdict.py` — 0 references.
+  (`gh_diag3`'s pattern is still mentioned in the committed
+  `gh_walk.py` docstring; a tool-internal mention, not a
+  documentary reference, exactly as §2/§4 classified it.)
+- GJ (9): `gj_assemble.py`, `gj_band6.py`,
+  `gj_formed_run.py`, `gj_probe_each.py`, `gj_singles.py`,
+  `gj_singles_loop.sh`, `gj_steer_run.py`,
+  `gj_batch_loop.sh`, `gj_batch_loop2.sh` — 0 references.
+
+They remain in the shared tree, untouched. LR's
+recommendation stands as the route to committing them: a
+parent decision to commit the FY/GH/GJ families on shape,
+since their tranches' RESULTS cite tools selectively.
+
+### LT totals
+
+- Landed: 5 LD files (1 modified, 4 new) + fy_gates.py
+  (fixed, new) + this addendum. Commits: 3 (LD set, fy_gates,
+  addendum), pushed via the scratch-worktree rebase loop, no
+  force-push, shared tree only ever read.
+- §4 list: 19 files — test_ld.py landed with LD's set
+  (Part 1); 18 re-listed with negative evidence (Part 3).
+- §5: closed (Part 2).
+- Name scrub over everything LT committed: 0. KP hand-list
+  advisory scan over everything LT committed: 0 hits.
+  py_compile clean on every committed `.py`; no `.sh` in
+  LT's commit set.
