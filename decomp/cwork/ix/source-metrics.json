@@ -1,0 +1,122 @@
+{
+ "0x081eaea8": {
+  "before": {
+   "lines": 38,
+   "unsafe_blocks": 2,
+   "unsafe_lines": 9
+  },
+  "variant": {
+   "lines": 58,
+   "unsafe_blocks": 3,
+   "unsafe_lines": 10
+  }
+ },
+ "0x082476bc": {
+  "before": {
+   "lines": 44,
+   "unsafe_blocks": 3,
+   "unsafe_lines": 8
+  },
+  "variant": {
+   "lines": 72,
+   "unsafe_blocks": 3,
+   "unsafe_lines": 3
+  }
+ },
+ "0x0823abf4": {
+  "before": {
+   "lines": 36,
+   "unsafe_blocks": 3,
+   "unsafe_lines": 3
+  },
+  "variant": {
+   "lines": 68,
+   "unsafe_blocks": 3,
+   "unsafe_lines": 5
+  }
+ },
+ "0x081e05d8": {
+  "before": {
+   "lines": 98,
+   "unsafe_blocks": 1,
+   "unsafe_lines": 70
+  },
+  "variant": {
+   "lines": 91,
+   "unsafe_blocks": 8,
+   "unsafe_lines": 22
+  }
+ },
+ "0x0821480c": {
+  "before": {
+   "lines": 41,
+   "unsafe_blocks": 1,
+   "unsafe_lines": 16
+  },
+  "variant": {
+   "lines": 42,
+   "unsafe_blocks": 2,
+   "unsafe_lines": 4
+  }
+ },
+ "0x0820c358": {
+  "before": {
+   "lines": 57,
+   "unsafe_blocks": 1,
+   "unsafe_lines": 23
+  },
+  "variant": {
+   "lines": 76,
+   "unsafe_blocks": 5,
+   "unsafe_lines": 22
+  }
+ },
+ "0x081ecfe8": {
+  "before": {
+   "lines": 36,
+   "unsafe_blocks": 2,
+   "unsafe_lines": 5
+  },
+  "variant": {
+   "lines": 54,
+   "unsafe_blocks": 2,
+   "unsafe_lines": 5
+  }
+ },
+ "0x082e5cb0": {
+  "before": {
+   "lines": 92,
+   "unsafe_blocks": 1,
+   "unsafe_lines": 65
+  },
+  "variant": {
+   "lines": 163,
+   "unsafe_blocks": 20,
+   "unsafe_lines": 44
+  }
+ },
+ "0x0827d4c0": {
+  "before": {
+   "lines": 159,
+   "unsafe_blocks": 2,
+   "unsafe_lines": 121
+  },
+  "variant": {
+   "lines": 205,
+   "unsafe_blocks": 19,
+   "unsafe_lines": 65
+  }
+ },
+ "0x081f3aa4": {
+  "before": {
+   "lines": 124,
+   "unsafe_blocks": 1,
+   "unsafe_lines": 92
+  },
+  "variant": {
+   "lines": 161,
+   "unsafe_blocks": 15,
+   "unsafe_lines": 27
+  }
+ }
+}

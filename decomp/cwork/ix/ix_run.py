@@ -68,6 +68,11 @@ def main():
                   f"{base['cand_text_bytes']}B", flush=True)
             by_addr[addr] = row
         else:
+            if "variant" in row or row.get("decision") in (
+                    "keep", "discard", "refused"):
+                print(f"{addr} already adjudicated — skipped", flush=True)
+                by_addr[addr] = row
+                continue
             if "baseline" not in row:
                 print(f"{addr} no baseline stored — skipped", flush=True)
                 continue
