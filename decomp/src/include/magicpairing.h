@@ -37,10 +37,14 @@ struct mp_nv_record {
 /* AACP opcodes hooked into the stock AACP unknown-opcode path
  * (L2CAP fixed CID 0x0030 carries the ratcheted session itself):
  *   0x0030 RequestKeys -> 0x0031 reply with the requested TLVs
- *          (type 0x0001 acc_irk, 0x0004 acc_enc_key, 0x0100 ratchet;
+ *          (type 0x0001 acc_irk, 0x0004 acc_enc_key, 0x0100 ratchet,
+ *          plus 0x0008 acc_key / 0x0010 acc_hint once provisioned;
  *          request mask defaults to 0x0005)
  *   0x0031 SendKeys (host -> buds): TLV 0x0008 acc_key, 0x0010
- *          acc_hint, 0x1000 fc cloud IRK, 0x2000 master cloud addr
+ *          acc_hint, 0x1000 fc cloud IRK, 0x2000 master cloud addr.
+ *          A changed acc_key resets the ratchet to 1 only when no
+ *          ratchet TLV (0x0100) accompanies it; with one, the TLV
+ *          value is adopted instead (design P1).
  *   0x0032 DeleteKeys -> clears the provisioned material (see the
  *          analysis for finding F3's caveat about IRK/EncKey) */
 #define AACP_OP_REQUEST_KEYS   0x0030

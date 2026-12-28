@@ -117,17 +117,31 @@ storage of its own.
 
 Hooked into the stock AACP ("Newton") unknown-opcode path:
 
+*(This section describes this fork's current module. The shipped build's
+SendKeys reset the ratchet unconditionally and its RequestKeys answered a
+narrower type set; the fork's designs P1/P3 changed both — the design
+detail is in the addenda, §§10–11.)*
+
 - **0x0030 RequestKeys** → replies with a 0x0031 packet carrying the TLVs
   the host asked for (mask; default 0x0005): type 0x0001 = acc_irk,
-  0x0004 = acc_enc_key, 0x0100 = acc_ratchet. This is the same
+  0x0004 = acc_enc_key, 0x0100 = acc_ratchet, and — once provisioned —
+  0x0008 = acc_key and 0x0010 = acc_hint (design P3; unprovisioned, those
+  two are omitted, and a mask asking only for unimplemented types falls
+  back to the identity set). This is the same
   proximity-keys exchange LibrePods documents for genuine buds
   (see `librepods-aacp-reference.md` §7) — except that genuine buds are the
   *source* of these keys, and here the values are the per-unit random ones
   from §2.1.
-- **0x0031 SendKeys** (host → buds) → stores type 0x0008 = acc_key (and
-  resets ratchet to 1), 0x0010 = acc_hint, 0x1000 = fc cloud IRK,
-  0x2000 = master cloud address; sets has_cloud_keys once key+hint have
-  both arrived; persists and syncs to the partner bud; rotates the BLE RPA.
+- **0x0031 SendKeys** (host → buds) → stores type 0x0008 = acc_key,
+  0x0010 = acc_hint, 0x1000 = fc cloud IRK, 0x2000 = master cloud address.
+  TLVs are collected, then applied, so key and hint may arrive in separate
+  packets; has_cloud_keys is set once both are held. Ratchet handling
+  (design P1): a *changed* acc_key resets the ratchet to 1 only when the
+  packet carries no ratchet TLV (0x0100); with a ratchet TLV the value is
+  adopted instead (the sent key *is* the key at that ratchet); a ratchet
+  TLV accompanying an unchanged key is ignored, and one sent with no key
+  ratchets the stored key forward under the jump cap. Persists and syncs
+  to the partner bud; rotates the BLE RPA.
 - **0x0032 DeleteKeys** → clears has_cloud_keys/has_fc_cloud, zeroes
   acc_key/acc_hint, resets ratchet, clears the RAM link-key cache, persists
   and syncs. (But see finding F3: IRK/EncKey are *not* rotated or cleared.)
@@ -135,7 +149,7 @@ Hooked into the stock AACP ("Newton") unknown-opcode path:
   own 0x0031 response with the real per-device keys — this is the hook that
   retires the stock canned response (§4.3).
 
-### 2.3 MagicPairing session — CID 0x0030, Msg1 → Msg4
+### 2.3 MagicPairing session — CID 0x0030, Msg1 → Msg3 + status PDU
 
 - **Msg1** (host → buds, op 0x01): TLVs 0x0010 = hint, 0x0020 = host rand1,
   0x0100 = host ratchet count. The buds look the hint up against acc_hint
@@ -150,7 +164,11 @@ Hooked into the stock AACP ("Newton") unknown-opcode path:
   is committed to NVKEY (and synced), and the BR/EDR **link key is derived
   (KDF3)** from rand2 and the buds' rand and cached against the host's
   BD_ADDR.
-- **Msg4** is the status PDU (op 0xFF, here carrying SUCCESS 0x00).
+- **Status PDU** (op 0xFF): a generic 3-byte reply — op, a version byte
+  (0x01), and a status byte (SUCCESS 0x00 here). It is not a fourth
+  message in the sequence: the same PDU carries Msg1's error outcomes,
+  Msg3's result, and the answers to the standalone Ratchet message and
+  to Ping.
 
 Afterwards, a hook on the stock `bt_gap_get_link_key` path
 (`mp_gap_get_link_key`) answers link-key lookups from the RAM cache (key
