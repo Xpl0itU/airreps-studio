@@ -1,0 +1,20 @@
+{
+ "comment": "Task IJ6 variant batch 7 (draw part 3)",
+ "records": [
+  {
+   "address": "0x0829c410",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij6/variants/0x0829c410.c"
+  },
+  {
+   "address": "0x082a1248",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij6/variants/0x082a1248.c"
+  },
+  {
+   "address": "0x082ceac8",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij6/variants/0x082ceac8.c"
+  }
+ ]
+}
