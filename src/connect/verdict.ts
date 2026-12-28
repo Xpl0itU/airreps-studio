@@ -52,7 +52,8 @@ const SIGNS: ReadonlyArray<{ key: MessageKey; notOnMac?: true; seen(j: Journal):
   },
   {
     key: "connect2.signBridgeSilent",
-    seen: (j) => staysSilent(j, (a) => a.transport === "bridge" && a.reason === "handshake" && !a.echo),
+    seen: (j) =>
+      staysSilent(j, (a) => a.transport === "bridge" && a.reason === "handshake" && !a.echo && !a.otherAiroha),
   },
   {
     key: "connect2.signBridgeEmpty",

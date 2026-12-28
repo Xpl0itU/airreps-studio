@@ -126,7 +126,33 @@ describe("openEarbuds", () => {
       expect((error as Error).message).toContain("ab1577");
     });
 
-    it("says nothing of the kind about a chip that is silent or only late", async () => {
+    it("does not keep earbuds waiting that answer as another family", async () => {
+      const refusing = chip({ 0x2100: [] });
+      const hr = new HrDemoTransport();
+      const both: ByteTransport = {
+        ...hr,
+        kind: "webserial",
+        name: "both",
+        connected: true,
+        async write(bytes) {
+          await refusing.write(bytes);
+          await hr.write(bytes);
+        },
+        onData(cb) {
+          refusing.onData(cb);
+          return hr.onData(cb);
+        },
+        onDisconnect: () => () => {},
+        async close() {},
+      };
+      const { opened, error } = await open(new DemoSerialPort(AIROHA_RACE_SPP_UUID, both));
+      expect(error).toBeNull();
+      expect(opened?.session.chipset).toBe("hr");
+      expect(refusing.asked).not.toContain(RACE_CMD.GET_SDK_VERSION);
+      await opened?.transport.close();
+    });
+
+    it("says nothing of the kind about a chip that is silent or answers with something", async () => {
       for (const replies of [{}, { [RACE_CMD.GET_SDK_VERSION]: text("SDK 9.9") }, { 0x2100: [0x0a] }]) {
         const { trace, error } = await open(new DemoSerialPort(AIROHA_RACE_SPP_UUID, chip(replies)));
         expect(classifyConnectError(error, true)).toBe("handshake");

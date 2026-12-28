@@ -303,6 +303,17 @@ describe("earbuds that most likely can't work with Studio", () => {
     expect(likelyUnsupported(readJournal(), false)).toEqual(["connect2.signSilent", "connect2.signOtherAiroha"]);
   });
 
+  it("does not call such a chip silent over the Bridge as well", () => {
+    ruledOut();
+    const answered = attempt({ transport: "bridge", otherAiroha: true });
+    noteAttempt(answered);
+    noteAttempt(answered);
+    expect(likelyUnsupported(readJournal(), true)).toBeNull();
+    noteAttempt(attempt({ transport: "bridge" }));
+    noteAttempt(attempt({ transport: "bridge" }));
+    expect(likelyUnsupported(readJournal(), true)).toEqual(["connect2.signOtherAiroha", "connect2.signBridgeSilent"]);
+  });
+
   it("does not count what proves nothing", () => {
     ruledOut();
     noteAttempt(silent);

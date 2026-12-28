@@ -168,8 +168,9 @@ export interface PnpHint {
   modelNumber?: string | null;
 }
 
-/** What an Airoha chip says about itself that TigerBuilder's questions are nothing to. All read-only. */
-async function describeAiroha(race: RaceClient): Promise<string> {
+/** What an Airoha chip that is not from TigerBuilder says about itself, for the report. All read-only. */
+async function describeAiroha(transport: ByteTransport): Promise<string> {
+  const race = new RaceClient(transport);
   const sdk = await race.getSdkVersion();
   const build = await race.getBuildInfo();
   const version = await race.getFotaVersion1562();
@@ -195,16 +196,16 @@ function handshakes(req: OpenRequest, onLog: OpenHooks["onLog"], trace: OpenTrac
       race.onLog((e) => onLog({ ...e, proto: "race" }));
       const yfy = new YfyDevice(race);
       // An empty answer to TigerBuilder's own command: the chip reads the question but has no use for it.
+      // TigerBuilder earbuds never send one, so it means the same when it comes late.
       let refused = false;
       const stopListening = race.onFrame(
         (f) => (refused ||= f.cmd === RACE_CMD.YFY_VENDOR && f.type === RACE_TYPE_RESPONSE && f.payload.length === 0),
       );
       const { info, settings } = await yfy
         .handshakeAndRead()
-        .catch(async (e: unknown) => {
-          if (!refused || yfy.isVerifiedYfy || !transport.connected) throw e;
-          trace.otherAiroha = true;
-          throw new Error(`${messageOf(e)} ${await describeAiroha(race)}`);
+        .catch((e: unknown) => {
+          if (refused && !yfy.isVerifiedYfy) trace.otherAiroha = true;
+          throw e;
         })
         .finally(stopListening);
       const chip = detectPeqChipFamily([info.sdkVersion ?? "", ...info.buildInfo].join(" "));
@@ -265,6 +266,8 @@ async function detectChipset(
   }
   trace.echo = echo.echoing;
   if (trace.echo) failures.unshift(ECHO_NOTE);
+  // Only now: HR earbuds have an Airoha chip too, and should not wait for this.
+  if (trace.otherAiroha) failures.push(await describeAiroha(transport));
   const details = failures.join("\n");
   throw new ConnectError("handshake", "connect2.errHandshake", { details }, nobody(failures));
 }
