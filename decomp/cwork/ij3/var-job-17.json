@@ -1,0 +1,15 @@
+{
+ "comment": "IJ3 drawn variant batch 17",
+ "records": [
+  {
+   "address": "0x082e46d8",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij3/variants/0x082e46d8.c"
+  },
+  {
+   "address": "0x0829cfa8",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij3/variants/0x0829cfa8.c"
+  }
+ ]
+}
