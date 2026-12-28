@@ -1,0 +1,29 @@
+//! S865 stock function at 0x081d9e5c — Rust port (Task IR4)
+//! of the Task IJ readability rewrite in
+//! `src/app/081d/map_arg_one_to_four_else_neg1__081d9e5c.c`
+//! (entry renamed by Task IS). Behaviour transcribed
+//! statement by statement; proof is the fw-opt
+//! adjudication of this source through
+//! fw_opt_driver_rs.py (see RESULTS-IR4 /
+//! adjudication-ir4.json).
+//!
+//! Understanding: full — a pure mapping: the first
+//! argument 1 maps to 4, everything else to -1. No
+//! memory is touched, so the port is entirely safe
+//! Rust with no unsafe block.
+
+#![no_std]
+
+#[no_mangle]
+pub extern "C" fn map_arg_one_to_four_else_neg1__081d9e5c(
+    a0: u32,
+    _a1: u32,
+    _a2: u32,
+    _a3: u32,
+) -> u32 {
+    if a0 == 1 {
+        4
+    } else {
+        0xFFFFFFFF
+    }
+}
