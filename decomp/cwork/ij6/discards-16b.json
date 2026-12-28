@@ -1,0 +1,22 @@
+[
+ {
+  "address": "0x0826b74c",
+  "baseline": {
+   "verdict": "C-semantic",
+   "comparable": 21,
+   "failures": 0,
+   "blocks_covered": 18,
+   "blocks_total": 18,
+   "cand_text_bytes": 248
+  },
+  "variant": {
+   "verdict": "FAIL",
+   "comparable": 4,
+   "failures": 6,
+   "blocks_covered": 12,
+   "blocks_total": 18,
+   "cand_text_bytes": 196
+  },
+  "fw_opt_decision": "discard"
+ }
+]
