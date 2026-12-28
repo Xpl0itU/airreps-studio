@@ -1,0 +1,14 @@
+[
+ {
+  "address": "0x082dde84",
+  "size": 66,
+  "source": "src/app/082d/init_hw_limit_registers.c",
+  "symbol": "init_hw_limit_registers",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij2",
+  "fp_hard": false,
+  "src_sha256": "b0498613733c883ef91198eaf65c2be4e7422472a87e919b2acc27376d3da1db",
+  "rs_symbol": "init_hw_limit_registers__082dde84"
+ }
+]

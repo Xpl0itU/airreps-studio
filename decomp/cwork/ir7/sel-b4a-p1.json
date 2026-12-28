@@ -1,0 +1,26 @@
+[
+ {
+  "address": "0x0823f23c",
+  "size": 40,
+  "source": "src/app/0823/sum_strided_words.c",
+  "symbol": "sum_strided_words",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij3",
+  "fp_hard": false,
+  "src_sha256": "e2dff811a95ca1cf5003f2cc8ff943bf6c103e5bc527c9c2ff278c012967ca3f",
+  "rs_symbol": "sum_strided_words__0823f23c"
+ },
+ {
+  "address": "0x082c2ca4",
+  "size": 174,
+  "source": "src/app/082c/app_fn_082c2ca4.c",
+  "symbol": "fn_082c2ca4",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij2",
+  "fp_hard": false,
+  "src_sha256": "8a068559e2be3c3f83c46743cd48f07370b40f88772d7ca4b329d8f4961099ef",
+  "rs_symbol": "fn_082c2ca4"
+ }
+]
