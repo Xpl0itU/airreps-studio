@@ -135,6 +135,20 @@ def main():
                if fp_rec else None))
     cand = cprobe.section_bytes(cfg, obj, symbol,
                                 f"steer_{symbol}_{cname}_x")
+    if rec.get("leaf", True):
+        # Task GH: the section_bytes build carries no
+        # relocations — every ext_ call in it is a
+        # branch-to-self placeholder and the candidate loops
+        # there (RESULTS-GH §1). When the object carries
+        # undefined symbols, steer against the same object
+        # linked at the real VMA (cprobe.linked_bytes).
+        try:
+            if cprobe.undefined_symbols(cfg, obj):
+                cand = cprobe.linked_bytes(
+                    cfg, obj, symbol, addr,
+                    f"steer_{symbol}_{cname}")
+        except RuntimeError:
+            pass
     rv = rec.get("returns_value", True)
     verdict, detail = ae2.semantic_check_vma(
         orig, cand, addr, cases=128, returns_value=rv,

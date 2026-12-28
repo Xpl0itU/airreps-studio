@@ -37,6 +37,7 @@ _CANONICAL_BIN = (DECOMP / "tools" / "ae2run" / "target"
                   / "release" / "ae2run")
 BIN = Path(os.environ.get("AE2RUN_BIN", str(_CANONICAL_BIN)))
 _daemon = None
+_daemon_path = None  # binary the live daemon was spawned from
 
 
 def _resolve_bin():
@@ -47,7 +48,9 @@ def _resolve_bin():
 
 
 def _spawn():
+    global _daemon_path
     path = _resolve_bin()
+    _daemon_path = path
     p = subprocess.Popen([str(path)], stdin=subprocess.PIPE,
                          stdout=subprocess.PIPE, text=True)
     try:

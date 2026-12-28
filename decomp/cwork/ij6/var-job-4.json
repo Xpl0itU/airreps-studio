@@ -1,0 +1,20 @@
+{
+ "comment": "Task IJ6 variant batch 4 (leftover part 6, final leftover)",
+ "records": [
+  {
+   "address": "0x08265ce4",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij6/variants/0x08265ce4.c"
+  },
+  {
+   "address": "0x081d075a",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij6/variants/0x081d075a.c"
+  },
+  {
+   "address": "0x081dd9d4",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij6/variants/0x081dd9d4.c"
+  }
+ ]
+}
