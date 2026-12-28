@@ -1,50 +1,20 @@
 /*
- * app_fn_08294D14 -- S865 stock function at 0x08294D14.
+ * app_fn_08294D14 -- S865 stock function at 0x08294d14.
  *
- * C conversion (Task HM, 2026-12-27) -- promoted to
- * C-semantic under the no-assembly rule. Acceptance is
- * behavioural equivalence on the emulator differential
- * runner, NOT byte identity.
- * Proof (ae2_probe VMA runner via the wired ae2run
- * daemon, formed-input cases, fresh Task HM run,
- * 2026-12-27): 79 formed cases completed on
- * the original and compared identical on the candidate
- * (r0, r4-r11, SP, non-stack memory); cases where the
- * original faulted or did not return were discarded as
- * malformed, never counted. Block coverage
- * 2/2 (full).
- * Mechanism: promoted under the Task HM chain (see RESULTS-HM for the item census this record belongs to).
- * Candidate generated locally by tools/gen_band.py
- * (sim backend); source of record for the proof is
- * cwork/hm-gen4/sim/fn_08294d14__08294d14.c.
+ * Task IJ3 (2026-12-28) readability rewrite of the shipped
+ * gen_band register-machine render: the render's whole
+ * body is an unconditional jump to its exit block, which
+ * loads the constant 0x0832E2A6; no argument, memory or
+ * call is involved. Transcribed as the constant return it
+ * computes.
+ * Proof is the fw-opt adjudication of this source (see
+ * RESULTS-IJ3 / adjudication-ij3.json).
  */
 #include <stdint.h>
 #include <stddef.h>
 
 uint32_t fn_08294d14(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
-    uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
-    uint32_t r4 = 0;
-    uint32_t r5 = 0;
-    uint32_t r6 = 0;
-    uint32_t r7 = 0;
-    uint32_t r8 = 0;
-    uint32_t r9 = 0;
-    uint32_t r10 = 0;
-    uint32_t r11 = 0;
-    uint32_t r12 = 0;
-    uint32_t lr_ = 0, _res = 0;
-    uintptr_t _ea = 0; (void)_ea;
-    int fN = 0, fZ = 0, fC = 0, fV = 0;
-    int fpN = 0, fpZ = 0, fpC = 0, fpV = 0;
-    uint8_t _frame[2048];
-    for (volatile uint8_t *_p = _frame; _p < _frame + 1024; _p++) *_p = 0;
-    (void)_frame; (void)lr_;
-    goto L08294d14;
-L08294d14:
-    goto L082950e0;
-L082950e0:
-    r0 = 0x0832E2A6u;
-    return r0;
-    return r0;
+    (void)a0; (void)a1; (void)a2; (void)a3;
+    return 0x0832E2A6u;
 }
