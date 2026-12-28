@@ -3,14 +3,19 @@
  *
  * Task IJ6 (2026-12-28) readability rewrite of the shipped
  * gen_band register-machine render: behaviour transcribed
- * block by block. The render's frame spill slots are dead
- * and its address arithmetic (a0 + a3, 0x1B4 * 0 +
- * 0x04025B98) feeds no observable, so no frame is
- * retained. With a nonzero a3 it runs the submit chain
- * ext_081fd344 / ext_0830a070 / ext_08309150 with id
- * 0x060D1025, then always runs the same chain with id
- * 0x060D1078 and tag 0x1B4, returning the last result.
- * Entry a0/a1/a2 feed no observable.
+ * block by block. The render's frame spill slots are dead,
+ * so no frame is retained. It indexes a descriptor table
+ * at 0x04025B98 (stride 0x1B4) by the byte at
+ * record + *(uint16_t*)record - 2 and drains two slots:
+ * a nonzero word at +1684 runs the ext_081fd344 /
+ * ext_0830a070 / ext_08309150 chain (id 0x060D1025,
+ * decrementing the counter at 0x14242F4C, the slot word
+ * reloaded before each call) and is then zeroed; a
+ * nonzero word at +1712 runs the same chain with id
+ * 0x060D1078 and is zeroed. Returns the last chain
+ * result, or record + *(uint16_t*)record when both slots
+ * are empty. Entry a1/a2/a3 are overwritten before they
+ * are read.
  * Proof is the fw-opt adjudication of this source (see
  * RESULTS-IJ6 / adjudication-ij6.json).
  */
@@ -20,17 +25,31 @@
 uint32_t ext_081fd344(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_08309150(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_0830a070(uint32_t, uint32_t, uint32_t, uint32_t);
-uint32_t fn_082dfc2c(uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3)
+uint32_t fn_082dfc2c(uint32_t rec, uint32_t arg1, uint32_t arg2, uint32_t arg3)
 {
-    (void)arg0; (void)arg1; (void)arg2;
-    uint32_t v = 0;
-    if (arg3 != 0) {
-        v = ext_081fd344(1, 0x060D1025u, 1, arg3);
-        v = ext_0830a070(v, 0x060D1025u, 1, arg3);
-        v = ext_08309150(v, 0x060D1025u, 1, arg3);
+    (void)arg1; (void)arg2; (void)arg3;
+    uint32_t hw = *(volatile uint16_t *)(uintptr_t)rec;
+    uint32_t b = *(volatile uint8_t *)(uintptr_t)(rec + hw - 2);
+    uint32_t desc = 0x1B4u * b + 0x04025B98u;
+    uint32_t v = rec + hw;
+    uint32_t w = *(volatile uint32_t *)(uintptr_t)(desc + 1684);
+    if (w != 0) {
+        *(volatile uint32_t *)(uintptr_t)0x14242F4Cu -= 1;
+        v = ext_081fd344(1, 0x060D1025u, 1, w);
+        v = ext_0830a070(*(volatile uint32_t *)(uintptr_t)(desc + 1684),
+                         0x060D1025u, 1, w);
+        v = ext_08309150(*(volatile uint32_t *)(uintptr_t)(desc + 1684),
+                         0x060D1025u, 1, w);
+        *(volatile uint32_t *)(uintptr_t)(desc + 1684) = 0;
     }
-    v = ext_081fd344(1, 0x060D1078u, 1, 0x1B4u);
-    v = ext_0830a070(v, 0x060D1078u, 1, 0x1B4u);
-    v = ext_08309150(v, 0x060D1078u, 1, 0x1B4u);
+    uint32_t w2 = *(volatile uint32_t *)(uintptr_t)(desc + 1712);
+    if (w2 != 0) {
+        v = ext_081fd344(1, 0x060D1078u, 1, w2);
+        v = ext_0830a070(*(volatile uint32_t *)(uintptr_t)(desc + 1712),
+                         0x060D1078u, 1, w2);
+        v = ext_08309150(*(volatile uint32_t *)(uintptr_t)(desc + 1712),
+                         0x060D1078u, 1, w2);
+        *(volatile uint32_t *)(uintptr_t)(desc + 1712) = 0;
+    }
     return v;
 }
