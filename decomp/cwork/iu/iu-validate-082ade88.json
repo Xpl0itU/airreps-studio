@@ -1,0 +1,22 @@
+{
+ "address": "0x082ade88",
+ "legs": {
+  "c": {
+   "prod_cases": 35,
+   "counted_cases": 35,
+   "status_mismatches": 0,
+   "mismatch_keys": [],
+   "aggregate_matches_ir_table": true,
+   "ok": true
+  },
+  "rs": {
+   "prod_cases": 35,
+   "counted_cases": 35,
+   "status_mismatches": 0,
+   "mismatch_keys": [],
+   "aggregate_matches_ir_table": true,
+   "ok": true
+  }
+ },
+ "ok": true
+}

@@ -1,0 +1,6 @@
+Disassembly of section .text.fn_0828ca60:
+
+00000000 <fn_0828ca60>:
+   0:	4800      	ldr	r0, [pc, #0]	@ (4 <fn_0828ca60+0x4>)
+   2:	4770      	bx	lr
+   4:	0832dd9a 	.word	0x0832dd9a

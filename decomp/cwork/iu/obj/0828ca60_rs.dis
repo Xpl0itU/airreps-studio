@@ -1,0 +1,8 @@
+Disassembly of section .text.fn_0828ca60:
+
+00000000 <fn_0828ca60>:
+   0:	b580      	push	{r7, lr}
+   2:	466f      	mov	r7, sp
+   4:	f64d 509a 	movw	r0, #56730	@ 0xdd9a
+   8:	f6c0 0032 	movt	r0, #2098	@ 0x832
+   c:	bd80      	pop	{r7, pc}

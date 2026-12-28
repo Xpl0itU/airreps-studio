@@ -1,0 +1,31 @@
+Disassembly of section .text.checked_decrement_word__081ecfe8:
+
+00000000 <checked_decrement_word__081ecfe8>:
+   0:	b152      	cbz	r2, 18 <checked_decrement_word__081ecfe8+0x18>
+   2:	b5d0      	push	{r4, r6, r7, lr}
+   4:	af02      	add	r7, sp, #8
+   6:	4614      	mov	r4, r2
+   8:	4602      	mov	r2, r0
+   a:	2800      	cmp	r0, #0
+   c:	f04f 0003 	mov.w	r0, #3
+  10:	bf18      	it	ne
+  12:	2900      	cmpne	r1, #0
+  14:	d102      	bne.n	1c <checked_decrement_word__081ecfe8+0x1c>
+  16:	bdd0      	pop	{r4, r6, r7, pc}
+  18:	2003      	movs	r0, #3
+  1a:	4770      	bx	lr
+  1c:	b10b      	cbz	r3, 22 <checked_decrement_word__081ecfe8+0x22>
+  1e:	2002      	movs	r0, #2
+  20:	bdd0      	pop	{r4, r6, r7, pc}
+  22:	4610      	mov	r0, r2
+  24:	4622      	mov	r2, r4
+  26:	2300      	movs	r3, #0
+  28:	f7ff fffe 	bl	0 <ext_0823ac40>
+  2c:	b108      	cbz	r0, 32 <checked_decrement_word__081ecfe8+0x32>
+  2e:	2001      	movs	r0, #1
+  30:	bdd0      	pop	{r4, r6, r7, pc}
+  32:	6820      	ldr	r0, [r4, #0]
+  34:	f5a0 5080 	sub.w	r0, r0, #4096	@ 0x1000
+  38:	6020      	str	r0, [r4, #0]
+  3a:	2000      	movs	r0, #0
+  3c:	bdd0      	pop	{r4, r6, r7, pc}

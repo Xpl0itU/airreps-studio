@@ -1,0 +1,29 @@
+Disassembly of section .text.init_record_ffff_fields__081f4838:
+
+00000000 <init_record_ffff_fields__081f4838>:
+   0:	b508      	push	{r3, lr}
+   2:	2200      	movs	r2, #0
+   4:	490c      	ldr	r1, [pc, #48]	@ (38 <init_record_ffff_fields__081f4838+0x38>)
+   6:	480d      	ldr	r0, [pc, #52]	@ (3c <init_record_ffff_fields__081f4838+0x3c>)
+   8:	f7ff fffe 	bl	0 <ext_08309260>
+   c:	4a0c      	ldr	r2, [pc, #48]	@ (40 <init_record_ffff_fields__081f4838+0x40>)
+   e:	f8d2 32b0 	ldr.w	r3, [r2, #688]	@ 0x2b0
+  12:	b913      	cbnz	r3, 1a <init_record_ffff_fields__081f4838+0x1a>
+  14:	4b0b      	ldr	r3, [pc, #44]	@ (44 <init_record_ffff_fields__081f4838+0x44>)
+  16:	f8c2 32b0 	str.w	r3, [r2, #688]	@ 0x2b0
+  1a:	220c      	movs	r2, #12
+  1c:	2100      	movs	r1, #0
+  1e:	4618      	mov	r0, r3
+  20:	f7ff fffe 	bl	0 <ext_082665c0>
+  24:	4b06      	ldr	r3, [pc, #24]	@ (40 <init_record_ffff_fields__081f4838+0x40>)
+  26:	f8d3 32b0 	ldr.w	r3, [r3, #688]	@ 0x2b0
+  2a:	f64f 72ff 	movw	r2, #65535	@ 0xffff
+  2e:	80da      	strh	r2, [r3, #6]
+  30:	200d      	movs	r0, #13
+  32:	811a      	strh	r2, [r3, #8]
+  34:	815a      	strh	r2, [r3, #10]
+  36:	bd08      	pop	{r3, pc}
+  38:	0602491c 	.word	0x0602491c
+  3c:	083393dc 	.word	0x083393dc
+  40:	14231000 	.word	0x14231000
+  44:	142312a4 	.word	0x142312a4

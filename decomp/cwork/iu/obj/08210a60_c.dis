@@ -1,0 +1,53 @@
+Disassembly of section .text.fn_08210a60:
+
+00000000 <fn_08210a60>:
+   0:	b538      	push	{r3, r4, r5, lr}
+   2:	2201      	movs	r2, #1
+   4:	4603      	mov	r3, r0
+   6:	4604      	mov	r4, r0
+   8:	4915      	ldr	r1, [pc, #84]	@ (60 <fn_08210a60+0x60>)
+   a:	4816      	ldr	r0, [pc, #88]	@ (64 <fn_08210a60+0x64>)
+   c:	f7ff fffe 	bl	0 <ext_08309260>
+  10:	4b15      	ldr	r3, [pc, #84]	@ (68 <fn_08210a60+0x68>)
+  12:	4816      	ldr	r0, [pc, #88]	@ (6c <fn_08210a60+0x6c>)
+  14:	f8d3 2dfc 	ldr.w	r2, [r3, #3580]	@ 0xdfc
+  18:	4294      	cmp	r4, r2
+  1a:	d01a      	beq.n	52 <fn_08210a60+0x52>
+  1c:	f8d3 2ea8 	ldr.w	r2, [r3, #3752]	@ 0xea8
+  20:	4294      	cmp	r4, r2
+  22:	d018      	beq.n	56 <fn_08210a60+0x56>
+  24:	f8d3 3f54 	ldr.w	r3, [r3, #3924]	@ 0xf54
+  28:	429c      	cmp	r4, r3
+  2a:	d016      	beq.n	5a <fn_08210a60+0x5a>
+  2c:	4b10      	ldr	r3, [pc, #64]	@ (70 <fn_08210a60+0x70>)
+  2e:	681b      	ldr	r3, [r3, #0]
+  30:	429c      	cmp	r4, r3
+  32:	d10d      	bne.n	50 <fn_08210a60+0x50>
+  34:	2403      	movs	r4, #3
+  36:	23ac      	movs	r3, #172	@ 0xac
+  38:	435c      	muls	r4, r3
+  3a:	2500      	movs	r5, #0
+  3c:	5425      	strb	r5, [r4, r0]
+  3e:	480d      	ldr	r0, [pc, #52]	@ (74 <fn_08210a60+0x74>)
+  40:	1d23      	adds	r3, r4, #4
+  42:	22a0      	movs	r2, #160	@ 0xa0
+  44:	4629      	mov	r1, r5
+  46:	4420      	add	r0, r4
+  48:	f7ff fffe 	bl	0 <ext_0820e48e>
+  4c:	4b0a      	ldr	r3, [pc, #40]	@ (78 <fn_08210a60+0x78>)
+  4e:	50e5      	str	r5, [r4, r3]
+  50:	bd38      	pop	{r3, r4, r5, pc}
+  52:	2400      	movs	r4, #0
+  54:	e7ef      	b.n	36 <fn_08210a60+0x36>
+  56:	2401      	movs	r4, #1
+  58:	e7ed      	b.n	36 <fn_08210a60+0x36>
+  5a:	2402      	movs	r4, #2
+  5c:	e7eb      	b.n	36 <fn_08210a60+0x36>
+  5e:	bf00      	nop
+  60:	060752c2 	.word	0x060752c2
+  64:	08339484 	.word	0x08339484
+  68:	14232000 	.word	0x14232000
+  6c:	14232d58 	.word	0x14232d58
+  70:	14233000 	.word	0x14233000
+  74:	14232d5c 	.word	0x14232d5c
+  78:	14232dfc 	.word	0x14232dfc

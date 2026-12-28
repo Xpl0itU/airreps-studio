@@ -1,0 +1,29 @@
+Disassembly of section .text.fn_082e28c4:
+
+00000000 <fn_082e28c4>:
+   0:	b570      	push	{r4, r5, r6, lr}
+   2:	4604      	mov	r4, r0
+   4:	f8d0 0128 	ldr.w	r0, [r0, #296]	@ 0x128
+   8:	460d      	mov	r5, r1
+   a:	4616      	mov	r6, r2
+   c:	b120      	cbz	r0, 18 <fn_082e28c4+0x18>
+   e:	f7ff fffe 	bl	0 <ext_08309150>
+  12:	2300      	movs	r3, #0
+  14:	f8c4 3128 	str.w	r3, [r4, #296]	@ 0x128
+  18:	f8d4 012c 	ldr.w	r0, [r4, #300]	@ 0x12c
+  1c:	b138      	cbz	r0, 2e <fn_082e28c4+0x2e>
+  1e:	2300      	movs	r3, #0
+  20:	4632      	mov	r2, r6
+  22:	4629      	mov	r1, r5
+  24:	f7ff fffe 	bl	0 <ext_08309150>
+  28:	2300      	movs	r3, #0
+  2a:	f8c4 312c 	str.w	r3, [r4, #300]	@ 0x12c
+  2e:	f8d4 0130 	ldr.w	r0, [r4, #304]	@ 0x130
+  32:	b138      	cbz	r0, 44 <fn_082e28c4+0x44>
+  34:	2300      	movs	r3, #0
+  36:	4632      	mov	r2, r6
+  38:	4629      	mov	r1, r5
+  3a:	f7ff fffe 	bl	0 <ext_08309150>
+  3e:	2300      	movs	r3, #0
+  40:	f8c4 3130 	str.w	r3, [r4, #304]	@ 0x130
+  44:	bd70      	pop	{r4, r5, r6, pc}

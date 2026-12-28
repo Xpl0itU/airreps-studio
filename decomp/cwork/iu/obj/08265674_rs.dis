@@ -1,0 +1,38 @@
+Disassembly of section .text.fn_08265674:
+
+00000000 <fn_08265674>:
+   0:	b580      	push	{r7, lr}
+   2:	466f      	mov	r7, sp
+   4:	f5ad 6d00 	sub.w	sp, sp, #2048	@ 0x800
+   8:	4603      	mov	r3, r0
+   a:	2000      	movs	r0, #0
+   c:	4669      	mov	r1, sp
+   e:	2200      	movs	r2, #0
+  10:	5488      	strb	r0, [r1, r2]
+  12:	3201      	adds	r2, #1
+  14:	f5b2 6f80 	cmp.w	r2, #1024	@ 0x400
+  18:	d1fa      	bne.n	10 <fn_08265674+0x10>
+  1a:	f240 40fc 	movw	r0, #1276	@ 0x4fc
+  1e:	2200      	movs	r2, #0
+  20:	f2c1 4024 	movt	r0, #5156	@ 0x1424
+  24:	f88d 23f7 	strb.w	r2, [sp, #1015]	@ 0x3f7
+  28:	7802      	ldrb	r2, [r0, #0]
+  2a:	b9ba      	cbnz	r2, 5c <fn_08265674+0x5c>
+  2c:	2201      	movs	r2, #1
+  2e:	7002      	strb	r2, [r0, #0]
+  30:	92fa      	str	r2, [sp, #1000]	@ 0x3e8
+  32:	f201 30f7 	addw	r0, r1, #1015	@ 0x3f7
+  36:	2100      	movs	r1, #0
+  38:	2200      	movs	r2, #0
+  3a:	f7ff fffe 	bl	0 <ext_081f76f4>
+  3e:	f89d 13f7 	ldrb.w	r1, [sp, #1015]	@ 0x3f7
+  42:	4603      	mov	r3, r0
+  44:	91fa      	str	r1, [sp, #1000]	@ 0x3e8
+  46:	f249 30f8 	movw	r0, #37880	@ 0x93f8
+  4a:	f241 51d8 	movw	r1, #5592	@ 0x15d8
+  4e:	f6c0 0033 	movt	r0, #2099	@ 0x833
+  52:	f2c0 610c 	movt	r1, #1548	@ 0x60c
+  56:	2202      	movs	r2, #2
+  58:	f7ff fffe 	bl	0 <ext_08309260>
+  5c:	f50d 6d00 	add.w	sp, sp, #2048	@ 0x800
+  60:	bd80      	pop	{r7, pc}

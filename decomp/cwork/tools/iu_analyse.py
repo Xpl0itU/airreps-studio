@@ -47,6 +47,15 @@ def main():
             failed.append(r)
         else:
             errors.append(r)
+    port_tranche = {}
+    for name, tag in (("adjudication-ir.json", "IR"),
+                      ("adjudication-ir2.json", "IR2"),
+                      ("adjudication-ir3.json", "IR3"),
+                      ("adjudication-ir4.json", "IR4")):
+        p = json.loads(
+            (DECOMP / "cwork" / name).read_text())
+        for a in p.get("adjudications", p).keys():
+            port_tranche[a] = tag
     table = []
     for r in sorted(good, key=lambda x: x["address"]):
         table.append({
@@ -116,19 +125,43 @@ def main():
             comp[t] = comp.get(t, 0) + 1
     out = {
         "tool": "iu_analyse",
+        "provenance": "EMULATOR numbers: executed-"
+                      "instruction counts under Unicorn "
+                      "(ae2run daemon, counting build), "
+                      "over the formed case corpus. NOT "
+                      "hardware cycles: no CM4 pipeline, "
+                      "flash wait-state, or bus timing is "
+                      "modelled. Read every figure in this "
+                      "file under that label.",
         "population": f"{len(table)} measured records "
                       f"(per-record source-tranche "
                       f"composition in 'composition')",
         "composition": comp,
-        "metric": "in-span executed instructions over the "
-                  "formed case corpus (per-record case-key "
-                  "intersection of the C and Rust legs)",
+        "metric": "EMULATOR metric: in-span executed "
+                  "instructions under Unicorn/ae2run over "
+                  "the formed case corpus (per-record "
+                  "case-key intersection of the C and "
+                  "Rust legs). Instruction counts are "
+                  "not hardware cycles.",
         "distribution": dist,
         "records": table,
         "outliers_high": [t for t in table
                           if t["ratio_rs_over_c"] > 1.25],
         "outliers_low": [t for t in table
                          if t["ratio_rs_over_c"] < 0.85],
+        "unmeasured": {
+            "note": "Ported keeps integrated after this "
+                    "snapshot's population was fixed; "
+                    "first in line for snapshot 2.",
+            "ir5": sorted(
+                (lambda p: p.get("adjudications", p))(
+                    json.loads((DECOMP / "cwork" /
+                                "adjudication-ir5.json")
+                               .read_text())).keys())
+            if (DECOMP / "cwork" /
+                    "adjudication-ir5.json").exists()
+            else [],
+        },
         "validation_failed": [
             {"address": r["address"],
              "validation": r["validation"]} for r in failed],

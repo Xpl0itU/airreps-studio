@@ -1,0 +1,21 @@
+Disassembly of section .text.fn_081ecfe8:
+
+00000000 <fn_081ecfe8>:
+   0:	b570      	push	{r4, r5, r6, lr}
+   2:	4614      	mov	r4, r2
+   4:	b150      	cbz	r0, 1c <fn_081ecfe8+0x1c>
+   6:	b149      	cbz	r1, 1c <fn_081ecfe8+0x1c>
+   8:	b142      	cbz	r2, 1c <fn_081ecfe8+0x1c>
+   a:	b94b      	cbnz	r3, 20 <fn_081ecfe8+0x20>
+   c:	f7ff fffe 	bl	0 <ext_0823ac40>
+  10:	b940      	cbnz	r0, 24 <fn_081ecfe8+0x24>
+  12:	6823      	ldr	r3, [r4, #0]
+  14:	f5a3 5380 	sub.w	r3, r3, #4096	@ 0x1000
+  18:	6023      	str	r3, [r4, #0]
+  1a:	bd70      	pop	{r4, r5, r6, pc}
+  1c:	2003      	movs	r0, #3
+  1e:	e7fc      	b.n	1a <fn_081ecfe8+0x1a>
+  20:	2002      	movs	r0, #2
+  22:	e7fa      	b.n	1a <fn_081ecfe8+0x1a>
+  24:	2001      	movs	r0, #1
+  26:	e7f8      	b.n	1a <fn_081ecfe8+0x1a>

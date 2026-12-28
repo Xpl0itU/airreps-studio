@@ -1,0 +1,37 @@
+Disassembly of section .text.find_table_entry__08210a60:
+
+00000000 <find_table_entry__08210a60>:
+   0:	b5f0      	push	{r4, r5, r6, r7, lr}
+   2:	af03      	add	r7, sp, #12
+   4:	f84d bd04 	str.w	fp, [sp, #-4]!
+   8:	4605      	mov	r5, r0
+   a:	f249 4084 	movw	r0, #38020	@ 0x9484
+   e:	f245 21c2 	movw	r1, #21186	@ 0x52c2
+  12:	f642 5458 	movw	r4, #11608	@ 0x2d58
+  16:	f6c0 0033 	movt	r0, #2099	@ 0x833
+  1a:	f2c0 6107 	movt	r1, #1543	@ 0x607
+  1e:	2201      	movs	r2, #1
+  20:	462b      	mov	r3, r5
+  22:	f2c1 4423 	movt	r4, #5155	@ 0x1423
+  26:	f7ff fffe 	bl	0 <ext_08309260>
+  2a:	f06f 0103 	mvn.w	r1, #3
+  2e:	4626      	mov	r6, r4
+  30:	f8d6 00a4 	ldr.w	r0, [r6, #164]	@ 0xa4
+  34:	42a8      	cmp	r0, r5
+  36:	d007      	beq.n	48 <find_table_entry__08210a60+0x48>
+  38:	39ac      	subs	r1, #172	@ 0xac
+  3a:	f511 7f2d 	cmn.w	r1, #692	@ 0x2b4
+  3e:	f106 06ac 	add.w	r6, r6, #172	@ 0xac
+  42:	d1f5      	bne.n	30 <find_table_entry__08210a60+0x30>
+  44:	4620      	mov	r0, r4
+  46:	e009      	b.n	5c <find_table_entry__08210a60+0x5c>
+  48:	2400      	movs	r4, #0
+  4a:	1d30      	adds	r0, r6, #4
+  4c:	424b      	negs	r3, r1
+  4e:	2100      	movs	r1, #0
+  50:	22a0      	movs	r2, #160	@ 0xa0
+  52:	7034      	strb	r4, [r6, #0]
+  54:	f7ff fffe 	bl	0 <ext_0820e48e>
+  58:	f8c6 40a4 	str.w	r4, [r6, #164]	@ 0xa4
+  5c:	f85d bb04 	ldr.w	fp, [sp], #4
+  60:	bdf0      	pop	{r4, r5, r6, r7, pc}
