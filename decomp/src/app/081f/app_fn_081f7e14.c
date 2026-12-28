@@ -1,20 +1,16 @@
 /*
- * app_fn_081f7e14 -- S865 stock function at 0x081F7E14.
+ * app_fn_081F7E14 -- S865 stock function at 0x081f7e14.
  *
- * C conversion (Task FR, 2026-12-20) -- promoted to C-semantic
- * under the no-assembly rule. Acceptance is behavioural
- * equivalence on the emulator differential runner, NOT byte
- * identity.
- * Proof (ae2_probe ladder + verify_band coverage adjudication,
- * fresh Task FR run, 2026-12-20): byte ladder across GCC
- * 13.2.1 / GCC 15.2.1 / system clang / LLVM-ET 19.1.5 at
- * -Os/-O2/-O1/-O0 (no byte-identical build); semantic PASS
- * (gcc13@-Os, 32 seeded cases, probe) and
- * extended differential PASS (128 seeded cases); block
- * coverage 4/4 (full). Pool-relocation class: the literal-pool word lies outside the census span; the faithful VMA runner's verdict decides (Task FQ conviction, ae2_probe pool retry).
- * Candidate generated locally by tools/gen_band.py (sim backend);
- * source of record for the proof is
- * cwork/fp-band1/sim/fn_081f7e14__081f7e14.c.
+ * Task IJ6 (2026-12-28) readability rewrite of the shipped
+ * gen_band register-machine render: behaviour transcribed
+ * block by block. The render's frame spill slots are dead,
+ * so no frame is retained. A table-driven checksum loop
+ * runs the entry accumulator over the buffer bytes
+ * through the table at 0x0830F40C; the result byte packs
+ * two nibble lookups from the table at 0x0830F3FC. The
+ * entry a3 is overwritten before it is read.
+ * Proof is the fw-opt adjudication of this source (see
+ * RESULTS-IJ6 / adjudication-ij6.json).
  */
 #include <stdint.h>
 #include <stddef.h>
@@ -47,57 +43,17 @@ static inline __attribute__((always_inline)) uint32_t sh_ror(uint32_t v, uint32_
     m = n & 31u;
     if (m == 0) { _shc = (int)((v >> 31) & 1u); return v; }
     v = (v >> m) | (v << (32 - m)); _shc = (int)((v >> 31) & 1u); return v; }
-uint32_t fn_081f7e14(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t fn_081f7e14(uint32_t buf, uint32_t len, uint32_t crc, uint32_t arg3)
 {
-    uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
-    uint32_t r4 = 0;
-    uint32_t r5 = 0;
-    uint32_t r6 = 0;
-    uint32_t r7 = 0;
-    uint32_t r8 = 0;
-    uint32_t r9 = 0;
-    uint32_t r10 = 0;
-    uint32_t r11 = 0;
-    uint32_t r12 = 0;
-    uint32_t lr_ = 0, _res = 0;
-    uintptr_t _ea = 0; (void)_ea;
-    int fN = 0, fZ = 0, fC = 0, fV = 0;
-    int fpN = 0, fpZ = 0, fpC = 0, fpV = 0;
-    uint8_t _frame[2048];
-    for (volatile uint8_t *_p = _frame; _p < _frame + 1024; _p++) *_p = 0;
-    (void)_frame; (void)lr_;
-    goto L081f7e14;
-L081f7e14:
-    *(uint32_t *)(_frame + 1016) = r4;
-    *(uint32_t *)(_frame + 1020) = lr_;
-    r3 = 0x0830F40Cu;
-    r1 = r1 + r0;
-L081f7e1a:
-    { int64_t _d = (int64_t)(r0) - (r1);
-      _res = (uint32_t)_d; fC = (_d >= 0);
-      fV = (int)((((r0) ^ (r1)) & ((r0) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    if (!fZ) goto L081f7e32;
-L081f7e1e:
-    r3 = 0x0830F3FCu;
-    r1 = (r2 & 0x0000000Fu);
-    r2 = sh_lsr(r2, 0x00000004u);
-    _res = r2;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    if (_shc >= 0) fC = _shc;
-    r1 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r3 + r1));
-    r0 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r3 + r2));
-    r0 = (r0 | sh_lsl(r1, 4u));
-    r0 = r0 & 0xFFu;
-    r4 = *(uint32_t *)(_frame + 1016);
-    return r0;
-L081f7e32:
-    r4 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r0));
-    r0 += 1;
-    r2 = (r2 ^ r4);
-    _res = r2;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r2 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r3 + r2));
-    goto L081f7e1a;
-    return r0;
+    (void)arg3;
+    uint32_t end = buf + len;
+    uint32_t p = buf;
+    while (p != end) {
+        crc = *(volatile uint8_t *)(uintptr_t)(0x0830F40Cu +
+                (crc ^ *(volatile uint8_t *)(uintptr_t)p));
+        p += 1;
+    }
+    uint32_t lo = *(volatile uint8_t *)(uintptr_t)(0x0830F3FCu + (crc & 0xFu));
+    uint32_t hi = *(volatile uint8_t *)(uintptr_t)(0x0830F3FCu + (crc >> 4));
+    return (hi | (lo << 4)) & 0xFFu;
 }
