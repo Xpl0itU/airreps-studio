@@ -38,6 +38,22 @@ export function pairFacts(session: Session | null): PairFacts {
 export const modelUnread = (session: Session): boolean =>
   session.chipset === "yfy" && pairFacts(session).project === null;
 
+/**
+ * Boards the maker's own server has no file for, whatever version it is asked about (checked
+ * 2026-12-28). Their owners are told so instead of being sent there. Exactly as the earbuds say it.
+ */
+const NOTHING_FROM_THE_MAKER: Partial<PairFacts>[] = [
+  { huilianProductMode: "H2S Ultra." },
+  { hrDeviceType: "A5G_HZ_G23_M05_ST" },
+];
+
+export function makerHasNothing(session: Session | null): boolean {
+  const { hrDeviceType, huilianProductMode } = pairFacts(session);
+  return NOTHING_FROM_THE_MAKER.some((board) =>
+    board.hrDeviceType ? board.hrDeviceType === hrDeviceType : board.huilianProductMode === huilianProductMode,
+  );
+}
+
 /** Whether a catalog build is made for the connected earbuds. The rule itself is in `lib/fota`. */
 export function fitsPair(session: Session | null, entry: CommunityFirmwareEntry): boolean {
   const facts = pairFacts(session);

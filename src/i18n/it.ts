@@ -2416,6 +2416,8 @@ export const IT: Dictionary = {
     "Ultima versione installata da Studio su questi auricolari: {name} ({date}).",
   "fw.status.none": "Non c’è ancora una versione AirReps per questi auricolari",
   "fw.status.noneBody": "Studio offre solo versioni fatte proprio per il tuo modello.",
+  "fw.status.noneAnywhere":
+    "Nemmeno il server del produttore ha un aggiornamento proprio per questi auricolari. Non ti manca nulla: “Comandi” e “Suono” funzionano anche senza.",
   "fw.status.noneBodyMaker":
     "Studio offre solo versioni fatte proprio per il tuo modello. Il produttore potrebbe avere un suo aggiornamento. Controlla il server del produttore.",
   "fw.unread.title": "Studio non è riuscito a leggere di che modello si tratta",

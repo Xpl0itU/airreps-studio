@@ -30,7 +30,7 @@ import { BuildBenefits } from "./BuildBenefits";
 import { BuildDetails } from "./BuildDetails";
 import { buildLabel, olderBase, shortVersion } from "./builds";
 import { ChimeAudition } from "./ChimeAudition";
-import { modelUnread, pairFacts, resetsText, updatesEraseSounds } from "./compatible";
+import { makerHasNothing, modelUnread, pairFacts, resetsText, updatesEraseSounds } from "./compatible";
 import { longDate } from "./dates";
 import { FirmwareAdvisories } from "./FirmwareAdvisories";
 import "./firmware.css";
@@ -157,9 +157,11 @@ function Recommended({
                 ? "firmware.officialWipesSounds"
                 : state !== "none"
                   ? "fw.status.chooseBody"
-                  : hasMaker
-                    ? "fw.status.noneBodyMaker"
-                    : "fw.status.noneBody",
+                  : makerHasNothing(session)
+                    ? "fw.status.noneAnywhere"
+                    : hasMaker
+                      ? "fw.status.noneBodyMaker"
+                      : "fw.status.noneBody",
           )}
         </p>
         {guided && <S52Offer build={guided} noted={noted} locked={locked} onChoose={onChoose} />}

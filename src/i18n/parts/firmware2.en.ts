@@ -37,6 +37,8 @@ export const FIRMWARE2_EN = {
   "fw.status.lastInstalled": "Studio last installed {name} on these earbuds, on {date}.",
   "fw.status.none": "There is no AirReps version for these earbuds yet",
   "fw.status.noneBody": "Studio only offers versions made for exactly your model.",
+  "fw.status.noneAnywhere":
+    "The maker’s server has no update for exactly these earbuds either. Nothing is missing: Controls and Sound work without one.",
   "fw.status.noneBodyMaker":
     "Studio only offers versions made for exactly your model. The maker may have an update of its own. Check the maker’s server.",
   "fw.unread.title": "Studio could not read which model this is",

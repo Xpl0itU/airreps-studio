@@ -2346,6 +2346,8 @@ export const VI: Dictionary = {
     "Phiên bản gần nhất Studio cài cho tai nghe này là {name}, vào ngày {date}.",
   "fw.status.none": "Chưa có phiên bản AirReps cho tai nghe này",
   "fw.status.noneBody": "Studio chỉ cung cấp những phiên bản dành cho đúng mẫu tai nghe của bạn.",
+  "fw.status.noneAnywhere":
+    "Máy chủ của nhà sản xuất cũng không có bản cập nhật nào dành cho đúng tai nghe này. Bạn không thiếu gì cả: “Điều khiển” và “Âm thanh” vẫn hoạt động mà không cần cập nhật.",
   "fw.status.noneBodyMaker":
     "Studio chỉ cung cấp những phiên bản dành cho đúng mẫu tai nghe của bạn. Nhà sản xuất có thể có bản cập nhật riêng. Hãy kiểm tra máy chủ của nhà sản xuất.",
   "fw.unread.title": "Studio không đọc được đây là mẫu tai nghe nào",

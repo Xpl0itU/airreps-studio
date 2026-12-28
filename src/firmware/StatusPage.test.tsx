@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { I18nProvider } from "../i18n";
-import type { YfySession } from "../session";
+import type { Session, YfySession } from "../session";
 import type { ChimePlayer } from "../useChimePlayer";
 import { OFFERED_FIRMWARES, SUPPORTED_MODELS } from "../lib/models";
 import { tigerBuilderDemo } from "../testing/demo";
@@ -38,7 +38,7 @@ const twoBuilds = (session: YfySession) => {
   return [official, ours];
 };
 
-const page = (session: YfySession, check: InstalledCheck | null = null, canInstall = true) =>
+const page = (session: Session, check: InstalledCheck | null = null, canInstall = true) =>
   text(
     renderToStaticMarkup(
       <I18nProvider initialLocale="en">
@@ -281,5 +281,28 @@ describe("the way to an update", () => {
     const html = page(session, null, false);
     expect(html).not.toContain(en["fw.status.get"]);
     expect(html).toContain(en["fw.status.notHere"]);
+  });
+});
+
+describe("earbuds nobody has an update for", () => {
+  const huilian = (productModel: string) =>
+    ({ id: 1, kind: "webserial", chipset: "huilian", info: { productModel, firmwareVersion: "2407161631" } }) as unknown as Session;
+  const hr = (otaVersion: string) =>
+    ({ id: 1, kind: "webserial", chipset: "hr", info: { otaVersion, firmwareVersion: null } }) as unknown as Session;
+  const body = (session: Session) =>
+    (["fw.status.noneAnywhere", "fw.status.noneBody", "fw.status.noneBodyMaker"] as const).filter((key) =>
+      page(session).includes(en[key]),
+    );
+
+  it("says so instead of sending them to the maker's server", () => {
+    expect(body(huilian("H2S Ultra."))).toEqual(["fw.status.noneAnywhere"]);
+    expect(body(hr("A5G_HZ_G23_M05_ST_001_20250912"))).toEqual(["fw.status.noneAnywhere"]);
+  });
+
+  it("claims nothing about other boards", () => {
+    expect(body(huilian("H2S Turbo"))).not.toContain("fw.status.noneAnywhere");
+    expect(body(hr("A5G_HZ_G23_M06_ST_001_20250912"))).not.toContain("fw.status.noneAnywhere");
+    // The same name without the dot has files.
+    expect(body(huilian("H2S Ultra"))).toEqual([]);
   });
 });
