@@ -8,15 +8,15 @@
 #![no_std]
 
 extern "C" {
-    fn ext_081ff8f0(a0: u32, a1: u32, a2: u32, a3: u32) -> u32;
-    fn ext_0820c1e6(a0: u32, a1: u32, a2: u32, a3: u32) -> u32;
-    fn ext_0821f59c(a0: u32, a1: u32, a2: u32, a3: u32) -> u32;
-    fn ext_08221b84(a0: u32, a1: u32, a2: u32, a3: u32) -> u32;
-    fn ext_08309260(a0: u32, a1: u32, a2: u32, a3: u32) -> u32;
+    fn ext_081ff8f0(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_0820c1e6(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_0821f59c(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08221b84(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
-pub extern "C" fn fn_08201074(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
+pub extern "C" fn fn_08201074(count: u32, a1: u32, a2: u32, a3: u32) -> u32 {
     const G: u32 = 0x14231F4C;
     // The C's _frame[2048] stack area ([u32; 512] here),
     // first 1024 bytes zeroed with the C's volatile loop;
@@ -31,24 +31,24 @@ pub extern "C" fn fn_08201074(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
             core::ptr::write_volatile(p, 0);
             p = p.add(1);
         }
-        let t = ext_08221b84(a0, a1, a2, a3);
+        let t = ext_08221b84(count, a1, a2, a3);
         let w1 = core::ptr::read_volatile(G as *const u32);
         let b1 = core::ptr::read_volatile((w1 + 1) as *const u8) as u32;
-        core::ptr::write_volatile(fp.add(980) as *mut u32, a0);
+        core::ptr::write_volatile(fp.add(980) as *mut u32, count);
         core::ptr::write_volatile(fp.add(984) as *mut u32, b1);
         let w2 = core::ptr::read_volatile(0x14231F50 as *const u32);
         let b0 = core::ptr::read_volatile(w2 as *const u8) as u32;
         core::ptr::write_volatile(fp.add(976) as *mut u32, b0);
         let mut ret = ext_08309260(0x08338C50, 0x060610CD, 4, t);
-        if a0 > 3 {
+        if count > 3 {
             return ret;
         }
         core::ptr::write_volatile(fp.add(996) as *mut u32, 0);
         core::ptr::write_volatile(fp.add(1000) as *mut u32, 0);
         core::ptr::write_volatile(fp.add(1004) as *mut u32, 0);
-        let idx = a0.wrapping_add(1);
+        let idx = count.wrapping_add(1);
         let mut cnt: u32 = 1;
-        let mut arg3 = a0.wrapping_sub(3);
+        let mut arg3 = count.wrapping_sub(3);
         while cnt != idx {
             let u = ext_0821f59c(cnt, 0x060610CD, 4, arg3);
             if u == 0 {

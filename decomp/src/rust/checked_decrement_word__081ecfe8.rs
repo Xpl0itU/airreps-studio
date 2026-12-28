@@ -8,26 +8,26 @@
 #![no_std]
 
 extern "C" {
-    fn ext_0823ac40(a0: u32, a1: u32, a2: u32, a3: u32) -> u32;
+    fn ext_0823ac40(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
-pub extern "C" fn fn_081ecfe8(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
-    if a0 == 0 || a1 == 0 || a2 == 0 {
+pub extern "C" fn checked_decrement_word__081ecfe8(fwd0: u32, fwd1: u32, counter_ptr: u32, flag_arg: u32) -> u32 {
+    if fwd0 == 0 || fwd1 == 0 || counter_ptr == 0 {
         return 3;
     }
-    if a3 != 0 {
+    if flag_arg != 0 {
         return 2;
     }
     // FFI call: the chain binds ext_0823ac40 to the stock
     // callee; the call itself is the unsafe boundary.
-    let ret = unsafe { ext_0823ac40(a0, a1, a2, a3) };
+    let ret = unsafe { ext_0823ac40(fwd0, fwd1, counter_ptr, flag_arg) };
     if ret != 0 {
         return 1;
     }
     // Volatile word access through the caller-supplied
-    // address in a2, exactly as the C performs it.
-    let p = a2 as *mut u32;
+    // address in counter_ptr, exactly as the C performs it.
+    let p = counter_ptr as *mut u32;
     unsafe {
         let w = core::ptr::read_volatile(p);
         core::ptr::write_volatile(p, w.wrapping_sub(0x1000));

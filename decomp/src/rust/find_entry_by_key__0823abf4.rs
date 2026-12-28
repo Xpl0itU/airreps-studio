@@ -8,11 +8,11 @@
 #![no_std]
 
 extern "C" {
-    fn ext_0830a300(a0: u32, a1: u32, a2: u32, a3: u32) -> u32;
+    fn ext_0830a300(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
-pub extern "C" fn fn_0823abf4(a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
+pub extern "C" fn find_entry_by_key__0823abf4(key: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
     // Volatile loads through the table pointer, as the C
     // performs them; the FFI call is the unsafe boundary.
     let tbl = unsafe { core::ptr::read_volatile(0x14239D08 as *const u32) };
@@ -23,7 +23,7 @@ pub extern "C" fn fn_0823abf4(a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
         }
         let at = tbl.wrapping_add(0x12 * i);
         let b = unsafe { core::ptr::read_volatile(at as *const u8) } as u32;
-        if b == a0 {
+        if b == key {
             return at;
         }
         if b == 0xFF {
@@ -31,6 +31,6 @@ pub extern "C" fn fn_0823abf4(a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
         }
         i = i.wrapping_add(1);
     }
-    unsafe { ext_0830a300(0x083392C4, 0x0609CF30, 1, a0) };
+    unsafe { ext_0830a300(0x083392C4, 0x0609CF30, 1, key) };
     0
 }

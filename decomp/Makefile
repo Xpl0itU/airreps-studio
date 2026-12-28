@@ -28,3 +28,25 @@ harness: segment-865 segment-705 segment-605
 	done
 
 verify: segment-865 segment-705 segment-605 harness
+
+# Task IR: set-wide build check for the Rust ports.
+# Every src/rust/*.rs is a standalone no_std crate root;
+# each must compile to an object for the CM4 target
+# under the pilot's recorded rustc configuration.
+# Scratch objects only — nothing here enters the
+# segment build (pilot scope limit, RESULTS-IR §2).
+RUSTC ?= $(firstword $(wildcard ../../.cargo/bin/rustc) rustc)
+.PHONY: rust
+rust:
+	@mkdir -p build/rust-check
+	@for f in src/rust/*.rs; do \
+	  echo "== rust $$f =="; \
+	  $(RUSTC) --edition 2021 --crate-type lib \
+	    --target thumbv7em-none-eabi \
+	    -C opt-level=s -C target-cpu=cortex-m4 \
+	    -C codegen-units=1 -C panic=abort \
+	    -C overflow-checks=off -C debuginfo=0 \
+	    --emit obj -o build/rust-check/$$(basename $$f .rs).o \
+	    $$f || exit 1; \
+	done
+	@echo "rust: all ports compile"

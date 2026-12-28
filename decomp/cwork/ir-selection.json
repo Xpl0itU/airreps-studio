@@ -24,7 +24,8 @@
   "symbol": "fn_081eaea8",
   "build": "gcc13@-Os",
   "form": "C-semantic",
-  "tranche": "ij3"
+  "tranche": "ij3",
+  "rs_symbol": "init_entry_table__081eaea8"
  },
  {
   "address": "0x081ecfe8",
@@ -33,7 +34,8 @@
   "symbol": "fn_081ecfe8",
   "build": "gcc13@-Os",
   "form": "C-semantic",
-  "tranche": "ij2"
+  "tranche": "ij2",
+  "rs_symbol": "checked_decrement_word__081ecfe8"
  },
  {
   "address": "0x081f3aa4",
@@ -69,7 +71,8 @@
   "symbol": "fn_0820c358",
   "build": "gcc13@-Os",
   "form": "C-semantic",
-  "tranche": "ij"
+  "tranche": "ij",
+  "rs_symbol": "build_and_send_message__0820c358"
  },
  {
   "address": "0x0823abf4",
@@ -78,7 +81,8 @@
   "symbol": "fn_0823abf4",
   "build": "gcc13@-Os",
   "form": "C-semantic",
-  "tranche": "ij"
+  "tranche": "ij",
+  "rs_symbol": "find_entry_by_key__0823abf4"
  },
  {
   "address": "0x0823ba54",
@@ -96,7 +100,8 @@
   "symbol": "fn_082476bc",
   "build": "gcc13@-Os",
   "form": "C-semantic",
-  "tranche": "ij3"
+  "tranche": "ij3",
+  "rs_symbol": "gather_copy_records__082476bc"
  },
  {
   "address": "0x0825c210",
@@ -105,7 +110,8 @@
   "symbol": "fn_0825c210",
   "build": "gcc13@-Os",
   "form": "C-semantic",
-  "tranche": "ij"
+  "tranche": "ij",
+  "rs_symbol": "build_and_send_two_messages__0825c210"
  },
  {
   "address": "0x08265674",
@@ -204,7 +210,8 @@
   "symbol": "fn_082d4e24",
   "build": "gcc13@-Os",
   "form": "C-semantic",
-  "tranche": "ij3"
+  "tranche": "ij3",
+  "rs_symbol": "lookup_code__082d4e24"
  },
  {
   "address": "0x082de898",
@@ -249,7 +256,8 @@
   "symbol": "fn_08339684",
   "build": "gcc13@-Os",
   "form": "C-semantic",
-  "tranche": "ij2"
+  "tranche": "ij2",
+  "rs_symbol": "read_field_by_index__08339684"
  },
  {
   "address": "0x08355554",

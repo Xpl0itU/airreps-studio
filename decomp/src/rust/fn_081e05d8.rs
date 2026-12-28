@@ -8,19 +8,19 @@
 #![no_std]
 
 extern "C" {
-    fn ext_081df5e0(a0: u32, a1: u32, a2: u32, a3: u32) -> u32;
-    fn ext_081df604(a0: u32, a1: u32, a2: u32, a3: u32) -> u32;
-    fn ext_081df6e0(a0: u32, a1: u32, a2: u32, a3: u32) -> u32;
-    fn ext_081e18ac(a0: u32, a1: u32, a2: u32, a3: u32) -> u32;
-    fn ext_08309260(a0: u32, a1: u32, a2: u32, a3: u32) -> u32;
+    fn ext_081df5e0(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_081df604(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_081df6e0(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_081e18ac(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
-pub extern "C" fn fn_081e05d8(a0: u32, a1: u32, a2: u32, _a3: u32) -> u32 {
+pub extern "C" fn fn_081e05d8(default_ret: u32, obj: u32, a2: u32, _a3: u32) -> u32 {
     // The C's _frame[2048] stack area ([u32; 512] here,
     // 4-aligned by construction), first 1024 bytes zeroed
     // with the C's volatile loop; every access below is a
-    // raw-pointer access into it or through a1/G, exactly
+    // raw-pointer access into it or through obj/G, exactly
     // as the C does. FFI calls: the chain binds each ext_
     // name to the stock callee.
     let mut frame = core::mem::MaybeUninit::<[u32; 512]>::uninit();
@@ -32,17 +32,17 @@ pub extern "C" fn fn_081e05d8(a0: u32, a1: u32, a2: u32, _a3: u32) -> u32 {
             p = p.add(1);
         }
         core::ptr::write_volatile(fp.add(992) as *mut u32, a2);
-        if a1 == 0 {
-            return a0;
+        if obj == 0 {
+            return default_ret;
         }
         if a2 == 0 {
-            return a0;
+            return default_ret;
         }
-        if core::ptr::read_volatile((a1 + 4) as *const u32) != 0 {
-            return a0;
+        if core::ptr::read_volatile((obj + 4) as *const u32) != 0 {
+            return default_ret;
         }
-        if (core::ptr::read_volatile((a1 + 260) as *const u32) & 0x300) == 0 {
-            return a0;
+        if (core::ptr::read_volatile((obj + 260) as *const u32) & 0x300) == 0 {
+            return default_ret;
         }
         const G: u32 = 0x1420A904;
         core::ptr::write_volatile(fp.add(984) as *mut u32, 4);
@@ -71,7 +71,7 @@ pub extern "C" fn fn_081e05d8(a0: u32, a1: u32, a2: u32, _a3: u32) -> u32 {
             c2 = a2;
             c3 = w336;
         }
-        let mut ret = a0;
+        let mut ret = default_ret;
         let e0 = core::ptr::read_volatile(fp.add(984) as *const u32);
         if e0 != 0x16 {
             let t = ext_081df5e0(e0, c1, c2, c3);

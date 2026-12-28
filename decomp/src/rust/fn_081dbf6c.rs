@@ -8,10 +8,10 @@
 #![no_std]
 
 extern "C" {
-    fn ext_081db8ac(a0: u32, a1: u32, a2: u32, a3: u32) -> u32;
-    fn ext_081db9f0(a0: u32, a1: u32, a2: u32, a3: u32) -> u32;
-    fn ext_081dba0c(a0: u32, a1: u32, a2: u32, a3: u32) -> u32;
-    fn ext_08309260(a0: u32, a1: u32, a2: u32, a3: u32) -> u32;
+    fn ext_081db8ac(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_081db9f0(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_081dba0c(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]

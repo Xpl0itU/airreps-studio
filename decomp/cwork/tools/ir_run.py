@@ -21,7 +21,13 @@ Usage:
   ir_run.py <selection.json> <table.json>
 Selection rows: {address, size, source, symbol, build,
 form} (source/build/form from the ledger + size-ledger
-resolution, as in RESULTS-IR §4).
+resolution, as in RESULTS-IR §4). Optional per-row
+`rs_symbol`: the Rust port's entry symbol —
+`fn_<addr8>` or `<descriptive_snake>__<addr8>` under
+the maintainer's naming rule (RESULTS-IR §2). The
+baseline leg always uses `symbol` (the C tree's entry
+name); the variant leg uses `rs_symbol` and reads
+src/rust/<rs_symbol>.rs. Defaults to `symbol`.
 """
 import json
 import subprocess
@@ -69,8 +75,10 @@ def main():
     for rec in sel:
         addr = rec["address"]
         symbol = rec["symbol"]
-        rs_rel = f"src/rust/{symbol}.rs"
+        rs_symbol = rec.get("rs_symbol") or symbol
+        rs_rel = f"src/rust/{rs_symbol}.rs"
         row = {"address": addr, "symbol": symbol,
+               "rs_symbol": rs_symbol,
                "size": rec["size"], "build": rec["build"],
                "standing": rec["form"], "tranche": rec.get("tranche")}
         base, err, dt = run_driver(C_DRIVER, addr, rec["size"],
@@ -99,7 +107,7 @@ def main():
                   flush=True)
             continue
         var, err, dt = run_driver(RS_DRIVER, addr, rec["size"],
-                                  rs_rel, rec["build"], symbol)
+                                  rs_rel, rec["build"], rs_symbol)
         row["variant_secs"] = dt
         if var is None:
             if any(w in (err or "").lower() for w in DAEMON_WORDS):

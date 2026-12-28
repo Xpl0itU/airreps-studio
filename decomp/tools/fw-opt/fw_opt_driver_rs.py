@@ -35,6 +35,25 @@ Usage:
   fw_opt_driver_rs.py <addr> <size> <source-rel-to-decomp> \
       <semantic-build> <entry-symbol>
 Emits exactly one flat JSON object on stdout.
+
+Symbol naming (Task IR, maintainer's naming rule,
+2026-12-28): a port's entry symbol is either
+`fn_<addr8>` (no evidence-supported descriptive name —
+counted unnamed in RESULTS-IR) or
+`<descriptive_snake>__<addr8>` — descriptive part from
+the C source's behaviour/call context only, address
+suffix retained so the record is derivable from the
+name alone. The chain's inline symbol derivation
+(gi_formed.adjudicate_sized) reads C source text and
+cannot see a Rust entry, so for `.rs` candidates
+rs_compile_candidate substitutes the entry symbol this
+driver was invoked with (RS_ENTRY_SYMBOL, set from
+argv in main) for the chain-derived default. The
+substitution is verified in RESULTS-IR §3: a
+descriptive-named port holds its standing exactly
+through this driver, and invoking the driver with a
+symbol the source does not export is refused by
+_link_extract (empty entry section), never verdicted.
 """
 import json
 import re
@@ -167,12 +186,19 @@ def _prefixed_obj(cfg, obj, symbol, tag):
 
 _orig_compile_candidate = ft.compile_candidate
 
+# The entry symbol this driver was invoked with (set in
+# main from argv). For .rs candidates it replaces the
+# chain-derived symbol, which targets C source text.
+RS_ENTRY_SYMBOL = None
+
 
 def rs_compile_candidate(cfg, src, opt, symbol, addr, span,
                           tag):
     if Path(src).suffix != ".rs":
         return _orig_compile_candidate(cfg, src, opt, symbol,
                                        addr, span, tag)
+    if RS_ENTRY_SYMBOL is not None:
+        symbol = RS_ENTRY_SYMBOL
     obj = rust_compile(cfg, Path(src), opt, tag)
     if _uses_float(Path(src)):
         _check_fp_libcalls_rs(cfg, obj, addr)
@@ -205,6 +231,8 @@ def verdict_of(res):
 
 def main():
     addr_s, size_s, src_rel, build, symbol = sys.argv[1:6]
+    global RS_ENTRY_SYMBOL
+    RS_ENTRY_SYMBOL = symbol
     size = int(size_s)
     src = DECOMP / src_rel
     img = ft.IMAGE.read_bytes()

@@ -8,7 +8,7 @@
 #![no_std]
 
 #[no_mangle]
-pub extern "C" fn fn_082476bc(a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
+pub extern "C" fn gather_copy_records__082476bc(dst_base: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
     const G: u32 = 0x1423AD10;
     // Volatile accesses through caller-derived addresses,
     // as the C performs them. The word/halfword accesses
@@ -17,20 +17,20 @@ pub extern "C" fn fn_082476bc(a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
     // are done with read/write_unaligned here, which has
     // the same memory effect — the harness observes
     // memory, not access granularity.
-    let b147 = unsafe { core::ptr::read_volatile((G + 147) as *const u8) } as u32;
-    if b147 != 0x18 {
+    let count = unsafe { core::ptr::read_volatile((G + 147) as *const u8) } as u32;
+    if count != 0x18 {
         return 0;
     }
-    let b146 = unsafe { core::ptr::read_volatile((G + 146) as *const u8) } as u32;
-    let mut n = b146.wrapping_add(0x17);
-    let mut dst = a0.wrapping_add(0x90);
-    while dst != a0 {
-        // The C's (int32_t)n % (int32_t)b147, with b147
+    let index_seed = unsafe { core::ptr::read_volatile((G + 146) as *const u8) } as u32;
+    let mut n = index_seed.wrapping_add(0x17);
+    let mut dst = dst_base.wrapping_add(0x90);
+    while dst != dst_base {
+        // The C's (int32_t)n % (int32_t)count, with count
         // known 0x18 here; checked_rem is total (no panic
         // path for the unreachable zero-divisor case) and
         // equal on every reachable input.
-        let rem = ((n as i32).checked_rem(b147 as i32).unwrap_or(0) as u32) & 0xFF;
-        let src = G.wrapping_add(6 * rem);
+        let src_index = ((n as i32).checked_rem(count as i32).unwrap_or(0) as u32) & 0xFF;
+        let src = G.wrapping_add(6 * src_index);
         n = n.wrapping_sub(1);
         unsafe {
             let w = core::ptr::read_unaligned((src + 2) as *const u32);
@@ -40,5 +40,5 @@ pub extern "C" fn fn_082476bc(a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
         }
         dst = dst.wrapping_sub(6);
     }
-    b147
+    count
 }

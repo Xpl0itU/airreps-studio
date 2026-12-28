@@ -8,14 +8,14 @@
 #![no_std]
 
 extern "C" {
-    fn ext_082665c0(a0: u32, a1: u32, a2: u32, a3: u32) -> u32;
-    fn ext_0826f6b4(a0: u32, a1: u32, a2: u32, a3: u32) -> u32;
-    fn ext_08309260(a0: u32, a1: u32, a2: u32, a3: u32) -> u32;
-    fn ext_08309de0(a0: u32, a1: u32, a2: u32, a3: u32) -> u32;
+    fn ext_082665c0(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_0826f6b4(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309de0(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
-pub extern "C" fn fn_0820c358(a0: u32, a1: u32, _a2: u32, a3: u32) -> u32 {
+pub extern "C" fn build_and_send_message__0820c358(dest: u32, field_byte: u32, _a2: u32, ctx: u32) -> u32 {
     // The C's 24-byte stack buffer, 4-aligned here by
     // construction ([u32; 6]); only raw-pointer accesses
     // below touch it, exactly as the C does.
@@ -31,10 +31,10 @@ pub extern "C" fn fn_0820c358(a0: u32, a1: u32, _a2: u32, a3: u32) -> u32 {
             zp = zp.add(1);
         }
         let bufaddr = bp as u32;
-        core::ptr::write(bp.add(15), a1 as u8);
-        ext_082665c0(bufaddr.wrapping_add(0x14), 0, 0x1C, a3);
-        ext_08309260(0x08338924, 0x06070B73, 1, a1 & 0xFF);
-        if a0 == 0 {
+        core::ptr::write(bp.add(15), field_byte as u8);
+        ext_082665c0(bufaddr.wrapping_add(0x14), 0, 0x1C, ctx);
+        ext_08309260(0x08338924, 0x06070B73, 1, field_byte & 0xFF);
+        if dest == 0 {
             return 0x03FFFFF1;
         }
         core::ptr::write(bp.add(18), 0x1B);
@@ -44,7 +44,7 @@ pub extern "C" fn fn_0820c358(a0: u32, a1: u32, _a2: u32, a3: u32) -> u32 {
         core::ptr::write(bp.add(16) as *mut u16, 4u16);
         let b = core::ptr::read(bp.add(15)) as u32;
         core::ptr::write(bp as *mut u32, b);
-        ext_08309260(0x08338924, 0x06070BC6, 2, a0);
-        ext_0826f6b4(a0, bufaddr.wrapping_add(0x10), 2, a0)
+        ext_08309260(0x08338924, 0x06070BC6, 2, dest);
+        ext_0826f6b4(dest, bufaddr.wrapping_add(0x10), 2, dest)
     }
 }
