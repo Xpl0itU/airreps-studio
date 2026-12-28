@@ -1,0 +1,90 @@
+{
+ "tool": "ir_run",
+ "rows": [
+  {
+   "address": "0x0823ba54",
+   "symbol": "fn_0823ba54",
+   "size": 88,
+   "build": "gcc13@-Os",
+   "standing": "C-semantic",
+   "tranche": "ij3",
+   "baseline_secs": 5.6,
+   "baseline": {
+    "address": "0x0823ba54",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 36,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 3,
+    "blocks_covered": 3,
+    "cand_text_bytes": 148,
+    "orig_bytes": 88,
+    "secs": 4.9,
+    "secs_adjudicate": 4.9
+   },
+   "variant_secs": 7.9,
+   "variant": {
+    "address": "0x0823ba54",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 36,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 3,
+    "blocks_covered": 3,
+    "cand_text_bytes": 152,
+    "orig_bytes": 88,
+    "secs": 7.5,
+    "secs_adjudicate": 7.4
+   },
+   "decision": "keep",
+   "delta_text_bytes": 4
+  },
+  {
+   "address": "0x082476bc",
+   "symbol": "fn_082476bc",
+   "size": 74,
+   "build": "gcc13@-Os",
+   "standing": "C-semantic",
+   "tranche": "ij3",
+   "baseline_secs": 4.7,
+   "baseline": {
+    "address": "0x082476bc",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 30,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 6,
+    "blocks_covered": 6,
+    "cand_text_bytes": 92,
+    "orig_bytes": 74,
+    "secs": 3.4,
+    "secs_adjudicate": 3.2
+   },
+   "variant_secs": 6.7,
+   "variant": {
+    "address": "0x082476bc",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 30,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 6,
+    "blocks_covered": 6,
+    "cand_text_bytes": 110,
+    "orig_bytes": 74,
+    "secs": 5.2,
+    "secs_adjudicate": 4.8
+   },
+   "decision": "keep",
+   "delta_text_bytes": 18
+  }
+ ],
+ "wall_secs": 25.0
+}
