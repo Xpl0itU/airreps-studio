@@ -1,5 +1,5 @@
 /*
- * ret_const_neg1__081e936a — S865 stock function at 0x081e936a.
+ * leaf_ldr_tst_ite_mov — S865 stock function at 0x081cc344.
  *
  * Task IJ5 (2026-12-28) readability rewrite of the shipped
  * C-byte source, under the maintainer's direction of
@@ -11,7 +11,8 @@
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t ret_const_neg1__081e936a(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t leaf_ldr_tst_ite_mov(uint32_t obj, uint32_t a1, uint32_t a2, uint32_t a3)
 {
-    return 0xffffffffu;
+    uint32_t flags = *(uint32_t *)(uintptr_t)(obj + 0x28);
+    return (flags & 0xe) == 0 ? 0xffffffffu : 0;
 }

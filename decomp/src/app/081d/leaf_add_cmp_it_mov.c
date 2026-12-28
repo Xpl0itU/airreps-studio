@@ -1,5 +1,5 @@
 /*
- * ret_const_neg1__081e937e — S865 stock function at 0x081e937e.
+ * leaf_add_cmp_it_mov — S865 stock function at 0x081df5ce.
  *
  * Task IJ5 (2026-12-28) readability rewrite of the shipped
  * C-byte source, under the maintainer's direction of
@@ -11,7 +11,11 @@
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t ret_const_neg1__081e937e(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t leaf_add_cmp_it_mov(uint32_t x, uint32_t a1, uint32_t a2, uint32_t a3)
 {
-    return 0xffffffffu;
+    uint32_t flipped = x + 0x80000000u;
+    if (flipped < 0x20000000u) {
+        x = flipped;
+    }
+    return x;
 }

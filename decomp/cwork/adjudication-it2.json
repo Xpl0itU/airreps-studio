@@ -1,4 +1,265 @@
 {
+ "0x081cc1e6": {
+  "by": "Task IT2",
+  "census_row": "0x081cc1e6",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081c/leaf_orr_orr_str_str.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol leaf_orr_orr_str_str__081cc1e6 renamed to leaf_orr_orr_str_str; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081cc200": {
+  "by": "Task IT2",
+  "census_row": "0x081cc200",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081c/leaf_movs_str_str_strb.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol leaf_movs_str_str_strb__081cc200 renamed to leaf_movs_str_str_strb; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081cc228": {
+  "by": "Task IT2",
+  "census_row": "0x081cc228",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081c/field8_store_off0xc.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol field8_store_off0xc__081cc228 renamed to field8_store_off0xc; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081cc234": {
+  "by": "Task IT2",
+  "census_row": "0x081cc234",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081c/field8_store_off0xd.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol field8_store_off0xd__081cc234 renamed to field8_store_off0xd; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081cc344": {
+  "by": "Task IT2",
+  "census_row": "0x081cc344",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081c/leaf_ldr_tst_ite_mov.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol leaf_ldr_tst_ite_mov__081cc344 renamed to leaf_ldr_tst_ite_mov; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081cc354": {
+  "by": "Task IT2",
+  "census_row": "0x081cc354",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081c/field32_load_off0x50.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol field32_load_off0x50__081cc354 renamed to field32_load_off0x50; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081ccebc": {
+  "by": "Task IT2",
+  "census_row": "0x081ccebc",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081c/leaf_cmp_b_cbz_subs.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol leaf_cmp_b_cbz_subs__081ccebc renamed to leaf_cmp_b_cbz_subs; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081cd37e": {
+  "by": "Task IT2",
+  "census_row": "0x081cd37e",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081c/leaf_cbz_cmp_b_cmp.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol leaf_cbz_cmp_b_cmp__081cd37e renamed to leaf_cbz_cmp_b_cmp; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081cd3d0": {
+  "by": "Task IT2",
+  "census_row": "0x081cd3d0",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081c/leaf_sub_ldr_str_ldr.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol leaf_sub_ldr_str_ldr__081cd3d0 renamed to leaf_sub_ldr_str_ldr; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081d035c": {
+  "by": "Task IT2",
+  "census_row": "0x081d035c",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081d/leaf_bic_bx.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol leaf_bic_bx__081d035c renamed to leaf_bic_bx; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081d0362": {
+  "by": "Task IT2",
+  "census_row": "0x081d0362",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081d/arith_orr_r0_r0_imm0x10000000.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol arith_orr_r0_r0_imm0x10000000__081d0362 renamed to arith_orr_r0_r0_imm0x10000000; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081d4bb8": {
+  "by": "Task IT2",
+  "census_row": "0x081d4bb8",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081d/leaf_cmp_b_cmp_mov.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol leaf_cmp_b_cmp_mov__081d4bb8 renamed to leaf_cmp_b_cmp_mov; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081da740": {
+  "by": "Task IT2",
+  "census_row": "0x081da740",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081d/leaf_ldr_ldrd_cmp_itee.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol leaf_ldr_ldrd_cmp_itee__081da740 renamed to leaf_ldr_ldrd_cmp_itee; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081da7c6": {
+  "by": "Task IT2",
+  "census_row": "0x081da7c6",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081d/leaf_push_ldr_ldr_add.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol leaf_push_ldr_ldr_add__081da7c6 renamed to leaf_push_ldr_ldr_add; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081da7dc": {
+  "by": "Task IT2",
+  "census_row": "0x081da7dc",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081d/leaf_push_ldr_ldr_add_2.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol leaf_push_ldr_ldr_add__081da7dc renamed to leaf_push_ldr_ldr_add_2; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081dbb10": {
+  "by": "Task IT2",
+  "census_row": "0x081dbb10",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081d/leaf_rsb_lsls_sxth_asr.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol leaf_rsb_lsls_sxth_asr__081dbb10 renamed to leaf_rsb_lsls_sxth_asr; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081df5c0": {
+  "by": "Task IT2",
+  "census_row": "0x081df5c0",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081d/leaf_cmp_it_add_bx.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol leaf_cmp_it_add_bx__081df5c0 renamed to leaf_cmp_it_add_bx; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081df5ce": {
+  "by": "Task IT2",
+  "census_row": "0x081df5ce",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081d/leaf_add_cmp_it_mov.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol leaf_add_cmp_it_mov__081df5ce renamed to leaf_add_cmp_it_mov; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081e479c": {
+  "by": "Task IT2",
+  "census_row": "0x081e479c",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081e/leaf_push_add_bx.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol leaf_push_add_bx__081e479c renamed to leaf_push_add_bx; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081e4800": {
+  "by": "Task IT2",
+  "census_row": "0x081e4800",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081e/leaf_cbnz_mov_bx_cmp.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol leaf_cbnz_mov_bx_cmp__081e4800 renamed to leaf_cbnz_mov_bx_cmp; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081e48e6": {
+  "by": "Task IT2",
+  "census_row": "0x081e48e6",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081e/leaf_subs_rsbs_adcs_bx.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol leaf_subs_rsbs_adcs_bx__081e48e6 renamed to leaf_subs_rsbs_adcs_bx; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081e48ee": {
+  "by": "Task IT2",
+  "census_row": "0x081e48ee",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081e/leaf_sub_rsbs_adcs_bx.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol leaf_sub_rsbs_adcs_bx__081e48ee renamed to leaf_sub_rsbs_adcs_bx; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081e48f8": {
+  "by": "Task IT2",
+  "census_row": "0x081e48f8",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081e/leaf_subs_cmp_ite_mov.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol leaf_subs_cmp_ite_mov__081e48f8 renamed to leaf_subs_cmp_ite_mov; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081e68e0": {
+  "by": "Task IT2",
+  "census_row": "0x081e68e0",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081e/leaf_cbz_cbz_ldrb_strb.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol leaf_cbz_cbz_ldrb_strb__081e68e0 renamed to leaf_cbz_cbz_ldrb_strb; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081e934c": {
+  "by": "Task IT2",
+  "census_row": "0x081e934c",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081e/leaf_cmp_b_subs_cmp.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol leaf_cmp_b_subs_cmp__081e934c renamed to leaf_cmp_b_subs_cmp; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081e936a": {
+  "by": "Task IT2",
+  "census_row": "0x081e936a",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081e/ret_const_neg1_app_2.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol ret_const_neg1__081e936a renamed to ret_const_neg1_app_2; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081e9370": {
+  "by": "Task IT2",
+  "census_row": "0x081e9370",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081e/ret_const_neg1_app_3.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol ret_const_neg1__081e9370 renamed to ret_const_neg1_app_3; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081e9376": {
+  "by": "Task IT2",
+  "census_row": "0x081e9376",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081e/field_shuffle.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol field_shuffle__081e9376 renamed to field_shuffle; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
+ "0x081e937e": {
+  "by": "Task IT2",
+  "census_row": "0x081e937e",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/it2/it2-rows.jsonl",
+  "source": "src/app/081e/ret_const_neg1_app_4.c",
+  "verdict": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol ret_const_neg1__081e937e renamed to ret_const_neg1_app_4; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged."
+ },
  "0x082a8124": {
   "by": "Task IT2",
   "census_row": "0x082a8124",

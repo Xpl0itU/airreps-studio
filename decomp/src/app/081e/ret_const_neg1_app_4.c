@@ -1,5 +1,5 @@
 /*
- * leaf_sub_rsbs_adcs_bx__081e48ee — S865 stock function at 0x081e48ee.
+ * ret_const_neg1_app_4 — S865 stock function at 0x081e937e.
  *
  * Task IJ5 (2026-12-28) readability rewrite of the shipped
  * C-byte source, under the maintainer's direction of
@@ -11,10 +11,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t leaf_sub_rsbs_adcs_bx__081e48ee(uint32_t x, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t ret_const_neg1_app_4(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
-    uint32_t t = x - 9;
-    uint32_t neg = 0 - t;
-    uint32_t carry = (t == 0) ? 1u : 0u; /* rsbs carry: set when there is no borrow */
-    return neg + t + carry;
+    return 0xffffffffu;
 }

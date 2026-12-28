@@ -1,5 +1,5 @@
 /*
- * leaf_cmp_b_cbz_subs__081ccebc — S865 stock function at 0x081CCEBC.
+ * leaf_cmp_b_cbz_subs — S865 stock function at 0x081CCEBC.
  *
  * Task IJ7 (2026-12-28) readability rewrite of the shipped
  * C-byte source, under the maintainer's direction of
@@ -13,7 +13,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t leaf_cmp_b_cbz_subs__081ccebc(uint32_t value, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t leaf_cmp_b_cbz_subs(uint32_t value, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     if (value > 8) {
         return 0;

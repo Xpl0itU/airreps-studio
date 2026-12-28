@@ -1,5 +1,5 @@
 /*
- * leaf_subs_rsbs_adcs_bx__081e48e6 — S865 stock function at 0x081E48E6.
+ * leaf_subs_rsbs_adcs_bx — S865 stock function at 0x081E48E6.
  *
  * Task IJ8 (2026-12-28) readability rewrite of the shipped
  * C-byte source, under the maintainer's direction of
@@ -13,7 +13,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t leaf_subs_rsbs_adcs_bx__081e48e6(uint32_t value, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t leaf_subs_rsbs_adcs_bx(uint32_t value, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     uint32_t decremented = value - 1u;
     uint32_t result = 0u - decremented;

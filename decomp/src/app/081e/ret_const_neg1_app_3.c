@@ -1,5 +1,5 @@
 /*
- * field8_store_off0xc__081cc228 — S865 stock function at 0x081cc228.
+ * ret_const_neg1_app_3 — S865 stock function at 0x081e9370.
  *
  * Task IJ5 (2026-12-28) readability rewrite of the shipped
  * C-byte source, under the maintainer's direction of
@@ -11,8 +11,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t field8_store_off0xc__081cc228(uint32_t obj, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t ret_const_neg1_app_3(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
-    *(uint8_t *)(uintptr_t)(obj + 0xc) = 1;
-    return obj;
+    return 0xffffffffu;
 }

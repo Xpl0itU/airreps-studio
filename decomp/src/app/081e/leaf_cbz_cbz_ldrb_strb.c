@@ -1,5 +1,5 @@
 /*
- * leaf_cbz_cbz_ldrb_strb__081e68e0 — S865 stock function at 0x081e68e0.
+ * leaf_cbz_cbz_ldrb_strb — S865 stock function at 0x081e68e0.
  *
  * Task IJ5 (2026-12-28) readability rewrite of the shipped
  * C-byte source, under the maintainer's direction of
@@ -15,7 +15,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t leaf_cbz_cbz_ldrb_strb__081e68e0(uint32_t dst, uint32_t src, uint32_t a2, uint32_t a3)
+uint32_t leaf_cbz_cbz_ldrb_strb(uint32_t dst, uint32_t src, uint32_t a2, uint32_t a3)
 {
     if (src == 0 || dst == 0) {
         return 0xffffffffu;

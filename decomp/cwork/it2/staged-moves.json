@@ -1,4 +1,207 @@
 {
+ "0x081cc1e6": {
+  "form": "C-semantic",
+  "from": "src/app/081c/leaf_orr_orr_str_str__081cc1e6.c",
+  "symbol_base": "leaf_orr_orr_str_str__081cc1e6",
+  "symbol_var": "leaf_orr_orr_str_str",
+  "to": "src/app/081c/leaf_orr_orr_str_str.c"
+ },
+ "0x081cc200": {
+  "form": "C-semantic",
+  "from": "src/app/081c/leaf_movs_str_str_strb__081cc200.c",
+  "symbol_base": "leaf_movs_str_str_strb__081cc200",
+  "symbol_var": "leaf_movs_str_str_strb",
+  "to": "src/app/081c/leaf_movs_str_str_strb.c"
+ },
+ "0x081cc228": {
+  "form": "C-semantic",
+  "from": "src/app/081c/field8_store_off0xc__081cc228.c",
+  "symbol_base": "field8_store_off0xc__081cc228",
+  "symbol_var": "field8_store_off0xc",
+  "to": "src/app/081c/field8_store_off0xc.c"
+ },
+ "0x081cc234": {
+  "form": "C-semantic",
+  "from": "src/app/081c/field8_store_off0xd__081cc234.c",
+  "symbol_base": "field8_store_off0xd__081cc234",
+  "symbol_var": "field8_store_off0xd",
+  "to": "src/app/081c/field8_store_off0xd.c"
+ },
+ "0x081cc344": {
+  "form": "C-semantic",
+  "from": "src/app/081c/leaf_ldr_tst_ite_mov__081cc344.c",
+  "symbol_base": "leaf_ldr_tst_ite_mov__081cc344",
+  "symbol_var": "leaf_ldr_tst_ite_mov",
+  "to": "src/app/081c/leaf_ldr_tst_ite_mov.c"
+ },
+ "0x081cc354": {
+  "form": "C-semantic",
+  "from": "src/app/081c/field32_load_off0x50__081cc354.c",
+  "symbol_base": "field32_load_off0x50__081cc354",
+  "symbol_var": "field32_load_off0x50",
+  "to": "src/app/081c/field32_load_off0x50.c"
+ },
+ "0x081ccebc": {
+  "form": "C-semantic",
+  "from": "src/app/081c/leaf_cmp_b_cbz_subs__081ccebc.c",
+  "symbol_base": "leaf_cmp_b_cbz_subs__081ccebc",
+  "symbol_var": "leaf_cmp_b_cbz_subs",
+  "to": "src/app/081c/leaf_cmp_b_cbz_subs.c"
+ },
+ "0x081cd37e": {
+  "form": "C-semantic",
+  "from": "src/app/081c/leaf_cbz_cmp_b_cmp__081cd37e.c",
+  "symbol_base": "leaf_cbz_cmp_b_cmp__081cd37e",
+  "symbol_var": "leaf_cbz_cmp_b_cmp",
+  "to": "src/app/081c/leaf_cbz_cmp_b_cmp.c"
+ },
+ "0x081cd3d0": {
+  "form": "C-semantic",
+  "from": "src/app/081c/leaf_sub_ldr_str_ldr__081cd3d0.c",
+  "symbol_base": "leaf_sub_ldr_str_ldr__081cd3d0",
+  "symbol_var": "leaf_sub_ldr_str_ldr",
+  "to": "src/app/081c/leaf_sub_ldr_str_ldr.c"
+ },
+ "0x081d035c": {
+  "form": "C-semantic",
+  "from": "src/app/081d/leaf_bic_bx__081d035c.c",
+  "symbol_base": "leaf_bic_bx__081d035c",
+  "symbol_var": "leaf_bic_bx",
+  "to": "src/app/081d/leaf_bic_bx.c"
+ },
+ "0x081d0362": {
+  "form": "C-semantic",
+  "from": "src/app/081d/arith_orr_r0_r0_imm0x10000000__081d0362.c",
+  "symbol_base": "arith_orr_r0_r0_imm0x10000000__081d0362",
+  "symbol_var": "arith_orr_r0_r0_imm0x10000000",
+  "to": "src/app/081d/arith_orr_r0_r0_imm0x10000000.c"
+ },
+ "0x081d4bb8": {
+  "form": "C-semantic",
+  "from": "src/app/081d/leaf_cmp_b_cmp_mov__081d4bb8.c",
+  "symbol_base": "leaf_cmp_b_cmp_mov__081d4bb8",
+  "symbol_var": "leaf_cmp_b_cmp_mov",
+  "to": "src/app/081d/leaf_cmp_b_cmp_mov.c"
+ },
+ "0x081da740": {
+  "form": "C-semantic",
+  "from": "src/app/081d/leaf_ldr_ldrd_cmp_itee__081da740.c",
+  "symbol_base": "leaf_ldr_ldrd_cmp_itee__081da740",
+  "symbol_var": "leaf_ldr_ldrd_cmp_itee",
+  "to": "src/app/081d/leaf_ldr_ldrd_cmp_itee.c"
+ },
+ "0x081da7c6": {
+  "form": "C-semantic",
+  "from": "src/app/081d/leaf_push_ldr_ldr_add__081da7c6.c",
+  "symbol_base": "leaf_push_ldr_ldr_add__081da7c6",
+  "symbol_var": "leaf_push_ldr_ldr_add",
+  "to": "src/app/081d/leaf_push_ldr_ldr_add.c"
+ },
+ "0x081da7dc": {
+  "form": "C-semantic",
+  "from": "src/app/081d/leaf_push_ldr_ldr_add__081da7dc.c",
+  "symbol_base": "leaf_push_ldr_ldr_add__081da7dc",
+  "symbol_var": "leaf_push_ldr_ldr_add_2",
+  "to": "src/app/081d/leaf_push_ldr_ldr_add_2.c"
+ },
+ "0x081dbb10": {
+  "form": "C-semantic",
+  "from": "src/app/081d/leaf_rsb_lsls_sxth_asr__081dbb10.c",
+  "symbol_base": "leaf_rsb_lsls_sxth_asr__081dbb10",
+  "symbol_var": "leaf_rsb_lsls_sxth_asr",
+  "to": "src/app/081d/leaf_rsb_lsls_sxth_asr.c"
+ },
+ "0x081df5c0": {
+  "form": "C-semantic",
+  "from": "src/app/081d/leaf_cmp_it_add_bx__081df5c0.c",
+  "symbol_base": "leaf_cmp_it_add_bx__081df5c0",
+  "symbol_var": "leaf_cmp_it_add_bx",
+  "to": "src/app/081d/leaf_cmp_it_add_bx.c"
+ },
+ "0x081df5ce": {
+  "form": "C-semantic",
+  "from": "src/app/081d/leaf_add_cmp_it_mov__081df5ce.c",
+  "symbol_base": "leaf_add_cmp_it_mov__081df5ce",
+  "symbol_var": "leaf_add_cmp_it_mov",
+  "to": "src/app/081d/leaf_add_cmp_it_mov.c"
+ },
+ "0x081e479c": {
+  "form": "C-semantic",
+  "from": "src/app/081e/leaf_push_add_bx__081e479c.c",
+  "symbol_base": "leaf_push_add_bx__081e479c",
+  "symbol_var": "leaf_push_add_bx",
+  "to": "src/app/081e/leaf_push_add_bx.c"
+ },
+ "0x081e4800": {
+  "form": "C-semantic",
+  "from": "src/app/081e/leaf_cbnz_mov_bx_cmp__081e4800.c",
+  "symbol_base": "leaf_cbnz_mov_bx_cmp__081e4800",
+  "symbol_var": "leaf_cbnz_mov_bx_cmp",
+  "to": "src/app/081e/leaf_cbnz_mov_bx_cmp.c"
+ },
+ "0x081e48e6": {
+  "form": "C-semantic",
+  "from": "src/app/081e/leaf_subs_rsbs_adcs_bx__081e48e6.c",
+  "symbol_base": "leaf_subs_rsbs_adcs_bx__081e48e6",
+  "symbol_var": "leaf_subs_rsbs_adcs_bx",
+  "to": "src/app/081e/leaf_subs_rsbs_adcs_bx.c"
+ },
+ "0x081e48ee": {
+  "form": "C-semantic",
+  "from": "src/app/081e/leaf_sub_rsbs_adcs_bx__081e48ee.c",
+  "symbol_base": "leaf_sub_rsbs_adcs_bx__081e48ee",
+  "symbol_var": "leaf_sub_rsbs_adcs_bx",
+  "to": "src/app/081e/leaf_sub_rsbs_adcs_bx.c"
+ },
+ "0x081e48f8": {
+  "form": "C-semantic",
+  "from": "src/app/081e/leaf_subs_cmp_ite_mov__081e48f8.c",
+  "symbol_base": "leaf_subs_cmp_ite_mov__081e48f8",
+  "symbol_var": "leaf_subs_cmp_ite_mov",
+  "to": "src/app/081e/leaf_subs_cmp_ite_mov.c"
+ },
+ "0x081e68e0": {
+  "form": "C-semantic",
+  "from": "src/app/081e/leaf_cbz_cbz_ldrb_strb__081e68e0.c",
+  "symbol_base": "leaf_cbz_cbz_ldrb_strb__081e68e0",
+  "symbol_var": "leaf_cbz_cbz_ldrb_strb",
+  "to": "src/app/081e/leaf_cbz_cbz_ldrb_strb.c"
+ },
+ "0x081e934c": {
+  "form": "C-semantic",
+  "from": "src/app/081e/leaf_cmp_b_subs_cmp__081e934c.c",
+  "symbol_base": "leaf_cmp_b_subs_cmp__081e934c",
+  "symbol_var": "leaf_cmp_b_subs_cmp",
+  "to": "src/app/081e/leaf_cmp_b_subs_cmp.c"
+ },
+ "0x081e936a": {
+  "form": "C-semantic",
+  "from": "src/app/081e/ret_const_neg1__081e936a.c",
+  "symbol_base": "ret_const_neg1__081e936a",
+  "symbol_var": "ret_const_neg1_app_2",
+  "to": "src/app/081e/ret_const_neg1_app_2.c"
+ },
+ "0x081e9370": {
+  "form": "C-semantic",
+  "from": "src/app/081e/ret_const_neg1__081e9370.c",
+  "symbol_base": "ret_const_neg1__081e9370",
+  "symbol_var": "ret_const_neg1_app_3",
+  "to": "src/app/081e/ret_const_neg1_app_3.c"
+ },
+ "0x081e9376": {
+  "form": "C-semantic",
+  "from": "src/app/081e/field_shuffle__081e9376.c",
+  "symbol_base": "field_shuffle__081e9376",
+  "symbol_var": "field_shuffle",
+  "to": "src/app/081e/field_shuffle.c"
+ },
+ "0x081e937e": {
+  "form": "C-semantic",
+  "from": "src/app/081e/ret_const_neg1__081e937e.c",
+  "symbol_base": "ret_const_neg1__081e937e",
+  "symbol_var": "ret_const_neg1_app_4",
+  "to": "src/app/081e/ret_const_neg1_app_4.c"
+ },
  "0x082a8124": {
   "form": "C-semantic",
   "from": "src/bt/dm2l/hci_cmd_evt/leaf_ldr_ldr_orrs_ldr__082a8124.c",

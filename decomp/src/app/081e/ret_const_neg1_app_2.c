@@ -1,5 +1,5 @@
 /*
- * leaf_subs_cmp_ite_mov__081e48f8 — S865 stock function at 0x081e48f8.
+ * ret_const_neg1_app_2 — S865 stock function at 0x081e936a.
  *
  * Task IJ5 (2026-12-28) readability rewrite of the shipped
  * C-byte source, under the maintainer's direction of
@@ -11,8 +11,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t leaf_subs_cmp_ite_mov__081e48f8(uint32_t x, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t ret_const_neg1_app_2(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
-    uint32_t d = x - 8;
-    return d > 1 ? 0 : 1;
+    return 0xffffffffu;
 }
