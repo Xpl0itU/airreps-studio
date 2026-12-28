@@ -4,6 +4,15 @@
 //! statement by statement; proof is the fw-opt adjudication
 //! of this source through fw_opt_driver_rs.py (see
 //! RESULTS-IR4 / adjudication-ir4.json).
+//!
+//! Understanding: partial — the mechanics are fully
+//! traced (a record is assembled at frame + 888 from
+//! the second argument's fields, its tail region is
+//! cleared and stamped with a header, the first
+//! argument is validated against a fixed value set,
+//! and the record is submitted through two callees),
+//! but what the record represents is not established,
+//! so the entry keeps its fn_ name.
 
 #![no_std]
 
@@ -15,14 +24,31 @@ extern "C" {
     fn ext_08309de0(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
+/// The first argument's accepted set: {1, 2, 4, 8}
+/// through the (1 << a0) & 0x116 bit test, plus the
+/// three large values — the C's exact test sequence.
+fn tag_accepted(a0: u32) -> bool {
+    if a0 == 0x100 {
+        true
+    } else if a0 > 0x100 {
+        a0 == 0x200 || a0 == 0x2000
+    } else if a0.wrapping_sub(1) > 7 {
+        false
+    } else {
+        ((1u32 << a0) & 0x116) != 0
+    }
+}
+
 #[no_mangle]
 pub extern "C" fn fn_082f7fec(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
-    // The C's 2048-byte frame; the record at frame + 888
-    // is built in place and its addresses are passed to
-    // three callees.
+    // The C's 2048-byte frame: the record lives at
+    // frame + 888. The frame is part of the chain's
+    // frame model, so it stays a raw buffer; only the
+    // first 1024 bytes are zeroed, as in the C.
     let mut frame = core::mem::MaybeUninit::<[u32; 512]>::uninit();
     let bp = frame.as_mut_ptr() as *mut u8;
-    // FFI calls and volatile accesses: the unsafe boundary.
+    // FFI calls and volatile accesses to the frame and
+    // the caller-supplied struct: the unsafe boundary.
     unsafe {
         let mut zp = bp;
         while zp < bp.add(1024) {
@@ -37,38 +63,28 @@ pub extern "C" fn fn_082f7fec(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
                 return 2;
             }
         }
-        let s = a1 as *mut u8;
-        let v = core::ptr::read_volatile(s.add(16) as *const u32);
-        core::ptr::write_volatile(bp.add(904) as *mut u32, v);
-        let v = core::ptr::read_volatile(s.add(9)) as u32;
-        core::ptr::write_volatile(bp.add(900) as *mut u32, v);
-        let v = core::ptr::read_volatile(s.add(12) as *const u32);
-        core::ptr::write_volatile(bp.add(896) as *mut u32, v);
-        let v = core::ptr::read_volatile(s.add(4) as *const u32);
-        core::ptr::write_volatile(bp.add(892) as *mut u32, v);
-        let v = core::ptr::read_volatile(s.add(8)) as u32;
-        core::ptr::write_volatile(bp.add(888) as *mut u32, v);
+        let src = a1 as *const u8;
+        let rec = bp.add(888);
+        let w = |off: usize| core::ptr::read_volatile(src.add(off) as *const u32);
+        let v = w(16);
+        core::ptr::write_volatile(rec.add(16) as *mut u32, v);
+        let v = core::ptr::read_volatile(src.add(9)) as u32;
+        core::ptr::write_volatile(rec.add(12) as *mut u32, v);
+        let v = w(12);
+        core::ptr::write_volatile(rec.add(8) as *mut u32, v);
+        let v = w(4);
+        core::ptr::write_volatile(rec.add(4) as *mut u32, v);
+        let v = core::ptr::read_volatile(src.add(8)) as u32;
+        core::ptr::write_volatile(rec as *mut u32, v);
         ext_08235900(0, 0x06097697, 6, a0);
-        ext_082665c0(frame_addr.wrapping_add(888).wrapping_add(0x1C), 0, 0x5C, a0);
+        ext_082665c0(frame_addr.wrapping_add(916), 0, 0x5C, a0);
         core::ptr::write_volatile(bp.add(916) as *mut u32, 8);
         core::ptr::write_volatile(bp.add(920) as *mut u16, a0 as u16);
-        // The first argument's validity test, transcribed
-        // as the C's exact range and bit tests.
-        let ok: bool;
-        if a0 == 0x100 {
-            ok = true;
-        } else if a0 > 0x100 {
-            ok = (a0 == 0x200) || (a0 == 0x2000);
-        } else if a0.wrapping_sub(1) > 7 {
-            ok = false;
-        } else {
-            ok = ((1u32 << a0) & 0x116) != 0;
-        }
-        if !ok {
+        if !tag_accepted(a0) {
             return 0xFFFFFFFF;
         }
-        ext_08309de0(frame_addr.wrapping_add(888).wrapping_add(0x24), a1, 0x54, 8);
-        ext_08226b20(0xFFFFFFFF, frame_addr.wrapping_add(888).wrapping_add(0x1C), 0x54, 8);
+        ext_08309de0(frame_addr.wrapping_add(924), a1, 0x54, 8);
+        ext_08226b20(0xFFFFFFFF, frame_addr.wrapping_add(916), 0x54, 8);
         0
     }
 }

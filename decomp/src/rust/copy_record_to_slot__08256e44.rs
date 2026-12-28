@@ -5,22 +5,29 @@
 //! of this source through fw_opt_driver_rs.py (see
 //! RESULTS-IR4 / adjudication-ir4.json).
 //!
-//! Name evidence: the destination is the fixed table
-//! base 0x1423B058 plus 0x1C times the first argument;
-//! the body copies the record at the third argument
-//! into that slot field by field (in the C's order),
-//! stores the second argument and the fourth argument's
-//! byte into the slot, and returns the halfword copied
-//! to slot + 8.
+//! Understanding: full — the destination is the fixed
+//! table at 0x1423B058, slot size 0x1C, indexed by the
+//! first argument. The record at the third argument is
+//! copied into the slot field by field (in the C's
+//! order, which interleaves reads and writes), the
+//! second argument lands as a halfword at slot + 4,
+//! the fourth argument's byte at slot + 16, and the
+//! halfword copied to slot + 8 is the return value.
 
 #![no_std]
+
+/// Fixed table base; slot stride is 0x1C.
+const TABLE: u32 = 0x1423B058;
+const STRIDE: u32 = 0x1C;
 
 #[no_mangle]
 pub extern "C" fn copy_record_to_slot__08256e44(index: u32, a1: u32, src: u32, a3: u32) -> u32 {
     // Volatile accesses over the table slot and the
-    // source record: the unsafe boundary.
+    // caller-supplied source record: the unsafe
+    // boundary (both are raw addresses of unprovable
+    // extent, so neither can be a safe slice).
     unsafe {
-        let slot = 0x1423B058u32.wrapping_add(0x1C.wrapping_mul(index));
+        let slot = TABLE.wrapping_add(STRIDE.wrapping_mul(index));
         let d = slot as *mut u8;
         let s = src as *mut u8;
         let v = core::ptr::read_volatile(s as *const u32);
@@ -29,13 +36,13 @@ pub extern "C" fn copy_record_to_slot__08256e44(index: u32, a1: u32, src: u32, a
         core::ptr::write_volatile(d.add(6) as *mut u16, v);
         let v = core::ptr::read_volatile(s.add(12) as *const u32);
         core::ptr::write_volatile(d.add(20) as *mut u32, v);
-        let h = core::ptr::read_volatile(s.add(6) as *const u16) as u32;
-        core::ptr::write_volatile(d.add(8) as *mut u16, h as u16);
+        let copied = core::ptr::read_volatile(s.add(6) as *const u16) as u32;
+        core::ptr::write_volatile(d.add(8) as *mut u16, copied as u16);
         core::ptr::write_volatile(d.add(16), a3 as u8);
         let v = core::ptr::read_volatile(s.add(8) as *const u32);
         core::ptr::write_volatile(d.add(12) as *mut u32, v);
         core::ptr::write_volatile(d.add(24), 0);
         core::ptr::write_volatile(d.add(4) as *mut u16, a1 as u16);
-        h
+        copied
     }
 }

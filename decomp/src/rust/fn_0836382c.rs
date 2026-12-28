@@ -4,46 +4,67 @@
 //! statement by statement; proof is the fw-opt adjudication
 //! of this source through fw_opt_driver_rs.py (see
 //! RESULTS-IR4 / adjudication-ir4.json).
+//!
+//! Understanding: partial — the mechanics are fully
+//! traced (pulse pairs on control bits of the
+//! peripheral at 0xB0010000, a 21-bit product computed
+//! from the caller's byte at +22 and programmed into
+//! the registers at +1328/+1332, then enable bits and
+//! two flag bytes), but the peripheral program's
+//! purpose is not established, so the entry keeps its
+//! fn_ name.
 
 #![no_std]
 
+/// Peripheral register block base.
+const BASE: u32 = 0xB0010000;
+/// Field mask for the two programmed registers.
+const FIELD: u32 = 0x001FFFFF;
+
+/// One control register, addressed by byte offset.
+#[inline(always)]
+fn reg(off: usize) -> *mut u32 {
+    (BASE as *mut u8).wrapping_add(off) as *mut u32
+}
+
+/// Set a control bit, then clear it again — the C's
+/// pulse pairs, in its order.
+#[inline(always)]
+unsafe fn pulse(off: usize, bit: u32) {
+    let r = reg(off);
+    core::ptr::write_volatile(r, core::ptr::read_volatile(r) | bit);
+    core::ptr::write_volatile(r, core::ptr::read_volatile(r) & !bit);
+}
+
+/// Set a control bit and leave it set.
+#[inline(always)]
+unsafe fn set_bit(off: usize, bit: u32) {
+    let r = reg(off);
+    core::ptr::write_volatile(r, core::ptr::read_volatile(r) | bit);
+}
+
 #[no_mangle]
 pub extern "C" fn fn_0836382c(a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
-    // Volatile accesses over the fixed register block:
-    // the unsafe boundary. Each set and clear is a
-    // separate load-modify-store, as in the C.
+    // Volatile accesses to the peripheral registers
+    // and the caller's byte: the unsafe boundary
+    // (memory-mapped registers are genuinely raw).
     unsafe {
-        let base = 0xB0010000u32 as *mut u8;
-        let v = core::ptr::read_volatile(base.add(1372) as *const u32);
-        core::ptr::write_volatile(base.add(1372) as *mut u32, v | 2);
-        let v = core::ptr::read_volatile(base.add(1372) as *const u32);
-        core::ptr::write_volatile(base.add(1372) as *mut u32, v & !2);
-        let v = core::ptr::read_volatile(base.add(1416) as *const u32);
-        core::ptr::write_volatile(base.add(1416) as *mut u32, v | 0x20);
-        let v = core::ptr::read_volatile(base.add(1416) as *const u32);
-        core::ptr::write_volatile(base.add(1416) as *mut u32, v & !0x20);
-        let v = core::ptr::read_volatile(base.add(1416) as *const u32);
-        core::ptr::write_volatile(base.add(1416) as *mut u32, v | 0x80);
-        let v = core::ptr::read_volatile(base.add(1416) as *const u32);
-        core::ptr::write_volatile(base.add(1416) as *mut u32, v & !0x80);
-        let b = core::ptr::read_volatile((a0 as *mut u8).add(22)) as u32;
-        let prod = (b.wrapping_sub(1) & 0x1FFFFF).wrapping_mul(0x4E2) & 0x1FFFFF;
-        let old = core::ptr::read_volatile(base.add(1328) as *const u32);
-        core::ptr::write_volatile(base.add(1328) as *mut u32, (old & !0x1FFFFF) | prod);
-        let v = core::ptr::read_volatile(base.add(1328) as *const u32);
-        let old2 = core::ptr::read_volatile(base.add(1332) as *const u32);
-        core::ptr::write_volatile(
-            base.add(1332) as *mut u32,
-            (old2 & !0x1FFFFF) | (v.wrapping_add(0xC8) & 0x1FFFFF),
-        );
-        let v = core::ptr::read_volatile(base.add(1416) as *const u32);
-        core::ptr::write_volatile(base.add(1416) as *mut u32, v | 2);
-        let v = core::ptr::read_volatile(base.add(1368) as *const u32);
-        core::ptr::write_volatile(base.add(1368) as *mut u32, v | 2);
-        let v = core::ptr::read_volatile(base.add(1372) as *const u32);
-        core::ptr::write_volatile(base.add(1372) as *mut u32, v | 1);
-        core::ptr::write_volatile(base.add(1310), 1);
-        core::ptr::write_volatile(base.add(1311), 1);
+        pulse(1372, 0x02);
+        pulse(1416, 0x20);
+        pulse(1416, 0x80);
+        let b = core::ptr::read_volatile((a0 as *const u8).add(22)) as u32;
+        let prod = ((b.wrapping_sub(1) & FIELD) * 0x4E2) & FIELD;
+        let r = reg(1328);
+        core::ptr::write_volatile(r, (core::ptr::read_volatile(r) & !FIELD) | prod);
+        let v = core::ptr::read_volatile(reg(1328));
+        let r = reg(1332);
+        let next = (v + 0xC8) & FIELD;
+        core::ptr::write_volatile(r, (core::ptr::read_volatile(r) & !FIELD) | next);
+        set_bit(1416, 0x02);
+        set_bit(1368, 0x02);
+        set_bit(1372, 0x01);
+        core::ptr::write_volatile((BASE as *mut u8).add(1310), 1);
+        core::ptr::write_volatile((BASE as *mut u8).add(1311), 1);
         a0
     }
 }
