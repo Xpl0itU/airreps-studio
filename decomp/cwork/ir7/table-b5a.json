@@ -1,0 +1,49 @@
+{
+ "tool": "ir_run",
+ "rows": [
+  {
+   "address": "0x082433ca",
+   "symbol": "fn_082433ca",
+   "rs_symbol": "fn_082433ca",
+   "size": 108,
+   "build": "gcc13@-Os",
+   "standing": "C-semantic",
+   "tranche": "ij4",
+   "baseline_secs": 199.4,
+   "baseline": {
+    "address": "0x082433ca",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 35,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 7,
+    "blocks_covered": 7,
+    "cand_text_bytes": 160,
+    "orig_bytes": 108,
+    "secs": 146.5,
+    "secs_adjudicate": 145.3
+   },
+   "variant_secs": 25.0,
+   "variant": {
+    "address": "0x082433ca",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 35,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 7,
+    "blocks_covered": 7,
+    "cand_text_bytes": 180,
+    "orig_bytes": 108,
+    "secs": 18.8,
+    "secs_adjudicate": 17.9
+   },
+   "decision": "keep",
+   "delta_text_bytes": 20
+  }
+ ],
+ "wall_secs": 224.4
+}
