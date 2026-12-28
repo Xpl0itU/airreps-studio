@@ -1,0 +1,32 @@
+{
+ "0x081dec34": {
+  "file": "fn_081dec34.rs",
+  "symbol": "fn_081dec34",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ },
+ "0x081e31bc": {
+  "file": "advance_wrapping_cursor.rs",
+  "symbol": "advance_wrapping_cursor",
+  "understanding": "full",
+  "unsafe_blocks": 0
+ },
+ "0x081e5678": {
+  "file": "fn_081e5678.rs",
+  "symbol": "fn_081e5678",
+  "understanding": "partial",
+  "unsafe_blocks": 17
+ },
+ "0x082030dc": {
+  "file": "fn_082030dc.rs",
+  "symbol": "fn_082030dc",
+  "understanding": "partial",
+  "unsafe_blocks": 10
+ },
+ "0x08204fc4": {
+  "file": "fn_08204fc4.rs",
+  "symbol": "fn_08204fc4",
+  "understanding": "partial",
+  "unsafe_blocks": 13
+ }
+}

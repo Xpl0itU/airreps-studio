@@ -1,0 +1,14 @@
+[
+ {
+  "address": "0x08204fc4",
+  "size": 144,
+  "source": "src/app/0820/app_fn_08204fc4.c",
+  "symbol": "fn_08204fc4",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij4",
+  "fp_hard": false,
+  "src_sha256": "14168317b89465f357f4b0a2cbfafb421ba39980c0216a945401008c58f1de69",
+  "rs_symbol": "fn_08204fc4"
+ }
+]
