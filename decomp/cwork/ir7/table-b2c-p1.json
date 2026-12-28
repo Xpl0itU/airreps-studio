@@ -1,0 +1,77 @@
+{
+ "tool": "ir_run",
+ "rows": [
+  {
+   "address": "0x082a60ea",
+   "symbol": "fn_082a60ea",
+   "rs_symbol": "fn_082a60ea",
+   "size": 46,
+   "build": "gcc13@-Os",
+   "standing": "C-semantic",
+   "tranche": "ij2",
+   "baseline_secs": 50.5,
+   "baseline": {
+    "address": "0x082a60ea",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 36,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 4,
+    "blocks_covered": 4,
+    "cand_text_bytes": 60,
+    "orig_bytes": 46,
+    "secs": 44.5,
+    "secs_adjudicate": 42.8
+   },
+   "variant_secs": 26.4,
+   "variant": {
+    "address": "0x082a60ea",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 36,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 4,
+    "blocks_covered": 4,
+    "cand_text_bytes": 72,
+    "orig_bytes": 46,
+    "secs": 21.6,
+    "secs_adjudicate": 21.0
+   },
+   "decision": "keep",
+   "delta_text_bytes": 12
+  },
+  {
+   "address": "0x082edcaa",
+   "symbol": "fn_082edcaa",
+   "rs_symbol": "fn_082edcaa",
+   "size": 98,
+   "build": "gcc13@-Os",
+   "standing": "C-semantic",
+   "tranche": "ij2",
+   "baseline_secs": 26.7,
+   "baseline": {
+    "address": "0x082edcaa",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 35,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 1,
+    "blocks_covered": 1,
+    "cand_text_bytes": 116,
+    "orig_bytes": 98,
+    "secs": 21.7,
+    "secs_adjudicate": 21.3
+   },
+   "variant_secs": 5.0,
+   "decision": "refused",
+   "error": "          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/tools/fw-opt/fw_opt_driver_rs.py\", line 133, in rust_compile\n    raise RuntimeError(\nRuntimeError: rustc failed for fn_082edcaa.rs: error: aborting due to 2 previous errors"
+  }
+ ],
+ "wall_secs": 108.6
+}

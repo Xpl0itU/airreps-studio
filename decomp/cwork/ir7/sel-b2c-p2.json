@@ -1,0 +1,14 @@
+[
+ {
+  "address": "0x08361df4",
+  "size": 52,
+  "source": "src/app/0836/append_byte_pair_at_offset__08361df4.c",
+  "symbol": "append_byte_pair_at_offset__08361df4",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij3",
+  "fp_hard": false,
+  "src_sha256": "398774a3205a5e62c5d6b238d7a0c68c93e5612698bd2ee346ceeaa8f8638158",
+  "rs_symbol": "append_byte_pair_at_offset__08361df4"
+ }
+]
