@@ -1,13 +1,12 @@
 /*
- * Conversion proof (Task CX, 2026-12-14): C-byte — byte-identical: gcc13@-Os, gcc13@-O1, gcc15@-Os, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1
- * Proof tools: decomp/cwork/tools/ae2_probe.py; record: decomp/cwork/results-residue2-full.json.
- * ret_const_neg1__081e936a — S865 CM4 image, flash 0x081E936A, 6 bytes.
- * Module: unassigned [unassigned]. Names registry: names.json.
- * Candidate generated externally (Freebuff batch 2) from the original disassembly and proof-gated by Task CX; candidate source: decomp/cwork/residue2/fn_081e936a__081e936a.c.
+ * ret_const_neg1__081e936a — S865 stock function at 0x081e936a.
  *
- * Original disassembly:
- *   mov.w r0, #-1
- *   bx lr
+ * Task IJ5 (2026-12-28) readability rewrite of the shipped
+ * C-byte source, under the maintainer's direction of
+ * 2026-12-28 to rewrite the C-byte population too: the byte
+ * identity the shipped source held is relinquished for
+ * readability. Proven by fw-opt formed adjudication at the
+ * C-semantic tier (RESULTS-IJ5 / adjudication-ij5.json).
  */
 #include <stdint.h>
 #include <stddef.h>

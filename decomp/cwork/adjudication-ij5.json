@@ -1,0 +1,752 @@
+{
+ "0x081cb184": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 3/3 (baseline 3/3), build gcc13@-Os; variant .text 14 B vs stock span 16 B (delta -2 B).",
+  "census_row": "0x081cb184",
+  "source": "src/app/081c/scan_loop__081cb184.c"
+ },
+ "0x081cc228": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 6 B vs stock span 6 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081cc228",
+  "source": "src/app/081c/field8_store_off0xc__081cc228.c"
+ },
+ "0x081cc344": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 16 B vs stock span 16 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081cc344",
+  "source": "src/app/081c/leaf_ldr_tst_ite_mov__081cc344.c"
+ },
+ "0x081d035c": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 6 B vs stock span 6 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081d035c",
+  "source": "src/app/081d/leaf_bic_bx__081d035c.c"
+ },
+ "0x081d0362": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 6 B vs stock span 6 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081d0362",
+  "source": "src/app/081d/arith_orr_r0_r0_imm0x10000000__081d0362.c"
+ },
+ "0x081d104a": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081d104a",
+  "source": "src/app/081d/app_fn_081d104a.c"
+ },
+ "0x081df340": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081df340",
+  "source": "src/app/081d/ret_const_0__081df340.c"
+ },
+ "0x081df5cc": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081df5cc",
+  "source": "src/app/081d/app_fn_081df5cc.c"
+ },
+ "0x081df5ce": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 14 B vs stock span 14 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081df5ce",
+  "source": "src/app/081d/leaf_add_cmp_it_mov__081df5ce.c"
+ },
+ "0x081e3960": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081e3960",
+  "source": "src/app/081e/app_fn_081e3960.c"
+ },
+ "0x081e3962": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081e3962",
+  "source": "src/app/081e/app_fn_081e3962.c"
+ },
+ "0x081e448c": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081e448c",
+  "source": "src/app/081e/ret_const_0__081e448c.c"
+ },
+ "0x081e44b0": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081e44b0",
+  "source": "src/app/081e/ret_const_0__081e44b0.c"
+ },
+ "0x081e44b4": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081e44b4",
+  "source": "src/app/081e/ret_const_0__081e44b4.c"
+ },
+ "0x081e4570": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081e4570",
+  "source": "src/app/081e/ret_const_0__081e4570.c"
+ },
+ "0x081e4574": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081e4574",
+  "source": "src/app/081e/app_fn_081e4574.c"
+ },
+ "0x081e4576": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081e4576",
+  "source": "src/app/081e/app_fn_081e4576.c"
+ },
+ "0x081e4588": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081e4588",
+  "source": "src/app/081e/ret_const_0__081e4588.c"
+ },
+ "0x081e48ee": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 10 B vs stock span 10 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081e48ee",
+  "source": "src/app/081e/leaf_sub_rsbs_adcs_bx__081e48ee.c"
+ },
+ "0x081e48f8": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 12 B vs stock span 12 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081e48f8",
+  "source": "src/app/081e/leaf_subs_cmp_ite_mov__081e48f8.c"
+ },
+ "0x081e4960": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081e4960",
+  "source": "src/app/081e/ret_const_1__081e4960.c"
+ },
+ "0x081e4ab8": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 6 B vs stock span 6 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081e4ab8",
+  "source": "src/app/081e/ret_const_neg1__081e4ab8.c"
+ },
+ "0x081e68e0": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 22 == 22, failures 0, blocks 4/4 (baseline 4/4), build gcc13@-Os; variant .text 30 B vs stock span 30 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081e68e0",
+  "source": "src/app/081e/leaf_cbz_cbz_ldrb_strb__081e68e0.c"
+ },
+ "0x081e936a": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 6 B vs stock span 6 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081e936a",
+  "source": "src/app/081e/ret_const_neg1__081e936a.c"
+ },
+ "0x081e9370": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 6 B vs stock span 6 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081e9370",
+  "source": "src/app/081e/ret_const_neg1__081e9370.c"
+ },
+ "0x081e9376": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 8 B vs stock span 8 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081e9376",
+  "source": "src/app/081e/field_shuffle__081e9376.c"
+ },
+ "0x081e937e": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 6 B vs stock span 6 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081e937e",
+  "source": "src/app/081e/ret_const_neg1__081e937e.c"
+ },
+ "0x081e9540": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081e9540",
+  "source": "src/app/081e/ret_const_0__081e9540.c"
+ },
+ "0x081e9f08": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081e9f08",
+  "source": "src/app/081e/ret_const_0__081e9f08.c"
+ },
+ "0x081eae90": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081eae90",
+  "source": "src/app/081e/ret_const_0__081eae90.c"
+ },
+ "0x081ece72": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081ece72",
+  "source": "src/app/081e/leaf_uxtb_bx__081ece72.c"
+ },
+ "0x081ed034": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc15@-Os; variant .text 14 B vs stock span 14 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081ed034",
+  "source": "src/app/081e/leaf_subs_cmp_it_add__081ed034.c"
+ },
+ "0x081ed064": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 3/3 (baseline 3/3), build gcc13@-Os; variant .text 6 B vs stock span 6 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081ed064",
+  "source": "src/app/081e/leaf_cbz_adds_bx__081ed064.c"
+ },
+ "0x081f6c96": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 3/3 (baseline 3/3), build gcc13@-Os; variant .text 8 B vs stock span 8 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081f6c96",
+  "source": "src/app/081f/field8_store_off4__081f6c96.c"
+ },
+ "0x081f70b0": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 3/3 (baseline 3/3), build gcc13@-Os; variant .text 8 B vs stock span 8 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081f70b0",
+  "source": "src/app/081f/field8_store_off0x10__081f70b0.c"
+ },
+ "0x081fae88": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081fae88",
+  "source": "src/app/081f/ret_const_8__081fae88.c"
+ },
+ "0x081fae90": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081fae90",
+  "source": "src/app/081f/app_fn_081fae90.c"
+ },
+ "0x081fafec": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). Baseline tier note: the candidate carries undefined ext_ symbols, so the fw-opt driver's standalone section compile reports the baseline at the C-semantic tier (documented byte-identity caveat); the record's byte identity rests on its original linked proof, and the rewrite holds the baseline's formed figures exactly.",
+  "census_row": "0x081fafec",
+  "source": "src/app/081f/app_fn_081fafec.c"
+ },
+ "0x081fc618": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 3/3 (baseline 3/3), build gcc13@-Os; variant .text 8 B vs stock span 8 B (delta +0 B). Baseline tier note: the candidate carries undefined ext_ symbols, so the fw-opt driver's standalone section compile reports the baseline at the C-semantic tier (documented byte-identity caveat); the record's byte identity rests on its original linked proof, and the rewrite holds the baseline's formed figures exactly.",
+  "census_row": "0x081fc618",
+  "source": "src/app/081f/app_fn_081fc618.c"
+ },
+ "0x081fd2b0": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081fd2b0",
+  "source": "src/app/081f/ret_const_0xff__081fd2b0.c"
+ },
+ "0x081fd314": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081fd314",
+  "source": "src/app/081f/ret_const_1__081fd314.c"
+ },
+ "0x081fdafc": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). Baseline tier note: the candidate carries undefined ext_ symbols, so the fw-opt driver's standalone section compile reports the baseline at the C-semantic tier (documented byte-identity caveat); the record's byte identity rests on its original linked proof, and the rewrite holds the baseline's formed figures exactly.",
+  "census_row": "0x081fdafc",
+  "source": "src/app/081f/app_fn_081fdafc.c"
+ },
+ "0x081fdb00": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). Baseline tier note: the candidate carries undefined ext_ symbols, so the fw-opt driver's standalone section compile reports the baseline at the C-semantic tier (documented byte-identity caveat); the record's byte identity rests on its original linked proof, and the rewrite holds the baseline's formed figures exactly.",
+  "census_row": "0x081fdb00",
+  "source": "src/app/081f/app_fn_081fdb00.c"
+ },
+ "0x081fea68": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081fea68",
+  "source": "src/app/081f/ret_const_1__081fea68.c"
+ },
+ "0x081feb4c": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x081feb4c",
+  "source": "src/app/081f/ret_const_0__081feb4c.c"
+ },
+ "0x08201ee8": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08201ee8",
+  "source": "src/app/0820/app_fn_08201ee8.c"
+ },
+ "0x08202d58": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08202d58",
+  "source": "src/app/0820/app_fn_08202d58.c"
+ },
+ "0x08202d5a": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08202d5a",
+  "source": "src/app/0820/ret_const_0__08202d5a.c"
+ },
+ "0x08203008": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08203008",
+  "source": "src/app/0820/app_fn_08203008.c"
+ },
+ "0x082060ec": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x082060ec",
+  "source": "src/app/0820/ret_const_0__082060ec.c"
+ },
+ "0x0820c1e6": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 5/5 (baseline 5/5), build gcc13@-Os; variant .text 22 B vs stock span 22 B (delta +0 B). Baseline tier note: the candidate carries undefined ext_ symbols, so the fw-opt driver's standalone section compile reports the baseline at the C-semantic tier (documented byte-identity caveat); the record's byte identity rests on its original linked proof, and the rewrite holds the baseline's formed figures exactly.",
+  "census_row": "0x0820c1e6",
+  "source": "src/app/0820/app_fn_0820c1e6.c"
+ },
+ "0x0820c266": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 21 == 21, failures 0, blocks 4/4 (baseline 4/4), build gcc13@-Os; variant .text 22 B vs stock span 22 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x0820c266",
+  "source": "src/app/0820/word_copy_loop__0820c266.c"
+ },
+ "0x0820c974": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 8 B vs stock span 8 B (delta +0 B). Baseline tier note: the candidate carries undefined ext_ symbols, so the fw-opt driver's standalone section compile reports the baseline at the C-semantic tier (documented byte-identity caveat); the record's byte identity rests on its original linked proof, and the rewrite holds the baseline's formed figures exactly.",
+  "census_row": "0x0820c974",
+  "source": "src/app/0820/app_fn_0820c974.c"
+ },
+ "0x0820c97c": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 8 B vs stock span 8 B (delta +0 B). Baseline tier note: the candidate carries undefined ext_ symbols, so the fw-opt driver's standalone section compile reports the baseline at the C-semantic tier (documented byte-identity caveat); the record's byte identity rests on its original linked proof, and the rewrite holds the baseline's formed figures exactly.",
+  "census_row": "0x0820c97c",
+  "source": "src/app/0820/app_fn_0820c97c.c"
+ },
+ "0x0820e486": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 3/3 (baseline 3/3), build gcc13@-Os; variant .text 8 B vs stock span 8 B (delta +0 B). Baseline tier note: the candidate carries undefined ext_ symbols, so the fw-opt driver's standalone section compile reports the baseline at the C-semantic tier (documented byte-identity caveat); the record's byte identity rests on its original linked proof, and the rewrite holds the baseline's formed figures exactly.",
+  "census_row": "0x0820e486",
+  "source": "src/app/0820/app_fn_0820e486.c"
+ },
+ "0x0820e48e": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). Baseline tier note: the candidate carries undefined ext_ symbols, so the fw-opt driver's standalone section compile reports the baseline at the C-semantic tier (documented byte-identity caveat); the record's byte identity rests on its original linked proof, and the rewrite holds the baseline's formed figures exactly.",
+  "census_row": "0x0820e48e",
+  "source": "src/app/0820/app_fn_0820e48e.c"
+ },
+ "0x0820e4ae": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). Baseline tier note: the candidate carries undefined ext_ symbols, so the fw-opt driver's standalone section compile reports the baseline at the C-semantic tier (documented byte-identity caveat); the record's byte identity rests on its original linked proof, and the rewrite holds the baseline's formed figures exactly.",
+  "census_row": "0x0820e4ae",
+  "source": "src/app/0820/app_fn_0820e4ae.c"
+ },
+ "0x0820e4b2": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). Baseline tier note: the candidate carries undefined ext_ symbols, so the fw-opt driver's standalone section compile reports the baseline at the C-semantic tier (documented byte-identity caveat); the record's byte identity rests on its original linked proof, and the rewrite holds the baseline's formed figures exactly.",
+  "census_row": "0x0820e4b2",
+  "source": "src/app/0820/app_fn_0820e4b2.c"
+ },
+ "0x0820e5f0": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 8 B vs stock span 8 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x0820e5f0",
+  "source": "src/app/0820/leaf_cmp_it_mov_bx__0820e5f0.c"
+ },
+ "0x0820eed0": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x0820eed0",
+  "source": "src/app/0820/app_fn_0820eed0.c"
+ },
+ "0x08212e1c": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 3/3 (baseline 3/3), build gcc13@-Os; variant .text 12 B vs stock span 12 B (delta +0 B). Baseline tier note: the candidate carries undefined ext_ symbols, so the fw-opt driver's standalone section compile reports the baseline at the C-semantic tier (documented byte-identity caveat); the record's byte identity rests on its original linked proof, and the rewrite holds the baseline's formed figures exactly.",
+  "census_row": "0x08212e1c",
+  "source": "src/app/0821/app_fn_08212e1c.c"
+ },
+ "0x08221240": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08221240",
+  "source": "src/app/0822/app_fn_08221240.c"
+ },
+ "0x0822b1f4": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 12 B vs stock span 12 B (delta +0 B). Baseline tier note: the candidate carries undefined ext_ symbols, so the fw-opt driver's standalone section compile reports the baseline at the C-semantic tier (documented byte-identity caveat); the record's byte identity rests on its original linked proof, and the rewrite holds the baseline's formed figures exactly.",
+  "census_row": "0x0822b1f4",
+  "source": "src/app/0822/app_fn_0822b1f4.c"
+ },
+ "0x08230b68": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 6 B vs stock span 6 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08230b68",
+  "source": "src/app/0823/ret_const_neg1__08230b68.c"
+ },
+ "0x08230c5c": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08230c5c",
+  "source": "src/app/0823/app_fn_08230c5c.c"
+ },
+ "0x082313de": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x082313de",
+  "source": "src/app/0823/ret_const_0__082313de.c"
+ },
+ "0x08234870": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08234870",
+  "source": "src/app/0823/app_fn_08234870.c"
+ },
+ "0x08235c7e": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08235c7e",
+  "source": "src/app/0823/field32_store_off0x4c__08235c7e.c"
+ },
+ "0x08235cd8": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc15@-Os; variant .text 10 B vs stock span 10 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08235cd8",
+  "source": "src/app/0823/struct_init_fields__08235cd8.c"
+ },
+ "0x08235d16": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 6 B vs stock span 6 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08235d16",
+  "source": "src/app/0823/field8_store_off0xe1__08235d16.c"
+ },
+ "0x08235d28": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 6 B vs stock span 6 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08235d28",
+  "source": "src/app/0823/field32_store_off0xe8__08235d28.c"
+ },
+ "0x08235d2e": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 6 B vs stock span 6 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08235d2e",
+  "source": "src/app/0823/field32_store_off0xec__08235d2e.c"
+ },
+ "0x08235d34": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 6 B vs stock span 6 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08235d34",
+  "source": "src/app/0823/field64_store_off0xf0__08235d34.c"
+ },
+ "0x08235d54": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 6 B vs stock span 6 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08235d54",
+  "source": "src/app/0823/field32_store_off0xe4__08235d54.c"
+ },
+ "0x08235d5a": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 6 B vs stock span 6 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08235d5a",
+  "source": "src/app/0823/field8_store_off0xe0__08235d5a.c"
+ },
+ "0x08235ed6": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 12 B vs stock span 12 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08235ed6",
+  "source": "src/app/0823/leaf_cmp_ite_mvn_mov__08235ed6.c"
+ },
+ "0x08236922": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 6 B vs stock span 6 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08236922",
+  "source": "src/app/0823/field8_store_off0xb2__08236922.c"
+ },
+ "0x0823818a": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 14 == 14, failures 0, blocks 3/3 (baseline 3/3), build gcc13@-Os; variant .text 18 B vs stock span 18 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x0823818a",
+  "source": "src/app/0823/leaf_ldr_cbz_str_movs__0823818a.c"
+ },
+ "0x0823819c": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x0823819c",
+  "source": "src/app/0823/ret_const_0__0823819c.c"
+ },
+ "0x082381a0": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x082381a0",
+  "source": "src/app/0823/ret_const_0__082381a0.c"
+ },
+ "0x08238e90": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 10 B vs stock span 10 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08238e90",
+  "source": "src/app/0823/field_shuffle__08238e90.c"
+ },
+ "0x08239344": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08239344",
+  "source": "src/app/0823/ret_const_0__08239344.c"
+ },
+ "0x0823fcae": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x0823fcae",
+  "source": "src/app/0823/field32_load_r0_off0__0823fcae.c"
+ },
+ "0x08244de4": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 7 == 7, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 20 B vs stock span 20 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08244de4",
+  "source": "src/app/0824/leaf_push_movs_strb_movs__08244de4.c"
+ },
+ "0x082455ba": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x082455ba",
+  "source": "src/app/0824/ret_const_0__082455ba.c"
+ },
+ "0x08246f78": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08246f78",
+  "source": "src/app/0824/ret_const_0__08246f78.c"
+ },
+ "0x0824ca0c": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x0824ca0c",
+  "source": "src/app/0824/app_fn_0824ca0c.c"
+ },
+ "0x082517da": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x082517da",
+  "source": "src/app/0825/app_fn_082517da.c"
+ },
+ "0x082522b4": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 3/3 (baseline 3/3), build gcc13@-Os; variant .text 12 B vs stock span 12 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x082522b4",
+  "source": "src/app/0825/leaf_cbz_adds_bic_add__082522b4.c"
+ },
+ "0x08253972": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08253972",
+  "source": "src/app/0825/ret_const_1__08253972.c"
+ },
+ "0x08253976": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08253976",
+  "source": "src/app/0825/ret_const_1__08253976.c"
+ },
+ "0x0825397a": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x0825397a",
+  "source": "src/app/0825/app_fn_0825397a.c"
+ },
+ "0x0825397c": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x0825397c",
+  "source": "src/app/0825/app_fn_0825397c.c"
+ },
+ "0x08253980": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08253980",
+  "source": "src/app/0825/app_fn_08253980.c"
+ },
+ "0x082623f8": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x082623f8",
+  "source": "src/app/0826/app_fn_082623f8.c"
+ },
+ "0x082655a0": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x082655a0",
+  "source": "src/app/0826/ret_const_0__082655a0.c"
+ },
+ "0x08265650": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08265650",
+  "source": "src/app/0826/ret_const_0__08265650.c"
+ },
+ "0x08265bb0": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08265bb0",
+  "source": "src/app/0826/ret_const_0__08265bb0.c"
+ },
+ "0x082669e4": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 8 B vs stock span 8 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x082669e4",
+  "source": "src/app/0826/field32_load_off8__082669e4.c"
+ },
+ "0x08267054": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 3/3 (baseline 3/3), build gcc13@-Os; variant .text 10 B vs stock span 10 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08267054",
+  "source": "src/app/0826/leaf_cbz_movs_str_movs__08267054.c"
+ },
+ "0x0826b9cc": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 8 B vs stock span 8 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x0826b9cc",
+  "source": "src/app/0826/leaf_subs_rsbs_adcs_bx__0826b9cc.c"
+ },
+ "0x0826ba2e": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x0826ba2e",
+  "source": "src/app/0826/ret_const_0__0826ba2e.c"
+ },
+ "0x0826ba32": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x0826ba32",
+  "source": "src/app/0826/app_fn_0826ba32.c"
+ },
+ "0x0826bba8": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x0826bba8",
+  "source": "src/app/0826/ret_const_0__0826bba8.c"
+ },
+ "0x0826e548": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x0826e548",
+  "source": "src/app/0826/ret_const_0__0826e548.c"
+ },
+ "0x0826e90c": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc15@-Os; variant .text 8 B vs stock span 8 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x0826e90c",
+  "source": "src/app/0826/field8_store_off0x38__0826e90c.c"
+ },
+ "0x08273e1c": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). Baseline tier note: the candidate carries undefined ext_ symbols, so the fw-opt driver's standalone section compile reports the baseline at the C-semantic tier (documented byte-identity caveat); the record's byte identity rests on its original linked proof, and the rewrite holds the baseline's formed figures exactly.",
+  "census_row": "0x08273e1c",
+  "source": "src/app/0827/app_fn_08273e1c.c"
+ },
+ "0x08274ed0": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 21 == 21, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 12 B vs stock span 12 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08274ed0",
+  "source": "src/app/0827/leaf_ldrh_ldrh_subs_rsbs__08274ed0.c"
+ },
+ "0x08274edc": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 21 == 21, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 14 B vs stock span 14 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08274edc",
+  "source": "src/app/0827/leaf_ldrh_ldrh_tst_ite__08274edc.c"
+ },
+ "0x08274eea": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 21 == 21, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 14 B vs stock span 14 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08274eea",
+  "source": "src/app/0827/leaf_ldrb_ldrb_subs_rsbs__08274eea.c"
+ },
+ "0x08275000": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08275000",
+  "source": "src/app/0827/ret_const_0__08275000.c"
+ },
+ "0x08275394": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 6 B vs stock span 6 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08275394",
+  "source": "src/app/0827/leaf_movw_bx__08275394.c"
+ },
+ "0x08276b14": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 3/3 (baseline 3/3), build gcc13@-Os; variant .text 12 B vs stock span 12 B (delta +0 B). Baseline tier note: the candidate carries undefined ext_ symbols, so the fw-opt driver's standalone section compile reports the baseline at the C-semantic tier (documented byte-identity caveat); the record's byte identity rests on its original linked proof, and the rewrite holds the baseline's formed figures exactly.",
+  "census_row": "0x08276b14",
+  "source": "src/app/0827/app_fn_08276b14.c"
+ },
+ "0x082798c6": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x082798c6",
+  "source": "src/app/0827/app_fn_082798c6.c"
+ },
+ "0x08279e9e": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08279e9e",
+  "source": "src/app/0827/ret_const_0__08279e9e.c"
+ },
+ "0x0827bcec": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 16 B vs stock span 16 B (delta +0 B). Baseline tier note: the candidate carries undefined ext_ symbols, so the fw-opt driver's standalone section compile reports the baseline at the C-semantic tier (documented byte-identity caveat); the record's byte identity rests on its original linked proof, and the rewrite holds the baseline's formed figures exactly.",
+  "census_row": "0x0827bcec",
+  "source": "src/app/0827/app_fn_0827bcec.c"
+ },
+ "0x0827bd10": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 8 B vs stock span 8 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x0827bd10",
+  "source": "src/app/0827/leaf_subs_it_mov_bx__0827bd10.c"
+ },
+ "0x0827c5ae": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 29 == 29, failures 0, blocks 4/4 (baseline 4/4), build gcc13@-Os; variant .text 16 B vs stock span 14 B (delta +2 B).",
+  "census_row": "0x0827c5ae",
+  "source": "src/app/0827/scan_loop__0827c5ae.c"
+ },
+ "0x0827c8b0": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x0827c8b0",
+  "source": "src/app/0827/ret_const_0__0827c8b0.c"
+ },
+ "0x08281970": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08281970",
+  "source": "src/app/0828/app_fn_08281970.c"
+ },
+ "0x08281972": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08281972",
+  "source": "src/app/0828/app_fn_08281972.c"
+ },
+ "0x08281974": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08281974",
+  "source": "src/app/0828/app_fn_08281974.c"
+ },
+ "0x08281978": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08281978",
+  "source": "src/app/0828/app_fn_08281978.c"
+ },
+ "0x0828197a": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x0828197a",
+  "source": "src/app/0828/app_fn_0828197a.c"
+ },
+ "0x08281b34": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc15@-Os; variant .text 8 B vs stock span 8 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08281b34",
+  "source": "src/app/0828/struct_init_fields__08281b34.c"
+ },
+ "0x08281ea4": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 21 == 21, failures 0, blocks 4/4 (baseline 4/4), build gcc13@-Os; variant .text 22 B vs stock span 22 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08281ea4",
+  "source": "src/app/0828/word_copy_loop__08281ea4.c"
+ },
+ "0x08283290": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 2 B vs stock span 2 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08283290",
+  "source": "src/app/0828/app_fn_08283290.c"
+ },
+ "0x08283292": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08283292",
+  "source": "src/app/0828/ret_const_0__08283292.c"
+ },
+ "0x08283296": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08283296",
+  "source": "src/app/0828/ret_const_0__08283296.c"
+ },
+ "0x082832a2": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x082832a2",
+  "source": "src/app/0828/ret_const_0__082832a2.c"
+ },
+ "0x082832a6": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x082832a6",
+  "source": "src/app/0828/ret_const_0__082832a6.c"
+ },
+ "0x082832aa": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x082832aa",
+  "source": "src/app/0828/ret_const_0__082832aa.c"
+ },
+ "0x082832ae": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x082832ae",
+  "source": "src/app/0828/ret_const_0__082832ae.c"
+ },
+ "0x082832b6": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x082832b6",
+  "source": "src/app/0828/ret_const_0__082832b6.c"
+ },
+ "0x08283798": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). Baseline tier note: the candidate carries undefined ext_ symbols, so the fw-opt driver's standalone section compile reports the baseline at the C-semantic tier (documented byte-identity caveat); the record's byte identity rests on its original linked proof, and the rewrite holds the baseline's formed figures exactly.",
+  "census_row": "0x08283798",
+  "source": "src/app/0828/app_fn_08283798.c"
+ },
+ "0x08283808": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). Baseline tier note: the candidate carries undefined ext_ symbols, so the fw-opt driver's standalone section compile reports the baseline at the C-semantic tier (documented byte-identity caveat); the record's byte identity rests on its original linked proof, and the rewrite holds the baseline's formed figures exactly.",
+  "census_row": "0x08283808",
+  "source": "src/app/0828/app_fn_08283808.c"
+ },
+ "0x0828380c": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). Baseline tier note: the candidate carries undefined ext_ symbols, so the fw-opt driver's standalone section compile reports the baseline at the C-semantic tier (documented byte-identity caveat); the record's byte identity rests on its original linked proof, and the rewrite holds the baseline's formed figures exactly.",
+  "census_row": "0x0828380c",
+  "source": "src/app/0828/app_fn_0828380c.c"
+ },
+ "0x08284138": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 14 B vs stock span 10 B (delta +4 B).",
+  "census_row": "0x08284138",
+  "source": "src/app/0828/leaf_adds_subs_rsbs_adcs__08284138.c"
+ },
+ "0x08285808": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08285808",
+  "source": "src/app/0828/ret_const_0__08285808.c"
+ },
+ "0x08287c7e": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 3/3 (baseline 3/3), build gcc13@-Os; variant .text 12 B vs stock span 12 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08287c7e",
+  "source": "src/app/0828/struct_init_fields__08287c7e.c"
+ },
+ "0x0828bf78": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 8 B vs stock span 8 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x0828bf78",
+  "source": "src/app/0828/field16_store_off0__0828bf78.c"
+ },
+ "0x0828ca04": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x0828ca04",
+  "source": "src/app/0828/field8_load_r0_off0x1e__0828ca04.c"
+ },
+ "0x0828e9c8": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x0828e9c8",
+  "source": "src/app/0828/ret_const_1__0828e9c8.c"
+ },
+ "0x0828f146": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 8 B vs stock span 8 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x0828f146",
+  "source": "src/app/0828/field8_load_off0x2c__0828f146.c"
+ },
+ "0x0828f14e": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 6 B vs stock span 6 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x0828f14e",
+  "source": "src/app/0828/field8_load_r0_off0x29__0828f14e.c"
+ },
+ "0x08291404": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x08291404",
+  "source": "src/app/0829/ret_const_0__08291404.c"
+ },
+ "0x082917cc": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x082917cc",
+  "source": "src/app/0829/ret_const_0__082917cc.c"
+ },
+ "0x082950e8": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 10 B vs stock span 10 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x082950e8",
+  "source": "src/app/0829/leaf_ldr_subs_rsbs_adcs__082950e8.c"
+ },
+ "0x082961ce": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x082961ce",
+  "source": "src/app/0829/ret_const_0__082961ce.c"
+ },
+ "0x082961d2": {
+  "verdict": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
+  "census_row": "0x082961d2",
+  "source": "src/app/0829/ret_const_0__082961d2.c"
+ }
+}

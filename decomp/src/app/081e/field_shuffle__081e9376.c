@@ -1,23 +1,18 @@
 /*
- * Conversion proof (Task CV, 2026-12-14): C-byte — byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1
- * Proof tools: decomp/cwork/tools/ae2_probe.py; record: decomp/cwork/results-residue-full.json.
- * field_shuffle__081e9376 — S865 CM4 image, flash 0x081E9376, 8 bytes.
- * Module: unassigned [unassigned]. Names registry: names.json.
- * Candidate generated externally (Freebuff batch 1) from the original disassembly and proof-gated by Task CV; candidate source: decomp/cwork/residue/fn_081e9376__081e9376.c.
+ * field_shuffle__081e9376 — S865 stock function at 0x081e9376.
  *
- * Original disassembly:
- *   movs r3, #0xc
- *   strb r3, [r1]
- *   movs r0, #0
- *   bx lr
+ * Task IJ5 (2026-12-28) readability rewrite of the shipped
+ * C-byte source, under the maintainer's direction of
+ * 2026-12-28 to rewrite the C-byte population too: the byte
+ * identity the shipped source held is relinquished for
+ * readability. Proven by fw-opt formed adjudication at the
+ * C-semantic tier (RESULTS-IJ5 / adjudication-ij5.json).
  */
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t field_shuffle__081e9376(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t field_shuffle__081e9376(uint32_t a0, uint32_t obj, uint32_t a2, uint32_t a3)
 {
-    uint32_t r3 = 0xc;
-
-    *(uint8_t *)(uintptr_t)a1 = (uint8_t)r3;
+    *(uint8_t *)(uintptr_t)obj = 0xc;
     return 0;
 }

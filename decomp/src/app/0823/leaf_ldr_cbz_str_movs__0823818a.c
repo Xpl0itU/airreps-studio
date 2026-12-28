@@ -1,35 +1,26 @@
 /*
- * Conversion proof (Task CX, 2026-12-14): C-byte — byte-identical: gcc13@-Os, gcc15@-Os
- * Proof tools: decomp/cwork/tools/ae2_probe.py; record: decomp/cwork/results-residue2-full.json.
- * leaf_ldr_cbz_str_movs__0823818a — S865 CM4 image, flash 0x0823818A, 18 bytes.
- * Module: unassigned [unassigned]. Names registry: names.json.
- * Candidate generated externally (Freebuff batch 2) from the original disassembly and proof-gated by Task CX; candidate source: decomp/cwork/residue2/fn_0823818a__0823818a.c.
+ * leaf_ldr_cbz_str_movs__0823818a — S865 stock function at 0x0823818a.
  *
- * Original disassembly:
- *   ldr r3, [r0]
- *   cbz r3, .L8238196_0823818a
- *   str r3, [r1]
- *   movs r0, #0
- *   str r3, [r2]
- *   bx lr
- *   .L8238196_0823818a:
- *   mvn.w r0, #2
- *   bx lr
+ * Task IJ5 (2026-12-28) readability rewrite of the shipped
+ * C-byte source, under the maintainer's direction of
+ * 2026-12-28 to rewrite the C-byte population too: the byte
+ * identity the shipped source held is relinquished for
+ * readability. Proven by fw-opt formed adjudication at the
+ * C-semantic tier (RESULTS-IJ5 / adjudication-ij5.json).
+ *
+ * Copies the word at src to both dst1 and dst2; when that word
+ * is zero, stores nothing and returns ~2.
  */
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t leaf_ldr_cbz_str_movs__0823818a(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t leaf_ldr_cbz_str_movs__0823818a(uint32_t src, uint32_t dst1, uint32_t dst2, uint32_t a3)
 {
-    uint32_t r3 = *(uint32_t *)((uint8_t *)(uintptr_t)a0 + 0);
-
-    if (r3 == 0) {
-        goto L8238196_0823818a;
+    uint32_t v = *(uint32_t *)(uintptr_t)src;
+    if (v == 0) {
+        return ~2u;
     }
-    *(uint32_t *)((uint8_t *)(uintptr_t)a1 + 0) = r3;
-    *(uint32_t *)((uint8_t *)(uintptr_t)a2 + 0) = r3;
+    *(uint32_t *)(uintptr_t)dst1 = v;
+    *(uint32_t *)(uintptr_t)dst2 = v;
     return 0;
-
-L8238196_0823818a:
-    return ~2u; /* mvn.w r0, #2 */
 }

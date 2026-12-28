@@ -1,0 +1,3752 @@
+[
+ {
+  "address": "0x081cb184",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_text_bytes": 16
+  },
+  "variant": {
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_text_bytes": 14
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": -2
+ },
+ {
+  "address": "0x081cc228",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081cc344",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 16
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 16
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081d035c",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081d0362",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081d104a",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": false,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081df340",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081df5cc",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": false,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081df5ce",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 14
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 14
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081e3960",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": false,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081e3962",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": false,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081e448c",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081e44b0",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081e44b4",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081e4570",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081e4574",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": false,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081e4576",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": false,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081e4588",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081e48ee",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 10
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 10
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081e48f8",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 12
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 12
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081e4960",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081e4ab8",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081e68e0",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 22,
+   "failures": 0,
+   "blocks_covered": 4,
+   "blocks_total": 4,
+   "cand_text_bytes": 30
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 22,
+   "failures": 0,
+   "blocks_covered": 4,
+   "blocks_total": 4,
+   "cand_text_bytes": 30
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081e936a",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081e9370",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081e9376",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 8
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 8
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081e937e",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081e9540",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081e9f08",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081eae90",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081ece72",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081ed034",
+  "build": "gcc15@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 14
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 14
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081ed064",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_text_bytes": 6
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_text_bytes": 6
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081f6c96",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_text_bytes": 8
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_text_bytes": 8
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081f70b0",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_text_bytes": 8
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_text_bytes": 8
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081fae88",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081fae90",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": false,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081fafec",
+  "build": "gcc13@-Os",
+  "exception_class": true,
+  "baseline": {
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081fc618",
+  "build": "gcc13@-Os",
+  "exception_class": true,
+  "baseline": {
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_text_bytes": 8
+  },
+  "variant": {
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_text_bytes": 8
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081fd2b0",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081fd314",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081fdafc",
+  "build": "gcc13@-Os",
+  "exception_class": true,
+  "baseline": {
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081fdb00",
+  "build": "gcc13@-Os",
+  "exception_class": true,
+  "baseline": {
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081fea68",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x081feb4c",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08201ee8",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": false,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08202d58",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": false,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08202d5a",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08203008",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": false,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x082060ec",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0820c1e6",
+  "build": "gcc13@-Os",
+  "exception_class": true,
+  "baseline": {
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 5,
+   "blocks_total": 5,
+   "cand_text_bytes": 22
+  },
+  "variant": {
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 5,
+   "blocks_total": 5,
+   "cand_text_bytes": 22
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0820c266",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 21,
+   "failures": 0,
+   "blocks_covered": 4,
+   "blocks_total": 4,
+   "cand_text_bytes": 22
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 21,
+   "failures": 0,
+   "blocks_covered": 4,
+   "blocks_total": 4,
+   "cand_text_bytes": 22
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0820c974",
+  "build": "gcc13@-Os",
+  "exception_class": true,
+  "baseline": {
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 8
+  },
+  "variant": {
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 8
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0820c97c",
+  "build": "gcc13@-Os",
+  "exception_class": true,
+  "baseline": {
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 8
+  },
+  "variant": {
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 8
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0820e486",
+  "build": "gcc13@-Os",
+  "exception_class": true,
+  "baseline": {
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_text_bytes": 8
+  },
+  "variant": {
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_text_bytes": 8
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0820e48e",
+  "build": "gcc13@-Os",
+  "exception_class": true,
+  "baseline": {
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0820e4ae",
+  "build": "gcc13@-Os",
+  "exception_class": true,
+  "baseline": {
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0820e4b2",
+  "build": "gcc13@-Os",
+  "exception_class": true,
+  "baseline": {
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0820e5f0",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 8
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 8
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0820eed0",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": false,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08212e1c",
+  "build": "gcc13@-Os",
+  "exception_class": true,
+  "baseline": {
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_text_bytes": 12
+  },
+  "variant": {
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_text_bytes": 12
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08221240",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": false,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0822b1f4",
+  "build": "gcc13@-Os",
+  "exception_class": true,
+  "baseline": {
+   "verdict": "C-semantic",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 12
+  },
+  "variant": {
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 12
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08230b68",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08230c5c",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": false,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x082313de",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08234870",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": false,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08235c7e",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": null,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08235cd8",
+  "build": "gcc15@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 10
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 10
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08235d16",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08235d28",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08235d2e",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08235d34",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08235d54",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08235d5a",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08235ed6",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 12
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 12
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08236922",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0823818a",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 14,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_text_bytes": 18
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 14,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_text_bytes": 18
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0823819c",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x082381a0",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08238e90",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 10
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 10
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08239344",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0823fcae",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08244de4",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 7,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 20
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 7,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 20
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x082455ba",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08246f78",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0824ca0c",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": false,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x082517da",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": false,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x082522b4",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_text_bytes": 12
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_text_bytes": 12
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08253972",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08253976",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0825397a",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": false,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0825397c",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": false,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08253980",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": false,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x082623f8",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": false,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x082655a0",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08265650",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08265bb0",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x082669e4",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 8
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 8
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08267054",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_text_bytes": 10
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_text_bytes": 10
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0826b9cc",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 8
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 8
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0826ba2e",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0826ba32",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": false,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0826bba8",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0826e548",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0826e90c",
+  "build": "gcc15@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 8
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 8
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08273e1c",
+  "build": "gcc13@-Os",
+  "exception_class": true,
+  "baseline": {
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08274ed0",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 21,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 12
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 21,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 12
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08274edc",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 21,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 14
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 21,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 14
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08274eea",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 21,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 14
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 21,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 14
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08275000",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08275394",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08276b14",
+  "build": "gcc13@-Os",
+  "exception_class": true,
+  "baseline": {
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_text_bytes": 12
+  },
+  "variant": {
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_text_bytes": 12
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x082798c6",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": false,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08279e9e",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0827bcec",
+  "build": "gcc13@-Os",
+  "exception_class": true,
+  "baseline": {
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 16
+  },
+  "variant": {
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 16
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0827bd10",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 8
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 8
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0827c5ae",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 29,
+   "failures": 0,
+   "blocks_covered": 4,
+   "blocks_total": 4,
+   "cand_text_bytes": 14
+  },
+  "variant": {
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 29,
+   "failures": 0,
+   "blocks_covered": 4,
+   "blocks_total": 4,
+   "cand_text_bytes": 16
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 2
+ },
+ {
+  "address": "0x0827c8b0",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08281970",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": false,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08281972",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": false,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08281974",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": false,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08281978",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": false,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0828197a",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": false,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08281b34",
+  "build": "gcc15@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 8
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 8
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08281ea4",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 21,
+   "failures": 0,
+   "blocks_covered": 4,
+   "blocks_total": 4,
+   "cand_text_bytes": 22
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 21,
+   "failures": 0,
+   "blocks_covered": 4,
+   "blocks_total": 4,
+   "cand_text_bytes": 22
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08283290",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 2
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08283292",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08283296",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x082832a2",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x082832a6",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x082832aa",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x082832ae",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x082832b6",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08283798",
+  "build": "gcc13@-Os",
+  "exception_class": true,
+  "baseline": {
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08283808",
+  "build": "gcc13@-Os",
+  "exception_class": true,
+  "baseline": {
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0828380c",
+  "build": "gcc13@-Os",
+  "exception_class": true,
+  "baseline": {
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08284138",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 10
+  },
+  "variant": {
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 14
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 4
+ },
+ {
+  "address": "0x08285808",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08287c7e",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_text_bytes": 12
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_text_bytes": 12
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0828bf78",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 8
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 8
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0828ca04",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0828e9c8",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0828f146",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 8
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 8
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x0828f14e",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 6
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x08291404",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x082917cc",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x082950e8",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 10
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 10
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x082961ce",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ },
+ {
+  "address": "0x082961d2",
+  "build": "gcc13@-Os",
+  "exception_class": false,
+  "baseline": {
+   "verdict": "C-byte",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "variant": {
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 4
+  },
+  "placed_in_segment_build": true,
+  "byte_delta": 0
+ }
+]

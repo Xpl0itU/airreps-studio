@@ -1,0 +1,21 @@
+{
+ "0x08235c7e": {
+  "variant": {
+   "address": "0x08235c7e",
+   "verdict": "C-byte",
+   "formed_verdict": "C-semantic",
+   "byte_identical": true,
+   "comparable": 28,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "cand_text_bytes": 4,
+   "orig_bytes": 4,
+   "secs": 5.0,
+   "secs_adjudicate": 4.9
+  },
+  "build": "gcc13@-Os",
+  "symbol": "field32_store_off0x4c__08235c7e"
+ }
+}

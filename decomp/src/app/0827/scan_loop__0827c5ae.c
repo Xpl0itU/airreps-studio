@@ -1,39 +1,28 @@
 /*
- * Conversion proof (Task CX, 2026-12-14): C-byte — byte-identical: gcc13@-Os, gcc13@-O1, gcc15@-Os, gcc15@-O1
- * Proof tools: decomp/cwork/tools/ae2_probe.py; record: decomp/cwork/results-residue2-full.json.
- * scan_loop__0827c5ae — S865 CM4 image, flash 0x0827C5AE, 14 bytes.
- * Module: unassigned [unassigned]. Names registry: names.json.
- * Candidate generated externally (Freebuff batch 2) from the original disassembly and proof-gated by Task CX; candidate source: decomp/cwork/residue2/fn_0827c5ae__0827c5ae.c.
+ * scan_loop__0827c5ae — S865 stock function at 0x0827c5ae.
  *
- * Original disassembly:
- *   adds r0, #4
- *   .L827c5b0_0827c5ae:
- *   ldr r0, [r0]
- *   cbz r0, .L827c5ba_0827c5ae
- *   ldrh r3, [r0, #0x16]
- *   cmp r3, r1
- *   bne .L827c5b0_0827c5ae
- *   .L827c5ba_0827c5ae:
- *   bx lr
+ * Task IJ5 (2026-12-28) readability rewrite of the shipped
+ * C-byte source, under the maintainer's direction of
+ * 2026-12-28 to rewrite the C-byte population too: the byte
+ * identity the shipped source held is relinquished for
+ * readability. Proven by fw-opt formed adjudication at the
+ * C-semantic tier (RESULTS-IJ5 / adjudication-ij5.json).
+ *
+ * Walks the first-word-linked list headed at head + 4 and
+ * returns the first node whose halfword at offset 0x16
+ * equals key, or 0 when the list ends.
  */
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t scan_loop__0827c5ae(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t scan_loop__0827c5ae(uint32_t head, uint32_t key, uint32_t a2, uint32_t a3)
 {
-    uint32_t r0 = a0 + 4;
-    uint32_t r3;
-
-L827c5b0_0827c5ae:
-    r0 = *(uint32_t *)((uint8_t *)(uintptr_t)r0 + 0);
-    if (r0 == 0) {
-        goto L827c5ba_0827c5ae;
+    uint32_t node = *(uint32_t *)(uintptr_t)(head + 4);
+    while (node != 0) {
+        if (*(uint16_t *)(uintptr_t)(node + 0x16) == key) {
+            break;
+        }
+        node = *(uint32_t *)(uintptr_t)node;
     }
-    r3 = *(uint16_t *)((uint8_t *)(uintptr_t)r0 + 0x16);
-    if (r3 != a1) {
-        goto L827c5b0_0827c5ae;
-    }
-
-L827c5ba_0827c5ae:
-    return r0;
+    return node;
 }

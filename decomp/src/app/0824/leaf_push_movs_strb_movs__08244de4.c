@@ -1,32 +1,24 @@
 /*
- * Conversion proof (Task CX, 2026-12-14): C-byte — byte-identical: gcc13@-Os, gcc15@-Os
- * Proof tools: decomp/cwork/tools/ae2_probe.py; record: decomp/cwork/results-residue2-full.json.
- * leaf_push_movs_strb_movs__08244de4 — S865 CM4 image, flash 0x08244DE4, 20 bytes.
- * Module: unassigned [unassigned]. Names registry: names.json.
- * Candidate generated externally (Freebuff batch 2) from the original disassembly and proof-gated by Task CX; candidate source: decomp/cwork/residue2/fn_08244de4__08244de4.c.
+ * leaf_push_movs_strb_movs__08244de4 — S865 stock function at 0x08244de4.
  *
- * Original disassembly:
- *   push {r4, lr}
- *   movs r4, #0x15
- *   strb r4, [r0]
- *   movs r0, #0
- *   strb r0, [r1]
- *   movs r1, #0x7f
- *   strb r1, [r2]
- *   movs r2, #0x10
- *   strb r2, [r3]
- *   pop {r4, pc}
+ * Task IJ5 (2026-12-28) readability rewrite of the shipped
+ * C-byte source, under the maintainer's direction of
+ * 2026-12-28 to rewrite the C-byte population too: the byte
+ * identity the shipped source held is relinquished for
+ * readability. Proven by fw-opt formed adjudication at the
+ * C-semantic tier (RESULTS-IJ5 / adjudication-ij5.json).
+ *
+ * Writes one constant byte to each of the four argument
+ * addresses (0x15, 0, 0x7f, 0x10).
  */
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t leaf_push_movs_strb_movs__08244de4(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t leaf_push_movs_strb_movs__08244de4(uint32_t dst0, uint32_t dst1, uint32_t dst2, uint32_t dst3)
 {
-    uint32_t r4 = 0x15;
-
-    *(uint8_t *)((uint8_t *)(uintptr_t)a0 + 0) = (uint8_t)r4;
-    *(uint8_t *)((uint8_t *)(uintptr_t)a1 + 0) = 0;
-    *(uint8_t *)((uint8_t *)(uintptr_t)a2 + 0) = 0x7f;
-    *(uint8_t *)((uint8_t *)(uintptr_t)a3 + 0) = 0x10;
+    *(uint8_t *)(uintptr_t)dst0 = 0x15;
+    *(uint8_t *)(uintptr_t)dst1 = 0;
+    *(uint8_t *)(uintptr_t)dst2 = 0x7f;
+    *(uint8_t *)(uintptr_t)dst3 = 0x10;
     return 0;
 }

@@ -1,0 +1,23 @@
+[
+ {
+  "address": "0x0829548c",
+  "src": "src/app/0829/aws_mce_context_reset__0829548c.c",
+  "size": 26,
+  "build": "gcc13@-Os",
+  "symbol": "aws_mce_context_reset__0829548c"
+ },
+ {
+  "address": "0x08303ab0",
+  "src": "src/bt/lc/leaf_vmov_bic_vmov_bx__08303ab0.c",
+  "size": 14,
+  "build": "gcc13@-Os",
+  "symbol": "leaf_vmov_bic_vmov_bx__08303ab0"
+ },
+ {
+  "address": "0x083046e8",
+  "src": "src/bt/lc/leaf_vsqrt.f32_bx__083046e8.c",
+  "size": 6,
+  "build": "llvm-et@-Os",
+  "symbol": "leaf_vsqrt.f32_bx__083046e8"
+ }
+]

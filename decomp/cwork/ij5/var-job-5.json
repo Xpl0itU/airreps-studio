@@ -1,0 +1,125 @@
+{
+ "comment": "Task IJ5 variant batch 5",
+ "records": [
+  {
+   "address": "0x08283290",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij5/variants/0x08283290.c"
+  },
+  {
+   "address": "0x08283292",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij5/variants/0x08283292.c"
+  },
+  {
+   "address": "0x08283296",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij5/variants/0x08283296.c"
+  },
+  {
+   "address": "0x082832a2",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij5/variants/0x082832a2.c"
+  },
+  {
+   "address": "0x082832a6",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij5/variants/0x082832a6.c"
+  },
+  {
+   "address": "0x082832aa",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij5/variants/0x082832aa.c"
+  },
+  {
+   "address": "0x082832ae",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij5/variants/0x082832ae.c"
+  },
+  {
+   "address": "0x082832b6",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij5/variants/0x082832b6.c"
+  },
+  {
+   "address": "0x08283798",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij5/variants/0x08283798.c"
+  },
+  {
+   "address": "0x08283808",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij5/variants/0x08283808.c"
+  },
+  {
+   "address": "0x0828380c",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij5/variants/0x0828380c.c"
+  },
+  {
+   "address": "0x08284138",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij5/variants/0x08284138.c"
+  },
+  {
+   "address": "0x08285808",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij5/variants/0x08285808.c"
+  },
+  {
+   "address": "0x08287c7e",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij5/variants/0x08287c7e.c"
+  },
+  {
+   "address": "0x0828bf78",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij5/variants/0x0828bf78.c"
+  },
+  {
+   "address": "0x0828ca04",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij5/variants/0x0828ca04.c"
+  },
+  {
+   "address": "0x0828e9c8",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij5/variants/0x0828e9c8.c"
+  },
+  {
+   "address": "0x0828f146",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij5/variants/0x0828f146.c"
+  },
+  {
+   "address": "0x0828f14e",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij5/variants/0x0828f14e.c"
+  },
+  {
+   "address": "0x08291404",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij5/variants/0x08291404.c"
+  },
+  {
+   "address": "0x082917cc",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij5/variants/0x082917cc.c"
+  },
+  {
+   "address": "0x082950e8",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij5/variants/0x082950e8.c"
+  },
+  {
+   "address": "0x082961ce",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij5/variants/0x082961ce.c"
+  },
+  {
+   "address": "0x082961d2",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij5/variants/0x082961d2.c"
+  }
+ ]
+}

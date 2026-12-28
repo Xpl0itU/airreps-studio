@@ -1,27 +1,20 @@
 /*
- * Conversion proof (Task CX, 2026-12-14): C-byte — byte-identical: gcc13@-Os, gcc15@-Os
- * Proof tools: decomp/cwork/tools/ae2_probe.py; record: decomp/cwork/results-residue2-full.json.
- * leaf_adds_subs_rsbs_adcs__08284138 — S865 CM4 image, flash 0x08284138, 10 bytes.
- * Module: unassigned [unassigned]. Names registry: names.json.
- * Candidate generated externally (Freebuff batch 2) from the original disassembly and proof-gated by Task CX; candidate source: decomp/cwork/residue2/fn_08284138__08284138.c.
+ * leaf_adds_subs_rsbs_adcs__08284138 — S865 stock function at 0x08284138.
  *
- * Original disassembly:
- *   adds r1, #0x24
- *   subs r3, r1, r0
- *   rsbs r0, r3, #0
- *   adcs r0, r3
- *   bx lr
+ * Task IJ5 (2026-12-28) readability rewrite of the shipped
+ * C-byte source, under the maintainer's direction of
+ * 2026-12-28 to rewrite the C-byte population too: the byte
+ * identity the shipped source held is relinquished for
+ * readability. Proven by fw-opt formed adjudication at the
+ * C-semantic tier (RESULTS-IJ5 / adjudication-ij5.json).
  */
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t leaf_adds_subs_rsbs_adcs__08284138(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t leaf_adds_subs_rsbs_adcs__08284138(uint32_t sub, uint32_t val, uint32_t a2, uint32_t a3)
 {
-    uint32_t r1 = a1 + 0x24;
-    uint32_t r3 = r1 - a0;
-    uint32_t r0 = 0 - r3;
-    uint32_t c = (r3 == 0) ? 1u : 0u; /* rsbs: carry set when there is no borrow */
-
-    r0 = r0 + r3 + c;
-    return r0;
+    uint32_t t = (val + 0x24) - sub;
+    uint32_t neg = 0 - t;
+    uint32_t carry = (t == 0) ? 1u : 0u; /* rsbs carry: set when there is no borrow */
+    return neg + t + carry;
 }
