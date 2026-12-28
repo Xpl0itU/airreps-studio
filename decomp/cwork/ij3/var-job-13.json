@@ -1,0 +1,35 @@
+{
+ "comment": "IJ3 drawn variant batch 13",
+ "records": [
+  {
+   "address": "0x082a32d0",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij3/variants/0x082a32d0.c"
+  },
+  {
+   "address": "0x082aeae2",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij3/variants/0x082aeae2.c"
+  },
+  {
+   "address": "0x082476bc",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij3/variants/0x082476bc.c"
+  },
+  {
+   "address": "0x0823ba54",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij3/variants/0x0823ba54.c"
+  },
+  {
+   "address": "0x082b3e56",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij3/variants/0x082b3e56.c"
+  },
+  {
+   "address": "0x0834460e",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij3/variants/0x0834460e.c"
+  }
+ ]
+}
