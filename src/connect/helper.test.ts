@@ -243,6 +243,23 @@ describe("earbuds that most likely can't work with Studio", () => {
     noteTried("guide.stepCloseApps");
   };
 
+  it("does not diagnose a new visit from old failures in a tab left open", () => {
+    const now = Date.now();
+    const clock = vi.spyOn(Date, "now").mockReturnValue(now);
+    try {
+      ruledOut();
+      noteAttempt(silent);
+      noteAttempt(silent);
+      noteListed("webserial", false);
+      clock.mockReturnValue(now + KEEP_MS);
+      noteAttempt(noTigerBuilder);
+      expect(likelyUnsupported(readJournal(), false)).toBeNull();
+      expect(readJournal()).toEqual({ attempts: [noTigerBuilder], tried: [], listed: {} });
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
   it("takes two different signs, not the same one twice", () => {
     ruledOut();
     noteAttempt(silent);
@@ -336,6 +353,27 @@ describe("the journal", () => {
       expect(fresh.readJournal().tried).toEqual(tried);
     }
     clock.mockRestore();
+  });
+
+  it("keeps the original deadline after a reload and extends it on the next write", async () => {
+    const now = Date.now();
+    const clock = vi.spyOn(Date, "now").mockReturnValue(now);
+    try {
+      noteTried("guide.winRepair");
+      vi.resetModules();
+      const fresh = await import("./journal");
+      clock.mockReturnValue(now + KEEP_MS - 1);
+      expect(fresh.readJournal().tried).toEqual(["guide.winRepair"]);
+      clock.mockReturnValue(now + KEEP_MS);
+      expect(fresh.readJournal().tried).toEqual([]);
+      fresh.noteTried("guide.winPair");
+      clock.mockReturnValue(now + 2 * KEEP_MS - 1);
+      fresh.noteTried("guide.winRepair");
+      clock.mockReturnValue(now + 2 * KEEP_MS);
+      expect(fresh.readJournal().tried).toEqual(["guide.winPair", "guide.winRepair"]);
+    } finally {
+      clock.mockRestore();
+    }
   });
 
   it("puts everything that was tried into one line for a report", () => {
