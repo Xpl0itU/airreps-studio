@@ -1883,3 +1883,44 @@ bundled file itself, recomputed locally):
 No PORTs in this batch: every firmware delta is a closed ULTRA/S52 package
 with no source delta, so the source-only rule leaves them catalogued, not
 adopted. .CUSTOM packages unchanged (v3/v3/v2).
+
+## 19. Addendum (2026-12-28): ULTRA v1.9.0 finished + Test 1 / Test 2 (S705), v1.8.0 Test 11 (S705) — Studio v2.2.0–v2.4.3
+
+Upstream 3b157267 (43 commits, 297e566b..3b157267). All new packages byte-verified
+against the `fileSha256` values declared in `src/lib/models.ts` (SHA-256 of the
+bundled file itself, recomputed locally):
+
+- S705 ULTRA v1.9.0 Test 1 `V310.1.705.59_ultra_v1.9T1_TEST1_fota.bin` —
+  596a28e6…344f. CATALOGUE-ONLY: v1.8.0 plus the Test 8 nod correction, now
+  saveable in the earbuds (NVKEY `FC23`, five bytes; host commands in
+  `src/lib/nodCorrection.ts`: `NOD_SAVE` 0xc1, `NOD_CLEAR` 0xc2, report
+  `0D 43`). Superseded by the finished v1.9.0 below.
+- S705 ULTRA v1.9.0 finished `V310.1.705.59_ultra_v1.9.0_fota.bin` —
+  111d3347…02c. CATALOGUE-ONLY: Test 1's code, DSP and sounds bit-for-bit;
+  only the version text (and its check bytes) changed. Now the recommended
+  S705 build upstream. One owner runs it (#76).
+- S705 ULTRA v1.9.0 Test 2 `V310.1.705.59_ultra_v1.9T2_TEST2_fota.bin` —
+  6a228acf…1722. CATALOGUE-ONLY: v1.9.0 plus a third nod formula, `matched`
+  (also allows for the iPhone turning the movement by the head position that
+  comes along; belongs with both angles at 0). On the first real pair no nod
+  got through with it while the left earbud was main; upstream took it off
+  the offered list again (`supersededBy` the finished v1.9.0).
+- S705 ULTRA v1.8.0 Test 11 `V310.1.705.59_ultra_v1.8T11_TEST11_fota.bin` —
+  a110f024…3287. CATALOGUE-ONLY: v1.8.0 (Test 5 code line, Apple TV volume as
+  Test 4) plus two two-device repairs gated one by one from Studio
+  (`src/lib/twoDevices.ts`), with the `0D 44` line in its v2 format
+  (`0D 44 02`, 18 bytes: per-device control/link state, step codes, repair
+  A/B question/answer codes). Takes Test 10's place; will not become a
+  release as it is. First-owner result (#84, iPhone + Windows PC): neither
+  repair had anything to do there — a paused device keeps its sound open
+  another 5–10 s and a play press in that window did nothing 11 times out of
+  11; after the window the earbuds switched at once, every time. Upstream
+  notes the stock firmware behaves the same. NOTED for the
+  double-connection track: this is a host-side audio-focus hold, distinct
+  from the bud-to-bud link/role bug we track; the `0D 44` v2 line format is
+  the reusable part, folded into the host code by the merge itself.
+
+No S865 or S605 firmware deltas in this batch, and no .CUSTOM change:
+.CUSTOM stays v3/v3/v2. No PORTs: every firmware delta is a closed ULTRA
+package with no source delta, so the source-only rule leaves them
+catalogued, not adopted.
