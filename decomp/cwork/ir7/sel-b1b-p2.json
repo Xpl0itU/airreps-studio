@@ -1,0 +1,14 @@
+[
+ {
+  "address": "0x082a7b70",
+  "size": 50,
+  "source": "src/app/082a/app_fn_082a7b70.c",
+  "symbol": "fn_082a7b70",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij4",
+  "fp_hard": false,
+  "src_sha256": "c65a0af158566aadb2e2a912ed6ba58435bf9b7168f7bfb74d72cba4ef2aa35e",
+  "rs_symbol": "apply_ops_to_found_record__082a7b70"
+ }
+]

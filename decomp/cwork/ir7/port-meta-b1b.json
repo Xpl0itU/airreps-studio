@@ -1,0 +1,32 @@
+{
+ "0x082b09b8": {
+  "symbol": "append_byte_and_forward_block__082b09b8",
+  "understanding": "full",
+  "unsafe_blocks": 2,
+  "file": "append_byte_and_forward_block__082b09b8.rs"
+ },
+ "0x082ac034": {
+  "symbol": "append_three_trailer_bytes__082ac034",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "append_three_trailer_bytes__082ac034.rs"
+ },
+ "0x0820ebcc": {
+  "symbol": "update_cached_byte_if_changed__0820ebcc",
+  "understanding": "full",
+  "unsafe_blocks": 2,
+  "file": "update_cached_byte_if_changed__0820ebcc.rs"
+ },
+ "0x0825a02c": {
+  "symbol": "fn_0825a02c",
+  "understanding": "partial",
+  "unsafe_blocks": 7,
+  "file": "fn_0825a02c.rs"
+ },
+ "0x082a7b70": {
+  "symbol": "apply_ops_to_found_record__082a7b70",
+  "understanding": "full",
+  "unsafe_blocks": 4,
+  "file": "apply_ops_to_found_record__082a7b70.rs"
+ }
+}

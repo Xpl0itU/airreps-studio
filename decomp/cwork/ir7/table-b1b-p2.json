@@ -1,0 +1,49 @@
+{
+ "tool": "ir_run",
+ "rows": [
+  {
+   "address": "0x082a7b70",
+   "symbol": "fn_082a7b70",
+   "rs_symbol": "apply_ops_to_found_record__082a7b70",
+   "size": 50,
+   "build": "gcc13@-Os",
+   "standing": "C-semantic",
+   "tranche": "ij4",
+   "baseline_secs": 43.8,
+   "baseline": {
+    "address": "0x082a7b70",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 36,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 4,
+    "blocks_covered": 4,
+    "cand_text_bytes": 72,
+    "orig_bytes": 50,
+    "secs": 36.3,
+    "secs_adjudicate": 35.0
+   },
+   "variant_secs": 35.2,
+   "variant": {
+    "address": "0x082a7b70",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 36,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 4,
+    "blocks_covered": 4,
+    "cand_text_bytes": 80,
+    "orig_bytes": 50,
+    "secs": 26.3,
+    "secs_adjudicate": 25.6
+   },
+   "decision": "keep",
+   "delta_text_bytes": 8
+  }
+ ],
+ "wall_secs": 79.0
+}
