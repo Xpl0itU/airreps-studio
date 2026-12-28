@@ -332,13 +332,13 @@ export const FLASH_EN = {
   "flash.hl.checkFailed.both":
     "The copy on the earbuds did not pass its check. They may not start normally until the update is finished. Keep both out of the case, connect again and install the same file again.",
   "flash.hl.notRestarted.left":
-    "The update is on the left earbud and passed its check, but Studio could not restart it. Put it in the case and close the lid for 5 seconds. Then take it out, connect again and check the version.",
+    "The update is on the left earbud and passed its check, but Studio could not restart it. It may not start normally until the update is finished. Keep both earbuds out of the case, connect again and install the same file again.",
   "flash.hl.notRestarted.right":
-    "The update is on the right earbud and passed its check, but Studio could not restart it. Put it in the case and close the lid for 5 seconds. Then take it out, connect again and check the version.",
+    "The update is on the right earbud and passed its check, but Studio could not restart it. It may not start normally until the update is finished. Keep both earbuds out of the case, connect again and install the same file again.",
   "flash.hl.notRestarted.connected":
-    "The update is on the connected earbud and passed its check, but Studio could not restart it. Put it in the case and close the lid for 5 seconds. Then take it out, connect again and check the version.",
+    "The update is on the connected earbud and passed its check, but Studio could not restart it. It may not start normally until the update is finished. Keep both earbuds out of the case, connect again and install the same file again.",
   "flash.hl.notRestarted.both":
-    "The update is on both earbuds and passed its check, but Studio could not restart them. Put both in the case and close the lid for 5 seconds. Then take them out, connect again and check the version.",
+    "The update is on both earbuds and passed its check, but Studio could not restart them. They may not start normally until the update is finished. Keep both out of the case, connect again and install the same file again.",
   "flash.hl.otherDevice":
     "The earbuds are also connected to another phone or computer, so they do not accept an update. Nothing was written. Disconnect them there and try again.",
   "flash.hl.finishLow":

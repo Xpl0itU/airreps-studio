@@ -2682,7 +2682,7 @@ export const ES: Dictionary = {
   "fw.huilian.tuningUnsure":
     "Una actualización anterior se interrumpió. En este estado, el auricular no puede indicar su calibración de fábrica. Este navegador tiene una copia de una calibración de fábrica, pero nada demuestra que sea de este auricular, así que Studio no la usa. Si empezaste esa actualización en otro navegador o en otra computadora, termínala allí. Si la terminas aquí, el auricular usará la calibración del archivo.",
   "fw.huilian.onlyAsked":
-    "El auricular conectado todavía está esperando una actualización. Studio le indicó que la esperara, pero después no escribió nada. Si lo pones unos segundos en el estuche, se reinicia.",
+    "El auricular conectado todavía está esperando una actualización. Studio le indicó que la esperara, pero después no escribió nada. Deja los dos auriculares fuera del estuche e instala otra vez la misma versión.",
   "fw.huilian.tuningNotThere":
     "Studio no encontró ninguna calibración de fábrica en estos auriculares. Usan la calibración del archivo.",
   "fw.huilian.dropTuning":
@@ -3384,13 +3384,13 @@ export const ES: Dictionary = {
   "flash.hl.checkFailed.both":
     "La copia en los auriculares no superó la comprobación. Puede que los auriculares no arranquen con normalidad hasta que termine la actualización. Deja los dos fuera del estuche, vuelve a conectarlos e instala otra vez el mismo archivo.",
   "flash.hl.notRestarted.left":
-    "La actualización está en el auricular izquierdo y superó la comprobación, pero Studio no pudo reiniciarlo. Ponlo en el estuche y cierra la tapa durante 5 segundos. Luego sácalo, vuelve a conectarlo y comprueba la versión.",
+    "La actualización está en el auricular izquierdo y superó la comprobación, pero Studio no pudo reiniciarlo. Puede que este auricular no arranque con normalidad hasta que termine la actualización. Deja los dos auriculares fuera del estuche, vuelve a conectarlos e instala otra vez el mismo archivo.",
   "flash.hl.notRestarted.right":
-    "La actualización está en el auricular derecho y superó la comprobación, pero Studio no pudo reiniciarlo. Ponlo en el estuche y cierra la tapa durante 5 segundos. Luego sácalo, vuelve a conectarlo y comprueba la versión.",
+    "La actualización está en el auricular derecho y superó la comprobación, pero Studio no pudo reiniciarlo. Puede que este auricular no arranque con normalidad hasta que termine la actualización. Deja los dos auriculares fuera del estuche, vuelve a conectarlos e instala otra vez el mismo archivo.",
   "flash.hl.notRestarted.connected":
-    "La actualización está en el auricular conectado y superó la comprobación, pero Studio no pudo reiniciarlo. Ponlo en el estuche y cierra la tapa durante 5 segundos. Luego sácalo, vuelve a conectarlo y comprueba la versión.",
+    "La actualización está en el auricular conectado y superó la comprobación, pero Studio no pudo reiniciarlo. Puede que este auricular no arranque con normalidad hasta que termine la actualización. Deja los dos auriculares fuera del estuche, vuelve a conectarlos e instala otra vez el mismo archivo.",
   "flash.hl.notRestarted.both":
-    "La actualización está en los dos auriculares y superó la comprobación, pero Studio no pudo reiniciarlos. Pon los dos en el estuche y cierra la tapa durante 5 segundos. Luego sácalos, vuelve a conectarlos y comprueba la versión.",
+    "La actualización está en los dos auriculares y superó la comprobación, pero Studio no pudo reiniciarlos. Puede que los auriculares no arranquen con normalidad hasta que termine la actualización. Deja los dos fuera del estuche, vuelve a conectarlos e instala otra vez el mismo archivo.",
   "flash.hl.otherDevice":
     "Los auriculares también están conectados a otro teléfono u otra computadora, así que no aceptan ninguna actualización. No se escribió nada. Desconéctalos de ese dispositivo e inténtalo de nuevo.",
   "flash.hl.finishLow":

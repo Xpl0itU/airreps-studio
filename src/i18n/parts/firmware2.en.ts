@@ -288,7 +288,7 @@ export const FIRMWARE2_EN = {
   "fw.huilian.tuningUnsure":
     "An earlier update was interrupted. In this state the earbud cannot report its factory tuning. This browser has a copy of a factory tuning, but nothing shows that it is from this earbud, so Studio does not use it. If you started that update in another browser or on another computer, finish it there. If you finish it here, the earbud uses the tuning in the file.",
   "fw.huilian.onlyAsked":
-    "The connected earbud still waits for an update. Studio told it to, but then wrote nothing. A few seconds in the case restart it.",
+    "The connected earbud still waits for an update. Studio told it to, but then wrote nothing. Keep both earbuds out of the case and install the same version again.",
   "fw.huilian.tuningNotThere":
     "Studio found no factory tuning on these earbuds. They use the tuning in the file.",
   "fw.huilian.dropTuning":

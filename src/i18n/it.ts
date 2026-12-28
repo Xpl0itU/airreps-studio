@@ -2681,7 +2681,7 @@ export const IT: Dictionary = {
   "fw.huilian.tuningUnsure":
     "Un aggiornamento precedente si è interrotto. In questo stato l’auricolare non può comunicare la sua calibrazione di fabbrica. Questo browser ha una copia di una calibrazione di fabbrica, ma nulla indica che sia di questo auricolare, quindi Studio non la usa. Se hai avviato quell’aggiornamento in un altro browser o su un altro computer, completalo lì. Se lo completi qui, l’auricolare usa la calibrazione del file.",
   "fw.huilian.onlyAsked":
-    "L’auricolare connesso sta ancora aspettando un aggiornamento. Studio gliel’aveva annunciato, ma poi non ha scritto nulla. Per riavviarlo bastano pochi secondi nella custodia.",
+    "L’auricolare connesso sta ancora aspettando un aggiornamento. Studio gliel’aveva annunciato, ma poi non ha scritto nulla. Tieni entrambi gli auricolari fuori dalla custodia e installa di nuovo la stessa versione.",
   "fw.huilian.tuningNotThere":
     "Su questi auricolari Studio non ha trovato una calibrazione di fabbrica. Usano la calibrazione del file.",
   "fw.huilian.dropTuning":
@@ -3381,13 +3381,13 @@ export const IT: Dictionary = {
   "flash.hl.checkFailed.both":
     "La copia sugli auricolari non ha superato il controllo. Gli auricolari potrebbero non avviarsi normalmente finché l’aggiornamento non è completo. Tieni entrambi fuori dalla custodia, riconnettili e installa di nuovo lo stesso file.",
   "flash.hl.notRestarted.left":
-    "L’aggiornamento è sull’auricolare sinistro e ha superato il controllo, ma Studio non è riuscito a riavviare l’auricolare. Mettilo nella custodia e tieni chiuso il coperchio per 5 secondi. Poi toglilo, riconnettilo e controlla la versione.",
+    "L’aggiornamento è sull’auricolare sinistro e ha superato il controllo, ma Studio non è riuscito a riavviare l’auricolare. L’auricolare potrebbe non avviarsi normalmente finché l’aggiornamento non è completo. Tieni entrambi gli auricolari fuori dalla custodia, riconnettili e installa di nuovo lo stesso file.",
   "flash.hl.notRestarted.right":
-    "L’aggiornamento è sull’auricolare destro e ha superato il controllo, ma Studio non è riuscito a riavviare l’auricolare. Mettilo nella custodia e tieni chiuso il coperchio per 5 secondi. Poi toglilo, riconnettilo e controlla la versione.",
+    "L’aggiornamento è sull’auricolare destro e ha superato il controllo, ma Studio non è riuscito a riavviare l’auricolare. L’auricolare potrebbe non avviarsi normalmente finché l’aggiornamento non è completo. Tieni entrambi gli auricolari fuori dalla custodia, riconnettili e installa di nuovo lo stesso file.",
   "flash.hl.notRestarted.connected":
-    "L’aggiornamento è sull’auricolare connesso e ha superato il controllo, ma Studio non è riuscito a riavviare l’auricolare. Mettilo nella custodia e tieni chiuso il coperchio per 5 secondi. Poi toglilo, riconnettilo e controlla la versione.",
+    "L’aggiornamento è sull’auricolare connesso e ha superato il controllo, ma Studio non è riuscito a riavviare l’auricolare. L’auricolare potrebbe non avviarsi normalmente finché l’aggiornamento non è completo. Tieni entrambi gli auricolari fuori dalla custodia, riconnettili e installa di nuovo lo stesso file.",
   "flash.hl.notRestarted.both":
-    "L’aggiornamento è su entrambi gli auricolari e ha superato il controllo, ma Studio non è riuscito a riavviarli. Metti entrambi nella custodia e tieni chiuso il coperchio per 5 secondi. Poi toglili, riconnettili e controlla la versione.",
+    "L’aggiornamento è su entrambi gli auricolari e ha superato il controllo, ma Studio non è riuscito a riavviarli. Gli auricolari potrebbero non avviarsi normalmente finché l’aggiornamento non è completo. Tieni entrambi fuori dalla custodia, riconnettili e installa di nuovo lo stesso file.",
   "flash.hl.otherDevice":
     "Gli auricolari sono connessi anche a un altro telefono o computer, quindi non accettano aggiornamenti. Non è stato scritto nulla. Disconnettili da lì e riprova.",
   "flash.hl.finishLow":
