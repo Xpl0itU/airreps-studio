@@ -1,0 +1,12 @@
+[
+ {
+  "address": "0x082075e8",
+  "size": 72,
+  "source": "src/app/0820/app_fn_082075e8.c",
+  "symbol": "fn_082075e8",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij",
+  "rs_symbol": "process_table_entry__082075e8"
+ }
+]

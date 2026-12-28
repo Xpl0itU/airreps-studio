@@ -1,0 +1,272 @@
+{
+ "0x081f4838": {
+  "symbol": "init_record_ffff_fields__081f4838",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "init_record_ffff_fields__081f4838.rs"
+ },
+ "0x082f3108": {
+  "symbol": "fixedpoint_transform3__082f3108",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "fixedpoint_transform3__082f3108.rs"
+ },
+ "0x081faf6c": {
+  "symbol": "post_table_record__081faf6c",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "post_table_record__081faf6c.rs"
+ },
+ "0x081d6d98": {
+  "symbol": "fn_081d6d98",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_081d6d98.rs"
+ },
+ "0x08256e44": {
+  "symbol": "copy_record_to_slot__08256e44",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "copy_record_to_slot__08256e44.rs"
+ },
+ "0x0834615c": {
+  "symbol": "stage_frame_copy__0834615c",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "stage_frame_copy__0834615c.rs"
+ },
+ "0x08254a44": {
+  "symbol": "fn_08254a44",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_08254a44.rs"
+ },
+ "0x081fcf2c": {
+  "symbol": "copy_adjust_table__081fcf2c",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "copy_adjust_table__081fcf2c.rs"
+ },
+ "0x0820f2dc": {
+  "symbol": "alloc_and_init_object__0820f2dc",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "alloc_and_init_object__0820f2dc.rs"
+ },
+ "0x08308ad0": {
+  "symbol": "grow_buffer__08308ad0",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "grow_buffer__08308ad0.rs"
+ },
+ "0x082f7fec": {
+  "symbol": "fn_082f7fec",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_082f7fec.rs"
+ },
+ "0x0834a2cc": {
+  "symbol": "store_diff_halfword__0834a2cc",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "store_diff_halfword__0834a2cc.rs"
+ },
+ "0x082b8a94": {
+  "symbol": "state_byte_transition__082b8a94",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "state_byte_transition__082b8a94.rs"
+ },
+ "0x082075e8": {
+  "symbol": "process_table_entry__082075e8",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "process_table_entry__082075e8.rs"
+ },
+ "0x082a13e4": {
+  "symbol": "lookup_with_fallbacks__082a13e4",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "lookup_with_fallbacks__082a13e4.rs"
+ },
+ "0x08228ea0": {
+  "symbol": "fn_08228ea0",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_08228ea0.rs"
+ },
+ "0x08210a60": {
+  "symbol": "find_table_entry__08210a60",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "find_table_entry__08210a60.rs"
+ },
+ "0x08240a0c": {
+  "symbol": "fn_08240a0c",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_08240a0c.rs"
+ },
+ "0x0826369c": {
+  "symbol": "fn_0826369c",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_0826369c.rs"
+ },
+ "0x082c2154": {
+  "symbol": "state_transition__082c2154",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "state_transition__082c2154.rs"
+ },
+ "0x081eb1b8": {
+  "symbol": "count_matching_records__081eb1b8",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "count_matching_records__081eb1b8.rs"
+ },
+ "0x081e5378": {
+  "symbol": "fn_081e5378",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_081e5378.rs"
+ },
+ "0x0825e0ec": {
+  "symbol": "fn_0825e0ec",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_0825e0ec.rs"
+ },
+ "0x0826378c": {
+  "symbol": "fn_0826378c",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_0826378c.rs"
+ },
+ "0x0825a0fc": {
+  "symbol": "fn_0825a0fc",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_0825a0fc.rs"
+ },
+ "0x081d9e5c": {
+  "symbol": "map_arg_one_to_four_else_neg1__081d9e5c",
+  "understanding": "full",
+  "unsafe_blocks": 0,
+  "file": "map_arg_one_to_four_else_neg1__081d9e5c.rs"
+ },
+ "0x082045e0": {
+  "symbol": "claim_byte_slot__082045e0",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "claim_byte_slot__082045e0.rs"
+ },
+ "0x0836382c": {
+  "symbol": "fn_0836382c",
+  "understanding": "partial",
+  "unsafe_blocks": 3,
+  "file": "fn_0836382c.rs"
+ },
+ "0x082a1484": {
+  "symbol": "resolve_and_dispatch__082a1484",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "resolve_and_dispatch__082a1484.rs"
+ },
+ "0x083439e0": {
+  "symbol": "fn_083439e0",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_083439e0.rs"
+ },
+ "0x0835ea44": {
+  "symbol": "timestamp_pair_difference__0835ea44",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "timestamp_pair_difference__0835ea44.rs"
+ },
+ "0x082b08f8": {
+  "symbol": "append_bytes_and_forward_block__082b08f8",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "append_bytes_and_forward_block__082b08f8.rs"
+ },
+ "0x082cac18": {
+  "symbol": "fn_082cac18",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_082cac18.rs"
+ },
+ "0x081dc5ec": {
+  "symbol": "fn_081dc5ec",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_081dc5ec.rs"
+ },
+ "0x082aeae2": {
+  "symbol": "append_tag_and_submit__082aeae2",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "append_tag_and_submit__082aeae2.rs"
+ },
+ "0x082777dc": {
+  "symbol": "fn_082777dc",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_082777dc.rs"
+ },
+ "0x082b4a98": {
+  "symbol": "get_buffer_fill_tail_fields__082b4a98",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "get_buffer_fill_tail_fields__082b4a98.rs"
+ },
+ "0x081e9ff8": {
+  "symbol": "fn_081e9ff8",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_081e9ff8.rs"
+ },
+ "0x08346e0c": {
+  "symbol": "link_node_and_count__08346e0c",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "link_node_and_count__08346e0c.rs"
+ },
+ "0x082e28c4": {
+  "symbol": "drain_callbacks__082e28c4",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "drain_callbacks__082e28c4.rs"
+ },
+ "0x0835e2b0": {
+  "symbol": "init_chain__0835e2b0",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "init_chain__0835e2b0.rs"
+ },
+ "0x082a2608": {
+  "symbol": "copy_header_and_forward__082a2608",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "copy_header_and_forward__082a2608.rs"
+ },
+ "0x082abfe4": {
+  "symbol": "get_buffer_write_header__082abfe4",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "get_buffer_write_header__082abfe4.rs"
+ },
+ "0x08306348": {
+  "symbol": "fn_08306348",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_08306348.rs"
+ },
+ "0x082d057c": {
+  "symbol": "fn_082d057c",
+  "understanding": "partial",
+  "unsafe_blocks": 2,
+  "file": "fn_082d057c.rs"
+ }
+}

@@ -1,0 +1,143 @@
+[
+ {
+  "address": "0x08228ea0",
+  "size": 102,
+  "source": "src/app/0822/app_fn_08228ea0.c",
+  "symbol": "fn_08228ea0",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij4"
+ },
+ {
+  "address": "0x08210a60",
+  "size": 74,
+  "source": "src/app/0821/app_fn_08210a60.c",
+  "symbol": "fn_08210a60",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij2",
+  "rs_symbol": "find_table_entry__08210a60"
+ },
+ {
+  "address": "0x08240a0c",
+  "size": 52,
+  "source": "src/app/0824/app_fn_08240a0c.c",
+  "symbol": "fn_08240a0c",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij3"
+ },
+ {
+  "address": "0x0826369c",
+  "size": 76,
+  "source": "src/app/0826/app_fn_0826369c.c",
+  "symbol": "fn_0826369c",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij4"
+ },
+ {
+  "address": "0x082c2154",
+  "size": 188,
+  "source": "src/app/082c/app_fn_082c2154.c",
+  "symbol": "fn_082c2154",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij",
+  "rs_symbol": "state_transition__082c2154"
+ },
+ {
+  "address": "0x081eb1b8",
+  "size": 108,
+  "source": "src/app/081e/count_matching_records__081eb1b8.c",
+  "symbol": "count_matching_records__081eb1b8",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij2",
+  "rs_symbol": "count_matching_records__081eb1b8"
+ },
+ {
+  "address": "0x081e5378",
+  "size": 122,
+  "source": "src/app/081e/app_fn_081e5378.c",
+  "symbol": "fn_081e5378",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij2"
+ },
+ {
+  "address": "0x0825e0ec",
+  "size": 90,
+  "source": "src/app/0825/app_fn_0825e0ec.c",
+  "symbol": "fn_0825e0ec",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij2"
+ },
+ {
+  "address": "0x0826378c",
+  "size": 114,
+  "source": "src/app/0826/app_fn_0826378c.c",
+  "symbol": "fn_0826378c",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij3"
+ },
+ {
+  "address": "0x0825a0fc",
+  "size": 72,
+  "source": "src/app/0825/app_fn_0825a0fc.c",
+  "symbol": "fn_0825a0fc",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij2"
+ },
+ {
+  "address": "0x081d9e5c",
+  "size": 516,
+  "source": "src/app/081d/map_arg_one_to_four_else_neg1__081d9e5c.c",
+  "symbol": "map_arg_one_to_four_else_neg1__081d9e5c",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij4",
+  "rs_symbol": "map_arg_one_to_four_else_neg1__081d9e5c"
+ },
+ {
+  "address": "0x082045e0",
+  "size": 88,
+  "source": "src/app/0820/app_fn_082045e0.c",
+  "symbol": "fn_082045e0",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij4",
+  "rs_symbol": "claim_byte_slot__082045e0"
+ },
+ {
+  "address": "0x0836382c",
+  "size": 170,
+  "source": "src/app/0836/app_fn_0836382c.c",
+  "symbol": "fn_0836382c",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij4"
+ },
+ {
+  "address": "0x082a1484",
+  "size": 42,
+  "source": "src/app/082a/app_fn_082a1484.c",
+  "symbol": "fn_082a1484",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij3",
+  "rs_symbol": "resolve_and_dispatch__082a1484"
+ },
+ {
+  "address": "0x083439e0",
+  "size": 140,
+  "source": "src/app/0834/app_fn_083439e0.c",
+  "symbol": "fn_083439e0",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij2"
+ }
+]
