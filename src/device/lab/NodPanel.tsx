@@ -81,7 +81,9 @@ function NodTest({ session }: { session: YfySession }) {
                   key={side}
                   side={side}
                   stored={wanted[side]}
-                  write={(v) => act("nodAngle", () => setNod(session, { [side]: v }))}
+                  write={(v) =>
+                    act("nodAngle", () => setNod(session, { [side]: v }, canMatch(session) ? wanted.formula : undefined))
+                  }
                 />
               ))}
             </SettingRow>

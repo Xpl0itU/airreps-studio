@@ -439,6 +439,23 @@ describe("the third formula, in v1.9T2 only", () => {
     expect(kept()).toMatchObject([{ formula: "matched" }]);
   });
 
+  it("keeps both angles at 0, also when one was changed a moment before", async () => {
+    const { session, transport, sent } = await connect(T2);
+    await setNod(session, { formula: "upright", right: 15 });
+    sent.length = 0;
+    // The angle was moved while the earbuds had not answered yet, so the page still showed the old choice.
+    await Promise.all([
+      setNod(session, { formula: "matched", left: 0, right: 0 }),
+      setNod(session, { right: 30 }, "upright"),
+    ]);
+    expect(sent).toEqual([0x82, 0x4c, 0x6c]);
+    expect(transport.nod).toMatchObject({ formula: 2, right: 0, left: 0 });
+    expect(kept()).toMatchObject([{ formula: "matched", right: 0, left: 0 }]);
+    await setNod(session, { formula: "upright" });
+    await setNod(session, { right: 30 }, "upright");
+    expect(transport.nod).toMatchObject({ formula: 1, right: 30 });
+  });
+
   it("shows an angle that is still set, so that it can be taken away", async () => {
     const { session } = await connect(T2);
     await setNod(session, { formula: "upright", left: -35 });
