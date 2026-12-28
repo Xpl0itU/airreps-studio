@@ -31,10 +31,10 @@ describe("custom firmware catalog entries", () => {
     expect(byId.get("s705-705.59-custom")?.modelId).toBe("pro2-v53-tb");
     expect(byId.get("s605-605.27-custom")?.modelId).toBe("airpods4-v3-tb");
     // The tag suffix counts each model's own custom-build
-    // generations: v3 for the founding models (the v1.7.0
-    // adoption build), v2 for S605.
+    // generations: v4 for S865 (the full-census C-tree build),
+    // v3 for S705 (the v1.7.0 adoption build), v2 for S605.
     const suffixById = new Map([
-      ["s865-865.10-custom", ".CUSTOM.v3"],
+      ["s865-865.10-custom", ".CUSTOM.v4"],
       ["s705-705.59-custom", ".CUSTOM.v3"],
       ["s605-605.27-custom", ".CUSTOM.v2"],
     ]);

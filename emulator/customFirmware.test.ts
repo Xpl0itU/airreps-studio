@@ -16,7 +16,7 @@ const CASES = [
   {
     model: "S865",
     stock: "V310.1.865.10",
-    tag: "V310.1.865.10.CUSTOM.v3",
+    tag: "V310.1.865.10.CUSTOM.v4",
     file: "V310.1.865.10_custom_fota.bin",
   },
   {
