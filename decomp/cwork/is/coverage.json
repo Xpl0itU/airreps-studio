@@ -1,0 +1,10 @@
+{
+ "population": 485,
+ "eligible": 455,
+ "ineligible_reasons": {
+  "source missing": 8,
+  "IR active": 22
+ },
+ "reviewed": 208,
+ "unreviewed": 244
+}

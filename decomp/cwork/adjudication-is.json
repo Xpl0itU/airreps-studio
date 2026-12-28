@@ -1,0 +1,397 @@
+{
+ "0x081cd39c": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_081cd39c -> hw_channel_kick_wait_clear__081cd39c under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 11 comparable, 0 failures, blocks 3/3, candidate .text 56 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/081c/hw_channel_kick_wait_clear__081cd39c.c.",
+  "census_row": true,
+  "source": "src/app/081c/hw_channel_kick_wait_clear__081cd39c.c"
+ },
+ "0x081d1738": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_081d1738 -> return_first_arg__081d1738 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 38 comparable, 0 failures, blocks 12/12, candidate .text 2 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/081d/return_first_arg__081d1738.c.",
+  "census_row": true,
+  "source": "src/app/081d/return_first_arg__081d1738.c"
+ },
+ "0x081d7228": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_081d7228 -> set_register_field_from_arg__081d7228 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 35 comparable, 0 failures, blocks 3/3, candidate .text 44 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/081d/set_register_field_from_arg__081d7228.c.",
+  "census_row": true,
+  "source": "src/app/081d/set_register_field_from_arg__081d7228.c"
+ },
+ "0x081d7508": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_081d7508 -> bitmask_gated_byte_stores__081d7508 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 28 comparable, 0 failures, blocks 1/1, candidate .text 60 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/081d/bitmask_gated_byte_stores__081d7508.c.",
+  "census_row": true,
+  "source": "src/app/081d/bitmask_gated_byte_stores__081d7508.c"
+ },
+ "0x081d7d6e": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_081d7d6e -> return_first_arg__081d7d6e under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 103 comparable, 0 failures, blocks 1/1, candidate .text 2 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/081d/return_first_arg__081d7d6e.c.",
+  "census_row": true,
+  "source": "src/app/081d/return_first_arg__081d7d6e.c"
+ },
+ "0x081d8d58": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_081d8d58 -> log_dump_four_records__081d8d58 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 103 comparable, 0 failures, blocks 4/4, candidate .text 104 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/081d/log_dump_four_records__081d8d58.c.",
+  "census_row": true,
+  "source": "src/app/081d/log_dump_four_records__081d8d58.c"
+ },
+ "0x081d9e5c": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_081d9e5c -> map_arg_one_to_four_else_neg1__081d9e5c under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 103 comparable, 0 failures, blocks 1/1, candidate .text 12 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/081d/map_arg_one_to_four_else_neg1__081d9e5c.c.",
+  "census_row": true,
+  "source": "src/app/081d/map_arg_one_to_four_else_neg1__081d9e5c.c"
+ },
+ "0x081df6e0": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_081df6e0 -> range_check_or_report__081df6e0 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 104 comparable, 0 failures, blocks 4/4, candidate .text 40 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/081d/range_check_or_report__081df6e0.c.",
+  "census_row": true,
+  "source": "src/app/081d/range_check_or_report__081df6e0.c"
+ },
+ "0x081e31bc": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_081e31bc -> advance_wrapping_cursor__081e31bc under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 28 comparable, 0 failures, blocks 1/1, candidate .text 30 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/081e/advance_wrapping_cursor__081e31bc.c.",
+  "census_row": true,
+  "source": "src/app/081e/advance_wrapping_cursor__081e31bc.c"
+ },
+ "0x081eb1b8": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_081eb1b8 -> count_matching_records__081eb1b8 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 104 comparable, 0 failures, blocks 10/10, candidate .text 128 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/081e/count_matching_records__081eb1b8.c.",
+  "census_row": true,
+  "source": "src/app/081e/count_matching_records__081eb1b8.c"
+ },
+ "0x081ec024": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_081ec024 -> list_find_node_by_probe__081ec024 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 35 comparable, 0 failures, blocks 8/8, candidate .text 42 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/081e/list_find_node_by_probe__081ec024.c.",
+  "census_row": true,
+  "source": "src/app/081e/list_find_node_by_probe__081ec024.c"
+ },
+ "0x081f05d4": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_081f05d4 -> get_buffer_write_three_byte_header__081f05d4 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 36 comparable, 0 failures, blocks 5/5, candidate .text 78 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/081f/get_buffer_write_three_byte_header__081f05d4.c.",
+  "census_row": true,
+  "source": "src/app/081f/get_buffer_write_three_byte_header__081f05d4.c"
+ },
+ "0x081f41bc": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_081f41bc -> record_type_accept_check__081f41bc under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 97 comparable, 0 failures, blocks 6/6, candidate .text 56 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/081f/record_type_accept_check__081f41bc.c.",
+  "census_row": true,
+  "source": "src/app/081f/record_type_accept_check__081f41bc.c"
+ },
+ "0x081f46e4": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_081f46e4 -> get_buffer_write_one_byte_header__081f46e4 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 35 comparable, 0 failures, blocks 6/6, candidate .text 56 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/081f/get_buffer_write_one_byte_header__081f46e4.c.",
+  "census_row": true,
+  "source": "src/app/081f/get_buffer_write_one_byte_header__081f46e4.c"
+ },
+ "0x081f4838": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_081f4838 -> init_record_ffff_fields__081f4838 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 104 comparable, 0 failures, blocks 3/3, candidate .text 72 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/081f/init_record_ffff_fields__081f4838.c.",
+  "census_row": true,
+  "source": "src/app/081f/init_record_ffff_fields__081f4838.c"
+ },
+ "0x081f7074": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_081f7074 -> alloc_first_free_slot__081f7074 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 35 comparable, 0 failures, blocks 8/8, candidate .text 64 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/081f/alloc_first_free_slot__081f7074.c.",
+  "census_row": true,
+  "source": "src/app/081f/alloc_first_free_slot__081f7074.c"
+ },
+ "0x081f8d70": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_081f8d70 -> record_key_accept_check__081f8d70 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 94 comparable, 0 failures, blocks 16/16, candidate .text 116 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/081f/record_key_accept_check__081f8d70.c.",
+  "census_row": true,
+  "source": "src/app/081f/record_key_accept_check__081f8d70.c"
+ },
+ "0x081fc234": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_081fc234 -> parallel_table_first_mismatch__081fc234 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 103 comparable, 0 failures, blocks 6/6, candidate .text 84 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/081f/parallel_table_first_mismatch__081fc234.c.",
+  "census_row": true,
+  "source": "src/app/081f/parallel_table_first_mismatch__081fc234.c"
+ },
+ "0x081fcb3c": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_081fcb3c -> find_nearest_entry_above__081fcb3c under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 35 comparable, 0 failures, blocks 9/9, candidate .text 56 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/081f/find_nearest_entry_above__081fcb3c.c.",
+  "census_row": true,
+  "source": "src/app/081f/find_nearest_entry_above__081fcb3c.c"
+ },
+ "0x082097c8": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082097c8 -> table_find_by_halfword__082097c8 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 103 comparable, 0 failures, blocks 6/6, candidate .text 72 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0820/table_find_by_halfword__082097c8.c.",
+  "census_row": true,
+  "source": "src/app/0820/table_find_by_halfword__082097c8.c"
+ },
+ "0x08209d9c": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_08209d9c -> mode_set_state_byte__08209d9c under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 31 comparable, 0 failures, blocks 10/10, candidate .text 64 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0820/mode_set_state_byte__08209d9c.c.",
+  "census_row": true,
+  "source": "src/app/0820/mode_set_state_byte__08209d9c.c"
+ },
+ "0x0820ebcc": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_0820ebcc -> update_cached_byte_if_changed__0820ebcc under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 87 comparable, 0 failures, blocks 5/5, candidate .text 60 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0820/update_cached_byte_if_changed__0820ebcc.c.",
+  "census_row": true,
+  "source": "src/app/0820/update_cached_byte_if_changed__0820ebcc.c"
+ },
+ "0x082114b8": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082114b8 -> table_lookup_by_key__082114b8 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 113 comparable, 0 failures, blocks 9/9, candidate .text 96 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0821/table_lookup_by_key__082114b8.c.",
+  "census_row": true,
+  "source": "src/app/0821/table_lookup_by_key__082114b8.c"
+ },
+ "0x082124a4": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082124a4 -> find_record_by_mask__082124a4 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 35 comparable, 0 failures, blocks 10/10, candidate .text 56 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0821/find_record_by_mask__082124a4.c.",
+  "census_row": true,
+  "source": "src/app/0821/find_record_by_mask__082124a4.c"
+ },
+ "0x082131d4": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082131d4 -> table_find_word_entry__082131d4 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 113 comparable, 0 failures, blocks 6/6, candidate .text 80 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0821/table_find_word_entry__082131d4.c.",
+  "census_row": true,
+  "source": "src/app/0821/table_find_word_entry__082131d4.c"
+ },
+ "0x08214188": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_08214188 -> dual_lookup_hit_code__08214188 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 104 comparable, 0 failures, blocks 8/8, candidate .text 108 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0821/dual_lookup_hit_code__08214188.c.",
+  "census_row": true,
+  "source": "src/app/0821/dual_lookup_hit_code__08214188.c"
+ },
+ "0x08217338": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_08217338 -> scan_range_first_match__08217338 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 80 comparable, 0 failures, blocks 6/6, candidate .text 72 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0821/scan_range_first_match__08217338.c.",
+  "census_row": true,
+  "source": "src/app/0821/scan_range_first_match__08217338.c"
+ },
+ "0x08217578": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_08217578 -> scan_entries_any_flagged_active__08217578 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 103 comparable, 0 failures, blocks 8/8, candidate .text 64 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0821/scan_entries_any_flagged_active__08217578.c.",
+  "census_row": true,
+  "source": "src/app/0821/scan_entries_any_flagged_active__08217578.c"
+ },
+ "0x0821a27a": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_0821a27a -> table_search_three_word_keys__0821a27a under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 28 comparable, 0 failures, blocks 9/9, candidate .text 44 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0821/table_search_three_word_keys__0821a27a.c.",
+  "census_row": true,
+  "source": "src/app/0821/table_search_three_word_keys__0821a27a.c"
+ },
+ "0x0821e0c0": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_0821e0c0 -> broadcast_byte_six_strided_fields__0821e0c0 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 103 comparable, 0 failures, blocks 1/1, candidate .text 60 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0821/broadcast_byte_six_strided_fields__0821e0c0.c.",
+  "census_row": true,
+  "source": "src/app/0821/broadcast_byte_six_strided_fields__0821e0c0.c"
+ },
+ "0x082263f0": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082263f0 -> ensure_global_initialised__082263f0 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 45 comparable, 0 failures, blocks 3/3, candidate .text 64 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0822/ensure_global_initialised__082263f0.c.",
+  "census_row": true,
+  "source": "src/app/0822/ensure_global_initialised__082263f0.c"
+ },
+ "0x08226c14": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_08226c14 -> build_descriptor_submit__08226c14 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 103 comparable, 0 failures, blocks 1/1, candidate .text 100 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0822/build_descriptor_submit__08226c14.c.",
+  "census_row": true,
+  "source": "src/app/0822/build_descriptor_submit__08226c14.c"
+ },
+ "0x08230c26": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_08230c26 -> bytes_to_hex_ascii__08230c26 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 7 comparable, 0 failures, blocks 4/4, candidate .text 56 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0823/bytes_to_hex_ascii__08230c26.c.",
+  "census_row": true,
+  "source": "src/app/0823/bytes_to_hex_ascii__08230c26.c"
+ },
+ "0x082383c8": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082383c8 -> header_check_map_byte_outputs__082383c8 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 33 comparable, 0 failures, blocks 10/10, candidate .text 64 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0823/header_check_map_byte_outputs__082383c8.c.",
+  "census_row": true,
+  "source": "src/app/0823/header_check_map_byte_outputs__082383c8.c"
+ },
+ "0x0823f23c": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_0823f23c -> sum_strided_words__0823f23c under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 7 comparable, 0 failures, blocks 4/4, candidate .text 48 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0823/sum_strided_words__0823f23c.c.",
+  "census_row": true,
+  "source": "src/app/0823/sum_strided_words__0823f23c.c"
+ },
+ "0x08240064": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_08240064 -> alloc_struct_install_handlers__08240064 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 103 comparable, 0 failures, blocks 3/3, candidate .text 56 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0824/alloc_struct_install_handlers__08240064.c.",
+  "census_row": true,
+  "source": "src/app/0824/alloc_struct_install_handlers__08240064.c"
+ },
+ "0x08244bec": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_08244bec -> indexed_byte_bit7_update__08244bec under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 74 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0824/indexed_byte_bit7_update__08244bec.c.",
+  "census_row": true,
+  "source": "src/app/0824/indexed_byte_bit7_update__08244bec.c"
+ },
+ "0x0824b828": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_0824b828 -> nvkey_f082_write_0x55__0824b828 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 103 comparable, 0 failures, blocks 1/1, candidate .text 80 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0824/nvkey_f082_write_0x55__0824b828.c.",
+  "census_row": true,
+  "source": "src/app/0824/nvkey_f082_write_0x55__0824b828.c"
+ },
+ "0x0825319c": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_0825319c -> update_cached_byte_and_key__0825319c under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 103 comparable, 0 failures, blocks 4/4, candidate .text 88 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0825/update_cached_byte_and_key__0825319c.c.",
+  "census_row": true,
+  "source": "src/app/0825/update_cached_byte_and_key__0825319c.c"
+ },
+ "0x0825ef5c": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_0825ef5c -> update_cached_byte_if_changed__0825ef5c under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 113 comparable, 0 failures, blocks 4/4, candidate .text 48 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0825/update_cached_byte_if_changed__0825ef5c.c.",
+  "census_row": true,
+  "source": "src/app/0825/update_cached_byte_if_changed__0825ef5c.c"
+ },
+ "0x08264bd4": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_08264bd4 -> alloc_buffer_0x408_init__08264bd4 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 36 comparable, 0 failures, blocks 4/4, candidate .text 92 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0826/alloc_buffer_0x408_init__08264bd4.c.",
+  "census_row": true,
+  "source": "src/app/0826/alloc_buffer_0x408_init__08264bd4.c"
+ },
+ "0x08281f64": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_08281f64 -> init_two_fixed_buffers__08281f64 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 21 comparable, 0 failures, blocks 1/1, candidate .text 64 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0828/init_two_fixed_buffers__08281f64.c.",
+  "census_row": true,
+  "source": "src/app/0828/init_two_fixed_buffers__08281f64.c"
+ },
+ "0x0828662c": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_0828662c -> pack_two_fields_word__0828662c under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 103 comparable, 0 failures, blocks 1/1, candidate .text 44 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0828/pack_two_fields_word__0828662c.c.",
+  "census_row": true,
+  "source": "src/app/0828/pack_two_fields_word__0828662c.c"
+ },
+ "0x08294bc0": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_08294bc0 -> build_frame_record_dispatch__08294bc0 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 79 comparable, 0 failures, blocks 1/1, candidate .text 104 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0829/build_frame_record_dispatch__08294bc0.c.",
+  "census_row": true,
+  "source": "src/app/0829/build_frame_record_dispatch__08294bc0.c"
+ },
+ "0x08298d18": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_08298d18 -> hw_block_init_wait_ready__08298d18 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 18 comparable, 0 failures, blocks 3/3, candidate .text 52 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0829/hw_block_init_wait_ready__08298d18.c.",
+  "census_row": true,
+  "source": "src/app/0829/hw_block_init_wait_ready__08298d18.c"
+ },
+ "0x0829bda2": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_0829bda2 -> append_byte_fill_tail_fields__0829bda2 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 21 comparable, 0 failures, blocks 1/1, candidate .text 66 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0829/append_byte_fill_tail_fields__0829bda2.c.",
+  "census_row": true,
+  "source": "src/app/0829/append_byte_fill_tail_fields__0829bda2.c"
+ },
+ "0x0829cfa8": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_0829cfa8 -> buffer_append_trailer_fields__0829cfa8 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 35 comparable, 0 failures, blocks 3/3, candidate .text 76 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0829/buffer_append_trailer_fields__0829cfa8.c.",
+  "census_row": true,
+  "source": "src/app/0829/buffer_append_trailer_fields__0829cfa8.c"
+ },
+ "0x082abea4": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082abea4 -> get_buffer_write_header__082abea4 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 35 comparable, 0 failures, blocks 3/3, candidate .text 36 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/082a/get_buffer_write_header__082abea4.c.",
+  "census_row": true,
+  "source": "src/app/082a/get_buffer_write_header__082abea4.c"
+ },
+ "0x082abfe4": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082abfe4 -> get_buffer_write_header__082abfe4 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 35 comparable, 0 failures, blocks 3/3, candidate .text 40 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/082a/get_buffer_write_header__082abfe4.c.",
+  "census_row": true,
+  "source": "src/app/082a/get_buffer_write_header__082abfe4.c"
+ },
+ "0x082ac034": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082ac034 -> append_three_trailer_bytes__082ac034 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 28 comparable, 0 failures, blocks 1/1, candidate .text 40 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/082a/append_three_trailer_bytes__082ac034.c.",
+  "census_row": true,
+  "source": "src/app/082a/append_three_trailer_bytes__082ac034.c"
+ },
+ "0x082aeb40": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082aeb40 -> index_code_table_write__082aeb40 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 80 comparable, 0 failures, blocks 9/9, candidate .text 28 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/082a/index_code_table_write__082aeb40.c.",
+  "census_row": true,
+  "source": "src/app/082a/index_code_table_write__082aeb40.c"
+ },
+ "0x082b08f8": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082b08f8 -> append_bytes_and_forward_block__082b08f8 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 28 comparable, 0 failures, blocks 1/1, candidate .text 60 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/082b/append_bytes_and_forward_block__082b08f8.c.",
+  "census_row": true,
+  "source": "src/app/082b/append_bytes_and_forward_block__082b08f8.c"
+ },
+ "0x082b09b8": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082b09b8 -> append_byte_and_forward_block__082b09b8 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 28 comparable, 0 failures, blocks 1/1, candidate .text 44 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/082b/append_byte_and_forward_block__082b09b8.c.",
+  "census_row": true,
+  "source": "src/app/082b/append_byte_and_forward_block__082b09b8.c"
+ },
+ "0x082b109c": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082b109c -> state_byte_transition__082b109c under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 79 comparable, 0 failures, blocks 7/7, candidate .text 104 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/082b/state_byte_transition__082b109c.c.",
+  "census_row": true,
+  "source": "src/app/082b/state_byte_transition__082b109c.c"
+ },
+ "0x082b17f0": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082b17f0 -> set_global_byte_low_bits__082b17f0 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 48 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/082b/set_global_byte_low_bits__082b17f0.c.",
+  "census_row": true,
+  "source": "src/app/082b/set_global_byte_low_bits__082b17f0.c"
+ },
+ "0x082b4a98": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082b4a98 -> get_buffer_fill_tail_fields__082b4a98 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 29 comparable, 0 failures, blocks 3/3, candidate .text 68 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/082b/get_buffer_fill_tail_fields__082b4a98.c.",
+  "census_row": true,
+  "source": "src/app/082b/get_buffer_fill_tail_fields__082b4a98.c"
+ },
+ "0x082b5eee": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082b5eee -> distribute_offsets_four_records__082b5eee under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 22 comparable, 0 failures, blocks 9/9, candidate .text 74 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/082b/distribute_offsets_four_records__082b5eee.c.",
+  "census_row": true,
+  "source": "src/app/082b/distribute_offsets_four_records__082b5eee.c"
+ },
+ "0x082b7c4c": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082b7c4c -> record_field_product_sum__082b7c4c under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 28 comparable, 0 failures, blocks 4/4, candidate .text 44 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/082b/record_field_product_sum__082b7c4c.c.",
+  "census_row": true,
+  "source": "src/app/082b/record_field_product_sum__082b7c4c.c"
+ },
+ "0x082b8a94": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082b8a94 -> state_byte_transition__082b8a94 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 79 comparable, 0 failures, blocks 7/7, candidate .text 72 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/082b/state_byte_transition__082b8a94.c.",
+  "census_row": true,
+  "source": "src/app/082b/state_byte_transition__082b8a94.c"
+ },
+ "0x082cab84": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082cab84 -> append_two_trailer_bytes__082cab84 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 29 comparable, 0 failures, blocks 1/1, candidate .text 42 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/082c/append_two_trailer_bytes__082cab84.c.",
+  "census_row": true,
+  "source": "src/app/082c/append_two_trailer_bytes__082cab84.c"
+ },
+ "0x082d17e0": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082d17e0 -> claim_object_init_fields__082d17e0 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 103 comparable, 0 failures, blocks 7/7, candidate .text 124 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/082d/claim_object_init_fields__082d17e0.c.",
+  "census_row": true,
+  "source": "src/app/082d/claim_object_init_fields__082d17e0.c"
+ },
+ "0x082d49f8": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082d49f8 -> write_record_tail_fields__082d49f8 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 21 comparable, 0 failures, blocks 1/1, candidate .text 52 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/082d/write_record_tail_fields__082d49f8.c.",
+  "census_row": true,
+  "source": "src/app/082d/write_record_tail_fields__082d49f8.c"
+ },
+ "0x082d4b00": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082d4b00 -> get_buffer_write_header__082d4b00 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 31 comparable, 0 failures, blocks 3/3, candidate .text 34 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/082d/get_buffer_write_header__082d4b00.c.",
+  "census_row": true,
+  "source": "src/app/082d/get_buffer_write_header__082d4b00.c"
+ },
+ "0x082d4d18": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082d4d18 -> init_fixed_struct_links__082d4d18 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 56 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/082d/init_fixed_struct_links__082d4d18.c.",
+  "census_row": true,
+  "source": "src/app/082d/init_fixed_struct_links__082d4d18.c"
+ },
+ "0x082ddb98": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082ddb98 -> enable_six_hw_channels__082ddb98 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 56 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/082d/enable_six_hw_channels__082ddb98.c.",
+  "census_row": true,
+  "source": "src/app/082d/enable_six_hw_channels__082ddb98.c"
+ },
+ "0x082dde84": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082dde84 -> init_hw_limit_registers__082dde84 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 92 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/082d/init_hw_limit_registers__082dde84.c.",
+  "census_row": true,
+  "source": "src/app/082d/init_hw_limit_registers__082dde84.c"
+ },
+ "0x082ddf38": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082ddf38 -> init_pointer_table_slots__082ddf38 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 52 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/082d/init_pointer_table_slots__082ddf38.c.",
+  "census_row": true,
+  "source": "src/app/082d/init_pointer_table_slots__082ddf38.c"
+ },
+ "0x082e6690": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082e6690 -> copy_split_for_short_lengths__082e6690 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 29 comparable, 0 failures, blocks 4/4, candidate .text 104 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/082e/copy_split_for_short_lengths__082e6690.c.",
+  "census_row": true,
+  "source": "src/app/082e/copy_split_for_short_lengths__082e6690.c"
+ },
+ "0x082e8c66": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082e8c66 -> copy_strided_word_pairs__082e8c66 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 7 comparable, 0 failures, blocks 4/4, candidate .text 38 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/082e/copy_strided_word_pairs__082e8c66.c.",
+  "census_row": true,
+  "source": "src/app/082e/copy_strided_word_pairs__082e8c66.c"
+ },
+ "0x082fcedc": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082fcedc -> alloc_five_word_table_slot__082fcedc under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 45 comparable, 0 failures, blocks 7/7, candidate .text 80 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/082f/alloc_five_word_table_slot__082fcedc.c.",
+  "census_row": true,
+  "source": "src/app/082f/alloc_five_word_table_slot__082fcedc.c"
+ },
+ "0x083445d8": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_083445d8 -> ring_buffer_push_word__083445d8 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 36 comparable, 0 failures, blocks 6/6, candidate .text 46 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0834/ring_buffer_push_word__083445d8.c.",
+  "census_row": true,
+  "source": "src/app/0834/ring_buffer_push_word__083445d8.c"
+ },
+ "0x0835b94c": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_0835b94c -> register_value_two_slot_table__0835b94c under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 47 comparable, 0 failures, blocks 9/9, candidate .text 68 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0835/register_value_two_slot_table__0835b94c.c.",
+  "census_row": true,
+  "source": "src/app/0835/register_value_two_slot_table__0835b94c.c"
+ },
+ "0x0835ea44": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_0835ea44 -> timestamp_pair_difference__0835ea44 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 14 comparable, 0 failures, blocks 1/1, candidate .text 92 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0835/timestamp_pair_difference__0835ea44.c.",
+  "census_row": true,
+  "source": "src/app/0835/timestamp_pair_difference__0835ea44.c"
+ },
+ "0x08361df4": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_08361df4 -> append_byte_pair_at_offset__08361df4 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 104 comparable, 0 failures, blocks 3/3, candidate .text 44 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0836/append_byte_pair_at_offset__08361df4.c.",
+  "census_row": true,
+  "source": "src/app/0836/append_byte_pair_at_offset__08361df4.c"
+ },
+ "0x083635d8": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_083635d8 -> round_robin_dispatch_40__083635d8 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 64 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0836/round_robin_dispatch_40__083635d8.c.",
+  "census_row": true,
+  "source": "src/app/0836/round_robin_dispatch_40__083635d8.c"
+ },
+ "0x083644d0": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_083644d0 -> indexed_entry_flag_check__083644d0 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 29 comparable, 0 failures, blocks 4/4, candidate .text 48 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0836/indexed_entry_flag_check__083644d0.c.",
+  "census_row": true,
+  "source": "src/app/0836/indexed_entry_flag_check__083644d0.c"
+ },
+ "0x081ceac8": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename, mechanics-proof record): entry symbol renamed fn_081ceac8 -> table_bit_mask_apply__081ceac8 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 91 comparable, 0 failures, blocks 5/5, candidate .text 64 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged; caller baselines re-gated clean (RESULTS-IS.md). Source moved to src/app/081c/table_bit_mask_apply__081ceac8.c.",
+  "census_row": true,
+  "source": "src/app/081c/table_bit_mask_apply__081ceac8.c"
+ },
+ "0x08279960": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename, mechanics-proof record): entry symbol renamed fn_08279960 -> bt_packet_fill_and_timer_arm__08279960 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 29 comparable, 0 failures, blocks 13/13, candidate .text 264 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged; caller baselines re-gated clean (RESULTS-IS.md). Source moved to src/app/0827/bt_packet_fill_and_timer_arm__08279960.c.",
+  "census_row": true,
+  "source": "src/app/0827/bt_packet_fill_and_timer_arm__08279960.c"
+ },
+ "0x082454dc": {
+  "verdict": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename, mechanics-proof record): entry symbol renamed fn_082454dc -> stride_record_fields_fill__082454dc under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 38 comparable, 0 failures, blocks 6/6, candidate .text 144 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged; caller baselines re-gated clean (RESULTS-IS.md). Source moved to src/app/0824/stride_record_fields_fill__082454dc.c.",
+  "census_row": true,
+  "source": "src/app/0824/stride_record_fields_fill__082454dc.c"
+ }
+}

@@ -1,0 +1,1231 @@
+{
+ "0x081d117c": {
+  "baseline": {
+   "address": "0x081d117c",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 103,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "cand_text_bytes": 220,
+   "orig_bytes": 96,
+   "secs": 21.2,
+   "secs_adjudicate": 21.0
+  }
+ },
+ "0x081d719c": {
+  "baseline": {
+   "address": "0x081d719c",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 83,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 7,
+   "blocks_covered": 7,
+   "cand_text_bytes": 252,
+   "orig_bytes": 120,
+   "secs": 17.0,
+   "secs_adjudicate": 16.6
+  }
+ },
+ "0x081d8aa8": {
+  "baseline": {
+   "address": "0x081d8aa8",
+   "verdict": "coverage-partial",
+   "formed_verdict": "coverage-partial",
+   "byte_identical": false,
+   "comparable": 137,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 34,
+   "blocks_covered": 6,
+   "cand_text_bytes": 796,
+   "orig_bytes": 618,
+   "secs": 33.3,
+   "secs_adjudicate": 32.8
+  }
+ },
+ "0x081d8e88": {
+  "baseline": {
+   "address": "0x081d8e88",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 105,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 7,
+   "blocks_covered": 7,
+   "cand_text_bytes": 236,
+   "orig_bytes": 138,
+   "secs": 23.2,
+   "secs_adjudicate": 22.8
+  }
+ },
+ "0x081d9198": {
+  "baseline": {
+   "address": "0x081d9198",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 103,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "cand_text_bytes": 128,
+   "orig_bytes": 70,
+   "secs": 24.8,
+   "secs_adjudicate": 24.4
+  }
+ },
+ "0x081dfb1c": {
+  "baseline": {
+   "address": "0x081dfb1c",
+   "verdict": "coverage-partial",
+   "formed_verdict": "coverage-partial",
+   "byte_identical": false,
+   "comparable": 120,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 91,
+   "blocks_covered": 53,
+   "cand_text_bytes": 1404,
+   "orig_bytes": 1146,
+   "secs": 30.1,
+   "secs_adjudicate": 29.5
+  }
+ },
+ "0x081dffe0": {
+  "baseline": {
+   "address": "0x081dffe0",
+   "verdict": "coverage-partial",
+   "formed_verdict": "coverage-partial",
+   "byte_identical": false,
+   "comparable": 121,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 91,
+   "blocks_covered": 55,
+   "cand_text_bytes": 1408,
+   "orig_bytes": 1140,
+   "secs": 33.9,
+   "secs_adjudicate": 33.3
+  }
+ },
+ "0x081ec4e0": {
+  "baseline": {
+   "address": "0x081ec4e0",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 109,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 9,
+   "blocks_covered": 9,
+   "cand_text_bytes": 180,
+   "orig_bytes": 96,
+   "secs": 21.5,
+   "secs_adjudicate": 21.2
+  }
+ },
+ "0x081ed660": {
+  "baseline": {
+   "address": "0x081ed660",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 105,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 10,
+   "blocks_covered": 10,
+   "cand_text_bytes": 164,
+   "orig_bytes": 100,
+   "secs": 19.5,
+   "secs_adjudicate": 19.3
+  }
+ },
+ "0x081f0a94": {
+  "baseline": {
+   "address": "0x081f0a94",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 41,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 11,
+   "blocks_covered": 11,
+   "cand_text_bytes": 304,
+   "orig_bytes": 178,
+   "secs": 10.7,
+   "secs_adjudicate": 10.2
+  }
+ },
+ "0x081f0bf0": {
+  "baseline": {
+   "address": "0x081f0bf0",
+   "verdict": "coverage-partial",
+   "formed_verdict": "coverage-partial",
+   "byte_identical": false,
+   "comparable": 102,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 18,
+   "blocks_covered": 17,
+   "cand_text_bytes": 416,
+   "orig_bytes": 256,
+   "secs": 21.3,
+   "secs_adjudicate": 21.0
+  }
+ },
+ "0x081f0cf8": {
+  "baseline": {
+   "address": "0x081f0cf8",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 28,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "cand_text_bytes": 92,
+   "orig_bytes": 44,
+   "secs": 5.0,
+   "secs_adjudicate": 4.8
+  }
+ },
+ "0x081fc270": {
+  "baseline": {
+   "address": "0x081fc270",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 88,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 6,
+   "blocks_covered": 6,
+   "cand_text_bytes": 96,
+   "orig_bytes": 68,
+   "secs": 17.8,
+   "secs_adjudicate": 17.6
+  }
+ },
+ "0x081fc2b8": {
+  "baseline": {
+   "address": "0x081fc2b8",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "cand_text_bytes": 68,
+   "orig_bytes": 44,
+   "secs": 9.1,
+   "secs_adjudicate": 8.9
+  }
+ },
+ "0x081fc2e4": {
+  "baseline": {
+   "address": "0x081fc2e4",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "cand_text_bytes": 48,
+   "orig_bytes": 44,
+   "secs": 8.1,
+   "secs_adjudicate": 7.8
+  }
+ },
+ "0x081fc310": {
+  "baseline": {
+   "address": "0x081fc310",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "cand_text_bytes": 48,
+   "orig_bytes": 44,
+   "secs": 8.3,
+   "secs_adjudicate": 8.1
+  }
+ },
+ "0x081fc33c": {
+  "baseline": {
+   "address": "0x081fc33c",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "cand_text_bytes": 48,
+   "orig_bytes": 44,
+   "secs": 8.5,
+   "secs_adjudicate": 8.2
+  }
+ },
+ "0x0820bba0": {
+  "baseline": {
+   "address": "0x0820bba0",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 103,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 6,
+   "blocks_covered": 6,
+   "cand_text_bytes": 116,
+   "orig_bytes": 42,
+   "secs": 20.7,
+   "secs_adjudicate": 20.4
+  }
+ },
+ "0x0820e86c": {
+  "baseline": {
+   "address": "0x0820e86c",
+   "verdict": "coverage-partial",
+   "formed_verdict": "coverage-partial",
+   "byte_identical": false,
+   "comparable": 29,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 13,
+   "blocks_covered": 8,
+   "cand_text_bytes": 308,
+   "orig_bytes": 98,
+   "secs": 9.1,
+   "secs_adjudicate": 8.7
+  }
+ },
+ "0x08211064": {
+  "baseline": {
+   "address": "0x08211064",
+   "verdict": "coverage-partial",
+   "formed_verdict": "coverage-partial",
+   "byte_identical": false,
+   "comparable": 107,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 14,
+   "blocks_covered": 7,
+   "cand_text_bytes": 188,
+   "orig_bytes": 120,
+   "secs": 24.0,
+   "secs_adjudicate": 23.6
+  }
+ },
+ "0x0821150c": {
+  "baseline": {
+   "address": "0x0821150c",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 103,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "cand_text_bytes": 92,
+   "orig_bytes": 34,
+   "secs": 22.2,
+   "secs_adjudicate": 21.9
+  }
+ },
+ "0x08211538": {
+  "baseline": {
+   "address": "0x08211538",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "cand_text_bytes": 120,
+   "orig_bytes": 70,
+   "secs": 8.1,
+   "secs_adjudicate": 7.7
+  }
+ },
+ "0x082115cc": {
+  "baseline": {
+   "address": "0x082115cc",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 92,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 9,
+   "blocks_covered": 9,
+   "cand_text_bytes": 3116,
+   "orig_bytes": 160,
+   "secs": 41.9,
+   "secs_adjudicate": 40.2
+  }
+ },
+ "0x0821265c": {
+  "baseline": {
+   "address": "0x0821265c",
+   "verdict": "coverage-partial",
+   "formed_verdict": "coverage-partial",
+   "byte_identical": false,
+   "comparable": 104,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 10,
+   "blocks_covered": 7,
+   "cand_text_bytes": 228,
+   "orig_bytes": 110,
+   "secs": 25.7,
+   "secs_adjudicate": 25.3
+  }
+ },
+ "0x082127ac": {
+  "baseline": {
+   "address": "0x082127ac",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 103,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "cand_text_bytes": 116,
+   "orig_bytes": 68,
+   "secs": 22.9,
+   "secs_adjudicate": 22.4
+  }
+ },
+ "0x082127f4": {
+  "baseline": {
+   "address": "0x082127f4",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 103,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "cand_text_bytes": 116,
+   "orig_bytes": 68,
+   "secs": 24.0,
+   "secs_adjudicate": 23.6
+  }
+ },
+ "0x0821283c": {
+  "baseline": {
+   "address": "0x0821283c",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 103,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "cand_text_bytes": 52,
+   "orig_bytes": 48,
+   "secs": 24.6,
+   "secs_adjudicate": 24.3
+  }
+ },
+ "0x082128a4": {
+  "baseline": {
+   "address": "0x082128a4",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 108,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 9,
+   "blocks_covered": 9,
+   "cand_text_bytes": 204,
+   "orig_bytes": 104,
+   "secs": 24.7,
+   "secs_adjudicate": 24.2
+  }
+ },
+ "0x08212918": {
+  "baseline": {
+   "address": "0x08212918",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 98,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 10,
+   "blocks_covered": 10,
+   "cand_text_bytes": 284,
+   "orig_bytes": 152,
+   "secs": 25.2,
+   "secs_adjudicate": 24.9
+  }
+ },
+ "0x082129c4": {
+  "baseline": {
+   "address": "0x082129c4",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 105,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 6,
+   "blocks_covered": 6,
+   "cand_text_bytes": 156,
+   "orig_bytes": 74,
+   "secs": 23.4,
+   "secs_adjudicate": 23.0
+  }
+ },
+ "0x08212bc8": {
+  "baseline": {
+   "address": "0x08212bc8",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 47,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 12,
+   "blocks_covered": 12,
+   "cand_text_bytes": 108,
+   "orig_bytes": 70,
+   "secs": 9.9,
+   "secs_adjudicate": 9.6
+  }
+ },
+ "0x08212c18": {
+  "baseline": {
+   "address": "0x08212c18",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 103,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 6,
+   "blocks_covered": 6,
+   "cand_text_bytes": 112,
+   "orig_bytes": 54,
+   "secs": 20.7,
+   "secs_adjudicate": 20.4
+  }
+ },
+ "0x08212c54": {
+  "baseline": {
+   "address": "0x08212c54",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 80,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 6,
+   "blocks_covered": 6,
+   "cand_text_bytes": 132,
+   "orig_bytes": 70,
+   "secs": 17.0,
+   "secs_adjudicate": 16.7
+  }
+ },
+ "0x08213c24": {
+  "baseline": {
+   "address": "0x08213c24",
+   "verdict": "coverage-partial",
+   "formed_verdict": "coverage-partial",
+   "byte_identical": false,
+   "comparable": 122,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 74,
+   "blocks_covered": 39,
+   "cand_text_bytes": 1652,
+   "orig_bytes": 1072,
+   "secs": 32.3,
+   "secs_adjudicate": 31.6
+  }
+ },
+ "0x08214080": {
+  "baseline": {
+   "address": "0x08214080",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 103,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 7,
+   "blocks_covered": 7,
+   "cand_text_bytes": 484,
+   "orig_bytes": 244,
+   "secs": 20.8,
+   "secs_adjudicate": 20.5
+  }
+ },
+ "0x0821484c": {
+  "baseline": {
+   "address": "0x0821484c",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 106,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 8,
+   "blocks_covered": 8,
+   "cand_text_bytes": 204,
+   "orig_bytes": 112,
+   "secs": 24.0,
+   "secs_adjudicate": 23.8
+  }
+ },
+ "0x0821ab20": {
+  "baseline": {
+   "address": "0x0821ab20",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 37,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 11,
+   "blocks_covered": 11,
+   "cand_text_bytes": 132,
+   "orig_bytes": 86,
+   "secs": 9.7,
+   "secs_adjudicate": 9.3
+  }
+ },
+ "0x0821bd68": {
+  "baseline": {
+   "address": "0x0821bd68",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 79,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "cand_text_bytes": 140,
+   "orig_bytes": 64,
+   "secs": 17.9,
+   "secs_adjudicate": 17.6
+  }
+ },
+ "0x0821bdd8": {
+  "baseline": {
+   "address": "0x0821bdd8",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 79,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "cand_text_bytes": 124,
+   "orig_bytes": 54,
+   "secs": 20.1,
+   "secs_adjudicate": 19.8
+  }
+ },
+ "0x0821be74": {
+  "baseline": {
+   "address": "0x0821be74",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 79,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "cand_text_bytes": 124,
+   "orig_bytes": 54,
+   "secs": 20.5,
+   "secs_adjudicate": 19.9
+  }
+ },
+ "0x0821beb4": {
+  "baseline": {
+   "address": "0x0821beb4",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 79,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "cand_text_bytes": 124,
+   "orig_bytes": 54,
+   "secs": 21.3,
+   "secs_adjudicate": 20.7
+  }
+ },
+ "0x0821d780": {
+  "baseline": {
+   "address": "0x0821d780",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 103,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 7,
+   "blocks_covered": 7,
+   "cand_text_bytes": 124,
+   "orig_bytes": 58,
+   "secs": 21.2,
+   "secs_adjudicate": 21.0
+  }
+ },
+ "0x082294e8": {
+  "baseline": {
+   "address": "0x082294e8",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 39,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 6,
+   "blocks_covered": 6,
+   "cand_text_bytes": 164,
+   "orig_bytes": 84,
+   "secs": 8.2,
+   "secs_adjudicate": 8.0
+  }
+ },
+ "0x08230d84": {
+  "baseline": {
+   "address": "0x08230d84",
+   "verdict": "coverage-partial",
+   "formed_verdict": "coverage-partial",
+   "byte_identical": false,
+   "comparable": 91,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 81,
+   "blocks_covered": 34,
+   "cand_text_bytes": 1740,
+   "orig_bytes": 1224,
+   "secs": 27.9,
+   "secs_adjudicate": 26.9
+  }
+ },
+ "0x08235bd4": {
+  "baseline": {
+   "address": "0x08235bd4",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "cand_text_bytes": 46,
+   "orig_bytes": 16,
+   "secs": 9.1,
+   "secs_adjudicate": 8.8
+  }
+ },
+ "0x08235be4": {
+  "baseline": {
+   "address": "0x08235be4",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 39,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "cand_text_bytes": 136,
+   "orig_bytes": 62,
+   "secs": 9.0,
+   "secs_adjudicate": 8.5
+  }
+ },
+ "0x082368d0": {
+  "baseline": {
+   "address": "0x082368d0",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 79,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 7,
+   "blocks_covered": 7,
+   "cand_text_bytes": 124,
+   "orig_bytes": 68,
+   "secs": 16.7,
+   "secs_adjudicate": 16.3
+  }
+ },
+ "0x08237460": {
+  "baseline": {
+   "address": "0x08237460",
+   "verdict": "coverage-partial",
+   "formed_verdict": "coverage-partial",
+   "byte_identical": false,
+   "comparable": 114,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 5,
+   "blocks_covered": 4,
+   "cand_text_bytes": 148,
+   "orig_bytes": 96,
+   "secs": 33.2,
+   "secs_adjudicate": 32.7
+  }
+ },
+ "0x0823f31c": {
+  "baseline": {
+   "address": "0x0823f31c",
+   "verdict": "coverage-partial",
+   "formed_verdict": "coverage-partial",
+   "byte_identical": false,
+   "comparable": 83,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 54,
+   "blocks_covered": 10,
+   "cand_text_bytes": 1048,
+   "orig_bytes": 814,
+   "secs": 21.0,
+   "secs_adjudicate": 20.5
+  }
+ },
+ "0x0823fc50": {
+  "baseline": {
+   "address": "0x0823fc50",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 79,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "cand_text_bytes": 136,
+   "orig_bytes": 68,
+   "secs": 17.8,
+   "secs_adjudicate": 17.4
+  }
+ },
+ "0x08242c64": {
+  "baseline": {
+   "address": "0x08242c64",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "cand_text_bytes": 120,
+   "orig_bytes": 60,
+   "secs": 7.6,
+   "secs_adjudicate": 7.5
+  }
+ },
+ "0x082458c8": {
+  "baseline": {
+   "address": "0x082458c8",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 28,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "cand_text_bytes": 136,
+   "orig_bytes": 92,
+   "secs": 6.1,
+   "secs_adjudicate": 5.7
+  }
+ },
+ "0x08256030": {
+  "baseline": {
+   "address": "0x08256030",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 91,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 8,
+   "blocks_covered": 8,
+   "cand_text_bytes": 164,
+   "orig_bytes": 88,
+   "secs": 20.0,
+   "secs_adjudicate": 19.5
+  }
+ },
+ "0x082565b8": {
+  "baseline": {
+   "address": "0x082565b8",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 87,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 7,
+   "blocks_covered": 7,
+   "cand_text_bytes": 156,
+   "orig_bytes": 90,
+   "secs": 19.1,
+   "secs_adjudicate": 18.8
+  }
+ },
+ "0x08256620": {
+  "baseline": {
+   "address": "0x08256620",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 99,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "cand_text_bytes": 1512,
+   "orig_bytes": 76,
+   "secs": 27.9,
+   "secs_adjudicate": 27.3
+  }
+ },
+ "0x0825a42c": {
+  "baseline": {
+   "address": "0x0825a42c",
+   "verdict": "coverage-partial",
+   "formed_verdict": "coverage-partial",
+   "byte_identical": false,
+   "comparable": 104,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 3,
+   "blocks_covered": 2,
+   "cand_text_bytes": 148,
+   "orig_bytes": 74,
+   "secs": 19.5,
+   "secs_adjudicate": 19.1
+  }
+ },
+ "0x0826c95c": {
+  "baseline": {
+   "address": "0x0826c95c",
+   "verdict": "coverage-partial",
+   "formed_verdict": "coverage-partial",
+   "byte_identical": false,
+   "comparable": 110,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 121,
+   "blocks_covered": 44,
+   "cand_text_bytes": 2572,
+   "orig_bytes": 2030,
+   "secs": 33.3,
+   "secs_adjudicate": 32.3
+  }
+ },
+ "0x08281fa0": {
+  "baseline": {
+   "address": "0x08281fa0",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 57,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 25,
+   "blocks_covered": 25,
+   "cand_text_bytes": 460,
+   "orig_bytes": 312,
+   "secs": 10.7,
+   "secs_adjudicate": 10.4
+  }
+ },
+ "0x082873d0": {
+  "baseline": {
+   "address": "0x082873d0",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 84,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 8,
+   "blocks_covered": 8,
+   "cand_text_bytes": 272,
+   "orig_bytes": 166,
+   "secs": 21.1,
+   "secs_adjudicate": 20.7
+  }
+ },
+ "0x0829c030": {
+  "baseline": {
+   "address": "0x0829c030",
+   "verdict": "coverage-partial",
+   "formed_verdict": "coverage-partial",
+   "byte_identical": false,
+   "comparable": 89,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 40,
+   "blocks_covered": 33,
+   "cand_text_bytes": 1044,
+   "orig_bytes": 804,
+   "secs": 24.3,
+   "secs_adjudicate": 23.4
+  }
+ },
+ "0x082a2608": {
+  "baseline": {
+   "address": "0x082a2608",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 22,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "cand_text_bytes": 80,
+   "orig_bytes": 54,
+   "secs": 5.5,
+   "secs_adjudicate": 5.2
+  }
+ },
+ "0x082b127c": {
+  "baseline": {
+   "address": "0x082b127c",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 36,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 16,
+   "blocks_covered": 16,
+   "cand_text_bytes": 320,
+   "orig_bytes": 194,
+   "secs": 10.0,
+   "secs_adjudicate": 9.7
+  }
+ },
+ "0x082b7cf0": {
+  "baseline": {
+   "address": "0x082b7cf0",
+   "verdict": "no-comparable",
+   "formed_verdict": "no-comparable",
+   "byte_identical": false,
+   "comparable": 0,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 33,
+   "blocks_covered": 0,
+   "cand_text_bytes": 1276,
+   "orig_bytes": 890,
+   "secs": 44.8,
+   "secs_adjudicate": 43.9
+  }
+ },
+ "0x082b80ec": {
+  "baseline": {
+   "address": "0x082b80ec",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 55,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 6,
+   "blocks_covered": 6,
+   "cand_text_bytes": 612,
+   "orig_bytes": 488,
+   "secs": 14.6,
+   "secs_adjudicate": 14.2
+  }
+ },
+ "0x082bd680": {
+  "baseline": {
+   "address": "0x082bd680",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 80,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "cand_text_bytes": 124,
+   "orig_bytes": 60,
+   "secs": 18.6,
+   "secs_adjudicate": 18.1
+  }
+ },
+ "0x082cac18": {
+  "baseline": {
+   "address": "0x082cac18",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 79,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 13,
+   "blocks_covered": 13,
+   "cand_text_bytes": 292,
+   "orig_bytes": 192,
+   "secs": 19.7,
+   "secs_adjudicate": 19.3
+  }
+ },
+ "0x082cd9a0": {
+  "baseline": {
+   "address": "0x082cd9a0",
+   "verdict": "coverage-partial",
+   "formed_verdict": "coverage-partial",
+   "byte_identical": false,
+   "comparable": 117,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 62,
+   "blocks_covered": 25,
+   "cand_text_bytes": 1592,
+   "orig_bytes": 1058,
+   "secs": 30.4,
+   "secs_adjudicate": 29.8
+  }
+ },
+ "0x082d483c": {
+  "baseline": {
+   "error": "RuntimeError: section .text.fn_082d483c empty after VMA link"
+  }
+ },
+ "0x082ddc10": {
+  "baseline": {
+   "address": "0x082ddc10",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 103,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "cand_text_bytes": 1004,
+   "orig_bytes": 532,
+   "secs": 27.7,
+   "secs_adjudicate": 27.3
+  }
+ },
+ "0x082f87ec": {
+  "baseline": {
+   "address": "0x082f87ec",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 104,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 6,
+   "blocks_covered": 6,
+   "cand_text_bytes": 284,
+   "orig_bytes": 200,
+   "secs": 22.4,
+   "secs_adjudicate": 21.9
+  }
+ },
+ "0x0834aa9c": {
+  "baseline": {
+   "address": "0x0834aa9c",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "cand_text_bytes": 172,
+   "orig_bytes": 106,
+   "secs": 7.1,
+   "secs_adjudicate": 7.0
+  }
+ },
+ "0x0834ab7c": {
+  "baseline": {
+   "address": "0x0834ab7c",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "cand_text_bytes": 122,
+   "orig_bytes": 72,
+   "secs": 7.8,
+   "secs_adjudicate": 7.5
+  }
+ },
+ "0x0834c3f0": {
+  "baseline": {
+   "address": "0x0834c3f0",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 39,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 15,
+   "blocks_covered": 15,
+   "cand_text_bytes": 236,
+   "orig_bytes": 160,
+   "secs": 11.1,
+   "secs_adjudicate": 10.8
+  }
+ }
+}

@@ -1,7 +1,7 @@
 {
  "model": "S865",
  "generated": "Task FG (2026-12-18)",
- "count": 824,
+ "count": 900,
  "entries": [
   {
    "address": "0x081ca180",
@@ -8242,6 +8242,766 @@
    "basis_class": "pattern",
    "module": "app",
    "evidence": "Task IS (2026-12-28): body of the IJ readability rewrite \u2014 gated on a flag byte at 0x1423A680+27; walks a cursor from a0+0xAA to a0+0x54E in steps of 0x18C, clearing/setting field bytes per record and calling fill_loop__082454c8 (names.json pattern name) over two spans per record, then two tail fills. Observed action only."
+  },
+  {
+   "address": "0x081cd39c",
+   "source": "src/app/081c/hw_channel_kick_wait_clear__081cd39c.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_081cd39c",
+   "proposed_name": "hw_channel_kick_wait_clear__081cd39c",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body programs the register block at ((a0 + 0xA21300) << 8) (clear +12/+0, set +4 = 1), spins while the status word at 0xA2130C00 + 32 has the bit (1 << a0) set, then writes +8 = 0x10, +20 = 1, +28 = 0xFFFFFFFF; returns the bit mask"
+  },
+  {
+   "address": "0x081d1738",
+   "source": "src/app/081d/return_first_arg__081d1738.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_081d1738",
+   "proposed_name": "return_first_arg__081d1738",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): the render's switch only shuffles caller-saved registers per arm and returns a0 on every arm (IJ header); body is the return alone"
+  },
+  {
+   "address": "0x081d7228",
+   "source": "src/app/081d/set_register_field_from_arg__081d7228.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_081d7228",
+   "proposed_name": "set_register_field_from_arg__081d7228",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): for a0 <= 0x1000 the body read-modify-writes the word at *(0x14206D6C)+12, clearing bits 0x0FFF0000 and setting (a0 << 16); larger a0 returns ~1"
+  },
+  {
+   "address": "0x081d7508",
+   "source": "src/app/081d/bitmask_gated_byte_stores__081d7508.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_081d7508",
+   "proposed_name": "bitmask_gated_byte_stores__081d7508",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): bits 0..3 of a1 each gate one store of (uint8)a0 into the strided slots at 0x14209F80 + 72/+120/+168/+216; returns 0x21 (IJ header + body)"
+  },
+  {
+   "address": "0x081d7d6e",
+   "source": "src/app/081d/return_first_arg__081d7d6e.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_081d7d6e",
+   "proposed_name": "return_first_arg__081d7d6e",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body returns a0 unchanged; the render's only other action is a dead load of constant 3 (IJ header)"
+  },
+  {
+   "address": "0x081d8d58",
+   "source": "src/app/081d/log_dump_four_records__081d8d58.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_081d8d58",
+   "proposed_name": "log_dump_four_records__081d8d58",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body walks the four 6-byte records at 0x1420A14E, reading each field (byte, int16, byte, byte) as a volatile load and passing it to the log callee ext_08309260 in order; returns 0"
+  },
+  {
+   "address": "0x081d9e5c",
+   "source": "src/app/081d/map_arg_one_to_four_else_neg1__081d9e5c.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_081d9e5c",
+   "proposed_name": "map_arg_one_to_four_else_neg1__081d9e5c",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body returns 4 when a0 == 1 and 0xFFFFFFFF otherwise (IJ header + body)"
+  },
+  {
+   "address": "0x081df6e0",
+   "source": "src/app/081d/range_check_or_report__081df6e0.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_081df6e0",
+   "proposed_name": "range_check_or_report__081df6e0",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body returns a0 when a0 <= 0x6B and a1 <= 0x15; otherwise calls ext_08309e10 with string-pointer arguments and returns 0x06011F68"
+  },
+  {
+   "address": "0x081e31bc",
+   "source": "src/app/081e/advance_wrapping_cursor__081e31bc.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_081e31bc",
+   "proposed_name": "advance_wrapping_cursor__081e31bc",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body advances the cursor field at a0+32 by a1, wrapping via the base field at +40 and the limit field at +44, and adds a1 to the total field at +56; returns a0"
+  },
+  {
+   "address": "0x081eb1b8",
+   "source": "src/app/081e/count_matching_records__081eb1b8.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_081eb1b8",
+   "proposed_name": "count_matching_records__081eb1b8",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body walks the four records at 0x1423095C (stride 0x1C); for each whose length halfword at +4 is in range it calls ext_083056a8(record + 8, a0, 6, len - 1) and adds 7 to the accumulator on a 0 return; returns the accumulator"
+  },
+  {
+   "address": "0x081ec024",
+   "source": "src/app/081e/list_find_node_by_probe__081ec024.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_081ec024",
+   "proposed_name": "list_find_node_by_probe__081ec024",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body walks the linked list headed at *(a0 + 32), calling ext_081cb170(a1, word at node + 4, a2, a3) per node, and returns the first node whose probe returns 0 (0 when the list ends or a guard fails) (IJ header + body)"
+  },
+  {
+   "address": "0x081f05d4",
+   "source": "src/app/081f/get_buffer_write_three_byte_header__081f05d4.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_081f05d4",
+   "proposed_name": "get_buffer_write_three_byte_header__081f05d4",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body obtains a buffer from ext_081f4214(1, 0x5D, 0x1C03, 3), writes bytes (uint8)a0, 7, (uint8)a1 at +0/+1/+2, then calls ext_081ee06a(v, ..., 7) and on success ext_081f4288(v, ..., 7); returns the first call's result"
+  },
+  {
+   "address": "0x081f41bc",
+   "source": "src/app/081f/record_type_accept_check__081f41bc.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_081f41bc",
+   "proposed_name": "record_type_accept_check__081f41bc",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body returns a0 only when the type byte at a0+1 is 0x5A and the halfword at a0+4 is 0x210 or 0x211, and 0 otherwise (IJ header + body)"
+  },
+  {
+   "address": "0x081f46e4",
+   "source": "src/app/081f/get_buffer_write_one_byte_header__081f46e4.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_081f46e4",
+   "proposed_name": "get_buffer_write_one_byte_header__081f46e4",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body obtains a buffer from ext_081ed0f0(1, ...), writes (uint8)a0 at +0 when non-null, passes it to ext_081f45ac(0x14, u, ...) and conditionally to ext_081ed10c; returns that call's result"
+  },
+  {
+   "address": "0x081f4838",
+   "source": "src/app/081f/init_record_ffff_fields__081f4838.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_081f4838",
+   "proposed_name": "init_record_ffff_fields__081f4838",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body lazily defaults the global pointer at 0x142312B0 to 0x142312A4, clears 0xC bytes at it via ext_082665c0, writes halfword 0xFFFF at +6/+8/+10 and returns 0x0D"
+  },
+  {
+   "address": "0x081f7074",
+   "source": "src/app/081f/alloc_first_free_slot__081f7074.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_081f7074",
+   "proposed_name": "alloc_first_free_slot__081f7074",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body scans the 10 slots of stride 20 in the table whose head is the global at 0x1423133C for the first slot whose byte at +16 is 0, initialises it via ext_082665c0(slot, 0, 0x14, i), sets the byte to 1 and returns the slot (0 when none is free)"
+  },
+  {
+   "address": "0x081f8d70",
+   "source": "src/app/081f/record_key_accept_check__081f8d70.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_081f8d70",
+   "proposed_name": "record_key_accept_check__081f8d70",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): after a log-style call, the body returns a0 when the halfword key at a0+4 is one of {0x200, 0x201, 0x20E, 0x20F, 0x220, 0x240, 0x250} and 0 otherwise"
+  },
+  {
+   "address": "0x081fc234",
+   "source": "src/app/081f/parallel_table_first_mismatch__081fc234.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_081fc234",
+   "proposed_name": "parallel_table_first_mismatch__081fc234",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body scans the parallel tables at 0x0830F900/0x0830F904 (stride 8, bound 0x1A), probing each entry with scan_loop__081cb184 (FG2 evidence name) and ext_083056a8, and returns the parallel-table word for the first index whose probe returns 0 (IJ header + body)"
+  },
+  {
+   "address": "0x081fcb3c",
+   "source": "src/app/081f/find_nearest_entry_above__081fcb3c.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_081fcb3c",
+   "proposed_name": "find_nearest_entry_above__081fcb3c",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body scans the 14 entries of stride 16 at 0x142319CC and returns the entry whose key word at +8 has the smallest positive signed difference to a0, or 0 when none is above (IJ header + body)"
+  },
+  {
+   "address": "0x082097c8",
+   "source": "src/app/0820/table_find_by_halfword__082097c8.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082097c8",
+   "proposed_name": "table_find_by_halfword__082097c8",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body scans the counted table (count byte at 0x142329E0, base word at 0x142329DC, stride 0x27) for an entry whose first halfword equals a0; returns the entry address, or logs and returns 0"
+  },
+  {
+   "address": "0x08209d9c",
+   "source": "src/app/0820/mode_set_state_byte__08209d9c.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_08209d9c",
+   "proposed_name": "mode_set_state_byte__08209d9c",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body dispatches on a1: modes 5 and 7 probe via ext_08271cdc and on success set the state byte at a0 to 3 (mode 7 also sets bit 0 of the halfword at a0 + 2); mode 2 clears the byte; anything else returns 0x03FFFFF1 (IJ header + body)"
+  },
+  {
+   "address": "0x0820ebcc",
+   "source": "src/app/0820/update_cached_byte_if_changed__0820ebcc.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_0820ebcc",
+   "proposed_name": "update_cached_byte_if_changed__0820ebcc",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body stores (uint8)a1 at a0+11 only when the byte there differs from a1 (with a log-style call on the change path and on the null-a0 path); returns a0 or the log results"
+  },
+  {
+   "address": "0x082114b8",
+   "source": "src/app/0821/table_lookup_by_key__082114b8.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082114b8",
+   "proposed_name": "table_lookup_by_key__082114b8",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body scans the 4-entry table at 0x14232D58 (stride 0xAC); for each entry with a nonzero flag byte it calls ext_0820e4ae(entry+8, a0, 6, flag) and returns the entry pointer when that returns 0; returns 0 when a0 == 0 or no entry matches"
+  },
+  {
+   "address": "0x082124a4",
+   "source": "src/app/0821/find_record_by_mask__082124a4.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082124a4",
+   "proposed_name": "find_record_by_mask__082124a4",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body tests the ext_08212ec4 result's mask halfword at +18 against a0, else scans the four records at 0x14232D58 (stride 0xAC) for one whose mask halfword at +18 intersects a0; returns the record or 0 (IJ header + body)"
+  },
+  {
+   "address": "0x082131d4",
+   "source": "src/app/0821/table_find_word_entry__082131d4.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082131d4",
+   "proposed_name": "table_find_word_entry__082131d4",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body scans four 0x18-stride entries at 0x14233018 comparing the word at +16 with a0; a match logs and returns the entry address, otherwise a0 is returned unchanged (IJ header + body)"
+  },
+  {
+   "address": "0x08214188",
+   "source": "src/app/0821/dual_lookup_hit_code__08214188.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_08214188",
+   "proposed_name": "dual_lookup_hit_code__08214188",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body calls table_lookup_by_key__082114b8 (renamed by this task) and ext_08214e18 with the same arguments, tests each non-null result through ext_0820f224, and returns 0x0D on a hit and 0 otherwise"
+  },
+  {
+   "address": "0x08217338",
+   "source": "src/app/0821/scan_range_first_match__08217338.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_08217338",
+   "proposed_name": "scan_range_first_match__08217338",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body iterates cur from a0 upward calling ext_081fcb20(cur, ...) and returns the first cur for which it returns 0 (0 when the range is exhausted)"
+  },
+  {
+   "address": "0x08217578",
+   "source": "src/app/0821/scan_entries_any_flagged_active__08217578.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_08217578",
+   "proposed_name": "scan_entries_any_flagged_active__08217578",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body scans the entries from base + 0x1D8 to base + 0x718 (stride 0xA8, base from ext_082186b0) and returns 1 when an entry has bit 1 of the halfword at +10 set and a nonzero word at +112; logs and returns the flag"
+  },
+  {
+   "address": "0x0821a27a",
+   "source": "src/app/0821/table_search_three_word_keys__0821a27a.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_0821a27a",
+   "proposed_name": "table_search_three_word_keys__0821a27a",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body scans 6 entries of stride 0x20 at a0 comparing a1 against the words at +28/+32/+36; a match returns entry + 0xC, no match returns 0 (IJ header + body)"
+  },
+  {
+   "address": "0x0821e0c0",
+   "source": "src/app/0821/broadcast_byte_six_strided_fields__0821e0c0.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_0821e0c0",
+   "proposed_name": "broadcast_byte_six_strided_fields__0821e0c0",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body stores (uint8)a0 into six fields at stride 20 (offsets 5..105) of the fixed struct at 0x142339C8, after a log-style call whose result it returns"
+  },
+  {
+   "address": "0x082263f0",
+   "source": "src/app/0822/ensure_global_initialised__082263f0.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082263f0",
+   "proposed_name": "ensure_global_initialised__082263f0",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body lazily initialises the global at 0x1423520C via ext_08309760 when it is zero, then calls ext_08226388 with the value and returns ext_081e0c2c's result"
+  },
+  {
+   "address": "0x08226c14",
+   "source": "src/app/0822/build_descriptor_submit__08226c14.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_08226c14",
+   "proposed_name": "build_descriptor_submit__08226c14",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body builds a descriptor in its frame (word 0x10, byte 0, byte a0, words a1/a2/a3 and the stack-passed word) and returns ext_08226b20(0xFFFFFFFF, descriptor, 0, stack word)"
+  },
+  {
+   "address": "0x08230c26",
+   "source": "src/app/0823/bytes_to_hex_ascii__08230c26.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_08230c26",
+   "proposed_name": "bytes_to_hex_ascii__08230c26",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body converts the a1 bytes at a0 in place into hex ASCII, two characters per byte, using the +0x30/+0x37 nibble offsets in the body; returns a0"
+  },
+  {
+   "address": "0x082383c8",
+   "source": "src/app/0823/header_check_map_byte_outputs__082383c8.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082383c8",
+   "proposed_name": "header_check_map_byte_outputs__082383c8",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body checks the masked word at a0+4 equals 0x01003E80, maps the byte at a0+6 (0x10 -> 0x28, 0x20 -> 0x50, 0x40 -> 0xA0) into *a2, writes 0x280 to *a1 and returns 0; any mismatch returns ~2"
+  },
+  {
+   "address": "0x0823f23c",
+   "source": "src/app/0823/sum_strided_words__0823f23c.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_0823f23c",
+   "proposed_name": "sum_strided_words__0823f23c",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body initialises the accumulator struct at 0x1423A00C (head a0, count a1, total 0), sums the a1 words at stride 8 from a0 + 4 into it, stores the total at +20 and returns a0 + 4"
+  },
+  {
+   "address": "0x08240064",
+   "source": "src/app/0824/alloc_struct_install_handlers__08240064.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_08240064",
+   "proposed_name": "alloc_struct_install_handlers__08240064",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body obtains a 0x50-byte block from ext_08308c90(0x50, ...), clears it via ext_08309c20 and ext_0823fea8, writes the three code addresses 0x0823FFF1/0x0823FF61/0x0823FF25 at +68/+72/+76, and returns the block"
+  },
+  {
+   "address": "0x08244bec",
+   "source": "src/app/0824/indexed_byte_bit7_update__08244bec.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_08244bec",
+   "proposed_name": "indexed_byte_bit7_update__08244bec",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body reads the indexed byte n = ((a0 + 0x10) << 2) & 0xFF via ext_0824701c into a frame slot, replaces bit 7 with a1's bit 0, and writes it back via ext_08247060"
+  },
+  {
+   "address": "0x0824b828",
+   "source": "src/app/0824/nvkey_f082_write_0x55__0824b828.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_0824b828",
+   "proposed_name": "nvkey_f082_write_0x55__0824b828",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body builds an argument block (a0, a1, a2) in a frame buffer, writes byte 0x55 over the top byte of the saved a2 word, and calls ext_081e640c(0xF082, &that byte, 1, 0x55); 0xF082 is the NVKEY id documented in docs/ultra-delta-catalogue.md \u00a716.7 and 0x55 is its documented trigger value"
+  },
+  {
+   "address": "0x0825319c",
+   "source": "src/app/0825/update_cached_byte_and_key__0825319c.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_0825319c",
+   "proposed_name": "update_cached_byte_and_key__0825319c",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body stores (uint8)a0 at 0x1423B00C + 4 when it differs, then calls ext_0825315c and ext_081e640c(0xF324, 0x1423B00C, 8, old byte) and conditionally ext_0825317c; returns 0"
+  },
+  {
+   "address": "0x0825ef5c",
+   "source": "src/app/0825/update_cached_byte_if_changed__0825ef5c.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_0825ef5c",
+   "proposed_name": "update_cached_byte_if_changed__0825ef5c",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body makes a log-style call, then when the global pointer at 0x1423B3A0 is non-null stores (uint8)a0 at +12 only if the byte there differs from a0; returns the log call's result"
+  },
+  {
+   "address": "0x08264bd4",
+   "source": "src/app/0826/alloc_buffer_0x408_init__08264bd4.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_08264bd4",
+   "proposed_name": "alloc_buffer_0x408_init__08264bd4",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body obtains a 0x408-byte block from ext_083096b0(0x408, ...), clears it via ext_082665c0, stores 0x80 at +1028, runs scan_loop__081cb184 (FG2 evidence name) over it and stores its halfword result at +1024, then passes the block to ext_0822b1f4 and ext_08309090; returns 0 (0xFFFFFFFF when no block)"
+  },
+  {
+   "address": "0x08281f64",
+   "source": "src/app/0828/init_two_fixed_buffers__08281f64.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_08281f64",
+   "proposed_name": "init_two_fixed_buffers__08281f64",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body runs ext_0828380c over the two fixed addresses 0x14241700 and 0x1424189C, writes halfword 0x9800 at the first, and stores both addresses through the a0/a1 out-parameters"
+  },
+  {
+   "address": "0x0828662c",
+   "source": "src/app/0828/pack_two_fields_word__0828662c.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_0828662c",
+   "proposed_name": "pack_two_fields_word__0828662c",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body packs ((a0 << 8) & 0xFFFF00) | a1 | 0x2C000000, makes a log-style call, and returns the packed word"
+  },
+  {
+   "address": "0x08294bc0",
+   "source": "src/app/0829/build_frame_record_dispatch__08294bc0.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_08294bc0",
+   "proposed_name": "build_frame_record_dispatch__08294bc0",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body builds a record in its frame (callback 0x08294C05, halfword 7, word 0x0832E230, the word at a0 + 36, a0) and passes it to ext_08283798 and ext_08284044 with (record, a1, 6, 7); returns the second result"
+  },
+  {
+   "address": "0x08298d18",
+   "source": "src/app/0829/hw_block_init_wait_ready__08298d18.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_08298d18",
+   "proposed_name": "hw_block_init_wait_ready__08298d18",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body writes configuration words to the fixed block at 0xB0000000 (+4 = 0x10040, +8 = 0, +0 = 1), busy-waits for bit 0 at +16, then writes +256 = 0, +272 = 1, +276 = 1 and returns 0x040041E5"
+  },
+  {
+   "address": "0x0829bda2",
+   "source": "src/app/0829/append_byte_fill_tail_fields__0829bda2.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_0829bda2",
+   "proposed_name": "append_byte_fill_tail_fields__0829bda2",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body calls ext_0829b5ce(byte at a0+4, 1, a1, a3), appends byte 0x11 at a1 + (halfword at a1), stores the ext_082bb550 result word at tail+4 and copies the halfwords from a0+88/+90/+92 to tail+8/+10/+12; returns a1"
+  },
+  {
+   "address": "0x0829cfa8",
+   "source": "src/app/0829/buffer_append_trailer_fields__0829cfa8.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_0829cfa8",
+   "proposed_name": "buffer_append_trailer_fields__0829cfa8",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body obtains a buffer from ext_0829b5b2(0xFF, 3, 8, ...), appends byte 0x13 at its length end, (uint8)a1 at end+1 and the word a0 at end+4, then calls ext_082d11a0(p, 0, p, 0x13); returns 1 (0 when no buffer)"
+  },
+  {
+   "address": "0x082abea4",
+   "source": "src/app/082a/get_buffer_write_header__082abea4.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082abea4",
+   "proposed_name": "get_buffer_write_header__082abea4",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body obtains a buffer from ext_08309bb0(22*a0 + 0xF, 2, ...), null-checks it, writes halfword 0x0C at +0 and bytes 0x15/0x17/(uint8)a0 at +12/+13/+14, returns the buffer"
+  },
+  {
+   "address": "0x082abfe4",
+   "source": "src/app/082a/get_buffer_write_header__082abfe4.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082abfe4",
+   "proposed_name": "get_buffer_write_header__082abfe4",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body obtains a buffer from ext_08309bb0(0x11, 2, ...), null-checks it, writes halfword 0x0C at +0, bytes 9/3/(uint8)a0 at +12/+13/+14 and halfword a1 at +15, returns the buffer"
+  },
+  {
+   "address": "0x082ac034",
+   "source": "src/app/082a/append_three_trailer_bytes__082ac034.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082ac034",
+   "proposed_name": "append_three_trailer_bytes__082ac034",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body reads the length halfword at a1 and writes bytes 7, 0xFF and (uint8)a0 at the buffer end before a final call; returns a1"
+  },
+  {
+   "address": "0x082aeb40",
+   "source": "src/app/082a/index_code_table_write__082aeb40.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082aeb40",
+   "proposed_name": "index_code_table_write__082aeb40",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body maps a0 in 0..4 through the constant table {0x13, 0x1D, 0x12, 0x10, 0x15}, stores the code byte and a zero byte at a1, and returns a0; indices above 4 return 0x0832E881 untouched"
+  },
+  {
+   "address": "0x082b08f8",
+   "source": "src/app/082b/append_bytes_and_forward_block__082b08f8.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082b08f8",
+   "proposed_name": "append_bytes_and_forward_block__082b08f8",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body calls ext_082cf634(a0, 1, 9, a1), appends bytes 0x75, 2, 0x48, 0x44, 0x54 at a1 + (length halfword at a1) .. +4, then forwards 4 bytes from 0x142423CC via ext_08309de0; returns a1"
+  },
+  {
+   "address": "0x082b09b8",
+   "source": "src/app/082b/append_byte_and_forward_block__082b09b8.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082b09b8",
+   "proposed_name": "append_byte_and_forward_block__082b09b8",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body calls ext_082cf634(a0, 1, 0x11, a1), writes byte 0x7B at a1 + (length halfword at a1), then calls ext_08309de0 with the following address, the static buffer 0x142423B4 and length 0x10; returns a1"
+  },
+  {
+   "address": "0x082b109c",
+   "source": "src/app/082b/state_byte_transition__082b109c.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082b109c",
+   "proposed_name": "state_byte_transition__082b109c",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body reads the state byte at a0: 0 runs ext_082d31c8(table + 0x20C, a0, 2, 0x22), sets the byte to 1 and returns 1; 1 takes the ext_082b0938 path returning 0 or 2; other values report and return 1"
+  },
+  {
+   "address": "0x082b17f0",
+   "source": "src/app/082b/set_global_byte_low_bits__082b17f0.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082b17f0",
+   "proposed_name": "set_global_byte_low_bits__082b17f0",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body read-modify-writes the byte at 0x14242404+844, setting its low two bits to 3 when a0 != 0 and to 1 otherwise, and returns the previously masked byte"
+  },
+  {
+   "address": "0x082b4a98",
+   "source": "src/app/082b/get_buffer_fill_tail_fields__082b4a98.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082b4a98",
+   "proposed_name": "get_buffer_fill_tail_fields__082b4a98",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body obtains a buffer from ext_082abf16(6, 0xC, ...), writes byte a1 at tail+1, the halfword from *(a0 + 424) at tail+2 and the bytes from a0+273/+274 at tail+4/+5, then calls ext_082af3ec(v, a0, b, tail); returns 1 (0 when no buffer)"
+  },
+  {
+   "address": "0x082b5eee",
+   "source": "src/app/082b/distribute_offsets_four_records__082b5eee.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082b5eee",
+   "proposed_name": "distribute_offsets_four_records__082b5eee",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body sums the words at +68 of the four sub-record pointers at a0 + 0xC..0x1C into an accumulator, seeds the running value at a0 + 80 with acc * (a1 - 1), then in a second pass writes each sub-record's cumulative value at +64, byte a1 at +25 and the accumulator at +60; returns a0"
+  },
+  {
+   "address": "0x082b7c4c",
+   "source": "src/app/082b/record_field_product_sum__082b7c4c.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082b7c4c",
+   "proposed_name": "record_field_product_sum__082b7c4c",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): pure arithmetic over the record at a0: returns (h14 * 0x4E2) * ((b8 - b5) * b7) + w48 plus the tail term (h14 * 0x4E2 + w40) when byte +3 is nonzero, else (h14 * 0x4E2 - w40) (IJ header + body)"
+  },
+  {
+   "address": "0x082b8a94",
+   "source": "src/app/082b/state_byte_transition__082b8a94.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082b8a94",
+   "proposed_name": "state_byte_transition__082b8a94",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body reads the state byte at a0: 1 returns 0; other nonzero logs and returns 1; zero calls ext_082d31c8(table + 0x20C, a0, 3, 0x17), sets the byte to 1 and returns 1"
+  },
+  {
+   "address": "0x082cab84",
+   "source": "src/app/082c/append_two_trailer_bytes__082cab84.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082cab84",
+   "proposed_name": "append_two_trailer_bytes__082cab84",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body writes byte (a1 | ~1) at the record end e = a2 + (halfword at a2) and byte 0x11 at e+1, then calls ext_082cab0c(a0 + 0x91, e + 2, e1, e2); returns a2"
+  },
+  {
+   "address": "0x082d17e0",
+   "source": "src/app/082d/claim_object_init_fields__082d17e0.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082d17e0",
+   "proposed_name": "claim_object_init_fields__082d17e0",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body obtains an object via ext_083095b0(0x14244C7C, ...), sets its flag byte at +8 to 1 (reporting when it was already set), stores a0 at +16 and the ext_082d1710 result halfword at +12, and returns obj + 0xC"
+  },
+  {
+   "address": "0x082d49f8",
+   "source": "src/app/082d/write_record_tail_fields__082d49f8.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082d49f8",
+   "proposed_name": "write_record_tail_fields__082d49f8",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body writes the field bytes 9, 0, (uint8)a1, 4, 0 at offsets +2/+3/+4/+6/+7 of the record tail pointer p = a2 + (halfword at a2); returns a2"
+  },
+  {
+   "address": "0x082d4b00",
+   "source": "src/app/082d/get_buffer_write_header__082d4b00.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082d4b00",
+   "proposed_name": "get_buffer_write_header__082d4b00",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body obtains a buffer from ext_082acbd0(4, 3, ...), null-checks it, writes halfword 12 at +0, byte 1 at +15 and a halfword copied from *(a0+680) at +16; returns the buffer"
+  },
+  {
+   "address": "0x082d4d18",
+   "source": "src/app/082d/init_fixed_struct_links__082d4d18.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082d4d18",
+   "proposed_name": "init_fixed_struct_links__082d4d18",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body writes self- and cross-referential pointers among the fields at 0x04297350+228..+320 (linked-list link initialisation); returns a0"
+  },
+  {
+   "address": "0x082ddb98",
+   "source": "src/app/082d/enable_six_hw_channels__082ddb98.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082ddb98",
+   "proposed_name": "enable_six_hw_channels__082ddb98",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body calls init_hw_limit_registers__082dde84 (renamed by this task) and ext_08308ec0, then writes byte 1 into the six enable slots at 0xB0010000 + 890/+898/+906/+962/+970/+978; returns the second callee's result"
+  },
+  {
+   "address": "0x082dde84",
+   "source": "src/app/082d/init_hw_limit_registers__082dde84.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082dde84",
+   "proposed_name": "init_hw_limit_registers__082dde84",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body writes the paired halfword constants 0x1C/0x18/0x2A4/0xB30 and zero words into the block at 0xB0010000 (+440..+468) and mirrors them into the table at 0x14245FFC (+0..+16), finishing with byte 7 at +468; returns a0"
+  },
+  {
+   "address": "0x082ddf38",
+   "source": "src/app/082d/init_pointer_table_slots__082ddf38.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082ddf38",
+   "proposed_name": "init_pointer_table_slots__082ddf38",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body stores three derived pointers (base + 0xE9C, base + 0xE94, base + 0xE04, base + 0xE4C) into eight slots of the table at 0x04025B98 (+3588..+3744); returns a0 (IJ header + body)"
+  },
+  {
+   "address": "0x082e6690",
+   "source": "src/app/082e/copy_split_for_short_lengths__082e6690.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082e6690",
+   "proposed_name": "copy_split_for_short_lengths__082e6690",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body forwards to ext_08309de0(a0, a1, a2, h6) directly, except when the halfword at a1+6 is 8 or 9, where it copies 0xC bytes and then the remaining d = (a2 - 0xC) & 0xFFFF bytes in two further ext_08309de0 calls"
+  },
+  {
+   "address": "0x082e8c66",
+   "source": "src/app/082e/copy_strided_word_pairs__082e8c66.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082e8c66",
+   "proposed_name": "copy_strided_word_pairs__082e8c66",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body copies a2/2 (signed, rounding toward zero) word pairs between the two stride-8 streams at a1 and a0 (words at +0 and +4 of each step); returns a0 (IJ header + body)"
+  },
+  {
+   "address": "0x082fcedc",
+   "source": "src/app/082f/alloc_five_word_table_slot__082fcedc.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082fcedc",
+   "proposed_name": "alloc_five_word_table_slot__082fcedc",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body scans the five-word table at 0x14247080 for a zero word, fills the first free slot (a0 as the word, halfword a1 at +20 + 2i, byte a2 at +30 + i) and reports it via ext_082f9218; a full table is reported and returns 0xFFFFFFFF (IJ header + body)"
+  },
+  {
+   "address": "0x083445d8",
+   "source": "src/app/0834/ring_buffer_push_word__083445d8.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_083445d8",
+   "proposed_name": "ring_buffer_push_word__083445d8",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body pushes a1 into the 32-slot ring at a0 (count byte at +1, head byte at +0): returns 0xFFFFFFFF when a0 == 0, 0xFFFFFFFE when full, otherwise stores at a0 + (count << 2) + 4, advances the count modulo 0x20 and returns it"
+  },
+  {
+   "address": "0x0835b94c",
+   "source": "src/app/0835/register_value_two_slot_table__0835b94c.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_0835b94c",
+   "proposed_name": "register_value_two_slot_table__0835b94c",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body checks the two slots at 0x04025B98 + 560/+564: if a0 already occupies one it returns a0; otherwise it stores a0 into the free slot and calls ext_08366168(1, string, 2, a0)"
+  },
+  {
+   "address": "0x0835ea44",
+   "source": "src/app/0835/timestamp_pair_difference__0835ea44.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_0835ea44",
+   "proposed_name": "timestamp_pair_difference__0835ea44",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body computes the difference of two packed timestamp pairs (word masked 0x0FFFFFFC, halfword at +4) with the 0x9C4/0x271 scaling in the body, stores the resulting pair at a2, and returns 0x0FFFFFFC"
+  },
+  {
+   "address": "0x08361df4",
+   "source": "src/app/0836/append_byte_pair_at_offset__08361df4.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_08361df4",
+   "proposed_name": "append_byte_pair_at_offset__08361df4",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body obtains p from ext_0836240c(0xFF,0,2), reads halfword n at p, writes 0x18 at p+n and the a0 byte at p+n+1, returns p (0 path returns 0x0832E881)"
+  },
+  {
+   "address": "0x083635d8",
+   "source": "src/app/0836/round_robin_dispatch_40__083635d8.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_083635d8",
+   "proposed_name": "round_robin_dispatch_40__083635d8",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body reads the round-robin index byte at 0x04025B98 + 0x1030, calls ext_08342ba0(table + index * 27, args, 27, table) over the argument block, then advances the index (39 wraps to 0, any other value increments) (IJ header + body)"
+  },
+  {
+   "address": "0x083644d0",
+   "source": "src/app/0836/indexed_entry_flag_check__083644d0.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_083644d0",
+   "proposed_name": "indexed_entry_flag_check__083644d0",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body requires bit 2 of the byte at a0+12, takes an index from the halfword at a0+12 (bits 4..9), loads the entry at index * 25 + base (base from 0x04026C30 + 0x1A48), returns 1 when the entry byte at +6 has bit 0 set, else the entry byte at +23 clamped to 1 (IJ header + body)"
   }
  ]
 }

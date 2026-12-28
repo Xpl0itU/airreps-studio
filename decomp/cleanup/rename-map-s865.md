@@ -877,3 +877,60 @@ Total: 821 entries — evidence 36, pattern 433, systematic 352.
 | address | current symbol | proposed name | class | evidence |
 |---|---|---|---|---|
 | 0x082aeac8 | scan_loop | scan_loop__082aeac8 | pattern | names.json instruction-pattern name 'scan_loop__082aeac8' (confidence pattern); summary: Loop loading repeatedly (scan/compare-style loop with a backward branch); result in r0. |
+
+## Addendum — Task IS entry-naming standard (2026-12-28)
+
+Applies to every function-name rename from Task IS onward (the IJ
+readability series at rewrite time, IR Rust ports, and any later
+rename tranche). Machine-readable entries for the Task IS renames
+are in rename-map-s865.json (basis_class "pattern", evidence field
+carries the per-name citation).
+
+**Form.** `<descriptive>__<addr>` — descriptive part in snake_case,
+then a double underscore, then the record's 8-digit lowercase hex
+address. The file carrying the definition is renamed to
+`<descriptive>__<addr>.c` in the same directory (FG2 convention).
+
+**Evidence rule.** The descriptive part is derived ONLY from cited
+evidence, in this order of strength: (1) an established name in
+names.json / modules.json for the record or for a callee whose
+action the body demonstrably performs; (2) documented constants in
+our own docs (register maps, NVKEY ids, flag definitions — e.g.
+NVKEY 0xF082 in docs/ultra-delta-catalogue.md §16.7); (3) caller /
+callee context (named callees the body calls); (4) the body's own
+demonstrated action, stated at the level the code proves (pattern
+class). String references would be class (1) evidence; the
+IJ-rewritten population contains none. Weak evidence earns a
+conservative action-only name (subsystem-free, verb + object as
+observed) or NO rename. Never invent semantics: no guessed
+protocol, feature or product names the code does not demonstrate.
+
+**Per-name record.** Every rename carries its evidence sentence in
+the rename-map entry and in the tranche's decision record
+(Task IS: decomp/cwork/is/decisions.json).
+
+**Chain boundary (measured, Task IS).** The formed chain derives a
+record's entry from its source: the fn_/func_ primary pattern, or
+the descriptive fallback for a definition named `*_<addr>` with a
+uint32_t or void return and a `(uint32_t a0, ...)` signature
+(Task IJ5, commits ac601a72 + e7ee9bd1). Entries outside those
+return classes (Task IS found exactly 2 in the IJ population: one
+char *, one undefined4) keep their fn_ names — the chain-refusal
+class. fw-opt's Rust driver pins the entry symbol derived from the
+shipped source for both phases of a job, so it cannot adjudicate a
+rename variant (measured abort, RESULTS-IS.md §1); renames are
+gated through fw_opt_driver.py with per-phase symbols
+(driver_run_is.py, the IG/IJ driver route), baseline with the old
+symbol, variant with the new, shipped bytes restored and
+sha-verified after every variant.
+
+**Callers.** Callers bind a renamed record through `ext_<addr>`
+declarations; cprobe requires undefined symbols to be ext_<addr>
+bindings, so those are address-keyed chain ABI and are NEVER
+renamed. A rename changes no caller source. Caller standings are
+re-verified baseline-only after a rename batch.
+
+**Gate.** A rename lands only on an exact hold: baseline and
+renamed variant return the same verdict tier, comparable count,
+failure count (0), block coverage and candidate .text size. Any
+divergence discards the rename; the record keeps its fn_ name.

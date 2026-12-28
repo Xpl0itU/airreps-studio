@@ -53,6 +53,8 @@ def main():
         ship = DECOMP / rec["src"]
         orig = ship.read_bytes()
         row = {"baseline": adjudicate(rec, rec["symbol_base"])}
+        out[rec["address"]] = row
+        json.dump(out, open(sys.argv[3], "w"), indent=1)
         if vdir is not None:
             vf = vdir / (rec["address"] + ".c")
             if vf.exists():
