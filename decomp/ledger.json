@@ -117714,14 +117714,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CP",
-   "coverage": "basic-block coverage 9/9 blocks (prior sets + 26 Task CP coverage runs)",
-   "date": "2026-12-14",
-   "form": "C-semantic",
-   "proof": "semantic PASS under callee-return steering with Task CP coverage machinery (2026-12-14): full basic-block coverage (9/9 blocks: the prior case sets plus Task CP runs) and steered differential agreement \u2014 15 compared cases, original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical plans. Machinery: valid-object seeds (objects synthesised from the function's own dereference patterns at controlled addresses) and combination-aware directed search (path-condition conjunctions solved as a unit, with execution-guided backtracking). Valid-object seeds placed: global slot 0x1424142c := 0x3000c000; arg r1 := 0x3000c020 (object graph derived from the function's own dereference offsets; see the adjudication record for the full construction). Solved conjunctions: 0x826c63a: solved as a unit: 0x826c5e0 opt0; 0x826c62e opt0; 0x826c632 opt0. Frame-address caveat: in 6 compared cases the only divergence is r0 holding the function's own frame address echoed through the callee abstraction, with a constant orig-cand delta of 0x418; r4-r11, SP and all non-stack memory identical in those cases too.",
-   "results": "decomp/cwork/adjudication-cp.json",
-   "source": "src/app/0826/app_fn_0826c5e0.c",
-   "symbol": "app_fn_0826c5e0"
+   "by": "Task LF",
+   "date": "2026-12-28",
+   "form": "asm",
+   "reason": "CORRECTION \u2014 DEMOTE to asm (Task LF): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig r0=0x20007FE8 cand r0=0x000000D5) \u2014 blocks 6/9, and verify_band.classify_frame_address refuses in daemon mode (Task JR closure). The standing's confirmation (Task CP (cp_recovery.py)) rested in part on the frame-address caveat acceptance closed by Task LF: 6 of 15 compared steered cases were caveat-accepted at constant delta 1048 (adjudication-cp.json). Daemon-proven tier: asm."
   },
   "caller_count": 1,
   "calls": [
@@ -121146,14 +121142,10 @@
   "attempts": 3,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CO",
-   "coverage": "basic-block coverage 15/15 blocks (verify_band set + steered runs, 145 steered coverage runs); steered differential: 18 compared cases",
-   "date": "2026-12-14",
-   "form": "C-semantic",
-   "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (15/15 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 18 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard. Frame-address caveat: in 6 compared cases the only divergence is r0 holding the function's own frame address echoed through the callee abstraction, constant delta 0x420.",
-   "results": "decomp/cwork/results-band3.json",
-   "source": "src/app/0827/gap_le_scan_param_proc__08271b04.c",
-   "symbol": "gap_le_scan_param_proc__08271b04"
+   "by": "Task LF",
+   "date": "2026-12-28",
+   "form": "asm",
+   "reason": "CORRECTION \u2014 DEMOTE to asm (Task LF): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig r0=0x20007FD0 cand r0=0x0000007E) \u2014 blocks 7/15, and verify_band.classify_frame_address refuses in daemon mode (Task JR closure). The standing's confirmation (Task CO (steer_recovery.py)) rested in part on the frame-address caveat acceptance closed by Task LF: 6 of 18 compared steered cases were caveat-accepted at constant delta 1056 (adjudication-steer-band3.json). Daemon-proven tier: asm."
   },
   "caller_count": 1,
   "calls": [
@@ -122031,14 +122023,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CP",
-   "coverage": "basic-block coverage 22/22 blocks (prior sets + 36 Task CP coverage runs)",
-   "date": "2026-12-14",
-   "form": "C-semantic",
-   "proof": "semantic PASS under callee-return steering with Task CP coverage machinery (2026-12-14): full basic-block coverage (22/22 blocks: the prior case sets plus Task CP runs) and steered differential agreement \u2014 17 compared cases, original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical plans. Machinery: valid-object seeds (objects synthesised from the function's own dereference patterns at controlled addresses) and combination-aware directed search (path-condition conjunctions solved as a unit, with execution-guided backtracking). Valid-object seeds placed: global object in place at 0x14241518; arg r2 := 0x3000c000; callee 0x8281ef2 returns 0x3000c020 (object graph derived from the function's own dereference offsets; see the adjudication record for the full construction). Solved conjunctions: 0x8273aa0: solved as a unit: 0x8273a44 opt0; 0x8273a70 opt0; 0x8273a98 opt0; 0x8273aec: solved as a unit: 0x8273a44 opt0; 0x8273a70 opt0; 0x8273a98 opt0; 0x8273aac opt0; 0x8273ae8 opt0; 0x8273b18: solved as a unit: 0x8273a44 opt0; 0x8273a70 opt0; 0x8273a98 opt0; 0x8273aac opt0; 0x8273ae8 opt0; 0x8273af4 opt0; 0x8273b0e opt0; 0x8273b12 opt0; 0x8273b1a: solved as a unit: 0x8273a44 opt0; 0x8273a70 opt0; 0x8273a98 opt1; 0x8273aac opt0; 0x8273af4 opt0; 0x8273b0e opt0; 0x8273b1e opt0; 0x8273b22 opt0. Frame-address caveat: in 6 compared cases the only divergence is r0 holding the function's own frame address echoed through the callee abstraction, with a constant orig-cand delta of 0x418; r4-r11, SP and all non-stack memory identical in those cases too.",
-   "results": "decomp/cwork/adjudication-cp.json",
-   "source": "src/app/0827/app_fn_08273a44.c",
-   "symbol": "app_fn_08273a44"
+   "by": "Task LF",
+   "date": "2026-12-28",
+   "form": "asm",
+   "reason": "CORRECTION \u2014 DEMOTE to asm (Task LF): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig r0=0x20007FE0 cand r0=0x000000A6) \u2014 blocks 12/22, and verify_band.classify_frame_address refuses in daemon mode (Task JR closure). The standing's confirmation (Task CP (cp_recovery.py)) rested in part on the frame-address caveat acceptance closed by Task LF: 6 of 17 compared steered cases were caveat-accepted at constant delta 1048 (adjudication-cp.json). Daemon-proven tier: asm."
   },
   "caller_count": 1,
   "calls": [
@@ -123329,14 +123317,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CP",
-   "coverage": "basic-block coverage 19/19 blocks (prior sets + 27 Task CP coverage runs)",
-   "date": "2026-12-14",
-   "form": "C-semantic",
-   "proof": "semantic PASS under callee-return steering with Task CP coverage machinery (2026-12-14): full basic-block coverage (19/19 blocks: the prior case sets plus Task CP runs) and steered differential agreement \u2014 15 compared cases, original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical plans. Machinery: valid-object seeds (objects synthesised from the function's own dereference patterns at controlled addresses) and combination-aware directed search (path-condition conjunctions solved as a unit, with execution-guided backtracking). Valid-object seeds placed: global object in place at 0x14241518; arg r0 := 0x3000c000; arg r1 := 0x3000c050 (object graph derived from the function's own dereference offsets; see the adjudication record for the full construction). Solved conjunctions: 0x827556e: solved as a unit: 0x82754a0 opt0; 0x82754ba opt0; 0x82754d8 opt0; 0x82754f2 opt0; 0x8275502 opt0; 0x827556a opt0. Frame-address caveat: in 2 compared cases the only divergence is r0 holding the function's own frame address echoed through the callee abstraction, with a constant orig-cand delta of 0x418; r4-r11, SP and all non-stack memory identical in those cases too.",
-   "results": "decomp/cwork/adjudication-cp.json",
-   "source": "src/app/0827/app_fn_082754a0.c",
-   "symbol": "app_fn_082754a0"
+   "by": "Task LF",
+   "date": "2026-12-28",
+   "form": "asm",
+   "reason": "CORRECTION \u2014 DEMOTE to asm (Task LF): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig r0=0x03FFFFF1 cand r0=0x000000C9) \u2014 blocks 17/19, and verify_band.classify_frame_address refuses in daemon mode (Task JR closure). The standing's confirmation (Task CP (cp_recovery.py)) rested in part on the frame-address caveat acceptance closed by Task LF: 2 of 15 compared steered cases were caveat-accepted at constant delta 1048 (adjudication-cp.json). Daemon-proven tier: asm."
   },
   "caller_count": 1,
   "calls": [
@@ -124686,14 +124670,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CA",
-   "coverage": "basic-block coverage 5/5 blocks over the AR 328-case set + 17 steered coverage runs (Task CA)",
-   "date": "2026-12-14",
-   "form": "C-semantic",
-   "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (5/5 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 15 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal). Frame-address caveat (as in Task AR's adjudication category): in 7 compared cases the only divergence is r0 holding the function's own frame address (stack window) echoed through the callee abstraction, with a constant orig-cand delta of 0x418 (frame-layout difference); r4-r11, SP and all non-stack memory identical in those cases too.",
-   "results": "decomp/cwork/adjudication-recovery-ca.json",
-   "source": "src/app/0827/app_fn_08277490.c",
-   "symbol": "app_fn_08277490"
+   "by": "Task LF",
+   "date": "2026-12-28",
+   "form": "asm",
+   "reason": "CORRECTION \u2014 DEMOTE to asm (Task LF): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig r0=0x20007FE8 cand r0=0x0000006D) \u2014 blocks 4/5, and verify_band.classify_frame_address refuses in daemon mode (Task JR closure). The standing's confirmation (Task CA (steer_recovery.py)) rested in part on the frame-address caveat acceptance closed by Task LF: 7 of 15 compared steered cases were caveat-accepted at constant delta 1048 (adjudication-recovery-ca.json). Daemon-proven tier: asm."
   },
   "caller_count": 1,
   "calls": [
@@ -124810,14 +124790,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CP",
-   "coverage": "basic-block coverage 5/5 blocks (prior sets + 28 Task CP coverage runs)",
-   "date": "2026-12-14",
-   "form": "C-semantic",
-   "proof": "semantic PASS under callee-return steering with Task CP coverage machinery (2026-12-14): full basic-block coverage (5/5 blocks: the prior case sets plus Task CP runs) and steered differential agreement \u2014 15 compared cases, original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical plans. Machinery: valid-object seeds (objects synthesised from the function's own dereference patterns at controlled addresses) and combination-aware directed search (path-condition conjunctions solved as a unit, with execution-guided backtracking). Valid-object seeds placed: arg r0 := 0x3000c000; callee 0x8275274 returns 0x3000c020 (object graph derived from the function's own dereference offsets; see the adjudication record for the full construction). Solved conjunctions: 0x827771a: solved as a unit: 0x82776ec opt0; 0x827770e opt1. Frame-address caveat: in 1 compared cases the only divergence is r0 holding the function's own frame address echoed through the callee abstraction, with a constant orig-cand delta of 0x418; r4-r11, SP and all non-stack memory identical in those cases too.",
-   "results": "decomp/cwork/adjudication-cp.json",
-   "source": "src/app/0827/app_fn_082776ec.c",
-   "symbol": "app_fn_082776ec"
+   "by": "Task LF",
+   "date": "2026-12-28",
+   "form": "asm",
+   "reason": "CORRECTION \u2014 DEMOTE to asm (Task LF): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig r0=0x10000004 cand r0=0x00000083) \u2014 blocks 4/5, and verify_band.classify_frame_address refuses in daemon mode (Task JR closure). The standing's confirmation (Task CP (cp_recovery.py)) rested in part on the frame-address caveat acceptance closed by Task LF: 1 of 15 compared steered cases were caveat-accepted at constant delta 1048 (adjudication-cp.json). Daemon-proven tier: asm."
   },
   "caller_count": 1,
   "calls": [
@@ -147961,14 +147937,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CO",
-   "coverage": "basic-block coverage 10/10 blocks (verify_band set + steered runs, 280 steered coverage runs); steered differential: 16 compared cases",
-   "date": "2026-12-14",
-   "form": "C-semantic",
-   "proof": "semantic PASS under callee-return steering (Task CO, 2026-12-14): full basic-block coverage (10/10 blocks: the verify_band coverage set plus steered runs) and steered differential agreement \u2014 16 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the ladder + 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard. Frame-address caveat: in 6 compared cases the only divergence is r0 holding the function's own frame address echoed through the callee abstraction, constant delta 0x420.",
-   "results": "decomp/cwork/results-band3.json",
-   "source": "src/app/0829/app_fn_08295f44.c",
-   "symbol": "app_fn_08295f44"
+   "by": "Task LF",
+   "date": "2026-12-28",
+   "form": "asm",
+   "reason": "CORRECTION \u2014 DEMOTE to asm (Task LF): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig r0=0x20007FDC cand r0=0x0000000E) \u2014 blocks 8/10, and verify_band.classify_frame_address refuses in daemon mode (Task JR closure). The standing's confirmation (Task CO (steer_recovery.py)) rested in part on the frame-address caveat acceptance closed by Task LF: 6 of 16 compared steered cases were caveat-accepted at constant delta 1056 (adjudication-steer-band3.json). Daemon-proven tier: asm."
   },
   "caller_count": 1,
   "calls": [

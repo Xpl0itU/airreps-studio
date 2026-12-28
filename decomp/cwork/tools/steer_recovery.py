@@ -36,12 +36,25 @@ run on both original and candidate with identical plans/pokes and
 compared on the AAPCS-observable state (r0 when the function
 returns a value, r4-r11, SP, non-stack memory).
 
+The frame-address caveat this worker once recognised in its
+Phase D differential (a sole r0 divergence at a constant
+orig-cand delta counted as agreement — the same acceptance
+cp_recovery.py carried) is CLOSED (Task LF, the JR/LD
+treatment): in normal mode a caveat-shaped divergence is a
+steered differential FAIL. It survives only behind the explicit
+research flag STEER_RECOVERY_CAVEAT_RESEARCH=1, for diagnosis:
+each accepted case logs loudly to stderr and a run that used it
+is downgraded to an inconclusive verdict that can never be
+written as a standing. classify() still labels the shape; the
+acceptance is what is gone.
+
 Usage: steer_recovery.py <addr-hex> [--out <json>]
 Run with the decomp-tools venv python, cwd = decomp/.
 """
 import argparse
 import importlib.util
 import json
+import os
 import random
 import sys
 from pathlib import Path
@@ -65,6 +78,14 @@ from capstone.arm import ARM_OP_REG, ARM_OP_IMM, ARM_OP_MEM  # noqa: E402
 
 IMAGE = cprobe.IMAGE
 FLASH_OF_RAW0 = cprobe.FLASH_OF_RAW0
+
+# Task LF: the frame-address caveat acceptance is closed. The
+# research flag exists for diagnosis only; a run that sets it
+# can never produce a "recovered C-semantic" verdict (see the
+# Phase D verdict block).
+CAVEAT_RESEARCH = os.environ.get(
+    "STEER_RECOVERY_CAVEAT_RESEARCH") == "1"
+
 VMA_STACK = ae2.VMA_STACK
 VMA_SCRATCH = ae2.VMA_SCRATCH
 VMA_SENTINEL = ae2.VMA_SENTINEL
@@ -1088,10 +1109,34 @@ def main():
             diff_compared += 1
             return True
         if kind == "caveat":
-            caveat_deltas.add(o[0][0] - c[0][0])
+            # Task LF: the frame-address caveat acceptance is
+            # closed (JR/LD treatment). Normal mode: a
+            # caveat-shaped divergence FAILs like any other
+            # divergence and is NOT counted as agreement.
+            # Research mode (STEER_RECOVERY_CAVEAT_RESEARCH=1):
+            # the case is recorded as a diagnosis only, logged
+            # loudly, and the run's verdict is forced
+            # inconclusive below, so it can never stand.
+            delta = o[0][0] - c[0][0]
+            caveat_deltas.add(delta)
             caveat_cases[0] += 1
-            diff_compared += 1
-            return True
+            if CAVEAT_RESEARCH:
+                print(f"[LF] CAVEAT RESEARCH MODE: {addr_s} "
+                      f"case {bi} plan {plan.label}: "
+                      f"frame-address divergence (delta "
+                      f"{delta:#x}) accepted for diagnosis "
+                      f"only; NOT a standing; the normal-mode "
+                      f"verdict is FAIL", file=sys.stderr)
+                return True
+            diff_fail = (
+                f"case {bi} plan {plan.label}: frame-address "
+                f"divergence (r0 is a stack-window address on "
+                f"both sides, constant-delta class, delta "
+                f"{delta:#x}); the frame-address caveat "
+                f"acceptance is closed (Task LF) "
+                f"(orig r0=0x{o[0][0]:08X} "
+                f"cand r0=0x{c[0][0]:08X})")
+            return False
         diff_fail = (f"case {bi} plan {plan.label}: {detail} "
                      f"(orig r0=0x{o[0][0]:08X} "
                      f"cand r0=0x{c[0][0]:08X})")
@@ -1141,6 +1186,12 @@ def main():
         result["verdict"] = "stays asm: steered differential FAIL"
     else:
         result["verdict"] = "stays asm: coverage incomplete"
+    if CAVEAT_RESEARCH and caveat_cases[0]:
+        # Task LF: a research-mode run that accepted any
+        # caveat case is a diagnosis, never a standing.
+        result["verdict"] = ("inconclusive: caveat research "
+                              "(not a standing)")
+        result["caveat_research"] = True
     result["directed_plans"] = [p.describe() for p, _, _, _ in specs]
     result["generic_plans_tried"] = [g.label for g in generic]
     print(json.dumps(result))

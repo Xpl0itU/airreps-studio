@@ -1,0 +1,58 @@
+{
+ "0x0826c5e0": {
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task LF): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig r0=0x20007FE8 cand r0=0x000000D5) \u2014 blocks 6/9, and verify_band.classify_frame_address refuses in daemon mode (Task JR closure). The standing's confirmation (Task CP (cp_recovery.py)) rested in part on the frame-address caveat acceptance closed by Task LF: 6 of 15 compared steered cases were caveat-accepted at constant delta 1048 (adjudication-cp.json). Daemon-proven tier: asm.",
+  "census_row": true,
+  "form": "asm",
+  "lf_outcome": "convicted-FAIL",
+  "lf_class": "cp_recovery/steer_recovery frame-address caveat",
+  "candidate_source": "src/app/0826/app_fn_0826c5e0.c"
+ },
+ "0x08271b04": {
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task LF): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig r0=0x20007FD0 cand r0=0x0000007E) \u2014 blocks 7/15, and verify_band.classify_frame_address refuses in daemon mode (Task JR closure). The standing's confirmation (Task CO (steer_recovery.py)) rested in part on the frame-address caveat acceptance closed by Task LF: 6 of 18 compared steered cases were caveat-accepted at constant delta 1056 (adjudication-steer-band3.json). Daemon-proven tier: asm.",
+  "census_row": true,
+  "form": "asm",
+  "lf_outcome": "convicted-FAIL",
+  "lf_class": "cp_recovery/steer_recovery frame-address caveat",
+  "candidate_source": "src/app/0827/gap_le_scan_param_proc__08271b04.c"
+ },
+ "0x08273a44": {
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task LF): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig r0=0x20007FE0 cand r0=0x000000A6) \u2014 blocks 12/22, and verify_band.classify_frame_address refuses in daemon mode (Task JR closure). The standing's confirmation (Task CP (cp_recovery.py)) rested in part on the frame-address caveat acceptance closed by Task LF: 6 of 17 compared steered cases were caveat-accepted at constant delta 1048 (adjudication-cp.json). Daemon-proven tier: asm.",
+  "census_row": true,
+  "form": "asm",
+  "lf_outcome": "convicted-FAIL",
+  "lf_class": "cp_recovery/steer_recovery frame-address caveat",
+  "candidate_source": "src/app/0827/app_fn_08273a44.c"
+ },
+ "0x082754a0": {
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task LF): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig r0=0x03FFFFF1 cand r0=0x000000C9) \u2014 blocks 17/19, and verify_band.classify_frame_address refuses in daemon mode (Task JR closure). The standing's confirmation (Task CP (cp_recovery.py)) rested in part on the frame-address caveat acceptance closed by Task LF: 2 of 15 compared steered cases were caveat-accepted at constant delta 1048 (adjudication-cp.json). Daemon-proven tier: asm.",
+  "census_row": true,
+  "form": "asm",
+  "lf_outcome": "convicted-FAIL",
+  "lf_class": "cp_recovery/steer_recovery frame-address caveat",
+  "candidate_source": "src/app/0827/app_fn_082754a0.c"
+ },
+ "0x08277490": {
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task LF): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig r0=0x20007FE8 cand r0=0x0000006D) \u2014 blocks 4/5, and verify_band.classify_frame_address refuses in daemon mode (Task JR closure). The standing's confirmation (Task CA (steer_recovery.py)) rested in part on the frame-address caveat acceptance closed by Task LF: 7 of 15 compared steered cases were caveat-accepted at constant delta 1048 (adjudication-recovery-ca.json). Daemon-proven tier: asm.",
+  "census_row": true,
+  "form": "asm",
+  "lf_outcome": "convicted-FAIL",
+  "lf_class": "cp_recovery/steer_recovery frame-address caveat",
+  "candidate_source": "src/app/0827/app_fn_08277490.c"
+ },
+ "0x082776ec": {
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task LF): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig r0=0x10000004 cand r0=0x00000083) \u2014 blocks 4/5, and verify_band.classify_frame_address refuses in daemon mode (Task JR closure). The standing's confirmation (Task CP (cp_recovery.py)) rested in part on the frame-address caveat acceptance closed by Task LF: 1 of 15 compared steered cases were caveat-accepted at constant delta 1048 (adjudication-cp.json). Daemon-proven tier: asm.",
+  "census_row": true,
+  "form": "asm",
+  "lf_outcome": "convicted-FAIL",
+  "lf_class": "cp_recovery/steer_recovery frame-address caveat",
+  "candidate_source": "src/app/0827/app_fn_082776ec.c"
+ },
+ "0x08295f44": {
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task LF): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig r0=0x20007FDC cand r0=0x0000000E) \u2014 blocks 8/10, and verify_band.classify_frame_address refuses in daemon mode (Task JR closure). The standing's confirmation (Task CO (steer_recovery.py)) rested in part on the frame-address caveat acceptance closed by Task LF: 6 of 16 compared steered cases were caveat-accepted at constant delta 1056 (adjudication-steer-band3.json). Daemon-proven tier: asm.",
+  "census_row": true,
+  "form": "asm",
+  "lf_outcome": "convicted-FAIL",
+  "lf_class": "cp_recovery/steer_recovery frame-address caveat",
+  "candidate_source": "src/app/0829/app_fn_08295f44.c"
+ }
+}
