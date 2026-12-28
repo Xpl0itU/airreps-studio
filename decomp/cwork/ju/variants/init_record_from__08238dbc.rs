@@ -34,7 +34,6 @@ pub extern "C" fn init_record_from__08238dbc(src: u32, dest: u32, _a2: u32, _a3:
         core::ptr::write_volatile(d.add(16) as *mut u32, 0xC);
         core::ptr::write_volatile(d.add(80) as *mut u32, 0);
         let b52 = core::ptr::read_volatile(s.add(52)) as u32;
-        core::ptr::write_volatile(d.add(213), 0);
         core::ptr::write_volatile(d.add(84) as *mut u32, if b52 == 0 { 0x100 } else { 0x104 });
         core::ptr::write_volatile(d.add(188) as *mut u32, 2);
         core::ptr::write_volatile(d.add(196) as *mut u32, 0xBB80);
@@ -74,14 +73,16 @@ pub extern "C" fn init_record_from__08238dbc(src: u32, dest: u32, _a2: u32, _a3:
         core::ptr::write_volatile(d.add(100) as *mut u32, v);
         // Task JU size restatement: the C's eight zero word
         // stores are two runs of four consecutive words,
-        // stated as loops (same stores, same order).
-        for i in 0..4 {
-            core::ptr::write_volatile(d.add(32 + 4 * i) as *mut u32, 0);
-        }
-        for i in 0..4 {
-            core::ptr::write_volatile(d.add(104 + 4 * i) as *mut u32, 0);
-        }
-        core::ptr::write_volatile(d.add(212), 0);
+        // stated as doubleword stores (same bytes zeroed,
+        // same order).
+        core::ptr::write_volatile(d.add(32) as *mut u64, 0);
+        core::ptr::write_volatile(d.add(40) as *mut u64, 0);
+        core::ptr::write_volatile(d.add(104) as *mut u64, 0);
+        core::ptr::write_volatile(d.add(112) as *mut u64, 0);
+        // (Task JU: the +212/+213 zero bytes are one
+        // halfword store here; the C's separate +213 store
+        // moves to this point — no call or read intervenes.)
+        core::ptr::write_volatile(d.add(212) as *mut u16, 0);
         core::ptr::write_volatile(d.add(228) as *mut u32, 1);
         core::ptr::read_volatile(s.add(36) as *const u32)
     }
