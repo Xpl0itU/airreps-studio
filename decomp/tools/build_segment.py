@@ -67,6 +67,19 @@ segment byte-for-byte.
                      confinement verdict. This is the segment the
                      custom firmware (scripts/build_custom_
                      firmware.py) ships.
+  --rust-ports   Opt-in, S865/custom only (Task JC2): also place
+                     every record the ledger marks Rust-sourced
+                     (c_conversion.source naming a .rs file),
+                     compiled with the IR pipeline's rustc config
+                     and audited per object before placement
+                     (single defined text symbol, address-binding
+                     undefined symbols only, no allocated section
+                     besides the entry's .text). Refused records
+                     are named in the report, never silently built
+                     from another source. Their spans join the
+                     declared change set as class "source-rust".
+                     Off by default; off must reproduce the
+                     standing segment byte-for-byte.
   --did-apple-vendor   Opt-in, ultra150 only: place the DID legacy
                      PnP record's corrected vendor byte from
                      src/ultra/did_legacy_vendor.S (data of record in
@@ -478,17 +491,131 @@ def promoted_865():
     return out, skipped
 
 
+# ---- Rust ports (Task JC2, opt-in --rust-ports) -----------------------
+# A ported record enters this build only through the ledger: its
+# c_conversion.source names a .rs file. The object is compiled with
+# the IR pipeline's recorded rustc config (RESULTS-IR §1) and audited
+# before placement; nothing here runs unless --rust-ports is passed.
+RUSTC = str(Path.home() / ".cargo" / "bin" / "rustc")
+RUST_OPT_MAP = {"-Os": "s", "-O2": "2", "-O1": "1", "-O0": "0"}
+
+
+def rust_port_entries(work):
+    """(entries, placed, refused) for ledger Rust-sourced records.
+
+    Audit, per candidate object: exactly one defined text symbol;
+    every undefined symbol in an address-binding shape the segment
+    link resolves (ext_<addr> / fn_<addr> / *__<addr>); and no
+    allocated section besides .text.<entry> — a .bss static or a
+    .rodata constant has no home in a flash segment image. A record
+    that fails any leg is refused BY NAME in the report, never
+    silently built from another source.
+    """
+    ledger = json.loads(P.LEDGER.read_text())
+    census = {f["address"]: f
+              for f in json.loads(P.CENSUS.read_text())["functions"]}
+    objdump = str(P.TC_BIN / "arm-none-eabi-objdump")
+    entries, placed, refused = [], [], []
+    for key, row in sorted(ledger.items()):
+        cc = row.get("c_conversion") or {}
+        rel = cc.get("source") or ""
+        if not rel.endswith(".rs"):
+            continue
+        addr = int(key, 16)
+        src = DECOMP / rel
+        if not src.exists():
+            refused.append({"addr": key,
+                            "reason": "source missing on disk"})
+            continue
+        if addr not in census:
+            refused.append({"addr": key, "reason": "not in census"})
+            continue
+        text = src.read_text(errors="ignore")
+        target = ("thumbv7em-none-eabihf"
+                  if re.search(r"\bf32\b|\bf64\b", text)
+                  else "thumbv7em-none-eabi")
+        cfg = cc.get("probe_semantic_build") or "gcc13@-Os"
+        opt = RUST_OPT_MAP[cfg.split("@")[-1]] if "@" in cfg else "s"
+        obj = work / "obj" / (re.sub(r"[^A-Za-z0-9]+", "_", rel) + ".o")
+        r = subprocess.run(
+            [RUSTC, "--edition", "2021", "--crate-type", "lib",
+             "--emit", "obj", "--target", target,
+             "-C", f"opt-level={opt}", "-C", "codegen-units=1",
+             "-C", "panic=abort", "-C", "overflow-checks=off",
+             "-C", "debuginfo=0", "-C", "target-cpu=cortex-m4",
+             str(src), "-o", str(obj)],
+            capture_output=True, text=True)
+        if r.returncode != 0:
+            refused.append({"addr": key, "reason": "rustc failed: " +
+                            (r.stderr.strip().splitlines() or [""])[-1][:160]})
+            continue
+        defined, undef = [], set()
+        for line in run([P.NM, str(obj)]).splitlines():
+            parts = line.split()
+            if len(parts) == 2 and parts[0] == "U":
+                undef.add(parts[1])
+            elif len(parts) == 3 and parts[1] in "Tt":
+                defined.append(parts[2])
+        if len(defined) != 1:
+            refused.append({"addr": key, "reason":
+                            f"{len(defined)} defined text symbols"})
+            continue
+        entry = defined[0]
+        bad = sorted(s for s in undef
+                     if not re.fullmatch(r"(?:ext|fn)_[0-9a-f]{8}", s)
+                     and not re.fullmatch(r".*__[0-9a-f]{8}", s))
+        if bad:
+            refused.append({"addr": key, "reason":
+                            f"undefined not address bindings: {bad}"})
+            continue
+        extra = []
+        for line in run([objdump, "-h", str(obj)]).splitlines():
+            p = line.split()
+            if len(p) >= 3 and p[1].startswith("."):
+                try:
+                    size = int(p[2], 16)
+                except ValueError:
+                    continue
+                if size and p[1] != f".text.{entry}" \
+                        and p[1] not in (".comment", ".ARM.attributes",
+                                         ".symtab", ".strtab",
+                                         ".shstrtab") \
+                        and not p[1].startswith((".debug", ".note")):
+                    extra.append(p[1])
+        if extra:
+            refused.append({"addr": key, "reason":
+                            f"allocated sections besides "
+                            f".text.{entry}: {extra}"})
+            continue
+        entries.append({"addr": addr, "span": census[addr]["size"],
+                        "file": rel, "section": f".text.{entry}",
+                        "cls": "source-rust", "rust": True,
+                        "obj": str(obj), "entry": entry})
+        placed.append({"addr": key, "entry": entry, "source": rel,
+                       "config": cfg})
+    return entries, placed, refused
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", choices=["865", "705", "605"], required=True)
     ap.add_argument("--baseline",
                     choices=["stock", "ultra", "ultra150", "custom"],
                     default="stock")
+    ap.add_argument("--rust-ports", action="store_true",
+                    help="S865/custom only: place ledger Rust-sourced "
+                         "records from their .rs sources (Task JC2)")
     ap.add_argument("--did-apple-vendor", action="store_true",
                     help="ultra150/custom only: place the DID legacy "
                          "vendor byte from "
                          "src/ultra/did_legacy_vendor.S")
     args = ap.parse_args()
+    if args.rust_ports and (args.model != "865"
+                            or args.baseline != "custom"):
+        raise SystemExit("--rust-ports is S865/custom only: the stock "
+                         "baseline's byte-identity verdict and Gate "
+                         "2's envelope have no room for Rust-placed "
+                         "diffs")
     cfg = MODELS[args.model]
     seg_len = cfg["seg_len"]
     app_raw = cfg.get("app_raw", APP_RAW)
@@ -548,6 +675,25 @@ def main():
                 promoted.append(entry)
             native_files.append(fname)
         promoted.sort(key=lambda p: p["addr"])
+
+    # Rust ports (opt-in): ledger Rust-sourced records join the
+    # promoted set before the module-slot supersede and the overlap
+    # audit, so every existing placement rule applies to them
+    # unchanged. A byte-PASS record that is also Rust-sourced (none
+    # exists today — see the JC2 census) is built from its .rs.
+    rust_report = None
+    if args.rust_ports:
+        rentries, rplaced, rrefused = rust_port_entries(work)
+        by_addr = {p["addr"]: p for p in promoted}
+        for e in rentries:
+            if e["addr"] in by_addr:
+                by_addr[e["addr"]].update(
+                    {k: e[k] for k in ("file", "section", "cls",
+                                       "rust", "obj", "entry")})
+            else:
+                promoted.append(e)
+        promoted.sort(key=lambda p: p["addr"])
+        rust_report = {"placed": rplaced, "refused": rrefused}
 
     # ULTRA v1.5.0 profile: the MagicPairing module and its sites are
     # placed by the segment link, from source — nothing is written
@@ -725,8 +871,8 @@ def main():
         raise SystemExit("promoted span outside segment")
 
     # ---- compile promoted sources first (section-size audit) ---------
-    sources = sorted({p["file"] for p in promoted})
-    objects = []
+    sources = sorted({p["file"] for p in promoted if not p.get("rust")})
+    objects = [Path(p["obj"]) for p in promoted if p.get("rust")]
     for rel in sources:
         src = (SRC / rel).resolve()
         obj = work / "obj" / (re.sub(r"[^A-Za-z0-9]+", "_", rel) + ".o")
@@ -969,7 +1115,8 @@ def main():
         for p in promoted:
             cls = p.get("cls")
             if cls in ("source-native", "module-c-source",
-                       "source-hook", "source-pointer", "source-data"):
+                       "source-hook", "source-pointer", "source-data",
+                       "source-rust"):
                 declared.append((p["addr"], p["addr"] + p["span"], cls))
         for c in carve_all:
             if any(c["addr"] == a and c["cls"] == cl
@@ -1034,6 +1181,14 @@ def main():
         "change_set": change_set,
         "stock_confinement": confinement,
     }
+    if rust_report is not None:
+        live = {p["addr"] for p in promoted
+                if p.get("cls") == "source-rust"}
+        for r in rust_report["placed"]:
+            if int(r["addr"], 16) not in live:
+                r["not_placed"] = ("contained alternate entry or "
+                                   "superseded by the module slot")
+        report["rust_ports"] = rust_report
     (work / "report.json").write_text(json.dumps(report, indent=1))
     print(json.dumps(report, indent=1))
     if args.baseline == "ultra150":
