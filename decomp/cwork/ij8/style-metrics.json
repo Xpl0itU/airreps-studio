@@ -1,0 +1,18 @@
+{
+ "before": {
+  "files": 46,
+  "lines": 196,
+  "gotos": 0,
+  "casts": 11,
+  "n_locals": 193,
+  "n_temp": 187
+ },
+ "after": {
+  "files": 46,
+  "lines": 194,
+  "gotos": 0,
+  "casts": 12,
+  "n_locals": 192,
+  "n_temp": 160
+ }
+}
