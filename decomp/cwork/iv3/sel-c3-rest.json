@@ -1,0 +1,23 @@
+[
+ {
+  "address": "0x08271cdc",
+  "size": 68,
+  "build": "gcc13@-Os",
+  "base_symbol": "build_and_send_record__08271cdc",
+  "var_symbol": "build_and_send_record__08271cdc"
+ },
+ {
+  "address": "0x082cf578",
+  "size": 68,
+  "build": "gcc13@-Os",
+  "base_symbol": "build_record__082cf578",
+  "var_symbol": "build_record__082cf578"
+ },
+ {
+  "address": "0x082609b8",
+  "size": 70,
+  "build": "gcc13@-Os",
+  "base_symbol": "set_or_clear_flag__082609b8",
+  "var_symbol": "set_or_clear_flag__082609b8"
+ }
+]

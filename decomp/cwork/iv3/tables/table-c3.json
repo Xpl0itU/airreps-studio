@@ -227,7 +227,25 @@
     "orig_bytes": 70,
     "secs": 352.3,
     "secs_adjudicate": 120.7
-   }
+   },
+   "variant_secs": 40.8,
+   "variant": {
+    "address": "0x082609b8",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 103,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 8,
+    "blocks_covered": 8,
+    "cand_text_bytes": 104,
+    "orig_bytes": 70,
+    "secs": 38.6,
+    "secs_adjudicate": 38.1
+   },
+   "decision": "keep",
+   "delta_text_bytes": 0
   },
   {
    "address": "0x08271cdc",
@@ -250,7 +268,25 @@
     "orig_bytes": 68,
     "secs": 679.5,
     "secs_adjudicate": 562.7
-   }
+   },
+   "variant_secs": 550.1,
+   "variant": {
+    "address": "0x08271cdc",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 103,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 1,
+    "blocks_covered": 1,
+    "cand_text_bytes": 172,
+    "orig_bytes": 68,
+    "secs": 547.8,
+    "secs_adjudicate": 547.0
+   },
+   "decision": "keep",
+   "delta_text_bytes": 22
   },
   {
    "address": "0x0829bda2",
@@ -314,7 +350,25 @@
     "orig_bytes": 68,
     "secs": 113.5,
     "secs_adjudicate": 110.2
-   }
+   },
+   "variant_secs": 20.7,
+   "variant": {
+    "address": "0x082cf578",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 35,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 3,
+    "blocks_covered": 3,
+    "cand_text_bytes": 88,
+    "orig_bytes": 68,
+    "secs": 16.6,
+    "secs_adjudicate": 16.1
+   },
+   "decision": "keep",
+   "delta_text_bytes": 0
   },
   {
    "address": "0x082ee9f8",
