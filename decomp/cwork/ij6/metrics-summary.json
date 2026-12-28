@@ -1,0 +1,46 @@
+{
+ "attempted-before": {
+  "lines": 89.63,
+  "gotos": 4.37,
+  "casts": 43.11,
+  "n_locals": 38.73,
+  "temp_pct": 78.08,
+  "mean_len": 3.46,
+  "n": 150,
+  "gotos_total": 655,
+  "lines_total": 13444
+ },
+ "attempted-after": {
+  "lines": 35.09,
+  "gotos": 0.7,
+  "casts": 17.43,
+  "n_locals": 12.97,
+  "temp_pct": 20.36,
+  "mean_len": 3.34,
+  "n": 150,
+  "gotos_total": 105,
+  "lines_total": 5264
+ },
+ "keeps-before": {
+  "lines": 85.7,
+  "gotos": 4.2,
+  "casts": 40.08,
+  "n_locals": 38.2,
+  "temp_pct": 78.89,
+  "mean_len": 3.43,
+  "n": 131,
+  "gotos_total": 550,
+  "lines_total": 11227
+ },
+ "keeps-after": {
+  "lines": 23.26,
+  "gotos": 0.0,
+  "casts": 10.68,
+  "n_locals": 8.7,
+  "temp_pct": 12.79,
+  "mean_len": 3.29,
+  "n": 131,
+  "gotos_total": 0,
+  "lines_total": 3047
+ }
+}
