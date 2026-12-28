@@ -1,0 +1,92 @@
+{
+ "tool": "ir_run",
+ "rows": [
+  {
+   "address": "0x0825f67c",
+   "symbol": "fn_0825f67c",
+   "rs_symbol": "fn_0825f67c",
+   "size": 120,
+   "build": "gcc13@-Os",
+   "standing": "C-semantic",
+   "tranche": "ij3",
+   "baseline_secs": 42.0,
+   "baseline": {
+    "address": "0x0825f67c",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 103,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 3,
+    "blocks_covered": 3,
+    "cand_text_bytes": 176,
+    "orig_bytes": 120,
+    "secs": 37.9,
+    "secs_adjudicate": 37.1
+   },
+   "variant_secs": 45.1,
+   "variant": {
+    "address": "0x0825f67c",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 103,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 3,
+    "blocks_covered": 3,
+    "cand_text_bytes": 192,
+    "orig_bytes": 120,
+    "secs": 39.9,
+    "secs_adjudicate": 37.7
+   },
+   "decision": "keep",
+   "delta_text_bytes": 16
+  },
+  {
+   "address": "0x08270490",
+   "symbol": "fn_08270490",
+   "rs_symbol": "fn_08270490",
+   "size": 50,
+   "build": "gcc13@-Os",
+   "standing": "C-semantic",
+   "tranche": "ij",
+   "baseline_secs": 188.7,
+   "baseline": {
+    "address": "0x08270490",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 115,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 6,
+    "blocks_covered": 6,
+    "cand_text_bytes": 84,
+    "orig_bytes": 50,
+    "secs": 183.5,
+    "secs_adjudicate": 182.5
+   },
+   "variant_secs": 65.9,
+   "variant": {
+    "address": "0x08270490",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 115,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 6,
+    "blocks_covered": 6,
+    "cand_text_bytes": 68,
+    "orig_bytes": 50,
+    "secs": 61.6,
+    "secs_adjudicate": 47.0
+   },
+   "decision": "keep",
+   "delta_text_bytes": -16
+  }
+ ],
+ "wall_secs": 341.8
+}
