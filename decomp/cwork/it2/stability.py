@@ -43,6 +43,8 @@ CONVERTED = {"C-byte", "C-semantic", "C-semantic (out-of-census)"}
 
 def build_model():
     led = json.loads((DECOMP / "ledger.json").read_text())
+    reg = json.loads(
+        (DECOMP / "cleanup" / "name-registry.json").read_text())
     rmap = {e["address"].lower(): e for e in json.loads(
         (DECOMP / "cleanup" / "rename-map-s865.json")
         .read_text())["entries"]}
@@ -56,7 +58,19 @@ def build_model():
         src_rel = cc.get("source")
         path = DECOMP / src_rel
         if not path.exists():
-            continue
+            # The ledger repoint for an already-staged
+            # migration lands only at parent integration;
+            # the regenerated registry already carries the
+            # record's true (post-migration) source. Model
+            # the state the generator will see at staging
+            # time (overlay ledger = tree ledger + payload
+            # repoints) by falling back to it.
+            ent = reg["entries"].get(addr_s)
+            if ent and (DECOMP / ent["source"]).exists():
+                src_rel = ent["source"]
+                path = DECOMP / src_rel
+            else:
+                continue
         text = path.read_text(errors="ignore")
         if src_rel.endswith(".rs"):
             symbol, _ = gen.extract_symbol_rs(text)

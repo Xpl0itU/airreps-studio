@@ -42,7 +42,9 @@ def model():
     reg_bytes = (DECOMP / "cleanup" / "name-registry.json") \
         .read_bytes()
     led_bytes = (DECOMP / "ledger.json").read_bytes()
-    key = hashlib.sha256(reg_bytes + led_bytes).hexdigest()
+    key = hashlib.sha256(
+        b"model-v2-registry-fallback" + reg_bytes + led_bytes
+    ).hexdigest()
     cache_path = HERE / "model-cache.json"
     if cache_path.exists():
         c = json.loads(cache_path.read_text())
