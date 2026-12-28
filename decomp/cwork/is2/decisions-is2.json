@@ -431,6 +431,90 @@
   "0x08365c28": [
    "lookup_scaled_index_outputs",
    "body computes q = clamp(a0 / divisor, cap) with divisor / cap bytes at 0x1420891D / 0x14208924 (the mode pair at 0x14245EE4 can substitute divisor byte 0x14208925 >> 2), then writes three outputs for index q: the halfword from the table at *(0x14241D8C) + 2q to dst+20, a mode-dependent byte (table byte at *(0x14241DC8)+q transformed (b << 1) | ~0x5E, or constants 0xE1 / 0xF7) to dst+36 (dst = *(0x14208948)), and the packed halfword pair from the table at *(0x14241D50) + 2q into mailbox 0xB1000034 with control bits 0x30 set or cleared in 0xB1000000 by the a1 pattern; returns the sign-extended index"
+  ],
+  "0x082c2ca4": [
+   "repack_bytes_by_mode",
+   "body (mode byte at 0x14242EC8 in {0, 1, 2}, else returns a0 unchanged) repacks the a1 bytes into a0: bytes +3..+5 combine ((s[k] & 3) << 6) | (s[k-1] >> 2), bytes +6..+8 copy s+8..s+10, and the s+11..s+13 triple lands at +12 (mode 0, with +10/+11 zeroed) or at +11 (modes 1/2, with +10 zeroed); no callees"
+  ],
+  "0x0827902c": [
+   "serialize_record_advance_cursor",
+   "body (gated on the byte at a0+118 being nonzero) writes the a0 record into the buffer pointed to by *(a1+12): header fields (halfword at +4, bytes +24/+25, byte +55 at +32, halfwords +61/+63 at +33/+35) plus five block copies via ext_08283798 (8 bytes from a0+0x6C, then four 7-byte copies from a0+0x1B stepping 7), then advances the cursor at a1+12 by 0x2D"
+  ],
+  "0x082b99c8": [
+   "build_record_computed_fields",
+   "body writes tag 0x24 at a0 + *(uint16)a0 and fills the record there: byte +4 is a clamped difference of int8 fields (base7+130 minus an adjustment selected by byte at a1+428, or 0xFF when ext_082d2fec(0x18, a1+0x1D4, 0x24, h) returns nonzero), the bits of byte +1 are equality flags of int8 differences against s8 = int8 at base7+120 (base7 = a1 + byte at a1+135), byte +2 copies the int8 at a1+133, and byte +3 is s8 + (int16 at 0x142422A4+130) / 10"
+  ],
+  "0x081dd528": [
+   "toggle_index_dispatch",
+   "body toggles the flag byte at 0x1420A7CA + idx (idx = byte at a0): when it was 0 it sets it and dispatches via ext_081cd310(*(0x1420A72C + 4*idx), a1, a2, 0x1420A72C); when set it clears it and runs the entry teardown (entry = 0x1420A77C + 8*idx) \u2014 either the ext_081dcb14 short path when bit idx of the byte at 0x1420A75C+1 is set, or the full path (ext_081db750, the g*100 halfword store at 0x1420A6B4 + 2*h + 26, ext_0830a390, log calls) \u2014 ending in the same dispatch"
+  ],
+  "0x082c0948": [
+   "mask_capability_flags",
+   "body clears each bit group of the word at a1 (bits 0x02, 0x04, 0x08, 0x10, 0x20, halfword masks 0x140 / 0x280, and byte +1 bits 0x03) unless the corresponding flag is set in BOTH the record at 0x142423D0 (+1/+3/+4/+5) and the a0 record (+54/+56/+57/+58); returns a0; no callees"
+  ],
+  "0x081de474": [
+   "step_register52_sequence",
+   "body runs a fixed programming sequence on the block at 0xA2080000 centred on the register at +52: values 0x100 / 0x101 with bit steps (| 2, | 6, & ~4, | 2) interleaved with ext_081de258 / ext_081de118 / ext_081de27c calls and ext_08308fc0 waits (0x3E8, 0xC8), writes 0x101 / 0x201 to the register at +136, and returns early when (word at +116 & 0x600) == 0x600, else a log call via ext_08309e10"
+  ],
+  "0x08263814": [
+   "assemble_frame_descriptor",
+   "body assembles a descriptor in the frame at +896 from constant template blocks (0x0832919D, 0x0830B11A, 0x0830B132, 0x0830B141) with length halfwords 0xF / 0x15 and self-relative pointers, renders a0 as two ASCII hex characters (nibble + 0x30, or + 0x37 above the decimal range) stored at +949/+950/+971/+972 with the raw byte at +998/+909, and submits via ext_08274ccc(a0, frame+904, a2, frame+912)"
+  ],
+  "0x0825a02c": [
+   "build_template_descriptor22",
+   "body copies the 22-byte template at 0x0830ACB4 into a stack buffer, patches bytes 9/10/14/15 from the a1 bytes (layout selected by the ext_08225ed0 result == 1) with flag values 1 / 2 / 4 derived from byte-nonzero tests and the ext_081fe100 result, sets byte 19 from a1+4 and byte 20 from byte a1+5 or the flag combination, and submits via ext_08259ef4(a0, buf, 0x16, last)"
+  ],
+  "0x082ce82c": [
+   "run_three_state_lookup",
+   "body validates via ext_082d2d38(byte at global 0x14242DCC +4, a0, 1, g) (returns 1 when it yields 0); state 0 obtains a halfword via ext_082cf654(6, a0, 1, g) stored at a0+8 -> state 1; state 1 looks up key 0x75 via ext_082d2676(g+0x334, 0x75, 0, 1), publishes bytes at g+640/+641, and runs the ext_08309150 / ext_082ce220 / ext_082cf614 / ext_082d2e18 / ext_082ce404 chain -> state 2; state 2 repeats the 0x75 lookup with (1, 4) and forwards via ext_08309150; other states report an error via ext_08267dd4"
+  ],
+  "0x082b8adc": [
+   "run_looping_state_machine",
+   "body loops a three-state machine on the byte at a0 against the global at 0x14242404: state 0 computes nv = 0x502 | (halfword at glob+78 & 0xFD), obtains a value via ext_082cf654(4, a0, a2, nv) stored at a0+8, sets state 1 and loops; state 1 builds a node via ext_082d2e18 and appends computed tail bytes (0x28, a bit from glob+78, and the adaptive q = max(5, (byte glob+79 << 2) / 5) sequence, updating glob+79) before ext_082d11a0, sets state 2 and returns 0; state 2 looks up key 0x28 via ext_082d287c(glob+0x190, 0x28, 5, ...) and forwards via ext_08309150; validation via ext_082d2d38 each iteration"
+  ],
+  "0x08360c94": [
+   "pack_measurement_fields",
+   "sibling of 0x082e4570 on the ext_0835e764 measurement: body builds the measurement record from the a2 fields (word +64, halfwords +68/+54), adjusts the count halfword at a0+16 by the sign of (a1 - w64), then packs the measurement e into bytes a0 / a0+1 by range band (e / 0x1E below 0x3BFC3; (e mod 0x258000) / 0x12C with flag bits up to 0x4AFED4; zeroed above), copies fields from the *(a2+32) record into a0+9..+15, and copies a 5-byte tail via ext_08342ba0 (source selected by mode byte a2+40 == 2 and the sign of the halfword difference)"
+  ],
+  "0x082e4570": [
+   "build_output_record_scaled54",
+   "body computes x1 = (word at a1+128 >= 0x1E0) ? 1 : 0x1E0 / w128 and sum = halfword at *(a1+16)+10 + x1 (stored at a3+16), runs ext_08309430 / ext_08309f80 over a 48-byte frame record, derives q = v / (halfword a2+54 * 0x4E2) and q6 = q + 1, builds the frame record from the a2 record tree (w64 + (h54*q6 << 2), fields through *(a2+32)), fills the a3 output record (+18 via ext_08309c90, +20, +27, +31..+33, +34), copies 5 bytes to a3+0x16 (source by mode byte a2+40), and stores t3 at a2+50"
+  ],
+  "0x0829afd0": [
+   "run_field_probes",
+   "body runs its probe helper (ext_0829aa14(code, field, str, tbl) with the context stored in the frame) with codes 1, 2, 3, 0 \u2014 plus 0xB and 0xC when the byte at 0x142423E8 is 0 \u2014 over the a0 halfword fields masked to 0xFF, storing each (result - 1) into its result byte at 0x14208924 / 0x1420892E / 0x1420892A / 0x1420891E / 0x14208936 / 0x14208934 and the indexed table halfword into the destination records at +20 (0x14208948 / 0x14208938 / 0x14208944), finishing with the packed halfword pair write to mailbox 0xB1000034 and a control-bit set at 0xB1000004"
+  ],
+  "0x082925a4": [
+   "merge_lookup_record_fields",
+   "body returns 0x03FFFFF1 on null a0/a1 or a null lookup; otherwise obtains v via ext_082914ac(a1, 0, a2, a3), copies 0x12 bytes from v+0x24 to a0+0xA via ext_08309de0, merges the bit fields of v+64..v+68 into a0+28..a0+32, chains ext_0827c944 / ext_0829179c over the merged record, and when the second result s5 is nonzero merges its fields into a0+63..a0+66 and re-runs ext_0827c944 at a0+0x23"
+  ],
+  "0x0836341c": [
+   "compute_permuted_index",
+   "body derives F = byte at tbase+11 ^ c (c from a1 shifts and the byte at tbase+10, tbase = 0x1424603C) and x / z from a1 XOR the halfword / byte at tbase+8 / +12, runs the five F bit-lanes through a conditional-swap permutation network keyed on comb = x | (z << 9), reassembles the mask, stores total = ((a1 << 4) & 0x20) + ((a1 >> 7) << 4) + byte at tbase+13 + mask at tbase, and returns ((total mod 0x4F) << 1, folded) & 0xFF with a table-driven override when the byte at tbase+93 is nonzero; no callees"
+  ],
+  "0x081d26bc": [
+   "compute_store_capped_level",
+   "body handles a0 == 0 and a0 == 3 only (other values return a0 unchanged): each mode reads its keyed inputs (ext_081d4da8 keys 0x122 / 0x193 into a frame record; ext_081d11ec keys 0x108 / 0x10A resp. 0x194 / 0x196), computes prod = K*m + C with K = 0x9C4 resp. 0x2710, evaluates res = ext_081d4bc8(hw * g, prod, ..., K) with g from 0x14209AEC / 0x14209AE8 (zero g takes a store-zero early path), caps res at 0x1F, and stores the cap via ext_081d1588(0x108 / 0x194, ..., cap) with log calls via ext_08309260"
+  ],
+  "0x082156e4": [
+   "obtain_and_init_object",
+   "body obtains the working object by trying ext_082186b8 with type codes 3, then 2, then 5 (on the type-5 path also building a two-node chain via ext_08215684 / ext_08218ca0), then initialises it from the a0 record (word copied at +96, byte at +100, 6-byte copy at +4 via ext_08309de0 from *(a0+8)) and finishes via ext_0828daa4 / ext_08216f7c(keep, 0x3C001200, a0, byte at a0+4) with a log call over the field bytes"
+  ],
+  "0x082201ac": [
+   "serialize_record_list",
+   "body loops n over a1 records at a2 (stride 0x20), appending each record fields (halfwords +20/+22, bytes +24/+25) through the cursor callee ext_082200bc, and for each record appends its sub-entries (count = byte at +25, entries at *(src+28)+4 stepping 0x18, halfword at entry-4), finishing via ext_0821ec48 and returning the end cursor"
+  ],
+  "0x082dc4ec": [
+   "copy_optional_field_groups",
+   "body copies three optional groups into a1, each gated on a presence byte of the a0 record (+228 / +236 / +221) with fields read from the linked record at *(a0+232) / *(a0+240) / *(a0+224) offset by its length halfword: group A to a1+44..56, group B to a1+58..64, group C to a1+38..43, writing each presence byte as 0 or 1 and logging via ext_081fd344"
+  ],
+  "0x083610fc": [
+   "build_output_record_scaled64",
+   "sibling of 0x082e4570 on the same scaled-quotient shape but scaling by the halfword at a2+64: body computes n = (word at a1+128 >= 0x1E0) ? 1 : 0x1E0 / w and sum = halfword at *(a1+16)+10 + n (stored at a3+16), runs ext_08361060 / ext_0835e764 for e, derives q = e / (h64 * 0x4E2) + 1, runs the second measurement round via ext_0835ea44 / ext_0835e764 / ext_08361094 into a3+0x12, fills the a3 fields (+20, +27, +31..+33, +26 bitfield from byte at a0+660 >> 5, +34 = q + halfword at a2+88), and copies the 5-byte tail via ext_08342ba0"
+  ],
+  "0x08363000": [
+   "copy_record_fields",
+   "body copies the a1 record into a0: four block copies via ext_08342ba0 (+0x102 len 0x12, +0x114 len 8, +0x11C len 0x1C, +0x138 len 8) plus a final one (+0x150 len 6), individual field copies (word +252, bytes +240..+247, +1, +2, halfword +364, bytes +362/+363, and two bytes through the *(+4) pointer at +8/+15), a flag-gated group (+420/+422/+423 when the byte at 0x142423EF is set), and the sentinel 0xFFFFFFFF written at +408"
   ]
  },
  "skipped": {
@@ -448,6 +532,7 @@
   "0x082a5498": "clears seven global flag bytes, then a five-callee conditional chain with error-report argument substitution; callee roles not demonstrated",
   "0x081d6a90": "straight-line pipeline threading one value through 27 callees; the body has no action of its own beyond the threading",
   "0x08204fc4": "one-shot initialisation orchestration over nine unnamed callees (flag-guarded string registrations and handler installs); no single demonstrated action",
-  "0x081dd85c": "fixed initialisation sequence over some thirteen unnamed callees with one branch on a global byte; no single demonstrated action beyond sequencing"
+  "0x081dd85c": "fixed initialisation sequence over some thirteen unnamed callees with one branch on a global byte; no single demonstrated action beyond sequencing",
+  "0x081e5678": "diagnostic dump orchestration: a chain of log/record callees (ext_08309260 / ext_08308db0) over tables and hardware registers with a frame record assembled between calls; no single demonstrated action"
  }
 }
