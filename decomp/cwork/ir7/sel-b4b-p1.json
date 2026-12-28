@@ -1,0 +1,26 @@
+[
+ {
+  "address": "0x082603a0",
+  "size": 72,
+  "source": "src/app/0826/app_fn_082603a0.c",
+  "symbol": "fn_082603a0",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij3",
+  "fp_hard": false,
+  "src_sha256": "f61e123428866b3b1933b16a1276016ec5947b1e82c74c5a6fa0e50da6ad41b5",
+  "rs_symbol": "fn_082603a0"
+ },
+ {
+  "address": "0x081d1738",
+  "size": 76,
+  "source": "src/app/081d/return_first_arg.c",
+  "symbol": "return_first_arg",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij2",
+  "fp_hard": false,
+  "src_sha256": "b18eb96fa187e508eb22419e9fd6d6a46aee28e4766776d1dc50ae0dd8ad2058",
+  "rs_symbol": "return_first_arg__081d1738"
+ }
+]

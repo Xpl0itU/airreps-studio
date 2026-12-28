@@ -1,0 +1,32 @@
+{
+ "0x082b109c": {
+  "symbol": "state_byte_transition__082b109c",
+  "understanding": "full",
+  "unsafe_blocks": 3,
+  "file": "state_byte_transition__082b109c.rs"
+ },
+ "0x082b30e2": {
+  "symbol": "fn_082b30e2",
+  "understanding": "partial",
+  "unsafe_blocks": 0,
+  "file": "fn_082b30e2.rs"
+ },
+ "0x082603a0": {
+  "symbol": "fn_082603a0",
+  "understanding": "partial",
+  "unsafe_blocks": 5,
+  "file": "fn_082603a0.rs"
+ },
+ "0x081d1738": {
+  "symbol": "return_first_arg__081d1738",
+  "understanding": "full",
+  "unsafe_blocks": 0,
+  "file": "return_first_arg__081d1738.rs"
+ },
+ "0x08248088": {
+  "symbol": "fn_08248088",
+  "understanding": "partial",
+  "unsafe_blocks": 4,
+  "file": "fn_08248088.rs"
+ }
+}
