@@ -23,8 +23,14 @@ import {
   mpNvRecordLooksValid,
   parseMpNvRecord,
   serializeMpNvRecord,
+  MP_CASE_ENABLED,
+  MP_CASE_INIT,
+  MP_CASE_VOLUME_DEFAULT,
   MP_NV_MAGIC,
   MP_NV_RECORD_SIZE,
+  MP_PROV_HAS_HINT,
+  MP_PROV_HAS_KEY,
+  MP_PROV_MASK,
   type MpNvRecord,
 } from "./magicpairing";
 
@@ -197,6 +203,9 @@ describe("NVKEY 0xFC20 record codec (mp_nv_record_t)", () => {
     magic: MP_NV_MAGIC,
     hasCloudKeys: true,
     hasFcCloud: false,
+    provisionedMask: 0,
+    caseToneInit: false,
+    caseToneEnabled: false,
     accRatchet: 7,
     accIrk: hex("100f0e0d0c0b0a090807060504030201"),
     accEncKey: hex("201f1e1d1c1b1a191817161514131211"),
@@ -204,6 +213,7 @@ describe("NVKEY 0xFC20 record codec (mp_nv_record_t)", () => {
     accHint: hex("403f3e3d3c3b3a393837363534333231"),
     fcCloudIrkWire: new Uint8Array(16),
     masterCloudAddr: hex("665544332211"),
+    caseToneVolume: 0,
   };
 
   it("serialises to exactly 100 bytes with the documented field offsets", () => {
@@ -225,6 +235,72 @@ describe("NVKEY 0xFC20 record codec (mp_nv_record_t)", () => {
     const parsed = parseMpNvRecord(serializeMpNvRecord(sample));
     expect(parsed).toEqual(sample);
     expect(mpNvRecordLooksValid(parsed)).toBe(true);
+  });
+
+  describe("reserved bytes 6–7 / pad[0] — firmware state (JX finding F10)", () => {
+    it("round-trips provisioned-mask + case-tone state byte-identically", () => {
+      const stateful: MpNvRecord = {
+        ...sample,
+        provisionedMask: MP_PROV_MASK, // both halves held (design P1)
+        caseToneInit: true,
+        caseToneEnabled: true,
+        caseToneVolume: 42,
+      };
+      const bytes = serializeMpNvRecord(stateful);
+      expect(bytes[6]).toBe(MP_PROV_MASK);
+      expect(bytes[7]).toBe(MP_CASE_INIT | MP_CASE_ENABLED);
+      expect(bytes[98]).toBe(42);
+      const parsed = parseMpNvRecord(bytes);
+      expect(parsed).toEqual(stateful);
+      expect(serializeMpNvRecord(parsed)).toEqual(bytes);
+    });
+
+    it("parses the fields as the C reads them", () => {
+      // Assemble a raw record the way the firmware would store it:
+      // key half only, case-tone initialised but disabled, volume 100.
+      const bytes = serializeMpNvRecord(sample);
+      bytes[6] = MP_PROV_HAS_KEY;
+      bytes[7] = MP_CASE_INIT;
+      bytes[98] = MP_CASE_VOLUME_DEFAULT;
+      const parsed = parseMpNvRecord(bytes);
+      expect(parsed.provisionedMask).toBe(MP_PROV_HAS_KEY);
+      expect(parsed.provisionedMask & MP_PROV_HAS_HINT).toBe(0);
+      // mp_prov_sync(): the derived summary needs BOTH bits — a record
+      // claiming has_cloud_keys with only the key bit is mid-provisioning.
+      expect(parsed.provisionedMask === MP_PROV_MASK).toBe(false);
+      expect(parsed.caseToneInit).toBe(true);
+      expect(parsed.caseToneEnabled).toBe(false);
+      expect(parsed.caseToneVolume).toBe(MP_CASE_VOLUME_DEFAULT);
+      // And the raw bytes survive a parse → serialise cycle untouched.
+      expect(serializeMpNvRecord(parsed)).toEqual(bytes);
+    });
+
+    it("preserves an out-of-range volume byte raw (the C clamps at read)", () => {
+      const bytes = serializeMpNvRecord(sample);
+      bytes[98] = 150; // e.g. synced from a partner on other firmware
+      const parsed = parseMpNvRecord(bytes);
+      expect(parsed.caseToneVolume).toBe(150);
+      expect(serializeMpNvRecord(parsed)).toEqual(bytes);
+    });
+
+    it("DeleteKeys clears the provisioning bits but keeps case-tone state", () => {
+      const stateful: MpNvRecord = {
+        ...sample,
+        provisionedMask: MP_PROV_MASK,
+        caseToneInit: true,
+        caseToneEnabled: false,
+        caseToneVolume: 42,
+      };
+      const after = applyDeleteKeys(stateful, () => new Uint8Array(16).fill(0x5a));
+      expect(after.provisionedMask).toBe(0);
+      expect(after.caseToneInit).toBe(true);
+      expect(after.caseToneEnabled).toBe(false);
+      expect(after.caseToneVolume).toBe(42);
+      const bytes = serializeMpNvRecord(after);
+      expect(bytes[6]).toBe(0);
+      expect(bytes[7]).toBe(MP_CASE_INIT);
+      expect(bytes[98]).toBe(42);
+    });
   });
 
   it("rejects wrong sizes and flags an all-zero-identity record invalid", () => {

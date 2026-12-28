@@ -229,10 +229,37 @@ export const MP_CID = 0x0030;
 export const MP_AWS_EVENT_ID = 0x5a;
 export const MP_MAX_RATCHET_JUMP = 64;
 
+/**
+ * Provisioning-state bits in the record's reserved[0] (byte 6), design P1.
+ * The C tracks the two provisioning halves independently so accKey and
+ * accHint may arrive in separate SendKeys packets; `has_cloud_keys` is
+ * the derived summary (both bits set), maintained by mp_prov_sync().
+ */
+export const MP_PROV_HAS_KEY = 0x01;
+export const MP_PROV_HAS_HINT = 0x02;
+export const MP_PROV_MASK = MP_PROV_HAS_KEY | MP_PROV_HAS_HINT;
+
+/**
+ * Case-tone state (design D3/B1): flags in the record's reserved[1]
+ * (byte 7), volume in pad[0] (byte 98). A record written before the
+ * case-tone fields existed has MP_CASE_INIT clear, which the C's
+ * mp_case_migrate() distinguishes from a stored "off / volume 0" state
+ * and upgrades to the genuine defaults (enabled, volume 100) on load.
+ */
+export const MP_CASE_INIT = 0x01;
+export const MP_CASE_ENABLED = 0x02;
+export const MP_CASE_VOLUME_DEFAULT = 100;
+
 export interface MpNvRecord {
   magic: number;
   hasCloudKeys: boolean;
   hasFcCloud: boolean;
+  /** reserved[0] & MP_PROV_MASK: which provisioning halves are held. */
+  provisionedMask: number;
+  /** reserved[1] & MP_CASE_INIT: case-tone fields carry stored state. */
+  caseToneInit: boolean;
+  /** reserved[1] & MP_CASE_ENABLED: Charging Case Sounds on/off. */
+  caseToneEnabled: boolean;
   accRatchet: number;
   accIrk: Uint8Array; // 16
   accEncKey: Uint8Array; // 16
@@ -240,6 +267,13 @@ export interface MpNvRecord {
   accHint: Uint8Array; // 16
   fcCloudIrkWire: Uint8Array; // 16
   masterCloudAddr: Uint8Array; // 6
+  /**
+   * pad[0]: case-tone volume, stored raw. The C clamps to 100 at read
+   * time (mp_case_volume) as well as at write time, so an out-of-range
+   * byte synced from a partner can never reach the host; the raw byte
+   * is preserved here so records round-trip byte-identically.
+   */
+  caseToneVolume: number;
 }
 
 export function parseMpNvRecord(bytes: Uint8Array): MpNvRecord {
@@ -251,6 +285,9 @@ export function parseMpNvRecord(bytes: Uint8Array): MpNvRecord {
     magic: dv.getUint32(0, true),
     hasCloudKeys: bytes[4] !== 0,
     hasFcCloud: bytes[5] !== 0,
+    provisionedMask: bytes[6] & MP_PROV_MASK,
+    caseToneInit: (bytes[7] & MP_CASE_INIT) !== 0,
+    caseToneEnabled: (bytes[7] & MP_CASE_ENABLED) !== 0,
     accRatchet: dv.getUint32(8, true),
     accIrk: new Uint8Array(bytes.subarray(12, 28)),
     accEncKey: new Uint8Array(bytes.subarray(28, 44)),
@@ -258,6 +295,7 @@ export function parseMpNvRecord(bytes: Uint8Array): MpNvRecord {
     accHint: new Uint8Array(bytes.subarray(60, 76)),
     fcCloudIrkWire: new Uint8Array(bytes.subarray(76, 92)),
     masterCloudAddr: new Uint8Array(bytes.subarray(92, 98)),
+    caseToneVolume: bytes[98],
   };
 }
 
@@ -267,6 +305,10 @@ export function serializeMpNvRecord(rec: MpNvRecord): Uint8Array {
   dv.setUint32(0, rec.magic, true);
   out[4] = rec.hasCloudKeys ? 1 : 0;
   out[5] = rec.hasFcCloud ? 1 : 0;
+  out[6] = rec.provisionedMask & MP_PROV_MASK;
+  out[7] =
+    (rec.caseToneInit ? MP_CASE_INIT : 0) |
+    (rec.caseToneEnabled ? MP_CASE_ENABLED : 0);
   dv.setUint32(8, rec.accRatchet, true);
   out.set(rec.accIrk.subarray(0, 16), 12);
   out.set(rec.accEncKey.subarray(0, 16), 28);
@@ -274,6 +316,7 @@ export function serializeMpNvRecord(rec: MpNvRecord): Uint8Array {
   out.set(rec.accHint.subarray(0, 16), 60);
   out.set(rec.fcCloudIrkWire.subarray(0, 16), 76);
   out.set(rec.masterCloudAddr.subarray(0, 6), 92);
+  out[98] = rec.caseToneVolume & 0xff;
   return out;
 }
 
@@ -297,6 +340,9 @@ export function mpNvRecordLooksValid(rec: MpNvRecord): boolean {
  *  - accIrk / accEncKey are REGENERATED fresh and non-zero (NEW in the
  *    fix — the shipped build kept them, so the BLE identity, RPA
  *    lineage and advertisement encryption survived the "forget").
+ *  - the provisioning bits (reserved[0]) are cleared with the keys
+ *    they describe; the case-tone state (reserved[1] / pad[0]) is NOT
+ *    touched — the C's full clear leaves it in place.
  *
  * `random16` supplies fresh randomness (the firmware uses
  * mp_gen_nonzero_16 over the stock RNG: retry while all-zero, up to 8
@@ -320,6 +366,9 @@ export function applyDeleteKeys(
     magic: rec.magic,
     hasCloudKeys: false,
     hasFcCloud: false,
+    provisionedMask: 0,
+    caseToneInit: rec.caseToneInit,
+    caseToneEnabled: rec.caseToneEnabled,
     accRatchet: 1,
     accIrk: genNonzero16(),
     accEncKey: genNonzero16(),
@@ -327,5 +376,6 @@ export function applyDeleteKeys(
     accHint: new Uint8Array(16),
     fcCloudIrkWire: new Uint8Array(16),
     masterCloudAddr: new Uint8Array(6),
+    caseToneVolume: rec.caseToneVolume,
   };
 }
