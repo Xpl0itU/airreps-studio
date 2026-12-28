@@ -1,0 +1,93 @@
+[
+ {
+  "address": "0x0835e978",
+  "size": 60,
+  "build": "gcc13@-Os",
+  "base_symbol": "hw_timestamp_read_add__0835e978",
+  "var_symbol": "hw_timestamp_read_add__0835e978"
+ },
+ {
+  "address": "0x0835ea44",
+  "size": 60,
+  "build": "gcc13@-Os",
+  "base_symbol": "timestamp_pair_difference__0835ea44",
+  "var_symbol": "timestamp_pair_difference__0835ea44"
+ },
+ {
+  "address": "0x083635d8",
+  "size": 60,
+  "build": "gcc13@-Os",
+  "base_symbol": "round_robin_dispatch_40__083635d8",
+  "var_symbol": "round_robin_dispatch_40__083635d8"
+ },
+ {
+  "address": "0x0829bda2",
+  "size": 64,
+  "build": "gcc13@-Os",
+  "base_symbol": "append_byte_fill_tail_fields__0829bda2",
+  "var_symbol": "append_byte_fill_tail_fields__0829bda2"
+ },
+ {
+  "address": "0x082ee9f8",
+  "size": 64,
+  "build": "gcc13@-Os",
+  "base_symbol": "init_buffer_descriptor__082ee9f8",
+  "var_symbol": "init_buffer_descriptor__082ee9f8"
+ },
+ {
+  "address": "0x081f470c",
+  "size": 66,
+  "build": "gcc13@-Os",
+  "base_symbol": "get_buffer_write_two_byte_header__081f470c",
+  "var_symbol": "get_buffer_write_two_byte_header__081f470c"
+ },
+ {
+  "address": "0x0823d668",
+  "size": 66,
+  "build": "gcc13@-Os",
+  "base_symbol": "find_table_index__0823d668",
+  "var_symbol": "find_table_index__0823d668"
+ },
+ {
+  "address": "0x081cf78c",
+  "size": 68,
+  "build": "gcc13@-Os",
+  "base_symbol": "init_struct_fields",
+  "var_symbol": "init_struct_fields"
+ },
+ {
+  "address": "0x08214188",
+  "size": 68,
+  "build": "gcc13@-Os",
+  "base_symbol": "dual_lookup_hit_code__08214188",
+  "var_symbol": "dual_lookup_hit_code__08214188"
+ },
+ {
+  "address": "0x0821fd24",
+  "size": 68,
+  "build": "gcc13@-Os",
+  "base_symbol": "call_table_handlers__0821fd24",
+  "var_symbol": "call_table_handlers__0821fd24"
+ },
+ {
+  "address": "0x08271cdc",
+  "size": 68,
+  "build": "gcc13@-Os",
+  "base_symbol": "build_and_send_record__08271cdc",
+  "var_symbol": "build_and_send_record__08271cdc"
+ },
+ {
+  "address": "0x082cf578",
+  "size": 68,
+  "build": "gcc13@-Os",
+  "base_symbol": "build_record__082cf578",
+  "var_symbol": "build_record__082cf578"
+ },
+ {
+  "address": "0x082609b8",
+  "size": 70,
+  "build": "gcc13@-Os",
+  "base_symbol": "set_or_clear_flag__082609b8",
+  "var_symbol": "set_or_clear_flag__082609b8"
+ }
+]

@@ -3,7 +3,9 @@
 //! `src/app/0834/app_fn_0834a2cc.c`. Behaviour transcribed
 //! statement by statement; proof is the fw-opt adjudication
 //! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR4 / adjudication-ir4.json).
+//! RESULTS-IR4 / adjudication-ir4.json). Rewritten to
+//! idiom standard v2 under Task IV3 (scoped volatile
+//! helpers, control flow in safe code).
 //!
 //! Understanding: full (mechanics) — takes the lookup
 //! callee's result minus the base argument; when the
@@ -20,30 +22,37 @@ extern "C" {
     fn ext_0834ae68(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
+/// The stored halfword lives at output + 4.
+const OUT_HALF_4: u32 = 4;
+
 /// Sign-extend the low 16 bits, the C's (x << 16) >> 16.
 #[inline(always)]
 fn sext16(x: u32) -> i32 {
     ((x << 16) as i32) >> 16
 }
 
+/// Volatile halfword store at a raw address (the
+/// caller-supplied output struct is a raw address of
+/// unprovable extent).
+#[inline(always)]
+fn write_u16(addr: u32, value: u16) {
+    unsafe { core::ptr::write_volatile(addr as *mut u16, value) }
+}
+
 #[no_mangle]
-pub extern "C" fn store_diff_halfword__0834a2cc(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
-    // FFI call and the volatile halfword store into
-    // the caller-supplied struct: the unsafe boundary.
-    unsafe {
-        let value = ext_0834ae68(a3, a1, a2, a3);
-        let diff = value.wrapping_sub(a1);
-        let out = (a0 as *mut u8).add(4) as *mut u16;
-        if (0x0FFF0000 & diff) != 0 {
-            core::ptr::write_volatile(out, 1);
-            return value;
-        }
-        let q = (diff >> 2) & 0x3FFF;
-        let mut s = sext16(q.wrapping_sub(a2));
-        if s >= 0 {
-            s = sext16(q);
-        }
-        core::ptr::write_volatile(out, s as u16);
-        value
+pub extern "C" fn store_diff_halfword__0834a2cc(out: u32, base: u32, sign_ref: u32, ctx: u32) -> u32 {
+    let value = unsafe { ext_0834ae68(ctx, base, sign_ref, ctx) };
+    let diff = value.wrapping_sub(base);
+    let slot = out.wrapping_add(OUT_HALF_4);
+    if (0x0FFF0000 & diff) != 0 {
+        write_u16(slot, 1);
+        return value;
     }
+    let q = (diff >> 2) & 0x3FFF;
+    let mut s = sext16(q.wrapping_sub(sign_ref));
+    if s >= 0 {
+        s = sext16(q);
+    }
+    write_u16(slot, s as u16);
+    value
 }
