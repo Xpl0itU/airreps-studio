@@ -4439,28 +4439,32 @@ export const VI: Dictionary = {
   "lab.nod.savedFailed": "Không lưu được. Hãy nhấn lại “{button}”.",
   "lab.two.title": "Thử với hai thiết bị",
   "lab.two.intro":
-    "Dành cho những người chúng tôi đã nhờ trên GitHub. Tai nghe ghi lại cách iPhone và máy tính thay nhau dùng âm thanh, và có thể thử hai cách sửa. Hãy kết nối cả hai với tai nghe, đeo cả hai bên và giữ trang này mở cho đến khi bạn gửi kết quả.",
+    "Dành cho những người chúng tôi đã nhờ trên GitHub. Tai nghe ghi lại cách iPhone và máy tính thay nhau dùng âm thanh, và có thể thử ba cách sửa. Hãy kết nối cả hai với tai nghe, đeo cả hai bên và giữ trang này mở cho đến khi bạn gửi kết quả.",
   "lab.two.choose": "1. Chọn một lượt",
   "lab.two.chooseHelp":
     "Các bước giống nhau ở mọi lượt, chỉ cách hoạt động của tai nghe là khác. Nếu có ít thời gian, hãy làm lượt 1 và lượt 4.",
   "lab.two.round1": "Lượt 1: như v1.8.0",
-  "lab.two.round1Help": "Cả hai cách sửa đều tắt.",
-  "lab.two.round2": "Lượt 2: với cách sửa A",
+  "lab.two.round1Help": "Tất cả cách sửa đều tắt.",
+  "lab.two.round2": "Lượt 2: với cách sửa C",
   "lab.two.round2Help":
-    "Khi một thiết bị không còn báo là đang phát, tai nghe sẽ hỏi lại. Nhờ vậy tai nghe biết cần tạm dừng thiết bị nào.",
-  "lab.two.round3": "Lượt 3: với cách sửa B",
-  "lab.two.round3Help": "Khi một bên không có tiếng, tai nghe thử đưa âm thanh đến bên đó lần nữa.",
-  "lab.two.round4": "Lượt 4: với cả hai cách sửa",
-  "lab.two.round4Help": "Cả hai cách sửa đều bật.",
+    "Trước đây, nếu bạn nhấn phát trên một thiết bị chỉ vài giây sau khi nó tạm dừng, tai nghe không phản ứng. Với cách sửa này, âm thanh sẽ chuyển sang ngay.",
+  "lab.two.round3": "Lượt 3: với cách sửa C và D",
+  "lab.two.round3Help":
+    "Cách sửa D giúp video đã bị tai nghe tạm dừng không tự phát lại khi máy tính phát một âm báo ngắn.",
+  "lab.two.round4": "Lượt 4: với cả ba cách sửa",
+  "lab.two.round4Help":
+    "Với cách sửa A, khi một thiết bị không còn báo là đang phát, tai nghe sẽ hỏi lại. Nếu có thời gian, sau đó hãy giữ lượt này và dùng cả hai thiết bị như bình thường trong mười phút.",
   "lab.two.steps": "2. Làm ba bước này",
   "lab.two.step1":
     "Tắt rồi bật lại Bluetooth trên iPhone và trên máy tính. Khi cả hai đã kết nối lại với tai nghe, hãy kết nối cả Studio.",
   "lab.two.step2":
-    "Phát nhạc trên iPhone. Nhấn phát trên máy tính và chờ 5 giây. Sau đó nhấn phát trên iPhone và chờ 5 giây. Làm cả hai việc năm lần, để âm thanh chuyển mười lần.",
-  "lab.two.step3": "Phát nhạc trên iPhone. Cho máy tính phát ba âm báo hệ thống ngắn.",
+    "Phát nhạc trên iPhone. Nhấn phát trên máy tính và chờ 5 giây. Sau đó nhấn phát trên iPhone và chờ 5 giây. Làm cả hai việc năm lần, để âm thanh chuyển mười lần. Chỉ nhấn phát, đừng nhấn tạm dừng.",
+  "lab.two.step3":
+    "Phát video trên máy tính, rồi phát nhạc trên iPhone để tai nghe tạm dừng video. Sau đó cho máy tính phát ba âm báo hệ thống ngắn. Ở lượt 3 và 4, video sẽ vẫn tạm dừng và nhạc tiếp tục.",
   "lab.two.heard": "3. Sau mỗi lần chuyển, hãy cho biết điều gì đã xảy ra",
   "lab.two.heardHelp": "Nếu chỉ một bên có tiếng, hãy nhấn “{button}” ngay. Sau đó đừng chạm vào gì trong 10 giây.",
   "lab.two.heard.good": "Mọi thứ đều ổn",
+  "lab.two.heard.stayed": "Tôi đã nhấn phát nhưng âm thanh không chuyển",
   "lab.two.heard.noPause": "Thiết bị kia không tạm dừng",
   "lab.two.heard.late": "Âm thanh đến muộn",
   "lab.two.heard.gap": "Nhạc dừng một lát rồi phát tiếp",
@@ -4480,7 +4484,8 @@ export const VI: Dictionary = {
   "lab.two.sound": "Đang có âm thanh",
   "lab.two.otherEarbud": "Bên tai nghe kia theo",
   "lab.two.repairA": "Cách sửa A",
-  "lab.two.repairB": "Cách sửa B",
+  "lab.two.repairC": "Cách sửa C",
+  "lab.two.repairD": "Cách sửa D",
   "lab.two.apart":
     "Bên kia không được nối với thiết bị đang phát nên có thể không có tiếng. Nếu bạn chỉ nghe thấy một bên, hãy nhấn “{button}”.",
   "lab.two.others": "Tai nghe không ở lượt {round}. Hãy nhấn “{button}”.",

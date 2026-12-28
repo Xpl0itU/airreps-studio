@@ -606,28 +606,32 @@ export const DEVICE_EN = {
   "lab.nod.savedFailed": "Saving didn’t work. Press “{button}” again.",
   "lab.two.title": "Two devices test",
   "lab.two.intro":
-    "For people we asked on GitHub. The earbuds record how your iPhone and your computer take turns with the sound, and they can try two repairs. Connect both to the earbuds, put both earbuds in, and keep this page open until you have sent the result.",
+    "For people we asked on GitHub. The earbuds record how your iPhone and your computer take turns with the sound, and they can try three repairs. Connect both to the earbuds, put both earbuds in, and keep this page open until you have sent the result.",
   "lab.two.choose": "1. Choose a round",
   "lab.two.chooseHelp":
     "The steps are the same in every round, only the earbuds behave differently. If you are short of time, do rounds 1 and 4.",
   "lab.two.round1": "Round 1: as in v1.8.0",
-  "lab.two.round1Help": "Both repairs are off.",
-  "lab.two.round2": "Round 2: with repair A",
+  "lab.two.round1Help": "All repairs are off.",
+  "lab.two.round2": "Round 2: with repair C",
   "lab.two.round2Help":
-    "When a device no longer tells the earbuds that it plays, they ask it again. Then they know which one to pause.",
-  "lab.two.round3": "Round 3: with repair B",
-  "lab.two.round3Help": "When one earbud stays silent, the earbuds try again to bring the sound to it.",
-  "lab.two.round4": "Round 4: with both repairs",
-  "lab.two.round4Help": "Both repairs are on.",
+    "Until now the earbuds ignored it when you pressed play on a device a few seconds after it was paused. With this repair the sound should move over at once.",
+  "lab.two.round3": "Round 3: with repairs C and D",
+  "lab.two.round3Help":
+    "D keeps a video that the earbuds have paused from starting again when the computer makes a short sound.",
+  "lab.two.round4": "Round 4: with all three repairs",
+  "lab.two.round4Help":
+    "With A, the earbuds ask again when a device no longer tells them that it plays. If you have time, leave this round on afterwards and use both devices as usual for ten minutes.",
   "lab.two.steps": "2. Do these three steps",
   "lab.two.step1":
     "Switch Bluetooth off and on again on the iPhone and on the computer. When both are connected to the earbuds again, connect Studio too.",
   "lab.two.step2":
-    "Play music on the iPhone. Press play on the computer and wait 5 seconds. Then press play on the iPhone and wait 5 seconds. Do both five times, so that the sound moves ten times.",
-  "lab.two.step3": "Play music on the iPhone. Let the computer make three short system sounds.",
+    "Play music on the iPhone. Press play on the computer and wait 5 seconds. Then press play on the iPhone and wait 5 seconds. Do both five times, so that the sound moves ten times. Only press play, never pause.",
+  "lab.two.step3":
+    "Play a video on the computer, then music on the iPhone, so that the earbuds pause the video. Now let the computer make three short system sounds. In rounds 3 and 4 the video should stay paused and the music go on.",
   "lab.two.heard": "3. After each change, say what happened",
   "lab.two.heardHelp": "If only one earbud plays, press “{button}” at once. Then touch nothing for 10 seconds.",
   "lab.two.heard.good": "All good",
+  "lab.two.heard.stayed": "I pressed play, but the sound didn’t move",
   "lab.two.heard.noPause": "The other device didn’t pause",
   "lab.two.heard.late": "Sound came late",
   "lab.two.heard.gap": "The music paused for a moment, then went on",
@@ -647,7 +651,8 @@ export const DEVICE_EN = {
   "lab.two.sound": "Has the sound",
   "lab.two.otherEarbud": "Other earbud follows",
   "lab.two.repairA": "Repair A",
-  "lab.two.repairB": "Repair B",
+  "lab.two.repairC": "Repair C",
+  "lab.two.repairD": "Repair D",
   "lab.two.apart":
     "The other earbud isn’t connected to the device that plays, so it may be silent. If you hear only one, press “{button}”.",
   "lab.two.others": "The earbuds are not set to round {round}. Press “{button}”.",

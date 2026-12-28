@@ -38,6 +38,7 @@ const ROUND_TEXT: Record<Round, { title: MessageKey; help: MessageKey }> = {
 };
 const HEARD_TEXT: Record<Heard, MessageKey> = {
   good: "lab.two.heard.good",
+  stayed: "lab.two.heard.stayed",
   noPause: "lab.two.heard.noPause",
   late: "lab.two.heard.late",
   gap: "lab.two.heard.gap",
@@ -132,7 +133,7 @@ function HeardButtons({ session }: { session: YfySession }) {
           <Button
             key={what}
             data-heard={what}
-            className={what === "itself" ? "min-h-11 sm:col-span-2" : "min-h-11"}
+            className="min-h-11"
             loading={pending[`two.${what}`]}
             onClick={() => void act(`two.${what}`, () => sayHeard(session, what))}
           >
@@ -202,7 +203,8 @@ function Says({ session }: { session: YfySession }) {
           <Row name={t("lab.two.sound")}>{device(last.line.hasSound)}</Row>
           <Row name={t("lab.two.otherEarbud")}>{device(otherFollows(last.line))}</Row>
           <Row name={t("lab.two.repairA")}>{onOff(last.line.switches.a)}</Row>
-          <Row name={t("lab.two.repairB")}>{onOff(last.line.switches.b)}</Row>
+          <Row name={t("lab.two.repairC")}>{onOff(last.line.switches.c)}</Row>
+          <Row name={t("lab.two.repairD")}>{onOff(last.line.switches.d)}</Row>
         </dl>
       ) : (
         <p className="text-[13.5px] text-ink-2">{t("lab.nod.none")}</p>

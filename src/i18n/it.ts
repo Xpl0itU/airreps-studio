@@ -4557,28 +4557,32 @@ export const IT: Dictionary = {
   "lab.nod.savedFailed": "Il salvataggio non è riuscito. Premi di nuovo “{button}”.",
   "lab.two.title": "Test con due dispositivi",
   "lab.two.intro":
-    "Per chi ci aiuta perché glielo abbiamo chiesto su GitHub. Gli auricolari registrano come iPhone e computer si alternano nell’audio e possono provare due correzioni. Connetti entrambi agli auricolari, indossa tutti e due gli auricolari e lascia aperta questa pagina finché non hai inviato il risultato.",
+    "Per chi ci aiuta perché glielo abbiamo chiesto su GitHub. Gli auricolari registrano come iPhone e computer si alternano nell’audio e possono provare tre correzioni. Connetti entrambi agli auricolari, indossa tutti e due gli auricolari e lascia aperta questa pagina finché non hai inviato il risultato.",
   "lab.two.choose": "1. Scegli un giro",
   "lab.two.chooseHelp":
     "I passaggi sono uguali in ogni giro, cambia solo il comportamento degli auricolari. Se hai poco tempo, fai i giri 1 e 4.",
   "lab.two.round1": "Giro 1: come nella v1.8.0",
-  "lab.two.round1Help": "Entrambe le correzioni sono disattivate.",
-  "lab.two.round2": "Giro 2: con la correzione A",
+  "lab.two.round1Help": "Tutte le correzioni sono disattivate.",
+  "lab.two.round2": "Giro 2: con la correzione C",
   "lab.two.round2Help":
-    "Quando un dispositivo smette di dire agli auricolari che sta riproducendo, glielo chiedono di nuovo. Così sanno quale mettere in pausa.",
-  "lab.two.round3": "Giro 3: con la correzione B",
-  "lab.two.round3Help": "Quando un auricolare resta muto, gli auricolari provano di nuovo a portargli l’audio.",
-  "lab.two.round4": "Giro 4: con entrambe le correzioni",
-  "lab.two.round4Help": "Entrambe le correzioni sono attive.",
+    "Finora gli auricolari non reagivano se premevi play su un dispositivo pochi secondi dopo che era andato in pausa. Con questa correzione l’audio dovrebbe passare subito.",
+  "lab.two.round3": "Giro 3: con le correzioni C e D",
+  "lab.two.round3Help":
+    "La correzione D evita che un video messo in pausa dagli auricolari riparta quando il computer emette un breve suono.",
+  "lab.two.round4": "Giro 4: con tutte e tre le correzioni",
+  "lab.two.round4Help":
+    "Con la correzione A, gli auricolari chiedono di nuovo quando un dispositivo smette di dire che sta riproducendo. Se hai tempo, lascia poi attivo questo giro e usa i due dispositivi come al solito per dieci minuti.",
   "lab.two.steps": "2. Esegui questi tre passaggi",
   "lab.two.step1":
     "Disattiva e riattiva il Bluetooth sull’iPhone e sul computer. Quando entrambi sono di nuovo connessi agli auricolari, connetti anche Studio.",
   "lab.two.step2":
-    "Riproduci musica sull’iPhone. Premi play sul computer e aspetta 5 secondi. Poi premi play sull’iPhone e aspetta 5 secondi. Fai entrambe le cose cinque volte, così l’audio cambia dieci volte.",
-  "lab.two.step3": "Riproduci musica sull’iPhone. Fai emettere al computer tre brevi suoni di sistema.",
+    "Riproduci musica sull’iPhone. Premi play sul computer e aspetta 5 secondi. Poi premi play sull’iPhone e aspetta 5 secondi. Fai entrambe le cose cinque volte, così l’audio cambia dieci volte. Premi solo play, mai pausa.",
+  "lab.two.step3":
+    "Riproduci un video sul computer, poi musica sull’iPhone, così gli auricolari mettono in pausa il video. Ora fai emettere al computer tre brevi suoni di sistema. Nei giri 3 e 4 il video dovrebbe restare in pausa e la musica continuare.",
   "lab.two.heard": "3. Dopo ogni cambio, di’ cosa è successo",
   "lab.two.heardHelp": "Se suona un solo auricolare, premi subito “{button}”. Poi non toccare nulla per 10 secondi.",
   "lab.two.heard.good": "Tutto bene",
+  "lab.two.heard.stayed": "Ho premuto play, ma l’audio non è passato",
   "lab.two.heard.noPause": "L’altro dispositivo non è andato in pausa",
   "lab.two.heard.late": "L’audio è arrivato tardi",
   "lab.two.heard.gap": "La musica si è fermata un momento, poi è ripartita",
@@ -4598,7 +4602,8 @@ export const IT: Dictionary = {
   "lab.two.sound": "Ha l’audio",
   "lab.two.otherEarbud": "L’altro auricolare segue",
   "lab.two.repairA": "Correzione A",
-  "lab.two.repairB": "Correzione B",
+  "lab.two.repairC": "Correzione C",
+  "lab.two.repairD": "Correzione D",
   "lab.two.apart":
     "L’altro auricolare non è connesso al dispositivo che riproduce, quindi può essere muto. Se ne senti solo uno, premi “{button}”.",
   "lab.two.others": "Gli auricolari non sono impostati sul giro {round}. Premi “{button}”.",

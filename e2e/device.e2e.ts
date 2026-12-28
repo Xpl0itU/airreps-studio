@@ -684,7 +684,7 @@ describe("Lab", () => {
   it("tries repairs for two devices on the one test build that has them, and sends the measurement along", async () => {
     for (const width of [320, 1280]) {
       const phone = width < 700;
-      const { page, errors, close } = await openStudio({ demo: "705.59-t11", tab: "lab", width, height: 800, touch: phone });
+      const { page, errors, close } = await openStudio({ demo: "705.59-t12", tab: "lab", width, height: 800, touch: phone });
       const bodies: string[] = [];
       await page.route("https://reports.airpodsreplicas.com/**", (route) => {
         const headers = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type" };
@@ -701,7 +701,7 @@ describe("Lab", () => {
       await expect.poll(count, until).toBeGreaterThan(0);
       expect(await page.getByRole("radio", { name: /^Round/, checked: true }).count()).toBe(0);
 
-      // The demo ends round 2 with one silent earbud. Studio asks once and then says so.
+      // In round 2 of the demo one earbud is silent for some seconds. Studio asks once and then says so.
       await page.getByRole("radio", { name: /^Round 2/ }).check();
       await page.getByText(/^The other earbud isn’t connected to the device/).waitFor();
       await button(page, "lab.two.heard.oneSide").click();
@@ -728,7 +728,7 @@ describe("Lab", () => {
       const file = await saving;
       expect(file.suggestedFilename()).toMatch(/^airreps-two-devices-\d{8}-\d{4}\.txt$/);
       const saved = readFileSync(await file.path(), "utf8");
-      expect(saved).toMatch(/\| Round 2: A on, B off\n/);
+      expect(saved).toMatch(/\| Round 2: A off, C on, D off\n/);
       expect(saved).toMatch(/\| HEARD: only one earbud played\n/);
 
       await button(page, "lab.two.send").click();

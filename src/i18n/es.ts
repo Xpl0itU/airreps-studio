@@ -4556,30 +4556,33 @@ export const ES: Dictionary = {
   "lab.nod.savedFailed": "No se ha podido guardar. Pulsa “{button}” otra vez.",
   "lab.two.title": "Prueba con dos dispositivos",
   "lab.two.intro":
-    "Para quienes nos ayudan porque se lo pedimos en GitHub. Los auriculares registran cómo se turnan el sonido tu iPhone y tu computadora, y pueden probar dos arreglos. Conecta los dos a los auriculares, ponte ambos auriculares y deja esta página abierta hasta que hayas enviado el resultado.",
+    "Para quienes nos ayudan porque se lo pedimos en GitHub. Los auriculares registran cómo se turnan el sonido tu iPhone y tu computadora, y pueden probar tres arreglos. Conecta los dos a los auriculares, ponte ambos auriculares y deja esta página abierta hasta que hayas enviado el resultado.",
   "lab.two.choose": "1. Elige una ronda",
   "lab.two.chooseHelp":
     "Los pasos son iguales en todas las rondas, solo cambia cómo se comportan los auriculares. Si tienes poco tiempo, haz las rondas 1 y 4.",
   "lab.two.round1": "Ronda 1: como en la v1.8.0",
-  "lab.two.round1Help": "Los dos arreglos están desactivados.",
-  "lab.two.round2": "Ronda 2: con el arreglo A",
+  "lab.two.round1Help": "Todos los arreglos están desactivados.",
+  "lab.two.round2": "Ronda 2: con el arreglo C",
   "lab.two.round2Help":
-    "Cuando un dispositivo deja de avisar a los auriculares de que está reproduciendo, se lo preguntan de nuevo. Así saben cuál deben pausar.",
-  "lab.two.round3": "Ronda 3: con el arreglo B",
+    "Hasta ahora los auriculares no hacían caso si pulsabas reproducir en un dispositivo pocos segundos después de que se pausara. Con este arreglo el sonido debería cambiar enseguida.",
+  "lab.two.round3": "Ronda 3: con los arreglos C y D",
   "lab.two.round3Help":
-    "Cuando un auricular se queda en silencio, los auriculares intentan otra vez llevarle el sonido.",
-  "lab.two.round4": "Ronda 4: con los dos arreglos",
-  "lab.two.round4Help": "Los dos arreglos están activados.",
+    "El arreglo D evita que un video que los auriculares han pausado empiece otra vez cuando la computadora emite un sonido corto.",
+  "lab.two.round4": "Ronda 4: con los tres arreglos",
+  "lab.two.round4Help":
+    "Con el arreglo A, los auriculares preguntan de nuevo cuando un dispositivo deja de avisarles de que está reproduciendo. Si tienes tiempo, deja después esta ronda activada y usa los dos dispositivos como siempre durante diez minutos.",
   "lab.two.steps": "2. Haz estos tres pasos",
   "lab.two.step1":
     "Desactiva y vuelve a activar el Bluetooth en el iPhone y en la computadora. Cuando los dos estén conectados de nuevo a los auriculares, conecta también Studio.",
   "lab.two.step2":
-    "Pon música en el iPhone. Pulsa reproducir en la computadora y espera 5 segundos. Luego pulsa reproducir en el iPhone y espera 5 segundos. Haz las dos cosas cinco veces, para que el sonido cambie diez veces.",
-  "lab.two.step3": "Pon música en el iPhone. Haz que la computadora emita tres sonidos cortos del sistema.",
+    "Pon música en el iPhone. Pulsa reproducir en la computadora y espera 5 segundos. Luego pulsa reproducir en el iPhone y espera 5 segundos. Haz las dos cosas cinco veces, para que el sonido cambie diez veces. Pulsa solo reproducir, nunca pausa.",
+  "lab.two.step3":
+    "Pon un video en la computadora y luego música en el iPhone, para que los auriculares pausen el video. Ahora haz que la computadora emita tres sonidos cortos del sistema. En las rondas 3 y 4 el video debería seguir en pausa y la música continuar.",
   "lab.two.heard": "3. Después de cada cambio, di qué pasó",
   "lab.two.heardHelp":
     "Si solo suena un auricular, pulsa “{button}” enseguida. Después no toques nada durante 10 segundos.",
   "lab.two.heard.good": "Todo bien",
+  "lab.two.heard.stayed": "Pulsé reproducir, pero el sonido no cambió",
   "lab.two.heard.noPause": "El otro dispositivo no se pausó",
   "lab.two.heard.late": "El sonido llegó tarde",
   "lab.two.heard.gap": "La música se paró un momento y luego siguió",
@@ -4599,7 +4602,8 @@ export const ES: Dictionary = {
   "lab.two.sound": "Tiene el sonido",
   "lab.two.otherEarbud": "El otro auricular sigue a",
   "lab.two.repairA": "Arreglo A",
-  "lab.two.repairB": "Arreglo B",
+  "lab.two.repairC": "Arreglo C",
+  "lab.two.repairD": "Arreglo D",
   "lab.two.apart":
     "El otro auricular no está conectado al dispositivo que reproduce, así que puede estar en silencio. Si solo oyes uno, pulsa “{button}”.",
   "lab.two.others": "Los auriculares no están en la ronda {round}. Pulsa “{button}”.",

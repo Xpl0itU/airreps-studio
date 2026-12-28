@@ -903,6 +903,22 @@ export const S705_ULTRA_V180_TEST11_BUILD = {
 } as const;
 
 /**
+ * Test build for Pro 2 V5.3 TB (S705) in place of `S705_ULTRA_V180_TEST11_BUILD`, after what that one
+ * measured (#84): the same with repair B taken out and two new ones, for play pressed on a device that
+ * still has its stream open and for a paused video that starts at a notification sound. All of them are off
+ * until Studio switches them on (`src/lib/twoDevices.ts`). An Apple TV behaves as with Test 11. It will
+ * not become a release as it is. The earbuds report `V310.1.705.59.ULTRA.v1.8T12`. Never run on real
+ * earbuds when it was added.
+ */
+export const S705_ULTRA_V180_TEST12_BUILD = {
+  file: "V310.1.705.59_ultra_v1.8T12_TEST12_fota.bin",
+  fileSha256: "7ef287718288837f97b3d062a6bba825df49e9954c298358084a53f3f6f3018b",
+  headerSha256: "dee00be7ce6b00052c7b1b14e5ba15d400b908d651a4989db939eb833c6304cb",
+  cm4Sha256: "7de9e89ae06326012dcf8e955aa88c685e8933011401393cb8a4a320972bfa24",
+  rofsSha256: S705_ULTRA_V170_BUILD.rofsSha256,
+} as const;
+
+/**
  * First candidate for ULTRA v1.8.0 on Pro 3 V7 TB (S865): Test 6 plus the changes of
  * `S705_ULTRA_V180_TEST9_BUILD`, from the same source, and withdrawn with it. The earbuds report
  * `V310.1.865.10.ULTRA.v1.8T9`. Never run on real earbuds when it was withdrawn.
@@ -1154,6 +1170,32 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     benefits: ["nodCorrection", "appleTvVolume", "recordsAtOnce", "twoAppleDevices"],
   },
   {
+    id: "s705-705.59-ultra-v180t12-tester",
+    modelId: "pro2-v53-tb",
+    version: "V310.1.705.59.ULTRA.v1.8T12 (ULTRA v1.8.0 · Test 12)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["310.1.705.59"] },
+    advisories: ["testerBuild", "appleTvFullVolume"],
+    sha256: S705_ULTRA_V180_TEST12_BUILD.headerSha256,
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x00195000,
+        sha256: S705_ULTRA_V180_TEST12_BUILD.cm4Sha256,
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256: S705_ULTRA_V180_TEST12_BUILD.rofsSha256,
+      },
+    },
+    bundledUrl: `./firmware/${S705_ULTRA_V180_TEST12_BUILD.file}?v=${S705_ULTRA_V180_TEST12_BUILD.headerSha256.slice(0, 8)}`,
+    chimePreviews: V170_CHIMES,
+    benefits: ["twoDevicesLog", "appleTvVolume", "recordsAtOnce", "twoAppleDevices"],
+  },
+  {
     id: "s705-705.59-ultra-v180t11-tester",
     modelId: "pro2-v53-tb",
     version: "V310.1.705.59.ULTRA.v1.8T11 (ULTRA v1.8.0 · Test 11)",
@@ -1163,6 +1205,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["310.1.705.59"] },
     // One owner, 2026-12-28 (#84, 8135660751): rounds 1 and 4 with an iPhone and a Windows PC, no line lost.
     advisories: ["testerBuildOne", "appleTvFullVolume"],
+    supersededBy: "s705-705.59-ultra-v180t12-tester",
     sha256: S705_ULTRA_V180_TEST11_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -1190,7 +1233,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     tester: { fromVersions: ["310.1.705.59"] },
     // One owner, 2026-12-27 (#84, 8126619922, AR-PA8DBR): all four rounds, no line lost.
     advisories: ["testerBuildOne"],
-    supersededBy: "s705-705.59-ultra-v180t11-tester",
+    supersededBy: "s705-705.59-ultra-v180t12-tester",
     sha256: S705_ULTRA_V180_TEST10_BUILD.headerSha256,
     activePartitions: {
       cm4: {

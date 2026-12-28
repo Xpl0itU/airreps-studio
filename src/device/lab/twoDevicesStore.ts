@@ -34,6 +34,7 @@ import { Measurement } from "./measurement";
 /** What the owner can say they heard, as it is written into the measurement. */
 export const HEARD = {
   good: "all good",
+  stayed: "play was pressed but the sound didn't move",
   noPause: "the other device didn't pause",
   late: "sound came late",
   gap: "the music paused for a moment",
