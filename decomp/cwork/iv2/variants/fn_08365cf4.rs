@@ -1,5 +1,6 @@
 //! S865 stock function at 0x08365cf4 — Rust port (Task IR3),
-//! refactored under Task IV batch 2. Original: the Task IJ
+//! refactored under Task IV batch 2 to idiom standard v2
+//! (docs/rust-idiom-standard.md). Original: the Task IJ
 //! readability rewrite in `src/app/0836/app_fn_08365cf4.c`.
 //!
 //! What it does (traced from the body): a pure table-index
@@ -27,6 +28,7 @@
 // divisor, INT_MIN for INT_MIN / -1, else the plain
 // signed quotient. The helper is total, so no Rust
 // division panic path exists.
+#[inline(always)]
 fn sdiv(a: u32, d: u32) -> u32 {
     if d == 0 {
         return 0;
@@ -38,48 +40,61 @@ fn sdiv(a: u32, d: u32) -> u32 {
     (a / d) as u32
 }
 
+// Scoped volatile helpers: one raw operation each,
+// mirroring the C's accesses.
+#[inline(always)]
+fn read_byte(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u8) as u32 }
+}
+
+#[inline(always)]
+fn read_word(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
+
+#[inline(always)]
+fn read_halfword(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u16) as u32 }
+}
+
+#[inline(always)]
+fn write_byte(addr: u32, value: u8) {
+    unsafe { core::ptr::write_volatile(addr as *mut u8, value) }
+}
+
+#[inline(always)]
+fn write_word(addr: u32, value: u32) {
+    unsafe { core::ptr::write_volatile(addr as *mut u32, value) }
+}
+
+#[inline(always)]
+fn write_halfword(addr: u32, value: u16) {
+    unsafe { core::ptr::write_volatile(addr as *mut u16, value) }
+}
+
 #[no_mangle]
 pub extern "C" fn fn_08365cf4(value: u32, _unused1: u32, _unused2: u32, _unused3: u32) -> u32 {
-    // Volatile read of the divisor byte: the unsafe
-    // boundary, as in the C.
-    let divisor = unsafe { core::ptr::read_volatile(0x1420891D as *const u8) } as u32;
+    let divisor = read_byte(0x1420891D);
     let quotient_byte = sdiv(value, divisor) & 0xFF;
-    // Volatile reads of the cap byte and the two mode
-    // bytes: the unsafe boundary.
-    let (cap, mode1, mode0) = unsafe {
-        (
-            core::ptr::read_volatile(0x14208924 as *const u8) as u32,
-            core::ptr::read_volatile((0x14245EE4 + 1) as *const u8) as u32,
-            core::ptr::read_volatile(0x14245EE4 as *const u8) as u32,
-        )
-    };
+    let cap = read_byte(0x14208924);
+    let mode1 = read_byte(0x14245EE4 + 1);
+    let mode0 = read_byte(0x14245EE4);
     let mut index = if cap >= quotient_byte { quotient_byte } else { cap };
     if mode0 != 0 && mode1 == 2 && divisor > 1 {
-        // Volatile read of the alternate divisor byte: the
-        // unsafe boundary.
-        let alt = unsafe { core::ptr::read_volatile(0x14208925 as *const u8) } as u32 >> 2;
+        let alt = read_byte(0x14208925) >> 2;
         index = sdiv(value, alt) & 0xFF;
     }
-    // Volatile table-base reads, the indexed halfword
-    // read, and its store: the unsafe boundary.
-    let picked = unsafe {
-        let table = core::ptr::read_volatile(0x14241D8C as *const u32);
-        let out = core::ptr::read_volatile(0x14208948 as *const u32);
-        let picked = core::ptr::read_volatile(table.wrapping_add(index << 1) as *const u16) as u32;
-        core::ptr::write_volatile(out.wrapping_add(20) as *mut u16, picked as u16);
-        if mode1 <= 1 {
-            core::ptr::write_volatile(out.wrapping_add(36) as *mut u8, 0xF7u8);
-        }
-        picked
-    };
-    // Volatile second-table read and the two register
-    // writes: the unsafe boundary.
-    unsafe {
-        let table2 = core::ptr::read_volatile(0x14241D50 as *const u32);
-        let half = core::ptr::read_volatile(table2.wrapping_add(index << 1) as *const u16) as u32;
-        core::ptr::write_volatile(0xB1000034 as *mut u32, half | (half << 16));
-        let word = core::ptr::read_volatile(0xB1000000 as *const u32);
-        core::ptr::write_volatile(0xB1000000 as *mut u32, (word & !0x30) | 0x20);
+    let table = read_word(0x14241D8C);
+    let out = read_word(0x14208948);
+    let picked = read_halfword(table.wrapping_add(index << 1));
+    write_halfword(out.wrapping_add(20), picked as u16);
+    if mode1 <= 1 {
+        write_byte(out.wrapping_add(36), 0xF7);
     }
+    let table2 = read_word(0x14241D50);
+    let half = read_halfword(table2.wrapping_add(index << 1));
+    write_word(0xB1000034, half | (half << 16));
+    let word = read_word(0xB1000000);
+    write_word(0xB1000000, (word & !0x30) | 0x20);
     picked
 }

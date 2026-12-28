@@ -1,5 +1,6 @@
 //! S865 stock function at 0x081fdbc8 — Rust port (Task IR3),
-//! refactored under Task IV batch 2. Original: the Task IJ4
+//! refactored under Task IV batch 2 to idiom standard v2
+//! (docs/rust-idiom-standard.md). Original: the Task IJ4
 //! readability rewrite in `src/app/081f/app_fn_081fdbc8.c`.
 //!
 //! What it does (traced from the body): a two-mode worker
@@ -19,6 +20,8 @@
 
 #![no_std]
 
+// The chain binds each ext_ name to the stock callee at
+// the address in its name.
 extern "C" {
     fn ext_081f4a64(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_081ff7fc(_: u32, _: u32, _: u32, _: u32) -> u32;
@@ -34,6 +37,23 @@ extern "C" {
     fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
+// Scoped volatile frame helpers: one raw operation each,
+// mirroring the C's accesses.
+#[inline(always)]
+fn write_frame_word(frame: *mut u8, offset: usize, value: u32) {
+    unsafe { core::ptr::write_volatile(frame.add(offset) as *mut u32, value) }
+}
+
+#[inline(always)]
+fn write_frame_halfword(frame: *mut u8, offset: usize, value: u16) {
+    unsafe { core::ptr::write_volatile(frame.add(offset) as *mut u16, value) }
+}
+
+#[inline(always)]
+fn write_frame_byte(frame: *mut u8, offset: usize, value: u8) {
+    unsafe { core::ptr::write_volatile(frame.add(offset), value) }
+}
+
 #[no_mangle]
 pub extern "C" fn fn_081fdbc8(mode: u32, value: u32, _unused2: u32, _unused3: u32) -> u32 {
     // The C's 2048-byte frame, 4-aligned here by
@@ -42,8 +62,9 @@ pub extern "C" fn fn_081fdbc8(mode: u32, value: u32, _unused2: u32, _unused3: u3
     // to callees on both working paths, as in the C.
     let mut frame = core::mem::MaybeUninit::<[u32; 512]>::uninit();
     let frame_ptr = frame.as_mut_ptr() as *mut u8;
-    // Volatile zeroing of the frame's first 1024 bytes,
-    // the chain's frame model: the unsafe boundary.
+    // Frame zeroing: one scoped block for the compound raw
+    // operation (the volatile byte loop the C uses; a
+    // zeroed array literal is chain-refused).
     unsafe {
         let mut zp = frame_ptr;
         while zp < frame_ptr.add(1024) {
@@ -51,31 +72,22 @@ pub extern "C" fn fn_081fdbc8(mode: u32, value: u32, _unused2: u32, _unused3: u3
             zp = zp.add(1);
         }
     }
-    // Volatile store of the value and the reporting call:
-    // the unsafe boundary. The chain binds each ext_ name
-    // to the stock callee.
-    let log_result = unsafe {
-        core::ptr::write_volatile(frame_ptr.add(992) as *mut u32, value);
-        ext_08309260(0x08338C50, 0x0605DD85, 2, mode)
-    };
+    write_frame_word(frame_ptr, 992, value);
+    let log_result = unsafe { ext_08309260(0x08338C50, 0x0605DD85, 2, mode) };
     let low = value & 0xFF;
     let record = (frame_ptr as u32).wrapping_add(992).wrapping_add(8);
     if mode == 0 {
-        // FFI lookup call: the unsafe boundary.
         let looked = unsafe { ext_08221b84(log_result, 0x0605DD85, 2, mode) };
         if looked == low {
-            // FFI short path: the unsafe boundary.
-            unsafe {
-                let stepped = ext_0821e998(looked, 0x0605DD85, 2, mode);
-                ext_08271488(stepped, 0x0605DD85, 2, mode);
-            }
+            let stepped = unsafe { ext_0821e998(looked, 0x0605DD85, 2, mode) };
+            unsafe { ext_08271488(stepped, 0x0605DD85, 2, mode) };
             return 0;
         }
-        // Volatile frame clears and the long chain, each
-        // result feeding the next call: the unsafe boundary.
+        write_frame_word(frame_ptr, 1000, 0);
+        write_frame_halfword(frame_ptr, 1004, 0);
+        // The long chain, each result feeding the next
+        // call: one scoped block for the call group.
         unsafe {
-            core::ptr::write_volatile(frame_ptr.add(1000) as *mut u32, 0);
-            core::ptr::write_volatile(frame_ptr.add(1004) as *mut u16, 0u16);
             let first = ext_08221a30(looked, 0x0605DD85, 2, mode);
             let second = ext_08221b50(low, 0x0605DD85, 2, mode);
             let third = ext_0821e998(second, 0x0605DD85, 2, mode);
@@ -88,11 +100,9 @@ pub extern "C" fn fn_081fdbc8(mode: u32, value: u32, _unused2: u32, _unused3: u3
         return 0;
     }
     if mode == 1 {
-        // Volatile frame byte stores and the mode-1 chain:
-        // the unsafe boundary.
+        write_frame_byte(frame_ptr, 1000, 0);
+        write_frame_byte(frame_ptr, 1001, low as u8);
         unsafe {
-            core::ptr::write_volatile(frame_ptr.add(1000), 0u8);
-            core::ptr::write_volatile(frame_ptr.add(1001), low as u8);
             ext_081f4a64(0, 0x0605DD85, 2, mode);
             ext_082524b0(0xF8410003, record, 2, mode);
             ext_081ff7fc(0xF8410003, record, 2, mode);

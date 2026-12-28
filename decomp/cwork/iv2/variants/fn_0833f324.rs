@@ -1,5 +1,6 @@
 //! S865 stock function at 0x0833f324 — Rust port (Task IR2),
-//! refactored under Task IV batch 2. Original: the Task IJ2
+//! refactored under Task IV batch 2 to idiom standard v2
+//! (docs/rust-idiom-standard.md). Original: the Task IJ2
 //! readability rewrite in `src/app/0833/app_fn_0833f324.c`.
 //!
 //! What it does (traced from the body): a countdown gate
@@ -20,76 +21,61 @@
 
 #![no_std]
 
+// The chain binds each ext_ name to the stock callee at
+// the address in its name.
 extern "C" {
     fn ext_0833fd60(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08340150(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_083401c0(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
+const COUNTER: u32 = 0x14206D9C;
+const STATE_A: u32 = 0x0402463C;
+const STATE_B: u32 = 0x04024640;
+const STATE_C: u32 = 0x04024638;
+
+// Scoped volatile word helpers: one raw operation each,
+// mirroring the C's accesses.
+#[inline(always)]
+fn read_word(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
+
+#[inline(always)]
+fn write_word(addr: u32, value: u32) {
+    unsafe { core::ptr::write_volatile(addr as *mut u32, value) }
+}
+
 #[no_mangle]
 pub extern "C" fn fn_0833f324(seed: u32, _unused1: u32, _unused2: u32, ctx: u32) -> u32 {
-    const COUNTER: u32 = 0x14206D9C;
-    const STATE_A: u32 = 0x0402463C;
-    const STATE_B: u32 = 0x04024640;
-    const STATE_C: u32 = 0x04024638;
     let mut result = seed;
-    // Volatile read of the shared counter: the unsafe
-    // boundary, as in the C.
-    let was_zero = unsafe { core::ptr::read_volatile(COUNTER as *const u32) } == 0;
-    if was_zero {
-        // FFI setup call: the unsafe boundary. The chain
-        // binds each ext_ name to the stock callee.
+    if read_word(COUNTER) == 0 {
         result = unsafe { ext_083401c0(0x06017CF6 + 0x4F, 0x06017CF6, 0x228, 0) };
     }
-    // Volatile counter decrement and store-back: the unsafe
-    // boundary.
-    let (counter, decremented) = unsafe {
-        let counter = core::ptr::read_volatile(COUNTER as *const u32);
-        let decremented = counter.wrapping_sub(1);
-        core::ptr::write_volatile(COUNTER as *mut u32, decremented);
-        (counter, decremented)
-    };
+    let counter = read_word(COUNTER);
+    let decremented = counter.wrapping_sub(1);
+    write_word(COUNTER, decremented);
     if decremented != 0 {
         return result;
     }
-    // FFI notify and measuring calls, with the volatile
-    // state-word reads feeding the measuring call: the
-    // unsafe boundary.
+    unsafe { ext_0833fd60(1, STATE_A, counter, ctx) };
     let measured = unsafe {
-        ext_0833fd60(1, STATE_A, counter, ctx);
-        ext_08340150(
-            core::ptr::read_volatile(STATE_C as *const u32),
-            core::ptr::read_volatile(STATE_A as *const u32),
-            STATE_B,
-            ctx,
-        )
+        ext_08340150(read_word(STATE_C), read_word(STATE_A), STATE_B, ctx)
     };
-    // Volatile threshold reads: the unsafe boundary.
-    let in_range = unsafe {
-        core::ptr::read_volatile(STATE_B as *const u32) > 0x46
-            && core::ptr::read_volatile(0x14208658 as *const u32) > 0x018CBA80
-    };
+    let in_range = read_word(STATE_B) > 0x46 && read_word(0x14208658) > 0x018CBA80;
     if in_range {
-        // Volatile wrap-counter update and the state
-        // clears: the unsafe boundary.
-        unsafe {
-            let mut wrapped = core::ptr::read_volatile(0x04024648 as *const u32) + 1;
-            if wrapped >= 0x14 {
-                wrapped = 0;
-            }
-            core::ptr::write_volatile(0x04024648 as *mut u32, wrapped);
-            core::ptr::write_volatile(STATE_C as *mut u32, 0);
-            core::ptr::write_volatile(STATE_A as *mut u32, 0);
-            core::ptr::write_volatile(STATE_B as *mut u32, 0);
+        let mut wrapped = read_word(0x04024648) + 1;
+        if wrapped >= 0x14 {
+            wrapped = 0;
         }
+        write_word(0x04024648, wrapped);
+        write_word(STATE_C, 0);
+        write_word(STATE_A, 0);
+        write_word(STATE_B, 0);
         return measured;
     }
-    // Volatile state clears on the out-of-range path: the
-    // unsafe boundary.
-    unsafe {
-        core::ptr::write_volatile(STATE_C as *mut u32, 0);
-        core::ptr::write_volatile(STATE_A as *mut u32, 0);
-        core::ptr::write_volatile(STATE_B as *mut u32, 0);
-    }
+    write_word(STATE_C, 0);
+    write_word(STATE_A, 0);
+    write_word(STATE_B, 0);
     0
 }

@@ -1,5 +1,6 @@
 //! S865 stock function at 0x083616c0 — Rust port (Task IR3),
-//! refactored under Task IV batch 2. Original: the Task IJ
+//! refactored under Task IV batch 2 to idiom standard v2
+//! (docs/rust-idiom-standard.md). Original: the Task IJ
 //! readability rewrite in `src/app/0836/app_fn_083616c0.c`.
 //!
 //! What it does (traced from the body): builds a request
@@ -26,6 +27,8 @@
 
 #![no_std]
 
+// The chain binds each ext_ name to the stock callee at
+// the address in its name.
 extern "C" {
     fn ext_0834bc10(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_0834c2fc(_: u32, _: u32, _: u32, _: u32) -> u32;
@@ -33,11 +36,48 @@ extern "C" {
     fn ext_0835ea44(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
+// Scoped volatile helpers: one raw operation each,
+// mirroring the C's accesses.
+#[inline(always)]
+fn read_byte(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u8) as u32 }
+}
+
+#[inline(always)]
+fn read_word(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
+
+#[inline(always)]
+fn read_halfword(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u16) as u32 }
+}
+
+#[inline(always)]
+fn write_byte(addr: u32, value: u8) {
+    unsafe { core::ptr::write_volatile(addr as *mut u8, value) }
+}
+
+// Plain buffer accesses (plain in the C): one raw
+// operation each.
+#[inline(always)]
+fn read_buf_word(buf: *mut u8, offset: usize) -> u32 {
+    unsafe { core::ptr::read(buf.add(offset) as *const u32) }
+}
+
+#[inline(always)]
+fn write_buf_word(buf: *mut u8, offset: usize, value: u32) {
+    unsafe { core::ptr::write(buf.add(offset) as *mut u32, value) }
+}
+
+#[inline(always)]
+fn write_buf_halfword(buf: *mut u8, offset: usize, value: u16) {
+    unsafe { core::ptr::write(buf.add(offset) as *mut u16, value) }
+}
+
 #[no_mangle]
 pub extern "C" fn fn_083616c0(obj: u32, _unused1: u32, word2: u32, _unused3: u32) -> u32 {
-    // Volatile read of the guard byte: the unsafe
-    // boundary, as in the C.
-    let guard = unsafe { core::ptr::read_volatile(obj.wrapping_add(325) as *const u8) } as u32;
+    let guard = read_byte(obj.wrapping_add(325));
     if guard == 0xFF {
         return obj;
     }
@@ -46,7 +86,9 @@ pub extern "C" fn fn_083616c0(obj: u32, _unused1: u32, word2: u32, _unused3: u32
     // call, as in the C.
     let mut buf = core::mem::MaybeUninit::<[u32; 12]>::uninit();
     let buf_ptr = buf.as_mut_ptr() as *mut u8;
-    // Volatile zeroing of the buffer: the unsafe boundary.
+    // Buffer zeroing: one scoped block for the compound
+    // raw operation (the volatile byte loop the C uses; a
+    // zeroed array literal is chain-refused).
     unsafe {
         let mut zp = buf_ptr;
         while zp < buf_ptr.add(48) {
@@ -55,12 +97,9 @@ pub extern "C" fn fn_083616c0(obj: u32, _unused1: u32, word2: u32, _unused3: u32
         }
     }
     let buf_addr = buf_ptr as u32;
-    // Volatile read of the inner pointer and the first two
-    // calls: the unsafe boundary. The chain binds each
-    // ext_ name to the stock callee.
+    let inner = read_word(obj.wrapping_add(216));
+    unsafe { ext_0835e814(inner.wrapping_add(0x6C), buf_addr.wrapping_add(8), word2, guard) };
     let mut result = unsafe {
-        let inner = core::ptr::read_volatile(obj.wrapping_add(216) as *const u32);
-        ext_0835e814(inner.wrapping_add(0x6C), buf_addr.wrapping_add(8), word2, guard);
         ext_0835ea44(
             obj.wrapping_add(0x90),
             buf_addr.wrapping_add(8),
@@ -68,31 +107,20 @@ pub extern "C" fn fn_083616c0(obj: u32, _unused1: u32, word2: u32, _unused3: u32
             guard,
         )
     };
-    // Plain read-back of the count word (plain in the C):
-    // the unsafe boundary.
-    let count = unsafe { core::ptr::read(buf_ptr.add(16) as *const u32) };
-    if count > 3 {
+    if read_buf_word(buf_ptr, 16) > 3 {
         return result;
     }
-    // Volatile read of the flag byte: the unsafe boundary.
-    let flags = unsafe { core::ptr::read_volatile(obj.wrapping_add(1) as *const u8) } as u32;
+    let flags = read_byte(obj.wrapping_add(1));
     if (flags & 0x10) != 0 {
         return result;
     }
-    // Volatile reads through the inner pointer and the
-    // plain buffer extension stores (plain in the C): the
-    // unsafe boundary.
-    unsafe {
-        let inner = core::ptr::read_volatile(obj.wrapping_add(216) as *const u32);
-        let word112 = core::ptr::read_volatile(inner.wrapping_add(112) as *const u32);
-        let half108 = core::ptr::read_volatile(inner.wrapping_add(108) as *const u16) as u32;
-        core::ptr::write(buf_ptr.add(36) as *mut u16, half108 as u16);
-        core::ptr::write(buf_ptr.add(32) as *mut u32, word112);
-        core::ptr::write(buf_ptr.add(40) as *mut u32, 2);
-        core::ptr::write(buf_ptr.add(44) as *mut u16, 0x04E2u16);
-    }
-    // FFI rerun of the second callee with the tag: the
-    // unsafe boundary.
+    let inner = read_word(obj.wrapping_add(216));
+    let word112 = read_word(inner.wrapping_add(112));
+    let half108 = read_halfword(inner.wrapping_add(108));
+    write_buf_halfword(buf_ptr, 36, half108 as u16);
+    write_buf_word(buf_ptr, 32, word112);
+    write_buf_word(buf_ptr, 40, 2);
+    write_buf_halfword(buf_ptr, 44, 0x04E2);
     result = unsafe {
         ext_0835ea44(
             obj.wrapping_add(0x90),
@@ -101,17 +129,11 @@ pub extern "C" fn fn_083616c0(obj: u32, _unused1: u32, word2: u32, _unused3: u32
             0x04E2,
         )
     };
-    // Volatile byte read and the third call: the unsafe
-    // boundary.
+    let byte3 = read_byte(obj.wrapping_add(3));
+    result = unsafe { ext_0834bc10(byte3, buf_addr.wrapping_add(32), buf_addr.wrapping_add(24), 0x04E2) };
+    let byte3 = read_byte(obj.wrapping_add(3));
+    write_buf_word(buf_ptr, 0, byte3);
     result = unsafe {
-        let byte3 = core::ptr::read_volatile(obj.wrapping_add(3) as *const u8) as u32;
-        ext_0834bc10(byte3, buf_addr.wrapping_add(32), buf_addr.wrapping_add(24), 0x04E2)
-    };
-    // Volatile byte re-read, its plain buffer store, and
-    // the final call: the unsafe boundary.
-    result = unsafe {
-        let byte3 = core::ptr::read_volatile(obj.wrapping_add(3) as *const u8) as u32;
-        core::ptr::write(buf_ptr as *mut u32, byte3);
         ext_0834c2fc(
             buf_addr.wrapping_add(24),
             buf_addr.wrapping_add(32),
@@ -119,11 +141,7 @@ pub extern "C" fn fn_083616c0(obj: u32, _unused1: u32, word2: u32, _unused3: u32
             buf_addr.wrapping_add(40),
         )
     };
-    // Volatile set of the flag bit in the object's byte:
-    // the unsafe boundary.
-    unsafe {
-        let flags = core::ptr::read_volatile(obj.wrapping_add(1) as *const u8) as u32;
-        core::ptr::write_volatile(obj.wrapping_add(1) as *mut u8, (flags | 0x10) as u8);
-    }
+    let flags = read_byte(obj.wrapping_add(1));
+    write_byte(obj.wrapping_add(1), (flags | 0x10) as u8);
     result
 }

@@ -1,5 +1,6 @@
 //! S865 stock function at 0x081ff6d4 — Rust port (Task IR3),
-//! refactored under Task IV batch 2. Original: the Task IJ3
+//! refactored under Task IV batch 2 to idiom standard v2
+//! (docs/rust-idiom-standard.md). Original: the Task IJ3
 //! readability rewrite in `src/app/081f/app_fn_081ff6d4.c`.
 //!
 //! What it does (traced from the body): walks a linked list
@@ -16,11 +17,25 @@
 
 #![no_std]
 
+// The chain binds each ext_ name to the stock callee at
+// the address in its name.
 extern "C" {
     fn ext_081ff3cc(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_0820c1e6(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_0820c214(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
+}
+
+// Scoped volatile helpers: one raw operation each,
+// mirroring the C's accesses.
+#[inline(always)]
+fn read_word(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
+
+#[inline(always)]
+fn write_frame_word(frame: *mut u8, offset: usize, value: u32) {
+    unsafe { core::ptr::write_volatile(frame.add(offset) as *mut u32, value) }
 }
 
 #[no_mangle]
@@ -31,8 +46,9 @@ pub extern "C" fn fn_081ff6d4(filter: u32, _unused1: u32, _unused2: u32, ctx: u3
     // callees, exactly as in the C.
     let mut frame = core::mem::MaybeUninit::<[u32; 512]>::uninit();
     let frame_ptr = frame.as_mut_ptr() as *mut u8;
-    // Volatile zeroing of the frame's first 1024 bytes,
-    // the chain's frame model: the unsafe boundary.
+    // Frame zeroing: one scoped block for the compound raw
+    // operation (the volatile byte loop the C uses; a
+    // zeroed array literal is chain-refused).
     unsafe {
         let mut zp = frame_ptr;
         while zp < frame_ptr.add(1024) {
@@ -41,49 +57,29 @@ pub extern "C" fn fn_081ff6d4(filter: u32, _unused1: u32, _unused2: u32, ctx: u3
         }
     }
     let frame_addr = frame_ptr as u32;
-    // Volatile read of the list head pointer: the unsafe
-    // boundary.
-    let head = unsafe { core::ptr::read_volatile(0x14231F50 as *const u32) };
+    let head = read_word(0x14231F50);
     if head == 0 {
-        // FFI reporting call on the empty path: the unsafe
-        // boundary. The chain binds each ext_ name to the
-        // stock callee.
-        unsafe {
-            ext_08309260(0x08338C50, 0x0605FDF8, 0, ctx);
-        }
+        unsafe { ext_08309260(0x08338C50, 0x0605FDF8, 0, ctx) };
         return 0;
     }
-    // FFI reporting call: the unsafe boundary.
-    unsafe {
-        ext_08309260(0x08338C50, 0x0605FE39, 0, ctx);
-    }
-    // Volatile read of the first node pointer: the unsafe
-    // boundary.
-    let mut node = unsafe { core::ptr::read_volatile(head.wrapping_add(8) as *const u32) };
+    unsafe { ext_08309260(0x08338C50, 0x0605FE39, 0, ctx) };
+    let mut node = read_word(head.wrapping_add(8));
     while node != 0 {
         let payload = node.wrapping_add(0x0C);
         let mut build = true;
         if filter != 0 {
-            // FFI filter call: the unsafe boundary.
             let veto = unsafe { ext_0820c214(payload, filter, 6, head) };
             if veto != 0 {
                 build = false;
             }
         }
         if build {
-            // FFI record-build calls and the volatile
-            // header store, in the C's order: the unsafe
-            // boundary.
-            unsafe {
-                let rec = frame_addr.wrapping_add(988);
-                ext_0820c1e6(rec, payload, 6, head);
-                core::ptr::write_volatile(frame_ptr.add(996) as *mut u32, 0xFFFFFFFF);
-                ext_081ff3cc(rec, payload, 6, head);
-            }
+            let rec = frame_addr.wrapping_add(988);
+            unsafe { ext_0820c1e6(rec, payload, 6, head) };
+            write_frame_word(frame_ptr, 996, 0xFFFFFFFF);
+            unsafe { ext_081ff3cc(rec, payload, 6, head) };
         }
-        // Volatile read of the next node pointer: the
-        // unsafe boundary.
-        node = unsafe { core::ptr::read_volatile(node as *const u32) };
+        node = read_word(node);
     }
     0
 }

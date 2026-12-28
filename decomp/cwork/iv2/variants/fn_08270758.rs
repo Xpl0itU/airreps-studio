@@ -1,5 +1,6 @@
 //! S865 stock function at 0x08270758 — Rust port (Task IR2),
-//! refactored under Task IV batch 2. Original: the Task IJ2
+//! refactored under Task IV batch 2 to idiom standard v2
+//! (docs/rust-idiom-standard.md). Original: the Task IJ2
 //! readability rewrite in `src/app/0827/app_fn_08270758.c`.
 //!
 //! What it does (traced from the body): dispatches on the
@@ -32,6 +33,8 @@
 
 #![no_std]
 
+// The chain binds each ext_ name to the stock callee at
+// the address in its name.
 extern "C" {
     fn ext_081fc2e4(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_081fc7fc(_: u32, _: u32, _: u32, _: u32) -> u32;
@@ -46,11 +49,49 @@ extern "C" {
 // across calls exactly as in the C.
 static mut FRAME: [u32; 512] = [0; 512];
 
+// Scoped volatile helpers: one raw operation each,
+// mirroring the C's accesses.
+#[inline(always)]
+fn read_byte(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u8) as u32 }
+}
+
+#[inline(always)]
+fn read_word(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
+
+#[inline(always)]
+fn read_halfword(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u16) as u32 }
+}
+
+#[inline(always)]
+fn read_halfword_raw(addr: u32) -> u16 {
+    unsafe { core::ptr::read_volatile(addr as *const u16) }
+}
+
+#[inline(always)]
+fn write_halfword(addr: u32, value: u16) {
+    unsafe { core::ptr::write_volatile(addr as *mut u16, value) }
+}
+
+#[inline(always)]
+fn write_frame_word(frame: *mut u8, offset: usize, value: u32) {
+    unsafe { core::ptr::write_volatile(frame.add(offset) as *mut u32, value) }
+}
+
+#[inline(always)]
+fn write_frame_halfword(frame: *mut u8, offset: usize, value: u16) {
+    unsafe { core::ptr::write_volatile(frame.add(offset) as *mut u16, value) }
+}
+
 #[no_mangle]
 pub extern "C" fn fn_08270758(obj: u32, msg: u32, _unused2: u32, _unused3: u32) -> u32 {
     let frame_ptr = core::ptr::addr_of_mut!(FRAME) as *mut u8;
-    // Volatile zeroing of the frame's first 1024 bytes,
-    // the chain's frame model: the unsafe boundary.
+    // Frame zeroing: one scoped block for the compound raw
+    // operation (the volatile byte loop the C uses; a
+    // zeroed array literal is chain-refused).
     unsafe {
         let mut zp = frame_ptr;
         while zp < frame_ptr.add(1024) {
@@ -59,37 +100,19 @@ pub extern "C" fn fn_08270758(obj: u32, msg: u32, _unused2: u32, _unused3: u32) 
         }
     }
     let frame_addr = frame_ptr as u32;
-    // Volatile read of the message's first byte and its
-    // store into the frame record: the unsafe boundary.
-    unsafe {
-        let first_byte = core::ptr::read_volatile(msg as *const u8) as u32;
-        core::ptr::write_volatile(frame_ptr.add(720) as *mut u32, first_byte);
-    }
+    write_frame_word(frame_ptr, 720, read_byte(msg));
     // The tracked register values the C rewrite follows
     // explicitly across the opening calls.
     let mut tracked_arg1: u32 = 0x06044B58;
     let mut tracked_arg2: u32 = 2;
-    // FFI first call: the unsafe boundary. The chain binds
-    // each ext_ name to the stock callee.
     let mut tracked_result = unsafe { ext_081fc2e4(0x0830F809, tracked_arg1, tracked_arg2, obj) };
     if obj == 0 {
-        // FFI replacement call on the null-object path: the
-        // unsafe boundary.
-        tracked_result = unsafe {
-            tracked_arg1 = 0x060D52C5 + 0x53;
-            let produced = ext_081fc7fc(0, tracked_arg1, 0x060D52C5, 0x5D);
-            tracked_arg2 = 0x060D52C5;
-            produced
-        };
+        tracked_arg1 = 0x060D52C5 + 0x53;
+        tracked_result = unsafe { ext_081fc7fc(0, tracked_arg1, 0x060D52C5, 0x5D) };
+        tracked_arg2 = 0x060D52C5;
     }
-    // Volatile reads of the sub-record pointer and the
-    // dispatch code byte: the unsafe boundary.
-    let (sub, code) = unsafe {
-        (
-            core::ptr::read_volatile(obj.wrapping_add(12) as *const u32),
-            (core::ptr::read_volatile(msg as *const u8) as u32).wrapping_sub(1),
-        )
-    };
+    let sub = read_word(obj.wrapping_add(12));
+    let code = read_byte(msg).wrapping_sub(1);
     if code > 3 {
         return 0;
     }
@@ -98,71 +121,59 @@ pub extern "C" fn fn_08270758(obj: u32, msg: u32, _unused2: u32, _unused3: u32) 
             if obj == 0 {
                 return tracked_result;
             }
-            // FFI dispatch call: the unsafe boundary.
-            unsafe {
-                ext_08279f18(obj, 0, tracked_arg2, code);
-            }
+            unsafe { ext_08279f18(obj, 0, tracked_arg2, code) };
             0
         }
         1 => {
-            // Volatile clamp of the object halfword at +26,
-            // the frame record build, and the threading
-            // calls, in the C's order: the unsafe boundary.
+            let mut half = read_halfword(obj.wrapping_add(26));
+            if half > 0x2A0 {
+                half = 0x2A0;
+                write_halfword(obj.wrapping_add(26), half as u16);
+            }
+            write_frame_halfword(frame_ptr, 856, read_halfword_raw(sub.wrapping_add(22)));
+            let clamped = read_halfword(obj.wrapping_add(26));
+            write_frame_halfword(frame_ptr, 858, clamped as u16);
+            let produced = unsafe { ext_0827a028(obj, tracked_arg1, tracked_arg2, clamped) };
+            write_frame_word(frame_ptr, 860, produced);
+            let word4 = read_word(msg.wrapping_add(4));
             unsafe {
-                let mut half = core::ptr::read_volatile(obj.wrapping_add(26) as *const u16) as u32;
-                if half > 0x2A0 {
-                    half = 0x2A0;
-                    core::ptr::write_volatile(obj.wrapping_add(26) as *mut u16, half as u16);
-                }
-                let sub_half = core::ptr::read_volatile(sub.wrapping_add(22) as *const u16);
-                core::ptr::write_volatile(frame_ptr.add(856) as *mut u16, sub_half);
-                let clamped = core::ptr::read_volatile(obj.wrapping_add(26) as *const u16) as u32;
-                core::ptr::write_volatile(frame_ptr.add(858) as *mut u16, clamped as u16);
-                let produced = ext_0827a028(obj, tracked_arg1, tracked_arg2, clamped);
-                core::ptr::write_volatile(frame_ptr.add(860) as *mut u32, produced);
-                let word4 = core::ptr::read_volatile(msg.wrapping_add(4) as *const u32);
                 ext_081fd558(
                     0x20150000,
                     word4,
                     frame_addr.wrapping_add(720).wrapping_add(0x88),
                     clamped,
-                );
-                let flagged = (core::ptr::read_volatile(obj.wrapping_add(36) as *const u16) as u32) | 2;
-                core::ptr::write_volatile(obj.wrapping_add(36) as *mut u16, flagged as u16);
-            }
+                )
+            };
+            let flagged = read_halfword(obj.wrapping_add(36)) | 2;
+            write_halfword(obj.wrapping_add(36), flagged as u16);
             0
         }
         2 => {
-            // Volatile frame record build and the arm's
-            // calls, in the C's order: the unsafe boundary.
+            let half = read_halfword(sub.wrapping_add(22));
+            write_frame_halfword(frame_ptr, 856, half as u16);
+            let produced = unsafe { ext_0827a028(obj, tracked_arg1, tracked_arg2, half) };
+            write_frame_word(frame_ptr, 860, produced);
+            unsafe { ext_082665c0(sub.wrapping_add(0x44), 0, 0x29, half) };
+            let flags = read_halfword(obj.wrapping_add(36));
+            if flags & 1 != 0 {
+                unsafe { ext_082706a4(obj, 0, 0x29, flags) };
+            }
             unsafe {
-                let half = core::ptr::read_volatile(sub.wrapping_add(22) as *const u16) as u32;
-                core::ptr::write_volatile(frame_ptr.add(856) as *mut u16, half as u16);
-                let produced = ext_0827a028(obj, tracked_arg1, tracked_arg2, half);
-                core::ptr::write_volatile(frame_ptr.add(860) as *mut u32, produced);
-                ext_082665c0(sub.wrapping_add(0x44), 0, 0x29, half);
-                let flags = core::ptr::read_volatile(obj.wrapping_add(36) as *const u16) as u32;
-                if flags & 1 != 0 {
-                    ext_082706a4(obj, 0, 0x29, flags);
-                }
                 ext_081fd558(
                     0x20160000,
                     0,
                     frame_addr.wrapping_add(720).wrapping_add(0x88),
                     flags,
-                );
-            }
+                )
+            };
             0
         }
         _ => {
-            // Volatile halfword reads whose values the C
-            // discards (kept: they are observable): the
-            // unsafe boundary.
-            unsafe {
-                let inner = core::ptr::read_volatile(msg.wrapping_add(8) as *const u32);
-                let _ = core::ptr::read_volatile(inner.wrapping_add(6) as *const u16);
-                let _ = core::ptr::read_volatile(inner.wrapping_add(4) as *const u16);
-            }
+            // The C's two reads whose values are discarded
+            // (kept: they are observable).
+            let inner = read_word(msg.wrapping_add(8));
+            let _ = read_halfword(inner.wrapping_add(6));
+            let _ = read_halfword(inner.wrapping_add(4));
             tracked_result
         }
     }

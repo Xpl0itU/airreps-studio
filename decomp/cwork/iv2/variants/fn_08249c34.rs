@@ -1,5 +1,6 @@
 //! S865 stock function at 0x08249c34 — Rust port (Task IR3),
-//! refactored under Task IV batch 2. Original: the Task IJ2
+//! refactored under Task IV batch 2 to idiom standard v2
+//! (docs/rust-idiom-standard.md). Original: the Task IJ2
 //! readability rewrite in `src/app/0824/app_fn_08249c34.c`.
 //!
 //! What it does (traced from the body): a state-byte
@@ -20,22 +21,58 @@
 
 #![no_std]
 
+// The chain binds each ext_ name to the stock callee at
+// the address in its name.
 extern "C" {
     fn ext_0825380c(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
+const STATE_BYTE: u32 = 0x1423AE0E;
+const HANDLER_TABLE: u32 = 0x1423AE10;
+
+// Scoped volatile helpers: one raw operation each,
+// mirroring the C's accesses.
+#[inline(always)]
+fn read_byte(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u8) as u32 }
+}
+
+#[inline(always)]
+fn write_byte(addr: u32, value: u32) {
+    unsafe { core::ptr::write_volatile(addr as *mut u8, value as u8) }
+}
+
+#[inline(always)]
+fn read_word(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
+
+// One handler-table stage: reads the entry for `index`,
+// and on a nonzero entry calls its function pointer with
+// `stage` in the first slot. Returns the tracked pointer
+// value (the entry, or the function pointer when called),
+// as the C rewrite tracks it. The transmute is the C's
+// indirect call through the table: the pointer is a stock
+// callee address by the table's construction.
+#[inline(always)]
+fn run_stage(index: u32, stage: u32, stored: u32) -> u32 {
+    let entry = read_word(HANDLER_TABLE + (index << 2));
+    if entry == 0 {
+        return entry;
+    }
+    let func = read_word(entry.wrapping_add(4));
+    let f: extern "C" fn(u32, u32, u32, u32) -> u32 =
+        unsafe { core::mem::transmute(func) };
+    f(stage, 0x060A4902, stored, func);
+    func
+}
+
 #[no_mangle]
 pub extern "C" fn fn_08249c34(current_ptr: u32, _unused1: u32, _unused2: u32, _unused3: u32) -> u32 {
-    // Volatile read of the caller's current byte: the
-    // unsafe boundary, as in the C.
-    let current = unsafe { core::ptr::read_volatile(current_ptr as *const u8) } as u32;
-    // FFI reporting call: the unsafe boundary. The chain
-    // binds each ext_ name to the stock callee.
+    let current = read_byte(current_ptr);
     let report = unsafe { ext_08309260(0x08339008, 0x060A4902, 2, current) };
-    // Volatile read of the stored state byte: the unsafe
-    // boundary.
-    let stored = unsafe { core::ptr::read_volatile(0x1423AE0E as *const u8) } as u32;
+    let stored = read_byte(STATE_BYTE);
     if stored == current {
         return report;
     }
@@ -43,41 +80,13 @@ pub extern "C" fn fn_08249c34(current_ptr: u32, _unused1: u32, _unused2: u32, _u
     // leave behind, as the C rewrite tracks it.
     let mut tracked = current;
     if stored <= 3 {
-        // Volatile table-entry read and the indirect call
-        // through its function pointer: the unsafe boundary.
-        tracked = unsafe {
-            let entry = core::ptr::read_volatile((0x1423AE10 + (stored << 2)) as *const u32);
-            let mut tracked = entry;
-            if entry != 0 {
-                let func = core::ptr::read_volatile(entry.wrapping_add(4) as *const u32);
-                tracked = func;
-                let f: extern "C" fn(u32, u32, u32, u32) -> u32 = core::mem::transmute(func);
-                f(0, 0x060A4902, stored, func);
-            }
-            tracked
-        };
+        tracked = run_stage(stored, 0, stored);
     }
     if current <= 3 {
-        // Volatile table-entry read and the indirect call
-        // through its function pointer: the unsafe boundary.
-        tracked = unsafe {
-            let entry = core::ptr::read_volatile((0x1423AE10 + (current << 2)) as *const u32);
-            let mut tracked = entry;
-            if entry != 0 {
-                let func = core::ptr::read_volatile(entry.wrapping_add(4) as *const u32);
-                tracked = func;
-                let f: extern "C" fn(u32, u32, u32, u32) -> u32 = core::mem::transmute(func);
-                f(1, 0x060A4902, stored, func);
-            }
-            tracked
-        };
+        tracked = run_stage(current, 1, stored);
     }
-    // Volatile re-read of the stored byte, the final call,
-    // and the state store: the unsafe boundary.
-    unsafe {
-        let reread = core::ptr::read_volatile(0x1423AE0E as *const u8) as u32;
-        ext_0825380c(reread, current, stored, tracked);
-        core::ptr::write_volatile(0x1423AE0E as *mut u8, current as u8);
-    }
+    let reread = read_byte(STATE_BYTE);
+    unsafe { ext_0825380c(reread, current, stored, tracked) };
+    write_byte(STATE_BYTE, current);
     0xF2EA
 }

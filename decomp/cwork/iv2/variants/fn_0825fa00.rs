@@ -1,5 +1,6 @@
 //! S865 stock function at 0x0825fa00 — Rust port (Task IR2),
-//! refactored under Task IV batch 2. Original: the Task IJ3
+//! refactored under Task IV batch 2 to idiom standard v2
+//! (docs/rust-idiom-standard.md). Original: the Task IJ3
 //! readability rewrite in `src/app/0825/app_fn_0825fa00.c`.
 //!
 //! What it does (traced from the body): a guarded teardown
@@ -16,6 +17,8 @@
 
 #![no_std]
 
+// The chain binds each ext_ name to the stock callee at
+// the address in its name.
 extern "C" {
     fn ext_0824b548(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_0825cdb4(_: u32, _: u32, _: u32, _: u32) -> u32;
@@ -24,53 +27,46 @@ extern "C" {
     fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
+const BLOCK: u32 = 0x1423B3DC;
+
+// Scoped volatile byte helpers over the flag block: one
+// raw operation each, mirroring the C's accesses.
+#[inline(always)]
+fn read_flag(offset: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(BLOCK.wrapping_add(offset) as *const u8) as u32 }
+}
+
+#[inline(always)]
+fn clear_flag(offset: u32) {
+    unsafe { core::ptr::write_volatile(BLOCK.wrapping_add(offset) as *mut u8, 0) }
+}
+
 #[no_mangle]
 pub extern "C" fn fn_0825fa00(word0: u32, guard: u32, mode: u32, ctx: u32) -> u32 {
-    const BLOCK: u32 = 0x1423B3DC;
     if mode != 1 {
         return word0;
     }
     if guard != 0x40 {
         return word0;
     }
-    // FFI worker call: the unsafe boundary, as in the C.
-    // The chain binds each ext_ name to the stock callee.
     let worked = unsafe { ext_0825cdb4(word0, guard, mode, ctx) };
     if worked == 0 {
         return 0;
     }
-    // FFI reporting call: the unsafe boundary.
-    unsafe {
-        ext_08309260(0x08339008, 0x060BB93C, 0, ctx);
+    unsafe { ext_08309260(0x08339008, 0x060BB93C, 0, ctx) };
+    if read_flag(2) != 0 {
+        clear_flag(2);
+        unsafe { ext_0825f71a(mode, 0x060BB93C, 0, 0) };
     }
-    // Volatile flag-byte clear-and-notify for block + 2:
-    // the unsafe boundary.
-    unsafe {
-        let flag2 = core::ptr::read_volatile(BLOCK.wrapping_add(2) as *const u8) as u32;
-        if flag2 != 0 {
-            core::ptr::write_volatile(BLOCK.wrapping_add(2) as *mut u8, 0);
-            ext_0825f71a(mode, 0x060BB93C, 0, 0);
-        }
+    if read_flag(3) != 0 {
+        clear_flag(3);
+        unsafe { ext_0825f71a(7, 0x060BB93C, 0, 0) };
     }
-    // Volatile flag-byte clear-and-notify for block + 3:
-    // the unsafe boundary.
-    unsafe {
-        let flag3 = core::ptr::read_volatile(BLOCK.wrapping_add(3) as *const u8) as u32;
-        if flag3 != 0 {
-            core::ptr::write_volatile(BLOCK.wrapping_add(3) as *mut u8, 0);
-            ext_0825f71a(7, 0x060BB93C, 0, 0);
-        }
-    }
-    // Volatile read of block + 4, its callee, and the
-    // clears of bytes +4/+0/+1: the unsafe boundary.
-    unsafe {
-        let byte4 = core::ptr::read_volatile(BLOCK.wrapping_add(4) as *const u8) as u32;
-        ext_0825f954(byte4, 0x060BB93C, 0, 0);
-        core::ptr::write_volatile(BLOCK.wrapping_add(4) as *mut u8, 0);
-        core::ptr::write_volatile(BLOCK as *mut u8, 0);
-        core::ptr::write_volatile(BLOCK.wrapping_add(1) as *mut u8, 0);
-    }
-    // FFI final call: the unsafe boundary.
+    let byte4 = read_flag(4);
+    unsafe { ext_0825f954(byte4, 0x060BB93C, 0, 0) };
+    clear_flag(4);
+    clear_flag(0);
+    clear_flag(1);
     let fin = unsafe { ext_0824b548(1, 0x060BB93C, 0, 0) };
     if fin == 0 {
         return 0;

@@ -1,5 +1,6 @@
 //! S865 stock function at 0x082d5f30 — Rust port (Task IR3),
-//! refactored under Task IV batch 2. Original: the Task IJ3
+//! refactored under Task IV batch 2 to idiom standard v2
+//! (docs/rust-idiom-standard.md). Original: the Task IJ3
 //! readability rewrite in `src/app/082d/app_fn_082d5f30.c`.
 //!
 //! What it does (traced from the body): walks a chain from
@@ -19,6 +20,8 @@
 
 #![no_std]
 
+// The chain binds each ext_ name to the stock callee at
+// the address in its name.
 extern "C" {
     fn ext_08308f30(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309150(_: u32, _: u32, _: u32, _: u32) -> u32;
@@ -27,66 +30,56 @@ extern "C" {
     fn ext_08309970(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
+// Scoped volatile helpers: one raw operation each,
+// mirroring the C's accesses.
+#[inline(always)]
+fn read_word(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
+
+#[inline(always)]
+fn write_word(addr: u32, value: u32) {
+    unsafe { core::ptr::write_volatile(addr as *mut u32, value) }
+}
+
+#[inline(always)]
+fn read_halfword(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u16) as u32 }
+}
+
 #[no_mangle]
 pub extern "C" fn fn_082d5f30(_unused0: u32, slot: u32, _unused2: u32, _unused3: u32) -> u32 {
-    // Volatile chain walk from the fixed head word: the
-    // unsafe boundary, as in the C.
-    let (head, node1, node2, value) = unsafe {
-        let head = core::ptr::read_volatile((0x0402445C + 32) as *const u32);
-        let node1 = core::ptr::read_volatile(head.wrapping_add(28) as *const u32);
-        let node2 = core::ptr::read_volatile(node1.wrapping_add(4) as *const u32);
-        let value = core::ptr::read_volatile(node2.wrapping_add(4) as *const u32);
-        (head, node1, node2, value)
-    };
+    let head = read_word(0x0402445C + 32);
+    let node1 = read_word(head.wrapping_add(28));
+    let node2 = read_word(node1.wrapping_add(4));
+    let value = read_word(node2.wrapping_add(4));
     if value != 0 {
-        // Volatile read of the node's tail word: the unsafe
-        // boundary.
-        let tail = unsafe { core::ptr::read_volatile(node1.wrapping_add(252) as *const u32) };
+        let tail = read_word(node1.wrapping_add(252));
         if tail != value {
-            // FFI forwarding call, then the chain reload
-            // and the clear, as in the C: the unsafe
-            // boundary.
-            unsafe {
-                ext_08309150(value, slot, node2, tail);
-                let again1 = core::ptr::read_volatile(head.wrapping_add(28) as *const u32);
-                let again2 = core::ptr::read_volatile(again1.wrapping_add(4) as *const u32);
-                core::ptr::write_volatile(again2.wrapping_add(4) as *mut u32, 0);
-            }
+            unsafe { ext_08309150(value, slot, node2, tail) };
+            // Chain reloaded after the call, as in the C.
+            let again1 = read_word(head.wrapping_add(28));
+            let again2 = read_word(again1.wrapping_add(4));
+            write_word(again2.wrapping_add(4), 0);
         }
     }
-    // Volatile read of the hardware halfword: the unsafe
-    // boundary.
-    let hw = unsafe { core::ptr::read_volatile((0xB0010000u32 + 1544) as *const u16) } as u32;
+    let hw = read_halfword(0xB0010000 + 1544);
     let mut slot1 = slot;
     let mut slot2 = node2;
     if (0x6004 & hw) == 0 {
-        // FFI call on the clear-bits path: the unsafe
-        // boundary. The chain binds each ext_ name to the
-        // stock callee.
-        unsafe {
-            ext_08309970(head, slot, node2, hw);
-        }
+        unsafe { ext_08309970(head, slot, node2, hw) };
     } else {
         slot2 = 0x6004;
-        // Volatile head reload and the probe call: the
-        // unsafe boundary.
         let probe = unsafe {
-            let again = core::ptr::read_volatile(head.wrapping_add(28) as *const u32);
+            let again = read_word(head.wrapping_add(28));
             ext_08309320(again, slot, 0x6004, hw)
         };
         if probe != 0 {
-            // Volatile head reload and the reset call: the
-            // unsafe boundary.
-            unsafe {
-                let again = core::ptr::read_volatile(head.wrapping_add(28) as *const u32);
-                ext_08308f30(again, 0, 0x6004, hw);
-            }
+            let again = read_word(head.wrapping_add(28));
+            unsafe { ext_08308f30(again, 0, 0x6004, hw) };
             slot1 = 0;
         }
     }
-    // FFI final call: the unsafe boundary.
-    unsafe {
-        ext_083091d0(head, slot1, slot2, hw);
-    }
+    unsafe { ext_083091d0(head, slot1, slot2, hw) };
     head
 }

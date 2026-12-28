@@ -1,5 +1,6 @@
 //! S865 stock function at 0x08355554 — Rust port (Task IR),
-//! refactored under Task IV batch 2. Original: the Task IJ2
+//! refactored under Task IV batch 2 to idiom standard v2
+//! (docs/rust-idiom-standard.md). Original: the Task IJ2
 //! readability rewrite in `src/app/0835/app_fn_08355554.c`.
 //!
 //! What it does (traced from the body): a fixed bring-up
@@ -21,6 +22,8 @@
 
 #![no_std]
 
+// The chain binds each ext_ name to the stock callee at
+// the address in its name.
 extern "C" {
     fn ext_0834baf4(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_0835e14c(_: u32, _: u32, _: u32, _: u32) -> u32;
@@ -29,54 +32,56 @@ extern "C" {
     fn ext_08365b34(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
+const STATE: u32 = 0x0402445C;
+const REGS: u32 = 0xB0010000;
+const TABLE: u32 = 0x04025B98;
+
+// Scoped volatile helpers: one raw operation each,
+// mirroring the C's accesses.
+#[inline(always)]
+fn read_byte(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u8) as u32 }
+}
+
+#[inline(always)]
+fn read_word(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
+
+#[inline(always)]
+fn read_halfword(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u16) as u32 }
+}
+
+#[inline(always)]
+fn write_byte(addr: u32, value: u8) {
+    unsafe { core::ptr::write_volatile(addr as *mut u8, value) }
+}
+
+#[inline(always)]
+fn write_word(addr: u32, value: u32) {
+    unsafe { core::ptr::write_volatile(addr as *mut u32, value) }
+}
+
 #[no_mangle]
 pub extern "C" fn fn_08355554(_unused0: u32, word1: u32, word2: u32, word3: u32) -> u32 {
-    const STATE: u32 = 0x0402445C;
-    const REGS: u32 = 0xB0010000;
-    // Volatile read of the index byte at the state base:
-    // the unsafe boundary, as in the C.
-    let index = unsafe { core::ptr::read_volatile(STATE as *const u8) } as u32;
-    // FFI first call: the unsafe boundary. The chain binds
-    // each ext_ name to the stock callee.
+    let index = read_byte(STATE);
     let mut result = unsafe { ext_0834baf4(9, word1, word2, word3) };
-    let rec = 0x1B4u32.wrapping_mul(index).wrapping_add(0x04025B98);
-    // Volatile read of the record word at +1404, its store
-    // to the register block, and the second call: the
-    // unsafe boundary.
-    let word1404 = unsafe {
-        let word = core::ptr::read_volatile((rec + 1404) as *const u32);
-        core::ptr::write_volatile((REGS + 388) as *mut u32, word);
-        word
-    };
+    let rec = 0x1B4u32.wrapping_mul(index).wrapping_add(TABLE);
+    let word1404 = read_word(rec.wrapping_add(1404));
+    write_word(REGS.wrapping_add(388), word1404);
     result = unsafe { ext_0835e14c(result, word1, word2, word1404) };
-    // Volatile read of the record word at +1412 and the
-    // third call: the unsafe boundary.
-    result = unsafe {
-        let word1412 = core::ptr::read_volatile((rec + 1412) as *const u32);
-        ext_0835e598(word1412.wrapping_add(0x48), word1, word2, word1404)
-    };
-    // Volatile register-block byte/word writes, in the C's
-    // order: the unsafe boundary.
-    unsafe {
-        let byte925 = core::ptr::read_volatile((0x04025B98u32 + 925) as *const u8);
-        core::ptr::write_volatile((REGS + 1297) as *mut u8, byte925);
-        core::ptr::write_volatile((REGS + 1296) as *mut u8, 0);
-        core::ptr::write_volatile((REGS + 416) as *mut u32, 0xEB31);
-        core::ptr::write_volatile((REGS + 420) as *mut u8, 1);
-    }
-    // Volatile read of the record halfword at +1676 and
-    // the two threading calls: the unsafe boundary.
-    result = unsafe {
-        let half = core::ptr::read_volatile((rec + 1676) as *const u16) as u32;
-        let stepped = ext_08365b34(half, word1, word2, 1);
-        ext_0835e52c(stepped, word1, word2, 1)
-    };
-    // Volatile result store and the two state stores: the
-    // unsafe boundary.
-    unsafe {
-        core::ptr::write_volatile(0x14245CB0 as *mut u32, result);
-        core::ptr::write_volatile((STATE + 28) as *mut u32, 6);
-        core::ptr::write_volatile((STATE + 20) as *mut u32, 0x04012BBD);
-    }
+    let word1412 = read_word(rec.wrapping_add(1412));
+    result = unsafe { ext_0835e598(word1412.wrapping_add(0x48), word1, word2, word1404) };
+    write_byte(REGS.wrapping_add(1297), read_byte(TABLE.wrapping_add(925)) as u8);
+    write_byte(REGS.wrapping_add(1296), 0);
+    write_word(REGS.wrapping_add(416), 0xEB31);
+    write_byte(REGS.wrapping_add(420), 1);
+    let half = read_halfword(rec.wrapping_add(1676));
+    let stepped = unsafe { ext_08365b34(half, word1, word2, 1) };
+    result = unsafe { ext_0835e52c(stepped, word1, word2, 1) };
+    write_word(0x14245CB0, result);
+    write_word(STATE.wrapping_add(28), 6);
+    write_word(STATE.wrapping_add(20), 0x04012BBD);
     result
 }

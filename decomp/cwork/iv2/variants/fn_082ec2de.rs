@@ -1,5 +1,6 @@
 //! S865 stock function at 0x082ec2de — Rust port (Task IR),
-//! refactored under Task IV batch 2. Original: the Task IJ3
+//! refactored under Task IV batch 2 to idiom standard v2
+//! (docs/rust-idiom-standard.md). Original: the Task IJ3
 //! readability rewrite in `src/app/082e/app_fn_082ec2de.c`.
 //!
 //! What it does (traced from the body): a fixed-point
@@ -21,6 +22,8 @@
 
 #![no_std]
 
+// The chain binds each ext_ name to the stock callee at
+// the address in its name.
 extern "C" {
     fn ext_082eb394(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
@@ -55,10 +58,9 @@ pub extern "C" fn fn_082ec2de(value: u32, word1: u32, word2: u32, word3: u32) ->
     if (value as i32) >= 0x40000000 {
         return 0x7FFF;
     }
-    // FFI call: the unsafe boundary. The chain binds the
-    // ext_ name to the stock callee. All arithmetic below
-    // is the C's wrapping fixed-point sequence, constant by
-    // constant, in safe code.
+    // The single FFI call in its own scoped block; all
+    // arithmetic below is the C's wrapping fixed-point
+    // sequence, constant by constant, in safe code.
     let biased = unsafe { ext_082eb394(value, word1, word2, word3) }.wrapping_sub(1);
     let field = (((biased << 16) as i32) >> 17) as u32;
     let scale = (field as i32).wrapping_sub(7);

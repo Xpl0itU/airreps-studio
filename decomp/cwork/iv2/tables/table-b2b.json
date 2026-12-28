@@ -104,7 +104,25 @@
     "orig_bytes": 86,
     "secs": 52.5,
     "secs_adjudicate": 50.9
-   }
+   },
+   "variant_secs": 66.5,
+   "variant": {
+    "address": "0x081dbf6c",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 113,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 5,
+    "blocks_covered": 5,
+    "cand_text_bytes": 142,
+    "orig_bytes": 86,
+    "secs": 60.6,
+    "secs_adjudicate": 48.6
+   },
+   "decision": "keep",
+   "delta_text_bytes": 0
   },
   {
    "address": "0x081f9894",
