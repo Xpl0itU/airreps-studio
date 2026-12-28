@@ -2,7 +2,7 @@
  "schema": 1,
  "kind": "airreps-custom-firmware",
  "name": "AirReps Custom Firmware",
- "tagSuffix": ".CUSTOM.v3",
+ "tagSuffix": ".CUSTOM.v4",
  "status": "Emulator-verified \u2014 not tested on real hardware.",
  "auditStatus": "verified",
  "builtBy": "scripts/build_custom_firmware.py",
@@ -23,7 +23,7 @@
    "title": "Built from source in this repo",
    "items": [
     "The CM4 application segment is compiled and linked by the whole-segment source build (decomp/tools/build_segment.py, baseline \"custom\") from the STOCK firmware image and the decompiled source tree \u2014 promoted functions as source, the feature changes as native source forms of the functions they modify, and MagicPairing compiled from C. It is not a stock or ULTRA binary with patches applied, and no ULTRA package is opened at any point in the build.",
-    "Bytes the decompilation has not promoted yet are carried as byte-exact residue from the stock image (S865: 999 functions are byte-identical source; S705: the four feature functions are source, the rest is residue \u2014 its census of 11,493 functions is landed, its promotion tranche has not run; S605: the four feature functions are source, the rest is residue \u2014 its census of 11,631 functions is landed, its promotion tranche has not run). Residue is identical to stock by construction, and the build's provenance report accounts for every byte.",
+    "Bytes the decompilation has not promoted yet are carried as byte-exact residue from the stock image (S865: the full-census conversion programme is landed \u2014 7,238 of its 11,228 active functions are in C as source, the readability-rewrite programme included, the rest is residue; S705: the four feature functions are source, the rest is residue \u2014 its census of 11,493 functions is landed, its promotion tranche has not run; S605: the four feature functions are source, the rest is residue \u2014 its census of 11,631 functions is landed, its promotion tranche has not run). Residue is identical to stock by construction, and the build's provenance report accounts for every byte.",
     "DSP0 is byte-identical to stock. NVDM and ROFS are assembled by our own builders (decomp/tools/nvdm_assemble.py, decomp/tools/rofs_build.py) from the stock segments plus source-defined data and the adopted ULTRA chime data \u2014 see the chime/prompt section below."
    ]
   },
@@ -275,12 +275,12 @@
    "modelId": "pro3-v7-tb",
    "entryId": "s865-865.10-custom",
    "stockVersion": "V310.1.865.10",
-   "versionTag": "V310.1.865.10.CUSTOM.v3",
+   "versionTag": "V310.1.865.10.CUSTOM.v4",
    "chip": "AB1571AM_Earbuds",
    "file": "V310.1.865.10_custom_fota.bin",
    "packageBytes": 1616128,
-   "packageSha256": "032b10df7a0f3622592dbbfe47bced448d2b41140386f8aaf853256fbc347f22",
-   "headerSha256": "7cf4586a73f0354169447fd0ad7a4ec75cdd7b5fe369b3af8985508550583bc5",
+   "packageSha256": "427ff193d836a2e26fbbab6d6117a0035642074b485d898d09e3ff928ed2337d",
+   "headerSha256": "a5e1b976d217a050f9f0dc3403f78c009f1ca0e880ea522bae209b9b00860421",
    "segments": {
     "cm4": {
      "addr": 1875968,
@@ -293,7 +293,7 @@
      "sha256": "f4cca883c08e1e9a98e8a4f4a2039652d93a1a2c03e9d36257988a601cf596e7"
     },
     "dsp0Sha256": "3fcca1fd8de11c177e28a04332443b83b675c987558b602074e00f131660b899",
-    "nvdmSha256": "3a98d9f739f5e08a5ea1f04f481e4d9067b3f20d91dd27244680932638ad6811"
+    "nvdmSha256": "83e8bfb794d943a5268f66a1ea9a228d42b8575e8ed18d7213be43621694809d"
    },
    "audit": {
     "roundTripExact": true,

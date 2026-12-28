@@ -4,15 +4,18 @@
 //! (entry renamed by Task IS). Behaviour transcribed
 //! statement by statement; proof is the fw-opt adjudication
 //! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR5 / adjudication-ir5.json).
+//! RESULTS-IR5 / adjudication-ir5.json). Rewritten to
+//! idiom standard v2 under Task IV3 (scoped volatile
+//! helpers, control flow in safe code).
 //!
 //! Understanding: full — appends to the length-prefixed
-//! buffer at a1: a notification call carries the byte at
-//! a0 + 4, the marker byte 0x11 is stored at the buffer's
-//! current end (halfword length at a1), and the tail
-//! fields at end + 4/+8/+10/+12 are filled from a callee
-//! result and the halfwords at a0 + 88/+90/+92. Returns
-//! a1.
+//! buffer at the second argument: a notification call
+//! carries the byte at the source + 4, the marker byte
+//! 0x11 is stored at the buffer's current end (halfword
+//! length at the buffer), and the tail fields at
+//! end + 4/+8/+10/+12 are filled from a callee result
+//! and the halfwords at source + 88/+90/+92. Returns
+//! the buffer argument.
 
 #![no_std]
 
@@ -21,30 +24,60 @@ extern "C" {
     fn ext_082bb550(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
+// Source field offsets (sparse layout, so the offsets
+// survive as named constants per v2 §3).
+const SRC_BYTE_4: u32 = 4;
+const SRC_HALF_88: u32 = 88;
+const SRC_HALF_90: u32 = 90;
+const SRC_HALF_92: u32 = 92;
+// Tail field offsets past the buffer end.
+const TAIL_WORD_4: u32 = 4;
+const TAIL_HALF_8: u32 = 8;
+const TAIL_HALF_10: u32 = 10;
+const TAIL_HALF_12: u32 = 12;
+
+/// Volatile byte read at a raw address (the caller
+/// buffers are raw addresses of unprovable extent).
+#[inline(always)]
+fn read_u8(addr: u32) -> u8 {
+    unsafe { core::ptr::read_volatile(addr as *const u8) }
+}
+
+/// Volatile halfword read at a raw address.
+#[inline(always)]
+fn read_u16(addr: u32) -> u16 {
+    unsafe { core::ptr::read_volatile(addr as *const u16) }
+}
+
+/// Volatile byte store at a raw address.
+#[inline(always)]
+fn write_u8(addr: u32, value: u8) {
+    unsafe { core::ptr::write_volatile(addr as *mut u8, value) }
+}
+
+/// Volatile word store at a raw address.
+#[inline(always)]
+fn write_u32(addr: u32, value: u32) {
+    unsafe { core::ptr::write_volatile(addr as *mut u32, value) }
+}
+
+/// Volatile halfword store at a raw address.
+#[inline(always)]
+fn write_u16(addr: u32, value: u16) {
+    unsafe { core::ptr::write_volatile(addr as *mut u16, value) }
+}
+
 #[no_mangle]
-pub extern "C" fn append_byte_fill_tail_fields__0829bda2(a0: u32, a1: u32, _a2: u32, a3: u32) -> u32 {
-    // FFI calls and volatile accesses to the caller
-    // buffers: the unsafe boundary.
-    unsafe {
-        let b4 = core::ptr::read_volatile(a0.wrapping_add(4) as *const u8) as u32;
-        ext_0829b5ce(b4, 1, a1, a3);
-        let h = core::ptr::read_volatile(a1 as *const u16) as u32;
-        core::ptr::write_volatile(a1.wrapping_add(h) as *mut u8, 0x11);
-        let q = a1.wrapping_add(h);
-        let v = ext_082bb550(a0, 0, 0x11, h);
-        core::ptr::write_volatile(q.wrapping_add(4) as *mut u32, v);
-        core::ptr::write_volatile(
-            q.wrapping_add(8) as *mut u16,
-            core::ptr::read_volatile(a0.wrapping_add(88) as *const u16),
-        );
-        core::ptr::write_volatile(
-            q.wrapping_add(10) as *mut u16,
-            core::ptr::read_volatile(a0.wrapping_add(90) as *const u16),
-        );
-        core::ptr::write_volatile(
-            q.wrapping_add(12) as *mut u16,
-            core::ptr::read_volatile(a0.wrapping_add(92) as *const u16),
-        );
-        a1
-    }
+pub extern "C" fn append_byte_fill_tail_fields__0829bda2(src: u32, buf: u32, _a2: u32, ctx: u32) -> u32 {
+    let b4 = read_u8(src.wrapping_add(SRC_BYTE_4)) as u32;
+    unsafe { ext_0829b5ce(b4, 1, buf, ctx) };
+    let h = read_u16(buf) as u32;
+    let q = buf.wrapping_add(h);
+    write_u8(q, 0x11);
+    let v = unsafe { ext_082bb550(src, 0, 0x11, h) };
+    write_u32(q.wrapping_add(TAIL_WORD_4), v);
+    write_u16(q.wrapping_add(TAIL_HALF_8), read_u16(src.wrapping_add(SRC_HALF_88)));
+    write_u16(q.wrapping_add(TAIL_HALF_10), read_u16(src.wrapping_add(SRC_HALF_90)));
+    write_u16(q.wrapping_add(TAIL_HALF_12), read_u16(src.wrapping_add(SRC_HALF_92)));
+    buf
 }

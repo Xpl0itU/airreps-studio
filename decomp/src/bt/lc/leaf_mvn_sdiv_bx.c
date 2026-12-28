@@ -1,5 +1,5 @@
 /*
- * ret_const_1__082e6582 — S865 stock function at 0x082E6582.
+ * leaf_mvn_sdiv_bx — S865 stock function at 0x082EC3AC.
  *
  * Task IJ7 (2026-12-28) readability rewrite of the shipped
  * C-byte source, under the maintainer's direction of
@@ -8,11 +8,12 @@
  * readability. Proven by fw-opt formed adjudication at the
  * C-semantic tier (RESULTS-IJ7 / adjudication-ij7.json).
  *
- * Returns 1 unconditionally; no parameter is read.
+ * Returns the signed quotient 0x7fffffff / divisor.
  */
 #include <stdint.h>
+#include <stddef.h>
 
-uint32_t ret_const_1__082e6582(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t leaf_mvn_sdiv_bx(uint32_t divisor, uint32_t a1, uint32_t a2, uint32_t a3)
 {
-    return 1;
+    return (uint32_t)((int32_t)~0x80000000u / (int32_t)divisor);
 }

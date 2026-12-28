@@ -245,17 +245,31 @@ in §4.7 demands them).
   `0x004C`) and **switches construction on state flags** — i.e.
   advertising content that changes with device state is already
   how this firmware works.
-- **Missing evidence (E1):** the CM4 writer of
-  `BLE_ADV_PAYLOAD_BUF_ADDR` is not yet identified as a converted
-  record, and we do not know whether the Airoha stack can run a
-  second concurrent legacy advertising set (or a scan response
-  carrying the `0xFE2C` service data) alongside the Apple
-  advertisement, or whether the two must time-share one set. This
-  decides the adv design: (a) second set — cleanest; (b) FP
-  service data in scan response; (c) alternating payloads on a
-  cadence — workable (dual-ecosystem buds in the market do
-  alternate), but it dilutes both popups' discovery rate and must
-  be measured, not assumed.
+- **E1 — RESOLVED (Phase 0, Task JL; detail in
+  `decomp/cwork/RESULTS-JL.md` §E1): design lands on option (a),
+  a second concurrent advertising set.** The CM4 adv-buffer
+  writers are the converted cluster `fn_0825f67c` /
+  `fn_0825f724` / `fn_0825f750` (S865): `fn_0825f750` writes the
+  same three status bytes into three buffers at
+  `0x14208183` / `+0x1F` / `+0x34` — consistent with
+  adv-data / scan-response / staging copies, so a scan-response
+  channel (option b) also has a concrete staging buffer. The
+  `mp_ble_adv_encrypt` hook site sits at the tail of
+  `fn_0825f724`, the cadence function. A real multi-set facility
+  exists in the GAP layer: `bt_gap_le_allocate_adv_set` /
+  `bt_gap_le_free_adv_set` / `bt_gap_le_clear_adv_set` sit beside
+  the legacy `bt_gap_le_set_advertising_single` path the Apple
+  payload uses; the allocator is stock record `fn_08274788`
+  (598 B), which allocates a 624-byte per-set context from a
+  heap pool against a handle bitmap in the GAP context, and it
+  is called from converted app-layer code (`fn_08274a30`), so it
+  is reachable from module-level code. **Named sub-risk carried
+  into Phase 1 (a P1 gate, not an assumption):** the LC's true
+  concurrent-set capacity on this build is unmeasured, and
+  whether the stock app ever exercises a second set is unproven;
+  P1 proves a second set on the emulator before the design
+  relies on it. Fallbacks if capacity is 1: option (b) via the
+  staging buffer above, then option (c).
 
 ### 4.2 GATT [tree]
 
@@ -270,20 +284,50 @@ in §4.7 demands them).
   `0xFE2CE6E0` hit is a hash round constant in a converted app
   function, `decomp/src/app/0823/app_fn_0823b1f4.c` — not the
   UUID).
-- **Missing evidence (E2) — the pivotal unknown:** how GATT
-  services are registered in this stack. If there is a dynamic
-  registration API reachable from a module, the FP service is
-  added at runtime (and the runtime toggle can truly unregister
-  it). If the attribute table is static (the common Airoha SDK
-  pattern), adding the service means extending the table's owning
-  record(s) **as source forms** in the build — the same treatment
-  the build already gives the name rodata and the DID record —
-  and the runtime toggle degrades to "service present but inert"
-  (§5.4). Phase 0 answers this before any module code is written.
-- **Missing evidence (E3):** whether stock DIS exposes `0x2A26`
-  (Firmware Revision). Our app code reads `0x2A24`/`0x2A50` only.
-  If `0x2A26` is absent, Phase 2 adds it by the same route E2
-  establishes.
+- **E2 — RESOLVED (Phase 0, Task JL; detail in
+  `decomp/cwork/RESULTS-JL.md` §E2): both halves exist, and the
+  dynamic route is real, so the plan does NOT stop.** Service
+  *definitions* are static flash tables (per-service descriptor +
+  characteristic records in rodata; the DIS table is decoded in
+  full in RESULTS-JL §E3, and GAP/GATT/Battery service material
+  sits in the same region around `0x08310190`–`0x08310370`), with
+  attribute handles pre-assigned in the tables. But the GATTS
+  manager is a runtime system on top of them: converted record
+  `bt_gatts_service_get_attribute_value` @`0x082065c0` (name
+  proven from its own literal pool) is a message dispatch over a
+  runtime-built service-node array — message `0x1000000a`
+  **registers** a service by copying the caller's descriptor
+  into a free slot of the RAM slot table at `0x14232566`
+  (9 slots × 12 B), and message `0x1000000d` **unregisters**
+  (match handle, clear the slot). What a new `0xFE2C` service
+  requires under this model: (i) a service definition table in
+  the FP module's own source form (stock-format descriptor +
+  characteristic records), (ii) its own block of attribute
+  handles (stock handles are pre-assigned — DIS occupies
+  `0x62`–`0x72`; the full stock handle map is censused in
+  Phase 1/2 to allocate a collision-free range), (iii)
+  enrollment via the stack's own register operation at module
+  init, (iv) characteristic value handling via the
+  type-descriptor mechanism the walker uses. **Toggle truth:**
+  because enrollment is a runtime operation with a matching
+  unregister, §5.4's "service not registered when disabled" can
+  be literally true. **Named sub-risk carried into Phase 1:**
+  whether any stock service ever unregisters at runtime (vs
+  init-only) is unproven, and whether the module can post the
+  GATTS register message from its hook context is a Phase 1
+  integration proof, not a Phase 0 fact. No stock records need
+  converting for the static-table route, because that route is
+  not the one being taken.
+- **E3 — RESOLVED (Phase 0, Task JL): stock DIS DOES expose
+  Firmware Revision `0x2A26`.** The full stock DIS set is nine
+  characteristics (`0x2A23` System ID, `0x2A24` Model, `0x2A25`
+  Serial, `0x2A26` Firmware Revision, `0x2A27` Hardware Revision,
+  `0x2A28` Software Revision, `0x2A29` Manufacturer, `0x2A2A`
+  IEEE cert, `0x2A50` PnP ID) at pre-assigned value handles
+  `0x62`–`0x72` (even), decoded from the static tables at
+  `0x08310240`–`0x08310370` (S865). Our app code reading only
+  `0x2A24`/`0x2A50` was an app-side subset, not a firmware
+  limit. Phase 2 does not need to add `0x2A26`.
 
 ### 4.3 Pairing and bonding hooks [tree]
 
@@ -293,10 +337,31 @@ in §4.7 demands them).
   Fast Pair's post-handshake BR/EDR bonding lands on this same
   stack; the provider side mostly has to *accept* bonding and
   supply the passkey comparison.
-- **Missing evidence (E4):** the stock BR/EDR SSP passkey event
-  path (where a module could read the local passkey to encrypt
-  into the Passkey characteristic, and learn bonding completion)
-  is not yet identified. Phase 0/1 evidence item.
+- **E4 — OPEN (Phase 0, Task JL; named unknown, carried as a
+  Phase 2 input, not a Phase 1 blocker).** The BR/EDR GAP auth
+  surface in the image's name tables is exactly four functions —
+  `bt_gap_auth_param`, `bt_gap_cancel_auth`,
+  `bt_gap_send_auth_operation`, `bt_gap_write_stored_link_key` —
+  and there is **no "passkey" string anywhere in the entire raw
+  image** (whole-image ASCII census: zero hits), nor any
+  user-confirm / IO-capability / simple-pairing event names. So
+  no passkey-specific named entry exists; if a passkey value
+  ever surfaces it must ride inside the generic
+  `bt_gap_auth_param` event struct — and whether it does, and
+  whether this build enables SSP passkey entry at all vs
+  Just-Works-only (the buds have no display/keyboard; IO
+  capability is plausibly NoInputNoOutput), is not determinable
+  from held static evidence. **Settling observation:** an
+  HCI-level capture of a real stock-bud↔phone pairing showing
+  whether a passkey-carrying auth event occurs — via the Bumble
+  host route (the vehicle evaluated in the Bumble research
+  report, 2026-12-28) or the refined parity harvest when the
+  maintainer's pair arrives; alternatively, driving the GAP auth
+  path in the emulator if the connection lifecycle becomes
+  drivable (currently behind the accepted idle unknown). If the
+  stack proves Just-Works-only, the FP Passkey characteristic
+  flow follows the spec's conditions for that case — Phase 2
+  decides with the capture in hand.
 - Pairing-mode state: the buds' Apple popup machinery is gated by
   stock state (the popup/NVKEY `0xFB03` behaviour and the popup
   feature functions in the custom build's change set,
@@ -314,10 +379,20 @@ in §4.7 demands them).
   verified stock entries (`ADDR_NVKEY_READ` / `ADDR_NVKEY_WRITE`
   per target; `fw_nvkey_read` / `fw_nvkey_write`).
 - FP record plan: a new NVKEY in the `0xFC2x` block adjacent to
-  MagicPairing's, exact ID fixed in Phase 1 after a collision check
-  against the stock NVKEY census (docs/firmware-analysis.md §5;
-  `decomp/src/include/nvkey.h` lists what is attributed — the block
-  is ours by convention, but the check is stated, not assumed).
+  MagicPairing's. **Collision check DONE (Phase 0, Task JL;
+  detail in `decomp/cwork/RESULTS-JL.md` §NVDM): the FP record
+  takes `0xFC22`.** The check covered the attributed-key header
+  (`decomp/src/include/nvkey.h`: only `0xFC06` and our `0xFC20`
+  in the FC group), the stock package NVDM defaults region (the
+  only FC item name present is `FC06`), stock code immediates
+  for `0xFC22`–`0xFC2F` (zero in code; one coincidental data hit
+  for `0xFC24` in a high-entropy trailing region, not a key
+  reference), and the real-bud evidence dumps (the only FC2x
+  item attested anywhere is `FC20` itself). `0xFC21` remains the
+  analysis-only MagicPairing diag record. The residual caveat is
+  the same one the `0xFC20` precedent carried: a vendor key
+  written only at factory time and absent from defaults cannot
+  be excluded from held evidence alone.
   Layout (working name `struct fp_nv_record`, magic `AFP1`):
   header + enable byte + model-visible state, account key list
   (budget 10 keys × 16 B with LRU metadata — spec floor is 5),
@@ -334,19 +409,39 @@ Fast Pair needs AES-128, SHA-256, HMAC-SHA256, and secp256r1 ECDH.
 - AES-128 encrypt: verified stock entry per target
   (`ADDR_AES_ENCRYPT`; MagicPairing's `fw_aes_encrypt` wraps it).
 - Random: verified stock entry (`ADDR_GEN_RANDOM`).
-- SHA-256: a software hash implementation exists in stock app code
-  (the converted record at `0x0823b1f4` contains a SHA-family
-  compression loop); FOTA verification also implies SHA-256 on the
-  boot path. A callable CM4 runtime entry point for module use is
-  **not yet in our verified targets** (evidence item E5a; fallback:
-  carry a compact SHA-256 in the module, ~1 KB).
-- secp256r1: LE Secure Connections bonding implies a P-256 ECDH
-  primitive inside the stock SMP implementation. **Missing
-  evidence (E5b):** no callable entry point is identified yet. If
-  Phase 0 finds one, the module stays small; if not, the module
-  carries its own P-256 (the SDK's mbedtls-based `gen_secret`
-  route, or a compact public-domain implementation vendored as
-  source with provenance) — the single biggest size variable.
+- SHA-256: **E5a — RESOLVED (Phase 0, Task JL): a complete
+  software SHA-256 exists in stock and is called from elsewhere
+  in the firmware, so the module does not carry its own.** The
+  SHA-256 K table sits at `0x08315838` (single instance in the
+  app segment); its only referencer is the compression core
+  `fn_0823be6c` (1,780 B), wrapped by the records at `0x0823c564`
+  / `0x0823c5de`, inside a self-contained crypto cluster at
+  `0x0823b1f4`–`0x0823c564` with external callers (e.g.
+  `0x081fd25e`, `0x082630ac`). The plan's earlier candidate
+  `0x0823b1f4` is a sibling in the same cluster, not the
+  compression core. The exact one-shot/init-update-final entry
+  and its calling convention are a Phase 1 verification item
+  (the cluster is mostly C-semantic already; the module calls
+  stock entries by address under the MagicPairing pattern once
+  the harness verifies the ABI). The ~1 KB carry fallback is
+  not needed.
+- secp256r1: **E5b — RESOLVED (Phase 0, Task JL): a complete
+  P-256 implementation exists in stock — a micro-ecc (uECC)
+  build — so the module does not carry its own P-256, and the
+  plan's biggest size variable lands on the favourable
+  branch.** The uECC curve descriptor sits at `0x0830F6FC`
+  (function pointers + p / n / Gx / Gy / b for secp256r1, LE
+  limb order); the core cluster is `0x081FB0D4`–`0x081FBF30`,
+  with SMP-facing glue records at `0x081FD16C` / `0x081FD190` /
+  `0x081FD21C` / `0x081FD240` calling the core — the natural
+  candidates for the make-key / shared-secret entries. As with
+  E5a, pinning the exact public entry and ABI (parameter order,
+  curve argument) against uECC test vectors is a Phase 1
+  verification item, gated before the module relies on it. With
+  both E5a and E5b landing on stock entries, the SDK's crypto
+  advantage (its mbedtls `gen_secret` route) is moot and the
+  Route N vs V question in §6 Phase 0 is settled for **Route N
+  (native module)**, as the plan recommended.
 
 ### 4.6 Placement and size [tree]
 
@@ -357,16 +452,44 @@ Fast Pair needs AES-128, SHA-256, HMAC-SHA256, and secp256r1 ECDH.
   diff is 7,937 B of the slot; our source build's module is
   smaller but the slot is its home, with per-feature tail sections
   appended deliberately). **Fast Pair does not share this cave.**
-- FP module size, pre-measurement estimate: protocol + GATT +
-  advertising logic ≈ 3–5 KB; +~1 KB if SHA-256 is carried; +5–15
-  KB if P-256 is carried. **Working budget: reserve 12–20 KB.**
-  Phase 0 replaces the estimate with a measurement (build the
-  SDK's gLinux target / a prototype module and read `.text`).
-- **Missing evidence (E6):** a second placement slot per model
-  (other stubbed AT handlers / dead regions), surveyed the same
-  way the MP cave was. S605's MP placement already differs in form
-  (single ATCI pointer redirect at `0x0822FBF8`), so per-model
-  placement data is expected, mirroring `targets.json`.
+- FP module size: **revised budget ≈ 10 KB (Phase 0, Task JL).**
+  Both carry branches are closed (E5a/E5b: stock entries), so
+  the module is the plan's 1,500–2,500 lines of protocol + GATT
+  + advertising C and nothing else. The figure is derived from a
+  measured density, not a guess: our MagicPairing module is
+  1,314 lines of C compiling to 5,288 B of Thumb-2 text at -Os
+  (≈ 4.0 B/line, measured from the shipped build's objects),
+  which puts FP at ≈ 6.0–10.1 KB. The plan's original SDK
+  gLinux build measurement was not run: building google/nearby
+  is third-party code execution outside the approvals the
+  maintainer has given for other repos, and the density figure
+  makes it unnecessary for the budget decision; it remains
+  available if he wants it. The 12–20 KB working budget is
+  retired.
+- **E6 — RESOLVED as a survey (Phase 0, Task JL; detail in
+  `decomp/cwork/RESULTS-JL.md` §E6): the FP slot is a second
+  carve from the ATCI engineering-handler field — the only
+  proven cave class — with the exact stretch fixed as a Phase 1
+  placement decision.** Findings: (i) no padding-style cave
+  exists — a run scan of all three stock images finds no run
+  ≥ ~1.6 KB inside the placed app segment (the stock MP cave
+  itself is live-code-shaped, so padding scans cannot find its
+  siblings); (ii) the ATCI engineering table is now fully mapped
+  per model — S865: table `0x0831187C`, 37 entries, handler
+  field `0x0822BC44`–`0x08235100`; S705: table `0x08309A00`, 38
+  entries, field `0x0822BC24`–`0x082350DC`; S605: table
+  `0x0830D808`, 38 entries, field `0x0822C75C`–`0x08235D08` —
+  roughly 38 KB of handler code per model, of which the MP cave
+  took the AT+EAUDIO tail + AT+EVIB + AT+ENVDM stretch (per the
+  module linker script's own comment); (iii) the existing cave
+  has a measured free tail of 2,776 B on S865 (module 5,288 B of
+  8,064 B) — not enough alone for ≈ 10 KB. Phase 1 picks the
+  carve stretch (adjacent handlers for features this product
+  does not expose are the conservative candidates) under the
+  same unreachability basis that justified the EAUDIO carve,
+  or splits placement across the cave tail + a second carve;
+  per-model placement data lands in `fastpair/targets.json`
+  mirroring MagicPairing's.
 
 ### 4.7 Bud-to-bud (TWS) [tree]
 
@@ -503,6 +626,21 @@ and reports that — Fast Pair is not buildable on this stack until
 the GATT question moves.
 *Size:* research only; 0 firmware records touched; est. 2–4
 working sessions, mostly disassembly of the adv/GATT regions.
+***Status: CLOSED (Task JL, 2026-12-28) — gate met, verdict GO
+for Phase 1.*** E1, E2, E3, E5a, E5b, E6 and the NVDM collision
+check are resolved in §4 with evidence pointers to
+`decomp/cwork/RESULTS-JL.md`; E4 stands OPEN as a named Phase 2
+input with its settling observation named (§4.3). The E2
+plan-stopper does not trigger: the dynamic registration route
+exists. Route N vs V settled for **Route N** (E5a/E5b both landed
+on stock crypto entries, so the SDK's crypto route buys nothing;
+§4.5). The SDK gLinux build measurement was not run — the
+revised size budget rests on our own measured code density
+(§4.6), and building third-party code was outside the approvals
+given. Model-ID route decided by the maintainer: Route B (§8).
+Two named sub-risks are carried into Phase 1 as gates, not
+assumptions: second-adv-set capacity (E1) and module-side GATTS
+registration posting (E2).
 
 **Phase 1 — module core, emulator-first.**
 `fastpair.c` + `fastpair_crypto.c` (protocol state machine,
@@ -561,11 +699,20 @@ audit assertions; 0 new firmware code.
   GATT service (no dynamic API, and the static table cannot be
   extended as a source form within confinement), Fast Pair cannot
   be built on this firmware. Phase 0 exists to find out cheaply.
+  **RETIRED (Phase 0, Task JL): the dynamic registration route
+  exists (§4.2); the risk does not materialise. What remains is
+  the narrower integration risk that the module cannot post the
+  GATTS register message from its hook context — a Phase 1 proof
+  item, carried in §4.2.**
 - **Advertising contention.** If E1 lands on payload alternation,
   the Apple popup and the Fast Pair popup share one radio window;
   discovery latency for both must be measured in the harness, and
   a bad interaction is a reason to prefer the scan-response or
   second-set design even at higher implementation cost.
+  **Phase 0 update: E1 landed on the second-set design (§4.1);
+  contention is now conditional on the Phase 1 capacity proof
+  failing, in which case this risk re-opens with the
+  scan-response fallback first.**
 - **Identity dependency.** Everything user-visible waits on
   Google's registration + certification pipeline (§2), which is
   outside our control and may simply decline. The module is still

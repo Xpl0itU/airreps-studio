@@ -2,7 +2,9 @@
 //! refactored and renamed under Task IV (name: Task IS2
 //! decision for this record; sibling of 0x081f4618).
 //! Original: the Task IJ3 readability rewrite in
-//! `src/app/081f/app_fn_081f470c.c`.
+//! `src/app/081f/app_fn_081f470c.c`. Rewritten to idiom
+//! standard v2 under Task IV3 (scoped volatile helpers,
+//! control flow in safe code).
 //!
 //! What it does (traced from the body): obtains a buffer
 //! from the getter helper keyed by `second_byte`, returns
@@ -24,6 +26,16 @@ extern "C" {
     fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
+/// The second header byte lives at buffer + 1.
+const HEADER_BYTE_1: u32 = 1;
+
+/// Volatile byte store at a raw address (the obtained
+/// buffer is a raw address of unprovable extent).
+#[inline(always)]
+fn write_u8(addr: u32, value: u8) {
+    unsafe { core::ptr::write_volatile(addr as *mut u8, value) }
+}
+
 #[no_mangle]
 pub extern "C" fn get_buffer_write_two_byte_header__081f470c(
     first_byte: u32,
@@ -31,21 +43,17 @@ pub extern "C" fn get_buffer_write_two_byte_header__081f470c(
     ctx2: u32,
     ctx3: u32,
 ) -> u32 {
-    // FFI calls and caller-buffer stores: the unsafe
-    // boundary (volatile stores, as in the C).
-    unsafe {
-        let buf = ext_081ed0f0(2, second_byte, ctx2, ctx3);
-        if buf == 0 {
-            return 1;
-        }
-        core::ptr::write_volatile(buf as *mut u8, first_byte as u8);
-        core::ptr::write_volatile(buf.wrapping_add(1) as *mut u8, second_byte as u8);
-        ext_08309260(0x083393DC, 0x06024892, 4, first_byte);
-        let sent = ext_081f45ac(0x1A, buf, 4, first_byte);
-        if sent == 0 {
-            return 0;
-        }
-        ext_081ed10c(buf, buf, 4, first_byte);
-        sent
+    let buf = unsafe { ext_081ed0f0(2, second_byte, ctx2, ctx3) };
+    if buf == 0 {
+        return 1;
     }
+    write_u8(buf, first_byte as u8);
+    write_u8(buf.wrapping_add(HEADER_BYTE_1), second_byte as u8);
+    unsafe { ext_08309260(0x083393DC, 0x06024892, 4, first_byte) };
+    let sent = unsafe { ext_081f45ac(0x1A, buf, 4, first_byte) };
+    if sent == 0 {
+        return 0;
+    }
+    unsafe { ext_081ed10c(buf, buf, 4, first_byte) };
+    sent
 }

@@ -1,5 +1,5 @@
 /*
- * leaf_mvn_sdiv_bx__082ec3ac — S865 stock function at 0x082EC3AC.
+ * field32_store_off2 — S865 stock function at 0x082D57EC.
  *
  * Task IJ7 (2026-12-28) readability rewrite of the shipped
  * C-byte source, under the maintainer's direction of
@@ -8,12 +8,13 @@
  * readability. Proven by fw-opt formed adjudication at the
  * C-semantic tier (RESULTS-IJ7 / adjudication-ij7.json).
  *
- * Returns the signed quotient 0x7fffffff / divisor.
+ * Stores value as a word at base + index*4; returns base.
  */
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t leaf_mvn_sdiv_bx__082ec3ac(uint32_t divisor, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t field32_store_off2(uint32_t base, uint32_t value, uint32_t index, uint32_t a3)
 {
-    return (uint32_t)((int32_t)~0x80000000u / (int32_t)divisor);
+    *(uint32_t *)((uint8_t *)(uintptr_t)base + (index << 2)) = value;
+    return base;
 }

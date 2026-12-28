@@ -1,5 +1,5 @@
 /*
- * leaf_cbz_ldrb_lsrs_subs__082e5fd8 — S865 stock function at 0x082E5FD8.
+ * leaf_cbz_ldrb_lsrs_subs — S865 stock function at 0x082E5FD8.
  *
  * Task IJ7 (2026-12-28) readability rewrite of the shipped
  * C-byte source, under the maintainer's direction of
@@ -13,7 +13,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t leaf_cbz_ldrb_lsrs_subs__082e5fd8(uint32_t obj, uint32_t src, uint32_t a2, uint32_t a3)
+uint32_t leaf_cbz_ldrb_lsrs_subs(uint32_t obj, uint32_t src, uint32_t a2, uint32_t a3)
 {
     if (obj == 0) {
         return obj;
