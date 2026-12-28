@@ -1,5 +1,5 @@
 /*
- * leaf_ldrh_add_ldrh_strh__082b5480 — S865 stock function at 0x082B5480.
+ * leaf_ldrh_add_ldrh_strh — S865 stock function at 0x082B5480.
  *
  * Task IJ7 (2026-12-28) readability rewrite of the shipped
  * C-byte source, under the maintainer's direction of
@@ -13,7 +13,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t leaf_ldrh_add_ldrh_strh__082b5480(uint32_t base, uint32_t dst, uint32_t a2, uint32_t a3)
+uint32_t leaf_ldrh_add_ldrh_strh(uint32_t base, uint32_t dst, uint32_t a2, uint32_t a3)
 {
     uint32_t entry = base + *(uint16_t *)((uint8_t *)(uintptr_t)base + 0);
 
