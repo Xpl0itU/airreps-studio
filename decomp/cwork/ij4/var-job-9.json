@@ -1,0 +1,25 @@
+{
+ "comment": "Task IJ4 variant batch 9 (2 re-gates after transcription fixes + 2 new)",
+ "records": [
+  {
+   "address": "0x0820c6c8",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij4/variants/0x0820c6c8.c"
+  },
+  {
+   "address": "0x0833cd94",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij4/variants/0x0833cd94.c"
+  },
+  {
+   "address": "0x0836382c",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij4/variants/0x0836382c.c"
+  },
+  {
+   "address": "0x082433ca",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij4/variants/0x082433ca.c"
+  }
+ ]
+}
