@@ -1,29 +1,16 @@
 /*
  * app_fn_08361094 -- S865 stock function at 0x08361094.
  *
- * C conversion (Task GU, 2026-12-25) -- promoted to C-semantic
- * under the no-assembly rule. Acceptance is behavioural
- * equivalence on the emulator differential runner, NOT byte
- * identity.
- * Proof (ae2_probe VMA runner via the wired ae2run daemon,
- * formed-input cases, fresh Task GU run, 2026-12-25): this
- * record entered Task GU in the coverage-partial successor
- * pool (a diagnosed stay of an earlier tranche).
- * Formed-input generation (tools/ft_formed.py +
- * tools/gi_formed.py, with the Task FW build fixes, the
- * Task FY compare fixes, Task FZ joint steering and the
- * Task GI steering-vocabulary extensions enabled): the
- * input structure was derived from the function's own
- * instruction stream (7 pointer-arg accesses, 1 arg fields, 0 global fields); 29 formed
- * cases completed on the original and compared identical
- * on the candidate (r0, r4-r11, SP, non-stack memory);
- * cases where the original faulted or did not return
- * were discarded as malformed, never counted. Block
- * coverage 6/6 (full).
- * Joint steering drew 1 case(s) under the extended search (depth 12, budget 48).
- * Candidate generated locally by tools/gen_band.py (sim backend);
- * source of record for the proof is
- * cwork/fp-band1/sim/fn_08361094__08361094.c.
+ * Task IJ6 (2026-12-28) readability rewrite of the shipped
+ * gen_band register-machine render: behaviour transcribed
+ * block by block. The render has no frame use beyond the
+ * standard prologue. The value is encoded into two bytes
+ * at out: up to 0x3BFC3 it is divided by 30, in the middle
+ * range the remainder over 0x258000 is divided by 0x12C
+ * with the 0x20 marker bit (and bit 6 when the value
+ * exceeds 0x258000), and above 0x4AFED4 the first byte is
+ * zeroed and the value returned unchanged. a2/a3 are
+ * unused and stay neutral (2 neutral parameters).
  */
 #include <stdint.h>
 #include <stddef.h>
@@ -56,85 +43,29 @@ static inline __attribute__((always_inline)) uint32_t sh_ror(uint32_t v, uint32_
     m = n & 31u;
     if (m == 0) { _shc = (int)((v >> 31) & 1u); return v; }
     v = (v >> m) | (v << (32 - m)); _shc = (int)((v >> 31) & 1u); return v; }
-uint32_t fn_08361094(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t fn_08361094(uint32_t value, uint32_t out, uint32_t a2, uint32_t a3)
 {
-    uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
-    uint32_t r4 = 0;
-    uint32_t r5 = 0;
-    uint32_t r6 = 0;
-    uint32_t r7 = 0;
-    uint32_t r8 = 0;
-    uint32_t r9 = 0;
-    uint32_t r10 = 0;
-    uint32_t r11 = 0;
-    uint32_t r12 = 0;
-    uint32_t lr_ = 0, _res = 0;
-    uintptr_t _ea = 0; (void)_ea;
-    int fN = 0, fZ = 0, fC = 0, fV = 0;
-    int fpN = 0, fpZ = 0, fpC = 0, fpV = 0;
-    uint8_t _frame[2048];
-    for (volatile uint8_t *_p = _frame; _p < _frame + 1024; _p++) *_p = 0;
-    (void)_frame; (void)lr_;
-    goto L08361094;
-L08361094:
-    r3 = 0x0003BFC3u;
-    { int64_t _d = (int64_t)(r0) - (r3);
-      _res = (uint32_t)_d; fC = (_d >= 0);
-      fV = (int)((((r0) ^ (r3)) & ((r0) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    if ((fC && !fZ)) goto L083610b2;
-L0836109a:
-    r3 = 0x0000001Eu;
-    _res = r3;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r0 = r3 ? (r0 / r3) : 0;
-    *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r1)) = (uint8_t)r0;
-    r0 = (r0 >> 8) & 0x0000001Fu;
-L083610a6:
-    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r1 + 1));
-    r3 = (r3 & ~0x0000007Fu);
-    r0 = (r0 | r3);
-    _res = r0;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r1 + 1)) = (uint8_t)r0;
-    return r0;
-L083610b2:
-    r3 = 0x004AFED4u;
-    { int64_t _d = (int64_t)(r0) - (r3);
-      _res = (uint32_t)_d; fC = (_d >= 0);
-      fV = (int)((((r0) ^ (r3)) & ((r0) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    if ((fC && !fZ)) goto L083610e6;
-L083610b8:
-    r2 = 0x00258000u;
-    { int64_t _d = (int64_t)(r0) - (0x00258000u);
-      _res = (uint32_t)_d; fC = (_d >= 0);
-      fV = (int)((((r0) ^ (0x00258000u)) & ((r0) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r3 = r2 ? (r0 / r2) : 0;
-    r3 = r0 - r2 * r3;
-    r2 = 0x0000012Cu;
-    r3 = r2 ? (r3 / r2) : 0;
-    *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r1)) = (uint8_t)r3;
-    r3 = (r3 >> 8) & 0x0000001Fu;
-    r3 = (r3 | 0x00000020u);
-    /* ite: IT block — the arm conditions below evaluate against the live flags (Task DY) */
-    if ((!fC || fZ)) {
-        r0 = 0x00000000u;
+    (void)a2; (void)a3;
+    volatile uint8_t *o = (volatile uint8_t *)(uintptr_t)out;
+    if (value > 0x4AFED4u) {
+        o[0] = 0;
+        o[1] = (uint8_t)(o[1] & ~0x1Fu);
+        return value;
     }
-    if ((fC && !fZ)) {
-        r0 = 0x00000001u;
+    uint32_t v;
+    if (value > 0x3BFC3u) {
+        uint32_t rem = value - 0x258000u * (value / 0x258000u);
+        uint32_t q = rem / 0x12Cu;
+        o[0] = (uint8_t)q;
+        v = ((q >> 8) & 0x1Fu) | 0x20u;
+        if (value > 0x258000u)
+            v |= 0x40u;
+    } else {
+        uint32_t q = value / 30u;
+        o[0] = (uint8_t)q;
+        v = (q >> 8) & 0x1Fu;
     }
-    r0 = (r3 | sh_lsl(r0, 6u));
-    goto L083610a6;
-L083610e6:
-    r3 = 0x00000000u;
-    _res = r3;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r1)) = (uint8_t)r3;
-    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r1 + 1));
-    r3 = (r3 & ~0x0000001Fu);
-    *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r1 + 1)) = (uint8_t)r3;
-    return r0;
-    return r0;
+    uint32_t merged = v | (o[1] & ~0x7Fu);
+    o[1] = (uint8_t)merged;
+    return merged;
 }
