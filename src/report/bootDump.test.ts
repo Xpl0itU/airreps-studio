@@ -34,6 +34,7 @@ function max(info: Record<string, unknown> = {}, dropsAt = Infinity) {
       fotaCompany: "H22_cc pro max",
       fotaModule: "AB1561M",
       firmwareVersion: "152.6.22.33",
+      serial: "TESTSERIAL01",
       ...info,
     },
   } as unknown as Session;
@@ -92,6 +93,12 @@ describe("what a report can read from the earbuds", () => {
     const third = max();
     expect((await form.readBootDump(third.session, signal, () => {}))!.blob.size).toBe(0x131000);
     expect(third.pages).toEqual([]);
+    // Another headset, or one that does not say which it is, is read from the start.
+    for (const serial of ["TESTSERIAL02", null]) {
+      const next = max({ serial });
+      await form.readBootDump(next.session, signal, () => {});
+      expect([next.pages[0], next.pages.length], String(serial)).toEqual([0, 0x1310]);
+    }
     // Another version starts at the beginning and has no use for it.
     const other = max({ firmwareVersion: "152.6.22.131" });
     expect((await form.readBootDump(other.session, signal, () => {}))!.blob.size).toBe(0x13000);

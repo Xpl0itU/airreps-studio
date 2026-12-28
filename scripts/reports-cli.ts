@@ -24,6 +24,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { isFirmwareWanted } from "../src/report/bootDump";
 import { forTerminal } from "../src/report/plainText";
 import {
   FIXED_IN_PATTERN,
@@ -377,6 +378,15 @@ async function cmdAnswer(config: { api: string; token: string }, id: string, ans
   const questions = knownQuestions(asked);
   if (answer === "needs-answer" && questions.length !== asked.length) {
     throw new CliError(`Say what to ask for: --ask with one or more of ${SENDER_QUESTIONS.join(",")}`);
+  }
+  if (questions.includes("firmware")) {
+    const { payload } = await callJson<{ payload: ReportPayload }>(config, "GET", `/admin/reports/${id}`);
+    const { fotaCompany, primary } = payload.diagnostics.device?.firmware ?? {};
+    if (!isFirmwareWanted(fotaCompany, primary)) {
+      throw new CliError("Studio does not offer to send the firmware of this version. See WANTED_FIRMWARE in src/report/bootDump.ts.");
+    }
+    // A Studio from before 2.4.3 does not know this question. It then asks for a reload instead.
+    if (!questions.includes("newest")) questions.push("newest");
   }
   const { report } = await callJson<{ report: ReportRow }>(config, "PATCH", `/admin/reports/${id}`, {
     answer: answer === "none" ? null : answer,

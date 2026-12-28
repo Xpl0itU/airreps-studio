@@ -1300,7 +1300,8 @@ export const IT: Dictionary = {
   "report.codeHint":
     "Perché l’iPhone si colleghi a questa versione serve una correzione apposita, che si può creare solo dal firmware di cuffie come le tue. Quando invii la segnalazione, Studio legge i primi {size} della memoria. Ci vogliono circa 5 minuti e non viene modificato nulla. Questi dati non contengono numeri di serie né impostazioni. Tieni aperta questa pagina e le cuffie vicino al computer.",
   "report.codeStopped":
-    "Non è stato possibile leggere il firmware fino alla fine, quindi non è stato inviato nulla. Se le cuffie si sono scollegate, chiudi questo modulo e collegale di nuovo. Poi invia ancora: Studio riprende da dove si era fermato.",
+    "Il firmware non è stato letto fino alla fine, quindi non è stato inviato nulla. Se le cuffie si sono scollegate, chiudi questo modulo e collegale di nuovo. Poi invia ancora: Studio riprende da dove si era fermato.",
+  "report.codeNoRoom": "La segnalazione è arrivata, ma sul server non c’era spazio per il firmware. Riprova domani.",
   "report.privacy":
     "Solo chi gestisce AirReps Studio può leggere la tua segnalazione. Viene conservata in modo riservato ed eliminata dopo {days} giorni.",
   "report.send": "Invia segnalazione",
@@ -4997,7 +4998,7 @@ export const IT: Dictionary = {
     "Ricarica questa pagina per avere la versione più recente di Studio. Succede ancora?",
   "reports2.ask.screenshot": "Puoi aggiungere uno screenshot o una foto di quello che vedi?",
   "reports2.ask.firmware":
-    "Puoi inviarci il firmware? Collega le cuffie e spunta qui sotto «Includi il firmware di queste cuffie». La correzione per la tua versione si può creare solo da lì.",
+    "La correzione per la tua versione si può creare solo dal suo firmware. Puoi inviarcelo? Se le cuffie non sono connesse, chiudi questa finestra e connettile. Poi invia altri dettagli con “Includi il firmware di queste cuffie” spuntato.",
   "reports2.more.about": "A proposito della tua segnalazione {id}",
   "reports2.more.label": "La tua risposta",
   "reports2.more.hint": "Bastano poche parole. Puoi scrivere nella tua lingua.",

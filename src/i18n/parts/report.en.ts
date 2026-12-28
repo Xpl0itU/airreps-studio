@@ -86,7 +86,8 @@ export const REPORT_EN = {
   "report.codeHint":
     "Your iPhone needs a fix for this version, and it can only be built from the firmware on a headset like yours. When you send the report, Studio reads the first {size} of the memory. That takes about 5 minutes and changes nothing. It holds no serial number or settings. Keep this page open and the headset next to the computer.",
   "report.codeStopped":
-    "The firmware could not be read to the end, so nothing was sent. If the headset dropped out, close this form and connect again. Then send once more: Studio goes on where it stopped.",
+    "The firmware was not read to the end, so nothing was sent. If the headset dropped out, close this form and connect again. Then send once more: Studio goes on where it stopped.",
+  "report.codeNoRoom": "The report arrived, but the server had no room for the firmware. Please try once more tomorrow.",
 
   "report.privacy":
     "Only the maintainers of AirReps Studio can read your report. It is stored privately and deleted after {days} days.",

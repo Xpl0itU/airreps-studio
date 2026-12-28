@@ -1272,6 +1272,7 @@ export const VI: Dictionary = {
     "Để iPhone kết nối được với phiên bản này cần một bản sửa riêng, và chỉ có thể tạo bản đó từ firmware trên tai nghe giống của bạn. Khi bạn gửi báo cáo, Studio đọc {size} đầu tiên trong bộ nhớ. Việc này mất khoảng 5 phút và không thay đổi gì. Dữ liệu này không chứa số sê-ri hay cài đặt. Hãy giữ trang này mở và để tai nghe cạnh máy tính.",
   "report.codeStopped":
     "Chưa đọc hết firmware nên chưa gửi gì cả. Nếu tai nghe bị ngắt kết nối, hãy đóng biểu mẫu này và kết nối lại. Sau đó gửi lần nữa: Studio sẽ tiếp tục từ chỗ đã dừng.",
+  "report.codeNoRoom": "Chúng tôi đã nhận được báo cáo, nhưng máy chủ không còn chỗ để lưu firmware. Vui lòng thử lại vào ngày mai.",
   "report.privacy":
     "Chỉ những người phụ trách AirReps Studio mới đọc được báo cáo của bạn. Báo cáo được lưu riêng tư và được xóa sau {days} ngày.",
   "report.send": "Gửi báo cáo",
@@ -4870,7 +4871,7 @@ export const VI: Dictionary = {
   "reports2.ask.screenshot":
     "Bạn có thể thêm ảnh chụp màn hình, hoặc ảnh chụp những gì bạn thấy không?",
   "reports2.ask.firmware":
-    "Bạn có thể gửi firmware cho chúng tôi không? Hãy kết nối tai nghe rồi đánh dấu “Gửi kèm firmware của tai nghe này” bên dưới. Bản sửa cho phiên bản của bạn chỉ có thể được tạo từ firmware đó.",
+    "Bản sửa cho phiên bản của bạn chỉ có thể được tạo từ firmware của nó. Bạn có thể gửi firmware cho chúng tôi không? Nếu tai nghe chưa kết nối, hãy đóng cửa sổ này và kết nối. Sau đó gửi thêm chi tiết và đánh dấu “Gửi kèm firmware của tai nghe này”.",
   "reports2.more.about": "Về báo cáo {id} của bạn",
   "reports2.more.label": "Câu trả lời của bạn",
   "reports2.more.hint": "Vài từ là đủ. Bạn có thể viết bằng tiếng Việt.",

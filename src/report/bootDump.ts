@@ -10,6 +10,10 @@ import type { ReportAttachment } from "./submit";
  */
 const WANTED_FIRMWARE = [{ company: "H22_cc pro max", version: "152.6.22.33", length: 0x131000 }] as const;
 
+/** Whether we need the firmware itself of this board and version. */
+export const isFirmwareWanted = (company: unknown, version: unknown): boolean =>
+  WANTED_FIRMWARE.some((f) => f.company === company && f.version === version);
+
 /** What a report can bring along from the memory of the earbuds. */
 export interface ReportDump extends Pick<DumpPreset, "startAddr" | "length"> {
   /** The start-up area, or everything up to the end of the firmware. */
@@ -22,11 +26,13 @@ export const DUMP_TEXT = {
     label: "report.dumpLabel",
     hint: "report.dumpHint",
     reading: "report.readingDump",
+    noRoom: "reports2.sent.noDump",
   },
   firmware: {
     label: "report.codeLabel",
     hint: "report.codeHint",
     reading: "report.readingCode",
+    noRoom: "report.codeNoRoom",
   },
 } as const satisfies Record<ReportDump["part"], Record<string, MessageKey>>;
 
@@ -50,8 +56,9 @@ export function bootDumpNote({ startAddr, length }: Pick<ReportDump, "startAddr"
 /**
  * As much of the firmware as was read, until the page is closed. It takes minutes, so a dropped
  * connection or a server that does not answer must not cost all of it: the next try goes on here.
+ * Only for the same headset, and never for one that gives no serial number.
  */
-let kept: { version: string | null; bytes: Uint8Array } | null = null;
+let kept: { from: string; bytes: Uint8Array } | null = null;
 
 /** Reads the area. Read-only. Null when there is nothing to read any more. */
 export async function readBootDump(
@@ -61,14 +68,14 @@ export async function readBootDump(
 ): Promise<ReportAttachment | null> {
   const preset = bootDumpPreset(session);
   if (session?.chipset !== "yfy" || !preset) return null;
-  const version = session.info.firmwareVersion;
-  const resumes = preset.part === "firmware";
-  const before = resumes && kept?.version === version ? kept.bytes : new Uint8Array(0);
+  const { serial, firmwareVersion } = session.info;
+  const from = preset.part === "firmware" && serial ? `${serial} ${firmwareVersion}` : null;
+  const before = from !== null && kept?.from === from ? kept.bytes : new Uint8Array(0);
   const withBefore = (more: Uint8Array) => {
     const bytes = new Uint8Array(before.length + more.length);
     bytes.set(before);
     bytes.set(more, before.length);
-    if (resumes) kept = { version, bytes };
+    if (from !== null) kept = { from, bytes };
     return bytes;
   };
   let bytes = before;

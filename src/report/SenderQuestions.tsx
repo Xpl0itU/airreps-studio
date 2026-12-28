@@ -13,10 +13,12 @@ const QUESTION: Record<SenderQuestion, MessageKey> = {
 /** What we would like to know about a report. */
 export function SenderQuestions({ questions = [], id }: { questions?: readonly SenderQuestion[]; id?: string }) {
   const { t } = useI18n();
-  if (questions.length === 0) return null;
+  // An older Studio does not know `firmware`, so it is asked together with `newest`. This one is new enough.
+  const shown = questions.includes("firmware") ? questions.filter((q) => q !== "newest") : questions;
+  if (shown.length === 0) return null;
   return (
     <ul id={id} className="report-questions">
-      {questions.map((question) => (
+      {shown.map((question) => (
         <li key={question}>{t(QUESTION[question])}</li>
       ))}
     </ul>

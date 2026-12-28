@@ -1306,7 +1306,8 @@ export const ES: Dictionary = {
   "report.codeHint":
     "Para que el iPhone se conecte con esta versión hace falta una corrección propia, y solo se puede crear a partir del firmware de unos auriculares como los tuyos. Al enviar el informe, Studio lee los primeros {size} de la memoria. Tarda unos 5 minutos y no cambia nada. Esa parte no contiene ningún número de serie ni ajustes. Deja esta página abierta y los auriculares junto a la computadora.",
   "report.codeStopped":
-    "No se pudo leer el firmware hasta el final, así que no se envió nada. Si los auriculares se desconectaron, cierra este formulario y vuelve a conectarlos. Luego envía otra vez: Studio sigue donde se quedó.",
+    "El firmware no se leyó hasta el final, así que no se envió nada. Si los auriculares se desconectaron, cierra este formulario y vuelve a conectarlos. Luego envía otra vez: Studio sigue donde se quedó.",
+  "report.codeNoRoom": "El informe llegó, pero el servidor no tenía espacio para el firmware. Vuelve a intentarlo mañana.",
   "report.privacy":
     "Solo quienes mantienen AirReps Studio pueden leer tu informe. Se guarda en privado y se elimina después de {days} días.",
   "report.send": "Enviar informe",
@@ -4996,7 +4997,7 @@ export const ES: Dictionary = {
     "Recarga esta página para tener la versión más nueva de Studio. ¿Sigue pasando?",
   "reports2.ask.screenshot": "¿Puedes añadir una captura de pantalla o una foto de lo que ves?",
   "reports2.ask.firmware":
-    "¿Puedes enviarnos el firmware? Conecta los auriculares y marca abajo «Incluir el firmware de estos auriculares». La corrección para tu versión solo se puede crear a partir de él.",
+    "La corrección para tu versión solo se puede crear a partir de su firmware. ¿Nos lo puedes enviar? Si los auriculares no están conectados, cierra esta ventana y conéctalos. Luego envía más detalles con “Incluir el firmware de estos auriculares” marcado.",
   "reports2.more.about": "Sobre tu informe {id}",
   "reports2.more.label": "Tu respuesta",
   "reports2.more.hint": "Con unas pocas palabras basta. Puedes escribir en tu idioma.",

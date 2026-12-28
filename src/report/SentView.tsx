@@ -4,6 +4,7 @@ import { Button } from "../components/ui";
 import { useI18n, type MessageKey } from "../i18n";
 import { useSession } from "../session";
 import { copyText } from "../util";
+import { DUMP_TEXT, type ReportDump } from "./bootDump";
 import { CATEGORY_UI } from "./categories";
 import { REPORT_RETENTION_DAYS, type AttachmentKind, type ReportCategory } from "./schema";
 import { useCopied } from "./useCopied";
@@ -15,13 +16,14 @@ export interface SentReport {
   remembered: boolean;
   /** Files the server had no room for. */
   dropped: AttachmentKind[];
+  /** What was read from the earbuds for it. */
+  dumped: ReportDump["part"];
   /** The start-up data could not be read from the earbuds. The report itself says why. */
   dumpFailed: boolean;
 }
 
-const DROPPED: Record<AttachmentKind, MessageKey> = {
+const DROPPED: Record<Exclude<AttachmentKind, "bootdump">, MessageKey> = {
   screenshot: "reports2.sent.noScreenshot",
-  bootdump: "reports2.sent.noDump",
   measurement: "reports2.sent.noMeasurement",
 };
 
@@ -53,7 +55,7 @@ export function SentView({
     else toast({ tone: "warning", title: t("common.clipboardBlocked") });
   };
   const warnings = [
-    ...sent.dropped.map((kind) => t(DROPPED[kind])),
+    ...sent.dropped.map((kind) => t(kind === "bootdump" ? DUMP_TEXT[sent.dumped].noRoom : DROPPED[kind])),
     ...(sent.dumpFailed ? [t("report.dumpFailedNote")] : []),
   ];
 
