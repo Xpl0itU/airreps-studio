@@ -5,10 +5,11 @@
  * gen_band register-machine render: behaviour transcribed
  * block by block. The render's frame spill slots are dead,
  * so no frame is retained. It runs ext_081da740, then
- * combines the record's +4/+8/+12 words: when +4 <= +8
- * it stores (+12 + +4 - +8) at a1 and (2 * +8 - +4) at
- * a2; otherwise it stores (+12 + +4) at a1 and the
- * ext_081da740 result at a2. Returns the
+ * combines the record's +4/+8/+12 words: when +8 <= +4
+ * it stores (+12 + +4 - +8) at a1 and computes
+ * (2 * +8 - +4); otherwise it stores (+12 + +4) at a1
+ * and computes (+8 - +4). At a2 it stores the smaller of
+ * that value and the ext_081da740 result. Returns the
  * ext_081da740 result.
  * Proof is the fw-opt adjudication of this source (see
  * RESULTS-IJ6 / adjudication-ij6.json).
@@ -51,12 +52,14 @@ uint32_t fn_081da798(uint32_t rec, uint32_t out1, uint32_t out2, uint32_t arg3)
     uint32_t v = ext_081da740(rec, out1, out2, arg3);
     uint32_t w4 = *(volatile uint32_t *)(uintptr_t)(rec + 4);
     uint32_t w12 = *(volatile uint32_t *)(uintptr_t)(rec + 12);
-    if (w4 <= w8) {
+    uint32_t r3;
+    if (w8 <= w4) {
         *(volatile uint32_t *)(uintptr_t)out1 = w12 + (w4 - w8);
-        *(volatile uint32_t *)(uintptr_t)out2 = (w8 << 1) - w4;
+        r3 = (w8 << 1) - w4;
     } else {
         *(volatile uint32_t *)(uintptr_t)out1 = w12 + w4;
-        *(volatile uint32_t *)(uintptr_t)out2 = v;
+        r3 = w8 - w4;
     }
+    *(volatile uint32_t *)(uintptr_t)out2 = (r3 <= v) ? r3 : v;
     return v;
 }
