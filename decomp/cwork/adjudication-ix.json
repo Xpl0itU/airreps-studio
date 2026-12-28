@@ -1,0 +1,52 @@
+{
+ "0x081eaea8": {
+  "census_row": true,
+  "source": "src/rust/init_entry_table__081eaea8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IX idiom standard v2 (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): v2 restatement holds the current port's freshly measured standing exactly (baseline C-semantic, 103 comparable, 0 failures, blocks 4/4, 104 B; variant C-semantic, 103 comparable, 0 failures, blocks 4/4, 114 B; delta +10 B); lines 38 -> 58, unsafe blocks 2 -> 3, lines inside unsafe 9 -> 10; source is the Task IX v2 restatement of the shipped Rust port (state-block user)"
+ },
+ "0x082476bc": {
+  "census_row": true,
+  "source": "src/rust/gather_copy_records__082476bc.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IX idiom standard v2 (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): v2 restatement holds the current port's freshly measured standing exactly (baseline C-semantic, 30 comparable, 0 failures, blocks 6/6, 110 B; variant C-semantic, 30 comparable, 0 failures, blocks 6/6, 158 B; delta +48 B); lines 44 -> 72, unsafe blocks 3 -> 3, lines inside unsafe 8 -> 3; source is the Task IX v2 restatement of the shipped Rust port (buffer copier)"
+ },
+ "0x0823abf4": {
+  "census_row": true,
+  "source": "src/rust/find_entry_by_key__0823abf4.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IX idiom standard v2 (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): v2 restatement holds the current port's freshly measured standing exactly (baseline C-semantic, 103 comparable, 0 failures, blocks 9/9, 62 B; variant C-semantic, 103 comparable, 0 failures, blocks 9/9, 98 B; delta +36 B); lines 36 -> 68, unsafe blocks 3 -> 3, lines inside unsafe 3 -> 5; source is the Task IX v2 restatement of the shipped Rust port (lookup)"
+ },
+ "0x081e05d8": {
+  "census_row": true,
+  "source": "src/rust/fn_081e05d8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IX idiom standard v2 (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): v2 restatement holds the current port's freshly measured standing exactly (baseline C-semantic, 105 comparable, 0 failures, blocks 20/20, 370 B; variant C-semantic, 105 comparable, 0 failures, blocks 20/20, 364 B; delta -6 B); lines 98 -> 132, unsafe blocks 1 -> 11, lines inside unsafe 70 -> 29; source is the Task IX v2 restatement of the shipped Rust port (raw-port-era + flag-word user)"
+ },
+ "0x0821480c": {
+  "census_row": true,
+  "source": "src/rust/find_free_slot__0821480c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IX idiom standard v2 (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): v2 restatement holds the current port's freshly measured standing exactly (baseline C-semantic, 131 comparable, 0 failures, blocks 8/8, 64 B; variant C-semantic, 131 comparable, 0 failures, blocks 8/8, 82 B; delta +18 B); lines 41 -> 42, unsafe blocks 1 -> 2, lines inside unsafe 16 -> 4; source is the Task IX v2 restatement of the shipped Rust port (flag-byte table probe)"
+ },
+ "0x0820c358": {
+  "census_row": true,
+  "source": "src/rust/build_and_send_message__0820c358.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IX idiom standard v2 (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): v2 restatement holds the current port's freshly measured standing exactly (baseline C-semantic, 103 comparable, 0 failures, blocks 4/4, 166 B; variant C-semantic, 103 comparable, 0 failures, blocks 4/4, 182 B; delta +16 B); lines 57 -> 82, unsafe blocks 1 -> 5, lines inside unsafe 23 -> 22; source is the Task IX v2 restatement of the shipped Rust port (message builder (safe-array showcase))"
+ },
+ "0x081ecfe8": {
+  "census_row": true,
+  "source": "src/rust/checked_decrement_word__081ecfe8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IX idiom standard v2 (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): v2 restatement holds the current port's freshly measured standing exactly (baseline C-semantic, 29 comparable, 0 failures, blocks 11/11, 60 B; variant C-semantic, 29 comparable, 0 failures, blocks 11/11, 62 B; delta +2 B); lines 36 -> 54, unsafe blocks 2 -> 2, lines inside unsafe 5 -> 5; source is the Task IX v2 restatement of the shipped Rust port (micro: Option helper + ?)"
+ },
+ "0x082e5cb0": {
+  "census_row": true,
+  "source": "src/rust/fn_082e5cb0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IX idiom standard v2 (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): v2 restatement holds the current port's freshly measured standing exactly (baseline C-semantic, 79 comparable, 0 failures, blocks 3/3, 354 B; variant C-semantic, 79 comparable, 0 failures, blocks 3/3, 354 B; delta +0 B); lines 92 -> 163, unsafe blocks 1 -> 20, lines inside unsafe 65 -> 44; source is the Task IX v2 restatement of the shipped Rust port (raw-port-era: offset arithmetic over allocated objects)"
+ },
+ "0x0827d4c0": {
+  "census_row": true,
+  "source": "src/rust/fn_0827d4c0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IX idiom standard v2 (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): v2 restatement holds the current port's freshly measured standing exactly (baseline C-semantic, 94 comparable, 0 failures, blocks 17/17, 592 B; variant C-semantic, 94 comparable, 0 failures, blocks 17/17, 594 B; delta +2 B); lines 159 -> 205, unsafe blocks 2 -> 19, lines inside unsafe 121 -> 65; source is the Task IX v2 restatement of the shipped Rust port (raw-port-era: loop state machine)"
+ },
+ "0x081f3aa4": {
+  "census_row": true,
+  "source": "src/rust/fn_081f3aa4.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IX idiom standard v2 (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): v2 restatement holds the current port's freshly measured standing exactly (baseline C-semantic, 35 comparable, 0 failures, blocks 13/13, 384 B; variant C-semantic, 35 comparable, 0 failures, blocks 13/13, 388 B; delta +4 B); lines 124 -> 161, unsafe blocks 1 -> 15, lines inside unsafe 92 -> 27; source is the Task IX v2 restatement of the shipped Rust port (raw-port-era: duplicated write script, value-select)"
+ }
+}

@@ -42,9 +42,9 @@
    "unsafe_lines": 70
   },
   "variant": {
-   "lines": 91,
-   "unsafe_blocks": 8,
-   "unsafe_lines": 22
+   "lines": 132,
+   "unsafe_blocks": 11,
+   "unsafe_lines": 29
   }
  },
  "0x0821480c": {
@@ -66,7 +66,7 @@
    "unsafe_lines": 23
   },
   "variant": {
-   "lines": 76,
+   "lines": 82,
    "unsafe_blocks": 5,
    "unsafe_lines": 22
   }

@@ -23,24 +23,24 @@
     "secs": 100.8,
     "secs_adjudicate": 49.2
    },
-   "variant_secs": 39.1,
+   "variant_secs": 51.8,
    "variant": {
     "address": "0x081e05d8",
-    "verdict": "FAIL",
-    "formed_verdict": "FAIL",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
     "byte_identical": false,
-    "comparable": 0,
-    "failures": 79,
-    "fail_detail": "case all-zero: r0 differs",
+    "comparable": 105,
+    "failures": 0,
+    "fail_detail": null,
     "blocks_total": 20,
-    "blocks_covered": 0,
-    "cand_text_bytes": 222,
+    "blocks_covered": 20,
+    "cand_text_bytes": 364,
     "orig_bytes": 230,
-    "secs": 35.0,
-    "secs_adjudicate": 33.1
+    "secs": 46.8,
+    "secs_adjudicate": 38.9
    },
-   "decision": "discard",
-   "delta_text_bytes": -148
+   "decision": "keep",
+   "delta_text_bytes": -6
   },
   {
    "address": "0x081eaea8",
@@ -104,7 +104,25 @@
     "orig_bytes": 42,
     "secs": 92.9,
     "secs_adjudicate": 86.5
-   }
+   },
+   "variant_secs": 11.4,
+   "variant": {
+    "address": "0x081ecfe8",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 29,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 11,
+    "blocks_covered": 11,
+    "cand_text_bytes": 62,
+    "orig_bytes": 42,
+    "secs": 9.5,
+    "secs_adjudicate": 9.0
+   },
+   "decision": "keep",
+   "delta_text_bytes": 2
   },
   {
    "address": "0x081f3aa4",
@@ -127,7 +145,25 @@
     "orig_bytes": 268,
     "secs": 107.3,
     "secs_adjudicate": 76.5
-   }
+   },
+   "variant_secs": 19.8,
+   "variant": {
+    "address": "0x081f3aa4",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 35,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 13,
+    "blocks_covered": 13,
+    "cand_text_bytes": 388,
+    "orig_bytes": 268,
+    "secs": 15.6,
+    "secs_adjudicate": 14.9
+   },
+   "decision": "keep",
+   "delta_text_bytes": 4
   },
   {
    "address": "0x0820c358",
@@ -150,7 +186,25 @@
     "orig_bytes": 110,
     "secs": 111.5,
     "secs_adjudicate": 109.8
-   }
+   },
+   "variant_secs": 37.3,
+   "variant": {
+    "address": "0x0820c358",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 103,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 4,
+    "blocks_covered": 4,
+    "cand_text_bytes": 182,
+    "orig_bytes": 110,
+    "secs": 35.1,
+    "secs_adjudicate": 30.2
+   },
+   "decision": "keep",
+   "delta_text_bytes": 16
   },
   {
    "address": "0x0821480c",
@@ -173,7 +227,25 @@
     "orig_bytes": 50,
     "secs": 118.9,
     "secs_adjudicate": 117.7
-   }
+   },
+   "variant_secs": 55.6,
+   "variant": {
+    "address": "0x0821480c",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 131,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 8,
+    "blocks_covered": 8,
+    "cand_text_bytes": 82,
+    "orig_bytes": 50,
+    "secs": 48.0,
+    "secs_adjudicate": 46.9
+   },
+   "decision": "keep",
+   "delta_text_bytes": 18
   },
   {
    "address": "0x0823abf4",
@@ -278,7 +350,25 @@
     "orig_bytes": 356,
     "secs": 56.1,
     "secs_adjudicate": 53.5
-   }
+   },
+   "variant_secs": 34.4,
+   "variant": {
+    "address": "0x0827d4c0",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 94,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 17,
+    "blocks_covered": 17,
+    "cand_text_bytes": 594,
+    "orig_bytes": 356,
+    "secs": 31.2,
+    "secs_adjudicate": 29.9
+   },
+   "decision": "keep",
+   "delta_text_bytes": 2
   },
   {
    "address": "0x082e5cb0",
@@ -301,7 +391,25 @@
     "orig_bytes": 268,
     "secs": 226.4,
     "secs_adjudicate": 212.3
-   }
+   },
+   "variant_secs": 29.6,
+   "variant": {
+    "address": "0x082e5cb0",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 79,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 3,
+    "blocks_covered": 3,
+    "cand_text_bytes": 354,
+    "orig_bytes": 268,
+    "secs": 25.2,
+    "secs_adjudicate": 24.1
+   },
+   "decision": "keep",
+   "delta_text_bytes": 0
   }
  ]
 }
