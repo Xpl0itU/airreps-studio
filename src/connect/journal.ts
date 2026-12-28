@@ -30,6 +30,8 @@ export interface Journal {
   tried: MessageKey[];
   /** Whether the earbuds were in the device list, for the lists of each transport. */
   listed: Partial<Record<ConnectTransport, boolean>>;
+  /** The step on the screen that ends this page. Once Studio is opened again, it was done. */
+  closing?: MessageKey;
 }
 
 const KEY = "airreps.connectJournal";
@@ -48,7 +50,8 @@ function load(): Journal {
     const v = JSON.parse(window.localStorage.getItem(KEY) ?? "null") as (Partial<Journal> & { at?: number }) | null;
     if (v && typeof v.at === "number" && Array.isArray(v.attempts) && Array.isArray(v.tried)) {
       lastUpdate = v.at;
-      return { attempts: v.attempts, tried: v.tried, listed: v.listed ?? {} };
+      const tried = v.closing && !v.tried.includes(v.closing) ? [...v.tried, v.closing] : v.tried;
+      return { attempts: v.attempts, tried, listed: v.listed ?? {} };
     }
   } catch {
     // Storage blocked or damaged: start over.
@@ -83,6 +86,15 @@ export function noteAttempt(attempt: Attempt): void {
 export function noteTried(step: MessageKey): void {
   const j = readJournal();
   if (!j.tried.includes(step)) update({ ...j, tried: [...j.tried, step] });
+}
+
+/**
+ * A step that stops the browser is on the screen, or no longer. Nobody can press "Done" there, the
+ * page is gone by then.
+ */
+export function noteClosing(step: MessageKey | undefined): void {
+  const j = readJournal();
+  if (j.closing !== step) update({ ...j, closing: step });
 }
 
 /** Back to this step. */

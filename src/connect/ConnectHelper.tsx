@@ -12,9 +12,9 @@ import {
 import { openReport } from "../report/store";
 import { useSession, type ConnectFailure } from "../session";
 import { BridgeSetupSteps, BridgeUpdateSteps, CopyableValue } from "./BridgeSteps";
-import { BRIDGE_STEP, VERDICT_SEEN, type HelperCard } from "./helper";
+import { BRIDGE_STEP, CLOSES_PAGE, VERDICT_SEEN, type HelperCard } from "./helper";
 import { ignoreDoubleTap } from "../navigation";
-import { describeJournal, forgetTried, noteListed, noteTried, readJournal, restartSteps } from "./journal";
+import { describeJournal, forgetTried, noteClosing, noteListed, noteTried, readJournal, restartSteps } from "./journal";
 import { OtherDevice } from "./OtherDevice";
 import { STEP_LOOK } from "./steps";
 import { useConnectAction } from "./useConnectAction";
@@ -81,6 +81,8 @@ export function ConnectHelper({
   const { bridgeDetected, setModelsOpen } = useSession();
   const { t } = useI18n();
   const { run, disabled, repeats, icon, label } = useConnectAction(failure);
+  const closing = card.kind === "step" && CLOSES_PAGE.includes(card.step) ? card.step : undefined;
+  useEffect(() => noteClosing(closing), [closing]);
 
   /** The one thing to do next. */
   const main = (action: ConnectAction, text: MessageKey = label[action], done?: MessageKey) => (

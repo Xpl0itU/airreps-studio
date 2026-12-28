@@ -99,6 +99,9 @@ function actionFor(step: MessageKey, transport: ConnectTransport, actions: Conne
   return onceMore && actions.includes("known") && !NEEDS_LIST.includes(step) ? "known" : action;
 }
 
+/** Steps that end this page, so that their own button may never be pressed. */
+export const CLOSES_PAGE: readonly MessageKey[] = ["guide.androidRestart", "connect2.iosRestartBluefy"];
+
 export function listWasOpen(reason: ConnectFailureReason): boolean {
   return reason === "picker-dismissed" || reason === "ble-nothing-found";
 }

@@ -7,7 +7,7 @@ import {
   type HostOs,
 } from "../lib/connectGuidance";
 import { BRIDGE_STEP, VERDICT_SEEN, helperCard, offerOtherDevice, type HelperCard } from "./helper";
-import { clearJournal, KEEP_MS, describeJournal, forgetTried, noteAttempt, noteListed, noteTried, readJournal, restartSteps, type Attempt } from "./journal";
+import { clearJournal, KEEP_MS, describeJournal, forgetTried, noteAttempt, noteClosing, noteListed, noteTried, readJournal, restartSteps, type Attempt } from "./journal";
 import { STEP_LOOK } from "./steps";
 import { likelyUnsupported } from "./verdict";
 
@@ -385,6 +385,23 @@ describe("the journal", () => {
     const fresh = await import("./journal");
     expect(fresh.readJournal().attempts).toHaveLength(1);
     expect(fresh.readJournal().tried).toEqual(["connect2.iosReload"]);
+  });
+
+  it("counts a step that stops the browser as done once Studio is opened again", async () => {
+    noteTried("guide.androidRepair");
+    noteClosing("guide.androidRestart");
+    // Still on the screen: not done yet.
+    expect(readJournal().tried).toEqual(["guide.androidRepair"]);
+    for (let opened = 0; opened < 2; opened++) {
+      vi.resetModules();
+      const fresh = await import("./journal");
+      expect(fresh.readJournal().tried).toEqual(["guide.androidRepair", "guide.androidRestart"]);
+      expect(fresh.describeJournal(fresh.readJournal())).toContain("steps done: androidRepair, androidRestart");
+    }
+    // Another step took its place, so opening Studio again says nothing about it.
+    noteClosing(undefined);
+    vi.resetModules();
+    expect((await import("./journal")).readJournal().tried).toEqual(["guide.androidRepair"]);
   });
 
   it("survives a restart of the browser, but not until the next visit", async () => {
