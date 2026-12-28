@@ -1,0 +1,10 @@
+{
+ "comment": "Task IJ6 variant batch 57b (0821bf88 single-record completion; batch-57 driver compile failure was transient)",
+ "records": [
+  {
+   "address": "0x0821bf88",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij6/variants/0x0821bf88.c"
+  }
+ ]
+}
