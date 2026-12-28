@@ -72,6 +72,16 @@ pub fn write_halfword_wide(addr: u32, value: u32) {
 }
 
 #[inline(always)]
+pub fn read_frame_byte(frame: *const u8, offset: usize) -> u32 {
+    unsafe { core::ptr::read_volatile(frame.add(offset)) as u32 }
+}
+
+#[inline(always)]
+pub fn read_frame_word(frame: *const u8, offset: usize) -> u32 {
+    unsafe { core::ptr::read_volatile(frame.add(offset) as *const u32) }
+}
+
+#[inline(always)]
 pub fn write_frame_byte(frame: *mut u8, offset: usize, value: u8) {
     unsafe { core::ptr::write_volatile(frame.add(offset), value) }
 }

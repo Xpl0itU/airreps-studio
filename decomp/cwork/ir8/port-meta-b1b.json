@@ -1,0 +1,32 @@
+{
+ "0x082124a4": {
+  "file": "find_record_by_mask__082124a4.rs",
+  "symbol": "find_record_by_mask__082124a4",
+  "understanding": "full",
+  "unsafe_blocks": 1
+ },
+ "0x082156e4": {
+  "file": "fn_082156e4.rs",
+  "symbol": "fn_082156e4",
+  "understanding": "partial",
+  "unsafe_blocks": 11
+ },
+ "0x0823c6e2": {
+  "file": "fn_0823c6e2.rs",
+  "symbol": "fn_0823c6e2",
+  "understanding": "partial",
+  "unsafe_blocks": 6
+ },
+ "0x082a56b0": {
+  "file": "fn_082a56b0.rs",
+  "symbol": "fn_082a56b0",
+  "understanding": "partial",
+  "unsafe_blocks": 3
+ },
+ "0x082bd16c": {
+  "file": "fn_082bd16c.rs",
+  "symbol": "fn_082bd16c",
+  "understanding": "partial",
+  "unsafe_blocks": 2
+ }
+}
