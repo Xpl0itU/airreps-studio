@@ -1,0 +1,32 @@
+{
+ "0x081f7074": {
+  "file": "alloc_first_free_slot__081f7074.rs",
+  "symbol": "alloc_first_free_slot__081f7074",
+  "understanding": "full",
+  "unsafe_blocks": 1
+ },
+ "0x0820e358": {
+  "file": "fn_0820e358.rs",
+  "symbol": "fn_0820e358",
+  "understanding": "partial",
+  "unsafe_blocks": 6
+ },
+ "0x0821e0c0": {
+  "file": "broadcast_byte_six_strided_fields__0821e0c0.rs",
+  "symbol": "broadcast_byte_six_strided_fields__0821e0c0",
+  "understanding": "full",
+  "unsafe_blocks": 1
+ },
+ "0x082596a4": {
+  "file": "fn_082596a4.rs",
+  "symbol": "fn_082596a4",
+  "understanding": "partial",
+  "unsafe_blocks": 2
+ },
+ "0x082925a4": {
+  "file": "fn_082925a4.rs",
+  "symbol": "fn_082925a4",
+  "understanding": "partial",
+  "unsafe_blocks": 13
+ }
+}

@@ -1,0 +1,14 @@
+[
+ {
+  "address": "0x0821e0c0",
+  "size": 40,
+  "source": "src/app/0821/broadcast_byte_six_strided_fields__0821e0c0.c",
+  "symbol": "broadcast_byte_six_strided_fields__0821e0c0",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij",
+  "fp_hard": false,
+  "src_sha256": "dd5bb3a2d3806abea8e6d0b1ce1729278565c87144a13f2450f4c7df5b0d1529",
+  "rs_symbol": "broadcast_byte_six_strided_fields__0821e0c0"
+ }
+]
