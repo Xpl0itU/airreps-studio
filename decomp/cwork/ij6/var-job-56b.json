@@ -1,0 +1,10 @@
+{
+ "comment": "Task IJ6 variant batch 56b (08343024 single-record completion; batch-56 driver compile failure was transient)",
+ "records": [
+  {
+   "address": "0x08343024",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij6/variants/0x08343024.c"
+  }
+ ]
+}
