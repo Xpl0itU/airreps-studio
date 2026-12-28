@@ -1,0 +1,14 @@
+[
+ {
+  "address": "0x082097c8",
+  "size": 48,
+  "source": "src/app/0820/table_find_by_halfword__082097c8.c",
+  "symbol": "table_find_by_halfword__082097c8",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij3",
+  "fp_hard": false,
+  "src_sha256": "27f523e5b5e8166f4f28dc51b12f4c9727b78e2bdb5542bccb0cdff0959013ae",
+  "rs_symbol": "table_find_by_halfword__082097c8"
+ }
+]

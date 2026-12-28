@@ -1,0 +1,49 @@
+{
+ "tool": "ir_run",
+ "rows": [
+  {
+   "address": "0x082097c8",
+   "symbol": "table_find_by_halfword__082097c8",
+   "rs_symbol": "table_find_by_halfword__082097c8",
+   "size": 48,
+   "build": "gcc13@-Os",
+   "standing": "C-semantic",
+   "tranche": "ij3",
+   "baseline_secs": 51.2,
+   "baseline": {
+    "address": "0x082097c8",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 79,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 6,
+    "blocks_covered": 6,
+    "cand_text_bytes": 72,
+    "orig_bytes": 48,
+    "secs": 43.1,
+    "secs_adjudicate": 42.0
+   },
+   "variant_secs": 46.9,
+   "variant": {
+    "address": "0x082097c8",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 79,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 6,
+    "blocks_covered": 6,
+    "cand_text_bytes": 62,
+    "orig_bytes": 48,
+    "secs": 38.2,
+    "secs_adjudicate": 37.5
+   },
+   "decision": "keep",
+   "delta_text_bytes": -10
+  }
+ ],
+ "wall_secs": 98.1
+}
