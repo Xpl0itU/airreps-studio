@@ -733,8 +733,9 @@ def main():
         # the Rust section's tail (convicted in the first ON
         # prototype: 15 of 31 newly contained entries changed
         # bytes). Victims are the entries a census-span sweep over
-        # the non-Rust set keeps, plus already-accepted Rust
-        # entries. Guard B re-checks with audited spans below.
+        # the non-Rust set keeps, plus every other Rust candidate
+        # (a container port is refused, never the port inside it).
+        # Guard B re-checks with audited spans below.
         placed_addrs = set()
         covered_end = 0
         for p in sorted((p for p in promoted if not p.get("rust")),
