@@ -1,0 +1,25 @@
+{
+ "comment": "Task IJ4 variant batch 11",
+ "records": [
+  {
+   "address": "0x08204fc4",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij4/variants/0x08204fc4.c"
+  },
+  {
+   "address": "0x08279960",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij4/variants/0x08279960.c"
+  },
+  {
+   "address": "0x08363000",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij4/variants/0x08363000.c"
+  },
+  {
+   "address": "0x08233944",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij4/variants/0x08233944.c"
+  }
+ ]
+}
