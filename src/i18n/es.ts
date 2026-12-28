@@ -1302,11 +1302,17 @@ export const ES: Dictionary = {
   "report.dumpLocked": "No disponible mientras hay una actualización en curso.",
   "report.dumpFailedNote":
     "No se pudieron leer los datos de arranque. El informe se envió sin ellos.",
+  "report.codeLabel": "Incluir el firmware de estos auriculares",
+  "report.codeHint":
+    "Para que el iPhone se conecte con esta versión hace falta una corrección propia, y solo se puede crear a partir del firmware de unos auriculares como los tuyos. Al enviar el informe, Studio lee los primeros {size} de la memoria. Tarda unos 5 minutos y no cambia nada. Esa parte no contiene ningún número de serie ni ajustes. Deja esta página abierta y los auriculares junto a la computadora.",
+  "report.codeStopped":
+    "No se pudo leer el firmware hasta el final, así que no se envió nada. Si los auriculares se desconectaron, cierra este formulario y vuelve a conectarlos. Luego envía otra vez: Studio sigue donde se quedó.",
   "report.privacy":
     "Solo quienes mantienen AirReps Studio pueden leer tu informe. Se guarda en privado y se elimina después de {days} días.",
   "report.send": "Enviar informe",
   "report.sending": "Enviando…",
   "report.readingDump": "Leyendo los datos de arranque… {percent}%",
+  "report.readingCode": "Leyendo el firmware… {percent}%",
   "report.needCategory": "Elige primero el tipo de problema.",
   "report.needDescription": "Describe en pocas palabras qué pasó.",
   "report.sentTitle": "Informe enviado",
@@ -4989,6 +4995,8 @@ export const ES: Dictionary = {
   "reports2.ask.newest":
     "Recarga esta página para tener la versión más nueva de Studio. ¿Sigue pasando?",
   "reports2.ask.screenshot": "¿Puedes añadir una captura de pantalla o una foto de lo que ves?",
+  "reports2.ask.firmware":
+    "¿Puedes enviarnos el firmware? Conecta los auriculares y marca abajo «Incluir el firmware de estos auriculares». La corrección para tu versión solo se puede crear a partir de él.",
   "reports2.more.about": "Sobre tu informe {id}",
   "reports2.more.label": "Tu respuesta",
   "reports2.more.hint": "Con unas pocas palabras basta. Puedes escribir en tu idioma.",

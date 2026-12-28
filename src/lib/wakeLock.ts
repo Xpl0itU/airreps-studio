@@ -1,5 +1,5 @@
 /**
- * Keep the screen on while a firmware update runs. A phone or laptop that locks its screen
+ * Keep the screen on while a firmware update or a long read runs. A phone or laptop that locks its screen
  * suspends the tab, and the Bluetooth link goes with it. Browsers release the lock when the
  * tab is hidden, so it is taken again when the tab comes back. Best effort: a browser
  * without the API, or one that refuses (battery saver), changes nothing.

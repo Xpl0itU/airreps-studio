@@ -44,6 +44,9 @@ An answer wins over the status, and `answer <id> none` takes it back. Closing a 
 | `steps` | What did you do, step by step, and what happened then? |
 | `newest` | Reload this page to get the newest Studio. Does it still happen? |
 | `screenshot` | Can you add a screenshot, or a photo of what you see? |
+| `firmware` | Can you send us the firmware? Connect the headset, then tick “Include the firmware of this headset” below. A fix for your version can only be built from it. |
+
+`firmware` only works for the versions in `WANTED_FIRMWARE` (`src/report/bootDump.ts`): with one of those connected, the form can send everything up to the end of the firmware instead of only the start-up area. Add a version there when nobody serves its file and it needs a build of its own.
 
 What the sender writes back is a report of its own. `show` says "Opened from: follow-up" with the ID of the first one. If you need to know more, ask on the new report.
 

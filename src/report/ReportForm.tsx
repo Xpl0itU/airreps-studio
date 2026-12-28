@@ -4,11 +4,12 @@ import { Button, ProgressBar, Select } from "../components/ui";
 import { useI18n } from "../i18n";
 import { localeInfo } from "../i18n/locales";
 import { SUPPORTED_MODELS } from "../lib/models";
+import { keepScreenAwake } from "../lib/wakeLock";
 import { modelChoice } from "../productName";
 import { useSession } from "../session";
 import { clearTesterResult } from "../testerResultStore";
 import { cx, formatBytes } from "../util";
-import { bootDumpNote, bootDumpPreset, readBootDump } from "./bootDump";
+import { DUMP_TEXT, bootDumpNote, bootDumpPreset, readBootDump } from "./bootDump";
 import { CATEGORY_UI } from "./categories";
 import { CategoryPicker } from "./CategoryPicker";
 import { REPORT_ENDPOINT, TURNSTILE_SITE_KEY } from "./config";
@@ -31,6 +32,12 @@ import { useReportDiagnostics } from "./useReportDiagnostics";
 
 /** Answers someone went past with "Send anyway". They are not shown again until a reload. */
 const passedAnswers = new Set<string>();
+
+const STOPPED = {
+  dump: "reports2.stopped.nothing",
+  upload: "reports2.stopped.maybe",
+  firmware: "report.codeStopped",
+} as const;
 
 /** The second tap of a double tap lands on whatever button has taken the place of the first one. */
 const DOUBLE_TAP_MS = 400;
@@ -68,8 +75,8 @@ export function ReportForm({
   /** Set while sending: what is happening, and how far it is when that is known. */
   const [progress, setProgress] = useState<{ step: "dump" | "upload"; percent: number } | null>(null);
   const [failure, setFailure] = useState<{ reason: SubmitFailureReason; payload: ReportPayload } | null>(null);
-  /** What was going on when "Cancel" stopped it. */
-  const [stopped, setStopped] = useState<"dump" | "upload" | null>(null);
+  /** What was going on when "Cancel" stopped it, or `firmware` when that could not be read to the end. */
+  const [stopped, setStopped] = useState<"dump" | "upload" | "firmware" | null>(null);
   const [, setPassed] = useState(0);
   const footerChangedAt = useRef(-Infinity);
   const formRef = useRef<HTMLFormElement>(null);
@@ -86,6 +93,7 @@ export function ReportForm({
     : ({ label: "report.descLabel", hint: "report.descHint", missing: "report.needDescription" } as const);
   const sending = progress !== null;
   const dumpPreset = bootDumpPreset(session);
+  const dumpText = DUMP_TEXT[dumpPreset?.part ?? "startup"];
   const sendDump = includeDump && dumpPreset !== null && !fotaLock;
 
   const source = request?.source ?? "header";
@@ -173,15 +181,24 @@ export function ReportForm({
     const attachments = [...files];
     let dumpError: string | null = null;
     if (sendDump) {
+      const letScreenSleep = keepScreenAwake();
       try {
         setProgress({ step: "dump", percent: 0 });
         const dump = await readBootDump(session, signal, (percent) => setProgress({ step: "dump", percent }));
         if (dump) attachments.push(dump);
       } catch (e) {
         dumpError = e instanceof Error ? e.message : String(e);
+      } finally {
+        letScreenSleep();
       }
       // Also when it was cancelled just as the read finished: nothing may be sent after a cancel.
       if (signal.aborted) return stop();
+      if (dumpError && dumpPreset.part === "firmware") {
+        // It is what this report is about, and the next try goes on where this one stopped.
+        reportLog.event("report.failed", dumpError);
+        setStopped("firmware");
+        return stop();
+      }
       setProgress({ step: "upload", percent: 0 });
     }
 
@@ -336,11 +353,11 @@ export function ReportForm({
                   onChange={(e) => setIncludeDump(e.target.checked)}
                 />
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[14px] font-medium">{t("report.dumpLabel")}</span>
+                  <span className="block text-[14px] font-medium">{t(dumpText.label)}</span>
                   <span id="report-dump-hint" className="report-hint !mt-1 block">
                     {fotaLock
                       ? t("report.dumpLocked")
-                      : t("report.dumpHint", { size: formatBytes(dumpPreset.length) })}
+                      : t(dumpText.hint, { size: formatBytes(dumpPreset.length) })}
                   </span>
                 </span>
               </label>
@@ -409,14 +426,14 @@ export function ReportForm({
           {progress?.step === "dump" && (
             <div className="me-auto min-w-[150px] flex-1" aria-live="polite">
               <p className="mb-1.5 text-[12.5px] text-ink-2">
-                <CountingText text={{ key: "report.readingDump", params: { percent: progress.percent } }} />
+                <CountingText text={{ key: dumpText.reading, params: { percent: progress.percent } }} />
               </p>
-              <ProgressBar percent={progress.percent} label={t("report.dumpLabel")} animated />
+              <ProgressBar percent={progress.percent} label={t(dumpText.label)} animated />
             </div>
           )}
           {stopped && !sending && (
             <p role="status" className="basis-full text-[13px] text-ink-2">
-              {t(stopped === "dump" ? "reports2.stopped.nothing" : "reports2.stopped.maybe")}
+              {t(STOPPED[stopped])}
             </p>
           )}
           <Button variant="ghost" onClick={cancel}>

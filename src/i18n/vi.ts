@@ -1267,11 +1267,17 @@ export const VI: Dictionary = {
   "report.dumpLocked": "Không dùng được trong khi đang cập nhật.",
   "report.dumpFailedNote":
     "Không đọc được dữ liệu khởi động. Báo cáo đã được gửi mà không có dữ liệu này.",
+  "report.codeLabel": "Gửi kèm firmware của tai nghe này",
+  "report.codeHint":
+    "Để iPhone kết nối được với phiên bản này cần một bản sửa riêng, và chỉ có thể tạo bản đó từ firmware trên tai nghe giống của bạn. Khi bạn gửi báo cáo, Studio đọc {size} đầu tiên trong bộ nhớ. Việc này mất khoảng 5 phút và không thay đổi gì. Dữ liệu này không chứa số sê-ri hay cài đặt. Hãy giữ trang này mở và để tai nghe cạnh máy tính.",
+  "report.codeStopped":
+    "Chưa đọc hết firmware nên chưa gửi gì cả. Nếu tai nghe bị ngắt kết nối, hãy đóng biểu mẫu này và kết nối lại. Sau đó gửi lần nữa: Studio sẽ tiếp tục từ chỗ đã dừng.",
   "report.privacy":
     "Chỉ những người phụ trách AirReps Studio mới đọc được báo cáo của bạn. Báo cáo được lưu riêng tư và được xóa sau {days} ngày.",
   "report.send": "Gửi báo cáo",
   "report.sending": "Đang gửi…",
   "report.readingDump": "Đang đọc dữ liệu khởi động… {percent}%",
+  "report.readingCode": "Đang đọc firmware… {percent}%",
   "report.needCategory": "Trước tiên, chọn loại sự cố.",
   "report.needDescription": "Mô tả ngắn gọn chuyện gì đã xảy ra.",
   "report.sentTitle": "Đã gửi báo cáo",
@@ -4863,6 +4869,8 @@ export const VI: Dictionary = {
     "Tải lại trang này để có phiên bản Studio mới nhất. Sự cố có còn xảy ra không?",
   "reports2.ask.screenshot":
     "Bạn có thể thêm ảnh chụp màn hình, hoặc ảnh chụp những gì bạn thấy không?",
+  "reports2.ask.firmware":
+    "Bạn có thể gửi firmware cho chúng tôi không? Hãy kết nối tai nghe rồi đánh dấu “Gửi kèm firmware của tai nghe này” bên dưới. Bản sửa cho phiên bản của bạn chỉ có thể được tạo từ firmware đó.",
   "reports2.more.about": "Về báo cáo {id} của bạn",
   "reports2.more.label": "Câu trả lời của bạn",
   "reports2.more.hint": "Vài từ là đủ. Bạn có thể viết bằng tiếng Việt.",

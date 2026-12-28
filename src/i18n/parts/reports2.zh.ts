@@ -128,6 +128,8 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
   "reports2.ask.steps": "你一步一步做了什么？然后发生了什么？",
   "reports2.ask.newest": "请重新加载本页，使用最新版的 Studio。问题还会出现吗？",
   "reports2.ask.screenshot": "你能添加一张截图，或你所看到画面的照片吗？",
+  "reports2.ask.firmware":
+    "能把固件发给我们吗？请连接耳机，然后在下方勾选“附带这副耳机的固件”。针对你这个版本的修复只能用它来制作。",
   "reports2.more.about": "关于你的反馈 {id}",
   "reports2.more.label": "你的回答",
   "reports2.more.hint": "几个字就够。你可以用自己的语言写。",

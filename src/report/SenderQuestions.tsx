@@ -7,6 +7,7 @@ const QUESTION: Record<SenderQuestion, MessageKey> = {
   steps: "reports2.ask.steps",
   newest: "reports2.ask.newest",
   screenshot: "reports2.ask.screenshot",
+  firmware: "reports2.ask.firmware",
 };
 
 /** What we would like to know about a report. */
