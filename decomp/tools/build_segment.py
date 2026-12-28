@@ -599,6 +599,7 @@ def rust_port_entries(work):
                             f"undefined not address bindings: {bad}"})
             continue
         extra = []
+        text_size = None
         for line in run([objdump, "-h", str(obj)]).splitlines():
             p = line.split()
             if len(p) >= 3 and p[1].startswith("."):
@@ -606,6 +607,8 @@ def rust_port_entries(work):
                     size = int(p[2], 16)
                 except ValueError:
                     continue
+                if p[1] == f".text.{entry}":
+                    text_size = size
                 if size and p[1] != f".text.{entry}" \
                         and p[1] not in (".comment", ".ARM.attributes",
                                          ".symtab", ".strtab",
@@ -619,6 +622,7 @@ def rust_port_entries(work):
             continue
         entries.append({"addr": addr, "span": census[addr]["size"],
                         "census_span": census[addr]["size"],
+                        "audited_span": text_size,
                         "file": rel, "section": f".text.{entry}",
                         "cls": "source-rust", "rust": True,
                         "obj": str(obj), "entry": entry})
@@ -721,21 +725,29 @@ def main():
                 by_addr[e["addr"]].update(
                     {k: e[k] for k in ("file", "section", "cls",
                                        "rust", "obj", "entry",
-                                       "census_span")})
+                                       "census_span", "audited_span")})
             else:
                 promoted.append(e)
         promoted.sort(key=lambda p: p["addr"])
         rust_report = {"placed": rplaced, "refused": rrefused}
-        # Displacement guard A (census spans, fail-closed): a Rust
-        # entry must not cover the start of an entry the C-only
-        # build would place — the overlap audit would drop that
-        # entry and its proven bytes would be silently replaced by
-        # the Rust section's tail (convicted in the first ON
-        # prototype: 15 of 31 newly contained entries changed
-        # bytes). Victims are the entries a census-span sweep over
-        # the non-Rust set keeps, plus every other Rust candidate
-        # (a container port is refused, never the port inside it).
-        # Guard B re-checks with audited spans below.
+        # Displacement guard A (fail-closed): a Rust entry must
+        # not cover the start of an entry the C-only build would
+        # place — the overlap audit would drop that entry and its
+        # proven bytes would be silently replaced by the Rust
+        # section's tail (convicted in the first ON prototype: 15
+        # of 31 newly contained entries changed bytes). Victims
+        # are the entries a census-span sweep over the non-Rust
+        # set keeps, plus every other Rust candidate (a container
+        # port is refused, never the port inside it). Guard B
+        # re-checks below.
+        # Task JU: the Rust side of the interval is the entry's
+        # AUDITED span (its compiled section size, measured in
+        # rust_port_entries), not its census span. The census
+        # span is a stock-extent figure; a port whose compiled
+        # section never reaches the neighbour displaces nothing,
+        # and the post-audit guard always measured the audited
+        # span — the two guards are now the same check at two
+        # points (evidence in RESULTS-JU.md).
         placed_addrs = set()
         covered_end = 0
         for p in sorted((p for p in promoted if not p.get("rust")),
@@ -746,16 +758,17 @@ def main():
         accepted = []
         for e in sorted(rentries, key=lambda p: (p["addr"],
                                                  -p["span"])):
+            espan = e.get("audited_span") or e["span"]
             hit = [a for a in placed_addrs
-                   if e["addr"] <= a < e["addr"] + e["span"]]
+                   if e["addr"] <= a < e["addr"] + espan]
             hit += [a["addr"] for a in rentries
                     if a is not e
                     and e["addr"] <= a["addr"]
-                    < e["addr"] + e["span"]]
+                    < e["addr"] + espan]
             if hit:
                 rust_report["refused"].append(
                     {"addr": hex(e["addr"]),
-                     "reason": f"census span would displace promoted "
+                     "reason": f"audited span would displace promoted "
                                f"entry {hex(min(hit))}"})
                 rust_report["placed"] = [
                     x for x in rust_report["placed"]
@@ -975,28 +988,37 @@ def main():
             span_adjustments.append([hex(p["addr"]), p["span"], actual])
             p["span"] = actual
     # Displacement guard B (audited spans): guard A's rule
-    # re-checked with true section sizes — a Rust section that
-    # grew past its census span must not cover the start of any
-    # entry still live, and a section shorter than its census
-    # span would leave the record's tail as stock residue rather
-    # than the port's code.
+    # re-checked with true section sizes — a Rust section must
+    # not cover the start of any entry still live.
+    # Task JU: the former shorter-than-census refusal is
+    # removed, on evidence (RESULTS-JU.md): a short section's
+    # tail stays stock bytes, which is exactly the image the
+    # formed chain adjudicated the port in — the candidate
+    # blob overlays the original image and everything past
+    # the blob is the original's bytes (ft_formed
+    # ._link_extract; the Task HE note convicted a case on
+    # precisely that read), with full block coverage of the
+    # original standing behind each port. The generic
+    # machinery above already treats the audited section
+    # size as an entry's span for C and Rust alike
+    # (span_adjustments). Short sections are recorded in the
+    # report (short_sections), never silent.
     if rust_report is not None:
         live = list(promoted)
         for r in sorted((p for p in promoted if p.get("rust")),
                         key=lambda p: p["addr"]):
             reason = None
             if r["span"] < r["census_span"]:
-                reason = (f"section {r['span']} B shorter than census "
-                          f"span {r['census_span']} B; tail would be "
-                          f"stock residue, not the port's code")
-            else:
-                hit = [p["addr"] for p in live
-                       if p is not r
-                       and r["addr"] <= p["addr"] < r["addr"] + r["span"]]
-                if hit:
-                    reason = (f"audited span {r['span']} B would "
-                              f"displace promoted entry "
-                              f"{hex(min(hit))}")
+                rust_report.setdefault("short_sections", []).append(
+                    {"addr": hex(r["addr"]), "audited_span": r["span"],
+                     "census_span": r["census_span"]})
+            hit = [p["addr"] for p in live
+                   if p is not r
+                   and r["addr"] <= p["addr"] < r["addr"] + r["span"]]
+            if hit:
+                reason = (f"audited span {r['span']} B would "
+                          f"displace promoted entry "
+                          f"{hex(min(hit))}")
             if reason:
                 live.remove(r)
                 rust_report["refused"].append(

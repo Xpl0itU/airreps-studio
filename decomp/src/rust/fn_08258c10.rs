@@ -3,8 +3,9 @@
 //! readability rewrite in `src/app/0825/app_fn_08258c10.c`.
 //!
 //! What it does (traced from the body): builds a record in
-//! a function-local static frame (the C's static working
-//! buffer; the first 1024 bytes are zeroed on entry). It
+//! a function-local frame (the C's static working buffer,
+//! stack-resident since the Task JU frame-model fix; the
+//! first 1024 bytes are zeroed on entry). It
 //! clears the word at frame + 1012, parks the second
 //! argument at frame + 1004, and stores the first
 //! argument's low byte both to the fixed address 0x1423B204
@@ -27,13 +28,20 @@ extern "C" {
 // The C's frame is a function-local static working
 // buffer: pointers into it are passed to both callees
 // and its cells are reloaded afterwards, exactly as in
-// the C.
-static mut FRAME: [u32; 512] = [0; 512];
+// the C. Task JU frame-model fix: the buffer is a
+// stack local (MaybeUninit, initialised by the volatile
+// zeroing below) instead of a static, so the object
+// carries no .bss section. Every slot this function or
+// its callees touch sits in the zeroed first 1024
+// bytes and is written before it is read within the
+// call, so the static's cross-call persistence of the
+// upper half was never observable here.
 
 #[no_mangle]
 pub extern "C" fn fn_08258c10(tag_word: u32, stored_word: u32, _unused2: u32, ctx: u32) -> u32 {
-    let frame_ptr = core::ptr::addr_of_mut!(FRAME) as *mut u8;
-    // Volatile zeroing of the static frame's first 1024
+    let mut frame = core::mem::MaybeUninit::<[u32; 512]>::uninit();
+    let frame_ptr = frame.as_mut_ptr() as *mut u8;
+    // Volatile zeroing of the frame's first 1024
     // bytes, as in the C: the unsafe boundary.
     unsafe {
         let mut zp = frame_ptr;

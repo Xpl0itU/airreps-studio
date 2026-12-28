@@ -1,0 +1,537 @@
+[
+ {
+  "addr": "0x081ccf70",
+  "rs_source": "src/rust/set_bit_in_register__081ccf70.rs",
+  "c_path": "decomp/src/app/081c/app_fn_081ccf70.c",
+  "c_from_commit": "0cfa3c7f",
+  "c_text_total": 276,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_081ccf70": 276
+  }
+ },
+ {
+  "addr": "0x081d6d98",
+  "rs_source": "src/rust/fn_081d6d98.rs",
+  "c_path": "decomp/src/app/081d/app_fn_081d6d98.c",
+  "c_from_commit": "0cfa3c7f",
+  "c_text_total": 516,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_081d6d98": 516
+  }
+ },
+ {
+  "addr": "0x081e5378",
+  "rs_source": "src/rust/fn_081e5378.rs",
+  "c_path": "decomp/src/app/081e/app_fn_081e5378.c",
+  "c_from_commit": "0cfa3c7f",
+  "c_text_total": 332,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_081e5378": 332
+  }
+ },
+ {
+  "addr": "0x08258c10",
+  "rs_source": "src/rust/fn_08258c10.rs",
+  "c_path": "decomp/src/app/0825/app_fn_08258c10.c",
+  "c_from_commit": "0cfa3c7f",
+  "c_text_total": 172,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_08258c10": 172
+  }
+ },
+ {
+  "addr": "0x0825a0fc",
+  "rs_source": "src/rust/fn_0825a0fc.rs",
+  "c_path": "decomp/src/app/0825/app_fn_0825a0fc.c",
+  "c_from_commit": "0cfa3c7f",
+  "c_text_total": 244,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_0825a0fc": 244
+  }
+ },
+ {
+  "addr": "0x0825e0ec",
+  "rs_source": "src/rust/fn_0825e0ec.rs",
+  "c_path": "decomp/src/app/0825/app_fn_0825e0ec.c",
+  "c_from_commit": "0cfa3c7f",
+  "c_text_total": 220,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_0825e0ec": 220
+  }
+ },
+ {
+  "addr": "0x08270758",
+  "rs_source": "src/rust/fn_08270758.rs",
+  "c_path": "decomp/src/app/0827/app_fn_08270758.c",
+  "c_from_commit": "0cfa3c7f",
+  "c_text_total": 520,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_08270758": 520
+  }
+ },
+ {
+  "addr": "0x08275d20",
+  "rs_source": "src/rust/fn_08275d20.rs",
+  "c_path": "decomp/src/app/0827/app_fn_08275d20.c",
+  "c_from_commit": "0cfa3c7f",
+  "c_text_total": 284,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_08275d20": 284
+  }
+ },
+ {
+  "addr": "0x082883bc",
+  "rs_source": "src/rust/build_descriptor__082883bc.rs",
+  "c_path": "decomp/src/app/0828/app_fn_082883bc.c",
+  "c_from_commit": "0cfa3c7f",
+  "c_text_total": 144,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_082883bc": 144
+  }
+ },
+ {
+  "addr": "0x082e28c4",
+  "rs_source": "src/rust/drain_callbacks__082e28c4.rs",
+  "c_path": "decomp/src/app/082e/app_fn_082e28c4.c",
+  "c_from_commit": "5e9d89e3",
+  "c_text_total": 150,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_082e28c4": 150
+  }
+ },
+ {
+  "addr": "0x08306348",
+  "rs_source": "src/rust/fn_08306348.rs",
+  "c_path": "decomp/src/app/0830/app_fn_08306348.c",
+  "c_from_commit": "0cfa3c7f",
+  "c_text_total": 184,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_08306348": 184
+  }
+ },
+ {
+  "addr": "0x081d4440",
+  "rs_source": "src/rust/fn_081d4440.rs",
+  "c_path": "decomp/src/app/081d/app_fn_081d4440.c",
+  "c_from_commit": "5c7a705e",
+  "c_text_total": 280,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_081d4440": 280
+  }
+ },
+ {
+  "addr": "0x0828ca60",
+  "rs_source": "src/rust/fn_0828ca60.rs",
+  "c_path": "decomp/src/app/0828/app_fn_0828ca60.c",
+  "c_from_commit": "0cfa3c7f",
+  "c_text_total": 32,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_0828ca60": 32
+  }
+ },
+ {
+  "addr": "0x08294d14",
+  "rs_source": "src/rust/fn_08294d14.rs",
+  "c_path": "decomp/src/app/0829/app_fn_08294d14.c",
+  "c_from_commit": "5c7a705e",
+  "c_text_total": 32,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_08294d14": 32
+  }
+ },
+ {
+  "addr": "0x081d9e5c",
+  "rs_source": "src/rust/map_arg_one_to_four_else_neg1__081d9e5c.rs",
+  "c_path": "decomp/src/app/081d/map_arg_one_to_four_else_neg1__081d9e5c.c",
+  "c_from_commit": "d7f42e2b",
+  "c_text_total": 38,
+  "c_sections": {
+   ".text": 0,
+   ".text.map_arg_one_to_four_else_neg1__081d9e5c": 38
+  }
+ },
+ {
+  "addr": "0x081faf6c",
+  "rs_source": "src/rust/post_table_record__081faf6c.rs",
+  "c_path": "decomp/src/app/081f/app_fn_081faf6c.c",
+  "c_from_commit": "67157a9f",
+  "c_text_total": 296,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_081faf6c": 296
+  }
+ },
+ {
+  "addr": "0x081fb3b6",
+  "rs_source": "src/rust/fn_081fb3b6.rs",
+  "c_path": "decomp/src/app/081f/app_fn_081fb3b6.c",
+  "c_from_commit": "7de536f3",
+  "c_text_total": 240,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_081fb3b6": 240
+  }
+ },
+ {
+  "addr": "0x081fea6c",
+  "rs_source": "src/rust/fn_081fea6c.rs",
+  "c_path": "decomp/src/app/081f/app_fn_081fea6c.c",
+  "c_from_commit": "5c7a705e",
+  "c_text_total": 824,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_081fea6c": 824
+  }
+ },
+ {
+  "addr": "0x082006a4",
+  "rs_source": "src/rust/fn_082006a4.rs",
+  "c_path": "decomp/src/app/0820/app_fn_082006a4.c",
+  "c_from_commit": "f416e69a",
+  "c_text_total": 1204,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_082006a4": 1204
+  }
+ },
+ {
+  "addr": "0x08202fd0",
+  "rs_source": "src/rust/fn_08202fd0.rs",
+  "c_path": "decomp/src/app/0820/app_fn_08202fd0.c",
+  "c_from_commit": "30397574",
+  "c_text_total": 116,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_08202fd0": 116
+  }
+ },
+ {
+  "addr": "0x0820c2ec",
+  "rs_source": "src/rust/fn_0820c2ec.rs",
+  "c_path": "decomp/src/app/0820/app_fn_0820c2ec.c",
+  "c_from_commit": "a70f0156",
+  "c_text_total": 164,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_0820c2ec": 164
+  }
+ },
+ {
+  "addr": "0x0821abdc",
+  "rs_source": "src/rust/fn_0821abdc.rs",
+  "c_path": "decomp/src/app/0821/app_fn_0821abdc.c",
+  "c_from_commit": "f31eb054",
+  "c_text_total": 148,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_0821abdc": 148
+  }
+ },
+ {
+  "addr": "0x08220810",
+  "rs_source": "src/rust/fn_08220810.rs",
+  "c_path": "decomp/src/app/0822/app_fn_08220810.c",
+  "c_from_commit": "f416e69a",
+  "c_text_total": 476,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_08220810": 476
+  }
+ },
+ {
+  "addr": "0x08238dbc",
+  "rs_source": "src/rust/init_record_from__08238dbc.rs",
+  "c_path": "decomp/src/app/0823/app_fn_08238dbc.c",
+  "c_from_commit": "f416e69a",
+  "c_text_total": 540,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_08238dbc": 540
+  }
+ },
+ {
+  "addr": "0x0823abf4",
+  "rs_source": "src/rust/find_entry_by_key__0823abf4.rs",
+  "c_path": "decomp/src/data/0823/data_fn_0823abf4.c",
+  "error": "C source not found in git"
+ },
+ {
+  "addr": "0x0823ed18",
+  "rs_source": "src/rust/fn_0823ed18.rs",
+  "c_path": "decomp/src/app/0823/app_fn_0823ed18.c",
+  "c_from_commit": "dacd3f16",
+  "c_text_total": 608,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_0823ed18": 608
+  }
+ },
+ {
+  "addr": "0x08245604",
+  "rs_source": "src/rust/fn_08245604.rs",
+  "c_path": "decomp/src/app/0824/app_fn_08245604.c",
+  "c_from_commit": "7de536f3",
+  "c_text_total": 80,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_08245604": 80
+  }
+ },
+ {
+  "addr": "0x08255668",
+  "rs_source": "src/rust/fn_08255668.rs",
+  "c_path": "decomp/src/app/0825/app_fn_08255668.c",
+  "c_from_commit": "5c7a705e",
+  "c_text_total": 668,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_08255668": 668
+  }
+ },
+ {
+  "addr": "0x0826369c",
+  "rs_source": "src/rust/fn_0826369c.rs",
+  "c_path": "decomp/src/app/0826/app_fn_0826369c.c",
+  "c_from_commit": "a70f0156",
+  "c_text_total": 88,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_0826369c": 88
+  }
+ },
+ {
+  "addr": "0x0826c8e8",
+  "rs_source": "src/rust/fn_0826c8e8.rs",
+  "c_path": "decomp/src/app/0826/app_fn_0826c8e8.c",
+  "c_from_commit": "f416e69a",
+  "c_text_total": 340,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_0826c8e8": 340
+  }
+ },
+ {
+  "addr": "0x08271cdc",
+  "rs_source": "src/rust/build_and_send_record__08271cdc.rs",
+  "c_path": "decomp/src/app/0827/app_fn_08271cdc.c",
+  "c_from_commit": "7de536f3",
+  "c_text_total": 396,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_08271cdc": 396
+  }
+ },
+ {
+  "addr": "0x08296b54",
+  "rs_source": "src/rust/lookup_and_fill_record__08296b54.rs",
+  "c_path": "decomp/src/app/0829/app_fn_08296b54.c",
+  "c_from_commit": "f31eb054",
+  "c_text_total": 156,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_08296b54": 156
+  }
+ },
+ {
+  "addr": "0x08299468",
+  "rs_source": "src/rust/fn_08299468.rs",
+  "c_path": "decomp/src/app/0829/app_fn_08299468.c",
+  "c_from_commit": "0cfa3c7f",
+  "c_text_total": 2222,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_08299468": 2222
+  }
+ },
+ {
+  "addr": "0x082abfb8",
+  "rs_source": "src/rust/build_message__082abfb8.rs",
+  "c_path": "decomp/src/app/082a/app_fn_082abfb8.c",
+  "c_from_commit": "67157a9f",
+  "c_text_total": 100,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_082abfb8": 100
+  }
+ },
+ {
+  "addr": "0x082abfe4",
+  "rs_source": "src/rust/get_buffer_write_header__082abfe4.rs",
+  "c_path": "decomp/src/app/082a/get_buffer_write_header__082abfe4.c",
+  "c_from_commit": "d7f42e2b",
+  "c_text_total": 90,
+  "c_sections": {
+   ".text": 0,
+   ".text.get_buffer_write_header__082abfe4": 90
+  }
+ },
+ {
+  "addr": "0x082ade88",
+  "rs_source": "src/rust/clear_table_bytes__082ade88.rs",
+  "c_path": "decomp/src/app/082a/app_fn_082ade88.c",
+  "c_from_commit": "f6bde4de",
+  "c_text_total": 252,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_082ade88": 252
+  }
+ },
+ {
+  "addr": "0x082b5b2c",
+  "rs_source": "src/rust/pick_table_slot__082b5b2c.rs",
+  "c_path": "decomp/src/app/082b/app_fn_082b5b2c.c",
+  "c_from_commit": "67157a9f",
+  "c_text_total": 152,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_082b5b2c": 152
+  }
+ },
+ {
+  "addr": "0x082bb9d0",
+  "rs_source": "src/rust/fn_082bb9d0.rs",
+  "c_path": "decomp/src/app/082b/app_fn_082bb9d0.c",
+  "c_from_commit": "5e9d89e3",
+  "c_text_total": 126,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_082bb9d0": 126
+  }
+ },
+ {
+  "addr": "0x082cac18",
+  "rs_source": "src/rust/fn_082cac18.rs",
+  "c_path": "decomp/src/app/082c/app_fn_082cac18.c",
+  "c_from_commit": "7b7b240f",
+  "c_text_total": 772,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_082cac18": 772
+  }
+ },
+ {
+  "addr": "0x082cd3b8",
+  "rs_source": "src/rust/fn_082cd3b8.rs",
+  "c_path": "decomp/src/app/082c/app_fn_082cd3b8.c",
+  "c_from_commit": "5c7a705e",
+  "c_text_total": 576,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_082cd3b8": 576
+  }
+ },
+ {
+  "addr": "0x082dd6a0",
+  "rs_source": "src/rust/fn_082dd6a0.rs",
+  "c_path": "decomp/src/app/082d/app_fn_082dd6a0.c",
+  "c_from_commit": "f416e69a",
+  "c_text_total": 344,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_082dd6a0": 344
+  }
+ },
+ {
+  "addr": "0x082eb60e",
+  "rs_source": "src/rust/fn_082eb60e.rs",
+  "c_path": "decomp/src/app/082e/app_fn_082eb60e.c",
+  "c_from_commit": "f416e69a",
+  "c_text_total": 112,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_082eb60e": 112
+  }
+ },
+ {
+  "addr": "0x082ee9f8",
+  "rs_source": "src/rust/init_buffer_descriptor__082ee9f8.rs",
+  "c_path": "decomp/src/app/082e/app_fn_082ee9f8.c",
+  "c_from_commit": "30397574",
+  "c_text_total": 130,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_082ee9f8": 130
+  }
+ },
+ {
+  "addr": "0x082f3108",
+  "rs_source": "src/rust/fixedpoint_transform3__082f3108.rs",
+  "c_path": "decomp/src/app/082f/app_fn_082f3108.c",
+  "c_from_commit": "f416e69a",
+  "c_text_total": 1176,
+  "c_sections": {
+   ".text": 0,
+   ".text.mulhi": 76,
+   ".text.fn_082f3108": 1100
+  }
+ },
+ {
+  "addr": "0x08303694",
+  "rs_source": "src/rust/init_register_block__08303694.rs",
+  "c_path": "decomp/src/app/0830/app_fn_08303694.c",
+  "c_from_commit": "f31eb054",
+  "c_text_total": 200,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_08303694": 200
+  }
+ },
+ {
+  "addr": "0x08308ad0",
+  "rs_source": "src/rust/grow_buffer__08308ad0.rs",
+  "c_path": "decomp/src/app/0830/app_fn_08308ad0.c",
+  "c_from_commit": "0cfa3c7f",
+  "c_text_total": 232,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_08308ad0": 232
+  }
+ },
+ {
+  "addr": "0x0834460e",
+  "rs_source": "src/rust/ring_buffer_advance_count__0834460e.rs",
+  "c_path": "decomp/src/app/0834/app_fn_0834460e.c",
+  "c_from_commit": "32fce362",
+  "c_text_total": 150,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_0834460e": 150
+  }
+ },
+ {
+  "addr": "0x08346da8",
+  "rs_source": "src/rust/update_counter__08346da8.rs",
+  "c_path": "decomp/src/app/0834/app_fn_08346da8.c",
+  "c_from_commit": "a70f0156",
+  "c_text_total": 140,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_08346da8": 140
+  }
+ },
+ {
+  "addr": "0x08357fac",
+  "rs_source": "src/rust/fn_08357fac.rs",
+  "c_path": "decomp/src/app/0835/app_fn_08357fac.c",
+  "c_from_commit": "f416e69a",
+  "c_text_total": 296,
+  "c_sections": {
+   ".text": 0,
+   ".text.fn_08357fac": 296
+  }
+ }
+]

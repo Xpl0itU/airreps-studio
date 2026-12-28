@@ -1,0 +1,443 @@
+[
+ {
+  "addr": "0x081ccf70",
+  "reason": "allocated sections besides .text.set_bit_in_register__081ccf70: ['.bss._RNvCs6xfGq8z77we_29set_bit_in_register__081ccf703SHC']",
+  "span": 92,
+  "rust": 196,
+  "source": "src/rust/set_bit_in_register__081ccf70.rs",
+  "entry": "set_bit_in_register__081ccf70",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x081d6d98",
+  "reason": "allocated sections besides .text.fn_081d6d98: ['.bss._RNvCs27RvADN7dQf_11fn_081d6d985FRAME']",
+  "span": 184,
+  "rust": 300,
+  "source": "src/rust/fn_081d6d98.rs",
+  "entry": "fn_081d6d98",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x081e5378",
+  "reason": "allocated sections besides .text.fn_081e5378: ['.bss._RNvCs33FLMCwlDhu_11fn_081e53785FRAME']",
+  "span": 122,
+  "rust": 156,
+  "source": "src/rust/fn_081e5378.rs",
+  "entry": "fn_081e5378",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x08258c10",
+  "reason": "allocated sections besides .text.fn_08258c10: ['.bss._RNvCsgDQwi4dnFyp_11fn_08258c105FRAME']",
+  "span": 62,
+  "rust": 132,
+  "source": "src/rust/fn_08258c10.rs",
+  "entry": "fn_08258c10",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x0825a0fc",
+  "reason": "allocated sections besides .text.fn_0825a0fc: ['.bss._RNvCskdRcVwPquVm_11fn_0825a0fc5FRAME']",
+  "span": 72,
+  "rust": 140,
+  "source": "src/rust/fn_0825a0fc.rs",
+  "entry": "fn_0825a0fc",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x0825e0ec",
+  "reason": "allocated sections besides .text.fn_0825e0ec: ['.bss._RNvCsa9S4xQHIyxV_11fn_0825e0ec5FRAME']",
+  "span": 90,
+  "rust": 152,
+  "source": "src/rust/fn_0825e0ec.rs",
+  "entry": "fn_0825e0ec",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x08270758",
+  "reason": "allocated sections besides .text.fn_08270758: ['.bss._RNvCs64yBLT4xlM7_11fn_082707585FRAME']",
+  "span": 120,
+  "rust": 330,
+  "source": "src/rust/fn_08270758.rs",
+  "entry": "fn_08270758",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x08275d20",
+  "reason": "allocated sections besides .text.fn_08275d20: ['.bss._RNvCsd0TiT1aQglk_11fn_08275d205FRAME']",
+  "span": 80,
+  "rust": 194,
+  "source": "src/rust/fn_08275d20.rs",
+  "entry": "fn_08275d20",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x082883bc",
+  "reason": "allocated sections besides .text.build_descriptor__082883bc: ['.bss._RNvCs23YNVfW32kL_26build_descriptor__082883bc5FRAME']",
+  "span": 54,
+  "rust": 100,
+  "source": "src/rust/build_descriptor__082883bc.rs",
+  "entry": "build_descriptor__082883bc",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x082e28c4",
+  "reason": "allocated sections besides .text.drain_callbacks__082e28c4: ['.rodata..Lanon.19aa40e9ecb53dbbe73092c0f08f3b1f.0']",
+  "span": 54,
+  "rust": 90,
+  "source": "src/rust/drain_callbacks__082e28c4.rs",
+  "entry": "drain_callbacks__082e28c4",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x08306348",
+  "reason": "allocated sections besides .text.fn_08306348: ['.bss._RNvCscAhN3sYKQLU_11fn_083063485FRAME']",
+  "span": 56,
+  "rust": 98,
+  "source": "src/rust/fn_08306348.rs",
+  "entry": "fn_08306348",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x081d4440",
+  "reason": "census span would displace promoted entry 0x81d4bb8",
+  "span": 126,
+  "rust": 212,
+  "source": "src/rust/fn_081d4440.rs",
+  "entry": "fn_081d4440",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x0828ca60",
+  "reason": "census span would displace promoted entry 0x828cd14",
+  "span": 3120,
+  "rust": 14,
+  "source": "src/rust/fn_0828ca60.rs",
+  "entry": "fn_0828ca60",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x08294d14",
+  "reason": "census span would displace promoted entry 0x8294ecc",
+  "span": 976,
+  "rust": 14,
+  "source": "src/rust/fn_08294d14.rs",
+  "entry": "fn_08294d14",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x081d9e5c",
+  "reason": "section 16 B shorter than census span 516 B; tail would be stock residue, not the port's code",
+  "span": 516,
+  "rust": 16,
+  "source": "src/rust/map_arg_one_to_four_else_neg1__081d9e5c.rs",
+  "entry": "map_arg_one_to_four_else_neg1__081d9e5c",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x081faf6c",
+  "reason": "audited span 98 B would displace promoted entry 0x81faf9c",
+  "span": 40,
+  "rust": 98,
+  "source": "src/rust/post_table_record__081faf6c.rs",
+  "entry": "post_table_record__081faf6c",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x081fb3b6",
+  "reason": "audited span 96 B would displace promoted entry 0x81fb3e8",
+  "span": 50,
+  "rust": 96,
+  "source": "src/rust/fn_081fb3b6.rs",
+  "entry": "fn_081fb3b6",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x081fea6c",
+  "reason": "audited span 342 B would displace promoted entry 0x81feb4c",
+  "span": 208,
+  "rust": 342,
+  "source": "src/rust/fn_081fea6c.rs",
+  "entry": "fn_081fea6c",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x082006a4",
+  "reason": "audited span 694 B would displace promoted entry 0x820087c",
+  "span": 422,
+  "rust": 694,
+  "source": "src/rust/fn_082006a4.rs",
+  "entry": "fn_082006a4",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x08202fd0",
+  "reason": "audited span 84 B would displace promoted entry 0x8203004",
+  "span": 44,
+  "rust": 84,
+  "source": "src/rust/fn_08202fd0.rs",
+  "entry": "fn_08202fd0",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x0820c2ec",
+  "reason": "audited span 134 B would displace promoted entry 0x820c358",
+  "span": 92,
+  "rust": 134,
+  "source": "src/rust/fn_0820c2ec.rs",
+  "entry": "fn_0820c2ec",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x0821abdc",
+  "reason": "audited span 102 B would displace promoted entry 0x821ac20",
+  "span": 62,
+  "rust": 102,
+  "source": "src/rust/fn_0821abdc.rs",
+  "entry": "fn_0821abdc",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x08220810",
+  "reason": "audited span 330 B would displace promoted entry 0x82208f4",
+  "span": 202,
+  "rust": 330,
+  "source": "src/rust/fn_08220810.rs",
+  "entry": "fn_08220810",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x08238dbc",
+  "reason": "audited span 216 B would displace promoted entry 0x8238e90",
+  "span": 206,
+  "rust": 216,
+  "source": "src/rust/init_record_from__08238dbc.rs",
+  "entry": "init_record_from__08238dbc",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x0823abf4",
+  "reason": "section 62 B shorter than census span 64 B; tail would be stock residue, not the port's code",
+  "span": 64,
+  "rust": 62,
+  "source": "src/rust/find_entry_by_key__0823abf4.rs",
+  "entry": "find_entry_by_key__0823abf4",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x0823ed18",
+  "reason": "audited span 290 B would displace promoted entry 0x823ee18",
+  "span": 148,
+  "rust": 290,
+  "source": "src/rust/fn_0823ed18.rs",
+  "entry": "fn_0823ed18",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x08245604",
+  "reason": "section 50 B shorter than census span 74 B; tail would be stock residue, not the port's code",
+  "span": 74,
+  "rust": 50,
+  "source": "src/rust/fn_08245604.rs",
+  "entry": "fn_08245604",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x08255668",
+  "reason": "audited span 242 B would displace promoted entry 0x8255758",
+  "span": 134,
+  "rust": 242,
+  "source": "src/rust/fn_08255668.rs",
+  "entry": "fn_08255668",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x0826369c",
+  "reason": "section 68 B shorter than census span 76 B; tail would be stock residue, not the port's code",
+  "span": 76,
+  "rust": 68,
+  "source": "src/rust/fn_0826369c.rs",
+  "entry": "fn_0826369c",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x0826c8e8",
+  "reason": "audited span 190 B would displace promoted entry 0x826c95c",
+  "span": 100,
+  "rust": 190,
+  "source": "src/rust/fn_0826c8e8.rs",
+  "entry": "fn_0826c8e8",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x08271cdc",
+  "reason": "audited span 150 B would displace promoted entry 0x8271d2c",
+  "span": 68,
+  "rust": 150,
+  "source": "src/rust/build_and_send_record__08271cdc.rs",
+  "entry": "build_and_send_record__08271cdc",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x08296b54",
+  "reason": "audited span 114 B would displace promoted entry 0x8296bbc",
+  "span": 74,
+  "rust": 114,
+  "source": "src/rust/lookup_and_fill_record__08296b54.rs",
+  "entry": "lookup_and_fill_record__08296b54",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x08299468",
+  "reason": "audited span 468 B would displace promoted entry 0x8299624",
+  "span": 306,
+  "rust": 468,
+  "source": "src/rust/fn_08299468.rs",
+  "entry": "fn_08299468",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x082abfb8",
+  "reason": "audited span 50 B would displace promoted entry 0x82abfe4",
+  "span": 44,
+  "rust": 50,
+  "source": "src/rust/build_message__082abfb8.rs",
+  "entry": "build_message__082abfb8",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x082abfe4",
+  "reason": "section 38 B shorter than census span 40 B; tail would be stock residue, not the port's code",
+  "span": 40,
+  "rust": 38,
+  "source": "src/rust/get_buffer_write_header__082abfe4.rs",
+  "entry": "get_buffer_write_header__082abfe4",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x082ade88",
+  "reason": "section 104 B shorter than census span 124 B; tail would be stock residue, not the port's code",
+  "span": 124,
+  "rust": 104,
+  "source": "src/rust/clear_table_bytes__082ade88.rs",
+  "entry": "clear_table_bytes__082ade88",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x082b5b2c",
+  "reason": "section 58 B shorter than census span 60 B; tail would be stock residue, not the port's code",
+  "span": 60,
+  "rust": 58,
+  "source": "src/rust/pick_table_slot__082b5b2c.rs",
+  "entry": "pick_table_slot__082b5b2c",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x082bb9d0",
+  "reason": "section 66 B shorter than census span 72 B; tail would be stock residue, not the port's code",
+  "span": 72,
+  "rust": 74,
+  "source": "src/rust/fn_082bb9d0.rs",
+  "entry": "fn_082bb9d0",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x082cac18",
+  "reason": "audited span 292 B would displace promoted entry 0x82cacec",
+  "span": 192,
+  "rust": 292,
+  "source": "src/rust/fn_082cac18.rs",
+  "entry": "fn_082cac18",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x082cd3b8",
+  "reason": "audited span 438 B would displace promoted entry 0x82cd4d8",
+  "span": 264,
+  "rust": 438,
+  "source": "src/rust/fn_082cd3b8.rs",
+  "entry": "fn_082cd3b8",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x082dd6a0",
+  "reason": "section 222 B shorter than census span 288 B; tail would be stock residue, not the port's code",
+  "span": 288,
+  "rust": 222,
+  "source": "src/rust/fn_082dd6a0.rs",
+  "entry": "fn_082dd6a0",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x082eb60e",
+  "reason": "section 80 B shorter than census span 82 B; tail would be stock residue, not the port's code",
+  "span": 82,
+  "rust": 80,
+  "source": "src/rust/fn_082eb60e.rs",
+  "entry": "fn_082eb60e",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x082ee9f8",
+  "reason": "section 58 B shorter than census span 64 B; tail would be stock residue, not the port's code",
+  "span": 64,
+  "rust": 58,
+  "source": "src/rust/init_buffer_descriptor__082ee9f8.rs",
+  "entry": "init_buffer_descriptor__082ee9f8",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x082f3108",
+  "reason": "section 362 B shorter than census span 384 B; tail would be stock residue, not the port's code",
+  "span": 384,
+  "rust": 362,
+  "source": "src/rust/fixedpoint_transform3__082f3108.rs",
+  "entry": "fixedpoint_transform3__082f3108",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x08303694",
+  "reason": "section 62 B shorter than census span 80 B; tail would be stock residue, not the port's code",
+  "span": 80,
+  "rust": 62,
+  "source": "src/rust/init_register_block__08303694.rs",
+  "entry": "init_register_block__08303694",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x08308ad0",
+  "reason": "section 98 B shorter than census span 116 B; tail would be stock residue, not the port's code",
+  "span": 116,
+  "rust": 98,
+  "source": "src/rust/grow_buffer__08308ad0.rs",
+  "entry": "grow_buffer__08308ad0",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x0834460e",
+  "reason": "section 52 B shorter than census span 58 B; tail would be stock residue, not the port's code",
+  "span": 58,
+  "rust": 52,
+  "source": "src/rust/ring_buffer_advance_count__0834460e.rs",
+  "entry": "ring_buffer_advance_count__0834460e",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x08346da8",
+  "reason": "section 68 B shorter than census span 72 B; tail would be stock residue, not the port's code",
+  "span": 72,
+  "rust": 68,
+  "source": "src/rust/update_counter__08346da8.rs",
+  "entry": "update_counter__08346da8",
+  "config": "gcc13@-Os"
+ },
+ {
+  "addr": "0x08357fac",
+  "reason": "section 116 B shorter than census span 122 B; tail would be stock residue, not the port's code",
+  "span": 122,
+  "rust": 116,
+  "source": "src/rust/fn_08357fac.rs",
+  "entry": "fn_08357fac",
+  "config": "gcc13@-Os"
+ }
+]

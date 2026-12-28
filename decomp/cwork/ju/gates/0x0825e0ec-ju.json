@@ -1,0 +1,17 @@
+{
+ "address": "0x0825e0ec",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 103,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 6,
+ "blocks_covered": 6,
+ "cand_text_bytes": 148,
+ "orig_bytes": 90,
+ "secs": 86.2,
+ "secs_adjudicate": 84.7,
+ "ju_src": "cwork/ju/variants/fn_0825e0ec.rs",
+ "ju_tag": "ju"
+}
