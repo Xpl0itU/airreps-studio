@@ -1,0 +1,61 @@
+{
+ "tool": "ir_run",
+ "rows": [
+  {
+   "address": "0x082ddf38",
+   "symbol": "init_pointer_table_slots",
+   "rs_symbol": "init_pointer_table_slots__082ddf38",
+   "size": 52,
+   "build": "gcc13@-Os",
+   "standing": "C-semantic",
+   "tranche": "ij4",
+   "baseline_secs": 18.2,
+   "baseline": {
+    "address": "0x082ddf38",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 35,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 1,
+    "blocks_covered": 1,
+    "cand_text_bytes": 52,
+    "orig_bytes": 52,
+    "secs": 11.8,
+    "secs_adjudicate": 11.3
+   },
+   "variant_secs": 14.8,
+   "variant": {
+    "address": "0x082ddf38",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 35,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 1,
+    "blocks_covered": 1,
+    "cand_text_bytes": 50,
+    "orig_bytes": 52,
+    "secs": 10.8,
+    "secs_adjudicate": 10.1
+   },
+   "decision": "keep",
+   "delta_text_bytes": -2
+  },
+  {
+   "address": "0x082d49f8",
+   "symbol": "write_record_tail_fields__082d49f8",
+   "rs_symbol": "write_record_tail_fields__082d49f8",
+   "size": 56,
+   "build": "gcc13@-Os",
+   "standing": "C-semantic",
+   "tranche": "ij3",
+   "baseline_secs": 12.9,
+   "decision": "ABORT",
+   "error": "    run(cmd)\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/cwork/tools/cprobe.py\", line 97, in run\n    raise RuntimeError((r.stderr or r.stdout).strip().splitlines()[-1]\nRuntimeError: compilation terminated."
+  }
+ ],
+ "wall_secs": 45.8
+}
