@@ -1,0 +1,9 @@
+[
+ {
+  "address": "0x082d483c",
+  "size": 4,
+  "src": "src/app/082d/app_fn_082d447c.c",
+  "build": "gcc13@-Os",
+  "symbol_base": "app_fn_082d447c"
+ }
+]

@@ -1,0 +1,7 @@
+{
+ "0x082d483c": {
+  "baseline": {
+   "error": "RuntimeError: section .text.fn_082d483c empty after VMA link"
+  }
+ }
+}

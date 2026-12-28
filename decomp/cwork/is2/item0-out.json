@@ -1,0 +1,104 @@
+{
+ "0x0835ea9c": {
+  "baseline": {
+   "address": "0x0835ea9c",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 28,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "cand_text_bytes": 58,
+   "orig_bytes": 24,
+   "secs": 9.4,
+   "secs_adjudicate": 9.0
+  }
+ },
+ "0x0835f558": {
+  "baseline": {
+   "address": "0x0835f558",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 29,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "cand_text_bytes": 152,
+   "orig_bytes": 104,
+   "secs": 10.3,
+   "secs_adjudicate": 10.0
+  }
+ },
+ "0x08361060": {
+  "baseline": {
+   "address": "0x08361060",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 29,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "cand_text_bytes": 94,
+   "orig_bytes": 52,
+   "secs": 17.8,
+   "secs_adjudicate": 17.4
+  }
+ },
+ "0x083610fc": {
+  "baseline": {
+   "address": "0x083610fc",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 8,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "cand_text_bytes": 294,
+   "orig_bytes": 220,
+   "secs": 3.5,
+   "secs_adjudicate": 3.1
+  }
+ },
+ "0x0836457c": {
+  "baseline": {
+   "address": "0x0836457c",
+   "verdict": "coverage-partial",
+   "formed_verdict": "coverage-partial",
+   "byte_identical": false,
+   "comparable": 98,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 24,
+   "blocks_covered": 13,
+   "cand_text_bytes": 404,
+   "orig_bytes": 304,
+   "secs": 24.2,
+   "secs_adjudicate": 23.7
+  }
+ },
+ "0x0836595c": {
+  "baseline": {
+   "address": "0x0836595c",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 29,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "cand_text_bytes": 164,
+   "orig_bytes": 102,
+   "secs": 7.3,
+   "secs_adjudicate": 7.2
+  }
+ }
+}
