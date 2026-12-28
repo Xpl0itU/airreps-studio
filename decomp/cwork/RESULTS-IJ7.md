@@ -50,8 +50,11 @@ C-semantic because the candidate carries undefined `ext_` symbols
 and the standalone section compile cannot claim byte identity.
 Verified mechanically per record (`cprobe.compile_obj` +
 `undefined_symbols` over the shipped source, run inside
-`ij7/classify.py`). All 6 were attempted and kept; their payload
-proof texts carry the tier note.
+`ij7/classify.py`). Four of the six (0x08283306, 0x082832fc,
+0x0820e4aa, 0x082914c4) fell inside the 94-record attempt cutoff
+and were attempted and kept, with the tier note in their payload
+proof texts; the other two (0x0826bbac, 0x082786cc) fell beyond
+the cutoff and sit in the batch-3 surplus with baselines measured.
 
 **True baseline exclusion (1): 0x082ba8f8.** Full figures
 (22 comparable, 0 failures, 1/1 blocks) but byte identity does not
@@ -102,7 +105,7 @@ Of the 150 keeps:
   recipes): net **+2 B** over the 150 keeps.
 - **58 are segment-placed**; the built segment is nevertheless
   bit-for-bit unchanged (see §gates (e)).
-- **7 are tier-exception-class keeps** (1 surplus + 6 fresh;
+- **5 are tier-exception-class keeps** (1 surplus + 4 fresh;
   proof texts carry the baseline-tier note).
 
 ## 4. Proper naming (maintainer rule, 2026-12-28 06:21)
