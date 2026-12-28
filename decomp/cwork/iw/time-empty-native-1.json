@@ -1,0 +1,18 @@
+{
+ "name": "empty_native_1",
+ "cmd": [
+  "/home/hatch/workspace/airreps/iw-worktree/iw-target/fw-opt-iw-native/release/fw-opt-iw",
+  "--repo",
+  "/home/hatch/workspace/airreps/iw-worktree",
+  "--job",
+  "decomp/cwork/iw/job-empty.json",
+  "--out",
+  "decomp/cwork/iw/table-empty-native.json"
+ ],
+ "wall_s": 15.583,
+ "child_user_s": 1.666,
+ "child_sys_s": 1.446,
+ "rc": 0,
+ "stdout_tail": [],
+ "stderr_tail": []
+}
