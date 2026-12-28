@@ -1,108 +1,44 @@
 /*
- * app_fn_081DBC1C -- S865 stock function at 0x081DBC1C.
+ * app_fn_081DBC1C -- S865 stock function at 0x081dbc1c.
  *
- * C conversion (Task FX, 2026-12-21) -- promoted to C-semantic
- * under the no-assembly rule. Acceptance is behavioural
- * equivalence on the emulator differential runner, NOT byte
- * identity.
- * Proof (ae2_probe VMA runner, formed-input cases, fresh
- * Task FX run, 2026-12-21): this record was one of the
- * 2,552 band-4 rows whose original faulted / never
- * returned on the flat synthetic inputs of Task FV's
- * dual-source probe (no-comparable-cases). Formed-input
- * generation (tools/ft_formed.py, Task FT's mechanism at
- * stratum scale): the input structure was derived from
- * the function's own instruction stream
- * (0 pointer-arg accesses, 0 arg fields, 4 global fields); pointer arguments were seeded
- * with self-consistent formed buffers (pointer fields at
- * formed sub-buffers, scalar/count fields at small
- * profile values, counts matching touched extents,
- * global state fields seeded by absolute pokes where the
- * function's contract reads them). The candidate was
- * built with the Task FW fixes enabled
- * (-fno-isolate-erroneous-paths-dereference and
- * -fno-delete-null-pointer-checks, so GCC does not trap
- * a rendered dereference it can prove invalid; the
- * 2-mod-4 literal-pool prefix surgery where the address
- * requires it; and the VMA link build, so relocations
- * are applied instead of silently dropped by unlinked
- * section extraction). 35 formed cases
- * completed on the original and compared identical on
- * the candidate (r0, r4-r11, SP, non-stack memory);
- * cases where the original faulted or did not return
- * were discarded as malformed, never counted. Block
- * coverage 1/1 (full).
- * Candidate of record from Task FV's dual-source probe
- * (winning source: gen_band); source of record for the
- * proof is cwork/fv/cand/sim/fn_081dbc1c__081dbc1c.c.
- */#include <stdint.h>
+ * Task IJ3 (2026-12-28) readability rewrite of the shipped
+ * gen_band register-machine render: frame save/restore and
+ * flag bookkeeping dropped as scaffolding; behaviour
+ * transcribed block by block. The global pointer is
+ * reloaded before each step, as rendered, and the +116
+ * accumulations all start from the first read of that
+ * word.
+ * Proof is the fw-opt adjudication of this source (see
+ * RESULTS-IJ3 / adjudication-ij3.json).
+ */
+#include <stdint.h>
 #include <stddef.h>
 
 uint32_t ext_081db890(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_08308fc0(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t fn_081dbc1c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
-    uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
-    uint32_t r4 = 0;
-    uint32_t r5 = 0;
-    uint32_t r6 = 0;
-    uint32_t r7 = 0;
-    uint32_t r8 = 0;
-    uint32_t r9 = 0;
-    uint32_t r10 = 0;
-    uint32_t r11 = 0;
-    uint32_t r12 = 0;
-    uint32_t lr_ = 0, _res = 0;
-    uintptr_t _ea = 0; (void)_ea;
-    int fN = 0, fZ = 0, fC = 0, fV = 0;
-    int fpN = 0, fpZ = 0, fpC = 0, fpV = 0;
-    uint8_t _frame[2048];
-    for (volatile uint8_t *_p = _frame; _p < _frame + 1024; _p++) *_p = 0;
-    (void)_frame; (void)lr_;
-    goto L081dbc1c;
-L081dbc1c:
-    *(uint32_t *)(_frame + 1008) = r3;
-    *(uint32_t *)(_frame + 1012) = r4;
-    *(uint32_t *)(_frame + 1016) = r5;
-    *(uint32_t *)(_frame + 1020) = lr_;
-    r4 = 0x14206D88u;
-    r2 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r4));
-    r3 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r2 + 4));
-    r1 = 0x00000000u;
-    _res = r1;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r3 = (r3 | 0x00160000u);
-    r0 = r1;
-    *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r2 + 4)) = (uint32_t)r3;
-    r0 = ext_081db890(r0, r1, r2, r3);
-    r3 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r4));
-    r5 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r3 + 116));
-    r2 = (r5 | 0x00002000u);
-    *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r3 + 116)) = (uint32_t)r2;
-    r0 = 0x00000032u;
-    _res = r0;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r0 = ext_08308fc0(r0, r1, r2, r3);
-    r3 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r4));
-    r2 = (r5 | 0x00003000u);
-    *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r3 + 116)) = (uint32_t)r2;
-    r0 = 0x00000041u;
-    _res = r0;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r0 = ext_08308fc0(r0, r1, r2, r3);
-    r3 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r4));
-    r5 = (r5 | 0x00003100u);
-    *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r3 + 116)) = (uint32_t)r5;
-    r0 = 0x00000005u;
-    _res = r0;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r0 = ext_08308fc0(r0, r1, r2, r3);
-    r3 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r4));
-    r2 = 0x00010002u;
-    *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r3 + 112)) = (uint32_t)r2;
-    r3 = *(uint32_t *)(_frame + 1008);
-    r4 = *(uint32_t *)(_frame + 1012);
-    r5 = *(uint32_t *)(_frame + 1016);
-    return r0;
-    return r0;
+    (void)a0; (void)a1; (void)a2; (void)a3;
+    const uint32_t GP = 0x14206D88u;
+    uint32_t base = *(volatile uint32_t *)(uintptr_t)GP;
+    uint32_t w = *(volatile uint32_t *)((uint8_t *)(uintptr_t)base + 4);
+    uint32_t w2 = w | 0x00160000u;
+    *(volatile uint32_t *)((uint8_t *)(uintptr_t)base + 4) = w2;
+    ext_081db890(0u, 0u, base, w2);
+    base = *(volatile uint32_t *)(uintptr_t)GP;
+    uint32_t v = *(volatile uint32_t *)((uint8_t *)(uintptr_t)base + 116);
+    uint32_t v1 = v | 0x2000u;
+    *(volatile uint32_t *)((uint8_t *)(uintptr_t)base + 116) = v1;
+    ext_08308fc0(0x32u, 0u, v1, base);
+    base = *(volatile uint32_t *)(uintptr_t)GP;
+    uint32_t v2 = v | 0x3000u;
+    *(volatile uint32_t *)((uint8_t *)(uintptr_t)base + 116) = v2;
+    ext_08308fc0(0x41u, 0u, v2, base);
+    base = *(volatile uint32_t *)(uintptr_t)GP;
+    uint32_t v3 = v | 0x3100u;
+    *(volatile uint32_t *)((uint8_t *)(uintptr_t)base + 116) = v3;
+    uint32_t u = ext_08308fc0(5u, 0u, v3, base);
+    base = *(volatile uint32_t *)(uintptr_t)GP;
+    *(volatile uint32_t *)((uint8_t *)(uintptr_t)base + 112) = 0x00010002u;
+    return u;
 }
