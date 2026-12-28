@@ -9,6 +9,16 @@ registry's clean name for every entry — if the model and
 the generator disagree anywhere, this checker is wrong and
 nothing it says may be used.
 
+Task LK (2026-12-28): the model no longer re-implements
+the generator's naming rules — it calls
+gen_name_registry.derive_base / assign_clean_names
+directly, with the shipped registry as the carried-name
+state, so model and generator cannot drift apart. Under
+carried names a member leaving a collision group can
+never renumber the survivors, so every group member
+"rejoins" by construction; the context fields below are
+kept for the B1 queue's bookkeeping.
+
 The hazard (found at chunk-1 staging): after a record
 migrates, its symbol IS its clean name, and the generator
 derives that symbol's base from the name itself — a
@@ -94,64 +104,23 @@ def build_model():
         def_addr = ("0x" + m.group(1)) if m else None
         if def_addr not in addrs:
             def_addr = addrs[0] if len(addrs) == 1 else None
-        base, basis = None, None
-        if not gen.ADDR_SHAPED.fullmatch(symbol):
-            stripped = gen.strip_suffix(
-                symbol, def_addr[2:] if def_addr else "")
-            if stripped and \
-                    not gen.ADDR_SHAPED.fullmatch(stripped) \
-                    and re.fullmatch(r"[a-z_][a-z0-9_]*",
-                                     stripped):
-                base, basis = stripped, "symbol"
-        if base is None and def_addr is not None:
-            ent = rmap.get(def_addr)
-            if ent and ent.get("basis_class") in ("evidence",
-                                                  "pattern"):
-                cand = gen.strip_suffix(ent["proposed_name"],
-                                        def_addr[2:])
-                if cand and \
-                        not gen.ADDR_SHAPED.fullmatch(cand) \
-                        and re.fullmatch(r"[a-z_][a-z0-9_]*",
-                                         cand):
-                    base, basis = cand, "map-" + ent["basis_class"]
+        base, basis = gen.derive_base(symbol, def_addr, rmap)
         sym_info[symbol] = {"base": base, "basis": basis,
                             "defining_address": def_addr,
                             "rows": addrs}
-    # collision resolution, generator-identical
+    # collision resolution: the generator's own code, with
+    # the shipped registry as carried-name state (Task LK)
+    previous = {a: e["clean_name"]
+                for a, e in reg["entries"].items()}
+    _, conflicts, _ = gen.assign_clean_names(rows, sym_info,
+                                             previous)
+    if conflicts:
+        raise RuntimeError(
+            f"assign_clean_names conflicts: {conflicts[:5]}")
     groups = defaultdict(list)
     for symbol, info in sym_info.items():
         if info["base"] is not None:
-            groups[info["base"]].append(symbol)
-    for base, symbols in groups.items():
-        symbols.sort(key=lambda s: sym_info[s]
-                     ["defining_address"] or sym_info[s]["rows"][0])
-        if len(symbols) == 1:
-            sym_info[symbols[0]]["clean_name"] = base
-            sym_info[symbols[0]]["disambiguation"] = "clean"
-            continue
-        subs = {}
-        for s in symbols:
-            sub = rows[sym_info[s]["rows"][0]]["subsystem"]
-            subs.setdefault(f"{base}_{sub}", []).append(s)
-        if len(subs) == 1:
-            members = next(iter(subs.values()))
-            for i, s in enumerate(members):
-                sym_info[s]["clean_name"] = \
-                    base if i == 0 else f"{base}_{i + 1}"
-                sym_info[s]["disambiguation"] = "numeric"
-            continue
-        for cand, members in subs.items():
-            for i, s in enumerate(members):
-                if i == 0:
-                    sym_info[s]["clean_name"] = cand
-                    sym_info[s]["disambiguation"] = "subsystem"
-                else:
-                    sym_info[s]["clean_name"] = f"{cand}_{i + 1}"
-                    sym_info[s]["disambiguation"] = "numeric"
-    for symbol, info in sym_info.items():
-        if info["base"] is None:
-            info["clean_name"] = symbol
-            info["disambiguation"] = "placeholder"
+            groups[info["root"]].append(symbol)
     return rows, sym_info, groups
 
 
@@ -204,10 +173,11 @@ def main():
                     "subgroup_size": len(members),
                     "group_size": len(symbols),
                     "subgroups": len(subs),
-                    # the bare-base first member of a
-                    # single-subsystem group keeps the base
-                    # as its name and rejoins the group
-                    "rejoins": bool(single and i == 0)}
+                    # Task LK: under carried names every
+                    # member keeps its assigned name when
+                    # any other member leaves the group —
+                    # rejoins is unconditional now
+                    "rejoins": True}
 
     b1 = json.loads((HERE / "b1-order.json").read_text())
     out = {}

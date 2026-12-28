@@ -43,7 +43,7 @@ def model():
         .read_bytes()
     led_bytes = (DECOMP / "ledger.json").read_bytes()
     key = hashlib.sha256(
-        b"model-v2-registry-fallback" + reg_bytes + led_bytes
+        b"model-v3-carried-task-lk" + reg_bytes + led_bytes
     ).hexdigest()
     cache_path = HERE / "model-cache.json"
     if cache_path.exists():
@@ -63,19 +63,17 @@ def model():
 
 
 def base_of(symbol, def_addr):
-    if gen.ADDR_SHAPED.fullmatch(symbol):
-        return None
-    stripped = gen.strip_suffix(
-        symbol, def_addr[2:] if def_addr else "")
-    if stripped and not gen.ADDR_SHAPED.fullmatch(stripped) \
-            and re.fullmatch(r"[a-z_][a-z0-9_]*", stripped):
-        return stripped
-    return None
+    base, _ = gen.derive_base(symbol, def_addr, {})
+    return base
 
 
 def simulate(migrated):
     """migrated: {addr: assigned_clean_name}. Returns the
-    three violation lists."""
+    three violation lists. Task LK: the assignment itself
+    is the generator's own assign_clean_names, run with
+    the shipped registry as carried-name state — the same
+    code the generator runs, so the simulation cannot
+    drift from it."""
     rows, sym_info, shipped = model()
     # effective symbol + base per symbol-group: overrides
     # apply per defining record; a symbol's rows may span
@@ -86,7 +84,7 @@ def simulate(migrated):
         eff[symbol] = {"base": info["base"],
                        "defining_address":
                            info["defining_address"],
-                       "rows": info["rows"]}
+                       "rows": list(info["rows"])}
     # apply overrides: the migrated record's symbol becomes
     # its clean name; model it as a NEW symbol entry whose
     # rows are the migrated addresses, removed from the old
@@ -103,41 +101,12 @@ def simulate(migrated):
                         "defining_address": addr, "rows": []}
         eff[key]["rows"].append(addr)
     eff = {s: i for s, i in eff.items() if i["rows"]}
-    groups = defaultdict(list)
-    for symbol, info in eff.items():
-        if info["base"] is not None:
-            groups[info["base"]].append(symbol)
-    clean_of = {}
-    for base, symbols in groups.items():
-        symbols.sort(key=lambda s: eff[s]["defining_address"]
-                     or eff[s]["rows"][0])
-        if len(symbols) == 1:
-            clean_of[symbols[0]] = base
-            continue
-        subs = {}
-        for s in symbols:
-            sub = rows[eff[s]["rows"][0]]["subsystem"]
-            subs.setdefault(f"{base}_{sub}", []).append(s)
-        if len(subs) == 1:
-            members = next(iter(subs.values()))
-            for i, s in enumerate(members):
-                clean_of[s] = base if i == 0 \
-                    else f"{base}_{i + 1}"
-            continue
-        for cand, members in subs.items():
-            for i, s in enumerate(members):
-                clean_of[s] = cand if i == 0 \
-                    else f"{cand}_{i + 1}"
-    for symbol, info in eff.items():
-        if info["base"] is None:
-            clean_of[symbol] = symbol
-    # violations
-    seen = {}
-    duplicates = []
-    for symbol, cn in clean_of.items():
-        if cn in seen:
-            duplicates.append((cn, seen[cn], symbol))
-        seen[cn] = symbol
+    _, conflicts, _ = gen.assign_clean_names(rows, eff,
+                                             shipped)
+    clean_of = {s: i["clean_name"] for s, i in eff.items()}
+    duplicates = [tuple(c) for c in conflicts
+                  if c[0] not in ("<unassigned>",
+                                  "<inconsistent-state>")]
     not_landing, renamed_others = [], []
     for symbol, info in eff.items():
         for addr in info["rows"]:
@@ -184,21 +153,36 @@ if __name__ == "__main__":
     rows, sym_info, shipped = model()
     reg = json.loads(
         (DECOMP / "cleanup" / "name-registry.json").read_text())
-    bad, missing = [], 0
+    # Task LK faithfulness: the model (the generator's own
+    # code over the shipped registry as carried state) must
+    # never rename a BYSTANDER — an entry whose symbol text
+    # is unchanged since the registry was written. Entries
+    # whose own symbol changed (ported / renamed by a later
+    # tranche) are first-party and are reported, not
+    # asserted against.
+    bad, first_party, missing = [], [], 0
     for a, e in reg["entries"].items():
         if not (DECOMP / e["source"]).exists():
             missing += 1
             continue
         info = sym_info.get(e["symbol"])
-        if info is None or info["clean_name"] != \
-                e["clean_name"]:
+        if info is not None and \
+                info["clean_name"] == e["clean_name"]:
+            continue
+        cur = rows.get(a, {}).get("symbol")
+        if cur == e["symbol"]:
             bad.append(a)
-    print(f"faithfulness: {len(bad)} mismatches, "
+        else:
+            first_party.append(a)
+    print(f"faithfulness: {len(bad)} bystander mismatches, "
+          f"{len(first_party)} first-party (symbol changed), "
           f"{missing} missing-source entries skipped",
           flush=True)
     if bad:
         print(bad[:5])
         sys.exit(1)
+    if first_party:
+        print("first-party:", first_party[:10], flush=True)
     if len(sys.argv) > 1:
         cand = json.loads(Path(sys.argv[1]).read_text())
         out_name = sys.argv[2] if len(sys.argv) > 2 \

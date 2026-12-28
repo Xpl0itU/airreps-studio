@@ -23,6 +23,26 @@ the symbol's clean name:
     base + subsystem (first path component under src/), then
     a numeric suffix in address order (last resort, counted
     in the census);
+  * ASSIGNED NAMES ARE STATEFUL (Task LK, 2026-12-28): a
+    clean name once written to the registry is carried for
+    its address on every later regeneration, as long as the
+    record's current symbol still derives from the same
+    name family. Task IT2 proved the stateless rule unsafe:
+    deriving a migrated symbol's base from its clean name
+    makes the symbol leave its collision group, the group
+    renumbers its survivors, and a survivor inherits the
+    migrated name (generation then fails on the duplicate).
+    With carried names, a member leaving a group — by
+    migration, Rust port or reclassification — can never
+    renumber the survivors. A trailing numeric suffix is
+    stripped when deriving a fresh symbol's family root
+    (only when the stripped prefix is another symbol's
+    base), so a migrated numeric name rejoins its group at
+    its own position instead of founding a singleton group.
+    Fresh symbols (new addresses, genuinely renamed bases)
+    are assigned around the carried names and can never
+    take one; a state inconsistency (one symbol's rows
+    carrying two different names) FAILS generation;
   * records with no evidence name keep their current symbol
     as the registry placeholder, flagged named=false — the
     registry still resolves them, and a later naming pass
@@ -151,6 +171,204 @@ def strip_suffix(name, addr_hex):
     return name
 
 
+def derive_base(symbol, def_addr, rmap):
+    """(base, basis) for one symbol: its own text with the
+    address suffix stripped, else the rename map's
+    evidence/pattern name for the defining record."""
+    base, basis = None, None
+    if not ADDR_SHAPED.fullmatch(symbol):
+        stripped = strip_suffix(
+            symbol, def_addr[2:] if def_addr else "")
+        if stripped and not ADDR_SHAPED.fullmatch(stripped) \
+                and re.fullmatch(r"[a-z_][a-z0-9_]*", stripped):
+            base, basis = stripped, "symbol"
+    if base is None and def_addr is not None:
+        ent = rmap.get(def_addr)
+        if ent and ent.get("basis_class") in ("evidence",
+                                              "pattern"):
+            cand = strip_suffix(ent["proposed_name"],
+                                def_addr[2:])
+            if cand and not ADDR_SHAPED.fullmatch(cand) \
+                    and re.fullmatch(r"[a-z_][a-z0-9_]*", cand):
+                base, basis = cand, "map-" + ent["basis_class"]
+    return base, basis
+
+
+def root_and_claimed(base, all_bases):
+    """Family root of a base name, plus the numeric suffix
+    it claims, if any. A trailing _<digits> is a
+    disambiguator (not part of the name) only when the
+    stripped prefix is another symbol's base in the same
+    population — a genuinely numeric name with no family
+    present keeps its full text as its root."""
+    m = re.fullmatch(r"(.+)_([0-9]+)", base)
+    if m and m.group(1) in all_bases and m.group(1) != base:
+        return m.group(1), int(m.group(2))
+    return base, None
+
+
+def assign_clean_names(rows, sym_info, previous):
+    """Assign every symbol its clean name. `previous` maps
+    address -> clean name from the registry as last written
+    ({} on a first-ever generation). Returns (disamb census
+    Counter over entry labels, conflicts, carried_count):
+    conflicts lists (clean_name, symbol, symbol) triples
+    the caller must refuse on.
+
+    Carried names are assigned first and occupy their
+    names; fresh symbols are assigned around them."""
+    disamb = Counter()
+    conflicts = []
+    carried_count = 0
+    all_bases = {i["base"] for i in sym_info.values()
+                 if i["base"] is not None}
+    for info in sym_info.values():
+        if info["base"] is not None:
+            info["root"], info["claimed"] = root_and_claimed(
+                info["base"], all_bases)
+        else:
+            info["root"], info["claimed"] = None, None
+    family_size = Counter(i["root"] for i in sym_info.values()
+                          if i["base"] is not None)
+
+    def shape_label(info):
+        """The disambiguation label a name's own shape
+        implies — used for carried names so the label is a
+        property of the name, not of the run that assigned
+        it (regeneration stays byte-idempotent)."""
+        cn, root = info["clean_name"], info["root"]
+        sub = rows[info["rows"][0]]["subsystem"]
+        stem = f"{root}_{sub}"
+        if cn == stem:
+            return "subsystem"
+        if cn == root:
+            return "clean" if family_size[root] == 1 \
+                else "numeric"
+        for pre in (stem, root):
+            if cn.startswith(pre + "_") and \
+                    cn[len(pre) + 1:].isdigit():
+                return "numeric"
+        return "subsystem"
+
+    occupied = {}
+    # 1. carried names: one per symbol, from the previous
+    # registry entries of the symbol's own rows, kept while
+    # the symbol still derives from the same name family.
+    for symbol, info in sym_info.items():
+        prev = {previous[a] for a in info["rows"]
+                if a in previous}
+        if not prev or info["base"] is None:
+            continue
+        if len(prev) > 1:
+            conflicts.append(("<inconsistent-state>", symbol,
+                              sorted(prev)))
+            continue
+        carried = prev.pop()
+        fam = info["root"]
+        if not (carried == fam or
+                carried.startswith(fam + "_")):
+            continue
+        if carried in occupied:
+            conflicts.append((carried, occupied[carried],
+                              symbol))
+            continue
+        info["clean_name"] = carried
+        info["disambiguation"] = shape_label(info)
+        occupied[carried] = symbol
+        disamb[info["disambiguation"]] += 1
+        carried_count += 1
+
+    # 2. fresh symbols, grouped by family root. A symbol
+    # whose base already carries its numeric disambiguator
+    # (a migrated name seen without state for its address)
+    # reclaims that exact name when it is free.
+    all_by_root = defaultdict(list)
+    for symbol, info in sym_info.items():
+        if info["base"] is not None:
+            all_by_root[info["root"]].append(symbol)
+    groups = defaultdict(list)
+    for symbol, info in sym_info.items():
+        if info["base"] is not None and \
+                "clean_name" not in info:
+            groups[info["root"]].append(symbol)
+
+    def cascade(members, stem, group_size):
+        n = 1
+        for s in members:
+            while True:
+                name = stem if n == 1 else f"{stem}_{n}"
+                n += 1
+                if name not in occupied:
+                    break
+            sym_info[s]["clean_name"] = name
+            sym_info[s]["disambiguation"] = \
+                "clean" if name == stem and n == 2 and \
+                group_size == 1 else "numeric"
+            occupied[name] = s
+            disamb[sym_info[s]["disambiguation"]] += 1
+
+    for root, symbols in groups.items():
+        symbols.sort(key=lambda s: sym_info[s]
+                     ["defining_address"]
+                     or sym_info[s]["rows"][0])
+        pool = []
+        for s in symbols:
+            info = sym_info[s]
+            if info["claimed"] is not None and \
+                    info["base"] not in occupied:
+                info["clean_name"] = info["base"]
+                info["disambiguation"] = "numeric"
+                occupied[info["base"]] = s
+                disamb["numeric"] += 1
+            else:
+                pool.append(s)
+        if not pool:
+            continue
+        # naming style follows the WHOLE family (carried
+        # members included): one subsystem -> numeric
+        # cascade on the root, continuing past carried
+        # names; several -> a cascade per subsystem.
+        all_subs = {f"{root}_"
+                    f"{rows[sym_info[s]['rows'][0]]['subsystem']}"
+                    for s in all_by_root[root]}
+        if len(all_subs) == 1:
+            cascade(pool, root, len(all_by_root[root]))
+        else:
+            subs = {}
+            for s in pool:
+                sub = rows[sym_info[s]["rows"][0]]["subsystem"]
+                subs.setdefault(f"{root}_{sub}", []).append(s)
+            for cand, members in subs.items():
+                cascade(members, cand, len(all_by_root[root]))
+                # first holder of a subgroup stem is the
+                # subsystem disambiguation, not numeric
+                first = members[0]
+                if sym_info[first]["clean_name"] == cand:
+                    sym_info[first]["disambiguation"] = \
+                        "subsystem"
+                    disamb["numeric"] -= 1
+                    disamb["subsystem"] += 1
+    for symbol, info in sym_info.items():
+        if info["base"] is None and "clean_name" not in info:
+            info["clean_name"] = symbol
+            info["disambiguation"] = "placeholder"
+            if symbol in occupied:
+                conflicts.append((symbol, occupied[symbol],
+                                  symbol))
+            occupied[symbol] = symbol
+    # duplicate sweep over the final assignment
+    seen = {}
+    for symbol, info in sym_info.items():
+        cn = info.get("clean_name")
+        if cn is None:
+            conflicts.append(("<unassigned>", symbol, ""))
+        elif cn in seen and seen[cn] != symbol:
+            conflicts.append((cn, seen[cn], symbol))
+        else:
+            seen[cn] = symbol
+    return disamb, conflicts, carried_count
+
+
 def main():
     census_path = None
     if "--census" in sys.argv:
@@ -221,79 +439,31 @@ def main():
         def_addr = ("0x" + m.group(1)) if m else None
         if def_addr not in addrs:
             def_addr = addrs[0] if len(addrs) == 1 else None
-        base, basis = None, None
-        if not ADDR_SHAPED.fullmatch(symbol):
-            stripped = strip_suffix(
-                symbol, def_addr[2:] if def_addr else "")
-            if stripped and not ADDR_SHAPED.fullmatch(stripped) \
-                    and re.fullmatch(r"[a-z_][a-z0-9_]*", stripped):
-                base, basis = stripped, "symbol"
-        if base is None and def_addr is not None:
-            ent = rmap.get(def_addr)
-            if ent and ent.get("basis_class") in ("evidence",
-                                                  "pattern"):
-                cand = strip_suffix(ent["proposed_name"],
-                                    def_addr[2:])
-                if cand and not ADDR_SHAPED.fullmatch(cand) \
-                        and re.fullmatch(r"[a-z_][a-z0-9_]*", cand):
-                    base, basis = cand, "map-" + ent["basis_class"]
+        base, basis = derive_base(symbol, def_addr, rmap)
         sym_info[symbol] = {"base": base, "basis": basis,
                             "defining_address": def_addr,
                             "rows": addrs}
 
-    # Collision resolution over distinct symbols, in
-    # defining-address order: base, base_subsystem, numeric.
-    groups = defaultdict(list)
-    for symbol, info in sym_info.items():
-        if info["base"] is not None:
-            groups[info["base"]].append(symbol)
-    disamb = Counter()
-    for base, symbols in groups.items():
-        symbols.sort(key=lambda s: sym_info[s]["defining_address"]
-                     or sym_info[s]["rows"][0])
-        if len(symbols) == 1:
-            sym_info[symbols[0]]["clean_name"] = base
-            sym_info[symbols[0]]["disambiguation"] = "clean"
-            disamb["clean"] += 1
-            continue
-        subs = {}
-        for s in symbols:
-            sub = rows[sym_info[s]["rows"][0]]["subsystem"]
-            subs.setdefault(f"{base}_{sub}", []).append(s)
-        if len(subs) == 1:
-            # every member shares one subsystem: the subsystem
-            # word cannot disambiguate — numeric on the base.
-            members = next(iter(subs.values()))
-            for i, s in enumerate(members):
-                sym_info[s]["clean_name"] = \
-                    base if i == 0 else f"{base}_{i + 1}"
-                sym_info[s]["disambiguation"] = "numeric"
-                disamb["numeric"] += 1
-            continue
-        for cand, members in subs.items():
-            for i, s in enumerate(members):
-                if i == 0:
-                    sym_info[s]["clean_name"] = cand
-                    sym_info[s]["disambiguation"] = "subsystem"
-                    disamb["subsystem"] += 1
-                else:
-                    sym_info[s]["clean_name"] = f"{cand}_{i + 1}"
-                    sym_info[s]["disambiguation"] = "numeric"
-                    disamb["numeric"] += 1
-    for symbol, info in sym_info.items():
-        if info["base"] is None:
-            info["clean_name"] = symbol
-            info["disambiguation"] = "placeholder"
+    # Carried state: the registry as last written. Names in
+    # it are kept for their addresses (see the header);
+    # without it (first generation) every name is fresh.
+    previous = {}
+    if OUT.exists():
+        prev_doc = json.loads(OUT.read_text())
+        previous = {a: e["clean_name"] for a, e in
+                    prev_doc["entries"].items()}
+    disamb, conflicts, carried_count = assign_clean_names(
+        rows, sym_info, previous)
+    if conflicts:
+        print("GENERATION FAILED — name assignment "
+              "conflicts:")
+        for cn, s1, s2 in conflicts:
+            print(f"  {cn}: {s1} vs {s2}")
+        return 1
 
-    # Validation: one clean name per distinct symbol; shape.
-    seen = {}
+    # Validation: shape of every assigned clean name.
     for symbol, info in sorted(sym_info.items()):
         cn = info["clean_name"]
-        if cn in seen:
-            print(f"GENERATION FAILED — duplicate clean name "
-                  f"{cn}: symbols {seen[cn]} and {symbol}")
-            return 1
-        seen[cn] = symbol
         if info["base"] is not None and not re.fullmatch(
                 r"[a-z_][a-z0-9_]*", cn):
             print(f"GENERATION FAILED — clean name {cn} "
@@ -326,7 +496,8 @@ def main():
     doc = {
         "model": "S865",
         "generated": "decomp/cleanup/gen_name_registry.py "
-                     "(Task IT, 2026-12-28)",
+                     "(Task IT, 2026-12-28; carried-name "
+                     "state Task LK, 2026-12-28)",
         "count": len(entries),
         "entries": entries,
         "by_clean_name": by_clean,
@@ -334,6 +505,11 @@ def main():
     }
     OUT.write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n")
 
+    # collision groups over family roots, for the census
+    root_groups = defaultdict(list)
+    for symbol, info in sym_info.items():
+        if info["base"] is not None:
+            root_groups[info["root"]].append(symbol)
     named_rows = sum(1 for r in entries.values() if r["named"])
     census = {
         "total_rows": len(entries),
@@ -342,11 +518,12 @@ def main():
         "distinct_symbols": len(sym_info),
         "named_symbols": sum(1 for i in sym_info.values()
                              if i["base"] is not None),
-        "collision_groups": sum(1 for g in groups.values()
+        "collision_groups": sum(1 for g in root_groups.values()
                                 if len(g) > 1),
         "symbols_in_collision_groups": sum(
-            len(g) for g in groups.values() if len(g) > 1),
+            len(g) for g in root_groups.values() if len(g) > 1),
         "disambiguation": dict(disamb),
+        "carried_names": carried_count,
         "ambiguous_clean_names": ambiguous,
         "missing_source_rows": missing,
         "extract_how": dict(extract_how),
@@ -363,7 +540,7 @@ def main():
                         sym_info[s]["defining_address"],
                     "rows": sym_info[s]["rows"]}
                    for s in sorted(members)]
-            for base, members in sorted(groups.items())
+            for base, members in sorted(root_groups.items())
             if len(members) > 1}
         Path(census_path).write_text(
             json.dumps(full, indent=1, sort_keys=True) + "\n")
