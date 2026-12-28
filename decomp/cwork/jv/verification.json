@@ -1,0 +1,62 @@
+{
+ "task": "JV",
+ "tree_commit": "1fe4ed483cff94c472a8c038ccb82284ff61723c",
+ "off_segment_sha256": "3996c307f25244d30b1203a457f44abb0a5c29f3b6bf5d3087e59e3e681a2148",
+ "on_segment_sha256": "eccbd602e6a8a2c5df7d0c65aa8056dcbbe828bc7e3e04722a9b1fb694a3b209",
+ "asbuilt_verify": {
+  "placed": 233,
+  "ok": 233,
+  "bad": 0,
+  "tool": "decomp/cwork/ju/asbuilt_verify.py (JU_TREE=jv-build)"
+ },
+ "on_vs_off_invariant": {
+  "diff_ranges": 1185,
+  "diff_bytes": 31163,
+  "ranges_outside_placed_rust_spans": 0
+ },
+ "spot_disassembly_sample": [
+  {
+   "addr": "0x0828ca60",
+   "span": 14,
+   "entry": "fn_0828ca60"
+  },
+  {
+   "addr": "0x08265674",
+   "span": 98,
+   "entry": "fn_08265674"
+  },
+  {
+   "addr": "0x0822d1fc",
+   "span": 858,
+   "entry": "fn_0822d1fc"
+  },
+  {
+   "addr": "0x081d4440",
+   "span": 212,
+   "entry": "fn_081d4440"
+  },
+  {
+   "addr": "0x082b2c50",
+   "span": 112,
+   "entry": "fn_082b2c50"
+  }
+ ],
+ "boot_trace_on_package": {
+  "instructions": 1085909,
+  "cycles": 1836449,
+  "reason": "fault",
+  "pc": "0x41001004",
+  "reproduced_identically_on_rerun": true
+ },
+ "boot_trace_off_package": {
+  "instructions": 24002595,
+  "cycles": 50000001,
+  "reason": "budget",
+  "pc": "0x4000920",
+  "equals_stock": true
+ },
+ "faulting_package_sha256": "3b052d60fb276fb11da4246dd5394b706756f393f88676b9435cd8ace982ec6b",
+ "faulting_package_bytes": 1620736,
+ "control_package_sha256": "8b13744434583b81c3ec3377449e4458ee5d4e40257070bad944d343eba835ff",
+ "control_package_bytes": 1616128
+}
