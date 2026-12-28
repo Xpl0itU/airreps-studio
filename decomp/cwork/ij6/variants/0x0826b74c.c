@@ -43,9 +43,10 @@ uint32_t fn_0826b74c(uint32_t arg0, uint32_t acc, uint32_t arg2, uint32_t total)
     uint32_t sum = base + *(volatile uint32_t *)(uintptr_t)0x142412B0u;
     if (sum > lim)
         return 2;
-    if (*(volatile uint32_t *)(uintptr_t)acc == 0)
+    uint32_t cur0 = *(volatile uint32_t *)(uintptr_t)acc;
+    if (cur0 == 0)
         return 2;
-    uint32_t c2 = lim, c3 = sum;
+    uint32_t c2 = cur0, c3 = sum;
     uint32_t rem = total;
     while (rem != 0) {
         uint32_t chunk = (rem > 0xBB8u) ? 0xBB8u : rem;

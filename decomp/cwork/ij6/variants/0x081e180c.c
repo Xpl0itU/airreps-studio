@@ -66,7 +66,8 @@ uint32_t fn_081e180c(uint32_t arg0, uint32_t index, uint32_t arg2, uint32_t arg3
     uint32_t sh = (arg0 & 0xFFu) >= 32u ? 0u : (1u << (arg0 & 0xFFu));
     int32_t s = (int32_t)(int8_t)(sh << 24 >> 24);
     uint32_t byte = *(volatile uint8_t *)(uintptr_t)(0x1420B080u + index);
-    uint32_t nb = (s == 0) ? byte : (byte & ~(uint32_t)s);
+    uint32_t nb = (arg2 == 1) ? ((uint32_t)(s | (int32_t)byte) & 0xFFu)
+                              : (byte & ~(uint32_t)s);
     *(volatile uint8_t *)(uintptr_t)(0x1420B080u + index) = (uint8_t)nb;
     *(volatile uint8_t *)(uintptr_t)0xA2030C50u = 0;
     ext_08308fc0(3, index, arg2, 0);

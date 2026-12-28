@@ -6,7 +6,8 @@
  * block by block. The render's frame spill slots are dead,
  * so no frame is retained. A list-node insertion: a null
  * record logs through ext_08366848 (id 0x38A); a zero +8
- * word returns 0. The +8 word is stored back, looked up
+ * word returns 0. The +8 word is decremented and stored
+ * back, looked up
  * through ext_083475ec (a miss logs id 0x392 and returns
  * 0), resolved through ext_083661f8, and the node is
  * linked in: the record takes the node's old +4 word,
@@ -32,14 +33,15 @@ uint32_t fn_08346f10(uint32_t rec, uint32_t arg1, uint32_t arg2, uint32_t arg3)
     uint32_t w = *(volatile uint32_t *)(uintptr_t)(rec + 8);
     if (w == 0)
         return 0;
-    *(volatile uint32_t *)(uintptr_t)(rec + 8) = w;
-    uint32_t node = ext_083475ec(rec, arg1, arg2, w);
+    uint32_t wm1 = w - 1;
+    *(volatile uint32_t *)(uintptr_t)(rec + 8) = wm1;
+    uint32_t node = ext_083475ec(rec, arg1, arg2, wm1);
     if (node == 0) {
-        ext_08366848(0x0832E881u, 0x0832E917u, 0x392u, arg3);
+        ext_08366848(0x0832E881u, 0x0832E917u, 0x392u, wm1);
         return 0;
     }
     uint32_t v = ext_083661f8(*(volatile uint16_t *)(uintptr_t)(node + 20),
-                              arg1, arg2, w);
+                              arg1, arg2, wm1);
     *(volatile uint32_t *)(uintptr_t)(rec + 12) = v + 4;
     uint32_t n4 = *(volatile uint32_t *)(uintptr_t)(v + 4);
     *(volatile uint32_t *)(uintptr_t)rec = n4;
