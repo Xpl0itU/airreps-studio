@@ -136,6 +136,26 @@ describe("earbuds that borrowed the version number of another model", () => {
     expect(html).toContain(en["fw.status.boardUnknown"]);
     expect(html).not.toContain(en["fw.status.get"]);
   });
+
+  it("are told that and nothing else, whichever number they borrowed", async () => {
+    for (const firmwareVersion of ["130.6.52.29", "130.6.52.128", "130.6.400.10", "310.1.865.10", null]) {
+      const copy = await earbuds({ firmwareVersion, fotaCompany: "Airoha_L" });
+      const status = firmwareStatus(copy, null, null);
+      expect(status, String(firmwareVersion)).toMatchObject({ builds: [], recommendation: { state: "none" } });
+      const html = page(copy);
+      expect(html).toContain(en["fw.status.boardUnknown"]);
+      // Neither what is true for the model they name, nor the versions of every model.
+      for (const other of [
+        "s52.offer.why",
+        "s52.offer.open",
+        "sounds.check.open",
+        "firmware.officialWipesSounds",
+        "fw.row.anyModel",
+      ] as const) {
+        expect(html, `${firmwareVersion} ${other}`).not.toContain(en[other]);
+      }
+    }
+  });
 });
 
 describe("earbuds that lose their sounds to an update", () => {

@@ -151,12 +151,12 @@ function Recommended({
         </h2>
         <p className="mt-1.5 text-[14px] leading-relaxed text-ink-2">
           {t(
-            canCheckSounds(session)
-              ? "s52.offer.why"
-              : updatesEraseSounds(session)
-                ? "firmware.officialWipesSounds"
-                : boardUnknown(session)
-                  ? "fw.status.boardUnknown"
+            boardUnknown(session)
+              ? "fw.status.boardUnknown"
+              : canCheckSounds(session)
+                ? "s52.offer.why"
+                : updatesEraseSounds(session)
+                  ? "firmware.officialWipesSounds"
                   : state !== "none"
                     ? "fw.status.chooseBody"
                     : makerHasNothing(session)

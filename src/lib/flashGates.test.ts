@@ -382,6 +382,9 @@ describe("device chip family for the \"Target chip matches\" check", () => {
       expect(copy.recoveryToken).toBeUndefined();
       expect(checkFotaProjectMatch(null, pkg.version, file, "Airoha_L", confirmed).ok).toBe(false);
     }
+    // Also before the refusal the guided page for the S52 can lift.
+    const s52 = checkFotaProjectMatch("130.6.52.128", "V130.6.52.128", null, "Airoha_L");
+    expect(s52).toMatchObject({ ok: false, text: { key: "flash.model.borrowed" } });
     // The engine asks the same question before it sends anything.
     expect(() => requireProjectMatch(pkg, { expectedDeviceVersion: reported, expectedDeviceCompany: "Airoha_L", onProgress: () => {} })).toThrow();
     // No company at all is how AB157x earbuds answer.

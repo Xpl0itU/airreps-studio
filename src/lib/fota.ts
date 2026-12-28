@@ -208,6 +208,10 @@ export function checkFotaProjectMatch(
     extractProjectCode(deviceCompanyHint) ?? extractProjectCode(deviceVersion);
   const pkgProject =
     extractProjectCode(pkgVersion) ?? extractProjectCode(fallbackPkgHint);
+  // First: nothing lifts this one, and what follows trusts the version number.
+  if (borrowsVersion(deviceCompanyHint)) {
+    return { ok: false, deviceProject, pkgProject, ...refusal("flash.model.borrowed", {}, deviceCompanyHint ?? undefined) };
+  }
   if (updateWipesSounds(pkgProject)) {
     return {
       ok: false,
@@ -215,9 +219,6 @@ export function checkFotaProjectMatch(
       pkgProject,
       ...refusal("flash.model.wipesSounds", {}, pkgProject ?? undefined),
     };
-  }
-  if (borrowsVersion(deviceCompanyHint)) {
-    return { ok: false, deviceProject, pkgProject, ...refusal("flash.model.borrowed", {}, deviceCompanyHint ?? undefined) };
   }
   if (!deviceProject) {
     if (!pkgProject) {
