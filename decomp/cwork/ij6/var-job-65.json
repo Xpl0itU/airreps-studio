@@ -1,0 +1,10 @@
+{
+ "comment": "Task IJ6 variant batch 65 (final record of the attempt set)",
+ "records": [
+  {
+   "address": "0x08361094",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij6/variants/0x08361094.c"
+  }
+ ]
+}
