@@ -1,0 +1,92 @@
+{
+ "0x081ddc9c": {
+  "file": "fn_081ddc9c.rs",
+  "symbol": "fn_081ddc9c",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ },
+ "0x081e7abc": {
+  "file": "fn_081e7abc.rs",
+  "symbol": "fn_081e7abc",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ },
+ "0x081fc234": {
+  "file": "parallel_table_first_mismatch__081fc234.rs",
+  "symbol": "parallel_table_first_mismatch__081fc234",
+  "understanding": "full",
+  "unsafe_blocks": 1
+ },
+ "0x0821c274": {
+  "file": "fn_0821c274.rs",
+  "symbol": "fn_0821c274",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ },
+ "0x0821d744": {
+  "file": "fn_0821d744.rs",
+  "symbol": "fn_0821d744",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ },
+ "0x08230c26": {
+  "file": "bytes_to_hex_ascii__08230c26.rs",
+  "symbol": "bytes_to_hex_ascii__08230c26",
+  "understanding": "full",
+  "unsafe_blocks": 1
+ },
+ "0x0824511c": {
+  "file": "pack_fields_and_send__0824511c.rs",
+  "symbol": "pack_fields_and_send__0824511c",
+  "understanding": "full",
+  "unsafe_blocks": 1
+ },
+ "0x0824b16c": {
+  "file": "fn_0824b16c.rs",
+  "symbol": "fn_0824b16c",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ },
+ "0x08263814": {
+  "file": "fn_08263814.rs",
+  "symbol": "fn_08263814",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ },
+ "0x08264e64": {
+  "file": "fn_08264e64.rs",
+  "symbol": "fn_08264e64",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ },
+ "0x08267e78": {
+  "file": "fn_08267e78.rs",
+  "symbol": "fn_08267e78",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ },
+ "0x0829f4e8": {
+  "file": "fn_0829f4e8.rs",
+  "symbol": "fn_0829f4e8",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ },
+ "0x083555cc": {
+  "file": "fn_083555cc.rs",
+  "symbol": "fn_083555cc",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ },
+ "0x0836173c": {
+  "file": "fn_0836173c.rs",
+  "symbol": "fn_0836173c",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ },
+ "0x08361ab4": {
+  "file": "fn_08361ab4.rs",
+  "symbol": "fn_08361ab4",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ }
+}
