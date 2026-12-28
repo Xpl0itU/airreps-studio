@@ -1,93 +1,35 @@
 /*
- * app_fn_081f1be0 -- S865 stock function at 0x081F1BE0.
+ * app_fn_081F1BE0 -- S865 stock function at 0x081f1be0.
  *
- * C conversion (Task FV, 2026-12-20) -- promoted to C-semantic
- * under the no-assembly rule. Acceptance is behavioural
- * equivalence on the emulator differential runner, NOT byte
- * identity.
- * Proof (ae2_probe ladder + verify_band coverage adjudication,
- * fresh Task FV run, 2026-12-20): byte ladder across GCC
- * 13.2.1 / GCC 15.2.1 / system clang / LLVM-ET 19.1.5 at
- * -Os/-O2/-O1/-O0 (no byte-identical build); semantic PASS
- * (gcc13@-Os, 32 seeded cases, probe) and
- * extended differential PASS (128 seeded cases); block
- * coverage 4/4 (full).
- * Winning candidate source: gen_band — tools/gen_band.py (sim backend);
- * source of record for the proof is
- * cwork/fv/cand/sim/fn_081f1be0__081f1be0.c.
+ * Task IJ6 (2026-12-28) readability rewrite of the shipped
+ * gen_band register-machine render: behaviour transcribed
+ * block by block. The frame is retained: the zeroed word
+ * pair at _frame + 1000 is handed to the first
+ * ext_0820e03c call. The output byte is set to 1 only
+ * when the entry code equals 0x40 and the second
+ * ext_0820e03c call (against the entry buffer) does not
+ * return 0x03FFFFF1; in every other case it is 0. The
+ * function returns 0. The entry a3 is overwritten before
+ * it is read.
+ * Proof is the fw-opt adjudication of this source (see
+ * RESULTS-IJ6 / adjudication-ij6.json).
  */
 #include <stdint.h>
 #include <stddef.h>
 
 uint32_t ext_0820e03c(uint32_t, uint32_t, uint32_t, uint32_t);
-uint32_t fn_081f1be0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t fn_081f1be0(uint32_t code, uint32_t out, uint32_t buf, uint32_t arg3)
 {
-    uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
-    uint32_t r4 = 0;
-    uint32_t r5 = 0;
-    uint32_t r6 = 0;
-    uint32_t r7 = 0;
-    uint32_t r8 = 0;
-    uint32_t r9 = 0;
-    uint32_t r10 = 0;
-    uint32_t r11 = 0;
-    uint32_t r12 = 0;
-    uint32_t lr_ = 0, _res = 0;
-    uintptr_t _ea = 0; (void)_ea;
-    int fN = 0, fZ = 0, fC = 0, fV = 0;
-    int fpN = 0, fpZ = 0, fpC = 0, fpV = 0;
+    (void)arg3;
     uint8_t _frame[2048];
     for (volatile uint8_t *_p = _frame; _p < _frame + 1024; _p++) *_p = 0;
-    (void)_frame; (void)lr_;
-    goto L081f1be0;
-L081f1be0:
-    *(uint32_t *)(_frame + 1000) = r0;
-    *(uint32_t *)(_frame + 1004) = r1;
-    *(uint32_t *)(_frame + 1008) = r2;
-    *(uint32_t *)(_frame + 1012) = r4;
-    *(uint32_t *)(_frame + 1016) = r5;
-    *(uint32_t *)(_frame + 1020) = lr_;
-    { int64_t _d = (int64_t)(r0) - (0x00000040u);
-      _res = (uint32_t)_d; fC = (_d >= 0);
-      fV = (int)((((r0) ^ (0x00000040u)) & ((r0) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r4 = r1;
-    r1 = 0x00000000u;
-    *(volatile uint32_t *)((_frame + 1000)) = r1;
-    *(volatile uint32_t *)((uint8_t *)((_frame + 1000)) + 4) = r1;
-    r5 = r2;
-    if (!fZ) goto L081f1c0e;
-L081f1bf2:
-    r3 = 0x00000001u;
-    _res = r3;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4)) = (uint8_t)r3;
-    r2 = r1;
-    r0 = (uint32_t)(uintptr_t)(_frame + 1000);
-    r0 = ext_0820e03c(r0, r1, r2, r3);
-    r2 = 0x0001FBD0u;
-    r1 = 0x00000000u;
-    _res = r1;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r0 = r5;
-    r0 = ext_0820e03c(r0, r1, r2, r3);
-    r3 = 0x03FFFFF1u;
-    { int64_t _d = (int64_t)(r0) - (r3);
-      _res = (uint32_t)_d; fC = (_d >= 0);
-      fV = (int)((((r0) ^ (r3)) & ((r0) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    if (!fZ) goto L081f1c12;
-L081f1c0e:
-    r3 = 0x00000000u;
-    _res = r3;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4)) = (uint8_t)r3;
-L081f1c12:
-    r0 = 0x00000000u;
-    _res = r0;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r4 = *(uint32_t *)(_frame + 1012);
-    r5 = *(uint32_t *)(_frame + 1016);
-    return r0;
-    return r0;
+    if (code != 0x40u) {
+        *(volatile uint8_t *)(uintptr_t)out = 0;
+        return 0;
+    }
+    *(volatile uint8_t *)(uintptr_t)out = 1;
+    ext_0820e03c((uint32_t)(uintptr_t)(_frame + 1000), 0, 0, 1);
+    if (ext_0820e03c(buf, 0, 0x1FBD0u, 1) == 0x03FFFFF1u)
+        *(volatile uint8_t *)(uintptr_t)out = 0;
+    return 0;
 }
