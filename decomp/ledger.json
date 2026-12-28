@@ -197582,10 +197582,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task FL",
-   "date": "2026-12-19",
+   "by": "Task KS",
+   "date": "2026-12-28",
    "form": "asm",
-   "reason": "Task FL (2026-12-19): STAY asm (Task FL, 2026-12-19): fresh chain std PASS (128 cases), generic corpora 148 + 96 compared, zero failures; coverage unchanged 31/37. steering_synth produced no confirmed cases for the six remaining blocks (0x082e365e, 0x082e37d0, 0x082e3984, 0x082e398c, 0x082e39a0, 0x082e39a8) -- deep data-dependent arms of a 2,466-byte function; formed steering is the named ceiling."
+   "reason": "STAY asm: coverage-partial (Task FH band chain 31/37; Task KS formed chain 28/37, 99 comparable, zero failures \u2014 different corpora, standing unchanged). Task KS per-block formed-chain diag: 0x082e365e has no path of <= 12 edges from the entry block (JOINT_MAX_DEPTH ceiling); the other eight uncovered blocks are 'gate value provenance not steerable (no-operand)' \u2014 gates on values with no operand site the solver can key on (this record is VFP-heavy; the gates are loop/FP-accumulator-derived). Named blockers: joint-steering depth ceiling and no-operand gate provenance; no existing mechanism attacks either."
   },
   "caller_count": 0,
   "calls": [
@@ -201821,10 +201821,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task FM",
-   "date": "2026-12-19",
+   "by": "Task KS",
+   "date": "2026-12-28",
    "form": "asm",
-   "reason": "Task FM (2026-12-19): STAY asm (Task FM, 2026-12-19): FL's two blockers both dissolved. (1) The std case-14 'candidate non-return' is a cap artefact (the FI2 class): the original completes at the 40k std cap, the candidate completes at 300k and compares PASS (fj_probe_nonreturn, FM run); STD_CAPS 300000 declared in verify_ej and the fresh chain's std PASSes (67 cases compared, 61 skipped). (2) The steering case's 'candidate non-return' does NOT reproduce in the real chain -- the bespoke corpus compares 2/2 clean; the non-return is an artefact of hand-rolled probe runners whose frame-poke application differs from verify_dp.directed_run_cap (an FM probe re-implementation reproduced the loop; the chain runner does not). Coverage 114/118. Remaining 4 blocks (0x082f22de, 0x082f236c, 0x082f2428, 0x082f2740) are steering-resistant: steering_synth reports the guarding edges' provenance 'unk not steerable' (values derived from the processing loop's accumulators, outside ObjAI's channels) -- that is the named ceiling."
+   "reason": "STAY asm: coverage-partial (Task FM band chain 114/118, zero failures \u2014 standing unchanged; Task KS formed-chain run reached only 47/118 on 26 comparable cases, a corpus mismatch, not a regression). Remaining four blocks on the band chain (0x082f22de, 0x082f236c, 0x082f2428, 0x082f2740) are steering-resistant: their guarding values derive from the processing loop's accumulators (Task FM), outside the formed chain's channels as well (per-block 'no-operand' provenance diag). Named blocker: accumulator-derived gate provenance."
   },
   "caller_count": 1,
   "calls": [],
@@ -255258,10 +255258,10 @@
  "0x08346a0c": {
   "address": 137652748,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task KS",
+   "date": "2026-12-28",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 56 comparable cases, zero failures, coverage 6/7 (uncovered 0x08346a4c); joint steering drew 3 case(s)",
+   "reason": "STAY asm: coverage-partial (formed chain, Task GU; reproduced Task KS) \u2014 56 comparable cases, zero failures, coverage 6/7 (uncovered 0x08346a4c). Task KS root cause: the block is REACHABLE and the candidate's arm is correct \u2014 a bespoke Unicorn diagnosis (gate bytes [0x0402445c]=5, [0x040244c4]=1 poked) enters 0x08346a4c and executes the candidate's L08346a4c arm exactly. The chain cannot draw the case because gen_band.derive keys the second gate's load ('gld', 1): derive's linear register provenance lets the sibling arm's 'movs r3, #1' at 0x08346a28 poison r3's provenance, so the load at 0x08346a46 is keyed to phantom global 0x00000001 instead of 0x0402445c. The joint solver therefore poked address 0x1, both sides took the bhi arm on the seeded byte, the case passed, and the block stayed uncovered (the recorded 'further condition not modelled' is this keying bug). Fix shape (follow-on tooling tranche): derive must not key a gld site by an immediate-provenance register redefined between the pointer's literal load and the use along a sibling path. Dead-arm gate does NOT apply (block proven reachable).",
    "size_correction": "census span 96966 -> adjudicated 92 (Task GU extent adjudication)"
   },
   "caller_count": 0,
@@ -255288,10 +255288,10 @@
  "0x08346a2a": {
   "address": 137652778,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task KS",
+   "date": "2026-12-28",
    "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside 0x08346a0c (Task GU: follows the unit head; the head's Task GU outcome: STAY asm: coverage-partial (formed chain, Task GU) \u2014 56 comparable cases, zero failures, coverage 6/7 (uncovered 0x08346a4c); joint steering drew 3 case(s))"
+   "reason": "STAY asm: unit \u2014 alternate entry inside 0x08346a0c (follows the unit head; the head's Task KS outcome: STAY asm: coverage-partial 6/7, root cause a gen_band.derive provenance-keying bug, see the head's KS entry)"
   },
   "caller_count": 0,
   "calls": [
@@ -266857,10 +266857,10 @@
  "0x0835f854": {
   "address": 137754708,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task KS",
+   "date": "2026-12-28",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 20/23"
+   "reason": "STAY asm: coverage-partial (formed chain, Task HB; reproduced Task KS) \u2014 coverage 20/23; the three uncovered blocks (0x0835f946, 0x0835f94c, 0x0835f952) are gated on a value whose provenance the chain does not model (pbic-unmodelled, Task HB diag, re-confirmed by Task KS). Named blocker: gate-provenance modelling for the pbic class; no existing mechanism attacks it."
   },
   "caller_count": 0,
   "calls": [
@@ -266883,10 +266883,10 @@
  "0x0835f984": {
   "address": 137755012,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task KS",
+   "date": "2026-12-28",
    "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside 0x0835f854 (Task GU: follows the unit head; the head's Task GU outcome: STAY asm: coverage-partial (formed chain, Task GU) \u2014 122 comparable cases, zero failures, coverage 20/23 (uncovered 0x0835f946, 0x0835f94c, 0x0835f952); joint steering drew 2 case(s))"
+   "reason": "STAY asm: unit \u2014 alternate entry inside 0x0835f854 (follows the unit head; the head's Task KS outcome: STAY asm: coverage-partial 20/23, pbic-unmodelled gates)"
   },
   "caller_count": 0,
   "calls": [
