@@ -135,7 +135,7 @@ def adjudicate_sized(addr_s, prior, img, md, size, trace=None):
     # signature; ext_ declarations do not).
     import re as _re
     _m = _re.search(r"^uint32_t ((?:fn|func)_[0-9a-f]{8})"
-                    r"\(uint32_t a0",
+                    r"\(uint32_t \w+",
                     src.read_text(), _re.M)
     if _m:
         symbol = _m.group(1)
@@ -148,7 +148,7 @@ def adjudicate_sized(addr_s, prior, img, md, size, trace=None):
         # when the fn_/func_ pattern above did not match, so no
         # existing derivation changes.
         for _m2 in _re.finditer(
-                r"^(?:uint32_t|void) (\w+)\(uint32_t a0",
+                r"^(?:uint32_t|void) (\w+)\(uint32_t \w+",
                 src.read_text(), _re.M):
             if _m2.group(1).endswith(f"_{addr:08x}"):
                 symbol = _m2.group(1)
