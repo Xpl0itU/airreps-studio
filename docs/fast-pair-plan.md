@@ -362,6 +362,26 @@ in §4.7 demands them).
   stack proves Just-Works-only, the FP Passkey characteristic
   flow follows the spec's conditions for that case — Phase 2
   decides with the capture in hand.
+  - **E4 capture checklist (added 2026-12-28, Task KG-2, from the
+    Linux kernel survey).** A standards-following host/controller
+    split surfaces passkey entry as *dedicated* HCI events, never as
+    a field inside a generic auth struct: `HCI_EV_USER_PASSKEY_REQUEST`
+    (0x34) and `HCI_EV_USER_PASSKEY_NOTIFY` (0x3b), with dedicated
+    reply commands (`HCI_OP_USER_PASSKEY_REPLY` / `_NEG_REPLY`); the
+    notify event carries the passkey value plus a digit-entry counter
+    incremented per keypress (reference: Linux `net/bluetooth/
+    hci_event.c`, handlers at :6173/:6184, counter at :6226-6248;
+    surfaced to userspace via mgmt). So on the settling capture,
+    look for exactly: event codes 0x34/0x3b, and a notify stream
+    whose entry counter advances digit by digit. Their absence on a
+    capture that otherwise shows a complete stock pairing is positive
+    evidence for the recorded prior: **this stock build is
+    Just-Works / numeric-comparison only** (no passkey-entry surface
+    exists for a value to ride in on, generic struct or otherwise).
+    The prior does not settle E4 — in the buds, controller and host
+    are one firmware, so there may be no HCI boundary to capture —
+    and the settling observation is unchanged (a real-pair capture
+    via the Bumble host route or the refined harvest).
 - Pairing-mode state: the buds' Apple popup machinery is gated by
   stock state (the popup/NVKEY `0xFB03` behaviour and the popup
   feature functions in the custom build's change set,
