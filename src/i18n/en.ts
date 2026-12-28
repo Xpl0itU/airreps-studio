@@ -239,7 +239,7 @@ export const EN = {
   "guide.androidPair":
     "Open Android’s Bluetooth settings and pair or connect the earbuds there. Take both earbuds out of the case and wait until they show as “Connected”.",
   "guide.androidRepair":
-    "Forget the earbuds in Android’s Bluetooth settings and pair them again. Then close the browser and open it again. This also helps when the list stays empty.",
+    "Forget the earbuds in Android’s Bluetooth settings and pair them again. Once they are paired, tap “Disconnect” there, wait 5 seconds and connect them again. List still empty? Open Android’s settings, Apps, your browser, tap “Force stop”, and open Studio again. Just closing the browser often doesn’t end it.",
   "guide.androidOtherChip":
     "Connected in Android’s Bluetooth settings, and the list is still empty? Then they may be real AirPods, or they use a chip Studio does not support. That is common in very cheap replicas.",
   "guide.androidBleConnectSummary":

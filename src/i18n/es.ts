@@ -206,7 +206,7 @@ export const ES: Dictionary = {
   "guide.androidPair":
     "Abre los ajustes de Bluetooth de Android y empareja o conecta ahí los auriculares. Saca los dos auriculares del estuche y espera hasta que aparezcan como “Conectado”.",
   "guide.androidRepair":
-    "Olvida los auriculares en los ajustes de Bluetooth de Android y vuelve a emparejarlos. Luego cierra el navegador y ábrelo de nuevo. Esto también ayuda cuando la lista se queda vacía.",
+    "Olvida los auriculares en los ajustes de Bluetooth de Android y vuelve a emparejarlos. Cuando estén emparejados, toca allí “Desconectar”, espera 5 segundos y conéctalos otra vez. ¿La lista sigue vacía? Abre los ajustes de Android, Aplicaciones, tu navegador, toca “Forzar detención” y abre Studio de nuevo. Con solo cerrar el navegador muchas veces no se detiene.",
   "guide.androidOtherChip":
     "¿Están conectados en los ajustes de Bluetooth de Android y la lista sigue vacía? Entonces puede que sean unos AirPods de Apple, o que usen un chip que Studio no admite. Eso es habitual en réplicas muy baratas.",
   "guide.androidBleConnectSummary":

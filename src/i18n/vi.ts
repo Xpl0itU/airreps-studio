@@ -203,7 +203,7 @@ export const VI: Dictionary = {
   "guide.androidPair":
     "Mở cài đặt Bluetooth của Android rồi ghép đôi hoặc kết nối tai nghe ở đó. Lấy cả hai tai nghe ra khỏi hộp sạc và chờ đến khi tai nghe hiện là “Đã kết nối”.",
   "guide.androidRepair":
-    "Xóa tai nghe khỏi cài đặt Bluetooth của Android rồi ghép đôi lại. Sau đó đóng trình duyệt và mở lại. Cách này cũng có ích khi danh sách vẫn trống.",
+    "Xóa tai nghe khỏi cài đặt Bluetooth của Android rồi ghép đôi lại. Khi đã ghép đôi xong, chạm “Ngắt kết nối” ở đó, đợi 5 giây rồi kết nối lại. Danh sách vẫn trống? Mở cài đặt Android, Ứng dụng, trình duyệt của bạn, chạm “Buộc dừng”, rồi mở lại Studio. Chỉ đóng trình duyệt thì nhiều khi nó vẫn chạy.",
   "guide.androidOtherChip":
     "Đã kết nối trong cài đặt Bluetooth của Android mà danh sách vẫn trống? Vậy đó có thể là AirPods chính hãng, hoặc tai nghe dùng chip mà Studio không hỗ trợ. Điều này thường gặp ở tai nghe rep rất rẻ.",
   "guide.androidBleConnectSummary":

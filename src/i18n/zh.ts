@@ -193,7 +193,7 @@ export const ZH: Record<MessageKey, string> = {
   "guide.androidPickerSummary":
     "这个列表只显示已在这部手机的蓝牙设置中连接的耳机。",
   "guide.androidPair": "打开安卓的蓝牙设置，在那里配对或连接耳机。将两只耳机从充电盒中取出，等到它们显示为“已连接”。",
-  "guide.androidRepair": "在安卓的蓝牙设置中忽略耳机（有些手机叫“取消保存”），然后重新配对。接着关闭浏览器并重新打开。列表一直为空时，这样做也有帮助。",
+  "guide.androidRepair": "在安卓的蓝牙设置中忽略耳机（有些手机叫“取消保存”），然后重新配对。配对好以后，在那里点“断开连接”，等 5 秒，再重新连接。列表还是空的？打开安卓的设置，进入“应用”，选择你的浏览器，点“强行停止”，再重新打开 Studio。只是关闭浏览器，往往并没有真正结束它。",
   "guide.androidOtherChip":
     "安卓的蓝牙设置中显示“已连接”，列表却仍是空的？那么它们可能是正品 AirPods，或使用了 Studio 不支持的芯片。这在很便宜的复刻耳机中很常见。",
   "guide.androidBleConnectSummary": "低功耗蓝牙连接没有完成。在安卓上，“连接耳机”效果最好。",
