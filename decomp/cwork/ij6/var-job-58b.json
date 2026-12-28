@@ -1,0 +1,10 @@
+{
+ "comment": "Task IJ6 variant batch 58b (082833e8 single-record completion; batch-58 build_segment failure was contention)",
+ "records": [
+  {
+   "address": "0x082833e8",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij6/variants/0x082833e8.c"
+  }
+ ]
+}
