@@ -1,5 +1,5 @@
 /*
- * app_fn_082454DC -- S865 stock function at 0x082454DC.
+ * stride_record_fields_fill__082454dc -- S865 stock function at 0x082454DC.
  *
  * Task IJ (2026-12-27) readability rewrite of the shipped
  * gen_band register-machine render: frame save/restore and
@@ -17,7 +17,7 @@
 
 uint32_t ext_082454c8(uint32_t, uint32_t, uint32_t, uint32_t);
 
-uint32_t fn_082454dc(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t stride_record_fields_fill__082454dc(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     (void)a1; (void)a3;
     uint32_t b = *(volatile uint8_t *)(uintptr_t)(0x1423A680u + 27u);

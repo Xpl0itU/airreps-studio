@@ -1,7 +1,7 @@
 {
  "model": "S865",
  "generated": "Task FG (2026-12-18)",
- "count": 821,
+ "count": 824,
  "entries": [
   {
    "address": "0x081ca180",
@@ -8212,6 +8212,36 @@
    "basis_class": "pattern",
    "module": "unassigned",
    "evidence": "names.json instruction-pattern name 'leaf_ldrd_ldr_add_add__08365890' (confidence pattern); summary: Small leaf function; behaviour is the instruction sequence in the body (no calls, no literal pool)."
+  },
+  {
+   "address": "0x081ceac8",
+   "source": "src/app/081c/table_bit_mask_apply__081ceac8.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_081ceac8",
+   "proposed_name": "table_bit_mask_apply__081ceac8",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body of the IJ readability rewrite \u2014 bounds-checked index (a0 <= 0x17) into a 0x16-stride table at 0x0830C4AF; byte at entry+19 is a bit index (0xFF skips); stores (1 << bit) to (halfword at entry+17) + 0xA20C0008. Observed action only; no subsystem claimed."
+  },
+  {
+   "address": "0x08279960",
+   "source": "src/app/0827/bt_packet_fill_and_timer_arm__08279960.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_08279960",
+   "proposed_name": "bt_packet_fill_and_timer_arm__08279960",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body of the IJ4 readability rewrite \u2014 allocates a packet via bt_allocate_packet_with_node (names.json evidence name), copies the a1 record's fields into it at +9/+0xD, and when a2 != 0 calls bt_timer_start (names.json evidence name) with timeout 0xEA60. Observed action only."
+  },
+  {
+   "address": "0x082454dc",
+   "source": "src/app/0824/stride_record_fields_fill__082454dc.c",
+   "form": "C-semantic",
+   "current_symbol": "fn_082454dc",
+   "proposed_name": "stride_record_fields_fill__082454dc",
+   "basis_class": "pattern",
+   "module": "app",
+   "evidence": "Task IS (2026-12-28): body of the IJ readability rewrite \u2014 gated on a flag byte at 0x1423A680+27; walks a cursor from a0+0xAA to a0+0x54E in steps of 0x18C, clearing/setting field bytes per record and calling fill_loop__082454c8 (names.json pattern name) over two spans per record, then two tail fills. Observed action only."
   }
  ]
 }

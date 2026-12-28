@@ -1,0 +1,26 @@
+[
+ {
+  "address": "0x081ceac8",
+  "size": 40,
+  "src": "src/app/081c/app_fn_081ceac8.c",
+  "build": "gcc13@-Os",
+  "symbol_base": "fn_081ceac8",
+  "symbol_var": "table_bit_mask_apply__081ceac8"
+ },
+ {
+  "address": "0x08279960",
+  "size": 194,
+  "src": "src/app/0827/app_fn_08279960.c",
+  "build": "gcc13@-Os",
+  "symbol_base": "fn_08279960",
+  "symbol_var": "bt_packet_fill_and_timer_arm__08279960"
+ },
+ {
+  "address": "0x082454dc",
+  "size": 108,
+  "src": "src/app/0824/app_fn_082454dc.c",
+  "build": "gcc13@-Os",
+  "symbol_base": "fn_082454dc",
+  "symbol_var": "stride_record_fields_fill__082454dc"
+ }
+]

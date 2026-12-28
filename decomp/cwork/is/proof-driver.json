@@ -1,0 +1,101 @@
+{
+ "0x081ceac8": {
+  "baseline": {
+   "address": "0x081ceac8",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 91,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "cand_text_bytes": 64,
+   "orig_bytes": 40,
+   "secs": 27.8,
+   "secs_adjudicate": 27.4
+  },
+  "variant": {
+   "address": "0x081ceac8",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 91,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "cand_text_bytes": 64,
+   "orig_bytes": 40,
+   "secs": 25.7,
+   "secs_adjudicate": 25.2
+  },
+  "restored_sha": "a46d14e435ee0055da4e0dad4ed35a1930b85d675aa065b73f95f99912196709"
+ },
+ "0x08279960": {
+  "baseline": {
+   "address": "0x08279960",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 29,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 13,
+   "blocks_covered": 13,
+   "cand_text_bytes": 264,
+   "orig_bytes": 194,
+   "secs": 13.9,
+   "secs_adjudicate": 13.2
+  },
+  "variant": {
+   "address": "0x08279960",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 29,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 13,
+   "blocks_covered": 13,
+   "cand_text_bytes": 264,
+   "orig_bytes": 194,
+   "secs": 10.4,
+   "secs_adjudicate": 9.8
+  },
+  "restored_sha": "83f6ecca3b4440ea3d9c9828ed2d0186f2c646e49728154ef301c1a159e3a6b7"
+ },
+ "0x082454dc": {
+  "baseline": {
+   "address": "0x082454dc",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 38,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 6,
+   "blocks_covered": 6,
+   "cand_text_bytes": 144,
+   "orig_bytes": 108,
+   "secs": 11.9,
+   "secs_adjudicate": 11.4
+  },
+  "variant": {
+   "address": "0x082454dc",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 38,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 6,
+   "blocks_covered": 6,
+   "cand_text_bytes": 144,
+   "orig_bytes": 108,
+   "secs": 11.3,
+   "secs_adjudicate": 11.0
+  },
+  "restored_sha": "34cc21ed87ab3ded269e406ba68487ff6cf32ee0209c6af1c0a323470800a239"
+ }
+}

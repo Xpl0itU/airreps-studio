@@ -1,0 +1,53 @@
+{
+ "0x081d0574": {
+  "baseline": {
+   "address": "0x081d0574",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 104,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "cand_text_bytes": 232,
+   "orig_bytes": 136,
+   "secs": 28.6,
+   "secs_adjudicate": 28.0
+  }
+ },
+ "0x08246cdc": {
+  "baseline": {
+   "address": "0x08246cdc",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "cand_text_bytes": 64,
+   "orig_bytes": 20,
+   "secs": 13.9,
+   "secs_adjudicate": 13.6
+  }
+ },
+ "0x08279a38": {
+  "baseline": {
+   "address": "0x08279a38",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 28,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "cand_text_bytes": 152,
+   "orig_bytes": 86,
+   "secs": 9.3,
+   "secs_adjudicate": 9.0
+  }
+ }
+}

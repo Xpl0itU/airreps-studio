@@ -1,0 +1,17 @@
+{
+ "comment": "Task IS mechanics proof: caller baselines (sources untouched, ext_ address bindings)",
+ "records": [
+  {
+   "address": "0x081d0574",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x08246cdc",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x08279a38",
+   "build": "gcc13@-Os"
+  }
+ ]
+}

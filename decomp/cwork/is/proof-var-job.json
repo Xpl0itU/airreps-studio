@@ -1,0 +1,20 @@
+{
+ "comment": "Task IS mechanics proof: renamed variants (trio)",
+ "records": [
+  {
+   "address": "0x081ceac8",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/is/variants/0x081ceac8.c"
+  },
+  {
+   "address": "0x08279960",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/is/variants/0x08279960.c"
+  },
+  {
+   "address": "0x082454dc",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/is/variants/0x082454dc.c"
+  }
+ ]
+}

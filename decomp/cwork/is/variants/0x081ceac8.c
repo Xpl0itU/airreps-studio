@@ -1,5 +1,5 @@
 /*
- * app_fn_081CEAC8 -- S865 stock function at 0x081CEAC8.
+ * table_bit_mask_apply__081ceac8 -- S865 stock function at 0x081CEAC8.
  *
  * Task IJ (2026-12-27) readability rewrite of the shipped
  * gen_band register-machine render: frame save/restore and
@@ -13,7 +13,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t fn_081ceac8(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t table_bit_mask_apply__081ceac8(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     (void)a1; (void)a2; (void)a3;
     if (a0 > 0x17u)

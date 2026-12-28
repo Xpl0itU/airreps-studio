@@ -1,5 +1,5 @@
 /*
- * app_fn_08279960 -- S865 stock function at 0x08279960.
+ * app_bt_packet_fill_and_timer_arm__08279960 -- S865 stock function at 0x08279960.
  *
  * Task IJ4 (2026-12-28) readability rewrite of the shipped
  * gen_band register-machine render: flag bookkeeping
@@ -23,7 +23,7 @@ uint32_t ext_08282a20(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_08282cb4(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_08282d90(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_08283798(uint32_t, uint32_t, uint32_t, uint32_t);
-uint32_t fn_08279960(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t bt_packet_fill_and_timer_arm__08279960(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     uint32_t v0 = a0, v1 = a1, v2 = a2, v3 = a3;
     if (a0 == 0) {
