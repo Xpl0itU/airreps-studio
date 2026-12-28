@@ -549,6 +549,17 @@ def rust_port_entries(work):
             refused.append({"addr": key, "reason": "rustc failed: " +
                             (r.stderr.strip().splitlines() or [""])[-1][:160]})
             continue
+        # rustc/LLVM emits ARM EHABI unwind tables (.ARM.exidx /
+        # .ARM.extab) for every function; the C contract of this
+        # build has none (GCC emits none under the tree's flags, and
+        # nothing in the image unwinds). Strip them, as embedded
+        # Rust linker scripts discard them, so the audit below sees
+        # the object's true flash content.
+        for line in run([objdump, "-h", str(obj)]).splitlines():
+            p = line.split()
+            if len(p) >= 3 and (p[1].startswith(".ARM.exidx")
+                                or p[1].startswith(".ARM.extab")):
+                run([P.OBJCOPY, f"--remove-section={p[1]}", str(obj)])
         defined, undef = [], set()
         for line in run([P.NM, str(obj)]).splitlines():
             parts = line.split()
