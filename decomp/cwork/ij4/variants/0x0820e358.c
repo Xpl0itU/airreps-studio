@@ -35,6 +35,8 @@ uint32_t fn_0820e358(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
                 val = ext_08218f24(a1, 0x06071D0Eu, 0x00000001u, b);
             } else if (b == 1 || b == 4) {
                 val = ext_0820e828(0x00000002u, a1, 0x00000001u, b);
+            } else {
+                val = 0;
             }
         }
     }
