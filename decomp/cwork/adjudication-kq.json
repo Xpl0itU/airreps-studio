@@ -1,0 +1,146 @@
+{
+ "0x08215634": {
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig 0x20007FE0 cand 0x20007BD0), the frame-address divergence \u2014 and verify_band.classify_frame_address refuses in daemon mode (Task JR closure of JH item U2). The standing's confirmation (Task AR payload adjudication-band2.json: 'confirmed C-semantic (frame-address caveat)') rested on that Python classification path. Daemon-proven tier: asm (the raw band2 tier).",
+  "census_row": true,
+  "form": "asm",
+  "kq_outcome": "convicted",
+  "kq_class": "U2",
+  "candidate_source": "src/app/0821/app_fn_08215634.c"
+ },
+ "0x08271d2c": {
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig 0x20007FF0 cand 0x20007BD8), the frame-address divergence \u2014 and verify_band.classify_frame_address refuses in daemon mode (Task JR closure of JH item U2). The standing's confirmation (Task AR payload adjudication-band2.json: 'confirmed C-semantic (frame-address caveat)') rested on that Python classification path. Daemon-proven tier: asm (the raw band2 tier).",
+  "census_row": true,
+  "form": "asm",
+  "kq_outcome": "convicted",
+  "kq_class": "U2",
+  "candidate_source": "src/app/0827/app_fn_08271d2c.c"
+ },
+ "0x08272034": {
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig 0x20007FF0 cand 0x20007BE8), the frame-address divergence \u2014 and verify_band.classify_frame_address refuses in daemon mode (Task JR closure of JH item U2). The standing's confirmation (Task AR payload adjudication-band2.json: 'confirmed C-semantic (frame-address caveat)') rested on that Python classification path. Daemon-proven tier: asm (the raw band2 tier).",
+  "census_row": true,
+  "form": "asm",
+  "kq_outcome": "convicted",
+  "kq_class": "U2",
+  "candidate_source": "src/app/0827/app_fn_08272034.c"
+ },
+ "0x08272dc8": {
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig 0x20007FF0 cand 0x20007BE0), the frame-address divergence \u2014 and verify_band.classify_frame_address refuses in daemon mode (Task JR closure of JH item U2). The standing's confirmation (Task AR payload adjudication-band2.json: 'confirmed C-semantic (frame-address caveat)') rested on that Python classification path. Daemon-proven tier: asm (the raw band2 tier).",
+  "census_row": true,
+  "form": "asm",
+  "kq_outcome": "convicted",
+  "kq_class": "U2",
+  "candidate_source": "src/app/0827/app_fn_08272dc8.c"
+ },
+ "0x08273cdc": {
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig 0x20007FF0 cand 0x20007BE0), the frame-address divergence \u2014 and verify_band.classify_frame_address refuses in daemon mode (Task JR closure of JH item U2). The standing's confirmation (Task AR payload adjudication-band2.json: 'confirmed C-semantic (frame-address caveat)') rested on that Python classification path. Daemon-proven tier: asm (the raw band2 tier).",
+  "census_row": true,
+  "form": "asm",
+  "kq_outcome": "convicted",
+  "kq_class": "U2",
+  "candidate_source": "src/app/0827/gap_le_adv_config__08273cdc.c"
+ },
+ "0x08277240": {
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig 0x20007FE8 cand 0x20007BD8), the frame-address divergence \u2014 and verify_band.classify_frame_address refuses in daemon mode (Task JR closure of JH item U2). The standing's confirmation (Task AR payload adjudication-band2.json: 'confirmed C-semantic (frame-address caveat)') rested on that Python classification path. Daemon-proven tier: asm (the raw band2 tier).",
+  "census_row": true,
+  "form": "asm",
+  "kq_outcome": "convicted",
+  "kq_class": "U2",
+  "candidate_source": "src/app/0827/app_fn_08277240.c"
+ },
+ "0x082773ec": {
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig 0x20007FF0 cand 0x20007BE0), the frame-address divergence \u2014 and verify_band.classify_frame_address refuses in daemon mode (Task JR closure of JH item U2). The standing's confirmation (Task AR payload adjudication-band2.json: 'confirmed C-semantic (frame-address caveat)') rested on that Python classification path. Daemon-proven tier: asm (the raw band2 tier).",
+  "census_row": true,
+  "form": "asm",
+  "kq_outcome": "convicted",
+  "kq_class": "U2",
+  "candidate_source": "src/app/0827/app_fn_082773ec.c"
+ },
+ "0x08277a68": {
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig 0x20007FE8 cand 0x20007BD0), the frame-address divergence \u2014 and verify_band.classify_frame_address refuses in daemon mode (Task JR closure of JH item U2). The standing's confirmation (Task AR payload adjudication-band2.json: 'confirmed C-semantic (frame-address caveat)') rested on that Python classification path. Daemon-proven tier: asm (the raw band2 tier).",
+  "census_row": true,
+  "form": "asm",
+  "kq_outcome": "convicted",
+  "kq_class": "U2",
+  "candidate_source": "src/app/0827/app_fn_08277a68.c"
+ },
+ "0x08277cfc": {
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig 0x20007FF0 cand 0x20007BE8), the frame-address divergence \u2014 and verify_band.classify_frame_address refuses in daemon mode (Task JR closure of JH item U2). The standing's confirmation (Task AR payload adjudication-band2.json: 'confirmed C-semantic (frame-address caveat)') rested on that Python classification path. Daemon-proven tier: asm (the raw band2 tier).",
+  "census_row": true,
+  "form": "asm",
+  "kq_outcome": "convicted",
+  "kq_class": "U2",
+  "candidate_source": "src/app/0827/app_fn_08277cfc.c"
+ },
+ "0x08277d68": {
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig 0x20007FF4 cand 0x20007BEC), the frame-address divergence \u2014 and verify_band.classify_frame_address refuses in daemon mode (Task JR closure of JH item U2). The standing's confirmation (Task AR payload adjudication-band2.json: 'confirmed C-semantic (frame-address caveat)') rested on that Python classification path. Daemon-proven tier: asm (the raw band2 tier).",
+  "census_row": true,
+  "form": "asm",
+  "kq_outcome": "convicted",
+  "kq_class": "U2",
+  "candidate_source": "src/app/0827/app_fn_08277d68.c"
+ },
+ "0x08296654": {
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig 0x20007FF0 cand 0x20007BE8), the frame-address divergence \u2014 and verify_band.classify_frame_address refuses in daemon mode (Task JR closure of JH item U2). The standing's confirmation (Task AR payload adjudication-band2.json: 'confirmed C-semantic (frame-address caveat)') rested on that Python classification path. Daemon-proven tier: asm (the raw band2 tier).",
+  "census_row": true,
+  "form": "asm",
+  "kq_outcome": "convicted",
+  "kq_class": "U2",
+  "candidate_source": "src/app/0829/app_fn_08296654.c"
+ },
+ "0x08296680": {
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig 0x20007FF0 cand 0x20007BE8), the frame-address divergence \u2014 and verify_band.classify_frame_address refuses in daemon mode (Task JR closure of JH item U2). The standing's confirmation (Task AR payload adjudication-band2.json: 'confirmed C-semantic (frame-address caveat)') rested on that Python classification path. Daemon-proven tier: asm (the raw band2 tier).",
+  "census_row": true,
+  "form": "asm",
+  "kq_outcome": "convicted",
+  "kq_class": "U2",
+  "candidate_source": "src/app/0829/app_fn_08296680.c"
+ },
+ "0x082779e0": {
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig 0x20007FE0 cand 0x20007FDC, the constant +4 frame delta) \u2014 and verify_band.classify_frame_address refuses in daemon mode (Task JR closure of JH item U2; verify_dn inherits the same refusal). The standing's confirmation (Task DN, via verify_dn) rested on the frame-address caveat class \u2014 the same Python classification family. Daemon-proven tier: asm.",
+  "census_row": true,
+  "form": "asm",
+  "kq_outcome": "convicted",
+  "kq_class": "U2",
+  "candidate_source": "src/app/0827/app_fn_082779e0.c"
+ },
+ "0x081cfd7c": {
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) proves semantic PASS with the extended differential PASS (128 seeded cases identical) but coverage-partial \u2014 blocks 8/9; the single unexercised block is the one Task FQ's fq_steer covered with Python strict compares (adjudication-fq-steer.json: 'confirmed C-semantic (FQ steering)'). Post-JR a steered confirmation cannot be produced in daemon mode at all (strict_compare refuses; fq_steer fails closed \u2014 Task JR closure of JH item U3), so the standing's full-coverage confirmation is not reproducible by the daemon route. Daemon-proven tier: coverage-partial (semantic PASS, blocks 8/9); demoted per the programme's stay shape for unconfirmed records.",
+  "census_row": true,
+  "form": "asm",
+  "kq_outcome": "convicted",
+  "kq_class": "U3",
+  "candidate_source": "src/app/081c/app_fn_081cfd7c.c"
+ },
+ "0x082547d4": {
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) proves semantic PASS with the extended differential PASS (128 seeded cases identical) but coverage-partial \u2014 blocks 2/3; the single unexercised block is the one Task FQ's fq_steer covered with Python strict compares (adjudication-fq-steer.json: 'confirmed C-semantic (FQ steering)'). Post-JR a steered confirmation cannot be produced in daemon mode at all (strict_compare refuses; fq_steer fails closed \u2014 Task JR closure of JH item U3), so the standing's full-coverage confirmation is not reproducible by the daemon route. Daemon-proven tier: coverage-partial (semantic PASS, blocks 2/3); demoted per the programme's stay shape for unconfirmed records.",
+  "census_row": true,
+  "form": "asm",
+  "kq_outcome": "convicted",
+  "kq_class": "U3",
+  "candidate_source": "src/app/0825/app_fn_082547d4.c"
+ },
+ "0x0835f164": {
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) proves semantic PASS with the extended differential PASS (128 seeded cases identical) but coverage-partial \u2014 blocks 5/6; the single unexercised block is the one Task FQ's fq_steer covered with Python strict compares (adjudication-fq-steer.json: 'confirmed C-semantic (FQ steering)'). Post-JR a steered confirmation cannot be produced in daemon mode at all (strict_compare refuses; fq_steer fails closed \u2014 Task JR closure of JH item U3), so the standing's full-coverage confirmation is not reproducible by the daemon route. Daemon-proven tier: coverage-partial (semantic PASS, blocks 5/6); demoted per the programme's stay shape for unconfirmed records.",
+  "census_row": true,
+  "form": "asm",
+  "kq_outcome": "convicted",
+  "kq_class": "U3",
+  "candidate_source": "src/app/0835/app_fn_0835f164.c"
+ },
+ "0x08364400": {
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) proves semantic PASS with the extended differential PASS (128 seeded cases identical) but coverage-partial \u2014 blocks 3/4; the single unexercised block is the one Task FQ's fq_steer covered with Python strict compares (adjudication-fq-steer.json: 'confirmed C-semantic (FQ steering)'). Post-JR a steered confirmation cannot be produced in daemon mode at all (strict_compare refuses; fq_steer fails closed \u2014 Task JR closure of JH item U3), so the standing's full-coverage confirmation is not reproducible by the daemon route. Daemon-proven tier: coverage-partial (semantic PASS, blocks 3/4); demoted per the programme's stay shape for unconfirmed records.",
+  "census_row": true,
+  "form": "asm",
+  "kq_outcome": "convicted",
+  "kq_class": "U3",
+  "candidate_source": "src/app/0836/app_fn_08364400.c"
+ },
+ "0x081cc090": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task KQ daemon re-verification (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): re-measured on the ae2run daemon \u2014 verdict C-semantic, 29 comparable, 0 failures, blocks 12/12 \u2014 exactly the figures of the standing's Task IV measurement. The record's original C confirmation (Task FQ) used the fq_steer Python strict-compare path closed by Task JR (JH item U3); the current standing does not rest on it \u2014 it rests on the Task IV daemon measurement, re-verified here.",
+  "census_row": true,
+  "form": "C-semantic",
+  "kq_outcome": "stands",
+  "kq_class": "U3",
+  "source": "src/rust/store_value_split_bytes__081cc090.rs"
+ }
+}

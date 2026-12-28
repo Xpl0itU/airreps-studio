@@ -1,0 +1,125 @@
+{
+ "adjudications": {
+  "0x081cfd7c": {
+   "address": "0x081cfd7c",
+   "symbol": "fn_081cfd7c",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 9,
+   "blocks_covered": 8,
+   "blocks_uncovered": [
+    "0x081cfd84"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/9 basic blocks unexercised by the coverage case set",
+   "provenance": {
+    "schema": 1,
+    "rec_sha256": "8965917412aef92e2aeb9335d7b97a6e3b6406a5ab5f167bd764e5270e501efc",
+    "source_sha256": "91c980e2d430841aa13b64ad2f892eb49780b87c0900a3dc499b05053be444dc",
+    "orig_span": {
+     "addr": 136117628,
+     "size": 30,
+     "sha256": "e782eb9e21885516839597b22d5259109a0b4fa77d0277801ed409b1e309080c"
+    },
+    "build": {
+     "semantic_build": "gcc13@-Os",
+     "config_sha256": "064263e5acfbb882f5dde8873bb6e6889f597fcd1448917ed27e4fe5bd474b11"
+    },
+    "tool_stamp_sha256": "61f6b88609b09df389f319c3517853169cfc577e6deb4f46481b18106b9cb705",
+    "cand_bytes_sha256": "b2d85630de6139ecdc305587cac9de0c8be2d941f2d4c7a73db7cd5ca1186168"
+   },
+   "provenance_status": "fresh"
+  },
+  "0x082547d4": {
+   "address": "0x082547d4",
+   "symbol": "fn_082547d4",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 3,
+   "blocks_covered": 2,
+   "blocks_uncovered": [
+    "0x082547d8"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/3 basic blocks unexercised by the coverage case set",
+   "provenance": {
+    "schema": 1,
+    "rec_sha256": "306ea0a6b48665a384c6581adb14939a59ea929f6139f3884b3def8a47bfce7a",
+    "source_sha256": "c2140acda0e11a01e5dfb7bbdebb3fde05a13d84a315369725310787db5525ec",
+    "orig_span": {
+     "addr": 136660948,
+     "size": 14,
+     "sha256": "295a566c60df6fde4ab1aaed258e69173de0155207e090f70be5538044e9d0fe"
+    },
+    "build": {
+     "semantic_build": "gcc13@-Os",
+     "config_sha256": "064263e5acfbb882f5dde8873bb6e6889f597fcd1448917ed27e4fe5bd474b11"
+    },
+    "tool_stamp_sha256": "61f6b88609b09df389f319c3517853169cfc577e6deb4f46481b18106b9cb705",
+    "cand_bytes_sha256": "44e03d5eb21cd1770c87bfb30951b4d3eb91000fddc04100d1bc13665a305850"
+   },
+   "provenance_status": "fresh"
+  },
+  "0x0835f164": {
+   "address": "0x0835f164",
+   "symbol": "fn_0835f164",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "blocks_total": 6,
+   "blocks_covered": 5,
+   "blocks_uncovered": [
+    "0x0835f172"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/6 basic blocks unexercised by the coverage case set",
+   "provenance": {
+    "schema": 1,
+    "rec_sha256": "8676b398f453e05840d45649e5f3d32eb13a2b15a0298650c5f5b639b76ccd9d",
+    "source_sha256": "a936856b4968194998d5bbc9cc14c4bf70af391a47b4916832f706e3ad1efb92",
+    "orig_span": {
+     "addr": 137752932,
+     "size": 30,
+     "sha256": "b70ff2cbdeb2dfc4425151a1e52b7113023863592822aaa2ce36de73c52b6ce7"
+    },
+    "build": {
+     "semantic_build": "gcc13@-Os",
+     "config_sha256": "064263e5acfbb882f5dde8873bb6e6889f597fcd1448917ed27e4fe5bd474b11"
+    },
+    "tool_stamp_sha256": "61f6b88609b09df389f319c3517853169cfc577e6deb4f46481b18106b9cb705",
+    "cand_bytes_sha256": "977f991b007231f16c3755b733716df35ca16e9273aaf2a3d68ae69b24f366ca"
+   },
+   "provenance_status": "fresh"
+  },
+  "0x08364400": {
+   "address": "0x08364400",
+   "symbol": "fn_08364400",
+   "extended_verdict": "PASS",
+   "extended_detail": "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "blocks_total": 4,
+   "blocks_covered": 3,
+   "blocks_uncovered": [
+    "0x08364408"
+   ],
+   "coverage_cases_completed": 128,
+   "adjudication": "DOWNGRADED to asm: semantic PASS but 1/4 basic blocks unexercised by the coverage case set",
+   "provenance": {
+    "schema": 1,
+    "rec_sha256": "0a02b682be4d75bad7f2bdba95e4b60f53eaafb21150a8f44460553585ba7aef",
+    "source_sha256": "80f66e0bdd4e7e934afbc457eaa50742aefb6083c812dbb7c0102a89b1d00a32",
+    "orig_span": {
+     "addr": 137774080,
+     "size": 26,
+     "sha256": "9d8c581cf64bf749045373840db67033154088902c75d0afa2f1a19d0cc98099"
+    },
+    "build": {
+     "semantic_build": "gcc13@-Os",
+     "config_sha256": "064263e5acfbb882f5dde8873bb6e6889f597fcd1448917ed27e4fe5bd474b11"
+    },
+    "tool_stamp_sha256": "61f6b88609b09df389f319c3517853169cfc577e6deb4f46481b18106b9cb705",
+    "cand_bytes_sha256": "99a254d93a875ec620ed6405225046ae19809466f58f1fc6af74432c97a3e27e"
+   },
+   "provenance_status": "fresh"
+  }
+ },
+ "provenance_excluded": {}
+}

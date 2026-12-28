@@ -1,0 +1,34 @@
+{
+ "adjudications": {
+  "0x082779e0": {
+   "address": "0x082779e0",
+   "symbol": "app_fn_082779e0",
+   "extended_verdict": "FAIL",
+   "extended_detail": "case 0: r0 differs (orig r0=0x20007FE0 cand r0=0x20007FDC)",
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "blocks_uncovered": [],
+   "coverage_cases_completed": 109,
+   "frame_classification_refused": "verify_band.classify_frame_address: refused -- this classification runs the Python runner (ae2._run_vma) and would adjudicate the record; Python adjudication is banned in daemon mode (maintainer directive 2026-12-25, Task GV; Task JR closure of JH item U2). Declared ground-truth harnesses set AE2RUN_CHAIN=0 with AE2RUN_GROUND_TRUTH=1.",
+   "adjudication": "DOWNGRADED to asm: extended differential FAIL",
+   "provenance": {
+    "schema": 1,
+    "rec_sha256": "ac0e0b620427cc88de59dedb79653b7dfcdb6fe44782a10ed4044b1b2981c2ea",
+    "source_sha256": "1ad82720bf24e8d560f42c2e37b71c5fdb8407534325f25624358811af8260fe",
+    "orig_span": {
+     "addr": 136804832,
+     "size": 122,
+     "sha256": "7ef1a6d50388420ac7909367f994c666255173ef3406ca11b03d39201904f171"
+    },
+    "build": {
+     "semantic_build": "gcc13@-Os",
+     "config_sha256": "62e7b9c90a8663f3cb5a23c316dc93f8a6ffbc2dc36ace0718f9d8ba4c6010aa"
+    },
+    "tool_stamp_sha256": "61f6b88609b09df389f319c3517853169cfc577e6deb4f46481b18106b9cb705",
+    "cand_bytes_sha256": "716570162cdd5c2173d085afce7f942ba1e62c87200415dd576bd3838d7a348d"
+   },
+   "provenance_status": "fresh"
+  }
+ },
+ "provenance_excluded": {}
+}

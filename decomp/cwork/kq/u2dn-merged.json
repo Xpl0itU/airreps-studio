@@ -1,0 +1,14 @@
+{
+ "functions": {
+  "0x082779e0": {
+   "address": "0x082779e0",
+   "symbol": "app_fn_082779e0",
+   "size": 122,
+   "leaf": false,
+   "semantic_build": "gcc13@-Os",
+   "source": "src/app/0827/app_fn_082779e0.c",
+   "returns_value": true,
+   "tier": "C-semantic"
+  }
+ }
+}

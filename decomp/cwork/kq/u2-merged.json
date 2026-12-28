@@ -1,0 +1,208 @@
+{
+ "functions": {
+  "0x08215634": {
+   "address": "0x08215634",
+   "symbol": "app_fn_08215634",
+   "size": 62,
+   "leaf": false,
+   "returns_value": true,
+   "tier": "C-semantic",
+   "backend": "sim",
+   "source": "src/app/0821/app_fn_08215634.c",
+   "byte_passes": [],
+   "semantic_build": "gcc13@-Os",
+   "semantic_detail": "case 0: r0 differs (orig r0=0x20007FE0 cand r0=0x20007BD0)",
+   "detail": "semantic FAIL: case 0: r0 differs (orig r0=0x20007FE0 cand r0=0x20007BD0)",
+   "both": {
+    "sim": "asm"
+   }
+  },
+  "0x08271d2c": {
+   "address": "0x08271d2c",
+   "symbol": "app_fn_08271d2c",
+   "size": 92,
+   "leaf": false,
+   "returns_value": true,
+   "tier": "C-semantic",
+   "backend": "sim",
+   "source": "src/app/0827/app_fn_08271d2c.c",
+   "byte_passes": [],
+   "semantic_build": "gcc13@-Os",
+   "semantic_detail": "case 0: r0 differs (orig r0=0x20007FF0 cand r0=0x20007BD8)",
+   "detail": "semantic FAIL: case 0: r0 differs (orig r0=0x20007FF0 cand r0=0x20007BD8)",
+   "both": {
+    "sim": "asm"
+   }
+  },
+  "0x08272034": {
+   "address": "0x08272034",
+   "symbol": "app_fn_08272034",
+   "size": 50,
+   "leaf": false,
+   "returns_value": true,
+   "tier": "C-semantic",
+   "backend": "sim",
+   "source": "src/app/0827/app_fn_08272034.c",
+   "byte_passes": [],
+   "semantic_build": "gcc13@-Os",
+   "semantic_detail": "case 0: r0 differs (orig r0=0x20007FF0 cand r0=0x20007BE8)",
+   "detail": "semantic FAIL: case 0: r0 differs (orig r0=0x20007FF0 cand r0=0x20007BE8)",
+   "both": {
+    "sim": "asm"
+   }
+  },
+  "0x08272dc8": {
+   "address": "0x08272dc8",
+   "symbol": "app_fn_08272dc8",
+   "size": 112,
+   "leaf": false,
+   "returns_value": true,
+   "tier": "C-semantic",
+   "backend": "sim",
+   "source": "src/app/0827/app_fn_08272dc8.c",
+   "byte_passes": [],
+   "semantic_build": "gcc13@-Os",
+   "semantic_detail": "case 0: r0 differs (orig r0=0x20007FF0 cand r0=0x20007BE0)",
+   "detail": "semantic FAIL: case 0: r0 differs (orig r0=0x20007FF0 cand r0=0x20007BE0)",
+   "both": {
+    "sim": "asm"
+   }
+  },
+  "0x08273cdc": {
+   "address": "0x08273cdc",
+   "symbol": "gap_le_adv_config__08273cdc",
+   "size": 84,
+   "leaf": false,
+   "returns_value": true,
+   "tier": "C-semantic",
+   "backend": "sim",
+   "source": "src/app/0827/gap_le_adv_config__08273cdc.c",
+   "byte_passes": [],
+   "semantic_build": "gcc13@-Os",
+   "semantic_detail": "case 0: r0 differs (orig r0=0x20007FF0 cand r0=0x20007BE0)",
+   "detail": "semantic FAIL: case 0: r0 differs (orig r0=0x20007FF0 cand r0=0x20007BE0)",
+   "both": {
+    "sim": "asm"
+   }
+  },
+  "0x08277240": {
+   "address": "0x08277240",
+   "symbol": "app_fn_08277240",
+   "size": 86,
+   "leaf": false,
+   "returns_value": true,
+   "tier": "C-semantic",
+   "backend": "sim",
+   "source": "src/app/0827/app_fn_08277240.c",
+   "byte_passes": [],
+   "semantic_build": "gcc13@-Os",
+   "semantic_detail": "case 0: r0 differs (orig r0=0x20007FE8 cand r0=0x20007BD8)",
+   "detail": "semantic FAIL: case 0: r0 differs (orig r0=0x20007FE8 cand r0=0x20007BD8)",
+   "both": {
+    "sim": "asm"
+   }
+  },
+  "0x082773ec": {
+   "address": "0x082773ec",
+   "symbol": "app_fn_082773ec",
+   "size": 70,
+   "leaf": false,
+   "returns_value": true,
+   "tier": "C-semantic",
+   "backend": "sim",
+   "source": "src/app/0827/app_fn_082773ec.c",
+   "byte_passes": [],
+   "semantic_build": "gcc13@-Os",
+   "semantic_detail": "case 0: r0 differs (orig r0=0x20007FF0 cand r0=0x20007BE0)",
+   "detail": "semantic FAIL: case 0: r0 differs (orig r0=0x20007FF0 cand r0=0x20007BE0)",
+   "both": {
+    "sim": "asm"
+   }
+  },
+  "0x08277a68": {
+   "address": "0x08277a68",
+   "symbol": "app_fn_08277a68",
+   "size": 86,
+   "leaf": false,
+   "returns_value": true,
+   "tier": "C-semantic",
+   "backend": "sim",
+   "source": "src/app/0827/app_fn_08277a68.c",
+   "byte_passes": [],
+   "semantic_build": "gcc13@-Os",
+   "semantic_detail": "case 0: r0 differs (orig r0=0x20007FE8 cand r0=0x20007BD0)",
+   "detail": "semantic FAIL: case 0: r0 differs (orig r0=0x20007FE8 cand r0=0x20007BD0)",
+   "both": {
+    "sim": "asm"
+   }
+  },
+  "0x08277cfc": {
+   "address": "0x08277cfc",
+   "symbol": "app_fn_08277cfc",
+   "size": 46,
+   "leaf": false,
+   "returns_value": true,
+   "tier": "C-semantic",
+   "backend": "sim",
+   "source": "src/app/0827/app_fn_08277cfc.c",
+   "byte_passes": [],
+   "semantic_build": "gcc13@-Os",
+   "semantic_detail": "case 0: r0 differs (orig r0=0x20007FF0 cand r0=0x20007BE8)",
+   "detail": "semantic FAIL: case 0: r0 differs (orig r0=0x20007FF0 cand r0=0x20007BE8)",
+   "both": {
+    "sim": "asm"
+   }
+  },
+  "0x08277d68": {
+   "address": "0x08277d68",
+   "symbol": "app_fn_08277d68",
+   "size": 54,
+   "leaf": false,
+   "returns_value": true,
+   "tier": "C-semantic",
+   "backend": "sim",
+   "source": "src/app/0827/app_fn_08277d68.c",
+   "byte_passes": [],
+   "semantic_build": "gcc13@-Os",
+   "semantic_detail": "case 0: r0 differs (orig r0=0x20007FF4 cand r0=0x20007BEC)",
+   "detail": "semantic FAIL: case 0: r0 differs (orig r0=0x20007FF4 cand r0=0x20007BEC)",
+   "both": {
+    "sim": "asm"
+   }
+  },
+  "0x08296654": {
+   "address": "0x08296654",
+   "symbol": "app_fn_08296654",
+   "size": 40,
+   "leaf": false,
+   "returns_value": true,
+   "tier": "C-semantic",
+   "backend": "sim",
+   "source": "src/app/0829/app_fn_08296654.c",
+   "byte_passes": [],
+   "semantic_build": "gcc13@-Os",
+   "semantic_detail": "case 0: r0 differs (orig r0=0x20007FF0 cand r0=0x20007BE8)",
+   "detail": "semantic FAIL: case 0: r0 differs (orig r0=0x20007FF0 cand r0=0x20007BE8)",
+   "both": {
+    "sim": "asm"
+   }
+  },
+  "0x08296680": {
+   "address": "0x08296680",
+   "symbol": "app_fn_08296680",
+   "size": 52,
+   "leaf": false,
+   "returns_value": true,
+   "tier": "C-semantic",
+   "backend": "sim",
+   "source": "src/app/0829/app_fn_08296680.c",
+   "byte_passes": [],
+   "semantic_build": "gcc13@-Os",
+   "semantic_detail": "case 0: r0 differs (orig r0=0x20007FF0 cand r0=0x20007BE8)",
+   "detail": "semantic FAIL: case 0: r0 differs (orig r0=0x20007FF0 cand r0=0x20007BE8)",
+   "both": {
+    "sim": "asm"
+   }
+  }
+ }
+}

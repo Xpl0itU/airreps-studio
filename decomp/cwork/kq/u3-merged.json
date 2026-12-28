@@ -1,0 +1,44 @@
+{
+ "functions": {
+  "0x081cfd7c": {
+   "address": "0x081cfd7c",
+   "symbol": "fn_081cfd7c",
+   "size": 30,
+   "leaf": true,
+   "semantic_build": "gcc13@-Os",
+   "source": "src/app/081c/app_fn_081cfd7c.c",
+   "returns_value": true,
+   "tier": "C-semantic"
+  },
+  "0x082547d4": {
+   "address": "0x082547d4",
+   "symbol": "fn_082547d4",
+   "size": 14,
+   "leaf": true,
+   "semantic_build": "gcc13@-Os",
+   "source": "src/app/0825/app_fn_082547d4.c",
+   "returns_value": true,
+   "tier": "C-semantic"
+  },
+  "0x0835f164": {
+   "address": "0x0835f164",
+   "symbol": "fn_0835f164",
+   "size": 30,
+   "leaf": true,
+   "semantic_build": "gcc13@-Os",
+   "source": "src/app/0835/app_fn_0835f164.c",
+   "returns_value": true,
+   "tier": "C-semantic"
+  },
+  "0x08364400": {
+   "address": "0x08364400",
+   "symbol": "fn_08364400",
+   "size": 26,
+   "leaf": true,
+   "semantic_build": "gcc13@-Os",
+   "source": "src/app/0836/app_fn_08364400.c",
+   "returns_value": true,
+   "tier": "C-semantic"
+  }
+ }
+}
