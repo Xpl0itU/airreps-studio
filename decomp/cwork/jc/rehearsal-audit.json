@@ -1,0 +1,49 @@
+{
+ "model": "S865",
+ "modelId": "pro3-v7-tb",
+ "entryId": "s865-865.10-custom",
+ "stockVersion": "V310.1.865.10",
+ "versionTag": "V310.1.865.10.CUSTOM.v3",
+ "chip": "AB1571AM_Earbuds",
+ "file": "V310.1.865.10_custom_fota.bin",
+ "packageBytes": 1619200,
+ "packageSha256": "48f171f98aca6aa1012925af38a26347c052363dc82cf60d4bc2da089fc2cd58",
+ "headerSha256": "fab24f1735c858c2c34271fdbf49ae8281c401705d2f90a6dcc0dc7830e12573",
+ "segments": {
+  "cm4": {
+   "addr": 1875968,
+   "length": 1691648,
+   "sha256": "eb0ca3d16bd1dd7949272048de0414128442b45f3b35216e6c9dbcb5a918954f"
+  },
+  "rofs": {
+   "addr": 4648960,
+   "length": 204800,
+   "sha256": "f4cca883c08e1e9a98e8a4f4a2039652d93a1a2c03e9d36257988a601cf596e7"
+  },
+  "dsp0Sha256": "3fcca1fd8de11c177e28a04332443b83b675c987558b602074e00f131660b899",
+  "nvdmSha256": "3a98d9f739f5e08a5ea1f04f481e4d9067b3f20d91dd27244680932638ad6811"
+ },
+ "audit": {
+  "roundTripExact": true,
+  "headerSha256Valid": true,
+  "segmentSha256Recomputed": true,
+  "stockConfinementPass": true,
+  "changeSetRegions": 177,
+  "cm4DiffVsStockRanges": 996,
+  "cm4DiffVsStockBytes": 30127,
+  "cm4DiffRangesOutsideChangeSet": 0,
+  "nvdmRecordDiffVsStock": [
+   "AB15\u00003901\u0000",
+   "AB15\u0000F202\u0000",
+   "AB15\u0000F203\u0000",
+   "AB15\u0000FC06\u0000"
+  ],
+  "rofsFiles": 35,
+  "rofsOurFiles": 3,
+  "rofsAdoptedFiles": 28,
+  "rofsAdoptionSource": "V310.1.865.10_ultra_v170_fota.bin",
+  "mpHarnessChecks": 93,
+  "mpHarnessPass": true,
+  "bootTraceMatchesStock": null
+ }
+}
