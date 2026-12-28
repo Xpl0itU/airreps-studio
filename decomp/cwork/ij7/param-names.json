@@ -1,0 +1,1652 @@
+{
+ "0x082961de": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x082961e2": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x082961ee": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x082961f6": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x082961fa": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x0829620e": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x08296212": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x08297288": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x0829728c": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x08297290": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x082972be": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x082972c0": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x082972c4": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x082972c8": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x082972cc": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x082972d2": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x082972d6": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x082972dc": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x082972e0": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x082972ec": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x08297ea4": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x08297fa0": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 4,
+  "neutral_unused": 0
+ },
+ "0x082980ee": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x0829b5ce": {
+  "params": [
+   "byte_a",
+   "byte_b",
+   "out",
+   "a3"
+  ],
+  "renamed": 3,
+  "neutral_used": 0,
+  "neutral_unused": 1
+ },
+ "0x0829b5de": {
+  "params": [
+   "str",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x082a3794": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x082ac82c": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x082b5480": {
+  "params": [
+   "base",
+   "dst",
+   "a2",
+   "a3"
+  ],
+  "renamed": 2,
+  "neutral_used": 0,
+  "neutral_unused": 2
+ },
+ "0x082cc2b8": {
+  "params": [
+   "obj",
+   "value",
+   "match",
+   "a3"
+  ],
+  "renamed": 3,
+  "neutral_used": 0,
+  "neutral_unused": 1
+ },
+ "0x082cf654": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x082d2e0c": {
+  "params": [
+   "obj",
+   "byte_val",
+   "word_val",
+   "a3"
+  ],
+  "renamed": 3,
+  "neutral_used": 0,
+  "neutral_unused": 1
+ },
+ "0x082d3df0": {
+  "params": [
+   "obj",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x082d5124": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x082d57ec": {
+  "params": [
+   "base",
+   "value",
+   "index",
+   "a3"
+  ],
+  "renamed": 3,
+  "neutral_used": 0,
+  "neutral_unused": 1
+ },
+ "0x082de2f4": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x082de564": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x082dfc2a": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x082e2698": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x082e2732": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x082e3db6": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x082e5fd8": {
+  "params": [
+   "obj",
+   "src",
+   "a2",
+   "a3"
+  ],
+  "renamed": 2,
+  "neutral_used": 0,
+  "neutral_unused": 2
+ },
+ "0x082e6088": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x082e8368": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x082e8bb0": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x08302bc0": {
+  "params": [
+   "table",
+   "index",
+   "a2",
+   "a3"
+  ],
+  "renamed": 2,
+  "neutral_used": 0,
+  "neutral_unused": 2
+ },
+ "0x08302be8": {
+  "params": [
+   "obj",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x0830547c": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x0833a2ea": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x0833a4be": {
+  "params": [
+   "src",
+   "dst",
+   "a2",
+   "a3"
+  ],
+  "renamed": 2,
+  "neutral_used": 0,
+  "neutral_unused": 2
+ },
+ "0x0833d9d8": {
+  "params": [
+   "list",
+   "node",
+   "a2",
+   "a3"
+  ],
+  "renamed": 2,
+  "neutral_used": 0,
+  "neutral_unused": 2
+ },
+ "0x08343214": {
+  "params": [
+   "obj",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x08345bac": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x083475ec": {
+  "params": [
+   "node",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x0835b028": {
+  "params": [
+   "value",
+   "limit",
+   "a2",
+   "a3"
+  ],
+  "renamed": 2,
+  "neutral_used": 0,
+  "neutral_unused": 2
+ },
+ "0x0835eab4": {
+  "params": [
+   "value",
+   "sub",
+   "a2",
+   "a3"
+  ],
+  "renamed": 2,
+  "neutral_used": 0,
+  "neutral_unused": 2
+ },
+ "0x083611ee": {
+  "params": [
+   "left",
+   "right",
+   "a2",
+   "a3"
+  ],
+  "renamed": 2,
+  "neutral_used": 0,
+  "neutral_unused": 2
+ },
+ "0x08246f7c": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x082e5e70": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x082ec3ac": {
+  "params": [
+   "divisor",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x082d3aa0": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x0834fa94": {
+  "params": [
+   "obj",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x082bb808": {
+  "params": [
+   "obj",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x081cc234": {
+  "params": [
+   "obj",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x082aeac8": {
+  "params": [
+   "left",
+   "right",
+   "a2",
+   "a3"
+  ],
+  "renamed": 2,
+  "neutral_used": 0,
+  "neutral_unused": 2
+ },
+ "0x0828e88e": {
+  "params": [
+   "out",
+   "src",
+   "a2",
+   "a3"
+  ],
+  "renamed": 2,
+  "neutral_used": 0,
+  "neutral_unused": 2
+ },
+ "0x081cc1d4": {
+  "params": [
+   "obj",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x081ccebc": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x082d3134": {
+  "params": [
+   "out",
+   "byte1",
+   "byte2",
+   "byte3"
+  ],
+  "renamed": 4,
+  "neutral_used": 0,
+  "neutral_unused": 0
+ },
+ "0x0820c1ae": {
+  "params": [
+   "head",
+   "node",
+   "walk_flag",
+   "a3"
+  ],
+  "renamed": 3,
+  "neutral_used": 0,
+  "neutral_unused": 1
+ },
+ "0x08290f44": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x08249f20": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x08265bb4": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x08283306": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 4,
+  "neutral_unused": 0
+ },
+ "0x08255758": {
+  "params": [
+   "obj",
+   "out1",
+   "out2",
+   "a3"
+  ],
+  "renamed": 3,
+  "neutral_used": 0,
+  "neutral_unused": 1
+ },
+ "0x08281a7a": {
+  "params": [
+   "obj",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x0827a868": {
+  "params": [
+   "obj",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x0821338c": {
+  "params": [
+   "obj",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x08239288": {
+  "params": [
+   "obj",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x08235d64": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x081cc0c6": {
+  "params": [
+   "obj",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x08251a5c": {
+  "params": [
+   "dst_lo",
+   "dst_hi",
+   "value",
+   "a3"
+  ],
+  "renamed": 3,
+  "neutral_used": 0,
+  "neutral_unused": 1
+ },
+ "0x08252500": {
+  "params": [
+   "value",
+   "dst_lo",
+   "dst_hi",
+   "a3"
+  ],
+  "renamed": 3,
+  "neutral_used": 0,
+  "neutral_unused": 1
+ },
+ "0x08346dfc": {
+  "params": [
+   "obj",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x0833d9bc": {
+  "params": [
+   "obj",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x081df5c0": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x08239278": {
+  "params": [
+   "guard",
+   "dst1",
+   "dst2",
+   "a3"
+  ],
+  "renamed": 3,
+  "neutral_used": 0,
+  "neutral_unused": 1
+ },
+ "0x08281f50": {
+  "params": [
+   "obj",
+   "other",
+   "a2",
+   "a3"
+  ],
+  "renamed": 2,
+  "neutral_used": 0,
+  "neutral_unused": 2
+ },
+ "0x082832fc": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 4,
+  "neutral_unused": 0
+ },
+ "0x08343128": {
+  "params": [
+   "index",
+   "out",
+   "a2",
+   "table"
+  ],
+  "renamed": 3,
+  "neutral_used": 0,
+  "neutral_unused": 1
+ },
+ "0x082972e6": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x08235cd2": {
+  "params": [
+   "obj",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x0823fca8": {
+  "params": [
+   "obj",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x082853b6": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x082f7846": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x081e3964": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x082d3a9c": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x0826ba2a": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x082477d6": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x08265644": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x08265ce0": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x081febf0": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x082e2730": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x082972d8": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x0820e4aa": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 4,
+  "neutral_unused": 0
+ },
+ "0x08271178": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x08281976": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x0826bad0": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x08281ee0": {
+  "params": [
+   "left",
+   "right",
+   "a2",
+   "a3"
+  ],
+  "renamed": 2,
+  "neutral_used": 0,
+  "neutral_unused": 2
+ },
+ "0x082972e8": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x081ece62": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x082e6582": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x08203004": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x0823fb58": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x08296f04": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x08296202": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x082abd62": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x082358fc": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x0827c89c": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x08298d5a": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x082972bc": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x08235d60": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x082832ba": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x0828e9a0": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x0820300a": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x0821082c": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x08249f2a": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x082972e4": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x08235ed0": {
+  "params": [
+   "obj",
+   "value",
+   "a2",
+   "a3"
+  ],
+  "renamed": 2,
+  "neutral_used": 0,
+  "neutral_unused": 2
+ },
+ "0x082972f0": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x08296206": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x081e4f6e": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x08235d22": {
+  "params": [
+   "obj",
+   "value",
+   "a2",
+   "a3"
+  ],
+  "renamed": 2,
+  "neutral_used": 0,
+  "neutral_unused": 2
+ },
+ "0x081fce88": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x0834580c": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x08291408": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x0829620a": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x082e3db4": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x08235c82": {
+  "params": [
+   "obj",
+   "value",
+   "a2",
+   "a3"
+  ],
+  "renamed": 2,
+  "neutral_used": 0,
+  "neutral_unused": 2
+ },
+ "0x082853b0": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x08364cc4": {
+  "params": [
+   "obj",
+   "value",
+   "a2",
+   "a3"
+  ],
+  "renamed": 2,
+  "neutral_used": 0,
+  "neutral_unused": 2
+ },
+ "0x082961f2": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x0826564c": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x083063e0": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x081ed06a": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x0822b4a8": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x08246628": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x08253124": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x08245274": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 0,
+  "neutral_unused": 4
+ },
+ "0x08270ac4": {
+  "params": [
+   "value",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 1,
+  "neutral_used": 0,
+  "neutral_unused": 3
+ },
+ "0x082914c4": {
+  "params": [
+   "a0",
+   "a1",
+   "a2",
+   "a3"
+  ],
+  "renamed": 0,
+  "neutral_used": 4,
+  "neutral_unused": 0
+ }
+}
