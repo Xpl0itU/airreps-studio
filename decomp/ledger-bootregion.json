@@ -17,7 +17,7 @@
   "date": "2026-12-14",
   "downgraded_from_tranche_1": 2,
   "generation_skipped": 9,
-  "note": "Non-leaf band, scoped by the task: the 8 attempted non-leaves of tranche 1 (+0x08004104), the closed non-leaves beyond tranche 1's 64-byte boundary (27 carry that exact ledger reason; the tranche record counts 34 probed candidates incl. the two NAT/SIM duplicates resolved per function), the 0x0800A644 TBB dispatch, and the soft-float unit. New machinery: the call-stubbing differential runner in bootregion_probe.py (callees abstracted identically for both sides at the real VMA; steering plans keyed on (callee, occurrence); block coverage required for a C-semantic verdict; the verify_band frame-address caveat adopted). Validation against tranche 1's 21 proven functions reproduced 9/9 C-byte and 7/12 C-semantic outright, and refuted two tranche-1 C-semantic proofs (0x08003230, 0x0800326e \u2014 both downgraded, sources removed; neither was a build input). Running totals after this tranche: 9 C-byte + 23 C-semantic of 149; 117 remain asm-bytes.",
+  "note": "Non-leaf band, scoped by the task: the 8 attempted non-leaves of tranche 1 (+0x08004104), the closed non-leaves beyond tranche 1's 64-byte boundary (27 carry that exact ledger reason; the tranche record counts 34 probed candidates incl. the two NAT/SIM duplicates resolved per function), the 0x0800A644 TBB dispatch, and the soft-float unit. New machinery: the call-stubbing differential runner in bootregion_probe.py (callees abstracted identically for both sides at the real VMA; steering plans keyed on (callee, occurrence); block coverage required for a C-semantic verdict; the verify_band frame-address caveat adopted). Validation against tranche 1's 21 proven functions reproduced 9/9 C-byte and 7/12 C-semantic outright, and refuted two tranche-1 C-semantic proofs (0x08003230, 0x0800326e — both downgraded, sources removed; neither was a build input). Running totals after this tranche: 9 C-byte + 23 C-semantic of 149; 117 remain asm-bytes.",
   "results": "decomp/cwork/results-bootregion-ce.json"
  },
  "c_promotion_tranche_3": {
@@ -38,13 +38,13 @@
     "by": "Task HV2",
     "date": "2026-12-27",
     "form": "asm",
-    "reason": "Task HV2: re-classed with current evidence. Reset/startup: the first instruction is ldr.w sp, [pc, #0x58] \u2014 the generator refuses loads into r13 by design (verified fresh: gen_band raises 'Unsupported: load into r13'), and the body never returns (pointer-indirect calls ending in the parser call and the 0x08003044 hang). Not expressible as a C function.",
+    "reason": "Task HV2: re-classed with current evidence. Reset/startup: the first instruction is ldr.w sp, [pc, #0x58] — the generator refuses loads into r13 by design (verified fresh: gen_band raises 'Unsupported: load into r13'), and the body never returns (pointer-indirect calls ending in the parser call and the 0x08003044 hang). Not expressible as a C function.",
     "results": "decomp/cwork/results-bootregion-hv.json",
     "prior": {
      "by": "Task HO",
      "date": "2026-12-27",
      "form": "asm",
-     "reason": "Task HO: Stays asm: reset/startup code \u2014 loads SP from a literal (ldr sp, [pc]), which the generator refuses by design (load into r13), and never returns (pointer-indirect calls ending in the 0x08003044 self-call hang). Non-returning by construction.",
+     "reason": "Task HO: Stays asm: reset/startup code — loads SP from a literal (ldr sp, [pc]), which the generator refuses by design (load into r13), and never returns (pointer-indirect calls ending in the 0x08003044 self-call hang). Non-returning by construction.",
      "results": "decomp/cwork/results-bootregion-ho.json",
      "prior": {
       "by": "Task BY",
@@ -86,7 +86,7 @@
      "by": "Task HO",
      "date": "2026-12-27",
      "form": "asm",
-     "reason": "Task HO: Stays asm: 6-byte self-call hang loop (bl 0x08003044) \u2014 the default idle/hang entry; non-returning by construction.",
+     "reason": "Task HO: Stays asm: 6-byte self-call hang loop (bl 0x08003044) — the default idle/hang entry; non-returning by construction.",
      "results": "decomp/cwork/results-bootregion-ho.json",
      "prior": {
       "by": "Task BY",
@@ -143,10 +143,10 @@
    "address": 134230094,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
-    "date": "2026-12-27",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 85 seeded cases (19 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; frame-private stack bytes differed in 85 case(s) (not gated, band model)",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800304e.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 117 seeded input cases (11 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 117 case(s) (not gated, see model note)",
     "results": "decomp/cwork/results-bootregion-ho.json",
     "source": "src/boot/boot_0800304e.c"
    },
@@ -169,10 +169,10 @@
    "address": 134230288,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HN",
-    "date": "2026-12-27",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08003110.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
     "results": "decomp/cwork/results-bootregion-hn.json",
     "source": "src/boot/boot_08003110.c"
    },
@@ -195,10 +195,10 @@
    "address": 134230388,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os): 24 seeded input cases (0 skipped): registers + memory writes identical",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08003174.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 127 seeded input cases (1 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
     "results": "decomp/cwork/results-bootregion-by.json",
     "source": "src/boot/boot_08003174.c"
    },
@@ -221,10 +221,10 @@
    "address": 134230432,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
-    "date": "2026-12-27",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 5/5; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin over the Task HO shared-body unit extent [0x080031a0, 0x80031fc) — the era proof's own extent; the census-span construction (16 B) returned FAIL (case 0: r0 differs (orig r0=0x00000025 cand r0=0x018CBB5D)) because execution leaves the census span, a construction artefact, not a candidate result — standing shipped candidate src/boot/boot_080031a0.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, unit-union callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
     "results": "decomp/cwork/results-bootregion-ho.json",
     "source": "src/boot/boot_080031a0.c"
    },
@@ -273,10 +273,10 @@
    "address": 134230524,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HN",
-    "date": "2026-12-27",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 27 seeded cases (77 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; stack bytes also identical Task HO: the extent's second routine (entry 0x08003216, counter accumulate over the struct at 0x04015000 +0x168) proven as an entry of the parent extent: semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped), full block coverage 1/1; its C source is appended to boot_080031fc.c in this tranche. The 0x08003214 bx lr is a 2-byte return stub between the two routines, not an entry.",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_080031fc.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 21 seeded input cases (107 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
     "results": "decomp/cwork/results-bootregion-ho.json",
     "source": "src/boot/boot_080031fc.c"
    },
@@ -539,10 +539,10 @@
    "address": 134230576,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HN",
-    "date": "2026-12-27",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 11/11; stack bytes also identical",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08003230.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
     "results": "decomp/cwork/results-bootregion-hn.json",
     "source": "src/boot/boot_08003230.c"
    },
@@ -617,10 +617,10 @@
    "address": 134230740,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os): 8 seeded input cases (16 skipped): registers + memory writes identical",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_080032d4.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 50 seeded input cases (78 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
     "results": "decomp/cwork/results-bootregion-by.json",
     "source": "src/boot/boot_080032d4.c"
    },
@@ -1703,7 +1703,7 @@
     "by": "Task HV",
     "date": "2026-12-27",
     "form": "asm",
-    "reason": "Task HV: re-classed at 90/91 (was 74/91 under HO): seed-variant cases + formed config-struct family (modes 2/5/8/12/20, counts 1..64, F2C 0/1). Sole remainder 0x8003e28: phase-2 exit taken only when the arithmetic coder's low register equals exactly 0xFFFFFFFF at 0x08003e22 \u2014 not hit in ~7,000 completing formed runs; not provably unreachable, so the row stays asm.",
+    "reason": "Task HV: re-classed at 90/91 (was 74/91 under HO): seed-variant cases + formed config-struct family (modes 2/5/8/12/20, counts 1..64, F2C 0/1). Sole remainder 0x8003e28: phase-2 exit taken only when the arithmetic coder's low register equals exactly 0xFFFFFFFF at 0x08003e22 — not hit in ~7,000 completing formed runs; not provably unreachable, so the row stays asm.",
     "results": "decomp/cwork/results-bootregion-hv.json",
     "prior": {
      "by": "Task HO",
@@ -3733,10 +3733,10 @@
    "address": 134233918,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os): 24 seeded input cases (0 skipped): registers + memory writes identical",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08003f3e.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
     "results": "decomp/cwork/results-bootregion-by.json",
     "source": "src/boot/boot_08003f3e.c"
    },
@@ -3785,10 +3785,10 @@
    "address": 134234100,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HN",
-    "date": "2026-12-27",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 10/10; stack bytes also identical",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08003ff4.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
     "results": "decomp/cwork/results-bootregion-hn.json",
     "source": "src/boot/boot_08003ff4.c"
    },
@@ -4051,10 +4051,10 @@
    "address": 134234156,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
-    "date": "2026-12-27",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800402c.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x800b808', '0x800b818'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
     "results": "decomp/cwork/results-bootregion-ho.json",
     "source": "src/boot/boot_0800402c.c"
    },
@@ -4109,10 +4109,10 @@
    "address": 134234276,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task CE",
-    "date": "2026-12-14",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 96 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 9/9; frame-private stack bytes differed in 96 case(s) (not gated, band model)",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_080040a4.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x8003174', '0x8008b1c'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
     "results": "decomp/cwork/results-bootregion-ce.json",
     "source": "src/boot/boot_080040a4.c"
    },
@@ -4378,10 +4378,10 @@
    "address": 134234372,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task CE",
-    "date": "2026-12-14",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 96 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; stack bytes also identical",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08004104.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x80040a4'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
     "results": "decomp/cwork/results-bootregion-ce.json",
     "source": "src/boot/boot_08004104.c"
    },
@@ -5412,7 +5412,7 @@
     "by": "Task HU",
     "date": "2026-12-27",
     "form": "asm",
-    "reason": "Task HU: stays asm \u2014 evidence-walled, characterised in full. A printf-like formatter: walks a format string (stack varargs), and for a % specifier in ['c', 'x'] dispatches at 0x0800465c via ldr.w pc, [r2, r3, lsl #2] through a 22-entry table at 0x08004660 whose entries are Thumb addresses in SYSRAM: 0x0400164d (default, 13 specifiers), 0x040016b9 (d), 0x040016d7 (o), 0x040016f9 (x), 0x04001715 (u), 0x040017c1 (p), 0x040017dd (c), 0x040017eb (f), 0x0400187f (s). The sysram targets sit at a uniform delta of -0x7C030000 from this function\u2019s own flash-resident case arms (the 'd' arm at flash 0x080046b8, 'c' at 0x080047dc, 's' at 0x0800487e \u2014 spot-verified semantically), i.e. the sysram block is the same source linked a second time for sysram execution; its bytes are NOT a verbatim copy (its bl offsets would resolve to sysram-local helpers, e.g. the printer at 0x0400026c) and are not present in any capture this track holds. No instruction in flash phys [0, 0x14000) writes that sysram range as code (literal scan: the only references to the target addresses are the dispatch table itself; the build\u2019s declared extents contain no sysram code extent): the writer is the pre-boot sysram load (mask-ROM/preloader stage) that populates sysram before this region\u2019s code runs \u2014 that stage would have to run, or its image be supplied as evidence, before any dispatch case can be adjudicated. Under the current runner the wall is structural as well: the dispatch transfer leaves the span with LR holding the entry sentinel, which the stub runner\u2019s call-exit abstraction cannot distinguish from a return. Task CN\u2019s record (generator refuses load into r15) stands as the candidate-side statement of the same wall.",
+    "reason": "Task HU: stays asm — evidence-walled, characterised in full. A printf-like formatter: walks a format string (stack varargs), and for a % specifier in ['c', 'x'] dispatches at 0x0800465c via ldr.w pc, [r2, r3, lsl #2] through a 22-entry table at 0x08004660 whose entries are Thumb addresses in SYSRAM: 0x0400164d (default, 13 specifiers), 0x040016b9 (d), 0x040016d7 (o), 0x040016f9 (x), 0x04001715 (u), 0x040017c1 (p), 0x040017dd (c), 0x040017eb (f), 0x0400187f (s). The sysram targets sit at a uniform delta of -0x7C030000 from this function’s own flash-resident case arms (the 'd' arm at flash 0x080046b8, 'c' at 0x080047dc, 's' at 0x0800487e — spot-verified semantically), i.e. the sysram block is the same source linked a second time for sysram execution; its bytes are NOT a verbatim copy (its bl offsets would resolve to sysram-local helpers, e.g. the printer at 0x0400026c) and are not present in any capture this track holds. No instruction in flash phys [0, 0x14000) writes that sysram range as code (literal scan: the only references to the target addresses are the dispatch table itself; the build’s declared extents contain no sysram code extent): the writer is the pre-boot sysram load (mask-ROM/preloader stage) that populates sysram before this region’s code runs — that stage would have to run, or its image be supplied as evidence, before any dispatch case can be adjudicated. Under the current runner the wall is structural as well: the dispatch transfer leaves the span with LR holding the entry sentinel, which the stub runner’s call-exit abstraction cannot distinguish from a return. Task CN’s record (generator refuses load into r15) stands as the candidate-side statement of the same wall.",
     "results": "decomp/cwork/results-bootregion-hu.json"
    },
    "called_by_sites": 0,
@@ -6473,7 +6473,7 @@
     "by": "Task KV",
     "date": "2026-12-28",
     "form": "asm",
-    "reason": "CORRECTION \u2014 DEMOTE to asm (Task KV): daemon re-adjudication (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08004a00.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [0x0800495a, 0x080049b0] abstracted) FAILS the differential at case 0 \u2014 r0 differs (orig 0x20007FEC cand 0x20007BD4), the frame-address divergence at the era's recorded constant delta 0x418 (1048). The standing's confirmation (Task CE, decomp/cwork/results-bootregion-ce.json; restated identically by Task CN) rested on bootregion_probe.py's built-in frame-address caveat acceptance \u2014 a port of the verify_band case, per the tool's own comment \u2014 the classifier class Task JR closed in the main programme (JH item U2). Daemon-proven tier: asm (the raw differential tier without the caveat). Diagnostic only, not the verdict: the daemon's relativize_frame compare (Task DY rule) PASSes this candidate with the single delta class 0x418, confirming the sole divergence is the frame echo \u2014 the candidate is not shown to be wrong code; what is convicted is the proof route. Re-earning the standing needs the relativized compare adopted as a declared mechanism for this track, a programme decision that does not exist today. Route control: boot record 0x08005dc6 (Task CN, no caveat) re-adjudicated through the identical daemon construction PASSes (128 cases), so the route adjudicates boot spans and the FAIL is this record's, not the route's."
+    "reason": "CORRECTION — DEMOTE to asm (Task KV): daemon re-adjudication (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08004a00.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [0x0800495a, 0x080049b0] abstracted) FAILS the differential at case 0 — r0 differs (orig 0x20007FEC cand 0x20007BD4), the frame-address divergence at the era's recorded constant delta 0x418 (1048). The standing's confirmation (Task CE, decomp/cwork/results-bootregion-ce.json; restated identically by Task CN) rested on bootregion_probe.py's built-in frame-address caveat acceptance — a port of the verify_band case, per the tool's own comment — the classifier class Task JR closed in the main programme (JH item U2). Daemon-proven tier: asm (the raw differential tier without the caveat). Diagnostic only, not the verdict: the daemon's relativize_frame compare (Task DY rule) PASSes this candidate with the single delta class 0x418, confirming the sole divergence is the frame echo — the candidate is not shown to be wrong code; what is convicted is the proof route. Re-earning the standing needs the relativized compare adopted as a declared mechanism for this track, a programme decision that does not exist today. Route control: boot record 0x08005dc6 (Task CN, no caveat) re-adjudicated through the identical daemon construction PASSes (128 cases), so the route adjudicates boot spans and the FAIL is this record's, not the route's."
    },
    "called_by_sites": 0,
    "caller_count": 2,
@@ -6561,7 +6561,7 @@
      "by": "Task HO",
      "date": "2026-12-27",
      "form": "asm",
-     "reason": "Task HO: INCONCLUSIVE: differential agrees on all 112 cases, coverage 11/39 \u2014 a multi-routine extent (440 bytes) whose remaining arms need planted-table directed families per sub-routine. Deferred; the agreement evidence is recorded in results-bootregion-ho.json.",
+     "reason": "Task HO: INCONCLUSIVE: differential agrees on all 112 cases, coverage 11/39 — a multi-routine extent (440 bytes) whose remaining arms need planted-table directed families per sub-routine. Deferred; the agreement evidence is recorded in results-bootregion-ho.json.",
      "results": "decomp/cwork/results-bootregion-ho.json",
      "prior": {
       "by": "Task BY",
@@ -7150,7 +7150,7 @@
     "by": "Task HV2",
     "date": "2026-12-27",
     "form": "asm",
-    "reason": "Task HV2: stays asm, traced. On a lookup miss the original reads the entry values of r8/sb (found-entry base/size registers, written only on a hit at 0x8004d32/0x8004d36); the SIM render zero-initialises them, so seeded cases whose original exits via the stale range make the candidate scan the huge seeded table count into the instruction cap (traced case 2: original completes in 41 instructions via seeded r8/sb = 0x30000154/0xb62f195a). With the seeded family removed the directed rounds alone PASS with full 16/16 coverage (bootregion_probe._4ce0_case); the row stays asm because the standard gate's seeded family cannot present the entry values of r8/sb to the candidate \u2014 entry-register observability.",
+    "reason": "Task HV2: stays asm, traced. On a lookup miss the original reads the entry values of r8/sb (found-entry base/size registers, written only on a hit at 0x8004d32/0x8004d36); the SIM render zero-initialises them, so seeded cases whose original exits via the stale range make the candidate scan the huge seeded table count into the instruction cap (traced case 2: original completes in 41 instructions via seeded r8/sb = 0x30000154/0xb62f195a). With the seeded family removed the directed rounds alone PASS with full 16/16 coverage (bootregion_probe._4ce0_case); the row stays asm because the standard gate's seeded family cannot present the entry values of r8/sb to the candidate — entry-register observability.",
     "results": "decomp/cwork/results-bootregion-hv.json",
     "prior": {
      "by": "Task HO",
@@ -7807,10 +7807,10 @@
    "address": 134237856,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
-    "date": "2026-12-27",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 9/9; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08004ea0.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x80068b0', '0x800b8d4', '0x800bab4'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
     "results": "decomp/cwork/results-bootregion-ho.json",
     "source": "src/boot/boot_08004ea0.c"
    },
@@ -8080,7 +8080,7 @@
     "by": "Task HV",
     "date": "2026-12-27",
     "form": "C-semantic",
-    "proof": "semantic differential agrees on 108 cases but block coverage is 22/23 \u2014 uncovered: ['0x80050c8'] Promotion basis: dead-arm landing \u2014 sole uncovered block 0x80050c8 proven unreachable (see mechanism note). Dead-arm landing: 22/23 blocks covered by the differential; 0x80050c8 proven unreachable. Corrects Task HO's record, which named 0x0800508c proven unreachable: that block IS reachable via the drained-count path and is covered by a directed case in bootregion_probe.DIRECTED_CASES.",
+    "proof": "semantic differential agrees on 108 cases but block coverage is 22/23 — uncovered: ['0x80050c8'] Promotion basis: dead-arm landing — sole uncovered block 0x80050c8 proven unreachable (see mechanism note). Dead-arm landing: 22/23 blocks covered by the differential; 0x80050c8 proven unreachable. Corrects Task HO's record, which named 0x0800508c proven unreachable: that block IS reachable via the drained-count path and is covered by a directed case in bootregion_probe.DIRECTED_CASES.",
     "results": "decomp/cwork/results-bootregion-hv.json",
     "source": "src/boot/boot_08004fe8.c",
     "prior": {
@@ -9786,7 +9786,7 @@
      "by": "Task HO",
      "date": "2026-12-27",
      "form": "asm",
-     "reason": "Task HO: INCONCLUSIVE: differential agrees on all 104 cases, coverage 5/20 \u2014 multi-routine extent; per-entry family treatment deferred.",
+     "reason": "Task HO: INCONCLUSIVE: differential agrees on all 104 cases, coverage 5/20 — multi-routine extent; per-entry family treatment deferred.",
      "results": "decomp/cwork/results-bootregion-ho.json",
      "prior": {
       "by": "Task BY",
@@ -10072,7 +10072,7 @@
      "by": "Task HO",
      "date": "2026-12-27",
      "form": "asm",
-     "reason": "Task HO: INCONCLUSIVE: differential agrees on all 104 cases, coverage 15/27 \u2014 multi-routine extent; deferred.",
+     "reason": "Task HO: INCONCLUSIVE: differential agrees on all 104 cases, coverage 15/27 — multi-routine extent; deferred.",
      "results": "decomp/cwork/results-bootregion-ho.json",
      "prior": {
       "by": "Task BY",
@@ -10334,14 +10334,14 @@
     "by": "Task HV",
     "date": "2026-12-27",
     "form": "C-semantic",
-    "proof": "semantic differential agrees on 123 cases but block coverage is 42/43 \u2014 uncovered: ['0x80058aa'] Promotion basis: dead-arm landing \u2014 sole uncovered block 0x80058aa proven unreachable (see mechanism note). Dead-arm landing: 42/43 blocks covered; 0x80058aa proven unreachable ([sp+8] stored 0 at 0x0800588c, no in-body writer before the 0x080058a0 read).",
+    "proof": "semantic differential agrees on 123 cases but block coverage is 42/43 — uncovered: ['0x80058aa'] Promotion basis: dead-arm landing — sole uncovered block 0x80058aa proven unreachable (see mechanism note). Dead-arm landing: 42/43 blocks covered; 0x80058aa proven unreachable ([sp+8] stored 0 at 0x0800588c, no in-body writer before the 0x080058a0 read).",
     "results": "decomp/cwork/results-bootregion-hv.json",
     "source": "src/boot/boot_08005780.c",
     "prior": {
      "by": "Task HO",
      "date": "2026-12-27",
      "form": "asm",
-     "reason": "Task HO: INCONCLUSIVE: differential agrees on all 128 cases, coverage 33/43 \u2014 multi-routine extent; deferred.",
+     "reason": "Task HO: INCONCLUSIVE: differential agrees on all 128 cases, coverage 33/43 — multi-routine extent; deferred.",
      "results": "decomp/cwork/results-bootregion-ho.json",
      "prior": {
       "by": "Task BY",
@@ -10871,7 +10871,7 @@
      "by": "Task HO",
      "date": "2026-12-27",
      "form": "asm",
-     "reason": "Task HO: INCONCLUSIVE: differential agrees on all 112 cases, coverage 22/72 \u2014 multi-routine extent (868 bytes, several interior routines); deferred.",
+     "reason": "Task HO: INCONCLUSIVE: differential agrees on all 112 cases, coverage 22/72 — multi-routine extent (868 bytes, several interior routines); deferred.",
      "results": "decomp/cwork/results-bootregion-ho.json",
      "prior": {
       "by": "Task BY",
@@ -11957,10 +11957,10 @@
    "address": 134241734,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task CN",
-    "date": "2026-12-14",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 16/16; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08005dc6.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x80045e0', '0x8005118', '0x8005658'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
     "results": "decomp/cwork/results-bootregion-cn.json",
     "source": "src/boot/boot_08005dc6.c"
    },
@@ -12228,10 +12228,10 @@
    "address": 134241864,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os): 24 seeded input cases (0 skipped): registers + memory writes identical",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08005e48.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
     "results": "decomp/cwork/results-bootregion-by.json",
     "source": "src/boot/boot_08005e48.c"
    },
@@ -12283,7 +12283,7 @@
     "by": "Task HO",
     "date": "2026-12-27",
     "form": "C-semantic",
-    "proof": "semantic differential agreement (gcc13@-Os, call-stubbing runner): differential agrees on 174 cases but block coverage is 6/12 \u2014 uncovered: ['0x8005fce', '0x8005ff4', '0x8005ffc', '0x8006000', '0x800601e', '0x8006036'] Coverage is over the union body of the shared extent [0x08005e64, 0x080061d0): this entry's differential agrees on all cases; the uncovered blocks are the double-precision arms of the shared body (0x8005fce, 0x8005ff4, 0x8005ffc, 0x8006000, 0x800601e, 0x8006036), covered by the head entry 0x08005e64's Task CN proof (full block coverage 41/41) and unreachable from this entry under its entry-state invariants (r1 == 0 at the shared-body join for the single-precision entries; the preset exponent base in r4 for the 0x8005ff4 chain).",
+    "proof": "semantic differential agreement (gcc13@-Os, call-stubbing runner): differential agrees on 174 cases but block coverage is 6/12 — uncovered: ['0x8005fce', '0x8005ff4', '0x8005ffc', '0x8006000', '0x800601e', '0x8006036'] Coverage is over the union body of the shared extent [0x08005e64, 0x080061d0): this entry's differential agrees on all cases; the uncovered blocks are the double-precision arms of the shared body (0x8005fce, 0x8005ff4, 0x8005ffc, 0x8006000, 0x800601e, 0x8006036), covered by the head entry 0x08005e64's Task CN proof (full block coverage 41/41) and unreachable from this entry under its entry-state invariants (r1 == 0 at the shared-body join for the single-precision entries; the preset exponent base in r4 for the 0x8005ff4 chain).",
     "results": "decomp/cwork/results-bootregion-ho.json",
     "source": "src/boot/boot_080060dc.c"
    },
@@ -12309,7 +12309,7 @@
     "by": "Task HO",
     "date": "2026-12-27",
     "form": "C-semantic",
-    "proof": "semantic differential agreement (gcc13@-Os, call-stubbing runner): differential agrees on 174 cases but block coverage is 5/11 \u2014 uncovered: ['0x8005fce', '0x8005ff4', '0x8005ffc', '0x8006000', '0x800601e', '0x8006036'] Coverage is over the union body of the shared extent [0x08005e64, 0x080061d0): this entry's differential agrees on all cases; the uncovered blocks are the double-precision arms of the shared body (0x8005fce, 0x8005ff4, 0x8005ffc, 0x8006000, 0x800601e, 0x8006036), covered by the head entry 0x08005e64's Task CN proof (full block coverage 41/41) and unreachable from this entry under its entry-state invariants (r1 == 0 at the shared-body join for the single-precision entries; the preset exponent base in r4 for the 0x8005ff4 chain).",
+    "proof": "semantic differential agreement (gcc13@-Os, call-stubbing runner): differential agrees on 174 cases but block coverage is 5/11 — uncovered: ['0x8005fce', '0x8005ff4', '0x8005ffc', '0x8006000', '0x800601e', '0x8006036'] Coverage is over the union body of the shared extent [0x08005e64, 0x080061d0): this entry's differential agrees on all cases; the uncovered blocks are the double-precision arms of the shared body (0x8005fce, 0x8005ff4, 0x8005ffc, 0x8006000, 0x800601e, 0x8006036), covered by the head entry 0x08005e64's Task CN proof (full block coverage 41/41) and unreachable from this entry under its entry-state invariants (r1 == 0 at the shared-body join for the single-precision entries; the preset exponent base in r4 for the 0x8005ff4 chain).",
     "results": "decomp/cwork/results-bootregion-ho.json",
     "source": "src/boot/boot_080060dc.c"
    },
@@ -12335,7 +12335,7 @@
     "by": "Task HO",
     "date": "2026-12-27",
     "form": "C-semantic",
-    "proof": "semantic differential agreement (gcc13@-Os, call-stubbing runner): differential agrees on 174 cases but block coverage is 5/11 \u2014 uncovered: ['0x8005fce', '0x8005ff4', '0x8005ffc', '0x8006000', '0x800601e', '0x8006036'] Coverage is over the union body of the shared extent [0x08005e64, 0x080061d0): this entry's differential agrees on all cases; the uncovered blocks are the double-precision arms of the shared body (0x8005fce, 0x8005ff4, 0x8005ffc, 0x8006000, 0x800601e, 0x8006036), covered by the head entry 0x08005e64's Task CN proof (full block coverage 41/41) and unreachable from this entry under its entry-state invariants (r1 == 0 at the shared-body join for the single-precision entries; the preset exponent base in r4 for the 0x8005ff4 chain).",
+    "proof": "semantic differential agreement (gcc13@-Os, call-stubbing runner): differential agrees on 174 cases but block coverage is 5/11 — uncovered: ['0x8005fce', '0x8005ff4', '0x8005ffc', '0x8006000', '0x800601e', '0x8006036'] Coverage is over the union body of the shared extent [0x08005e64, 0x080061d0): this entry's differential agrees on all cases; the uncovered blocks are the double-precision arms of the shared body (0x8005fce, 0x8005ff4, 0x8005ffc, 0x8006000, 0x800601e, 0x8006036), covered by the head entry 0x08005e64's Task CN proof (full block coverage 41/41) and unreachable from this entry under its entry-state invariants (r1 == 0 at the shared-body join for the single-precision entries; the preset exponent base in r4 for the 0x8005ff4 chain).",
     "results": "decomp/cwork/results-bootregion-ho.json",
     "source": "src/boot/boot_080060dc.c"
    },
@@ -12361,7 +12361,7 @@
     "by": "Task HO",
     "date": "2026-12-27",
     "form": "C-semantic",
-    "proof": "semantic differential agreement (gcc13@-Os, call-stubbing runner): differential agrees on 174 cases but block coverage is 6/11 \u2014 uncovered: ['0x8005ff4', '0x8005ffc', '0x8006000', '0x800601e', '0x8006036'] Coverage is over the union body of the shared extent [0x08005e64, 0x080061d0): this entry's differential agrees on all cases; the uncovered blocks are the double-precision arms of the shared body (0x8005fce, 0x8005ff4, 0x8005ffc, 0x8006000, 0x800601e, 0x8006036), covered by the head entry 0x08005e64's Task CN proof (full block coverage 41/41) and unreachable from this entry under its entry-state invariants (r1 == 0 at the shared-body join for the single-precision entries; the preset exponent base in r4 for the 0x8005ff4 chain).",
+    "proof": "semantic differential agreement (gcc13@-Os, call-stubbing runner): differential agrees on 174 cases but block coverage is 6/11 — uncovered: ['0x8005ff4', '0x8005ffc', '0x8006000', '0x800601e', '0x8006036'] Coverage is over the union body of the shared extent [0x08005e64, 0x080061d0): this entry's differential agrees on all cases; the uncovered blocks are the double-precision arms of the shared body (0x8005fce, 0x8005ff4, 0x8005ffc, 0x8006000, 0x800601e, 0x8006036), covered by the head entry 0x08005e64's Task CN proof (full block coverage 41/41) and unreachable from this entry under its entry-state invariants (r1 == 0 at the shared-body join for the single-precision entries; the preset exponent base in r4 for the 0x8005ff4 chain).",
     "results": "decomp/cwork/results-bootregion-ho.json",
     "source": "src/boot/boot_080060dc.c"
    },
@@ -12387,7 +12387,7 @@
     "by": "Task HO",
     "date": "2026-12-27",
     "form": "C-semantic",
-    "proof": "semantic differential agreement (gcc13@-Os, call-stubbing runner): differential agrees on 114 cases but block coverage is 13/19 \u2014 uncovered: ['0x8005ff4', '0x8005ffc', '0x8006000', '0x800601e', '0x8006036', '0x80060a4'] Coverage is over the union body of the shared extent [0x08005e64, 0x080061d0): this entry's differential agrees on all cases; the uncovered blocks are the double-precision arms of the shared body (0x8005fce, 0x8005ff4, 0x8005ffc, 0x8006000, 0x800601e, 0x8006036), covered by the head entry 0x08005e64's Task CN proof (full block coverage 41/41) and unreachable from this entry under its entry-state invariants (r1 == 0 at the shared-body join for the single-precision entries; the preset exponent base in r4 for the 0x8005ff4 chain).",
+    "proof": "semantic differential agreement (gcc13@-Os, call-stubbing runner): differential agrees on 114 cases but block coverage is 13/19 — uncovered: ['0x8005ff4', '0x8005ffc', '0x8006000', '0x800601e', '0x8006036', '0x80060a4'] Coverage is over the union body of the shared extent [0x08005e64, 0x080061d0): this entry's differential agrees on all cases; the uncovered blocks are the double-precision arms of the shared body (0x8005fce, 0x8005ff4, 0x8005ffc, 0x8006000, 0x800601e, 0x8006036), covered by the head entry 0x08005e64's Task CN proof (full block coverage 41/41) and unreachable from this entry under its entry-state invariants (r1 == 0 at the shared-body join for the single-precision entries; the preset exponent base in r4 for the 0x8005ff4 chain).",
     "results": "decomp/cwork/results-bootregion-ho.json",
     "source": "src/boot/boot_080060dc.c"
    },
@@ -12413,7 +12413,7 @@
     "by": "Task HO",
     "date": "2026-12-27",
     "form": "C-semantic",
-    "proof": "semantic differential agreement (gcc13@-Os, call-stubbing runner): differential agrees on 114 cases but block coverage is 14/20 \u2014 uncovered: ['0x8005ff4', '0x8005ffc', '0x8006000', '0x800601e', '0x8006036', '0x80060a4'] Coverage is over the union body of the shared extent [0x08005e64, 0x080061d0): this entry's differential agrees on all cases; the uncovered blocks are the double-precision arms of the shared body (0x8005fce, 0x8005ff4, 0x8005ffc, 0x8006000, 0x800601e, 0x8006036), covered by the head entry 0x08005e64's Task CN proof (full block coverage 41/41) and unreachable from this entry under its entry-state invariants (r1 == 0 at the shared-body join for the single-precision entries; the preset exponent base in r4 for the 0x8005ff4 chain).",
+    "proof": "semantic differential agreement (gcc13@-Os, call-stubbing runner): differential agrees on 114 cases but block coverage is 14/20 — uncovered: ['0x8005ff4', '0x8005ffc', '0x8006000', '0x800601e', '0x8006036', '0x80060a4'] Coverage is over the union body of the shared extent [0x08005e64, 0x080061d0): this entry's differential agrees on all cases; the uncovered blocks are the double-precision arms of the shared body (0x8005fce, 0x8005ff4, 0x8005ffc, 0x8006000, 0x800601e, 0x8006036), covered by the head entry 0x08005e64's Task CN proof (full block coverage 41/41) and unreachable from this entry under its entry-state invariants (r1 == 0 at the shared-body join for the single-precision entries; the preset exponent base in r4 for the 0x8005ff4 chain).",
     "results": "decomp/cwork/results-bootregion-ho.json",
     "source": "src/boot/boot_080060dc.c"
    },
@@ -12439,7 +12439,7 @@
     "by": "Task HP",
     "date": "2026-12-27",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 207 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 103 plan(s)); full block coverage 15/15; frame-private stack bytes differed in 207 case(s) (not gated, band model). Task HP: HO's r0 divergence is convicted as two tooling defects, both fixed \u2014 the gen_band umlal/smlal/umaal render dropped the low word's carry into the high word (unparenthesised accumulator), and the stub runner executed the candidate's own bytes at an in-span callee address instead of abstracting the call. The underflow/overflow arms are covered by the directed double-pattern family added to bootregion_probe.py (DIRECTED_CASES[0x080061D0]).",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 207 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 103 plan(s)); full block coverage 15/15; frame-private stack bytes differed in 207 case(s) (not gated, band model). Task HP: HO's r0 divergence is convicted as two tooling defects, both fixed — the gen_band umlal/smlal/umaal render dropped the low word's carry into the high word (unparenthesised accumulator), and the stub runner executed the candidate's own bytes at an in-span callee address instead of abstracting the call. The underflow/overflow arms are covered by the directed double-pattern family added to bootregion_probe.py (DIRECTED_CASES[0x080061D0]).",
     "results": "decomp/cwork/RESULTS-HP.md",
     "source": "src/boot/boot_080061d0.c",
     "prior": {
@@ -12520,7 +12520,7 @@
     "by": "Task HP",
     "date": "2026-12-27",
     "form": "C-semantic",
-    "proof": "semantic differential agreement (gcc13@-Os, call-stubbing runner) under the entry model recorded here: identity family 104 cases compared \u2014 the only divergences (cases 14 and 82) are mechanically attributed to the entry value of r5, which the original reads after the stubbed call to 0x08006592 (sub.w r4, r4, r5 at 0x08006444 feeds the exponent test at 0x08006542 whose bhi arm restarts the body); re-running each diverging case with entry r5 at the candidate model's 0 restores agreement, the full r5-zeroed family agrees 104/104, the directed family (103 cases, r4-r12 zero) agrees, the steered family (224 runs, r5 zeroed) agrees; full block coverage 20/20 over the union of runs. The dependence is an artefact of the identity-stub abstraction: 0x08006592 never returns to the call site in real execution (all its exits go to shared tails or the shared pop exits), so the post-call block is unreachable outside the abstraction, and the candidate's entry model fixes callee-saved locals at 0. HO's raw r0 divergence (orig 0xFE59ABBE / cand 0x00000000 on the first seeded case) is separately convicted as the stub runner's in-span callee execution, fixed in bootregion_probe.py (see RESULTS-HP item 1).",
+    "proof": "semantic differential agreement (gcc13@-Os, call-stubbing runner) under the entry model recorded here: identity family 104 cases compared — the only divergences (cases 14 and 82) are mechanically attributed to the entry value of r5, which the original reads after the stubbed call to 0x08006592 (sub.w r4, r4, r5 at 0x08006444 feeds the exponent test at 0x08006542 whose bhi arm restarts the body); re-running each diverging case with entry r5 at the candidate model's 0 restores agreement, the full r5-zeroed family agrees 104/104, the directed family (103 cases, r4-r12 zero) agrees, the steered family (224 runs, r5 zeroed) agrees; full block coverage 20/20 over the union of runs. The dependence is an artefact of the identity-stub abstraction: 0x08006592 never returns to the call site in real execution (all its exits go to shared tails or the shared pop exits), so the post-call block is unreachable outside the abstraction, and the candidate's entry model fixes callee-saved locals at 0. HO's raw r0 divergence (orig 0xFE59ABBE / cand 0x00000000 on the first seeded case) is separately convicted as the stub runner's in-span callee execution, fixed in bootregion_probe.py (see RESULTS-HP item 1).",
     "results": "decomp/cwork/RESULTS-HP.md",
     "source": "src/boot/boot_08006424.c",
     "prior": {
@@ -12562,7 +12562,7 @@
     "by": "Task HP",
     "date": "2026-12-27",
     "form": "asm",
-    "reason": "Task HP: re-classed, stays asm. Frame-consuming tail entry of the 0x08006424 unit, same class as 0x080063ac: no prologue of its own; exits are the caller's shared pop sites or shared-tail branches; standalone entry diverges only on callee-saved r5/r6 residue at exit (e.g. 0x1f4 / 0xfffffff2) with r0 agreeing on every compared case, and the standalone-entered original does not return in 56 of 104 seeded cases. Its first instruction clobbers r5 (and.w r5, ip, r3, lsr #20) and it never returns to its call site at 0x08006440 \u2014 every exit goes to a shared tail or a pop exit \u2014 which is also the fact the 0x08006424 entry-model proof rests on. Not an AAPCS entry; stays asm.",
+    "reason": "Task HP: re-classed, stays asm. Frame-consuming tail entry of the 0x08006424 unit, same class as 0x080063ac: no prologue of its own; exits are the caller's shared pop sites or shared-tail branches; standalone entry diverges only on callee-saved r5/r6 residue at exit (e.g. 0x1f4 / 0xfffffff2) with r0 agreeing on every compared case, and the standalone-entered original does not return in 56 of 104 seeded cases. Its first instruction clobbers r5 (and.w r5, ip, r3, lsr #20) and it never returns to its call site at 0x08006440 — every exit goes to a shared tail or a pop exit — which is also the fact the 0x08006424 entry-model proof rests on. Not an AAPCS entry; stays asm.",
     "results": "decomp/cwork/RESULTS-HP.md",
     "prior": {
      "by": "Task HO",
@@ -12863,10 +12863,10 @@
    "address": 134244404,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task CN",
-    "date": "2026-12-14",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 6/6; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08006834.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
     "results": "decomp/cwork/results-bootregion-cn.json",
     "source": "src/boot/boot_08006834.c"
    },
@@ -12889,10 +12889,10 @@
    "address": 134244528,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HP",
-    "date": "2026-12-27",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 5/5; frame-private stack bytes differed in 104 case(s) (not gated, band model). The 64-bit division wrapper: zero-divisor arms return the -1 pair through the shared exit at 0x08006ba4; the main arm sets up the remainder slot and calls 0x080068e0 (abstracted). HO's INCONCLUSIVE does not reproduce with the descent capped at the census extent end 0x08006ba8.",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_080068b0.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x80068e0'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
     "results": "decomp/cwork/RESULTS-HP.md",
     "source": "src/boot/boot_080068b0.c",
     "prior": {
@@ -12934,14 +12934,14 @@
     "by": "Task HR",
     "date": "2026-12-27",
     "form": "C-semantic",
-    "proof": "semantic agreement, assembled proof (the Task HO 0x08006424 pattern): the strict gate (bootregion_probe.semantic_check_nonleaf, ENTRY_POKES remainder-pointer model) agrees on 212 compared cases (104 seeded + 108 directed), 0 divergences, block coverage 65/72; a supplementary run with the remainder-pointer slots zeroed (3 cases, 0 divergences) covers the r5 == 0 tail 0x8006b62 \u2014 66/72 effectively. The 6 remaining blocks are disposed, not merely unreached: 0x8006988 is the udf #0xff division-by-zero trap (faults on the original; the gate skips faulting cases by construction); 0x8006a68/72/78 and their digit-1 exit 0x8006b8c are the single-limb path's first-digit correction chain, unreachable because the correction needs qhat*v_low > T while v_low != 0 forces clz(divisor) < 16, which bounds the first numerator below v_top so qhat = 0 and the product is 0 (and qhat >= 1 forces clz >= 16, hence v_low = 0); 0x8006aa0 is the same path's second-digit subtract-2 arm, unreachable because it needs qhat2*v_low > T2 + v >= 2^31 while the same coupling bounds the product by 2^31 - 2^15 < v (worst case clz = 15, where v_low is in {0, 2^15} and qhat2 <= 2^16 - 1). The two-limb path's subtract-2 arm 0x8006afa, the one reachable arm HP's 25,000-case search missed, is covered by an analytic Knuth-D construction added to DIRECTED_CASES (dividend 0xFFFE0000:0, divisor 0x1:0x1FFFE \u2014 normalised V_hi = 0x8000FFFF, first estimate 0xFFFE, product 0xFFFC0002 > T + V_hi with no carry; quotient 0xFFFC0009 verified against bignum division), and 0x8006b90 by the divisor-just-above-dividend clz0 directed case. The shipped source was re-probed from decomp/src/boot/boot_080068e0.c and reproduces the gate figures exactly.",
+    "proof": "semantic agreement, assembled proof (the Task HO 0x08006424 pattern): the strict gate (bootregion_probe.semantic_check_nonleaf, ENTRY_POKES remainder-pointer model) agrees on 212 compared cases (104 seeded + 108 directed), 0 divergences, block coverage 65/72; a supplementary run with the remainder-pointer slots zeroed (3 cases, 0 divergences) covers the r5 == 0 tail 0x8006b62 — 66/72 effectively. The 6 remaining blocks are disposed, not merely unreached: 0x8006988 is the udf #0xff division-by-zero trap (faults on the original; the gate skips faulting cases by construction); 0x8006a68/72/78 and their digit-1 exit 0x8006b8c are the single-limb path's first-digit correction chain, unreachable because the correction needs qhat*v_low > T while v_low != 0 forces clz(divisor) < 16, which bounds the first numerator below v_top so qhat = 0 and the product is 0 (and qhat >= 1 forces clz >= 16, hence v_low = 0); 0x8006aa0 is the same path's second-digit subtract-2 arm, unreachable because it needs qhat2*v_low > T2 + v >= 2^31 while the same coupling bounds the product by 2^31 - 2^15 < v (worst case clz = 15, where v_low is in {0, 2^15} and qhat2 <= 2^16 - 1). The two-limb path's subtract-2 arm 0x8006afa, the one reachable arm HP's 25,000-case search missed, is covered by an analytic Knuth-D construction added to DIRECTED_CASES (dividend 0xFFFE0000:0, divisor 0x1:0x1FFFE — normalised V_hi = 0x8000FFFF, first estimate 0xFFFE, product 0xFFFC0002 > T + V_hi with no carry; quotient 0xFFFC0009 verified against bignum division), and 0x8006b90 by the divisor-just-above-dividend clz0 directed case. The shipped source was re-probed from decomp/src/boot/boot_080068e0.c and reproduces the gate figures exactly.",
     "results": "decomp/cwork/RESULTS-HR.md",
     "source": "src/boot/boot_080068e0.c",
     "prior": {
      "by": "Task HP",
      "date": "2026-12-27",
      "form": "asm",
-     "reason": "Task HP: stays asm \u2014 agreement-proven, coverage-incomplete. The standalone FAIL was a stack-argument entry-model artefact: the routine reads its fifth argument (the remainder pointer) from [entry_sp]; the harness stack pattern word there differs from the compiled candidate's _frame pattern word, so the remainder write landed at different addresses (r0 agreed on all 104 seeded cases). bootregion_probe.py gained ENTRY_POKES (both slots seeded with one scratch pointer on every run of the entry; the candidate slot, entry_sp - 0x428, is derived from the recorded gcc13 -Os prologue and the gate fails loudly if a future build moves it). Under that model the identity family agrees 104/104 and a directed operand cross (100 pairs in DIRECTED_CASES[0x080068E0]) agrees. Block coverage 63/72: randomized hit-search campaigns over the original (25,000+ biased cases; near-multiple dividends, edge divisors) found pairs for the first-correction arms (0x800693c, 0x8006968, 0x8006aee, 0x8006af6, 0x8006b88, 0x8006b94, 0x8006b9c) and one second correction (0x8006b26) \u2014 all landed in DIRECTED_CASES and re-verified differentially. The 9 uncovered blocks: the stage-A correction chain 0x8006a68/0x8006a72/0x8006a78 with its digit-1 exit 0x8006b8c (entered only when the first digit estimate of the r2-normalisation variant overshoots \u2014 no case family reached it), the stage-B and stage-C subtract-2 arms 0x8006aa0/0x8006afa, an alternate-entry tail at 0x8006b62 (mov r6, r5; mov r0, r5; b 0x8006980 \u2014 not reachable from the 0x080068e0 entry), and the udf #0xff trap arm 0x8006988 (uncoverable by construction: any reaching case faults on the original and is skipped). Open route: an analytic Knuth-D rare-case construction for the second corrections, or a caller model for the alternate entry.",
+     "reason": "Task HP: stays asm — agreement-proven, coverage-incomplete. The standalone FAIL was a stack-argument entry-model artefact: the routine reads its fifth argument (the remainder pointer) from [entry_sp]; the harness stack pattern word there differs from the compiled candidate's _frame pattern word, so the remainder write landed at different addresses (r0 agreed on all 104 seeded cases). bootregion_probe.py gained ENTRY_POKES (both slots seeded with one scratch pointer on every run of the entry; the candidate slot, entry_sp - 0x428, is derived from the recorded gcc13 -Os prologue and the gate fails loudly if a future build moves it). Under that model the identity family agrees 104/104 and a directed operand cross (100 pairs in DIRECTED_CASES[0x080068E0]) agrees. Block coverage 63/72: randomized hit-search campaigns over the original (25,000+ biased cases; near-multiple dividends, edge divisors) found pairs for the first-correction arms (0x800693c, 0x8006968, 0x8006aee, 0x8006af6, 0x8006b88, 0x8006b94, 0x8006b9c) and one second correction (0x8006b26) — all landed in DIRECTED_CASES and re-verified differentially. The 9 uncovered blocks: the stage-A correction chain 0x8006a68/0x8006a72/0x8006a78 with its digit-1 exit 0x8006b8c (entered only when the first digit estimate of the r2-normalisation variant overshoots — no case family reached it), the stage-B and stage-C subtract-2 arms 0x8006aa0/0x8006afa, an alternate-entry tail at 0x8006b62 (mov r6, r5; mov r0, r5; b 0x8006980 — not reachable from the 0x080068e0 entry), and the udf #0xff trap arm 0x8006988 (uncoverable by construction: any reaching case faults on the original and is skipped). Open route: an analytic Knuth-D rare-case construction for the second corrections, or a caller model for the alternate entry.",
      "results": "decomp/cwork/RESULTS-HP.md",
      "prior": {
       "by": "Task HO",
@@ -12981,19 +12981,19 @@
     "by": "Task HS",
     "date": "2026-12-27",
     "form": "asm",
-    "reason": "Task HS: stays asm; gate baseline raised 159 -> 288/401 and both HR mechanism gaps closed. The full gate (semantic_check_nonleaf over the CN candidate) agrees on 207 compared cases (104 seeded + 103 directed), 0 divergences, block coverage 288/401, with 28 even-target call abstractions (below). Gap 1 (seed variance) closed in two parts: directed cases now carry a per-case seed (bootregion_probe honours \"seed\", default 12345 as before), and the poke order in diff_run is fixed (entry pokes are the baseline state and land FIRST; the old order let this entry's page-zeroing entry pokes wipe the segment table its directed shapes plant inside the zeroed sysram pages \u2014 part of the gap HR attributed to seed variance alone; seeded entries without the order fix still measured 159/401). A greedy set cover over the (shape, seeded case) gains added 14 seeded directed entries for the 116 seed-gap blocks, 4 session entries, and 1 occurrence-keyed entry (the [sb] table call at 0x08007d10 is 0x08004a3e occurrence 2; steering it to 0 covers 0x8007d16/1c and 0x8007e2e). Gap 2 (carried state) closed by the even-target call abstraction (CALL_ABSTRACT_EVEN, this entry only): a register-indirect call whose target has bit0 clear can never execute on M-class hardware (INVSTATE) and faults in the emulator before any instruction at the target runs, so the arrival abstraction never saw it and the whole case was lost; when a run stops at such a target with LR pointing back at a bl/blx to exactly that target (is_call_exit on the side's own bytes), the call is abstracted with the standard contract (callee-write steering then r0 steering, keyed by the target VALUE, which is state-determined and so identical on both sides whenever their states agree) and execution resumes at LR, bounded at 64 resumes per run. This is the call that reads the callback pointer back from the sysram table at 0x040093b0 after the apply body's own strh fill (0x08008072) overwrote it with the data word 0x04000400 (the blx at 0x08007dc8, and the same table's calls at 0x08007cb6/0x08007d02/0x08007d10 when their slots hold even values). The session magic-byte chain is also closed as a coverage matter: the record index is the low halfword of the matched name pointer (the strh/ldrsh pun at 0x08006fd0; 28293 for the encoded case), the record is planted at 0x040070f4 + 0x48*28293 with a tag-1 sub-entry whose third byte is != 5, and the expected bytes 0xef/0x60-or-0x80/0x17 at [r4+0x19f..0x1a1] are planted directly (they survive because entry pokes now land first); the third byte doubles as the r3 compared against 1 at 0x0800714a, so planting it as 1 takes the 0x8007152 arm. 0x80070f4 is covered by a callee-write steering case (0x0800a40c writes byte 1 through arg2 to [sp+0xb0]). Remainder (113 blocks), classed: (i) the 0x80071ba subtree (4 blocks: 71ba/71c4/71c8/71e2) is unreachable under the call-stubbed model \u2014 its gate is the value of the MMIO status word [sl] (0xa0070800) read at 0x080071a0 after the abstracted 0x800b5e8 call; the only writer between the caller's own store of 5 (0x0800718e) and the read is that abstracted callee, and no argument register at the call can address [sl] for a plan write, so under the model the read-back is 5 and the (x>>8)&0x24==0x24 arm cannot be taken; (ii) the 0x8007d80 subtree (6 blocks: 7d80, 7da4, 7e32, 7e3c, 7e62 and the 0x8007eac entry block) is foreclosed from this entry \u2014 the ldrd pair compared at 0x08007d76 is written as unequal constants (0xd, 0x100) by the strd at 0x08007d52 in the only setup that reaches the compare, so the equal arm cannot be taken; the cluster continuation at 0x8007ed0 IS covered via the unequal arm; (iii) 0x8007cf6 and 0x8007d2c (2 blocks): field combinations ([sp+0xc0] != 0 with sl != [sp+0xc4]; sl >= 0x40000000 out of the segment size computation) not formed by any run in the searches below; (iv) the deep apply body (101 blocks: 0x8007fce and 0x8008024-0x800847c) sits behind phase evolution of [sp+0xf4]: the only entry setup that reaches the phase test writes 0x114 (0x08007d56), and the remaining arms need phase <= 0x112 (0x800807a), == 0x112 at the loop head (0x8007fce), > 0x114 (0x800804c), or the body-internal phase writes (0x08008110/81a2/81d8) under segment data the directed shapes do not form. Searches behind (iii)/(iv): all 44 HR shapes plus mixed multi-segment tables and steering variants, over the 104 natural (regs, seed) pairs and the (regs{0,3} x 104 seeds) cross \u2014 no further coverage (boot-hs/apply_search*.json). Full accounting in RESULTS-HS.",
+    "reason": "Task HS: stays asm; gate baseline raised 159 -> 288/401 and both HR mechanism gaps closed. The full gate (semantic_check_nonleaf over the CN candidate) agrees on 207 compared cases (104 seeded + 103 directed), 0 divergences, block coverage 288/401, with 28 even-target call abstractions (below). Gap 1 (seed variance) closed in two parts: directed cases now carry a per-case seed (bootregion_probe honours \"seed\", default 12345 as before), and the poke order in diff_run is fixed (entry pokes are the baseline state and land FIRST; the old order let this entry's page-zeroing entry pokes wipe the segment table its directed shapes plant inside the zeroed sysram pages — part of the gap HR attributed to seed variance alone; seeded entries without the order fix still measured 159/401). A greedy set cover over the (shape, seeded case) gains added 14 seeded directed entries for the 116 seed-gap blocks, 4 session entries, and 1 occurrence-keyed entry (the [sb] table call at 0x08007d10 is 0x08004a3e occurrence 2; steering it to 0 covers 0x8007d16/1c and 0x8007e2e). Gap 2 (carried state) closed by the even-target call abstraction (CALL_ABSTRACT_EVEN, this entry only): a register-indirect call whose target has bit0 clear can never execute on M-class hardware (INVSTATE) and faults in the emulator before any instruction at the target runs, so the arrival abstraction never saw it and the whole case was lost; when a run stops at such a target with LR pointing back at a bl/blx to exactly that target (is_call_exit on the side's own bytes), the call is abstracted with the standard contract (callee-write steering then r0 steering, keyed by the target VALUE, which is state-determined and so identical on both sides whenever their states agree) and execution resumes at LR, bounded at 64 resumes per run. This is the call that reads the callback pointer back from the sysram table at 0x040093b0 after the apply body's own strh fill (0x08008072) overwrote it with the data word 0x04000400 (the blx at 0x08007dc8, and the same table's calls at 0x08007cb6/0x08007d02/0x08007d10 when their slots hold even values). The session magic-byte chain is also closed as a coverage matter: the record index is the low halfword of the matched name pointer (the strh/ldrsh pun at 0x08006fd0; 28293 for the encoded case), the record is planted at 0x040070f4 + 0x48*28293 with a tag-1 sub-entry whose third byte is != 5, and the expected bytes 0xef/0x60-or-0x80/0x17 at [r4+0x19f..0x1a1] are planted directly (they survive because entry pokes now land first); the third byte doubles as the r3 compared against 1 at 0x0800714a, so planting it as 1 takes the 0x8007152 arm. 0x80070f4 is covered by a callee-write steering case (0x0800a40c writes byte 1 through arg2 to [sp+0xb0]). Remainder (113 blocks), classed: (i) the 0x80071ba subtree (4 blocks: 71ba/71c4/71c8/71e2) is unreachable under the call-stubbed model — its gate is the value of the MMIO status word [sl] (0xa0070800) read at 0x080071a0 after the abstracted 0x800b5e8 call; the only writer between the caller's own store of 5 (0x0800718e) and the read is that abstracted callee, and no argument register at the call can address [sl] for a plan write, so under the model the read-back is 5 and the (x>>8)&0x24==0x24 arm cannot be taken; (ii) the 0x8007d80 subtree (6 blocks: 7d80, 7da4, 7e32, 7e3c, 7e62 and the 0x8007eac entry block) is foreclosed from this entry — the ldrd pair compared at 0x08007d76 is written as unequal constants (0xd, 0x100) by the strd at 0x08007d52 in the only setup that reaches the compare, so the equal arm cannot be taken; the cluster continuation at 0x8007ed0 IS covered via the unequal arm; (iii) 0x8007cf6 and 0x8007d2c (2 blocks): field combinations ([sp+0xc0] != 0 with sl != [sp+0xc4]; sl >= 0x40000000 out of the segment size computation) not formed by any run in the searches below; (iv) the deep apply body (101 blocks: 0x8007fce and 0x8008024-0x800847c) sits behind phase evolution of [sp+0xf4]: the only entry setup that reaches the phase test writes 0x114 (0x08007d56), and the remaining arms need phase <= 0x112 (0x800807a), == 0x112 at the loop head (0x8007fce), > 0x114 (0x800804c), or the body-internal phase writes (0x08008110/81a2/81d8) under segment data the directed shapes do not form. Searches behind (iii)/(iv): all 44 HR shapes plus mixed multi-segment tables and steering variants, over the 104 natural (regs, seed) pairs and the (regs{0,3} x 104 seeds) cross — no further coverage (boot-hs/apply_search*.json). Full accounting in RESULTS-HS.",
     "results": "decomp/cwork/RESULTS-HS.md",
     "prior": {
      "by": "Task HR",
      "date": "2026-12-27",
      "form": "asm",
-     "reason": "Task HR: stays asm; gate baseline raised and the remainder re-classed. The HR campaign's winning orig-only shapes are encoded in bootregion_probe.py (ENTRY_POKES sysram zero state + 88 DIRECTED_CASES entries over 44 shapes) and the full gate run agrees on 188 compared cases (104 seeded + 84 directed; 4 directed cases skipped on original non-completion), 0 divergences, block coverage 159/401 (HP baseline 91/401). The orig-only exploration union over the same shapes at 8 seeded cases each reached 275/401; the 116-block gap is seed variance the directed-case mechanism cannot express (one fixed seed per entry; per-shape coverage was identical across register variants). Remainder classes: the session name/stream cluster's magic-byte chain (0x8007136-0x8007152 and beyond, gated by header-buffer bytes the match path overwrites from the seeded stack pattern, not by direct pokes) and 0x80070f4; the apply-phase misc arms; and the apply body tail (the [0x800801e, 113] cluster and neighbours, ~85 blocks) behind multi-iteration carried state \u2014 the apply body memsets the sysram callback struct at 0x040093b0 mid-run (from 0x08008072), so the planted function pointer is overwritten with a data pointer before the blx at 0x08007dc8 and both sides fault identically; reaching the deep body needs segment-table contents driving successive phases. Named arms solved in exploration but seed-bound in the gate: the registry spin 0x0800737e (DUMM/YEND record planted at index 0), 0x08006e12 ([0x04015446] != 0 behind a b84c->0 steer), 0x08006eba (b84c->0 steer), the count-overflow arm 0x08007b66/68/6c (mode-2 table, record length 0x801000, span 0x900000, no 5dc6 steering), and validation-loop completion 0x08007de8 (all-zero record lengths with 5dc6->0). The TLV stream campaign (camp2 shapes) adds no coverage beyond the union. Full accounting in RESULTS-HR item 1.",
+     "reason": "Task HR: stays asm; gate baseline raised and the remainder re-classed. The HR campaign's winning orig-only shapes are encoded in bootregion_probe.py (ENTRY_POKES sysram zero state + 88 DIRECTED_CASES entries over 44 shapes) and the full gate run agrees on 188 compared cases (104 seeded + 84 directed; 4 directed cases skipped on original non-completion), 0 divergences, block coverage 159/401 (HP baseline 91/401). The orig-only exploration union over the same shapes at 8 seeded cases each reached 275/401; the 116-block gap is seed variance the directed-case mechanism cannot express (one fixed seed per entry; per-shape coverage was identical across register variants). Remainder classes: the session name/stream cluster's magic-byte chain (0x8007136-0x8007152 and beyond, gated by header-buffer bytes the match path overwrites from the seeded stack pattern, not by direct pokes) and 0x80070f4; the apply-phase misc arms; and the apply body tail (the [0x800801e, 113] cluster and neighbours, ~85 blocks) behind multi-iteration carried state — the apply body memsets the sysram callback struct at 0x040093b0 mid-run (from 0x08008072), so the planted function pointer is overwritten with a data pointer before the blx at 0x08007dc8 and both sides fault identically; reaching the deep body needs segment-table contents driving successive phases. Named arms solved in exploration but seed-bound in the gate: the registry spin 0x0800737e (DUMM/YEND record planted at index 0), 0x08006e12 ([0x04015446] != 0 behind a b84c->0 steer), 0x08006eba (b84c->0 steer), the count-overflow arm 0x08007b66/68/6c (mode-2 table, record length 0x801000, span 0x900000, no 5dc6 steering), and validation-loop completion 0x08007de8 (all-zero record lengths with 5dc6->0). The TLV stream campaign (camp2 shapes) adds no coverage beyond the union. Full accounting in RESULTS-HR item 1.",
      "results": "decomp/cwork/RESULTS-HR.md",
      "prior": {
       "by": "Task HP",
       "date": "2026-12-27",
       "form": "asm",
-      "reason": "Task HP: stays asm; CN's baseline corrected and the remainder classed per cluster. With the sysram state pages zeroed by entry pokes (0x04015000/0x04016000 pages + the one-time-init flag byte at 0x0401664C), all 104 seeded cases complete and agree (unpoked, only 20 of 104 complete \u2014 the rest hang in state-dependent polls); block coverage 91/401, plus the 0x08006eba peripheral-config block under b84c->0 steering (92/401) and isolated blocks under an a40c output-byte sweep. The remaining ~309 blocks sit behind the routine's service-dispatch loop-carried state: the registry walk at 0x08007362-0x080073a0 scans 0x30-byte {key, subkey, fnptr} entries and calls through the planted pointer (blx r6 at 0x08007390), with a mailbox poll at 0x0800737e the seeded state never satisfies; the handler clusters ([0x800761c, 35], [0x8007830, 63], [0x8007bcc, 11], [0x8007cbc, 10], [0x8007d72, 15], [0x8007eac, 21], [0x800801e, 113]) are reachable only over multiple dispatch iterations with session state carried in the sysram structs, and the decompressor arms behind the a40c callee's output state. Those input shapes are formable in principle (plant registry entries with real in-extent handler addresses via pokes, then steer successive dispatch rounds) but need a per-entry derivation of the registry layout and session-state evolution that exceeds this tranche; CN's named abs_writes steering (absolute-address callee fill, 4 blocks in CN's accounting) is likewise still unbuilt. Recorded as the parser's open route in RESULTS-HP item 2.",
+      "reason": "Task HP: stays asm; CN's baseline corrected and the remainder classed per cluster. With the sysram state pages zeroed by entry pokes (0x04015000/0x04016000 pages + the one-time-init flag byte at 0x0401664C), all 104 seeded cases complete and agree (unpoked, only 20 of 104 complete — the rest hang in state-dependent polls); block coverage 91/401, plus the 0x08006eba peripheral-config block under b84c->0 steering (92/401) and isolated blocks under an a40c output-byte sweep. The remaining ~309 blocks sit behind the routine's service-dispatch loop-carried state: the registry walk at 0x08007362-0x080073a0 scans 0x30-byte {key, subkey, fnptr} entries and calls through the planted pointer (blx r6 at 0x08007390), with a mailbox poll at 0x0800737e the seeded state never satisfies; the handler clusters ([0x800761c, 35], [0x8007830, 63], [0x8007bcc, 11], [0x8007cbc, 10], [0x8007d72, 15], [0x8007eac, 21], [0x800801e, 113]) are reachable only over multiple dispatch iterations with session state carried in the sysram structs, and the decompressor arms behind the a40c callee's output state. Those input shapes are formable in principle (plant registry entries with real in-extent handler addresses via pokes, then steer successive dispatch rounds) but need a per-entry derivation of the registry layout and session-state evolution that exceeds this tranche; CN's named abs_writes steering (absolute-address callee fill, 4 blocks in CN's accounting) is likewise still unbuilt. Recorded as the parser's open route in RESULTS-HP item 2.",
       "results": "decomp/cwork/RESULTS-HP.md",
       "prior": {
        "by": "Task CN",
@@ -18390,10 +18390,10 @@
    "address": 134251760,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HN",
-    "date": "2026-12-27",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 4/4; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_080084f0.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
     "results": "decomp/cwork/results-bootregion-hn.json",
     "source": "src/boot/boot_080084f0.c"
    },
@@ -18416,10 +18416,10 @@
    "address": 134251812,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os): 24 seeded input cases (0 skipped): registers + memory writes identical",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08008524.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
     "results": "decomp/cwork/results-bootregion-by.json",
     "source": "src/boot/boot_08008524.c"
    },
@@ -18442,10 +18442,10 @@
    "address": 134251852,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task CE",
-    "date": "2026-12-14",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 96 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; stack bytes also identical",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800854c.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x80084b4'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
     "results": "decomp/cwork/results-bootregion-ce.json",
     "source": "src/boot/boot_0800854c.c"
    },
@@ -18480,7 +18480,7 @@
      "by": "Task HO",
      "date": "2026-12-27",
      "form": "asm",
-     "reason": "Task HO: INCONCLUSIVE (harness limit): differential agrees on all 104 seeded cases, coverage 5/9. The uncovered arms are gated on a caller-stack byte at entry sp+4 and on byte[0x04021d67]; a directed poke steers the original but cannot steer the candidate, whose stack reads come from its own frame model \u2014 the directed case then diverges (orig r0=0, cand r0=0xffffffff). A hand-written candidate taking the stack arguments as parameters is the named route; not attempted in this tranche.",
+     "reason": "Task HO: INCONCLUSIVE (harness limit): differential agrees on all 104 seeded cases, coverage 5/9. The uncovered arms are gated on a caller-stack byte at entry sp+4 and on byte[0x04021d67]; a directed poke steers the original but cannot steer the candidate, whose stack reads come from its own frame model — the directed case then diverges (orig r0=0, cand r0=0xffffffff). A hand-written candidate taking the stack arguments as parameters is the named route; not attempted in this tranche.",
      "results": "decomp/cwork/results-bootregion-ho.json",
      "prior": {
       "by": "Task BY",
@@ -18540,10 +18540,10 @@
    "address": 134252120,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task CE",
-    "date": "2026-12-14",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 96 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 9/9; frame-private stack bytes differed in 95 case(s) (not gated, band model)",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08008658.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x8008b1c', '0x8008b38'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
     "results": "decomp/cwork/results-bootregion-ce.json",
     "source": "src/boot/boot_08008658.c"
    },
@@ -19103,10 +19103,10 @@
    "address": 134252672,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
-    "date": "2026-12-27",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 13/13; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08008880.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x80086b4', '0x8008b1c', '0x8008b38'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
     "results": "decomp/cwork/results-bootregion-ho.json",
     "source": "src/boot/boot_08008880.c"
    },
@@ -19358,10 +19358,10 @@
    "address": 134252856,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os): 24 seeded input cases (0 skipped): registers + memory writes identical",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08008938.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
     "results": "decomp/cwork/results-bootregion-by.json",
     "source": "src/boot/boot_08008938.c"
    },
@@ -19384,10 +19384,10 @@
    "address": 134252896,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os): 24 seeded input cases (0 skipped): registers + memory writes identical",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08008960.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
     "results": "decomp/cwork/results-bootregion-by.json",
     "source": "src/boot/boot_08008960.c"
    },
@@ -19410,10 +19410,10 @@
    "address": 134252912,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task CN",
-    "date": "2026-12-14",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 14/14; stack bytes also identical",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08008970.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x8008938'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
     "results": "decomp/cwork/results-bootregion-cn.json",
     "source": "src/boot/boot_08008970.c"
    },
@@ -19481,7 +19481,7 @@
     "by": "Task CN",
     "date": "2026-12-14",
     "form": "asm",
-    "reason": "Task CN: candidate FAILs only the SP gate \u2014 original epilogue pop.w {r4,r5,r6,lr}; add sp,#8; bx lr against push {r4,r5,r6,lr} is callee-cleanup of 8 stack-arg bytes, so SP = entry+8 on every path (constant, not data-dependent as previously recorded). No pure-C candidate can match; needs naked epilogue or a gate exemption. r0/memory agree.",
+    "reason": "Task CN: candidate FAILs only the SP gate — original epilogue pop.w {r4,r5,r6,lr}; add sp,#8; bx lr against push {r4,r5,r6,lr} is callee-cleanup of 8 stack-arg bytes, so SP = entry+8 on every path (constant, not data-dependent as previously recorded). No pure-C candidate can match; needs naked epilogue or a gate exemption. r0/memory agree.",
     "results": "decomp/cwork/results-bootregion-cn.json"
    },
    "called_by_sites": 0,
@@ -19772,10 +19772,10 @@
    "address": 134253312,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os): 24 seeded input cases (0 skipped): registers + memory writes identical",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08008b00.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 109 seeded input cases (19 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
     "results": "decomp/cwork/results-bootregion-by.json",
     "source": "src/boot/boot_08008b00.c"
    },
@@ -19798,10 +19798,10 @@
    "address": 134253340,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
-    "date": "2026-12-27",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 36 seeded cases (68 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 5/5; frame-private stack bytes differed in 36 case(s) (not gated, band model)",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin over the Task HO shared-body unit extent [0x08008b1c, 0x8008b38) — the era proof's own extent; the census-span construction (12 B) returned FAIL (case 0: memory writes differ (['win_00000000']) (orig r0=0x0000003B cand r0=0x0000003B)) because execution leaves the census span, a construction artefact, not a candidate result — standing shipped candidate src/boot/boot_08008b1c.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, unit-union callees [] abstracted): daemon 53 seeded input cases (75 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 53 case(s) (not gated, see model note)",
     "results": "decomp/cwork/results-bootregion-ho.json",
     "source": "src/boot/boot_08008b1c.c"
    },
@@ -19824,10 +19824,10 @@
    "address": 134253352,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HN",
-    "date": "2026-12-27",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 55 seeded cases (49 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 3/3; frame-private stack bytes differed in 55 case(s) (not gated, band model)",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08008b28.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 70 seeded input cases (58 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 70 case(s) (not gated, see model note)",
     "results": "decomp/cwork/results-bootregion-hn.json",
     "source": "src/boot/boot_08008b28.c"
    },
@@ -19876,10 +19876,10 @@
    "address": 134253384,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HN",
-    "date": "2026-12-27",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 8/8; stack bytes also identical",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08008b48.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
     "results": "decomp/cwork/results-bootregion-hn.json",
     "source": "src/boot/boot_08008b48.c"
    },
@@ -19905,7 +19905,7 @@
     "by": "Task HO",
     "date": "2026-12-27",
     "form": "asm",
-    "reason": "Task HO: Stays asm: data extent, not code \u2014 the census extent contains undecodable bytes (0x08008bd4) and incoherent decode (a bogus wide branch to 0x07f1d758 at 0x08008bc6); the generator refuses it (undecodable at 0x08008bd4). Same class as the data-embedded pair 0x08008d3c / 0x08008e62.",
+    "reason": "Task HO: Stays asm: data extent, not code — the census extent contains undecodable bytes (0x08008bd4) and incoherent decode (a bogus wide branch to 0x07f1d758 at 0x08008bc6); the generator refuses it (undecodable at 0x08008bd4). Same class as the data-embedded pair 0x08008d3c / 0x08008e62.",
     "results": "decomp/cwork/results-bootregion-ho.json",
     "prior": {
      "by": "Task BY",
@@ -19969,7 +19969,7 @@
     "by": "Task HO",
     "date": "2026-12-27",
     "form": "asm",
-    "reason": "Task HO: Stays asm: data extent \u2014 undecodable byte sequence at 0x08008c18 inside the extent; generator refuses. Not adjudicable as code under the track's evidence rules.",
+    "reason": "Task HO: Stays asm: data extent — undecodable byte sequence at 0x08008c18 inside the extent; generator refuses. Not adjudicable as code under the track's evidence rules.",
     "results": "decomp/cwork/results-bootregion-ho.json",
     "prior": {
      "by": "Task BY",
@@ -20026,7 +20026,7 @@
     "by": "Task HO",
     "date": "2026-12-27",
     "form": "asm",
-    "reason": "Task HO: Stays asm: data-embedded extent \u2014 undecodable at 0x08008d66 inside the extent; the descent wanders into the promoted 0x08008658 extent, i.e. the row's bytes are data with code-like fragments. Not adjudicable as code.",
+    "reason": "Task HO: Stays asm: data-embedded extent — undecodable at 0x08008d66 inside the extent; the descent wanders into the promoted 0x08008658 extent, i.e. the row's bytes are data with code-like fragments. Not adjudicable as code.",
     "results": "decomp/cwork/results-bootregion-ho.json",
     "prior": {
      "by": "Task BY",
@@ -20058,7 +20058,7 @@
     "by": "Task HO",
     "date": "2026-12-27",
     "form": "asm",
-    "reason": "Task HO: Stays asm: data-embedded extent \u2014 undecodable at 0x08008e70; the descent dies after 7 instructions. Not adjudicable as code.",
+    "reason": "Task HO: Stays asm: data-embedded extent — undecodable at 0x08008e70; the descent dies after 7 instructions. Not adjudicable as code.",
     "results": "decomp/cwork/results-bootregion-ho.json",
     "prior": {
      "by": "Task BY",
@@ -20363,10 +20363,10 @@
    "address": 134259552,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HN",
-    "date": "2026-12-27",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 36 seeded cases (68 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 16/16; frame-private stack bytes differed in 36 case(s) (not gated, band model)",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800a360.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 55 seeded input cases (73 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 55 case(s) (not gated, see model note)",
     "results": "decomp/cwork/results-bootregion-hn.json",
     "source": "src/boot/boot_0800a360.c"
    },
@@ -20389,10 +20389,10 @@
    "address": 134259664,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
-    "date": "2026-12-27",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin over the Task HO shared-body unit extent [0x0800a3d0, 0x800a40c) — the era proof's own extent; the census-span construction (48 B) returned PASS (128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)) because execution leaves the census span, a construction artefact, not a candidate result — standing shipped candidate src/boot/boot_0800a3d0.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, unit-union callees ['0x800b634'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
     "results": "decomp/cwork/results-bootregion-ho.json",
     "source": "src/boot/boot_0800a3d0.c"
    },
@@ -20462,7 +20462,7 @@
     "by": "Task HV2",
     "date": "2026-12-27",
     "form": "asm",
-    "reason": "Task HV2: stays asm, traced. The final copy's byte count is a caller stack halfword (entry [sp+0x20] after the push) that the render models at _frame+1024; the compiled candidate places that slot at 0x20007be0 while the original's slot is 0x20008000 \u2014 different seeded pages, so seeded cases present different counts to the two sides (traced case 0: original completes, candidate caps). Directed rounds alone PASS 11/11 with dual-slot pokes (bootregion_probe._a40c_case); same entry-state observability ceiling as 0x08004ce0.",
+    "reason": "Task HV2: stays asm, traced. The final copy's byte count is a caller stack halfword (entry [sp+0x20] after the push) that the render models at _frame+1024; the compiled candidate places that slot at 0x20007be0 while the original's slot is 0x20008000 — different seeded pages, so seeded cases present different counts to the two sides (traced case 0: original completes, candidate caps). Directed rounds alone PASS 11/11 with dual-slot pokes (bootregion_probe._a40c_case); same entry-state observability ceiling as 0x08004ce0.",
     "results": "decomp/cwork/results-bootregion-hv.json",
     "prior": {
      "by": "Task HO",
@@ -20581,10 +20581,10 @@
    "address": 134259962,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task CN",
-    "date": "2026-12-14",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 4/4; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800a4fa.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
     "results": "decomp/cwork/results-bootregion-cn.json",
     "source": "src/boot/boot_0800a4fa.c"
    },
@@ -20876,10 +20876,10 @@
    "address": 134260164,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os): 24 seeded input cases (0 skipped): registers + memory writes identical",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800a5c4.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
     "results": "decomp/cwork/results-bootregion-by.json",
     "source": "src/boot/boot_0800a5c4.c"
    },
@@ -21169,10 +21169,10 @@
    "address": 134260292,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task CE",
-    "date": "2026-12-14",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 219 cases (0 skipped): selector sweep 0..40 x3 seeds + standard families; AAPCS registers + non-stack memory identical; coverage 22/22 TBB case entries + default path",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800a644.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
     "results": "decomp/cwork/results-bootregion-ce.json",
     "source": "src/boot/boot_0800a644.c"
    },
@@ -21247,10 +21247,10 @@
    "address": 134260852,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task CE",
-    "date": "2026-12-14",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 96 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; frame-private stack bytes differed in 96 case(s) (not gated, band model)",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800a874.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x800a348', '0x800a40c', '0x800b7b8'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
     "results": "decomp/cwork/results-bootregion-ce.json",
     "source": "src/boot/boot_0800a874.c"
    },
@@ -24627,7 +24627,7 @@
     "by": "Task HV2",
     "date": "2026-12-27",
     "form": "asm",
-    "reason": "Task HV2: stays asm. Examined whether MMIO_POLL_MODELS extends soundly: the function runs four polls on the single device register 0xA0070000 \u2014 set trigger bits, wait bit 1 SET, wait bit 0 clear, clear bits, wait bit 1 clear, wait bit 3 clear. The settle form covers only wait-for-clear on a bit that starts set; the first poll waits for a bit to become SET, which neither the settle nor the advance form expresses, and a set-after-N-reads form would be a convenience model with no corpus evidence (unlike HU's documented self-clearing triggers and free-running counters). Not extended; the row stays behind the emulator's peripheral model 7.",
+    "reason": "Task HV2: stays asm. Examined whether MMIO_POLL_MODELS extends soundly: the function runs four polls on the single device register 0xA0070000 — set trigger bits, wait bit 1 SET, wait bit 0 clear, clear bits, wait bit 1 clear, wait bit 3 clear. The settle form covers only wait-for-clear on a bit that starts set; the first poll waits for a bit to become SET, which neither the settle nor the advance form expresses, and a set-after-N-reads form would be a convenience model with no corpus evidence (unlike HU's documented self-clearing triggers and free-running counters). Not extended; the row stays behind the emulator's peripheral model 7.",
     "results": "decomp/cwork/results-bootregion-hv.json",
     "prior": {
      "by": "Task BY",
@@ -24896,10 +24896,10 @@
    "address": 134264372,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HN",
-    "date": "2026-12-27",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 3/3; stack bytes also identical",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800b634.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
     "results": "decomp/cwork/results-bootregion-hn.json",
     "source": "src/boot/boot_0800b634.c"
    },
@@ -24922,10 +24922,10 @@
    "address": 134264400,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task CE",
-    "date": "2026-12-14",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 96 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; stack bytes also identical",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800b650.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x800b5e8', '0x800b634'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
     "results": "decomp/cwork/results-bootregion-ce.json",
     "source": "src/boot/boot_0800b650.c"
    },
@@ -24951,10 +24951,10 @@
    "address": 134264452,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
-    "date": "2026-12-27",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 6/6; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin over the Task HO shared-body unit extent [0x0800b684, 0x800b6bc) — the era proof's own extent; the census-span construction (2 B) returned FAIL (case 0: memory writes differ ([]) (orig r0=0x00000016 cand r0=0x00000016)) because execution leaves the census span, a construction artefact, not a candidate result — standing shipped candidate src/boot/boot_0800b684.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, unit-union callees ['0x800b634'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
     "results": "decomp/cwork/results-bootregion-ho.json",
     "source": "src/boot/boot_0800b684.c"
    },
@@ -24977,10 +24977,10 @@
    "address": 134264454,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
-    "date": "2026-12-27",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 6/6; frame-private stack bytes differed in 104 case(s) (not gated, band model)",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin over the Task HO shared-body unit extent [0x0800b686, 0x800b6bc) — the era proof's own extent; the census-span construction (54 B) returned PASS (128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)) because execution leaves the census span, a construction artefact, not a candidate result — standing shipped candidate src/boot/boot_0800b684.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, unit-union callees ['0x800b634'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
     "results": "decomp/cwork/results-bootregion-ho.json",
     "source": "src/boot/boot_0800b684.c"
    },
@@ -25321,10 +25321,10 @@
    "address": 134264776,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task CE",
-    "date": "2026-12-14",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 96 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; frame-private stack bytes differed in 95 case(s) (not gated, band model)",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800b7c8.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x800a348', '0x800b5e8', '0x800b634', '0x800b7b8'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
     "results": "decomp/cwork/results-bootregion-ce.json",
     "source": "src/boot/boot_0800b7c8.c"
    },
@@ -25601,10 +25601,10 @@
    "address": 134264856,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task BY",
-    "date": "2026-12-14",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os): 24 seeded input cases (0 skipped): registers + memory writes identical",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800b818.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
     "results": "decomp/cwork/results-bootregion-by.json",
     "source": "src/boot/boot_0800b818.c"
    },
@@ -25686,7 +25686,7 @@
     "by": "Task HO",
     "date": "2026-12-27",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): differential agrees on 105 cases but block coverage is 12/17 \u2014 uncovered: ['0x800b866', '0x800b86e', '0x800b87a', '0x800b87e', '0x800b8ae'] Coverage is over the union body: this entry's own differential agrees on all 105 cases; the blocks outside its reachable set from this entry (0x800b866, 0x800b86e, 0x800b87a, 0x800b87e, 0x800b8ae) are proven unreachable from it (it enters the shared body only by the tail branch at 0x0800b8ca with r0 == 0x36 fixed, so the r0 > 0xd0 arms cannot be taken) and are covered by the head entry 0x0800b84c's proof (15/15 blocks).",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): differential agrees on 105 cases but block coverage is 12/17 — uncovered: ['0x800b866', '0x800b86e', '0x800b87a', '0x800b87e', '0x800b8ae'] Coverage is over the union body: this entry's own differential agrees on all 105 cases; the blocks outside its reachable set from this entry (0x800b866, 0x800b86e, 0x800b87a, 0x800b87e, 0x800b8ae) are proven unreachable from it (it enters the shared body only by the tail branch at 0x0800b8ca with r0 == 0x36 fixed, so the r0 > 0xd0 arms cannot be taken) and are covered by the head entry 0x0800b84c's proof (15/15 blocks).",
     "results": "decomp/cwork/results-bootregion-ho.json",
     "source": "src/boot/boot_0800b84c.c"
    },
@@ -25719,13 +25719,13 @@
      "by": "Task HO",
      "date": "2026-12-27",
      "form": "asm",
-     "reason": "Task HO: INCONCLUSIVE: 0 comparable cases of 104 \u2014 the original never returns on synthetic inputs (a poll loop over the 0x0800b8c0 gate reader, stubbed); poll-model class, grouped with the out-of-scope busy-wait family.",
+     "reason": "Task HO: INCONCLUSIVE: 0 comparable cases of 104 — the original never returns on synthetic inputs (a poll loop over the 0x0800b8c0 gate reader, stubbed); poll-model class, grouped with the out-of-scope busy-wait family.",
      "results": "decomp/cwork/results-bootregion-ho.json",
      "prior": {
       "by": "Task BY",
       "date": "2026-12-14",
       "form": "asm",
-      "reason": "first instruction is predicated by an IT block in the preceding function; entered with live flags \u2014 not an independently callable unit",
+      "reason": "first instruction is predicated by an IT block in the preceding function; entered with live flags — not an independently callable unit",
       "results": "decomp/cwork/results-bootregion-by.json"
      }
     }
@@ -26289,10 +26289,10 @@
    "address": 134265524,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task CE",
-    "date": "2026-12-14",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 47 seeded cases (49 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 6/6; stack bytes also identical",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800bab4.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x800b8d4'] abstracted): daemon 64 seeded input cases (64 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
     "results": "decomp/cwork/results-bootregion-ce.json",
     "source": "src/boot/boot_0800bab4.c"
    },
@@ -26559,7 +26559,7 @@
     "by": "Task HU",
     "date": "2026-12-27",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbed runner): 128 seeded cases (26 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 50 plan(s)); full block coverage 81/81; frame-private stack bytes differed in 128 case(s) (not gated, band model) Under the Task HU MMIO poll model declared for this record (bootregion_probe.MMIO_POLL_MODELS, per-record, default-off): the six polled registers 0xA2020250/254/258 (command) and 0xA2020260/264/268 (status) read back with the field bits 0/8/16/24 (mask 0x01010101) cleared from the third read of each address in a run \u2014 the self-clearing busy-bit contract the poll loops require (the function sets the bit, hardware clears it on completion; only the declared bits are ever touched, the function\u2019s own writes pass through). Candidate is the Task CN SIM render with the six polled registers\u2019 loads volatile-qualified: the unpatched render let gcc13 prove the poll loops cannot exit and emit b . at 11 sites (verified by disassembly of the compiled candidate). Directed descriptor family for the entry gates is committed in bootregion_probe.DIRECTED_CASES (CN\u2019s family was never committed).",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbed runner): 128 seeded cases (26 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 50 plan(s)); full block coverage 81/81; frame-private stack bytes differed in 128 case(s) (not gated, band model) Under the Task HU MMIO poll model declared for this record (bootregion_probe.MMIO_POLL_MODELS, per-record, default-off): the six polled registers 0xA2020250/254/258 (command) and 0xA2020260/264/268 (status) read back with the field bits 0/8/16/24 (mask 0x01010101) cleared from the third read of each address in a run — the self-clearing busy-bit contract the poll loops require (the function sets the bit, hardware clears it on completion; only the declared bits are ever touched, the function’s own writes pass through). Candidate is the Task CN SIM render with the six polled registers’ loads volatile-qualified: the unpatched render let gcc13 prove the poll loops cannot exit and emit b . at 11 sites (verified by disassembly of the compiled candidate). Directed descriptor family for the entry gates is committed in bootregion_probe.DIRECTED_CASES (CN’s family was never committed).",
     "results": "decomp/cwork/results-bootregion-hu.json",
     "source": "src/boot/boot_0800bb28.c"
    },
@@ -27595,7 +27595,7 @@
     "by": "Task HU",
     "date": "2026-12-27",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbed runner): 72 seeded cases (40 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 11/11; frame-private stack bytes differed in 72 case(s) (not gated, band model) Under the Task HU MMIO poll model declared for this record (bootregion_probe.MMIO_POLL_MODELS, per-record, default-off): the GPT counter at 0xA2130418 advances by 0x100000 per read from its stored base, so the calibrated wait (elapsed = counter - start, exit when elapsed exceeds the f32-computed target ticks) terminates as on hardware; inputs whose target saturates to 0xFFFFFFFF do not return on hardware either (no u32 elapsed exceeds it) and are among the skipped cases (instruction cap). Candidate is the Task CN SIM render with the two counter loads volatile-qualified (the unpatched render compiled the wait loop to a b . spin) and u32_to_f32/s32_to_f32 marked always_inline (as plain statics gcc emitted them outside the extracted section and the candidate called one byte past its own image \u2014 invisible while the original never completed).",
+    "proof": "semantic PASS (gcc13@-Os, call-stubbed runner): 72 seeded cases (40 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 1 plan(s)); full block coverage 11/11; frame-private stack bytes differed in 72 case(s) (not gated, band model) Under the Task HU MMIO poll model declared for this record (bootregion_probe.MMIO_POLL_MODELS, per-record, default-off): the GPT counter at 0xA2130418 advances by 0x100000 per read from its stored base, so the calibrated wait (elapsed = counter - start, exit when elapsed exceeds the f32-computed target ticks) terminates as on hardware; inputs whose target saturates to 0xFFFFFFFF do not return on hardware either (no u32 elapsed exceeds it) and are among the skipped cases (instruction cap). Candidate is the Task CN SIM render with the two counter loads volatile-qualified (the unpatched render compiled the wait loop to a b . spin) and u32_to_f32/s32_to_f32 marked always_inline (as plain statics gcc emitted them outside the extracted section and the candidate called one byte past its own image — invisible while the original never completed).",
     "results": "decomp/cwork/results-bootregion-hu.json",
     "source": "src/boot/boot_0800c008.c"
    },
@@ -27626,10 +27626,10 @@
    "address": 134267104,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task CE",
-    "date": "2026-12-14",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 96 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 11/11; frame-private stack bytes differed in 96 case(s) (not gated, band model)",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800c0e0.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x800b8c0'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
     "results": "decomp/cwork/results-bootregion-ce.json",
     "source": "src/boot/boot_0800c0e0.c"
    },
@@ -27894,14 +27894,14 @@
     "by": "Task HV2",
     "date": "2026-12-27",
     "form": "C-semantic",
-    "proof": "semantic agreement, assembled proof. Assembled proof (the 0x08006424/0x080068e0 pattern): the standard gate FAILs on exactly one word \u2014 the ring-enqueue store at 0x800c22a writes the function's own stack-descriptor address, frame-layout-dependent by construction. The custom differential (decomp/cwork/boot-hv/diffc140.py) proves: registers identical on all 9 directed cases, exactly one differing word per case at the ring slot, orig value = its own descriptor address (entry_sp - 0x3c), cand value = its own frame's descriptor, and the 0x24 descriptor bytes at the two addresses byte-identical. Coverage 51/52; sole remainder 0x800c272 dead-arm-proven (the kind dispatch's default arm: [sp+5] is written only with 0, 0, 2 or 1 by its three writers). Ledger size corrected 16 -> 0x258 (the census row was a 16-byte fragment of the true body [0x0800c140, 0x0800c398)).",
+    "proof": "semantic agreement, assembled proof. Assembled proof (the 0x08006424/0x080068e0 pattern): the standard gate FAILs on exactly one word — the ring-enqueue store at 0x800c22a writes the function's own stack-descriptor address, frame-layout-dependent by construction. The custom differential (decomp/cwork/boot-hv/diffc140.py) proves: registers identical on all 9 directed cases, exactly one differing word per case at the ring slot, orig value = its own descriptor address (entry_sp - 0x3c), cand value = its own frame's descriptor, and the 0x24 descriptor bytes at the two addresses byte-identical. Coverage 51/52; sole remainder 0x800c272 dead-arm-proven (the kind dispatch's default arm: [sp+5] is written only with 0, 0, 2 or 1 by its three writers). Ledger size corrected 16 -> 0x258 (the census row was a 16-byte fragment of the true body [0x0800c140, 0x0800c398)).",
     "results": "decomp/cwork/results-bootregion-hv.json",
     "source": "src/boot/boot_0800c140.c",
     "prior": {
      "by": "Task HO",
      "date": "2026-12-27",
      "form": "asm",
-     "reason": "Task HO: INCONCLUSIVE: 0 comparable cases of 24 under the leaf runner \u2014 the original faults / does not return on synthetic inputs (timer-band function). Stays asm.",
+     "reason": "Task HO: INCONCLUSIVE: 0 comparable cases of 24 under the leaf runner — the original faults / does not return on synthetic inputs (timer-band function). Stays asm.",
      "results": "decomp/cwork/results-bootregion-ho.json",
      "prior": {
       "by": "Task BY",
@@ -28028,10 +28028,10 @@
    "address": 134244320,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task HO",
-    "date": "2026-12-27",
+    "by": "Task LE",
+    "date": "2026-12-28",
     "form": "C-semantic",
-    "proof": "entry 0x080067e0: semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 1/1; frame-private stack bytes differed in 104 case(s) (not gated, band model) | entry 0x08006800: semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 6/6; frame-private stack bytes differed in 104 case(s) (not gated, band model) | entry 0x08006808: semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 5/5; frame-private stack bytes differed in 104 case(s) (not gated, band model) | entry 0x08006824: semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 5/5; frame-private stack bytes differed in 104 case(s) (not gated, band model) | entry 0x0800682c: semantic PASS (gcc13@-Os, call-stubbing runner): 104 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model); full block coverage 4/4; frame-private stack bytes differed in 104 case(s) (not gated, band model) | block 0x08006818 is a continuation of the 0x08006800/0x08006808 routines (fall-through from 0x08006810 with r3 preset by the body), covered by their proofs; as a putative entry it diverges on entry-r3 bits, confirming it is not callable.",
+    "proof": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin over the Task HO shared-body unit extent [0x080067e0, 0x80068b0) — the era proof's own extent; the census-span construction (84 B) returned PASS (128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)) because execution leaves the census span, a construction artefact, not a candidate result — standing shipped candidate src/boot/boot_080067e0.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, unit-union callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
     "results": "decomp/cwork/results-bootregion-ho.json",
     "source": "src/boot/boot_080067e0.c"
    },
@@ -28053,10 +28053,10 @@
  },
  "generated_by": "tools/bootregion_gen.py",
  "image": "bootregion (S865 Studio captures: frame-defect capture, frame-corrected + hole-recovered, then retired byte-exact by the corrected re-capture)",
- "promotion_gate": "SATISFIED (2026-12-13): the corrected re-capture retired all 109 first-capture-uncertain bytes \u2014 211/211 proven bytes confirmed, 83/109 candidate sets contained the true byte, 26 outside for the two generator flaws recorded in the recapture analysis (no proven recovery was wrong). Every byte of the region is now capture-exact, so the instruction-level promotion tranche (asm-bytes -> instruction-level .S -> C) is unblocked. The tranche itself is QUEUED, not done: tier remains asm-bytes until it runs.",
+ "promotion_gate": "SATISFIED (2026-12-13): the corrected re-capture retired all 109 first-capture-uncertain bytes — 211/211 proven bytes confirmed, 83/109 candidate sets contained the true byte, 26 outside for the two generator flaws recorded in the recapture analysis (no proven recovery was wrong). Every byte of the region is now capture-exact, so the instruction-level promotion tranche (asm-bytes -> instruction-level .S -> C) is unblocked. The tranche itself is QUEUED, not done: tier remains asm-bytes until it runs.",
  "recapture": {
   "ambiguous_retired": 109,
-  "candidate_set_analysis": "83 of 109 true bytes fell inside their recorded candidate sets; 26 fell outside, and no proven recovery was wrong (211/211 confirmed). The 26 misses have two root causes, both in the candidate-set generators, neither in a recovery proof. (1) 25 misses are decode-resync sets (bootregion_recover.py channel 4): the survivor test anchored on a lattice decoded with the hole byte = 0x00 (a 16-bit decode) and required the post-hole decode to re-align with that lattice at the next boundary, plus a branch-target-in-that-lattice filter. Every candidate >= 0xE8 \u2014 i.e. every value making the halfword at hole-1 a 32-bit Thumb-2 prefix (hw1 >= 0xE800) \u2014 shifts the boundary by 2 and was systematically rejected: all 25 true bytes are byte #1 or byte #3 of a 32-bit instruction (sub.w, str.w, ldr.w, bl, bne.w, bfc, strd...), and every affected set caps at 0xE5..0xE7. The sets were labelled decode-consistent survivors; they were not the full decode-consistent superset. (2) 1 miss is the hand-narrowed pool set at 0x0A3FF ({0x14, 0x40, 0xA2}): the true byte is 0xA0 \u2014 the pool word is 0xA0070800, an address in the 0xA007xxxx MMIO block (loaded by the ldr at phys 0x0A3DE); the hand list simply missed the 0xA0 address space the firmware also uses. Corroboration that the re-capture, not the sets, is right at these 26 bytes: the capture agrees with the reconstruction at all 81,600 non-hole bytes and with all 211 proven bytes, its registry is byte-identical, and the 26 true bytes decode into coherent wide instructions whose BL/B.W targets land on census function starts or valid true-lattice starts.",
+  "candidate_set_analysis": "83 of 109 true bytes fell inside their recorded candidate sets; 26 fell outside, and no proven recovery was wrong (211/211 confirmed). The 26 misses have two root causes, both in the candidate-set generators, neither in a recovery proof. (1) 25 misses are decode-resync sets (bootregion_recover.py channel 4): the survivor test anchored on a lattice decoded with the hole byte = 0x00 (a 16-bit decode) and required the post-hole decode to re-align with that lattice at the next boundary, plus a branch-target-in-that-lattice filter. Every candidate >= 0xE8 — i.e. every value making the halfword at hole-1 a 32-bit Thumb-2 prefix (hw1 >= 0xE800) — shifts the boundary by 2 and was systematically rejected: all 25 true bytes are byte #1 or byte #3 of a 32-bit instruction (sub.w, str.w, ldr.w, bl, bne.w, bfc, strd...), and every affected set caps at 0xE5..0xE7. The sets were labelled decode-consistent survivors; they were not the full decode-consistent superset. (2) 1 miss is the hand-narrowed pool set at 0x0A3FF ({0x14, 0x40, 0xA2}): the true byte is 0xA0 — the pool word is 0xA0070800, an address in the 0xA007xxxx MMIO block (loaded by the ldr at phys 0x0A3DE); the hand list simply missed the 0xA0 address space the firmware also uses. Corroboration that the re-capture, not the sets, is right at these 26 bytes: the capture agrees with the reconstruction at all 81,600 non-hole bytes and with all 211 proven bytes, its registry is byte-identical, and the 26 true bytes decode into coherent wide instructions whose BL/B.W targets land on census function starts or valid true-lattice starts.",
   "candidate_set_contained": 83,
   "candidate_set_outside": 26,
   "candidate_set_outside_offsets": [

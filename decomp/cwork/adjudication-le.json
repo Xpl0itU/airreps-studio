@@ -1,0 +1,404 @@
+{
+ "0x0800304e": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800304e.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 117 seeded input cases (11 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 117 case(s) (not gated, see model note)",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_0800304e.c",
+  "le_construction": "census-span"
+ },
+ "0x08003110": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08003110.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_08003110.c",
+  "le_construction": "census-span"
+ },
+ "0x08003174": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08003174.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 127 seeded input cases (1 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-leaf",
+  "candidate_source": "src/boot/boot_08003174.c",
+  "le_construction": "census-span"
+ },
+ "0x080031a0": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin over the Task HO shared-body unit extent [0x080031a0, 0x80031fc) \u2014 the era proof's own extent; the census-span construction (16 B) returned FAIL (case 0: r0 differs (orig r0=0x00000025 cand r0=0x018CBB5D)) because execution leaves the census span, a construction artefact, not a candidate result \u2014 standing shipped candidate src/boot/boot_080031a0.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, unit-union callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_080031a0.c",
+  "le_construction": "unit-extent",
+  "le_first_sweep_verdict": "FAIL"
+ },
+ "0x080031fc": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_080031fc.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 21 seeded input cases (107 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_080031fc.c",
+  "le_construction": "census-span"
+ },
+ "0x08003230": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08003230.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_08003230.c",
+  "le_construction": "census-span"
+ },
+ "0x080032d4": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_080032d4.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 50 seeded input cases (78 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-leaf",
+  "candidate_source": "src/boot/boot_080032d4.c",
+  "le_construction": "census-span"
+ },
+ "0x08003f3e": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08003f3e.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-leaf",
+  "candidate_source": "src/boot/boot_08003f3e.c",
+  "le_construction": "census-span"
+ },
+ "0x08003ff4": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08003ff4.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_08003ff4.c",
+  "le_construction": "census-span"
+ },
+ "0x0800402c": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800402c.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x800b808', '0x800b818'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_0800402c.c",
+  "le_construction": "census-span"
+ },
+ "0x080040a4": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_080040a4.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x8003174', '0x8008b1c'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_080040a4.c",
+  "le_construction": "census-span"
+ },
+ "0x08004104": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08004104.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x80040a4'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_08004104.c",
+  "le_construction": "census-span"
+ },
+ "0x08004ea0": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08004ea0.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x80068b0', '0x800b8d4', '0x800bab4'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_08004ea0.c",
+  "le_construction": "census-span"
+ },
+ "0x08005dc6": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08005dc6.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x80045e0', '0x8005118', '0x8005658'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_08005dc6.c",
+  "le_construction": "census-span"
+ },
+ "0x08005e48": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08005e48.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-leaf",
+  "candidate_source": "src/boot/boot_08005e48.c",
+  "le_construction": "census-span"
+ },
+ "0x080067e0": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin over the Task HO shared-body unit extent [0x080067e0, 0x80068b0) \u2014 the era proof's own extent; the census-span construction (84 B) returned PASS (128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)) because execution leaves the census span, a construction artefact, not a candidate result \u2014 standing shipped candidate src/boot/boot_080067e0.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, unit-union callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_080067e0.c",
+  "le_construction": "unit-extent",
+  "le_first_sweep_verdict": "PASS"
+ },
+ "0x08006834": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08006834.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_08006834.c",
+  "le_construction": "census-span"
+ },
+ "0x080068b0": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_080068b0.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x80068e0'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_080068b0.c",
+  "le_construction": "census-span"
+ },
+ "0x080084f0": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_080084f0.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_080084f0.c",
+  "le_construction": "census-span"
+ },
+ "0x08008524": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08008524.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-leaf",
+  "candidate_source": "src/boot/boot_08008524.c",
+  "le_construction": "census-span"
+ },
+ "0x0800854c": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800854c.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x80084b4'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_0800854c.c",
+  "le_construction": "census-span"
+ },
+ "0x08008658": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08008658.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x8008b1c', '0x8008b38'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_08008658.c",
+  "le_construction": "census-span"
+ },
+ "0x08008880": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08008880.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x80086b4', '0x8008b1c', '0x8008b38'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_08008880.c",
+  "le_construction": "census-span"
+ },
+ "0x08008938": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08008938.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-leaf",
+  "candidate_source": "src/boot/boot_08008938.c",
+  "le_construction": "census-span"
+ },
+ "0x08008960": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08008960.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-leaf",
+  "candidate_source": "src/boot/boot_08008960.c",
+  "le_construction": "census-span"
+ },
+ "0x08008970": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08008970.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x8008938'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_08008970.c",
+  "le_construction": "census-span"
+ },
+ "0x08008b00": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08008b00.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 109 seeded input cases (19 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-leaf",
+  "candidate_source": "src/boot/boot_08008b00.c",
+  "le_construction": "census-span"
+ },
+ "0x08008b1c": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin over the Task HO shared-body unit extent [0x08008b1c, 0x8008b38) \u2014 the era proof's own extent; the census-span construction (12 B) returned FAIL (case 0: memory writes differ (['win_00000000']) (orig r0=0x0000003B cand r0=0x0000003B)) because execution leaves the census span, a construction artefact, not a candidate result \u2014 standing shipped candidate src/boot/boot_08008b1c.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, unit-union callees [] abstracted): daemon 53 seeded input cases (75 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 53 case(s) (not gated, see model note)",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_08008b1c.c",
+  "le_construction": "unit-extent",
+  "le_first_sweep_verdict": "FAIL"
+ },
+ "0x08008b28": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08008b28.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 70 seeded input cases (58 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 70 case(s) (not gated, see model note)",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_08008b28.c",
+  "le_construction": "census-span"
+ },
+ "0x08008b48": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08008b48.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_08008b48.c",
+  "le_construction": "census-span"
+ },
+ "0x0800a360": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800a360.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 55 seeded input cases (73 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 55 case(s) (not gated, see model note)",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_0800a360.c",
+  "le_construction": "census-span"
+ },
+ "0x0800a3d0": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin over the Task HO shared-body unit extent [0x0800a3d0, 0x800a40c) \u2014 the era proof's own extent; the census-span construction (48 B) returned PASS (128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)) because execution leaves the census span, a construction artefact, not a candidate result \u2014 standing shipped candidate src/boot/boot_0800a3d0.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, unit-union callees ['0x800b634'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_0800a3d0.c",
+  "le_construction": "unit-extent",
+  "le_first_sweep_verdict": "PASS"
+ },
+ "0x0800a4fa": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800a4fa.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_0800a4fa.c",
+  "le_construction": "census-span"
+ },
+ "0x0800a5c4": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800a5c4.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-leaf",
+  "candidate_source": "src/boot/boot_0800a5c4.c",
+  "le_construction": "census-span"
+ },
+ "0x0800a644": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800a644.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-leaf",
+  "candidate_source": "src/boot/boot_0800a644.c",
+  "le_construction": "census-span"
+ },
+ "0x0800a874": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800a874.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x800a348', '0x800a40c', '0x800b7b8'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_0800a874.c",
+  "le_construction": "census-span"
+ },
+ "0x0800b634": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800b634.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_0800b634.c",
+  "le_construction": "census-span"
+ },
+ "0x0800b650": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800b650.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x800b5e8', '0x800b634'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_0800b650.c",
+  "le_construction": "census-span"
+ },
+ "0x0800b684": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin over the Task HO shared-body unit extent [0x0800b684, 0x800b6bc) \u2014 the era proof's own extent; the census-span construction (2 B) returned FAIL (case 0: memory writes differ ([]) (orig r0=0x00000016 cand r0=0x00000016)) because execution leaves the census span, a construction artefact, not a candidate result \u2014 standing shipped candidate src/boot/boot_0800b684.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, unit-union callees ['0x800b634'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_0800b684.c",
+  "le_construction": "unit-extent",
+  "le_first_sweep_verdict": "FAIL"
+ },
+ "0x0800b686": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin over the Task HO shared-body unit extent [0x0800b686, 0x800b6bc) \u2014 the era proof's own extent; the census-span construction (54 B) returned PASS (128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)) because execution leaves the census span, a construction artefact, not a candidate result \u2014 standing shipped candidate src/boot/boot_0800b684.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, unit-union callees ['0x800b634'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_0800b684.c",
+  "le_construction": "unit-extent",
+  "le_first_sweep_verdict": "PASS"
+ },
+ "0x0800b7c8": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800b7c8.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x800a348', '0x800b5e8', '0x800b634', '0x800b7b8'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_0800b7c8.c",
+  "le_construction": "census-span"
+ },
+ "0x0800b818": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800b818.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-leaf",
+  "candidate_source": "src/boot/boot_0800b818.c",
+  "le_construction": "census-span"
+ },
+ "0x0800bab4": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800bab4.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x800b8d4'] abstracted): daemon 64 seeded input cases (64 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_0800bab4.c",
+  "le_construction": "census-span"
+ },
+ "0x0800c0e0": {
+  "verdict": "PROMOTE C-semantic: standing restated under Task LE daemon re-verification (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_0800c0e0.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees ['0x800b8c0'] abstracted): daemon 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+  "census_row": true,
+  "form": "C-semantic",
+  "le_outcome": "stands",
+  "le_class": "A-seeded",
+  "candidate_source": "src/boot/boot_0800c0e0.c",
+  "le_construction": "census-span"
+ }
+}
