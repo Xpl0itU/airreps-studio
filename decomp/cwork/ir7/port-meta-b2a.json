@@ -1,0 +1,32 @@
+{
+ "0x083644d0": {
+  "symbol": "indexed_entry_flag_check__083644d0",
+  "understanding": "full",
+  "unsafe_blocks": 0,
+  "file": "indexed_entry_flag_check__083644d0.rs"
+ },
+ "0x08358b58": {
+  "symbol": "fn_08358b58",
+  "understanding": "partial",
+  "unsafe_blocks": 3,
+  "file": "fn_08358b58.rs"
+ },
+ "0x081dbc1c": {
+  "symbol": "fn_081dbc1c",
+  "understanding": "partial",
+  "unsafe_blocks": 4,
+  "file": "fn_081dbc1c.rs"
+ },
+ "0x083484c0": {
+  "symbol": "fn_083484c0",
+  "understanding": "partial",
+  "unsafe_blocks": 3,
+  "file": "fn_083484c0.rs"
+ },
+ "0x082a026c": {
+  "symbol": "fn_082a026c",
+  "understanding": "partial",
+  "unsafe_blocks": 6,
+  "file": "fn_082a026c.rs"
+ }
+}
