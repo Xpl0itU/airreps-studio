@@ -1,0 +1,32 @@
+{
+ "0x082091d8": {
+  "file": "fn_082091d8.rs",
+  "symbol": "fn_082091d8",
+  "understanding": "partial",
+  "unsafe_blocks": 3
+ },
+ "0x0820fc80": {
+  "file": "fn_0820fc80.rs",
+  "symbol": "fn_0820fc80",
+  "understanding": "partial",
+  "unsafe_blocks": 3
+ },
+ "0x082114b8": {
+  "file": "table_lookup_by_key__082114b8.rs",
+  "symbol": "table_lookup_by_key__082114b8",
+  "understanding": "full",
+  "unsafe_blocks": 2
+ },
+ "0x0821283c": {
+  "file": "fn_0821283c.rs",
+  "symbol": "fn_0821283c",
+  "understanding": "partial",
+  "unsafe_blocks": 2
+ },
+ "0x08212e28": {
+  "file": "fn_08212e28.rs",
+  "symbol": "fn_08212e28",
+  "understanding": "partial",
+  "unsafe_blocks": 3
+ }
+}

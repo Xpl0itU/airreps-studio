@@ -1,0 +1,26 @@
+[
+ {
+  "address": "0x082114b8",
+  "size": 72,
+  "source": "src/app/0821/table_lookup_by_key__082114b8.c",
+  "symbol": "table_lookup_by_key__082114b8",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij3",
+  "fp_hard": false,
+  "src_sha256": "fafe3a9c6af1bf9c8ef715c02136c79cd95da20052636062339facc0caf6ebd1",
+  "rs_symbol": "table_lookup_by_key__082114b8"
+ },
+ {
+  "address": "0x0821283c",
+  "size": 48,
+  "source": "src/app/0821/app_fn_0821283c.c",
+  "symbol": "fn_0821283c",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij3",
+  "fp_hard": false,
+  "src_sha256": "ec0110c198cde59a68433553e4ad5649acb567d66838937fc8cba13c44766431",
+  "rs_symbol": "fn_0821283c"
+ }
+]
