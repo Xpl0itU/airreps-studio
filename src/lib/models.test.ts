@@ -1445,7 +1445,7 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     expect(item.advisories).toEqual(["testerBuild", "appleTvFullVolume"]);
     expect(item.recommended).toBeFalsy();
     const text = catalogText(id);
-    expect(text).toMatch(/whom we asked for it on GitHub, in #84/);
+    expect(text).toMatch(/only for people who use two devices and want to help us test \(#84\)/);
     expect(text).toMatch(/Nobody has run it on real earbuds yet/);
     expect(text).toMatch(/play does nothing on a device that was paused a few seconds ago/);
     expect(text).toMatch(/Then the music no longer goes on by itself\. Press play/);
@@ -1513,7 +1513,7 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     expect(text).toMatch(/did nothing, 11 times out of 11/);
     expect(text).toMatch(/wait about 10 seconds before you press play again/);
     expect(text).toMatch(/Test 12 takes its place, and the page in Studio now works with that one only/);
-    expect(text).toMatch(/both repairs stay off, and it handles two devices just like v1\.8\.0/);
+    expect(text).toMatch(/put both earbuds in the case: there they forget it\. Then both repairs are off, and it handles two devices just like v1\.8\.0/);
     expect(text).toMatch(/take v1\.8\.0 instead/);
     expect(text).toMatch(/volume can jump to about 85 %/);
     expect(text).toMatch(/only tested on a computer/);

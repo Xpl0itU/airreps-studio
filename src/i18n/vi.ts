@@ -4439,7 +4439,7 @@ export const VI: Dictionary = {
   "lab.nod.savedFailed": "Không lưu được. Hãy nhấn lại “{button}”.",
   "lab.two.title": "Thử với hai thiết bị",
   "lab.two.intro":
-    "Dành cho những người chúng tôi đã nhờ trên GitHub. Tai nghe ghi lại cách iPhone và máy tính thay nhau dùng âm thanh, và có thể thử ba cách sửa. Hãy kết nối cả hai với tai nghe, đeo cả hai bên và giữ trang này mở cho đến khi bạn gửi kết quả.",
+    "Dành cho những người giúp chúng tôi thử nghiệm. Tai nghe ghi lại cách iPhone và máy tính thay nhau dùng âm thanh, và có thể thử ba cách sửa. Hãy kết nối cả hai với tai nghe, đeo cả hai bên và giữ trang này mở cho đến khi bạn gửi kết quả.",
   "lab.two.choose": "1. Chọn một lượt",
   "lab.two.chooseHelp":
     "Các bước giống nhau ở mọi lượt, chỉ cách hoạt động của tai nghe là khác. Nếu có ít thời gian, hãy làm lượt 1 và lượt 4.",

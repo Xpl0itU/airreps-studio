@@ -517,7 +517,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
   },
   "s705-705.59-ultra-v180t12-tester": {
     notes:
-      "Test build only for people who use two devices and whom we asked for it on GitHub, in #84. Nobody has run it on real earbuds yet. Test 11 showed why switching between two devices fails: play does nothing on a device that was paused a few seconds ago. This build tries to repair that, and it also tries to keep a paused video from starting at a notification sound. All repairs are off until you choose a round in Studio, and until then it handles two devices just like v1.8.0. It takes the place of Test 11, and the page in Studio works with this one only. If we didn't ask you, take v1.8.0 instead. With an Apple TV the volume can jump to about 85 %, so don't use it with one. It will not become the next release as it is. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.8.0, v1.7.0 or the official firmware.",
+      "Test build only for people who use two devices and want to help us test (#84). Nobody has run it on real earbuds yet. Test 11 showed why switching between two devices fails: play does nothing on a device that was paused a few seconds ago. This build tries to repair that, and it also tries to keep a paused video from starting at a notification sound. All repairs are off until you choose a round in Studio, and until then it handles two devices just like v1.8.0. It takes the place of Test 11, and the page in Studio works with this one only. If you don't want to test, take v1.8.0 instead. With an Apple TV the volume can jump to about 85 %, so don't use it with one. It will not become the next release as it is. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.8.0, v1.7.0 or the official firmware.",
     features: [
       "Everything in ULTRA v1.8.0, except that it doesn't remember the volume of an Apple TV",
       "Records how two devices take turns, to find a fault",
@@ -580,7 +580,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
   },
   "s705-705.59-ultra-v180t11-tester": {
     notes:
-      "Test build only for people who use two devices and whom we asked for it on GitHub, in #84. It tries two repairs: one so that the other device is paused every time, one so that a silent earbud gets the sound back. One owner has run it, with an iPhone and a Windows PC. Neither repair had anything to do there, but the record shows why switching fails. Test 12 takes its place, and the page in Studio now works with that one only. Without that page both repairs stay off, and it handles two devices just like v1.8.0. If we didn't ask you, take v1.8.0 instead. With an Apple TV the volume can jump to about 85 %, so don't use it with one. It will not become the next release as it is. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.8.0, v1.7.0 or the official firmware.",
+      "Test build only for people who use two devices and whom we asked for it on GitHub, in #84. It tries two repairs: one so that the other device is paused every time, one so that a silent earbud gets the sound back. One owner has run it, with an iPhone and a Windows PC. Neither repair had anything to do there, but the record shows why switching fails. Test 12 takes its place, and the page in Studio now works with that one only. If a round is still on from before, put both earbuds in the case: there they forget it. Then both repairs are off, and it handles two devices just like v1.8.0. If we didn't ask you, take v1.8.0 instead. With an Apple TV the volume can jump to about 85 %, so don't use it with one. It will not become the next release as it is. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.8.0, v1.7.0 or the official firmware.",
     features: [
       "Everything in ULTRA v1.8.0, except that it doesn't remember the volume of an Apple TV",
       "Records how two devices take turns, to find a fault",
@@ -592,7 +592,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
         items: [
           "Repair A: the earbuds only pause a device when they know that it plays. The device tells them, but only while they ask to be told, and the original firmware stops asking when that fails once. In Test 10 the earbuds never heard that a device plays, and this is the most likely reason. With repair A the earbuds ask again.",
           "Repair B: the second earbud is handed from one device to the other. When that fails, the original firmware doesn't notice, and the earbud stays silent. With repair B the earbuds try again after about a second.",
-          "Both are off after every start of the earbuds, and Studio no longer switches them on.",
+          "The earbuds forget both in the case, and Studio no longer switches them on.",
           "For every step of a connected device the earbuds send a line to Studio, now also what they ask a device and what it answers. There is no name and no address in these lines. Studio only gets them while it is connected.",
         ],
       },

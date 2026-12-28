@@ -4556,7 +4556,7 @@ export const ES: Dictionary = {
   "lab.nod.savedFailed": "No se ha podido guardar. Pulsa “{button}” otra vez.",
   "lab.two.title": "Prueba con dos dispositivos",
   "lab.two.intro":
-    "Para quienes nos ayudan porque se lo pedimos en GitHub. Los auriculares registran cómo se turnan el sonido tu iPhone y tu computadora, y pueden probar tres arreglos. Conecta los dos a los auriculares, ponte ambos auriculares y deja esta página abierta hasta que hayas enviado el resultado.",
+    "Para quienes nos ayudan a probar. Los auriculares registran cómo se turnan el sonido tu iPhone y tu computadora, y pueden probar tres arreglos. Conecta los dos a los auriculares, ponte ambos auriculares y deja esta página abierta hasta que hayas enviado el resultado.",
   "lab.two.choose": "1. Elige una ronda",
   "lab.two.chooseHelp":
     "Los pasos son iguales en todas las rondas, solo cambia cómo se comportan los auriculares. Si tienes poco tiempo, haz las rondas 1 y 4.",

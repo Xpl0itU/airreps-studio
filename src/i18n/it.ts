@@ -4557,7 +4557,7 @@ export const IT: Dictionary = {
   "lab.nod.savedFailed": "Il salvataggio non è riuscito. Premi di nuovo “{button}”.",
   "lab.two.title": "Test con due dispositivi",
   "lab.two.intro":
-    "Per chi ci aiuta perché glielo abbiamo chiesto su GitHub. Gli auricolari registrano come iPhone e computer si alternano nell’audio e possono provare tre correzioni. Connetti entrambi agli auricolari, indossa tutti e due gli auricolari e lascia aperta questa pagina finché non hai inviato il risultato.",
+    "Per chi ci aiuta con i test. Gli auricolari registrano come iPhone e computer si alternano nell’audio e possono provare tre correzioni. Connetti entrambi agli auricolari, indossa tutti e due gli auricolari e lascia aperta questa pagina finché non hai inviato il risultato.",
   "lab.two.choose": "1. Scegli un giro",
   "lab.two.chooseHelp":
     "I passaggi sono uguali in ogni giro, cambia solo il comportamento degli auricolari. Se hai poco tempo, fai i giri 1 e 4.",

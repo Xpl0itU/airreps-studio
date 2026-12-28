@@ -533,7 +533,7 @@ export const DEVICE_ZH: Record<keyof typeof DEVICE_EN, string> = {
   "lab.nod.savedBoth": "已保存到两只耳机，放回充电盒也不会丢失。固件更新会将其重置。",
   "lab.nod.savedFailed": "保存失败。请再按一次“{button}”。",
   "lab.two.title": "双设备测试",
-  "lab.two.intro": "只适合我们在 GitHub 上请来帮忙的人。耳机会记录 iPhone 和电脑如何轮流使用声音，还可以试用三项修复。请把两台设备都连接到耳机，戴上两只耳机，并在发送结果之前一直打开这个页面。",
+  "lab.two.intro": "只适合帮我们测试的人。耳机会记录 iPhone 和电脑如何轮流使用声音，还可以试用三项修复。请把两台设备都连接到耳机，戴上两只耳机，并在发送结果之前一直打开这个页面。",
   "lab.two.choose": "1. 选择一轮",
   "lab.two.chooseHelp": "每一轮的步骤都一样，只是耳机的行为不同。时间不够时，做第 1 轮和第 4 轮就行。",
   "lab.two.round1": "第 1 轮：与 v1.8.0 相同",

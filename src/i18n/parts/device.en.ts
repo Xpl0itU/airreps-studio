@@ -606,7 +606,7 @@ export const DEVICE_EN = {
   "lab.nod.savedFailed": "Saving didn’t work. Press “{button}” again.",
   "lab.two.title": "Two devices test",
   "lab.two.intro":
-    "For people we asked on GitHub. The earbuds record how your iPhone and your computer take turns with the sound, and they can try three repairs. Connect both to the earbuds, put both earbuds in, and keep this page open until you have sent the result.",
+    "For people who help us test. The earbuds record how your iPhone and your computer take turns with the sound, and they can try three repairs. Connect both to the earbuds, put both earbuds in, and keep this page open until you have sent the result.",
   "lab.two.choose": "1. Choose a round",
   "lab.two.chooseHelp":
     "The steps are the same in every round, only the earbuds behave differently. If you are short of time, do rounds 1 and 4.",
