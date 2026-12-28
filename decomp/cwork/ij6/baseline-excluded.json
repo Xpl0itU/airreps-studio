@@ -1,0 +1,50 @@
+[
+ {
+  "address": "0x082dd8d8",
+  "standing": "C-semantic",
+  "measured_verdict": "coverage-partial",
+  "comparable": 81,
+  "failures": 0,
+  "blocks": "15/16"
+ },
+ {
+  "address": "0x0825b2c4",
+  "standing": "C-semantic",
+  "measured_verdict": "coverage-partial",
+  "comparable": 44,
+  "failures": 0,
+  "blocks": "11/13"
+ },
+ {
+  "address": "0x0834eb38",
+  "standing": "C-semantic",
+  "measured_verdict": "coverage-partial",
+  "comparable": 139,
+  "failures": 0,
+  "blocks": "20/23"
+ },
+ {
+  "address": "0x08277f58",
+  "standing": "C-semantic",
+  "measured_verdict": "coverage-partial",
+  "comparable": 115,
+  "failures": 0,
+  "blocks": "14/18"
+ },
+ {
+  "address": "0x082b8c24",
+  "standing": "C-semantic",
+  "measured_verdict": "coverage-partial",
+  "comparable": 28,
+  "failures": 0,
+  "blocks": "6/8"
+ },
+ {
+  "address": "0x08244d64",
+  "standing": "C-semantic",
+  "measured_verdict": "coverage-partial",
+  "comparable": 36,
+  "failures": 0,
+  "blocks": "7/8"
+ }
+]
