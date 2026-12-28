@@ -17,7 +17,13 @@ def rows(path):
     return {r['address']: r for r in t['rows']}
 
 def main(n):
-    base = rows(os.path.join(D, f'base-table-{n}.json'))
+    # IJ3: var batches do not align with base batches; baselines are
+    # looked up across every base table (base-table-{0..5}.json and
+    # the surplus table base-table-s.json).
+    base = {}
+    for fn in sorted(os.listdir(D)):
+        if fn.startswith('base-table-') and fn.endswith('.json'):
+            base.update(rows(os.path.join(D, fn)))
     var = rows(os.path.join(D, f'var-table-{n}.json'))
     keeps, discards, problems = [], [], []
     for addr, vr in sorted(var.items()):
