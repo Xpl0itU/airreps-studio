@@ -38,7 +38,7 @@ import {
   sayWith,
   whyOf,
 } from "./flashText";
-import { extractProjectCode, isDualCupProject, knownChipForProject } from "./airohaProject";
+import { borrowsVersion, extractProjectCode, isDualCupProject, knownChipForProject } from "./airohaProject";
 import {
   type MaxFlashGuard,
   evaluateMaxLayout,
@@ -215,6 +215,9 @@ export function checkFotaProjectMatch(
       pkgProject,
       ...refusal("flash.model.wipesSounds", {}, pkgProject ?? undefined),
     };
+  }
+  if (borrowsVersion(deviceCompanyHint)) {
+    return { ok: false, deviceProject, pkgProject, ...refusal("flash.model.borrowed", {}, deviceCompanyHint ?? undefined) };
   }
   if (!deviceProject) {
     if (!pkgProject) {
