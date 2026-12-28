@@ -514,6 +514,8 @@ def rust_port_entries(work):
     ledger = json.loads(P.LEDGER.read_text())
     census = {f["address"]: f
               for f in json.loads(P.CENSUS.read_text())["functions"]}
+    module_keys = set(json.loads(
+        (SRC / "modules.json").read_text())["functions"].keys())
     objdump = str(P.TC_BIN / "arm-none-eabi-objdump")
     entries, placed, refused = [], [], []
     for key, row in sorted(ledger.items()):
@@ -529,6 +531,16 @@ def rust_port_entries(work):
             continue
         if addr not in census:
             refused.append({"addr": key, "reason": "not in census"})
+            continue
+        if cc.get("byte_compare") == "PASS" and key in module_keys:
+            # Already placed from its C form by the standing rule;
+            # per-record source selection is future work, and the
+            # displacement guards assume a refused Rust entry drops
+            # out entirely rather than reverting to a C entry.
+            refused.append({"addr": key, "reason":
+                            "byte-PASS placed from C; Rust form not "
+                            "selected (per-record source selection "
+                            "is future work)"})
             continue
         text = src.read_text(errors="ignore")
         target = ("thumbv7em-none-eabihf"
@@ -606,6 +618,7 @@ def rust_port_entries(work):
                             f".text.{entry}: {extra}"})
             continue
         entries.append({"addr": addr, "span": census[addr]["size"],
+                        "census_span": census[addr]["size"],
                         "file": rel, "section": f".text.{entry}",
                         "cls": "source-rust", "rust": True,
                         "obj": str(obj), "entry": entry})
@@ -707,11 +720,49 @@ def main():
             if e["addr"] in by_addr:
                 by_addr[e["addr"]].update(
                     {k: e[k] for k in ("file", "section", "cls",
-                                       "rust", "obj", "entry")})
+                                       "rust", "obj", "entry",
+                                       "census_span")})
             else:
                 promoted.append(e)
         promoted.sort(key=lambda p: p["addr"])
         rust_report = {"placed": rplaced, "refused": rrefused}
+        # Displacement guard A (census spans, fail-closed): a Rust
+        # entry must not cover the start of an entry the C-only
+        # build would place — the overlap audit would drop that
+        # entry and its proven bytes would be silently replaced by
+        # the Rust section's tail (convicted in the first ON
+        # prototype: 15 of 31 newly contained entries changed
+        # bytes). Victims are the entries a census-span sweep over
+        # the non-Rust set keeps, plus already-accepted Rust
+        # entries. Guard B re-checks with audited spans below.
+        placed_addrs = set()
+        covered_end = 0
+        for p in sorted((p for p in promoted if not p.get("rust")),
+                        key=lambda p: (p["addr"], -p["span"])):
+            if p["addr"] >= covered_end:
+                placed_addrs.add(p["addr"])
+                covered_end = p["addr"] + p["span"]
+        accepted = []
+        for e in sorted(rentries, key=lambda p: (p["addr"],
+                                                 -p["span"])):
+            hit = [a for a in placed_addrs
+                   if e["addr"] <= a < e["addr"] + e["span"]]
+            hit += [a["addr"] for a in accepted
+                    if e["addr"] <= a["addr"]
+                    < e["addr"] + e["span"]]
+            if hit:
+                rust_report["refused"].append(
+                    {"addr": hex(e["addr"]),
+                     "reason": f"census span would displace promoted "
+                               f"entry {hex(min(hit))}"})
+                rust_report["placed"] = [
+                    x for x in rust_report["placed"]
+                    if int(x["addr"], 16) != e["addr"]]
+                promoted = [p for p in promoted
+                            if not (p.get("rust")
+                                    and p["addr"] == e["addr"])]
+            else:
+                accepted.append(e)
 
     # ULTRA v1.5.0 profile: the MagicPairing module and its sites are
     # placed by the segment link, from source — nothing is written
@@ -921,6 +972,37 @@ def main():
         if actual != p["span"]:
             span_adjustments.append([hex(p["addr"]), p["span"], actual])
             p["span"] = actual
+    # Displacement guard B (audited spans): guard A's rule
+    # re-checked with true section sizes — a Rust section that
+    # grew past its census span must not cover the start of any
+    # entry still live, and a section shorter than its census
+    # span would leave the record's tail as stock residue rather
+    # than the port's code.
+    if rust_report is not None:
+        live = list(promoted)
+        for r in sorted((p for p in promoted if p.get("rust")),
+                        key=lambda p: p["addr"]):
+            reason = None
+            if r["span"] < r["census_span"]:
+                reason = (f"section {r['span']} B shorter than census "
+                          f"span {r['census_span']} B; tail would be "
+                          f"stock residue, not the port's code")
+            else:
+                hit = [p["addr"] for p in live
+                       if p is not r
+                       and r["addr"] <= p["addr"] < r["addr"] + r["span"]]
+                if hit:
+                    reason = (f"audited span {r['span']} B would "
+                              f"displace promoted entry "
+                              f"{hex(min(hit))}")
+            if reason:
+                live.remove(r)
+                rust_report["refused"].append(
+                    {"addr": hex(r["addr"]), "reason": reason})
+                rust_report["placed"] = [
+                    x for x in rust_report["placed"]
+                    if int(x["addr"], 16) != r["addr"]]
+        promoted = live
     # re-run containment with audited spans
     promoted.sort(key=lambda p: (p["addr"], -p["span"]))
     kept, covered_end = [], 0
