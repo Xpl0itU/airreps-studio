@@ -1,0 +1,17 @@
+{
+ "address": "0x082e28c4",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 28,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 7,
+ "blocks_covered": 7,
+ "cand_text_bytes": 90,
+ "orig_bytes": 54,
+ "secs": 18.3,
+ "secs_adjudicate": 16.2,
+ "ju_src": "src/rust/drain_callbacks__082e28c4.rs",
+ "ju_tag": "base"
+}

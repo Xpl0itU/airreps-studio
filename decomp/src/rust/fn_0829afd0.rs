@@ -8,7 +8,7 @@
 //! Understanding: partial — the mechanics are fully traced
 //! (a repeated probe pattern — the C's static helper,
 //! inlined here as a closure: a context word is staged in
-//! the persistent frame at +984, the probe callee runs
+//! the frame at +984, the probe callee runs
 //! over a fixed string/table pair, and its result byte is
 //! kept at frame + 999 — applied to six fields of the
 //! record at a0; each result byte minus one, kept in a
@@ -25,18 +25,21 @@ extern "C" {
     fn ext_0829aa14(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
-/// Frame backing store (the C's function-local static).
-static mut FRAME: [u32; 512] = [0; 512];
+// Task JU frame-model fix: the frame is a stack
+// local (MaybeUninit, initialised by the entry's
+// volatile zeroing) rather than a static, so this
+// object carries no .bss section.
+
 
 #[no_mangle]
 pub extern "C" fn fn_0829afd0(a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
-    // FFI calls and volatile accesses to the persistent
-    // frame, the globals and the caller record: the
+    // FFI calls and volatile accesses to the frame, the globals and the caller record: the
     // unsafe boundary (the frame is the chain's frame
     // model). Only the first 1024 bytes of the frame are
     // zeroed, as in the C.
     unsafe {
-        let bp = core::ptr::addr_of_mut!(FRAME) as *mut u8;
+        let mut frame = core::mem::MaybeUninit::<[u32; 512]>::uninit();
+        let bp = frame.as_mut_ptr() as *mut u8;
         let mut zp = bp;
         while zp < bp.add(1024) {
             core::ptr::write_volatile(zp, 0);

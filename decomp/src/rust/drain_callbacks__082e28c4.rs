@@ -22,8 +22,10 @@ extern "C" {
     fn ext_08309150(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
-/// The three handler slot offsets, in drain order.
-const SLOT_OFFSETS: [u32; 3] = [296, 300, 304];
+/// The three handler slots sit at consecutive word
+/// offsets from +296, in drain order (Task JU: computed
+/// arithmetically — a materialised offset table landed
+/// in .rodata, which the package path refuses).
 
 /// Volatile word read at a raw address (the caller's
 /// slot struct is a raw address of unprovable extent).
@@ -40,8 +42,8 @@ fn write_u32(addr: u32, value: u32) {
 
 #[no_mangle]
 pub extern "C" fn drain_callbacks__082e28c4(obj: u32, fwd1: u32, fwd2: u32, fwd3: u32) -> u32 {
-    for (i, off) in SLOT_OFFSETS.iter().enumerate() {
-        let slot = obj.wrapping_add(*off);
+    for i in 0..3u32 {
+        let slot = obj.wrapping_add(296 + 4 * i);
         let handler = read_u32(slot);
         if handler == 0 {
             if i == 2 {

@@ -8,7 +8,7 @@
 //! Understanding: partial — the mechanics are fully
 //! traced (fields from the struct at 0x040243D4 and
 //! from two structs it points to are marshalled into
-//! the persistent frame's slots at +976..+1012 around
+//! the frame's slots at +976..+1012 around
 //! three callee invocations, the last leg gated on the
 //! struct's byte at +36 being 7), but what the
 //! marshalling accomplishes is not established, so the
@@ -21,20 +21,23 @@ extern "C" {
     fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
-/// Frame backing store (the C's function-local static).
-static mut FRAME: [u32; 512] = [0; 512];
+// Task JU frame-model fix: the frame is a stack
+// local (MaybeUninit, initialised by the entry's
+// volatile zeroing) rather than a static, so this
+// object carries no .bss section.
+
 /// The config struct whose fields are marshalled.
 const CFG: u32 = 0x040243D4;
 
 #[no_mangle]
 pub extern "C" fn fn_081d6d98(_a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
-    // FFI calls and volatile accesses to the persistent
-    // frame and the config structs: the unsafe boundary
+    // FFI calls and volatile accesses to the frame and the config structs: the unsafe boundary
     // (fixed addresses; the frame is the chain's frame
     // model). Only the first 1024 bytes are zeroed, as
     // in the C. Slot writes land at frame + 976..1012.
     unsafe {
-        let bp = core::ptr::addr_of_mut!(FRAME) as *mut u8;
+        let mut frame = core::mem::MaybeUninit::<[u32; 512]>::uninit();
+        let bp = frame.as_mut_ptr() as *mut u8;
         let mut zp = bp;
         while zp < bp.add(1024) {
             core::ptr::write_volatile(zp, 0);

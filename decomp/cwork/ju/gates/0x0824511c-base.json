@@ -1,0 +1,17 @@
+{
+ "address": "0x0824511c",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 35,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 1,
+ "blocks_covered": 1,
+ "cand_text_bytes": 128,
+ "orig_bytes": 106,
+ "secs": 23.1,
+ "secs_adjudicate": 16.7,
+ "ju_src": "src/rust/pack_fields_and_send__0824511c.rs",
+ "ju_tag": "base"
+}

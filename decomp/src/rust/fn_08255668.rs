@@ -39,8 +39,11 @@ pub extern "C" fn fn_08255668(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
             return 0x03FFFFF2;
         }
         core::ptr::write_volatile(bp.add(988) as *mut u16, 0x53);
-        core::ptr::write_volatile(bp.add(992) as *mut u32, 0);
-        core::ptr::write_volatile(bp.add(996) as *mut u32, 0);
+        // Task JU size restatement: the C's zero stores to
+        // frame + 992 / + 996 are dropped — the entry
+        // zeroing above already cleared both cells and no
+        // intervening call can observe them (the one callee
+        // since, ext_08309830, receives no frame pointer).
         core::ptr::write_volatile(bp.add(1004) as *mut u32, dest);
         ext_08309de0(dest, frame_addr.wrapping_add(980), 4, 0);
         let mut off = core::ptr::read_volatile(bp.add(996) as *const u32).wrapping_add(4);

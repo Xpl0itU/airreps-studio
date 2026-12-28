@@ -10,7 +10,7 @@
 //! cleanup callee with 0x03FFFFF1, three segment copies
 //! into the object at t, a validation whose outcome picks
 //! the code 0x15 or copies a halfword and picks 7, then a
-//! two-word descriptor staged in the persistent frame at
+//! two-word descriptor staged in the frame at
 //! +992/+996 feeds the final three calls), but what the
 //! objects or the codes represent is not established, so
 //! the entry keeps its fn_ name.
@@ -28,18 +28,21 @@ extern "C" {
     fn ext_08283798(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
-/// Frame backing store (the C's function-local static).
-static mut FRAME: [u32; 512] = [0; 512];
+// Task JU frame-model fix: the frame is a stack
+// local (MaybeUninit, initialised by the entry's
+// volatile zeroing) rather than a static, so this
+// object carries no .bss section.
+
 
 #[no_mangle]
 pub extern "C" fn fn_0826eba0(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
-    // FFI calls and volatile accesses to the persistent
-    // frame and the caller objects: the unsafe boundary
+    // FFI calls and volatile accesses to the frame and the caller objects: the unsafe boundary
     // (the frame is the chain's frame model). Only the
     // first 1024 bytes of the frame are zeroed, as in
     // the C.
     unsafe {
-        let bp = core::ptr::addr_of_mut!(FRAME) as *mut u8;
+        let mut frame = core::mem::MaybeUninit::<[u32; 512]>::uninit();
+        let bp = frame.as_mut_ptr() as *mut u8;
         let mut zp = bp;
         while zp < bp.add(1024) {
             core::ptr::write_volatile(zp, 0);

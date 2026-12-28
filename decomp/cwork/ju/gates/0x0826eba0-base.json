@@ -1,0 +1,17 @@
+{
+ "address": "0x0826eba0",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 104,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 7,
+ "blocks_covered": 7,
+ "cand_text_bytes": 214,
+ "orig_bytes": 114,
+ "secs": 37.3,
+ "secs_adjudicate": 36.3,
+ "ju_src": "src/rust/fn_0826eba0.rs",
+ "ju_tag": "base"
+}

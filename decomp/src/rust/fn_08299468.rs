@@ -57,9 +57,12 @@ pub extern "C" fn fn_08299468(_a0: u32, _a1: u32, a2: u32, ctx: u32) -> u32 {
     c10(0x13, 0x01, a2, ctx);
     c10(0x14, 0x70, a2, ctx);
     wait5(ctx);
-    a130(0x8A, ctx);
-    a130(0x8B, ctx);
-    a130(0x8C, ctx);
+    // Task JU size restatement: the consecutive-value
+    // a130 runs are stated as ranges (same calls, same
+    // order).
+    for v in 0x8A..=0x8C {
+        a130(v, ctx);
+    }
     c10(0x64, 1, 5, ctx);
     c10(0x11, 0x25, 5, ctx);
     c10(0x12, 0x84, 5, ctx);
@@ -71,16 +74,16 @@ pub extern "C" fn fn_08299468(_a0: u32, _a1: u32, a2: u32, ctx: u32) -> u32 {
     unsafe { ext_083093c0(0x66, 1, 0, 3) };
     c10(0x14, 0x70, 0, 3);
     wait5(3);
-    a130(0x84, 3);
-    a130(0x85, 3);
-    a130(0x86, 3);
+    for v in 0x84..=0x86 {
+        a130(v, 3);
+    }
     a130(0x68, 3);
     c10(0x6B, 0x0F, 5, 3);
     c10(0x14, 0x70, 5, 3);
     wait5(3);
-    a130(0x84, 3);
-    a130(0x85, 3);
-    a130(0x86, 3);
+    for v in 0x84..=0x86 {
+        a130(v, 3);
+    }
     c10(0, 0, 5, 3);
     unsafe { ext_083093c0(0x66, 1, 0, 0) };
     c10(0x7D, 0x54, 0, 0);

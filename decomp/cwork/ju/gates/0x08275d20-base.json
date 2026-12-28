@@ -1,0 +1,17 @@
+{
+ "address": "0x08275d20",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 103,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 9,
+ "blocks_covered": 9,
+ "cand_text_bytes": 194,
+ "orig_bytes": 80,
+ "secs": 45.4,
+ "secs_adjudicate": 44.0,
+ "ju_src": "src/rust/fn_08275d20.rs",
+ "ju_tag": "base"
+}

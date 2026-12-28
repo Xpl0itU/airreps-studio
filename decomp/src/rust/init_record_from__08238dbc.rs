@@ -72,14 +72,15 @@ pub extern "C" fn init_record_from__08238dbc(src: u32, dest: u32, _a2: u32, _a3:
         core::ptr::write_volatile(d.add(28) as *mut u32, v);
         let v = core::ptr::read_volatile(s.add(32) as *const u32);
         core::ptr::write_volatile(d.add(100) as *mut u32, v);
-        core::ptr::write_volatile(d.add(32) as *mut u32, 0);
-        core::ptr::write_volatile(d.add(36) as *mut u32, 0);
-        core::ptr::write_volatile(d.add(40) as *mut u32, 0);
-        core::ptr::write_volatile(d.add(44) as *mut u32, 0);
-        core::ptr::write_volatile(d.add(104) as *mut u32, 0);
-        core::ptr::write_volatile(d.add(108) as *mut u32, 0);
-        core::ptr::write_volatile(d.add(112) as *mut u32, 0);
-        core::ptr::write_volatile(d.add(116) as *mut u32, 0);
+        // Task JU size restatement: the C's eight zero word
+        // stores are two runs of four consecutive words,
+        // stated as loops (same stores, same order).
+        for i in 0..4 {
+            core::ptr::write_volatile(d.add(32 + 4 * i) as *mut u32, 0);
+        }
+        for i in 0..4 {
+            core::ptr::write_volatile(d.add(104 + 4 * i) as *mut u32, 0);
+        }
         core::ptr::write_volatile(d.add(212), 0);
         core::ptr::write_volatile(d.add(228) as *mut u32, 1);
         core::ptr::read_volatile(s.add(36) as *const u32)

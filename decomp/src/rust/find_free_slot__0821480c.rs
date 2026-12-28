@@ -18,7 +18,10 @@ extern "C" {
 
 const TABLE_BASE: u32 = 0x142330B8;
 const SLOT_STRIDE: u32 = 0x14;
-const FLAG_OFFSETS: [u32; 3] = [16, 36, 56];
+// The three flag bytes sit one slot stride apart from
+// +16 (Task JU: computed arithmetically — a materialised
+// offset table landed in .rodata, which the package
+// path refuses).
 
 #[inline(always)]
 fn read_flag(addr: u32) -> u32 {
@@ -28,8 +31,8 @@ fn read_flag(addr: u32) -> u32 {
 #[no_mangle]
 pub extern "C" fn find_free_slot__0821480c(a0: u32, a1: u32, ctx: u32, _a3: u32) -> u32 {
     let mut last_flag = 0;
-    for (index, offset) in FLAG_OFFSETS.iter().enumerate() {
-        let flag = read_flag(TABLE_BASE + offset);
+    for index in 0..3u32 {
+        let flag = read_flag(TABLE_BASE + 16 + SLOT_STRIDE * index);
         if flag == 0 {
             return TABLE_BASE.wrapping_add(SLOT_STRIDE * index as u32);
         }

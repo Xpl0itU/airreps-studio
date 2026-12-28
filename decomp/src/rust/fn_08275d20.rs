@@ -3,7 +3,7 @@
 //! readability rewrite in `src/app/0827/app_fn_08275d20.c`.
 //!
 //! What it does (traced from the body): parks the four
-//! arguments in a static frame's payload slots at
+//! arguments in a frame's payload slots at
 //! +1000..+1012 (frame first 1024 bytes volatile-zeroed;
 //! the +1012 slot is written twice, the second store
 //! overwriting it with the first argument), then runs a
@@ -31,15 +31,20 @@ extern "C" {
     fn ext_08275c34(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
-// The C's frame is a function-local static, shared across
-// calls exactly as in the C. Its slots at +1000.. are the
-// log calls' stack-passed payload area.
-static mut FRAME: [u32; 512] = [0; 512];
+// Task JU frame-model fix: the frame is a stack
+// local (MaybeUninit, initialised by the entry's
+// volatile zeroing) rather than a static, so this
+// object carries no .bss section.
+
+// The frame's slots at +1000.. are the log calls'
+// stack-passed payload area (the frame is the C's
+// function-local static working buffer).
 
 #[no_mangle]
 pub extern "C" fn fn_08275d20(word0: u32, word1: u32, word2: u32, word3: u32) -> u32 {
-    let frame_ptr = core::ptr::addr_of_mut!(FRAME) as *mut u8;
-    // Volatile zeroing of the static frame's first 1024
+    let mut frame = core::mem::MaybeUninit::<[u32; 512]>::uninit();
+    let frame_ptr = frame.as_mut_ptr() as *mut u8;
+    // Volatile zeroing of the frame's first 1024
     // bytes, as in the C: the unsafe boundary.
     unsafe {
         let mut zp = frame_ptr;

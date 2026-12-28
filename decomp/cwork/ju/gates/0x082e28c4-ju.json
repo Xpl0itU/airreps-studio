@@ -1,0 +1,17 @@
+{
+ "address": "0x082e28c4",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 28,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 7,
+ "blocks_covered": 7,
+ "cand_text_bytes": 72,
+ "orig_bytes": 54,
+ "secs": 13.4,
+ "secs_adjudicate": 12.7,
+ "ju_src": "cwork/ju/variants/drain_callbacks__082e28c4.rs",
+ "ju_tag": "ju"
+}

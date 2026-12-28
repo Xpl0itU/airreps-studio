@@ -6,7 +6,7 @@
 //! RESULTS-IR4 / adjudication-ir4.json).
 //!
 //! Understanding: partial — the mechanics are fully
-//! traced (a 16-byte slot in the persistent frame is
+//! traced (a 16-byte slot in the frame is
 //! cleared and keyed by the second argument, the
 //! first argument selects a code in 1..=4, an option
 //! bit is set in the slot when the key is nonzero,
@@ -23,17 +23,20 @@ extern "C" {
     fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
-/// Frame backing store (the C's function-local static).
-static mut FRAME: [u32; 512] = [0; 512];
+// Task JU frame-model fix: the frame is a stack
+// local (MaybeUninit, initialised by the entry's
+// volatile zeroing) rather than a static, so this
+// object carries no .bss section.
+
 
 #[no_mangle]
 pub extern "C" fn fn_0825e0ec(a0: u32, a1: u32, _a2: u32, a3: u32) -> u32 {
-    // FFI calls and volatile accesses to the persistent
-    // frame: the unsafe boundary (the frame is the
+    // FFI calls and volatile accesses to the frame: the unsafe boundary (the frame is the
     // chain's frame model). Only the first 1024 bytes
     // are zeroed, as in the C.
     unsafe {
-        let bp = core::ptr::addr_of_mut!(FRAME) as *mut u8;
+        let mut frame = core::mem::MaybeUninit::<[u32; 512]>::uninit();
+        let bp = frame.as_mut_ptr() as *mut u8;
         let mut zp = bp;
         while zp < bp.add(1024) {
             core::ptr::write_volatile(zp, 0);

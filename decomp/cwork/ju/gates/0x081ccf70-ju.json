@@ -1,0 +1,17 @@
+{
+ "address": "0x081ccf70",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 35,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 7,
+ "blocks_covered": 7,
+ "cand_text_bytes": 182,
+ "orig_bytes": 92,
+ "secs": 62.3,
+ "secs_adjudicate": 47.8,
+ "ju_src": "cwork/ju/variants/set_bit_in_register__081ccf70.rs",
+ "ju_tag": "ju"
+}

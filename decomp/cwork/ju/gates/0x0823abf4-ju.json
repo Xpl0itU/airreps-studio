@@ -1,0 +1,17 @@
+{
+ "address": "0x0823abf4",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 103,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 9,
+ "blocks_covered": 9,
+ "cand_text_bytes": 98,
+ "orig_bytes": 64,
+ "secs": 41.2,
+ "secs_adjudicate": 40.3,
+ "ju_src": "cwork/ju/variants/find_entry_by_key__0823abf4.rs",
+ "ju_tag": "ju"
+}

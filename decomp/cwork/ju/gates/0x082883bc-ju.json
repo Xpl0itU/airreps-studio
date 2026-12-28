@@ -1,0 +1,17 @@
+{
+ "address": "0x082883bc",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 35,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 3,
+ "blocks_covered": 3,
+ "cand_text_bytes": 102,
+ "orig_bytes": 54,
+ "secs": 15.6,
+ "secs_adjudicate": 14.6,
+ "ju_src": "cwork/ju/variants/build_descriptor__082883bc.rs",
+ "ju_tag": "ju"
+}

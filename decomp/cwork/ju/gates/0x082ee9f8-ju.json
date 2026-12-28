@@ -1,0 +1,17 @@
+{
+ "address": "0x082ee9f8",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 30,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 9,
+ "blocks_covered": 9,
+ "cand_text_bytes": 62,
+ "orig_bytes": 64,
+ "secs": 32.4,
+ "secs_adjudicate": 13.5,
+ "ju_src": "cwork/ju/variants/init_buffer_descriptor__082ee9f8.rs",
+ "ju_tag": "ju"
+}

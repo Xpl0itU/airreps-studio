@@ -41,6 +41,10 @@ impl KeyTable {
 impl Iterator for KeyTable {
     type Item = (u32, u32);
 
+    // Task JU: inlined into the entry — as a separate
+    // instantiation this method is a second defined text
+    // symbol, which the package path's audit refuses.
+    #[inline(always)]
     fn next(&mut self) -> Option<Self::Item> {
         if self.done {
             return None;

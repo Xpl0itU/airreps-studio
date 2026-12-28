@@ -22,7 +22,10 @@ const HALF_0: u32 = 0;
 const HALF_2: u32 = 2;
 const WORD_8: u32 = 8;
 const WORD_12: u32 = 12;
-const ZERO_WORDS: [u32; 3] = [16, 20, 24];
+// The three zeroed words sit at consecutive word
+// offsets from +16 (Task JU: computed arithmetically —
+// a materialised offset table landed in .rodata, which
+// the package path refuses).
 /// The self-relative pointer stored at +8.
 const SELF_REL_68: u32 = 0x68;
 
@@ -49,8 +52,8 @@ pub extern "C" fn init_buffer_descriptor__082ee9f8(block: u32, peer: u32, _unuse
     write_u16(block + HALF_2, 2);
     write_u32(block + WORD_8, block.wrapping_add(SELF_REL_68));
     write_u32(block + WORD_12, peer);
-    for off in ZERO_WORDS {
-        write_u32(block + off, 0);
+    for i in 0..3u32 {
+        write_u32(block + 16 + 4 * i, 0);
     }
     block
 }

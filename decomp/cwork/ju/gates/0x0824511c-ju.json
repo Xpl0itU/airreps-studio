@@ -1,0 +1,17 @@
+{
+ "address": "0x0824511c",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 35,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 1,
+ "blocks_covered": 1,
+ "cand_text_bytes": 130,
+ "orig_bytes": 106,
+ "secs": 17.3,
+ "secs_adjudicate": 16.4,
+ "ju_src": "cwork/ju/variants/pack_fields_and_send__0824511c.rs",
+ "ju_tag": "ju"
+}

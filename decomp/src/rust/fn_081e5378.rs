@@ -22,21 +22,24 @@ extern "C" {
     fn ext_08305498(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
-/// Frame backing store (the C's function-local static).
-static mut FRAME: [u32; 512] = [0; 512];
+// Task JU frame-model fix: the frame is a stack
+// local (MaybeUninit, initialised by the entry's
+// volatile zeroing) rather than a static, so this
+// object carries no .bss section.
+
 /// Published tail word and one-shot flag cells.
 const TAIL_CELL: u32 = 0x14230344;
 const FLAG_CELL: u32 = 0x14230341;
 
 #[no_mangle]
 pub extern "C" fn fn_081e5378(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
-    // FFI calls and volatile accesses to the persistent
-    // frame and the resolved object: the unsafe
+    // FFI calls and volatile accesses to the frame and the resolved object: the unsafe
     // boundary (fixed addresses; the frame is the
     // chain's frame model). Only the first 1024 bytes
     // are zeroed, as in the C.
     unsafe {
-        let bp = core::ptr::addr_of_mut!(FRAME) as *mut u8;
+        let mut frame = core::mem::MaybeUninit::<[u32; 512]>::uninit();
+        let bp = frame.as_mut_ptr() as *mut u8;
         let mut zp = bp;
         while zp < bp.add(1024) {
             core::ptr::write_volatile(zp, 0);

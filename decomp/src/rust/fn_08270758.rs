@@ -5,9 +5,10 @@
 //!
 //! What it does (traced from the body): dispatches on the
 //! code byte at the message pointer minus 1 (codes 0..3;
-//! above 3 returns 0), building a record in a static
-//! 2048-byte frame (first 1024 bytes zeroed each call,
-//! shared across calls exactly as the C's static). The
+//! above 3 returns 0), building a record in a
+//! 2048-byte frame (the C's function-local static; a
+//! stack local since the Task JU frame-model fix,
+//! first 1024 bytes zeroed each call). The
 //! message's first byte is stored at frame + 720. A first
 //! callee runs with tracked register values (the C rewrite
 //! tracks r0/r1/r2 explicitly; tracked here as
@@ -33,11 +34,6 @@
 
 #![no_std]
 
-#[path = "shared/mod.rs"]
-mod shared;
-
-use shared::{read_byte, read_halfword_wide as read_halfword, read_word, write_frame_halfword, write_frame_word, write_halfword};
-
 // The chain binds each ext_ name to the stock callee at
 // the address in its name.
 extern "C" {
@@ -50,20 +46,52 @@ extern "C" {
     fn ext_0827a028(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
-// The C's buffer is a function-local static, shared
-// across calls exactly as in the C.
-static mut FRAME: [u32; 512] = [0; 512];
+// Task JU frame-model fix: the frame is a stack
+// local (MaybeUninit, initialised by the entry's
+// volatile zeroing) rather than a static, so this
+// object carries no .bss section.
 
 // Scoped volatile helpers: one raw operation each,
 // mirroring the C's accesses.
+#[inline(always)]
+fn read_byte(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u8) as u32 }
+}
+
+#[inline(always)]
+fn read_word(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
+
+#[inline(always)]
+fn read_halfword(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u16) as u32 }
+}
+
 #[inline(always)]
 fn read_halfword_raw(addr: u32) -> u16 {
     unsafe { core::ptr::read_volatile(addr as *const u16) }
 }
 
+#[inline(always)]
+fn write_halfword(addr: u32, value: u16) {
+    unsafe { core::ptr::write_volatile(addr as *mut u16, value) }
+}
+
+#[inline(always)]
+fn write_frame_word(frame: *mut u8, offset: usize, value: u32) {
+    unsafe { core::ptr::write_volatile(frame.add(offset) as *mut u32, value) }
+}
+
+#[inline(always)]
+fn write_frame_halfword(frame: *mut u8, offset: usize, value: u16) {
+    unsafe { core::ptr::write_volatile(frame.add(offset) as *mut u16, value) }
+}
+
 #[no_mangle]
 pub extern "C" fn fn_08270758(obj: u32, msg: u32, _unused2: u32, _unused3: u32) -> u32 {
-    let frame_ptr = core::ptr::addr_of_mut!(FRAME) as *mut u8;
+    let mut frame = core::mem::MaybeUninit::<[u32; 512]>::uninit();
+    let frame_ptr = frame.as_mut_ptr() as *mut u8;
     // Frame zeroing: one scoped block for the compound raw
     // operation (the volatile byte loop the C uses; a
     // zeroed array literal is chain-refused).

@@ -7,10 +7,11 @@
 //! idiom standard v2 under Task IV3 (scoped blocks and
 //! helpers, control flow in safe code).
 //!
-//! The frame is the C's function-local static, shared
-//! across calls exactly as in the C; its `[0; 512]`
-//! initialiser is BSS zero-fill of a static, not a local
-//! buffer shortcut, and is retained deliberately.
+//! The frame is the C's function-local static working
+//! buffer; here it is a stack local since the Task JU
+//! frame-model fix (see the note at the declaration),
+//! zeroed over its first 1024 bytes on entry exactly
+//! as in the C.
 
 #![no_std]
 
@@ -19,15 +20,16 @@ extern "C" {
     fn ext_08279960(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
-// The C's frame is a function-local static, shared across
-// calls exactly as in the C.
-static mut FRAME: [u32; 512] = [0; 512];
+// Task JU frame-model fix: the frame is a stack
+// local (MaybeUninit, initialised by the entry's
+// volatile zeroing) rather than a static, so this
+// object carries no .bss section.
 
 /// The descriptor record lives at frame + 992.
 const RECORD_OFF: usize = 992;
 
 /// Volatile byte store at a raw address inside the
-/// static frame.
+/// frame.
 #[inline(always)]
 fn write_u8(addr: *mut u8, value: u8) {
     unsafe { core::ptr::write_volatile(addr, value) }
@@ -47,7 +49,8 @@ fn write_u32(addr: *mut u8, value: u32) {
 
 #[no_mangle]
 pub extern "C" fn build_descriptor__082883bc(obj: u32, byte_field: u32, word_field: u32, half_field: u32) -> u32 {
-    let bp = core::ptr::addr_of_mut!(FRAME) as *mut u8;
+    let mut frame = core::mem::MaybeUninit::<[u32; 512]>::uninit();
+    let bp = frame.as_mut_ptr() as *mut u8;
     // Frame zeroing: one scoped block for the compound
     // raw operation (the volatile loop is the chain-
     // honest initialisation; see the v2 standard §2).
