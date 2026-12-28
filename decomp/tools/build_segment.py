@@ -747,8 +747,9 @@ def main():
                                                  -p["span"])):
             hit = [a for a in placed_addrs
                    if e["addr"] <= a < e["addr"] + e["span"]]
-            hit += [a["addr"] for a in accepted
-                    if e["addr"] <= a["addr"]
+            hit += [a["addr"] for a in rentries
+                    if a is not e
+                    and e["addr"] <= a["addr"]
                     < e["addr"] + e["span"]]
             if hit:
                 rust_report["refused"].append(
