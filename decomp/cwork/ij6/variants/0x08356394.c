@@ -32,26 +32,28 @@ uint32_t fn_08356394(uint32_t rec, uint32_t arg1, uint32_t arg2, uint32_t arg3)
     int submit = 0;
     uint32_t code = 4;
     if (hw != 0 ||
-        (*(volatile uint8_t *)(uintptr_t)(rec + 3) & 0xDu) == 0) {
+        (*(volatile uint8_t *)(uintptr_t)(rec + 3) & 0xDu) == 0xDu) {
         uint32_t v = ext_0834aa1a(*(volatile uint32_t *)(uintptr_t)(rec + 52),
                                   w1, arg2, hw);
         ret = v;
         if (v != 0) {
-            if (*(volatile uint8_t *)(uintptr_t)(rec + 14) != 0) {
+            if (*(volatile uint8_t *)(uintptr_t)(rec + 14) == 1) {
+                *(volatile uint8_t *)(uintptr_t)(rec + 14) = 0;
+            } else {
                 uint32_t m = *(volatile uint8_t *)(uintptr_t)(rec + 3) & 5u;
                 code = (m == 0) ? 2u : 3u;
-            } else {
-                *(volatile uint8_t *)(uintptr_t)(rec + 14) = 0;
             }
             submit = 1;
         }
     }
     if (!submit) {
         uint32_t b14 = *(volatile uint8_t *)(uintptr_t)(rec + 14);
-        if (b14 != 0) {
+        if (b14 > 1u) {
             *(volatile uint8_t *)(uintptr_t)(rec + 14) = (uint8_t)(b14 - 1);
             return ret;
         }
+        if (b14 == 0)
+            return ret;
         *(volatile uint8_t *)(uintptr_t)(rec + 14) = 0;
     }
     uint32_t tgt = *(volatile uint32_t *)(uintptr_t)(rec + 40);

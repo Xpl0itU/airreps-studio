@@ -43,7 +43,7 @@ uint32_t fn_08298fe8(uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3)
     ext_083093c0(0xCu, 3, 3, 0);
     ext_081fd318(0xDu, 0x14208918u, 1, 0);
     uint32_t m = *(volatile uint32_t *)(uintptr_t)0x14208918u & 0x1Fu;
-    if (m == 0)
+    if (m == 0x1Fu)
         m = 0xEu;
     *(volatile uint32_t *)(uintptr_t)0x14208918u = m;
     ext_081fd32c(0, 0x14208918u, 1, m);
