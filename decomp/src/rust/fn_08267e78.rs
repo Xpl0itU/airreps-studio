@@ -3,7 +3,9 @@
 //! `src/app/0826/app_fn_08267e78.c`. Behaviour transcribed
 //! statement by statement; proof is the fw-opt adjudication
 //! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR5 / adjudication-ir5.json).
+//! RESULTS-IR5 / adjudication-ir5.json). Rewritten to
+//! idiom standard v2 under Task IV5 (scoped volatile
+//! helpers, control flow in safe code).
 //!
 //! Understanding: partial — the mechanics are fully traced
 //! (dispatches on the state word at 0x14240558: state 1
@@ -11,8 +13,9 @@
 //! neighbouring words, in the C's order, and returns the
 //! constant 0x0832A20D; states 2 and 3 forward the words
 //! at +16 and +4 to the callee; any other state returns
-//! a0 unchanged), but what the states select is not
-//! established, so the entry keeps its fn_ name.
+//! the first argument unchanged), but what the states
+//! select is not established, so the entry keeps its fn_
+//! name.
 
 #![no_std]
 
@@ -22,27 +25,36 @@ extern "C" {
 
 /// State block base.
 const STATE: u32 = 0x14240558;
+/// Word offsets within the state block.
+const WORD_OFF_4: u32 = 4;
+const WORD_OFF_8: u32 = 8;
+const WORD_OFF_12: u32 = 12;
+const WORD_OFF_16: u32 = 16;
+
+/// Volatile word read at a raw address (the state block
+/// is raw memory at a fixed address).
+#[inline(always)]
+fn read_u32(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
 
 #[no_mangle]
-pub extern "C" fn fn_08267e78(a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
-    // FFI call and volatile reads of the state block,
-    // including the discarded reads (they are observable):
-    // the unsafe boundary (fixed address).
-    unsafe {
-        let w0 = core::ptr::read_volatile(STATE as *const u32);
-        if w0 == 1 {
-            let _ = core::ptr::read_volatile(STATE.wrapping_add(8) as *const u32);
-            let _ = core::ptr::read_volatile(STATE.wrapping_add(12) as *const u32);
-            let _ = core::ptr::read_volatile(STATE.wrapping_add(4) as *const u32);
-            return 0x0832A20D;
-        }
-        if w0 != 2 && w0 != 3 {
-            return a0;
-        }
-        let _ = core::ptr::read_volatile(STATE.wrapping_add(12) as *const u32);
-        let _ = core::ptr::read_volatile(STATE.wrapping_add(8) as *const u32);
-        let v4 = core::ptr::read_volatile(STATE.wrapping_add(4) as *const u32);
-        let v16 = core::ptr::read_volatile(STATE.wrapping_add(16) as *const u32);
-        ext_08267818(0, v16, 3, v4)
+pub extern "C" fn fn_08267e78(value: u32, _unused1: u32, _unused2: u32, _unused3: u32) -> u32 {
+    let state = read_u32(STATE);
+    if state == 1 {
+        // The three discarded reads are observable and
+        // stay in the C's order.
+        let _ = read_u32(STATE.wrapping_add(WORD_OFF_8));
+        let _ = read_u32(STATE.wrapping_add(WORD_OFF_12));
+        let _ = read_u32(STATE.wrapping_add(WORD_OFF_4));
+        return 0x0832A20D;
     }
+    if state != 2 && state != 3 {
+        return value;
+    }
+    let _ = read_u32(STATE.wrapping_add(WORD_OFF_12));
+    let _ = read_u32(STATE.wrapping_add(WORD_OFF_8));
+    let word_at_4 = read_u32(STATE.wrapping_add(WORD_OFF_4));
+    let word_at_16 = read_u32(STATE.wrapping_add(WORD_OFF_16));
+    unsafe { ext_08267818(0, word_at_16, 3, word_at_4) }
 }

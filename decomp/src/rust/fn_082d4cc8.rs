@@ -3,7 +3,9 @@
 //! `src/app/082d/app_fn_082d4cc8.c`. Behaviour transcribed
 //! statement by statement; proof is the fw-opt adjudication
 //! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR5 / adjudication-ir5.json).
+//! RESULTS-IR5 / adjudication-ir5.json). Rewritten to
+//! idiom standard v2 under Task IV5 (scoped volatile
+//! helpers, control flow in safe code).
 //!
 //! Understanding: partial — the mechanics are fully traced
 //! (initialises the structure at 0x04297350: a callee
@@ -23,42 +25,70 @@ extern "C" {
 
 /// Structure base.
 const BASE: u32 = 0x04297350;
+/// Structure offsets (mechanical): the head word, the
+/// two self-referential link slots.
+const HEAD_OFF_212: u32 = 212;
+const LINK_OFF_216: u32 = 216;
+const LINK2_OFF_220: u32 = 220;
+const LINK2_OFF_224: u32 = 224;
+/// Node geometry: the 0x2C stride, the +0x1C slot step,
+/// and the pair written inside each node.
+const NODE_STRIDE: u32 = 0x2C;
+const SLOT_STEP: u32 = 0x1C;
+const NODE_WORD_OFF_16: u32 = 16;
+const NODE_WORD_OFF_20: u32 = 20;
+const HEAD_LINK_OFF: u32 = 4;
+
+/// Volatile word read from the structure at `off`.
+#[inline(always)]
+fn read_word_at(off: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(BASE.wrapping_add(off) as *const u32) }
+}
+
+/// Volatile word store into the structure at `off`.
+#[inline(always)]
+fn write_word_at(off: u32, value: u32) {
+    unsafe { core::ptr::write_volatile(BASE.wrapping_add(off) as *mut u32, value) }
+}
+
+/// Volatile word read at a raw address.
+#[inline(always)]
+fn read_u32(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
+
+/// Volatile word store at a raw address.
+#[inline(always)]
+fn write_u32(addr: u32, value: u32) {
+    unsafe { core::ptr::write_volatile(addr as *mut u32, value) }
+}
 
 #[no_mangle]
-pub extern "C" fn fn_082d4cc8(_a0: u32, _a1: u32, _a2: u32, a3: u32) -> u32 {
-    // FFI call and volatile accesses to the fixed
-    // structure and the nodes threaded through it: the
-    // unsafe boundary (fixed addresses).
-    unsafe {
-        let wd = |off: u32| core::ptr::read_volatile(BASE.wrapping_add(off) as *const u32);
-        let st = |off: u32, val: u32| {
-            core::ptr::write_volatile(BASE.wrapping_add(off) as *mut u32, val)
-        };
-        ext_082665c0(BASE, 0, 0x3D0, a3);
-        let link = BASE.wrapping_add(0xD4);
-        st(212, link);
-        st(216, link);
-        let link2 = BASE.wrapping_add(0xDC);
-        st(220, link2);
-        st(224, link2);
-        let mut cur = BASE;
-        let mut i = 7u32;
-        loop {
-            i = i.wrapping_sub(1) & 0xFF;
-            let slot = cur.wrapping_add(0x1C);
-            if i == 0 {
-                break;
-            }
-            cur = cur.wrapping_add(0x2C);
-            core::ptr::write_volatile(slot.wrapping_add(16) as *mut u32, cur);
-            core::ptr::write_volatile(slot.wrapping_add(20) as *mut u32, cur);
-            let head = wd(212);
-            core::ptr::write_volatile(slot.wrapping_add(16) as *mut u32, head);
-            core::ptr::write_volatile(slot.wrapping_add(20) as *mut u32, link);
-            core::ptr::write_volatile(head.wrapping_add(4) as *mut u32, cur);
-            st(212, cur);
-            cur = slot;
+pub extern "C" fn fn_082d4cc8(_unused0: u32, _unused1: u32, _unused2: u32, fwd3: u32) -> u32 {
+    unsafe { ext_082665c0(BASE, 0, 0x3D0, fwd3) };
+    let link = BASE.wrapping_add(HEAD_OFF_212);
+    write_word_at(HEAD_OFF_212, link);
+    write_word_at(LINK_OFF_216, link);
+    let link2 = BASE.wrapping_add(LINK2_OFF_220);
+    write_word_at(LINK2_OFF_220, link2);
+    write_word_at(LINK2_OFF_224, link2);
+    let mut cursor = BASE;
+    let mut counter = 7u32;
+    loop {
+        counter = counter.wrapping_sub(1) & 0xFF;
+        let slot = cursor.wrapping_add(SLOT_STEP);
+        if counter == 0 {
+            break;
         }
-        BASE
+        cursor = cursor.wrapping_add(NODE_STRIDE);
+        write_u32(slot.wrapping_add(NODE_WORD_OFF_16), cursor);
+        write_u32(slot.wrapping_add(NODE_WORD_OFF_20), cursor);
+        let head = read_word_at(HEAD_OFF_212);
+        write_u32(slot.wrapping_add(NODE_WORD_OFF_16), head);
+        write_u32(slot.wrapping_add(NODE_WORD_OFF_20), link);
+        write_u32(head.wrapping_add(HEAD_LINK_OFF), cursor);
+        write_word_at(HEAD_OFF_212, cursor);
+        cursor = slot;
     }
+    BASE
 }

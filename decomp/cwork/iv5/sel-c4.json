@@ -1,0 +1,167 @@
+[
+ {
+  "address": "0x08218d80",
+  "size": 102,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_08218d80",
+  "var_symbol": "fn_08218d80",
+  "group": "partial",
+  "source": "src/rust/fn_08218d80.rs",
+  "understanding": "partial",
+  "violations": [
+   "function_wide_unsafe",
+   "zero_init_literal",
+   "offset_arithmetic_no_struct",
+   "register_style_names",
+   "entry_unnamed"
+  ],
+  "axis2_unjustified_before": 0
+ },
+ {
+  "address": "0x08228ea0",
+  "size": 102,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_08228ea0",
+  "var_symbol": "fn_08228ea0",
+  "group": "partial",
+  "source": "src/rust/fn_08228ea0.rs",
+  "understanding": "partial",
+  "violations": [
+   "offset_arithmetic_no_struct",
+   "register_style_names",
+   "entry_unnamed"
+  ],
+  "axis2_unjustified_before": 0
+ },
+ {
+  "address": "0x08245a30",
+  "size": 106,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_08245a30",
+  "var_symbol": "fn_08245a30",
+  "group": "partial",
+  "source": "src/rust/fn_08245a30.rs",
+  "understanding": "partial",
+  "violations": [
+   "function_wide_unsafe",
+   "entry_unnamed"
+  ],
+  "axis2_unjustified_before": 0
+ },
+ {
+  "address": "0x08245aa4",
+  "size": 106,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_08245aa4",
+  "var_symbol": "fn_08245aa4",
+  "group": "partial",
+  "source": "src/rust/fn_08245aa4.rs",
+  "understanding": "partial",
+  "violations": [
+   "function_wide_unsafe",
+   "entry_unnamed"
+  ],
+  "axis2_unjustified_before": 0
+ },
+ {
+  "address": "0x0828bf00",
+  "size": 110,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_0828bf00",
+  "var_symbol": "fn_0828bf00",
+  "group": "partial",
+  "source": "src/rust/fn_0828bf00.rs",
+  "understanding": "partial",
+  "violations": [
+   "function_wide_unsafe",
+   "register_style_names",
+   "entry_unnamed"
+  ],
+  "axis2_unjustified_before": 0
+ },
+ {
+  "address": "0x0826378c",
+  "size": 114,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_0826378c",
+  "var_symbol": "fn_0826378c",
+  "group": "partial",
+  "source": "src/rust/fn_0826378c.rs",
+  "understanding": "partial",
+  "violations": [
+   "function_wide_unsafe",
+   "register_style_names",
+   "entry_unnamed"
+  ],
+  "axis2_unjustified_before": 0
+ },
+ {
+  "address": "0x0826eba0",
+  "size": 114,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_0826eba0",
+  "var_symbol": "fn_0826eba0",
+  "group": "partial",
+  "source": "src/rust/fn_0826eba0.rs",
+  "understanding": "partial",
+  "violations": [
+   "function_wide_unsafe",
+   "zero_init_literal",
+   "offset_arithmetic_no_struct",
+   "register_style_names",
+   "entry_unnamed"
+  ],
+  "axis2_unjustified_before": 0
+ },
+ {
+  "address": "0x081e5378",
+  "size": 122,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_081e5378",
+  "var_symbol": "fn_081e5378",
+  "group": "partial",
+  "source": "src/rust/fn_081e5378.rs",
+  "understanding": "partial",
+  "violations": [
+   "function_wide_unsafe",
+   "zero_init_literal",
+   "offset_arithmetic_no_struct",
+   "register_style_names",
+   "entry_unnamed"
+  ],
+  "axis2_unjustified_before": 0
+ },
+ {
+  "address": "0x082d4914",
+  "size": 124,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_082d4914",
+  "var_symbol": "fn_082d4914",
+  "group": "partial",
+  "source": "src/rust/fn_082d4914.rs",
+  "understanding": "partial",
+  "violations": [
+   "function_wide_unsafe",
+   "register_style_names",
+   "entry_unnamed"
+  ],
+  "axis2_unjustified_before": 0
+ },
+ {
+  "address": "0x08255668",
+  "size": 134,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_08255668",
+  "var_symbol": "fn_08255668",
+  "group": "partial",
+  "source": "src/rust/fn_08255668.rs",
+  "understanding": "partial",
+  "violations": [
+   "function_wide_unsafe",
+   "offset_arithmetic_no_struct",
+   "register_style_names",
+   "entry_unnamed"
+  ],
+  "axis2_unjustified_before": 0
+ }
+]

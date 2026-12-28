@@ -3,7 +3,10 @@
 //! `src/app/0823/app_fn_0823ed18.c`. Behaviour transcribed
 //! statement by statement; proof is the fw-opt adjudication
 //! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR2 / adjudication-ir2.json).
+//! RESULTS-IR2 / adjudication-ir2.json). Rewritten to
+//! idiom standard v2 under Task IV5 (scoped frame helpers
+//! with named offsets, the frame zeroing as one scoped
+//! block, FFI calls in their own scoped blocks).
 
 #![no_std]
 
@@ -19,79 +22,120 @@ extern "C" {
     fn ext_08309850(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
+/// Fixed cells consulted by the body.
+const STATE_CELL: u32 = 0x14239FE8;
+const BYTE_CELL: u32 = 0x0428FD28;
+const WORD_CELL_BASE: u32 = 0x142077A4;
+const FIELD_BASE: u32 = 0x1423A026;
+/// Frame offsets (mechanical): the record and its two
+/// staged bytes.
+const RECORD_OFF_968: usize = 968;
+const RECORD_INNER_OFF: u32 = 0x0C;
+const STAGED_BYTE_OFF_981: usize = 981;
+const STAGED_BYTE_OFF_985: usize = 985;
+
+/// Volatile word read at a raw address (the fixed cells
+/// are raw memory).
+#[inline(always)]
+fn read_u32(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
+
+/// Volatile byte store at a raw address.
+#[inline(always)]
+fn write_u8(addr: u32, value: u8) {
+    unsafe { core::ptr::write_volatile(addr as *mut u8, value) }
+}
+
+/// Unaligned volatile halfword read at a raw address:
+/// the C's read at FIELD_BASE + 13 is a genuine
+/// unaligned access, kept as read_unaligned (v2 §1).
+#[inline(always)]
+fn read_u16_unaligned(addr: u32) -> u32 {
+    unsafe { core::ptr::read_unaligned(addr as *const u16) as u32 }
+}
+
+/// Volatile word store into the frame at `off` (the
+/// frame is the chain's raw model, never a reference).
+#[inline(always)]
+fn frame_write_u32(bp: *mut u8, off: usize, value: u32) {
+    unsafe { core::ptr::write_volatile(bp.add(off) as *mut u32, value) }
+}
+
+/// Volatile byte store into the frame at `off`.
+#[inline(always)]
+fn frame_write_u8(bp: *mut u8, off: usize, value: u8) {
+    unsafe { core::ptr::write_volatile(bp.add(off), value) }
+}
+
 #[no_mangle]
-pub extern "C" fn fn_0823ed18(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
+pub extern "C" fn fn_0823ed18(gate_arg: u32, fwd1: u32, fwd2: u32, fwd3: u32) -> u32 {
     // The C's 2048-byte frame; the record at frame + 968
     // is passed to callees.
     let mut frame = core::mem::MaybeUninit::<[u32; 512]>::uninit();
     let bp = frame.as_mut_ptr() as *mut u8;
-    // FFI calls and volatile accesses: the unsafe boundary,
-    // mirroring the C's access mix. The halfword read at
-    // 0x1423A026 + 13 is unaligned in the C and uses the
-    // unaligned helper, as in the Task IR ports.
+    // Frame zeroing: one scoped block for the compound
+    // raw operation.
     unsafe {
         let mut zp = bp;
         while zp < bp.add(1024) {
             core::ptr::write_volatile(zp, 0);
             zp = zp.add(1);
         }
-        let frame_addr = bp as u32;
-        ext_081e479c(0x0609FA16, a1, a2, a3);
-        let rec = frame_addr.wrapping_add(968).wrapping_add(0x0C);
-        ext_082665c0(rec, 0, 0x14, a3);
-        let g = core::ptr::read_volatile(0x14239FE8 as *const u32);
-        let mut res5: u32 = 0;
-        let mut v1: u32;
-        let mut v2: u32;
-        let mut v3: u32;
-        let mut main_path = false;
-        let mut w4: u32 = 0;
-        if g != 0 {
-            core::ptr::write_volatile(bp.add(968) as *mut u32, 0);
-            let c = ext_08309850(g, 0x03, 0, 0);
-            if c == 1 {
-                main_path = true;
-                core::ptr::write_volatile(0x0428FD28 as *mut u8, c as u8);
-                core::ptr::write_volatile(bp.add(985), 0);
-                w4 = core::ptr::read_volatile((0x142077A4 + 4) as *const u32);
-                core::ptr::write_volatile(bp.add(981), w4 as u8);
-                ext_0823dff0(rec, 0x03, 0, w4);
-                let e = ext_0823dd64(
-                    core::ptr::read_volatile(0x14239FE8 as *const u32),
-                    0,
-                    0,
-                    w4,
-                );
-                res5 = ext_0823ebe4(e, 0, 0, w4);
-                v1 = 0;
-                v2 = 0;
-                v3 = w4;
-            } else {
-                v1 = 0x03;
-                v2 = 0;
-                v3 = 0;
-            }
-        } else {
-            v1 = 0;
-            v2 = 0x14;
-            v3 = a3;
-        }
-        if !main_path {
-            ext_081e479c(0x0609FA29, v1, v2, v3);
-            res5 = !0x02;
-        }
-        if a0 != 0 {
-            let h = ext_0823ecc4(
-                core::ptr::read_unaligned((0x1423A026 + 13) as *const u16) as u32,
-                v1,
-                v2,
-                0x1423A026,
-            );
-            ext_081e479c(0x0609FA4D, h, v2, 0x1423A026);
-            ext_081d0f8c(if h != 0 { 1 } else { 0 }, h, v2, 0x1423A026);
-        } else {
-            ext_081d0f8c(0x05, v1, v2, v3);
-        }
-        ext_08309260(0x08338F0C, 0x0609FA78, 0x01, res5)
     }
+    let frame_addr = bp as u32;
+    unsafe { ext_081e479c(0x0609FA16, fwd1, fwd2, fwd3) };
+    let record = frame_addr.wrapping_add(RECORD_OFF_968 as u32).wrapping_add(RECORD_INNER_OFF);
+    unsafe { ext_082665c0(record, 0, 0x14, fwd3) };
+    let state_word = read_u32(STATE_CELL);
+    let mut result5: u32 = 0;
+    let arg1: u32;
+    let arg2: u32;
+    let arg3: u32;
+    let mut main_path = false;
+    let mut word4: u32 = 0;
+    if state_word != 0 {
+        frame_write_u32(bp, RECORD_OFF_968, 0);
+        let check = unsafe { ext_08309850(state_word, 0x03, 0, 0) };
+        if check == 1 {
+            main_path = true;
+            write_u8(BYTE_CELL, check as u8);
+            frame_write_u8(bp, STAGED_BYTE_OFF_985, 0);
+            word4 = read_u32(WORD_CELL_BASE.wrapping_add(4));
+            frame_write_u8(bp, STAGED_BYTE_OFF_981, word4 as u8);
+            unsafe { ext_0823dff0(record, 0x03, 0, word4) };
+            let chained = unsafe { ext_0823dd64(read_u32(STATE_CELL), 0, 0, word4) };
+            result5 = unsafe { ext_0823ebe4(chained, 0, 0, word4) };
+            arg1 = 0;
+            arg2 = 0;
+            arg3 = word4;
+        } else {
+            arg1 = 0x03;
+            arg2 = 0;
+            arg3 = 0;
+        }
+    } else {
+        arg1 = 0;
+        arg2 = 0x14;
+        arg3 = fwd3;
+    }
+    if !main_path {
+        unsafe { ext_081e479c(0x0609FA29, arg1, arg2, arg3) };
+        result5 = !0x02;
+    }
+    if gate_arg != 0 {
+        let produced = unsafe {
+            ext_0823ecc4(
+                read_u16_unaligned(FIELD_BASE.wrapping_add(13)),
+                arg1,
+                arg2,
+                FIELD_BASE,
+            )
+        };
+        unsafe { ext_081e479c(0x0609FA4D, produced, arg2, FIELD_BASE) };
+        unsafe { ext_081d0f8c(if produced != 0 { 1 } else { 0 }, produced, arg2, FIELD_BASE) };
+    } else {
+        unsafe { ext_081d0f8c(0x05, arg1, arg2, arg3) };
+    }
+    unsafe { ext_08309260(0x08338F0C, 0x0609FA78, 0x01, result5) }
 }

@@ -3,7 +3,10 @@
 //! `src/app/0829/app_fn_0829f4e8.c`. Behaviour transcribed
 //! statement by statement; proof is the fw-opt adjudication
 //! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR5 / adjudication-ir5.json).
+//! RESULTS-IR5 / adjudication-ir5.json). Rewritten to
+//! idiom standard v2 under Task IV5 (scoped volatile
+//! helpers, FFI calls in their own scoped blocks, control
+//! flow in safe code).
 //!
 //! Understanding: partial — the mechanics are fully traced
 //! (validates a length-prefixed buffer through a probe on
@@ -26,42 +29,67 @@ extern "C" {
 
 /// Global state block.
 const STATE: u32 = 0x14242DCC;
+/// Offsets of the tested state word and gate byte.
+const STATE_WORD_OFF_56: u32 = 56;
+const STATE_BYTE_OFF_60: u32 = 60;
+/// The tag byte sits three bytes before the buffer end.
+const TAG_BACK_OFF: u32 = 3;
+
+/// Volatile halfword read at a raw address (the caller
+/// buffer is raw memory of unprovable extent).
+#[inline(always)]
+fn read_u16(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u16) as u32 }
+}
+
+/// Volatile byte read at a raw address.
+#[inline(always)]
+fn read_u8(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u8) as u32 }
+}
+
+/// Volatile word read at a raw address.
+#[inline(always)]
+fn read_u32(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
+
+/// Volatile byte store at a raw address.
+#[inline(always)]
+fn write_u8(addr: u32, value: u8) {
+    unsafe { core::ptr::write_volatile(addr as *mut u8, value) }
+}
 
 #[no_mangle]
-pub extern "C" fn fn_0829f4e8(buf: u32, a1: u32, a2: u32, _a3: u32) -> u32 {
-    // FFI calls and volatile accesses to the buffer and
-    // the state block: the unsafe boundary (caller buffer
-    // of unprovable extent; fixed address).
-    unsafe {
-        let len = core::ptr::read_volatile(buf as *const u16) as u32;
-        let end = buf.wrapping_add(len);
-        let tag = core::ptr::read_volatile(end.wrapping_sub(3) as *const u8) as u32;
-        let p = ext_082d0ab0(tag, a1, a2, end);
-        let mut r1 = a1;
-        let mut r2 = a2;
-        if p == 0 {
-            ext_08267dd4(0x0832E881, 0x0832EE9A, 0x49A, end);
-            r1 = 0x0832EE9A;
-            r2 = 0x49A;
-        }
-        let w = core::ptr::read_volatile(STATE.wrapping_add(56) as *const u32);
-        if w == 0 {
-            ext_08267dd4(0x0832E881, 0x0832EE9A, 0x49B, w);
-            r1 = 0x0832EE9A;
-            r2 = 0x49B;
-        }
-        let f = core::ptr::read_volatile(STATE.wrapping_add(60) as *const u8) as u32;
-        let mut last = f;
-        if f == 0 {
-            let t = ext_082d4380(tag, r1, r2, f);
-            if t == 0 {
-                return 1;
-            }
-            let f2 = core::ptr::read_volatile(STATE.wrapping_add(60) as *const u8) as u32;
-            last = f2 | 8;
-            core::ptr::write_volatile(STATE.wrapping_add(60) as *mut u8, last as u8);
-        }
-        ext_08309150(buf, r1, r2, last);
-        0
+pub extern "C" fn fn_0829f4e8(buffer: u32, fwd1: u32, fwd2: u32, _unused3: u32) -> u32 {
+    let length = read_u16(buffer);
+    let end = buffer.wrapping_add(length);
+    let tag = read_u8(end.wrapping_sub(TAG_BACK_OFF));
+    let probe = unsafe { ext_082d0ab0(tag, fwd1, fwd2, end) };
+    let mut pair1 = fwd1;
+    let mut pair2 = fwd2;
+    if probe == 0 {
+        unsafe { ext_08267dd4(0x0832E881, 0x0832EE9A, 0x49A, end) };
+        pair1 = 0x0832EE9A;
+        pair2 = 0x49A;
     }
+    let state_word = read_u32(STATE.wrapping_add(STATE_WORD_OFF_56));
+    if state_word == 0 {
+        unsafe { ext_08267dd4(0x0832E881, 0x0832EE9A, 0x49B, state_word) };
+        pair1 = 0x0832EE9A;
+        pair2 = 0x49B;
+    }
+    let gate = read_u8(STATE.wrapping_add(STATE_BYTE_OFF_60));
+    let mut last = gate;
+    if gate == 0 {
+        let gated = unsafe { ext_082d4380(tag, pair1, pair2, gate) };
+        if gated == 0 {
+            return 1;
+        }
+        let gate_again = read_u8(STATE.wrapping_add(STATE_BYTE_OFF_60));
+        last = gate_again | 8;
+        write_u8(STATE.wrapping_add(STATE_BYTE_OFF_60), last as u8);
+    }
+    unsafe { ext_08309150(buffer, pair1, pair2, last) };
+    0
 }

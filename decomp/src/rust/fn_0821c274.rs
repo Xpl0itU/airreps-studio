@@ -3,18 +3,21 @@
 //! `src/app/0821/app_fn_0821c274.c`. Behaviour transcribed
 //! statement by statement; proof is the fw-opt adjudication
 //! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR5 / adjudication-ir5.json).
+//! RESULTS-IR5 / adjudication-ir5.json). Rewritten to
+//! idiom standard v2 under Task IV5 (scoped frame helpers
+//! with named offsets, the frame zeroing as one scoped
+//! block, FFI calls in their own scoped blocks).
 //!
 //! Understanding: partial — the mechanics are fully traced
 //! (the entry arguments are staged in the frame, the slot
 //! at frame + 1004 is passed to a lookup pair whose result
-//! object is populated from the descriptor at a1 — fields
-//! at +20/+32 copied, a packed halfword at +24, and a
-//! field at +16 derived from the descriptor byte's high
-//! nibble shift — and when the result links onward, a
-//! chain call is made with path-dependent arguments), but
-//! what the objects represent is not established, so the
-//! entry keeps its fn_ name.
+//! object is populated from the descriptor at the second
+//! argument — fields at +20/+32 copied, a packed halfword
+//! at +24, and a field at +16 derived from the descriptor
+//! byte's high nibble shift — and when the result links
+//! onward, a chain call is made with path-dependent
+//! arguments), but what the objects represent is not
+//! established, so the entry keeps its fn_ name.
 
 #![no_std]
 
@@ -26,16 +29,76 @@ extern "C" {
     fn ext_08267e20(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
+/// Frame offsets of the staged argument slots.
+const STAGE_WORD_OFF_1000: usize = 1000;
+const STAGE_WORD_OFF_1004: usize = 1004;
+const STAGE_WORD_OFF_1008: usize = 1008;
+/// Object offsets (mechanical): the link word, the
+/// flagged field, the copied fields.
+const LINK_WORD_OFF: u32 = 4;
+const FIELD_WORD_OFF_16: u32 = 16;
+const COPY_WORD_OFF_20: u32 = 20;
+const PACKED_HALF_OFF_24: u32 = 24;
+const COPY_WORD_OFF_32: u32 = 32;
+/// Descriptor offsets: the halfword/byte at +10 and the
+/// copied words.
+const DESC_WORD_OFF_10: u32 = 10;
+const DESC_WORD_OFF_12: u32 = 12;
+const DESC_WORD_OFF_16: u32 = 16;
+
+/// Volatile word read at a raw address (the caller
+/// objects are raw memory).
+#[inline(always)]
+fn read_u32(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
+
+/// Volatile halfword read at a raw address.
+#[inline(always)]
+fn read_u16(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u16) as u32 }
+}
+
+/// Volatile byte read at a raw address.
+#[inline(always)]
+fn read_u8(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u8) as u32 }
+}
+
+/// Volatile word store at a raw address.
+#[inline(always)]
+fn write_u32(addr: u32, value: u32) {
+    unsafe { core::ptr::write_volatile(addr as *mut u32, value) }
+}
+
+/// Volatile halfword store at a raw address.
+#[inline(always)]
+fn write_u16(addr: u32, value: u16) {
+    unsafe { core::ptr::write_volatile(addr as *mut u16, value) }
+}
+
+/// Plain word store into the frame at `off` (the
+/// staging writes are the C's plain stores, not
+/// volatile).
+#[inline(always)]
+fn frame_write_plain_u32(bp: *mut u8, off: usize, value: u32) {
+    unsafe { core::ptr::write(bp.add(off) as *mut u32, value) }
+}
+
+/// Volatile word store into the frame at `off`.
+#[inline(always)]
+fn frame_write_u32(bp: *mut u8, off: usize, value: u32) {
+    unsafe { core::ptr::write_volatile(bp.add(off) as *mut u32, value) }
+}
+
 #[no_mangle]
-pub extern "C" fn fn_0821c274(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
+pub extern "C" fn fn_0821c274(head_word: u32, descriptor: u32, fwd2: u32, fwd3: u32) -> u32 {
     // The C's 2048-byte frame; only raw-pointer accesses
     // below touch it, exactly as the C does.
     let mut frame = core::mem::MaybeUninit::<[u32; 512]>::uninit();
     let bp = frame.as_mut_ptr() as *mut u8;
-    // FFI calls and volatile accesses to the frame slots
-    // and the descriptor/result objects: the unsafe
-    // boundary (caller buffers; the frame is the chain's
-    // frame model). Only the first 1024 bytes of the
+    // Frame zeroing: one scoped block for the compound
+    // raw operation. Only the first 1024 bytes of the
     // frame are zeroed, as in the C.
     unsafe {
         let mut zp = bp;
@@ -43,49 +106,49 @@ pub extern "C" fn fn_0821c274(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
             core::ptr::write_volatile(zp, 0);
             zp = zp.add(1);
         }
-        core::ptr::write(bp.add(1000) as *mut u32, a0);
-        core::ptr::write(bp.add(1004) as *mut u32, a1);
-        core::ptr::write(bp.add(1008) as *mut u32, a2);
-        core::ptr::write_volatile(bp.add(1004) as *mut u32, a0);
-        let argp = (bp as u32).wrapping_add(1004);
-        let v = ext_082186b8(0x0A, argp, a2, a3);
-        let u = ext_082186b0(v, argp, a2, a3);
-        let nxt = core::ptr::read_volatile(u.wrapping_add(4) as *const u32);
-        if v != 0 {
-            let old = core::ptr::read_volatile(v.wrapping_add(16) as *const u32);
-            core::ptr::write_volatile(v.wrapping_add(16) as *mut u32, old | 4);
-        }
-        let desc_hw = core::ptr::read_volatile(a1.wrapping_add(10) as *const u16) as u32;
-        core::ptr::write_volatile(
-            u.wrapping_add(24) as *mut u16,
-            ((desc_hw >> 4) & 0xFFF) as u16,
-        );
-        core::ptr::write_volatile(
-            u.wrapping_add(20) as *mut u32,
-            core::ptr::read_volatile(a1.wrapping_add(12) as *const u32),
-        );
-        core::ptr::write_volatile(
-            u.wrapping_add(32) as *mut u32,
-            core::ptr::read_volatile(a1.wrapping_add(16) as *const u32),
-        );
-        let desc_byte = core::ptr::read_volatile(a1.wrapping_add(10) as *const u8) as u32;
-        // The C's byte-count shift: the byte moved to the
-        // top of the word (count 28 < 32, no masking
-        // subtlety); it doubles as the field-valid test.
-        let sh = desc_byte << 28;
-        let field = if sh != 0 { desc_byte & 0xF } else { 0xFFFFFFFF };
-        core::ptr::write_volatile(u.wrapping_add(16) as *mut u32, field);
-        if nxt == 0 {
-            return u;
-        }
-        let w = ext_081fda92(nxt.wrapping_add(4), sh, nxt, field);
-        let mut v1 = sh;
-        let mut v2 = nxt;
-        if w == 0 {
-            ext_08267e20(0x0607F193u32.wrapping_add(0x4E), 0x0607F193, 0x3ED, field);
-            v1 = 0x0607F193;
-            v2 = 0x3ED;
-        }
-        ext_0821c1e0(w, v1, v2, field)
     }
+    frame_write_plain_u32(bp, STAGE_WORD_OFF_1000, head_word);
+    frame_write_plain_u32(bp, STAGE_WORD_OFF_1004, descriptor);
+    frame_write_plain_u32(bp, STAGE_WORD_OFF_1008, fwd2);
+    frame_write_u32(bp, STAGE_WORD_OFF_1004, head_word);
+    let slot_ptr = (bp as u32).wrapping_add(STAGE_WORD_OFF_1004 as u32);
+    let looked = unsafe { ext_082186b8(0x0A, slot_ptr, fwd2, fwd3) };
+    let result = unsafe { ext_082186b0(looked, slot_ptr, fwd2, fwd3) };
+    let next = read_u32(result.wrapping_add(LINK_WORD_OFF));
+    if looked != 0 {
+        let prior = read_u32(looked.wrapping_add(FIELD_WORD_OFF_16));
+        write_u32(looked.wrapping_add(FIELD_WORD_OFF_16), prior | 4);
+    }
+    let desc_half = read_u16(descriptor.wrapping_add(DESC_WORD_OFF_10));
+    write_u16(
+        result.wrapping_add(PACKED_HALF_OFF_24),
+        ((desc_half >> 4) & 0xFFF) as u16,
+    );
+    write_u32(
+        result.wrapping_add(COPY_WORD_OFF_20),
+        read_u32(descriptor.wrapping_add(DESC_WORD_OFF_12)),
+    );
+    write_u32(
+        result.wrapping_add(COPY_WORD_OFF_32),
+        read_u32(descriptor.wrapping_add(DESC_WORD_OFF_16)),
+    );
+    let desc_byte = read_u8(descriptor.wrapping_add(DESC_WORD_OFF_10));
+    // The C's byte-count shift: the byte moved to the
+    // top of the word (count 28 < 32, no masking
+    // subtlety); it doubles as the field-valid test.
+    let shifted = desc_byte << 28;
+    let field = if shifted != 0 { desc_byte & 0xF } else { 0xFFFFFFFF };
+    write_u32(result.wrapping_add(FIELD_WORD_OFF_16), field);
+    if next == 0 {
+        return result;
+    }
+    let chain_result = unsafe { ext_081fda92(next.wrapping_add(LINK_WORD_OFF), shifted, next, field) };
+    let mut chain1 = shifted;
+    let mut chain2 = next;
+    if chain_result == 0 {
+        unsafe { ext_08267e20(0x0607F193u32.wrapping_add(0x4E), 0x0607F193, 0x3ED, field) };
+        chain1 = 0x0607F193;
+        chain2 = 0x3ED;
+    }
+    unsafe { ext_0821c1e0(chain_result, chain1, chain2, field) }
 }

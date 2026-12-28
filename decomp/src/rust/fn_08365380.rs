@@ -3,7 +3,10 @@
 //! `src/app/0836/app_fn_08365380.c`. Behaviour transcribed
 //! statement by statement; proof is the fw-opt adjudication
 //! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR5 / adjudication-ir5.json).
+//! RESULTS-IR5 / adjudication-ir5.json). Rewritten to
+//! idiom standard v2 under Task IV5 (scoped volatile
+//! helpers, FFI calls in their own scoped blocks, control
+//! flow in safe code).
 //!
 //! Understanding: partial — the mechanics are fully traced
 //! (two length-prefixed buffers are chained: a flag bit is
@@ -25,29 +28,57 @@ extern "C" {
 
 /// Globals block base.
 const BASE: u32 = 0x04025B98;
+/// Globals offsets (mechanical).
+const FLAG_WORD_OFF_696: u32 = 696;
+const SECOND_PTR_OFF_740: u32 = 740;
+const SIGN_BYTE_OFF_340: u32 = 340;
+const PUBLISH_WORD_OFF_656: u32 = 656;
+const FIXED_TARGET_OFF: u32 = 0x284;
+
+/// Volatile halfword read at a raw address (the caller
+/// buffers are raw memory of unprovable extent).
+#[inline(always)]
+fn read_u16(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u16) as u32 }
+}
+
+/// Volatile word read at a raw address.
+#[inline(always)]
+fn read_u32(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
+
+/// Volatile signed-byte read at a raw address, widened
+/// to i32 as the C's comparison does.
+#[inline(always)]
+fn read_i8(addr: u32) -> i32 {
+    unsafe { core::ptr::read_volatile(addr as *const i8) as i32 }
+}
+
+/// Volatile word store at a raw address.
+#[inline(always)]
+fn write_u32(addr: u32, value: u32) {
+    unsafe { core::ptr::write_volatile(addr as *mut u32, value) }
+}
 
 #[no_mangle]
-pub extern "C" fn fn_08365380(a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
-    // FFI calls and volatile accesses to the globals
-    // block and the caller buffers: the unsafe boundary.
-    unsafe {
-        let h = core::ptr::read_volatile(a0 as *const u16) as u32;
-        let w = core::ptr::read_volatile(BASE.wrapping_add(696) as *const u32);
-        let p = core::ptr::read_volatile(BASE.wrapping_add(740) as *const u32);
-        core::ptr::write_volatile(BASE.wrapping_add(696) as *mut u32, w | 0x00800000);
-        let h2 = core::ptr::read_volatile(p as *const u16) as u32;
-        let q = a0.wrapping_add(h);
-        let pb = p.wrapping_add(h2);
-        let shifted = core::ptr::read_volatile(q.wrapping_add(1) as *const u32) << 1;
-        core::ptr::write_volatile(pb.wrapping_add(8) as *mut u32, shifted);
-        let arg1v = q.wrapping_add(6);
-        let ret = ext_08342ba0(pb.wrapping_add(0xC), arg1v, 0xA, shifted);
-        let s = core::ptr::read_volatile(BASE.wrapping_add(340) as *const i8) as i32;
-        if s >= 0 {
-            return ret;
-        }
-        let w2 = core::ptr::read_volatile(pb.wrapping_add(8) as *const u32);
-        core::ptr::write_volatile(BASE.wrapping_add(656) as *mut u32, w2);
-        ext_08342ba0(BASE.wrapping_add(0x284), arg1v, 0xA, w2)
+pub extern "C" fn fn_08365380(buffer: u32, _unused1: u32, _unused2: u32, _unused3: u32) -> u32 {
+    let head_len = read_u16(buffer);
+    let flag_word = read_u32(BASE.wrapping_add(FLAG_WORD_OFF_696));
+    let second = read_u32(BASE.wrapping_add(SECOND_PTR_OFF_740));
+    write_u32(BASE.wrapping_add(FLAG_WORD_OFF_696), flag_word | 0x00800000);
+    let second_len = read_u16(second);
+    let end = buffer.wrapping_add(head_len);
+    let second_end = second.wrapping_add(second_len);
+    let doubled = read_u32(end.wrapping_add(1)) << 1;
+    write_u32(second_end.wrapping_add(8), doubled);
+    let dispatch_arg = end.wrapping_add(6);
+    let first_result = unsafe { ext_08342ba0(second_end.wrapping_add(0xC), dispatch_arg, 0xA, doubled) };
+    let sign = read_i8(BASE.wrapping_add(SIGN_BYTE_OFF_340));
+    if sign >= 0 {
+        return first_result;
     }
+    let republished = read_u32(second_end.wrapping_add(8));
+    write_u32(BASE.wrapping_add(PUBLISH_WORD_OFF_656), republished);
+    unsafe { ext_08342ba0(BASE.wrapping_add(FIXED_TARGET_OFF), dispatch_arg, 0xA, republished) }
 }

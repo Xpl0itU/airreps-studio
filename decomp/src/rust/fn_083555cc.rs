@@ -3,7 +3,10 @@
 //! `src/app/0835/app_fn_083555cc.c`. Behaviour transcribed
 //! statement by statement; proof is the fw-opt adjudication
 //! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR5 / adjudication-ir5.json).
+//! RESULTS-IR5 / adjudication-ir5.json). Rewritten to
+//! idiom standard v2 under Task IV5 (scoped volatile
+//! helpers, FFI calls in their own scoped blocks, control
+//! flow in safe code).
 //!
 //! Understanding: partial — the mechanics are fully traced
 //! (a fixed call script driven by the record selected by
@@ -29,32 +32,56 @@ const GLOBALS: u32 = 0x0402445C;
 const RECORDS: u32 = 0x04025B98;
 /// Register block base.
 const MB: u32 = 0xB0010000;
+/// Cell the chained result lands in.
+const RESULT_CELL: u32 = 0x14245CB0;
+/// Record offsets (mechanical).
+const REC_WORD_OFF_1404: u32 = 1404;
+const REC_WORD_OFF_1412: u32 = 1412;
+const REC_OFF_0X578: u32 = 0x578;
+const REC_STRIDE: u32 = 0x1B4;
+
+/// Volatile byte read at a raw address (the fixed
+/// globals and records are raw memory).
+#[inline(always)]
+fn read_u8(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u8) as u32 }
+}
+
+/// Volatile word read at a raw address.
+#[inline(always)]
+fn read_u32(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
+
+/// Volatile word store at a raw address.
+#[inline(always)]
+fn write_u32(addr: u32, value: u32) {
+    unsafe { core::ptr::write_volatile(addr as *mut u32, value) }
+}
+
+/// Volatile byte store at a raw address.
+#[inline(always)]
+fn write_u8(addr: u32, value: u8) {
+    unsafe { core::ptr::write_volatile(addr as *mut u8, value) }
+}
 
 #[no_mangle]
-pub extern "C" fn fn_083555cc(_a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
-    // FFI calls and volatile accesses to the fixed
-    // globals, records and register block: the unsafe
-    // boundary (fixed addresses).
-    unsafe {
-        let idx = core::ptr::read_volatile(GLOBALS as *const u8) as u32;
-        let mut v = ext_0834baf4(8, a1, a2, a3);
-        let rec = RECORDS.wrapping_add(0x1B4u32.wrapping_mul(idx));
-        let w = core::ptr::read_volatile(rec.wrapping_add(1404) as *const u32);
-        core::ptr::write_volatile(MB.wrapping_add(388) as *mut u32, w);
-        v = ext_0835e14c(v, a1, a2, w);
-        let w2 = core::ptr::read_volatile(rec.wrapping_add(1412) as *const u32);
-        v = ext_0835e598(w2.wrapping_add(0x48), a1, a2, w);
-        v = ext_0835e52c(v, a1, a2, w);
-        core::ptr::write_volatile(0x14245CB0u32.wrapping_add(4) as *mut u32, v);
-        core::ptr::write_volatile(MB.wrapping_add(416) as *mut u32, 0xE3);
-        core::ptr::write_volatile(MB.wrapping_add(420) as *mut u8, 1);
-        core::ptr::write_volatile(GLOBALS.wrapping_add(28) as *mut u32, 6);
-        core::ptr::write_volatile(GLOBALS.wrapping_add(20) as *mut u32, 0x04012BF9);
-        core::ptr::write_volatile(GLOBALS.wrapping_add(40) as *mut u8, 0);
-        core::ptr::write_volatile(
-            GLOBALS.wrapping_add(36) as *mut u32,
-            rec.wrapping_add(0x578),
-        );
-        v
-    }
+pub extern "C" fn fn_083555cc(_unused0: u32, fwd1: u32, fwd2: u32, fwd3: u32) -> u32 {
+    let index = read_u8(GLOBALS);
+    let mut chained = unsafe { ext_0834baf4(8, fwd1, fwd2, fwd3) };
+    let record = RECORDS.wrapping_add(REC_STRIDE.wrapping_mul(index));
+    let word_at_1404 = read_u32(record.wrapping_add(REC_WORD_OFF_1404));
+    write_u32(MB.wrapping_add(388), word_at_1404);
+    chained = unsafe { ext_0835e14c(chained, fwd1, fwd2, word_at_1404) };
+    let word_at_1412 = read_u32(record.wrapping_add(REC_WORD_OFF_1412));
+    chained = unsafe { ext_0835e598(word_at_1412.wrapping_add(0x48), fwd1, fwd2, word_at_1404) };
+    chained = unsafe { ext_0835e52c(chained, fwd1, fwd2, word_at_1404) };
+    write_u32(RESULT_CELL.wrapping_add(4), chained);
+    write_u32(MB.wrapping_add(416), 0xE3);
+    write_u8(MB.wrapping_add(420), 1);
+    write_u32(GLOBALS.wrapping_add(28), 6);
+    write_u32(GLOBALS.wrapping_add(20), 0x04012BF9);
+    write_u8(GLOBALS.wrapping_add(40), 0);
+    write_u32(GLOBALS.wrapping_add(36), record.wrapping_add(REC_OFF_0X578));
+    chained
 }

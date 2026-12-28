@@ -3,7 +3,10 @@
 //! `src/app/0826/app_fn_0826378c.c`. Behaviour transcribed
 //! statement by statement; proof is the fw-opt adjudication
 //! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR4 / adjudication-ir4.json).
+//! RESULTS-IR4 / adjudication-ir4.json). Rewritten to
+//! idiom standard v2 under Task IV5 (scoped volatile
+//! helpers, FFI calls in their own scoped blocks, control
+//! flow in safe code).
 //!
 //! Understanding: partial — the mechanics are fully
 //! traced (two discarded volatile reads of the flag
@@ -25,30 +28,40 @@ extern "C" {
 const FLAG_HI: u32 = 0x142404B0;
 const FLAG_LO: u32 = 0x142404AF;
 
+/// Volatile byte read at a raw address (the flag bytes
+/// are raw memory at fixed addresses; discarded reads
+/// are observable and kept).
+#[inline(always)]
+fn read_u8(addr: u32) -> u8 {
+    unsafe { core::ptr::read_volatile(addr as *const u8) }
+}
+
+/// Volatile byte store at a raw address.
+#[inline(always)]
+fn write_u8(addr: u32, value: u8) {
+    unsafe { core::ptr::write_volatile(addr as *mut u8, value) }
+}
+
 #[no_mangle]
-pub extern "C" fn fn_0826378c(_a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
-    // FFI calls and volatile accesses to the flag
-    // bytes: the unsafe boundary. The two leading
-    // reads are discarded in the C; volatile reads are
-    // observable, so they are kept.
-    unsafe {
-        let _ = core::ptr::read_volatile(FLAG_HI as *const u8);
-        let _ = core::ptr::read_volatile(FLAG_LO as *const u8);
-        let mut ret = ext_08309260(0x08338C18, 0x060C004C, 5, a1);
-        if a2 == 1 {
-            if a1 == 0x40 {
-                let _ = core::ptr::read_volatile(FLAG_LO as *const u8);
-            }
-            return ret;
+pub extern "C" fn fn_0826378c(_unused0: u32, value: u32, mode: u32, gate: u32) -> u32 {
+    // The two leading reads are discarded in the C;
+    // volatile reads are observable, so they are kept.
+    let _ = read_u8(FLAG_HI);
+    let _ = read_u8(FLAG_LO);
+    let mut result = unsafe { ext_08309260(0x08338C18, 0x060C004C, 5, value) };
+    if mode == 1 {
+        if value == 0x40 {
+            let _ = read_u8(FLAG_LO);
         }
-        if a2 == 2 {
-            let flag = core::ptr::read_volatile(FLAG_HI as *const u8) as u32;
-            if flag != 0 && ((a3 != 0 && a1 == 0x40) || (a3 == 0 && a1 == 0x20)) {
-                let t = ext_08309260(0x08338C18, 0x060C00C4, 1, a1);
-                ret = ext_082630c0(t, 0x060C00C4, 1, a1);
-            }
-            core::ptr::write_volatile(FLAG_HI as *mut u8, 0);
-        }
-        ret
+        return result;
     }
+    if mode == 2 {
+        let flag = read_u8(FLAG_HI) as u32;
+        if flag != 0 && ((gate != 0 && value == 0x40) || (gate == 0 && value == 0x20)) {
+            let logged = unsafe { ext_08309260(0x08338C18, 0x060C00C4, 1, value) };
+            result = unsafe { ext_082630c0(logged, 0x060C00C4, 1, value) };
+        }
+        write_u8(FLAG_HI, 0);
+    }
+    result
 }
