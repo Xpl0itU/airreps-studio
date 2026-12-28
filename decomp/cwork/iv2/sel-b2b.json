@@ -1,0 +1,10 @@
+[
+ {
+  "address": "0x081dbf6c",
+  "size": 86,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_081dbf6c",
+  "var_symbol": "fn_081dbf6c",
+  "tranche": "IR"
+ }
+]

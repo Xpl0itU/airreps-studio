@@ -1,9 +1,16 @@
-//! S865 stock function at 0x082b3e56 — Rust port (Task IR2)
-//! of the Task IJ3 readability rewrite in
-//! `src/app/082b/app_fn_082b3e56.c`. Behaviour transcribed
-//! statement by statement; proof is the fw-opt adjudication
-//! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR2 / adjudication-ir2.json).
+//! S865 stock function at 0x082b3e56 — Rust port (Task IR2),
+//! refactored under Task IV batch 2. Original: the Task IJ3
+//! readability rewrite in `src/app/082b/app_fn_082b3e56.c`.
+//!
+//! What it does (traced from the body): assembles a buffer
+//! in place. It first forwards the source record's byte at
+//! +4 to a setup callee with the buffer, then reads the
+//! buffer's length halfword, stores the third argument at
+//! buf + 4, writes byte 1 at buf + len, copies five bytes
+//! from src_rec + 0x51 to buf + len + 1 via a second
+//! callee, and finally copies the halfword at
+//! src_rec + 102 to buf + len + 6. It returns the buffer
+//! pointer. The fourth argument is unused.
 
 #![no_std]
 
@@ -13,20 +20,31 @@ extern "C" {
 }
 
 #[no_mangle]
-pub extern "C" fn fn_082b3e56(buf: u32, src_rec: u32, word_val: u32, _a3: u32) -> u32 {
-    // Volatile accesses through the caller's buffer and
-    // record, plus the ext_ calls: the unsafe boundary,
-    // mirroring the C's access mix.
+pub extern "C" fn fn_082b3e56(buf: u32, src_rec: u32, word_val: u32, _unused3: u32) -> u32 {
+    // Volatile read of the source record's tag byte and
+    // the setup call: the unsafe boundary, as in the C.
+    // The chain binds each ext_ name to the stock callee.
     unsafe {
-        let b = core::ptr::read_volatile(src_rec.wrapping_add(4) as *const u8) as u32;
-        ext_082cf634(b, 1, 8, buf);
-        let len = core::ptr::read_volatile(buf as *const u16) as u32;
-        core::ptr::write_volatile(buf.wrapping_add(4) as *mut u32, word_val);
-        let end = buf.wrapping_add(len);
-        core::ptr::write_volatile(buf.wrapping_add(len) as *mut u8, 1);
-        ext_08309de0(end.wrapping_add(1), src_rec.wrapping_add(0x51), 5, len);
-        let h = core::ptr::read_volatile(src_rec.wrapping_add(102) as *const u16);
-        core::ptr::write_volatile(end.wrapping_add(6) as *mut u16, h);
-        buf
+        let tag = core::ptr::read_volatile(src_rec.wrapping_add(4) as *const u8) as u32;
+        ext_082cf634(tag, 1, 8, buf);
     }
+    // Volatile read of the buffer's length halfword: the
+    // unsafe boundary.
+    let len = unsafe { core::ptr::read_volatile(buf as *const u16) } as u32;
+    let end = buf.wrapping_add(len);
+    // Volatile stores into the caller's buffer and the
+    // five-byte copy call, in the C's order: the unsafe
+    // boundary.
+    unsafe {
+        core::ptr::write_volatile(buf.wrapping_add(4) as *mut u32, word_val);
+        core::ptr::write_volatile(end as *mut u8, 1);
+        ext_08309de0(end.wrapping_add(1), src_rec.wrapping_add(0x51), 5, len);
+    }
+    // Volatile halfword copy into the buffer tail: the
+    // unsafe boundary.
+    unsafe {
+        let tail = core::ptr::read_volatile(src_rec.wrapping_add(102) as *const u16);
+        core::ptr::write_volatile(end.wrapping_add(6) as *mut u16, tail);
+    }
+    buf
 }

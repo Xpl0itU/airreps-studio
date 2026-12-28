@@ -1,0 +1,20 @@
+{
+ "0x081efe60": {
+  "symbol": "fn_081efe60",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_081efe60.rs"
+ },
+ "0x0829afd0": {
+  "symbol": "fn_0829afd0",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_0829afd0.rs"
+ },
+ "0x082434b8": {
+  "symbol": "fn_082434b8",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_082434b8.rs"
+ }
+}

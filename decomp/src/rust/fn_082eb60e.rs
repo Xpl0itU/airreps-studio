@@ -1,9 +1,15 @@
-//! S865 stock function at 0x082eb60e — Rust port (Task IR)
-//! of the Task IJ3 readability rewrite in
-//! `src/app/082e/app_fn_082eb60e.c`. Behaviour transcribed
-//! statement by statement; proof is the fw-opt adjudication
-//! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR / adjudication-ir.json).
+//! S865 stock function at 0x082eb60e — Rust port (Task IR),
+//! refactored under Task IV batch 2. Original: the Task IJ3
+//! readability rewrite in `src/app/082e/app_fn_082eb60e.c`.
+//!
+//! What it does (traced from the body): asks a first callee
+//! for a level, passing count - 1. If the level is at most
+//! 8 (signed), a second callee runs on the value and
+//! value + 1 with the count. Otherwise both the value and
+//! count - 1 are shifted right by level - 8 under ARM
+//! register-shift semantics and the second callee runs on
+//! the shifted value, shifted + 1, and shifted count + 1.
+//! The second callee's result is returned on both paths.
 
 #![no_std]
 
@@ -24,18 +30,26 @@ fn lsr32(x: u32, sh: u32) -> u32 {
 }
 
 #[no_mangle]
-pub extern "C" fn fn_082eb60e(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
-    // FFI calls: the chain binds each ext_ name to the
-    // stock callee.
+pub extern "C" fn fn_082eb60e(word0: u32, value: u32, count: u32, word3: u32) -> u32 {
+    let count_m1 = count.wrapping_sub(1);
+    // FFI level call: the unsafe boundary. The chain binds
+    // each ext_ name to the stock callee.
+    let level = unsafe { ext_082eb394(count_m1, value, count, word3) };
+    if (level as i32) <= 8 {
+        // FFI tail call on the low-level path: the unsafe
+        // boundary.
+        return unsafe { ext_082eb4f2(word0, value, value.wrapping_add(1), count) };
+    }
+    let shift = level.wrapping_sub(8);
+    let shifted = lsr32(value, shift);
+    // FFI tail call on the shifted path: the unsafe
+    // boundary.
     unsafe {
-        let am1 = a2.wrapping_sub(1);
-        let v = ext_082eb394(am1, a1, a2, a3);
-        if (v as i32) <= 8 {
-            return ext_082eb4f2(a0, a1, a1.wrapping_add(1), a2);
-        }
-        let sh = v.wrapping_sub(8);
-        let hi = lsr32(a1, sh);
-        ext_082eb4f2(a0, hi, hi.wrapping_add(1),
-                     lsr32(am1, sh).wrapping_add(1))
+        ext_082eb4f2(
+            word0,
+            shifted,
+            shifted.wrapping_add(1),
+            lsr32(count_m1, shift).wrapping_add(1),
+        )
     }
 }

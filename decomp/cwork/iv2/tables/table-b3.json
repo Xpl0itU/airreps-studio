@@ -1,0 +1,189 @@
+{
+ "tool": "iv_run",
+ "rows": [
+  {
+   "address": "0x081d5808",
+   "base_symbol": "fn_081d5808",
+   "var_symbol": "fn_081d5808",
+   "size": 90,
+   "build": "gcc13@-Os",
+   "baseline_secs": 32.4,
+   "baseline": {
+    "address": "0x081d5808",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 47,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 5,
+    "blocks_covered": 5,
+    "cand_text_bytes": 122,
+    "orig_bytes": 90,
+    "secs": 26.3,
+    "secs_adjudicate": 24.4
+   }
+  },
+  {
+   "address": "0x081ff6d4",
+   "base_symbol": "fn_081ff6d4",
+   "var_symbol": "fn_081ff6d4",
+   "size": 92,
+   "build": "gcc13@-Os",
+   "baseline_secs": 1528.9,
+   "baseline": {
+    "address": "0x081ff6d4",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 104,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 10,
+    "blocks_covered": 10,
+    "cand_text_bytes": 158,
+    "orig_bytes": 92,
+    "secs": 1523.8,
+    "secs_adjudicate": 1522.2
+   }
+  },
+  {
+   "address": "0x0820c2ec",
+   "base_symbol": "fn_0820c2ec",
+   "var_symbol": "fn_0820c2ec",
+   "size": 92,
+   "build": "gcc13@-Os",
+   "baseline_secs": 127.1,
+   "baseline": {
+    "address": "0x0820c2ec",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 80,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 11,
+    "blocks_covered": 11,
+    "cand_text_bytes": 134,
+    "orig_bytes": 92,
+    "secs": 121.6,
+    "secs_adjudicate": 96.0
+   }
+  },
+  {
+   "address": "0x0821e90c",
+   "base_symbol": "fn_0821e90c",
+   "var_symbol": "fn_0821e90c",
+   "size": 88,
+   "build": "gcc13@-Os",
+   "baseline_secs": 74.6,
+   "baseline": {
+    "address": "0x0821e90c",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 103,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 3,
+    "blocks_covered": 3,
+    "cand_text_bytes": 166,
+    "orig_bytes": 88,
+    "secs": 66.7,
+    "secs_adjudicate": 65.5
+   }
+  },
+  {
+   "address": "0x0823ba54",
+   "base_symbol": "fn_0823ba54",
+   "var_symbol": "fn_0823ba54",
+   "size": 88,
+   "build": "gcc13@-Os",
+   "baseline_secs": 47.0,
+   "baseline": {
+    "address": "0x0823ba54",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 36,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 3,
+    "blocks_covered": 3,
+    "cand_text_bytes": 152,
+    "orig_bytes": 88,
+    "secs": 41.7,
+    "secs_adjudicate": 40.1
+   }
+  },
+  {
+   "address": "0x0825fa00",
+   "base_symbol": "fn_0825fa00",
+   "var_symbol": "fn_0825fa00",
+   "size": 92,
+   "build": "gcc13@-Os",
+   "baseline_secs": 202.7,
+   "baseline": {
+    "address": "0x0825fa00",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 128,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 10,
+    "blocks_covered": 10,
+    "cand_text_bytes": 154,
+    "orig_bytes": 92,
+    "secs": 195.7,
+    "secs_adjudicate": 140.2
+   }
+  },
+  {
+   "address": "0x082d5f30",
+   "base_symbol": "fn_082d5f30",
+   "var_symbol": "fn_082d5f30",
+   "size": 88,
+   "build": "gcc13@-Os",
+   "baseline_secs": 176.2,
+   "baseline": {
+    "address": "0x082d5f30",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 35,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 8,
+    "blocks_covered": 8,
+    "cand_text_bytes": 142,
+    "orig_bytes": 88,
+    "secs": 169.3,
+    "secs_adjudicate": 100.7
+   }
+  },
+  {
+   "address": "0x082d890c",
+   "base_symbol": "fn_082d890c",
+   "var_symbol": "fn_082d890c",
+   "size": 90,
+   "build": "gcc13@-Os",
+   "baseline_secs": 47.3,
+   "baseline": {
+    "address": "0x082d890c",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 28,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 8,
+    "blocks_covered": 8,
+    "cand_text_bytes": 118,
+    "orig_bytes": 90,
+    "secs": 42.8,
+    "secs_adjudicate": 35.2
+   }
+  }
+ ]
+}
