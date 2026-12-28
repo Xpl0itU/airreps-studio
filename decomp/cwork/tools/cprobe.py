@@ -44,6 +44,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import name_registry  # noqa: E402  (Task IT shared binding resolver)
+
 HERE = Path(__file__).resolve().parent
 DECOMP = HERE.parent.parent
 CWORK = DECOMP / "cwork"
@@ -220,7 +223,9 @@ def section_bytes(cfg, obj: Path, symbol: str, tag: str) -> bytes:
 
 
 def vma_bytes(cfg, obj: Path, symbol: str, addr: int, span: int, tag: str) -> bytes:
-    """Link at the real VMA; undefined symbols must be ext_<addr8>."""
+    """Link at the real VMA; undefined symbols must resolve
+    through name_registry.binding_for (the legacy ext_<addr8>
+    form, or a registered clean callee name — Task IT)."""
     r = subprocess.run([cfg["nm"], "-u", str(obj)], capture_output=True, text=True)
     assigns = []
     for line in r.stdout.splitlines():
@@ -228,10 +233,10 @@ def vma_bytes(cfg, obj: Path, symbol: str, addr: int, span: int, tag: str) -> by
         if not parts:
             continue
         sym = parts[-1]
-        m = re.fullmatch(r"ext_([0-9a-f]{8})", sym)
-        if not m:
-            raise RuntimeError(f"undefined symbol {sym} is not an ext_<addr> binding")
-        assigns.append(f"{sym} = 0x{m.group(1)};")
+        b = name_registry.binding_for(sym, addr, symbol)
+        if b is None:
+            raise RuntimeError(f"undefined symbol {sym} is not an ext_<addr> binding or a registered clean name")
+        assigns.append(b)
     script = BUILD / f"{tag}_vma.ld"
     script.write_text("\n".join(assigns) + "\nSECTIONS {\n"
                       f"  .text.{symbol} {addr:#x} : {{ *(.text.{symbol}) }}\n"
@@ -268,15 +273,17 @@ def linked_bytes(cfg, obj: Path, symbol: str, addr: int, tag: str) -> bytes:
         if not parts:
             continue
         sym = parts[-1]
-        m = re.fullmatch(r"ext_([0-9a-f]{8})", sym)
-        if m:
-            assigns.append(f"{sym} = 0x{m.group(1)};")
-        elif sym == f"func_{addr:08x}":
-            assigns.append(f"{sym} = 0x{addr:x};")
+        # Task IT: shared resolver with ft_formed._link_extract
+        # (ext_<addr> / func_ self-call / registered clean
+        # callee names).
+        b = name_registry.binding_for(sym, addr, symbol)
+        if b is not None:
+            assigns.append(b)
         else:
             raise RuntimeError(
                 f"undefined symbol {sym} is not an ext_<addr> "
-                f"binding or the record's own func_ self-call")
+                f"binding, a registered clean name, or the "
+                f"record's own func_ self-call")
     script = BUILD / f"{tag}_lnk.ld"
     script.write_text("\n".join(assigns) + "\nSECTIONS {\n"
                       f"  .text.{symbol} {addr:#x} : "

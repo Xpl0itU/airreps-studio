@@ -1,0 +1,713 @@
+{
+ "checked": 7074,
+ "diffs": [
+  {
+   "address": "0x081ca180",
+   "legacy": "fn_081ca180",
+   "patched": "scatter_copy",
+   "registry_symbol": "scatter_copy",
+   "clean_name": "scatter_copy"
+  },
+  {
+   "address": "0x081ca190",
+   "legacy": "fn_081ca190",
+   "patched": "scatter_copy",
+   "registry_symbol": "scatter_copy",
+   "clean_name": "scatter_copy"
+  },
+  {
+   "address": "0x081e4488",
+   "legacy": "fn_081e4488",
+   "patched": "ret_const_0__081e4488",
+   "registry_symbol": "ret_const_0__081e4488",
+   "clean_name": "ret_const_0_reference"
+  },
+  {
+   "address": "0x081e64c0",
+   "legacy": "fn_081e64c0",
+   "patched": "nvdm_cksum_section",
+   "registry_symbol": "nvdm_cksum_section",
+   "clean_name": "nvdm_cksum_section"
+  },
+  {
+   "address": "0x081fa390",
+   "legacy": "fn_081fa390",
+   "patched": "rhos_retry_check__081fa390",
+   "registry_symbol": "rhos_retry_check__081fa390",
+   "clean_name": "rhos_retry_check"
+  },
+  {
+   "address": "0x081fa608",
+   "legacy": "fn_081fa608",
+   "patched": "rhos_schedule__081fa608",
+   "registry_symbol": "rhos_schedule__081fa608",
+   "clean_name": "rhos_schedule"
+  },
+  {
+   "address": "0x081fae8c",
+   "legacy": "fn_081fae8c",
+   "patched": "ret_const_0__081fae8c",
+   "registry_symbol": "ret_const_0__081fae8c",
+   "clean_name": "ret_const_0_reference_2"
+  },
+  {
+   "address": "0x081fcec4",
+   "legacy": "fn_081fcec4",
+   "patched": "None",
+   "registry_symbol": "None",
+   "clean_name": "None"
+  },
+  {
+   "address": "0x081fd750",
+   "legacy": "fn_081fd750",
+   "patched": "bt_gap_le_get_local_key_by_handle",
+   "registry_symbol": "bt_gap_le_get_local_key_by_handle",
+   "clean_name": "bt_gap_le_get_local_key_by_handle"
+  },
+  {
+   "address": "0x0820145c",
+   "legacy": "fn_0820145c",
+   "patched": "bt_cm_atci_addr_internal_handler",
+   "registry_symbol": "bt_cm_atci_addr_internal_handler",
+   "clean_name": "bt_cm_atci_addr_internal_handler"
+  },
+  {
+   "address": "0x082065c0",
+   "legacy": "fn_082065c0",
+   "patched": "bt_gatts_service_get_attribute_value",
+   "registry_symbol": "bt_gatts_service_get_attribute_value",
+   "clean_name": "bt_gatts_service_get_attribute_value"
+  },
+  {
+   "address": "0x082111b0",
+   "legacy": "fn_082111b0",
+   "patched": "bt_sink_srv_hf_call_state_change",
+   "registry_symbol": "bt_sink_srv_hf_call_state_change",
+   "clean_name": "bt_sink_srv_hf_call_state_change"
+  },
+  {
+   "address": "0x08221b84",
+   "legacy": "fn_08221b84",
+   "patched": "app_fn_08221b50",
+   "registry_symbol": "app_fn_08221b50",
+   "clean_name": "app_fn_08221b50"
+  },
+  {
+   "address": "0x082341a4",
+   "legacy": "fn_082341a4",
+   "patched": "bt_power_on",
+   "registry_symbol": "bt_power_on",
+   "clean_name": "bt_power_on"
+  },
+  {
+   "address": "0x08235c6c",
+   "legacy": "fn_08235c6c",
+   "patched": "struct_init_fields__08235c6c",
+   "registry_symbol": "struct_init_fields__08235c6c",
+   "clean_name": "struct_init_fields_reference"
+  },
+  {
+   "address": "0x082423f8",
+   "legacy": "fn_082423f8",
+   "patched": "ret_const_0__082423f8",
+   "registry_symbol": "ret_const_0__082423f8",
+   "clean_name": "ret_const_0_reference_3"
+  },
+  {
+   "address": "0x0824fe24",
+   "legacy": "fn_0824fe24",
+   "patched": "volume_swipe_prompts",
+   "registry_symbol": "volume_swipe_prompts",
+   "clean_name": "volume_swipe_prompts"
+  },
+  {
+   "address": "0x0825cdb4",
+   "legacy": "fn_0825cdb4",
+   "patched": "popup_is_enabled",
+   "registry_symbol": "popup_is_enabled",
+   "clean_name": "popup_is_enabled"
+  },
+  {
+   "address": "0x08263b0c",
+   "legacy": "fn_08263b0c",
+   "patched": "apple_mode_gate",
+   "registry_symbol": "apple_mode_gate",
+   "clean_name": "apple_mode_gate"
+  },
+  {
+   "address": "0x082644f0",
+   "legacy": "fn_082644f0",
+   "patched": "rho_context_build__082644f0",
+   "registry_symbol": "rho_context_build__082644f0",
+   "clean_name": "rho_context_build"
+  },
+  {
+   "address": "0x082651f4",
+   "legacy": "fn_082651f4",
+   "patched": "gap_config_read__082651f4",
+   "registry_symbol": "gap_config_read__082651f4",
+   "clean_name": "gap_config_read"
+  },
+  {
+   "address": "0x08265624",
+   "legacy": "fn_08265624",
+   "patched": "None",
+   "registry_symbol": "None",
+   "clean_name": "None"
+  },
+  {
+   "address": "0x0826b9d4",
+   "legacy": "fn_0826b9d4",
+   "patched": "read_pair__0826b9d4",
+   "registry_symbol": "read_pair__0826b9d4",
+   "clean_name": "read_pair"
+  },
+  {
+   "address": "0x0826bd08",
+   "legacy": "fn_0826bd08",
+   "patched": "bt_hci_connection_destroy",
+   "registry_symbol": "bt_hci_connection_destroy",
+   "clean_name": "bt_hci_connection_destroy"
+  },
+  {
+   "address": "0x0826d85c",
+   "legacy": "fn_0826d85c",
+   "patched": "bt_hci_tx_send",
+   "registry_symbol": "bt_hci_tx_send",
+   "clean_name": "bt_hci_tx_send"
+  },
+  {
+   "address": "0x0826df18",
+   "legacy": "fn_0826df18",
+   "patched": "bt_hci_rho_rollback_rx_queue",
+   "registry_symbol": "bt_hci_rho_rollback_rx_queue",
+   "clean_name": "bt_hci_rho_rollback_rx_queue"
+  },
+  {
+   "address": "0x0826e2a8",
+   "legacy": "fn_0826e2a8",
+   "patched": "hci_rho_rx_enqueue__0826e2a8",
+   "registry_symbol": "hci_rho_rx_enqueue__0826e2a8",
+   "clean_name": "hci_rho_rx_enqueue"
+  },
+  {
+   "address": "0x08270a10",
+   "legacy": "fn_08270a10",
+   "patched": "app_fn_082709d4",
+   "registry_symbol": "app_fn_082709d4",
+   "clean_name": "app_fn_082709d4"
+  },
+  {
+   "address": "0x0827127c",
+   "legacy": "fn_0827127c",
+   "patched": "gap_le_conn_param_proc",
+   "registry_symbol": "gap_le_conn_param_proc",
+   "clean_name": "gap_le_conn_param_proc"
+  },
+  {
+   "address": "0x0827161c",
+   "legacy": "fn_0827161c",
+   "patched": "bt_gap_le_connection_destroy_internal",
+   "registry_symbol": "bt_gap_le_connection_destroy_internal",
+   "clean_name": "bt_gap_le_connection_destroy_internal"
+  },
+  {
+   "address": "0x0827167c",
+   "legacy": "fn_0827167c",
+   "patched": "bt_gap_le_connection_destroy",
+   "registry_symbol": "bt_gap_le_connection_destroy",
+   "clean_name": "bt_gap_le_connection_destroy"
+  },
+  {
+   "address": "0x08271b04",
+   "legacy": "fn_08271b04",
+   "patched": "gap_le_scan_param_proc",
+   "registry_symbol": "gap_le_scan_param_proc",
+   "clean_name": "gap_le_scan_param_proc"
+  },
+  {
+   "address": "0x082728c4",
+   "legacy": "fn_082728c4",
+   "patched": "bt_gap_le_read_remote_used_features_proc",
+   "registry_symbol": "bt_gap_le_read_remote_used_features_proc",
+   "clean_name": "bt_gap_le_read_remote_used_features_proc"
+  },
+  {
+   "address": "0x08272e54",
+   "legacy": "fn_08272e54",
+   "patched": "bt_gap_le_event_callback",
+   "registry_symbol": "bt_gap_le_event_callback",
+   "clean_name": "bt_gap_le_event_callback"
+  },
+  {
+   "address": "0x08273e20",
+   "legacy": "fn_08273e20",
+   "patched": "bt_gap_le_clear_adv_set",
+   "registry_symbol": "bt_gap_le_clear_adv_set",
+   "clean_name": "bt_gap_le_clear_adv_set"
+  },
+  {
+   "address": "0x08273e94",
+   "legacy": "fn_08273e94",
+   "patched": "bt_gap_le_extended_advtersing_event_proc",
+   "registry_symbol": "bt_gap_le_extended_advtersing_event_proc",
+   "clean_name": "bt_gap_le_extended_advtersing_event_proc"
+  },
+  {
+   "address": "0x08274398",
+   "legacy": "fn_08274398",
+   "patched": "bt_gap_le_destroy_packet_list",
+   "registry_symbol": "bt_gap_le_destroy_packet_list",
+   "clean_name": "bt_gap_le_destroy_packet_list"
+  },
+  {
+   "address": "0x08275274",
+   "legacy": "fn_08275274",
+   "patched": "app_fn_0827522c",
+   "registry_symbol": "app_fn_0827522c",
+   "clean_name": "app_fn_0827522c"
+  },
+  {
+   "address": "0x082752bc",
+   "legacy": "fn_082752bc",
+   "patched": "app_fn_08275298",
+   "registry_symbol": "app_fn_08275298",
+   "clean_name": "app_fn_08275298"
+  },
+  {
+   "address": "0x0827601c",
+   "legacy": "fn_0827601c",
+   "patched": "app_fn_08275ff8",
+   "registry_symbol": "app_fn_08275ff8",
+   "clean_name": "app_fn_08275ff8"
+  },
+  {
+   "address": "0x082772e0",
+   "legacy": "fn_082772e0",
+   "patched": "bt_gap_write_stored_link_key",
+   "registry_symbol": "bt_gap_write_stored_link_key",
+   "clean_name": "bt_gap_write_stored_link_key"
+  },
+  {
+   "address": "0x08277b4c",
+   "legacy": "fn_08277b4c",
+   "patched": "bt_gap_write_local_name",
+   "registry_symbol": "bt_gap_write_local_name",
+   "clean_name": "bt_gap_write_local_name"
+  },
+  {
+   "address": "0x08277e0c",
+   "legacy": "fn_08277e0c",
+   "patched": "bt_gap_send_auth_operation",
+   "registry_symbol": "bt_gap_send_auth_operation",
+   "clean_name": "bt_gap_send_auth_operation"
+  },
+  {
+   "address": "0x082789a0",
+   "legacy": "fn_082789a0",
+   "patched": "cm_rho_addr_lookup",
+   "registry_symbol": "cm_rho_addr_lookup",
+   "clean_name": "cm_rho_addr_lookup"
+  },
+  {
+   "address": "0x08279140",
+   "legacy": "fn_08279140",
+   "patched": "cm_rho_buffer_alloc",
+   "registry_symbol": "cm_rho_buffer_alloc",
+   "clean_name": "cm_rho_buffer_alloc"
+  },
+  {
+   "address": "0x0827b32c",
+   "legacy": "fn_0827b32c",
+   "patched": "bt_l2cap_signal_handle",
+   "registry_symbol": "bt_l2cap_signal_handle",
+   "clean_name": "bt_l2cap_signal_handle"
+  },
+  {
+   "address": "0x0827cbd8",
+   "legacy": "fn_0827cbd8",
+   "patched": "bt_l2cap_rho_update_context_internal",
+   "registry_symbol": "bt_l2cap_rho_update_context_internal",
+   "clean_name": "bt_l2cap_rho_update_context_internal"
+  },
+  {
+   "address": "0x0827cdac",
+   "legacy": "fn_0827cdac",
+   "patched": "bt_l2cap_rho_get_data",
+   "registry_symbol": "bt_l2cap_rho_get_data",
+   "clean_name": "bt_l2cap_rho_get_data"
+  },
+  {
+   "address": "0x0827ce58",
+   "legacy": "fn_0827ce58",
+   "patched": "bt_l2cap_rho_update_context",
+   "registry_symbol": "bt_l2cap_rho_update_context",
+   "clean_name": "bt_l2cap_rho_update_context"
+  },
+  {
+   "address": "0x08281af0",
+   "legacy": "fn_08281af0",
+   "patched": "bt_allocate_packet_with_node",
+   "registry_symbol": "bt_allocate_packet_with_node",
+   "clean_name": "bt_allocate_packet_with_node"
+  },
+  {
+   "address": "0x08282cb4",
+   "legacy": "fn_08282cb4",
+   "patched": "bt_timer_start",
+   "registry_symbol": "bt_timer_start",
+   "clean_name": "bt_timer_start"
+  },
+  {
+   "address": "0x08282e60",
+   "legacy": "fn_08282e60",
+   "patched": "bt_timer_rho_update_context",
+   "registry_symbol": "bt_timer_rho_update_context",
+   "clean_name": "bt_timer_rho_update_context"
+  },
+  {
+   "address": "0x0828329a",
+   "legacy": "fn_0828329a",
+   "patched": "ret_const_0__0828329a",
+   "registry_symbol": "ret_const_0__0828329a",
+   "clean_name": "ret_const_0_reference_4"
+  },
+  {
+   "address": "0x0828a434",
+   "legacy": "fn_0828a434",
+   "patched": "app_fn_0828a3dc",
+   "registry_symbol": "app_fn_0828a3dc",
+   "clean_name": "app_fn_0828a3dc"
+  },
+  {
+   "address": "0x0828a4e4",
+   "legacy": "fn_0828a4e4",
+   "patched": "app_fn_0828a3dc",
+   "registry_symbol": "app_fn_0828a3dc",
+   "clean_name": "app_fn_0828a3dc"
+  },
+  {
+   "address": "0x0828a4f8",
+   "legacy": "fn_0828a4f8",
+   "patched": "app_fn_0828a3dc",
+   "registry_symbol": "app_fn_0828a3dc",
+   "clean_name": "app_fn_0828a3dc"
+  },
+  {
+   "address": "0x0828a510",
+   "legacy": "fn_0828a510",
+   "patched": "app_fn_0828a3dc",
+   "registry_symbol": "app_fn_0828a3dc",
+   "clean_name": "app_fn_0828a3dc"
+  },
+  {
+   "address": "0x0828a51a",
+   "legacy": "fn_0828a51a",
+   "patched": "app_fn_0828a3dc",
+   "registry_symbol": "app_fn_0828a3dc",
+   "clean_name": "app_fn_0828a3dc"
+  },
+  {
+   "address": "0x0828a532",
+   "legacy": "fn_0828a532",
+   "patched": "app_fn_0828a3dc",
+   "registry_symbol": "app_fn_0828a3dc",
+   "clean_name": "app_fn_0828a3dc"
+  },
+  {
+   "address": "0x0828a53c",
+   "legacy": "fn_0828a53c",
+   "patched": "app_fn_0828a3dc",
+   "registry_symbol": "app_fn_0828a3dc",
+   "clean_name": "app_fn_0828a3dc"
+  },
+  {
+   "address": "0x0828a546",
+   "legacy": "fn_0828a546",
+   "patched": "app_fn_0828a3dc",
+   "registry_symbol": "app_fn_0828a3dc",
+   "clean_name": "app_fn_0828a3dc"
+  },
+  {
+   "address": "0x0828a550",
+   "legacy": "fn_0828a550",
+   "patched": "app_fn_0828a3dc",
+   "registry_symbol": "app_fn_0828a3dc",
+   "clean_name": "app_fn_0828a3dc"
+  },
+  {
+   "address": "0x0828a55a",
+   "legacy": "fn_0828a55a",
+   "patched": "app_fn_0828a3dc",
+   "registry_symbol": "app_fn_0828a3dc",
+   "clean_name": "app_fn_0828a3dc"
+  },
+  {
+   "address": "0x0828a56c",
+   "legacy": "fn_0828a56c",
+   "patched": "app_fn_0828a3dc",
+   "registry_symbol": "app_fn_0828a3dc",
+   "clean_name": "app_fn_0828a3dc"
+  },
+  {
+   "address": "0x0828a57e",
+   "legacy": "fn_0828a57e",
+   "patched": "app_fn_0828a3dc",
+   "registry_symbol": "app_fn_0828a3dc",
+   "clean_name": "app_fn_0828a3dc"
+  },
+  {
+   "address": "0x0828a588",
+   "legacy": "fn_0828a588",
+   "patched": "app_fn_0828a3dc",
+   "registry_symbol": "app_fn_0828a3dc",
+   "clean_name": "app_fn_0828a3dc"
+  },
+  {
+   "address": "0x0828a5a0",
+   "legacy": "fn_0828a5a0",
+   "patched": "app_fn_0828a3dc",
+   "registry_symbol": "app_fn_0828a3dc",
+   "clean_name": "app_fn_0828a3dc"
+  },
+  {
+   "address": "0x0828a5b8",
+   "legacy": "fn_0828a5b8",
+   "patched": "app_fn_0828a3dc",
+   "registry_symbol": "app_fn_0828a3dc",
+   "clean_name": "app_fn_0828a3dc"
+  },
+  {
+   "address": "0x0828a5d0",
+   "legacy": "fn_0828a5d0",
+   "patched": "app_fn_0828a3dc",
+   "registry_symbol": "app_fn_0828a3dc",
+   "clean_name": "app_fn_0828a3dc"
+  },
+  {
+   "address": "0x0828a5da",
+   "legacy": "fn_0828a5da",
+   "patched": "app_fn_0828a3dc",
+   "registry_symbol": "app_fn_0828a3dc",
+   "clean_name": "app_fn_0828a3dc"
+  },
+  {
+   "address": "0x0828a61e",
+   "legacy": "fn_0828a61e",
+   "patched": "app_fn_0828a3dc",
+   "registry_symbol": "app_fn_0828a3dc",
+   "clean_name": "app_fn_0828a3dc"
+  },
+  {
+   "address": "0x0828a636",
+   "legacy": "fn_0828a636",
+   "patched": "app_fn_0828a3dc",
+   "registry_symbol": "app_fn_0828a3dc",
+   "clean_name": "app_fn_0828a3dc"
+  },
+  {
+   "address": "0x0828a64e",
+   "legacy": "fn_0828a64e",
+   "patched": "app_fn_0828a3dc",
+   "registry_symbol": "app_fn_0828a3dc",
+   "clean_name": "app_fn_0828a3dc"
+  },
+  {
+   "address": "0x0828a670",
+   "legacy": "fn_0828a670",
+   "patched": "app_fn_0828a3dc",
+   "registry_symbol": "app_fn_0828a3dc",
+   "clean_name": "app_fn_0828a3dc"
+  },
+  {
+   "address": "0x0828a6ae",
+   "legacy": "fn_0828a6ae",
+   "patched": "app_fn_0828a3dc",
+   "registry_symbol": "app_fn_0828a3dc",
+   "clean_name": "app_fn_0828a3dc"
+  },
+  {
+   "address": "0x0828a6c6",
+   "legacy": "fn_0828a6c6",
+   "patched": "app_fn_0828a3dc",
+   "registry_symbol": "app_fn_0828a3dc",
+   "clean_name": "app_fn_0828a3dc"
+  },
+  {
+   "address": "0x0828a6dc",
+   "legacy": "fn_0828a6dc",
+   "patched": "app_fn_0828a3dc",
+   "registry_symbol": "app_fn_0828a3dc",
+   "clean_name": "app_fn_0828a3dc"
+  },
+  {
+   "address": "0x0828a74c",
+   "legacy": "fn_0828a74c",
+   "patched": "app_fn_0828a3dc",
+   "registry_symbol": "app_fn_0828a3dc",
+   "clean_name": "app_fn_0828a3dc"
+  },
+  {
+   "address": "0x0828bc24",
+   "legacy": "fn_0828bc24",
+   "patched": "bt_hfp_util_free_channel",
+   "registry_symbol": "bt_hfp_util_free_channel",
+   "clean_name": "bt_hfp_util_free_channel"
+  },
+  {
+   "address": "0x0828bc80",
+   "legacy": "fn_0828bc80",
+   "patched": "bt_hfp_util_alloc_channel",
+   "registry_symbol": "bt_hfp_util_alloc_channel",
+   "clean_name": "bt_hfp_util_alloc_channel"
+  },
+  {
+   "address": "0x0828d568",
+   "legacy": "fn_0828d568",
+   "patched": "bt_hsp_rho_update_context",
+   "registry_symbol": "bt_hsp_rho_update_context",
+   "clean_name": "bt_hsp_rho_update_context"
+  },
+  {
+   "address": "0x0828d724",
+   "legacy": "fn_0828d724",
+   "patched": "bt_a2dp_allocate_memory",
+   "registry_symbol": "bt_a2dp_allocate_memory",
+   "clean_name": "bt_a2dp_allocate_memory"
+  },
+  {
+   "address": "0x0828d7dc",
+   "legacy": "fn_0828d7dc",
+   "patched": "bt_a2dp_remove_a2dp_node",
+   "registry_symbol": "bt_a2dp_remove_a2dp_node",
+   "clean_name": "bt_a2dp_remove_a2dp_node"
+  },
+  {
+   "address": "0x0829179c",
+   "legacy": "fn_0829179c",
+   "patched": "app_fn_08291764",
+   "registry_symbol": "app_fn_08291764",
+   "clean_name": "app_fn_08291764"
+  },
+  {
+   "address": "0x08291a60",
+   "legacy": "fn_08291a60",
+   "patched": "leaf_cbz_ldrh_asr_and__08291a60",
+   "registry_symbol": "leaf_cbz_ldrh_asr_and__08291a60",
+   "clean_name": "leaf_cbz_ldrh_asr_and"
+  },
+  {
+   "address": "0x0829271c",
+   "legacy": "fn_0829271c",
+   "patched": "rho_data_forward",
+   "registry_symbol": "rho_data_forward",
+   "clean_name": "rho_data_forward"
+  },
+  {
+   "address": "0x082953b0",
+   "legacy": "fn_082953b0",
+   "patched": "bt_aws_mce_allocate_channel",
+   "registry_symbol": "bt_aws_mce_allocate_channel",
+   "clean_name": "bt_aws_mce_allocate_channel"
+  },
+  {
+   "address": "0x082953fc",
+   "legacy": "fn_082953fc",
+   "patched": "aws_mce_peer_addr_equal__082953fc",
+   "registry_symbol": "aws_mce_peer_addr_equal__082953fc",
+   "clean_name": "aws_mce_peer_addr_equal"
+  },
+  {
+   "address": "0x08295454",
+   "legacy": "fn_08295454",
+   "patched": "bt_aws_mce_free_channel",
+   "registry_symbol": "bt_aws_mce_free_channel",
+   "clean_name": "bt_aws_mce_free_channel"
+  },
+  {
+   "address": "0x0829548c",
+   "legacy": "fn_0829548c",
+   "patched": "aws_mce_context_reset__0829548c",
+   "registry_symbol": "aws_mce_context_reset__0829548c",
+   "clean_name": "aws_mce_context_reset"
+  },
+  {
+   "address": "0x082961d6",
+   "legacy": "fn_082961d6",
+   "patched": "ret_const_0__082961d6",
+   "registry_symbol": "ret_const_0__082961d6",
+   "clean_name": "ret_const_0_reference_5"
+  },
+  {
+   "address": "0x082d4834",
+   "legacy": "fn_082d4834",
+   "patched": "app_fn_082d447c",
+   "registry_symbol": "app_fn_082d447c",
+   "clean_name": "app_fn_082d447c"
+  },
+  {
+   "address": "0x082d4838",
+   "legacy": "fn_082d4838",
+   "patched": "app_fn_082d447c",
+   "registry_symbol": "app_fn_082d447c",
+   "clean_name": "app_fn_082d447c"
+  },
+  {
+   "address": "0x082d483c",
+   "legacy": "fn_082d483c",
+   "patched": "app_fn_082d447c",
+   "registry_symbol": "app_fn_082d447c",
+   "clean_name": "app_fn_082d447c"
+  },
+  {
+   "address": "0x082d5528",
+   "legacy": "fn_082d5528",
+   "patched": "default_bt_a2dp_sink_vendor_frame_size_parser",
+   "registry_symbol": "default_bt_a2dp_sink_vendor_frame_size_parser",
+   "clean_name": "default_bt_a2dp_sink_vendor_frame_size_parser"
+  },
+  {
+   "address": "0x082d5550",
+   "legacy": "fn_082d5550",
+   "patched": "default_bt_a2dp_sink_vendor_frame_size_parser",
+   "registry_symbol": "default_bt_a2dp_sink_vendor_frame_size_parser",
+   "clean_name": "default_bt_a2dp_sink_vendor_frame_size_parser"
+  },
+  {
+   "address": "0x08303ab0",
+   "legacy": "fn_08303ab0",
+   "patched": "leaf_vmov_bic_vmov_bx__08303ab0",
+   "registry_symbol": "leaf_vmov_bic_vmov_bx__08303ab0",
+   "clean_name": "leaf_vmov_bic_vmov_bx"
+  },
+  {
+   "address": "0x083046e8",
+   "legacy": "fn_083046e8",
+   "patched": "leaf_vsqrt.f32_bx__083046e8",
+   "registry_symbol": "leaf_vsqrt.f32_bx__083046e8",
+   "clean_name": "leaf_vsqrt.f32_bx__083046e8"
+  },
+  {
+   "address": "0x0831bc3e",
+   "legacy": "fn_0831bc3e",
+   "patched": "leaf_push_lsls_cmp_ldrh__0831bbaa",
+   "registry_symbol": "leaf_push_lsls_cmp_ldrh__0831bbaa",
+   "clean_name": "leaf_push_lsls_cmp_ldrh"
+  },
+  {
+   "address": "0x0833d9d2",
+   "legacy": "fn_0833d9d2",
+   "patched": "field32_store_off0x10__0833d9d2",
+   "registry_symbol": "field32_store_off0x10__0833d9d2",
+   "clean_name": "field32_store_off0x10"
+  },
+  {
+   "address": "0x08342fe0",
+   "legacy": "fn_08342fe0",
+   "patched": "None",
+   "registry_symbol": "None",
+   "clean_name": "None"
+  }
+ ],
+ "legacy_real_symbol_diffs": []
+}

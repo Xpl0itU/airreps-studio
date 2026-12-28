@@ -153,6 +153,33 @@ def adjudicate_sized(addr_s, prior, img, md, size, trace=None):
             if _m2.group(1).endswith(f"_{addr:08x}"):
                 symbol = _m2.group(1)
                 break
+    # Task IT: the name registry (cleanup/name-registry.json)
+    # is authoritative when it covers this record. The
+    # registered symbol wins when the source defines it (the
+    # unmigrated tree); the registered clean name wins when
+    # the source defines that instead (a migrated source).
+    # Anything else keeps the text derivation above — and a
+    # symbol the source does not actually define still fails
+    # loudly at section extraction, never verdicts.
+    _nr = None
+    try:
+        import name_registry as _nr
+    except Exception:
+        _nr = None
+    if _nr is not None:
+        # A present-but-corrupt registry raises here, loudly
+        # (name_registry's contract); a missing one returns
+        # None and the text derivation stands.
+        _ent = _nr.entry_for(addr)
+        if _ent is not None:
+            try:
+                _defs = _nr.definition_names(src)
+            except Exception:
+                _defs = set()
+            if _ent["symbol"] in _defs:
+                symbol = _ent["symbol"]
+            elif _ent["clean_name"] in _defs:
+                symbol = _ent["clean_name"]
     cand = compile_candidate(cfg, src, opt, symbol, addr, size,
                              f"ft_{symbol}_{cname}")
     struct = derive(addr, size, img)

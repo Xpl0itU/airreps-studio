@@ -1827,15 +1827,18 @@ def _link_extract(cfg, obj, symbol, addr, span, tag, base):
         if not parts:
             continue
         sym = parts[-1]
-        m = _re.fullmatch(r"ext_([0-9a-f]{8})", sym)
-        if m:
-            assigns.append(f"{sym} = 0x{m.group(1)};")
-        elif sym == f"func_{addr:08x}":
-            assigns.append(f"{sym} = 0x{addr:x};")
+        # Task IT: one shared resolver (name_registry) — the
+        # legacy ext_<addr> / func_ self-call forms plus
+        # registered clean callee names.
+        import name_registry as _nr
+        _b = _nr.binding_for(sym, addr, symbol)
+        if _b is not None:
+            assigns.append(_b)
         else:
             raise RuntimeError(
                 f"undefined symbol {sym} is not an ext_<addr> "
-                f"binding or the record's own func_ self-call")
+                f"binding, a registered clean name, or the "
+                f"record's own func_ self-call")
     build = cprobe.BUILD
     script = build / f"{tag}_vma.ld"
     # Task HE: the candidate's own read-only data sections
