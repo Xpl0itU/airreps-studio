@@ -105,9 +105,11 @@ active set at snapshot, 8 whose sources were already removed) =
 | chain-refusal class (left fn_) | 2 |
 
 Of the 94 gated keeps, 16 more were claimed by Task IR3 between
-gating and staging (C source removed, Rust port staged by IR3), so
-**78 application renames landed in the tree**, plus the 3 proof
-renames = **81 records renamed**. All 94 gated renames were exact
+gating and staging (C source removed, Rust port staged by IR3),
+and 2 more (0x0821480c, 0x0828ca60) were found at the commit step
+to have been removed by a committed Task IR4 checkpoint
+(84bafac8), so **76 application renames landed in the tree**, plus
+the 3 proof renames = **79 records renamed**. All 94 gated renames were exact
 holds — zero figure mismatches, zero gate discards
 (`app-out-{a,c,d}.json`, `app-verdicts.json`). The 41 records
 claimed by IR2/IR3 were skipped per the concurrency rule, never
@@ -115,14 +117,14 @@ fought over; several were independently given near-identical names
 by the Rust tranches (e.g. first_set_bit__08364062,
 clamp_value__082d591c), which cross-validates the standard.
 
-**Coverage.** Of the 485 rewritten records: 81 renamed by IS
-(16.7%); 41 named by IS but landed by the Rust tranches instead;
+**Coverage.** Of the 485 rewritten records: 79 renamed by IS
+(16.3%); 43 named by IS but landed by the Rust tranches instead;
 89 reviewed and left fn_ (87 insufficient evidence + 2
 chain-refusal); 244 eligible but unreviewed (review stopped at the
 cap); 30 ineligible at snapshot. Of the 211 records IS examined,
 122 (57.8%) carried enough evidence for a real name.
 
-**Callers.** The final 81 renamed records have 82 distinct
+**Callers.** The final 79 renamed records have 81 distinct
 C-record callers via ext_ bindings (recounted from the tree after
 staging). The caller run queued 80 callers of the renamed set as
 it stood before the IR2/IR3 claims (callers in running tranche
@@ -134,8 +136,8 @@ source is untouched by IS, a pre-existing chain-shape observation
 of the recipe class, not a rename effect), and 7 not run (the run
 was terminated after the daemon stalled 24 minutes on caller
 0x0834f110 under multi-tranche contention; the remaining 6 were
-behind it). Of the 73 baselined, 64 call at least one of the final
-81 renamed records; the other 9 call only records the Rust
+behind it). Of the 73 baselined, 63 call at least one of the final
+79 renamed records; the other 10 call only records the Rust
 tranches claimed before staging — the caller-class evidence
 covers both groups identically, since no caller source or binding
 depends on the callee's entry name. No caller source changed (all
@@ -152,10 +154,10 @@ were transient.
 
 ## 4. Deliverables
 
-- 81 renamed sources in `decomp/src/` (file and entry renamed).
-- `decomp/cleanup/rename-map-s865.json`: 902 entries (821 FG2 +
-  81 IS); `rename-map-s865.md`: standard addendum appended.
-- `decomp/cwork/adjudication-is.json`: 81 PROMOTE-restatements
+- 79 renamed sources in `decomp/src/` (file and entry renamed).
+- `decomp/cleanup/rename-map-s865.json`: 900 entries (821 FG2 +
+  79 IS); `rename-map-s865.md`: standard addendum appended.
+- `decomp/cwork/adjudication-is.json`: 79 PROMOTE-restatements
   (one per renamed record; no caller rows — no caller source
   changed, by the cprobe ABI argument in §1).
 - Artefacts in `decomp/cwork/is/`: decisions.json (every naming
@@ -172,10 +174,11 @@ were transient.
   exactly (comparable, failures, blocks, .text bytes).
 - (b) Counts re-derived from raw files: population 485, eligible
   455, reviewed 208, outcomes 94 + 25 + 87 + 2 = 208, staged 78 +
-  3 = 81, payload rows 81, map entries 902 — all recomputed from
+  3 = 79, payload rows 79, map entries 900 — all recomputed from
   the artefacts (`coverage.json`), not carried from prose.
-- (c) Staged sources syntax-checked as a set: all 81 renamed
-  sources pass `arm-none-eabi-gcc -fsyntax-only` under BOTH
+- (c) Staged sources syntax-checked as a set: all 81
+  candidate renamed sources (the 79 staged + the 2 dropped at the
+  commit step) pass `arm-none-eabi-gcc -fsyntax-only` under BOTH
   gcc 13.2.1 and gcc 15.2.1, zero failures.
 - (d) Name scrub: the maintainer's personal name appears 0 times
   across the staged sources, the payload, decisions.json and the
@@ -185,7 +188,7 @@ were transient.
   `"confinement_pass": true`, built sha256
   `3996c307f25244d30b1203a457f44abb0a5c29f3b6bf5d3087e59e3e681a2148`
   — identical to the pre-IS build (verified, not assumed: none of
-  the 81 renamed records is segment-placed per
+  the renamed records is segment-placed per
   size-ledger-s865.json).
 
 IS changes no census form: every payload row is a PROMOTE
