@@ -1,0 +1,20 @@
+{
+ "0x081f8a20": {
+  "symbol": "fn_081f8a20",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_081f8a20.rs"
+ },
+ "0x08361334": {
+  "symbol": "fn_08361334",
+  "understanding": "partial",
+  "unsafe_blocks": 4,
+  "file": "fn_08361334.rs"
+ },
+ "0x081e7d04": {
+  "symbol": "fn_081e7d04",
+  "understanding": "partial",
+  "unsafe_blocks": 3,
+  "file": "fn_081e7d04.rs"
+ }
+}
