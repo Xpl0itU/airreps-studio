@@ -1,0 +1,92 @@
+{
+ "0x081ec024": {
+  "file": "list_find_node_by_probe__081ec024.rs",
+  "symbol": "list_find_node_by_probe__081ec024",
+  "understanding": "full",
+  "unsafe_blocks": 1
+ },
+ "0x081ec070": {
+  "file": "fn_081ec070.rs",
+  "symbol": "fn_081ec070",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ },
+ "0x081f2e9c": {
+  "file": "fn_081f2e9c.rs",
+  "symbol": "fn_081f2e9c",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ },
+ "0x081fd3f4": {
+  "file": "fn_081fd3f4.rs",
+  "symbol": "fn_081fd3f4",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ },
+ "0x08244bec": {
+  "file": "indexed_byte_bit7_update__08244bec.rs",
+  "symbol": "indexed_byte_bit7_update__08244bec",
+  "understanding": "full",
+  "unsafe_blocks": 1
+ },
+ "0x08245a30": {
+  "file": "fn_08245a30.rs",
+  "symbol": "fn_08245a30",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ },
+ "0x082867b0": {
+  "file": "fn_082867b0.rs",
+  "symbol": "fn_082867b0",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ },
+ "0x0828f704": {
+  "file": "fn_0828f704.rs",
+  "symbol": "fn_0828f704",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ },
+ "0x082a0fe0": {
+  "file": "fn_082a0fe0.rs",
+  "symbol": "fn_082a0fe0",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ },
+ "0x082a5d48": {
+  "file": "fn_082a5d48.rs",
+  "symbol": "fn_082a5d48",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ },
+ "0x082b99c8": {
+  "file": "fn_082b99c8.rs",
+  "symbol": "fn_082b99c8",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ },
+ "0x082c5d40": {
+  "file": "state_byte_step__082c5d40.rs",
+  "symbol": "state_byte_step__082c5d40",
+  "understanding": "full",
+  "unsafe_blocks": 1
+ },
+ "0x082de19c": {
+  "file": "fn_082de19c.rs",
+  "symbol": "fn_082de19c",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ },
+ "0x082e8c66": {
+  "file": "copy_strided_word_pairs__082e8c66.rs",
+  "symbol": "copy_strided_word_pairs__082e8c66",
+  "understanding": "full",
+  "unsafe_blocks": 1
+ },
+ "0x083610fc": {
+  "file": "fn_083610fc.rs",
+  "symbol": "fn_083610fc",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ }
+}
