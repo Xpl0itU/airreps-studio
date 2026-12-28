@@ -860,7 +860,7 @@ export class DemoTransport implements ByteTransport {
     out[3] = 0xea;
     odv.setUint32(4, addr, true);
     if (addr === 0x0046f000) {
-      out.set(enc.encode("ROFS"), 8);
+      out.set(new TextEncoder().encode("ROFS"), 8);
     }
     return out;
   }
