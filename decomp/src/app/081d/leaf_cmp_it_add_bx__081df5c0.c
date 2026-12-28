@@ -1,23 +1,22 @@
 /*
- * Conversion proof (Task CV, 2026-12-14): C-byte — byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1
- * Proof tools: decomp/cwork/tools/ae2_probe.py; record: decomp/cwork/results-residue-full.json.
- * leaf_cmp_it_add_bx__081df5c0 — S865 CM4 image, flash 0x081DF5C0, 12 bytes.
- * Module: unassigned [unassigned]. Names registry: names.json.
- * Candidate generated externally (Freebuff batch 1) from the original disassembly and proof-gated by Task CV; candidate source: decomp/cwork/residue/fn_081df5c0__081df5c0.c.
+ * leaf_cmp_it_add_bx__081df5c0 — S865 stock function at 0x081DF5C0.
  *
- * Original disassembly:
- *   cmp.w r0, #0x10000000
- *   it lo
- *   addlo.w r0, r0, #-0x80000000
- *   bx lr
+ * Task IJ7 (2026-12-28) readability rewrite of the shipped
+ * C-byte source, under the maintainer's direction of
+ * 2026-12-28 to rewrite the C-byte population too: the byte
+ * identity the shipped source held is relinquished for
+ * readability. Proven by fw-opt formed adjudication at the
+ * C-semantic tier (RESULTS-IJ7 / adjudication-ij7.json).
+ *
+ * Adds 0x80000000 to value when it is below 0x10000000; returns the result.
  */
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t leaf_cmp_it_add_bx__081df5c0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t leaf_cmp_it_add_bx__081df5c0(uint32_t value, uint32_t a1, uint32_t a2, uint32_t a3)
 {
-    if (a0 < 0x10000000u) {
-        a0 = a0 + 0x80000000u;
+    if (value < 0x10000000u) {
+        value = value + 0x80000000u;
     }
-    return a0;
+    return value;
 }

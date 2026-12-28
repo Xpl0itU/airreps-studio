@@ -1,48 +1,36 @@
 /*
- * Conversion proof (Task CX, 2026-12-14): C-byte — byte-identical: gcc13@-Os, gcc13@-O1, gcc15@-Os, gcc15@-O1
- * Proof tools: decomp/cwork/tools/ae2_probe.py; record: decomp/cwork/results-residue2-full.json.
- * word_copy_loop__0820c1ae — S865 CM4 image, flash 0x0820C1AE, 22 bytes.
- * Module: unassigned [unassigned]. Names registry: names.json.
- * Candidate generated externally (Freebuff batch 2) from the original disassembly and proof-gated by Task CX; candidate source: decomp/cwork/residue2/fn_0820c1ae__0820c1ae.c.
+ * word_copy_loop__0820c1ae — S865 stock function at 0x0820C1AE.
  *
- * Original disassembly:
- *   cmp r2, #1
- *   bne .L820c1bc_0820c1ae
- *   .L820c1b2_0820c1ae:
- *   mov r3, r0
- *   ldr r0, [r0]
- *   cmp r0, #0
- *   bne .L820c1b2_0820c1ae
- *   mov r0, r3
- *   .L820c1bc_0820c1ae:
- *   ldr r3, [r0]
- *   str r3, [r1]
- *   str r1, [r0]
- *   bx lr
+ * Task IJ7 (2026-12-28) readability rewrite of the shipped
+ * C-byte source, under the maintainer's direction of
+ * 2026-12-28 to rewrite the C-byte population too: the byte
+ * identity the shipped source held is relinquished for
+ * readability. Proven by fw-opt formed adjudication at the
+ * C-semantic tier (RESULTS-IJ7 / adjudication-ij7.json).
+ *
+ * Appends node to the word-linked list at head: when walk_flag is 1 it first walks to the tail node; the node takes the tail's old link word and the tail links to it; returns the tail.
  */
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t word_copy_loop__0820c1ae(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t word_copy_loop__0820c1ae(uint32_t head, uint32_t node, uint32_t walk_flag, uint32_t a3)
 {
-    uint32_t r0 = a0;
-    uint32_t r3;
+    uint32_t tail = head;
 
-    if (a2 != 1) {
-        goto L820c1bc_0820c1ae;
+    if (walk_flag == 1) {
+        uint32_t cur = head;
+
+        for (;;) {
+            uint32_t next = *(uint32_t *)((uint8_t *)(uintptr_t)cur + 0);
+
+            if (next == 0) {
+                tail = cur;
+                break;
+            }
+            cur = next;
+        }
     }
-
-L820c1b2_0820c1ae:
-    r3 = r0;
-    r0 = *(uint32_t *)((uint8_t *)(uintptr_t)r0 + 0);
-    if (r0 != 0) {
-        goto L820c1b2_0820c1ae;
-    }
-    r0 = r3;
-
-L820c1bc_0820c1ae:
-    r3 = *(uint32_t *)((uint8_t *)(uintptr_t)r0 + 0);
-    *(uint32_t *)((uint8_t *)(uintptr_t)a1 + 0) = r3;
-    *(uint32_t *)((uint8_t *)(uintptr_t)r0 + 0) = a1;
-    return r0;
+    *(uint32_t *)((uint8_t *)(uintptr_t)node + 0) = *(uint32_t *)((uint8_t *)(uintptr_t)tail + 0);
+    *(uint32_t *)((uint8_t *)(uintptr_t)tail + 0) = node;
+    return tail;
 }

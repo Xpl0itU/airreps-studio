@@ -18,7 +18,8 @@ for fn in sorted(glob.glob(os.path.join(IJ5, 'base-table-*.json'))) + \
 if os.path.exists(os.path.join(D, 'driver-base.json')):
     db = json.load(open(os.path.join(D, 'driver-base.json')))
     for a, e in db.items():
-        base[a] = {'address': a, 'baseline': e['baseline'], 'build': e['build']}
+        if 'baseline' in e:
+            base[a] = {'address': a, 'baseline': e['baseline'], 'build': e['build']}
 var = {}
 for fn in sorted(glob.glob(os.path.join(D, 'driver-var-*.json'))):
     var.update(json.load(open(fn)))

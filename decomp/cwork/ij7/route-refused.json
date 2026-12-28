@@ -1,0 +1,14 @@
+[
+ {
+  "address": "0x08274398",
+  "reason": "entry signature outside the chain's derivation forms: void fn with struct-pointer parameter (void bt_gap_le_destroy_packet_list(struct le_packet_list *)); driver route: section .text.fn_08274398 empty after VMA link; binary route job base-job-h produced no row"
+ },
+ {
+  "address": "0x0828bc24",
+  "reason": "entry signature outside the chain's derivation forms: int fn with void* parameter (int bt_hfp_util_free_channel(void *)); driver route: section .text.fn_0828bc24 empty after VMA link; binary route job base-job-h produced no row"
+ },
+ {
+  "address": "0x08238184",
+  "reason": "llvm-et@-Os build: the driver route's standing config passes GCC-only flags clang rejects (-fno-isolate-erroneous-paths-dereference); binary route job base-job-h produced no row"
+ }
+]

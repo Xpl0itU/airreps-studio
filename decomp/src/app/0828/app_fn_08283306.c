@@ -1,15 +1,14 @@
 /*
- * Conversion proof (Task CX, 2026-12-14): C-byte — byte-identical: gcc13@-Os, gcc13@-O1, gcc15@-Os, gcc15@-O1
- * Proof tools: decomp/cwork/tools/ae2_probe.py; record: decomp/cwork/results-residue2-full.json.
- * app_fn_08283306 — S865 CM4 image, flash 0x08283306, 10 bytes.
- * Module: unassigned [unassigned]. Names registry: names.json.
- * Candidate generated externally (Freebuff batch 2) from the original disassembly and proof-gated by Task CX; candidate source: decomp/cwork/residue2/fn_08283306__08283306.c.
+ * app_fn_08283306 — S865 stock function at 0x08283306.
  *
- * Original disassembly:
- *   push {r3, lr}
- *   bl ext_081fc6ec
- *   movs r0, #0
- *   pop {r3, pc}
+ * Task IJ7 (2026-12-28) readability rewrite of the shipped
+ * C-byte source, under the maintainer's direction of
+ * 2026-12-28 to rewrite the C-byte population too: the byte
+ * identity the shipped source held is relinquished for
+ * readability. Proven by fw-opt formed adjudication at the
+ * C-semantic tier (RESULTS-IJ7 / adjudication-ij7.json).
+ *
+ * Calls ext_081fc6ec with all four arguments, discards its result and returns 0.
  */
 #include <stdint.h>
 #include <stddef.h>

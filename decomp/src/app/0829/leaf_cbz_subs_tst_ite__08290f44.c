@@ -1,38 +1,22 @@
 /*
- * Conversion proof (Task CX, 2026-12-14): C-byte — byte-identical: gcc13@-Os, gcc15@-Os
- * Proof tools: decomp/cwork/tools/ae2_probe.py; record: decomp/cwork/results-residue2-full.json.
- * leaf_cbz_subs_tst_ite__08290f44 — S865 CM4 image, flash 0x08290F44, 14 bytes.
- * Module: unassigned [unassigned]. Names registry: names.json.
- * Candidate generated externally (Freebuff batch 2) from the original disassembly and proof-gated by Task CX; candidate source: decomp/cwork/residue2/fn_08290f44__08290f44.c.
+ * leaf_cbz_subs_tst_ite__08290f44 — S865 stock function at 0x08290F44.
  *
- * Original disassembly:
- *   cbz r0, .L8290f50_08290f44
- *   subs r3, r0, #1
- *   tst r3, r0
- *   ite eq
- *   moveq r0, #1
- *   movne r0, #0
- *   .L8290f50_08290f44:
- *   bx lr
+ * Task IJ7 (2026-12-28) readability rewrite of the shipped
+ * C-byte source, under the maintainer's direction of
+ * 2026-12-28 to rewrite the C-byte population too: the byte
+ * identity the shipped source held is relinquished for
+ * readability. Proven by fw-opt formed adjudication at the
+ * C-semantic tier (RESULTS-IJ7 / adjudication-ij7.json).
+ *
+ * Returns value unchanged when it is 0; else returns 1 when value is a power of two, else 0.
  */
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t leaf_cbz_subs_tst_ite__08290f44(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t leaf_cbz_subs_tst_ite__08290f44(uint32_t value, uint32_t a1, uint32_t a2, uint32_t a3)
 {
-    uint32_t r0 = a0;
-    uint32_t r3;
-
-    if (r0 == 0) {
-        goto L8290f50_08290f44;
+    if (value == 0) {
+        return value;
     }
-    r3 = r0 - 1;
-    if ((r3 & r0) == 0) {
-        r0 = 1;
-    } else {
-        r0 = 0;
-    }
-
-L8290f50_08290f44:
-    return r0;
+    return ((value - 1) & value) == 0 ? 1u : 0u;
 }

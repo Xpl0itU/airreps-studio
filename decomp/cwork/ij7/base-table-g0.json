@@ -1,0 +1,1 @@
+{"complete":false,"error":"0x08274398: no entry definition found in src/app/0827/bt_gap_le_destroy_packet_list__08274398.c","rows":[],"segment_baseline":{"built_sha256":"3996c307f25244d30b1203a457f44abb0a5c29f3b6bf5d3087e59e3e681a2148","confinement_pass":true},"self_check":false,"tool":"fw-opt"}

@@ -1,21 +1,20 @@
 /*
- * Conversion proof (Task CX, 2026-12-14): C-byte — byte-identical: gcc15@-Os
- * Proof tools: decomp/cwork/tools/ae2_probe.py; record: decomp/cwork/results-residue2-full.json.
- * field16_store_off0x18__08235cd2 — S865 CM4 image, flash 0x08235CD2, 6 bytes.
- * Module: unassigned [unassigned]. Names registry: names.json.
- * Candidate generated externally (Freebuff batch 2) from the original disassembly and proof-gated by Task CX; candidate source: decomp/cwork/residue2/fn_08235cd2__08235cd2.c.
+ * field16_store_off0x18__08235cd2 — S865 stock function at 0x08235CD2.
  *
- * Original disassembly:
- *   movs r3, #0
- *   strh r3, [r0, #0x18]
- *   bx lr
+ * Task IJ7 (2026-12-28) readability rewrite of the shipped
+ * C-byte source, under the maintainer's direction of
+ * 2026-12-28 to rewrite the C-byte population too: the byte
+ * identity the shipped source held is relinquished for
+ * readability. Proven by fw-opt formed adjudication at the
+ * C-semantic tier (RESULTS-IJ7 / adjudication-ij7.json).
+ *
+ * Stores halfword 0 at obj+0x18; returns obj.
  */
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t field16_store_off0x18__08235cd2(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t field16_store_off0x18__08235cd2(uint32_t obj, uint32_t a1, uint32_t a2, uint32_t a3)
 {
-    uint32_t r3 = 0;
-    *(uint16_t *)((uint8_t *)(uintptr_t)a0 + 0x18) = (uint16_t)r3;
-    return a0;
+    *(uint16_t *)((uint8_t *)(uintptr_t)obj + 0x18) = (uint16_t)0;
+    return obj;
 }

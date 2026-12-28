@@ -1,0 +1,8 @@
+{
+ "comment": "Task IJ7 absent-record verification via binary route",
+ "records": [
+  {"address": "0x08274398", "build": "gcc13@-Os"},
+  {"address": "0x0828bc24", "build": "gcc13@-Os"},
+  {"address": "0x08238184", "build": "llvm-et@-Os"}
+ ]
+}

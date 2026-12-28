@@ -1,39 +1,25 @@
 /*
- * Conversion proof (Task CX, 2026-12-14): C-byte — byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1, clang-sys@-Os, llvm-et@-Os
- * Proof tools: decomp/cwork/tools/ae2_probe.py; record: decomp/cwork/results-residue2-full.json.
- * leaf_cbz_strb_cbz_lsrs__08251a5c — S865 CM4 image, flash 0x08251A5C, 12 bytes.
- * Module: unassigned [unassigned]. Names registry: names.json.
- * Candidate generated externally (Freebuff batch 2) from the original disassembly and proof-gated by Task CX; candidate source: decomp/cwork/residue2/fn_08251a5c__08251a5c.c.
+ * leaf_cbz_strb_cbz_lsrs__08251a5c — S865 stock function at 0x08251A5C.
  *
- * Original disassembly:
- *   cbz r0, .L8251a60_08251a5c
- *   strb r2, [r0]
- *   .L8251a60_08251a5c:
- *   cbz r1, .L8251a66_08251a5c
- *   lsrs r2, r2, #8
- *   strb r2, [r1]
- *   .L8251a66_08251a5c:
- *   bx lr
+ * Task IJ7 (2026-12-28) readability rewrite of the shipped
+ * C-byte source, under the maintainer's direction of
+ * 2026-12-28 to rewrite the C-byte population too: the byte
+ * identity the shipped source held is relinquished for
+ * readability. Proven by fw-opt formed adjudication at the
+ * C-semantic tier (RESULTS-IJ7 / adjudication-ij7.json).
+ *
+ * Stores the low byte of value at dst_lo (when non-null) and the second byte at dst_hi (when non-null); returns dst_lo.
  */
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t leaf_cbz_strb_cbz_lsrs__08251a5c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t leaf_cbz_strb_cbz_lsrs__08251a5c(uint32_t dst_lo, uint32_t dst_hi, uint32_t value, uint32_t a3)
 {
-    uint32_t r2 = a2;
-
-    if (a0 == 0) {
-        goto L8251a60_08251a5c;
+    if (dst_lo != 0) {
+        *(uint8_t *)((uint8_t *)(uintptr_t)dst_lo + 0) = (uint8_t)value;
     }
-    *(uint8_t *)((uint8_t *)(uintptr_t)a0 + 0) = (uint8_t)r2;
-
-L8251a60_08251a5c:
-    if (a1 == 0) {
-        goto L8251a66_08251a5c;
+    if (dst_hi != 0) {
+        *(uint8_t *)((uint8_t *)(uintptr_t)dst_hi + 0) = (uint8_t)(value >> 8);
     }
-    r2 = r2 >> 8;
-    *(uint8_t *)((uint8_t *)(uintptr_t)a1 + 0) = (uint8_t)r2;
-
-L8251a66_08251a5c:
-    return a0;
+    return dst_lo;
 }

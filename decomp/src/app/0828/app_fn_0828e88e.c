@@ -1,32 +1,30 @@
 /*
- * app_fn_0828e88e -- S865 stock function at 0x0828E88E.
+ * fn_0828e88e — S865 stock function at 0x0828E88E.
  *
- * C conversion (Task FR, 2026-12-20) -- promoted to C-byte:
- * the candidate compiles byte-identical to the stock body
- * (gcc13@-Os, gcc13@-O1, gcc15@-Os, gcc15@-O1; ae2_probe byte ladder across GCC 13.2.1 /
- * GCC 15.2.1 / system clang / LLVM-ET 19.1.5 at
- * -Os/-O2/-O1/-O0, fresh Task FR run, 2026-12-20).
- * Candidate generated locally by tools/gen_band.py (nat backend);
- * source of record for the proof is
- * cwork/fp-band1/nat/fn_0828e88e__0828e88e.c.
+ * Task IJ7 (2026-12-28) readability rewrite of the shipped
+ * C-byte source, under the maintainer's direction of
+ * 2026-12-28 to rewrite the C-byte population too: the byte
+ * identity the shipped source held is relinquished for
+ * readability. Proven by fw-opt formed adjudication at the
+ * C-semantic tier (RESULTS-IJ7 / adjudication-ij7.json).
+ *
+ * If the halfword at src is 0, returns out unchanged; else writes a 4-byte header at out (4, 2, low nibble of the byte at src, bits 8-11 of the halfword) and returns out+4.
  */
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t fn_0828e88e(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t fn_0828e88e(uint32_t out, uint32_t src, uint32_t a2, uint32_t a3)
 {
-    uint32_t t1;
-    uint32_t t2;
-    uint32_t t3;
-    t1 = *(uint16_t *)(((uint8_t *)(uintptr_t)a1));
-    if (t1 == 0) {
-        return a0;
+    uint32_t word = *(uint16_t *)((uint8_t *)(uintptr_t)src);
+
+    if (word == 0) {
+        return out;
     }
-    *(uint8_t *)(((uint8_t *)(uintptr_t)a0)) = (uint8_t)0x00000004u;
-    *(uint8_t *)(((uint8_t *)(uintptr_t)a0 + 1)) = (uint8_t)0x00000002u;
-    t2 = *(uint8_t *)(((uint8_t *)(uintptr_t)a1));
-    *(uint8_t *)(((uint8_t *)(uintptr_t)a0 + 2)) = (uint8_t)(t2 & 0x0000000Fu);
-    t3 = *(uint16_t *)(((uint8_t *)(uintptr_t)a1));
-    *(uint8_t *)(((uint8_t *)(uintptr_t)a0 + 3)) = (uint8_t)((t3 >> 8) & 0x0000000Fu);
-    return (a0 + 0x00000004u);
+    *(uint8_t *)((uint8_t *)(uintptr_t)out) = (uint8_t)0x00000004u;
+    *(uint8_t *)((uint8_t *)(uintptr_t)out + 1) = (uint8_t)0x00000002u;
+    *(uint8_t *)((uint8_t *)(uintptr_t)out + 2) =
+        (uint8_t)(*(uint8_t *)((uint8_t *)(uintptr_t)src) & 0x0000000Fu);
+    *(uint8_t *)((uint8_t *)(uintptr_t)out + 3) =
+        (uint8_t)((*(uint16_t *)((uint8_t *)(uintptr_t)src) >> 8) & 0x0000000Fu);
+    return (out + 0x00000004u);
 }
