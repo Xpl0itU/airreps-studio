@@ -1,58 +1,33 @@
 /*
- * app_fn_082ddf38 -- S865 stock function at 0x082DDF38.
+ * app_fn_082DDF38 -- S865 stock function at 0x082ddf38.
  *
- * C conversion (Task FR, 2026-12-20) -- promoted to C-semantic
- * under the no-assembly rule. Acceptance is behavioural
- * equivalence on the emulator differential runner, NOT byte
- * identity.
- * Proof (ae2_probe ladder + verify_band coverage adjudication,
- * fresh Task FR run, 2026-12-20): byte ladder across GCC
- * 13.2.1 / GCC 15.2.1 / system clang / LLVM-ET 19.1.5 at
- * -Os/-O2/-O1/-O0 (no byte-identical build); semantic PASS
- * (gcc13@-Os, 32 seeded cases, probe) and
- * extended differential PASS (128 seeded cases); block
- * coverage 1/1 (full).
- * Candidate generated locally by tools/gen_band.py (sim backend);
- * source of record for the proof is
- * cwork/fp-band1/sim/fn_082ddf38__082ddf38.c.
+ * Task IJ4 (2026-12-28) readability rewrite of the shipped
+ * gen_band register-machine render: behaviour transcribed
+ * block by block. The render touches no frame slot, so no
+ * frame is retained. Three derived pointers are stored
+ * into eight slots of the table at 0x04025B98; the return
+ * value is the entry a0, unchanged.
+ * Proof is the fw-opt adjudication of this source (see
+ * RESULTS-IJ4 / adjudication-ij4.json).
  */
 #include <stdint.h>
 #include <stddef.h>
 
 uint32_t fn_082ddf38(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
-    uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
-    uint32_t r4 = 0;
-    uint32_t r5 = 0;
-    uint32_t r6 = 0;
-    uint32_t r7 = 0;
-    uint32_t r8 = 0;
-    uint32_t r9 = 0;
-    uint32_t r10 = 0;
-    uint32_t r11 = 0;
-    uint32_t r12 = 0;
-    uint32_t lr_ = 0, _res = 0;
-    uintptr_t _ea = 0; (void)_ea;
-    int fN = 0, fZ = 0, fC = 0, fV = 0;
-    int fpN = 0, fpZ = 0, fpC = 0, fpV = 0;
-    uint8_t _frame[2048];
-    for (volatile uint8_t *_p = _frame; _p < _frame + 1024; _p++) *_p = 0;
-    (void)_frame; (void)lr_;
-    goto L082ddf38;
-L082ddf38:
-    r3 = 0x04025B98u;
-    r2 = r3 + 0x00000E9Cu;
-    *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r3 + 3740)) = (uint32_t)r2;
-    *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r3 + 3744)) = (uint32_t)r2;
-    r2 = r3 + 0x00000E94u;
-    r1 = r3 + 0x00000E04u;
-    *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r3 + 3588)) = (uint32_t)r2;
-    *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r3 + 3664)) = (uint32_t)r2;
-    r2 = r3 + 0x00000E4Cu;
-    *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r3 + 3736)) = (uint32_t)r1;
-    *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r3 + 3660)) = (uint32_t)r1;
-    *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r3 + 3592)) = (uint32_t)r2;
-    *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r3 + 3732)) = (uint32_t)r2;
-    return r0;
-    return r0;
+    (void)a1; (void)a2; (void)a3;
+    uint32_t base = 0x04025B98u;
+    uint32_t p1 = base + 0x00000E9Cu;
+    *(volatile uint32_t *)((uint8_t *)(uintptr_t)base + 3740) = p1;
+    *(volatile uint32_t *)((uint8_t *)(uintptr_t)base + 3744) = p1;
+    uint32_t p2 = base + 0x00000E94u;
+    uint32_t q = base + 0x00000E04u;
+    *(volatile uint32_t *)((uint8_t *)(uintptr_t)base + 3588) = p2;
+    *(volatile uint32_t *)((uint8_t *)(uintptr_t)base + 3664) = p2;
+    uint32_t p3 = base + 0x00000E4Cu;
+    *(volatile uint32_t *)((uint8_t *)(uintptr_t)base + 3736) = q;
+    *(volatile uint32_t *)((uint8_t *)(uintptr_t)base + 3660) = q;
+    *(volatile uint32_t *)((uint8_t *)(uintptr_t)base + 3592) = p3;
+    *(volatile uint32_t *)((uint8_t *)(uintptr_t)base + 3732) = p3;
+    return a0;
 }

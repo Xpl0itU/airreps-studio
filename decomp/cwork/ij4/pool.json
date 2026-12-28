@@ -1,0 +1,1192 @@
+[
+ {
+  "address": "0x081d26bc",
+  "src": "src/app/081d/app_fn_081d26bc.c",
+  "size": 452,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x083536a4",
+  "src": "src/app/0835/app_fn_083536a4.c",
+  "size": 266,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081e5678",
+  "src": "src/app/081e/app_fn_081e5678.c",
+  "size": 270,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0822d1fc",
+  "src": "src/app/0822/app_fn_0822d1fc.c",
+  "size": 454,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081d9e5c",
+  "src": "src/app/081d/app_fn_081d9e5c.c",
+  "size": 516,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081fb48a",
+  "src": "src/app/081f/app_fn_081fb48a.c",
+  "size": 338,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082d93dc",
+  "src": "src/app/082d/app_fn_082d93dc.c",
+  "size": 314,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081d6a90",
+  "src": "src/app/081d/app_fn_081d6a90.c",
+  "size": 118,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08251c2c",
+  "src": "src/app/0825/app_fn_08251c2c.c",
+  "size": 104,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0835b994",
+  "src": "src/app/0835/app_fn_0835b994.c",
+  "size": 118,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0830816a",
+  "src": "src/app/0830/app_fn_0830816a.c",
+  "size": 182,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x083610fc",
+  "src": "src/app/0836/app_fn_083610fc.c",
+  "size": 220,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08355214",
+  "src": "src/app/0835/app_fn_08355214.c",
+  "size": 106,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08257b20",
+  "src": "src/app/0825/app_fn_08257b20.c",
+  "size": 180,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082b8adc",
+  "src": "src/app/082b/app_fn_082b8adc.c",
+  "size": 216,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081dd528",
+  "src": "src/app/081d/app_fn_081dd528.c",
+  "size": 184,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0821c274",
+  "src": "src/app/0821/app_fn_0821c274.c",
+  "size": 100,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08274d3c",
+  "src": "src/app/0827/app_fn_08274d3c.c",
+  "size": 162,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082156e4",
+  "src": "src/app/0821/app_fn_082156e4.c",
+  "size": 170,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082110e0",
+  "src": "src/app/0821/app_fn_082110e0.c",
+  "size": 114,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0825fb04",
+  "src": "src/app/0825/app_fn_0825fb04.c",
+  "size": 102,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082ade88",
+  "src": "src/app/082a/app_fn_082ade88.c",
+  "size": 124,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08226990",
+  "src": "src/app/0822/app_fn_08226990.c",
+  "size": 148,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082369f8",
+  "src": "src/app/0823/app_fn_082369f8.c",
+  "size": 104,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08210f54",
+  "src": "src/app/0821/app_fn_08210f54.c",
+  "size": 98,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0827d2b4",
+  "src": "src/app/0827/app_fn_0827d2b4.c",
+  "size": 132,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081e4fc8",
+  "src": "src/app/081e/app_fn_081e4fc8.c",
+  "size": 202,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082d4914",
+  "src": "src/app/082d/app_fn_082d4914.c",
+  "size": 124,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0823ed18",
+  "src": "src/app/0823/app_fn_0823ed18.c",
+  "size": 148,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082b0c40",
+  "src": "src/app/082b/app_fn_082b0c40.c",
+  "size": 138,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082fd8c8",
+  "src": "src/app/082f/app_fn_082fd8c8.c",
+  "size": 138,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082de19c",
+  "src": "src/app/082d/app_fn_082de19c.c",
+  "size": 146,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08263814",
+  "src": "src/app/0826/app_fn_08263814.c",
+  "size": 200,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08360c94",
+  "src": "src/app/0836/app_fn_08360c94.c",
+  "size": 244,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0822c2b4",
+  "src": "src/app/0822/app_fn_0822c2b4.c",
+  "size": 196,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082c0948",
+  "src": "src/app/082c/app_fn_082c0948.c",
+  "size": 184,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082bef30",
+  "src": "src/app/082b/app_fn_082bef30.c",
+  "size": 152,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08228ea0",
+  "src": "src/app/0822/app_fn_08228ea0.c",
+  "size": 102,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082dc472",
+  "src": "src/app/082d/app_fn_082dc472.c",
+  "size": 122,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081e7abc",
+  "src": "src/app/081e/app_fn_081e7abc.c",
+  "size": 158,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081fdbc8",
+  "src": "src/app/081f/app_fn_081fdbc8.c",
+  "size": 132,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082cac18",
+  "src": "src/app/082c/app_fn_082cac18.c",
+  "size": 192,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082f7fec",
+  "src": "src/app/082f/app_fn_082f7fec.c",
+  "size": 152,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081dece0",
+  "src": "src/app/081d/app_fn_081dece0.c",
+  "size": 138,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0833cd94",
+  "src": "src/app/0833/app_fn_0833cd94.c",
+  "size": 184,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0820c6c8",
+  "src": "src/app/0820/app_fn_0820c6c8.c",
+  "size": 104,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0823920c",
+  "src": "src/app/0823/app_fn_0823920c.c",
+  "size": 108,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0836382c",
+  "src": "src/app/0836/app_fn_0836382c.c",
+  "size": 170,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082dc4ec",
+  "src": "src/app/082d/app_fn_082dc4ec.c",
+  "size": 238,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082edba0",
+  "src": "src/app/082e/app_fn_082edba0.c",
+  "size": 200,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082433ca",
+  "src": "src/app/0824/app_fn_082433ca.c",
+  "size": 108,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08204fc4",
+  "src": "src/app/0820/app_fn_08204fc4.c",
+  "size": 144,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08279960",
+  "src": "src/app/0827/app_fn_08279960.c",
+  "size": 194,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08363000",
+  "src": "src/app/0836/app_fn_08363000.c",
+  "size": 228,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08233944",
+  "src": "src/app/0823/app_fn_08233944.c",
+  "size": 110,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0820e358",
+  "src": "src/app/0820/app_fn_0820e358.c",
+  "size": 96,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08262a68",
+  "src": "src/app/0826/app_fn_08262a68.c",
+  "size": 62,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08294bc0",
+  "src": "src/app/0829/app_fn_08294bc0.c",
+  "size": 58,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0825a42c",
+  "src": "src/app/0825/app_fn_0825a42c.c",
+  "size": 74,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08256e44",
+  "src": "src/app/0825/app_fn_08256e44.c",
+  "size": 40,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081e7d04",
+  "src": "src/app/081e/app_fn_081e7d04.c",
+  "size": 72,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0827db50",
+  "src": "src/app/0827/app_fn_0827db50.c",
+  "size": 68,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081f41bc",
+  "src": "src/app/081f/app_fn_081f41bc.c",
+  "size": 80,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082131d4",
+  "src": "src/app/0821/app_fn_082131d4.c",
+  "size": 62,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08282f68",
+  "src": "src/app/0828/app_fn_08282f68.c",
+  "size": 64,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082e8c66",
+  "src": "src/app/082e/app_fn_082e8c66.c",
+  "size": 40,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08362708",
+  "src": "src/app/0836/app_fn_08362708.c",
+  "size": 66,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0823ca1c",
+  "src": "src/app/0823/app_fn_0823ca1c.c",
+  "size": 74,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0833cfc4",
+  "src": "src/app/0833/app_fn_0833cfc4.c",
+  "size": 92,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081fd3f4",
+  "src": "src/app/081f/app_fn_081fd3f4.c",
+  "size": 48,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082a026c",
+  "src": "src/app/082a/app_fn_082a026c.c",
+  "size": 92,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0826369c",
+  "src": "src/app/0826/app_fn_0826369c.c",
+  "size": 76,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x083633b4",
+  "src": "src/app/0836/app_fn_083633b4.c",
+  "size": 94,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082821ec",
+  "src": "src/app/0828/app_fn_082821ec.c",
+  "size": 88,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0835c4fc",
+  "src": "src/app/0835/app_fn_0835c4fc.c",
+  "size": 40,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082b8484",
+  "src": "src/app/082b/app_fn_082b8484.c",
+  "size": 42,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08346da8",
+  "src": "src/app/0834/app_fn_08346da8.c",
+  "size": 72,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082abf16",
+  "src": "src/app/082a/app_fn_082abf16.c",
+  "size": 54,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0821fd24",
+  "src": "src/app/0821/app_fn_0821fd24.c",
+  "size": 68,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0836248c",
+  "src": "src/app/0836/app_fn_0836248c.c",
+  "size": 40,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0820c2ec",
+  "src": "src/app/0820/app_fn_0820c2ec.c",
+  "size": 92,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081fc234",
+  "src": "src/app/081f/app_fn_081fc234.c",
+  "size": 50,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0829fe1c",
+  "src": "src/app/0829/app_fn_0829fe1c.c",
+  "size": 64,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082034c8",
+  "src": "src/app/0820/app_fn_082034c8.c",
+  "size": 86,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0835e2b0",
+  "src": "src/app/0835/app_fn_0835e2b0.c",
+  "size": 50,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081f2e9c",
+  "src": "src/app/081f/app_fn_081f2e9c.c",
+  "size": 96,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082840a4",
+  "src": "src/app/0828/app_fn_082840a4.c",
+  "size": 64,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081ec024",
+  "src": "src/app/081e/app_fn_081ec024.c",
+  "size": 42,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081ccde0",
+  "src": "src/app/081c/app_fn_081ccde0.c",
+  "size": 42,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082704d0",
+  "src": "src/app/0827/app_fn_082704d0.c",
+  "size": 50,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082bb9d0",
+  "src": "src/app/082b/app_fn_082bb9d0.c",
+  "size": 72,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x083056c4",
+  "src": "src/app/0830/app_fn_083056c4.c",
+  "size": 52,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08218f68",
+  "src": "src/app/0821/app_fn_08218f68.c",
+  "size": 76,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081f46e4",
+  "src": "src/app/081f/app_fn_081f46e4.c",
+  "size": 40,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082e28c4",
+  "src": "src/app/082e/app_fn_082e28c4.c",
+  "size": 54,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081f9894",
+  "src": "src/app/081f/app_fn_081f9894.c",
+  "size": 68,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08233574",
+  "src": "src/app/0823/app_fn_08233574.c",
+  "size": 50,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082aeb40",
+  "src": "src/app/082a/app_fn_082aeb40.c",
+  "size": 50,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0829ed10",
+  "src": "src/app/0829/app_fn_0829ed10.c",
+  "size": 88,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0825a4d0",
+  "src": "src/app/0825/app_fn_0825a4d0.c",
+  "size": 44,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082a9d28",
+  "src": "src/app/082a/app_fn_082a9d28.c",
+  "size": 56,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08361c0c",
+  "src": "src/app/0836/app_fn_08361c0c.c",
+  "size": 76,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082b30e2",
+  "src": "src/app/082b/app_fn_082b30e2.c",
+  "size": 84,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081ddc9c",
+  "src": "src/app/081d/app_fn_081ddc9c.c",
+  "size": 50,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08255fd8",
+  "src": "src/app/0825/app_fn_08255fd8.c",
+  "size": 78,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0829cbf8",
+  "src": "src/app/0829/app_fn_0829cbf8.c",
+  "size": 72,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082b4a98",
+  "src": "src/app/082b/app_fn_082b4a98.c",
+  "size": 56,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08209d9c",
+  "src": "src/app/0820/app_fn_08209d9c.c",
+  "size": 64,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082a0158",
+  "src": "src/app/082a/app_fn_082a0158.c",
+  "size": 92,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082b8f64",
+  "src": "src/app/082b/app_fn_082b8f64.c",
+  "size": 78,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081faf6c",
+  "src": "src/app/081f/app_fn_081faf6c.c",
+  "size": 40,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08257594",
+  "src": "src/app/0825/app_fn_08257594.c",
+  "size": 70,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082cc010",
+  "src": "src/app/082c/app_fn_082cc010.c",
+  "size": 40,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08297efc",
+  "src": "src/app/0829/app_fn_08297efc.c",
+  "size": 60,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082ddb98",
+  "src": "src/app/082d/app_fn_082ddb98.c",
+  "size": 40,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082b5b2c",
+  "src": "src/app/082b/app_fn_082b5b2c.c",
+  "size": 60,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082b8a94",
+  "src": "src/app/082b/app_fn_082b8a94.c",
+  "size": 60,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0825fa8c",
+  "src": "src/app/0825/app_fn_0825fa8c.c",
+  "size": 94,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082045e0",
+  "src": "src/app/0820/app_fn_082045e0.c",
+  "size": 88,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082abfb8",
+  "src": "src/app/082a/app_fn_082abfb8.c",
+  "size": 44,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0834ab7c",
+  "src": "src/app/0834/app_fn_0834ab7c.c",
+  "size": 72,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082b09b8",
+  "src": "src/app/082b/app_fn_082b09b8.c",
+  "size": 44,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081fcb3c",
+  "src": "src/app/081f/app_fn_081fcb3c.c",
+  "size": 52,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082a7b70",
+  "src": "src/app/082a/app_fn_082a7b70.c",
+  "size": 50,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082b17f0",
+  "src": "src/app/082b/app_fn_082b17f0.c",
+  "size": 40,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082d52e8",
+  "src": "src/app/082d/app_fn_082d52e8.c",
+  "size": 46,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0836258c",
+  "src": "src/app/0836/app_fn_0836258c.c",
+  "size": 56,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08271cdc",
+  "src": "src/app/0827/app_fn_08271cdc.c",
+  "size": 68,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08364062",
+  "src": "src/app/0836/app_fn_08364062.c",
+  "size": 50,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082864c4",
+  "src": "src/app/0828/app_fn_082864c4.c",
+  "size": 54,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0827b290",
+  "src": "src/app/0827/app_fn_0827b290.c",
+  "size": 56,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082cab84",
+  "src": "src/app/082c/app_fn_082cab84.c",
+  "size": 42,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082434b8",
+  "src": "src/app/0824/app_fn_082434b8.c",
+  "size": 46,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081fb3b6",
+  "src": "src/app/081f/app_fn_081fb3b6.c",
+  "size": 50,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08245604",
+  "src": "src/app/0824/app_fn_08245604.c",
+  "size": 74,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081cb26c",
+  "src": "src/app/081c/app_fn_081cb26c.c",
+  "size": 82,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082b2024",
+  "src": "src/app/082b/app_fn_082b2024.c",
+  "size": 84,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08222f38",
+  "src": "src/app/0822/app_fn_08222f38.c",
+  "size": 84,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08217578",
+  "src": "src/app/0821/app_fn_08217578.c",
+  "size": 62,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0828662c",
+  "src": "src/app/0828/app_fn_0828662c.c",
+  "size": 54,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082a9cf8",
+  "src": "src/app/082a/app_fn_082a9cf8.c",
+  "size": 46,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081fcaa4",
+  "src": "src/app/081f/app_fn_081fcaa4.c",
+  "size": 88,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08236466",
+  "src": "src/app/0823/app_fn_08236466.c",
+  "size": 82,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082b19cc",
+  "src": "src/app/082b/app_fn_082b19cc.c",
+  "size": 60,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08212aac",
+  "src": "src/app/0821/app_fn_08212aac.c",
+  "size": 84,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082aebb0",
+  "src": "src/app/082a/app_fn_082aebb0.c",
+  "size": 70,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082e53e4",
+  "src": "src/app/082e/app_fn_082e53e4.c",
+  "size": 58,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08212870",
+  "src": "src/app/0821/app_fn_08212870.c",
+  "size": 48,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08249534",
+  "src": "src/app/0824/app_fn_08249534.c",
+  "size": 78,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08239004",
+  "src": "src/app/0823/app_fn_08239004.c",
+  "size": 42,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081ce3d8",
+  "src": "src/app/081c/app_fn_081ce3d8.c",
+  "size": 74,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081fc368",
+  "src": "src/app/081f/app_fn_081fc368.c",
+  "size": 72,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082a2fcc",
+  "src": "src/app/082a/app_fn_082a2fcc.c",
+  "size": 66,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08243fe0",
+  "src": "src/app/0824/app_fn_08243fe0.c",
+  "size": 46,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081f7e14",
+  "src": "src/app/081f/app_fn_081f7e14.c",
+  "size": 40,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082225e8",
+  "src": "src/app/0822/app_fn_082225e8.c",
+  "size": 86,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081ebba8",
+  "src": "src/app/081e/app_fn_081ebba8.c",
+  "size": 86,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082b29dc",
+  "src": "src/app/082b/app_fn_082b29dc.c",
+  "size": 60,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08271984",
+  "src": "src/app/0827/app_fn_08271984.c",
+  "size": 84,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082b9a88",
+  "src": "src/app/082b/app_fn_082b9a88.c",
+  "size": 80,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x0820357c",
+  "src": "src/app/0820/app_fn_0820357c.c",
+  "size": 48,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082b7a9c",
+  "src": "src/app/082b/app_fn_082b7a9c.c",
+  "size": 56,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082e2660",
+  "src": "src/app/082e/app_fn_082e2660.c",
+  "size": 52,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081f1be0",
+  "src": "src/app/081f/app_fn_081f1be0.c",
+  "size": 56,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08218a54",
+  "src": "src/app/0821/app_fn_08218a54.c",
+  "size": 64,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x082ce492",
+  "src": "src/app/082c/app_fn_082ce492.c",
+  "size": 42,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x08265ce4",
+  "src": "src/app/0826/app_fn_08265ce4.c",
+  "size": 56,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081f3004",
+  "src": "src/app/081f/app_fn_081f3004.c",
+  "size": 56,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081d075a",
+  "src": "src/app/081d/app_fn_081d075a.c",
+  "size": 42,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ },
+ {
+  "address": "0x081dd9d4",
+  "src": "src/app/081d/app_fn_081dd9d4.c",
+  "size": 94,
+  "build": "gcc13@-Os",
+  "cls": "regsim"
+ }
+]
