@@ -1,122 +1,36 @@
 /*
- * app_fn_08230bc2 -- S865 stock function at 0x08230BC2.
+ * app_fn_08230BC2 -- S865 stock function at 0x08230bc2.
  *
- * C conversion (Task FR, 2026-12-20) -- promoted to C-semantic
- * under the no-assembly rule. Acceptance is behavioural
- * equivalence on the emulator differential runner, NOT byte
- * identity.
- * Proof (ae2_probe ladder + verify_band coverage adjudication,
- * fresh Task FR run, 2026-12-20): byte ladder across GCC
- * 13.2.1 / GCC 15.2.1 / system clang / LLVM-ET 19.1.5 at
- * -Os/-O2/-O1/-O0 (no byte-identical build); semantic PASS
- * (gcc13@-Os, 32 seeded cases, probe) and
- * extended differential PASS (128 seeded cases); block
- * coverage 9/9 (full). Steering: directed cases covered the blocks the standard sweep missed; every steered case strict-compared equal.
- * Candidate generated locally by tools/gen_band.py (sim backend);
- * source of record for the proof is
- * cwork/fp-band1/sim/fn_08230bc2__08230bc2.c.
+ * Task IJ6 (2026-12-28) readability rewrite of the shipped
+ * gen_band register-machine render: behaviour transcribed
+ * block by block. The render's frame spill slots are dead,
+ * so no frame is retained. A decimal parser: it reads a1
+ * digits from the string at a0, weighting each digit by
+ * 10^(remaining-1) and accumulating; a non-digit byte
+ * (after the -0x30, low-byte > 9 test) returns 0.
+ * Proof is the fw-opt adjudication of this source (see
+ * RESULTS-IJ6 / adjudication-ij6.json).
  */
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t fn_08230bc2(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t fn_08230bc2(uint32_t str, uint32_t ndigits, uint32_t arg2, uint32_t arg3)
 {
-    uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
-    uint32_t r4 = 0;
-    uint32_t r5 = 0;
-    uint32_t r6 = 0;
-    uint32_t r7 = 0;
-    uint32_t r8 = 0;
-    uint32_t r9 = 0;
-    uint32_t r10 = 0;
-    uint32_t r11 = 0;
-    uint32_t r12 = 0;
-    uint32_t lr_ = 0, _res = 0;
-    uintptr_t _ea = 0; (void)_ea;
-    int fN = 0, fZ = 0, fC = 0, fV = 0;
-    int fpN = 0, fpZ = 0, fpC = 0, fpV = 0;
-    uint8_t _frame[2048];
-    for (volatile uint8_t *_p = _frame; _p < _frame + 1024; _p++) *_p = 0;
-    (void)_frame; (void)lr_;
-    goto L08230bc2;
-L08230bc2:
-    *(uint32_t *)(_frame + 1012) = r4;
-    *(uint32_t *)(_frame + 1016) = r5;
-    *(uint32_t *)(_frame + 1020) = lr_;
-    { int64_t _d = (int64_t)(r0) - (0x00000001u);
-      _res = (uint32_t)_d; fC = (_d >= 0);
-      fV = (int)((((r0) ^ (0x00000001u)) & ((r0) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r2 = _res;
-    { int64_t _d = (int64_t)(r1) - (0x00000001u);
-      _res = (uint32_t)_d; fC = (_d >= 0);
-      fV = (int)((((r1) ^ (0x00000001u)) & ((r1) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r1 = _res;
-    r0 = 0x00000000u;
-    _res = r0;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r5 = 0x0000000Au;
-    _res = r5;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-L08230bcc:
-    { uint64_t _s = (uint64_t)(r1) + (0x00000001u);
-      _res = (uint32_t)_s; fC = (int)((_s >> 32) & 1u);
-      fV = (int)((((r1) ^ _res) & ((0x00000001u) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r3 = _res;
-    if (!fZ) goto L08230bd2;
-L08230bd0:
-    r4 = *(uint32_t *)(_frame + 1012);
-    r5 = *(uint32_t *)(_frame + 1016);
-    return r0;
-L08230bd2:
-    _ea = (uintptr_t)(((uint8_t *)(uintptr_t)r2 + 1));
-    r3 = *(volatile uint8_t *)(((uint8_t *)_ea));
-    r2 = (uint32_t)_ea;
-    { int64_t _d = (int64_t)(r3) - (0x00000030u);
-      _res = (uint32_t)_d; fC = (_d >= 0);
-      fV = (int)((((r3) ^ (0x00000030u)) & ((r3) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r3 = _res;
-    r4 = r3 & 0xFFu;
-    { int64_t _d = (int64_t)(r4) - (0x00000009u);
-      _res = (uint32_t)_d; fC = (_d >= 0);
-      fV = (int)((((r4) ^ (0x00000009u)) & ((r4) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    if ((fC && !fZ)) goto L08230bf0;
-L08230bde:
-    r4 = 0x00000000u;
-    _res = r4;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-L08230be0:
-    { int64_t _d = (int64_t)(r4) - (r1);
-      _res = (uint32_t)_d; fC = (_d >= 0);
-      fV = (int)((((r4) ^ (r1)) & ((r4) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    if (!fC) goto L08230bea;
-L08230be4:
-    r0 = r0 + r3;
-    { int64_t _d = (int64_t)(r1) - (0x00000001u);
-      _res = (uint32_t)_d; fC = (_d >= 0);
-      fV = (int)((((r1) ^ (0x00000001u)) & ((r1) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r1 = _res;
-    goto L08230bcc;
-L08230bea:
-    r3 = r5 * r3;
-    _res = r3;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    { uint64_t _s = (uint64_t)(r4) + (0x00000001u);
-      _res = (uint32_t)_s; fC = (int)((_s >> 32) & 1u);
-      fV = (int)((((r4) ^ _res) & ((0x00000001u) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r4 = _res;
-    goto L08230be0;
-L08230bf0:
-    r0 = 0x00000000u;
-    _res = r0;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    goto L08230bd0;
-    return r0;
+    (void)arg2; (void)arg3;
+    uint32_t p = str - 1;
+    uint32_t lim = ndigits - 1;
+    uint32_t acc = 0;
+    for (;;) {
+        if (lim + 1 == 0)
+            return acc;
+        p += 1;
+        uint32_t d = *(volatile uint8_t *)(uintptr_t)p - 0x30u;
+        if ((d & 0xFFu) > 9u)
+            return 0;
+        uint32_t t = d;
+        for (uint32_t k = 0; k < lim; k++)
+            t *= 10u;
+        acc += t;
+        lim -= 1;
+    }
 }
