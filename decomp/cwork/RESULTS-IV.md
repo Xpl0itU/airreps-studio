@@ -117,10 +117,11 @@ configuration (thumbv7em-none-eabi, opt-level=s,
 panic=abort); per-object nm audit of all 50: the only
 defined text symbol is the entry symbol, undefined
 surface ⊆ the record's `ext_` callees — 0 violations.
-The set-wide `make rust` run is recorded separately in
-the run log (it covers other tranches' in-flight files;
-the 50-file audit above is the operative check for this
-batch, run with the Makefile's exact flags).
+The set-wide `make rust` also completed clean after the
+batch landed ("rust: all ports compile", run with the
+toolchain path passed explicitly — plain `make rust`
+fails in this shell only because `rustc` is not on PATH,
+a pre-existing environment fact, not a port defect).
 (d) Name scrub: 0 matches for the maintainer's personal
 name across all IV artefacts and touched sources.
 (e) Confinement: `build_segment.py --model 865
