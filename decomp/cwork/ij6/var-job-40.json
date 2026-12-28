@@ -1,0 +1,15 @@
+{
+ "comment": "Task IJ6 variant batch 40",
+ "records": [
+  {
+   "address": "0x082475f8",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij6/variants/0x082475f8.c"
+  },
+  {
+   "address": "0x08209444",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij6/variants/0x08209444.c"
+  }
+ ]
+}
