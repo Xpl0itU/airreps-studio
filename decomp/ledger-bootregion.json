@@ -6470,12 +6470,10 @@
    "address": 134236672,
    "byte_compare": "exact (source bytes vs the corrected re-capture; every byte capture-exact)",
    "c_conversion": {
-    "by": "Task CE",
-    "date": "2026-12-14",
-    "form": "C-semantic",
-    "proof": "semantic PASS (gcc13@-Os, call-stubbing runner): 112 seeded cases (0 skipped): AAPCS registers + non-stack memory identical (call-stubbed model; steering contributed via 2 plan(s)); full block coverage 6/6; frame-private stack bytes differed in 112 case(s) (not gated, band model); frame-address caveat: r0 is the function's own frame address on both sides, constant orig-cand delta 0x418 (verify_band model)",
-    "results": "decomp/cwork/results-bootregion-ce.json",
-    "source": "src/boot/boot_08004a00.c"
+    "by": "Task KV",
+    "date": "2026-12-28",
+    "form": "asm",
+    "reason": "CORRECTION \u2014 DEMOTE to asm (Task KV): daemon re-adjudication (ae2run daemon via ae2run_client.semantic_check_vma_rs, default daemon mode, 128 seeded cases; original bytes from the sanctioned probe-baseline.bin, standing shipped candidate src/boot/boot_08004a00.c compiled gcc13@-Os and VMA-linked exactly as bootregion_probe.py compiles it, callees [0x0800495a, 0x080049b0] abstracted) FAILS the differential at case 0 \u2014 r0 differs (orig 0x20007FEC cand 0x20007BD4), the frame-address divergence at the era's recorded constant delta 0x418 (1048). The standing's confirmation (Task CE, decomp/cwork/results-bootregion-ce.json; restated identically by Task CN) rested on bootregion_probe.py's built-in frame-address caveat acceptance \u2014 a port of the verify_band case, per the tool's own comment \u2014 the classifier class Task JR closed in the main programme (JH item U2). Daemon-proven tier: asm (the raw differential tier without the caveat). Diagnostic only, not the verdict: the daemon's relativize_frame compare (Task DY rule) PASSes this candidate with the single delta class 0x418, confirming the sole divergence is the frame echo \u2014 the candidate is not shown to be wrong code; what is convicted is the proof route. Re-earning the standing needs the relativized compare adopted as a declared mechanism for this track, a programme decision that does not exist today. Route control: boot record 0x08005dc6 (Task CN, no caveat) re-adjudicated through the identical daemon construction PASSes (128 cases), so the route adjudicates boot spans and the FAIL is this record's, not the route's."
    },
    "called_by_sites": 0,
    "caller_count": 2,
