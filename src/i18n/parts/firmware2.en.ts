@@ -439,7 +439,7 @@ export const FIRMWARE2_EN = {
   "fw.fail.halfBoth":
     "Your earbuds may not work until the update is finished. Leave both out of the case, connect again and install the same version.",
   "fw.fail.updateMode":
-    "Nothing was written this time. The earbud may still be waiting for an update. A few seconds in the case restart it.",
+    "Nothing was written this time. The earbud may still be waiting for an update. Keep both earbuds out of the case and install the same version again.",
   "fw.fail.unknown":
     "Studio cannot tell whether the new version was installed. Connect again, and Studio reads the version.",
   "fw.fail.incomplete": "The update is not complete. The new version is not installed.",

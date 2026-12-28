@@ -376,7 +376,7 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
   "fw.fail.halfLeft": "在更新完成之前，左耳机可能无法使用。请将它放在充电盒外，重新连接，然后在它上面安装同一版本。",
   "fw.fail.halfRight": "在更新完成之前，右耳机可能无法使用。请将它放在充电盒外，重新连接，然后在它上面安装同一版本。",
   "fw.fail.halfBoth": "在更新完成之前，两只耳机都可能无法使用。请将两只耳机放在充电盒外，重新连接，然后安装同一版本。",
-  "fw.fail.updateMode": "这次没有写入任何内容。这只耳机可能仍在等待更新。放入充电盒几秒钟，它就会重启。",
+  "fw.fail.updateMode": "这次没有写入任何内容。这只耳机可能仍在等待更新。请将两只耳机放在充电盒外，然后再次安装同一版本。",
   "fw.fail.unknown": "Studio 无法判断新版本是否已安装。请重新连接，Studio 会读取版本。",
   "fw.fail.incomplete": "更新没有完成。新版本没有安装。",
   "fw.fail.oneOfTwo": "其中一只可能已经在运行新版本。两只需要相同的版本才能一起工作，因此请再次安装此版本。",

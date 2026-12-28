@@ -2831,7 +2831,7 @@ export const IT: Dictionary = {
   "fw.fail.halfBoth":
     "I tuoi auricolari potrebbero non funzionare finché l’aggiornamento non è completo. Tieni entrambi fuori dalla custodia, riconnettili e installa la stessa versione.",
   "fw.fail.updateMode":
-    "Questa volta non è stato scritto nulla. L’auricolare potrebbe essere ancora in attesa di un aggiornamento. Per riavviarlo bastano pochi secondi nella custodia.",
+    "Questa volta non è stato scritto nulla. L’auricolare potrebbe essere ancora in attesa di un aggiornamento. Tieni entrambi gli auricolari fuori dalla custodia e installa di nuovo la stessa versione.",
   "fw.fail.unknown":
     "Studio non può sapere se la nuova versione è stata installata. Premi “Riconnetti” e Studio leggerà la versione.",
   "fw.fail.incomplete": "L’aggiornamento non è completo. La nuova versione non è installata.",

@@ -2832,7 +2832,7 @@ export const ES: Dictionary = {
   "fw.fail.halfBoth":
     "Puede que tus auriculares no funcionen hasta que termine la actualización. Deja los dos fuera del estuche, vuelve a conectarlos e instala la misma versión.",
   "fw.fail.updateMode":
-    "Esta vez no se escribió nada. Puede que el auricular todavía esté esperando una actualización. Si lo pones unos segundos en el estuche, se reinicia.",
+    "Esta vez no se escribió nada. Puede que el auricular todavía esté esperando una actualización. Deja los dos auriculares fuera del estuche e instala otra vez la misma versión.",
   "fw.fail.unknown":
     "Studio no puede saber si se instaló la versión nueva. Vuelve a conectarlos y Studio leerá la versión.",
   "fw.fail.incomplete": "La actualización no está completa. La versión nueva no está instalada.",

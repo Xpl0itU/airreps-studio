@@ -5,7 +5,7 @@
  */
 import { HUILIAN_PRODUCT_MODE_MODELS, NAMED_BY_BOARD, describeSession, resolveHrModel } from "../deviceView";
 import { isUnknownModel } from "../device/modelLabel";
-import { extractProjectCode, getFlyccFotaUrls, knownChipForProject } from "../lib/airohaProject";
+import { borrowsVersion, extractProjectCode, getFlyccFotaUrls, knownChipForProject } from "../lib/airohaProject";
 import { resolveBluetrumAppleModel } from "../lib/bluetrum";
 import { hrProfileFamily } from "../lib/hr";
 import { getBullSuperOtaLookup } from "../lib/bullSuper";
@@ -36,6 +36,8 @@ export interface Subject {
   version: string | null;
   /** Chip module the connected earbuds name, empty when they name none. Null: nothing is connected. */
   module: string | null;
+  /** The number belongs to another model, so nothing that is known about that one is true here. */
+  borrowed?: true;
 }
 
 export type Decoded =
@@ -198,6 +200,9 @@ export function subjectOfSession(session: Session): Subject {
   // What Bluetrum pairs report is the version of their equalizer, not of the firmware.
   if (session.chipset === "bluetrum") return base;
   const { firmwareVersion, fotaCompany, fotaModule } = session.info;
+  if (borrowsVersion(fotaCompany)) {
+    return { ...base, models: [], version: readBaseVersion(firmwareVersion), module: fotaModule ?? "", borrowed: true };
+  }
   return {
     ...base,
     board: getFlyccFotaUrls(firmwareVersion ?? "", fotaCompany)?.project ?? null,

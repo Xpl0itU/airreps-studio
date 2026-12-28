@@ -2752,7 +2752,7 @@ export const VI: Dictionary = {
   "fw.fail.halfBoth":
     "Cả hai tai nghe có thể không hoạt động cho đến khi cập nhật xong. Để cả hai tai nghe ở ngoài hộp sạc, kết nối lại rồi cài lại đúng phiên bản đó.",
   "fw.fail.updateMode":
-    "Lần này chưa ghi gì vào tai nghe. Bên tai nghe này có thể vẫn đang chờ một bản cập nhật. Đặt bên này vào hộp sạc trong vài giây để khởi động lại.",
+    "Lần này chưa ghi gì vào tai nghe. Bên tai nghe này có thể vẫn đang chờ một bản cập nhật. Để cả hai tai nghe ở ngoài hộp sạc và cài lại đúng phiên bản đó.",
   "fw.fail.unknown":
     "Studio không xác định được phiên bản mới đã được cài hay chưa. Kết nối lại để Studio đọc phiên bản.",
   "fw.fail.incomplete": "Cập nhật chưa hoàn tất. Phiên bản mới chưa được cài.",

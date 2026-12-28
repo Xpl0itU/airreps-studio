@@ -316,6 +316,7 @@ describe("when an update fails", () => {
         expect(said, `${locale} ${which}: 5 seconds in the case`).not.toContain("5");
       }
       expect(texts["fw.second.reportedBody"], locale).toContain(lastSentence(texts["fw.huilian.onlyAsked"]));
+      expect(lastSentence(texts["fw.fail.updateMode"]), locale).toBe(lastSentence(texts["fw.huilian.onlyAsked"]));
     }
   });
 
