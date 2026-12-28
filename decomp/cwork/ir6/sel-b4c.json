@@ -1,0 +1,14 @@
+[
+ {
+  "address": "0x082383c8",
+  "size": 56,
+  "source": "src/app/0823/header_check_map_byte_outputs.c",
+  "symbol": "header_check_map_byte_outputs",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij4",
+  "fp_hard": false,
+  "src_sha256": "026881503844b90d0c64ed50ac561b95bc9667a324a1a739c34db45528382524",
+  "rs_symbol": "header_check_map_byte_outputs__082383c8"
+ }
+]

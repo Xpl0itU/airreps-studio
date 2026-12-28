@@ -1,0 +1,92 @@
+{
+ "0x082ddf38": {
+  "symbol": "init_pointer_table_slots__082ddf38",
+  "understanding": "full",
+  "unsafe_blocks": null,
+  "file": "init_pointer_table_slots__082ddf38.rs"
+ },
+ "0x082d49f8": {
+  "symbol": "write_record_tail_fields__082d49f8",
+  "understanding": "full",
+  "unsafe_blocks": null,
+  "file": "write_record_tail_fields__082d49f8.rs"
+ },
+ "0x082c3820": {
+  "symbol": "fn_082c3820",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_082c3820.rs"
+ },
+ "0x08248f90": {
+  "symbol": "fn_08248f90",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_08248f90.rs"
+ },
+ "0x0829cc48": {
+  "symbol": "fn_0829cc48",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_0829cc48.rs"
+ },
+ "0x081f8d70": {
+  "symbol": "record_key_accept_check__081f8d70",
+  "understanding": "full",
+  "unsafe_blocks": null,
+  "file": "record_key_accept_check__081f8d70.rs"
+ },
+ "0x082b7c4c": {
+  "symbol": "record_field_product_sum__082b7c4c",
+  "understanding": "full",
+  "unsafe_blocks": null,
+  "file": "record_field_product_sum__082b7c4c.rs"
+ },
+ "0x0827923c": {
+  "symbol": "fn_0827923c",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_0827923c.rs"
+ },
+ "0x082d5760": {
+  "symbol": "fn_082d5760",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_082d5760.rs"
+ },
+ "0x0825644c": {
+  "symbol": "fn_0825644c",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_0825644c.rs"
+ },
+ "0x08245044": {
+  "symbol": "fn_08245044",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_08245044.rs"
+ },
+ "0x082454dc": {
+  "symbol": "stride_record_fields_fill__082454dc",
+  "understanding": "full",
+  "unsafe_blocks": null,
+  "file": "stride_record_fields_fill__082454dc.rs"
+ },
+ "0x082d901c": {
+  "symbol": "fn_082d901c",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_082d901c.rs"
+ },
+ "0x081d26bc": {
+  "symbol": "fn_081d26bc",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_081d26bc.rs"
+ },
+ "0x081e6378": {
+  "symbol": "fn_081e6378",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_081e6378.rs"
+ }
+}

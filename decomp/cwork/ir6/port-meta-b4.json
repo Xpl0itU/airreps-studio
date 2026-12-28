@@ -1,0 +1,68 @@
+{
+ "0x082a2698": {
+  "symbol": "fn_082a2698",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_082a2698.rs"
+ },
+ "0x08251f08": {
+  "symbol": "fn_08251f08",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_08251f08.rs"
+ },
+ "0x081d7460": {
+  "symbol": "fn_081d7460",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_081d7460.rs"
+ },
+ "0x08218c38": {
+  "symbol": "fn_08218c38",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_08218c38.rs"
+ },
+ "0x082369f8": {
+  "symbol": "fn_082369f8",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_082369f8.rs"
+ },
+ "0x082128a4": {
+  "symbol": "fn_082128a4",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_082128a4.rs"
+ },
+ "0x08346874": {
+  "symbol": "fn_08346874",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_08346874.rs"
+ },
+ "0x0824b828": {
+  "symbol": "nvkey_f082_write_0x55__0824b828",
+  "understanding": "full",
+  "unsafe_blocks": null,
+  "file": "nvkey_f082_write_0x55__0824b828.rs"
+ },
+ "0x08236162": {
+  "symbol": "fn_08236162",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_08236162.rs"
+ },
+ "0x0823e438": {
+  "symbol": "fn_0823e438",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_0823e438.rs"
+ },
+ "0x082383c8": {
+  "symbol": "header_check_map_byte_outputs__082383c8",
+  "understanding": "full",
+  "unsafe_blocks": null,
+  "file": "header_check_map_byte_outputs__082383c8.rs"
+ }
+}

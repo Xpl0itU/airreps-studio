@@ -1,0 +1,5 @@
+{
+ "0x08209d9c": {
+  "reason": "baseline-exclusion: baseline leg refuses under the current chain \u2014 undefined symbol build_and_send_record_3 is not an ext_<addr> binding, a registered clean name, or the record's own func_ self-call (ft_formed._link_extract RuntimeError, reproduced 2026-12-28 by running fw_opt_driver.py on the shipped C). The name has no definition in the C tree and no entry in name-registry by_clean_name. Standing untouched; the shipped C is kept."
+ }
+}

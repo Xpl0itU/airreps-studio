@@ -1,0 +1,92 @@
+{
+ "0x082a5ab0": {
+  "symbol": "fn_082a5ab0",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_082a5ab0.rs"
+ },
+ "0x08353534": {
+  "symbol": "fn_08353534",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_08353534.rs"
+ },
+ "0x082207cc": {
+  "symbol": "fn_082207cc",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_082207cc.rs"
+ },
+ "0x081d5cf0": {
+  "symbol": "fn_081d5cf0",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_081d5cf0.rs"
+ },
+ "0x082fcbe4": {
+  "symbol": "fn_082fcbe4",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_082fcbe4.rs"
+ },
+ "0x08283940": {
+  "symbol": "fn_08283940",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_08283940.rs"
+ },
+ "0x082704d0": {
+  "symbol": "fn_082704d0",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_082704d0.rs"
+ },
+ "0x081cd39c": {
+  "symbol": "hw_channel_kick_wait_clear__081cd39c",
+  "understanding": "full",
+  "unsafe_blocks": null,
+  "file": "hw_channel_kick_wait_clear__081cd39c.rs"
+ },
+ "0x082c7ce8": {
+  "symbol": "fn_082c7ce8",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_082c7ce8.rs"
+ },
+ "0x082c0948": {
+  "symbol": "apply_base_record_bitmask__082c0948",
+  "understanding": "full",
+  "unsafe_blocks": null,
+  "file": "apply_base_record_bitmask__082c0948.rs"
+ },
+ "0x0828b604": {
+  "symbol": "fn_0828b604",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_0828b604.rs"
+ },
+ "0x08251160": {
+  "symbol": "fn_08251160",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_08251160.rs"
+ },
+ "0x081fcb3c": {
+  "symbol": "find_nearest_entry_above__081fcb3c",
+  "understanding": "full",
+  "unsafe_blocks": null,
+  "file": "find_nearest_entry_above__081fcb3c.rs"
+ },
+ "0x0820e3c4": {
+  "symbol": "fn_0820e3c4",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_0820e3c4.rs"
+ },
+ "0x081f061c": {
+  "symbol": "fn_081f061c",
+  "understanding": "partial",
+  "unsafe_blocks": null,
+  "file": "fn_081f061c.rs"
+ }
+}

@@ -1,0 +1,62 @@
+[
+ {
+  "address": "0x082fd580",
+  "size": 66,
+  "source": "src/app/082f/app_fn_082fd580.c",
+  "symbol": "fn_082fd580",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij2",
+  "fp_hard": false,
+  "src_sha256": "8ce1fcd5c58b11d4000d04ff3dbe6d13e62a4ed12ff02588a125a5cae5f8c00d",
+  "rs_symbol": "fn_082fd580"
+ },
+ {
+  "address": "0x0834ab7c",
+  "size": 72,
+  "source": "src/app/0834/app_fn_0834ab7c.c",
+  "symbol": "fn_0834ab7c",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij4",
+  "fp_hard": false,
+  "src_sha256": "173b3ba18fa4ca658bce315164d5468d6d2f8e0649f3861e6c731dd961c9a1a3",
+  "rs_symbol": "fn_0834ab7c"
+ },
+ {
+  "address": "0x082131d4",
+  "size": 62,
+  "source": "src/app/0821/table_find_word_entry__082131d4.c",
+  "symbol": "table_find_word_entry__082131d4",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij4",
+  "fp_hard": false,
+  "src_sha256": "83da6352b8218b769216f61a44f54594ea305213c4124f4abc47ac92c7ff867a",
+  "rs_symbol": "table_find_word_entry__082131d4"
+ },
+ {
+  "address": "0x081f46e4",
+  "size": 40,
+  "source": "src/app/081f/get_buffer_write_one_byte_header__081f46e4.c",
+  "symbol": "get_buffer_write_one_byte_header__081f46e4",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij4",
+  "fp_hard": false,
+  "src_sha256": "a9aa29bcb808d3fda6916379b651563b29829776b6c785e321c0b0fa82da7dee",
+  "rs_symbol": "get_buffer_write_one_byte_header__081f46e4"
+ },
+ {
+  "address": "0x08363000",
+  "size": 228,
+  "source": "src/app/0836/app_fn_08363000.c",
+  "symbol": "fn_08363000",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij4",
+  "fp_hard": false,
+  "src_sha256": "1beb2f3ea9ed1e16bed2058a4554fb65168e024a5f3d7c2766039fb7457a0ca7",
+  "rs_symbol": "copy_record_fields__08363000"
+ }
+]
