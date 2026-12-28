@@ -836,10 +836,10 @@
  "0x081cb26c": {
   "address": 136098412,
   "c_conversion": {
-   "by": "Task IR2",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR2 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 6/6, C candidate .text 164 B -> Rust candidate .text 164 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 6/6); entry symbol fn_081cb26c; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 103/0 6/6; variant C-semantic 103/0 6/6); unsafe blocks 1 -> 4, lines inside unsafe 28 -> 18; source is the Task IV batch 2 refactor of the IR2 Rust port",
    "source": "src/rust/fn_081cb26c.rs"
   },
   "caller_count": 0,
@@ -3614,10 +3614,10 @@
  "0x081ce5f4": {
   "address": 136111604,
   "c_conversion": {
-   "by": "Task IR2",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR2 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 104 comparable, 0 failures, blocks 4/4, C candidate .text 104 B -> Rust candidate .text 116 B; port holds the standing exactly (baseline 104 comparable, 0 failures, blocks 4/4); entry symbol fn_081ce5f4; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 104/0 4/4; variant C-semantic 104/0 4/4); unsafe blocks 1 -> 6, lines inside unsafe 18 -> 14; source is the Task IV batch 2 refactor of the IR2 Rust port",
    "source": "src/rust/fn_081ce5f4.rs"
   },
   "caller_count": 1,
@@ -8834,10 +8834,10 @@
  "0x081d4440": {
   "address": 136135744,
   "c_conversion": {
-   "by": "Task IR3",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR3 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 122 comparable, 0 failures, blocks 13/13, C candidate .text 184 B -> Rust candidate .text 212 B; port holds the standing exactly (baseline 122 comparable, 0 failures, blocks 13/13); entry symbol fn_081d4440; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 122/0 13/13; variant C-semantic 122/0 13/13); unsafe blocks 1 -> 9, lines inside unsafe 35 -> 4; source is the Task IV batch 2 refactor of the IR3 Rust port",
    "source": "src/rust/fn_081d4440.rs"
   },
   "caller_count": 1,
@@ -9640,10 +9640,10 @@
  "0x081d5808": {
   "address": 136140808,
   "c_conversion": {
-   "by": "Task IR4",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR4 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 47 comparable, 0 failures, blocks 5/5, C candidate .text 124 B -> Rust candidate .text 122 B; port holds the standing exactly (baseline 47 comparable, 0 failures, blocks 5/5); entry symbol fn_081d5808; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 47/0 5/5; variant C-semantic 47/0 5/5); unsafe blocks 1 -> 8, lines inside unsafe 22 -> 6; source is the Task IV batch 2 refactor of the IR4b1 Rust port",
    "source": "src/rust/fn_081d5808.rs"
   },
   "caller_count": 1,
@@ -13541,10 +13541,10 @@
  "0x081dab64": {
   "address": 136162148,
   "c_conversion": {
-   "by": "Task IR4",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR4 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 3/3, C candidate .text 76 B -> Rust candidate .text 90 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 3/3); entry symbol fn_081dab64; source is the Rust port of the IJ2 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 35/0 3/3; variant C-semantic 35/0 3/3); unsafe blocks 1 -> 3, lines inside unsafe 10 -> 6; source is the Task IV batch 2 refactor of the IR4b1 Rust port",
    "source": "src/rust/fn_081dab64.rs"
   },
   "caller_count": 1,
@@ -14787,10 +14787,10 @@
  "0x081dbf6c": {
   "address": 136167276,
   "c_conversion": {
-   "by": "Task IR",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 113 comparable, 0 failures, blocks 5/5, C candidate .text 136 B -> Rust candidate .text 142 B; port holds the standing exactly (baseline 113 comparable, 0 failures, blocks 5/5); entry symbol fn_081dbf6c; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 113/0 5/5; variant C-semantic 113/0 5/5); unsafe blocks 8 -> 8, lines inside unsafe 10 -> 10; source is the Task IV batch 2 refactor of the IR Rust port",
    "source": "src/rust/fn_081dbf6c.rs"
   },
   "caller_count": 0,
@@ -25720,10 +25720,10 @@
  "0x081e95cc": {
   "address": 136222156,
   "c_conversion": {
-   "by": "Task IR2",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR2 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 45 comparable, 0 failures, blocks 8/8, C candidate .text 172 B -> Rust candidate .text 154 B; port holds the standing exactly (baseline 45 comparable, 0 failures, blocks 8/8); entry symbol fn_081e95cc; source is the Rust port of the IJ readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 45/0 8/8; variant C-semantic 45/0 8/8); unsafe blocks 1 -> 12, lines inside unsafe 40 -> 10; source is the Task IV batch 2 refactor of the IR2 Rust port",
    "source": "src/rust/fn_081e95cc.rs"
   },
   "caller_count": 0,
@@ -32565,10 +32565,10 @@
  "0x081f2210": {
   "address": 136258064,
   "c_conversion": {
-   "by": "Task IR3",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR3 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 7/7, C candidate .text 76 B -> Rust candidate .text 78 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 7/7); entry symbol fn_081f2210; source is the Rust port of the IJ2 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 79/0 7/7; variant C-semantic 79/0 7/7); unsafe blocks 1 -> 4, lines inside unsafe 16 -> 7; source is the Task IV batch 2 refactor of the IR3 Rust port",
    "source": "src/rust/fn_081f2210.rs"
   },
   "caller_count": 0,
@@ -35372,10 +35372,10 @@
  "0x081f67d4": {
   "address": 136275924,
   "c_conversion": {
-   "by": "Task IR3",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR3 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 41 comparable, 0 failures, blocks 6/6, C candidate .text 140 B -> Rust candidate .text 134 B; port holds the standing exactly (baseline 41 comparable, 0 failures, blocks 6/6); entry symbol fn_081f67d4; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 41/0 6/6; variant C-semantic 41/0 6/6); unsafe blocks 1 -> 10, lines inside unsafe 43 -> 6; source is the Task IV batch 2 refactor of the IR3 Rust port",
    "source": "src/rust/fn_081f67d4.rs"
   },
   "caller_count": 0,
@@ -37979,10 +37979,10 @@
  "0x081f9894": {
   "address": 136288404,
   "c_conversion": {
-   "by": "Task IR3",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR3 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 36 comparable, 0 failures, blocks 12/12, C candidate .text 108 B -> Rust candidate .text 110 B; port holds the standing exactly (baseline 36 comparable, 0 failures, blocks 12/12); entry symbol fn_081f9894; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 36/0 12/12; variant C-semantic 36/0 12/12); unsafe blocks 1 -> 6, lines inside unsafe 29 -> 25; source is the Task IV batch 2 refactor of the IR3 Rust port",
    "source": "src/rust/fn_081f9894.rs"
   },
   "caller_count": 1,
@@ -43090,10 +43090,10 @@
  "0x081fdbc8": {
   "address": 136305608,
   "c_conversion": {
-   "by": "Task IR3",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR3 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 7/7, C candidate .text 260 B -> Rust candidate .text 274 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 7/7); entry symbol fn_081fdbc8; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 103/0 7/7; variant C-semantic 103/0 7/7); unsafe blocks 1 -> 10, lines inside unsafe 38 -> 19; source is the Task IV batch 2 refactor of the IR3 Rust port",
    "source": "src/rust/fn_081fdbc8.rs"
   },
   "caller_count": 0,
@@ -44457,10 +44457,10 @@
  "0x081ff6d4": {
   "address": 136312532,
   "c_conversion": {
-   "by": "Task IR3",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR3 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 104 comparable, 0 failures, blocks 10/10, C candidate .text 152 B -> Rust candidate .text 158 B; port holds the standing exactly (baseline 104 comparable, 0 failures, blocks 10/10); entry symbol fn_081ff6d4; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 104/0 10/10; variant C-semantic 104/0 10/10); unsafe blocks 1 -> 8, lines inside unsafe 32 -> 6; source is the Task IV batch 2 refactor of the IR3 Rust port",
    "source": "src/rust/fn_081ff6d4.rs"
   },
   "caller_count": 1,
@@ -45073,10 +45073,10 @@
  "0x08201074": {
   "address": 136319092,
   "c_conversion": {
-   "by": "Task IR",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 6/6, C candidate .text 192 B -> Rust candidate .text 196 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 6/6); entry symbol fn_08201074; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 103/0 6/6; variant C-semantic 103/0 6/6); unsafe blocks 1 -> 9, lines inside unsafe 40 -> 6; source is the Task IV batch 2 refactor of the IR Rust port",
    "source": "src/rust/fn_08201074.rs"
   },
   "caller_count": 1,
@@ -52467,10 +52467,10 @@
  "0x0820c2ec": {
   "address": 136364780,
   "c_conversion": {
-   "by": "Task IR4",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR4 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 80 comparable, 0 failures, blocks 11/11, C candidate .text 116 B -> Rust candidate .text 134 B; port holds the standing exactly (baseline 80 comparable, 0 failures, blocks 11/11); entry symbol fn_0820c2ec; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 80/0 11/11; variant C-semantic 80/0 11/11); unsafe blocks 1 -> 7, lines inside unsafe 24 -> 0; source is the Task IV batch 2 refactor of the IR4b1 Rust port",
    "source": "src/rust/fn_0820c2ec.rs"
   },
   "caller_count": 0,
@@ -56156,10 +56156,10 @@
  "0x082110e0": {
   "address": 136384736,
   "c_conversion": {
-   "by": "Task IR2",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR2 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 5/5, C candidate .text 184 B -> Rust candidate .text 202 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 5/5); entry symbol fn_082110e0; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 103/0 5/5; variant C-semantic 103/0 5/5); unsafe blocks 1 -> 13, lines inside unsafe 42 -> 6; source is the Task IV batch 2 refactor of the IR2 Rust port",
    "source": "src/rust/fn_082110e0.rs"
   },
   "caller_count": 0,
@@ -62959,10 +62959,10 @@
  "0x0821abdc": {
   "address": 136424412,
   "c_conversion": {
-   "by": "Task IR3",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR3 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 7/7, C candidate .text 92 B -> Rust candidate .text 102 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 7/7); entry symbol fn_0821abdc; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 35/0 7/7; variant C-semantic 35/0 7/7); unsafe blocks 1 -> 4, lines inside unsafe 20 -> 6; source is the Task IV batch 2 refactor of the IR3 Rust port",
    "source": "src/rust/fn_0821abdc.rs"
   },
   "caller_count": 1,
@@ -64971,10 +64971,10 @@
  "0x0821e90c": {
   "address": 136440076,
   "c_conversion": {
-   "by": "Task IR2",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR2 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 3/3, C candidate .text 148 B -> Rust candidate .text 166 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 3/3); entry symbol fn_0821e90c; source is the Rust port of the IJ2 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 103/0 3/3; variant C-semantic 103/0 3/3); unsafe blocks 1 -> 4, lines inside unsafe 14 -> 13; source is the Task IV batch 2 refactor of the IR2 Rust port",
    "source": "src/rust/fn_0821e90c.rs"
   },
   "caller_count": 1,
@@ -72503,10 +72503,10 @@
  "0x0822ba44": {
   "address": 136493636,
   "c_conversion": {
-   "by": "Task IR2",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR2 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 113 comparable, 0 failures, blocks 9/9, C candidate .text 108 B -> Rust candidate .text 120 B; port holds the standing exactly (baseline 113 comparable, 0 failures, blocks 9/9); entry symbol fn_0822ba44; source is the Rust port of the IJ2 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 113/0 9/9; variant C-semantic 113/0 9/9); unsafe blocks 1 -> 7, lines inside unsafe 24 -> 6; source is the Task IV batch 2 refactor of the IR2 Rust port",
    "source": "src/rust/fn_0822ba44.rs"
   },
   "caller_count": 1,
@@ -81730,10 +81730,10 @@
  "0x0823ba54": {
   "address": 136559188,
   "c_conversion": {
-   "by": "Task IR",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 36 comparable, 0 failures, blocks 3/3, C candidate .text 148 B -> Rust candidate .text 152 B; port holds the standing exactly (baseline 36 comparable, 0 failures, blocks 3/3); entry symbol fn_0823ba54; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 36/0 3/3; variant C-semantic 36/0 3/3); unsafe blocks 1 -> 6, lines inside unsafe 28 -> 6; source is the Task IV batch 2 refactor of the IR Rust port",
    "source": "src/rust/fn_0823ba54.rs"
   },
   "caller_count": 1,
@@ -84190,10 +84190,10 @@
  "0x0823ee18": {
   "address": 136572440,
   "c_conversion": {
-   "by": "Task IR2",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR2 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 37 comparable, 0 failures, blocks 5/5, C candidate .text 108 B -> Rust candidate .text 126 B; port holds the standing exactly (baseline 37 comparable, 0 failures, blocks 5/5); entry symbol fn_0823ee18; source is the Rust port of the IJ2 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 37/0 5/5; variant C-semantic 37/0 5/5); unsafe blocks 1 -> 6, lines inside unsafe 28 -> 18; source is the Task IV batch 2 refactor of the IR2 Rust port",
    "source": "src/rust/fn_0823ee18.rs"
   },
   "caller_count": 1,
@@ -89767,10 +89767,10 @@
  "0x08245604": {
   "address": 136599044,
   "c_conversion": {
-   "by": "Task IR3",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR3 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 46 B -> Rust candidate .text 50 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol fn_08245604; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 28/0 1/1; variant C-semantic 28/0 1/1); unsafe blocks 1 -> 1, lines inside unsafe 15 -> 14; source is the Task IV batch 2 refactor of the IR3 Rust port",
    "source": "src/rust/fn_08245604.rs"
   },
   "caller_count": 1,
@@ -92677,10 +92677,10 @@
  "0x08249c34": {
   "address": 136617012,
   "c_conversion": {
-   "by": "Task IR3",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR3 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 83 comparable, 0 failures, blocks 9/9, C candidate .text 116 B -> Rust candidate .text 142 B; port holds the standing exactly (baseline 83 comparable, 0 failures, blocks 9/9); entry symbol fn_08249c34; source is the Rust port of the IJ2 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 83/0 9/9; variant C-semantic 83/0 9/9); unsafe blocks 1 -> 6, lines inside unsafe 38 -> 0; source is the Task IV batch 2 refactor of the IR3 Rust port",
    "source": "src/rust/fn_08249c34.rs"
   },
   "caller_count": 0,
@@ -96495,10 +96495,10 @@
  "0x082511b4": {
   "address": 136647092,
   "c_conversion": {
-   "by": "Task IR3",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR3 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 3/3, C candidate .text 88 B -> Rust candidate .text 84 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 3/3); entry symbol fn_082511b4; source is the Rust port of the IJ2 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 79/0 3/3; variant C-semantic 79/0 3/3); unsafe blocks 1 -> 3, lines inside unsafe 18 -> 12; source is the Task IV batch 2 refactor of the IR3 Rust port",
    "source": "src/rust/fn_082511b4.rs"
   },
   "caller_count": 1,
@@ -102223,10 +102223,10 @@
  "0x08258c10": {
   "address": 136678416,
   "c_conversion": {
-   "by": "Task IR3",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR3 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, C candidate .text 120 B -> Rust candidate .text 132 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1); entry symbol fn_08258c10; source is the Rust port of the IJ2 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 103/0 1/1; variant C-semantic 103/0 1/1); unsafe blocks 1 -> 5, lines inside unsafe 18 -> 20; source is the Task IV batch 2 refactor of the IR3 Rust port",
    "source": "src/rust/fn_08258c10.rs"
   },
   "caller_count": 1,
@@ -107508,10 +107508,10 @@
  "0x0825e8fc": {
   "address": 136702204,
   "c_conversion": {
-   "by": "Task IR3",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR3 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 89 comparable, 0 failures, blocks 5/5, C candidate .text 76 B -> Rust candidate .text 76 B; port holds the standing exactly (baseline 89 comparable, 0 failures, blocks 5/5); entry symbol fn_0825e8fc; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 89/0 5/5; variant C-semantic 89/0 5/5); unsafe blocks 1 -> 6, lines inside unsafe 12 -> 10; source is the Task IV batch 2 refactor of the IR3 Rust port",
    "source": "src/rust/fn_0825e8fc.rs"
   },
   "caller_count": 0,
@@ -108926,10 +108926,10 @@
  "0x0825fa00": {
   "address": 136706560,
   "c_conversion": {
-   "by": "Task IR2",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR2 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 128 comparable, 0 failures, blocks 10/10, C candidate .text 144 B -> Rust candidate .text 154 B; port holds the standing exactly (baseline 128 comparable, 0 failures, blocks 10/10); entry symbol fn_0825fa00; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 128/0 10/10; variant C-semantic 128/0 10/10); unsafe blocks 1 -> 8, lines inside unsafe 32 -> 0; source is the Task IV batch 2 refactor of the IR2 Rust port",
    "source": "src/rust/fn_0825fa00.rs"
   },
   "caller_count": 0,
@@ -113776,10 +113776,10 @@
  "0x08265674": {
   "address": 136730228,
   "c_conversion": {
-   "by": "Task IR",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 113 comparable, 0 failures, blocks 3/3, C candidate .text 112 B -> Rust candidate .text 98 B; port holds the standing exactly (baseline 113 comparable, 0 failures, blocks 3/3); entry symbol fn_08265674; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 113/0 3/3; variant C-semantic 113/0 3/3); unsafe blocks 1 -> 6, lines inside unsafe 18 -> 13; source is the Task IV batch 2 refactor of the IR Rust port",
    "source": "src/rust/fn_08265674.rs"
   },
   "caller_count": 1,
@@ -114684,10 +114684,10 @@
  "0x08266534": {
   "address": 136734004,
   "c_conversion": {
-   "by": "Task IR",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 134 comparable, 0 failures, blocks 12/12, C candidate .text 140 B -> Rust candidate .text 180 B; port holds the standing exactly (baseline 134 comparable, 0 failures, blocks 12/12); entry symbol fn_08266534; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 134/0 12/12; variant C-semantic 134/0 12/12); unsafe blocks 1 -> 6, lines inside unsafe 29 -> 0; source is the Task IV batch 2 refactor of the IR Rust port",
    "source": "src/rust/fn_08266534.rs"
   },
   "caller_count": 1,
@@ -115005,10 +115005,10 @@
  "0x08266a08": {
   "address": 136735240,
   "c_conversion": {
-   "by": "Task IR",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 113 comparable, 0 failures, blocks 6/6, C candidate .text 120 B -> Rust candidate .text 124 B; port holds the standing exactly (baseline 113 comparable, 0 failures, blocks 6/6); entry symbol fn_08266a08; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 113/0 6/6; variant C-semantic 113/0 6/6); unsafe blocks 1 -> 7, lines inside unsafe 20 -> 16; source is the Task IV batch 2 refactor of the IR Rust port",
    "source": "src/rust/fn_08266a08.rs"
   },
   "caller_count": 1,
@@ -117800,10 +117800,10 @@
  "0x0826c8e8": {
   "address": 136759528,
   "c_conversion": {
-   "by": "Task IR",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 104 comparable, 0 failures, blocks 6/6, C candidate .text 180 B -> Rust candidate .text 190 B; port holds the standing exactly (baseline 104 comparable, 0 failures, blocks 6/6); entry symbol fn_0826c8e8; source is the Rust port of the IJ readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 104/0 6/6; variant C-semantic 104/0 6/6); unsafe blocks 1 -> 10, lines inside unsafe 36 -> 21; source is the Task IV batch 2 refactor of the IR Rust port",
    "source": "src/rust/fn_0826c8e8.rs"
   },
   "caller_count": 1,
@@ -120173,10 +120173,10 @@
  "0x08270758": {
   "address": 136775512,
   "c_conversion": {
-   "by": "Task IR2",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR2 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 59 comparable, 0 failures, blocks 6/6, C candidate .text 284 B -> Rust candidate .text 330 B; port holds the standing exactly (baseline 59 comparable, 0 failures, blocks 6/6); entry symbol fn_08270758; source is the Rust port of the IJ2 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 59/0 6/6; variant C-semantic 59/0 6/6); unsafe blocks 1 -> 17, lines inside unsafe 78 -> 20; source is the Task IV batch 2 refactor of the IR2 Rust port",
    "source": "src/rust/fn_08270758.rs"
   },
   "caller_count": 0,
@@ -123708,10 +123708,10 @@
  "0x08275d20": {
   "address": 136797472,
   "c_conversion": {
-   "by": "Task IR3",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR3 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 9/9, C candidate .text 168 B -> Rust candidate .text 194 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 9/9); entry symbol fn_08275d20; source is the Rust port of the IJ2 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 103/0 9/9; variant C-semantic 103/0 9/9); unsafe blocks 1 -> 9, lines inside unsafe 39 -> 32; source is the Task IV batch 2 refactor of the IR3 Rust port",
    "source": "src/rust/fn_08275d20.rs"
   },
   "caller_count": 1,
@@ -130546,10 +130546,10 @@
  "0x0827de70": {
   "address": 136830576,
   "c_conversion": {
-   "by": "Task IR2",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR2 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 7/7, C candidate .text 180 B -> Rust candidate .text 206 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 7/7); entry symbol fn_0827de70; source is the Rust port of the IJ2 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 79/0 7/7; variant C-semantic 79/0 7/7); unsafe blocks 1 -> 6, lines inside unsafe 30 -> 7; source is the Task IV batch 2 refactor of the IR2 Rust port",
    "source": "src/rust/fn_0827de70.rs"
   },
   "caller_count": 1,
@@ -134667,10 +134667,10 @@
  "0x082840a4": {
   "address": 136855716,
   "c_conversion": {
-   "by": "Task IR3",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR3 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 1/1, C candidate .text 116 B -> Rust candidate .text 124 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 1/1); entry symbol fn_082840a4; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 79/0 1/1; variant C-semantic 79/0 1/1); unsafe blocks 1 -> 5, lines inside unsafe 42 -> 44; source is the Task IV batch 2 refactor of the IR3 Rust port",
    "source": "src/rust/fn_082840a4.rs"
   },
   "caller_count": 1,
@@ -135936,10 +135936,10 @@
  "0x082864c4": {
   "address": 136864964,
   "c_conversion": {
-   "by": "Task IR3",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR3 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 21 comparable, 0 failures, blocks 1/1, C candidate .text 54 B -> Rust candidate .text 68 B; port holds the standing exactly (baseline 21 comparable, 0 failures, blocks 1/1); entry symbol fn_082864c4; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 21/0 1/1; variant C-semantic 21/0 1/1); unsafe blocks 1 -> 5, lines inside unsafe 21 -> 11; source is the Task IV batch 2 refactor of the IR3 Rust port",
    "source": "src/rust/fn_082864c4.rs"
   },
   "caller_count": 1,
@@ -144290,10 +144290,10 @@
  "0x0828f67c": {
   "address": 136902268,
   "c_conversion": {
-   "by": "Task IR",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 88 comparable, 0 failures, blocks 8/8, C candidate .text 180 B -> Rust candidate .text 180 B; port holds the standing exactly (baseline 88 comparable, 0 failures, blocks 8/8); entry symbol fn_0828f67c; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 88/0 8/8; variant C-semantic 88/0 8/8); unsafe blocks 1 -> 11, lines inside unsafe 26 -> 6; source is the Task IV batch 2 refactor of the IR Rust port",
    "source": "src/rust/fn_0828f67c.rs"
   },
   "caller_count": 1,
@@ -151088,10 +151088,10 @@
  "0x08297efc": {
   "address": 136937212,
   "c_conversion": {
-   "by": "Task IR3",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR3 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 1/1, C candidate .text 104 B -> Rust candidate .text 116 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 1/1); entry symbol fn_08297efc; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 79/0 1/1; variant C-semantic 79/0 1/1); unsafe blocks 1 -> 4, lines inside unsafe 29 -> 25; source is the Task IV batch 2 refactor of the IR3 Rust port",
    "source": "src/rust/fn_08297efc.rs"
   },
   "caller_count": 1,
@@ -164877,10 +164877,10 @@
  "0x082a9d28": {
   "address": 137010472,
   "c_conversion": {
-   "by": "Task IR2",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR2 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 36 comparable, 0 failures, blocks 4/4, C candidate .text 92 B -> Rust candidate .text 100 B; port holds the standing exactly (baseline 36 comparable, 0 failures, blocks 4/4); entry symbol fn_082a9d28; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 36/0 4/4; variant C-semantic 36/0 4/4); unsafe blocks 1 -> 5, lines inside unsafe 13 -> 11; source is the Task IV batch 2 refactor of the IR2 Rust port",
    "source": "src/rust/fn_082a9d28.rs"
   },
   "caller_count": 0,
@@ -169085,10 +169085,10 @@
  "0x082afc58": {
   "address": 137034840,
   "c_conversion": {
-   "by": "Task IR2",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR2 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, C candidate .text 196 B -> Rust candidate .text 182 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1); entry symbol fn_082afc58; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 103/0 1/1; variant C-semantic 103/0 1/1); unsafe blocks 1 -> 5, lines inside unsafe 24 -> 8; source is the Task IV batch 2 refactor of the IR2 Rust port",
    "source": "src/rust/fn_082afc58.rs"
   },
   "caller_count": 1,
@@ -171385,10 +171385,10 @@
  "0x082b2c50": {
   "address": 137047120,
   "c_conversion": {
-   "by": "Task IR3",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR3 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 7/7, C candidate .text 108 B -> Rust candidate .text 112 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 7/7); entry symbol fn_082b2c50; source is the Rust port of the IJ2 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 28/0 7/7; variant C-semantic 28/0 7/7); unsafe blocks 1 -> 3, lines inside unsafe 31 -> 7; source is the Task IV batch 2 refactor of the IR3 Rust port",
    "source": "src/rust/fn_082b2c50.rs"
   },
   "caller_count": 1,
@@ -172371,10 +172371,10 @@
  "0x082b3e56": {
   "address": 137051734,
   "c_conversion": {
-   "by": "Task IR2",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR2 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 21 comparable, 0 failures, blocks 1/1, C candidate .text 58 B -> Rust candidate .text 68 B; port holds the standing exactly (baseline 21 comparable, 0 failures, blocks 1/1); entry symbol fn_082b3e56; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 21/0 1/1; variant C-semantic 21/0 1/1); unsafe blocks 1 -> 4, lines inside unsafe 11 -> 10; source is the Task IV batch 2 refactor of the IR2 Rust port",
    "source": "src/rust/fn_082b3e56.rs"
   },
   "caller_count": 0,
@@ -177441,10 +177441,10 @@
  "0x082bb9d0": {
   "address": 137083344,
   "c_conversion": {
-   "by": "Task IR2",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR2 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 37 comparable, 0 failures, blocks 6/6, C candidate .text 70 B -> Rust candidate .text 74 B; port holds the standing exactly (baseline 37 comparable, 0 failures, blocks 6/6); entry symbol fn_082bb9d0; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 37/0 6/6; variant C-semantic 37/0 6/6); unsafe blocks 1 -> 5, lines inside unsafe 16 -> 5; source is the Task IV batch 2 refactor of the IR2 Rust port",
    "source": "src/rust/fn_082bb9d0.rs"
   },
   "caller_count": 1,
@@ -183214,10 +183214,10 @@
  "0x082c84b0": {
   "address": 137135280,
   "c_conversion": {
-   "by": "Task IR2",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR2 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 5/5, C candidate .text 100 B -> Rust candidate .text 104 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 5/5); entry symbol fn_082c84b0; source is the Rust port of the IJ2 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 79/0 5/5; variant C-semantic 79/0 5/5); unsafe blocks 1 -> 6, lines inside unsafe 16 -> 11; source is the Task IV batch 2 refactor of the IR2 Rust port",
    "source": "src/rust/fn_082c84b0.rs"
   },
   "caller_count": 0,
@@ -188620,10 +188620,10 @@
  "0x082d1e44": {
   "address": 137174596,
   "c_conversion": {
-   "by": "Task IR2",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR2 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 31 comparable, 0 failures, blocks 3/3, C candidate .text 192 B -> Rust candidate .text 152 B; port holds the standing exactly (baseline 31 comparable, 0 failures, blocks 3/3); entry symbol fn_082d1e44; source is the Rust port of the IJ2 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 31/0 3/3; variant C-semantic 31/0 3/3); unsafe blocks 1 -> 8, lines inside unsafe 60 -> 30; source is the Task IV batch 2 refactor of the IR2 Rust port",
    "source": "src/rust/fn_082d1e44.rs"
   },
   "caller_count": 1,
@@ -192642,10 +192642,10 @@
  "0x082d5f30": {
   "address": 137191216,
   "c_conversion": {
-   "by": "Task IR3",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR3 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 8/8, C candidate .text 132 B -> Rust candidate .text 142 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 8/8); entry symbol fn_082d5f30; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 35/0 8/8; variant C-semantic 35/0 8/8); unsafe blocks 1 -> 8, lines inside unsafe 31 -> 3; source is the Task IV batch 2 refactor of the IR3 Rust port",
    "source": "src/rust/fn_082d5f30.rs"
   },
   "caller_count": 0,
@@ -193223,10 +193223,10 @@
  "0x082d890c": {
   "address": 137201932,
   "c_conversion": {
-   "by": "Task IR2",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR2 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 8/8, C candidate .text 110 B -> Rust candidate .text 118 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 8/8); entry symbol fn_082d890c; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 28/0 8/8; variant C-semantic 28/0 8/8); unsafe blocks 1 -> 4, lines inside unsafe 41 -> 0; source is the Task IV batch 2 refactor of the IR2 Rust port",
    "source": "src/rust/fn_082d890c.rs"
   },
   "caller_count": 0,
@@ -199483,10 +199483,10 @@
  "0x082e6840": {
   "address": 137259072,
   "c_conversion": {
-   "by": "Task IR2",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR2 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 30 comparable, 0 failures, blocks 4/4, C candidate .text 62 B -> Rust candidate .text 78 B; port holds the standing exactly (baseline 30 comparable, 0 failures, blocks 4/4); entry symbol fn_082e6840; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 30/0 4/4; variant C-semantic 30/0 4/4); unsafe blocks 1 -> 5, lines inside unsafe 21 -> 6; source is the Task IV batch 2 refactor of the IR2 Rust port",
    "source": "src/rust/fn_082e6840.rs"
   },
   "caller_count": 1,
@@ -200759,10 +200759,10 @@
  "0x082eb60e": {
   "address": 137278990,
   "c_conversion": {
-   "by": "Task IR",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 3/3, C candidate .text 58 B -> Rust candidate .text 80 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 3/3); entry symbol fn_082eb60e; source is the Rust port of the IJ readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 35/0 3/3; variant C-semantic 35/0 3/3); unsafe blocks 1 -> 3, lines inside unsafe 10 -> 7; source is the Task IV batch 2 refactor of the IR Rust port",
    "source": "src/rust/fn_082eb60e.rs"
   },
   "caller_count": 1,
@@ -200889,10 +200889,10 @@
  "0x082ec2de": {
   "address": 137282270,
   "c_conversion": {
-   "by": "Task IR",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 36 comparable, 0 failures, blocks 5/5, C candidate .text 136 B -> Rust candidate .text 196 B; port holds the standing exactly (baseline 36 comparable, 0 failures, blocks 5/5); entry symbol fn_082ec2de; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 36/0 5/5; variant C-semantic 36/0 5/5); unsafe blocks 1 -> 1, lines inside unsafe 38 -> 0; source is the Task IV batch 2 refactor of the IR Rust port",
    "source": "src/rust/fn_082ec2de.rs"
   },
   "caller_count": 1,
@@ -202508,10 +202508,10 @@
  "0x082f7d78": {
   "address": 137330040,
   "c_conversion": {
-   "by": "Task IR2",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR2 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 3/3, C candidate .text 96 B -> Rust candidate .text 112 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 3/3); entry symbol fn_082f7d78; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 35/0 3/3; variant C-semantic 35/0 3/3); unsafe blocks 1 -> 3, lines inside unsafe 14 -> 10; source is the Task IV batch 2 refactor of the IR2 Rust port",
    "source": "src/rust/fn_082f7d78.rs"
   },
   "caller_count": 1,
@@ -244729,10 +244729,10 @@
  "0x0833bed8": {
   "address": 137608920,
   "c_conversion": {
-   "by": "Task IR4",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR4 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 5/5, C candidate .text 136 B -> Rust candidate .text 136 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 5/5); entry symbol fn_0833bed8; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 103/0 5/5; variant C-semantic 103/0 5/5); unsafe blocks 1 -> 5, lines inside unsafe 25 -> 25; source is the Task IV batch 2 refactor of the IR4b1 Rust port",
    "source": "src/rust/fn_0833bed8.rs"
   },
   "caller_count": 0,
@@ -245268,10 +245268,10 @@
  "0x0833cab0": {
   "address": 137611952,
   "c_conversion": {
-   "by": "Task IR2",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR2 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 7/7, C candidate .text 104 B -> Rust candidate .text 124 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 7/7); entry symbol fn_0833cab0; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 35/0 7/7; variant C-semantic 35/0 7/7); unsafe blocks 1 -> 4, lines inside unsafe 22 -> 6; source is the Task IV batch 2 refactor of the IR2 Rust port",
    "source": "src/rust/fn_0833cab0.rs"
   },
   "caller_count": 0,
@@ -247698,10 +247698,10 @@
  "0x0833f324": {
   "address": 137622308,
   "c_conversion": {
-   "by": "Task IR2",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR2 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 67 comparable, 0 failures, blocks 10/10, C candidate .text 168 B -> Rust candidate .text 144 B; port holds the standing exactly (baseline 67 comparable, 0 failures, blocks 10/10); entry symbol fn_0833f324; source is the Rust port of the IJ2 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 67/0 10/10; variant C-semantic 67/0 10/10); unsafe blocks 1 -> 5, lines inside unsafe 35 -> 2; source is the Task IV batch 2 refactor of the IR2 Rust port",
    "source": "src/rust/fn_0833f324.rs"
   },
   "caller_count": 1,
@@ -257355,10 +257355,10 @@
  "0x0834ae68": {
   "address": 137670248,
   "c_conversion": {
-   "by": "Task IR2",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR2 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 36 comparable, 0 failures, blocks 3/3, C candidate .text 88 B -> Rust candidate .text 98 B; port holds the standing exactly (baseline 36 comparable, 0 failures, blocks 3/3); entry symbol fn_0834ae68; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 36/0 3/3; variant C-semantic 36/0 3/3); unsafe blocks 1 -> 8, lines inside unsafe 25 -> 27; source is the Task IV batch 2 refactor of the IR2 Rust port",
    "source": "src/rust/fn_0834ae68.rs"
   },
   "caller_count": 2,
@@ -261583,10 +261583,10 @@
  "0x08355554": {
   "address": 137712980,
   "c_conversion": {
-   "by": "Task IR",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 192 B -> Rust candidate .text 188 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_08355554; source is the Rust port of the IJ2 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 35/0 1/1; variant C-semantic 35/0 1/1); unsafe blocks 1 -> 10, lines inside unsafe 21 -> 0; source is the Task IV batch 2 refactor of the IR Rust port",
    "source": "src/rust/fn_08355554.rs"
   },
   "caller_count": 0,
@@ -262702,10 +262702,10 @@
  "0x08357fac": {
   "address": 137723820,
   "c_conversion": {
-   "by": "Task IR2",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR2 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 22 comparable, 0 failures, blocks 7/7, C candidate .text 112 B -> Rust candidate .text 116 B; port holds the standing exactly (baseline 22 comparable, 0 failures, blocks 7/7); entry symbol fn_08357fac; source is the Rust port of the IJ readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 22/0 7/7; variant C-semantic 22/0 7/7); unsafe blocks 1 -> 8, lines inside unsafe 37 -> 0; source is the Task IV batch 2 refactor of the IR2 Rust port",
    "source": "src/rust/fn_08357fac.rs"
   },
   "caller_count": 1,
@@ -264384,10 +264384,10 @@
  "0x0835b994": {
   "address": 137738644,
   "c_conversion": {
-   "by": "Task IR3",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR3 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 232 B -> Rust candidate .text 214 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_0835b994; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 35/0 1/1; variant C-semantic 35/0 1/1); unsafe blocks 1 -> 11, lines inside unsafe 44 -> 0; source is the Task IV batch 2 refactor of the IR3 Rust port",
    "source": "src/rust/fn_0835b994.rs"
   },
   "caller_count": 0,
@@ -267966,10 +267966,10 @@
  "0x083616c0": {
   "address": 137762496,
   "c_conversion": {
-   "by": "Task IR3",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR3 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 29 comparable, 0 failures, blocks 5/5, C candidate .text 156 B -> Rust candidate .text 186 B; port holds the standing exactly (baseline 29 comparable, 0 failures, blocks 5/5); entry symbol fn_083616c0; source is the Rust port of the IJ readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 29/0 5/5; variant C-semantic 29/0 5/5); unsafe blocks 1 -> 13, lines inside unsafe 53 -> 27; source is the Task IV batch 2 refactor of the IR3 Rust port",
    "source": "src/rust/fn_083616c0.rs"
   },
   "caller_count": 1,
@@ -269376,10 +269376,10 @@
  "0x08362708": {
   "address": 137766664,
   "c_conversion": {
-   "by": "Task IR2",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR2 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 29 comparable, 0 failures, blocks 1/1, C candidate .text 128 B -> Rust candidate .text 132 B; port holds the standing exactly (baseline 29 comparable, 0 failures, blocks 1/1); entry symbol fn_08362708; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 29/0 1/1; variant C-semantic 29/0 1/1); unsafe blocks 1 -> 7, lines inside unsafe 16 -> 19; source is the Task IV batch 2 refactor of the IR2 Rust port",
    "source": "src/rust/fn_08362708.rs"
   },
   "caller_count": 0,
@@ -272003,10 +272003,10 @@
  "0x08365cf4": {
   "address": 137780468,
   "c_conversion": {
-   "by": "Task IR3",
+   "by": "Task IV2",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR3 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 73 comparable, 0 failures, blocks 8/8, C candidate .text 156 B -> Rust candidate .text 146 B; port holds the standing exactly (baseline 73 comparable, 0 failures, blocks 8/8); entry symbol fn_08365cf4; source is the Rust port of the IJ readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 73/0 8/8; variant C-semantic 73/0 8/8); unsafe blocks 1 -> 6, lines inside unsafe 29 -> 0; source is the Task IV batch 2 refactor of the IR3 Rust port",
    "source": "src/rust/fn_08365cf4.rs"
   },
   "caller_count": 1,
