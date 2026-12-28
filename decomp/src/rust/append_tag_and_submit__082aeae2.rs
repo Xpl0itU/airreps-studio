@@ -3,7 +3,10 @@
 //! `src/app/082a/app_fn_082aeae2.c`. Behaviour transcribed
 //! statement by statement; proof is the fw-opt adjudication
 //! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR4 / adjudication-ir4.json).
+//! RESULTS-IR4 / adjudication-ir4.json). Rewritten to
+//! idiom standard v2 under Task IV4 (scoped volatile
+//! helpers with named offsets, FFI calls in their own
+//! scoped blocks, control flow in safe code).
 //!
 //! Understanding: full (mechanics) — resolves a
 //! record through the lookup callee, reads its mode
@@ -22,48 +25,69 @@ extern "C" {
     fn ext_082d11a0(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
+// The record's mode bytes.
+const MODE_OFF_158: u32 = 158;
+const FLAGS_OFF_159: u32 = 159;
+
+/// Volatile byte read at a raw address (the resolved
+/// record's mode bytes, read through the C's volatile
+/// discipline — including the re-read after the buffer
+/// call, as in the C).
+#[inline(always)]
+fn read_u8(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u8) as u32 }
+}
+
+/// Volatile halfword read at a raw address (the
+/// buffer's length prefix).
+#[inline(always)]
+fn read_u16(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u16) as u32 }
+}
+
+/// Volatile byte store at a raw address.
+#[inline(always)]
+fn write_u8(addr: u32, value: u8) {
+    unsafe { core::ptr::write_volatile(addr as *mut u8, value) }
+}
+
 #[no_mangle]
-pub extern "C" fn append_tag_and_submit__082aeae2(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
-    // FFI calls and volatile accesses over the
-    // resolved record and the produced buffer: the
-    // unsafe boundary (raw addresses of unprovable
-    // extent).
-    unsafe {
-        let rec = ext_082d0ab0(a0, a1, a2, a3) as *const u8;
-        let mode_byte = core::ptr::read_volatile(rec.add(158)) as u32;
-        let mut mode = 2u32;
-        let mut arg3 = 0u32;
-        if mode_byte != 0 {
-            let flags = core::ptr::read_volatile(rec.add(159)) as u32;
-            arg3 = flags;
-            if (flags & 4) != 0 {
-                mode = 3;
-            }
+pub extern "C" fn append_tag_and_submit__082aeae2(lookup_key: u32, payload_first: u32, payload_second: u32, fwd3: u32) -> u32 {
+    // FFI calls: each is its own scoped block.
+    let rec = unsafe { ext_082d0ab0(lookup_key, payload_first, payload_second, fwd3) };
+    let mode_byte = read_u8(rec.wrapping_add(MODE_OFF_158));
+    let mut mode = 2u32;
+    let mut extra = 0u32;
+    if mode_byte != 0 {
+        let flags = read_u8(rec.wrapping_add(FLAGS_OFF_159));
+        extra = flags;
+        if (flags & 4) != 0 {
+            mode = 3;
         }
-        let buf = ext_082cf5e8(a0, a3, mode, arg3);
-        if buf == 0 {
-            return 0;
-        }
-        let len = core::ptr::read_volatile(buf as *const u16) as u32;
-        let end = (buf + len) as *mut u8;
-        // The mode bytes are re-read here, as in the C:
-        // the buffer callee may have changed them.
-        let full = if core::ptr::read_volatile(rec.add(158)) != 0 {
-            (core::ptr::read_volatile(rec.add(159)) & 4) != 0
-        } else {
-            false
-        };
-        let tag = if full {
-            core::ptr::write_volatile(end, 0x11);
-            core::ptr::write_volatile(end.add(1), a1 as u8);
-            core::ptr::write_volatile(end.add(2), a2 as u8);
-            0x11
-        } else {
-            core::ptr::write_volatile(end, 0x0D);
-            core::ptr::write_volatile(end.add(1), a2 as u8);
-            0x0D
-        };
-        ext_082d11a0(buf, 2, tag, buf + len);
-        1
     }
+    let buf = unsafe { ext_082cf5e8(lookup_key, fwd3, mode, extra) };
+    if buf == 0 {
+        return 0;
+    }
+    let len = read_u16(buf);
+    let end = buf.wrapping_add(len);
+    // The mode bytes are re-read here, as in the C:
+    // the buffer callee may have changed them.
+    let full = if read_u8(rec.wrapping_add(MODE_OFF_158)) != 0 {
+        (read_u8(rec.wrapping_add(FLAGS_OFF_159)) & 4) != 0
+    } else {
+        false
+    };
+    let tag = if full {
+        write_u8(end, 0x11);
+        write_u8(end.wrapping_add(1), payload_first as u8);
+        write_u8(end.wrapping_add(2), payload_second as u8);
+        0x11
+    } else {
+        write_u8(end, 0x0D);
+        write_u8(end.wrapping_add(1), payload_second as u8);
+        0x0D
+    };
+    unsafe { ext_082d11a0(buf, 2, tag, end) };
+    1
 }

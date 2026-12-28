@@ -1,7 +1,9 @@
 //! S865 stock function at 0x082de130 — Rust port (Task IR3),
 //! refactored under Task IV to the human-written bar.
 //! Original: the readability rewrite in
-//! `src/app/082d/app_fn_082de130.c`.
+//! `src/app/082d/app_fn_082de130.c`. Rewritten to idiom
+//! standard v2 under Task IV4 (scoped volatile helpers
+//! with named offsets, control flow in safe code).
 //!
 //! What it does (traced from the body): the record's
 //! first halfword is its length; the destination word is
@@ -15,34 +17,63 @@
 
 #![no_std]
 
+// The fixed mirror block and the flag cell.
+const MIRROR_BLOCK: u32 = 0x04297350;
+const FLAG_CELL: u32 = 0x04025B98 + 94;
+
+/// Volatile halfword read at a raw address (the
+/// record's tail fields, read through the C's volatile
+/// discipline).
+#[inline(always)]
+fn read_u16(addr: u32) -> u16 {
+    unsafe { core::ptr::read_volatile(addr as *const u16) }
+}
+
+/// Volatile byte read at a raw address.
+#[inline(always)]
+fn read_u8(addr: u32) -> u8 {
+    unsafe { core::ptr::read_volatile(addr as *const u8) }
+}
+
+/// Volatile word read at a raw address.
+#[inline(always)]
+fn read_u32(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
+
+/// Volatile halfword store at a raw address.
+#[inline(always)]
+fn write_u16(addr: u32, value: u16) {
+    unsafe { core::ptr::write_volatile(addr as *mut u16, value) }
+}
+
+/// Volatile byte store at a raw address.
+#[inline(always)]
+fn write_u8(addr: u32, value: u8) {
+    unsafe { core::ptr::write_volatile(addr as *mut u8, value) }
+}
+
+/// Volatile word store at a raw address.
+#[inline(always)]
+fn write_u32(addr: u32, value: u32) {
+    unsafe { core::ptr::write_volatile(addr as *mut u32, value) }
+}
+
 #[no_mangle]
 pub extern "C" fn fn_082de130(record: u32, _unused1: u32, _unused2: u32, _unused3: u32) -> u32 {
-    // Volatile accesses: the unsafe boundary. The end
-    // pointer is returned, as in the C.
-    unsafe {
-        let len = core::ptr::read_volatile(record as *const u16) as u32;
-        let end = record.wrapping_add(len);
-        let dest = core::ptr::read_volatile(end.wrapping_add(4) as *const u32);
-        core::ptr::write_volatile(dest as *mut u16, 0x14u16);
-        core::ptr::write_volatile(dest.wrapping_add(12) as *mut u8, 2u8);
-        core::ptr::write_volatile(
-            dest.wrapping_add(14) as *mut u16,
-            core::ptr::read_volatile(end.wrapping_add(2) as *const u16),
-        );
-        core::ptr::write_volatile(
-            dest.wrapping_add(13) as *mut u8,
-            core::ptr::read_volatile(end.wrapping_add(1) as *const u8),
-        );
-        const BLOCK: u32 = 0x04297350;
-        core::ptr::write_volatile(
-            BLOCK.wrapping_add(8) as *mut u32,
-            core::ptr::read_volatile(end.wrapping_add(4) as *const u32),
-        );
-        let flags = core::ptr::read_volatile(BLOCK.wrapping_add(13) as *const u8) as u32;
-        core::ptr::write_volatile(BLOCK.wrapping_add(13) as *mut u8, (flags & !7u32) as u8);
-        core::ptr::write_volatile(BLOCK.wrapping_add(16) as *mut u16, 0u16);
-        core::ptr::write_volatile(BLOCK.wrapping_add(18) as *mut u8, 0u8);
-        core::ptr::write_volatile((0x04025B98 + 94) as *mut u8, 1u8);
-        end
-    }
+    let len = read_u16(record) as u32;
+    let end = record.wrapping_add(len);
+    let dest = read_u32(end.wrapping_add(4));
+    write_u16(dest, 0x14);
+    write_u8(dest.wrapping_add(12), 2);
+    write_u16(dest.wrapping_add(14), read_u16(end.wrapping_add(2)));
+    write_u8(dest.wrapping_add(13), read_u8(end.wrapping_add(1)));
+    write_u32(MIRROR_BLOCK.wrapping_add(8), read_u32(end.wrapping_add(4)));
+    let flags = read_u8(MIRROR_BLOCK.wrapping_add(13)) as u32;
+    write_u8(MIRROR_BLOCK.wrapping_add(13), (flags & !7u32) as u8);
+    write_u16(MIRROR_BLOCK.wrapping_add(16), 0);
+    write_u8(MIRROR_BLOCK.wrapping_add(18), 0);
+    write_u8(FLAG_CELL, 1);
+    // The end pointer is returned, as in the C.
+    end
 }

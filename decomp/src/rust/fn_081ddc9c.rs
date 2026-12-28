@@ -3,7 +3,9 @@
 //! `src/app/081d/app_fn_081ddc9c.c`. Behaviour transcribed
 //! statement by statement; proof is the fw-opt adjudication
 //! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR5 / adjudication-ir5.json).
+//! RESULTS-IR5 / adjudication-ir5.json). Rewritten to
+//! idiom standard v2 under Task IV4 (each FFI call in
+//! its own scoped block, control flow in safe code).
 //!
 //! Understanding: partial — the mechanics are fully traced
 //! (a guarded operation: arguments out of range return
@@ -20,15 +22,13 @@ extern "C" {
 }
 
 #[no_mangle]
-pub extern "C" fn fn_081ddc9c(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
-    // FFI calls only: the unsafe boundary.
-    unsafe {
-        if a0 > 2 || a1 == 0 {
-            return 0xFFFFFFFF;
-        }
-        ext_081de2f4(0, 1, a2, a3);
-        let v = ext_081dea30(a0, 0, a1, a3);
-        ext_081de2f4(0, 0, a1, a3);
-        v
+pub extern "C" fn fn_081ddc9c(op: u32, operand: u32, bracket_arg: u32, ctx: u32) -> u32 {
+    if op > 2 || operand == 0 {
+        return 0xFFFFFFFF;
     }
+    // FFI calls only: each is its own scoped block.
+    unsafe { ext_081de2f4(0, 1, bracket_arg, ctx) };
+    let result = unsafe { ext_081dea30(op, 0, operand, ctx) };
+    unsafe { ext_081de2f4(0, 0, operand, ctx) };
+    result
 }

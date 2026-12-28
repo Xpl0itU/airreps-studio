@@ -3,7 +3,10 @@
 //! `src/app/082d/app_fn_082dc472.c`. Behaviour transcribed
 //! statement by statement; proof is the fw-opt adjudication
 //! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR2 / adjudication-ir2.json).
+//! RESULTS-IR2 / adjudication-ir2.json). Rewritten to
+//! idiom standard v2 under Task IV4 (scoped volatile
+//! helpers, FFI calls in their own scoped blocks, the
+//! copy sequence in safe code).
 //!
 //! Name evidence (the C header's own description): the
 //! body is a record copy from the second argument to
@@ -17,40 +20,66 @@ extern "C" {
     fn ext_08309de0(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
+/// Volatile word read at a raw address (the two caller
+/// records, read through the C's volatile discipline).
+#[inline(always)]
+fn read_u32(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
+
+/// Volatile halfword read at a raw address.
+#[inline(always)]
+fn read_u16(addr: u32) -> u16 {
+    unsafe { core::ptr::read_volatile(addr as *const u16) }
+}
+
+/// Volatile byte read at a raw address.
+#[inline(always)]
+fn read_u8(addr: u32) -> u8 {
+    unsafe { core::ptr::read_volatile(addr as *const u8) }
+}
+
+/// Volatile word store at a raw address.
+#[inline(always)]
+fn write_u32(addr: u32, value: u32) {
+    unsafe { core::ptr::write_volatile(addr as *mut u32, value) }
+}
+
+/// Volatile halfword store at a raw address.
+#[inline(always)]
+fn write_u16(addr: u32, value: u16) {
+    unsafe { core::ptr::write_volatile(addr as *mut u16, value) }
+}
+
+/// Volatile byte store at a raw address.
+#[inline(always)]
+fn write_u8(addr: u32, value: u8) {
+    unsafe { core::ptr::write_volatile(addr as *mut u8, value) }
+}
+
 #[no_mangle]
-pub extern "C" fn copy_record__082dc472(dst: u32, src: u32, _a2: u32, _a3: u32) -> u32 {
-    // Volatile field accesses through the two caller
-    // records, plus the block-copy calls: the unsafe
-    // boundary, mirroring the C's widths and order.
-    unsafe {
-        let w = core::ptr::read_volatile(src as *const u32);
-        core::ptr::write_volatile(dst as *mut u32, w);
-        ext_08309de0(dst.wrapping_add(4), src.wrapping_add(4), 0x03, w);
-        let b7 = core::ptr::read_volatile(dst.wrapping_add(7) as *const u8);
-        core::ptr::write_volatile(dst.wrapping_add(7) as *mut u8, b7 | 0x01);
-        let s7 = core::ptr::read_volatile(src.wrapping_add(7) as *const u8);
-        core::ptr::write_volatile(dst.wrapping_add(8) as *mut u8, s7);
-        let s8 = core::ptr::read_volatile(src.wrapping_add(8) as *const u8);
-        core::ptr::write_volatile(dst.wrapping_add(9) as *mut u8, s8);
-        let h = core::ptr::read_volatile(src.wrapping_add(10) as *const u16);
-        core::ptr::write_volatile(dst.wrapping_add(10) as *mut u16, h);
-        ext_08309de0(dst.wrapping_add(0x0C), src.wrapping_add(0x0C), 0x05, h as u32);
-        let s17 = core::ptr::read_volatile(src.wrapping_add(17) as *const u8);
-        core::ptr::write_volatile(dst.wrapping_add(17) as *mut u8, s17);
-        let h2 = core::ptr::read_volatile(src.wrapping_add(18) as *const u16);
-        core::ptr::write_volatile(dst.wrapping_add(18) as *mut u16, h2);
-        ext_08309de0(dst.wrapping_add(0x14), src.wrapping_add(0x14), 0x08, h2 as u32);
-        let res = ext_08309de0(dst.wrapping_add(0x1C), src.wrapping_add(0x1C), 0x10, h2 as u32);
-        let w44 = core::ptr::read_volatile(src.wrapping_add(44) as *const u32);
-        core::ptr::write_volatile(dst.wrapping_add(44) as *mut u32, w44);
-        let s48 = core::ptr::read_volatile(src.wrapping_add(48) as *const u8);
-        core::ptr::write_volatile(dst.wrapping_add(48) as *mut u8, s48);
-        let w52 = core::ptr::read_volatile(src.wrapping_add(52) as *const u32);
-        core::ptr::write_volatile(dst.wrapping_add(52) as *mut u32, w52);
-        let s56 = core::ptr::read_volatile(src.wrapping_add(56) as *const u8);
-        core::ptr::write_volatile(dst.wrapping_add(56) as *mut u8, s56);
-        let s57 = core::ptr::read_volatile(src.wrapping_add(57) as *const u8);
-        core::ptr::write_volatile(dst.wrapping_add(60) as *mut u16, s57 as u16);
-        res
-    }
+pub extern "C" fn copy_record__082dc472(dst: u32, src: u32, _unused2: u32, _unused3: u32) -> u32 {
+    let w = read_u32(src);
+    write_u32(dst, w);
+    // FFI calls: each is its own scoped block.
+    unsafe { ext_08309de0(dst.wrapping_add(4), src.wrapping_add(4), 0x03, w) };
+    let b7 = read_u8(dst.wrapping_add(7));
+    write_u8(dst.wrapping_add(7), b7 | 0x01);
+    write_u8(dst.wrapping_add(8), read_u8(src.wrapping_add(7)));
+    write_u8(dst.wrapping_add(9), read_u8(src.wrapping_add(8)));
+    let h = read_u16(src.wrapping_add(10));
+    write_u16(dst.wrapping_add(10), h);
+    unsafe { ext_08309de0(dst.wrapping_add(0x0C), src.wrapping_add(0x0C), 0x05, h as u32) };
+    write_u8(dst.wrapping_add(17), read_u8(src.wrapping_add(17)));
+    let h2 = read_u16(src.wrapping_add(18));
+    write_u16(dst.wrapping_add(18), h2);
+    unsafe { ext_08309de0(dst.wrapping_add(0x14), src.wrapping_add(0x14), 0x08, h2 as u32) };
+    let res = unsafe { ext_08309de0(dst.wrapping_add(0x1C), src.wrapping_add(0x1C), 0x10, h2 as u32) };
+    write_u32(dst.wrapping_add(44), read_u32(src.wrapping_add(44)));
+    write_u8(dst.wrapping_add(48), read_u8(src.wrapping_add(48)));
+    write_u32(dst.wrapping_add(52), read_u32(src.wrapping_add(52)));
+    write_u8(dst.wrapping_add(56), read_u8(src.wrapping_add(56)));
+    let s57 = read_u8(src.wrapping_add(57));
+    write_u16(dst.wrapping_add(60), s57 as u16);
+    res
 }

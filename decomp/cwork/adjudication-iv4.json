@@ -1,0 +1,247 @@
+{
+ "0x081ccf70": {
+  "census_row": true,
+  "source": "src/rust/set_bit_in_register__081ccf70.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 35 comparable, 0 failures, blocks 7/7, 196 B; variant C-semantic, 35 comparable, 0 failures, blocks 7/7, 196 B); unsafe blocks 2 -> 10, unsafe lines 39 -> 24; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x081d1138": {
+  "census_row": true,
+  "source": "src/rust/poll_status_until_clear__081d1138.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 103 comparable, 0 failures, blocks 5/5, 106 B; variant C-semantic, 103 comparable, 0 failures, blocks 5/5, 102 B); unsafe blocks 1 -> 5, unsafe lines 22 -> 11; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x081d8d58": {
+  "census_row": true,
+  "source": "src/rust/log_dump_four_records__081d8d58.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 103 comparable, 0 failures, blocks 4/4, 132 B; variant C-semantic, 103 comparable, 0 failures, blocks 4/4, 132 B); unsafe blocks 1 -> 6, unsafe lines 14 -> 6; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x081d9e5c": {
+  "census_row": true,
+  "source": "src/rust/map_arg_one_to_four_else_neg1__081d9e5c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 103 comparable, 0 failures, blocks 1/1, 16 B; variant C-semantic, 103 comparable, 0 failures, blocks 1/1, 16 B); unsafe blocks 0 -> 0, unsafe lines 0 -> 0; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x081ddc9c": {
+  "census_row": true,
+  "source": "src/rust/fn_081ddc9c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 35 comparable, 0 failures, blocks 5/5, 68 B; variant C-semantic, 35 comparable, 0 failures, blocks 5/5, 68 B); unsafe blocks 1 -> 3, unsafe lines 9 -> 3; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x081e4fc8": {
+  "census_row": true,
+  "source": "src/rust/report_status_bits__081e4fc8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 103 comparable, 0 failures, blocks 1/1, 272 B; variant C-semantic, 103 comparable, 0 failures, blocks 1/1, 276 B); unsafe blocks 1 -> 17, unsafe lines 36 -> 23; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x081e61a8": {
+  "census_row": true,
+  "source": "src/rust/fn_081e61a8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 104 comparable, 0 failures, blocks 4/4, 74 B; variant C-semantic, 104 comparable, 0 failures, blocks 4/4, 74 B); unsafe blocks 1 -> 4, unsafe lines 13 -> 4; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x081eb1b8": {
+  "census_row": true,
+  "source": "src/rust/count_matching_records__081eb1b8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 104 comparable, 0 failures, blocks 10/10, 148 B; variant C-semantic, 104 comparable, 0 failures, blocks 10/10, 148 B); unsafe blocks 1 -> 5, unsafe lines 23 -> 5; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x081ec070": {
+  "census_row": true,
+  "source": "src/rust/fn_081ec070.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 30 comparable, 0 failures, blocks 7/7, 96 B; variant C-semantic, 30 comparable, 0 failures, blocks 7/7, 96 B); unsafe blocks 1 -> 6, unsafe lines 28 -> 10; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x081fb3b6": {
+  "census_row": true,
+  "source": "src/rust/fn_081fb3b6.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 35 comparable, 0 failures, blocks 1/1, 96 B; variant C-semantic, 35 comparable, 0 failures, blocks 1/1, 96 B); unsafe blocks 1 -> 3, unsafe lines 11 -> 9; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x081fd3f4": {
+  "census_row": true,
+  "source": "src/rust/fn_081fd3f4.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 103 comparable, 0 failures, blocks 1/1, 82 B; variant C-semantic, 103 comparable, 0 failures, blocks 1/1, 82 B); unsafe blocks 1 -> 4, unsafe lines 16 -> 10; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x08202eb8": {
+  "census_row": true,
+  "source": "src/rust/fn_08202eb8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 80 comparable, 0 failures, blocks 4/4, 98 B; variant C-semantic, 80 comparable, 0 failures, blocks 4/4, 98 B); unsafe blocks 1 -> 5, unsafe lines 21 -> 5; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x08202fd0": {
+  "census_row": true,
+  "source": "src/rust/fn_08202fd0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 103 comparable, 0 failures, blocks 4/4, 84 B; variant C-semantic, 103 comparable, 0 failures, blocks 4/4, 84 B); unsafe blocks 1 -> 4, unsafe lines 14 -> 10; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x082045e0": {
+  "census_row": true,
+  "source": "src/rust/claim_byte_slot__082045e0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 103 comparable, 0 failures, blocks 7/7, 140 B; variant C-semantic, 103 comparable, 0 failures, blocks 7/7, 140 B); unsafe blocks 1 -> 7, unsafe lines 15 -> 7; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x08209fbc": {
+  "census_row": true,
+  "source": "src/rust/fn_08209fbc.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 114 comparable, 0 failures, blocks 15/15, 312 B; variant C-semantic, 114 comparable, 0 failures, blocks 15/15, 312 B); unsafe blocks 23 -> 20, unsafe lines 28 -> 20; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x0821d744": {
+  "census_row": true,
+  "source": "src/rust/fn_0821d744.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 104 comparable, 0 failures, blocks 5/5, 84 B; variant C-semantic, 104 comparable, 0 failures, blocks 5/5, 84 B); unsafe blocks 1 -> 6, unsafe lines 16 -> 6; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x08220c20": {
+  "census_row": true,
+  "source": "src/rust/fn_08220c20.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 79 comparable, 0 failures, blocks 1/1, 58 B; variant C-semantic, 79 comparable, 0 failures, blocks 1/1, 58 B); unsafe blocks 1 -> 3, unsafe lines 10 -> 3; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x08238dbc": {
+  "census_row": true,
+  "source": "src/rust/init_record_from__08238dbc.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 21 comparable, 0 failures, blocks 5/5, 216 B; variant C-semantic, 21 comparable, 0 failures, blocks 5/5, 216 B); unsafe blocks 1 -> 7, unsafe lines 62 -> 7; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x0823d220": {
+  "census_row": true,
+  "source": "src/rust/fn_0823d220.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 103 comparable, 0 failures, blocks 1/1, 70 B; variant C-semantic, 103 comparable, 0 failures, blocks 1/1, 70 B); unsafe blocks 1 -> 5, unsafe lines 12 -> 11; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x08240a0c": {
+  "census_row": true,
+  "source": "src/rust/fn_08240a0c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 35 comparable, 0 failures, blocks 4/4, 80 B; variant C-semantic, 35 comparable, 0 failures, blocks 4/4, 80 B); unsafe blocks 1 -> 5, unsafe lines 13 -> 5; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x08243124": {
+  "census_row": true,
+  "source": "src/rust/indexed_byte_low_nibble_update__08243124.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 35 comparable, 0 failures, blocks 3/3, 78 B; variant C-semantic, 35 comparable, 0 failures, blocks 3/3, 74 B); unsafe blocks 2 -> 5, unsafe lines 11 -> 11; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x082431ae": {
+  "census_row": true,
+  "source": "src/rust/fn_082431ae.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 35 comparable, 0 failures, blocks 3/3, 78 B; variant C-semantic, 35 comparable, 0 failures, blocks 3/3, 74 B); unsafe blocks 2 -> 5, unsafe lines 11 -> 11; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x082434b8": {
+  "census_row": true,
+  "source": "src/rust/fn_082434b8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 35 comparable, 0 failures, blocks 3/3, 98 B; variant C-semantic, 35 comparable, 0 failures, blocks 3/3, 98 B); unsafe blocks 1 -> 6, unsafe lines 19 -> 12; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x0824511c": {
+  "census_row": true,
+  "source": "src/rust/pack_fields_and_send__0824511c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 35 comparable, 0 failures, blocks 1/1, 128 B; variant C-semantic, 35 comparable, 0 failures, blocks 1/1, 128 B); unsafe blocks 1 -> 5, unsafe lines 27 -> 11; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x08254a44": {
+  "census_row": true,
+  "source": "src/rust/fn_08254a44.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 103 comparable, 0 failures, blocks 1/1, 90 B; variant C-semantic, 103 comparable, 0 failures, blocks 1/1, 90 B); unsafe blocks 1 -> 4, unsafe lines 7 -> 4; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x0825b18a": {
+  "census_row": true,
+  "source": "src/rust/fn_0825b18a.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 35 comparable, 0 failures, blocks 6/6, 46 B; variant C-semantic, 35 comparable, 0 failures, blocks 6/6, 46 B); unsafe blocks 1 -> 1, unsafe lines 8 -> 1; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x0825c210": {
+  "census_row": true,
+  "source": "src/rust/build_and_send_two_messages__0825c210.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 103 comparable, 0 failures, blocks 6/6, 362 B; variant C-semantic, 103 comparable, 0 failures, blocks 6/6, 366 B); unsafe blocks 3 -> 19, unsafe lines 51 -> 25; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x08294a64": {
+  "census_row": true,
+  "source": "src/rust/fn_08294a64.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 82 comparable, 0 failures, blocks 8/8, 272 B; variant C-semantic, 82 comparable, 0 failures, blocks 8/8, 272 B); unsafe blocks 1 -> 14, unsafe lines 41 -> 20; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x08299468": {
+  "census_row": true,
+  "source": "src/rust/fn_08299468.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 35 comparable, 0 failures, blocks 9/9, 468 B; variant C-semantic, 35 comparable, 0 failures, blocks 9/9, 468 B); unsafe blocks 5 -> 5, unsafe lines 12 -> 5; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x082a0c48": {
+  "census_row": true,
+  "source": "src/rust/fn_082a0c48.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 28 comparable, 0 failures, blocks 1/1, 64 B; variant C-semantic, 28 comparable, 0 failures, blocks 1/1, 64 B); unsafe blocks 1 -> 4, unsafe lines 15 -> 4; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x082a13e4": {
+  "census_row": true,
+  "source": "src/rust/lookup_with_fallbacks__082a13e4.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 30 comparable, 0 failures, blocks 8/8, 128 B; variant C-semantic, 30 comparable, 0 failures, blocks 8/8, 120 B); unsafe blocks 1 -> 7, unsafe lines 25 -> 7; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x082a6a00": {
+  "census_row": true,
+  "source": "src/rust/fn_082a6a00.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 36 comparable, 0 failures, blocks 4/4, 86 B; variant C-semantic, 36 comparable, 0 failures, blocks 4/4, 86 B); unsafe blocks 1 -> 5, unsafe lines 13 -> 5; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x082a8278": {
+  "census_row": true,
+  "source": "src/rust/fn_082a8278.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 36 comparable, 0 failures, blocks 4/4, 88 B; variant C-semantic, 36 comparable, 0 failures, blocks 4/4, 88 B); unsafe blocks 1 -> 6, unsafe lines 12 -> 6; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x082ade88": {
+  "census_row": true,
+  "source": "src/rust/clear_table_bytes__082ade88.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 35 comparable, 0 failures, blocks 1/1, 104 B; variant C-semantic, 35 comparable, 0 failures, blocks 1/1, 104 B); unsafe blocks 1 -> 5, unsafe lines 20 -> 5; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x082aeae2": {
+  "census_row": true,
+  "source": "src/rust/append_tag_and_submit__082aeae2.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 35 comparable, 0 failures, blocks 11/11, 114 B; variant C-semantic, 35 comparable, 0 failures, blocks 11/11, 122 B); unsafe blocks 1 -> 6, unsafe lines 38 -> 6; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x082c2154": {
+  "census_row": true,
+  "source": "src/rust/state_transition__082c2154.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 98 comparable, 0 failures, blocks 17/17, 224 B; variant C-semantic, 98 comparable, 0 failures, blocks 17/17, 224 B); unsafe blocks 1 -> 11, unsafe lines 47 -> 11; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x082c5d40": {
+  "census_row": true,
+  "source": "src/rust/state_byte_step__082c5d40.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 96 comparable, 0 failures, blocks 13/13, 162 B; variant C-semantic, 96 comparable, 0 failures, blocks 13/13, 162 B); unsafe blocks 1 -> 9, unsafe lines 41 -> 9; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x082cc010": {
+  "census_row": true,
+  "source": "src/rust/fn_082cc010.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 22 comparable, 0 failures, blocks 3/3, 50 B; variant C-semantic, 22 comparable, 0 failures, blocks 3/3, 50 B); unsafe blocks 1 -> 3, unsafe lines 20 -> 3; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x082d057c": {
+  "census_row": true,
+  "source": "src/rust/fn_082d057c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 31 comparable, 0 failures, blocks 4/4, 80 B; variant C-semantic, 31 comparable, 0 failures, blocks 4/4, 80 B); unsafe blocks 2 -> 9, unsafe lines 34 -> 9; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x082dc472": {
+  "census_row": true,
+  "source": "src/rust/copy_record__082dc472.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 21 comparable, 0 failures, blocks 1/1, 136 B; variant C-semantic, 21 comparable, 0 failures, blocks 1/1, 136 B); unsafe blocks 1 -> 10, unsafe lines 31 -> 10; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x082de130": {
+  "census_row": true,
+  "source": "src/rust/fn_082de130.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 29 comparable, 0 failures, blocks 1/1, 66 B; variant C-semantic, 29 comparable, 0 failures, blocks 1/1, 66 B); unsafe blocks 1 -> 6, unsafe lines 26 -> 6; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x082e8370": {
+  "census_row": true,
+  "source": "src/rust/pack_byte_fields__082e8370.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 50 comparable, 0 failures, blocks 18/18, 196 B; variant C-semantic, 50 comparable, 0 failures, blocks 18/18, 188 B); unsafe blocks 1 -> 5, unsafe lines 63 -> 5; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x082eb4f2": {
+  "census_row": true,
+  "source": "src/rust/fn_082eb4f2.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 28 comparable, 0 failures, blocks 4/4, 52 B; variant C-semantic, 28 comparable, 0 failures, blocks 4/4, 52 B); unsafe blocks 1 -> 2, unsafe lines 22 -> 2; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x082f3108": {
+  "census_row": true,
+  "source": "src/rust/fixedpoint_transform3__082f3108.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 55 comparable, 0 failures, blocks 4/4, 362 B; variant C-semantic, 55 comparable, 0 failures, blocks 4/4, 362 B); unsafe blocks 1 -> 2, unsafe lines 71 -> 2; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x08306348": {
+  "census_row": true,
+  "source": "src/rust/fn_08306348.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 35 comparable, 0 failures, blocks 1/1, 98 B; variant C-semantic, 35 comparable, 0 failures, blocks 1/1, 98 B); unsafe blocks 1 -> 5, unsafe lines 23 -> 11; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x08308ad0": {
+  "census_row": true,
+  "source": "src/rust/grow_buffer__08308ad0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 37 comparable, 0 failures, blocks 8/8, 98 B; variant C-semantic, 37 comparable, 0 failures, blocks 8/8, 98 B); unsafe blocks 1 -> 6, unsafe lines 29 -> 6; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x0833fa28": {
+  "census_row": true,
+  "source": "src/rust/fn_0833fa28.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 35 comparable, 0 failures, blocks 3/3, 58 B; variant C-semantic, 35 comparable, 0 failures, blocks 3/3, 58 B); unsafe blocks 1 -> 3, unsafe lines 11 -> 3; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x08346e0c": {
+  "census_row": true,
+  "source": "src/rust/link_node_and_count__08346e0c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 21 comparable, 0 failures, blocks 1/1, 124 B; variant C-semantic, 21 comparable, 0 failures, blocks 1/1, 124 B); unsafe blocks 1 -> 5, unsafe lines 31 -> 5; source is the Task IV4 v2 rewrite of the standing Rust port"
+ },
+ "0x0835833c": {
+  "census_row": true,
+  "source": "src/rust/fn_0835833c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 38 comparable, 0 failures, blocks 10/10, 286 B; variant C-semantic, 38 comparable, 0 failures, blocks 10/10, 282 B); unsafe blocks 1 -> 16, unsafe lines 67 -> 22; source is the Task IV4 v2 rewrite of the standing Rust port"
+ }
+}

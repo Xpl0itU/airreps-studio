@@ -3,7 +3,10 @@
 //! `src/app/082f/app_fn_082f3108.c`. Behaviour transcribed
 //! statement by statement; proof is the fw-opt adjudication
 //! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR4 / adjudication-ir4.json).
+//! RESULTS-IR4 / adjudication-ir4.json). Rewritten to
+//! idiom standard v2 under Task IV4 (scoped volatile
+//! helpers, the fixed-point helpers unchanged, the
+//! transform in safe code).
 //!
 //! Understanding: full (mechanics) — a fixed-point
 //! transform over three input pairs: each pair forms a
@@ -14,6 +17,25 @@
 //! into the destination instead of overwriting it.
 
 #![no_std]
+
+/// Coefficient table base (three packed words).
+const COEFF: u32 = 0x0833632C;
+/// Gain table base (words 18, 19, 21, 22, 23 are used).
+const GAINS: u32 = 0x08335C10;
+
+/// Volatile word read at a raw address (the caller's
+/// records and the fixed tables, read through the C's
+/// volatile discipline).
+#[inline(always)]
+fn read_u32(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
+
+/// Volatile word store at a raw address.
+#[inline(always)]
+fn write_u32(addr: u32, value: u32) {
+    unsafe { core::ptr::write_volatile(addr as *mut u32, value) }
+}
 
 /// The C's multiply expression verbatim: signed 32x16
 /// product, high word.
@@ -60,80 +82,56 @@ fn twist(t: u32, m: u32) -> (u32, u32) {
 }
 
 #[no_mangle]
-pub extern "C" fn fixedpoint_transform3__082f3108(src: u32, dest: u32, accumulate: u32, _a3: u32) -> u32 {
-    // Volatile accesses over the caller-supplied records
-    // and the fixed coefficient tables: the unsafe
-    // boundary. Fixed-point arithmetic only, transcribed
-    // expression by expression from the C.
-    unsafe {
-        let s = src as *mut u8;
-        let d = dest as *mut u8;
-        let coeff = 0x0833632C as *const u32;
-        let c0 = core::ptr::read_volatile(coeff);
-        let (s1, d1) = sum_diff(
-            core::ptr::read_volatile(s as *const u32),
-            core::ptr::read_volatile(s.add(60) as *const u32),
-            c0,
-        );
-        let c1 = core::ptr::read_volatile(coeff.add(1));
-        let x12 = core::ptr::read_volatile(s.add(12) as *const u32);
-        let x48 = core::ptr::read_volatile(s.add(48) as *const u32);
-        // Conjugate pairing: sum and difference swap the
-        // coefficient halves relative to sum_diff.
-        let s2 = (mulhi(x12, hi16(c1)) as i32).wrapping_add(mulhi(x48, lo16(c1)) as i32) as u32;
-        let d2 = mulhi(x48, hi16(c1)).wrapping_sub(mulhi(x12, lo16(c1)));
-        let c2 = core::ptr::read_volatile(coeff.add(2));
-        let (s3, d3) = sum_diff(
-            core::ptr::read_volatile(s.add(24) as *const u32),
-            core::ptr::read_volatile(s.add(36) as *const u32),
-            c2,
-        );
-        let gains = 0x08335C10 as *const u32;
-        let t2 = asr1(s1).wrapping_sub(s2).wrapping_add(asr1(s3));
-        let m = mulhi(d1.wrapping_sub(d3), 0x6EDA);
-        if accumulate != 0 {
-            let (u, w) = twist(t2, m);
-            let g = core::ptr::read_volatile(gains.add(18));
-            let old = core::ptr::read_volatile(d as *const u32);
-            core::ptr::write_volatile(d as *mut u32, (old as i32)
-                .wrapping_add(mulhi(u, hi16(g)) as i32) as u32);
-            let old = core::ptr::read_volatile(d.add(4) as *const u32);
-            core::ptr::write_volatile(d.add(4) as *mut u32, (old as i32)
-                .wrapping_add(mulhi(u, lo16(g)) as i32) as u32);
-            let g = core::ptr::read_volatile(gains.add(19));
-            let old = core::ptr::read_volatile(d.add(8) as *const u32);
-            core::ptr::write_volatile(d.add(8) as *mut u32, (old as i32)
-                .wrapping_add(mulhi(w, hi16(g)) as i32) as u32);
-            let old = core::ptr::read_volatile(d.add(12) as *const u32);
-            core::ptr::write_volatile(d.add(12) as *mut u32, (old as i32)
-                .wrapping_add(mulhi(w, lo16(g)) as i32) as u32);
-        } else {
-            let (u, w) = twist(t2, m);
-            let g = core::ptr::read_volatile(gains.add(18));
-            core::ptr::write_volatile(d as *mut u32, mulhi(u, hi16(g)));
-            core::ptr::write_volatile(d.add(4) as *mut u32, mulhi(u, lo16(g)));
-            let g = core::ptr::read_volatile(gains.add(19));
-            core::ptr::write_volatile(d.add(8) as *mut u32, mulhi(w, hi16(g)));
-            core::ptr::write_volatile(d.add(12) as *mut u32, mulhi(w, lo16(g)));
-        }
-        let out = dest.wrapping_add(0x18) as *mut u8;
-        let t4 = asr1(d1).wrapping_sub(d2).wrapping_add(asr1(d3));
-        let m2 = mulhi(s3.wrapping_sub(s1), 0x6EDA);
-        let u2 = t4.wrapping_add(m2 << 1);
-        // This stage's w is 2m - t, the negation of the
-        // twist's second output; written out as in the C.
-        let w2 = (m2 << 1).wrapping_sub(t4);
-        let g = core::ptr::read_volatile(gains.add(21));
-        core::ptr::write_volatile(out as *mut u32, mulhi(u2, hi16(g)));
-        core::ptr::write_volatile(out.add(4) as *mut u32, mulhi(u2, lo16(g)));
-        let g = core::ptr::read_volatile(gains.add(22));
-        core::ptr::write_volatile(out.add(8) as *mut u32, mulhi(w2, hi16(g)));
-        core::ptr::write_volatile(out.add(12) as *mut u32, mulhi(w2, lo16(g)));
-        let s3b = s3.wrapping_add(s1.wrapping_add(s2));
-        let g = core::ptr::read_volatile(gains.add(23));
-        core::ptr::write_volatile(out.add(16) as *mut u32, mulhi(s3b, hi16(g)));
-        let last = mulhi(s3b, lo16(g));
-        core::ptr::write_volatile(out.add(20) as *mut u32, last);
-        last
+pub extern "C" fn fixedpoint_transform3__082f3108(src: u32, dest: u32, accumulate: u32, _unused3: u32) -> u32 {
+    let c0 = read_u32(COEFF);
+    let (s1, d1) = sum_diff(read_u32(src), read_u32(src.wrapping_add(60)), c0);
+    let c1 = read_u32(COEFF.wrapping_add(4));
+    let x12 = read_u32(src.wrapping_add(12));
+    let x48 = read_u32(src.wrapping_add(48));
+    // Conjugate pairing: sum and difference swap the
+    // coefficient halves relative to sum_diff.
+    let s2 = (mulhi(x12, hi16(c1)) as i32).wrapping_add(mulhi(x48, lo16(c1)) as i32) as u32;
+    let d2 = mulhi(x48, hi16(c1)).wrapping_sub(mulhi(x12, lo16(c1)));
+    let c2 = read_u32(COEFF.wrapping_add(8));
+    let (s3, d3) = sum_diff(read_u32(src.wrapping_add(24)), read_u32(src.wrapping_add(36)), c2);
+    let t2 = asr1(s1).wrapping_sub(s2).wrapping_add(asr1(s3));
+    let m = mulhi(d1.wrapping_sub(d3), 0x6EDA);
+    let (u, w) = twist(t2, m);
+    let g18 = read_u32(GAINS.wrapping_add(18 * 4));
+    if accumulate != 0 {
+        let old = read_u32(dest);
+        write_u32(dest, (old as i32).wrapping_add(mulhi(u, hi16(g18)) as i32) as u32);
+        let old = read_u32(dest.wrapping_add(4));
+        write_u32(dest.wrapping_add(4), (old as i32).wrapping_add(mulhi(u, lo16(g18)) as i32) as u32);
+        let g19 = read_u32(GAINS.wrapping_add(19 * 4));
+        let old = read_u32(dest.wrapping_add(8));
+        write_u32(dest.wrapping_add(8), (old as i32).wrapping_add(mulhi(w, hi16(g19)) as i32) as u32);
+        let old = read_u32(dest.wrapping_add(12));
+        write_u32(dest.wrapping_add(12), (old as i32).wrapping_add(mulhi(w, lo16(g19)) as i32) as u32);
+    } else {
+        write_u32(dest, mulhi(u, hi16(g18)));
+        write_u32(dest.wrapping_add(4), mulhi(u, lo16(g18)));
+        let g19 = read_u32(GAINS.wrapping_add(19 * 4));
+        write_u32(dest.wrapping_add(8), mulhi(w, hi16(g19)));
+        write_u32(dest.wrapping_add(12), mulhi(w, lo16(g19)));
     }
+    let out = dest.wrapping_add(0x18);
+    let t4 = asr1(d1).wrapping_sub(d2).wrapping_add(asr1(d3));
+    let m2 = mulhi(s3.wrapping_sub(s1), 0x6EDA);
+    let u2 = t4.wrapping_add(m2 << 1);
+    // This stage's w is 2m - t, the negation of the
+    // twist's second output; written out as in the C.
+    let w2 = (m2 << 1).wrapping_sub(t4);
+    let g21 = read_u32(GAINS.wrapping_add(21 * 4));
+    write_u32(out, mulhi(u2, hi16(g21)));
+    write_u32(out.wrapping_add(4), mulhi(u2, lo16(g21)));
+    let g22 = read_u32(GAINS.wrapping_add(22 * 4));
+    write_u32(out.wrapping_add(8), mulhi(w2, hi16(g22)));
+    write_u32(out.wrapping_add(12), mulhi(w2, lo16(g22)));
+    let s3b = s3.wrapping_add(s1.wrapping_add(s2));
+    let g23 = read_u32(GAINS.wrapping_add(23 * 4));
+    write_u32(out.wrapping_add(16), mulhi(s3b, hi16(g23)));
+    let last = mulhi(s3b, lo16(g23));
+    write_u32(out.wrapping_add(20), last);
+    last
 }

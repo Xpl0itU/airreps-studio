@@ -3,7 +3,10 @@
 //! `src/app/082c/app_fn_082c2154.c`. Behaviour transcribed
 //! statement by statement; proof is the fw-opt adjudication
 //! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR4 / adjudication-ir4.json).
+//! RESULTS-IR4 / adjudication-ir4.json). Rewritten to
+//! idiom standard v2 under Task IV4 (scoped volatile
+//! helpers, FFI calls in their own scoped blocks, the
+//! state machine in safe code).
 //!
 //! Understanding: full (mechanics) — a state machine
 //! over the byte at the first argument, driven by the
@@ -29,57 +32,89 @@ extern "C" {
 
 /// Context struct pointer cell.
 const CTX_CELL: u32 = 0x14242DCC;
+// Context offsets: the peer word, the registration
+// base, the query fields and the flag byte.
+const PEER_OFF_684: u32 = 684;
+const REG_OFF: u32 = 0x2E8;
+const QUERY_OFF_6: u32 = 6;
+const QUERY_OFF_0XBA: u32 = 0xBA;
+const FLAG_OFF_5: u32 = 5;
+const FINAL_OFF: u32 = 0x324;
+/// The validated byte lands at peer + 53.
+const PEER_BYTE_OFF_53: u32 = 53;
+
+/// Volatile word read at a raw address (the context
+/// cell and the peer word).
+#[inline(always)]
+fn read_u32(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
+
+/// Volatile byte read at a raw address (the state byte
+/// and the context flag byte).
+#[inline(always)]
+fn read_u8(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u8) as u32 }
+}
+
+/// Volatile byte read whose value is discarded; the
+/// load itself is observable, exactly as in the C.
+#[inline(always)]
+fn read_u8_discarded(addr: u32) {
+    unsafe { core::ptr::read_volatile(addr as *const u8) };
+}
+
+/// Volatile byte store at a raw address.
+#[inline(always)]
+fn write_u8(addr: u32, value: u8) {
+    unsafe { core::ptr::write_volatile(addr as *mut u8, value) }
+}
 
 #[no_mangle]
-pub extern "C" fn state_transition__082c2154(a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
-    // FFI calls and volatile accesses over the state
-    // byte and the context struct: the unsafe boundary
-    // (raw addresses of unprovable extent).
-    unsafe {
-        let state_ptr = a0 as *mut u8;
-        let ctx = core::ptr::read_volatile(CTX_CELL as *const u32);
-        let state = core::ptr::read_volatile(state_ptr) as u32;
-        let peer = core::ptr::read_volatile((ctx as *const u8).add(684) as *const u32);
-        ext_081fd344(0, 0x060599B8, 1, state);
-        let state = core::ptr::read_volatile(state_ptr) as u32;
-        if state > 3 {
-            ext_08267dd4(0x0832E881, 0x0832FF4E, 0xAA8, state);
-            return 1;
+pub extern "C" fn state_transition__082c2154(state_cell: u32, _unused1: u32, _unused2: u32, _unused3: u32) -> u32 {
+    let ctx = read_u32(CTX_CELL);
+    let state = read_u8(state_cell);
+    let peer = read_u32(ctx.wrapping_add(PEER_OFF_684));
+    // FFI calls: each is its own scoped block.
+    unsafe { ext_081fd344(0, 0x060599B8, 1, state) };
+    let state = read_u8(state_cell);
+    if state > 3 {
+        unsafe { ext_08267dd4(0x0832E881, 0x0832FF4E, 0xAA8, state) };
+        return 1;
+    }
+    match state {
+        0 => {
+            unsafe { ext_082d32dc(ctx.wrapping_add(REG_OFF), state_cell, 10, state) };
+            write_u8(state_cell, 1);
+            1
         }
-        match state {
-            0 => {
-                ext_082d32dc(ctx + 0x2E8, a0, 10, state);
-                core::ptr::write_volatile(state_ptr, 1);
-                1
+        1 => {
+            let v = unsafe { ext_082bba9c(ctx.wrapping_add(QUERY_OFF_6), ctx.wrapping_add(QUERY_OFF_0XBA), 1, state) };
+            let next = if (v & 0xFF00) == 0 { v & 0xFF } else { 0 };
+            if next > 3 {
+                unsafe { ext_08267dd4(0x0832E881, 0x0832FF4E, 0xA83, next) };
+            } else {
+                write_u8(peer.wrapping_add(PEER_BYTE_OFF_53), next as u8);
             }
-            1 => {
-                let v = ext_082bba9c(ctx + 6, ctx + 0xBA, 1, state);
-                let next = if (v & 0xFF00) == 0 { v & 0xFF } else { 0 };
-                if next > 3 {
-                    ext_08267dd4(0x0832E881, 0x0832FF4E, 0xA83, next);
-                } else {
-                    core::ptr::write_volatile((peer as *mut u8).add(53), next as u8);
-                }
-                core::ptr::write_volatile(state_ptr, 2);
-                2
+            write_u8(state_cell, 2);
+            2
+        }
+        2 => {
+            let w = read_u32(CTX_CELL);
+            // Read and discarded in the C; the volatile
+            // read is observable, keep it.
+            read_u8_discarded(w.wrapping_add(FLAG_OFF_5));
+            unsafe { ext_082d31c8(ctx.wrapping_add(REG_OFF), state_cell, 1, 0x3C) };
+            write_u8(state_cell, 3);
+            1
+        }
+        _ => {
+            let w = read_u32(CTX_CELL);
+            let flag = read_u8(w.wrapping_add(FLAG_OFF_5));
+            if flag == 0 {
+                unsafe { ext_082cc2b8(w.wrapping_add(FINAL_OFF), 2, 10, state) };
             }
-            2 => {
-                let w = core::ptr::read_volatile(CTX_CELL as *const u32);
-                // Read and discarded in the C; the
-                // volatile read is observable, keep it.
-                let _ = core::ptr::read_volatile((w as *const u8).add(5));
-                ext_082d31c8(ctx + 0x2E8, a0, 1, 0x3C);
-                core::ptr::write_volatile(state_ptr, 3);
-                1
-            }
-            _ => {
-                let w = core::ptr::read_volatile(CTX_CELL as *const u32);
-                let flag = core::ptr::read_volatile((w as *const u8).add(5));
-                if flag == 0 {
-                    ext_082cc2b8(w + 0x324, 2, 10, state);
-                }
-                0
-            }
+            0
         }
     }
 }
