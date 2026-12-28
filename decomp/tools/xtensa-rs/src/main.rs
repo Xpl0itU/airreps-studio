@@ -27,6 +27,7 @@ mod r#in;
 mod io;
 mod ip;
 mod iq;
+mod iy;
 mod xtensa;
 
 use assumptions::{Assumptions, DensExtension, MaddnFormula};
@@ -655,6 +656,74 @@ fn run(args: &[String]) -> Result<(), String> {
                 .map_err(|_| "bad --periods".to_string())?;
             let silence = args.iter().any(|a| a == "--silence");
             println!("{}", iq::run_drive(&segment, a8, a9, &probe, periods, silence));
+            Ok(())
+        }
+        "iy-drive" => {
+            // Task IY: iq-drive's recipe with the Item-1 call
+            // stubbed under assumption A10 (registered in
+            // dsp-emu/docs/assumption-track.md), so export[2]'s
+            // post-call remainder executes for the first time.
+            // Raw facts only; the gates are evaluated by
+            // dsp-emu/audio-loop/run-iy.ts.
+            let a8_name = arg(args, "--a8")?;
+            let a8 = if a8_name == "identity" {
+                None
+            } else {
+                Some(
+                    assumptions::A8Semantics::parse(&a8_name)
+                        .ok_or_else(|| format!("bad --a8 '{}'", a8_name))?,
+                )
+            };
+            let a9_name = arg(args, "--a9")?;
+            let a9 = if a9_name == "identity" {
+                None
+            } else {
+                Some(
+                    assumptions::A9Semantics::parse(&a9_name)
+                        .ok_or_else(|| format!("bad --a9 '{}'", a9_name))?,
+                )
+            };
+            let fe_name = arg(args, "--fe")?;
+            let fe = if fe_name == "identity" || fe_name == "none" {
+                None
+            } else {
+                Some(
+                    assumptions::FeSemantics::parse(&fe_name)
+                        .ok_or_else(|| format!("bad --fe '{}'", fe_name))?,
+                )
+            };
+            let a10 = match arg(args, "--a10")?.as_str() {
+                "on" => true,
+                "off" => false,
+                other => return Err(format!("bad --a10 '{}'", other)),
+            };
+            let a10_zero = match args
+                .windows(2)
+                .find(|w| w[0] == "--a10-mode")
+                .map(|w| w[1].as_str())
+            {
+                None | Some("arg0") => false,
+                Some("zero") => true,
+                Some(other) => return Err(format!("bad --a10-mode '{}'", other)),
+            };
+            let stub_scope_period = match arg(args, "--stub-scope")?.as_str() {
+                "export" => false,
+                "period" => true,
+                other => return Err(format!("bad --stub-scope '{}'", other)),
+            };
+            let probe_path = arg(args, "--probe")?;
+            let probe_text = std::fs::read_to_string(&probe_path)
+                .map_err(|e| format!("read {}: {}", probe_path, e))?;
+            let probe = ik::read_probe(&probe_text)?;
+            let periods: usize = arg(args, "--periods")
+                .map_err(|_| "missing --periods".to_string())?
+                .parse()
+                .map_err(|_| "bad --periods".to_string())?;
+            let silence = args.iter().any(|a| a == "--silence");
+            println!(
+                "{}",
+                iy::run_drive(&segment, a8, a9, fe, a10, a10_zero, stub_scope_period, &probe, periods, silence)
+            );
             Ok(())
         }
         "ik-handlers" => {
