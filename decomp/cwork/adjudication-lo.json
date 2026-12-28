@@ -1,0 +1,100 @@
+{
+ "0x08266534": {
+  "census_row": true,
+  "source": "src/rust/fn_08266534.rs",
+  "verdict": "RESTATE C-semantic \u2014 Task LO boot-fault conviction: PLACEMENT REVOKED at package level. Cause class: placement-mechanics defect (contained-entry overwrite). The port's census span [0x08266534, 0x082665e8) contains the independent census function 0x082665c0 (own ledger row, C-semantic via src/app/0826/app_fn_082665c0.c, Task FX; pointer references to 0x082665c1 at 0x0834004c, 0x08340b30, 0x08366584 in the stock segment). The Rust audit admits exactly one defined text symbol per port object, so the port cannot carry the contained function; placement overwrote its head bytes with the head port's loop code. JV's first boot fault (PC 0x08266588, read of 0xfffffffe) is inside this span and is exactly the contained entry executing the head port's post-call re-loop fragment with an unset base register. Singleton placement reproduces a divergent boot carrying that fault. Singleton boot evidence (s1-suspect-only): segment sha256 189dc6e828c06da4a7a2f62156a685c45d0ec49f351f7ea0c98ddaf8e9fd87e9, package sha256 20a8af4b1a7563e1c99ee032fac26991841ee97a1b0ff2986a12de6d2c9eed66, boot budget at 26541909 instructions, first fault {\"cycle\": 1799384, \"exc\": 5, \"addr\": 4294967294, \"info\": \"Read from unmapped address 0xfffffffe\", \"pc\": 136734088}. The port's per-record exact-hold standing (C-semantic) is unchanged as a gate fact: its adjudication corpus passed and is not impugned. The conviction is a package/placement-level fact only. The port returns to unplaced status pending a fix; the record joins the placement refusal set by name with this evidence.",
+  "placement": {
+   "status": "refused",
+   "by": "Task LO",
+   "date": "2026-12-28",
+   "cause_class": "placement-mechanics defect (contained-entry overwrite)",
+   "singleton_step": "s1-suspect-only",
+   "segment_sha256": "189dc6e828c06da4a7a2f62156a685c45d0ec49f351f7ea0c98ddaf8e9fd87e9",
+   "package_sha256": "20a8af4b1a7563e1c99ee032fac26991841ee97a1b0ff2986a12de6d2c9eed66"
+  }
+ },
+ "0x081d1138": {
+  "census_row": true,
+  "source": "src/rust/poll_status_until_clear__081d1138.rs",
+  "verdict": "RESTATE C-semantic \u2014 Task LO boot-fault conviction: PLACEMENT REVOKED at package level. Cause class: placement-mechanics defect (contained-entry overwrite). The port's census span [0x081d1138, 0x081d11a2) covers the head function, its literal pool, and the first 38 bytes of the independent census function 0x081d117c (own ledger row, C-semantic via src/app/081d/app_fn_081d117c.c, Task FX). In the placed build the bytes at 0x081d117c are the head port's timeout/error path; calling the contained entry executes that fragment with foreign arguments and reaches the firmware fatal handler at 0x08267e20 (deliberate write to 0xfffffff1). Singleton placement reproduces the fatal-handler invocation exactly. Singleton boot evidence (s12-e2): segment sha256 c8acd3bce5d58cbebb65cec93f4bd9eba3d66f052c3a90c8b27fe3a366d3826c, package sha256 47481dc0568e5916b81ce90a521ff9b3d09e62eab9b22ebb7a7fe9f49dd7f430, boot budget at 23531978 instructions, first fault {\"cycle\": 2513651, \"exc\": 6, \"addr\": 4294967281, \"info\": \"Unaligned 32-bit write at 0xfffffff1 (UNALIGN_TRP set)\", \"pc\": 136740450}. The port's per-record exact-hold standing (C-semantic) is unchanged as a gate fact: its adjudication corpus passed and is not impugned. The conviction is a package/placement-level fact only. The port returns to unplaced status pending a fix; the record joins the placement refusal set by name with this evidence.",
+  "placement": {
+   "status": "refused",
+   "by": "Task LO",
+   "date": "2026-12-28",
+   "cause_class": "placement-mechanics defect (contained-entry overwrite)",
+   "singleton_step": "s12-e2",
+   "segment_sha256": "c8acd3bce5d58cbebb65cec93f4bd9eba3d66f052c3a90c8b27fe3a366d3826c",
+   "package_sha256": "47481dc0568e5916b81ce90a521ff9b3d09e62eab9b22ebb7a7fe9f49dd7f430"
+  }
+ },
+ "0x081e4fc8": {
+  "census_row": true,
+  "source": "src/rust/report_status_bits__081e4fc8.rs",
+  "verdict": "RESTATE C-semantic \u2014 Task LO boot-fault conviction: PLACEMENT REVOKED at package level. Cause class: placement-mechanics defect (contained-entry overwrite). The port's census span [0x081e4fc8, 0x081e50d8) contains two independent census functions: 0x081e50a0 (6-byte thunk, own ledger row, src/app/081e/app_fn_081e50a0.c, Task FV) and 0x081e50ac (own ledger row, src/app/081e/app_fn_081e50ac.c, Task GC). The contained function 0x081e50ac is on the stack at stock's own handled host-init probe fault (its return instruction at 0x081e50d2 is the PC of stock's single boot fault event); in the placed build those bytes are the head port's epilogue, so the contained call returns through a foreign frame to PC 0 and locks up. Singleton placement reproduces the full lockup at stock's own event cycle 6,938,006. Singleton boot evidence (s16-f2): segment sha256 63df470c686229b1c4de91a28ea5ab4801e92d6a4abf1fed4594a68b6269e7ca, package sha256 fd375d1c0125c97b7ba500e7ca9196f71cc5a5fddf1b12217264ccfcb1daddc8, boot fault at 3396749 instructions, first fault {\"cycle\": 6938006, \"exc\": 5, \"addr\": 471905800, \"info\": \"Read from unmapped address 0x1c20b608\", \"pc\": 136206978}. The port's per-record exact-hold standing (C-semantic) is unchanged as a gate fact: its adjudication corpus passed and is not impugned. The conviction is a package/placement-level fact only. The port returns to unplaced status pending a fix; the record joins the placement refusal set by name with this evidence.",
+  "placement": {
+   "status": "refused",
+   "by": "Task LO",
+   "date": "2026-12-28",
+   "cause_class": "placement-mechanics defect (contained-entry overwrite)",
+   "singleton_step": "s16-f2",
+   "segment_sha256": "63df470c686229b1c4de91a28ea5ab4801e92d6a4abf1fed4594a68b6269e7ca",
+   "package_sha256": "fd375d1c0125c97b7ba500e7ca9196f71cc5a5fddf1b12217264ccfcb1daddc8"
+  }
+ },
+ "0x08339684": {
+  "census_row": true,
+  "source": "src/rust/read_field_by_index__08339684.rs",
+  "verdict": "RESTATE C-semantic \u2014 Task LO boot-fault conviction: PLACEMENT REVOKED at package level. Cause class: placement-mechanics defect (contained census entry inside span; TBB dispatch span). The port's census span [0x08339684, 0x083397f6) contains the independent census function 0x0833979c (own ledger row, C-semantic via src/app/0833/app_fn_0833979c.c, Task GE). The stock head is a TBB jump-table dispatcher (indices 0..21); the port's head visibly re-implements the dispatch (including an added range path for indices 22..31). Which of the two span-level facts (contained-entry overwrite, dispatch re-implementation) carries the corruption was not separated; both are placement-level facts about this span, and singleton placement reproduces the divergent boot (wild read of 0xfffffb22 from RAM-resident code at 0x14202af0) exactly as in the 7-record RAM-resident group. Singleton boot evidence (s19-0x08339684): segment sha256 0f44b86c168a3038ecc810862df29dccb33582fbb8c313aad8f564cf8b7b9530, package sha256 ebc62417daebbf2954ff97ba831dabdd73ec13e04b3d226b4d79606d469f02fa, boot budget at 23442215 instructions, first fault {\"cycle\": 4392623, \"exc\": 5, \"addr\": 4294966050, \"info\": \"Read from unmapped address 0xfffffb22\", \"pc\": 337652464}. The port's per-record exact-hold standing (C-semantic) is unchanged as a gate fact: its adjudication corpus passed and is not impugned. The conviction is a package/placement-level fact only. The port returns to unplaced status pending a fix; the record joins the placement refusal set by name with this evidence.",
+  "placement": {
+   "status": "refused",
+   "by": "Task LO",
+   "date": "2026-12-28",
+   "cause_class": "placement-mechanics defect (contained census entry inside span; TBB dispatch span)",
+   "singleton_step": "s19-0x08339684",
+   "segment_sha256": "0f44b86c168a3038ecc810862df29dccb33582fbb8c313aad8f564cf8b7b9530",
+   "package_sha256": "ebc62417daebbf2954ff97ba831dabdd73ec13e04b3d226b4d79606d469f02fa"
+  }
+ },
+ "0x081de474": {
+  "census_row": true,
+  "source": "src/rust/fn_081de474.rs",
+  "verdict": "RESTATE C-semantic \u2014 Task LO boot-fault conviction: PLACEMENT REVOKED at package level. Cause class: placement-mechanics defect (contained-entry overwrite). The port's census span contains the independent census function 0x081de5b4 at span offset 320 (own ledger row, src/app/081d/app_fn_081de5b4.c). Entry attribution over the full 229-record boot (Task LO lo_entries driver) recorded exactly one placed-span entry in the entire boot: this span, entered at offset 320 (the contained entry, never the port's own entry), called 3 times from 0x081ddbe5. Singleton placement produces a divergent boot (24,055,725 instructions vs stock 24,002,595, different end PC) with no lockup; in larger sets its corruption contributes to the wild-pointer fault at PC 0x10a. Singleton boot evidence (s15-f1): segment sha256 e85be8d580f9a6db5a962e991b6ca390783c1a7b8ff71b62525df785cbfe6cd4, package sha256 f74d04401e736128c5e1753d939670e5e532c3e771613b700485a5cfdb97b78b, boot budget at 24055725 instructions, first fault {\"cycle\": 6296891, \"exc\": 5, \"addr\": 471905800, \"info\": \"Read from unmapped address 0x1c20b608\", \"pc\": 136206978}. The port's per-record exact-hold standing (C-semantic) is unchanged as a gate fact: its adjudication corpus passed and is not impugned. The conviction is a package/placement-level fact only. The port returns to unplaced status pending a fix; the record joins the placement refusal set by name with this evidence.",
+  "placement": {
+   "status": "refused",
+   "by": "Task LO",
+   "date": "2026-12-28",
+   "cause_class": "placement-mechanics defect (contained-entry overwrite)",
+   "singleton_step": "s15-f1",
+   "segment_sha256": "e85be8d580f9a6db5a962e991b6ca390783c1a7b8ff71b62525df785cbfe6cd4",
+   "package_sha256": "f74d04401e736128c5e1753d939670e5e532c3e771613b700485a5cfdb97b78b"
+  }
+ },
+ "0x083439e0": {
+  "census_row": true,
+  "source": "src/rust/fn_083439e0.rs",
+  "verdict": "RESTATE C-semantic \u2014 Task LO boot-fault conviction: PLACEMENT REVOKED at package level. Cause class: port defect (boot-path behavioural divergence; no contained entry; placement diff confined exactly to the span). The span contains no contained census entry and the placed-byte diff against stock is confined exactly to the 148-byte span. Singleton placement produces a divergent boot whose first non-stock fault event is an instruction fetch from unmapped 0x137b8 at cycle 6,149,953. The port's code therefore behaves differently from stock on a boot-exercised path its per-record corpus did not cover. Singleton boot evidence (s30-0x083439e0): segment sha256 9c84a4309a19cc5f790b7bec88faeca8cece80cff9b3e88a7156ad1faf17f9e0, package sha256 69b75179e51c35d4ba01ba8c8730449a39a67e8457dc08ac4fd153801bd29469, boot budget at 26201227 instructions, first fault {\"cycle\": 6149953, \"exc\": 6, \"addr\": 79800, \"info\": \"Undefined/unimplemented instruction at 0x137b8: ffff ffff\", \"pc\": 79800}. The port's per-record exact-hold standing (C-semantic) is unchanged as a gate fact: its adjudication corpus passed and is not impugned. The conviction is a package/placement-level fact only. The port returns to unplaced status pending a fix; the record joins the placement refusal set by name with this evidence.",
+  "placement": {
+   "status": "refused",
+   "by": "Task LO",
+   "date": "2026-12-28",
+   "cause_class": "port defect (boot-path behavioural divergence; no contained entry; placement diff confined exactly to the span)",
+   "singleton_step": "s30-0x083439e0",
+   "segment_sha256": "9c84a4309a19cc5f790b7bec88faeca8cece80cff9b3e88a7156ad1faf17f9e0",
+   "package_sha256": "69b75179e51c35d4ba01ba8c8730449a39a67e8457dc08ac4fd153801bd29469"
+  }
+ },
+ "0x0834615c": {
+  "census_row": true,
+  "source": "src/rust/stage_frame_copy__0834615c.rs",
+  "verdict": "RESTATE C-semantic \u2014 Task LO boot-fault conviction: PLACEMENT REVOKED at package level. Cause class: port defect (boot-path behavioural divergence; no contained entry; placement diff confined exactly to the span). The span contains no contained census entry and the placed-byte diff against stock is confined exactly to the 100-byte span. Singleton placement produces a divergent boot whose first non-stock fault event is a read of unmapped 0xffffffff at PC 0x081cf754 at cycle 7,069,236. The port's code therefore behaves differently from stock on a boot-exercised path its per-record corpus did not cover. Singleton boot evidence (s30-0x0834615c): segment sha256 c712013c8e24399640a6476b72e5c4c4a5613361883cb35ca314f0328bf4a4cb, package sha256 1d5449b7cf2bd425689f6a7fb4434066681bef6cb997c2040bf5aa1449a21b40, boot budget at 24090384 instructions, first fault {\"cycle\": 7069236, \"exc\": 5, \"addr\": 4294967295, \"info\": \"Read from unmapped address 0xffffffff\", \"pc\": 136099764}. The port's per-record exact-hold standing (C-semantic) is unchanged as a gate fact: its adjudication corpus passed and is not impugned. The conviction is a package/placement-level fact only. The port returns to unplaced status pending a fix; the record joins the placement refusal set by name with this evidence.",
+  "placement": {
+   "status": "refused",
+   "by": "Task LO",
+   "date": "2026-12-28",
+   "cause_class": "port defect (boot-path behavioural divergence; no contained entry; placement diff confined exactly to the span)",
+   "singleton_step": "s30-0x0834615c",
+   "segment_sha256": "c712013c8e24399640a6476b72e5c4c4a5613361883cb35ca314f0328bf4a4cb",
+   "package_sha256": "1d5449b7cf2bd425689f6a7fb4434066681bef6cb997c2040bf5aa1449a21b40"
+  }
+ }
+}

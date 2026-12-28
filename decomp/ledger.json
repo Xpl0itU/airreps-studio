@@ -7105,10 +7105,10 @@
  "0x081d1138": {
   "address": 136122680,
   "c_conversion": {
-   "by": "Task IV4",
+   "by": "Task LO",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 103 comparable, 0 failures, blocks 5/5, 106 B; variant C-semantic, 103 comparable, 0 failures, blocks 5/5, 102 B); unsafe blocks 1 -> 5, unsafe lines 22 -> 11; source is the Task IV4 v2 rewrite of the standing Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 103 comparable, 0 failures, blocks 5/5, 106 B; variant C-semantic, 103 comparable, 0 failures, blocks 5/5, 102 B); unsafe blocks 1 -> 5, unsafe lines 22 -> 11; source is the Task IV4 v2 rewrite of the standing Rust port\nRESTATE C-semantic \u2014 Task LO boot-fault conviction: PLACEMENT REVOKED at package level. Cause class: placement-mechanics defect (contained-entry overwrite). The port's census span [0x081d1138, 0x081d11a2) covers the head function, its literal pool, and the first 38 bytes of the independent census function 0x081d117c (own ledger row, C-semantic via src/app/081d/app_fn_081d117c.c, Task FX). In the placed build the bytes at 0x081d117c are the head port's timeout/error path; calling the contained entry executes that fragment with foreign arguments and reaches the firmware fatal handler at 0x08267e20 (deliberate write to 0xfffffff1). Singleton placement reproduces the fatal-handler invocation exactly. Singleton boot evidence (s12-e2): segment sha256 c8acd3bce5d58cbebb65cec93f4bd9eba3d66f052c3a90c8b27fe3a366d3826c, package sha256 47481dc0568e5916b81ce90a521ff9b3d09e62eab9b22ebb7a7fe9f49dd7f430, boot budget at 23531978 instructions, first fault {\"cycle\": 2513651, \"exc\": 6, \"addr\": 4294967281, \"info\": \"Unaligned 32-bit write at 0xfffffff1 (UNALIGN_TRP set)\", \"pc\": 136740450}. The port's per-record exact-hold standing (C-semantic) is unchanged as a gate fact: its adjudication corpus passed and is not impugned. The conviction is a package/placement-level fact only. The port returns to unplaced status pending a fix; the record joins the placement refusal set by name with this evidence.",
    "source": "src/rust/poll_status_until_clear__081d1138.rs"
   },
   "caller_count": 1,
@@ -7124,7 +7124,16 @@
   "leaf": false,
   "name": null,
   "size": 56,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "placement": {
+   "status": "refused",
+   "by": "Task LO",
+   "date": "2026-12-28",
+   "cause_class": "placement-mechanics defect (contained-entry overwrite)",
+   "singleton_step": "s12-e2",
+   "segment_sha256": "c8acd3bce5d58cbebb65cec93f4bd9eba3d66f052c3a90c8b27fe3a366d3826c",
+   "package_sha256": "47481dc0568e5916b81ce90a521ff9b3d09e62eab9b22ebb7a7fe9f49dd7f430"
+  }
  },
  "0x081d117c": {
   "address": 136122748,
@@ -16892,10 +16901,10 @@
  "0x081de474": {
   "address": 136176756,
   "c_conversion": {
-   "by": "Task IR5",
+   "by": "Task LO",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR5 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 5/5, C candidate .text 296 B -> Rust candidate .text 354 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 5/5); entry symbol fn_081de474; source is the Rust port of the IJ2 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task IR5 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 5/5, C candidate .text 296 B -> Rust candidate .text 354 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 5/5); entry symbol fn_081de474; source is the Rust port of the IJ2 readability rewrite\nRESTATE C-semantic \u2014 Task LO boot-fault conviction: PLACEMENT REVOKED at package level. Cause class: placement-mechanics defect (contained-entry overwrite). The port's census span contains the independent census function 0x081de5b4 at span offset 320 (own ledger row, src/app/081d/app_fn_081de5b4.c). Entry attribution over the full 229-record boot (Task LO lo_entries driver) recorded exactly one placed-span entry in the entire boot: this span, entered at offset 320 (the contained entry, never the port's own entry), called 3 times from 0x081ddbe5. Singleton placement produces a divergent boot (24,055,725 instructions vs stock 24,002,595, different end PC) with no lockup; in larger sets its corruption contributes to the wild-pointer fault at PC 0x10a. Singleton boot evidence (s15-f1): segment sha256 e85be8d580f9a6db5a962e991b6ca390783c1a7b8ff71b62525df785cbfe6cd4, package sha256 f74d04401e736128c5e1753d939670e5e532c3e771613b700485a5cfdb97b78b, boot budget at 24055725 instructions, first fault {\"cycle\": 6296891, \"exc\": 5, \"addr\": 471905800, \"info\": \"Read from unmapped address 0x1c20b608\", \"pc\": 136206978}. The port's per-record exact-hold standing (C-semantic) is unchanged as a gate fact: its adjudication corpus passed and is not impugned. The conviction is a package/placement-level fact only. The port returns to unplaced status pending a fix; the record joins the placement refusal set by name with this evidence.",
    "source": "src/rust/fn_081de474.rs"
   },
   "caller_count": 1,
@@ -16913,7 +16922,16 @@
   "leaf": false,
   "name": null,
   "size": 194,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "placement": {
+   "status": "refused",
+   "by": "Task LO",
+   "date": "2026-12-28",
+   "cause_class": "placement-mechanics defect (contained-entry overwrite)",
+   "singleton_step": "s15-f1",
+   "segment_sha256": "e85be8d580f9a6db5a962e991b6ca390783c1a7b8ff71b62525df785cbfe6cd4",
+   "package_sha256": "f74d04401e736128c5e1753d939670e5e532c3e771613b700485a5cfdb97b78b"
+  }
  },
  "0x081de548": {
   "address": 136176968,
@@ -22151,10 +22169,10 @@
  "0x081e4fc8": {
   "address": 136204232,
   "c_conversion": {
-   "by": "Task IV4",
+   "by": "Task LO",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 103 comparable, 0 failures, blocks 1/1, 272 B; variant C-semantic, 103 comparable, 0 failures, blocks 1/1, 276 B); unsafe blocks 1 -> 17, unsafe lines 36 -> 23; source is the Task IV4 v2 rewrite of the standing Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 103 comparable, 0 failures, blocks 1/1, 272 B; variant C-semantic, 103 comparable, 0 failures, blocks 1/1, 276 B); unsafe blocks 1 -> 17, unsafe lines 36 -> 23; source is the Task IV4 v2 rewrite of the standing Rust port\nRESTATE C-semantic \u2014 Task LO boot-fault conviction: PLACEMENT REVOKED at package level. Cause class: placement-mechanics defect (contained-entry overwrite). The port's census span [0x081e4fc8, 0x081e50d8) contains two independent census functions: 0x081e50a0 (6-byte thunk, own ledger row, src/app/081e/app_fn_081e50a0.c, Task FV) and 0x081e50ac (own ledger row, src/app/081e/app_fn_081e50ac.c, Task GC). The contained function 0x081e50ac is on the stack at stock's own handled host-init probe fault (its return instruction at 0x081e50d2 is the PC of stock's single boot fault event); in the placed build those bytes are the head port's epilogue, so the contained call returns through a foreign frame to PC 0 and locks up. Singleton placement reproduces the full lockup at stock's own event cycle 6,938,006. Singleton boot evidence (s16-f2): segment sha256 63df470c686229b1c4de91a28ea5ab4801e92d6a4abf1fed4594a68b6269e7ca, package sha256 fd375d1c0125c97b7ba500e7ca9196f71cc5a5fddf1b12217264ccfcb1daddc8, boot fault at 3396749 instructions, first fault {\"cycle\": 6938006, \"exc\": 5, \"addr\": 471905800, \"info\": \"Read from unmapped address 0x1c20b608\", \"pc\": 136206978}. The port's per-record exact-hold standing (C-semantic) is unchanged as a gate fact: its adjudication corpus passed and is not impugned. The conviction is a package/placement-level fact only. The port returns to unplaced status pending a fix; the record joins the placement refusal set by name with this evidence.",
    "source": "src/rust/report_status_bits__081e4fc8.rs"
   },
   "caller_count": 1,
@@ -22169,7 +22187,16 @@
   "leaf": false,
   "name": null,
   "size": 202,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "placement": {
+   "status": "refused",
+   "by": "Task LO",
+   "date": "2026-12-28",
+   "cause_class": "placement-mechanics defect (contained-entry overwrite)",
+   "singleton_step": "s16-f2",
+   "segment_sha256": "63df470c686229b1c4de91a28ea5ab4801e92d6a4abf1fed4594a68b6269e7ca",
+   "package_sha256": "fd375d1c0125c97b7ba500e7ca9196f71cc5a5fddf1b12217264ccfcb1daddc8"
+  }
  },
  "0x081e50a0": {
   "address": 136204448,
@@ -114685,10 +114712,10 @@
  "0x08266534": {
   "address": 136734004,
   "c_conversion": {
-   "by": "Task JD",
+   "by": "Task LO",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the port's private volatile accessor copies replaced by imports from src/rust/shared/mod.rs (#[inline(always)] pub helpers; object audit: entry is the sole defined text symbol). fw_opt_driver_rs formed adjudication holds the fresh baseline exactly: comparable 134 == 134, failures 0, blocks 12/12 (baseline 12/12); variant .text 180 B vs baseline 180 B (delta +0 B).",
+   "proof": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the port's private volatile accessor copies replaced by imports from src/rust/shared/mod.rs (#[inline(always)] pub helpers; object audit: entry is the sole defined text symbol). fw_opt_driver_rs formed adjudication holds the fresh baseline exactly: comparable 134 == 134, failures 0, blocks 12/12 (baseline 12/12); variant .text 180 B vs baseline 180 B (delta +0 B).\nRESTATE C-semantic \u2014 Task LO boot-fault conviction: PLACEMENT REVOKED at package level. Cause class: placement-mechanics defect (contained-entry overwrite). The port's census span [0x08266534, 0x082665e8) contains the independent census function 0x082665c0 (own ledger row, C-semantic via src/app/0826/app_fn_082665c0.c, Task FX; pointer references to 0x082665c1 at 0x0834004c, 0x08340b30, 0x08366584 in the stock segment). The Rust audit admits exactly one defined text symbol per port object, so the port cannot carry the contained function; placement overwrote its head bytes with the head port's loop code. JV's first boot fault (PC 0x08266588, read of 0xfffffffe) is inside this span and is exactly the contained entry executing the head port's post-call re-loop fragment with an unset base register. Singleton placement reproduces a divergent boot carrying that fault. Singleton boot evidence (s1-suspect-only): segment sha256 189dc6e828c06da4a7a2f62156a685c45d0ec49f351f7ea0c98ddaf8e9fd87e9, package sha256 20a8af4b1a7563e1c99ee032fac26991841ee97a1b0ff2986a12de6d2c9eed66, boot budget at 26541909 instructions, first fault {\"cycle\": 1799384, \"exc\": 5, \"addr\": 4294967294, \"info\": \"Read from unmapped address 0xfffffffe\", \"pc\": 136734088}. The port's per-record exact-hold standing (C-semantic) is unchanged as a gate fact: its adjudication corpus passed and is not impugned. The conviction is a package/placement-level fact only. The port returns to unplaced status pending a fix; the record joins the placement refusal set by name with this evidence.",
    "source": "src/rust/fn_08266534.rs"
   },
   "caller_count": 1,
@@ -114704,7 +114731,16 @@
   "leaf": false,
   "name": null,
   "size": 118,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "placement": {
+   "status": "refused",
+   "by": "Task LO",
+   "date": "2026-12-28",
+   "cause_class": "placement-mechanics defect (contained-entry overwrite)",
+   "singleton_step": "s1-suspect-only",
+   "segment_sha256": "189dc6e828c06da4a7a2f62156a685c45d0ec49f351f7ea0c98ddaf8e9fd87e9",
+   "package_sha256": "20a8af4b1a7563e1c99ee032fac26991841ee97a1b0ff2986a12de6d2c9eed66"
+  }
  },
  "0x082665c0": {
   "address": 136734144,
@@ -243025,10 +243061,10 @@
  "0x08339684": {
   "address": 137598596,
   "c_conversion": {
-   "by": "Task IV",
+   "by": "Task LO",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV Rust quality refactor (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic, 45 comparable, 0 failures, blocks 33/33, 370 B; variant C-semantic, 45 comparable, 0 failures, blocks 33/33, 370 B); unsafe blocks 2 -> 2 (finer scoping; lines inside unsafe fall \u2014 see RESULTS-IV); source is the Task IV refactor of the IR Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV Rust quality refactor (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic, 45 comparable, 0 failures, blocks 33/33, 370 B; variant C-semantic, 45 comparable, 0 failures, blocks 33/33, 370 B); unsafe blocks 2 -> 2 (finer scoping; lines inside unsafe fall \u2014 see RESULTS-IV); source is the Task IV refactor of the IR Rust port\nRESTATE C-semantic \u2014 Task LO boot-fault conviction: PLACEMENT REVOKED at package level. Cause class: placement-mechanics defect (contained census entry inside span; TBB dispatch span). The port's census span [0x08339684, 0x083397f6) contains the independent census function 0x0833979c (own ledger row, C-semantic via src/app/0833/app_fn_0833979c.c, Task GE). The stock head is a TBB jump-table dispatcher (indices 0..21); the port's head visibly re-implements the dispatch (including an added range path for indices 22..31). Which of the two span-level facts (contained-entry overwrite, dispatch re-implementation) carries the corruption was not separated; both are placement-level facts about this span, and singleton placement reproduces the divergent boot (wild read of 0xfffffb22 from RAM-resident code at 0x14202af0) exactly as in the 7-record RAM-resident group. Singleton boot evidence (s19-0x08339684): segment sha256 0f44b86c168a3038ecc810862df29dccb33582fbb8c313aad8f564cf8b7b9530, package sha256 ebc62417daebbf2954ff97ba831dabdd73ec13e04b3d226b4d79606d469f02fa, boot budget at 23442215 instructions, first fault {\"cycle\": 4392623, \"exc\": 5, \"addr\": 4294966050, \"info\": \"Read from unmapped address 0xfffffb22\", \"pc\": 337652464}. The port's per-record exact-hold standing (C-semantic) is unchanged as a gate fact: its adjudication corpus passed and is not impugned. The conviction is a package/placement-level fact only. The port returns to unplaced status pending a fix; the record joins the placement refusal set by name with this evidence.",
    "source": "src/rust/read_field_by_index__08339684.rs"
   },
   "caller_count": 0,
@@ -243040,7 +243076,16 @@
   "leaf": true,
   "name": null,
   "size": 266,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "placement": {
+   "status": "refused",
+   "by": "Task LO",
+   "date": "2026-12-28",
+   "cause_class": "placement-mechanics defect (contained census entry inside span; TBB dispatch span)",
+   "singleton_step": "s19-0x08339684",
+   "segment_sha256": "0f44b86c168a3038ecc810862df29dccb33582fbb8c313aad8f564cf8b7b9530",
+   "package_sha256": "ebc62417daebbf2954ff97ba831dabdd73ec13e04b3d226b4d79606d469f02fa"
+  }
  },
  "0x0833979c": {
   "address": 137598876,
@@ -252312,10 +252357,10 @@
  "0x083439e0": {
   "address": 137640416,
   "c_conversion": {
-   "by": "Task IV5",
+   "by": "Task LO",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV5 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 18 comparable, 0 failures, blocks 6/6, 148 B; variant C-semantic, 18 comparable, 0 failures, blocks 6/6, 148 B); unsafe blocks 1 -> 5, unsafe lines 22 -> 5; source is the Task IV5 v2 rewrite of the standing Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV5 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 18 comparable, 0 failures, blocks 6/6, 148 B; variant C-semantic, 18 comparable, 0 failures, blocks 6/6, 148 B); unsafe blocks 1 -> 5, unsafe lines 22 -> 5; source is the Task IV5 v2 rewrite of the standing Rust port\nRESTATE C-semantic \u2014 Task LO boot-fault conviction: PLACEMENT REVOKED at package level. Cause class: port defect (boot-path behavioural divergence; no contained entry; placement diff confined exactly to the span). The span contains no contained census entry and the placed-byte diff against stock is confined exactly to the 148-byte span. Singleton placement produces a divergent boot whose first non-stock fault event is an instruction fetch from unmapped 0x137b8 at cycle 6,149,953. The port's code therefore behaves differently from stock on a boot-exercised path its per-record corpus did not cover. Singleton boot evidence (s30-0x083439e0): segment sha256 9c84a4309a19cc5f790b7bec88faeca8cece80cff9b3e88a7156ad1faf17f9e0, package sha256 69b75179e51c35d4ba01ba8c8730449a39a67e8457dc08ac4fd153801bd29469, boot budget at 26201227 instructions, first fault {\"cycle\": 6149953, \"exc\": 6, \"addr\": 79800, \"info\": \"Undefined/unimplemented instruction at 0x137b8: ffff ffff\", \"pc\": 79800}. The port's per-record exact-hold standing (C-semantic) is unchanged as a gate fact: its adjudication corpus passed and is not impugned. The conviction is a package/placement-level fact only. The port returns to unplaced status pending a fix; the record joins the placement refusal set by name with this evidence.",
    "source": "src/rust/fn_083439e0.rs"
   },
   "caller_count": 0,
@@ -252331,7 +252376,16 @@
   "leaf": false,
   "name": null,
   "size": 140,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "placement": {
+   "status": "refused",
+   "by": "Task LO",
+   "date": "2026-12-28",
+   "cause_class": "port defect (boot-path behavioural divergence; no contained entry; placement diff confined exactly to the span)",
+   "singleton_step": "s30-0x083439e0",
+   "segment_sha256": "9c84a4309a19cc5f790b7bec88faeca8cece80cff9b3e88a7156ad1faf17f9e0",
+   "package_sha256": "69b75179e51c35d4ba01ba8c8730449a39a67e8457dc08ac4fd153801bd29469"
+  }
  },
  "0x08343a70": {
   "address": 137640560,
@@ -254704,10 +254758,10 @@
  "0x0834615c": {
   "address": 137650524,
   "c_conversion": {
-   "by": "Task IV3",
+   "by": "Task LO",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV3 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 35 comparable, 0 failures, blocks 6/6, 100 B; variant C-semantic, 35 comparable, 0 failures, blocks 6/6, 100 B); unsafe blocks 12 -> 12, unsafe lines 18 -> 18; source is the Task IV3 v2 rewrite of the standing Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task IV3 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 35 comparable, 0 failures, blocks 6/6, 100 B; variant C-semantic, 35 comparable, 0 failures, blocks 6/6, 100 B); unsafe blocks 12 -> 12, unsafe lines 18 -> 18; source is the Task IV3 v2 rewrite of the standing Rust port\nRESTATE C-semantic \u2014 Task LO boot-fault conviction: PLACEMENT REVOKED at package level. Cause class: port defect (boot-path behavioural divergence; no contained entry; placement diff confined exactly to the span). The span contains no contained census entry and the placed-byte diff against stock is confined exactly to the 100-byte span. Singleton placement produces a divergent boot whose first non-stock fault event is a read of unmapped 0xffffffff at PC 0x081cf754 at cycle 7,069,236. The port's code therefore behaves differently from stock on a boot-exercised path its per-record corpus did not cover. Singleton boot evidence (s30-0x0834615c): segment sha256 c712013c8e24399640a6476b72e5c4c4a5613361883cb35ca314f0328bf4a4cb, package sha256 1d5449b7cf2bd425689f6a7fb4434066681bef6cb997c2040bf5aa1449a21b40, boot budget at 24090384 instructions, first fault {\"cycle\": 7069236, \"exc\": 5, \"addr\": 4294967295, \"info\": \"Read from unmapped address 0xffffffff\", \"pc\": 136099764}. The port's per-record exact-hold standing (C-semantic) is unchanged as a gate fact: its adjudication corpus passed and is not impugned. The conviction is a package/placement-level fact only. The port returns to unplaced status pending a fix; the record joins the placement refusal set by name with this evidence.",
    "source": "src/rust/stage_frame_copy__0834615c.rs"
   },
   "caller_count": 1,
@@ -254722,7 +254776,16 @@
   "leaf": false,
   "name": null,
   "size": 58,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "placement": {
+   "status": "refused",
+   "by": "Task LO",
+   "date": "2026-12-28",
+   "cause_class": "port defect (boot-path behavioural divergence; no contained entry; placement diff confined exactly to the span)",
+   "singleton_step": "s30-0x0834615c",
+   "segment_sha256": "c712013c8e24399640a6476b72e5c4c4a5613361883cb35ca314f0328bf4a4cb",
+   "package_sha256": "1d5449b7cf2bd425689f6a7fb4434066681bef6cb997c2040bf5aa1449a21b40"
+  }
  },
  "0x08346198": {
   "address": 137650584,
