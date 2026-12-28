@@ -1,0 +1,902 @@
+{
+ "0x081cb26c": {
+  "base_symbol": "fn_081cb26c",
+  "var_symbol": "fn_081cb26c",
+  "unsafe_before": [
+   1,
+   28
+  ],
+  "unsafe_after": [
+   4,
+   18
+  ],
+  "delta_text_bytes": 32,
+  "baseline_text": 164,
+  "variant_text": 196
+ },
+ "0x081ce5f4": {
+  "base_symbol": "fn_081ce5f4",
+  "var_symbol": "fn_081ce5f4",
+  "unsafe_before": [
+   1,
+   18
+  ],
+  "unsafe_after": [
+   6,
+   14
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 116,
+  "variant_text": 116
+ },
+ "0x081d4440": {
+  "base_symbol": "fn_081d4440",
+  "var_symbol": "fn_081d4440",
+  "unsafe_before": [
+   1,
+   35
+  ],
+  "unsafe_after": [
+   9,
+   4
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 212,
+  "variant_text": 212
+ },
+ "0x081d5808": {
+  "base_symbol": "fn_081d5808",
+  "var_symbol": "fn_081d5808",
+  "unsafe_before": [
+   1,
+   22
+  ],
+  "unsafe_after": [
+   8,
+   6
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 122,
+  "variant_text": 122
+ },
+ "0x081dab64": {
+  "base_symbol": "fn_081dab64",
+  "var_symbol": "fn_081dab64",
+  "unsafe_before": [
+   1,
+   10
+  ],
+  "unsafe_after": [
+   3,
+   6
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 90,
+  "variant_text": 90
+ },
+ "0x081dbf6c": {
+  "base_symbol": "fn_081dbf6c",
+  "var_symbol": "fn_081dbf6c",
+  "unsafe_before": [
+   8,
+   10
+  ],
+  "unsafe_after": [
+   8,
+   10
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 142,
+  "variant_text": 142
+ },
+ "0x081e95cc": {
+  "base_symbol": "fn_081e95cc",
+  "var_symbol": "fn_081e95cc",
+  "unsafe_before": [
+   1,
+   40
+  ],
+  "unsafe_after": [
+   12,
+   10
+  ],
+  "delta_text_bytes": 4,
+  "baseline_text": 154,
+  "variant_text": 158
+ },
+ "0x081f2210": {
+  "base_symbol": "fn_081f2210",
+  "var_symbol": "fn_081f2210",
+  "unsafe_before": [
+   1,
+   16
+  ],
+  "unsafe_after": [
+   4,
+   7
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 78,
+  "variant_text": 78
+ },
+ "0x081f67d4": {
+  "base_symbol": "fn_081f67d4",
+  "var_symbol": "fn_081f67d4",
+  "unsafe_before": [
+   1,
+   43
+  ],
+  "unsafe_after": [
+   10,
+   6
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 134,
+  "variant_text": 134
+ },
+ "0x081f9894": {
+  "base_symbol": "fn_081f9894",
+  "var_symbol": "fn_081f9894",
+  "unsafe_before": [
+   1,
+   29
+  ],
+  "unsafe_after": [
+   6,
+   25
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 110,
+  "variant_text": 110
+ },
+ "0x081fdbc8": {
+  "base_symbol": "fn_081fdbc8",
+  "var_symbol": "fn_081fdbc8",
+  "unsafe_before": [
+   1,
+   38
+  ],
+  "unsafe_after": [
+   10,
+   19
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 274,
+  "variant_text": 274
+ },
+ "0x081ff6d4": {
+  "base_symbol": "fn_081ff6d4",
+  "var_symbol": "fn_081ff6d4",
+  "unsafe_before": [
+   1,
+   32
+  ],
+  "unsafe_after": [
+   8,
+   6
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 158,
+  "variant_text": 158
+ },
+ "0x08201074": {
+  "base_symbol": "fn_08201074",
+  "var_symbol": "fn_08201074",
+  "unsafe_before": [
+   1,
+   40
+  ],
+  "unsafe_after": [
+   9,
+   6
+  ],
+  "delta_text_bytes": -4,
+  "baseline_text": 196,
+  "variant_text": 192
+ },
+ "0x0820c2ec": {
+  "base_symbol": "fn_0820c2ec",
+  "var_symbol": "fn_0820c2ec",
+  "unsafe_before": [
+   1,
+   24
+  ],
+  "unsafe_after": [
+   7,
+   0
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 134,
+  "variant_text": 134
+ },
+ "0x082110e0": {
+  "base_symbol": "fn_082110e0",
+  "var_symbol": "fn_082110e0",
+  "unsafe_before": [
+   1,
+   42
+  ],
+  "unsafe_after": [
+   13,
+   6
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 202,
+  "variant_text": 202
+ },
+ "0x0821abdc": {
+  "base_symbol": "fn_0821abdc",
+  "var_symbol": "fn_0821abdc",
+  "unsafe_before": [
+   1,
+   20
+  ],
+  "unsafe_after": [
+   4,
+   6
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 102,
+  "variant_text": 102
+ },
+ "0x0821e90c": {
+  "base_symbol": "fn_0821e90c",
+  "var_symbol": "fn_0821e90c",
+  "unsafe_before": [
+   1,
+   14
+  ],
+  "unsafe_after": [
+   4,
+   13
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 166,
+  "variant_text": 166
+ },
+ "0x0822ba44": {
+  "base_symbol": "fn_0822ba44",
+  "var_symbol": "fn_0822ba44",
+  "unsafe_before": [
+   1,
+   24
+  ],
+  "unsafe_after": [
+   7,
+   6
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 120,
+  "variant_text": 120
+ },
+ "0x0823ba54": {
+  "base_symbol": "fn_0823ba54",
+  "var_symbol": "fn_0823ba54",
+  "unsafe_before": [
+   1,
+   28
+  ],
+  "unsafe_after": [
+   6,
+   6
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 152,
+  "variant_text": 152
+ },
+ "0x0823ee18": {
+  "base_symbol": "fn_0823ee18",
+  "var_symbol": "fn_0823ee18",
+  "unsafe_before": [
+   1,
+   28
+  ],
+  "unsafe_after": [
+   6,
+   18
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 126,
+  "variant_text": 126
+ },
+ "0x08245604": {
+  "base_symbol": "fn_08245604",
+  "var_symbol": "fn_08245604",
+  "unsafe_before": [
+   1,
+   15
+  ],
+  "unsafe_after": [
+   1,
+   14
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 50,
+  "variant_text": 50
+ },
+ "0x08249c34": {
+  "base_symbol": "fn_08249c34",
+  "var_symbol": "fn_08249c34",
+  "unsafe_before": [
+   1,
+   38
+  ],
+  "unsafe_after": [
+   6,
+   0
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 142,
+  "variant_text": 142
+ },
+ "0x082511b4": {
+  "base_symbol": "fn_082511b4",
+  "var_symbol": "fn_082511b4",
+  "unsafe_before": [
+   1,
+   18
+  ],
+  "unsafe_after": [
+   3,
+   12
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 84,
+  "variant_text": 84
+ },
+ "0x08258c10": {
+  "base_symbol": "fn_08258c10",
+  "var_symbol": "fn_08258c10",
+  "unsafe_before": [
+   1,
+   18
+  ],
+  "unsafe_after": [
+   5,
+   20
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 132,
+  "variant_text": 132
+ },
+ "0x0825e8fc": {
+  "base_symbol": "fn_0825e8fc",
+  "var_symbol": "fn_0825e8fc",
+  "unsafe_before": [
+   1,
+   12
+  ],
+  "unsafe_after": [
+   6,
+   10
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 76,
+  "variant_text": 76
+ },
+ "0x0825fa00": {
+  "base_symbol": "fn_0825fa00",
+  "var_symbol": "fn_0825fa00",
+  "unsafe_before": [
+   1,
+   32
+  ],
+  "unsafe_after": [
+   8,
+   0
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 154,
+  "variant_text": 154
+ },
+ "0x08265674": {
+  "base_symbol": "fn_08265674",
+  "var_symbol": "fn_08265674",
+  "unsafe_before": [
+   1,
+   18
+  ],
+  "unsafe_after": [
+   6,
+   13
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 98,
+  "variant_text": 98
+ },
+ "0x08266534": {
+  "base_symbol": "fn_08266534",
+  "var_symbol": "fn_08266534",
+  "unsafe_before": [
+   1,
+   29
+  ],
+  "unsafe_after": [
+   6,
+   0
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 180,
+  "variant_text": 180
+ },
+ "0x08266a08": {
+  "base_symbol": "fn_08266a08",
+  "var_symbol": "fn_08266a08",
+  "unsafe_before": [
+   1,
+   20
+  ],
+  "unsafe_after": [
+   7,
+   16
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 124,
+  "variant_text": 124
+ },
+ "0x0826c8e8": {
+  "base_symbol": "fn_0826c8e8",
+  "var_symbol": "fn_0826c8e8",
+  "unsafe_before": [
+   1,
+   36
+  ],
+  "unsafe_after": [
+   10,
+   21
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 190,
+  "variant_text": 190
+ },
+ "0x08270758": {
+  "base_symbol": "fn_08270758",
+  "var_symbol": "fn_08270758",
+  "unsafe_before": [
+   1,
+   78
+  ],
+  "unsafe_after": [
+   17,
+   20
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 330,
+  "variant_text": 330
+ },
+ "0x08275d20": {
+  "base_symbol": "fn_08275d20",
+  "var_symbol": "fn_08275d20",
+  "unsafe_before": [
+   1,
+   39
+  ],
+  "unsafe_after": [
+   9,
+   32
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 194,
+  "variant_text": 194
+ },
+ "0x0827de70": {
+  "base_symbol": "fn_0827de70",
+  "var_symbol": "fn_0827de70",
+  "unsafe_before": [
+   1,
+   30
+  ],
+  "unsafe_after": [
+   6,
+   7
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 206,
+  "variant_text": 206
+ },
+ "0x082840a4": {
+  "base_symbol": "fn_082840a4",
+  "var_symbol": "fn_082840a4",
+  "unsafe_before": [
+   1,
+   42
+  ],
+  "unsafe_after": [
+   5,
+   44
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 124,
+  "variant_text": 124
+ },
+ "0x082864c4": {
+  "base_symbol": "fn_082864c4",
+  "var_symbol": "fn_082864c4",
+  "unsafe_before": [
+   1,
+   21
+  ],
+  "unsafe_after": [
+   5,
+   11
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 68,
+  "variant_text": 68
+ },
+ "0x0828f67c": {
+  "base_symbol": "fn_0828f67c",
+  "var_symbol": "fn_0828f67c",
+  "unsafe_before": [
+   1,
+   26
+  ],
+  "unsafe_after": [
+   11,
+   6
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 180,
+  "variant_text": 180
+ },
+ "0x08297efc": {
+  "base_symbol": "fn_08297efc",
+  "var_symbol": "fn_08297efc",
+  "unsafe_before": [
+   1,
+   29
+  ],
+  "unsafe_after": [
+   4,
+   25
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 116,
+  "variant_text": 116
+ },
+ "0x082a9d28": {
+  "base_symbol": "fn_082a9d28",
+  "var_symbol": "fn_082a9d28",
+  "unsafe_before": [
+   1,
+   13
+  ],
+  "unsafe_after": [
+   5,
+   11
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 100,
+  "variant_text": 100
+ },
+ "0x082afc58": {
+  "base_symbol": "fn_082afc58",
+  "var_symbol": "fn_082afc58",
+  "unsafe_before": [
+   1,
+   24
+  ],
+  "unsafe_after": [
+   5,
+   8
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 182,
+  "variant_text": 182
+ },
+ "0x082b2c50": {
+  "base_symbol": "fn_082b2c50",
+  "var_symbol": "fn_082b2c50",
+  "unsafe_before": [
+   1,
+   31
+  ],
+  "unsafe_after": [
+   3,
+   7
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 112,
+  "variant_text": 112
+ },
+ "0x082b3e56": {
+  "base_symbol": "fn_082b3e56",
+  "var_symbol": "fn_082b3e56",
+  "unsafe_before": [
+   1,
+   11
+  ],
+  "unsafe_after": [
+   4,
+   10
+  ],
+  "delta_text_bytes": 2,
+  "baseline_text": 68,
+  "variant_text": 70
+ },
+ "0x082bb9d0": {
+  "base_symbol": "fn_082bb9d0",
+  "var_symbol": "fn_082bb9d0",
+  "unsafe_before": [
+   1,
+   16
+  ],
+  "unsafe_after": [
+   5,
+   5
+  ],
+  "delta_text_bytes": -8,
+  "baseline_text": 74,
+  "variant_text": 66
+ },
+ "0x082c84b0": {
+  "base_symbol": "fn_082c84b0",
+  "var_symbol": "fn_082c84b0",
+  "unsafe_before": [
+   1,
+   16
+  ],
+  "unsafe_after": [
+   6,
+   11
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 104,
+  "variant_text": 104
+ },
+ "0x082d1e44": {
+  "base_symbol": "fn_082d1e44",
+  "var_symbol": "fn_082d1e44",
+  "unsafe_before": [
+   1,
+   60
+  ],
+  "unsafe_after": [
+   8,
+   30
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 152,
+  "variant_text": 152
+ },
+ "0x082d5f30": {
+  "base_symbol": "fn_082d5f30",
+  "var_symbol": "fn_082d5f30",
+  "unsafe_before": [
+   1,
+   31
+  ],
+  "unsafe_after": [
+   8,
+   3
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 142,
+  "variant_text": 142
+ },
+ "0x082d890c": {
+  "base_symbol": "fn_082d890c",
+  "var_symbol": "fn_082d890c",
+  "unsafe_before": [
+   1,
+   41
+  ],
+  "unsafe_after": [
+   4,
+   0
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 118,
+  "variant_text": 118
+ },
+ "0x082e6840": {
+  "base_symbol": "fn_082e6840",
+  "var_symbol": "fn_082e6840",
+  "unsafe_before": [
+   1,
+   21
+  ],
+  "unsafe_after": [
+   5,
+   6
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 78,
+  "variant_text": 78
+ },
+ "0x082eb60e": {
+  "base_symbol": "fn_082eb60e",
+  "var_symbol": "fn_082eb60e",
+  "unsafe_before": [
+   1,
+   10
+  ],
+  "unsafe_after": [
+   3,
+   7
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 80,
+  "variant_text": 80
+ },
+ "0x082ec2de": {
+  "base_symbol": "fn_082ec2de",
+  "var_symbol": "fn_082ec2de",
+  "unsafe_before": [
+   1,
+   38
+  ],
+  "unsafe_after": [
+   1,
+   0
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 196,
+  "variant_text": 196
+ },
+ "0x082f7d78": {
+  "base_symbol": "fn_082f7d78",
+  "var_symbol": "fn_082f7d78",
+  "unsafe_before": [
+   1,
+   14
+  ],
+  "unsafe_after": [
+   3,
+   10
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 112,
+  "variant_text": 112
+ },
+ "0x0833bed8": {
+  "base_symbol": "fn_0833bed8",
+  "var_symbol": "fn_0833bed8",
+  "unsafe_before": [
+   1,
+   25
+  ],
+  "unsafe_after": [
+   5,
+   25
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 136,
+  "variant_text": 136
+ },
+ "0x0833cab0": {
+  "base_symbol": "fn_0833cab0",
+  "var_symbol": "fn_0833cab0",
+  "unsafe_before": [
+   1,
+   22
+  ],
+  "unsafe_after": [
+   4,
+   6
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 124,
+  "variant_text": 124
+ },
+ "0x0833f324": {
+  "base_symbol": "fn_0833f324",
+  "var_symbol": "fn_0833f324",
+  "unsafe_before": [
+   1,
+   35
+  ],
+  "unsafe_after": [
+   5,
+   2
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 144,
+  "variant_text": 144
+ },
+ "0x0834ae68": {
+  "base_symbol": "fn_0834ae68",
+  "var_symbol": "fn_0834ae68",
+  "unsafe_before": [
+   1,
+   25
+  ],
+  "unsafe_after": [
+   8,
+   27
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 98,
+  "variant_text": 98
+ },
+ "0x08355554": {
+  "base_symbol": "fn_08355554",
+  "var_symbol": "fn_08355554",
+  "unsafe_before": [
+   1,
+   21
+  ],
+  "unsafe_after": [
+   10,
+   0
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 188,
+  "variant_text": 188
+ },
+ "0x08357fac": {
+  "base_symbol": "fn_08357fac",
+  "var_symbol": "fn_08357fac",
+  "unsafe_before": [
+   1,
+   37
+  ],
+  "unsafe_after": [
+   8,
+   0
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 116,
+  "variant_text": 116
+ },
+ "0x0835b994": {
+  "base_symbol": "fn_0835b994",
+  "var_symbol": "fn_0835b994",
+  "unsafe_before": [
+   1,
+   44
+  ],
+  "unsafe_after": [
+   11,
+   0
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 214,
+  "variant_text": 214
+ },
+ "0x083616c0": {
+  "base_symbol": "fn_083616c0",
+  "var_symbol": "fn_083616c0",
+  "unsafe_before": [
+   1,
+   53
+  ],
+  "unsafe_after": [
+   13,
+   27
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 186,
+  "variant_text": 186
+ },
+ "0x08362708": {
+  "base_symbol": "fn_08362708",
+  "var_symbol": "fn_08362708",
+  "unsafe_before": [
+   1,
+   16
+  ],
+  "unsafe_after": [
+   7,
+   19
+  ],
+  "delta_text_bytes": 0,
+  "baseline_text": 132,
+  "variant_text": 132
+ },
+ "0x08365cf4": {
+  "base_symbol": "fn_08365cf4",
+  "var_symbol": "fn_08365cf4",
+  "unsafe_before": [
+   1,
+   29
+  ],
+  "unsafe_after": [
+   6,
+   0
+  ],
+  "delta_text_bytes": 2,
+  "baseline_text": 146,
+  "variant_text": 148
+ }
+}

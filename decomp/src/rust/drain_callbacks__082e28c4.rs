@@ -3,7 +3,9 @@
 //! `src/app/082e/app_fn_082e28c4.c`. Behaviour transcribed
 //! statement by statement; proof is the fw-opt adjudication
 //! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR4 / adjudication-ir4.json).
+//! RESULTS-IR4 / adjudication-ir4.json). Rewritten to
+//! idiom standard v2 under Task IV3 (scoped volatile
+//! helpers, the drain loop in safe code).
 //!
 //! Understanding: full (mechanics) — drains up to
 //! three stored handler pointers at the first
@@ -20,28 +22,38 @@ extern "C" {
     fn ext_08309150(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
+/// The three handler slot offsets, in drain order.
+const SLOT_OFFSETS: [u32; 3] = [296, 300, 304];
+
+/// Volatile word read at a raw address (the caller's
+/// slot struct is a raw address of unprovable extent).
+#[inline(always)]
+fn read_u32(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
+
+/// Volatile word store at a raw address.
+#[inline(always)]
+fn write_u32(addr: u32, value: u32) {
+    unsafe { core::ptr::write_volatile(addr as *mut u32, value) }
+}
+
 #[no_mangle]
-pub extern "C" fn drain_callbacks__082e28c4(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
-    // FFI calls and volatile accesses over the
-    // caller's slot struct: the unsafe boundary (a
-    // raw address of unprovable extent).
-    unsafe {
-        let obj = a0 as *mut u8;
-        for (i, off) in [296usize, 300, 304].iter().enumerate() {
-            let slot = obj.add(*off) as *mut u32;
-            let handler = core::ptr::read_volatile(slot);
-            if handler == 0 {
-                if i == 2 {
-                    return 0;
-                }
-                continue;
-            }
-            let result = ext_08309150(handler, a1, a2, if i == 0 { a3 } else { 0 });
-            core::ptr::write_volatile(slot, 0);
+pub extern "C" fn drain_callbacks__082e28c4(obj: u32, fwd1: u32, fwd2: u32, fwd3: u32) -> u32 {
+    for (i, off) in SLOT_OFFSETS.iter().enumerate() {
+        let slot = obj.wrapping_add(*off);
+        let handler = read_u32(slot);
+        if handler == 0 {
             if i == 2 {
-                return result;
+                return 0;
             }
+            continue;
         }
-        0
+        let result = unsafe { ext_08309150(handler, fwd1, fwd2, if i == 0 { fwd3 } else { 0 }) };
+        write_u32(slot, 0);
+        if i == 2 {
+            return result;
+        }
     }
+    0
 }

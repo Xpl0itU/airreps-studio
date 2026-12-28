@@ -1,0 +1,287 @@
+{
+ "date": "2026-12-28",
+ "task": "JD",
+ "c_sh_family": {
+  "definition_lines": {
+   "sh_lsl": 1224,
+   "sh_lsr": 1228,
+   "sh_asr": 1228,
+   "sh_ror": 1227,
+   "sh_rrx": 1147
+  },
+  "files_with_sh_lsl_text": 1224,
+  "normalised_body_variants_per_helper": 1,
+  "block_chars": 1395,
+  "total_static_inline_defs_in_tree": 6108,
+  "clean_migration_candidates": 1037,
+  "batch_pool_uses_sh_40_500B": 685
+ },
+ "c_softfloat_family": {
+  "files": 19,
+  "note": "_f32/_u32f helpers, 18-19 files; not in batch 1"
+ },
+ "rust_accessor_family": {
+  "exact_duplicate_groups": [
+   {
+    "hash": "6d40307f35",
+    "members": 16,
+    "chars": 90,
+    "dup_chars": 1350,
+    "names": [
+     "read_word"
+    ],
+    "files": [
+     "fn_081e95cc.rs",
+     "fn_081ff6d4.rs",
+     "fn_08201074.rs",
+     "fn_082110e0.rs",
+     "fn_08249c34.rs",
+     "fn_0826c8e8.rs",
+     "fn_08270758.rs",
+     "fn_0827de70.rs",
+     "fn_082b2c50.rs",
+     "fn_082d5f30.rs",
+     "fn_0833f324.rs",
+     "fn_08355554.rs",
+     "fn_08357fac.rs",
+     "fn_0835b994.rs",
+     "fn_083616c0.rs",
+     "fn_08365cf4.rs"
+    ]
+   },
+   {
+    "hash": "46152e092d",
+    "members": 15,
+    "chars": 96,
+    "dup_chars": 1344,
+    "names": [
+     "read_byte"
+    ],
+    "files": [
+     "fn_081d5808.rs",
+     "fn_081e95cc.rs",
+     "fn_081f67d4.rs",
+     "fn_08201074.rs",
+     "fn_08249c34.rs",
+     "fn_08266534.rs",
+     "fn_0826c8e8.rs",
+     "fn_08270758.rs",
+     "fn_0828f67c.rs",
+     "fn_082b2c50.rs",
+     "fn_082d890c.rs",
+     "fn_08355554.rs",
+     "fn_08357fac.rs",
+     "fn_083616c0.rs",
+     "fn_08365cf4.rs"
+    ]
+   },
+   {
+    "hash": "e4f31989ef",
+    "members": 11,
+    "chars": 101,
+    "dup_chars": 1010,
+    "names": [
+     "read_halfword"
+    ],
+    "files": [
+     "fn_081f67d4.rs",
+     "fn_0820c2ec.rs",
+     "fn_08270758.rs",
+     "fn_082afc58.rs",
+     "fn_082d5f30.rs",
+     "fn_082d890c.rs",
+     "fn_08355554.rs",
+     "fn_08357fac.rs",
+     "fn_0835b994.rs",
+     "fn_083616c0.rs",
+     "fn_08365cf4.rs"
+    ]
+   },
+   {
+    "hash": "87e38e7026",
+    "members": 8,
+    "chars": 141,
+    "dup_chars": 987,
+    "names": [
+     "write_frame_word"
+    ],
+    "files": [
+     "fn_081f67d4.rs",
+     "fn_081fdbc8.rs",
+     "fn_081ff6d4.rs",
+     "fn_08201074.rs",
+     "fn_082110e0.rs",
+     "fn_0823ba54.rs",
+     "fn_08270758.rs",
+     "fn_0828f67c.rs"
+    ]
+   },
+   {
+    "hash": "df27c3b794",
+    "members": 8,
+    "chars": 106,
+    "dup_chars": 742,
+    "names": [
+     "write_halfword"
+    ],
+    "files": [
+     "fn_081e95cc.rs",
+     "fn_08270758.rs",
+     "fn_0827de70.rs",
+     "fn_0828f67c.rs",
+     "fn_082afc58.rs",
+     "fn_08357fac.rs",
+     "fn_0835b994.rs",
+     "fn_08365cf4.rs"
+    ]
+   },
+   {
+    "hash": "e9438c02dd",
+    "members": 8,
+    "chars": 102,
+    "dup_chars": 714,
+    "names": [
+     "write_word"
+    ],
+    "files": [
+     "fn_081e95cc.rs",
+     "fn_082afc58.rs",
+     "fn_082d5f30.rs",
+     "fn_0833f324.rs",
+     "fn_08355554.rs",
+     "fn_08357fac.rs",
+     "fn_0835b994.rs",
+     "fn_08365cf4.rs"
+    ]
+   },
+   {
+    "hash": "4d1f926c0c",
+    "members": 7,
+    "chars": 100,
+    "dup_chars": 600,
+    "names": [
+     "write_byte"
+    ],
+    "files": [
+     "fn_081e95cc.rs",
+     "fn_08266534.rs",
+     "fn_082afc58.rs",
+     "fn_08355554.rs",
+     "fn_0835b994.rs",
+     "fn_083616c0.rs",
+     "fn_08365cf4.rs"
+    ]
+   },
+   {
+    "hash": "688be46b6d",
+    "members": 4,
+    "chars": 128,
+    "dup_chars": 384,
+    "names": [
+     "write_frame_byte"
+    ],
+    "files": [
+     "fn_081f67d4.rs",
+     "fn_081fdbc8.rs",
+     "fn_082110e0.rs",
+     "fn_0828f67c.rs"
+    ]
+   },
+   {
+    "hash": "0db4b76271",
+    "members": 4,
+    "chars": 100,
+    "dup_chars": 300,
+    "names": [
+     "vwrite32"
+    ],
+    "files": [
+     "fn_081e05d8.rs",
+     "fn_081f3aa4.rs",
+     "fn_0827d4c0.rs",
+     "fn_082e5cb0.rs"
+    ]
+   },
+   {
+    "hash": "3fa1859290",
+    "members": 3,
+    "chars": 145,
+    "dup_chars": 290,
+    "names": [
+     "write_frame_halfword"
+    ],
+    "files": [
+     "fn_081fdbc8.rs",
+     "fn_08270758.rs",
+     "fn_0828f67c.rs"
+    ]
+   },
+   {
+    "hash": "b7f889f57c",
+    "members": 4,
+    "chars": 94,
+    "dup_chars": 282,
+    "names": [
+     "read_halfword"
+    ],
+    "files": [
+     "fn_081e95cc.rs",
+     "fn_0826c8e8.rs",
+     "fn_0827de70.rs",
+     "fn_0828f67c.rs"
+    ]
+   },
+   {
+    "hash": "b978ed6409",
+    "members": 4,
+    "chars": 88,
+    "dup_chars": 264,
+    "names": [
+     "vread32"
+    ],
+    "files": [
+     "fn_081e05d8.rs",
+     "fn_081f3aa4.rs",
+     "fn_0827d4c0.rs",
+     "fn_082e5cb0.rs"
+    ]
+   }
+  ],
+  "variant_counts": {
+   "read_byte": {
+    "dominant": 15,
+    "other_variants": 3
+   },
+   "read_word": {
+    "dominant": 16,
+    "unsafe_fn_variant": 3
+   },
+   "read_halfword": {
+    "u16": 4,
+    "wide_u32": 11
+   },
+   "write_byte": {
+    "dominant_u8": 7,
+    "wide_u32": 2,
+    "other": 3
+   },
+   "write_word": {
+    "dominant": 8,
+    "unsafe_fn_variant": 3
+   },
+   "write_halfword": {
+    "u16": 8,
+    "wide_u32": 2
+   },
+   "write_frame_byte": 4,
+   "write_frame_word": 8,
+   "write_frame_halfword": 3,
+   "vread_vwrite_family": {
+    "files": 4,
+    "note": "IX demo files; excluded (IV3 territory)"
+   }
+  },
+  "files_with_ge2_shared_matching_helpers": 23,
+  "clean_after_exclusions": 21
+ }
+}

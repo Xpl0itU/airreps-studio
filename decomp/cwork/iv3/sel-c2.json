@@ -1,0 +1,93 @@
+[
+ {
+  "address": "0x0835e2b0",
+  "size": 50,
+  "build": "gcc13@-Os",
+  "base_symbol": "init_chain__0835e2b0",
+  "var_symbol": "init_chain__0835e2b0"
+ },
+ {
+  "address": "0x08244bec",
+  "size": 52,
+  "build": "gcc13@-Os",
+  "base_symbol": "indexed_byte_bit7_update__08244bec",
+  "var_symbol": "indexed_byte_bit7_update__08244bec"
+ },
+ {
+  "address": "0x08230c26",
+  "size": 54,
+  "build": "gcc13@-Os",
+  "base_symbol": "bytes_to_hex_ascii__08230c26",
+  "var_symbol": "bytes_to_hex_ascii__08230c26"
+ },
+ {
+  "address": "0x082883bc",
+  "size": 54,
+  "build": "gcc13@-Os",
+  "base_symbol": "build_descriptor__082883bc",
+  "var_symbol": "build_descriptor__082883bc"
+ },
+ {
+  "address": "0x082a2608",
+  "size": 54,
+  "build": "gcc13@-Os",
+  "base_symbol": "copy_header_and_forward__082a2608",
+  "var_symbol": "copy_header_and_forward__082a2608"
+ },
+ {
+  "address": "0x082e28c4",
+  "size": 54,
+  "build": "gcc13@-Os",
+  "base_symbol": "drain_callbacks__082e28c4",
+  "var_symbol": "drain_callbacks__082e28c4"
+ },
+ {
+  "address": "0x0827b290",
+  "size": 56,
+  "build": "gcc13@-Os",
+  "base_symbol": "build_and_send_record__0827b290",
+  "var_symbol": "build_and_send_record__0827b290"
+ },
+ {
+  "address": "0x082b4a98",
+  "size": 56,
+  "build": "gcc13@-Os",
+  "base_symbol": "get_buffer_fill_tail_fields__082b4a98",
+  "var_symbol": "get_buffer_fill_tail_fields__082b4a98"
+ },
+ {
+  "address": "0x08364e20",
+  "size": 56,
+  "build": "gcc13@-Os",
+  "base_symbol": "get_record_init_fields__08364e20",
+  "var_symbol": "get_record_init_fields__08364e20"
+ },
+ {
+  "address": "0x08206cd0",
+  "size": 58,
+  "build": "gcc13@-Os",
+  "base_symbol": "find_active_entry__08206cd0",
+  "var_symbol": "find_active_entry__08206cd0"
+ },
+ {
+  "address": "0x0834615c",
+  "size": 58,
+  "build": "gcc13@-Os",
+  "base_symbol": "stage_frame_copy__0834615c",
+  "var_symbol": "stage_frame_copy__0834615c"
+ },
+ {
+  "address": "0x082b08f8",
+  "size": 60,
+  "build": "gcc13@-Os",
+  "base_symbol": "append_bytes_and_forward_block__082b08f8",
+  "var_symbol": "append_bytes_and_forward_block__082b08f8"
+ },
+ {
+  "address": "0x082b8a94",
+  "size": 60,
+  "build": "gcc13@-Os",
+  "base_symbol": "state_byte_transition__082b8a94",
+  "var_symbol": "state_byte_transition__082b8a94"
+ }
+]

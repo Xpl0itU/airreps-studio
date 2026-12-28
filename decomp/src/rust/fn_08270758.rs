@@ -1,12 +1,40 @@
-//! S865 stock function at 0x08270758 — Rust port (Task IR2)
-//! of the Task IJ2 readability rewrite in
-//! `src/app/0827/app_fn_08270758.c`. Behaviour transcribed
-//! statement by statement; proof is the fw-opt adjudication
-//! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR2 / adjudication-ir2.json).
+//! S865 stock function at 0x08270758 — Rust port (Task IR2),
+//! refactored under Task IV batch 2 to idiom standard v2
+//! (docs/rust-idiom-standard.md). Original: the Task IJ2
+//! readability rewrite in `src/app/0827/app_fn_08270758.c`.
+//!
+//! What it does (traced from the body): dispatches on the
+//! code byte at the message pointer minus 1 (codes 0..3;
+//! above 3 returns 0), building a record in a static
+//! 2048-byte frame (first 1024 bytes zeroed each call,
+//! shared across calls exactly as the C's static). The
+//! message's first byte is stored at frame + 720. A first
+//! callee runs with tracked register values (the C rewrite
+//! tracks r0/r1/r2 explicitly; tracked here as
+//! tracked_result / tracked_arg1 / tracked_arg2): when the
+//! object pointer is null, a second callee replaces them.
+//! The sub-record pointer is the word at object + 12. Code
+//! 0 forwards the tracked values to a callee (or returns
+//! the tracked result when the object is null). Code 1
+//! clamps the halfword at object + 26 to 0x2A0, copies the
+//! sub-record halfword at +22 and the clamped halfword into
+//! frame + 856/+858, runs a callee, stores its result at
+//! frame + 860, forwards the frame record (frame + 848) to
+//! a send callee with the word at message + 4, and sets bit
+//! 1 of the halfword at object + 36. Code 2 does the same
+//! record build from the sub-record halfword, runs a setup
+//! callee on sub-record + 0x44, conditionally calls another
+//! callee when bit 0 of the object + 36 halfword is set,
+//! and sends with the 0x20160000 tag. Code 3 only performs
+//! two volatile halfword reads through the pointer at
+//! message + 8 (kept from the C; their values are unused)
+//! and returns the tracked result. Arguments 2 and 3 are
+//! unused.
 
 #![no_std]
 
+// The chain binds each ext_ name to the stock callee at
+// the address in its name.
 extern "C" {
     fn ext_081fc2e4(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_081fc7fc(_: u32, _: u32, _: u32, _: u32) -> u32;
@@ -21,88 +49,132 @@ extern "C" {
 // across calls exactly as in the C.
 static mut FRAME: [u32; 512] = [0; 512];
 
+// Scoped volatile helpers: one raw operation each,
+// mirroring the C's accesses.
+#[inline(always)]
+fn read_byte(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u8) as u32 }
+}
+
+#[inline(always)]
+fn read_word(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
+
+#[inline(always)]
+fn read_halfword(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u16) as u32 }
+}
+
+#[inline(always)]
+fn read_halfword_raw(addr: u32) -> u16 {
+    unsafe { core::ptr::read_volatile(addr as *const u16) }
+}
+
+#[inline(always)]
+fn write_halfword(addr: u32, value: u16) {
+    unsafe { core::ptr::write_volatile(addr as *mut u16, value) }
+}
+
+#[inline(always)]
+fn write_frame_word(frame: *mut u8, offset: usize, value: u32) {
+    unsafe { core::ptr::write_volatile(frame.add(offset) as *mut u32, value) }
+}
+
+#[inline(always)]
+fn write_frame_halfword(frame: *mut u8, offset: usize, value: u16) {
+    unsafe { core::ptr::write_volatile(frame.add(offset) as *mut u16, value) }
+}
+
 #[no_mangle]
-pub extern "C" fn fn_08270758(a0: u32, a1: u32, _a2: u32, _a3: u32) -> u32 {
-    let bp = core::ptr::addr_of_mut!(FRAME) as *mut u8;
-    // FFI calls and volatile accesses: the unsafe boundary,
-    // mirroring the C's access mix.
+pub extern "C" fn fn_08270758(obj: u32, msg: u32, _unused2: u32, _unused3: u32) -> u32 {
+    let frame_ptr = core::ptr::addr_of_mut!(FRAME) as *mut u8;
+    // Frame zeroing: one scoped block for the compound raw
+    // operation (the volatile byte loop the C uses; a
+    // zeroed array literal is chain-refused).
     unsafe {
-        let mut zp = bp;
-        while zp < bp.add(1024) {
+        let mut zp = frame_ptr;
+        while zp < frame_ptr.add(1024) {
             core::ptr::write_volatile(zp, 0);
             zp = zp.add(1);
         }
-        let frame_addr = bp as u32;
-        let b0 = core::ptr::read_volatile(a1 as *const u8) as u32;
-        core::ptr::write_volatile(bp.add(720) as *mut u32, b0);
-        let mut r1v: u32 = 0x06044B58;
-        let mut r2v: u32 = 2;
-        let mut r0v = ext_081fc2e4(0x0830F809, r1v, r2v, a0);
-        if a0 == 0 {
-            r1v = 0x060D52C5 + 0x53;
-            r0v = ext_081fc7fc(0, r1v, 0x060D52C5, 0x5D);
-            r2v = 0x060D52C5;
-        }
-        let sub = core::ptr::read_volatile(a0.wrapping_add(12) as *const u32);
-        let code = (core::ptr::read_volatile(a1 as *const u8) as u32).wrapping_sub(1);
-        if code > 3 {
-            return 0;
-        }
-        match code {
-            0 => {
-                if a0 == 0 {
-                    return r0v;
-                }
-                ext_08279f18(a0, 0, r2v, code);
-                0
+    }
+    let frame_addr = frame_ptr as u32;
+    write_frame_word(frame_ptr, 720, read_byte(msg));
+    // The tracked register values the C rewrite follows
+    // explicitly across the opening calls.
+    let mut tracked_arg1: u32 = 0x06044B58;
+    let mut tracked_arg2: u32 = 2;
+    let mut tracked_result = unsafe { ext_081fc2e4(0x0830F809, tracked_arg1, tracked_arg2, obj) };
+    if obj == 0 {
+        tracked_arg1 = 0x060D52C5 + 0x53;
+        tracked_result = unsafe { ext_081fc7fc(0, tracked_arg1, 0x060D52C5, 0x5D) };
+        tracked_arg2 = 0x060D52C5;
+    }
+    let sub = read_word(obj.wrapping_add(12));
+    let code = read_byte(msg).wrapping_sub(1);
+    if code > 3 {
+        return 0;
+    }
+    match code {
+        0 => {
+            if obj == 0 {
+                return tracked_result;
             }
-            1 => {
-                let mut h = core::ptr::read_volatile(a0.wrapping_add(26) as *const u16) as u32;
-                if h > 0x2A0 {
-                    h = 0x2A0;
-                    core::ptr::write_volatile(a0.wrapping_add(26) as *mut u16, h as u16);
-                }
-                let sh = core::ptr::read_volatile(sub.wrapping_add(22) as *const u16);
-                core::ptr::write_volatile(bp.add(856) as *mut u16, sh);
-                let h3 = core::ptr::read_volatile(a0.wrapping_add(26) as *const u16) as u32;
-                core::ptr::write_volatile(bp.add(858) as *mut u16, h3 as u16);
-                let v = ext_0827a028(a0, r1v, r2v, h3);
-                core::ptr::write_volatile(bp.add(860) as *mut u32, v);
-                let w = core::ptr::read_volatile(a1.wrapping_add(4) as *const u32);
+            unsafe { ext_08279f18(obj, 0, tracked_arg2, code) };
+            0
+        }
+        1 => {
+            let mut half = read_halfword(obj.wrapping_add(26));
+            if half > 0x2A0 {
+                half = 0x2A0;
+                write_halfword(obj.wrapping_add(26), half as u16);
+            }
+            write_frame_halfword(frame_ptr, 856, read_halfword_raw(sub.wrapping_add(22)));
+            let clamped = read_halfword(obj.wrapping_add(26));
+            write_frame_halfword(frame_ptr, 858, clamped as u16);
+            let produced = unsafe { ext_0827a028(obj, tracked_arg1, tracked_arg2, clamped) };
+            write_frame_word(frame_ptr, 860, produced);
+            let word4 = read_word(msg.wrapping_add(4));
+            unsafe {
                 ext_081fd558(
                     0x20150000,
-                    w,
+                    word4,
                     frame_addr.wrapping_add(720).wrapping_add(0x88),
-                    h3,
-                );
-                let h4 = (core::ptr::read_volatile(a0.wrapping_add(36) as *const u16) as u32) | 2;
-                core::ptr::write_volatile(a0.wrapping_add(36) as *mut u16, h4 as u16);
-                0
+                    clamped,
+                )
+            };
+            let flagged = read_halfword(obj.wrapping_add(36)) | 2;
+            write_halfword(obj.wrapping_add(36), flagged as u16);
+            0
+        }
+        2 => {
+            let half = read_halfword(sub.wrapping_add(22));
+            write_frame_halfword(frame_ptr, 856, half as u16);
+            let produced = unsafe { ext_0827a028(obj, tracked_arg1, tracked_arg2, half) };
+            write_frame_word(frame_ptr, 860, produced);
+            unsafe { ext_082665c0(sub.wrapping_add(0x44), 0, 0x29, half) };
+            let flags = read_halfword(obj.wrapping_add(36));
+            if flags & 1 != 0 {
+                unsafe { ext_082706a4(obj, 0, 0x29, flags) };
             }
-            2 => {
-                let h = core::ptr::read_volatile(sub.wrapping_add(22) as *const u16) as u32;
-                core::ptr::write_volatile(bp.add(856) as *mut u16, h as u16);
-                let v = ext_0827a028(a0, r1v, r2v, h);
-                core::ptr::write_volatile(bp.add(860) as *mut u32, v);
-                ext_082665c0(sub.wrapping_add(0x44), 0, 0x29, h);
-                let bit = core::ptr::read_volatile(a0.wrapping_add(36) as *const u16) as u32;
-                if bit & 1 != 0 {
-                    ext_082706a4(a0, 0, 0x29, bit);
-                }
+            unsafe {
                 ext_081fd558(
                     0x20160000,
                     0,
                     frame_addr.wrapping_add(720).wrapping_add(0x88),
-                    bit,
-                );
-                0
-            }
-            _ => {
-                let p = core::ptr::read_volatile(a1.wrapping_add(8) as *const u32);
-                let _h6 = core::ptr::read_volatile(p.wrapping_add(6) as *const u16);
-                let _h4 = core::ptr::read_volatile(p.wrapping_add(4) as *const u16);
-                r0v
-            }
+                    flags,
+                )
+            };
+            0
+        }
+        _ => {
+            // The C's two reads whose values are discarded
+            // (kept: they are observable).
+            let inner = read_word(msg.wrapping_add(8));
+            let _ = read_halfword(inner.wrapping_add(6));
+            let _ = read_halfword(inner.wrapping_add(4));
+            tracked_result
         }
     }
 }

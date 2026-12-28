@@ -5,7 +5,9 @@
 //! statement by statement; proof is the fw-opt
 //! adjudication of this source through
 //! fw_opt_driver_rs.py (see RESULTS-IR4 /
-//! adjudication-ir4.json).
+//! adjudication-ir4.json). Rewritten to idiom standard
+//! v2 under Task IV3 (scoped volatile helpers, control
+//! flow in safe code).
 //!
 //! Understanding: full (mechanics) — obtains a buffer
 //! from the allocator callee, computes its tail at
@@ -23,34 +25,70 @@ extern "C" {
     fn ext_082af3ec(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
+// Caller-struct field offsets (sparse layout, so the
+// offsets survive as named constants per v2 §3).
+const OBJ_WORD_424: u32 = 424;
+const OBJ_BYTE_273: u32 = 273;
+const OBJ_BYTE_274: u32 = 274;
+// Tail field offsets.
+const TAIL_BYTE_1: u32 = 1;
+const TAIL_HALF_2: u32 = 2;
+const TAIL_BYTE_4: u32 = 4;
+const TAIL_BYTE_5: u32 = 5;
+
+/// Volatile halfword read at a raw address (the
+/// obtained buffer and the caller's struct are raw
+/// addresses of unprovable extent).
+#[inline(always)]
+fn read_u16(addr: u32) -> u16 {
+    unsafe { core::ptr::read_volatile(addr as *const u16) }
+}
+
+/// Volatile word read at a raw address.
+#[inline(always)]
+fn read_u32(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
+
+/// Volatile byte read at a raw address.
+#[inline(always)]
+fn read_u8(addr: u32) -> u8 {
+    unsafe { core::ptr::read_volatile(addr as *const u8) }
+}
+
+/// Volatile byte store at a raw address.
+#[inline(always)]
+fn write_u8(addr: u32, value: u8) {
+    unsafe { core::ptr::write_volatile(addr as *mut u8, value) }
+}
+
+/// Volatile halfword store at a raw address.
+#[inline(always)]
+fn write_u16(addr: u32, value: u16) {
+    unsafe { core::ptr::write_volatile(addr as *mut u16, value) }
+}
+
 #[no_mangle]
 pub extern "C" fn get_buffer_fill_tail_fields__082b4a98(
-    a0: u32,
-    a1: u32,
-    a2: u32,
-    a3: u32,
+    obj: u32,
+    tail_byte: u32,
+    ctx2: u32,
+    ctx3: u32,
 ) -> u32 {
-    // FFI calls and volatile accesses over the
-    // obtained buffer and the caller's struct: the
-    // unsafe boundary (raw addresses of unprovable
-    // extent).
-    unsafe {
-        let buf = ext_082abf16(6, 0x0C, a2, a3);
-        if buf == 0 {
-            return 0;
-        }
-        let len = core::ptr::read_volatile(buf as *const u16) as u32;
-        let tail = (buf + 2 + len) as *mut u8;
-        let obj = a0 as *const u8;
-        core::ptr::write_volatile(tail.add(1), a1 as u8);
-        let inner = core::ptr::read_volatile(obj.add(424) as *const u32);
-        let value = core::ptr::read_volatile(inner as *const u16);
-        core::ptr::write_volatile(tail.add(2) as *mut u16, value);
-        let b273 = core::ptr::read_volatile(obj.add(273));
-        core::ptr::write_volatile(tail.add(4), b273);
-        let b274 = core::ptr::read_volatile(obj.add(274));
-        core::ptr::write_volatile(tail.add(5), b274);
-        ext_082af3ec(buf, a0, b274 as u32, buf + 2 + len);
-        1
+    let buf = unsafe { ext_082abf16(6, 0x0C, ctx2, ctx3) };
+    if buf == 0 {
+        return 0;
     }
+    let len = read_u16(buf) as u32;
+    let tail = buf + 2 + len;
+    write_u8(tail + TAIL_BYTE_1, tail_byte as u8);
+    let inner = read_u32(obj + OBJ_WORD_424);
+    let value = read_u16(inner as u32);
+    write_u16(tail + TAIL_HALF_2, value);
+    let b273 = read_u8(obj + OBJ_BYTE_273);
+    write_u8(tail + TAIL_BYTE_4, b273);
+    let b274 = read_u8(obj + OBJ_BYTE_274);
+    write_u8(tail + TAIL_BYTE_5, b274);
+    unsafe { ext_082af3ec(buf, obj, b274 as u32, tail) };
+    1
 }

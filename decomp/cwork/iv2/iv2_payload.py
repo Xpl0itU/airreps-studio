@@ -39,9 +39,11 @@ def main():
         p = HERE / "tables" / f"table-b{n}.json"
         tables += json.loads(p.read_text())["rows"]
     sel = {}
+    chunk_of = {}
     for n in (1, 2, 3, 4):
         for rec in json.loads((HERE / f"sel-b{n}.json").read_text()):
             sel[rec["address"]] = rec
+            chunk_of[rec["address"]] = n
     payload = {}
     stats = {}
     for row in sorted(tables, key=lambda r: r["address"]):
@@ -63,9 +65,15 @@ def main():
             "baseline_text": base["cand_text_bytes"],
             "variant_text": var["cand_text_bytes"],
         }
+        standard = (
+            "idiom standard v2 (docs/rust-idiom-standard.md)"
+            if chunk_of[addr] >= 3
+            else "the batch-1 quality bar (pre-v2; idiom standard v2 "
+            "landed mid-batch and the v2 pass revisits this record)")
         verdict = (
             "PROMOTE C-semantic: standing restated under Task IV batch 2 "
-            "Rust quality refactor (fw-opt route via fw_opt_driver_rs.py, "
+            f"Rust quality refactor to {standard} (fw-opt route via "
+            "fw_opt_driver_rs.py, "
             f"chain recipe {rec['build']}; candidate compiler rustc "
             "1.100.1, target thumbv7em-none-eabi, opt-level=s, "
             "target-cpu=cortex-m4): refactored port holds the current "

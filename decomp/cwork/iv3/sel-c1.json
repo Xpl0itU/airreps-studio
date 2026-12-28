@@ -1,0 +1,93 @@
+[
+ {
+  "address": "0x081faf6c",
+  "size": 40,
+  "build": "gcc13@-Os",
+  "base_symbol": "post_table_record__081faf6c",
+  "var_symbol": "post_table_record__081faf6c"
+ },
+ {
+  "address": "0x08256e44",
+  "size": 40,
+  "build": "gcc13@-Os",
+  "base_symbol": "copy_record_to_slot__08256e44",
+  "var_symbol": "copy_record_to_slot__08256e44"
+ },
+ {
+  "address": "0x082abfe4",
+  "size": 40,
+  "build": "gcc13@-Os",
+  "base_symbol": "get_buffer_write_header__082abfe4",
+  "var_symbol": "get_buffer_write_header__082abfe4"
+ },
+ {
+  "address": "0x082b17f0",
+  "size": 40,
+  "build": "gcc13@-Os",
+  "base_symbol": "set_global_byte_low_bits__082b17f0",
+  "var_symbol": "set_global_byte_low_bits__082b17f0"
+ },
+ {
+  "address": "0x08240064",
+  "size": 42,
+  "build": "gcc13@-Os",
+  "base_symbol": "alloc_struct_install_handlers__08240064",
+  "var_symbol": "alloc_struct_install_handlers__08240064"
+ },
+ {
+  "address": "0x082a1484",
+  "size": 42,
+  "build": "gcc13@-Os",
+  "base_symbol": "resolve_and_dispatch__082a1484",
+  "var_symbol": "resolve_and_dispatch__082a1484"
+ },
+ {
+  "address": "0x082cab84",
+  "size": 42,
+  "build": "gcc13@-Os",
+  "base_symbol": "append_two_trailer_bytes__082cab84",
+  "var_symbol": "append_two_trailer_bytes__082cab84"
+ },
+ {
+  "address": "0x08281f64",
+  "size": 44,
+  "build": "gcc13@-Os",
+  "base_symbol": "init_two_fixed_buffers__08281f64",
+  "var_symbol": "init_two_fixed_buffers__08281f64"
+ },
+ {
+  "address": "0x081f4618",
+  "size": 46,
+  "build": "gcc13@-Os",
+  "base_symbol": "get_buffer_write_two_byte_header__081f4618",
+  "var_symbol": "get_buffer_write_two_byte_header__081f4618"
+ },
+ {
+  "address": "0x0829b89c",
+  "size": 46,
+  "build": "gcc13@-Os",
+  "base_symbol": "build_and_send_message__0829b89c",
+  "var_symbol": "build_and_send_message__0829b89c"
+ },
+ {
+  "address": "0x0834a2cc",
+  "size": 46,
+  "build": "gcc13@-Os",
+  "base_symbol": "store_diff_halfword__0834a2cc",
+  "var_symbol": "store_diff_halfword__0834a2cc"
+ },
+ {
+  "address": "0x081f7560",
+  "size": 50,
+  "build": "gcc13@-Os",
+  "base_symbol": "pack_frame_record__081f7560",
+  "var_symbol": "pack_frame_record__081f7560"
+ },
+ {
+  "address": "0x081fc234",
+  "size": 50,
+  "build": "gcc13@-Os",
+  "base_symbol": "parallel_table_first_mismatch__081fc234",
+  "var_symbol": "parallel_table_first_mismatch__081fc234"
+ }
+]
