@@ -844,8 +844,8 @@ export const S705_ULTRA_V190_TEST1_BUILD = {
 
 /**
  * ULTRA v1.9.0 for Pro 2 V5.3 TB (S705): `S705_ULTRA_V190_TEST1_BUILD` with its final version text. Code, DSP
- * and sounds are the same bit for bit. The earbuds report `V310.1.705.59.ULTRA.v1.9.0`. One owner runs the
- * code as Test 1, nobody has installed this very file yet.
+ * and sounds are the same bit for bit. The earbuds report `V310.1.705.59.ULTRA.v1.9.0`. One owner runs
+ * it (#76), first as Test 1 and since 2026-12-28 this very file.
  */
 export const S705_ULTRA_V190_BUILD = {
   file: "V310.1.705.59_ultra_v1.9.0_fota.bin",
@@ -1048,7 +1048,8 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     channel: "community-mod",
     experimental: true,
     tester: { fromVersions: ["310.1.705.59"] },
-    // The code of Test 1, which one owner nods with (#76). For v1.8.0's place it needs a second pair and this very file.
+    // One owner, 2026-12-28 (#76, 8134455371, AR-39VP9D): installed, saved in both, nods. On a second pair the upright
+    // correction makes nods worse, so it doesn't take v1.8.0's place.
     advisories: ["testerBuildOne"],
     sha256: S705_ULTRA_V190_BUILD.headerSha256,
     activePartitions: {

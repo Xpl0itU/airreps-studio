@@ -170,7 +170,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
   },
   "s705-705.59-ultra-v190": {
     notes:
-      "Test build only for people whose iPhone doesn't recognise their nods, also while they sit still. If most of your nods count, take v1.8.0 instead: on a second real pair the correction made nods worse. It is v1.8.0 plus a correction for nods and shakes, which the earbuds keep, also in the case. Its code is that of Test 1, bit for bit, and that works on one real pair: natural nods and shakes count with both earbuds, also after a stay in the case and without Studio. Nobody has installed the file with this final version yet. Everything is off until you set it in Studio. Sounds and noise cancelling are the same as in v1.8.0. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.8.0, v1.7.0 or the official firmware.",
+      "Test build only for people whose iPhone doesn't recognise their nods, also while they sit still. If most of your nods count, take v1.8.0 instead: on a second real pair the correction made nods worse. It is v1.8.0 plus a correction for nods and shakes, which the earbuds keep, also in the case. It works on one real pair: natural nods and shakes count with both earbuds, also after a stay in the case and without Studio. Its code is that of Test 1, bit for bit. Everything is off until you set it in Studio. Sounds and noise cancelling are the same as in v1.8.0. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.8.0, v1.7.0 or the official firmware.",
     features: [
       "Everything in ULTRA v1.8.0",
       "Lets you correct nods that your iPhone doesn't recognise (works on one real pair)",
@@ -191,6 +191,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
       {
         title: "What the first owner found with Test 1 (#76)",
         items: [
+          "The same pair runs this final version too: the update went through, and both earbuds have saved the correction. The values had to be set by hand that time, because Studio didn't know them in that browser. From Studio 2.4.2 on it reads them from the earbuds before an update.",
           "The update went fine, and Studio sent the values again by itself.",
           "Upright correction on and -35 on the left, saved in both earbuds: after 10 seconds in the case, with Studio closed, nods and shakes count at once.",
           "The right earbud needed only the upright correction. Your pair can sit in the ear differently, so your angle may be another one. We'd like to know which one you end up with.",

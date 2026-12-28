@@ -211,16 +211,18 @@ export const meetNod = (session: YfySession): Promise<void> =>
     if (!stateOf(session).report) take(session, await command(session, NOD_ASK));
   });
 
-/** After connecting, where nobody has pressed anything. It stops when an update begins. */
+/**
+ * After connecting, where nobody has pressed anything. It stops when an update begins. Earbuds that can save
+ * are asked in any case: an update resets what they have, and this browser may never have seen it (#76).
+ */
 export async function restoreNod(session: YfySession, updateRuns: () => boolean): Promise<void> {
   isLocked = updateRuns;
-  if (isNodOff(stateOf(session).wanted)) return;
   if (canSave(session)) {
     await meetNod(session);
     const { report } = stateOf(session);
     if (report && holds(report)) return;
   }
-  await sendNodAgain(session);
+  if (!isNodOff(stateOf(session).wanted)) await sendNodAgain(session);
 }
 
 /**

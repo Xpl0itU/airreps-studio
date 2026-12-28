@@ -362,7 +362,7 @@ describe("tester builds", () => {
   const ROUGH = "s505-505.190-icloud-tester";
   // Two owners run this one and confirmed what it is for (#36), so its text says that.
   const FEW_REAL = "h22-22.131-ios27-tester";
-  // v1.9.0: the code one owner nods with as Test 1 (#76). Nobody has installed the file with its final name yet.
+  // v1.9.0: one owner nods with it (#76), for a second one it made nods worse.
   const FINISHED = "s705-705.59-ultra-v190";
   // Test 6: two owners run it, its change needs two devices (#80, #84). Test 11 has never run.
   // S52: one owner went all the way with it, from .128 (#78).
@@ -1202,7 +1202,7 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     }
   });
 
-  it("offers the finished v1.9.0, which is Test 1 with another version, until an owner has installed it", async () => {
+  it("offers the finished v1.9.0, which is Test 1 with another version, only to people whose nods are missed", async () => {
     const id = "s705-705.59-ultra-v190";
     const build = S705_ULTRA_V190_BUILD;
     const item = entry(id);
@@ -1246,7 +1246,7 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
       expect(runsTesterBase(item, v), v).toBe(false);
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(false);
     }
-    // For a few people only until more have tried it, so v1.8.0 is not its successor.
+    // It helps some pairs and spoils others, so it stays apart from v1.8.0.
     expect(replacementFor(item)).toBeNull();
     expect(COMMUNITY_FIRMWARES.filter((f) => f.supersededBy === id).map((f) => f.id)).toEqual([
       "s705-705.59-ultra-v190t1-tester",
@@ -1258,8 +1258,8 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     expect(item.recommended).toBeFalsy();
     const text = catalogText(id);
     expect(text).toMatch(/only for people whose iPhone doesn't recognise their nods/);
-    expect(text).toMatch(/Its code is that of Test 1, bit for bit, and that works on one real pair/);
-    expect(text).toMatch(/Nobody has installed the file with this final version yet/);
+    expect(text).toMatch(/It works on one real pair: .*Its code is that of Test 1, bit for bit/);
+    expect(text).toMatch(/The same pair runs this final version too/);
     expect(text).toMatch(/on a second real pair the correction made nods worse/);
     expect(text).toMatch(/leave everything off if most of your nods count while you sit still/);
     expect(text).toMatch(/Upright correction on and -35 on the left, saved in both earbuds/);

@@ -263,6 +263,22 @@ describe("earbuds that save the values themselves", () => {
     expect(kept()).toMatchObject([{ formula: "upright", left: -35, right: 0 }]);
   });
 
+  it("tell them to a browser that has never seen them, so that an update can't lose them", async () => {
+    const first = await connect(V19);
+    await setNod(first.session, { formula: "upright", left: -35 });
+    await saveNod(first.session);
+    store.clear();
+    // Another computer. The page for it stays closed, and then the update resets the earbuds.
+    const before = await connect(V19);
+    fromCase(first, before);
+    await restoreNod(before.session, () => false);
+    expect(before.sent).toEqual([0xc0]);
+    expect(kept()).toMatchObject([{ formula: "upright", left: -35, right: 0 }]);
+    const after = await connect(V19);
+    await restoreNod(after.session, () => false);
+    expect(after.sent).toEqual([0xc0, 0x81, 0x4c, 0x65]);
+  });
+
   it("get them again after an update, or from Test 8, and are not told to save by themselves", async () => {
     const old = await connect("705.59-t8");
     await setNod(old.session, { formula: "upright", left: -35 });
@@ -433,8 +449,6 @@ describe("the third formula, in v1.9T2 only", () => {
     expect(again.sent).toEqual([0xc0, 0x82, 0x4c, 0x6c]);
     const older = await connect("705.59-v190");
     await restoreNod(older.session, () => false);
-    expect(older.sent).toEqual([]);
-    await meetNod(older.session);
     expect(older.sent).toEqual([0xc0]);
     expect(kept()).toMatchObject([{ formula: "matched" }]);
   });
