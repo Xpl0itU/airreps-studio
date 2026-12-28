@@ -572,6 +572,13 @@ def rust_port_entries(work):
                             f"{len(defined)} defined text symbols"})
             continue
         entry = defined[0]
+        # rustc gives the entry section 4-byte alignment; the C
+        # contract is 2 (GCC Thumb sections), and ld grows a
+        # 4-aligned section placed at a 2-mod-4 VMA into the
+        # following residue chunk. Force alignment 2, the same
+        # normalisation the IR adapter applies (fw_opt_driver_rs).
+        run([P.OBJCOPY, "--set-section-alignment",
+             f".text.{entry}=2", str(obj)])
         bad = sorted(s for s in undef
                      if not re.fullmatch(r"(?:ext|fn)_[0-9a-f]{8}", s)
                      and not re.fullmatch(r".*__[0-9a-f]{8}", s))
