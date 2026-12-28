@@ -139,6 +139,20 @@ def adjudicate_sized(addr_s, prior, img, md, size, trace=None):
                     src.read_text(), _re.M)
     if _m:
         symbol = _m.group(1)
+    else:
+        # Task IJ5: descriptive-name candidates (the C-byte
+        # population) define their entry under the names-registry
+        # name, which ends __<addr>. Honour the definition whose
+        # name carries this record's address, with the same
+        # a0..a3 entry signature (or a void entry). Fires only
+        # when the fn_/func_ pattern above did not match, so no
+        # existing derivation changes.
+        for _m2 in _re.finditer(
+                r"^(?:uint32_t|void) (\w+)\(uint32_t a0",
+                src.read_text(), _re.M):
+            if _m2.group(1).endswith(f"__{addr:08x}"):
+                symbol = _m2.group(1)
+                break
     cand = compile_candidate(cfg, src, opt, symbol, addr, size,
                              f"ft_{symbol}_{cname}")
     struct = derive(addr, size, img)
