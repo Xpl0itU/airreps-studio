@@ -2928,6 +2928,7 @@ export const IT: Dictionary = {
   "connect2.signSilent": "La connessione si è aperta, ma non è arrivata nessuna risposta.",
   "connect2.signNoTbEntry":
     "L’elenco degli auricolari TigerBuilder è stato chiuso senza scegliere nulla.",
+  "connect2.signOtherAiroha": "Un chip Airoha ha risposto, ma non come fanno gli auricolari TigerBuilder.",
   "connect2.signNotListed":
     "Non erano nell’elenco del browser, nemmeno dopo che li hai abbinati di nuovo.",
   "connect2.signBridgeSilent": "Il Bridge li ha raggiunti, ma non è arrivata nessuna risposta.",

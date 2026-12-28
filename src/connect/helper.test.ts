@@ -292,6 +292,17 @@ describe("earbuds that most likely can't work with Studio", () => {
     expect(likelyUnsupported(readJournal(), false)).toBeNull();
   });
 
+  it("counts an Airoha chip that is not from TigerBuilder, but not alone", () => {
+    ruledOut();
+    // HR earbuds have such a chip too, and answer on the standard entry.
+    noteAttempt(attempt({ serialEntry: "airoha", otherAiroha: true }));
+    noteAttempt(attempt({ serialEntry: "airoha", otherAiroha: true }));
+    expect(likelyUnsupported(readJournal(), false)).toBeNull();
+    noteAttempt(silent);
+    noteAttempt(silent);
+    expect(likelyUnsupported(readJournal(), false)).toEqual(["connect2.signSilent", "connect2.signOtherAiroha"]);
+  });
+
   it("does not count what proves nothing", () => {
     ruledOut();
     noteAttempt(silent);

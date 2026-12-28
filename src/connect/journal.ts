@@ -20,6 +20,8 @@ export interface Attempt {
   timedOut?: boolean;
   /** The entry only repeated what Studio sent. */
   echo?: boolean;
+  /** An Airoha chip answered, but not the way TigerBuilder earbuds do. */
+  otherAiroha?: boolean;
 }
 
 export interface Journal {

@@ -3,7 +3,7 @@ import { BluetrumDemoTransport } from "../lib/demo/bluetrum";
 import { classifyConnectError } from "../lib/connectGuidance";
 import { HrDemoTransport } from "../lib/demo/hr";
 import { HuilianDemoTransport } from "../lib/demo/huilian";
-import type { ByteTransport } from "../lib/race";
+import { RACE_CMD, type ByteTransport } from "../lib/race";
 import { AIROHA_GATT_SERVICE_UUID, AIROHA_RACE_SPP_UUID, type BleDevice } from "../lib/transport";
 import { DemoTransport } from "../lib/demo/airoha";
 import type { Chipset } from "../session";
@@ -92,6 +92,56 @@ describe("openEarbuds", () => {
     expect(classifyConnectError(error, true)).toBe("handshake");
     expect(trace.serialEntry).toBe("spp");
     expect(port.isOpen).toBe(false);
+  });
+
+  describe("with an Airoha chip that is not from TigerBuilder", () => {
+    /** Answers these commands with this payload, and nothing else. */
+    function chip(replies: Partial<Record<number, number[]>>): ByteTransport & { asked: number[] } {
+      let hear = (_: Uint8Array) => {};
+      return {
+        kind: "webserial",
+        name: "chip",
+        asked: [],
+        connected: true,
+        async write(q) {
+          const cmd = q[4] | (q[5] << 8);
+          this.asked.push(cmd);
+          const payload = replies[cmd];
+          if (payload) hear(new Uint8Array([0x05, 0x5b, payload.length + 2, 0, q[4], q[5], ...payload]));
+        },
+        onData: (cb) => ((hear = cb), () => {}),
+        onDisconnect: () => () => {},
+        async close() {},
+      };
+    }
+    const text = (s: string) => [0, ...new TextEncoder().encode(s), 0];
+
+    it("asks what it is, and says so in the details", async () => {
+      const earbuds = chip({ 0x2100: [], [RACE_CMD.GET_SDK_VERSION]: text("SDK 9.9"), [RACE_CMD.GET_BUILD_INFO]: text("ab1577") });
+      const { error, trace } = await open(new DemoSerialPort(AIROHA_RACE_SPP_UUID, earbuds));
+      expect(classifyConnectError(error, true)).toBe("handshake");
+      expect(trace.otherAiroha).toBe(true);
+      expect((error as Error).message).toContain("not as TigerBuilder does");
+      expect((error as Error).message).toContain("SDK 9.9");
+      expect((error as Error).message).toContain("ab1577");
+    });
+
+    it("says nothing of the kind about a chip that is silent or only late", async () => {
+      for (const replies of [{}, { [RACE_CMD.GET_SDK_VERSION]: text("SDK 9.9") }, { 0x2100: [0x0a] }]) {
+        const { trace, error } = await open(new DemoSerialPort(AIROHA_RACE_SPP_UUID, chip(replies)));
+        expect(classifyConnectError(error, true)).toBe("handshake");
+        expect(trace.otherAiroha).toBeUndefined();
+      }
+    });
+
+    it("only reads", async () => {
+      const earbuds = chip({ 0x2100: [] });
+      await open(new DemoSerialPort(AIROHA_RACE_SPP_UUID, earbuds));
+      const race = earbuds.asked.filter((cmd) => (Object.values(RACE_CMD) as number[]).includes(cmd));
+      expect([...new Set(race)].sort()).toEqual(
+        [RACE_CMD.YFY_VENDOR, RACE_CMD.GET_SDK_VERSION, RACE_CMD.GET_BUILD_INFO, RACE_CMD.FOTA_GET_VERSION, RACE_CMD.FOTA_GET_AE_INFO].sort(),
+      );
+    });
   });
 
   it("notes the way in and the time it took, for reports", async () => {

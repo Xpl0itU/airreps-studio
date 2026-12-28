@@ -2928,6 +2928,7 @@ export const ES: Dictionary = {
     "Para confirmarlo, consulta la página de la tienda. Puede que indique el chip, por ejemplo TB o Huilian. Los AirPods de Apple tampoco funcionan con Studio.",
   "connect2.signSilent": "La conexión se abrió, pero no hubo respuesta.",
   "connect2.signNoTbEntry": "La lista de auriculares TigerBuilder se cerró sin elegir nada.",
+  "connect2.signOtherAiroha": "Un chip Airoha respondió, pero no como lo hacen los auriculares TigerBuilder.",
   "connect2.signNotListed":
     "No estaban en la lista del navegador, ni siquiera después de volver a emparejarlos.",
   "connect2.signBridgeSilent": "El Bridge se conectó a los auriculares, pero no hubo respuesta.",

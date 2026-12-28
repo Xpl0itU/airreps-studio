@@ -281,6 +281,7 @@ export function useConnection(host: ConnectionHost) {
           ...(tbOnly ? { tbOnly } : {}),
           ...(timedOut ? { timedOut } : {}),
           ...(trace.echo ? { echo: true } : {}),
+          ...(trace.otherAiroha ? { otherAiroha: true } : {}),
         });
         reportLog.event("connect.so-far", describeJournal(readJournal()));
       }

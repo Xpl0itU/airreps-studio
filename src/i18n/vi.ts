@@ -2847,6 +2847,7 @@ export const VI: Dictionary = {
   "connect2.signSilent": "Đã mở được kết nối, nhưng không có gì phản hồi.",
   "connect2.signNoTbEntry":
     "Danh sách tai nghe TigerBuilder đã đóng mà chưa có tai nghe nào được chọn.",
+  "connect2.signOtherAiroha": "Có một chip Airoha phản hồi, nhưng không giống cách tai nghe TigerBuilder phản hồi.",
   "connect2.signNotListed":
     "Tai nghe không có trong danh sách của trình duyệt, kể cả sau khi bạn ghép đôi lại.",
   "connect2.signBridgeSilent": "Bridge đã kết nối được với tai nghe, nhưng không có gì phản hồi.",

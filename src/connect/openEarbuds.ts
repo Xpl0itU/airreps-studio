@@ -9,7 +9,7 @@ import { ECHO_NOTE, EchoWatch, describeBridgeEndpoint } from "../lib/connectTrac
 import { HrClient } from "../lib/hr";
 import { HuilianClient } from "../lib/huilian";
 import { PeqController, detectPeqChipFamily } from "../lib/peq";
-import { RACE_CMD, RACE_TYPE_REQUEST, RaceClient, buildRaceFrame, type ByteTransport } from "../lib/race";
+import { RACE_CMD, RACE_TYPE_REQUEST, RACE_TYPE_RESPONSE, RaceClient, buildRaceFrame, type ByteTransport } from "../lib/race";
 import {
   WebBluetoothRaceTransport,
   WebSerialTransport,
@@ -53,6 +53,8 @@ export interface OpenTrace {
   pickedAt?: number;
   serialEntry?: SerialEntry;
   echo?: boolean;
+  /** An Airoha chip answered, but not the way TigerBuilder earbuds do. */
+  otherAiroha?: boolean;
 }
 
 export interface Opened {
@@ -166,10 +168,20 @@ export interface PnpHint {
   modelNumber?: string | null;
 }
 
+/** What an Airoha chip says about itself that TigerBuilder's questions are nothing to. All read-only. */
+async function describeAiroha(race: RaceClient): Promise<string> {
+  const sdk = await race.getSdkVersion();
+  const build = await race.getBuildInfo();
+  const version = await race.getFotaVersion1562();
+  const maker = await race.getFotaAeInfo1562();
+  const said = [sdk, ...build, version, maker?.companyName, maker?.moduleName].filter(Boolean);
+  return `An Airoha chip answers here, but not as TigerBuilder does. It says: ${said.join(" | ") || "nothing else"}`;
+}
+
 type Handshake = (transport: ByteTransport, name: string, pnp?: PnpHint) => Promise<Session>;
 
 /** The handshake and first full read of every chipset, for one attempt. */
-function handshakes(req: OpenRequest, onLog: OpenHooks["onLog"]): Record<Chipset, Handshake> {
+function handshakes(req: OpenRequest, onLog: OpenHooks["onLog"], trace: OpenTrace): Record<Chipset, Handshake> {
   const base = {
     id: req.id,
     kind: req.kind,
@@ -182,7 +194,19 @@ function handshakes(req: OpenRequest, onLog: OpenHooks["onLog"]): Record<Chipset
       const race = new RaceClient(transport);
       race.onLog((e) => onLog({ ...e, proto: "race" }));
       const yfy = new YfyDevice(race);
-      const { info, settings } = await yfy.handshakeAndRead();
+      // An empty answer to TigerBuilder's own command: the chip reads the question but has no use for it.
+      let refused = false;
+      const stopListening = race.onFrame(
+        (f) => (refused ||= f.cmd === RACE_CMD.YFY_VENDOR && f.type === RACE_TYPE_RESPONSE && f.payload.length === 0),
+      );
+      const { info, settings } = await yfy
+        .handshakeAndRead()
+        .catch(async (e: unknown) => {
+          if (!refused || yfy.isVerifiedYfy || !transport.connected) throw e;
+          trace.otherAiroha = true;
+          throw new Error(`${messageOf(e)} ${await describeAiroha(race)}`);
+        })
+        .finally(stopListening);
       const chip = detectPeqChipFamily([info.sdkVersion ?? "", ...info.buildInfo].join(" "));
       return { ...base, chipset: "yfy", transportName: name, race, yfy, peq: new PeqController(race, chip), info, settings };
     },
@@ -295,7 +319,7 @@ interface Link extends Omit<Opened, "session"> {
 }
 
 async function openLink(req: OpenRequest, hooks: OpenHooks, trace: OpenTrace): Promise<Link> {
-  const chips = handshakes(req, hooks.onLog);
+  const chips = handshakes(req, hooks.onLog, trace);
   /** The list is gone, now Studio needs the earbuds for itself. */
   const pickedUp = async () => {
     hooks.onStage("opening");

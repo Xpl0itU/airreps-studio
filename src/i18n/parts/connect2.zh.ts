@@ -70,6 +70,7 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.unlikelyCheck": "可以查看商品页面来确认，上面可能写有芯片名称，例如 TB 或 Huilian。正品 AirPods 同样无法与 Studio 配合使用。",
   "connect2.signSilent": "连接已打开，但没有任何回应。",
   "connect2.signNoTbEntry": "悦虎 (TigerBuilder) 耳机的列表已关闭，没有选择设备。",
+  "connect2.signOtherAiroha": "有一颗洛达 (Airoha) 芯片作出了回应，但方式与悦虎 (TigerBuilder) 耳机不同。",
   "connect2.signNotListed": "它们不在浏览器的列表中，重新配对后也没有出现。",
   "connect2.signBridgeSilent": "Bridge 连上了耳机，但没有任何回应。",
   "connect2.signBridgeEmpty": "耳机已连接到这台 Mac，但 Bridge 找不到可以通信的通道。",

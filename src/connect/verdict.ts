@@ -39,6 +39,11 @@ const SIGNS: ReadonlyArray<{ key: MessageKey; notOnMac?: true; seen(j: Journal):
       j.attempts.some((a) => a.reason === "picker-dismissed" && a.tbOnly === true && a.ms >= LOOKED_MS),
   },
   {
+    // HR earbuds have an Airoha chip as well, so this is no verdict without the other entry.
+    key: "connect2.signOtherAiroha",
+    seen: (j) => j.attempts.some((a) => a.otherAiroha === true),
+  },
+  {
     key: "connect2.signNotListed",
     seen: (j) =>
       j.attempts.some((a) => a.transport === "webserial" && a.reason === "picker-dismissed") &&

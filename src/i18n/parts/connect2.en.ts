@@ -82,6 +82,7 @@ export const CONNECT2_EN = {
     "Look at the shop’s page to be sure. It may name the chip, for example TB or Huilian. Real AirPods do not work with Studio either.",
   "connect2.signSilent": "The connection opened, but nothing answered.",
   "connect2.signNoTbEntry": "The list of TigerBuilder earbuds was closed without a choice.",
+  "connect2.signOtherAiroha": "An Airoha chip answered, but not the way TigerBuilder earbuds do.",
   "connect2.signNotListed":
     "They were not in the browser’s list, not even after you paired them again.",
   "connect2.signBridgeSilent": "The Bridge reached them, but nothing answered.",
