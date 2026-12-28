@@ -1,26 +1,22 @@
 /*
- * Conversion proof (Task CX, 2026-12-14): C-byte — byte-identical: gcc13@-Os, gcc13@-O1, gcc15@-Os, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1
- * Proof tools: decomp/cwork/tools/ae2_probe.py; record: decomp/cwork/results-residue2-full.json.
- * field_shuffle__0829b5ce — S865 CM4 image, flash 0x0829B5CE, 10 bytes.
- * Module: unassigned [unassigned]. Names registry: names.json.
- * Candidate generated externally (Freebuff batch 2) from the original disassembly and proof-gated by Task CX; candidate source: decomp/cwork/residue2/fn_0829b5ce__0829b5ce.c.
+ * field_shuffle__0829b5ce — S865 stock function at 0x0829B5CE.
  *
- * Original disassembly:
- *   movs r3, #0xc
- *   strh r3, [r2]
- *   strb r0, [r2, #0xa]
- *   strb r1, [r2, #0xb]
- *   bx lr
+ * Task IJ7 (2026-12-28) readability rewrite of the shipped
+ * C-byte source, under the maintainer's direction of
+ * 2026-12-28 to rewrite the C-byte population too: the byte
+ * identity the shipped source held is relinquished for
+ * readability. Proven by fw-opt formed adjudication at the
+ * C-semantic tier (RESULTS-IJ7 / adjudication-ij7.json).
+ *
+ * Packs a record at out: halfword 12 at +0, byte_a at +10, byte_b at +11; returns byte_a.
  */
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t field_shuffle__0829b5ce(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t field_shuffle__0829b5ce(uint32_t byte_a, uint32_t byte_b, uint32_t out, uint32_t a3)
 {
-    uint32_t r3 = 0xc;
-
-    *(uint16_t *)((uint8_t *)(uintptr_t)a2 + 0) = (uint16_t)r3;
-    *(uint8_t *)((uint8_t *)(uintptr_t)a2 + 0xa) = (uint8_t)a0;
-    *(uint8_t *)((uint8_t *)(uintptr_t)a2 + 0xb) = (uint8_t)a1;
-    return a0;
+    *(uint16_t *)((uint8_t *)(uintptr_t)out + 0) = (uint16_t)12;
+    *(uint8_t *)((uint8_t *)(uintptr_t)out + 0xa) = (uint8_t)byte_a;
+    *(uint8_t *)((uint8_t *)(uintptr_t)out + 0xb) = (uint8_t)byte_b;
+    return byte_a;
 }

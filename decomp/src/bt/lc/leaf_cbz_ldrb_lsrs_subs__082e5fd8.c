@@ -1,39 +1,26 @@
 /*
- * Conversion proof (Task CX, 2026-12-14): C-byte — byte-identical: gcc13@-Os, gcc15@-Os
- * Proof tools: decomp/cwork/tools/ae2_probe.py; record: decomp/cwork/results-residue2-full.json.
- * leaf_cbz_ldrb_lsrs_subs__082e5fd8 — S865 CM4 image, flash 0x082E5FD8, 14 bytes.
- * Module: bt/lc [locality]. Names registry: names.json.
- * Candidate generated externally (Freebuff batch 2) from the original disassembly and proof-gated by Task CX; candidate source: decomp/cwork/residue2/fn_082e5fd8__082e5fd8.c.
+ * leaf_cbz_ldrb_lsrs_subs__082e5fd8 — S865 stock function at 0x082E5FD8.
  *
- * Original disassembly:
- *   cbz r0, .L82e5fe4_082e5fd8
- *   ldrb r0, [r1, #5]
- *   lsrs r0, r0, #6
- *   subs r3, r0, #1
- *   rsbs r0, r3, #0
- *   adcs r0, r3
- *   .L82e5fe4_082e5fd8:
- *   bx lr
+ * Task IJ7 (2026-12-28) readability rewrite of the shipped
+ * C-byte source, under the maintainer's direction of
+ * 2026-12-28 to rewrite the C-byte population too: the byte
+ * identity the shipped source held is relinquished for
+ * readability. Proven by fw-opt formed adjudication at the
+ * C-semantic tier (RESULTS-IJ7 / adjudication-ij7.json).
+ *
+ * Returns obj unchanged when it is 0; else returns 1 when the top two bits of the byte at src+5 equal 1, else 0.
  */
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t leaf_cbz_ldrb_lsrs_subs__082e5fd8(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t leaf_cbz_ldrb_lsrs_subs__082e5fd8(uint32_t obj, uint32_t src, uint32_t a2, uint32_t a3)
 {
-    uint32_t r0 = a0;
-    uint32_t r3;
-    uint32_t c;
-
-    if (r0 == 0) {
-        goto L82e5fe4_082e5fd8;
+    if (obj == 0) {
+        return obj;
     }
-    r0 = *(uint8_t *)((uint8_t *)(uintptr_t)a1 + 5);
-    r0 = r0 >> 6;
-    r3 = r0 - 1;
-    r0 = 0 - r3;
-    c = (r3 == 0) ? 1u : 0u; /* rsbs: carry set when there is no borrow */
-    r0 = r0 + r3 + c;
+    {
+        uint32_t field = *(uint8_t *)((uint8_t *)(uintptr_t)src + 5) >> 6;
 
-L82e5fe4_082e5fd8:
-    return r0;
+        return (field == 1) ? 1u : 0u;
+    }
 }

@@ -1,24 +1,22 @@
 /*
- * Conversion proof (Task CX, 2026-12-14): C-byte — byte-identical: gcc13@-Os, gcc13@-O2, gcc13@-O1, gcc15@-Os, gcc15@-O2, gcc15@-O1
- * Proof tools: decomp/cwork/tools/ae2_probe.py; record: decomp/cwork/results-residue2-full.json.
- * leaf_ldr_ldr_subs_bx__083611ee — S865 CM4 image, flash 0x083611EE, 8 bytes.
- * Module: bt/lc [locality]. Names registry: names.json.
- * Candidate generated externally (Freebuff batch 2) from the original disassembly and proof-gated by Task CX; candidate source: decomp/cwork/residue2/fn_083611ee__083611ee.c.
+ * leaf_ldr_ldr_subs_bx__083611ee — S865 stock function at 0x083611EE.
  *
- * Original disassembly:
- *   ldr r0, [r0]
- *   ldr r3, [r1]
- *   subs r0, r0, r3
- *   bx lr
+ * Task IJ7 (2026-12-28) readability rewrite of the shipped
+ * C-byte source, under the maintainer's direction of
+ * 2026-12-28 to rewrite the C-byte population too: the byte
+ * identity the shipped source held is relinquished for
+ * readability. Proven by fw-opt formed adjudication at the
+ * C-semantic tier (RESULTS-IJ7 / adjudication-ij7.json).
+ *
+ * Returns the word at left minus the word at right.
  */
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t leaf_ldr_ldr_subs_bx__083611ee(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t leaf_ldr_ldr_subs_bx__083611ee(uint32_t left, uint32_t right, uint32_t a2, uint32_t a3)
 {
-    uint32_t r0 = *(uint32_t *)((uint8_t *)(uintptr_t)a0 + 0);
-    uint32_t r3 = *(uint32_t *)((uint8_t *)(uintptr_t)a1 + 0);
+    uint32_t lv = *(uint32_t *)((uint8_t *)(uintptr_t)left + 0);
+    uint32_t rv = *(uint32_t *)((uint8_t *)(uintptr_t)right + 0);
 
-    r0 = r0 - r3;
-    return r0;
+    return lv - rv;
 }

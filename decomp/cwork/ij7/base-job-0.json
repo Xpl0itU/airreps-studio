@@ -1,0 +1,149 @@
+{
+ "comment": "Task IJ7 fresh baseline batch 0",
+ "records": [
+  {
+   "address": "0x08246f7c",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x082e5e70",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x082ec3ac",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x082d3aa0",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x0834fa94",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x082bb808",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x081cc234",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x08274398",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x082aeac8",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x0828bc24",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x082ba8f8",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x0828e88e",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x081cc1d4",
+   "build": "gcc15@-Os"
+  },
+  {
+   "address": "0x081ccebc",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x082d3134",
+   "build": "gcc15@-Os"
+  },
+  {
+   "address": "0x0820c1ae",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x08290f44",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x08249f20",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x08265bb4",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x08283306",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x08255758",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x08281a7a",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x0827a868",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x0821338c",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x08239288",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x08235d64",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x081cc0c6",
+   "build": "gcc15@-Os"
+  },
+  {
+   "address": "0x08251a5c",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x08252500",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x08346dfc",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x0833d9bc",
+   "build": "gcc15@-Os"
+  },
+  {
+   "address": "0x081df5c0",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x08239278",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x08281f50",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x082832fc",
+   "build": "gcc13@-Os"
+  },
+  {
+   "address": "0x08343128",
+   "build": "gcc13@-O1"
+  }
+ ]
+}

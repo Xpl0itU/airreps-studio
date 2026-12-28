@@ -1,26 +1,22 @@
 /*
- * Conversion proof (Task CV, 2026-12-14): C-byte — byte-identical: gcc15@-Os, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1
- * Proof tools: decomp/cwork/tools/ae2_probe.py; record: decomp/cwork/results-residue-full.json.
- * struct_init_fields__082d2e0c — S865 CM4 image, flash 0x082D2E0C, 10 bytes.
- * Module: bt/dm2l/dm2l_core [locality]. Names registry: names.json.
- * Candidate generated externally (Freebuff batch 1) from the original disassembly and proof-gated by Task CV; candidate source: decomp/cwork/residue/fn_082d2e0c__082d2e0c.c.
+ * struct_init_fields__082d2e0c — S865 stock function at 0x082D2E0C.
  *
- * Original disassembly:
- *   movs r3, #1
- *   strb r3, [r0]
- *   strb r1, [r0, #0x10]
- *   str r2, [r0, #4]
- *   bx lr
+ * Task IJ7 (2026-12-28) readability rewrite of the shipped
+ * C-byte source, under the maintainer's direction of
+ * 2026-12-28 to rewrite the C-byte population too: the byte
+ * identity the shipped source held is relinquished for
+ * readability. Proven by fw-opt formed adjudication at the
+ * C-semantic tier (RESULTS-IJ7 / adjudication-ij7.json).
+ *
+ * Initialises fields of the record at obj: byte 1 at +0, word_val at +4, byte_val at +16; returns obj.
  */
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t struct_init_fields__082d2e0c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t struct_init_fields__082d2e0c(uint32_t obj, uint32_t byte_val, uint32_t word_val, uint32_t a3)
 {
-    uint32_t r3 = 1;
-
-    *(uint8_t *)(uintptr_t)a0 = (uint8_t)r3;
-    *(uint8_t *)((uint8_t *)(uintptr_t)a0 + 0x10) = (uint8_t)a1;
-    *(uint32_t *)((uint8_t *)(uintptr_t)a0 + 4) = a2;
-    return a0;
+    *(uint8_t *)(uintptr_t)obj = (uint8_t)1;
+    *(uint8_t *)((uint8_t *)(uintptr_t)obj + 0x10) = (uint8_t)byte_val;
+    *(uint32_t *)((uint8_t *)(uintptr_t)obj + 4) = word_val;
+    return obj;
 }
