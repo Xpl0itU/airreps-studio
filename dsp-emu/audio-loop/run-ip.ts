@@ -151,7 +151,28 @@ function runBinary(binary: string, args: string[]): unknown {
 }
 
 function encodeWord(x: number): number {
-  const v = Math.round(x * 2147483648);
+  // The fed set must contain the words the drive actually fed.
+  // Two construction defects in this runner's first evaluation
+  // (inherited verbatim from run-io.ts, where gate (iii) was
+  // never reached) broke that, and are corrected here:
+  // (1) probeByName(...).samples is a Float32Array, and
+  //     TypedArray.map coerces the callback's return values to
+  //     float32 — encoded words above 2^24 lost their low bits,
+  //     so almost no stored word could ever match the set.
+  //     fedWords below therefore maps over Array.from(...).
+  // (2) the crate's feeder (ik::encode_sample) rounds half away
+  //     from zero, where Math.round rounds half toward
+  //     +infinity; the two differ on exact .5 ties — exactly
+  //     one white-noise sample in 512 hits one (fed word
+  //     0xFFB85802), and with Math.round here that one word
+  //     alone kept the staging-copy PC out of the copy class.
+  // With Math.round + TypedArray.map the staging-copy PC
+  // escaped the copy class entirely and gate (iii) reported a
+  // spurious pass (512 "diverging" staging stores); the
+  // corrected evaluation is disclosed in RESULTS-IP beside the
+  // first one. No verdict changes: gate (ii) convicts every
+  // stack under either evaluation.
+  const v = Math.sign(x) * Math.round(Math.abs(x * 2147483648));
   return Math.max(-2147483648, Math.min(2147483647, v)) >>> 0;
 }
 
@@ -206,7 +227,7 @@ function evaluate(stack: string, a8: string, a9: string, white: DriveRun, tone: 
 
   const fedWords = (probeName: string): Set<number> => {
     const s = probeByName(probeName).samples.slice(0, 8 * PERIOD);
-    return new Set(s.map(encodeWord));
+    return new Set(Array.from(s).map(encodeWord));
   };
   const fedW = fedWords("white-noise");
   const fedT = fedWords("tone-1k");

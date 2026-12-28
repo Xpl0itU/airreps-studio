@@ -418,6 +418,50 @@ by the Item 1 loader gap recorded in RESULTS-IO. Raw
 record: `dsp-emu/audio-loop/io-a8-gates.json`; report:
 `decomp/cwork/RESULTS-IO.md`.
 
+## A9 candidates (Task IP, 2026-12-28) — stacked search, all convicted at gate (ii)
+
+A9 is a second default-off override family (crate:
+`A9Semantics`, decode keyed on the exact loaded word) for
+the second vendor word on export[2]'s executed path,
+**0x42FC24** at 0x04694622 — op0=4 (MAC16 space), op2=4,
+op1=2, the documented muls.da.hh.ldinc word 0x4FFC24's
+encoding with op1 in the rows' UMUL slot, which the public
+tables assign only for the AA family. IP's census first
+measured the wall: on export[2]'s executed path to the
+Item-1 call site there are exactly **2 distinct undecodable
+words (3 sites)** — 0xFB842F (A8's word, 2 sites) and
+0x42FC24 — so the stacked search ran: A8's six candidates
+(word 1) × A9's two (word 2) = 12 stacks, graded before
+running (a9a UMUL.DA.LH.LDINC, analogous — the documented
+row completed with its own kind for the op1 slot, executed
+by the core's MAC16 machinery; a9b no-op, analogous —
+vendor-word precedent; signed-MUL, MULS, LDINC-only and
+move readings eliminated before running on the documented
+slot assignments). **Every stack passes both vendor words
+and reaches the Item-1 call site in all 8 periods of all
+three drives (808 instructions, 130 stores, stopped at the
+call), passes the output-sanity gate, and is convicted at
+gate (ii)**: instruction and store counts are identical per
+period, but the store target sets rotate — the staging
+copy's destination block moves per period (bases
+0x04563B00, then 0x04563400 + 0x100·(p−1)), a property of
+the function's own buffer placement, identical across all
+12 stacks and independent of both layers' choices. Gate
+(iii) under the corrected fed-set construction (see
+RESULTS-IP for the two fed-set defects in this runner's
+first evaluation and their correction): 0 diverging
+non-copy stores for ten stacks; the two A8d stacks diverge
+at 7 kernel stores (a staged input word stored to the
+workbuf pointer slot — bookkeeping, recorded as measured).
+No stack survives, no A9 candidate is adopted, and the
+per-mode metrics remain not producible: the observation
+that reopens them is the Item-1 one (the companion module's
+placement at vivid base + 0x149C8 by the device's
+stream-open order). Raw records:
+`dsp-emu/audio-loop/ip-census.json`,
+`dsp-emu/audio-loop/ip-stacked-gates.json`; report:
+`decomp/cwork/RESULTS-IP.md`.
+
 ## What this track is for
 
 Optimisation work that needs the DSP executing *past* a wall to
