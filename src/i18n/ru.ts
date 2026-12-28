@@ -2891,7 +2891,7 @@ export const RU: Dictionary = {
     "Чтобы убедиться, посмотрите страницу товара в магазине. Там может быть указан чип, например TB или Huilian. Оригинальные AirPods тоже не работают со Studio.",
   "connect2.signSilent": "Соединение открылось, но ответа не было.",
   "connect2.signNoTbEntry": "Список наушников TigerBuilder был закрыт, ничего не выбрано.",
-  "connect2.signOtherAiroha": "Чип Airoha ответил, но не так, как отвечают наушники TigerBuilder.",
+  "connect2.signOtherAiroha": "При одной из попыток чип Airoha ответил, но не так, как отвечают наушники TigerBuilder.",
   "connect2.signNotListed":
     "Их не было в списке браузера, даже после того как вы заново создали пару.",
   "connect2.signBridgeSilent": "Bridge подключился к ним, но ответа не было.",
