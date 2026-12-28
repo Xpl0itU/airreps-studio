@@ -1,0 +1,26 @@
+{
+ "0x081ec024": {
+  "symbol": "list_find_node_by_probe__081ec024",
+  "understanding": "full",
+  "unsafe_blocks": 5,
+  "file": "list_find_node_by_probe__081ec024.rs"
+ },
+ "0x082e8c66": {
+  "symbol": "copy_strided_word_pairs__082e8c66",
+  "understanding": "full",
+  "unsafe_blocks": 3,
+  "file": "copy_strided_word_pairs__082e8c66.rs"
+ },
+ "0x081d7228": {
+  "symbol": "set_register_field_from_arg__081d7228",
+  "understanding": "full",
+  "unsafe_blocks": 7,
+  "file": "set_register_field_from_arg__081d7228.rs"
+ },
+ "0x083445d8": {
+  "symbol": "ring_buffer_push_word__083445d8",
+  "understanding": "full",
+  "unsafe_blocks": 7,
+  "file": "ring_buffer_push_word__083445d8.rs"
+ }
+}
