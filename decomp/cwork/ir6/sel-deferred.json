@@ -1,0 +1,42 @@
+[
+ {
+  "address": "0x081ec024",
+  "size": 42,
+  "source": "src/app/081e/list_find_node_by_probe.c",
+  "symbol": "list_find_node_by_probe",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij4",
+  "rs_symbol": "list_find_node_by_probe__081ec024"
+ },
+ {
+  "address": "0x082e8c66",
+  "size": 40,
+  "source": "src/app/082e/copy_strided_word_pairs.c",
+  "symbol": "copy_strided_word_pairs",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij4",
+  "rs_symbol": "copy_strided_word_pairs__082e8c66"
+ },
+ {
+  "address": "0x081d7228",
+  "size": 40,
+  "source": "src/app/081d/set_register_field_from_arg.c",
+  "symbol": "set_register_field_from_arg",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij3",
+  "rs_symbol": "set_register_field_from_arg__081d7228"
+ },
+ {
+  "address": "0x083445d8",
+  "size": 54,
+  "source": "src/app/0834/ring_buffer_push_word.c",
+  "symbol": "ring_buffer_push_word",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij3",
+  "rs_symbol": "ring_buffer_push_word__083445d8"
+ }
+]

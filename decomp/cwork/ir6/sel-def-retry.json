@@ -1,0 +1,12 @@
+[
+ {
+  "address": "0x083445d8",
+  "size": 54,
+  "source": "src/app/0834/ring_buffer_push_word.c",
+  "symbol": "ring_buffer_push_word",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij3",
+  "rs_symbol": "ring_buffer_push_word__083445d8"
+ }
+]
