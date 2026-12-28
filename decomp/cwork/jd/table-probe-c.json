@@ -1,0 +1,48 @@
+{
+ "tool": "jd_run",
+ "kind": "c",
+ "rows": [
+  {
+   "address": "0x081cc494",
+   "kind": "c",
+   "src": "src/app/081c/app_fn_081cc494.c",
+   "size": 40,
+   "standing": "C-semantic",
+   "baseline_secs": 24.4,
+   "baseline": {
+    "address": "0x081cc494",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 36,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 3,
+    "blocks_covered": 3,
+    "cand_text_bytes": 74,
+    "orig_bytes": 40,
+    "secs": 17.8,
+    "secs_adjudicate": 17.0
+   },
+   "variant_secs": 25.9,
+   "variant": {
+    "address": "0x081cc494",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 36,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 3,
+    "blocks_covered": 3,
+    "cand_text_bytes": 74,
+    "orig_bytes": 40,
+    "secs": 17.6,
+    "secs_adjudicate": 16.1
+   },
+   "decision": "keep",
+   "delta_text_bytes": 0
+  }
+ ],
+ "wall_secs": 1798459930.1
+}

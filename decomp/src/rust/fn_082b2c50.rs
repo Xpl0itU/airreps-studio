@@ -18,6 +18,11 @@
 
 #![no_std]
 
+#[path = "shared/mod.rs"]
+mod shared;
+
+use shared::{read_byte, read_word};
+
 // The chain binds each ext_ name to the stock callee at
 // the address in its name.
 extern "C" {
@@ -26,16 +31,6 @@ extern "C" {
 
 // Scoped volatile helpers: one raw operation each,
 // mirroring the C's accesses.
-#[inline(always)]
-fn read_byte(addr: u32) -> u32 {
-    unsafe { core::ptr::read_volatile(addr as *const u8) as u32 }
-}
-
-#[inline(always)]
-fn read_word(addr: u32) -> u32 {
-    unsafe { core::ptr::read_volatile(addr as *const u32) }
-}
-
 #[no_mangle]
 pub extern "C" fn fn_082b2c50(bytes: u32, _unused1: u32, key: u32, _unused3: u32) -> u32 {
     let mask = read_word(0xB0010000 + 752);

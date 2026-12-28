@@ -30,6 +30,11 @@
 
 #![no_std]
 
+#[path = "shared/mod.rs"]
+mod shared;
+
+use shared::{read_byte, write_byte};
+
 // The chain binds each ext_ name to the stock callee at
 // the address in its name.
 extern "C" {
@@ -42,16 +47,6 @@ const BLOCK: u32 = 0x1424050A;
 
 // Scoped volatile helpers: one raw operation each,
 // mirroring the C's accesses.
-#[inline(always)]
-fn read_byte(addr: u32) -> u32 {
-    unsafe { core::ptr::read_volatile(addr as *const u8) as u32 }
-}
-
-#[inline(always)]
-fn write_byte(addr: u32, value: u8) {
-    unsafe { core::ptr::write_volatile(addr as *mut u8, value) }
-}
-
 #[inline(always)]
 fn read_slot_halfword(slot: u32) -> u32 {
     unsafe { core::ptr::read_unaligned(slot as *const u16) as u32 }

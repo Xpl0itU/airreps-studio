@@ -1,0 +1,48 @@
+{
+ "tool": "jd_run",
+ "kind": "rs",
+ "rows": [
+  {
+   "address": "0x082d5f30",
+   "kind": "rs",
+   "src": "src/rust/fn_082d5f30.rs",
+   "size": 88,
+   "standing": "C-semantic",
+   "baseline_secs": 232.9,
+   "baseline": {
+    "address": "0x082d5f30",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 35,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 8,
+    "blocks_covered": 8,
+    "cand_text_bytes": 142,
+    "orig_bytes": 88,
+    "secs": 81.8,
+    "secs_adjudicate": 75.2
+   },
+   "variant_secs": 33.9,
+   "variant": {
+    "address": "0x082d5f30",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 35,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 8,
+    "blocks_covered": 8,
+    "cand_text_bytes": 142,
+    "orig_bytes": 88,
+    "secs": 26.8,
+    "secs_adjudicate": 25.0
+   },
+   "decision": "keep",
+   "delta_text_bytes": 0
+  }
+ ],
+ "wall_secs": 1798460218.9
+}

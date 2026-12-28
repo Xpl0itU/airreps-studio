@@ -20,6 +20,11 @@
 
 #![no_std]
 
+#[path = "shared/mod.rs"]
+mod shared;
+
+use shared::{read_word, write_frame_byte, write_frame_word};
+
 // The chain binds each ext_ name to the stock callee at
 // the address in its name.
 extern "C" {
@@ -36,23 +41,8 @@ extern "C" {
 // Scoped volatile helpers: one raw operation each,
 // mirroring the C's accesses.
 #[inline(always)]
-fn read_word(addr: u32) -> u32 {
-    unsafe { core::ptr::read_volatile(addr as *const u32) }
-}
-
-#[inline(always)]
 fn read_frame_word(frame: *mut u8, offset: usize) -> u32 {
     unsafe { core::ptr::read_volatile(frame.add(offset) as *const u32) }
-}
-
-#[inline(always)]
-fn write_frame_word(frame: *mut u8, offset: usize, value: u32) {
-    unsafe { core::ptr::write_volatile(frame.add(offset) as *mut u32, value) }
-}
-
-#[inline(always)]
-fn write_frame_byte(frame: *mut u8, offset: usize, value: u8) {
-    unsafe { core::ptr::write_volatile(frame.add(offset), value) }
 }
 
 #[no_mangle]

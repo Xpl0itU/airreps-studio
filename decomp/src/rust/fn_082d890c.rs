@@ -17,28 +17,13 @@
 
 #![no_std]
 
+#[path = "shared/mod.rs"]
+mod shared;
+
+use shared::{read_byte, read_halfword_wide as read_halfword, write_byte_wide as write_byte, write_halfword_wide as write_halfword};
+
 // Scoped volatile helpers: one raw operation each,
 // mirroring the C's accesses through the caller's record.
-#[inline(always)]
-fn read_halfword(addr: u32) -> u32 {
-    unsafe { core::ptr::read_volatile(addr as *const u16) as u32 }
-}
-
-#[inline(always)]
-fn write_halfword(addr: u32, value: u32) {
-    unsafe { core::ptr::write_volatile(addr as *mut u16, value as u16) }
-}
-
-#[inline(always)]
-fn read_byte(addr: u32) -> u32 {
-    unsafe { core::ptr::read_volatile(addr as *const u8) as u32 }
-}
-
-#[inline(always)]
-fn write_byte(addr: u32, value: u32) {
-    unsafe { core::ptr::write_volatile(addr as *mut u8, value as u8) }
-}
-
 #[no_mangle]
 pub extern "C" fn fn_082d890c(rec: u32, target: u32, _unused2: u32, _unused3: u32) -> u32 {
     let x = read_halfword(rec.wrapping_add(20));

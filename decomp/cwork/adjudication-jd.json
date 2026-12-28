@@ -1,0 +1,190 @@
+{
+ "adjudications": {
+  "0x081cc494": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the file's private sh_* helper block (the _shc cell + sh_lsl/sh_lsr/sh_asr/sh_rrx/sh_ror, byte-identical in every copy) replaced by an include of src/include/sh_helpers.h. fw_opt_driver formed adjudication holds the fresh baseline exactly: comparable 36 == 36, failures 0, blocks 3/3 (baseline 3/3), build gcc13@-Os; variant .text 74 B vs baseline 74 B (delta +0 B).",
+   "census_row": "0x081cc494",
+   "source": "src/app/081c/app_fn_081cc494.c",
+   "form": "C-semantic"
+  },
+  "0x081cea98": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the file's private sh_* helper block (the _shc cell + sh_lsl/sh_lsr/sh_asr/sh_rrx/sh_ror, byte-identical in every copy) replaced by an include of src/include/sh_helpers.h. fw_opt_driver formed adjudication holds the fresh baseline exactly: comparable 91 == 91, failures 0, blocks 5/5 (baseline 5/5), build gcc13@-Os; variant .text 104 B vs baseline 104 B (delta +0 B).",
+   "census_row": "0x081cea98",
+   "source": "src/app/081c/app_fn_081cea98.c",
+   "form": "C-semantic"
+  },
+  "0x081d01e0": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the file's private sh_* helper block (the _shc cell + sh_lsl/sh_lsr/sh_asr/sh_rrx/sh_ror, byte-identical in every copy) replaced by an include of src/include/sh_helpers.h. fw_opt_driver formed adjudication holds the fresh baseline exactly: comparable 35 == 35, failures 0, blocks 5/5 (baseline 5/5), build gcc13@-Os; variant .text 84 B vs baseline 84 B (delta +0 B).",
+   "census_row": "0x081d01e0",
+   "source": "src/app/081d/app_fn_081d01e0.c",
+   "form": "C-semantic"
+  },
+  "0x081d4410": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the file's private sh_* helper block (the _shc cell + sh_lsl/sh_lsr/sh_asr/sh_rrx/sh_ror, byte-identical in every copy) replaced by an include of src/include/sh_helpers.h. fw_opt_driver formed adjudication holds the fresh baseline exactly: comparable 35 == 35, failures 0, blocks 5/5 (baseline 5/5), build gcc13@-Os; variant .text 60 B vs baseline 60 B (delta +0 B).",
+   "census_row": "0x081d4410",
+   "source": "src/app/081d/app_fn_081d4410.c",
+   "form": "C-semantic"
+  },
+  "0x081e95cc": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the port's private volatile accessor copies replaced by imports from src/rust/shared/mod.rs (#[inline(always)] pub helpers; object audit: entry is the sole defined text symbol). fw_opt_driver_rs formed adjudication holds the fresh baseline exactly: comparable 45 == 45, failures 0, blocks 8/8 (baseline 8/8); variant .text 158 B vs baseline 158 B (delta +0 B).",
+   "census_row": "0x081e95cc",
+   "source": "src/rust/fn_081e95cc.rs",
+   "form": "C-semantic"
+  },
+  "0x081f67d4": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the port's private volatile accessor copies replaced by imports from src/rust/shared/mod.rs (#[inline(always)] pub helpers; object audit: entry is the sole defined text symbol). fw_opt_driver_rs formed adjudication holds the fresh baseline exactly: comparable 41 == 41, failures 0, blocks 6/6 (baseline 6/6); variant .text 134 B vs baseline 134 B (delta +0 B).",
+   "census_row": "0x081f67d4",
+   "source": "src/rust/fn_081f67d4.rs",
+   "form": "C-semantic"
+  },
+  "0x08201074": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the port's private volatile accessor copies replaced by imports from src/rust/shared/mod.rs (#[inline(always)] pub helpers; object audit: entry is the sole defined text symbol). fw_opt_driver_rs formed adjudication holds the fresh baseline exactly: comparable 103 == 103, failures 0, blocks 6/6 (baseline 6/6); variant .text 192 B vs baseline 192 B (delta +0 B).",
+   "census_row": "0x08201074",
+   "source": "src/rust/fn_08201074.rs",
+   "form": "C-semantic"
+  },
+  "0x0820e664": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the file's private sh_* helper block (the _shc cell + sh_lsl/sh_lsr/sh_asr/sh_rrx/sh_ror, byte-identical in every copy) replaced by an include of src/include/sh_helpers.h. fw_opt_driver formed adjudication holds the fresh baseline exactly: comparable 79 == 79, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 84 B vs baseline 84 B (delta +0 B).",
+   "census_row": "0x0820e664",
+   "source": "src/app/0820/app_fn_0820e664.c",
+   "form": "C-semantic"
+  },
+  "0x082110e0": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the port's private volatile accessor copies replaced by imports from src/rust/shared/mod.rs (#[inline(always)] pub helpers; object audit: entry is the sole defined text symbol). fw_opt_driver_rs formed adjudication holds the fresh baseline exactly: comparable 103 == 103, failures 0, blocks 5/5 (baseline 5/5); variant .text 202 B vs baseline 202 B (delta +0 B).",
+   "census_row": "0x082110e0",
+   "source": "src/rust/fn_082110e0.rs",
+   "form": "C-semantic"
+  },
+  "0x0824521a": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the file's private sh_* helper block (the _shc cell + sh_lsl/sh_lsr/sh_asr/sh_rrx/sh_ror, byte-identical in every copy) replaced by an include of src/include/sh_helpers.h. fw_opt_driver formed adjudication holds the fresh baseline exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 76 B vs baseline 76 B (delta +0 B).",
+   "census_row": "0x0824521a",
+   "source": "src/app/0824/app_fn_0824521a.c",
+   "form": "C-semantic"
+  },
+  "0x08249c34": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the port's private volatile accessor copies replaced by imports from src/rust/shared/mod.rs (#[inline(always)] pub helpers; object audit: entry is the sole defined text symbol). fw_opt_driver_rs formed adjudication holds the fresh baseline exactly: comparable 83 == 83, failures 0, blocks 9/9 (baseline 9/9); variant .text 142 B vs baseline 142 B (delta +0 B).",
+   "census_row": "0x08249c34",
+   "source": "src/rust/fn_08249c34.rs",
+   "form": "C-semantic"
+  },
+  "0x08266534": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the port's private volatile accessor copies replaced by imports from src/rust/shared/mod.rs (#[inline(always)] pub helpers; object audit: entry is the sole defined text symbol). fw_opt_driver_rs formed adjudication holds the fresh baseline exactly: comparable 134 == 134, failures 0, blocks 12/12 (baseline 12/12); variant .text 180 B vs baseline 180 B (delta +0 B).",
+   "census_row": "0x08266534",
+   "source": "src/rust/fn_08266534.rs",
+   "form": "C-semantic"
+  },
+  "0x0826c8e8": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the port's private volatile accessor copies replaced by imports from src/rust/shared/mod.rs (#[inline(always)] pub helpers; object audit: entry is the sole defined text symbol). fw_opt_driver_rs formed adjudication holds the fresh baseline exactly: comparable 104 == 104, failures 0, blocks 6/6 (baseline 6/6); variant .text 190 B vs baseline 190 B (delta +0 B).",
+   "census_row": "0x0826c8e8",
+   "source": "src/rust/fn_0826c8e8.rs",
+   "form": "C-semantic"
+  },
+  "0x08270758": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the port's private volatile accessor copies replaced by imports from src/rust/shared/mod.rs (#[inline(always)] pub helpers; object audit: entry is the sole defined text symbol). fw_opt_driver_rs formed adjudication holds the fresh baseline exactly: comparable 59 == 59, failures 0, blocks 6/6 (baseline 6/6); variant .text 330 B vs baseline 330 B (delta +0 B).",
+   "census_row": "0x08270758",
+   "source": "src/rust/fn_08270758.rs",
+   "form": "C-semantic"
+  },
+  "0x08282fb0": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the file's private sh_* helper block (the _shc cell + sh_lsl/sh_lsr/sh_asr/sh_rrx/sh_ror, byte-identical in every copy) replaced by an include of src/include/sh_helpers.h. fw_opt_driver formed adjudication holds the fresh baseline exactly: comparable 28 == 28, failures 0, blocks 4/4 (baseline 4/4), build gcc13@-Os; variant .text 70 B vs baseline 70 B (delta +0 B).",
+   "census_row": "0x08282fb0",
+   "source": "src/app/0828/app_fn_08282fb0.c",
+   "form": "C-semantic"
+  },
+  "0x08285f2c": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the file's private sh_* helper block (the _shc cell + sh_lsl/sh_lsr/sh_asr/sh_rrx/sh_ror, byte-identical in every copy) replaced by an include of src/include/sh_helpers.h. fw_opt_driver formed adjudication holds the fresh baseline exactly: comparable 80 == 80, failures 0, blocks 3/3 (baseline 3/3), build gcc13@-Os; variant .text 88 B vs baseline 88 B (delta +0 B).",
+   "census_row": "0x08285f2c",
+   "source": "src/app/0828/app_fn_08285f2c.c",
+   "form": "C-semantic"
+  },
+  "0x0828bd3c": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the file's private sh_* helper block (the _shc cell + sh_lsl/sh_lsr/sh_asr/sh_rrx/sh_ror, byte-identical in every copy) replaced by an include of src/include/sh_helpers.h. fw_opt_driver formed adjudication holds the fresh baseline exactly: comparable 103 == 103, failures 0, blocks 7/7 (baseline 7/7), build gcc13@-Os; variant .text 72 B vs baseline 72 B (delta +0 B).",
+   "census_row": "0x0828bd3c",
+   "source": "src/app/0828/app_fn_0828bd3c.c",
+   "form": "C-semantic"
+  },
+  "0x0828c29c": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the file's private sh_* helper block (the _shc cell + sh_lsl/sh_lsr/sh_asr/sh_rrx/sh_ror, byte-identical in every copy) replaced by an include of src/include/sh_helpers.h. fw_opt_driver formed adjudication holds the fresh baseline exactly: comparable 103 == 103, failures 0, blocks 6/6 (baseline 6/6), build gcc13@-Os; variant .text 72 B vs baseline 72 B (delta +0 B).",
+   "census_row": "0x0828c29c",
+   "source": "src/app/0828/app_fn_0828c29c.c",
+   "form": "C-semantic"
+  },
+  "0x0828e866": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the file's private sh_* helper block (the _shc cell + sh_lsl/sh_lsr/sh_asr/sh_rrx/sh_ror, byte-identical in every copy) replaced by an include of src/include/sh_helpers.h. fw_opt_driver formed adjudication holds the fresh baseline exactly: comparable 31 == 31, failures 0, blocks 5/5 (baseline 5/5), build gcc13@-Os; variant .text 74 B vs baseline 74 B (delta +0 B).",
+   "census_row": "0x0828e866",
+   "source": "src/app/0828/app_fn_0828e866.c",
+   "form": "C-semantic"
+  },
+  "0x0828f67c": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the port's private volatile accessor copies replaced by imports from src/rust/shared/mod.rs (#[inline(always)] pub helpers; object audit: entry is the sole defined text symbol). fw_opt_driver_rs formed adjudication holds the fresh baseline exactly: comparable 88 == 88, failures 0, blocks 8/8 (baseline 8/8); variant .text 180 B vs baseline 180 B (delta +0 B).",
+   "census_row": "0x0828f67c",
+   "source": "src/rust/fn_0828f67c.rs",
+   "form": "C-semantic"
+  },
+  "0x082a1568": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the file's private sh_* helper block (the _shc cell + sh_lsl/sh_lsr/sh_asr/sh_rrx/sh_ror, byte-identical in every copy) replaced by an include of src/include/sh_helpers.h. fw_opt_driver formed adjudication holds the fresh baseline exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 90 B vs baseline 90 B (delta +0 B).",
+   "census_row": "0x082a1568",
+   "source": "src/app/082a/app_fn_082a1568.c",
+   "form": "C-semantic"
+  },
+  "0x082afc58": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the port's private volatile accessor copies replaced by imports from src/rust/shared/mod.rs (#[inline(always)] pub helpers; object audit: entry is the sole defined text symbol). fw_opt_driver_rs formed adjudication holds the fresh baseline exactly: comparable 103 == 103, failures 0, blocks 1/1 (baseline 1/1); variant .text 182 B vs baseline 182 B (delta +0 B).",
+   "census_row": "0x082afc58",
+   "source": "src/rust/fn_082afc58.rs",
+   "form": "C-semantic"
+  },
+  "0x082afe1c": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the file's private sh_* helper block (the _shc cell + sh_lsl/sh_lsr/sh_asr/sh_rrx/sh_ror, byte-identical in every copy) replaced by an include of src/include/sh_helpers.h. fw_opt_driver formed adjudication holds the fresh baseline exactly: comparable 35 == 35, failures 0, blocks 5/5 (baseline 5/5), build gcc13@-Os; variant .text 88 B vs baseline 88 B (delta +0 B).",
+   "census_row": "0x082afe1c",
+   "source": "src/app/082a/app_fn_082afe1c.c",
+   "form": "C-semantic"
+  },
+  "0x082b2c50": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the port's private volatile accessor copies replaced by imports from src/rust/shared/mod.rs (#[inline(always)] pub helpers; object audit: entry is the sole defined text symbol). fw_opt_driver_rs formed adjudication holds the fresh baseline exactly: comparable 28 == 28, failures 0, blocks 7/7 (baseline 7/7); variant .text 112 B vs baseline 112 B (delta +0 B).",
+   "census_row": "0x082b2c50",
+   "source": "src/rust/fn_082b2c50.rs",
+   "form": "C-semantic"
+  },
+  "0x082d5f30": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the port's private volatile accessor copies replaced by imports from src/rust/shared/mod.rs (#[inline(always)] pub helpers; object audit: entry is the sole defined text symbol). fw_opt_driver_rs formed adjudication holds the fresh baseline exactly: comparable 35 == 35, failures 0, blocks 8/8 (baseline 8/8); variant .text 142 B vs baseline 142 B (delta +0 B).",
+   "census_row": "0x082d5f30",
+   "source": "src/rust/fn_082d5f30.rs",
+   "form": "C-semantic"
+  },
+  "0x082d890c": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the port's private volatile accessor copies replaced by imports from src/rust/shared/mod.rs (#[inline(always)] pub helpers; object audit: entry is the sole defined text symbol). fw_opt_driver_rs formed adjudication holds the fresh baseline exactly: comparable 28 == 28, failures 0, blocks 8/8 (baseline 8/8); variant .text 118 B vs baseline 118 B (delta +0 B).",
+   "census_row": "0x082d890c",
+   "source": "src/rust/fn_082d890c.rs",
+   "form": "C-semantic"
+  },
+  "0x08310668": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the file's private sh_* helper block (the _shc cell + sh_lsl/sh_lsr/sh_asr/sh_rrx/sh_ror, byte-identical in every copy) replaced by an include of src/include/sh_helpers.h. fw_opt_driver formed adjudication holds the fresh baseline exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 64 B vs baseline 64 B (delta +0 B).",
+   "census_row": "0x08310668",
+   "source": "src/app/0831/app_fn_08310668.c",
+   "form": "C-semantic"
+  },
+  "0x08355554": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the port's private volatile accessor copies replaced by imports from src/rust/shared/mod.rs (#[inline(always)] pub helpers; object audit: entry is the sole defined text symbol). fw_opt_driver_rs formed adjudication holds the fresh baseline exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1); variant .text 188 B vs baseline 188 B (delta +0 B).",
+   "census_row": "0x08355554",
+   "source": "src/rust/fn_08355554.rs",
+   "form": "C-semantic"
+  },
+  "0x0835b994": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the port's private volatile accessor copies replaced by imports from src/rust/shared/mod.rs (#[inline(always)] pub helpers; object audit: entry is the sole defined text symbol). fw_opt_driver_rs formed adjudication holds the fresh baseline exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1); variant .text 214 B vs baseline 214 B (delta +0 B).",
+   "census_row": "0x0835b994",
+   "source": "src/rust/fn_0835b994.rs",
+   "form": "C-semantic"
+  },
+  "0x0835e764": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the file's private sh_* helper block (the _shc cell + sh_lsl/sh_lsr/sh_asr/sh_rrx/sh_ror, byte-identical in every copy) replaced by an include of src/include/sh_helpers.h. fw_opt_driver formed adjudication holds the fresh baseline exactly: comparable 21 == 21, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 84 B vs baseline 84 B (delta +0 B).",
+   "census_row": "0x0835e764",
+   "source": "src/app/0835/app_fn_0835e764.c",
+   "form": "C-semantic"
+  },
+  "0x08365cf4": {
+   "verdict": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the port's private volatile accessor copies replaced by imports from src/rust/shared/mod.rs (#[inline(always)] pub helpers; object audit: entry is the sole defined text symbol). fw_opt_driver_rs formed adjudication holds the fresh baseline exactly: comparable 73 == 73, failures 0, blocks 8/8 (baseline 8/8); variant .text 148 B vs baseline 148 B (delta +0 B).",
+   "census_row": "0x08365cf4",
+   "source": "src/rust/fn_08365cf4.rs",
+   "form": "C-semantic"
+  }
+ }
+}

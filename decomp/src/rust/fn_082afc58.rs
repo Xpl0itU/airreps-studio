@@ -20,6 +20,11 @@
 
 #![no_std]
 
+#[path = "shared/mod.rs"]
+mod shared;
+
+use shared::{read_halfword_wide as read_halfword, write_byte, write_halfword, write_word};
+
 // The chain binds each ext_ name to the stock callee at
 // the address in its name.
 extern "C" {
@@ -36,26 +41,6 @@ const REGS: u32 = 0xB0010000;
 
 // Scoped volatile helpers: one raw operation each,
 // mirroring the C's accesses.
-#[inline(always)]
-fn write_byte(addr: u32, value: u8) {
-    unsafe { core::ptr::write_volatile(addr as *mut u8, value) }
-}
-
-#[inline(always)]
-fn write_word(addr: u32, value: u32) {
-    unsafe { core::ptr::write_volatile(addr as *mut u32, value) }
-}
-
-#[inline(always)]
-fn write_halfword(addr: u32, value: u16) {
-    unsafe { core::ptr::write_volatile(addr as *mut u16, value) }
-}
-
-#[inline(always)]
-fn read_halfword(addr: u32) -> u32 {
-    unsafe { core::ptr::read_volatile(addr as *const u16) as u32 }
-}
-
 #[no_mangle]
 pub extern "C" fn fn_082afc58(word0: u32, word1: u32, word2: u32, _unused3: u32) -> u32 {
     write_halfword(BLOCK.wrapping_add(122), 0xE2BA);

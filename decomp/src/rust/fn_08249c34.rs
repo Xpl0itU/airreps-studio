@@ -21,6 +21,11 @@
 
 #![no_std]
 
+#[path = "shared/mod.rs"]
+mod shared;
+
+use shared::{read_byte, read_word, write_byte_wide as write_byte};
+
 // The chain binds each ext_ name to the stock callee at
 // the address in its name.
 extern "C" {
@@ -33,21 +38,6 @@ const HANDLER_TABLE: u32 = 0x1423AE10;
 
 // Scoped volatile helpers: one raw operation each,
 // mirroring the C's accesses.
-#[inline(always)]
-fn read_byte(addr: u32) -> u32 {
-    unsafe { core::ptr::read_volatile(addr as *const u8) as u32 }
-}
-
-#[inline(always)]
-fn write_byte(addr: u32, value: u32) {
-    unsafe { core::ptr::write_volatile(addr as *mut u8, value as u8) }
-}
-
-#[inline(always)]
-fn read_word(addr: u32) -> u32 {
-    unsafe { core::ptr::read_volatile(addr as *const u32) }
-}
-
 // One handler-table stage: reads the entry for `index`,
 // and on a nonzero entry calls its function pointer with
 // `stage` in the first slot. Returns the tracked pointer
