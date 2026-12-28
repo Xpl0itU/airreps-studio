@@ -49,7 +49,7 @@ export type DemoProfile =
  * Supports `?demo=tb`, `?demo=huilian`, `?demo=huilian-presets-only` (a Huilian model
  * without custom EQ), `?demo=hr`, `?demo=1`, `?demo=865.10`, `?demo=865.10-patched`,
  * `?demo=865.10-ultra`, `?demo=705.59-ultra`, `?demo=705.59-t8` (corrects nods),
- * `?demo=705.59-v190` (saves that too), `?demo=705.59-t11` (tries repairs for two devices),
+ * `?demo=705.59-v190` (saves that too), `?demo=705.59-v190t2` (has a third formula), `?demo=705.59-t11` (tries repairs for two devices),
  * `?demo=505` (AB1562), or bare `?demo`.
  */
 export function parseDemoQuery(search: string): DemoProfile | null {
@@ -88,6 +88,7 @@ export function parseDemoQuery(search: string): DemoProfile | null {
   if (v === "705.59-ultra") return "705.59-ultra";
   if (v === "705.59-t8") return "705.59-t8";
   if (v === "705.59-v190") return "705.59-v190";
+  if (v === "705.59-v190t2") return "705.59-v190t2";
   if (v === "705.59-t11") return "705.59-t11";
   // A test build whose demo has ended.
   if (v.startsWith("705.59-")) return "705.59-ultra";

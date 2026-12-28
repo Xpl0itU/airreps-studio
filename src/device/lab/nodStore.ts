@@ -10,12 +10,14 @@ import { stableDeviceKey } from "../../lib/deviceKey";
 import {
   NOD_ASK,
   NOD_CLEAR,
+  NOD_FORMULAS,
   NOD_MAX,
   NOD_OFF,
   NOD_SAVE,
   NOD_STEP,
   NOD_TEST,
   isNodOff,
+  matchesNods,
   nodCommands,
   nodDifference,
   parseNodReport,
@@ -56,14 +58,25 @@ let isLocked = () => false;
 const isAngle = (v: unknown): v is number =>
   typeof v === "number" && Math.abs(v) <= NOD_MAX && Number.isInteger(v / NOD_STEP);
 
+/** Up to v2.4.0 a note had `upright`, true or false, where it now has the formula. */
+type StoredNote = Partial<Note> & { upright?: boolean };
+
+function readNote(n: StoredNote | null): Note | null {
+  const formula = typeof n?.upright === "boolean" ? (n.upright ? "upright" : "off") : n?.formula;
+  if (!n || !formula || !NOD_FORMULAS.includes(formula) || !isAngle(n.left) || !isAngle(n.right)) return null;
+  if (typeof n.at !== "number") return null;
+  return { formula, left: n.left, right: n.right, at: n.at };
+}
+
 function notes(): Record<string, Note> {
   try {
-    const all = JSON.parse(readStore(KEY) || "{}") as Record<string, Partial<Note>>;
+    const all = JSON.parse(readStore(KEY) || "{}") as Record<string, StoredNote | null>;
     return Object.fromEntries(
-      Object.entries(all).filter(
-        ([, n]) => typeof n?.upright === "boolean" && isAngle(n.left) && isAngle(n.right) && typeof n.at === "number",
-      ),
-    ) as Record<string, Note>;
+      Object.entries(all).flatMap(([key, stored]) => {
+        const note = readNote(stored);
+        return note ? [[key, note]] : [];
+      }),
+    );
   } catch {
     return {};
   }
@@ -72,22 +85,27 @@ function notes(): Record<string, Note> {
 /** Whether these earbuds can keep the values themselves. */
 export const canSave = (session: YfySession): boolean => savesNods(session.info.firmwareVersion);
 
+/** Whether they know the third formula. */
+export const canMatch = (session: YfySession): boolean => matchesNods(session.info.firmwareVersion);
+
 /** Without a stable key the values last as long as the connection. */
 export const isKept = (session: YfySession): boolean => stableDeviceKey(session) !== null;
 
-function keep(session: YfySession, { upright, left, right }: NodSetting): void {
+function keep(session: YfySession, { formula, left, right }: NodSetting): void {
   const key = stableDeviceKey(session);
   if (!key) return;
   const { [key]: _old, ...others } = notes();
-  const all = isNodOff({ upright, left, right }) ? others : { ...others, [key]: { upright, left, right, at: Date.now() } };
+  const all = isNodOff({ formula, left, right }) ? others : { ...others, [key]: { formula, left, right, at: Date.now() } };
   const newest = Object.entries(all).sort((a, b) => b[1].at - a[1].at).slice(0, KEEP);
   writeStore(KEY, JSON.stringify(Object.fromEntries(newest)));
 }
 
 function stateOf(session: YfySession, now: NodState | null = state): NodState {
   if (now?.sessionId === session.id) return now;
-  const { upright, left, right } = notes()[stableDeviceKey(session) ?? ""] ?? NOD_OFF;
-  return { sessionId: session.id, wanted: { upright, left, right }, report: null, counted: false };
+  const { formula, left, right } = notes()[stableDeviceKey(session) ?? ""] ?? NOD_OFF;
+  // Back on an older version. It has no such formula, and the other one may be the one that made it worse.
+  const known = formula === "matched" && !canMatch(session) ? "off" : formula;
+  return { sessionId: session.id, wanted: { formula: known, left, right }, report: null, counted: false };
 }
 
 function update(session: YfySession, change: Partial<NodState>): void {
@@ -99,8 +117,8 @@ function update(session: YfySession, change: Partial<NodState>): void {
   listeners.forEach((l) => l());
 }
 
-const inWords = ({ side, upright, settled, right, left, changed, saved }: NodReport): string =>
-  `${side} earbud answers: upright ${upright ? (settled ? "on" : "on, not settled") : "off"}, right ${right}, left ${left}, ${changed} changed` +
+const inWords = ({ side, formula, settled, right, left, changed, saved }: NodReport): string =>
+  `${side} earbud answers: ${formula === "off" ? "upright off" : `${formula} on${settled ? "" : ", not settled"}`}, right ${right}, left ${left}, ${changed} changed` +
   (saved ? `; saved: ${savedInWords(saved.own)}, other earbud: ${savedInWords(saved.other)}` : "");
 
 const savedInWords = (saved: NodSaved | null): string =>
@@ -123,9 +141,9 @@ const holds = ({ saved, ...values }: NodReport): boolean => saved !== null && (s
 function take(session: YfySession, report: NodReport, change: Partial<NodState> = {}): void {
   const { wanted } = stateOf(session);
   if (holds(report) && Object.keys(nodDifference(wanted, report)).length) {
-    const { upright, left, right } = report;
-    change = { ...change, wanted: { upright, left, right } };
-    keep(session, { upright, left, right });
+    const { formula, left, right } = report;
+    change = { ...change, wanted: { formula, left, right } };
+    keep(session, { formula, left, right });
   }
   update(session, { ...change, report });
 }
@@ -220,7 +238,7 @@ export function nodStatus({ wanted, report, counted }: NodState): NodStatus {
   if (!report) return "none";
   if (Object.keys(nodDifference(wanted, report)).length) return "others";
   if (isNodOff(report)) return "allOff";
-  if (!report.upright && report[report.side] === 0) return "wrongSide";
+  if (report.formula === "off" && report[report.side] === 0) return "wrongSide";
   if (!counted) return "now";
   return report.changed > 0 ? "works" : "nothing";
 }

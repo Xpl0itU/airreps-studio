@@ -34,10 +34,11 @@ export type DemoFirmwareProfile =
   | "705.59-ultra"
   | "705.59-t8"
   | "705.59-v190"
+  | "705.59-v190t2"
   | "705.59-t11"
   | "505.190";
 
-const NO_NOD = { upright: 0, right: 0, left: 0 };
+const NO_NOD = { formula: 0, right: 0, left: 0 };
 
 /**
  * Full binary-accurate virtual V7 TB earbuds simulator.
@@ -145,9 +146,9 @@ export class DemoTransport implements ByteTransport {
   }> = [];
   /**
    * ULTRA v1.8T8 for S705 (`nodCorrection.ts`), modelled on its source: the angles in degrees and
-   * `side` (0 left, 1 right), the earbud that answers. All of it is lost with the connection.
+   * `side` (0 left, 1 right), the earbud that answers. `formula` is 0 off, 1 upright, 2 matched (v1.9T2 only). All of it is lost with the connection.
    */
-  readonly nod = { upright: 0, right: 0, left: 0, side: 1 };
+  readonly nod = { formula: 0, right: 0, left: 0, side: 1 };
   /**
    * ULTRA v1.9.0 also saves them: what the answering earbud and the other one (`peerConnected`) have.
    * Unlike `nod`, the case doesn't clear it.
@@ -240,11 +241,11 @@ export class DemoTransport implements ByteTransport {
     if (value < 0x40 || value > 0xc2 || step > 24) return false;
     const { nod, savedNod } = this;
     const angle = nod.side === 0 ? nod.left : nod.right;
-    const changed = nod.upright || angle ? this.headMovements : 0;
-    const calm = nod.upright && this.headMovements ? 8 : 0;
+    const changed = nod.formula || angle ? this.headMovements : 0;
+    const calm = nod.formula && this.headMovements ? 8 : 0;
     if (value < 0x80) nod[value < 0x60 ? "right" : "left"] = (step - 12) * 5;
-    else if (value <= 0x81) nod.upright = step;
-    const report = [0x0d, 0x43, 0x01, nod.side, nod.upright, nod.right, nod.left, calm, changed, changed >> 8];
+    else if (value <= 0x82) nod.formula = step === 2 && this.profile !== "705.59-v190t2" ? 0 : step;
+    const report = [0x0d, 0x43, 0x01, nod.side, nod.formula, nod.right, nod.left, calm, changed, changed >> 8];
     const say = (...more: number[]) =>
       this.emit(buildRaceFrame(RACE_CMD.YFY_VENDOR, new Uint8Array([...report, ...more]), RACE_TYPE_RESPONSE));
     if (this.profile === "705.59-t8") {
@@ -255,14 +256,14 @@ export class DemoTransport implements ByteTransport {
       Object.assign(nod, NO_NOD);
       report.fill(0, 4, 7);
     }
-    const { upright, right, left } = nod;
+    const { formula, right, left } = nod;
     if (value > 0xc0) {
       this.nodSaveFailed = this.nodSaveFails;
-      if (!this.nodSaveFails) savedNod.own = { upright, right, left };
+      if (!this.nodSaveFails) savedNod.own = { formula, right, left };
     }
     const flags = (saved: typeof NO_NOD) =>
-      (saved.upright || saved.right || saved.left ? 1 : 0) |
-      (saved.upright === nod.upright && saved.right === nod.right && saved.left === nod.left ? 2 : 0);
+      (saved.formula || saved.right || saved.left ? 1 : 0) |
+      (saved.formula === nod.formula && saved.right === nod.right && saved.left === nod.left ? 2 : 0);
     const own = flags(savedNod.own) | (this.nodSaveFailed ? 0x80 : 0);
     say(own, 0xff);
     if (value >= 0xc0 && this.peerConnected) {
@@ -321,6 +322,8 @@ export class DemoTransport implements ByteTransport {
                   ? "V310.1.705.59.ULTRA.v1.8T8"
                   : profile === "705.59-v190"
                   ? "V310.1.705.59.ULTRA.v1.9.0"
+                  : profile === "705.59-v190t2"
+                  ? "V310.1.705.59.ULTRA.v1.9T2"
                   : profile === "705.59-t11"
                     ? "V310.1.705.59.ULTRA.v1.8T11"
                     : "V310.1.865.10";
@@ -347,6 +350,7 @@ export class DemoTransport implements ByteTransport {
       "705.59-ultra": "s705-705.59-ultra-v180",
       "705.59-t8": "s705-705.59-ultra-v180t8-tester",
       "705.59-v190": "s705-705.59-ultra-v190",
+      "705.59-v190t2": "s705-705.59-ultra-v190t2-tester",
       "705.59-t11": "s705-705.59-ultra-v180t11-tester",
     };
     const entryId = catalogIdByProfile[profile];
@@ -433,7 +437,7 @@ export class DemoTransport implements ByteTransport {
         const isTest =
           id === TEST_SETTING_ID &&
           ((this.profile === "705.59-t8" && val <= 0xc0 && this.nodCommand(val)) ||
-            (this.profile === "705.59-v190" && this.nodCommand(val)) ||
+            (this.profile.startsWith("705.59-v190") && this.nodCommand(val)) ||
             (this.profile === "705.59-t11" && this.twoDevices.command(val)));
         // Simulate unpatched 865.10 ignoring popup flag writes!
         const ignored = isTest || (this.profile === "865.10" && id === 3);

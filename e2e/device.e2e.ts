@@ -646,6 +646,32 @@ describe("Lab", () => {
       expect(errors).toEqual([]);
       await close();
     }
+    for (const width of [320, 1280]) {
+      const { page, errors, close } = await openStudio({ demo: "705.59-v190t2", tab: "lab", width, height: 800, touch: width < 700 });
+      const says = (what: string) => expect.poll(() => page.locator("[data-nod-status]").getAttribute("data-nod-status"), until).toBe(what);
+      const formula = (key: "common.off" | "lab.nod.upright" | "lab.nod.matched") =>
+        page.getByRole("radiogroup", { name: EN["lab.nod.formula"], exact: true }).getByRole("radio", { name: EN[key] });
+      await says("allOff");
+      expect(await page.locator("[data-nod]").count()).toBe(0);
+      await formula("lab.nod.upright").check();
+      await page.locator("[data-nod=left]").getByRole("slider").focus();
+      await page.keyboard.press("ArrowRight");
+      await expect.poll(() => page.locator("[data-nod=left] output").innerText(), until).toBe("+5°");
+      // The angle belongs to the upright one and goes with it.
+      await formula("lab.nod.matched").check();
+      await expect.poll(() => page.locator("[data-nod]").count(), until).toBe(0);
+      await says("now");
+      await page.getByRole("button", { name: EN["lab.nod.ask"], exact: true }).click();
+      await says("works");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      await page.reload();
+      await says("now");
+      expect(await formula("lab.nod.matched").isChecked()).toBe(true);
+      await formula("common.off").check();
+      await says("allOff");
+      expect(errors).toEqual([]);
+      await close();
+    }
     const { page, close } = await openStudio({ demo: "705.59-ultra", tab: "lab" });
     await page.getByText(EN["lab.nvkeyTitle"], { exact: true }).waitFor();
     expect(await page.locator("[data-nod-status]").count()).toBe(0);

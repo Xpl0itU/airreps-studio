@@ -20,6 +20,7 @@ import {
   S705_ULTRA_V180_TEST8_BUILD,
   S705_ULTRA_V190_BUILD,
   S705_ULTRA_V190_TEST1_BUILD,
+  S705_ULTRA_V190_TEST2_BUILD,
   S705_ULTRA_V180_TEST10_BUILD,
   S705_ULTRA_V180_TEST11_BUILD,
   S705_ULTRA_V180_TEST9_BUILD,
@@ -341,8 +342,8 @@ describe("firmware catalog honesty", () => {
       expect(count("firmware.advisoryChimesOnly"), locale).toBe(7);
       expect(count("firmware.advisoryNameFixOnly"), locale).toBe(3);
       const lines = (key: keyof typeof MESSAGES.en) => html.split(MESSAGES[locale][key].slice(0, 50)).length - 1;
-      // ULTRA v1.8.0 on S865 (two), Test 11 on S705, five sound packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
-      expect(lines("firmware.advisoryTester"), locale).toBe(8);
+      // ULTRA v1.8.0 on S865 (two), Test 11 and Test 2 of v1.9.0 on S705, five sound packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
+      expect(lines("firmware.advisoryTester"), locale).toBe(9);
       // ULTRA v1.8.0 Test 6 and v1.9.0 on S705, and the S52 build for iOS 27.
       expect(lines("firmware.advisoryTesterOne"), locale).toBe(3);
       expect(lines("firmware.advisoryErasesChimes"), locale).toBe(1);
@@ -369,7 +370,7 @@ describe("tester builds", () => {
   const ONE_REAL = ["s705-705.59-ultra-v180t6-tester", FINISHED, S52];
   const testers = OFFERED_FIRMWARES.filter((f) => f.tester && f.id !== ROUGH);
 
-  it("lists exactly the fourteen builds for testers, each marked with what is known", () => {
+  it("lists exactly the fifteen builds for testers, each marked with what is known", () => {
     expect(testers.map((f) => f.id).sort()).toEqual([
       "h20-20.125-ios27-tester",
       "h20-20.126-ios27-tester",
@@ -383,6 +384,7 @@ describe("tester builds", () => {
       "s705-705.59-ultra-v180t11-tester",
       "s705-705.59-ultra-v180t6-tester",
       "s705-705.59-ultra-v190",
+      "s705-705.59-ultra-v190t2-tester",
       "s865-865.10-ultra-v180t6-tester",
       "s865-865.10-ultra-v180t7-tester",
     ]);
@@ -1251,7 +1253,7 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
       "s705-705.59-ultra-v180t8-tester",
     ]);
     const listed = OFFERED_FIRMWARES.filter((f) => f.modelId === item.modelId && f.tester).map((f) => f.id);
-    expect(listed).toEqual([id, "s705-705.59-ultra-v180t11-tester", "s705-705.59-ultra-v180t6-tester"]);
+    expect(listed).toEqual([id, "s705-705.59-ultra-v190t2-tester", "s705-705.59-ultra-v180t11-tester", "s705-705.59-ultra-v180t6-tester"]);
     expect(item.advisories).toEqual(["testerBuildOne"]);
     expect(item.recommended).toBeFalsy();
     const text = catalogText(id);
@@ -1265,6 +1267,57 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     expect(text).toMatch(/A firmware update resets it/);
     expect(text).toMatch(/Forget This Device and the button on the case don't remove it/);
     expect(text).toMatch(/To go back, flash ULTRA v1\.8\.0, v1\.7\.0 or the official firmware/);
+    expect(text).toMatch(/Stop and go back if/);
+  });
+
+  it("offers Test 2 of v1.9.0, the matched correction, next to v1.9.0 and not in its place", async () => {
+    const id = "s705-705.59-ultra-v190t2-tester";
+    const build = S705_ULTRA_V190_TEST2_BUILD;
+    const item = entry(id);
+    const read = async (file: string) =>
+      parseFotaPackage(new Uint8Array(fs.readFileSync(`public/firmware/${file}`)));
+    expect(item.bundledUrl).toBe(`./firmware/${build.file}?v=${build.headerSha256.slice(0, 8)}`);
+    expect(await fileSha256(item.bundledUrl!)).toBe(build.fileSha256);
+    const pkg = await read(build.file);
+    expect(pkg.sha256Valid).toBe(true);
+    expect(pkg.version).toBe("V310.1.705.59.ULTRA.v1.9T2");
+    expect(item.version.startsWith(`${pkg.version} `)).toBe(true);
+    expect(pkg.targetProject).toBe("S705");
+    expect(pkg.headerSha256).toBe(build.headerSha256);
+    expect(item.activePartitions).toEqual({
+      cm4: { addr: 0x001ca000, length: 0x00195000, sha256: pkg.regionShas[1] },
+      rofs: { addr: 0x0046f000, length: 0x00032000, sha256: pkg.regionShas[3] },
+    });
+    expect(testerBuildForSha(pkg.headerSha256)).toBe(item);
+    // Only the code and the version differ from v1.9.0, not the DSP, the sounds or the layout.
+    const v190 = await read(S705_ULTRA_V190_BUILD.file);
+    expect(pkg.movers).toEqual(v190.movers);
+    expect(pkg.regionShas.map((sha, i) => (sha === v190.regionShas[i] ? null : i)).filter((i) => i !== null)).toEqual([1, 2]);
+    // From every version of this board, and back again. No other board.
+    const backs = await Promise.all(
+      [S705_ULTRA_V190_BUILD, S705_ULTRA_V180_BUILD, S705_ULTRA_V170_BUILD].map((b) => read(b.file)),
+    );
+    for (const v of ["V310.1.705.59", pkg.version!, ...backs.map((b) => b.version!)]) {
+      expect(runsTesterBase(item, v), v).toBe(true);
+      expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(true);
+      expect(checkFotaProjectMatch(pkg.version!, v, null, null).ok, v).toBe(true);
+    }
+    for (const v of ["V310.1.865.10.ULTRA.v1.8T6", "V310.1.605.27", "V31.6.505.190"]) {
+      expect(runsTesterBase(item, v), v).toBe(false);
+      expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(false);
+    }
+    expect(replacementFor(item)).toBeNull();
+    expect(COMMUNITY_FIRMWARES.some((f) => f.supersededBy === id)).toBe(false);
+    expect(item.advisories).toEqual(["testerBuild"]);
+    expect(item.recommended).toBeFalsy();
+    const text = catalogText(id);
+    expect(text).toMatch(/nobody has run it on real earbuds yet/);
+    expect(text).toMatch(/If that is wrong, nods can get worse while it is on/);
+    expect(text).toMatch(/Everything is off until you set it in Studio/);
+    expect(text).toMatch(/It needs no angle/);
+    expect(text).toMatch(/Do four rounds: Off, Matched correction, Matched correction again, Off again/);
+    expect(text).toMatch(/A firmware update resets what the earbuds have saved/);
+    expect(text).toMatch(/To go back, flash ULTRA v1\.9\.0, v1\.8\.0, v1\.7\.0 or the official firmware/);
     expect(text).toMatch(/Stop and go back if/);
   });
 

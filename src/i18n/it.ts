@@ -4502,6 +4502,12 @@ export const IT: Dictionary = {
   "lab.nod.upright": "Correzione verticale",
   "lab.nod.uprightHelp":
     "Gli auricolari capiscono da soli come sono posizionati nell’orecchio e correggono il movimento. Prova prima questa. Se i cenni funzionano peggio, disattivala.",
+  "lab.nod.formula": "Correzione",
+  "lab.nod.offHelp": "L’iPhone riceve il movimento della testa senza modifiche.",
+  "lab.nod.uprightShort": "Come nella v1.9.0. Ha sistemato i cenni con un paio e li ha peggiorati con un altro.",
+  "lab.nod.matched": "Correzione adattata",
+  "lab.nod.matchedHelp":
+    "Nuova e pensata per ogni paio, anche se i tuoi cenni vengono già riconosciuti. Non serve nessun angolo.",
   "lab.nod.angle": "Angolo di ogni auricolare",
   "lab.nod.angleHelp":
     "Solo per un auricolare a cui non basta la correzione qui sopra. Lasciala attiva. Immagina un orologio davanti al viso. Lungo quale linea funziona oggi un sì con la testa? Da 12:30 a 6:30 è +15°, da 10:30 a 4:30 è −45°.",

@@ -4384,6 +4384,13 @@ export const VI: Dictionary = {
   "lab.nod.upright": "Chỉnh theo phương thẳng đứng",
   "lab.nod.uprightHelp":
     "Tai nghe tự xác định vị trí của mình trong tai và chỉnh lại chuyển động. Hãy thử mục này trước. Nếu gật đầu được nhận kém hơn, hãy tắt lại.",
+  "lab.nod.formula": "Cách chỉnh",
+  "lab.nod.offHelp": "iPhone nhận nguyên chuyển động đầu của bạn.",
+  "lab.nod.uprightShort":
+    "Như trong v1.9.0. Cách này giúp một đôi tai nghe nhận ra gật đầu, nhưng làm một đôi khác kém đi.",
+  "lab.nod.matched": "Chỉnh tương thích",
+  "lab.nod.matchedHelp":
+    "Mới, dành cho mọi đôi tai nghe, kể cả khi gật đầu vốn đã được nhận ra. Không cần đặt góc.",
   "lab.nod.angle": "Góc cho từng bên tai nghe",
   "lab.nod.angleHelp":
     "Chỉ dành cho bên tai nghe mà mục chỉnh ở trên chưa đủ. Hãy để mục đó bật. Hãy hình dung một chiếc đồng hồ trước mặt bạn. Hiện giờ gật đầu theo đường nào thì được nhận ra? Từ 12:30 đến 6:30 là +15°, từ 10:30 đến 4:30 là −45°.",

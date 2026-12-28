@@ -856,6 +856,21 @@ export const S705_ULTRA_V190_BUILD = {
 } as const;
 
 /**
+ * Second test build for nods on Pro 2 V5.3 TB (S705), next to `S705_ULTRA_V190_BUILD`: its code plus a third
+ * formula, "matched" (`82`), for pairs whose nods "upright" makes worse (#76). It rests on the assumption
+ * that iOS turns the turning rate by the head position, which only real pairs can confirm. The log line for
+ * the product number of a connected device, `0D 40`, is out to make room.
+ * The earbuds report `V310.1.705.59.ULTRA.v1.9T2`. Never run on real earbuds when it was added.
+ */
+export const S705_ULTRA_V190_TEST2_BUILD = {
+  file: "V310.1.705.59_ultra_v1.9T2_TEST2_fota.bin",
+  fileSha256: "6a228acf7449cdeba48e60a3e5831ce6dbe84b7044766c0ce445ee1904dc1722",
+  headerSha256: "e1800e0cf00d6f91c6944d74f443713097f79142df9d5c1f7907780106d33c90",
+  cm4Sha256: "9b8e5cd9d73cc7633dfec8359eb235a4d55e38f57b017bf0cf96de82987d64cd",
+  rofsSha256: S705_ULTRA_V170_BUILD.rofsSha256,
+} as const;
+
+/**
  * Measuring build for Pro 2 V5.3 TB (S705), next to `S705_ULTRA_V180_BUILD`: its code, plus a line `0D 44`
  * for every step of the connected devices. The two changes of `S705_ULTRA_V180_TEST9_BUILD` are in it too,
  * switched off until Studio switches them on one by one. It is there to find
@@ -1051,6 +1066,32 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     bundledUrl: `./firmware/${S705_ULTRA_V190_BUILD.file}?v=${S705_ULTRA_V190_BUILD.headerSha256.slice(0, 8)}`,
     chimePreviews: V170_CHIMES,
     benefits: ["nodCorrection", "nodsKept", "recordsWell", "appleTvFollows"],
+  },
+  {
+    id: "s705-705.59-ultra-v190t2-tester",
+    modelId: "pro2-v53-tb",
+    version: "V310.1.705.59.ULTRA.v1.9T2 (Nod correction · Test 2)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["310.1.705.59"] },
+    advisories: ["testerBuild"],
+    sha256: S705_ULTRA_V190_TEST2_BUILD.headerSha256,
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x00195000,
+        sha256: S705_ULTRA_V190_TEST2_BUILD.cm4Sha256,
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256: S705_ULTRA_V190_TEST2_BUILD.rofsSha256,
+      },
+    },
+    bundledUrl: `./firmware/${S705_ULTRA_V190_TEST2_BUILD.file}?v=${S705_ULTRA_V190_TEST2_BUILD.headerSha256.slice(0, 8)}`,
+    chimePreviews: V170_CHIMES,
+    benefits: ["nodCorrection", "recordsWell", "appleTvFollows"],
   },
   {
     id: "s705-705.59-ultra-v190t1-tester",

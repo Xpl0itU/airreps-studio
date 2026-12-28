@@ -1,14 +1,16 @@
 import { CircleCheck, MessageCircleQuestion, PersonStanding, Power, RotateCw, Save, TriangleAlert } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useId } from "react";
 import { BudGlyph } from "../../components/Earbuds";
 import { Button, Card, RangeSlider, SettingRow, Switch } from "../../components/ui";
 import { useDeviceValue } from "../../controls/deviceValue";
-import { useI18n } from "../../i18n";
-import { NOD_MAX, NOD_STEP } from "../../lib/nodCorrection";
+import { useI18n, type MessageKey } from "../../i18n";
+import { NOD_FORMULAS, NOD_MAX, NOD_STEP, type NodFormula, type NodSetting } from "../../lib/nodCorrection";
 import { isNodTestBuild } from "../../lib/testBuild";
 import { asYfy, useSession, type YfySession } from "../../session";
+import { Choice } from "./Choice";
 import {
   askNod,
+  canMatch,
   canSave,
   isKept,
   meetNod,
@@ -27,6 +29,12 @@ export function NodPanel() {
   if (session?.chipset !== "yfy" || !isNodTestBuild(session.info.firmwareVersion)) return null;
   return <NodTest key={session.id} session={asYfy(session)} />;
 }
+
+const FORMULA_TEXT: Record<NodFormula, { title: MessageKey; help: MessageKey }> = {
+  off: { title: "common.off", help: "lab.nod.offHelp" },
+  upright: { title: "lab.nod.upright", help: "lab.nod.uprightShort" },
+  matched: { title: "lab.nod.matched", help: "lab.nod.matchedHelp" },
+};
 
 const angle = (degrees: number) => `${degrees > 0 ? "+" : degrees < 0 ? "−" : ""}${Math.abs(degrees)}°`;
 
@@ -52,24 +60,32 @@ function NodTest({ session }: { session: YfySession }) {
       <div className="mt-2 grid grid-cols-1 gap-x-10 gap-y-3 lg:grid-cols-2">
         {/* The rows bring their own padding. */}
         <div className="-mx-4 min-w-0 sm:-mx-[22px]">
-          <SettingRow title={t("lab.nod.upright")} help={t("lab.nod.uprightHelp")}>
-            <Switch
-              label={t("lab.nod.upright")}
-              checked={wanted.upright}
-              pending={pending.nodUpright}
-              onChange={(upright) => void act("nodUpright", () => setNod(session, { upright }))}
-            />
-          </SettingRow>
-          <SettingRow stack group title={t("lab.nod.angle")} help={t("lab.nod.angleHelp")}>
-            {(["left", "right"] as const).map((side) => (
-              <AngleRow
-                key={side}
-                side={side}
-                stored={wanted[side]}
-                write={(v) => act("nodAngle", () => setNod(session, { [side]: v }))}
+          {canMatch(session) ? (
+            <SettingRow stack title={t("lab.nod.formula")}>
+              <Formulas stored={wanted.formula} write={(change) => act("nodUpright", () => setNod(session, change))} />
+            </SettingRow>
+          ) : (
+            <SettingRow title={t("lab.nod.upright")} help={t("lab.nod.uprightHelp")}>
+              <Switch
+                label={t("lab.nod.upright")}
+                checked={wanted.formula === "upright"}
+                pending={pending.nodUpright}
+                onChange={(on) => void act("nodUpright", () => setNod(session, { formula: on ? "upright" : "off" }))}
               />
-            ))}
-          </SettingRow>
+            </SettingRow>
+          )}
+          {(!canMatch(session) || wanted.formula === "upright" || wanted.left !== 0 || wanted.right !== 0) && (
+            <SettingRow stack group title={t("lab.nod.angle")} help={t("lab.nod.angleHelp")}>
+              {(["left", "right"] as const).map((side) => (
+                <AngleRow
+                  key={side}
+                  side={side}
+                  stored={wanted[side]}
+                  write={(v) => act("nodAngle", () => setNod(session, { [side]: v }))}
+                />
+              ))}
+            </SettingRow>
+          )}
         </div>
         <div className="grid min-w-0 grid-cols-1 content-start gap-4 lg:pt-3">
           <Answer session={session} />
@@ -115,6 +131,32 @@ function NodTest({ session }: { session: YfySession }) {
         </div>
       </div>
     </Card>
+  );
+}
+
+/** Only upright is meant to go with an angle, so the other two set both to 0. */
+function Formulas({ stored, write }: { stored: NodFormula; write: (change: Partial<NodSetting>) => Promise<unknown> }) {
+  const { t } = useI18n();
+  const { value, onCommit } = useDeviceValue(NOD_FORMULAS.indexOf(stored), (i) => {
+    const formula = NOD_FORMULAS[i];
+    return write(formula === "upright" ? { formula } : { formula, left: 0, right: 0 });
+  });
+  const name = useId();
+  return (
+    <div role="radiogroup" aria-label={t("lab.nod.formula")} className="grid gap-2">
+      {NOD_FORMULAS.map((formula, i) => (
+        <Choice
+          key={formula}
+          type="radio"
+          name={name}
+          checked={value === i}
+          title={t(FORMULA_TEXT[formula].title)}
+          onChange={() => onCommit(i)}
+        >
+          {t(FORMULA_TEXT[formula].help)}
+        </Choice>
+      ))}
+    </div>
   );
 }
 
@@ -225,15 +267,18 @@ function Answer({ session }: { session: YfySession }) {
     works: () => t("lab.nod.works", { n: report!.changed }),
     nothing: () => t("lab.nod.nothing"),
   }[status]();
-  const uprightText = () =>
-    t(!report!.upright ? "common.off" : report!.settled ? "lab.nod.uprightWorks" : "lab.nod.uprightWaits");
+  // Without a choice there is only the upright one to be off.
+  const formulaName = (formula: NodFormula) =>
+    formula !== "off" ? FORMULA_TEXT[formula].title : canMatch(session) ? "lab.nod.formula" : "lab.nod.upright";
+  const formulaText = () =>
+    t(report!.formula === "off" ? "common.off" : report!.settled ? "lab.nod.uprightWorks" : "lab.nod.uprightWaits");
   return (
     <div className="well grid grid-cols-1 gap-3 p-4">
       <h3 className="text-[14px] font-medium text-ink">{t("lab.nod.says")}</h3>
       {report && (
         <dl className="grid gap-1.5 text-[13.5px] leading-snug">
           {[
-            [t("lab.nod.upright"), uprightText()],
+            [t(formulaName(report.formula)), formulaText()],
             [t("common.leftEarbud"), angle(report.left)],
             [t("common.rightEarbud"), angle(report.right)],
             [t("lab.nod.answers"), t(report.side === "left" ? "common.leftEarbud" : "common.rightEarbud")],

@@ -151,6 +151,8 @@ describe("whose restart it is", () => {
       const build = { ...start().build, name: `ULTRA 1.8 Test ${test}`, entryId: `s705-705.59-ultra-v180t${test}-tester` };
       expect(demoProfileAfter({ build, link: { ...start().link, demoProfile: "705.59" }, failure: null })).toBe(profile);
     }
+    const matched = { ...start().build, name: "ULTRA 1.9 Test 2", entryId: "s705-705.59-ultra-v190t2-tester" };
+    expect(demoProfileAfter({ build: matched, link: { ...start().link, demoProfile: "705.59" }, failure: null })).toBe("705.59-v190t2");
     expect(after("865.10", "865.8")).toBe("865.8");
     expect(after("ULTRA 1.7.0", "865.8", true)).toBe("865.8");
     expect(after("ULTRA 1.7.0", "hr-v53")).toBe("hr-v53");

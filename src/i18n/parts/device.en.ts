@@ -562,6 +562,12 @@ export const DEVICE_EN = {
   "lab.nod.upright": "Upright correction",
   "lab.nod.uprightHelp":
     "The earbuds find out how they sit in your ear and correct the movement themselves. Try this first. If nods get worse, switch it off again.",
+  "lab.nod.formula": "Correction",
+  "lab.nod.offHelp": "The iPhone gets your head movement as it is.",
+  "lab.nod.uprightShort": "As in v1.9.0. It fixed nods for one pair and made them worse on another.",
+  "lab.nod.matched": "Matched correction",
+  "lab.nod.matchedHelp":
+    "New, and meant for every pair, also one whose nods already count. It needs no angle.",
   "lab.nod.angle": "Angle for each earbud",
   "lab.nod.angleHelp":
     "Only for an earbud that needs more than the correction above. Leave that on. Imagine a clock in front of your face. Along which line does a nod work today? 12:30 to 6:30 is +15°, 10:30 to 4:30 is −45°.",
