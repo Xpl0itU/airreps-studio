@@ -1,0 +1,32 @@
+{
+ "0x082ddb98": {
+  "symbol": "enable_six_hw_channels__082ddb98",
+  "understanding": "full",
+  "unsafe_blocks": 2,
+  "file": "enable_six_hw_channels__082ddb98.rs"
+ },
+ "0x0829d42c": {
+  "symbol": "fn_0829d42c",
+  "understanding": "partial",
+  "unsafe_blocks": 3,
+  "file": "fn_0829d42c.rs"
+ },
+ "0x0823920c": {
+  "symbol": "fn_0823920c",
+  "understanding": "partial",
+  "unsafe_blocks": 4,
+  "file": "fn_0823920c.rs"
+ },
+ "0x08360c94": {
+  "symbol": "fn_08360c94",
+  "understanding": "partial",
+  "unsafe_blocks": 6,
+  "file": "fn_08360c94.rs"
+ },
+ "0x08359d14": {
+  "symbol": "fn_08359d14",
+  "understanding": "partial",
+  "unsafe_blocks": 2,
+  "file": "fn_08359d14.rs"
+ }
+}

@@ -1,0 +1,26 @@
+[
+ {
+  "address": "0x082ddb98",
+  "size": 40,
+  "source": "src/app/082d/enable_six_hw_channels__082ddb98.c",
+  "symbol": "enable_six_hw_channels__082ddb98",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij4",
+  "fp_hard": false,
+  "src_sha256": "a958ce1bcd26a6fd05d0873baa91a53c4a77cc1dde29107943cfe1bd4c27d1ba",
+  "rs_symbol": "enable_six_hw_channels__082ddb98"
+ },
+ {
+  "address": "0x0829d42c",
+  "size": 108,
+  "source": "src/app/0829/app_fn_0829d42c.c",
+  "symbol": "fn_0829d42c",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij2",
+  "fp_hard": false,
+  "src_sha256": "0cfc59800021bd6a8e89e3e00bd120897e930acadbe0ca4179fd45930c8197d0",
+  "rs_symbol": "fn_0829d42c"
+ }
+]
