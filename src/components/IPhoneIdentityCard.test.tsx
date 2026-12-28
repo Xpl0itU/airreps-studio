@@ -217,6 +217,7 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
     expect(iphoneRowState(s, await check(), t)).toBe(m["identity.check.rowOk"]);
     expect(iphoneRowState(s, await check({}, null), t)).toBeUndefined();
     expect(iphoneRowState(s, await check({ 0xfb19: new Uint8Array(0) }, null), t)).toBe(m["identity.check.rowProblem"]);
+    expect(iphoneRowState(s, await check({}, { 0xfb07: ascii("TESTM") }), t)).toBe(m["identity.check.rowProblem"]);
   });
 
   it("offers Undo exactly when one earbud was changed and the other was not, or could not be read", () => {
@@ -342,7 +343,7 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
       const html = await off(version);
       expect(has(html, "identity.check.enableAppleModeBtn"), version).toBe(false);
       expect(html).toContain(
-        fill(m["identity.check.enableAppleModeNeedsUltra"], { firmware: "ULTRA v1.7.0" }),
+        fill(m["identity.check.enableAppleModeNeedsUltra"], { firmware: "ULTRA v1.8.0" }),
       );
     }
     // A switch that was never stored is repaired the same way.
@@ -373,6 +374,27 @@ describe.each(["en", "zh"] as const)("iPhone identity card in %s", (locale) => {
     expect(has(left, "identity.check.tooLongTitle")).toBe(true);
     expect(has(left, "identity.check.tooLongFix")).toBe(false);
     expect(has(left, "identity.check.noRepair")).toBe(true);
+  });
+
+  it("does not say all is fine when a text is so short that it moves the serial numbers behind it", async () => {
+    const html = render(locale, await check({ 0xfb07: ascii("TESTM") }));
+    expect(has(html, "identity.check.tooShortTitle")).toBe(true);
+    expect(has(html, "identity.check.tooShortBody")).toBe(true);
+    expect(html).toContain(
+      fill(m["identity.check.tooShortFix"], {
+        tool: m["lab.nvkeyTitle"],
+        fill: m["lab.identityFill"],
+        both: m["lab.relayPartner"],
+        write: m["common.write"],
+      }),
+    );
+    expect(html).toContain(fill(m["identity.check.cellTooShort"], { n: 5, min: 10 }));
+    // The way to fix it starts with this number.
+    expect(html).toContain(`${m["identity.check.rec.maker"]} (0xFB07)`);
+    expect(html).not.toContain("TESTM");
+    for (const key of ["okTitle", "missingTitle", "tooLongTitle", "noRepair"] as const) {
+      expect(has(html, `identity.check.${key}`), key).toBe(false);
+    }
   });
 
   it("does not call a record missing when its read got no answer", async () => {

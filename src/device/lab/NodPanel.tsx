@@ -1,20 +1,40 @@
-import { CircleCheck, MessageCircleQuestion, PersonStanding, Power, RotateCw } from "lucide-react";
-import { useEffect } from "react";
+import { CircleCheck, MessageCircleQuestion, PersonStanding, Power, RotateCw, Save, TriangleAlert } from "lucide-react";
+import { useEffect, useId } from "react";
 import { BudGlyph } from "../../components/Earbuds";
 import { Button, Card, RangeSlider, SettingRow, Switch } from "../../components/ui";
 import { useDeviceValue } from "../../controls/deviceValue";
-import { useI18n } from "../../i18n";
-import { NOD_MAX, NOD_STEP } from "../../lib/nodCorrection";
+import { useI18n, type MessageKey } from "../../i18n";
+import { NOD_FORMULAS, NOD_MAX, NOD_STEP, type NodFormula, type NodSetting } from "../../lib/nodCorrection";
 import { isNodTestBuild } from "../../lib/testBuild";
 import { asYfy, useSession, type YfySession } from "../../session";
-import { askNod, isKept, meetNod, nodStatus, sendNodAgain, setNod, turnNodOff, useNod } from "./nodStore";
+import { Choice } from "./Choice";
+import {
+  askNod,
+  canMatch,
+  canSave,
+  isKept,
+  meetNod,
+  nodSaving,
+  nodStatus,
+  saveNod,
+  sendNodAgain,
+  setNod,
+  turnNodOff,
+  useNod,
+} from "./nodStore";
 
-/** Only for earbuds with the one test build that can correct nods. Nobody else sees any of it. */
+/** Only for earbuds with a test build that can correct nods. Nobody else sees any of it. */
 export function NodPanel() {
   const { session } = useSession();
   if (session?.chipset !== "yfy" || !isNodTestBuild(session.info.firmwareVersion)) return null;
   return <NodTest key={session.id} session={asYfy(session)} />;
 }
+
+const FORMULA_TEXT: Record<NodFormula, { title: MessageKey; help: MessageKey }> = {
+  off: { title: "common.off", help: "lab.nod.offHelp" },
+  upright: { title: "lab.nod.upright", help: "lab.nod.uprightShort" },
+  matched: { title: "lab.nod.matched", help: "lab.nod.matchedHelp" },
+};
 
 const angle = (degrees: number) => `${degrees > 0 ? "+" : degrees < 0 ? "−" : ""}${Math.abs(degrees)}°`;
 
@@ -40,41 +60,67 @@ function NodTest({ session }: { session: YfySession }) {
       <div className="mt-2 grid grid-cols-1 gap-x-10 gap-y-3 lg:grid-cols-2">
         {/* The rows bring their own padding. */}
         <div className="-mx-4 min-w-0 sm:-mx-[22px]">
-          <SettingRow title={t("lab.nod.upright")} help={t("lab.nod.uprightHelp")}>
-            <Switch
-              label={t("lab.nod.upright")}
-              checked={wanted.upright}
-              pending={pending.nodUpright}
-              onChange={(upright) => void act("nodUpright", () => setNod(session, { upright }))}
-            />
-          </SettingRow>
-          <SettingRow stack group title={t("lab.nod.angle")} help={t("lab.nod.angleHelp")}>
-            {(["left", "right"] as const).map((side) => (
-              <AngleRow
-                key={side}
-                side={side}
-                stored={wanted[side]}
-                write={(v) => act("nodAngle", () => setNod(session, { [side]: v }))}
+          {canMatch(session) ? (
+            <SettingRow stack title={t("lab.nod.formula")}>
+              <Formulas stored={wanted.formula} write={(change) => act("nodUpright", () => setNod(session, change))} />
+            </SettingRow>
+          ) : (
+            <SettingRow title={t("lab.nod.upright")} help={t("lab.nod.uprightHelp")}>
+              <Switch
+                label={t("lab.nod.upright")}
+                checked={wanted.formula === "upright"}
+                pending={pending.nodUpright}
+                onChange={(on) => void act("nodUpright", () => setNod(session, { formula: on ? "upright" : "off" }))}
               />
-            ))}
-          </SettingRow>
+            </SettingRow>
+          )}
+          {(wanted.formula !== "matched" || wanted.left !== 0 || wanted.right !== 0) && (
+            <SettingRow stack group title={t("lab.nod.angle")} help={t("lab.nod.angleHelp")}>
+              {(["left", "right"] as const).map((side) => (
+                <AngleRow
+                  key={side}
+                  side={side}
+                  stored={wanted[side]}
+                  write={(v) =>
+                    act("nodAngle", () => setNod(session, { [side]: v }, wanted.formula === "matched" ? undefined : "matched"))
+                  }
+                />
+              ))}
+            </SettingRow>
+          )}
         </div>
         <div className="grid min-w-0 grid-cols-1 content-start gap-4 lg:pt-3">
           <Answer session={session} />
-          <p className="text-[13px] leading-relaxed text-ink-3">
-            {[t("lab.nod.forgets"), isKept(session) && t("lab.nod.kept"), t("lab.nod.swap", { button: again })]
-              .filter(Boolean)
-              .join(" ")}
-          </p>
+          {canSave(session) ? (
+            <Saved session={session} />
+          ) : (
+            <p className="text-[13px] leading-relaxed text-ink-3">
+              {[t("lab.nod.forgets"), isKept(session) && t("lab.nod.kept"), t("lab.nod.swap", { button: again })]
+                .filter(Boolean)
+                .join(" ")}
+            </p>
+          )}
           <div className="flex flex-wrap gap-2.5">
-            <Button
-              icon={RotateCw}
-              className="grow"
-              loading={pending.nodAgain}
-              onClick={() => void act("nodAgain", () => sendNodAgain(session))}
-            >
-              {again}
-            </Button>
+            {canSave(session) ? (
+              <Button
+                variant={nodSaving(nod) === "both" ? undefined : "primary"}
+                icon={Save}
+                className="grow"
+                loading={pending.nodSave}
+                onClick={() => void act("nodSave", () => saveNod(session))}
+              >
+                {t("lab.nod.save")}
+              </Button>
+            ) : (
+              <Button
+                icon={RotateCw}
+                className="grow"
+                loading={pending.nodAgain}
+                onClick={() => void act("nodAgain", () => sendNodAgain(session))}
+              >
+                {again}
+              </Button>
+            )}
             <Button
               icon={Power}
               className="grow"
@@ -87,6 +133,32 @@ function NodTest({ session }: { session: YfySession }) {
         </div>
       </div>
     </Card>
+  );
+}
+
+/** An angle doesn't belong with matched, which sets both to 0. With off it is the only correction (#76). */
+function Formulas({ stored, write }: { stored: NodFormula; write: (change: Partial<NodSetting>) => Promise<unknown> }) {
+  const { t } = useI18n();
+  const { value, onCommit } = useDeviceValue(NOD_FORMULAS.indexOf(stored), (i) => {
+    const formula = NOD_FORMULAS[i];
+    return write(formula === "matched" ? { formula, left: 0, right: 0 } : { formula });
+  });
+  const name = useId();
+  return (
+    <div role="radiogroup" aria-label={t("lab.nod.formula")} className="grid gap-2">
+      {NOD_FORMULAS.map((formula, i) => (
+        <Choice
+          key={formula}
+          type="radio"
+          name={name}
+          checked={value === i}
+          title={t(FORMULA_TEXT[formula].title)}
+          onChange={() => onCommit(i)}
+        >
+          {t(FORMULA_TEXT[formula].help)}
+        </Choice>
+      ))}
+    </div>
   );
 }
 
@@ -156,6 +228,31 @@ function ClockLine({ degrees }: { degrees: number }) {
   );
 }
 
+/** What the earbuds keep in the case. */
+function Saved({ session }: { session: YfySession }) {
+  const { t } = useI18n();
+  const saving = nodSaving(useNod(session));
+  if (!saving) return null;
+  const button = t("lab.nod.save");
+  const words = {
+    nothing: () => t("lab.nod.savedNothing", { button }),
+    nothingHere: () => t("lab.nod.savedNothingHere", { button: t("lab.nod.ask") }),
+    not: () => t("lab.nod.savedNot", { button }),
+    one: () => t("lab.nod.savedOne", { button: t("lab.nod.ask") }),
+    both: () => t("lab.nod.savedBoth"),
+    failed: () => t("lab.nod.savedFailed", { button }),
+  }[saving]();
+  const Icon = saving === "both" ? CircleCheck : saving === "failed" ? TriangleAlert : null;
+  return (
+    <p role="status" data-nod-saved={saving} className="flex gap-2 text-[13.5px] leading-relaxed text-ink-2">
+      {Icon && (
+        <Icon size={16} aria-hidden className={`mt-[3px] flex-none ${saving === "both" ? "text-ok" : "text-warn"}`} />
+      )}
+      <span className="min-w-0">{words}</span>
+    </p>
+  );
+}
+
 function Answer({ session }: { session: YfySession }) {
   const { act, pending } = useSession();
   const { t } = useI18n();
@@ -165,22 +262,25 @@ function Answer({ session }: { session: YfySession }) {
   const ask = t("lab.nod.ask");
   const words = {
     none: () => t("lab.nod.none"),
-    others: () => t("lab.nod.others", { button: t("sounds.check.sendAgain") }),
+    others: () => t("lab.nod.others", { button: t(canSave(session) ? "lab.nod.save" : "sounds.check.sendAgain") }),
     allOff: () => t("lab.nod.allOff"),
     wrongSide: () => t("lab.nod.wrongSide"),
     now: () => t("lab.nod.now", { button: ask }),
     works: () => t("lab.nod.works", { n: report!.changed }),
     nothing: () => t("lab.nod.nothing"),
   }[status]();
-  const uprightText = () =>
-    t(!report!.upright ? "common.off" : report!.settled ? "lab.nod.uprightWorks" : "lab.nod.uprightWaits");
+  // Without a choice there is only the upright one to be off.
+  const formulaName = (formula: NodFormula) =>
+    formula !== "off" ? FORMULA_TEXT[formula].title : canMatch(session) ? "lab.nod.formula" : "lab.nod.upright";
+  const formulaText = () =>
+    t(report!.formula === "off" ? "common.off" : report!.settled ? "lab.nod.uprightWorks" : "lab.nod.uprightWaits");
   return (
     <div className="well grid grid-cols-1 gap-3 p-4">
       <h3 className="text-[14px] font-medium text-ink">{t("lab.nod.says")}</h3>
       {report && (
         <dl className="grid gap-1.5 text-[13.5px] leading-snug">
           {[
-            [t("lab.nod.upright"), uprightText()],
+            [t(formulaName(report.formula)), formulaText()],
             [t("common.leftEarbud"), angle(report.left)],
             [t("common.rightEarbud"), angle(report.right)],
             [t("lab.nod.answers"), t(report.side === "left" ? "common.leftEarbud" : "common.rightEarbud")],
@@ -197,7 +297,7 @@ function Answer({ session }: { session: YfySession }) {
         <span className="min-w-0">{words}</span>
       </p>
       <Button
-        variant="primary"
+        variant={canSave(session) ? undefined : "primary"}
         icon={MessageCircleQuestion}
         loading={pending.nodAsk}
         onClick={() => void act("nodAsk", () => askNod(session))}

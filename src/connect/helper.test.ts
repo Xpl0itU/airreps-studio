@@ -7,7 +7,7 @@ import {
   type HostOs,
 } from "../lib/connectGuidance";
 import { BRIDGE_STEP, VERDICT_SEEN, helperCard, offerOtherDevice, type HelperCard } from "./helper";
-import { clearJournal, describeJournal, forgetTried, noteAttempt, noteListed, noteTried, readJournal, restartSteps, type Attempt } from "./journal";
+import { clearJournal, KEEP_MS, describeJournal, forgetTried, noteAttempt, noteListed, noteTried, readJournal, restartSteps, type Attempt } from "./journal";
 import { STEP_LOOK } from "./steps";
 import { likelyUnsupported } from "./verdict";
 
@@ -52,7 +52,7 @@ const attempt = (over: Partial<Attempt>): Attempt => ({ transport: "webserial", 
 beforeEach(() => {
   const store = new Map<string, string>();
   vi.stubGlobal("window", {
-    sessionStorage: {
+    localStorage: {
       getItem: (k: string) => store.get(k) ?? null,
       setItem: (k: string, v: string) => void store.set(k, v),
       removeItem: (k: string) => void store.delete(k),
@@ -74,12 +74,13 @@ describe("the step-by-step help", () => {
     expect(walk(closed)).toEqual([
       "guide.winPair > serial",
       "guide.winRepair > serial",
+      "guide.winOthers > serial",
       "guide.stepCloseApps > serial",
       "end",
     ]);
     restartSteps();
     noteListed("webserial", true);
-    expect(card(closed)).toMatchObject({ kind: "step", step: "guide.pickEntry", number: 1, of: 4 });
+    expect(card(closed)).toMatchObject({ kind: "step", step: "guide.pickEntry", number: 1, of: 5 });
   });
 
   it("remembers what was done when the next failure is another one", () => {
@@ -307,6 +308,9 @@ describe("earbuds that most likely can't work with Studio", () => {
     noteListed("webserial", false);
     expect(likelyUnsupported(readJournal(), false)).toBeNull();
     noteTried("guide.winRepair");
+    // On Windows one other device can empty the list (#104).
+    expect(likelyUnsupported(readJournal(), false)).toBeNull();
+    noteTried("guide.winOthers");
     expect(likelyUnsupported(readJournal(), false)).toEqual(["connect2.signSilent", "connect2.signNotListed"]);
   });
 });
@@ -319,6 +323,19 @@ describe("the journal", () => {
     const fresh = await import("./journal");
     expect(fresh.readJournal().attempts).toHaveLength(1);
     expect(fresh.readJournal().tried).toEqual(["connect2.iosReload"]);
+  });
+
+  it("survives a restart of the browser, but not until the next visit", async () => {
+    noteTried("guide.winRepair");
+    const now = Date.now();
+    const clock = vi.spyOn(Date, "now");
+    for (const [later, tried] of [[KEEP_MS - 60_000, ["guide.winRepair"]], [KEEP_MS + 60_000, []]] as const) {
+      clock.mockReturnValue(now + later);
+      vi.resetModules();
+      const fresh = await import("./journal");
+      expect(fresh.readJournal().tried).toEqual(tried);
+    }
+    clock.mockRestore();
   });
 
   it("puts everything that was tried into one line for a report", () => {
@@ -341,7 +358,7 @@ describe("the journal", () => {
   });
 
   it("copes with damaged storage", async () => {
-    window.sessionStorage.setItem("airreps.connectJournal", "{not json");
+    window.localStorage.setItem("airreps.connectJournal", "{not json");
     vi.resetModules();
     const fresh = await import("./journal");
     expect(fresh.readJournal().attempts).toEqual([]);

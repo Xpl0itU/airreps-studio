@@ -4,7 +4,7 @@ import { classifyConnectError } from "../lib/connectGuidance";
 import { HrDemoTransport } from "../lib/demo/hr";
 import { HuilianDemoTransport } from "../lib/demo/huilian";
 import type { ByteTransport } from "../lib/race";
-import { AIROHA_RACE_SPP_UUID } from "../lib/transport";
+import { AIROHA_GATT_SERVICE_UUID, AIROHA_RACE_SPP_UUID, type BleDevice } from "../lib/transport";
 import { DemoTransport } from "../lib/demo/airoha";
 import type { Chipset } from "../session";
 import { DemoSerialPort } from "../testing/serialPort";
@@ -137,6 +137,101 @@ describe("openEarbuds", () => {
     const attempt = open(port, { signal: abort.signal, onStage: (s) => s === "reading" && abort.abort() });
     expect((await attempt).error).not.toBeNull();
     expect(port.isOpen).toBe(false);
+  });
+});
+
+describe("the Airoha entry over Bluetooth LE", () => {
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  /** One attempt with earbuds behind that entry; `null` answers nothing. */
+  async function open(earbuds: ByteTransport | null, platform: "iPhone" | "Win32", onSent = (_: { bytes: Uint8Array; hear(b: Uint8Array): void; drop(): void }) => {}) {
+    vi.stubGlobal("window", { isSecureContext: true, location: { search: "" }, addEventListener() {} });
+    vi.stubGlobal("navigator", { platform, userAgent: platform === "iPhone" ? "iPhone Bluefy/3.9.3" : "Windows NT 10.0", maxTouchPoints: 0, bluetooth: {} });
+    const sent: string[] = [];
+    let heard = (_: Event) => {};
+    const hear = (chunk: Uint8Array) => heard({ target: { value: new DataView(new Uint8Array(chunk).buffer) } } as unknown as Event);
+    earbuds?.onData(hear);
+    const channel = {
+      properties: { write: true, notify: true },
+      writeValueWithResponse: async (data: BufferSource) => {
+        const bytes = new Uint8Array(data as ArrayBuffer);
+        sent.push(new TextDecoder("latin1").decode(bytes));
+        onSent({ bytes, hear, drop: () => server.disconnect() });
+        await earbuds?.write(bytes);
+      },
+      startNotifications: async () => {},
+      stopNotifications: async () => {},
+      addEventListener: (_: string, cb: (e: Event) => void) => void (heard = cb),
+      removeEventListener: () => {},
+    };
+    const server = {
+      connected: true,
+      connect: async () => server,
+      disconnect: () => void (server.connected = false),
+      getPrimaryService: async (uuid: string) => {
+        if (uuid !== AIROHA_GATT_SERVICE_UUID) throw new Error("Service not found");
+        return { getCharacteristic: async () => channel };
+      },
+    };
+    const device = { name: "AirPods Pro", gatt: server, addEventListener() {}, removeEventListener() {} } as unknown as BleDevice;
+    const notes: string[] = [];
+    let done = false;
+    const result = openEarbuds({ id: 1, kind: "webbluetooth", device }, hooks({ onNote: (_, text) => notes.push(text) }), { linkOpened: false })
+      .then(
+        (opened) => ({ opened, error: null }),
+        (error: unknown) => ({ opened: null, error }),
+      )
+      .finally(() => (done = true));
+    for (let i = 0; i < 2_000 && !done; i++) await vi.advanceTimersByTimeAsync(100);
+    return { ...(await result), sent, notes };
+  }
+
+  it("asks for HR on an iPhone when nothing answers as TigerBuilder", async () => {
+    const { opened, error } = await open(new HrDemoTransport(), "iPhone");
+    expect(error).toBeNull();
+    expect(opened?.session).toMatchObject({ chipset: "hr", kind: "webbluetooth" });
+    await opened?.transport.close();
+  });
+
+  it("still finds TigerBuilder earbuds there first", async () => {
+    const { opened, sent } = await open(new DemoTransport("865.8"), "iPhone");
+    expect(opened?.session.chipset).toBe("yfy");
+    expect(sent.join("")).not.toContain("AT+");
+    await opened?.transport.close();
+  });
+
+  it("says that nobody answered, and notes whether the entry is dead", async () => {
+    const { error, notes } = await open(null, "iPhone");
+    expect(classifyConnectError(error, true)).toBe("handshake");
+    expect(notes).toContain("The Airoha entry stays silent.");
+  });
+
+  const isStandardQuestion = (b: Uint8Array) => b[4] === 0xd4 && b[5] === 0x0c;
+
+  it("does not take its own question, sent back, for an answer", async () => {
+    const { notes } = await open(null, "iPhone", ({ bytes, hear }) => isStandardQuestion(bytes) && hear(bytes));
+    expect(notes).toContain("The Airoha entry stays silent.");
+    const answered = await open(null, "iPhone", ({ bytes, hear }) => {
+      if (isStandardQuestion(bytes)) hear(new Uint8Array([0x05, 0x5b, 0x03, 0x00, 0xd4, 0x0c, 0x01]));
+    });
+    expect(answered.notes).toContain("The Airoha entry answers a standard question.");
+    expect(classifyConnectError(answered.error, true)).toBe("handshake");
+  });
+
+  it("says that the link broke when it does so during that last question", async () => {
+    const { error, notes } = await open(null, "iPhone", ({ bytes, drop }) => isStandardQuestion(bytes) && drop());
+    expect(classifyConnectError(error, true)).toBe("link-dropped");
+    expect(notes).not.toContain("The Airoha entry stays silent.");
+  });
+
+  it("does not ask for HR anywhere else, where serial is the way in", async () => {
+    const { error, sent } = await open(null, "Win32");
+    expect(classifyConnectError(error, true)).toBe("handshake");
+    expect(sent.join("")).not.toContain("AT+");
   });
 });
 

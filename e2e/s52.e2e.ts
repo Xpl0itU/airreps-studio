@@ -186,9 +186,10 @@ describe("S52 earbuds that came with older chimes", () => {
     await s.said("s52.save.tick").click();
     await s.press(EN["s52.save.dumpNo"]);
     await s.press(EN["s52.save.next"]);
-    for (const key of ["s52.agree.first", "s52.agree.noWayBackFrom", "s52.agree.tick.first"] as const) {
-      await page.getByText(fill(EN[key], { from: ".11" }), { exact: true }).waitFor(until);
-    }
+    // One pair has done it from here (#78), so this is not a first time anymore.
+    await s.said("s52.agree.tried").waitFor(until);
+    await s.said("s52.agree.tick.tried").waitFor(until);
+    await page.getByText(fill(EN["s52.agree.noWayBackFrom"], { from: ".11" }), { exact: true }).waitFor(until);
     await s.said("s52.agree.olderChimes").waitFor(until);
     expect(await s.button(EN["s52.steps.install"]).isDisabled()).toBe(true);
     expect(s.changes()).toEqual([]);

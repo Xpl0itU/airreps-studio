@@ -245,6 +245,16 @@ describe("classifyConnectError", () => {
   });
 });
 
+describe("earbuds that connect to an iPhone and stay silent", () => {
+  it("names HR and the way that works for them, before anything else", () => {
+    const g = guide({ os: "ios", transport: "webbluetooth", reason: "handshake", serialSupported: false });
+    expect(g.summary).toBe("connect2.iosSilentSummary");
+    expect(g.steps[0]).toBe("guide.iosHrComputer");
+    expect(g.steps).toContain("guide.iosPickName");
+    expect(guide({ os: "android", transport: "webbluetooth", reason: "handshake" }).summary).toBe("guide.handshakeSummary");
+  });
+});
+
 describe("connectGuidance on macOS", () => {
   const macReasons: ConnectFailureReason[] = [
     "picker-dismissed",
@@ -375,6 +385,7 @@ describe("connectGuidance on Windows and Linux", () => {
       "guide.winPair",
       "guide.pickEntry",
       "guide.winRepair",
+      "guide.winOthers",
       "guide.stepCloseApps",
     ]);
     // Bluetooth LE never connected a single pair off the Mac in the reports.
@@ -450,7 +461,7 @@ describe("connectGuidance on Windows and Linux", () => {
     const g = guide({ os: "windows", serialTbOnly: true });
     expect(g.tone).toBe("hint");
     expect(g.summary).toBe("guide.tbListSummary");
-    expect(g.steps).toEqual(["guide.winPair", "guide.tbListEmpty", "guide.winRepair", "guide.unknownChip"]);
+    expect(g.steps).toEqual(["guide.winPair", "guide.tbListEmpty", "guide.winRepair", "guide.winOthers", "guide.unknownChip"]);
     expect(g.actions[0]).toBe("serial");
   });
 
@@ -908,13 +919,22 @@ describe("Bluefy on iOS", () => {
 });
 
 describe("Huilian over BLE copy", () => {
-  it("says that one Huilian pair has connected on an iPhone (AR-BC4D42), and none on a Mac", () => {
+  it("says that two Huilian pairs have connected on an iPhone (AR-BC4D42, AR-M659HJ), and none on a Mac", () => {
     for (const key of ["connect.readyInBleBrowser", "connect.iosBluefyBody", "guide.bleStepChipsets"] as const) {
-      expect(MESSAGES.en[key], key).toMatch(/One pair of Huilian earbuds has connected (this way|there) so far/);
-      expect(MESSAGES.zh[key], key).toMatch(/一副慧联耳机.*连接成功过/);
+      expect(MESSAGES.en[key], key).toMatch(/Two pairs of Huilian earbuds have connected (this way|there) so far/);
+      expect(MESSAGES.zh[key], key).toMatch(/两副慧联耳机.*连接成功过/);
     }
     expect(MESSAGES.en["guide.macBleAlt"]).toContain("Huilian earbuds have not been tested this way yet");
     expect(MESSAGES.zh["guide.macBleAlt"]).toMatch(/慧联耳机还没有.*测试过/);
+  });
+
+  it("says what Huilian earbuds are called in the list, wherever a row has to be picked", () => {
+    for (const messages of Object.values(MESSAGES)) {
+      for (const key of ["guide.iosPickName", "guide.bleStepName", "guide.iosNothingFoundSummary", "connect.iosTilePickBody", "connect2.askListHuilian"] as const) {
+        expect(messages[key], key).toMatch(/Huilian|慧联/);
+        expect(messages[key], key).toContain("StarFun BLE");
+      }
+    }
   });
 
   it("names both makers that a phone can only reach with an Android browser", () => {

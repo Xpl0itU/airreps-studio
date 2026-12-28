@@ -43,7 +43,7 @@ async function connect({
 } = {}) {
   // Connecting takes real time, the test does not.
   vi.useRealTimers();
-  const { session, transport } = await tigerBuilderDemo("705.59-t10");
+  const { session, transport } = await tigerBuilderDemo("705.59-t11");
   const pair = { ...session, kind: "webserial", id: nextId++, info: { ...session.info, serial } } as YfySession;
   const sent: number[] = [];
   const send = pair.yfy.testCommand.bind(pair.yfy);
@@ -77,7 +77,7 @@ const text = () => measured()?.text ?? "";
 const notes = () => text().split("\n").flatMap((row) => /^[\d:.]{12} \| ([^|]+)$/.exec(row)?.[1] ?? []);
 
 describe("a round", () => {
-  it("switches both changes, and is written into the measurement once the earbuds have answered", async () => {
+  it("switches both repairs, and is written into the measurement once the earbuds have answered", async () => {
     const { session, demo, sent } = await connect();
     for (const [round, codes, switches] of [
       [1, [0xd0, 0xd2], 0],
@@ -108,7 +108,8 @@ describe("a round", () => {
     first.stop();
     const again = await connect({ serial: first.serial });
     await wait(400);
-    expect(again.sent).toEqual([0xd1, 0xd3]);
+    // A question first: with Bluetooth off for a moment at the computer they still have it.
+    expect(again.sent).toEqual([ASK_LINE, 0xd1, 0xd3]);
     expect(again.demo.switches).toBe(3);
     expect(measured()!.lines).toBeGreaterThan(lines);
     expect(notes().slice(2)).toEqual(["Studio is disconnected", "Studio is connected", "Sent again, round 4: A on, B on"]);
@@ -121,6 +122,30 @@ describe("a round", () => {
     expect(other.sent).toEqual([]);
     expect(measured()).toBeNull();
     expect(takeMeasurement()).toBeNull();
+  });
+
+  it("is sent after connecting as well when the first question gets no answer", async () => {
+    const first = await connect();
+    await choose(first.session, 4);
+    first.stop();
+    const { session, demo } = await connect({ serial: first.serial, watch: false });
+    vi.mocked(session.yfy.testCommand).mockRejectedValueOnce(new Error("no answer"));
+    stops.push(watchTwoDevices(session, () => false));
+    await wait(400);
+    expect(demo.switches).toBe(3);
+    expect(notes().at(-1)).toBe("Sent again, round 4: A on, B on");
+  });
+
+  it("is not sent again when only the connection was gone", async () => {
+    const first = await connect();
+    await choose(first.session, 4);
+    first.stop();
+    const again = await connect({ serial: first.serial, watch: false });
+    again.demo.switches = 3;
+    stops.push(watchTwoDevices(again.session, () => false));
+    await wait(400);
+    expect(again.sent).toEqual([ASK_LINE]);
+    expect(lab(again.session)).not.toContain("had lost round");
   });
 
   it("stops being sent by itself as soon as an update begins", async () => {
@@ -216,13 +241,14 @@ describe("what the owner heard", () => {
     await wait(3000);
     write.mockClear();
     sent.length = 0;
-    for (const what of ["good", "noPause", "late", "silent"] as Heard[]) await sayHeard(session, what);
+    for (const what of ["good", "noPause", "late", "gap", "silent", "itself"] as Heard[]) await sayHeard(session, what);
     expect(write).not.toHaveBeenCalled();
     const asked = sayHeard(session, "oneSide");
     expect(sent).toEqual([ASK_LINE]);
     await wait(200);
     await asked;
-    expect(notes().slice(-5)).toEqual(Object.values(HEARD).map((words) => `HEARD: ${words}`));
+    const { oneSide, ...others } = HEARD;
+    expect(notes().slice(-7)).toEqual([...Object.values(others), oneSide].map((words) => `HEARD: ${words}`));
     // The answer of the earbuds comes right after it.
     expect(text().trimEnd().split("\n").at(-1)).toContain("| answer |");
     expect(lab(session)).toMatch(/Noted at \d\d:\d\d:\d\d: Only one earbud played/);
@@ -248,27 +274,27 @@ describe("while the panel measures", () => {
     await wait(20_000);
     expect(write.mock.calls.length).toBe(before);
     expect(measured()!.lines).toBeGreaterThan(10);
-    expect(lab(session)).not.toContain("follow different devices");
+    expect(lab(session)).not.toContain("isn’t connected to the device that plays");
   });
 
-  it("one question makes sure that the two earbuds really follow different devices", async () => {
+  it("one question makes sure that the other earbud really has no link to the sound", async () => {
     const { session, demo, sent } = await connect();
-    await choose(session, 4);
+    await choose(session, 2);
     sent.length = 0;
     await wait(1600);
-    expect(lab(session)).not.toContain("follow different devices");
+    expect(lab(session)).not.toContain("isn’t connected to the device that plays");
     await wait(1000);
     expect(sent).toEqual([ASK_LINE]);
-    expect(lab(session)).toContain("The two earbuds follow different devices, so one of them may be silent.");
-    expect(notes().at(-1)).toBe("The two earbuds follow different devices for more than a second");
+    expect(lab(session)).toContain("The other earbud isn’t connected to the device that plays, so it may be silent.");
+    expect(notes().at(-1)).toBe("The other earbud is not linked to the sound for more than a second");
     await wait(10_000);
     expect(sent).toEqual([ASK_LINE]);
 
-    demo.otherFollows = PHONE;
+    demo.linkedTo = PHONE;
     demo.say(7, PHONE, 0x60);
     await wait(50);
-    expect(lab(session)).not.toContain("follow different devices");
-    expect(notes().filter((n) => n.includes("different devices"))).toHaveLength(1);
+    expect(lab(session)).not.toContain("isn’t connected to the device that plays");
+    expect(notes().filter((n) => n.includes("not linked to the sound"))).toHaveLength(1);
   });
 
   it("asks once when the page opens for the first time", async () => {
@@ -303,7 +329,7 @@ describe("the measurement in a report", () => {
     // Every line is made of the lines of the earbuds and of words from here.
     for (const row of text.trimEnd().split("\n").slice(6)) {
       expect(row).toMatch(
-        /^\d\d:\d\d:\d\d\.\d{3} \| (\d+\.\d{3} \| [\w :,()|]+ \| 0d4401[0-9a-f]{30}|HEARD: [\w ']+|Round \d: A \w+, B \w+|Studio is connected|The two earbuds [\w ]+)$/,
+        /^\d\d:\d\d:\d\d\.\d{3} \| (\d+\.\d{3} \| [\w :,()|]+ \| 0d4402[0-9a-f]{30}|HEARD: [\w ']+|Round \d: A \w+, B \w+|Studio is connected|The other earbud [\w ]+)$/,
       );
     }
   });
@@ -329,7 +355,7 @@ describe("the page for it in the Lab", () => {
     vi.useRealTimers();
     for (const locale of ["en", "zh", "es", "it", "ru", "vi"] as const) {
       const html = lab(session, locale);
-      for (const key of ["title", "round1", "round2", "round3", "round4", "step1", "step4", "heard.oneSide", "send"] as const) {
+      for (const key of ["title", "round1", "round2", "round3", "round4", "step1", "step3", "heard.oneSide", "heard.itself", "send"] as const) {
         expect(html, `${locale} ${key}`).toContain(MESSAGES[locale][`lab.two.${key}`]);
       }
     }
@@ -342,12 +368,12 @@ describe("the page for it in the Lab", () => {
 
   it("says in words what the last line says", async () => {
     const { session } = await connect();
-    await choose(session, 1);
+    await choose(session, 4);
     await wait(3000);
     const html = lab(session);
     expect(html).toContain("Device 1 0x792E plays, stream open");
     // Its stream was closed by the last step. A number the earbuds don't know is left out.
-    expect(html).toContain("Device 2 paused Has the sound Device 1 Other earbud follows Device 1 Change A Off Change B Off");
+    expect(html).toContain("Device 2 paused Has the sound Device 1 Other earbud follows Device 1 Repair A On Repair B On");
     expect(html).not.toContain("Device 3");
   });
 });

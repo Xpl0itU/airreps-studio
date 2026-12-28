@@ -24,6 +24,8 @@ describe("parseDemoQuery", () => {
     expect(parseDemoQuery("?demo")).toBe("865.8");
     expect(parseDemoQuery("?demo=1")).toBe("865.8");
     expect(parseDemoQuery("?demo=tb")).toBe("865.8");
+    // Demos of test builds come and go. A saved link still opens earbuds of that model.
+    expect(parseDemoQuery("?demo=705.59-t10")).toBe("705.59-ultra");
     expect(parseDemoQuery("?demo=TB")).toBe("865.8");
     expect(parseDemoQuery("?demo=865.8")).toBe("865.8");
   });

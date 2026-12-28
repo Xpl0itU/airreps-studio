@@ -60,6 +60,7 @@ describe("known problems while nothing is connected", () => {
     ["Safari on an iPhone", notConnected("ios", null, noApis), "iphone-browser"],
     ["Bluefy, earbuds picked, no link", notConnected("ios", le("ble-connect"), { webSerial: false }), "iphone-connection"],
     ["Bluefy, list closed by itself", notConnected("ios", le("ble-nothing-found"), { webSerial: false }), "iphone-connection"],
+    ["Bluefy, connected but no answer", notConnected("ios", le("handshake"), { webSerial: false }), "iphone-silent"],
     ["Bluefy before any attempt", notConnected("ios", null, { webSerial: false }), null],
     ["Bluefy with Bluetooth switched off", notConnected("ios", le("ble-unavailable"), { webSerial: false }), "bluetooth-off"],
     ["Firefox on Windows", notConnected("windows", null, noApis), "browser-without-bluetooth"],
@@ -101,7 +102,8 @@ describe("known problems while nothing is connected", () => {
     ["the TigerBuilder entry stays silent: cause unknown", notConnected("windows", serial("handshake", "airoha")), null],
     ["Bluetooth LE on Android", notConnected("android", le("ble-connect")), "bluetooth-le-off-mac"],
     ["Bluetooth LE where it is the only way", notConnected("android", le("ble-connect"), { webSerial: false }), null],
-    ["a closed list on Windows", notConnected("windows", serial("picker-dismissed")), "not-in-list"],
+    ["a closed list on Windows", notConnected("windows", serial("picker-dismissed")), "not-in-list-windows"],
+    ["a closed list on Linux", notConnected("linux", serial("picker-dismissed")), "not-in-list"],
     ["a port that is busy", notConnected("windows", serial("port-open", "airoha")), null],
     ["no attempt yet", notConnected("windows", null), null],
   ])("%s", (_name, facts, id) => {

@@ -193,12 +193,19 @@ describe("the step-by-step help", () => {
     const first = heading(page, "Connect them in the Bluetooth settings");
     await first.waitFor();
     expect(await first.evaluate((el) => el === document.activeElement)).toBe(true);
-    expect(await page.getByText("Step 1 of 3").isVisible()).toBe(true);
+    expect(await page.getByText("Step 1 of 4").isVisible()).toBe(true);
 
     // The next failure goes on where this one left off, and does not ask again.
     await press(page, "Done, connect again");
     await heading(page, "Forget them and pair again").waitFor();
     expect(await fake.lists(page)).toBe(2);
+
+    // The step is to close the browser, and a new tab goes on from there as well.
+    const later = await page.context().newPage();
+    await later.goto(page.url());
+    await press(later, "Connect earbuds");
+    await heading(later, "Forget them and pair again").waitFor();
+    await later.close();
 
     await press(page, "Previous step");
     await first.waitFor();
@@ -206,6 +213,9 @@ describe("the step-by-step help", () => {
     await page.getByRole("button", { name: "I already did that" }).dblclick();
     await heading(page, "Forget them and pair again").waitFor();
     await page.waitForTimeout(450);
+    await skipStep(page);
+    // One old device can empty the whole list there (#104).
+    await heading(page, "Remove devices you no longer use").waitFor();
     await skipStep(page);
     await skipStep(page);
     await heading(page, "Those were all the steps for this device").waitFor();
@@ -432,6 +442,17 @@ describe("an iPhone", () => {
       const { y, height } = (await next.boundingBox())!;
       return y > 0 && y + height <= 568;
     }).toBe(true);
+    await close();
+  });
+
+  it("asks about HR first when the earbuds connect and say nothing", async () => {
+    const { page, errors, close } = await openStudio({ ...PHONE, ...withBluetooth({ device: "iphone", gatt: "answers", silent: true }) });
+    await press(page, "Find my earbuds");
+    await heading(page, "Are they HR earbuds?").waitFor();
+    await page.getByText("So far that has happened with HR earbuds on an iPhone.").waitFor();
+    await press(page, "Keep trying");
+    await heading(page, "Pick the right row").waitFor();
+    expect(errors).toEqual([]);
     await close();
   });
 

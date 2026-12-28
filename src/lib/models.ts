@@ -452,9 +452,12 @@ export type FirmwareBenefit =
   | "conversationInStep"
   | "appleTvVolume"
   | "recordsAtOnce"
+  | "appleTvFollows"
+  | "recordsWell"
   | "musicPlaysOn"
   | "playTakesOver"
   | "nodCorrection"
+  | "nodsKept"
   | "twoDevicesLog"
   | "iosPairing"
   | "newerIphonesTest"
@@ -487,8 +490,8 @@ export interface CommunityFirmwareEntry {
    */
   tester?: { fromVersions: readonly string[] };
   /**
-   * The id of the test build that replaced this one. It is no longer listed, but earbuds that run
-   * it are still recognised and told about the newer one.
+   * The id of the build that replaced this test build: a newer test, or the finished version. It is
+   * no longer listed, but earbuds that run it are still recognised and told about the newer one.
    */
   supersededBy?: string;
   /**
@@ -825,9 +828,53 @@ export const S705_ULTRA_V180_TEST8_BUILD = {
 } as const;
 
 /**
+ * The first test build of ULTRA v1.9.0 for Pro 2 V5.3 TB (S705): v1.8.0 plus the correction of
+ * `S705_ULTRA_V180_TEST8_BUILD`, which the earbuds can now save (NVKEY `FC23`, five bytes, in the area an
+ * update resets). Everything is off until Studio sets it, and nothing is written before that. The log line
+ * for nods that v1.8.0 has, `0D 41`, is out to make room.
+ * The earbuds report `V310.1.705.59.ULTRA.v1.9T1`. Never run on real earbuds when it was added.
+ */
+export const S705_ULTRA_V190_TEST1_BUILD = {
+  file: "V310.1.705.59_ultra_v1.9T1_TEST1_fota.bin",
+  fileSha256: "596a28e67104ad74466bad5beff8eef00c402fe9c5e7829c8f6c414b0050344f",
+  headerSha256: "99d20bd4a277c9b6bdfc401fee69d8c0fec886afd7dc79af91b0847ed8fa85ef",
+  cm4Sha256: "5c08ce347a9c441f68b3dd33b4c88236712227f85cfd6ff09d1bee4b6e889e0a",
+  rofsSha256: S705_ULTRA_V170_BUILD.rofsSha256,
+} as const;
+
+/**
+ * ULTRA v1.9.0 for Pro 2 V5.3 TB (S705): `S705_ULTRA_V190_TEST1_BUILD` with its final version text. Code, DSP
+ * and sounds are the same bit for bit. The earbuds report `V310.1.705.59.ULTRA.v1.9.0`. One owner runs
+ * it (#76), first as Test 1 and since 2026-12-28 this very file.
+ */
+export const S705_ULTRA_V190_BUILD = {
+  file: "V310.1.705.59_ultra_v1.9.0_fota.bin",
+  fileSha256: "111d33475c1f503c7d0f7edac78993260f111855347c86abb21b3d6a2c34102c",
+  headerSha256: "be4794aba0573ad33123b38a7eb958229ef80850deb47cf5a82f6548512da559",
+  cm4Sha256: S705_ULTRA_V190_TEST1_BUILD.cm4Sha256,
+  rofsSha256: S705_ULTRA_V170_BUILD.rofsSha256,
+} as const;
+
+/**
+ * Second test build for nods on Pro 2 V5.3 TB (S705), next to `S705_ULTRA_V190_BUILD`: its code plus a third
+ * formula, "matched" (`82`), for pairs whose nods "upright" makes worse (#76). It rests on the assumption
+ * that iOS turns the turning rate by the head position, which only real pairs can confirm. The log line for
+ * the product number of a connected device, `0D 40`, is out to make room.
+ * The earbuds report `V310.1.705.59.ULTRA.v1.9T2`. The first real pair got no nod through with it on the left
+ * earbud, so it left the list again.
+ */
+export const S705_ULTRA_V190_TEST2_BUILD = {
+  file: "V310.1.705.59_ultra_v1.9T2_TEST2_fota.bin",
+  fileSha256: "6a228acf7449cdeba48e60a3e5831ce6dbe84b7044766c0ce445ee1904dc1722",
+  headerSha256: "e1800e0cf00d6f91c6944d74f443713097f79142df9d5c1f7907780106d33c90",
+  cm4Sha256: "9b8e5cd9d73cc7633dfec8359eb235a4d55e38f57b017bf0cf96de82987d64cd",
+  rofsSha256: S705_ULTRA_V170_BUILD.rofsSha256,
+} as const;
+
+/**
  * Measuring build for Pro 2 V5.3 TB (S705), next to `S705_ULTRA_V180_BUILD`: its code, plus a line `0D 44`
  * for every step of the connected devices. The two changes of `S705_ULTRA_V180_TEST9_BUILD` are in it too,
- * switched off until Studio switches them on one by one (`src/lib/twoDevices.ts`). It is there to find
+ * switched off until Studio switches them on one by one. It is there to find
  * out why switching goes wrong on real pairs (#80, #84), and will not become a release.
  * The earbuds report `V310.1.705.59.ULTRA.v1.8T10`. Never run on real earbuds when it was added.
  */
@@ -836,6 +883,22 @@ export const S705_ULTRA_V180_TEST10_BUILD = {
   fileSha256: "405baaaf0ac83f63a9c56f7a6540df54f6f8c3a54c8ddf8c29a95aee564b7a33",
   headerSha256: "a41cd777bedb5b02f9ec87e61f17059ef660dd558c63026fbf07f0ab6dce76fb",
   cm4Sha256: "6844a217aa661275d0e172d135b09eb121485513da4b56e7764a6e1996cea6bd",
+  rofsSha256: S705_ULTRA_V170_BUILD.rofsSha256,
+} as const;
+
+/**
+ * Test build for Pro 2 V5.3 TB (S705) in place of `S705_ULTRA_V180_TEST10_BUILD`, after what that one
+ * measured (#84): v1.8.0 with a longer line `0D 44` and two repairs for two devices, both off until Studio
+ * switches them on (`src/lib/twoDevices.ts`). For room it lost the Apple TV level of
+ * `S705_ULTRA_V180_TEST5_BUILD`, so an Apple TV behaves as with `S705_ULTRA_V180_TEST4_BUILD`. It will not
+ * become a release as it is. The earbuds report `V310.1.705.59.ULTRA.v1.8T11`. Never run on real earbuds
+ * when it was added.
+ */
+export const S705_ULTRA_V180_TEST11_BUILD = {
+  file: "V310.1.705.59_ultra_v1.8T11_TEST11_fota.bin",
+  fileSha256: "a110f0246088fe882d66a9cbc9ec9ee5d3dda2c04ab3b47d80a16d52d5633287",
+  headerSha256: "0c866fdc7e314d60280e48bd059c165b6b854e66015dcd19805f24d33eb66d11",
+  cm4Sha256: "bd42fcf486f3b589b8fad1bb27a7ff37a894000d53e869d312f31e2691a99aa3",
   rofsSha256: S705_ULTRA_V170_BUILD.rofsSha256,
 } as const;
 
@@ -873,40 +936,14 @@ const V170_CHIMES: CommunityFirmwareEntry["chimePreviews"] = [
 
 export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
   {
-    id: "s705-705.59-ultra",
+    id: "s705-705.59-ultra-v180",
     modelId: "pro2-v53-tb",
-    version: "V310.1.705.59.ULTRA.v1.7.0 (iCloud Connect + Popup + Quieter Chimes)",
+    version: "V310.1.705.59.ULTRA.v1.8.0 (iCloud Connect + Recording + Apple TV Volume)",
     chip: "AB1571AM_Earbuds",
     channel: "community-mod",
     recommended: true,
-    sha256: S705_ULTRA_V170_BUILD.headerSha256,
-    activePartitions: {
-      cm4: {
-        addr: 0x001ca000,
-        length: 0x00195000,
-        sha256: S705_ULTRA_V170_BUILD.cm4Sha256,
-      },
-      rofs: {
-        addr: 0x0046f000,
-        length: 0x00032000,
-        sha256: S705_ULTRA_V170_BUILD.rofsSha256,
-      },
-    },
-    bundledUrl: `./firmware/${S705_ULTRA_V170_BUILD.file}?v=${S705_ULTRA_V170_BUILD.headerSha256.slice(0, 8)}`,
-    chimePreviews: V170_CHIMES,
-    benefits: ["icloud", "popup", "chimesRingOut", "volumeTicks"],
-  },
-  {
-    id: "s705-705.59-ultra-v180",
-    modelId: "pro2-v53-tb",
-    version: "V310.1.705.59.ULTRA.v1.8.0 (ULTRA v1.8.0 · finished, not yet confirmed)",
-    chip: "AB1571AM_Earbuds",
-    channel: "community-mod",
-    experimental: true,
-    tester: { fromVersions: ["310.1.705.59"] },
-    // The code of Test 5, which two owners run (#76, #80, #84). It stays here until one of them has
-    // installed this very file, called with it and gone back to v1.7.0 once.
-    advisories: ["testerBuildOne"],
+    // The code of Test 5. Two owners installed this very file, 2026-12-27 (#88, #80): calls and dictation work,
+    // both earbuds show it, and the way back to v1.7.0 and forward again was tried once.
     sha256: S705_ULTRA_V180_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -922,7 +959,31 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     },
     bundledUrl: `./firmware/${S705_ULTRA_V180_BUILD.file}?v=${S705_ULTRA_V180_BUILD.headerSha256.slice(0, 8)}`,
     chimePreviews: V170_CHIMES,
-    benefits: ["appleTvVolume", "recordsAtOnce", "appleModeRepair", "twoAppleDevices"],
+    benefits: ["icloud", "recordsWell", "appleTvFollows", "chimesRingOut"],
+  },
+  {
+    id: "s705-705.59-ultra",
+    modelId: "pro2-v53-tb",
+    version: "V310.1.705.59.ULTRA.v1.7.0 (Previous release · Rollback)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    advisories: ["previousRelease"],
+    sha256: S705_ULTRA_V170_BUILD.headerSha256,
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x00195000,
+        sha256: S705_ULTRA_V170_BUILD.cm4Sha256,
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256: S705_ULTRA_V170_BUILD.rofsSha256,
+      },
+    },
+    bundledUrl: `./firmware/${S705_ULTRA_V170_BUILD.file}?v=${S705_ULTRA_V170_BUILD.headerSha256.slice(0, 8)}`,
+    chimePreviews: V170_CHIMES,
+    benefits: ["previousUltra", "icloud", "popup", "chimesRingOut"],
   },
   {
     id: "s705-705.59-ultra-v180t5-tester",
@@ -981,6 +1042,90 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     benefits: ["playTakesOver", "appleTvVolume", "recordsAtOnce", "twoAppleDevices"],
   },
   {
+    id: "s705-705.59-ultra-v190",
+    modelId: "pro2-v53-tb",
+    version: "V310.1.705.59.ULTRA.v1.9.0 (Nod correction)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["310.1.705.59"] },
+    // One owner, 2026-12-28 (#76, 8134455371, AR-39VP9D): installed, saved in both, nods. On a second pair the upright
+    // correction makes nods worse, so it doesn't take v1.8.0's place.
+    advisories: ["testerBuildOne"],
+    sha256: S705_ULTRA_V190_BUILD.headerSha256,
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x00195000,
+        sha256: S705_ULTRA_V190_BUILD.cm4Sha256,
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256: S705_ULTRA_V190_BUILD.rofsSha256,
+      },
+    },
+    bundledUrl: `./firmware/${S705_ULTRA_V190_BUILD.file}?v=${S705_ULTRA_V190_BUILD.headerSha256.slice(0, 8)}`,
+    chimePreviews: V170_CHIMES,
+    benefits: ["nodCorrection", "nodsKept", "recordsWell", "appleTvFollows"],
+  },
+  {
+    id: "s705-705.59-ultra-v190t2-tester",
+    modelId: "pro2-v53-tb",
+    version: "V310.1.705.59.ULTRA.v1.9T2 (Nod correction · Test 2)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["310.1.705.59"] },
+    // One owner, 2026-12-28 (#76, 8136366221, AR-3NGRCT): 0 of 10 nods with "matched" on the left earbud.
+    advisories: ["testerBuildOne"],
+    supersededBy: "s705-705.59-ultra-v190",
+    sha256: S705_ULTRA_V190_TEST2_BUILD.headerSha256,
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x00195000,
+        sha256: S705_ULTRA_V190_TEST2_BUILD.cm4Sha256,
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256: S705_ULTRA_V190_TEST2_BUILD.rofsSha256,
+      },
+    },
+    bundledUrl: `./firmware/${S705_ULTRA_V190_TEST2_BUILD.file}?v=${S705_ULTRA_V190_TEST2_BUILD.headerSha256.slice(0, 8)}`,
+    chimePreviews: V170_CHIMES,
+    benefits: ["nodCorrection", "recordsWell", "appleTvFollows"],
+  },
+  {
+    id: "s705-705.59-ultra-v190t1-tester",
+    modelId: "pro2-v53-tb",
+    version: "V310.1.705.59.ULTRA.v1.9T1 (ULTRA v1.9.0 · Test 1)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["310.1.705.59"] },
+    // One owner, 2026-12-27 (#76, 8122484771, AR-9YZM23): saved in both, and nods work after the case without Studio.
+    advisories: ["testerBuildOne"],
+    supersededBy: "s705-705.59-ultra-v190",
+    sha256: S705_ULTRA_V190_TEST1_BUILD.headerSha256,
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x00195000,
+        sha256: S705_ULTRA_V190_TEST1_BUILD.cm4Sha256,
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256: S705_ULTRA_V190_TEST1_BUILD.rofsSha256,
+      },
+    },
+    bundledUrl: `./firmware/${S705_ULTRA_V190_TEST1_BUILD.file}?v=${S705_ULTRA_V190_TEST1_BUILD.headerSha256.slice(0, 8)}`,
+    chimePreviews: V170_CHIMES,
+    benefits: ["nodCorrection", "nodsKept", "recordsWell", "appleTvFollows"],
+  },
+  {
     id: "s705-705.59-ultra-v180t8-tester",
     modelId: "pro2-v53-tb",
     version: "V310.1.705.59.ULTRA.v1.8T8 (ULTRA v1.8.0 · Test 8)",
@@ -988,7 +1133,9 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     channel: "community-mod",
     experimental: true,
     tester: { fromVersions: ["310.1.705.59"] },
-    advisories: ["testerBuild"],
+    // One owner, 2026-12-27 (#76, 8118131940): natural nods and shakes count, upright on and left -35.
+    advisories: ["testerBuildOne"],
+    supersededBy: "s705-705.59-ultra-v190",
     sha256: S705_ULTRA_V180_TEST8_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -1007,6 +1154,33 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     benefits: ["nodCorrection", "appleTvVolume", "recordsAtOnce", "twoAppleDevices"],
   },
   {
+    id: "s705-705.59-ultra-v180t11-tester",
+    modelId: "pro2-v53-tb",
+    version: "V310.1.705.59.ULTRA.v1.8T11 (ULTRA v1.8.0 · Test 11)",
+    chip: "AB1571AM_Earbuds",
+    channel: "community-mod",
+    experimental: true,
+    tester: { fromVersions: ["310.1.705.59"] },
+    // One owner, 2026-12-28 (#84, 8135660751): rounds 1 and 4 with an iPhone and a Windows PC, no line lost.
+    advisories: ["testerBuildOne", "appleTvFullVolume"],
+    sha256: S705_ULTRA_V180_TEST11_BUILD.headerSha256,
+    activePartitions: {
+      cm4: {
+        addr: 0x001ca000,
+        length: 0x00195000,
+        sha256: S705_ULTRA_V180_TEST11_BUILD.cm4Sha256,
+      },
+      rofs: {
+        addr: 0x0046f000,
+        length: 0x00032000,
+        sha256: S705_ULTRA_V180_TEST11_BUILD.rofsSha256,
+      },
+    },
+    bundledUrl: `./firmware/${S705_ULTRA_V180_TEST11_BUILD.file}?v=${S705_ULTRA_V180_TEST11_BUILD.headerSha256.slice(0, 8)}`,
+    chimePreviews: V170_CHIMES,
+    benefits: ["twoDevicesLog", "appleTvVolume", "recordsAtOnce", "twoAppleDevices"],
+  },
+  {
     id: "s705-705.59-ultra-v180t10-tester",
     modelId: "pro2-v53-tb",
     version: "V310.1.705.59.ULTRA.v1.8T10 (ULTRA v1.8.0 · Test 10)",
@@ -1014,7 +1188,9 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     channel: "community-mod",
     experimental: true,
     tester: { fromVersions: ["310.1.705.59"] },
-    advisories: ["testerBuild"],
+    // One owner, 2026-12-27 (#84, 8126619922, AR-PA8DBR): all four rounds, no line lost.
+    advisories: ["testerBuildOne"],
+    supersededBy: "s705-705.59-ultra-v180t11-tester",
     sha256: S705_ULTRA_V180_TEST10_BUILD.headerSha256,
     activePartitions: {
       cm4: {
@@ -1175,7 +1351,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
   {
     id: "s705-705.59-ultra-v150",
     modelId: "pro2-v53-tb",
-    version: "V310.1.705.59.ULTRA.v1.5.0 (Previous release · Rollback)",
+    version: "V310.1.705.59.ULTRA.v1.5.0 (Older release · Rollback)",
     chip: "AB1571AM_Earbuds",
     channel: "community-mod",
     advisories: ["previousRelease"],
@@ -1208,7 +1384,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
       { chime: "volumeMax", url: "./chimes/ultra/YFY_NT_Slide_max.mp3?v=82edc4e2" },
       { chime: "volumeMin", url: "./chimes/ultra/YFY_NT_Slide_min.mp3?v=82edc4e2" },
     ],
-    benefits: ["previousUltra", "icloud", "popup"],
+    benefits: ["icloud", "popup"],
   },
   {
     id: "s705-705.59-official",
@@ -1879,7 +2055,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
   },
   {
     // The other board of this model. An update erases its sounds, so `src/s52` installs this one
-    // and puts them back. It worked on two pairs, from .128 (#78, AR-4GN8W4).
+    // and puts them back. It worked on two pairs from .128 and one from .11 (#78).
     id: "s52-52.128-ios27-tester",
     modelId: "pro2-v52-tb",
     targetProject: "S52",

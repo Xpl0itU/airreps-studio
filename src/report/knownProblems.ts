@@ -121,6 +121,14 @@ export const KNOWN_PROBLEMS: readonly KnownProblem[] = [
       cannotConnect(f) && f.os === "ios" && lastTryWas(f, ["ble-connect", "ble-nothing-found"], "webbluetooth"),
   },
   {
+    id: "iphone-silent",
+    title: "reports2.known.silent.title",
+    body: "connect2.iosSilentSummary",
+    steps: ["guide.iosHrComputer", "reports2.known.useComputer"],
+    issue: 60,
+    matches: (f) => cannotConnect(f) && f.os === "ios" && lastTryWas(f, ["handshake"], "webbluetooth"),
+  },
+  {
     id: "browser-without-bluetooth",
     title: "reports2.known.browser.title",
     body: "reports2.known.browser.body",
@@ -205,6 +213,15 @@ export const KNOWN_PROBLEMS: readonly KnownProblem[] = [
       NOT_MAC_OR_IPHONE.includes(f.os) &&
       f.diagnostics.platform.webSerial &&
       lastTryWas(f, ["picker-dismissed", "ble-connect", "ble-no-service"], "webbluetooth"),
+  },
+  {
+    id: "not-in-list-windows",
+    title: "reports2.known.notInList.title",
+    body: "reports2.known.notInList.body",
+    steps: ["reports2.known.pairFirst", "guide.winOthers", "reports2.known.otherChip"],
+    goTo: TO_CONNECT,
+    issue: 104,
+    matches: (f) => cannotConnect(f) && f.os === "windows" && lastTryWas(f, ["picker-dismissed"], "webserial"),
   },
   {
     id: "not-in-list",

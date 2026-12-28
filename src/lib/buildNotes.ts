@@ -168,28 +168,205 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
       },
     ],
   },
-  "s705-705.59-ultra-v180t8-tester": {
+  "s705-705.59-ultra-v190": {
     notes:
-      "Test build only for people whose iPhone doesn't recognise their nods. If nodding works for you, take v1.8.0 instead. It is Test 5, which has the same code as v1.8.0 and runs on the earbuds of two owners, plus a correction for nods and shakes that you switch on and set in Studio. Until you do, everything is as in Test 5. It is not a candidate for the final v1.8.0. Nobody has run it on real earbuds yet. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.8.0, v1.7.0 or the official firmware.",
+      "Test build only for people whose iPhone doesn't recognise their nods, also while they sit still. If most of your nods count, take v1.8.0 instead: on a second real pair the correction made nods worse. It is v1.8.0 plus a correction for nods and shakes, which the earbuds keep, also in the case. It works on one real pair: natural nods and shakes count with both earbuds, also after a stay in the case and without Studio. That pair has the upright correction off and an angle for each earbud, -35 on the left and +15 on the right. Its code is that of Test 1, bit for bit. Everything is off until you set it in Studio. Sounds and noise cancelling are the same as in v1.8.0. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.8.0, v1.7.0 or the official firmware.",
     features: [
-      "Everything in ULTRA v1.8.0 Test 5",
-      "Lets you correct nods that your iPhone doesn't recognise (untested)",
+      "Everything in ULTRA v1.8.0",
+      "Lets you correct nods that your iPhone doesn't recognise (works on one real pair)",
+      "Keeps that correction in the earbuds, also in the case (works on one real pair)",
     ],
     releaseNotes: [
       {
         title: "What is new",
         items: [
-          "On some pairs a straight nod is not recognised, but a slanted one is, and each earbud needs a different slant. This build can turn the head movement that the earbuds send to the iPhone, so that a straight nod should count.",
+          "On some pairs a straight nod is not recognised, but a slanted one is. This version can turn the head movement that the earbuds send to the iPhone, so that a straight nod counts.",
+          "Press Save in the earbuds, and both keep it. After the case nods work at once, without Studio.",
+          "An earbud that was in the case while you saved should get it from the other one later. Nobody has tried that yet.",
+          "Everything is off until you set it in Studio, under Device, Advanced Lab, Head gestures test. Until then nothing is saved, and the iPhone gets the same head movement as with v1.8.0.",
+          "Everything off also removes what was saved. Do that with both earbuds out of the case before you give them away: Forget This Device and the button on the case don't remove it.",
+          "A firmware update resets it, also the one from Test 1 to this version. Studio remembers your values and sends them again when the earbuds connect. Then press Save in the earbuds once more.",
+        ],
+      },
+      {
+        title: "What the first owner found with Test 1 (#76)",
+        items: [
+          "The same pair runs this final version too: the update went through, and both earbuds have saved the correction. The values had to be set by hand that time, because Studio didn't know them in that browser. From Studio 2.4.2 on it reads them from the earbuds before an update.",
+          "The update went fine, and Studio sent the values again by itself.",
+          "What was saved in both earbuds is still there after 10 seconds in the case, and nods and shakes count at once, with Studio closed.",
+          "What works for this pair, with one earbud in or both: the upright correction off, -35 on the left and +15 on the right. Both nods and shakes count.",
+          "The upright correction alone works on the right earbud. On the left one it makes nods fail, and together with -35 it makes shakes fail. We noticed that late: only one earbud sends the movement, and with both in it was the right one.",
+          "Your pair can sit in the ear differently, so your angles may be others. We'd like to know which ones you end up with.",
+          "That is while standing or sitting. With Test 8, 8 to 9 of 10 counted while walking, and nods rarely did while running. The iPhone decides what is a nod, and it gets every step too.",
+          "Music with head tracking sounds right. To this owner it even follows the head better than before.",
+        ],
+      },
+      {
+        title: "What the second owner found with Test 1 (#76)",
+        items: [
+          "It isn't for every pair. Here 7 to 8 of 10 nods counted without a correction, and only 3 to 4 of 10 with the upright correction. That was the left earbud too.",
+          "So leave everything off if most of your nods count while you sit still. If the upright correction makes it worse, switch it off again. Nods that get lost only while walking are not what this corrects.",
+        ],
+      },
+      {
+        title: "From v1.8.0, and confirmed on real earbuds with it",
+        items: [
+          "On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality, and dictation with the keyboard works.",
+          "The volume of an Apple TV follows its remote and your swipes, and stays.",
+        ],
+      },
+      {
+        title: "Please check",
+        items: [
+          "Both earbuds show ULTRA.v1.9.0 in Studio after the update.",
+          "With both earbuds in, open Device, Advanced Lab in Studio. If you had values with Test 1 or Test 8, Studio has sent them already. If not, test one earbud at a time. Leave the upright correction off and set an angle: -35 on the left and +15 on the right are good values to start with. Then try 10 degrees more and 10 less.",
+          "If no angle works, set it to 0 and try the upright correction. It counts for both earbuds, so check the other one too.",
+          "Let your iPhone ring, or open Head Gestures in the settings of the earbuds. Nod and shake a few times. If that works, press Save in the earbuds. Studio should say that both have saved it.",
+          "Close Studio. Put both earbuds in the case for 10 seconds and take them out again. Do nods still work?",
+          "Open Studio again. It should still say that both have saved it.",
+          "Listen to music with head tracking for a moment, if you use that. Does it sound as usual?",
+          "Make one call. Does the other side hear you as before?",
+          "At the end press Everything off, if you want to go back to how it was. Then Send your result: what worked, and what Studio said about saving. The log comes with it.",
+        ],
+      },
+      {
+        title: "Stop and go back if",
+        items: [
+          "an earbud restarts or doesn't start, head gestures get worse and stay so after Everything off, a call loses the microphone, or a device no longer connects.",
+        ],
+      },
+    ],
+  },
+  "s705-705.59-ultra-v190t2-tester": {
+    notes:
+      "Test build that is no longer in the list. It is ULTRA v1.9.0 plus a third choice, the matched correction, which was meant to work for every pair without an angle. It doesn't: on the first real pair no nod counted with the left earbud (#76). Take v1.9.0 instead, it is the same without that choice. Everything is off until you set it in Studio. Sounds and noise cancelling are the same as in v1.8.0. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.9.0, v1.8.0, v1.7.0 or the official firmware.",
+    features: [
+      "Everything in ULTRA v1.8.0 and v1.9.0",
+      "Lets you correct nods that your iPhone doesn't recognise (v1.9.0 does that on one real pair)",
+      "Adds the matched correction (works on one right earbud, fails on the left one)",
+    ],
+    releaseNotes: [
+      {
+        title: "What is new",
+        items: [
+          "The earbuds send the iPhone two things: how your head is held, and how fast it turns. The upright correction puts the second one straight. If the iPhone then turns it by the first, it ends up slanted again. The matched correction allows for that.",
+          "It needs no angle, so Studio sets both to 0° when you choose it.",
+          "It is off until you choose it in Studio, under Device, Advanced Lab, Head gestures test. The earbuds can keep it like the upright one: press Save in the earbuds.",
+          "Until you choose something, the iPhone gets the same head movement as with v1.8.0.",
+          "A firmware update resets what the earbuds have saved, also one from v1.9.0 to this version or back.",
+        ],
+      },
+      {
+        title: "What the first owner found (#76)",
+        items: [
+          "Left earbud, matched correction: 0 of 10 straight nods, although Studio said On and working. With the right earbud nods and shakes counted.",
+          "So the idea behind it is wrong, or it is wrong for the left earbud. Nobody needs to test it any more.",
+        ],
+      },
+      {
+        title: "From v1.8.0, and confirmed on real earbuds with it",
+        items: [
+          "On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality, and dictation with the keyboard works.",
+          "The volume of an Apple TV follows its remote and your swipes, and stays.",
+        ],
+      },
+      {
+        title: "Stop and go back if",
+        items: [
+          "an earbud restarts or doesn't start, head gestures get worse and stay so after Everything off, a call loses the microphone, or a device no longer connects.",
+        ],
+      },
+    ],
+  },
+  "s705-705.59-ultra-v190t1-tester": {
+    notes:
+      "Test build only for people whose iPhone doesn't recognise their nods, also while they sit still. If most of your nods count, take v1.8.0 instead: on a second real pair the correction made nods worse. It is v1.8.0 plus the correction for nods and shakes from Test 8, which the earbuds can now keep, also in the case. It works on one real pair: natural nods and shakes count with both earbuds, also after a stay in the case and without Studio. ULTRA v1.9.0 has the same code and takes its place. Everything is off until you set it in Studio. Sounds and noise cancelling are the same as in v1.8.0. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.8.0, v1.7.0 or the official firmware.",
+    features: [
+      "Everything in ULTRA v1.8.0",
+      "Lets you correct nods that your iPhone doesn't recognise (works on one real pair)",
+      "Keeps that correction in the earbuds, also in the case (works on one real pair)",
+    ],
+    releaseNotes: [
+      {
+        title: "What is new",
+        items: [
+          "On some pairs a straight nod is not recognised, but a slanted one is. This build can turn the head movement that the earbuds send to the iPhone, so that a straight nod counts. It does that the same way as Test 8.",
+          "New: press Save in the earbuds, and both keep it. After the case nods work at once, without Studio.",
+          "An earbud that was in the case while you saved should get it from the other one later. Nobody has tried that yet.",
+          "Everything is off until you set it in Studio, under Device, Advanced Lab, Head gestures test. Until then nothing is saved, and the iPhone gets the same head movement as with v1.8.0.",
+          "Everything off also removes what was saved. Do that with both earbuds out of the case before you give them away: Forget This Device and the button on the case don't remove it.",
+          "A firmware update resets it, also one to this same version. Studio remembers your values and sends them again when the earbuds connect. Then press Save in the earbuds once more.",
+        ],
+      },
+      {
+        title: "What the first owner found (#76)",
+        items: [
+          "The update from Test 8 went fine, and Studio sent the values again by itself.",
+          "Upright correction on and -35 on the left, saved in both earbuds: after 10 seconds in the case, with Studio closed, nods and shakes count at once.",
+          "The right earbud needed only the upright correction. Your pair can sit in the ear differently, so your angle may be another one. We'd like to know which one you end up with.",
+          "That is while standing or sitting. With Test 8, 8 to 9 of 10 counted while walking, and nods rarely did while running. The iPhone decides what is a nod, and it gets every step too.",
+          "Music with head tracking sounds right. To this owner it even follows the head better than before.",
+        ],
+      },
+      {
+        title: "What the second owner found (#76)",
+        items: [
+          "It isn't for every pair. Here 7 to 8 of 10 nods counted without a correction, and only 3 to 4 of 10 with the upright correction. The earbuds had the direction right already.",
+          "So leave everything off if most of your nods count while you sit still. If the upright correction makes it worse, switch it off again. Nods that get lost only while walking are not what this corrects.",
+        ],
+      },
+      {
+        title: "From v1.8.0, and confirmed on real earbuds with it",
+        items: [
+          "On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality, and dictation with the keyboard works.",
+          "The volume of an Apple TV follows its remote and your swipes, and stays.",
+        ],
+      },
+      {
+        title: "Please check",
+        items: [
+          "Both earbuds show ULTRA.v1.9T1 in Studio after the update.",
+          "With both earbuds in, open Device, Advanced Lab in Studio. If you had values with Test 8, Studio has sent them already. If not, switch the upright correction on, and only if one earbud needs more, set its angle.",
+          "Let your iPhone ring, or open Head Gestures in the settings of the earbuds. Nod and shake a few times. If that works, press Save in the earbuds. Studio should say that both have saved it.",
+          "Close Studio. Put both earbuds in the case for 10 seconds and take them out again. Do nods still work?",
+          "Open Studio again. It should still say that both have saved it.",
+          "Listen to music with head tracking for a moment, if you use that. Does it sound as usual?",
+          "At the end press Everything off, if you want to go back to how it was. Then Send your result: what worked, and what Studio said about saving. The log comes with it.",
+        ],
+      },
+      {
+        title: "Stop and go back if",
+        items: [
+          "an earbud restarts or doesn't start, head gestures get worse and stay so after Everything off, a call loses the microphone, or a device no longer connects.",
+        ],
+      },
+    ],
+  },
+  "s705-705.59-ultra-v180t8-tester": {
+    notes:
+      "Test build only for people whose iPhone doesn't recognise their nods. If nodding works for you, take v1.8.0 instead. It is Test 5, which has the same code as v1.8.0 and runs on the earbuds of two owners, plus a correction for nods and shakes that you switch on and set in Studio. Until you do, everything is as in Test 5. It works on one real pair: natural nods and shakes now count with both earbuds, where only slanted nods did before. The earbuds forget the correction in the case, so it is still a test. ULTRA v1.9.0 corrects the same way and keeps it, so take that one. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.8.0, v1.7.0 or the official firmware.",
+    features: [
+      "Everything in ULTRA v1.8.0 Test 5",
+      "Lets you correct nods that your iPhone doesn't recognise (works on one real pair)",
+    ],
+    releaseNotes: [
+      {
+        title: "What is new",
+        items: [
+          "On some pairs a straight nod is not recognised, but a slanted one is, and each earbud needs a different slant. This build can turn the head movement that the earbuds send to the iPhone, so that a straight nod counts.",
           "Upright correction: the earbuds work out for themselves how they sit, also when you turn the stem forward. You set nothing.",
           "An angle for each earbud, from -60 to +60 degrees in steps of 5. It is the direction in which a nod works today: with a clock in front of your face, 12:30 to 6:30 is +15, and 10:30 to 4:30 is -45.",
           "Everything is off until you switch it on in Studio, under Device, Advanced Lab, Head gestures test. The earbuds forget it in the case. Studio remembers it and sends it again when they connect.",
         ],
       },
       {
-        title: "What nobody knows yet",
+        title: "What the first owner found (#76)",
         items: [
-          "How the iPhone reads the movement. If the upright correction fixes one earbud but not the other, the angle is the better way.",
-          "Whether plus and minus are the right way round. If an angle makes it worse, try the same number with the other sign once.",
+          "Right earbud: the upright correction alone was enough. One small nod or shake counts, also with the head turned to the side.",
+          "Left earbud: with the upright correction alone, nods still failed and shakes worked. An angle of -35 solved that.",
+          "Both earbuds in, upright correction on and -35 on the left: nods and shakes count at once.",
+          "That is while standing or sitting. While walking, 8 to 9 of 10 count. While running, nods rarely do. The iPhone decides what is a nod, and it gets every step too.",
+          "Another pair can sit in the ear differently, so your angle may be another one. We'd like to know which one you end up with.",
         ],
       },
       {
@@ -207,7 +384,8 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
           "Test one earbud at a time and leave the other in the case. On the iPhone, open Head Gestures in the settings of the earbuds, or let someone call you. In Studio, open Device, Advanced Lab.",
           "First the upright correction: switch it on, then nod and shake ten times each, straight and gently. Then the same with the stem turned forward.",
           "Change to the other earbud, press Send again, and do the same. If both work now, you are done.",
-          "If not, switch the upright correction off and set the angles. Good values to start with are +15 on the right and -35 on the left. Then try 10 degrees more and 10 less.",
+          "If one of them doesn't, leave the upright correction on and set an angle for that earbud. Good values to start with are -35 on the left and +15 on the right. Then try 10 degrees more and 10 less. If it gets worse, try the same number with the other sign once.",
+          "At last with both earbuds in.",
           "At the end press Ask the earbuds, then Send your result. Say what worked on which side: how many of ten nods and of ten shakes. The log comes with it.",
         ],
       },
@@ -221,17 +399,19 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
   },
   "s705-705.59-ultra-v180": {
     notes:
-      "Test build, but the last one: this is the finished ULTRA v1.8.0. Its code is that of Test 5, bit for bit, which two owners run. When one of them has installed this very file, it takes the place of v1.7.0. New since v1.7.0: recording works on the iPhone, and an Apple TV can control the volume. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.7.0 or the official firmware.",
+      "ULTRA v1.8.0 for Pro 2 V5.3 TB (S705): everything in v1.7.0, plus recording and dictation on the iPhone, and an Apple TV can control the volume. Three owners run this code, and two of them installed this very file. Sounds and noise cancelling are the same as in v1.7.0. Flashing resets the earbuds' name and settings to defaults; pairing stays. If recording or dictation doesn't work afterwards, forget the earbuds on the iPhone and pair them again. v1.7.0 stays in the catalog if you want to go back.",
     features: [
       "Voice Memos, Notes and Messages on the iPhone record from the first second",
+      "Dictation with the iPhone's keyboard works",
       "The volume of an Apple TV follows its remote and your swipes, and stays",
-      "Everything in ULTRA v1.7.0",
+      "Everything in ULTRA v1.7.0: iCloud Connect, popup, quieter chimes, volume ticks",
     ],
     releaseNotes: [
       {
-        title: "New since v1.7.0, and seen on real earbuds",
+        title: "New since v1.7.0, and confirmed on real earbuds",
         items: [
           "Recording on the iPhone: Messages, Voice Memos and Notes record from the first second, in call quality. With v1.7.0, Voice Memos recorded nothing and Messages only started after 5 seconds.",
+          "Dictation with the iPhone's keyboard works, for two owners after they had forgotten the earbuds on the iPhone and paired them again. With v1.7.0, no text appeared.",
           "Recording on a Mac: Voice Memos and Notes can record. For the one owner who tried it, that only worked every time after forgetting the earbuds on the Mac and pairing them again. Messages on a Mac still doesn't record.",
           "Apple TV: the volume follows the remote and your swipes, and it stays. With v1.7.0 an Apple TV always played at full volume. If you put one earbud in the case, the other one plays on, just as loud.",
           "Conversation Awareness: if you change it on the iPhone, Studio shows it.",
@@ -247,31 +427,26 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
       {
         title: "Good to know",
         items: [
+          "If recording or dictation fails after the update, forget the earbuds on that device and pair them again.",
           "An Apple TV starts at about half volume while the earbuds don't know its level yet, also after a night in the case.",
-          "If recording still fails after the update, forget the earbuds on that device and pair them again.",
           "The earbuds hold three devices at the same time. When a fourth one connects, they disconnect another, often the Apple TV. It is the same with the official firmware.",
         ],
       },
       {
         title: "Not better than before",
         items: [
-          "Switching between two devices: the device that starts last gets the sound. When a PC or Mac has taken over and you press play on the iPhone again, the iPhone can stay silent until about 10 seconds after the other device has stopped. The official firmware does that too. Test 9 tried to change that, but made switching between an iPhone and a Mac worse.",
-          "Nodding: the iPhone gets head movement more often, but that has not made straight nods count for everyone.",
+          "Switching between two devices: the device that starts last gets the sound. When a PC or Mac has taken over and you press play on the iPhone again too early, the iPhone can stay silent until about 10 seconds after the other device has stopped. What helps: wait about 10 seconds after a device was paused before you press play on it again. The official firmware does that too. Test 9 tried to change that, but made switching between an iPhone and a Mac worse.",
+          "Nodding: the iPhone gets head movement more often, but that has not made straight nods count for everyone. If yours don't, Test 1 of v1.9.0 can correct that.",
           "Personalized Volume, Pause Media When Falling Asleep, the Ear Tip Fit Test and the Hearing Test don't work on these earbuds, with any firmware.",
         ],
       },
       {
-        title: "Please check",
+        title: "Install",
         items: [
-          "Both earbuds show ULTRA.v1.8.0 in Studio after the update. Then put them in the case for 10 seconds and take them out again.",
-          "Make one call: do both sides hear each other?",
-          "Go back to v1.7.0 once, look at both earbuds, then install v1.8.0 again. Tell us if both ways worked, and send your log.",
-        ],
-      },
-      {
-        title: "Stop and go back if",
-        items: [
-          "an earbud restarts or doesn't start, anything plays louder than before, a call loses the microphone, or a device no longer connects.",
+          "Installs on both earbuds in one go and checks each of them before it restarts them into V310.1.705.59.ULTRA.v1.8.0.",
+          "Flashing resets the earbuds' name and settings to defaults. Pairing and iCloud keys stay. Rename the earbuds afterwards if you want.",
+          "You can go back to v1.7.0 from this catalog at any time; the same reset applies. One owner did that, and then installed v1.8.0 again.",
+          "Only for the Pro 2 V5.3 TB (S705). Studio blocks it on the Pro 3 V7 TB (S865).",
         ],
       },
     ],
@@ -340,27 +515,90 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
       },
     ],
   },
+  "s705-705.59-ultra-v180t11-tester": {
+    notes:
+      "Test build only for people who use two devices and whom we asked for it on GitHub, in #84. It tries two repairs: one so that the other device is paused every time, one so that a silent earbud gets the sound back. One owner has run it, with an iPhone and a Windows PC. Neither repair had anything to do there, but the record shows why switching fails. A Mac is still missing. It takes the place of Test 10, and the page in Studio works with this one only. Both repairs are off until you choose a round in Studio, and until then it handles two devices just like v1.8.0. If we didn't ask you, take v1.8.0 instead. With an Apple TV the volume can jump to about 85 %, so don't use it with one. It will not become the next release as it is. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.8.0, v1.7.0 or the official firmware.",
+    features: [
+      "Everything in ULTRA v1.8.0, except that it doesn't remember the volume of an Apple TV",
+      "Records how two devices take turns, to find a fault",
+      "Two repairs for that, which you switch on in Studio (no effect with an iPhone and a Windows PC, not tried with a Mac yet)",
+    ],
+    releaseNotes: [
+      {
+        title: "What is new",
+        items: [
+          "Repair A: the earbuds only pause a device when they know that it plays. The device tells them, but only while they ask to be told, and the original firmware stops asking when that fails once. In Test 10 the earbuds never heard that a device plays, and this is the most likely reason. With repair A the earbuds ask again.",
+          "Repair B: the second earbud is handed from one device to the other. When that fails, the original firmware doesn't notice, and the earbud stays silent. With repair B the earbuds try again after about a second.",
+          "Both are off until you choose a round in Studio, under Device, Advanced Lab, Two devices test. The earbuds forget them in the case. Studio sends them again when they connect.",
+          "For every step of a connected device the earbuds send a line to Studio, now also what they ask a device and what it answers. There is no name and no address in these lines. Studio only gets them while it is connected.",
+        ],
+      },
+      {
+        title: "What the first owner found (#84)",
+        items: [
+          "Tried with an iPhone and a Windows PC on 28 December 2026. Both always told the earbuds that they play, so repair A had nothing to repair. Repair B never had to step in.",
+          "A paused device keeps its sound open for another 5 to 10 seconds, sometimes longer. Pressing play on it in that time did nothing, 11 times out of 11. After that the earbuds switched at once, every time. So wait about 10 seconds before you press play again.",
+          "A notification sound on the PC could start a video there again that the earbuds had paused before.",
+          "One earbud still stayed silent now and then, for one to five seconds.",
+        ],
+      },
+      {
+        title: "What nobody knows yet",
+        items: [
+          "If repair A helps with a Mac. In Test 10 a Mac and an iPhone never told the earbuds that they play.",
+          "If repair B works when it has to step in. So far that was only tested on a computer.",
+          "None of this makes an early press on play work. A next test build is meant to do that.",
+        ],
+      },
+      {
+        title: "From v1.8.0",
+        items: [
+          "On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality. If dictation on the iPhone's keyboard writes nothing, forget the earbuds on the iPhone and pair them again.",
+          "Not from v1.8.0 is the volume of an Apple TV: it follows, but a start can begin at full volume, and it goes back to about 85 % by itself.",
+        ],
+      },
+      {
+        title: "Please check",
+        items: [
+          "Both earbuds show ULTRA.v1.8T11 in Studio after the update. Then put them in the case for 10 seconds and take them out again.",
+          "Connect both devices to the earbuds and put both earbuds in. Connect Studio on the computer, open Device, Advanced Lab, Two devices test, and keep this page open.",
+          "Choose round 1 and do the three steps you see there. After each change press the button for what happened.",
+          "Then do the same in round 4. Rounds 2 and 3 help too, if you have the time.",
+          "If only one earbud plays, press that button at once, then touch nothing for 10 seconds.",
+          "At the end press Send the result. The record goes along with it.",
+        ],
+      },
+      {
+        title: "Stop and go back if",
+        items: [
+          "an earbud restarts or doesn't start, there is no sound with only one device either, a call comes late or loses the microphone, or a device no longer connects.",
+          "If music starts by itself, or a call or a video gets paused, choose round 1. That switches both repairs off.",
+        ],
+      },
+    ],
+  },
   "s705-705.59-ultra-v180t10-tester": {
     notes:
-      "Test build only for people we asked for it on GitHub, in #80 or #84. It doesn't fix anything. It measures: while two devices are connected, the earbuds write down every step, so that we can find out why a Mac doesn't pause, the sound stays away or one earbud stays silent. If we didn't ask you, take v1.8.0 instead. This build is v1.8.0 plus the measurement, and until you choose a round in Studio it handles two devices just like v1.8.0. It will not become the next release. Nobody has run it on real earbuds yet. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.8.0, v1.7.0 or the official firmware.",
+      "Test build only for people we asked for it on GitHub, in #80 or #84. It doesn't fix anything. It measures: while two devices are connected, the earbuds write down every step, so that we can find out why a Mac doesn't pause, the sound stays away or one earbud stays silent. If we didn't ask you, take v1.8.0 instead. This build is v1.8.0 plus the measurement, and it handles two devices just like v1.8.0. It will not become the next release. One owner has run all four rounds with an iPhone and a Mac. Test 11 takes its place, and the page in Studio now works with that one only. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.8.0, v1.7.0 or the official firmware.",
     features: [
       "Everything in ULTRA v1.8.0",
-      "Records how two devices take turns, to find a fault (untested)",
+      "Records how two devices take turns, to find a fault (works on one real pair)",
     ],
     releaseNotes: [
       {
         title: "What is new",
         items: [
           "For every step of a connected device the earbuds send a line to Studio: it starts or ends a sound, it says that it plays or pauses, it is told to pause, or you hear it now. There is no name and no address in these lines. Studio only gets them while it is connected.",
-          "The two changes from Test 9 can be switched one by one while the earbuds run. Change A: a device that waits and says that it plays again gets the sound at once. Change B: a device that makes a sound of its own is not told to go on with its old music afterwards.",
-          "Both are off until you choose a round in Studio, under Device, Advanced Lab, Two devices test. The earbuds forget them in the case. Studio sends them again when they connect.",
+          "The two changes from Test 9 could be switched one by one while the earbuds run. Change A: a device that waits and says that it plays again gets the sound at once. Change B: a device that makes a sound of its own is not told to go on with its old music afterwards.",
+          "Both are off after every start of the earbuds, and Studio no longer switches them on.",
         ],
       },
       {
-        title: "What nobody knows yet",
+        title: "What the first owner found (#84)",
         items: [
-          "What an iPhone, a Mac and a Windows PC really send while they take turns. That is what this build is for.",
-          "Which of the two changes made switching worse in Test 9.",
+          "iPhone and Mac: neither of them ever told the earbuds that it plays. That is why the other one is never told to pause.",
+          "So the two changes from Test 9 had nothing to act on, and all four rounds were alike.",
+          "Once one earbud stayed silent for almost a minute, because it was not handed over to the device with the sound. It came back by itself.",
         ],
       },
       {
@@ -369,17 +607,6 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
           "The earbuds follow the volume of an Apple TV and remember it. While they don't know it yet, also after a night in the case, an Apple TV starts at about half.",
           "On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality. If dictation on the iPhone's keyboard writes nothing, forget the earbuds on the iPhone and pair them again.",
           "Only tested on a computer: Apple mode switches itself on once if that is why the iPhone shows no model or serial number, and an iPhone and a Mac can connect at the same moment.",
-        ],
-      },
-      {
-        title: "Please check",
-        items: [
-          "Both earbuds show ULTRA.v1.8T10 in Studio after the update. Then put them in the case for 10 seconds and take them out again.",
-          "Connect both devices to the earbuds and put both earbuds in. Connect Studio on the computer, open Device, Advanced Lab, Two devices test, and keep this page open.",
-          "Choose round 1 and do the five steps you see there. After each step press the button for what you heard.",
-          "Then do the same five steps in round 4. Rounds 2 and 3 help too, if you have the time.",
-          "If only one earbud plays, press that button at once, before you touch anything else.",
-          "At the end press Send the result. The measurement goes along with it.",
         ],
       },
       {
@@ -1380,18 +1607,19 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
     ],
     releaseNotes: [
       {
-        title: "What one owner found (#78)",
+        title: "What three owners found (#78)",
         items: [
-          "Started from 130.6.52.128, on a Windows computer. Both earbuds took the update at the first try, in 11 minutes.",
-          "All chimes were written back in 6 minutes. A comparison found no difference to the maker's file, and the chime plays in both ears.",
-          "The earbuds pair and play with an iPhone 17 Pro Max on iOS 27.2.1.",
+          "All three pairs run it, on both earbuds. They pair and play with an iPhone on iOS 27, and the connection chime plays in both ears.",
+          "Two started from 130.6.52.128, one from 130.6.52.11. All used a Windows computer.",
+          "Installing took 5 to 11 minutes, the chimes 2 to 6. Every part of the chimes matches the maker's file afterwards.",
+          "On one pair an earbud refused the last step at the first try. Nothing was installed, and the second try finished within seconds, because both copies were already there.",
         ],
       },
       {
         title: "Not confirmed yet",
         items: [
-          "Nobody has started from 130.6.52.29 or 130.6.52.11.",
-          "Nobody has gone on after an update that was cut off.",
+          "Nobody has started from 130.6.52.29.",
+          "Nobody has gone on after the connection was lost in the middle of the update.",
           "Nobody has put chimes back that were lost to an earlier update.",
           "Nobody has done it from an Android phone.",
         ],

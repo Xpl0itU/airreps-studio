@@ -79,7 +79,7 @@ export const IT: Dictionary = {
   "connect.browseFirmware": "Sfoglia firmware",
   "connect.readyInBrowser": "Funziona in questo browser. Niente da installare.",
   "connect.readyInBleBrowser":
-    "Qui possono connettersi gli auricolari TigerBuilder. Finora un paio di auricolari Huilian si è connesso in questo modo. Per gli auricolari HR e Bluetrum serve Chrome o Edge su un computer o su un telefono Android.",
+    "Qui possono connettersi gli auricolari TigerBuilder. Finora due paia di auricolari Huilian si sono connesse in questo modo. Per gli auricolari HR e Bluetrum serve Chrome o Edge su un computer o su un telefono Android.",
   "connect.unsupportedBrowser":
     "Per connettere gli auricolari, apri Studio in Chrome o Edge su un computer o su un telefono Android. “Suono” e “Firmware” si aprono in qualsiasi browser.",
   "connect.iosBluefyTitle": "Non hai un computer? Prova Bluefy su iPhone o iPad",
@@ -192,6 +192,8 @@ export const IT: Dictionary = {
     "In Windows apri “Impostazioni” → “Bluetooth e dispositivi” e abbina o connetti lì gli auricolari. Togli entrambi gli auricolari dalla custodia e aspetta che compaia “Connesso”.",
   "guide.winRepair":
     "Scegli “Rimuovi dispositivo” nelle impostazioni Bluetooth di Windows e abbina di nuovo gli auricolari. Poi chiudi il browser e riaprilo. Aiuta anche quando l’elenco dice “Nessun dispositivo compatibile trovato”.",
+  "guide.winOthers":
+    "Nelle impostazioni Bluetooth di Windows rimuovi anche gli altri dispositivi che non usi più, come vecchie cuffie, controller o telefoni. Un solo vecchio dispositivo può impedire al browser di mostrare tutti gli altri.",
   "guide.linuxPickerSummary":
     "Questo elenco mostra solo gli auricolari abbinati e connessi nelle impostazioni Bluetooth di questo computer.",
   "guide.linuxPair":
@@ -221,11 +223,11 @@ export const IT: Dictionary = {
   "guide.blePickerSummary":
     "L’elenco Bluetooth LE mostra tutti i dispositivi nelle vicinanze. “Dispositivo sconosciuto o non supportato” è un dispositivo che non invia un nome, quindi nessuno può dire quale sia.",
   "guide.bleStepName":
-    "Cerca il nome Bluetooth dei tuoi auricolari. Finché è aperto, l’elenco continua a cercare: aspetta qualche secondo.",
+    "Cerca il nome Bluetooth dei tuoi auricolari. Gli auricolari Huilian compaiono come “StarFun BLE”. Finché è aperto, l’elenco continua a cercare: aspetta qualche secondo.",
   "guide.bleStepPairingMode":
     "Non ci sono? Metti entrambi gli auricolari nella custodia, lascia aperto il coperchio e apri di nuovo l’elenco. Ancora niente? Disconnettili nelle impostazioni Bluetooth di questo dispositivo e riprova un’altra volta.",
   "guide.bleStepChipsets":
-    "Bluetooth LE funziona con gli auricolari TigerBuilder. Finora un paio di auricolari Huilian si è connesso in questo modo. Gli auricolari HR e Bluetrum non possono connettersi così: serve Chrome o Edge su un computer o su un telefono Android. Gli auricolari con chip BES o Realtek non funzionano con Studio. Hanno app proprie: HBluetooth su iPhone per BES, KKX su Android per Realtek.",
+    "Bluetooth LE funziona con gli auricolari TigerBuilder. Finora due paia di auricolari Huilian si sono connesse in questo modo. Gli auricolari HR e Bluetrum non possono connettersi così: serve Chrome o Edge su un computer o su un telefono Android. Gli auricolari con chip BES o Realtek non funzionano con Studio. Hanno app proprie: HBluetooth su iPhone per BES, KKX su Android per Realtek.",
   "guide.serialAlt":
     "“Connetti auricolari” è più veloce e affidabile, una volta che gli auricolari sono abbinati a questo computer.",
   "guide.androidPerms":
@@ -241,7 +243,7 @@ export const IT: Dictionary = {
   "guide.iosTakeOutNext":
     "Ancora niente? Togli entrambi gli auricolari dalla custodia e riprova subito. Dopo qualche minuto, di solito non si possono più trovare.",
   "guide.iosPickName":
-    "Nell’elenco di Bluefy, scegli la riga con il nome dei tuoi auricolari. Non scegliere una riga “Unknown” (sconosciuto), un altoparlante, un telefono o gli AirPods di Apple.",
+    "Nell’elenco di Bluefy, scegli la riga con il nome dei tuoi auricolari. Gli auricolari Huilian compaiono come “StarFun BLE”. Non scegliere una riga “Unknown” (sconosciuto), un altoparlante, un telefono o gli AirPods di Apple.",
   "guide.iosHrComputer":
     "Per gli auricolari HR e Bluetrum serve Chrome o Edge su un computer o su un telefono Android.",
   "guide.iosFirmwareComputer":
@@ -251,7 +253,7 @@ export const IT: Dictionary = {
   "guide.iosNoBtBrowsers":
     "Safari, Chrome e Firefox non possono usare il Bluetooth su iPhone o iPad. Solo Bluefy può farlo.",
   "guide.iosNothingFoundSummary":
-    "Bluefy non ha trovato i tuoi auricolari. Il fatto che siano connessi all’iPhone non aiuta: Bluefy deve trovarli da solo. Di solito gli auricolari compaiono solo mentre sono nella custodia aperta e per poco tempo dopo che li hai tolti.",
+    "Bluefy non ha trovato i tuoi auricolari. Il fatto che siano connessi all’iPhone non aiuta: Bluefy deve trovarli da solo. Di solito gli auricolari compaiono solo mentre sono nella custodia aperta e per poco tempo dopo che li hai tolti. Gli auricolari Huilian compaiono nell’elenco come “StarFun BLE”.",
   "connect.iosPrepTitle": "Prima della connessione su iPhone o iPad",
   "connect.findBuds": "Trova i miei auricolari",
   "connect.filteredHint": "L’elenco mostra solo i dispositivi che sembrano auricolari.",
@@ -260,7 +262,7 @@ export const IT: Dictionary = {
     "Quell’elenco mostrava solo i dispositivi che sembrano auricolari. Se i tuoi non c’erano, apri l’elenco completo e scegli la riga che non è né un altoparlante, né un telefono, né gli AirPods di Apple.",
   "connect.iosGetBluefy": "Scarica Bluefy gratis",
   "connect.iosBluefyBody":
-    "Safari e Chrome su iPhone non possono usare il Bluetooth. Installa Bluefy e apri questo link da lì per cambiare le impostazioni e il suono. Con Bluefy gli auricolari TigerBuilder funzionano. Finora un paio di auricolari Huilian si è connesso in Bluefy. Gli auricolari HR e Bluetrum non possono connettersi lì: serve Chrome o Edge su un computer o su un telefono Android. Serve anche per tutti gli aggiornamenti del firmware.",
+    "Safari e Chrome su iPhone non possono usare il Bluetooth. Installa Bluefy e apri questo link da lì per cambiare le impostazioni e il suono. Con Bluefy gli auricolari TigerBuilder funzionano. Finora due paia di auricolari Huilian si sono connesse in Bluefy. Gli auricolari HR e Bluetrum non possono connettersi lì: serve Chrome o Edge su un computer o su un telefono Android. Serve anche per tutti gli aggiornamenti del firmware.",
   "connect.iosTileBudsTitle": "Auricolari nella custodia",
   "connect.iosTileBudsBody": "Entrambi dentro, coperchio aperto",
   "connect.iosTileGenuineTitle": "Metti via gli AirPods di Apple",
@@ -268,7 +270,7 @@ export const IT: Dictionary = {
   "connect.iosTileTakeOutTitle": "Ancora niente?",
   "connect.iosTileTakeOutBody": "Toglili dalla custodia e riprova subito",
   "connect.iosTilePickTitle": "Scegli la riga giusta",
-  "connect.iosTilePickBody": "Non altoparlanti, telefoni o AirPods di Apple",
+  "connect.iosTilePickBody": "Non altoparlanti, telefoni o AirPods di Apple. Gli Huilian compaiono come “StarFun BLE”",
   "connect.iosWhy": "Perché questi passaggi?",
   "connect.step1AndroidTitle": "Attiva il Bluetooth",
   "connect.step1AndroidBody":
@@ -703,6 +705,13 @@ export const IT: Dictionary = {
     "Se un dato è più lungo di quanto accetta il firmware, gli auricolari scartano tutti e otto i dati e non comunicano nulla all’iPhone. In quel caso l’iPhone mostra “Sconosciuto” e potrebbe nascondere alcune funzioni.",
   "identity.check.tooLongFix":
     "Per risolvere, apri “Dispositivo” → “Numero di serie” e salvane uno di 10 caratteri. Metti entrambi gli auricolari nella custodia e tieni chiuso il coperchio per circa 10 secondi, poi riconnettili all’iPhone.",
+  "identity.check.budTooShort": "{bud}, troppo corto: {list}",
+  "identity.check.cellTooShort": "Caratteri: {n}, ne servono {min}",
+  "identity.check.tooShortTitle": "Alcuni testi sono troppo corti",
+  "identity.check.tooShortBody":
+    "Gli auricolari inviano ognuno di questi testi con una lunghezza fissa. Se uno è più corto, tutto ciò che segue si sposta e un Mac mostra numeri di serie o una versione sbagliati. Forse anche un iPhone.",
+  "identity.check.tooShortFix":
+    "Per risolvere, apri “Dispositivo” → “Laboratorio avanzato” → “{tool}”. Per ogni voce qui sopra, scrivi il numero, leggila e premi “{fill}” se Studio lo propone. Attiva “{both}”, così entrambi hanno lo stesso testo, poi premi “{write}” due volte. Alla fine metti entrambi nella custodia per circa 10 secondi.",
   "identity.check.budModeOff": "{bud}: la modalità Apple non è attiva",
   "identity.check.noRepair":
     "Studio non può ancora risolvere questo problema. Invia una segnalazione, così possiamo raccogliere casi come il tuo. Contiene questo risultato, ma nessun numero di serie.",
@@ -785,6 +794,8 @@ export const IT: Dictionary = {
   "lab.qkAacCodec": "Codec AAC",
   "lab.f204Notice":
     "0xF204 è l’interruttore del codec AAC. Non è l’impostazione “Due dispositivi insieme”. Se lo disattivi, gli auricolari usano il codec SBC, che suona peggio, finché non lo attivi di nuovo. Leggerlo è sicuro. Annota il valore attuale prima di modificarlo. Qui, per ogni scrittura, devi premere “Scrivi” una seconda volta.",
+  "lab.fc06Notice":
+    "Studio riconosce il tuo modello da questo testo. Se lo cambi, Studio non può più offrire firmware o controlli per questi auricolari. Annota il valore attuale prima di cambiarlo.",
   "lab.qkBtName": "Nome Bluetooth",
   "lab.qkModel": "Modello",
   "lab.emptyBytes": "Vuoto (0 byte)",
@@ -812,6 +823,9 @@ export const IT: Dictionary = {
   "lab.identityLengthChange":
     "La lunghezza è diversa. Byte in {key} prima: {from}. Byte nel nuovo valore: {to}. Digita {key} per confermare la nuova lunghezza.",
   "lab.identityTypeKey": "Digita {key} per confermare",
+  "lab.identityTooShort":
+    "Su questi auricolari {key} deve avere {n} caratteri. Se sono meno, o se alla fine c’è 00, un Mac mostra numeri di serie sbagliati.",
+  "lab.identityFill": "Completa con spazi",
   "lab.nvkeyRejected": "Gli auricolari hanno rifiutato la scrittura di {key}",
   "lab.liveTransTitle": "Novità del firmware 865.10, ancora da chiarire",
   "lab.liveTransBody":
@@ -1295,11 +1309,18 @@ export const IT: Dictionary = {
   "report.dumpLocked": "Non disponibile mentre è in corso un aggiornamento.",
   "report.dumpFailedNote":
     "Non è stato possibile leggere i dati di avvio. La segnalazione è stata inviata senza.",
+  "report.codeLabel": "Includi il firmware di queste cuffie",
+  "report.codeHint":
+    "Perché l’iPhone si colleghi a questa versione serve una correzione apposita, che si può creare solo dal firmware di cuffie come le tue. Quando invii la segnalazione, Studio legge i primi {size} della memoria. Ci vogliono circa 5 minuti e non viene modificato nulla. Questi dati non contengono numeri di serie né impostazioni. Tieni aperta questa pagina e le cuffie vicino al computer.",
+  "report.codeStopped":
+    "Il firmware non è stato letto fino alla fine, quindi non è stato inviato nulla. Se le cuffie si sono scollegate, chiudi questo modulo e collegale di nuovo. Poi invia ancora: Studio riprende da dove si era fermato.",
+  "report.codeNoRoom": "La segnalazione è arrivata, ma sul server non c’era spazio per il firmware. Riprova domani.",
   "report.privacy":
     "Solo chi gestisce AirReps Studio può leggere la tua segnalazione. Viene conservata in modo riservato ed eliminata dopo {days} giorni.",
   "report.send": "Invia segnalazione",
   "report.sending": "Invio in corso…",
   "report.readingDump": "Lettura dei dati di avvio… {percent}%",
+  "report.readingCode": "Lettura del firmware… {percent}%",
   "report.needCategory": "Prima scegli il tipo di problema.",
   "report.needDescription": "Descrivi in poche parole cosa è successo.",
   "report.sentTitle": "Segnalazione inviata",
@@ -2029,7 +2050,7 @@ export const IT: Dictionary = {
   "sounds.check.unsure": "Studio non può saperlo",
   "sounds.check.outlook": "Si possono ripristinare?",
   "sounds.check.outlookBody":
-    "Studio ha gli avvisi sonori originali e può riscriverli su entrambi gli auricolari. Finora ha funzionato su due paia reali, subito dopo un aggiornamento. È ancora sperimentale.",
+    "Studio ha gli avvisi sonori originali e può riscriverli su entrambi gli auricolari. Finora ha funzionato su tre paia reali, subito dopo un aggiornamento. È ancora sperimentale.",
   "sounds.check.why.model":
     "Questi auricolari non hanno comunicato il modello per cui è fatto questo controllo, quindi Studio non ha confrontato i loro avvisi sonori.",
   "sounds.check.why.layout":
@@ -2220,9 +2241,9 @@ export const IT: Dictionary = {
   "s52.agree.noBegun":
     "Non devi continuare e non devi spiegare il motivo. Ti basta lasciare questa pagina. Gli avvisi sonori cancellati non tornano finché non riprendi da qui.",
   "s52.agree.tried":
-    "Ha funzionato su due paia reali, partendo dalla versione .128, la stessa dei tuoi. Due paia non dimostrano che funzioni sul tuo. Nessuno è ancora partito dalla .29 o dalla .11.",
+    "Ha funzionato su tre paia reali, due partendo dalla versione .128 e uno dalla .11. Tre paia non dimostrano che funzioni sul tuo. Nessuno è ancora partito dalla .29.",
   "s52.agree.first":
-    "I tuoi auricolari hanno la versione {from} e nessuno è ancora partito dalla {from}. Il tuo paio sarebbe il primo. Ha funzionato su due paia reali, ma partendo dalla versione .128.",
+    "I tuoi auricolari hanno la versione {from} e nessuno è ancora partito dalla {from}. Il tuo paio sarebbe il primo. Ha funzionato su tre paia reali, ma partendo dalle versioni .128 e .11.",
   "s52.agree.worst":
     "Nel caso peggiore un auricolare non si avvia più. Non possiamo ripararlo e non conosciamo nessuno che possa farlo.",
   "s52.agree.erases":
@@ -2237,7 +2258,7 @@ export const IT: Dictionary = {
   "s52.agree.time":
     "Servono circa 20-30 minuti. Tieni aperta la pagina, con entrambi gli auricolari fuori dalla custodia e vicino a questo dispositivo.",
   "s52.agree.tick.tried":
-    "Ho capito che finora è stato fatto solo su due paia e che può rovinare i miei auricolari per sempre.",
+    "Ho capito che finora è stato fatto solo su tre paia e che può rovinare i miei auricolari per sempre.",
   "s52.agree.tick.first":
     "Ho capito che nessuno lo ha ancora fatto dalla versione {from} e che può rovinare i miei auricolari per sempre.",
   "s52.agree.tick.chimes":
@@ -2274,9 +2295,9 @@ export const IT: Dictionary = {
   "s52.chimes.alone":
     "Questo passaggio scrive gli avvisi sonori originali del produttore su entrambi gli auricolari e confronta ogni parte. Richiede da 5 a 10 minuti e non tocca né il firmware né le impostazioni.",
   "s52.chimes.warn":
-    "Finora ha funzionato su due paia reali. Se si interrompe a metà, gli auricolari restano senza avvisi sonori e puoi ricominciare.",
+    "Finora ha funzionato su tre paia reali. Se si interrompe a metà, gli auricolari restano senza avvisi sonori e puoi ricominciare.",
   "s52.chimes.warnLost":
-    "Ha funzionato su due paia reali, subito dopo aver installato la versione di test. Nessuno lo ha ancora fatto con auricolari che hanno perso gli avvisi sonori in un altro modo. Se si interrompe a metà, gli auricolari restano senza avvisi sonori e puoi ricominciare.",
+    "Ha funzionato su tre paia reali, subito dopo aver installato la versione di test. Nessuno lo ha ancora fatto con auricolari che hanno perso gli avvisi sonori in un altro modo. Se si interrompe a metà, gli auricolari restano senza avvisi sonori e puoi ricominciare.",
   "s52.chimes.orInstall": "Oppure installa ora la versione di test",
   "s52.chimes.orInstallWhy":
     "Cancellerebbe comunque di nuovo gli avvisi sonori. Li ripristini subito dopo.",
@@ -2317,7 +2338,7 @@ export const IT: Dictionary = {
   "s52.iphone.no": "No, ancora no",
   "s52.iphone.skipped": "Non ho un iPhone con iOS 27",
   "s52.report.body":
-    "Inviaci il risultato, anche se funziona tutto. Finora è stato fatto solo su due paia, quindi ogni risposta aiuta la prossima persona.",
+    "Inviaci il risultato, anche se funziona tutto. Finora è stato fatto solo su tre paia, quindi ogni risposta aiuta la prossima persona.",
   "s52.report.what":
     "Oltre a ciò che contiene ogni segnalazione di Studio, qui si aggiungono le versioni, la struttura della memoria, le tue risposte e la durata di ogni passaggio. Numeri di serie e indirizzi restano fuori.",
   "s52.report.sent": "Grazie. La tua segnalazione è arrivata. Il suo numero è {id}.",
@@ -2357,7 +2378,7 @@ export const IT: Dictionary = {
     "Gli aggiornamenti del produttore cancellano gli avvisi sonori di questi auricolari, quindi Studio non ne installa nessuno.",
   "s52.offer.title": "Per iPhone con iOS 27",
   "s52.offer.body":
-    "Studio ha una versione di test con cui un iPhone con iOS 27 si abbina di nuovo a questi auricolari. Anche questa installazione cancella gli avvisi sonori, e Studio li ripristina subito dopo. Finora ha funzionato su due paia reali, partendo dalla versione .128. Nessuno è ancora partito dalla .29 o dalla .11.",
+    "Studio ha una versione di test con cui un iPhone con iOS 27 si abbina di nuovo a questi auricolari. Anche questa installazione cancella gli avvisi sonori, e Studio li ripristina subito dopo. Finora ha funzionato su tre paia reali, due partendo dalla versione .128 e uno dalla .11. Nessuno è ancora partito dalla .29.",
   "s52.offer.open": "Guarda come funziona",
   "s52.offer.instead": "Per gli iPhone con iOS 27 c’è una versione di test in “{list}”.",
   "s52.wait.title": "Ci sono ancora passaggi da fare per i tuoi auricolari",
@@ -2450,12 +2471,15 @@ export const IT: Dictionary = {
     "Lo stato di “Rilevamento conversazione” è lo stesso in Studio e sull’iPhone",
   "fw.benefit.appleTvVolume": "Un’Apple TV dovrebbe poter regolare il volume",
   "fw.benefit.recordsAtOnce": "Memo Vocali e Messaggi dovrebbero registrare dal primo secondo",
+  "fw.benefit.appleTvFollows": "Un’Apple TV può regolare il volume",
+  "fw.benefit.recordsWell": "Memo Vocali e Messaggi registrano dal primo secondo",
   "fw.benefit.musicPlaysOn":
     "La tua musica dovrebbe continuare quando un altro dispositivo emette un suono breve",
   "fw.benefit.playTakesOver":
     "Quando premi play dovresti sentire subito l’audio, anche se sta suonando un altro dispositivo",
   "fw.benefit.nodCorrection":
-    "Dovrebbe permetterti di correggere i sì con la testa che l’iPhone non riconosce",
+    "Ti permette di correggere i sì con la testa che l’iPhone non riconosce",
+  "fw.benefit.nodsKept": "Conserva questa correzione negli auricolari, anche dopo la custodia",
   "fw.benefit.twoDevicesLog": "Registra come si alternano due dispositivi, per trovare un difetto",
   "fw.benefit.iosPairing": "Corregge l’abbinamento e la riproduzione con iOS 27",
   "fw.benefit.newerIphonesTest": "Dovrebbe permettere l’abbinamento agli iPhone con iOS 26 e 27",
@@ -2902,6 +2926,7 @@ export const IT: Dictionary = {
   "connect2.askListTitle": "I tuoi auricolari erano nell’elenco?",
   "connect2.askListBody":
     "Cerca il loro nome Bluetooth. Dalla tua risposta dipende cosa provare dopo.",
+  "connect2.askListHuilian": "Gli auricolari Huilian compaiono nell’elenco come “StarFun BLE”.",
   "connect2.askListNo": "No, non c’erano",
   "connect2.askListYes": "Sì, c’erano",
   "connect2.tryChannel": "Prova l’altro canale",
@@ -2933,6 +2958,7 @@ export const IT: Dictionary = {
     "Per andare sul sicuro, usa Chrome o Edge su un computer, oppure Chrome su un telefono Android. Invia lì il link.",
   "connect2.tPair": "Connettili nelle impostazioni Bluetooth",
   "connect2.tRepair": "Rimuovili e abbinali di nuovo",
+  "connect2.tOldDevices": "Rimuovi i dispositivi che non usi più",
   "connect2.tPick": "Scegli la riga giusta",
   "connect2.tApps": "Chiudi l’app del produttore sul telefono",
   "connect2.tBusy": "Chiudi le altre app che potrebbero usarli",
@@ -2943,6 +2969,7 @@ export const IT: Dictionary = {
   "connect2.tPairingMode": "Metti entrambi nella custodia, coperchio aperto",
   "connect2.tSerial": "Usa invece “Connetti auricolari”",
   "connect2.tPerms": "Consenti “Dispositivi nelle vicinanze”",
+  "connect2.tHr": "Sono auricolari HR?",
   "connect2.tCase": "Metti entrambi nella custodia, coperchio aperto",
   "connect2.tTakeOut": "Toglili dalla custodia e riprova subito",
   "connect2.tClose": "Tienili attivi e vicini",
@@ -2976,6 +3003,8 @@ export const IT: Dictionary = {
     "Un tentativo precedente in questa pagina è terminato prima che gli auricolari rispondessero. Da allora Bluefy ha rifiutato ogni nuova connessione. Ricaricare la pagina potrebbe aiutare.",
   "connect2.iosNoServiceSummary":
     "Bluefy ha raggiunto un dispositivo, ma non ha trovato la connessione di cui Studio ha bisogno. Potrebbe essere un altro dispositivo dell’elenco. Succede anche con gli auricolari giusti, e a una persona è riuscito dopo vari tentativi.",
+  "connect2.iosSilentSummary":
+    "La connessione si è aperta, ma gli auricolari non hanno risposto in un modo che Studio conosce. Finora è successo con gli auricolari HR su un iPhone.",
   "connect2.iosReload": "Ricarica questa pagina e prova ancora una volta.",
   "connect2.iosAllowBluefy":
     "Controlla che il Bluetooth sia attivo. Poi, sull’iPhone o sull’iPad, apri “Impostazioni” → “App” → “Bluefy” e consenti il Bluetooth. Prima di iOS 18, “Bluefy” si trova direttamente in “Impostazioni”.",
@@ -4487,15 +4516,25 @@ export const IT: Dictionary = {
     "“Risposta di chi li usa” è ciò che ha sentito o visto chi usa gli auricolari. “Letto dagli auricolari” è ciò che arriva dagli auricolari stessi. AirReps Studio non può misurare i componenti interni. Quindi questa è la causa probabile, non una certezza.",
   "check.card.footer": "AirReps Studio · {date}",
   "check.card.footerDemo": "Dati demo, nessun auricolare reale · {date}",
+  "lab.noReport":
+    "Gli auricolari l’hanno accettato, ma quello che comunicano non arriva a Studio con questa connessione. Disconnettili e collegali di nuovo.",
   "lab.nod.title": "Test dei gesti con la testa",
   "lab.nod.intro":
     "Per chi annuisce senza che l’iPhone lo riconosca. Prova un auricolare alla volta e lascia l’altro nella custodia.",
   "lab.nod.upright": "Correzione verticale",
   "lab.nod.uprightHelp":
-    "Gli auricolari capiscono da soli come sono posizionati nell’orecchio e correggono il movimento. Prova prima questa.",
+    "Provala solo se non funziona nessun angolo. Gli auricolari capiscono allora da soli come sono posizionati nell’orecchio e correggono il movimento. Vale per entrambi.",
+  "lab.nod.formula": "Correzione",
+  "lab.nod.offHelp":
+    "Contano solo gli angoli qui sotto. Con 0° l’iPhone riceve il movimento della testa senza modifiche.",
+  "lab.nod.uprightShort":
+    "Come nella v1.9.0. Ha funzionato con un auricolare destro, ma non con due sinistri.",
+  "lab.nod.matched": "Correzione adattata",
+  "lab.nod.matchedHelp":
+    "Ha funzionato con un auricolare destro, ma non con il sinistro. Non serve nessun angolo.",
   "lab.nod.angle": "Angolo di ogni auricolare",
   "lab.nod.angleHelp":
-    "Immagina un orologio davanti al viso. Lungo quale linea funziona oggi un sì con la testa? Da 12:30 a 6:30 è +15°, da 10:30 a 4:30 è −45°.",
+    "Inizia da qui, con la correzione qui sopra disattivata. Immagina un orologio davanti al viso. Lungo quale linea funziona oggi un sì con la testa? Da 12:30 a 6:30 è +15°, da 10:30 a 4:30 è −45°. A un utente servivano −35° a sinistra e +15° a destra.",
   "lab.nod.line": "da {from} a {to}",
   "lab.nod.toZero": "Imposta 0°",
   "lab.nod.forgets": "Nella custodia gli auricolari dimenticano questi valori.",
@@ -4516,38 +4555,46 @@ export const IT: Dictionary = {
   "lab.nod.wrongSide": "Ora non viene corretto nulla, perché l’auricolare che risponde ha un angolo di 0°.",
   "lab.nod.ask": "Chiedi agli auricolari",
   "lab.nod.off": "Disattiva tutto",
+  "lab.nod.save": "Salva negli auricolari",
+  "lab.nod.savedNothing": "Non è ancora salvato nulla. Trova i valori che funzionano, poi premi “{button}”.",
+  "lab.nod.savedNothingHere":
+    "Nell’auricolare che risponde non è salvato nulla. Per controllare l’altro, toglilo dalla custodia e premi “{button}”.",
+  "lab.nod.savedNot": "Non salvato. Nella custodia gli auricolari lo dimenticano, a meno che tu non prema “{button}”.",
+  "lab.nod.savedOne":
+    "L’auricolare che risponde l’ha salvato. Per controllare l’altro, toglilo dalla custodia e premi “{button}”.",
+  "lab.nod.savedBoth":
+    "Salvato in entrambi gli auricolari. Lo conservano anche nella custodia. Un aggiornamento del firmware lo cancella.",
+  "lab.nod.savedFailed": "Il salvataggio non è riuscito. Premi di nuovo “{button}”.",
   "lab.two.title": "Test con due dispositivi",
   "lab.two.intro":
-    "Per chi ci aiuta perché glielo abbiamo chiesto su GitHub. Gli auricolari registrano come iPhone e computer si alternano nell’audio. Connetti entrambi agli auricolari, indossa tutti e due gli auricolari e lascia aperta questa pagina finché non hai inviato il risultato.",
+    "Per chi ci aiuta perché glielo abbiamo chiesto su GitHub. Gli auricolari registrano come iPhone e computer si alternano nell’audio e possono provare due correzioni. Connetti entrambi agli auricolari, indossa tutti e due gli auricolari e lascia aperta questa pagina finché non hai inviato il risultato.",
   "lab.two.choose": "1. Scegli un giro",
   "lab.two.chooseHelp":
     "I passaggi sono uguali in ogni giro, cambia solo il comportamento degli auricolari. Se hai poco tempo, fai i giri 1 e 4.",
   "lab.two.round1": "Giro 1: come nella v1.8.0",
-  "lab.two.round1Help": "Entrambe le modifiche sono disattivate.",
-  "lab.two.round2": "Giro 2: con la modifica A",
-  "lab.two.round2Help": "Un dispositivo in attesa riceve l’audio appena dice che sta riproducendo.",
-  "lab.two.round3": "Giro 3: con la modifica B",
-  "lab.two.round3Help":
-    "A un dispositivo che ha emesso un proprio suono non viene chiesto di riprendere la musica di prima.",
-  "lab.two.round4": "Giro 4: come nel Test 9",
-  "lab.two.round4Help": "Entrambe le modifiche sono attive.",
-  "lab.two.steps": "2. Esegui questi cinque passaggi",
+  "lab.two.round1Help": "Entrambe le correzioni sono disattivate.",
+  "lab.two.round2": "Giro 2: con la correzione A",
+  "lab.two.round2Help":
+    "Quando un dispositivo smette di dire agli auricolari che sta riproducendo, glielo chiedono di nuovo. Così sanno quale mettere in pausa.",
+  "lab.two.round3": "Giro 3: con la correzione B",
+  "lab.two.round3Help": "Quando un auricolare resta muto, gli auricolari provano di nuovo a portargli l’audio.",
+  "lab.two.round4": "Giro 4: con entrambe le correzioni",
+  "lab.two.round4Help": "Entrambe le correzioni sono attive.",
+  "lab.two.steps": "2. Esegui questi tre passaggi",
   "lab.two.step1":
-    "Riproduci musica sul computer. Premi play sull’iPhone e aspetta 10 secondi. Metti in pausa l’iPhone e aspetta altri 10 secondi.",
+    "Disattiva e riattiva il Bluetooth sull’iPhone e sul computer. Quando entrambi sono di nuovo connessi agli auricolari, connetti anche Studio.",
   "lab.two.step2":
-    "Riproduci musica sull’iPhone. Premi play sul computer e aspetta 5 secondi. Fallo cinque volte.",
-  "lab.two.step3":
-    "Riproduci musica sul computer. Sull’iPhone apri soltanto l’app di musica e aspetta 10 secondi. Poi metti in pausa la musica sul computer e falla ripartire.",
-  "lab.two.step4": "Riproduci musica sull’iPhone. Fai emettere al computer tre brevi suoni di sistema.",
-  "lab.two.step5":
-    "Premi “{button}”. Ascolta l’auricolare sinistro e il destro, poi premi il pulsante che corrisponde a ciò che senti.",
-  "lab.two.heard": "3. Dopo ogni passaggio, di’ cosa hai sentito",
-  "lab.two.heardHelp": "Se suona un solo auricolare, premi subito “{button}”, prima di toccare altro.",
+    "Riproduci musica sull’iPhone. Premi play sul computer e aspetta 5 secondi. Poi premi play sull’iPhone e aspetta 5 secondi. Fai entrambe le cose cinque volte, così l’audio cambia dieci volte.",
+  "lab.two.step3": "Riproduci musica sull’iPhone. Fai emettere al computer tre brevi suoni di sistema.",
+  "lab.two.heard": "3. Dopo ogni cambio, di’ cosa è successo",
+  "lab.two.heardHelp": "Se suona un solo auricolare, premi subito “{button}”. Poi non toccare nulla per 10 secondi.",
   "lab.two.heard.good": "Tutto bene",
   "lab.two.heard.noPause": "L’altro dispositivo non è andato in pausa",
   "lab.two.heard.late": "L’audio è arrivato tardi",
+  "lab.two.heard.gap": "La musica si è fermata un momento, poi è ripartita",
   "lab.two.heard.silent": "Nessun audio",
   "lab.two.heard.oneSide": "Ha suonato un solo auricolare",
+  "lab.two.heard.itself": "Qualcosa è partito o si è fermato da solo",
   "lab.two.noted": "Annotato alle {time}: {what}",
   "lab.two.says": "Cosa dicono ora gli auricolari",
   "lab.two.device": "Dispositivo {n}",
@@ -4560,10 +4607,10 @@ export const IT: Dictionary = {
   "lab.two.waits": "aspetta l’audio",
   "lab.two.sound": "Ha l’audio",
   "lab.two.otherEarbud": "L’altro auricolare segue",
-  "lab.two.changeA": "Modifica A",
-  "lab.two.changeB": "Modifica B",
+  "lab.two.repairA": "Correzione A",
+  "lab.two.repairB": "Correzione B",
   "lab.two.apart":
-    "I due auricolari seguono dispositivi diversi, quindi uno potrebbe restare muto. Se ne senti uno solo, premi “{button}”.",
+    "L’altro auricolare non è connesso al dispositivo che riproduce, quindi può essere muto. Se ne senti solo uno, premi “{button}”.",
   "lab.two.others": "Gli auricolari non sono impostati sul giro {round}. Premi “{button}”.",
   "lab.two.sentAgain":
     "Gli auricolari avevano perso il giro {round}. Studio lo ha inviato di nuovo alle {time}. Ripeti il passaggio che stavi facendo.",
@@ -4963,6 +5010,8 @@ export const IT: Dictionary = {
   "reports2.ask.newest":
     "Ricarica questa pagina per avere la versione più recente di Studio. Succede ancora?",
   "reports2.ask.screenshot": "Puoi aggiungere uno screenshot o una foto di quello che vedi?",
+  "reports2.ask.firmware":
+    "La correzione per la tua versione si può creare solo dal suo firmware. Puoi inviarcelo? Se le cuffie non sono connesse, chiudi questa finestra e connettile. Poi invia altri dettagli con “Includi il firmware di queste cuffie” spuntato.",
   "reports2.more.about": "A proposito della tua segnalazione {id}",
   "reports2.more.label": "La tua risposta",
   "reports2.more.hint": "Bastano poche parole. Puoi scrivere nella tua lingua.",

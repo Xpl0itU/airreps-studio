@@ -26,6 +26,8 @@ import {
   type CommunityFirmwareEntry,
 } from "../lib/models";
 import { checkBullsuperOfficialOta, downloadOtaBinary, type BullsuperOtaCheckResult } from "../lib/otaClient";
+import { detectHostOs } from "../lib/connectGuidance";
+import { isBleFlashOnIos } from "../lib/flashGates";
 import { StudioError, textOf } from "../lib/say";
 import { useSession } from "../session";
 import { bringsNewSounds } from "./benefits";
@@ -377,6 +379,7 @@ export function useHrFlasher() {
     : /AB1563/i.test(hrIcForChipCode(hr.info.chipCode) ?? hr.info.chipModel ?? "");
   const allOk =
     !fotaLock && !packageLoading && !fotaUnconfirmed &&
+    !isBleFlashOnIos({ transport: hr.kind, hostOs: detectHostOs() }) &&
     packagesLoaded && packagesOk && raceReady && peerLinked && sideOk &&
     batteryOk && boardOk;
   const canInstall = allOk && sidesOk && consent.risk;

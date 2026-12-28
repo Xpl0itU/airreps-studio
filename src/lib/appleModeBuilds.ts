@@ -31,7 +31,7 @@ export function isS865UltraFirmware(
 }
 
 /**
- * True for S705 ULTRA v1.7.0 and later, test builds included (`v1.7T1`, `v1.8T1`): they all load the
+ * True for S705 ULTRA v1.7.0 and later, test builds included (`v1.7T1`, `v1.9T1`): they all load the
  * identity records with the same code. On official 705.59 the switch alone leaves the earbuds half
  * changed: `0xFB00` is on, but Bluetooth still describes a device that is not from Apple.
  */
@@ -39,7 +39,7 @@ export function isS705RepairableUltra(
   firmwareVersion: string | null | undefined,
   partnerFirmwareVersion?: string | null,
 ): boolean {
-  const isUltra = (v: string) => /^V?310\.1\.705\.59\.ULTRA\.v1\.[78](\.\d+|T\d+)\b/i.test(v.trim());
+  const isUltra = (v: string) => /^V?310\.1\.705\.59\.ULTRA\.v1\.[7-9](\.\d+|T\d+)\b/i.test(v.trim());
   if (!isUltra(firmwareVersion ?? "")) return false;
   return !partnerFirmwareVersion?.trim() || isUltra(partnerFirmwareVersion);
 }

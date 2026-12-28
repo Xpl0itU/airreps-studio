@@ -11,7 +11,7 @@ import { textOf } from "../lib/say";
 import { openReport } from "../report/store";
 import { useSession, type YfySession } from "../session";
 import { cx } from "../util";
-import { SIDES, TEST_VERSION } from "./files";
+import { SIDES, TEST_VERSION, TRIED_VERSIONS } from "./files";
 import {
   check,
   copy,
@@ -354,18 +354,19 @@ function AgreeStep({ pair, flow, journal, verdict }: View) {
   const { setFotaLock, expectRestart } = useSession();
   const [ticked, setTicked] = useState<string[]>([]);
   if (!pair || !verdict) return <Connect text={t("s52.connect.again")} />;
-  // The pairs that have done it started from the version the test version is made of.
-  const versions = flow.inspection!.earbuds.map((e) => e.header.version).filter((v) => v !== TEST_VERSION);
-  const first = versions.length > 0;
+  const versions = [...new Set(flow.inspection!.earbuds.map((e) => e.header.version))];
+  const untried = versions.filter((v) => !TRIED_VERSIONS.includes(v));
+  const first = untried.length > 0;
+  const older = versions.filter((v) => v !== TEST_VERSION);
   // Short, like the texts have it: ".29".
-  const from = [...new Set(versions.map((v) => v.slice(v.lastIndexOf("."))))].join(" / ");
+  const short = (all: string[]) => ({ from: all.map((v) => v.slice(v.lastIndexOf("."))).join(" / ") });
   const points: MessageKey[] = [
     ...(first ? [] : (["s52.agree.tried"] as const)),
     "s52.agree.worst",
     "s52.agree.erases",
     ...(cameWithOlder(flow.inspection!) ? (["s52.agree.olderChimes"] as const) : []),
     "s52.agree.resets",
-    first ? "s52.agree.noWayBackFrom" : "s52.agree.noWayBack",
+    older.length > 0 ? "s52.agree.noWayBackFrom" : "s52.agree.noWayBack",
     "s52.agree.time",
   ];
   const ticks: MessageKey[] = [
@@ -376,14 +377,14 @@ function AgreeStep({ pair, flow, journal, verdict }: View) {
   return (
     <>
       <Earlier verdict={verdict} inspection={flow.inspection!} />
-      {first && <p className="notice notice-warn">{t("s52.agree.first", { from })}</p>}
+      {first && <p className="notice notice-warn">{t("s52.agree.first", short(untried))}</p>}
       <P>{t("s52.agree.intro")}</P>
-      <List items={points.map((key) => t(key, { from }))} />
+      <List items={points.map((key) => t(key, short(older)))} />
       <div className="grid gap-2.5">
         {ticks.map((id) => (
           <Tick
             key={id}
-            text={t(id, { from })}
+            text={t(id, short(untried))}
             checked={ticked.includes(id)}
             onChange={(on) => setTicked((all) => (on ? [...all, id] : all.filter((x) => x !== id)))}
           />

@@ -385,6 +385,26 @@ describe("HR (BullSuper) full command suite against HrDemoTransport", () => {
     await hr.close();
   });
 
+  it("takes the earbuds' answer to the second AT+CB, also when their version comes late", async () => {
+    // AR-DZQDPW: the first one was lost, the second answered after 0.7 s, without VER= in time.
+    const transport = new HrDemoTransport();
+    transport.dropReplyFor = "AT+CB";
+    const sent: string[] = [];
+    const hr = new HrClient(transport);
+    hr.onLog((e) => e.dir === "TX" && sent.push(e.text));
+    vi.useFakeTimers();
+    const handshake = hr.handshakeAndRead().catch((e: Error) => e);
+    await vi.advanceTimersByTimeAsync(1_800 + 720);
+    expect(sent).toEqual(["AT+CB", "AT+CB"]);
+    transport.push("CB=05E,1");
+    await vi.advanceTimersByTimeAsync(1_200);
+    transport.push("VER=A5G_BY_G23_M05_ST_100");
+    await vi.advanceTimersByTimeAsync(20_000);
+    // The version names the board, which decides what updates fit. So Studio waits for it.
+    expect(await handshake).toMatchObject({ info: { chipCode: "05E", otaVersion: "A5G_BY_G23_M05_ST_100" } });
+    await hr.close();
+  });
+
   it("leaves a setting without an answer unread instead of showing a default", async () => {
     const transport = new HrDemoTransport();
     transport.dropReplyFor = "AT+C"; // Also drops AT+CB, so the burst has to come on its own.

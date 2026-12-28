@@ -128,6 +128,7 @@ describe("connect failures carry their reason", () => {
     for (const [name, note] of [
       ["AirPods Max von Kim", "is named like AirPods"],
       ["Kitchen Speaker", "is not named like AirPods"],
+      ["StarFun BLE", "is named like Huilian earbuds"],
       [undefined, "has no name"],
     ] as const) {
       vi.stubGlobal("navigator", {
@@ -173,6 +174,7 @@ describe("connect failures carry their reason", () => {
         { services: [AIROHA_GATT_SERVICE_UUID] },
         { services: [HUILIAN_GATT_SERVICE_UUID] },
         { namePrefix: "AirPods" },
+        { namePrefix: "StarFun" },
       ],
       optionalServices: [
         AIROHA_GATT_SERVICE_UUID,

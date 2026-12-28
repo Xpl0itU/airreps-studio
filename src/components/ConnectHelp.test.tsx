@@ -1,11 +1,12 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { ConnectFailureView } from "../connect/FailureHelp";
 import { clearJournal, noteListed } from "../connect/journal";
 import { I18nProvider, type Locale } from "../i18n";
 import { SessionProvider, type ConnectFailure } from "../session";
 import { beginRun, clearRun, currentRun, type RunFailure, type RunStart } from "../firmware/run";
 import { MESSAGES } from "../testing/messages";
-import { BridgeUpdateView, ConnectFailureView } from "./ConnectHelp";
+import { BridgeUpdateView } from "./ConnectHelp";
 import { ConnectPanel } from "./ConnectPanel";
 
 const BRIDGE_DOWNLOAD = "releases/download/v1.14.1/airreps-macos-bridge";

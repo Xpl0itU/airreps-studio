@@ -37,6 +37,7 @@ const PICKING: readonly MessageKey[] = ["guide.pickEntry", "guide.bleStepName", 
 const STEP_ACTION: Partial<Record<MessageKey, ConnectAction>> = {
   "guide.winPair": "serial",
   "guide.winRepair": "serial",
+  "guide.winOthers": "serial",
   "guide.linuxPair": "serial",
   "guide.linuxRepair": "serial",
   "guide.androidPair": "serial",
@@ -47,6 +48,7 @@ const STEP_ACTION: Partial<Record<MessageKey, ConnectAction>> = {
   "guide.androidSerialAlt": "serial",
   "guide.serialAlt": "serial",
   "guide.iosUseComputer": "other-device",
+  "guide.iosHrComputer": "other-device",
   "guide.iosPickName": "ble",
   "connect2.bridgeOtherChannel": "bridge-other",
   "connect2.iosReload": "reload",
@@ -76,6 +78,7 @@ const NEEDS_LIST: readonly MessageKey[] = [
   "guide.pickEntry",
   "guide.tryOtherEntry",
   "guide.winRepair",
+  "guide.winOthers",
   "guide.linuxRepair",
   "guide.androidRepair",
 ];

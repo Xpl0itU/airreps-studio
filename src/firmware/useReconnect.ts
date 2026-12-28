@@ -5,7 +5,9 @@ import type { FlashRun } from "./run";
 /** Test builds with a demo of their own, because Studio has a page for them. */
 const TEST_DEMOS: Partial<Record<string, DemoProfile>> = {
   "s705-705.59-ultra-v180t8-tester": "705.59-t8",
-  "s705-705.59-ultra-v180t10-tester": "705.59-t10",
+  "s705-705.59-ultra-v190": "705.59-v190",
+  "s705-705.59-ultra-v190t2-tester": "705.59-v190t2",
+  "s705-705.59-ultra-v180t11-tester": "705.59-t11",
 };
 
 /** Demo earbuds "run" the new version afterwards where there is a demo of it. */

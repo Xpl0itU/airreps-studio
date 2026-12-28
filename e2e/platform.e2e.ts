@@ -385,6 +385,24 @@ describe.concurrent("a dialog whose code is missing", { timeout: 3 * PATIENCE_MS
   });
 });
 
+describe.concurrent("the help after a failed connection", { timeout: 3 * PATIENCE_MS }, () => {
+  it("says so when it can't be loaded, and comes back", async ({ server, newPage }) => {
+    server.fault = (url) => (/\/FailureHelp-.*\.js$/.test(url) ? NOT_FOUND : undefined);
+    const closed = withBluetooth({ device: "windows", list: "close" });
+    const page = await newPage({ userAgent: closed.userAgent });
+    await closed.init(page.context());
+    await page.goto(server.base);
+    await connectButton(page).click();
+    await page.getByRole("heading", { name: "This part of Studio could not be loaded" }).waitFor();
+    // The steps are there as plain text, and the way in stays.
+    await page.getByText("What to try", { exact: true }).waitFor();
+    expect(await page.locator("[data-connect]").isEnabled()).toBe(true);
+    server.fault = () => undefined;
+    await page.getByRole("button", { name: "Try again" }).click();
+    await page.getByRole("heading", { name: "Were your earbuds in the list?" }).waitFor();
+  });
+});
+
 /** Texts that arrive after the first screen. */
 const isLateText = (url: string) => /\/\w+-more-[\w-]+\.js$/.test(url);
 

@@ -10,6 +10,7 @@ import {
   RotateCw,
   Smartphone,
   Terminal,
+  Trash2,
   Unplug,
 } from "lucide-react";
 import type { IconType } from "../components/ui";
@@ -25,6 +26,7 @@ export const STEP_LOOK: Partial<Record<MessageKey, { icon: IconType; title: Mess
   "guide.linuxPair": { icon: Bluetooth, title: "connect2.tPair" },
   "guide.androidPair": { icon: Bluetooth, title: "connect2.tPair" },
   "guide.winRepair": { icon: RotateCcw, title: "connect2.tRepair" },
+  "guide.winOthers": { icon: Trash2, title: "connect2.tOldDevices" },
   "guide.linuxRepair": { icon: RotateCcw, title: "connect2.tRepair" },
   "guide.androidRepair": { icon: RotateCcw, title: "connect2.tRepair" },
   "guide.bridgeNoDevicesStep": { icon: Laptop, title: "connect2.tMacConnect" },
@@ -69,4 +71,5 @@ export const STEP_LOOK: Partial<Record<MessageKey, { icon: IconType; title: Mess
   "guide.androidSerialAlt": { icon: Bluetooth, title: "connect2.tSerial" },
   "guide.macBleAlt": { icon: Bluetooth, title: "connect2.tMacBle" },
   "guide.iosUseComputer": { icon: Laptop, title: "connect2.handoffTitle" },
+  "guide.iosHrComputer": { icon: Laptop, title: "connect2.tHr" },
 };

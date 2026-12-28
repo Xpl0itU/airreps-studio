@@ -511,12 +511,18 @@ export interface WebBluetoothConnectOptions {
 /** A picked device. The browser forgets it when the page closes. */
 export type BleDevice = BluetoothDeviceLike;
 
+/**
+ * What Huilian earbuds are called over Bluetooth LE, whatever name they have elsewhere. It is in the
+ * maker's firmware of all five models Studio has files for, and an owner saw it in Bluefy (AR-M659HJ).
+ */
+const HUILIAN_BLE_NAME = "StarFun";
+
 /** Which devices the Bluetooth device list shows. */
 export type BleScanMode = "filtered" | "all";
 
 /**
  * The filtered device list: earbuds that advertise the Airoha RACE or the Huilian
- * (StarFun) GATT service, or whose name starts with "AirPods". Untested on real hardware:
+ * (StarFun) GATT service, or have the name such earbuds use. Untested on real hardware:
  * nothing guarantees these earbuds put either service UUID in their advertisement, and
  * the 128-bit Airoha UUID alone takes 18 of the 31 advertising bytes. That is why the
  * UI always keeps "Show all devices" one tap away. Genuine AirPods can match the name
@@ -530,6 +536,7 @@ export const BLE_SCAN_FILTERS: ReadonlyArray<{
   { services: [AIROHA_GATT_SERVICE_UUID] },
   { services: [HUILIAN_GATT_SERVICE_UUID] },
   { namePrefix: "AirPods" },
+  { namePrefix: HUILIAN_BLE_NAME },
 ];
 
 /** Studio's own limit ran out, as opposed to the browser reporting a failure. */
@@ -550,12 +557,14 @@ function bleRetryHint(os: HostOs): string {
 }
 
 /**
- * What kind of row was picked, without the name itself: it tells a wrong pick from earbuds
- * that would not connect, and goes into problem reports.
+ * What kind of row was picked, never its name: it tells a wrong pick from earbuds that would not
+ * connect, and goes into problem reports.
  */
-/** What kind of row was picked, never its name. */
 export function pickedDeviceNote(name: string | null | undefined): string {
   if (!name?.trim()) return "The picked device has no name.";
+  if (name.trim().toLowerCase().startsWith(HUILIAN_BLE_NAME.toLowerCase())) {
+    return "The picked device is named like Huilian earbuds.";
+  }
   return /^airpods/i.test(name.trim())
     ? "The picked device is named like AirPods."
     : "The picked device is not named like AirPods.";

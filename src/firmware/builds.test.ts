@@ -108,8 +108,23 @@ describe("recommendation", () => {
     const s705 = buildsForModel("pro2-v53-tb");
     const pick = s705.find((b) => b.recommended)!;
     const state = (builds: typeof s705, version: string) => recommendFor(builds, version).state;
-    for (const test of ["1.8T4", "1.8T2", "1.8T1"]) {
-      expect(recommendFor(s705, `V310.1.705.59.ULTRA.v${test}`), test).toMatchObject({ state: "testing", build: pick });
+    // The release they were tests of is out.
+    for (const test of ["1.8T5", "1.8T4", "1.8T1", "1.7T1"]) expect(state(s705, `V310.1.705.59.ULTRA.v${test}`), test).toBe("update");
+    // These have something that didn't become part of it, so they are still in the list.
+    for (const test of [11, 6]) {
+      expect(recommendFor(s705, `V310.1.705.59.ULTRA.v1.8T${test}`), String(test)).toEqual({
+        state: "testing",
+        build: pick,
+        test: build(`s705-705.59-ultra-v180t${test}-tester`),
+      });
+    }
+    // Another test build took their place, so the release would take away what they are for.
+    for (const test of [8, 10]) {
+      expect(recommendFor(s705, `V310.1.705.59.ULTRA.v1.8T${test}`), String(test)).toEqual({
+        state: "testing",
+        build: pick,
+        test: COMMUNITY_FIRMWARES.find((b) => b.id === `s705-705.59-ultra-v180t${test}-tester`)!,
+      });
     }
     expect(recommendFor(s865, "V310.1.865.10.ULTRA.v1.8T5")).toEqual({
       state: "testing",
@@ -119,10 +134,6 @@ describe("recommendation", () => {
     });
     // A test build this Studio has never heard of.
     expect(recommendFor(s865, "V310.1.865.10.ULTRA.v1.8.0T9")).toEqual({ state: "testing", build: ultra, test: null });
-    // The release it was a test of is out.
-    expect(state(s705, "V310.1.705.59.ULTRA.v1.7T1")).toBe("update");
-    const done = s705.map((b) => (b === pick ? { ...b, version: "V310.1.705.59.ULTRA.v1.8.0" } : b));
-    expect(state(done, "V310.1.705.59.ULTRA.v1.8T4")).toBe("update");
   });
 
   it("knows a test build with the maker's number only from a comparison or a note", () => {
@@ -179,6 +190,8 @@ describe("what a build brings", () => {
       twoDevicesLog: /records how two devices take turns, to find a fault/i,
       nodCorrection: /lets you correct nods that your iphone doesn't recognise/i,
       recordsAtOnce: /(voice memos and messages should|messages, voice memos and notes) record from the first second/i,
+      appleTvFollows: /the volume of an apple tv follows its remote and your swipes, and stays/i,
+      recordsWell: /confirmed on real earbuds.*messages, voice memos and notes record from the first second/i,
     } as const;
     for (const b of OFFERED_FIRMWARES) {
       const { notes: text, features, releaseNotes = [] } = notesOf(b);

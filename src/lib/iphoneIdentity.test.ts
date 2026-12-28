@@ -255,10 +255,10 @@ describe("iPhone identity check on the simulator", () => {
     }
     // What a result does hold, in full.
     expect(Object.keys(result.connected).sort()).toEqual(
-      // `tooLong` holds record numbers, like `missing`.
-      ["missing", "mode", "model", "records", "tooLong", "unreadable", "verdict"],
+      // `tooLong` and `tooShort` hold record numbers, like `missing`.
+      ["missing", "mode", "model", "records", "tooLong", "tooShort", "unreadable", "verdict"],
     );
-    expect(Object.keys(result.connected.records[1]).sort()).toEqual(["id", "key", "length", "state"]);
+    expect(Object.keys(result.connected.records[1]).sort()).toEqual(["filled", "id", "key", "length", "state"]);
   });
 
   it("keeps what it reads out of the packet console: replies are logged without their value", async () => {
@@ -448,6 +448,7 @@ describe("iPhone identity check classification", () => {
       id: "serial",
       state,
       length: state === "present" ? 10 : state === "missing" ? 0 : null,
+      filled: state === "present" ? 10 : state === "missing" ? 0 : null,
     });
     expect(classifyBud([rec("present")], 1)).toBe("ok");
     expect(classifyBud([rec("present"), rec("unreadable")], 1)).toBe("inconclusive");
@@ -757,12 +758,40 @@ describe("Pro 2 V5.3 TB (S705)", () => {
     const demo = await runIphoneIdentityCheck(race, { ...FAST, rules: identityRules("S705", "V310.1.705.59") });
     expect(demo.verdict).toBe("ok");
     expect(demo.connected.model).toBe("A3047");
+    expect([demo.connected.tooShort, demo.partner?.tooShort]).toEqual([[], []]);
 
     const long = bud({ 0xfb17: ascii("SYNLEFT000013") });
     const stock = await run("V310.1.705.59", long);
     expect(stock.verdict).toBe("too-long");
     expect(stock.connected.tooLong).toEqual([0xfb17]);
     expect((await runIphoneIdentityCheck(pair(long).io, FAST)).verdict).toBe("ok");
+  });
+
+  it("names texts that are too short and move the ones behind them, without another verdict", async () => {
+    const short = await run(
+      V170,
+      bud({
+        0xfb07: ascii("Maker"),
+        // As long as it should be, but only because NULs were written along.
+        0xfb17: new Uint8Array([...ascii("SYNLEFT001"), 0, 0]),
+        0xfb18: ascii("SYNRIGHT02  "),
+      }),
+    );
+    expect(short.connected.tooShort).toEqual([0xfb17, 0xfb07]);
+    expect(short.connected.records.find((r) => r.key === 0xfb17)).toMatchObject({ length: 12, filled: 10 });
+    expect(short.partner!.tooShort).toEqual([]);
+    expect(short.verdict).toBe("ok");
+    expect(summarizeIdentityResult(short)).toContain("too short 0xFB17, 0xFB07");
+
+    // Too long as well: it is never sent, so it moves nothing, and ULTRA sends its default.
+    const both = await run(V170, bud({ 0xfb17: new Uint8Array([...ascii("SYNLEFT001"), 0, 0, 0]) }));
+    expect(both.connected).toMatchObject({ tooLong: [0xfb17], tooShort: [] });
+
+    // The build number may end in NUL, and nothing is said about the switch or the last record.
+    const build = await run(V170, bud({ 0xfb19: new Uint8Array([...ascii("SYNBLD1"), 0]) }));
+    expect(build.connected.tooShort).toEqual([]);
+    // 12 characters are right here and too few on the S865.
+    expect((await runIphoneIdentityCheck(pair().io, FAST)).connected.tooShort).toEqual([0xfb17, 0xfb18]);
   });
 
   it("knows which records ULTRA v1.7.0 can do without", async () => {
@@ -923,7 +952,7 @@ describe("Pro 2 V5.3 TB (S705)", () => {
   it("writes nothing unless both buds say that they run ULTRA v1.7.0", async () => {
     expect(isS705RepairableUltra(V170, V170)).toBe(true);
     // Test builds made from it load the records with the same code.
-    for (const t of ["V310.1.705.59.ULTRA.v1.7T1", "V310.1.705.59.ULTRA.v1.8T1", "V310.1.705.59.ULTRA.v1.8T2", "V310.1.705.59.ULTRA.v1.8T4", "V310.1.705.59.ULTRA.v1.8T5", "V310.1.705.59.ULTRA.v1.8T6", "V310.1.705.59.ULTRA.v1.8T8", "V310.1.705.59.ULTRA.v1.8T9", "V310.1.705.59.ULTRA.v1.8T10"]) {
+    for (const t of ["V310.1.705.59.ULTRA.v1.7T1", "V310.1.705.59.ULTRA.v1.8T1", "V310.1.705.59.ULTRA.v1.8T2", "V310.1.705.59.ULTRA.v1.8T4", "V310.1.705.59.ULTRA.v1.8T5", "V310.1.705.59.ULTRA.v1.8T6", "V310.1.705.59.ULTRA.v1.8T8", "V310.1.705.59.ULTRA.v1.8T9", "V310.1.705.59.ULTRA.v1.8T10", "V310.1.705.59.ULTRA.v1.8T11", "V310.1.705.59.ULTRA.v1.9T1", "V310.1.705.59.ULTRA.v1.9.0", "V310.1.705.59.ULTRA.v1.9T2"]) {
       expect(isS705RepairableUltra(t, t), t).toBe(true);
       expect(canRepairAppleModeOn("S705", t), t).toBe(true);
       expect(identityRules("S705", t).fillsGaps, t).toBe(true);

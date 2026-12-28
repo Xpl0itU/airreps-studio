@@ -269,8 +269,8 @@ describe("865.10 YFY handler shapes (decoded from the S865 firmware)", () => {
     expect(parseYfyStatusEvent(fromHex("0d 42 01 02 1a 04 5d 01 2b 01 00 01 3c 02"))).toBeNull();
     // How nods are corrected, read by `nodCorrection.ts` and no setting of its own (v1.8T8 for S705).
     expect(parseYfyStatusEvent(fromHex("0d 43 01 01 01 0f dd 08 d6 00"))).toBeNull();
-    // One step of two connected devices, read by `twoDevices.ts` (v1.8T10 for S705).
-    expect(parseYfyStatusEvent(fromHex("0d 44 01 07 10 27 00 05 01 00 2e 79 a5 85 00 32 01 03"))).toBeNull();
+    // One step of two connected devices, read by `twoDevices.ts` (v1.8T11 for S705).
+    expect(parseYfyStatusEvent(fromHex("0d 44 02 07 10 27 00 05 01 00 2e 79 e5 c5 00 7f 01 03"))).toBeNull();
     expect(parseYfyStatusEvent(fromHex("0d 08 03"))).toEqual({ ancMode: "transparency" });
   });
 });
@@ -1118,7 +1118,7 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
   it("identifies latest recommended firmware on S865 and S705 with matching partner", async () => {
     for (const [profile, expectedId] of [
       ["865.10-ultra", "s865-865.10-ultra"],
-      ["705.59-ultra", "s705-705.59-ultra"],
+      ["705.59-ultra", "s705-705.59-ultra-v180"],
     ] as const) {
       const transport = new DemoTransport(profile);
       const race = new RaceClient(transport);
@@ -1210,6 +1210,7 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
     await test1Race.close();
 
     // The S705 test builds are recognized as well.
+    const { replacementFor, COMMUNITY_FIRMWARES } = await import("./models");
     for (const [id, version] of [
       ["s705-705.59-ultra-v17t1-tester", "V310.1.705.59.ULTRA.v1.7T1"],
       ["s705-705.59-ultra-v180t1-tester", "V310.1.705.59.ULTRA.v1.8T1"],
@@ -1220,17 +1221,28 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
       ["s705-705.59-ultra-v180t8-tester", "V310.1.705.59.ULTRA.v1.8T8"],
       ["s705-705.59-ultra-v180t9-tester", "V310.1.705.59.ULTRA.v1.8T9"],
       ["s705-705.59-ultra-v180t10-tester", "V310.1.705.59.ULTRA.v1.8T10"],
+      ["s705-705.59-ultra-v180t11-tester", "V310.1.705.59.ULTRA.v1.8T11"],
+      ["s705-705.59-ultra-v190t1-tester", "V310.1.705.59.ULTRA.v1.9T1"],
+      ["s705-705.59-ultra-v190t2-tester", "V310.1.705.59.ULTRA.v1.9T2"],
       // The same code and sounds as Test 5: only the version tells these two apart.
       ["s705-705.59-ultra-v180", "V310.1.705.59.ULTRA.v1.8.0"],
+      // The same with Test 1 of v1.9.0.
+      ["s705-705.59-ultra-v190", "V310.1.705.59.ULTRA.v1.9.0"],
     ] as const) {
       const s705 = new DemoTransport("705.59-ultra");
       s705.setActiveFirmwareEntry(0, id);
       s705.setActiveFirmwareEntry(1, id);
       const s705Race = new RaceClient(s705);
       const s705Res = await verifyInstalledFirmware(s705Race, { firmwareVersion: version });
-      expect(s705Res.status, id).toBe("tester-build");
+      expect(s705Res.status, id).toBe(id === "s705-705.59-ultra-v180" ? "latest" : "tester-build");
       expect(s705Res.matchedEntry?.id).toBe(id);
-      expect(s705Res.latestRecommended?.id).toBe("s705-705.59-ultra");
+      expect(s705Res.latestRecommended?.id).toBe("s705-705.59-ultra-v180");
+      // Where the recommended build took its place, there is no older one to go back to.
+      const replaced = replacementFor(COMMUNITY_FIRMWARES.find((f) => f.id === id));
+      if (replaced) {
+        expect(s705Res.text.key, id).toBe(`flash.installed.testerNewer${replaced.tester ? "Back" : ""}`);
+        expect(s705Res.text.params?.newer, id).toBe(replaced.version);
+      }
       expect(s705Res.partnerMatchesAgent, id).toBe(true);
       await s705Race.close();
     }
@@ -1269,7 +1281,7 @@ describe("Active firmware SHA-256 verification (RACE 0x0431)", () => {
   it("identifies stock official firmware on S865 and S705", async () => {
     for (const [profile, expectedId, recommendedId] of [
       ["865.10", "s865-865.10-official", "s865-865.10-ultra"],
-      ["705.59", "s705-705.59-official", "s705-705.59-ultra"],
+      ["705.59", "s705-705.59-official", "s705-705.59-ultra-v180"],
     ] as const) {
       const transport = new DemoTransport(profile);
       const race = new RaceClient(transport);

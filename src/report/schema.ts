@@ -42,7 +42,7 @@ export type PublicAnswer = (typeof PUBLIC_ANSWERS)[number];
  * What a maintainer can ask with `needs-answer`. Only these words leave the server; the question
  * itself is in Studio, in the sender's language.
  */
-export const SENDER_QUESTIONS = ["model", "phone", "steps", "newest", "screenshot"] as const;
+export const SENDER_QUESTIONS = ["model", "phone", "steps", "newest", "screenshot", "firmware"] as const;
 export type SenderQuestion = (typeof SENDER_QUESTIONS)[number];
 
 /** The questions Studio knows, from anywhere. Never throws, drops the rest. */
@@ -92,7 +92,7 @@ export const REPORT_LIMITS = {
   /** Serialized `report` part. */
   jsonMaxBytes: 256 * 1024,
   /** Whole request body, every part included. */
-  totalMaxBytes: 5 * 1024 * 1024,
+  totalMaxBytes: 6.5 * 1024 * 1024,
   logMaxEntries: 400,
   errorsMaxEntries: 40,
   /** Generic bounds applied to the free-form diagnostics tree. */
@@ -128,8 +128,9 @@ export const ATTACHMENT_KINDS = {
     storedName: (type: string) =>
       `screenshot.${type === "image/png" ? "png" : type === "image/webp" ? "webp" : "jpg"}`,
   },
+  /** The start of the memory: the start-up area, or up to the end of the firmware (see `bootDump.ts`). */
   bootdump: {
-    maxBytes: 128 * 1024,
+    maxBytes: 1536 * 1024,
     contentTypes: ["application/octet-stream"],
     storedName: () => "bootdump-0x000000.bin",
   },

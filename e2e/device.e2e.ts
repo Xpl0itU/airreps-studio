@@ -600,7 +600,7 @@ describe("Lab", () => {
     await close();
   });
 
-  it("corrects nods on the one test build that can, and nowhere else", async () => {
+  it("corrects nods on the test builds that can, and nowhere else", async () => {
     for (const width of [320, 1280]) {
       const phone = width < 700;
       const { page, errors, close } = await openStudio({ demo: "705.59-t8", tab: "lab", width, height: 800, touch: phone, locale: "ru-RU" });
@@ -626,16 +626,65 @@ describe("Lab", () => {
       expect(errors).toEqual([]);
       await close();
     }
+    for (const width of [320, 1280]) {
+      const { page, errors, close } = await openStudio({ demo: "705.59-v190", tab: "lab", width, height: 800, touch: width < 700 });
+      const saved = (what: string) => expect.poll(() => page.locator("[data-nod-saved]").getAttribute("data-nod-saved"), until).toBe(what);
+      const press = (key: "lab.nod.save" | "lab.nod.off") => page.getByRole("button", { name: EN[key], exact: true }).click();
+      await saved("nothing");
+      await page.getByRole("switch", { name: EN["lab.nod.upright"], exact: true }).click();
+      await saved("not");
+      await press("lab.nod.save");
+      await saved("both");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      // Demo earbuds have nothing after a reload, like real ones after an update. Studio has kept it.
+      await page.reload();
+      await saved("not");
+      await press("lab.nod.save");
+      await saved("both");
+      await press("lab.nod.off");
+      await saved("nothing");
+      expect(errors).toEqual([]);
+      await close();
+    }
+    for (const width of [320, 1280]) {
+      const { page, errors, close } = await openStudio({ demo: "705.59-v190t2", tab: "lab", width, height: 800, touch: width < 700 });
+      const says = (what: string) => expect.poll(() => page.locator("[data-nod-status]").getAttribute("data-nod-status"), until).toBe(what);
+      const formula = (key: "common.off" | "lab.nod.upright" | "lab.nod.matched") =>
+        page.getByRole("radiogroup", { name: EN["lab.nod.formula"], exact: true }).getByRole("radio", { name: EN[key] });
+      await says("allOff");
+      expect(await page.locator("[data-nod]").count()).toBe(2);
+      await formula("lab.nod.upright").check();
+      await page.locator("[data-nod=left]").getByRole("slider").focus();
+      await page.keyboard.press("ArrowRight");
+      await expect.poll(() => page.locator("[data-nod=left] output").innerText(), until).toBe("+5°");
+      // It stays with off, where it can be the only correction (#76). It doesn't belong to the matched one.
+      await formula("common.off").check();
+      await says("wrongSide");
+      expect(await page.locator("[data-nod=left] output").innerText()).toBe("+5°");
+      await formula("lab.nod.matched").check();
+      await expect.poll(() => page.locator("[data-nod]").count(), until).toBe(0);
+      await says("now");
+      await page.getByRole("button", { name: EN["lab.nod.ask"], exact: true }).click();
+      await says("works");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      await page.reload();
+      await says("now");
+      expect(await formula("lab.nod.matched").isChecked()).toBe(true);
+      await formula("common.off").check();
+      await says("allOff");
+      expect(errors).toEqual([]);
+      await close();
+    }
     const { page, close } = await openStudio({ demo: "705.59-ultra", tab: "lab" });
     await page.getByText(EN["lab.nvkeyTitle"], { exact: true }).waitFor();
     expect(await page.locator("[data-nod-status]").count()).toBe(0);
     await close();
   });
 
-  it("measures two devices on the one test build that can, and sends the measurement along", async () => {
+  it("tries repairs for two devices on the one test build that has them, and sends the measurement along", async () => {
     for (const width of [320, 1280]) {
       const phone = width < 700;
-      const { page, errors, close } = await openStudio({ demo: "705.59-t10", tab: "lab", width, height: 800, touch: phone });
+      const { page, errors, close } = await openStudio({ demo: "705.59-t11", tab: "lab", width, height: 800, touch: phone });
       const bodies: string[] = [];
       await page.route("https://reports.airpodsreplicas.com/**", (route) => {
         const headers = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type" };
@@ -652,9 +701,9 @@ describe("Lab", () => {
       await expect.poll(count, until).toBeGreaterThan(0);
       expect(await page.getByRole("radio", { name: /^Round/, checked: true }).count()).toBe(0);
 
-      // The demo ends round 4 with one silent earbud. Studio asks once and then says so.
-      await page.getByRole("radio", { name: /^Round 4/ }).check();
-      await page.getByText(/^The two earbuds follow different devices/).waitFor();
+      // The demo ends round 2 with one silent earbud. Studio asks once and then says so.
+      await page.getByRole("radio", { name: /^Round 2/ }).check();
+      await page.getByText(/^The other earbud isn’t connected to the device/).waitFor();
       await button(page, "lab.two.heard.oneSide").click();
       await page.getByText(/^Noted at \d\d:\d\d:\d\d: Only one earbud played$/).waitFor();
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -679,12 +728,12 @@ describe("Lab", () => {
       const file = await saving;
       expect(file.suggestedFilename()).toMatch(/^airreps-two-devices-\d{8}-\d{4}\.txt$/);
       const saved = readFileSync(await file.path(), "utf8");
-      expect(saved).toMatch(/\| Round 4: A on, B on\n/);
+      expect(saved).toMatch(/\| Round 2: A on, B off\n/);
       expect(saved).toMatch(/\| HEARD: only one earbud played\n/);
 
       await button(page, "lab.two.send").click();
       const dialog = page.getByRole("dialog");
-      expect(await dialog.locator("textarea").inputValue()).toBe("Result of the two devices test. Rounds: 4.");
+      expect(await dialog.locator("textarea").inputValue()).toBe("Result of the two devices test. Rounds: 2.");
       expect(await dialog.getByRole("checkbox", { name: EN["reports2.measurement.label"] }).isChecked()).toBe(true);
       await dialog.getByRole("button", { name: EN["reports2.measurement.show"] }).click();
       const shown = await dialog.getByLabel(EN["reports2.measurement.aria"]).innerText();
@@ -700,6 +749,51 @@ describe("Lab", () => {
     const { page, close } = await openStudio({ demo: "705.59-ultra", tab: "lab" });
     await page.getByText(EN["lab.nvkeyTitle"], { exact: true }).waitFor();
     expect(await page.locator("[data-two-lines]").count()).toBe(0);
+    await close();
+  });
+
+  it("finds a text that is too short, and fills it up", async () => {
+    const { page, errors, close } = await openStudio({ demo: "705.59-ultra", tab: "lab" });
+    const list = page.getByRole("navigation", { name: EN["device.listAria"] });
+    const key = page.getByLabel(EN["lab.keyLabel"], { exact: true });
+    const value = page.getByRole("textbox", { name: EN["lab.writeValue"], exact: true });
+    const notice = page.locator("[data-too-short]");
+    const write = async () => {
+      await button(page, "common.write").click();
+      // The second press counts only after a moment.
+      await page.waitForTimeout(800);
+      await button(page, "lab.clickAgainWrite", { key: "0xFB07" }).click();
+      await button(page, "common.write").waitFor();
+    };
+    const checkup = async () => {
+      await page.getByRole("banner").getByText(EN["tabs.device"], { exact: true }).click();
+      await row(page, titleOf("iphone")).click();
+      await page.getByRole("button", { name: new RegExp(`^(${EN["identity.check.run"]}|${EN["common.checkAgain"]})$`) }).click();
+    };
+
+    await key.fill("FB07");
+    await key.press("Enter");
+    await expect.poll(() => value.inputValue()).not.toBe("");
+    expect(await notice.count()).toBe(0);
+    await page.getByText("ASCII", { exact: true }).click();
+    await value.fill("Maker");
+    await notice.waitFor();
+    await page.locator("[data-identity-typed] input").fill("FB07");
+    await write();
+    await checkup();
+    await page.getByText(EN["identity.check.tooShortTitle"], { exact: true }).waitFor();
+
+    await list.getByText(EN["tabs.lab"], { exact: true }).click();
+    await key.fill("FB07");
+    await key.press("Enter");
+    await notice.waitFor();
+    await button(page, "lab.identityFill").click();
+    await expect.poll(() => notice.count()).toBe(0);
+    await page.locator("[data-identity-typed] input").fill("FB07");
+    await write();
+    await checkup();
+    await page.getByText(EN["identity.check.okTitle"], { exact: true }).waitFor();
+    expect(errors).toEqual([]);
     await close();
   });
 

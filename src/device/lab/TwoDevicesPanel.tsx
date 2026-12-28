@@ -3,7 +3,7 @@ import { useEffect, type ReactNode } from "react";
 import { Button, Card } from "../../components/ui";
 import { useI18n, type MessageKey } from "../../i18n";
 import { isTwoDevicesBuild } from "../../lib/testBuild";
-import { ROUND_IDS, devicesNow, productIdText, type DeviceState, type Player, type Round } from "../../lib/twoDevices";
+import { ROUND_IDS, devicesNow, otherFollows, productIdText, type DeviceState, type Player, type Round } from "../../lib/twoDevices";
 import { keepScreenAwake } from "../../lib/wakeLock";
 import { openReport } from "../../report/store";
 import { asYfy, useSession, type YfySession } from "../../session";
@@ -23,7 +23,7 @@ import {
   type Heard,
 } from "./twoDevicesStore";
 
-/** Only for earbuds with the one test build that measures this. Nobody else sees any of it. */
+/** Only for earbuds with the one test build that knows this. Nobody else sees any of it. */
 export function TwoDevicesPanel() {
   const { session } = useSession();
   if (session?.chipset !== "yfy" || !isTwoDevicesBuild(session.info.firmwareVersion)) return null;
@@ -40,8 +40,10 @@ const HEARD_TEXT: Record<Heard, MessageKey> = {
   good: "lab.two.heard.good",
   noPause: "lab.two.heard.noPause",
   late: "lab.two.heard.late",
+  gap: "lab.two.heard.gap",
   silent: "lab.two.heard.silent",
   oneSide: "lab.two.heard.oneSide",
+  itself: "lab.two.heard.itself",
 };
 const PLAYER_TEXT: Record<Player, MessageKey> = {
   playing: "lab.two.playing",
@@ -86,13 +88,7 @@ function TwoDevicesTest({ session }: { session: YfySession }) {
           </Part>
           <Part title={t("lab.two.steps")}>
             <ol className="grid gap-2.5 text-[13.5px] leading-relaxed text-ink-2">
-              {[
-                t("lab.two.step1"),
-                t("lab.two.step2"),
-                t("lab.two.step3"),
-                t("lab.two.step4"),
-                t("lab.two.step5", { button: t("lab.nod.ask") }),
-              ].map((step, i) => (
+              {[t("lab.two.step1"), t("lab.two.step2"), t("lab.two.step3")].map((step, i) => (
                 <li key={i} className="flex gap-3">
                   <span aria-hidden className="w-4 flex-none text-end font-mono text-ink-3 tabular">
                     {i + 1}
@@ -136,7 +132,7 @@ function HeardButtons({ session }: { session: YfySession }) {
           <Button
             key={what}
             data-heard={what}
-            className={what === "oneSide" ? "min-h-11 sm:col-span-2" : "min-h-11"}
+            className={what === "itself" ? "min-h-11 sm:col-span-2" : "min-h-11"}
             loading={pending[`two.${what}`]}
             onClick={() => void act(`two.${what}`, () => sayHeard(session, what))}
           >
@@ -204,9 +200,9 @@ function Says({ session }: { session: YfySession }) {
             ) : null,
           )}
           <Row name={t("lab.two.sound")}>{device(last.line.hasSound)}</Row>
-          <Row name={t("lab.two.otherEarbud")}>{device(last.line.otherFollows)}</Row>
-          <Row name={t("lab.two.changeA")}>{onOff(last.line.switches.a)}</Row>
-          <Row name={t("lab.two.changeB")}>{onOff(last.line.switches.b)}</Row>
+          <Row name={t("lab.two.otherEarbud")}>{device(otherFollows(last.line))}</Row>
+          <Row name={t("lab.two.repairA")}>{onOff(last.line.switches.a)}</Row>
+          <Row name={t("lab.two.repairB")}>{onOff(last.line.switches.b)}</Row>
         </dl>
       ) : (
         <p className="text-[13.5px] text-ink-2">{t("lab.nod.none")}</p>

@@ -5,11 +5,11 @@ import { ATTACHMENT_KINDS, isPlainText } from "../../report/schema";
 import { KEEP_ENTRIES, Measurement } from "./measurement";
 
 const START = new Date(2026, 11, 26, 14, 3, 11, 120).getTime();
-const ABOUT = { firmware: "V310.1.705.59.ULTRA.v1.8T10", studio: "2.1.0" };
+const ABOUT = { firmware: "V310.1.705.59.ULTRA.v1.8T11", studio: "2.1.0" };
 
-function add(to: Measurement, number: number, ms: number, at = START + ms, rest = "05 01 00 2e 79 a5 85 00 31 01 00") {
+function add(to: Measurement, number: number, ms: number, at = START + ms, rest = "05 01 00 2e 79 e5 c5 00 8f 01 00") {
   const time = [ms, ms >> 8, ms >> 16].map((b) => (b & 0xff).toString(16).padStart(2, "0")).join(" ");
-  const payload = fromHex(`0d 44 01 ${number.toString(16).padStart(2, "0")} ${time} ${rest}`);
+  const payload = fromHex(`0d 44 02 ${number.toString(16).padStart(2, "0")} ${time} ${rest}`);
   return to.add(parseTwoDevicesLine(payload)!, payload, at);
 }
 
@@ -21,22 +21,22 @@ describe("the measurement", () => {
     add(m, 8, 2345);
     expect(m.text(ABOUT).split("\n")).toEqual([
       "AirReps Studio: two devices test",
-      "Earbuds: V310.1.705.59.ULTRA.v1.8T10. Studio: 2.1.0.",
+      "Earbuds: V310.1.705.59.ULTRA.v1.8T11. Studio: 2.1.0.",
       "Lines: 2. Lost: 0. Older entries left out: 0.",
       `First entry: ${new Date(START + 1000).toISOString()}. The times below are local.`,
       "",
-      "Time | seconds since the earbud started | step | connected devices | sound and other earbud | change A and B | line in hex",
-      "14:03:12.120 | 1.000 | device 1 (0x792E) gets the sound | 1 playing open decoded | 2 playing open | sound 1, other earbud 1 | A off, B off | 0d440107e803000501002e79a58500310100",
+      "Time | seconds since the earbud started | step | connected devices | sound and other earbud | repair A and B | line in hex",
+      "14:03:12.120 | 1.000 | device 1 (0x792E) gets the sound | 1 playing open decoded | 2 playing open | sound 1, other earbud 1 | A off, B off | 0d440207e803000501002e79e5c5008f0100",
       "14:03:12.620 | HEARD: all good",
-      "14:03:13.465 | 2.345 | device 1 (0x792E) gets the sound | 1 playing open decoded | 2 playing open | sound 1, other earbud 1 | A off, B off | 0d4401082909000501002e79a58500310100",
+      "14:03:13.465 | 2.345 | device 1 (0x792E) gets the sound | 1 playing open decoded | 2 playing open | sound 1, other earbud 1 | A off, B off | 0d4402082909000501002e79e5c5008f0100",
       "",
     ]);
   });
 
   it("leaves out bytes that have no meaning in a line", () => {
     const m = new Measurement();
-    add(m, 7, 1000, undefined, "05 01 00 2e 79 a5 85 00 31 01 00 41 42 43");
-    expect(m.text(ABOUT)).toMatch(/\| 0d440107e803000501002e79a58500310100\n$/);
+    add(m, 7, 1000, undefined, "05 01 00 2e 79 e5 c5 00 8f 01 00 41 42 43");
+    expect(m.text(ABOUT)).toMatch(/\| 0d440207e803000501002e79e5c5008f0100\n$/);
   });
 
   it("counts lines that never arrived, also over the end of the count", () => {
@@ -74,7 +74,7 @@ describe("the measurement", () => {
 
   it("leaves out the oldest entries when a report has no room for all of them", () => {
     const m = new Measurement();
-    const full = "06 01 52 2e 79 b5 9f 9f 31 01 03";
+    const full = "06 01 52 2e 79 b5 9f 9f 8f 01 03";
     for (let i = 0; i < KEEP_ENTRIES; i++) add(m, i & 0xff, i * 50, undefined, full);
     // The count of older entries gets longer than the number of those it still has.
     const older = new Measurement();
@@ -87,7 +87,7 @@ describe("the measurement", () => {
     const text = new TextDecoder().decode(bytes);
     const kept = text.trimEnd().split("\n").slice(6);
     // The longest lines there are. Even then it holds a whole test of four rounds.
-    expect(kept.length).toBeGreaterThan(1900);
+    expect(kept.length).toBeGreaterThan(1700);
     expect(text).toContain(`Older entries left out: ${KEEP_ENTRIES - kept.length}.`);
     expect(m.text(ABOUT).endsWith(kept.at(-1)! + "\n")).toBe(true);
     // In a file there is room for everything.

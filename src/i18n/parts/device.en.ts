@@ -556,15 +556,25 @@ export const DEVICE_EN = {
   "check.card.footerDemo": "Demo data, no real earbuds · {date}",
 
   // Advanced Lab
+  "lab.noReport":
+    "The earbuds took this, but what they report doesn’t reach Studio on this connection. Disconnect, then connect again.",
   "lab.nod.title": "Head gestures test",
   "lab.nod.intro":
     "For people whose iPhone doesn’t recognise their nods. Test one earbud at a time and leave the other in the case.",
   "lab.nod.upright": "Upright correction",
   "lab.nod.uprightHelp":
-    "The earbuds find out how they sit in your ear and correct the movement themselves. Try this first.",
+    "Only try this if no angle works. The earbuds then find out how they sit in your ear and correct the movement themselves. It counts for both.",
+  "lab.nod.formula": "Correction",
+  "lab.nod.offHelp":
+    "Only the angles below count. At 0° the iPhone gets your head movement as it is.",
+  "lab.nod.uprightShort":
+    "As in v1.9.0. It worked on one right earbud and failed on two left ones.",
+  "lab.nod.matched": "Matched correction",
+  "lab.nod.matchedHelp":
+    "It worked on one right earbud and failed on the left one. It needs no angle.",
   "lab.nod.angle": "Angle for each earbud",
   "lab.nod.angleHelp":
-    "Imagine a clock in front of your face. Along which line does a nod work today? 12:30 to 6:30 is +15°, 10:30 to 4:30 is −45°.",
+    "Start here, with the correction above off. Imagine a clock in front of your face. Along which line does a nod work today? 12:30 to 6:30 is +15°, 10:30 to 4:30 is −45°. One owner needed −35° on the left and +15° on the right.",
   "lab.nod.line": "{from} to {to}",
   "lab.nod.toZero": "Set to 0°",
   "lab.nod.forgets": "The earbuds forget this in the case.",
@@ -585,37 +595,45 @@ export const DEVICE_EN = {
   "lab.nod.wrongSide": "Nothing is corrected now, because the earbud that answers has an angle of 0°.",
   "lab.nod.ask": "Ask the earbuds",
   "lab.nod.off": "Everything off",
+  "lab.nod.save": "Save in the earbuds",
+  "lab.nod.savedNothing": "Nothing is saved yet. Find the values that work, then press “{button}”.",
+  "lab.nod.savedNothingHere":
+    "Nothing is saved in the earbud that answers. To check the other one, take it out of the case and press “{button}”.",
+  "lab.nod.savedNot": "Not saved. The earbuds forget this in the case, unless you press “{button}”.",
+  "lab.nod.savedOne":
+    "The earbud that answers has saved this. To check the other one, take it out of the case and press “{button}”.",
+  "lab.nod.savedBoth": "Saved in both earbuds. They keep it in the case too. A firmware update resets it.",
+  "lab.nod.savedFailed": "Saving didn’t work. Press “{button}” again.",
   "lab.two.title": "Two devices test",
   "lab.two.intro":
-    "For people we asked on GitHub. The earbuds record how your iPhone and your computer take turns with the sound. Connect both to the earbuds, put both earbuds in, and keep this page open until you have sent the result.",
+    "For people we asked on GitHub. The earbuds record how your iPhone and your computer take turns with the sound, and they can try two repairs. Connect both to the earbuds, put both earbuds in, and keep this page open until you have sent the result.",
   "lab.two.choose": "1. Choose a round",
   "lab.two.chooseHelp":
     "The steps are the same in every round, only the earbuds behave differently. If you are short of time, do rounds 1 and 4.",
   "lab.two.round1": "Round 1: as in v1.8.0",
-  "lab.two.round1Help": "Both changes are off.",
-  "lab.two.round2": "Round 2: with change A",
-  "lab.two.round2Help": "A device that waits gets the sound as soon as it says that it plays.",
-  "lab.two.round3": "Round 3: with change B",
-  "lab.two.round3Help": "A device that made a sound of its own isn’t told to go on with its old music.",
-  "lab.two.round4": "Round 4: as in Test 9",
-  "lab.two.round4Help": "Both changes are on.",
-  "lab.two.steps": "2. Do these five steps",
+  "lab.two.round1Help": "Both repairs are off.",
+  "lab.two.round2": "Round 2: with repair A",
+  "lab.two.round2Help":
+    "When a device no longer tells the earbuds that it plays, they ask it again. Then they know which one to pause.",
+  "lab.two.round3": "Round 3: with repair B",
+  "lab.two.round3Help": "When one earbud stays silent, the earbuds try again to bring the sound to it.",
+  "lab.two.round4": "Round 4: with both repairs",
+  "lab.two.round4Help": "Both repairs are on.",
+  "lab.two.steps": "2. Do these three steps",
   "lab.two.step1":
-    "Play music on the computer. Press play on the iPhone and wait 10 seconds. Pause the iPhone and wait another 10 seconds.",
+    "Switch Bluetooth off and on again on the iPhone and on the computer. When both are connected to the earbuds again, connect Studio too.",
   "lab.two.step2":
-    "Play music on the iPhone. Press play on the computer and wait 5 seconds. Do this five times.",
-  "lab.two.step3":
-    "Play music on the computer. On the iPhone, only open the music app and wait 10 seconds. Then pause the music on the computer and play it again.",
-  "lab.two.step4": "Play music on the iPhone. Let the computer make three short system sounds.",
-  "lab.two.step5":
-    "Press “{button}”. Listen to the left and the right earbud, then press the button for what you hear.",
-  "lab.two.heard": "3. After each step, say what you heard",
-  "lab.two.heardHelp": "If only one earbud plays, press “{button}” at once, before you touch anything else.",
+    "Play music on the iPhone. Press play on the computer and wait 5 seconds. Then press play on the iPhone and wait 5 seconds. Do both five times, so that the sound moves ten times.",
+  "lab.two.step3": "Play music on the iPhone. Let the computer make three short system sounds.",
+  "lab.two.heard": "3. After each change, say what happened",
+  "lab.two.heardHelp": "If only one earbud plays, press “{button}” at once. Then touch nothing for 10 seconds.",
   "lab.two.heard.good": "All good",
   "lab.two.heard.noPause": "The other device didn’t pause",
   "lab.two.heard.late": "Sound came late",
+  "lab.two.heard.gap": "The music paused for a moment, then went on",
   "lab.two.heard.silent": "No sound",
   "lab.two.heard.oneSide": "Only one earbud played",
+  "lab.two.heard.itself": "Something played or paused by itself",
   "lab.two.noted": "Noted at {time}: {what}",
   "lab.two.says": "What the earbuds say now",
   "lab.two.device": "Device {n}",
@@ -628,10 +646,10 @@ export const DEVICE_EN = {
   "lab.two.waits": "waits for the sound",
   "lab.two.sound": "Has the sound",
   "lab.two.otherEarbud": "Other earbud follows",
-  "lab.two.changeA": "Change A",
-  "lab.two.changeB": "Change B",
+  "lab.two.repairA": "Repair A",
+  "lab.two.repairB": "Repair B",
   "lab.two.apart":
-    "The two earbuds follow different devices, so one of them may be silent. If you hear only one, press “{button}”.",
+    "The other earbud isn’t connected to the device that plays, so it may be silent. If you hear only one, press “{button}”.",
   "lab.two.others": "The earbuds are not set to round {round}. Press “{button}”.",
   "lab.two.sentAgain":
     "The earbuds had lost round {round}. Studio sent it again at {time}. Please repeat the step you were doing.",

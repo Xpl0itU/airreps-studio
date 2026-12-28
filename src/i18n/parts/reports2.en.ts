@@ -166,6 +166,8 @@ export const REPORTS2_EN = {
   "reports2.ask.steps": "What did you do, step by step, and what happened then?",
   "reports2.ask.newest": "Reload this page to get the newest Studio. Does it still happen?",
   "reports2.ask.screenshot": "Can you add a screenshot, or a photo of what you see?",
+  "reports2.ask.firmware":
+    "A fix for your version can only be built from its firmware. Can you send it to us? Close this window and connect the headset if it isn’t connected. Then send more details with “Include the firmware of this headset” ticked.",
   "reports2.more.about": "About your report {id}",
   "reports2.more.label": "Your answer",
   "reports2.more.hint": "A few words are enough. You can write in your own language.",

@@ -29,7 +29,10 @@ export function Glyph({
   );
 }
 
-/** One bud from the Apple-style AirPods Pro glyph pair (`airpods-pro.svg`). */
+/**
+ * One bud from the Apple-style AirPods Pro glyph pair (`airpods-pro.svg`). The pair is drawn from the
+ * inner side, tips towards the viewer, so its left half is the right earbud (the tip points forwards).
+ */
 export function BudGlyph({
   side,
   size = 22,
@@ -39,7 +42,7 @@ export function BudGlyph({
   size?: number;
   className?: string;
 }) {
-  const mask = `url("./buds/airpods-pro.svg") ${side === "L" ? "0%" : "100%"} 50% / 200% 100% no-repeat`;
+  const mask = `url("./buds/airpods-pro.svg") ${side === "L" ? "100%" : "0%"} 50% / 200% 100% no-repeat`;
   return (
     <span
       aria-hidden

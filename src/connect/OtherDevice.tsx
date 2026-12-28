@@ -5,13 +5,18 @@ import { CopyableValue } from "./BridgeSteps";
 import { useStudioLink } from "./links";
 
 /** The honest way out where this device can't do it: Studio's address, to open somewhere else. */
-export function OtherDevice() {
+export function OtherDevice({
+  why,
+}: {
+  /** In place of the usual reason. */
+  why?: string;
+}) {
   const { t } = useI18n();
   const link = useStudioLink();
   const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
   return (
     <>
-      <p className="text-[13px] leading-relaxed text-ink-2">{t("connect2.handoffBody")}</p>
+      <p className="text-[13px] leading-relaxed text-ink-2">{why ?? t("connect2.handoffBody")}</p>
       <CopyableValue
         value={link}
         copyLabel={t("common.copyLink")}

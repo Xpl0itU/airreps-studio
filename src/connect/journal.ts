@@ -1,7 +1,8 @@
 /**
  * What was tried on the way to a connection, for the step-by-step help: which attempts failed and
- * how, which steps the owner went through, and what the device list held. It lasts as long as the
- * tab, because one of the steps is to reload the page. Kinds only, nothing about the earbuds.
+ * how, which steps the owner went through, and what the device list held. It is kept for a while,
+ * because reloading the page and restarting the browser are steps too. Kinds only, nothing about
+ * the earbuds.
  */
 import { useSyncExternalStore } from "react";
 import type { MessageKey } from "../i18n";
@@ -30,6 +31,8 @@ export interface Journal {
 }
 
 const KEY = "airreps.connectJournal";
+/** After this it is a new visit, perhaps with other earbuds. */
+export const KEEP_MS = 60 * 60_000;
 const EMPTY: Journal = { attempts: [], tried: [], listed: {} };
 /** More than anybody needs to try, and small enough to store. */
 const KEEP = 40;
@@ -39,8 +42,8 @@ let journal: Journal | null = null;
 
 function load(): Journal {
   try {
-    const v = JSON.parse(window.sessionStorage.getItem(KEY) ?? "null") as Partial<Journal> | null;
-    if (v && Array.isArray(v.attempts) && Array.isArray(v.tried)) {
+    const v = JSON.parse(window.localStorage.getItem(KEY) ?? "null") as (Partial<Journal> & { at?: number }) | null;
+    if (v && Date.now() - (v.at ?? 0) < KEEP_MS && Array.isArray(v.attempts) && Array.isArray(v.tried)) {
       return { attempts: v.attempts, tried: v.tried, listed: v.listed ?? {} };
     }
   } catch {
@@ -57,8 +60,8 @@ export function readJournal(): Journal {
 function update(next: Journal): void {
   journal = next;
   try {
-    if (next === EMPTY) window.sessionStorage.removeItem(KEY);
-    else window.sessionStorage.setItem(KEY, JSON.stringify(next));
+    if (next === EMPTY) window.localStorage.removeItem(KEY);
+    else window.localStorage.setItem(KEY, JSON.stringify({ ...next, at: Date.now() }));
   } catch {
     // Kept in memory only.
   }

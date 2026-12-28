@@ -73,12 +73,19 @@ export const REPORT_ZH: Record<keyof typeof REPORT_EN, string> = {
     "更新出问题时，这很有帮助。你发送反馈时，Studio 会读取耳机存储空间最前面的 {size}。这大约需要 20 秒，不会更改任何内容。其中不含序列号或设置。",
   "report.dumpLocked": "更新进行时无法使用。",
   "report.dumpFailedNote": "无法读取启动数据。反馈已发送，但不含该数据。",
+  "report.codeLabel": "附带这副耳机的固件",
+  "report.codeHint":
+    "要让 iPhone 连接这个版本，需要专门的修复，而它只能用你这种耳机上的固件来制作。你发送反馈时，Studio 会读取存储空间最前面的 {size}。这大约需要 5 分钟，不会更改任何内容。其中不含序列号或设置。请保持本页打开，并把耳机放在电脑旁边。",
+  "report.codeStopped":
+    "固件没有读完，因此没有发送任何内容。如果耳机断开了，请关闭此表单并重新连接，然后再发送一次：Studio 会从中断的地方继续。",
+  "report.codeNoRoom": "反馈已送达，但服务器没有空间保存固件。请明天再试一次。",
 
   "report.privacy": "只有 AirReps Studio 的维护者能看到你的反馈。它会私密保存，并在 {days} 天后删除。",
 
   "report.send": "发送反馈",
   "report.sending": "正在发送…",
   "report.readingDump": "正在读取启动数据… {percent}%",
+  "report.readingCode": "正在读取固件… {percent}%",
   "report.needCategory": "请先选择问题类型。",
   "report.needDescription": "请用几个字描述发生了什么。",
 

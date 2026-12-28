@@ -9,7 +9,7 @@ import { ECHO_NOTE, EchoWatch, describeBridgeEndpoint } from "../lib/connectTrac
 import { HrClient } from "../lib/hr";
 import { HuilianClient } from "../lib/huilian";
 import { PeqController, detectPeqChipFamily } from "../lib/peq";
-import { RaceClient, type ByteTransport } from "../lib/race";
+import { RACE_CMD, RACE_TYPE_REQUEST, RaceClient, buildRaceFrame, type ByteTransport } from "../lib/race";
 import {
   WebBluetoothRaceTransport,
   WebSerialTransport,
@@ -254,6 +254,38 @@ const SERIAL_NAMES: Record<Chipset, string> = {
   bluetrum: "Bluetooth SPP · Bluetrum",
 };
 
+const BLE_NAMES = {
+  yfy: "Bluetooth LE GATT · Airoha RACE (Beta)",
+  hr: "Bluetooth LE GATT · BullSuper AT (Beta)",
+};
+
+/**
+ * HR earbuds have the Airoha entry over Bluetooth LE too, but stay silent as TigerBuilder. Everywhere
+ * else they connect over serial. An iPhone has only this one, so ask for HR on it as well, and note
+ * for reports whether anything answers there at all.
+ */
+async function askIphoneLink(
+  transport: ByteTransport,
+  chips: Record<Chipset, Handshake>,
+  trace: OpenTrace,
+  onNote: OpenHooks["onNote"],
+): Promise<Session> {
+  const order = ["yfy", "hr"] as const;
+  const open = (chip: Chipset, lease: ByteTransport) => chips[chip](lease, BLE_NAMES[chip as "yfy" | "hr"]);
+  try {
+    return await detectChipset(transport, order, open, trace, (failures) => failures.join("\n"));
+  } catch (e) {
+    if (transport.connected) {
+      const answer = await new RaceClient(transport)
+        .request(buildRaceFrame(RACE_CMD.GET_AUDIO_CHANNEL), (f) => f.cmd === RACE_CMD.GET_AUDIO_CHANNEL && f.type !== RACE_TYPE_REQUEST, 1000)
+        .catch(() => null);
+      if (!transport.connected) throw linkDropped([messageOf(e)]);
+      onNote("connect.ble", answer ? "The Airoha entry answers a standard question." : "The Airoha entry stays silent.");
+    }
+    throw e;
+  }
+}
+
 const SPP_ORDER: readonly Chipset[] = ["huilian", "hr", "bluetrum", "yfy"];
 const AIROHA_ORDER: readonly Chipset[] = ["yfy", "huilian", "hr", "bluetrum"];
 
@@ -300,10 +332,13 @@ async function openLink(req: OpenRequest, hooks: OpenHooks, trace: OpenTrace): P
       return {
         transport,
         label: `ble ${transport.protocol}`,
-        read: () =>
-          transport.protocol === "huilian"
-            ? chips.huilian(transport, "Bluetooth LE GATT · StarFun 0xC0 (Beta)")
-            : chips.yfy(transport, "Bluetooth LE GATT · Airoha RACE (Beta)"),
+        read: () => {
+          if (transport.protocol === "huilian") {
+            return chips.huilian(transport, "Bluetooth LE GATT · StarFun 0xC0 (Beta)");
+          }
+          if (detectHostOs() !== "ios") return chips.yfy(transport, BLE_NAMES.yfy);
+          return askIphoneLink(transport, chips, trace, hooks.onNote);
+        },
       };
     }
     case "bridge": {
