@@ -603,6 +603,11 @@ function awayGuidance(i: ConnectGuidanceInput): ConnectGuidance {
  * remembers, and lists none of them when that fails for one (`DiscoverServices` in its
  * bluetooth_task_manager_win.cc, read 2026-12-27, #104). It looks again twice a second, so nothing
  * has to be restarted. Not yet confirmed on a real PC.
+ *
+ * `guide.androidRestart`: Chrome on Android lists the devices once and later looks at one again only
+ * when it pairs or connects (`BluetoothSerialDeviceEnumerator`, read 2026-12-28, #69). A new pair has
+ * no services yet at that moment, so it stays out until it connects once more or Chrome starts again.
+ * Not yet confirmed on a phone.
  */
 function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
   const win = i.os === "windows";
@@ -610,7 +615,7 @@ function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
   const { pair, repair } = pairingSteps(i.os);
   // On a phone the browser needs the very Bluetooth the desktop tip says to switch off.
   const closeApps: MessageKey = android ? "guide.phoneCloseApps" : "guide.stepCloseApps";
-  const others: MessageKey[] = win ? ["guide.winOthers"] : [];
+  const others: MessageKey[] = win ? ["guide.winOthers"] : android ? ["guide.androidRestart"] : [];
   // No Bluetooth LE here: outside the Mac it has not connected a single pair in the reports.
   const actions: ConnectAction[] = ["serial"];
   const base = { bridge: "hidden", braveFlag: false, actions } as const;

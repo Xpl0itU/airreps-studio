@@ -205,7 +205,9 @@ export const IT: Dictionary = {
   "guide.androidPair":
     "Apri le impostazioni Bluetooth di Android e abbina o connetti lì gli auricolari. Togli entrambi gli auricolari dalla custodia e aspetta che compaia “Connesso”.",
   "guide.androidRepair":
-    "Rimuovi gli auricolari dalle impostazioni Bluetooth di Android e abbinali di nuovo. Quando sono abbinati, tocca lì “Disconnetti”, aspetta 5 secondi e connettili di nuovo. L’elenco è ancora vuoto? Apri le impostazioni di Android, App, il tuo browser, tocca “Termina” (o “Forza interruzione”) e riapri Studio. Spesso chiudere il browser non basta a fermarlo.",
+    "Rimuovi gli auricolari dalle impostazioni Bluetooth di Android e abbinali di nuovo. Quando sono abbinati, tocca lì “Disconnetti”, aspetta 5 secondi e connettili di nuovo.",
+  "guide.androidRestart":
+    "Se gli auricolari sono stati abbinati mentre il browser era aperto, il browser può non vederli. Apri le impostazioni di Android, App, il tuo browser, e tocca “Termina” (o “Forza interruzione”). Poi riapri Studio. Spesso chiudere il browser non basta a fermarlo.",
   "guide.androidOtherChip":
     "Sono connessi nelle impostazioni Bluetooth di Android e l’elenco è ancora vuoto? Allora potrebbero essere AirPods di Apple, oppure hanno un chip che Studio non supporta. Succede spesso con le repliche molto economiche.",
   "guide.androidBleConnectSummary":
@@ -2949,6 +2951,7 @@ export const IT: Dictionary = {
   "connect2.tPair": "Connettili nelle impostazioni Bluetooth",
   "connect2.tRepair": "Rimuovili e abbinali di nuovo",
   "connect2.tOldDevices": "Rimuovi i dispositivi che non usi più",
+  "connect2.tRestart": "Forza la chiusura del browser",
   "connect2.tPick": "Scegli la riga giusta",
   "connect2.tApps": "Chiudi l’app del produttore sul telefono",
   "connect2.tBusy": "Chiudi le altre app che potrebbero usarli",

@@ -42,6 +42,7 @@ const STEP_ACTION: Partial<Record<MessageKey, ConnectAction>> = {
   "guide.linuxRepair": "serial",
   "guide.androidPair": "serial",
   "guide.androidRepair": "serial",
+  "guide.androidRestart": "serial",
   "guide.pickEntry": "serial",
   "guide.standardEntryTb": "serial-tb",
   "guide.tbListEmpty": "serial",
@@ -81,6 +82,7 @@ const NEEDS_LIST: readonly MessageKey[] = [
   "guide.winOthers",
   "guide.linuxRepair",
   "guide.androidRepair",
+  "guide.androidRestart",
 ];
 
 /** The way that failed, once more. */

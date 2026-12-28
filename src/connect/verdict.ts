@@ -4,8 +4,11 @@ import type { Attempt, Journal } from "./journal";
 /** Closing a list this fast says nothing about what was in it. */
 const LOOKED_MS = 1_500;
 
-/** On Windows another device can empty the whole list, so that step has to be done as well. */
-const PAIRED_AGAIN: readonly MessageKey[] = ["guide.winOthers", "guide.linuxRepair", "guide.androidRepair"];
+/**
+ * The last of the steps for a list without the earbuds. On Windows another device can empty the whole
+ * list, and on Android the browser can miss a new pair until it starts again.
+ */
+const PAIRED_AGAIN: readonly MessageKey[] = ["guide.winOthers", "guide.linuxRepair", "guide.androidRestart"];
 const APPS_CLOSED: readonly MessageKey[] = ["guide.stepCloseApps", "guide.phoneCloseApps"];
 
 const did = (j: Journal, steps: readonly MessageKey[]) => steps.some((k) => j.tried.includes(k));

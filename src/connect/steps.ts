@@ -29,6 +29,7 @@ export const STEP_LOOK: Partial<Record<MessageKey, { icon: IconType; title: Mess
   "guide.winOthers": { icon: Trash2, title: "connect2.tOldDevices" },
   "guide.linuxRepair": { icon: RotateCcw, title: "connect2.tRepair" },
   "guide.androidRepair": { icon: RotateCcw, title: "connect2.tRepair" },
+  "guide.androidRestart": { icon: RotateCw, title: "connect2.tRestart" },
   "guide.bridgeNoDevicesStep": { icon: Laptop, title: "connect2.tMacConnect" },
 
   // The right row of the list

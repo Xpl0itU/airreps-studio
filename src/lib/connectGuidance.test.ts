@@ -578,6 +578,7 @@ describe("connectGuidance on Android", () => {
       "guide.androidPair",
       "guide.pickEntry",
       "guide.androidRepair",
+      "guide.androidRestart",
       "guide.phoneCloseApps",
       "guide.androidOtherChip",
     ]);

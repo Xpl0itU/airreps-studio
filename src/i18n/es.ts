@@ -206,7 +206,9 @@ export const ES: Dictionary = {
   "guide.androidPair":
     "Abre los ajustes de Bluetooth de Android y empareja o conecta ahí los auriculares. Saca los dos auriculares del estuche y espera hasta que aparezcan como “Conectado”.",
   "guide.androidRepair":
-    "Olvida los auriculares en los ajustes de Bluetooth de Android y vuelve a emparejarlos. Cuando estén emparejados, toca allí “Desconectar”, espera 5 segundos y conéctalos otra vez. ¿La lista sigue vacía? Abre los ajustes de Android, Aplicaciones, tu navegador, toca “Forzar detención” y abre Studio de nuevo. Con solo cerrar el navegador muchas veces no se detiene.",
+    "Olvida los auriculares en los ajustes de Bluetooth de Android y vuelve a emparejarlos. Cuando estén emparejados, toca allí “Desconectar”, espera 5 segundos y conéctalos otra vez.",
+  "guide.androidRestart":
+    "Si los auriculares se emparejaron con el navegador abierto, puede que no los vea. Abre los ajustes de Android, Aplicaciones, tu navegador, y toca “Forzar detención”. Luego abre Studio de nuevo. Con solo cerrar el navegador muchas veces no se detiene.",
   "guide.androidOtherChip":
     "¿Están conectados en los ajustes de Bluetooth de Android y la lista sigue vacía? Entonces puede que sean unos AirPods de Apple, o que usen un chip que Studio no admite. Eso es habitual en réplicas muy baratas.",
   "guide.androidBleConnectSummary":
@@ -2949,6 +2951,7 @@ export const ES: Dictionary = {
   "connect2.tPair": "Conéctalos en los ajustes de Bluetooth",
   "connect2.tRepair": "Olvídalos y vuelve a emparejarlos",
   "connect2.tOldDevices": "Quita los dispositivos que ya no usas",
+  "connect2.tRestart": "Fuerza la detención del navegador",
   "connect2.tPick": "Elige la entrada correcta",
   "connect2.tApps": "Cierra la app del fabricante en tu teléfono",
   "connect2.tBusy": "Cierra todo lo demás que pueda estar usándolos",

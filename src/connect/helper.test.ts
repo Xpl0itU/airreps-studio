@@ -156,6 +156,17 @@ describe("the step-by-step help", () => {
     ]);
   });
 
+  it("stops the browser on Android only after they were paired again and the list was still empty (#69)", () => {
+    noteListed("webserial", false);
+    expect(walk({ os: "android", transport: "webserial", reason: "picker-dismissed" })).toEqual([
+      "guide.androidPair > serial",
+      "guide.androidRepair > serial",
+      "guide.androidRestart > serial",
+      "guide.phoneCloseApps > serial",
+      "end",
+    ]);
+  });
+
   it("goes back to the same earbuds over the Bridge too, and never on to another pair", () => {
     const away: Failure = { os: "macos", transport: "bridge", reason: "earbuds-away", bridgeRunning: true, knownEntry: true };
     const c = card(away);
@@ -350,6 +361,18 @@ describe("earbuds that most likely can't work with Studio", () => {
     // On Windows one other device can empty the list (#104).
     expect(likelyUnsupported(readJournal(), false)).toBeNull();
     noteTried("guide.winOthers");
+    expect(likelyUnsupported(readJournal(), false)).toEqual(["connect2.signSilent", "connect2.signNotListed"]);
+  });
+
+  it("only believes 'not in the list' on Android after the browser was stopped too (#69)", () => {
+    ruledOut();
+    noteAttempt(silent);
+    noteAttempt(silent);
+    noteAttempt(attempt({ reason: "picker-dismissed" }));
+    noteListed("webserial", false);
+    noteTried("guide.androidRepair");
+    expect(likelyUnsupported(readJournal(), false)).toBeNull();
+    noteTried("guide.androidRestart");
     expect(likelyUnsupported(readJournal(), false)).toEqual(["connect2.signSilent", "connect2.signNotListed"]);
   });
 });
