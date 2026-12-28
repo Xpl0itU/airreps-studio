@@ -26,6 +26,7 @@ mod im;
 mod r#in;
 mod io;
 mod ip;
+mod iq;
 mod xtensa;
 
 use assumptions::{Assumptions, DensExtension, MaddnFormula};
@@ -619,6 +620,41 @@ fn run(args: &[String]) -> Result<(), String> {
                 .map_err(|_| "bad --periods".to_string())?;
             let silence = args.iter().any(|a| a == "--silence");
             println!("{}", ip::run_drive(&segment, a8, a9, &probe, periods, silence));
+            Ok(())
+        }
+        "iq-drive" => {
+            // Task IQ Part 2: ip-drive's recipe plus per-period
+            // captures of the work-buffer / header / stack-slot
+            // regions. Raw facts only; the coupling criterion is
+            // evaluated by run-iq.ts.
+            let a8_name = arg(args, "--a8")?;
+            let a8 = if a8_name == "identity" {
+                None
+            } else {
+                Some(
+                    assumptions::A8Semantics::parse(&a8_name)
+                        .ok_or_else(|| format!("bad --a8 '{}'", a8_name))?,
+                )
+            };
+            let a9_name = arg(args, "--a9")?;
+            let a9 = if a9_name == "identity" {
+                None
+            } else {
+                Some(
+                    assumptions::A9Semantics::parse(&a9_name)
+                        .ok_or_else(|| format!("bad --a9 '{}'", a9_name))?,
+                )
+            };
+            let probe_path = arg(args, "--probe")?;
+            let probe_text = std::fs::read_to_string(&probe_path)
+                .map_err(|e| format!("read {}: {}", probe_path, e))?;
+            let probe = ik::read_probe(&probe_text)?;
+            let periods: usize = arg(args, "--periods")
+                .map_err(|_| "missing --periods".to_string())?
+                .parse()
+                .map_err(|_| "bad --periods".to_string())?;
+            let silence = args.iter().any(|a| a == "--silence");
+            println!("{}", iq::run_drive(&segment, a8, a9, &probe, periods, silence));
             Ok(())
         }
         "ik-handlers" => {
