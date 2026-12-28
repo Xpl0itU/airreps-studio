@@ -1,0 +1,302 @@
+{
+ "0x081cb26c": {
+  "census_row": true,
+  "source": "src/rust/fn_081cb26c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 103/0 6/6; variant C-semantic 103/0 6/6); unsafe blocks 1 -> 4, lines inside unsafe 28 -> 18; source is the Task IV batch 2 refactor of the IR2 Rust port"
+ },
+ "0x081ce5f4": {
+  "census_row": true,
+  "source": "src/rust/fn_081ce5f4.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 104/0 4/4; variant C-semantic 104/0 4/4); unsafe blocks 1 -> 6, lines inside unsafe 18 -> 14; source is the Task IV batch 2 refactor of the IR2 Rust port"
+ },
+ "0x081d4440": {
+  "census_row": true,
+  "source": "src/rust/fn_081d4440.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 122/0 13/13; variant C-semantic 122/0 13/13); unsafe blocks 1 -> 9, lines inside unsafe 35 -> 4; source is the Task IV batch 2 refactor of the IR3 Rust port"
+ },
+ "0x081d5808": {
+  "census_row": true,
+  "source": "src/rust/fn_081d5808.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 47/0 5/5; variant C-semantic 47/0 5/5); unsafe blocks 1 -> 8, lines inside unsafe 22 -> 6; source is the Task IV batch 2 refactor of the IR4b1 Rust port"
+ },
+ "0x081dab64": {
+  "census_row": true,
+  "source": "src/rust/fn_081dab64.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 35/0 3/3; variant C-semantic 35/0 3/3); unsafe blocks 1 -> 3, lines inside unsafe 10 -> 6; source is the Task IV batch 2 refactor of the IR4b1 Rust port"
+ },
+ "0x081dbf6c": {
+  "census_row": true,
+  "source": "src/rust/fn_081dbf6c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 113/0 5/5; variant C-semantic 113/0 5/5); unsafe blocks 8 -> 8, lines inside unsafe 10 -> 10; source is the Task IV batch 2 refactor of the IR Rust port"
+ },
+ "0x081e95cc": {
+  "census_row": true,
+  "source": "src/rust/fn_081e95cc.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 45/0 8/8; variant C-semantic 45/0 8/8); unsafe blocks 1 -> 12, lines inside unsafe 40 -> 10; source is the Task IV batch 2 refactor of the IR2 Rust port"
+ },
+ "0x081f2210": {
+  "census_row": true,
+  "source": "src/rust/fn_081f2210.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 79/0 7/7; variant C-semantic 79/0 7/7); unsafe blocks 1 -> 4, lines inside unsafe 16 -> 7; source is the Task IV batch 2 refactor of the IR3 Rust port"
+ },
+ "0x081f67d4": {
+  "census_row": true,
+  "source": "src/rust/fn_081f67d4.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 41/0 6/6; variant C-semantic 41/0 6/6); unsafe blocks 1 -> 10, lines inside unsafe 43 -> 6; source is the Task IV batch 2 refactor of the IR3 Rust port"
+ },
+ "0x081f9894": {
+  "census_row": true,
+  "source": "src/rust/fn_081f9894.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 36/0 12/12; variant C-semantic 36/0 12/12); unsafe blocks 1 -> 6, lines inside unsafe 29 -> 25; source is the Task IV batch 2 refactor of the IR3 Rust port"
+ },
+ "0x081fdbc8": {
+  "census_row": true,
+  "source": "src/rust/fn_081fdbc8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 103/0 7/7; variant C-semantic 103/0 7/7); unsafe blocks 1 -> 10, lines inside unsafe 38 -> 19; source is the Task IV batch 2 refactor of the IR3 Rust port"
+ },
+ "0x081ff6d4": {
+  "census_row": true,
+  "source": "src/rust/fn_081ff6d4.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 104/0 10/10; variant C-semantic 104/0 10/10); unsafe blocks 1 -> 8, lines inside unsafe 32 -> 6; source is the Task IV batch 2 refactor of the IR3 Rust port"
+ },
+ "0x08201074": {
+  "census_row": true,
+  "source": "src/rust/fn_08201074.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 103/0 6/6; variant C-semantic 103/0 6/6); unsafe blocks 1 -> 9, lines inside unsafe 40 -> 6; source is the Task IV batch 2 refactor of the IR Rust port"
+ },
+ "0x0820c2ec": {
+  "census_row": true,
+  "source": "src/rust/fn_0820c2ec.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 80/0 11/11; variant C-semantic 80/0 11/11); unsafe blocks 1 -> 7, lines inside unsafe 24 -> 0; source is the Task IV batch 2 refactor of the IR4b1 Rust port"
+ },
+ "0x082110e0": {
+  "census_row": true,
+  "source": "src/rust/fn_082110e0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 103/0 5/5; variant C-semantic 103/0 5/5); unsafe blocks 1 -> 13, lines inside unsafe 42 -> 6; source is the Task IV batch 2 refactor of the IR2 Rust port"
+ },
+ "0x0821abdc": {
+  "census_row": true,
+  "source": "src/rust/fn_0821abdc.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 35/0 7/7; variant C-semantic 35/0 7/7); unsafe blocks 1 -> 4, lines inside unsafe 20 -> 6; source is the Task IV batch 2 refactor of the IR3 Rust port"
+ },
+ "0x0821e90c": {
+  "census_row": true,
+  "source": "src/rust/fn_0821e90c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 103/0 3/3; variant C-semantic 103/0 3/3); unsafe blocks 1 -> 4, lines inside unsafe 14 -> 13; source is the Task IV batch 2 refactor of the IR2 Rust port"
+ },
+ "0x0822ba44": {
+  "census_row": true,
+  "source": "src/rust/fn_0822ba44.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 113/0 9/9; variant C-semantic 113/0 9/9); unsafe blocks 1 -> 7, lines inside unsafe 24 -> 6; source is the Task IV batch 2 refactor of the IR2 Rust port"
+ },
+ "0x0823ba54": {
+  "census_row": true,
+  "source": "src/rust/fn_0823ba54.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 36/0 3/3; variant C-semantic 36/0 3/3); unsafe blocks 1 -> 6, lines inside unsafe 28 -> 6; source is the Task IV batch 2 refactor of the IR Rust port"
+ },
+ "0x0823ee18": {
+  "census_row": true,
+  "source": "src/rust/fn_0823ee18.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 37/0 5/5; variant C-semantic 37/0 5/5); unsafe blocks 1 -> 6, lines inside unsafe 28 -> 18; source is the Task IV batch 2 refactor of the IR2 Rust port"
+ },
+ "0x08245604": {
+  "census_row": true,
+  "source": "src/rust/fn_08245604.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 28/0 1/1; variant C-semantic 28/0 1/1); unsafe blocks 1 -> 1, lines inside unsafe 15 -> 14; source is the Task IV batch 2 refactor of the IR3 Rust port"
+ },
+ "0x08249c34": {
+  "census_row": true,
+  "source": "src/rust/fn_08249c34.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 83/0 9/9; variant C-semantic 83/0 9/9); unsafe blocks 1 -> 6, lines inside unsafe 38 -> 0; source is the Task IV batch 2 refactor of the IR3 Rust port"
+ },
+ "0x082511b4": {
+  "census_row": true,
+  "source": "src/rust/fn_082511b4.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 79/0 3/3; variant C-semantic 79/0 3/3); unsafe blocks 1 -> 3, lines inside unsafe 18 -> 12; source is the Task IV batch 2 refactor of the IR3 Rust port"
+ },
+ "0x08258c10": {
+  "census_row": true,
+  "source": "src/rust/fn_08258c10.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 103/0 1/1; variant C-semantic 103/0 1/1); unsafe blocks 1 -> 5, lines inside unsafe 18 -> 20; source is the Task IV batch 2 refactor of the IR3 Rust port"
+ },
+ "0x0825e8fc": {
+  "census_row": true,
+  "source": "src/rust/fn_0825e8fc.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 89/0 5/5; variant C-semantic 89/0 5/5); unsafe blocks 1 -> 6, lines inside unsafe 12 -> 10; source is the Task IV batch 2 refactor of the IR3 Rust port"
+ },
+ "0x0825fa00": {
+  "census_row": true,
+  "source": "src/rust/fn_0825fa00.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 128/0 10/10; variant C-semantic 128/0 10/10); unsafe blocks 1 -> 8, lines inside unsafe 32 -> 0; source is the Task IV batch 2 refactor of the IR2 Rust port"
+ },
+ "0x08265674": {
+  "census_row": true,
+  "source": "src/rust/fn_08265674.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 113/0 3/3; variant C-semantic 113/0 3/3); unsafe blocks 1 -> 6, lines inside unsafe 18 -> 13; source is the Task IV batch 2 refactor of the IR Rust port"
+ },
+ "0x08266534": {
+  "census_row": true,
+  "source": "src/rust/fn_08266534.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 134/0 12/12; variant C-semantic 134/0 12/12); unsafe blocks 1 -> 6, lines inside unsafe 29 -> 0; source is the Task IV batch 2 refactor of the IR Rust port"
+ },
+ "0x08266a08": {
+  "census_row": true,
+  "source": "src/rust/fn_08266a08.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 113/0 6/6; variant C-semantic 113/0 6/6); unsafe blocks 1 -> 7, lines inside unsafe 20 -> 16; source is the Task IV batch 2 refactor of the IR Rust port"
+ },
+ "0x0826c8e8": {
+  "census_row": true,
+  "source": "src/rust/fn_0826c8e8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 104/0 6/6; variant C-semantic 104/0 6/6); unsafe blocks 1 -> 10, lines inside unsafe 36 -> 21; source is the Task IV batch 2 refactor of the IR Rust port"
+ },
+ "0x08270758": {
+  "census_row": true,
+  "source": "src/rust/fn_08270758.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 59/0 6/6; variant C-semantic 59/0 6/6); unsafe blocks 1 -> 17, lines inside unsafe 78 -> 20; source is the Task IV batch 2 refactor of the IR2 Rust port"
+ },
+ "0x08275d20": {
+  "census_row": true,
+  "source": "src/rust/fn_08275d20.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 103/0 9/9; variant C-semantic 103/0 9/9); unsafe blocks 1 -> 9, lines inside unsafe 39 -> 32; source is the Task IV batch 2 refactor of the IR3 Rust port"
+ },
+ "0x0827de70": {
+  "census_row": true,
+  "source": "src/rust/fn_0827de70.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 79/0 7/7; variant C-semantic 79/0 7/7); unsafe blocks 1 -> 6, lines inside unsafe 30 -> 7; source is the Task IV batch 2 refactor of the IR2 Rust port"
+ },
+ "0x082840a4": {
+  "census_row": true,
+  "source": "src/rust/fn_082840a4.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 79/0 1/1; variant C-semantic 79/0 1/1); unsafe blocks 1 -> 5, lines inside unsafe 42 -> 44; source is the Task IV batch 2 refactor of the IR3 Rust port"
+ },
+ "0x082864c4": {
+  "census_row": true,
+  "source": "src/rust/fn_082864c4.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 21/0 1/1; variant C-semantic 21/0 1/1); unsafe blocks 1 -> 5, lines inside unsafe 21 -> 11; source is the Task IV batch 2 refactor of the IR3 Rust port"
+ },
+ "0x0828f67c": {
+  "census_row": true,
+  "source": "src/rust/fn_0828f67c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 88/0 8/8; variant C-semantic 88/0 8/8); unsafe blocks 1 -> 11, lines inside unsafe 26 -> 6; source is the Task IV batch 2 refactor of the IR Rust port"
+ },
+ "0x08297efc": {
+  "census_row": true,
+  "source": "src/rust/fn_08297efc.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 79/0 1/1; variant C-semantic 79/0 1/1); unsafe blocks 1 -> 4, lines inside unsafe 29 -> 25; source is the Task IV batch 2 refactor of the IR3 Rust port"
+ },
+ "0x082a9d28": {
+  "census_row": true,
+  "source": "src/rust/fn_082a9d28.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 36/0 4/4; variant C-semantic 36/0 4/4); unsafe blocks 1 -> 5, lines inside unsafe 13 -> 11; source is the Task IV batch 2 refactor of the IR2 Rust port"
+ },
+ "0x082afc58": {
+  "census_row": true,
+  "source": "src/rust/fn_082afc58.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 103/0 1/1; variant C-semantic 103/0 1/1); unsafe blocks 1 -> 5, lines inside unsafe 24 -> 8; source is the Task IV batch 2 refactor of the IR2 Rust port"
+ },
+ "0x082b2c50": {
+  "census_row": true,
+  "source": "src/rust/fn_082b2c50.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 28/0 7/7; variant C-semantic 28/0 7/7); unsafe blocks 1 -> 3, lines inside unsafe 31 -> 7; source is the Task IV batch 2 refactor of the IR3 Rust port"
+ },
+ "0x082b3e56": {
+  "census_row": true,
+  "source": "src/rust/fn_082b3e56.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 21/0 1/1; variant C-semantic 21/0 1/1); unsafe blocks 1 -> 4, lines inside unsafe 11 -> 10; source is the Task IV batch 2 refactor of the IR2 Rust port"
+ },
+ "0x082bb9d0": {
+  "census_row": true,
+  "source": "src/rust/fn_082bb9d0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 37/0 6/6; variant C-semantic 37/0 6/6); unsafe blocks 1 -> 5, lines inside unsafe 16 -> 5; source is the Task IV batch 2 refactor of the IR2 Rust port"
+ },
+ "0x082c84b0": {
+  "census_row": true,
+  "source": "src/rust/fn_082c84b0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 79/0 5/5; variant C-semantic 79/0 5/5); unsafe blocks 1 -> 6, lines inside unsafe 16 -> 11; source is the Task IV batch 2 refactor of the IR2 Rust port"
+ },
+ "0x082d1e44": {
+  "census_row": true,
+  "source": "src/rust/fn_082d1e44.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 31/0 3/3; variant C-semantic 31/0 3/3); unsafe blocks 1 -> 8, lines inside unsafe 60 -> 30; source is the Task IV batch 2 refactor of the IR2 Rust port"
+ },
+ "0x082d5f30": {
+  "census_row": true,
+  "source": "src/rust/fn_082d5f30.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 35/0 8/8; variant C-semantic 35/0 8/8); unsafe blocks 1 -> 8, lines inside unsafe 31 -> 3; source is the Task IV batch 2 refactor of the IR3 Rust port"
+ },
+ "0x082d890c": {
+  "census_row": true,
+  "source": "src/rust/fn_082d890c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 28/0 8/8; variant C-semantic 28/0 8/8); unsafe blocks 1 -> 4, lines inside unsafe 41 -> 0; source is the Task IV batch 2 refactor of the IR2 Rust port"
+ },
+ "0x082e6840": {
+  "census_row": true,
+  "source": "src/rust/fn_082e6840.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 30/0 4/4; variant C-semantic 30/0 4/4); unsafe blocks 1 -> 5, lines inside unsafe 21 -> 6; source is the Task IV batch 2 refactor of the IR2 Rust port"
+ },
+ "0x082eb60e": {
+  "census_row": true,
+  "source": "src/rust/fn_082eb60e.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 35/0 3/3; variant C-semantic 35/0 3/3); unsafe blocks 1 -> 3, lines inside unsafe 10 -> 7; source is the Task IV batch 2 refactor of the IR Rust port"
+ },
+ "0x082ec2de": {
+  "census_row": true,
+  "source": "src/rust/fn_082ec2de.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 36/0 5/5; variant C-semantic 36/0 5/5); unsafe blocks 1 -> 1, lines inside unsafe 38 -> 0; source is the Task IV batch 2 refactor of the IR Rust port"
+ },
+ "0x082f7d78": {
+  "census_row": true,
+  "source": "src/rust/fn_082f7d78.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 35/0 3/3; variant C-semantic 35/0 3/3); unsafe blocks 1 -> 3, lines inside unsafe 14 -> 10; source is the Task IV batch 2 refactor of the IR2 Rust port"
+ },
+ "0x0833bed8": {
+  "census_row": true,
+  "source": "src/rust/fn_0833bed8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 103/0 5/5; variant C-semantic 103/0 5/5); unsafe blocks 1 -> 5, lines inside unsafe 25 -> 25; source is the Task IV batch 2 refactor of the IR4b1 Rust port"
+ },
+ "0x0833cab0": {
+  "census_row": true,
+  "source": "src/rust/fn_0833cab0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 35/0 7/7; variant C-semantic 35/0 7/7); unsafe blocks 1 -> 4, lines inside unsafe 22 -> 6; source is the Task IV batch 2 refactor of the IR2 Rust port"
+ },
+ "0x0833f324": {
+  "census_row": true,
+  "source": "src/rust/fn_0833f324.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 67/0 10/10; variant C-semantic 67/0 10/10); unsafe blocks 1 -> 5, lines inside unsafe 35 -> 2; source is the Task IV batch 2 refactor of the IR2 Rust port"
+ },
+ "0x0834ae68": {
+  "census_row": true,
+  "source": "src/rust/fn_0834ae68.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 36/0 3/3; variant C-semantic 36/0 3/3); unsafe blocks 1 -> 8, lines inside unsafe 25 -> 27; source is the Task IV batch 2 refactor of the IR2 Rust port"
+ },
+ "0x08355554": {
+  "census_row": true,
+  "source": "src/rust/fn_08355554.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 35/0 1/1; variant C-semantic 35/0 1/1); unsafe blocks 1 -> 10, lines inside unsafe 21 -> 0; source is the Task IV batch 2 refactor of the IR Rust port"
+ },
+ "0x08357fac": {
+  "census_row": true,
+  "source": "src/rust/fn_08357fac.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 22/0 7/7; variant C-semantic 22/0 7/7); unsafe blocks 1 -> 8, lines inside unsafe 37 -> 0; source is the Task IV batch 2 refactor of the IR2 Rust port"
+ },
+ "0x0835b994": {
+  "census_row": true,
+  "source": "src/rust/fn_0835b994.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 35/0 1/1; variant C-semantic 35/0 1/1); unsafe blocks 1 -> 11, lines inside unsafe 44 -> 0; source is the Task IV batch 2 refactor of the IR3 Rust port"
+ },
+ "0x083616c0": {
+  "census_row": true,
+  "source": "src/rust/fn_083616c0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 29/0 5/5; variant C-semantic 29/0 5/5); unsafe blocks 1 -> 13, lines inside unsafe 53 -> 27; source is the Task IV batch 2 refactor of the IR3 Rust port"
+ },
+ "0x08362708": {
+  "census_row": true,
+  "source": "src/rust/fn_08362708.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 29/0 1/1; variant C-semantic 29/0 1/1); unsafe blocks 1 -> 7, lines inside unsafe 16 -> 19; source is the Task IV batch 2 refactor of the IR2 Rust port"
+ },
+ "0x08365cf4": {
+  "census_row": true,
+  "source": "src/rust/fn_08365cf4.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 73/0 8/8; variant C-semantic 73/0 8/8); unsafe blocks 1 -> 6, lines inside unsafe 29 -> 0; source is the Task IV batch 2 refactor of the IR3 Rust port"
+ }
+}
