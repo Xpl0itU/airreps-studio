@@ -1,0 +1,32 @@
+{
+ "0x081ceac8": {
+  "file": "table_bit_mask_apply.rs",
+  "symbol": "table_bit_mask_apply",
+  "understanding": "full",
+  "unsafe_blocks": 0
+ },
+ "0x0821a27a": {
+  "file": "table_search_three_word_keys__0821a27a.rs",
+  "symbol": "table_search_three_word_keys__0821a27a",
+  "understanding": "full",
+  "unsafe_blocks": 0
+ },
+ "0x0825319c": {
+  "file": "update_cached_byte_and_key__0825319c.rs",
+  "symbol": "update_cached_byte_and_key__0825319c",
+  "understanding": "full",
+  "unsafe_blocks": 4
+ },
+ "0x08257594": {
+  "file": "fn_08257594.rs",
+  "symbol": "fn_08257594",
+  "understanding": "partial",
+  "unsafe_blocks": 3
+ },
+ "0x082d4994": {
+  "file": "fn_082d4994.rs",
+  "symbol": "fn_082d4994",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ }
+}

@@ -1,0 +1,8 @@
+[
+ {
+  "address": "0x08209d9c",
+  "symbol": "mode_set_state_byte",
+  "reason": "Re-checked once for IR8 (2026-12-28): the callee name build_and_send_record_3 still appears nowhere in decomp/cleanup/name-registry.json (grep count 0 in the origin/main registry and in the shared checkout's registry; absent from by_clean_name, ambiguous_clean_names, and every entry's symbol), so the baseline leg still cannot link. Standing untouched, C kept; portable once the registry names the callee. Does not consume an IR8 attempt and does not enter the draw.",
+  "source": "src/app/0820/mode_set_state_byte.c"
+ }
+]
