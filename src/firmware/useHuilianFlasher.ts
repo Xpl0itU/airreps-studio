@@ -405,12 +405,16 @@ export function useHuilianFlasher() {
       };
       replaceNote(old, noted);
     };
-    /** This earbud has the file and passed its check. Returns the one that still needs it. */
-    const written = (which: WhichEarbud) => {
+    /**
+     * This earbud has the file and passed its check. Returns the one that still needs it.
+     * `restarted`: it confirmed the restart. Without that it can still be in its updater, and the
+     * copy of its tuning stays.
+     */
+    const written = (which: WhichEarbud, restarted: boolean) => {
       const next = whenWritten(before, which, heard.waits);
       // What is still cut off is the earbud from before, and that is the one to recognize.
       note(next, next?.cutOff && found ? found.note.pair : pair);
-      forgetTuning(pair, which, tuning);
+      if (restarted) forgetTuning(pair, which, tuning);
       return nextEarbud(state);
     };
     const onProgress = (p: HuilianOtaProgress) => {
@@ -422,7 +426,6 @@ export function useHuilianFlasher() {
         setNoCopyOf(heard.which);
         return stop.abort();
       }
-      // This report comes before the first command that changes the earbud.
       if (p.stage === "prepare" && last?.stage !== "prepare") {
         const { which } = heard;
         if (found && isOtherPair(found, pair, which, heard.waits)) {
@@ -437,8 +440,11 @@ export function useHuilianFlasher() {
           state = { ...before, cutOff: warned };
           return stop.abort();
         }
-        note(whileWriting(before, which));
-        forgetAsked(pair, which);
+      }
+      // This report comes before the first command that changes the earbud.
+      if (p.stage === "metadata" && last?.stage !== "metadata") {
+        note(whileWriting(before, heard.which));
+        forgetAsked(pair, heard.which);
       }
       last = p;
       run.report(huilianProgress(p));
@@ -483,17 +489,18 @@ export function useHuilianFlasher() {
         },
         onProgress,
       });
+      const restarted = result.restart === "acknowledged";
       run.finish({
         expected: result.version,
-        restartConfirmed: result.restart === "acknowledged",
+        restartConfirmed: restarted,
         settings: { kept: false, snapshot: null },
-        nextSide: written(whichOf(result.earbud)),
+        nextSide: written(whichOf(result.earbud), restarted),
         tuningLost: !result.eq2pPreserved && result.eqNotKept?.text.key !== "flash.hl.eq.notOnEarbuds",
       });
     } catch (error) {
       // Written and checked, only the restart failed: this earbud does not need the file again.
       const done = last?.stage === "reboot";
-      if (done) written(whichOf(last?.earbud));
+      if (done) written(whichOf(last?.earbud), false);
       else expectRestart(null);
       // The earbud may have said only to the engine that it waits for the rest of an update.
       if (!state.cutOff && textKey(error)?.startsWith("flash.hl.partway.")) {
@@ -501,7 +508,8 @@ export function useHuilianFlasher() {
         heard.waits = true;
       }
       const halfWritten = state.cutOff;
-      const told = last?.stage === "enter-ota";
+      // It took the start command, and nothing was erased after that.
+      const told = last?.stage === "enter-ota" || last?.stage === "prepare";
       if (told && !heard.waits && !heard.finishes) rememberAsked(pair, heard.which);
       // What the earbud answered before this no longer counts: it can be waiting for the rest.
       setPreflight(null);
