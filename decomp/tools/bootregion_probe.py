@@ -44,6 +44,7 @@ in section ".text.func_<vma8>" via a section attribute.
 """
 import argparse
 import json
+import os
 import re
 import struct
 import subprocess
@@ -1371,6 +1372,17 @@ DIRECTED_CASES[0x0800A4B4] = [
 ]
 
 
+def _caveat_research_mode():
+    """Task LD: the frame-address caveat acceptance in
+    semantic_check_nonleaf is RETIRED as an adjudication rule.
+    This flag keeps the old acceptance reachable for diagnosis
+    only: it logs loudly per use, and a run that used it comes
+    back INCONCLUSIVE (which never counts in this tool's gate
+    discipline), so its results can never be written as a
+    standing."""
+    return os.environ.get("BOOTREGION_CAVEAT_RESEARCH") == "1"
+
+
 def semantic_check_nonleaf(orig: bytes, cand: bytes, addr: int,
                            region: bytes, callees=(),
                            returns_value: bool = True,
@@ -1437,19 +1449,38 @@ def semantic_check_nonleaf(orig: bytes, cand: bytes, addr: int,
             comp += 1
             why = _stub_compare(o, c, returns_value, returns_pair)
             if why:
-                # Frame-address caveat (the CM4 programme's
-                # verify_band case): the ONLY divergence is r0
-                # holding a stack-window address on both sides —
-                # the function's own frame address echoed through
-                # the callee abstraction. Accepted only if the
-                # orig-cand delta is a single constant across every
-                # case (checked by the caller).
-                if returns_value and why.startswith("r0 differs") and \
+                # Frame-address caveat — RETIRED as an acceptance
+                # rule (Task LD, the JR treatment). This branch
+                # used to accept a sole r0 divergence when r0 held
+                # a stack-window address on both sides at a single
+                # constant orig-cand delta (a port of the CM4
+                # programme's verify_band classifier; JR closed
+                # the original, KV convicted the one boot standing
+                # it promoted, 0x08004a00). A frame-caveat-shaped
+                # divergence is now a FAIL like any other: the
+                # only sanctioned way to pass such a record is the
+                # ae2run daemon's relativize_frame compare, which
+                # lives outside this tool. Under the declared
+                # research flag (BOOTREGION_CAVEAT_RESEARCH=1) the
+                # old acceptance is reproduced for DIAGNOSIS ONLY:
+                # it logs loudly per case and the caller downgrades
+                # the run to INCONCLUSIVE, which never counts — a
+                # research-mode result can never be a standing.
+                if _caveat_research_mode() and returns_value and \
+                        why.startswith("r0 differs") and \
                         all(o[0][i] == c[0][i] for i in range(4, 12)) and \
                         o[1] == c[1] and o[2] == c[2] and \
                         STUB_STACK <= o[0][0] < STUB_STACK + 0x10000 and \
                         STUB_STACK <= c[0][0] < STUB_STACK + 0x10000:
-                    caveat_deltas.add(o[0][0] - c[0][0])
+                    d = o[0][0] - c[0][0]
+                    caveat_deltas.add(d)
+                    print(f"[LD] CAVEAT RESEARCH MODE: frame-address"
+                          f" caveat divergence at {addr:#x} accepted"
+                          f" for diagnosis only (orig r0="
+                          f"0x{o[0][0]:08X} cand r0=0x{c[0][0]:08X}"
+                          f" delta {d:#x}) — NOT a standing; the"
+                          f" normal-mode verdict is FAIL",
+                          file=sys.stderr, flush=True)
                 else:
                     return "FAIL", (f"{why} (orig r0=0x{o[0][0]:08X} "
                                     f"cand r0=0x{c[0][0]:08X})")
@@ -1590,17 +1621,26 @@ def semantic_check_nonleaf(orig: bytes, cand: bytes, addr: int,
                   "case(s) (not gated, band model)")
     steer_note = (f"; steering contributed via {len(contributing)} "
                   "plan(s)" if contributing else "")
-    caveat_note = ""
     if caveat_deltas:
+        # Reachable only in research mode (BOOTREGION_CAVEAT_
+        # RESEARCH=1): the normal-mode path returns FAIL at the
+        # divergence itself. The retired acceptance reproduced
+        # the era result, but a research run is a diagnosis,
+        # never a standing — INCONCLUSIVE never counts.
         d = next(iter(caveat_deltas))
-        caveat_note = (f"; frame-address caveat: r0 is the function's "
-                       f"own frame address on both sides, constant "
-                       f"orig-cand delta {d:#x} (verify_band model)")
+        return "INCONCLUSIVE", (
+            f"frame-address caveat divergence at constant delta "
+            f"{d:#x} accepted under the RETIRED rule for diagnosis "
+            f"only (BOOTREGION_CAVEAT_RESEARCH=1): the differential "
+            f"otherwise agrees on {compared} cases with full block "
+            f"coverage {len(covered)}/{len(blocks)} — RESEARCH "
+            f"RESULT, never a standing; the normal-mode verdict "
+            f"for this candidate is FAIL"), cov
     return "PASS", (f"{compared} seeded cases ({skipped} skipped): "
                     f"AAPCS registers + non-stack memory identical "
                     f"(call-stubbed model{steer_note}); full block "
                     f"coverage {len(covered)}/{len(blocks)}; "
-                    f"{stack_note}{caveat_note}"), cov
+                    f"{stack_note}"), cov
 
 
 def _run_one(code: bytes, regs_in, case_seed: int, code_base: int = None):

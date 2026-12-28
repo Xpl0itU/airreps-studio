@@ -1,0 +1,1139 @@
+{
+ "task": "LD part 2 census",
+ "population": 125,
+ "counts": {
+  "A-leaf": 11,
+  "A-seeded": 34,
+  "B-both": 8,
+  "B-corpora-unsplit": 24,
+  "B-directed": 23,
+  "B-steer": 2,
+  "C-assembled": 2,
+  "C-deadarm": 2,
+  "C-dualstack": 1,
+  "C-entrymodel": 1,
+  "C-interior": 7,
+  "C-mmio": 3,
+  "C-unit": 7
+ },
+ "rows": [
+  {
+   "address": "0x0800304e",
+   "class": "A-seeded",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x08003110",
+   "class": "A-seeded",
+   "by": "Task HN",
+   "evidence": [
+    "results-hn: plans=0 (directed=0, steer=0), cov=1/1",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x08003174",
+   "class": "A-leaf",
+   "by": "Task BY",
+   "evidence": [
+    "results-by: plans=0 (directed=0, steer=0), cov=None/None",
+    "leaf runner (seeded only)"
+   ]
+  },
+  {
+   "address": "0x080031a0",
+   "class": "A-seeded",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x080031b0",
+   "class": "C-unit",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "proof: unit member of 0x080031a0"
+   ]
+  },
+  {
+   "address": "0x080031fc",
+   "class": "A-seeded",
+   "by": "Task HN",
+   "evidence": [
+    "results-hn: plans=0 (directed=0, steer=0), cov=1/1",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x08003230",
+   "class": "A-seeded",
+   "by": "Task HN",
+   "evidence": [
+    "results-hn: plans=0 (directed=0, steer=0), cov=11/11",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x0800326c",
+   "class": "B-corpora-unsplit",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; era text lumps the corpora under 'steering contributed'"
+   ]
+  },
+  {
+   "address": "0x0800326e",
+   "class": "B-directed",
+   "by": "Task HN",
+   "evidence": [
+    "results-hn: plans=11 (directed=11, steer=0), cov=13/13",
+    "labels: directed only"
+   ]
+  },
+  {
+   "address": "0x080032d4",
+   "class": "A-leaf",
+   "by": "Task BY",
+   "evidence": [
+    "results-by: plans=0 (directed=0, steer=0), cov=None/None",
+    "leaf runner (seeded only)"
+   ]
+  },
+  {
+   "address": "0x080032fc",
+   "class": "B-both",
+   "by": "Task HV2",
+   "evidence": [
+    "results-hv: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; proof names both steering plans and a directed family"
+   ]
+  },
+  {
+   "address": "0x08003f3e",
+   "class": "A-leaf",
+   "by": "Task BY",
+   "evidence": [
+    "results-by: plans=0 (directed=0, steer=0), cov=None/None",
+    "leaf runner (seeded only)"
+   ]
+  },
+  {
+   "address": "0x08003fc4",
+   "class": "B-directed",
+   "by": "Task HN",
+   "evidence": [
+    "results-hn: plans=7 (directed=7, steer=0), cov=6/6",
+    "labels: directed only"
+   ]
+  },
+  {
+   "address": "0x08003ff4",
+   "class": "A-seeded",
+   "by": "Task HN",
+   "evidence": [
+    "results-hn: plans=0 (directed=0, steer=0), cov=10/10",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x0800402c",
+   "class": "A-seeded",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x0800406c",
+   "class": "B-corpora-unsplit",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; era text lumps the corpora under 'steering contributed'"
+   ]
+  },
+  {
+   "address": "0x080040a4",
+   "class": "A-seeded",
+   "by": "Task CE",
+   "evidence": [
+    "results-ce: plans=0 (directed=0, steer=0), cov=9/9",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x08004104",
+   "class": "A-seeded",
+   "by": "Task CE",
+   "evidence": [
+    "results-ce: plans=0 (directed=0, steer=0), cov=1/1",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x08004114",
+   "class": "B-directed",
+   "by": "Task CN",
+   "evidence": [
+    "results-cn: plans=11 (directed=11, steer=0), cov=50/50",
+    "labels: directed only"
+   ]
+  },
+  {
+   "address": "0x080048c0",
+   "class": "B-directed",
+   "by": "Task CN",
+   "evidence": [
+    "results-cn: plans=1 (directed=1, steer=0), cov=18/18",
+    "labels: directed only"
+   ]
+  },
+  {
+   "address": "0x08004930",
+   "class": "B-steer",
+   "by": "Task CE",
+   "evidence": [
+    "results-ce: plans=1 (directed=0, steer=1), cov=6/6",
+    "labels: steering only"
+   ]
+  },
+  {
+   "address": "0x0800495a",
+   "class": "B-directed",
+   "by": "Task CN",
+   "evidence": [
+    "results-cn: plans=1 (directed=1, steer=0), cov=17/17",
+    "labels: directed only"
+   ]
+  },
+  {
+   "address": "0x080049b0",
+   "class": "B-directed",
+   "by": "Task CN",
+   "evidence": [
+    "results-cn: plans=1 (directed=1, steer=0), cov=9/9",
+    "labels: directed only"
+   ]
+  },
+  {
+   "address": "0x08004a3e",
+   "class": "B-corpora-unsplit",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; era text lumps the corpora under 'steering contributed'"
+   ]
+  },
+  {
+   "address": "0x08004a44",
+   "class": "C-unit",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "proof: unit member of 0x08004a3e"
+   ]
+  },
+  {
+   "address": "0x08004a9c",
+   "class": "B-corpora-unsplit",
+   "by": "Task HV2",
+   "evidence": [
+    "results-hv: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; era text lumps the corpora under 'steering contributed'"
+   ]
+  },
+  {
+   "address": "0x08004c54",
+   "class": "B-corpora-unsplit",
+   "by": "Task HV2",
+   "evidence": [
+    "results-hv: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; era text lumps the corpora under 'steering contributed'"
+   ]
+  },
+  {
+   "address": "0x08004c88",
+   "class": "B-directed",
+   "by": "Task CN",
+   "evidence": [
+    "results-cn: plans=1 (directed=1, steer=0), cov=8/8",
+    "labels: directed only"
+   ]
+  },
+  {
+   "address": "0x08004d80",
+   "class": "B-corpora-unsplit",
+   "by": "Task HV2",
+   "evidence": [
+    "results-hv: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; era text lumps the corpora under 'steering contributed'"
+   ]
+  },
+  {
+   "address": "0x08004d98",
+   "class": "B-corpora-unsplit",
+   "by": "Task HV2",
+   "evidence": [
+    "results-hv: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; era text lumps the corpora under 'steering contributed'"
+   ]
+  },
+  {
+   "address": "0x08004db2",
+   "class": "B-corpora-unsplit",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; era text lumps the corpora under 'steering contributed'"
+   ]
+  },
+  {
+   "address": "0x08004ea0",
+   "class": "A-seeded",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x08004fe8",
+   "class": "C-deadarm",
+   "by": "Task HV",
+   "evidence": [
+    "proof: dead-arm landing"
+   ]
+  },
+  {
+   "address": "0x08005118",
+   "class": "B-corpora-unsplit",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; era text lumps the corpora under 'steering contributed'"
+   ]
+  },
+  {
+   "address": "0x08005170",
+   "class": "B-directed",
+   "by": "Task CN",
+   "evidence": [
+    "results-cn: plans=9 (directed=9, steer=0), cov=8/8",
+    "labels: directed only"
+   ]
+  },
+  {
+   "address": "0x080051ec",
+   "class": "B-steer",
+   "by": "Task CE",
+   "evidence": [
+    "results-ce: plans=1 (directed=0, steer=1), cov=5/5",
+    "labels: steering only"
+   ]
+  },
+  {
+   "address": "0x0800521e",
+   "class": "B-directed",
+   "by": "Task CN",
+   "evidence": [
+    "results-cn: plans=7 (directed=7, steer=0), cov=14/14",
+    "labels: directed only"
+   ]
+  },
+  {
+   "address": "0x0800533c",
+   "class": "B-corpora-unsplit",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; era text lumps the corpora under 'steering contributed'"
+   ]
+  },
+  {
+   "address": "0x080053bc",
+   "class": "B-both",
+   "by": "Task HV",
+   "evidence": [
+    "results-hv: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; proof names both steering plans and a directed family"
+   ]
+  },
+  {
+   "address": "0x08005564",
+   "class": "B-both",
+   "by": "Task HV",
+   "evidence": [
+    "results-hv: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; proof names both steering plans and a directed family"
+   ]
+  },
+  {
+   "address": "0x08005658",
+   "class": "B-both",
+   "by": "Task HV",
+   "evidence": [
+    "results-hv: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; proof names both steering plans and a directed family"
+   ]
+  },
+  {
+   "address": "0x08005780",
+   "class": "C-deadarm",
+   "by": "Task HV",
+   "evidence": [
+    "proof: dead-arm landing"
+   ]
+  },
+  {
+   "address": "0x08005954",
+   "class": "B-corpora-unsplit",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; era text lumps the corpora under 'steering contributed'"
+   ]
+  },
+  {
+   "address": "0x08005984",
+   "class": "B-both",
+   "by": "Task HV2",
+   "evidence": [
+    "results-hv: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; proof names both steering plans and a directed family"
+   ]
+  },
+  {
+   "address": "0x08005ce8",
+   "class": "B-directed",
+   "by": "Task CN",
+   "evidence": [
+    "results-cn: plans=1 (directed=1, steer=0), cov=8/8",
+    "labels: directed only"
+   ]
+  },
+  {
+   "address": "0x08005d64",
+   "class": "B-corpora-unsplit",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; era text lumps the corpora under 'steering contributed'"
+   ]
+  },
+  {
+   "address": "0x08005d96",
+   "class": "B-corpora-unsplit",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; era text lumps the corpora under 'steering contributed'"
+   ]
+  },
+  {
+   "address": "0x08005dc6",
+   "class": "A-seeded",
+   "by": "Task CN",
+   "evidence": [
+    "results-cn: plans=0 (directed=0, steer=0), cov=16/16",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x08005e48",
+   "class": "A-leaf",
+   "by": "Task BY",
+   "evidence": [
+    "results-by: plans=0 (directed=0, steer=0), cov=None/None",
+    "leaf runner (seeded only)"
+   ]
+  },
+  {
+   "address": "0x08005e64",
+   "class": "B-directed",
+   "by": "Task CN",
+   "evidence": [
+    "results-cn: plans=11 (directed=11, steer=0), cov=41/41",
+    "labels: directed only"
+   ]
+  },
+  {
+   "address": "0x080060dc",
+   "class": "C-interior",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "proof: interior entry, partial own coverage carried by entry-state invariants + head proof"
+   ]
+  },
+  {
+   "address": "0x080060e6",
+   "class": "C-interior",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "proof: interior entry, partial own coverage carried by entry-state invariants + head proof"
+   ]
+  },
+  {
+   "address": "0x08006106",
+   "class": "C-interior",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "proof: interior entry, partial own coverage carried by entry-state invariants + head proof"
+   ]
+  },
+  {
+   "address": "0x08006152",
+   "class": "C-interior",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "proof: interior entry, partial own coverage carried by entry-state invariants + head proof"
+   ]
+  },
+  {
+   "address": "0x0800616c",
+   "class": "C-interior",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "proof: interior entry, partial own coverage carried by entry-state invariants + head proof"
+   ]
+  },
+  {
+   "address": "0x0800617c",
+   "class": "C-interior",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "proof: interior entry, partial own coverage carried by entry-state invariants + head proof"
+   ]
+  },
+  {
+   "address": "0x080061d0",
+   "class": "B-both",
+   "by": "Task HP",
+   "evidence": [
+    "no coverage record; proof names both steering plans and a directed family"
+   ]
+  },
+  {
+   "address": "0x08006424",
+   "class": "C-entrymodel",
+   "by": "Task HP",
+   "evidence": [
+    "proof: bespoke entry model"
+   ]
+  },
+  {
+   "address": "0x080065f4",
+   "class": "B-corpora-unsplit",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; era text lumps the corpora under 'steering contributed'"
+   ]
+  },
+  {
+   "address": "0x08006692",
+   "class": "B-corpora-unsplit",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; era text lumps the corpora under 'steering contributed'"
+   ]
+  },
+  {
+   "address": "0x080067e0",
+   "class": "A-seeded",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x08006834",
+   "class": "A-seeded",
+   "by": "Task CN",
+   "evidence": [
+    "results-cn: plans=0 (directed=0, steer=0), cov=6/6",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x080068b0",
+   "class": "A-seeded",
+   "by": "Task HP",
+   "evidence": [
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x080068e0",
+   "class": "C-assembled",
+   "by": "Task HR",
+   "evidence": [
+    "proof: assembled proof"
+   ]
+  },
+  {
+   "address": "0x080084b4",
+   "class": "B-corpora-unsplit",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; era text lumps the corpora under 'steering contributed'"
+   ]
+  },
+  {
+   "address": "0x080084b6",
+   "class": "C-unit",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "proof: unit member of 0x080084b4"
+   ]
+  },
+  {
+   "address": "0x080084f0",
+   "class": "A-seeded",
+   "by": "Task HN",
+   "evidence": [
+    "results-hn: plans=0 (directed=0, steer=0), cov=4/4",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x08008524",
+   "class": "A-leaf",
+   "by": "Task BY",
+   "evidence": [
+    "results-by: plans=0 (directed=0, steer=0), cov=None/None",
+    "leaf runner (seeded only)"
+   ]
+  },
+  {
+   "address": "0x0800854c",
+   "class": "A-seeded",
+   "by": "Task CE",
+   "evidence": [
+    "results-ce: plans=0 (directed=0, steer=0), cov=1/1",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x08008564",
+   "class": "B-corpora-unsplit",
+   "by": "Task HV2",
+   "evidence": [
+    "results-hv: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; era text lumps the corpora under 'steering contributed'"
+   ]
+  },
+  {
+   "address": "0x08008658",
+   "class": "A-seeded",
+   "by": "Task CE",
+   "evidence": [
+    "results-ce: plans=0 (directed=0, steer=0), cov=9/9",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x080086b4",
+   "class": "B-corpora-unsplit",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; era text lumps the corpora under 'steering contributed'"
+   ]
+  },
+  {
+   "address": "0x080087e0",
+   "class": "B-corpora-unsplit",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; era text lumps the corpora under 'steering contributed'"
+   ]
+  },
+  {
+   "address": "0x08008880",
+   "class": "A-seeded",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x08008938",
+   "class": "A-leaf",
+   "by": "Task BY",
+   "evidence": [
+    "results-by: plans=0 (directed=0, steer=0), cov=None/None",
+    "leaf runner (seeded only)"
+   ]
+  },
+  {
+   "address": "0x08008960",
+   "class": "A-leaf",
+   "by": "Task BY",
+   "evidence": [
+    "results-by: plans=0 (directed=0, steer=0), cov=None/None",
+    "leaf runner (seeded only)"
+   ]
+  },
+  {
+   "address": "0x08008970",
+   "class": "A-seeded",
+   "by": "Task CN",
+   "evidence": [
+    "results-cn: plans=0 (directed=0, steer=0), cov=14/14",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x08008a28",
+   "class": "C-dualstack",
+   "by": "Task HV",
+   "evidence": [
+    "results-hv: plans=0 (directed=0, steer=0), cov=None/None",
+    "proof: dual-slot stack-arg steering"
+   ]
+  },
+  {
+   "address": "0x08008b00",
+   "class": "A-leaf",
+   "by": "Task BY",
+   "evidence": [
+    "results-by: plans=0 (directed=0, steer=0), cov=None/None",
+    "leaf runner (seeded only)"
+   ]
+  },
+  {
+   "address": "0x08008b1c",
+   "class": "A-seeded",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x08008b28",
+   "class": "A-seeded",
+   "by": "Task HN",
+   "evidence": [
+    "results-hn: plans=0 (directed=0, steer=0), cov=3/3",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x08008b48",
+   "class": "A-seeded",
+   "by": "Task HN",
+   "evidence": [
+    "results-hn: plans=0 (directed=0, steer=0), cov=8/8",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x0800a30a",
+   "class": "B-directed",
+   "by": "Task HN",
+   "evidence": [
+    "results-hn: plans=7 (directed=7, steer=0), cov=4/4",
+    "labels: directed only"
+   ]
+  },
+  {
+   "address": "0x0800a360",
+   "class": "A-seeded",
+   "by": "Task HN",
+   "evidence": [
+    "results-hn: plans=0 (directed=0, steer=0), cov=16/16",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x0800a3d0",
+   "class": "A-seeded",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x0800a400",
+   "class": "A-seeded",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x0800a47c",
+   "class": "B-directed",
+   "by": "Task CN",
+   "evidence": [
+    "results-cn: plans=7 (directed=7, steer=0), cov=3/3",
+    "labels: directed only"
+   ]
+  },
+  {
+   "address": "0x0800a4b4",
+   "class": "B-directed",
+   "by": "Task HN",
+   "evidence": [
+    "results-hn: plans=3 (directed=3, steer=0), cov=7/7",
+    "labels: directed only"
+   ]
+  },
+  {
+   "address": "0x0800a4fa",
+   "class": "A-seeded",
+   "by": "Task CN",
+   "evidence": [
+    "results-cn: plans=0 (directed=0, steer=0), cov=4/4",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x0800a524",
+   "class": "B-directed",
+   "by": "Task CN",
+   "evidence": [
+    "results-cn: plans=4 (directed=4, steer=0), cov=14/14",
+    "labels: directed only"
+   ]
+  },
+  {
+   "address": "0x0800a5c4",
+   "class": "A-leaf",
+   "by": "Task BY",
+   "evidence": [
+    "results-by: plans=0 (directed=0, steer=0), cov=None/None",
+    "leaf runner (seeded only)"
+   ]
+  },
+  {
+   "address": "0x0800a60c",
+   "class": "B-directed",
+   "by": "Task HN",
+   "evidence": [
+    "results-hn: plans=5 (directed=5, steer=0), cov=5/5",
+    "labels: directed only"
+   ]
+  },
+  {
+   "address": "0x0800a644",
+   "class": "A-leaf",
+   "by": "Task CE",
+   "evidence": [
+    "results-ce: plans=0 (directed=0, steer=0), cov=None/None",
+    "leaf runner (seeded only)"
+   ]
+  },
+  {
+   "address": "0x0800a75c",
+   "class": "B-directed",
+   "by": "Task HN",
+   "evidence": [
+    "results-hn: plans=8 (directed=8, steer=0), cov=17/17",
+    "labels: directed only"
+   ]
+  },
+  {
+   "address": "0x0800a874",
+   "class": "A-seeded",
+   "by": "Task CE",
+   "evidence": [
+    "results-ce: plans=0 (directed=0, steer=0), cov=1/1",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x0800a8bc",
+   "class": "B-directed",
+   "by": "Task CN",
+   "evidence": [
+    "results-cn: plans=1 (directed=1, steer=0), cov=4/4",
+    "labels: directed only"
+   ]
+  },
+  {
+   "address": "0x0800ac48",
+   "class": "B-directed",
+   "by": "Task CN",
+   "evidence": [
+    "results-cn: plans=1 (directed=1, steer=0), cov=4/4",
+    "labels: directed only"
+   ]
+  },
+  {
+   "address": "0x0800ac70",
+   "class": "B-corpora-unsplit",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; era text lumps the corpora under 'steering contributed'"
+   ]
+  },
+  {
+   "address": "0x0800ac72",
+   "class": "C-unit",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "proof: unit member of 0x0800ac70"
+   ]
+  },
+  {
+   "address": "0x0800acf8",
+   "class": "B-directed",
+   "by": "Task CN",
+   "evidence": [
+    "results-cn: plans=2 (directed=2, steer=0), cov=40/40",
+    "labels: directed only"
+   ]
+  },
+  {
+   "address": "0x0800afac",
+   "class": "B-directed",
+   "by": "Task CN",
+   "evidence": [
+    "results-cn: plans=1 (directed=1, steer=0), cov=4/4",
+    "labels: directed only"
+   ]
+  },
+  {
+   "address": "0x0800aff8",
+   "class": "B-directed",
+   "by": "Task CN",
+   "evidence": [
+    "results-cn: plans=10 (directed=10, steer=0), cov=22/22",
+    "labels: directed only"
+   ]
+  },
+  {
+   "address": "0x0800b0f8",
+   "class": "B-directed",
+   "by": "Task CN",
+   "evidence": [
+    "results-cn: plans=7 (directed=7, steer=0), cov=5/5",
+    "labels: directed only"
+   ]
+  },
+  {
+   "address": "0x0800b16c",
+   "class": "B-both",
+   "by": "Task HV2",
+   "evidence": [
+    "results-hv: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; proof names both steering plans and a directed family"
+   ]
+  },
+  {
+   "address": "0x0800b1ac",
+   "class": "B-both",
+   "by": "Task HV2",
+   "evidence": [
+    "results-hv: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; proof names both steering plans and a directed family"
+   ]
+  },
+  {
+   "address": "0x0800b634",
+   "class": "A-seeded",
+   "by": "Task HN",
+   "evidence": [
+    "results-hn: plans=0 (directed=0, steer=0), cov=3/3",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x0800b650",
+   "class": "A-seeded",
+   "by": "Task CE",
+   "evidence": [
+    "results-ce: plans=0 (directed=0, steer=0), cov=1/1",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x0800b684",
+   "class": "A-seeded",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x0800b686",
+   "class": "A-seeded",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x0800b6bc",
+   "class": "B-corpora-unsplit",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; era text lumps the corpora under 'steering contributed'"
+   ]
+  },
+  {
+   "address": "0x0800b6be",
+   "class": "C-unit",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "proof: unit member of 0x0800b6bc"
+   ]
+  },
+  {
+   "address": "0x0800b7c8",
+   "class": "A-seeded",
+   "by": "Task CE",
+   "evidence": [
+    "results-ce: plans=0 (directed=0, steer=0), cov=1/1",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x0800b818",
+   "class": "A-leaf",
+   "by": "Task BY",
+   "evidence": [
+    "results-by: plans=0 (directed=0, steer=0), cov=None/None",
+    "leaf runner (seeded only)"
+   ]
+  },
+  {
+   "address": "0x0800b84c",
+   "class": "B-corpora-unsplit",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; era text lumps the corpora under 'steering contributed'"
+   ]
+  },
+  {
+   "address": "0x0800b84e",
+   "class": "C-unit",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "proof: unit member of 0x0800b84c"
+   ]
+  },
+  {
+   "address": "0x0800b8c0",
+   "class": "C-interior",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "proof: interior entry, partial own coverage carried by entry-state invariants + head proof"
+   ]
+  },
+  {
+   "address": "0x0800b8d4",
+   "class": "C-mmio",
+   "by": "Task HV",
+   "evidence": [
+    "results-hv: plans=0 (directed=0, steer=0), cov=None/None",
+    "MMIO poll model declared"
+   ]
+  },
+  {
+   "address": "0x0800b910",
+   "class": "B-corpora-unsplit",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; era text lumps the corpora under 'steering contributed'"
+   ]
+  },
+  {
+   "address": "0x0800ba4c",
+   "class": "B-corpora-unsplit",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "no coverage record; era text lumps the corpora under 'steering contributed'"
+   ]
+  },
+  {
+   "address": "0x0800ba4e",
+   "class": "C-unit",
+   "by": "Task HO",
+   "evidence": [
+    "results-ho: plans=0 (directed=0, steer=0), cov=None/None",
+    "proof: unit member of 0x0800ba4c"
+   ]
+  },
+  {
+   "address": "0x0800bab4",
+   "class": "A-seeded",
+   "by": "Task CE",
+   "evidence": [
+    "results-ce: plans=0 (directed=0, steer=0), cov=6/6",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x0800bb28",
+   "class": "C-mmio",
+   "by": "Task HU",
+   "evidence": [
+    "results-hu: plans=50 (directed=0, steer=0), cov=81/81",
+    "MMIO poll model declared"
+   ]
+  },
+  {
+   "address": "0x0800c008",
+   "class": "C-mmio",
+   "by": "Task HU",
+   "evidence": [
+    "results-hu: plans=1 (directed=0, steer=1), cov=11/11",
+    "MMIO poll model declared"
+   ]
+  },
+  {
+   "address": "0x0800c0e0",
+   "class": "A-seeded",
+   "by": "Task CE",
+   "evidence": [
+    "results-ce: plans=0 (directed=0, steer=0), cov=11/11",
+    "full coverage, no corpora"
+   ]
+  },
+  {
+   "address": "0x0800c140",
+   "class": "C-assembled",
+   "by": "Task HV2",
+   "evidence": [
+    "proof: assembled proof"
+   ]
+  }
+ ]
+}
