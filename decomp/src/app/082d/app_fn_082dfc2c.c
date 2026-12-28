@@ -1,26 +1,23 @@
 /*
- * app_fn_082dfc2c -- S865 stock function at 0x082DFC2C.
+ * app_fn_082DFC2C -- S865 stock function at 0x082dfc2c.
  *
- * C conversion (Task GC, 2026-12-22) -- promoted to C-semantic
- * under the no-assembly rule. Acceptance is behavioural
- * equivalence on the emulator differential runner, NOT byte
- * identity.
- * Proof (ae2_probe VMA runner, formed-input cases, fresh
- * Task GC run, 2026-12-22): the seeded flat-fill corpora
- * produced no comparable case for this record (the
- * original faults / never returns on flat inputs).
- * Formed-input generation (tools/ft_formed.py, with the
- * Task FW build fixes, the Task FY compare fixes and
- * Task FZ joint steering enabled): the input structure
- * was derived from the function's own instruction stream
- * (1 pointer-arg accesses, 1 arg fields, 3 global fields); 29 formed cases completed on the
- * original and compared identical on the candidate (r0,
- * r4-r11, SP, non-stack memory); cases where the original
- * faulted or did not return were discarded as malformed,
- * never counted. Block coverage 5/5 (full). Formed-input route: the flat seeded corpora produced no comparable case; the promotion rests on the formed chain's cases.
- * Candidate generated locally by tools/gen_band.py (sim backend);
- * source of record for the proof is
- * cwork/fp-band1/sim/fn_082dfc2c__082dfc2c.c.
+ * Task IJ6 (2026-12-28) readability rewrite of the shipped
+ * gen_band register-machine render: behaviour transcribed
+ * block by block. The render's frame spill slots are dead,
+ * so no frame is retained. It indexes a descriptor table
+ * at 0x04025B98 (stride 0x1B4) by the byte at
+ * record + *(uint16_t*)record - 2 and drains two slots:
+ * a nonzero word at +1684 runs the ext_081fd344 /
+ * ext_0830a070 / ext_08309150 chain (id 0x060D1025,
+ * decrementing the counter at 0x14242F4C, the slot word
+ * reloaded before each call) and is then zeroed; a
+ * nonzero word at +1712 runs the same chain with id
+ * 0x060D1078 and is zeroed. Returns the last chain
+ * result, or record + *(uint16_t*)record when both slots
+ * are empty. Entry a1/a2/a3 are overwritten before they
+ * are read.
+ * Proof is the fw-opt adjudication of this source (see
+ * RESULTS-IJ6 / adjudication-ij6.json).
  */
 #include <stdint.h>
 #include <stddef.h>
@@ -28,86 +25,31 @@
 uint32_t ext_081fd344(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_08309150(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_0830a070(uint32_t, uint32_t, uint32_t, uint32_t);
-uint32_t fn_082dfc2c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t fn_082dfc2c(uint32_t rec, uint32_t arg1, uint32_t arg2, uint32_t arg3)
 {
-    uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
-    uint32_t r4 = 0;
-    uint32_t r5 = 0;
-    uint32_t r6 = 0;
-    uint32_t r7 = 0;
-    uint32_t r8 = 0;
-    uint32_t r9 = 0;
-    uint32_t r10 = 0;
-    uint32_t r11 = 0;
-    uint32_t r12 = 0;
-    uint32_t lr_ = 0, _res = 0;
-    uintptr_t _ea = 0; (void)_ea;
-    int fN = 0, fZ = 0, fC = 0, fV = 0;
-    int fpN = 0, fpZ = 0, fpC = 0, fpV = 0;
-    uint8_t _frame[2048];
-    for (volatile uint8_t *_p = _frame; _p < _frame + 1024; _p++) *_p = 0;
-    (void)_frame; (void)lr_;
-    goto L082dfc2c;
-L082dfc2c:
-    *(uint32_t *)(_frame + 1008) = r4;
-    *(uint32_t *)(_frame + 1012) = r5;
-    *(uint32_t *)(_frame + 1016) = r6;
-    *(uint32_t *)(_frame + 1020) = lr_;
-    r3 = *(volatile uint16_t *)(((uint8_t *)(uintptr_t)r0));
-    r4 = 0x04025B98u;
-    r0 = r0 + r3;
-    r6 = 0x000001B4u;
-    r5 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r0 + -2));
-    r6 = r6 * r5 + r4;
-    r3 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r6 + 1684));
-    if (r3 == 0) goto L082dfc6e;
-L082dfc46:
-    r1 = 0x14242F4Cu;
-    r2 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r1));
-    { int64_t _d = (int64_t)(r2) - (0x00000001u);
-      _res = (uint32_t)_d; fC = (_d >= 0);
-      fV = (int)((((r2) ^ (0x00000001u)) & ((r2) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r2 = _res;
-    *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r1)) = (uint32_t)r2;
-    r2 = 0x00000001u;
-    _res = r2;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r0 = r2;
-    r1 = 0x060D1025u;
-    r0 = ext_081fd344(r0, r1, r2, r3);
-    r0 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r6 + 1684));
-    r0 = ext_0830a070(r0, r1, r2, r3);
-    r0 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r6 + 1684));
-    r0 = ext_08309150(r0, r1, r2, r3);
-    r3 = 0x00000000u;
-    _res = r3;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r6 + 1684)) = (uint32_t)r3;
-L082dfc6e:
-    r3 = 0x000001B4u;
-    r4 = r3 * r5 + r4;
-    r3 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r4 + 1712));
-    if (r3 == 0) goto L082dfc9c;
-L082dfc7c:
-    r2 = 0x00000001u;
-    _res = r2;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r0 = r2;
-    r1 = 0x060D1078u;
-    r0 = ext_081fd344(r0, r1, r2, r3);
-    r0 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r4 + 1712));
-    r0 = ext_0830a070(r0, r1, r2, r3);
-    r0 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r4 + 1712));
-    r0 = ext_08309150(r0, r1, r2, r3);
-    r3 = 0x00000000u;
-    _res = r3;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r4 + 1712)) = (uint32_t)r3;
-L082dfc9c:
-    r4 = *(uint32_t *)(_frame + 1008);
-    r5 = *(uint32_t *)(_frame + 1012);
-    r6 = *(uint32_t *)(_frame + 1016);
-    return r0;
-    return r0;
+    (void)arg1; (void)arg2; (void)arg3;
+    uint32_t hw = *(volatile uint16_t *)(uintptr_t)rec;
+    uint32_t b = *(volatile uint8_t *)(uintptr_t)(rec + hw - 2);
+    uint32_t desc = 0x1B4u * b + 0x04025B98u;
+    uint32_t v = rec + hw;
+    uint32_t w = *(volatile uint32_t *)(uintptr_t)(desc + 1684);
+    if (w != 0) {
+        *(volatile uint32_t *)(uintptr_t)0x14242F4Cu -= 1;
+        v = ext_081fd344(1, 0x060D1025u, 1, w);
+        v = ext_0830a070(*(volatile uint32_t *)(uintptr_t)(desc + 1684),
+                         0x060D1025u, 1, w);
+        v = ext_08309150(*(volatile uint32_t *)(uintptr_t)(desc + 1684),
+                         0x060D1025u, 1, w);
+        *(volatile uint32_t *)(uintptr_t)(desc + 1684) = 0;
+    }
+    uint32_t w2 = *(volatile uint32_t *)(uintptr_t)(desc + 1712);
+    if (w2 != 0) {
+        v = ext_081fd344(1, 0x060D1078u, 1, w2);
+        v = ext_0830a070(*(volatile uint32_t *)(uintptr_t)(desc + 1712),
+                         0x060D1078u, 1, w2);
+        v = ext_08309150(*(volatile uint32_t *)(uintptr_t)(desc + 1712),
+                         0x060D1078u, 1, w2);
+        *(volatile uint32_t *)(uintptr_t)(desc + 1712) = 0;
+    }
+    return v;
 }
