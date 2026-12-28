@@ -39,11 +39,13 @@ const KEEP = 40;
 
 const listeners = new Set<() => void>();
 let journal: Journal | null = null;
+let lastUpdate = 0;
 
 function load(): Journal {
   try {
     const v = JSON.parse(window.localStorage.getItem(KEY) ?? "null") as (Partial<Journal> & { at?: number }) | null;
-    if (v && Date.now() - (v.at ?? 0) < KEEP_MS && Array.isArray(v.attempts) && Array.isArray(v.tried)) {
+    if (v && typeof v.at === "number" && Array.isArray(v.attempts) && Array.isArray(v.tried)) {
+      lastUpdate = v.at;
       return { attempts: v.attempts, tried: v.tried, listed: v.listed ?? {} };
     }
   } catch {
@@ -54,14 +56,17 @@ function load(): Journal {
 
 export function readJournal(): Journal {
   journal ??= load();
+  // An open tab can outlive a visit. Expire the old attempts before adding a new one.
+  if (journal !== EMPTY && Date.now() - lastUpdate >= KEEP_MS) journal = EMPTY;
   return journal;
 }
 
 function update(next: Journal): void {
   journal = next;
+  lastUpdate = Date.now();
   try {
     if (next === EMPTY) window.localStorage.removeItem(KEY);
-    else window.localStorage.setItem(KEY, JSON.stringify({ ...next, at: Date.now() }));
+    else window.localStorage.setItem(KEY, JSON.stringify({ ...next, at: lastUpdate }));
   } catch {
     // Kept in memory only.
   }
