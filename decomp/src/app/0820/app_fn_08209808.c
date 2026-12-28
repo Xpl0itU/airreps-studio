@@ -1,26 +1,21 @@
 /*
  * app_fn_08209808 -- S865 stock function at 0x08209808.
  *
- * C conversion (Task GC, 2026-12-22) -- promoted to C-semantic
- * under the no-assembly rule. Acceptance is behavioural
- * equivalence on the emulator differential runner, NOT byte
- * identity.
- * Proof (ae2_probe VMA runner, formed-input cases, fresh
- * Task GC run, 2026-12-22): the seeded flat-fill corpora
- * produced no comparable case for this record (the
- * original faults / never returns on flat inputs).
- * Formed-input generation (tools/ft_formed.py, with the
- * Task FW build fixes, the Task FY compare fixes and
- * Task FZ joint steering enabled): the input structure
- * was derived from the function's own instruction stream
- * (0 pointer-arg accesses, 0 arg fields, 5 global fields); 133 formed cases completed on the
- * original and compared identical on the candidate (r0,
- * r4-r11, SP, non-stack memory); cases where the original
- * faulted or did not return were discarded as malformed,
- * never counted. Block coverage 13/13 (full). Formed-input route: the flat seeded corpora produced no comparable case; the promotion rests on the formed chain's cases.
- * Candidate generated locally by tools/gen_band.py (sim backend);
- * source of record for the proof is
- * cwork/fp-band1/sim/fn_08209808__08209808.c.
+ * Task IJ6 (2026-12-28) readability rewrite of the shipped
+ * gen_band register-machine render: behaviour transcribed
+ * block by block. The render's frame spill slots are dead,
+ * so no frame is retained. With a nonzero entry flag it
+ * logs once (id 0x0606BD46) and returns 0. Otherwise it
+ * maintains the counter byte at 0x142329E2: a zero counter
+ * is recomputed by scanning the 0x27-stride table at the
+ * word in 0x142329DC up to the limit byte at 0x142329E0
+ * (counting entries whose +31 halfword has bit 0 set),
+ * logged (id 0x0606BD9D), and a nonzero count returns
+ * (39*count + 1) & 0xFF; a zero count falls through to
+ * the closing log (id 0x0606BDE9) and returns 0. Entry
+ * a1/a2 are overwritten before they are read.
+ * Proof is the fw-opt adjudication of this source (see
+ * RESULTS-IJ6 / adjudication-ij6.json).
  */
 #include <stdint.h>
 #include <stddef.h>
@@ -54,121 +49,32 @@ static inline __attribute__((always_inline)) uint32_t sh_ror(uint32_t v, uint32_
     m = n & 31u;
     if (m == 0) { _shc = (int)((v >> 31) & 1u); return v; }
     v = (v >> m) | (v << (32 - m)); _shc = (int)((v >> 31) & 1u); return v; }
-uint32_t fn_08209808(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t fn_08209808(uint32_t flag, uint32_t arg1, uint32_t arg2, uint32_t arg3)
 {
-    uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
-    uint32_t r4 = 0;
-    uint32_t r5 = 0;
-    uint32_t r6 = 0;
-    uint32_t r7 = 0;
-    uint32_t r8 = 0;
-    uint32_t r9 = 0;
-    uint32_t r10 = 0;
-    uint32_t r11 = 0;
-    uint32_t r12 = 0;
-    uint32_t lr_ = 0, _res = 0;
-    uintptr_t _ea = 0; (void)_ea;
-    int fN = 0, fZ = 0, fC = 0, fV = 0;
-    int fpN = 0, fpZ = 0, fpC = 0, fpV = 0;
-    uint8_t _frame[2048];
-    for (volatile uint8_t *_p = _frame; _p < _frame + 1024; _p++) *_p = 0;
-    (void)_frame; (void)lr_;
-    goto L08209808;
-L08209808:
-    *(uint32_t *)(_frame + 1000) = r3;
-    *(uint32_t *)(_frame + 1004) = r4;
-    *(uint32_t *)(_frame + 1008) = r5;
-    *(uint32_t *)(_frame + 1012) = r6;
-    *(uint32_t *)(_frame + 1016) = r7;
-    *(uint32_t *)(_frame + 1020) = lr_;
-    if (r0 == 0) goto L0820981a;
-L0820980c:
-    r1 = 0x0606BD46u;
-    r0 = 0x08338CA4u;
-    r2 = 0x00000000u;
-    _res = r2;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r0 = ext_08309260(r0, r1, r2, r3);
-L08209816:
-    r0 = 0x00000000u;
-    _res = r0;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    goto L0820984e;
-L0820981a:
-    r5 = 0x142329E2u;
-    r4 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r5));
-    if (r4 != 0) goto L08209866;
-L08209820:
-    r3 = 0x142329E0u;
-    r1 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r3));
-    r3 = 0x142329DCu;
-    r6 = 0x00000027u;
-    _res = r6;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r0 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r3));
-    r3 = r4;
-L0820982c:
-    { int64_t _d = (int64_t)(r3) - (r1);
-      _res = (uint32_t)_d; fC = (_d >= 0);
-      fV = (int)((((r3) ^ (r1)) & ((r3) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    if (!fC) goto L08209850;
-L08209830:
-    r3 = r4;
-    r1 = 0x0606BD9Du;
-    r0 = 0x08338CA4u;
-    r2 = 0x00000001u;
-    _res = r2;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r4 = r4 & 0xFFu;
-    r0 = ext_08309260(r0, r1, r2, r3);
-    *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r5)) = (uint8_t)r4;
-    if (r4 == 0) goto L08209866;
-L08209842:
-    r0 = r4 + sh_lsl(r4, 2u);
-    r0 = sh_lsl(r0, 3u) - r4;
-    { uint64_t _s = (uint64_t)(r0) + (0x00000001u);
-      _res = (uint32_t)_s; fC = (int)((_s >> 32) & 1u);
-      fV = (int)((((r0) ^ _res) & ((0x00000001u) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r0 = _res;
-    r0 = r0 & 0xFFu;
-L0820984e:
-    r3 = *(uint32_t *)(_frame + 1000);
-    r4 = *(uint32_t *)(_frame + 1004);
-    r5 = *(uint32_t *)(_frame + 1008);
-    r6 = *(uint32_t *)(_frame + 1012);
-    r7 = *(uint32_t *)(_frame + 1016);
-    return r0;
-L08209850:
-    r2 = r6 * r3 + r0;
-    r7 = *(volatile uint16_t *)(((uint8_t *)(uintptr_t)r2));
-    if (r7 == 0) goto L08209862;
-L08209858:
-    r2 = *(volatile uint16_t *)(((uint8_t *)(uintptr_t)r2 + 31));
-    r2 = sh_lsl(r2, 0x0000001Fu);
-    _res = r2;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    if (_shc >= 0) fC = _shc;
-    /* it: IT block — the arm conditions below evaluate against the live flags (Task DY) */
-    if (fN) {
-        r4 = r4 + 0x00000001u;
+    (void)arg1; (void)arg2;
+    if (flag != 0) {
+        ext_08309260(0x08338CA4u, 0x0606BD46u, 0, arg3);
+        return 0;
     }
-L08209862:
-    { uint64_t _s = (uint64_t)(r3) + (0x00000001u);
-      _res = (uint32_t)_s; fC = (int)((_s >> 32) & 1u);
-      fV = (int)((((r3) ^ _res) & ((0x00000001u) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r3 = _res;
-    goto L0820982c;
-L08209866:
-    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r5));
-    r1 = 0x0606BDE9u;
-    r0 = 0x08338CA4u;
-    r2 = 0x00000001u;
-    _res = r2;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r0 = ext_08309260(r0, r1, r2, r3);
-    goto L08209816;
-    return r0;
+    uint32_t cur = *(volatile uint8_t *)(uintptr_t)0x142329E2u;
+    if (cur == 0) {
+        uint32_t lim = *(volatile uint8_t *)(uintptr_t)0x142329E0u;
+        uint32_t base = *(volatile uint32_t *)(uintptr_t)0x142329DCu;
+        uint32_t i = 0;
+        while (i < lim) {
+            uint32_t addr = 0x27u * i + base;
+            if (*(volatile uint16_t *)(uintptr_t)addr != 0 &&
+                (*(volatile uint16_t *)(uintptr_t)(addr + 31) & 1u))
+                cur += 1;
+            i += 1;
+        }
+        ext_08309260(0x08338CA4u, 0x0606BD9Du, 1, cur);
+        cur &= 0xFFu;
+        *(volatile uint8_t *)(uintptr_t)0x142329E2u = (uint8_t)cur;
+        if (cur != 0)
+            return (39u * cur + 1u) & 0xFFu;
+    }
+    ext_08309260(0x08338CA4u, 0x0606BDE9u, 1,
+                 *(volatile uint8_t *)(uintptr_t)0x142329E2u);
+    return 0;
 }
