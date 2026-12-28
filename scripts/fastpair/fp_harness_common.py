@@ -199,6 +199,113 @@ def install_rom_stubs(h):
     h.stub_log(0x040039C4, "rom_log")
 
 
+# Fast Pair module stock-entry addresses (S865), from
+# decomp/src/fastpair/airoha_targets.h (Task JZ gates 1-3).
+FP_STOCK = {
+    "nvkey_read": 0x081E63E0,
+    "nvkey_write": 0x081E640C,
+    "gen_random": 0x081FC4FC,
+    "aes_encrypt": 0x081FC5BC,
+    "aes_decrypt": 0x081FC5C2,
+    "malloc": 0x083096B0,
+    "sha_wipe_cell": 0x14207650,
+    "stock_memset": 0x082665C0,
+    "gatts_handler": 0x082065C0,
+    "gatts_slot_table": 0x14232566,
+    "gatts_walker_cell": 0x142325C8,
+}
+
+
+def install_module_stubs(h, sys_path_scripts):
+    """Stubs for the stock entries the FP module calls, at the
+    boundary the plan sets: NVKEY is a Python dict, random is a
+    deterministic stream, and the AES driver entries are modelled
+    with a software AES (the hardware engine is absent from the
+    corpus - RESULTS-JZ gate 3; the MagicPairing battery precedent
+    models its AES entry the same way). SHA-256 and uECC are NOT
+    stubbed: the module calls the real stock code. Returns the
+    NV store dict."""
+    sys.path.insert(0, sys_path_scripts)
+    import unpack_tb
+
+    nv = {}
+
+    def _nv_read(hh, regs):
+        key, buf, lenp = regs[0], regs[1], regs[2]
+        if key not in nv:
+            return 1
+        data = nv[key]
+        cap = hh.rd32(lenp)
+        n = min(len(data), cap)
+        hh.wr(buf, data[:n])
+        hh.wr32(lenp, len(data))
+        return 0
+    h.stub(FP_STOCK["nvkey_read"], "nvkey_read", _nv_read)
+
+    def _nv_write(hh, regs):
+        key, buf, n = regs[0], regs[1], regs[2]
+        nv[key] = hh.rd(buf, n)
+        return 0
+    h.stub(FP_STOCK["nvkey_write"], "nvkey_write", _nv_write)
+
+    state = {"x": 0x2545F491}
+
+    def _rand(hh, regs):
+        out, n = regs[0], regs[1]
+        buf = bytearray()
+        x = state["x"]
+        for _ in range(n):
+            x = (1103515245 * x + 12345) & 0x7FFFFFFF
+            buf.append((x >> 16) & 0xFF)
+        state["x"] = x
+        hh.wr(out, bytes(buf))
+        return 0
+    h.stub(FP_STOCK["gen_random"], "gen_random", _rand)
+
+    def _aes(decrypt):
+        def f(hh, regs):
+            od, idsc, kd = regs[0], regs[1], regs[2]
+            out_p = hh.rd32(od)
+            in_p, in_n = hh.rd32(idsc), hh.rd32(idsc + 4)
+            key_p = hh.rd32(kd)
+            block = hh.rd(in_p, 16)
+            key = hh.rd(key_p, 16)
+            fn = unpack_tb.aes_decrypt_block if decrypt \
+                else unpack_tb.aes_encrypt_block
+            hh.wr(out_p, fn(key, block))
+            return 0
+        return f
+    h.stub(FP_STOCK["aes_encrypt"], "aes_encrypt", _aes(False))
+    h.stub(FP_STOCK["aes_decrypt"], "aes_decrypt", _aes(True))
+
+    def _malloc(hh, regs):
+        return hh.alloc(regs[0])
+    h.stub(FP_STOCK["malloc"], "malloc", _malloc)
+
+    # The stock SHA-256 core scrubs its frame through a wipe
+    # handler pointer that stock crypto init populates on a booted
+    # device (gate 3); seed it with the stock memset, thumb bit
+    # set (gate 3's exact seed - the dispatcher blx's the cell).
+    h.wr32(FP_STOCK["sha_wipe_cell"], FP_STOCK["stock_memset"] | 1)
+    return nv
+
+
+def install_gatts_stubs(h):
+    """Callee stubs for the real GATTS handler (gate 2). With the
+    formed-list walker cell null, registration completes at the
+    slot copy; the stubs below cover the helpers the handler may
+    call on the way. Every stub records its calls."""
+    h.stub(0x0820C232, "gatts_alloc", lambda hh, regs: hh.alloc(regs[0]))
+    h.stub_log(0x0820C1FC, "gatts_helper_c1fc")
+    h.stub_log(0x0820C256, "gatts_free")
+    h.stub(0x0826291C, "gatts_lookup", lambda hh, regs: 0)
+    h.stub_log(0x08267E20, "gatts_helper_67e20")
+    h.stub_log(0x08282FD8, "gatts_helper_82fd8")
+    h.stub_log(0x0820C1E6, "gatts_helper_c1e6")
+    h.stub_log(0x0820C214, "gatts_helper_c214")
+    h.stub_log(0x08309E10, "gatts_log_thunk_9e10")
+
+
 class Results:
     def __init__(self, title):
         self.title = title
