@@ -10,8 +10,11 @@ import type { WhichEarbud } from "./run";
 import { matchOf, type PairId } from "./secondEarbud";
 
 const KEY = "airreps.huilianTuning";
-/** Two earbuds of a few pairs. */
-const MAX_COPIES = 6;
+/**
+ * Two earbuds of twenty pairs, at most 2 kB each. A copy also stays after an update whose restart
+ * was not confirmed, and those must not push out the only copy of an earbud that was cut off.
+ */
+const MAX_COPIES = 40;
 
 interface Copy {
   pair: PairId;

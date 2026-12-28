@@ -421,14 +421,18 @@ describe("the sound tuning read before an update was cut off", () => {
     expect(keptTuning({ ...pair, product: "H2S Pro" }, later)("left", true)).toBeNull();
   });
 
-  it("survives a broken store and keeps no more than a few", () => {
+  it("survives a broken store and does not grow forever", () => {
     for (const broken of ["{", "{}", "null", '[{"eq2p":3},null,{"eq2p":"AA=="}]']) {
       store.set("airreps.huilianTuning", broken);
       expect(keptTuning(pair)("left", true), broken).toBeNull();
     }
-    for (let i = 0; i < 10; i++) keepTuning({ ...pair, key: `p${i}` }, "left", L);
-    expect(JSON.parse(store.get("airreps.huilianTuning")!)).toHaveLength(6);
-    expect(keptTuning({ ...pair, key: "p9" })("left", true)).toEqual(L);
+    keepTuning(pair, "left", L);
+    // A seller with a shelf of pairs, none of which confirmed its restart.
+    for (let i = 0; i < 24; i++) keepTuning({ ...pair, key: `p${i}` }, "left", R);
+    expect(keptTuning(pair)("left", true)).toEqual(L);
+    for (let i = 24; i < 90; i++) keepTuning({ ...pair, key: `p${i}` }, "left", R);
+    expect(JSON.parse(store.get("airreps.huilianTuning")!)).toHaveLength(40);
+    expect(keptTuning({ ...pair, key: "p89" })("left", true)).toEqual(R);
   });
 });
 
