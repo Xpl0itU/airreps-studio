@@ -1,0 +1,10 @@
+{
+ "comment": "Task IJ6 variant batch 32c (081f0f5c documented correction: render re-read proved the chained cmps route a0==2 to return 2 without a call, a0==3 through the call with arg3 0 and a2 fallback, a0==1 through the call with arg3 -2 and no fallback)",
+ "records": [
+  {
+   "address": "0x081f0f5c",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij6/variants/0x081f0f5c.c"
+  }
+ ]
+}

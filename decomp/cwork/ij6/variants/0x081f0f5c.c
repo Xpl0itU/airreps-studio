@@ -19,12 +19,10 @@ uint32_t ext_081f0efc(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t fn_081f0f5c(uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3)
 {
     (void)arg3;
-    if (arg0 == 3u)
-        return arg0;
-    if (arg0 != 1u && arg0 != 2u)
+    if (arg0 != 1u && arg0 != 3u)
         return 2;
     uint32_t v = ext_081f0efc(arg1, arg1, arg2, arg0 - 3u);
     if (v != 0)
         return v;
-    return arg2;
+    return (arg0 == 3u) ? arg2 : 0;
 }
