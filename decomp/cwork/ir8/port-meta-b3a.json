@@ -1,0 +1,32 @@
+{
+ "0x081d11ec": {
+  "file": "fn_081d11ec.rs",
+  "symbol": "fn_081d11ec",
+  "understanding": "partial",
+  "unsafe_blocks": 6
+ },
+ "0x081d7508": {
+  "file": "bitmask_gated_byte_stores.rs",
+  "symbol": "bitmask_gated_byte_stores",
+  "understanding": "full",
+  "unsafe_blocks": 0
+ },
+ "0x081dc1c0": {
+  "file": "fn_081dc1c0.rs",
+  "symbol": "fn_081dc1c0",
+  "understanding": "partial",
+  "unsafe_blocks": 3
+ },
+ "0x081dd85c": {
+  "file": "fn_081dd85c.rs",
+  "symbol": "fn_081dd85c",
+  "understanding": "partial",
+  "unsafe_blocks": 20
+ },
+ "0x081df6e0": {
+  "file": "range_check_or_report__081df6e0.rs",
+  "symbol": "range_check_or_report__081df6e0",
+  "understanding": "full",
+  "unsafe_blocks": 1
+ }
+}

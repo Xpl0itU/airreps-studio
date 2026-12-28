@@ -1,0 +1,26 @@
+[
+ {
+  "address": "0x081d7508",
+  "size": 54,
+  "source": "src/app/081d/bitmask_gated_byte_stores.c",
+  "symbol": "bitmask_gated_byte_stores",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij3",
+  "fp_hard": false,
+  "src_sha256": "2968e73ca3ea6cb46efd626bd1d8efe703deb360c5c66b5e0037c925ed7dd3bd",
+  "rs_symbol": "bitmask_gated_byte_stores"
+ },
+ {
+  "address": "0x081dc1c0",
+  "size": 86,
+  "source": "src/app/081d/app_fn_081dc1c0.c",
+  "symbol": "fn_081dc1c0",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij3",
+  "fp_hard": false,
+  "src_sha256": "467a5483a02861e5e37157e300e48e71b20982eb2c165ce6731eb8e8b09f737a",
+  "rs_symbol": "fn_081dc1c0"
+ }
+]
