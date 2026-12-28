@@ -1,0 +1,77 @@
+{
+ "tool": "ir_run",
+ "rows": [
+  {
+   "address": "0x082b8adc",
+   "symbol": "fn_082b8adc",
+   "rs_symbol": "fn_082b8adc",
+   "size": 216,
+   "build": "gcc13@-Os",
+   "standing": "C-semantic",
+   "tranche": "ij4",
+   "baseline_secs": 53.8,
+   "baseline": {
+    "address": "0x082b8adc",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 96,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 13,
+    "blocks_covered": 13,
+    "cand_text_bytes": 280,
+    "orig_bytes": 216,
+    "secs": 49.3,
+    "secs_adjudicate": 48.3
+   },
+   "variant_secs": 8.1,
+   "decision": "refused",
+   "error": "          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/tools/fw-opt/fw_opt_driver_rs.py\", line 133, in rust_compile\n    raise RuntimeError(\nRuntimeError: rustc failed for fn_082b8adc.rs: For more information about this error, try `rustc --explain E0308`."
+  },
+  {
+   "address": "0x0835c4fc",
+   "symbol": "fn_0835c4fc",
+   "rs_symbol": "fn_0835c4fc",
+   "size": 40,
+   "build": "gcc13@-Os",
+   "standing": "C-semantic",
+   "tranche": "ij4",
+   "baseline_secs": 30.1,
+   "baseline": {
+    "address": "0x0835c4fc",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 35,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 1,
+    "blocks_covered": 1,
+    "cand_text_bytes": 84,
+    "orig_bytes": 40,
+    "secs": 21.7,
+    "secs_adjudicate": 20.2
+   },
+   "variant_secs": 26.5,
+   "variant": {
+    "address": "0x0835c4fc",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 35,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 1,
+    "blocks_covered": 1,
+    "cand_text_bytes": 92,
+    "orig_bytes": 40,
+    "secs": 20.6,
+    "secs_adjudicate": 19.9
+   },
+   "decision": "keep",
+   "delta_text_bytes": 8
+  }
+ ],
+ "wall_secs": 118.5
+}
