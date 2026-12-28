@@ -1158,7 +1158,8 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     channel: "community-mod",
     experimental: true,
     tester: { fromVersions: ["310.1.705.59"] },
-    advisories: ["testerBuild", "appleTvFullVolume"],
+    // One owner, 2026-12-28 (#84, 8135660751): rounds 1 and 4 with an iPhone and a Windows PC, no line lost.
+    advisories: ["testerBuildOne", "appleTvFullVolume"],
     sha256: S705_ULTRA_V180_TEST11_BUILD.headerSha256,
     activePartitions: {
       cm4: {

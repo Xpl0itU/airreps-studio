@@ -438,7 +438,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
       {
         title: "Not better than before",
         items: [
-          "Switching between two devices: the device that starts last gets the sound. When a PC or Mac has taken over and you press play on the iPhone again, the iPhone can stay silent until about 10 seconds after the other device has stopped. The official firmware does that too. Test 9 tried to change that, but made switching between an iPhone and a Mac worse.",
+          "Switching between two devices: the device that starts last gets the sound. When a PC or Mac has taken over and you press play on the iPhone again too early, the iPhone can stay silent until about 10 seconds after the other device has stopped. What helps: wait about 10 seconds after a device was paused before you press play on it again. The official firmware does that too. Test 9 tried to change that, but made switching between an iPhone and a Mac worse.",
           "Nodding: the iPhone gets head movement more often, but that has not made straight nods count for everyone. If yours don't, Test 1 of v1.9.0 can correct that.",
           "Personalized Volume, Pause Media When Falling Asleep, the Ear Tip Fit Test and the Hearing Test don't work on these earbuds, with any firmware.",
         ],
@@ -520,11 +520,11 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
   },
   "s705-705.59-ultra-v180t11-tester": {
     notes:
-      "Test build only for people who use two devices and whom we asked for it on GitHub, in #84. It tries two repairs: one so that the other device is paused every time, one so that a silent earbud gets the sound back. Nobody has run it on real earbuds yet. It takes the place of Test 10, and the page in Studio works with this one only. Both repairs are off until you choose a round in Studio, and until then it handles two devices just like v1.8.0. If we didn't ask you, take v1.8.0 instead. With an Apple TV the volume can jump to about 85 %, so don't use it with one. It will not become the next release as it is. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.8.0, v1.7.0 or the official firmware.",
+      "Test build only for people who use two devices and whom we asked for it on GitHub, in #84. It tries two repairs: one so that the other device is paused every time, one so that a silent earbud gets the sound back. One owner has run it, with an iPhone and a Windows PC. Neither repair had anything to do there, but the record shows why switching fails. A Mac is still missing. It takes the place of Test 10, and the page in Studio works with this one only. Both repairs are off until you choose a round in Studio, and until then it handles two devices just like v1.8.0. If we didn't ask you, take v1.8.0 instead. With an Apple TV the volume can jump to about 85 %, so don't use it with one. It will not become the next release as it is. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.8.0, v1.7.0 or the official firmware.",
     features: [
       "Everything in ULTRA v1.8.0, except that it doesn't remember the volume of an Apple TV",
       "Records how two devices take turns, to find a fault",
-      "Two repairs for that, which you switch on in Studio (nobody has tried them yet)",
+      "Two repairs for that, which you switch on in Studio (no effect with an iPhone and a Windows PC, not tried with a Mac yet)",
     ],
     releaseNotes: [
       {
@@ -537,11 +537,20 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
         ],
       },
       {
+        title: "What the first owner found (#84)",
+        items: [
+          "Tried with an iPhone and a Windows PC on 28 December 2026. Both always told the earbuds that they play, so repair A had nothing to repair. Repair B never had to step in.",
+          "A paused device keeps its sound open for another 5 to 10 seconds, sometimes longer. Pressing play on it in that time did nothing, 11 times out of 11. After that the earbuds switched at once, every time. So wait about 10 seconds before you press play again.",
+          "A notification sound on the PC could start a video there again that the earbuds had paused before.",
+          "One earbud still stayed silent now and then, for one to five seconds.",
+        ],
+      },
+      {
         title: "What nobody knows yet",
         items: [
-          "If the repairs work with a real iPhone, Mac or PC. So far they were only tested on a computer.",
-          "Why the devices no longer tell the earbuds that they play. The lines of this build should show it.",
-          "Sound that comes 6 to 7 seconds late, after you stopped the other device, is not repaired. The earbuds wait until that device closes its sound.",
+          "If repair A helps with a Mac. In Test 10 a Mac and an iPhone never told the earbuds that they play.",
+          "If repair B works when it has to step in. So far that was only tested on a computer.",
+          "None of this makes an early press on play work. A next test build is meant to do that.",
         ],
       },
       {
