@@ -4495,6 +4495,8 @@ export const ES: Dictionary = {
     "“Respuesta de quien los usa” significa que esa persona lo oyó o lo vio. “Leído de los auriculares” viene de los propios auriculares. AirReps Studio no puede medir las piezas del interior. Por eso, esta es la causa probable, no una certeza.",
   "check.card.footer": "AirReps Studio · {date}",
   "check.card.footerDemo": "Datos de demostración, no son auriculares reales · {date}",
+  "lab.noReport":
+    "Los auriculares lo aceptaron, pero lo que informan no llega a Studio en esta conexión. Desconéctalos y vuelve a conectarlos.",
   "lab.nod.title": "Prueba de gestos con la cabeza",
   "lab.nod.intro":
     "Para quienes asienten y su iPhone no lo reconoce. Prueba un auricular cada vez y deja el otro en el estuche.",

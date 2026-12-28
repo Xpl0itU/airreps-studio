@@ -4378,6 +4378,8 @@ export const VI: Dictionary = {
     "“Câu trả lời của người dùng” nghĩa là người dùng đã nghe hoặc nhìn thấy điều đó. “Đọc từ tai nghe” là thông tin do chính tai nghe cung cấp. AirReps Studio không đo được các linh kiện bên trong. Vì vậy, đây là nguyên nhân có nhiều khả năng, không phải điều chắc chắn.",
   "check.card.footer": "AirReps Studio · {date}",
   "check.card.footerDemo": "Dữ liệu demo, không phải tai nghe thực tế · {date}",
+  "lab.noReport":
+    "Tai nghe đã nhận lệnh, nhưng thông tin chúng gửi về không đến được Studio trong kết nối này. Hãy ngắt kết nối rồi kết nối lại.",
   "lab.nod.title": "Thử cử chỉ đầu",
   "lab.nod.intro":
     "Dành cho người có iPhone không nhận ra cử chỉ gật đầu. Hãy thử từng bên tai nghe và để bên kia trong hộp sạc.",

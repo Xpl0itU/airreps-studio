@@ -1262,8 +1262,8 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     expect(text).toMatch(/The same pair runs this final version too/);
     expect(text).toMatch(/on a second real pair the correction made nods worse/);
     expect(text).toMatch(/leave everything off if most of your nods count while you sit still/);
-    expect(text).toMatch(/an angle of -35 with the upright correction off/);
-    expect(text).toMatch(/The upright correction counts for both earbuds/);
+    expect(text).toMatch(/the upright correction off, -35 on the left and \+15 on the right/);
+    expect(text).toMatch(/It counts for both earbuds, so check the other one too/);
     expect(text).toMatch(/Everything is off until you set it in Studio/);
     expect(text).toMatch(/A firmware update resets it/);
     expect(text).toMatch(/Forget This Device and the button on the case don't remove it/);

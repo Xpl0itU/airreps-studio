@@ -6,7 +6,7 @@
  * YFY 0x2100/0x0A settings-array response so non-YFY Airoha devices are never touched.
  */
 
-import { noReply, StudioError } from "./say";
+import { DetailedError, noReply, StudioError } from "./say";
 import {
   type PeerDestination,
   RACE_CMD,
@@ -1213,7 +1213,9 @@ export class YfyDevice {
     } finally {
       stopListening();
     }
-    if (!line) throw noReply(`The earbuds took the ${build.name} command but sent no report.`);
+    // The usual answer came, so the earbuds are there. On some connections none of what they send by themselves
+    // arrives, not even that a setting has changed. A new connection helps (#76, AR-3495VS).
+    if (!line) throw new DetailedError(`The earbuds took the ${build.name} command but sent no report.`, "lab.noReport");
     return line;
   }
 

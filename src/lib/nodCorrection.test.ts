@@ -16,7 +16,7 @@ import {
   type NodSetting,
 } from "./nodCorrection";
 import { RaceClient, fromHex, toHex } from "./race";
-import { isNoReply } from "./say";
+import { textKey } from "./say";
 import { isNodTestBuild } from "./testBuild";
 import { YfyDevice, buildSetSettingFrame } from "./yfy";
 
@@ -212,6 +212,6 @@ describe("an answer without the report", () => {
     const { yfy } = await connected();
     const asked = yfy.testCommand(NOD_TEST, NOD_ASK).catch((e: unknown) => e);
     await vi.advanceTimersByTimeAsync(3000);
-    expect(isNoReply(await asked)).toBe(true);
+    expect(textKey(await asked)).toBe("lab.noReport");
   });
 });

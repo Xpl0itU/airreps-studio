@@ -495,6 +495,7 @@ export const DEVICE_ZH: Record<keyof typeof DEVICE_EN, string> = {
   "check.card.footerDemo": "演示数据，不是真实耳机 · {date}",
 
   // Advanced Lab
+  "lab.noReport": "耳机已收到命令，但在当前连接中，耳机发回的信息没有到达 Studio。请断开连接，然后重新连接。",
   "lab.nod.title": "头部动作测试",
   "lab.nod.intro": "适合 iPhone 识别不出点头的人。每次只测试一只耳机，另一只留在充电盒里。",
   "lab.nod.upright": "竖直校正",

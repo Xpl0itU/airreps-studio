@@ -4496,6 +4496,8 @@ export const IT: Dictionary = {
     "“Risposta di chi li usa” è ciò che ha sentito o visto chi usa gli auricolari. “Letto dagli auricolari” è ciò che arriva dagli auricolari stessi. AirReps Studio non può misurare i componenti interni. Quindi questa è la causa probabile, non una certezza.",
   "check.card.footer": "AirReps Studio · {date}",
   "check.card.footerDemo": "Dati demo, nessun auricolare reale · {date}",
+  "lab.noReport":
+    "Gli auricolari l’hanno accettato, ma quello che comunicano non arriva a Studio con questa connessione. Disconnettili e collegali di nuovo.",
   "lab.nod.title": "Test dei gesti con la testa",
   "lab.nod.intro":
     "Per chi annuisce senza che l’iPhone lo riconosca. Prova un auricolare alla volta e lascia l’altro nella custodia.",

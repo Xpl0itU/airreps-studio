@@ -556,6 +556,8 @@ export const DEVICE_EN = {
   "check.card.footerDemo": "Demo data, no real earbuds · {date}",
 
   // Advanced Lab
+  "lab.noReport":
+    "The earbuds took this, but what they report doesn’t reach Studio on this connection. Disconnect, then connect again.",
   "lab.nod.title": "Head gestures test",
   "lab.nod.intro":
     "For people whose iPhone doesn’t recognise their nods. Test one earbud at a time and leave the other in the case.",

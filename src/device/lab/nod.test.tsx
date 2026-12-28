@@ -1,8 +1,9 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { I18nProvider, type Locale } from "../../i18n";
+import { I18nProvider, translate, type Locale } from "../../i18n";
 import { NOD_OFF, type NodReport, type NodSetting } from "../../lib/nodCorrection";
 import { fromHex } from "../../lib/race";
+import { reasonOf } from "../../lib/say";
 import { reportLog } from "../../report/sessionLog";
 import type { YfySession } from "../../session";
 import { LabTab } from "../../tabs/LabTab";
@@ -395,6 +396,22 @@ describe("earbuds that save the values themselves", () => {
     expect(say(own, own)).toBe("both");
     expect(say({ ...none, same: false }, own)).toBe("not");
     expect(say(own, { ...own, failed: true })).toBe("failed");
+  });
+});
+
+describe("a connection on which no report arrives", () => {
+  it("says so, and that a new one helps, instead of that the earbuds did not answer", async () => {
+    for (const profile of ["705.59-t8", "705.59-v190"] as const) {
+      const { session, transport } = await connect(profile);
+      transport.nodReportsLost = true;
+      const e = await askNod(session).catch((e: unknown) => e);
+      expect((e as Error).message, profile).toBe("The earbuds took the nod command but sent no report.");
+      for (const locale of ["en", "zh", "es", "it", "ru", "vi"] as const) {
+        expect(reasonOf((key, params) => translate(locale, key, params), e), locale).toBe(MESSAGES[locale]["lab.noReport"]);
+      }
+      transport.nodReportsLost = false;
+      await askNod(session);
+    }
   });
 });
 

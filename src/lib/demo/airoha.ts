@@ -160,6 +160,8 @@ export class DemoTransport implements ByteTransport {
   private nodSaveFailed = false;
   /** Test hook: head movements sent between two commands. 0: the iPhone does not ask for any. */
   headMovements = 214;
+  /** Test hook: the settings answer as usual, but no report of a nod command arrives (#76, AR-3495VS). */
+  nodReportsLost = false;
   /** Two devices taking turns, as ULTRA v1.8T11 for S705 reports it. */
   readonly twoDevices = new TwoDevicesDemo((payload) =>
     this.emit(buildRaceFrame(RACE_CMD.YFY_VENDOR, payload, RACE_TYPE_RESPONSE)),
@@ -247,6 +249,7 @@ export class DemoTransport implements ByteTransport {
     else if (value <= 0x82) nod.formula = step === 2 && this.profile !== "705.59-v190t2" ? 0 : step;
     const report = [0x0d, 0x43, 0x01, nod.side, nod.formula, nod.right, nod.left, calm, changed, changed >> 8];
     const say = (...more: number[]) =>
+      this.nodReportsLost ||
       this.emit(buildRaceFrame(RACE_CMD.YFY_VENDOR, new Uint8Array([...report, ...more]), RACE_TYPE_RESPONSE));
     if (this.profile === "705.59-t8") {
       say();
