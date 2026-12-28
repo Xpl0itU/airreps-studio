@@ -1,0 +1,600 @@
+{
+ "functions": [
+  {
+   "address": "0x081caa4c",
+   "census_row": true,
+   "origin": "Task KZ pilot (best entry: GU, 1 uncovered)",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081caa4c__081caa4c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "size": 78,
+   "old_formed": {
+    "comparable": 37,
+    "blocks_total": 8,
+    "blocks_covered": 7,
+    "blocks_uncovered": [
+     "0x081caa88"
+    ],
+    "steering_tries": 0,
+    "joint_tries": 2,
+    "joint_diag": {
+     "0x081caa88": "gate on a logic/shift result the solver does not invert"
+    },
+    "gu_config": {
+     "frame_relativize": true,
+     "entry_apsr": 0,
+     "joint_steering": true,
+     "fw_build_fixes": true,
+     "gi_ext": true,
+     "joint_max_depth": 12,
+     "joint_budget": 48,
+     "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+    },
+    "gi_extensions_used": [],
+    "gu_formed_via": "gi_formed.adjudicate_sized"
+   }
+  },
+  {
+   "address": "0x081caa9c",
+   "census_row": true,
+   "origin": "Task KZ pilot (best entry: GU, 1 uncovered)",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081caa9c__081caa9c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "size": 64,
+   "old_formed": {
+    "comparable": 37,
+    "blocks_total": 9,
+    "blocks_covered": 8,
+    "blocks_uncovered": [
+     "0x081caad0"
+    ],
+    "steering_tries": 0,
+    "joint_tries": 2,
+    "joint_diag": {
+     "0x081caad0": "gate on a logic/shift result the solver does not invert"
+    },
+    "gu_config": {
+     "frame_relativize": true,
+     "entry_apsr": 0,
+     "joint_steering": true,
+     "fw_build_fixes": true,
+     "gi_ext": true,
+     "joint_max_depth": 12,
+     "joint_budget": 48,
+     "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+    },
+    "gi_extensions_used": [],
+    "gu_formed_via": "gi_formed.adjudicate_sized"
+   }
+  },
+  {
+   "address": "0x081cb512",
+   "census_row": true,
+   "origin": "Task KZ pilot (best entry: GU, 1 uncovered)",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081cb512__081cb512.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "size": 58,
+   "old_formed": {
+    "comparable": 31,
+    "blocks_total": 5,
+    "blocks_covered": 4,
+    "blocks_uncovered": [
+     "0x081cb52e"
+    ],
+    "steering_tries": 9,
+    "joint_tries": 3,
+    "joint_diag": {
+     "0x081cb52e": "joint assignment drawn but the original does not complete on it (not completable under the full contract)"
+    },
+    "gu_config": {
+     "frame_relativize": true,
+     "entry_apsr": 0,
+     "joint_steering": true,
+     "fw_build_fixes": true,
+     "gi_ext": true,
+     "joint_max_depth": 12,
+     "joint_budget": 48,
+     "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+    },
+    "gi_extensions_used": [
+     "global-array field steering (E-PROV arr)"
+    ],
+    "gu_formed_via": "gi_formed.adjudicate_sized"
+   }
+  },
+  {
+   "address": "0x081cb774",
+   "census_row": true,
+   "origin": "Task KZ pilot (best entry: GU, 1 uncovered)",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081cb774__081cb774.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 2656,
+     "adjudicated_span": 24,
+     "note": "census extent overlaps the next entry; the adjudicated span is the reachable extent proven by the Task FS extent adjudication (gen_band recursive descent) and used by this proof"
+    }
+   },
+   "size": 24,
+   "old_formed": {
+    "comparable": 112,
+    "blocks_total": 4,
+    "blocks_covered": 3,
+    "blocks_uncovered": [
+     "0x081cb780"
+    ],
+    "steering_tries": 9,
+    "joint_tries": 0,
+    "joint_diag": {
+     "0x081cb780": "global-array index is itself steered on the same path"
+    },
+    "gu_config": {
+     "frame_relativize": true,
+     "entry_apsr": 0,
+     "joint_steering": true,
+     "fw_build_fixes": true,
+     "gi_ext": true,
+     "joint_max_depth": 12,
+     "joint_budget": 48,
+     "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+    },
+    "gi_extensions_used": [],
+    "gu_formed_via": "gi_formed.adjudicate_sized"
+   }
+  },
+  {
+   "address": "0x081cba16",
+   "census_row": true,
+   "origin": "Task KZ pilot (best entry: GU, 1 uncovered)",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081cba16__081cba16.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "size": 52,
+   "old_formed": {
+    "comparable": 112,
+    "blocks_total": 7,
+    "blocks_covered": 6,
+    "blocks_uncovered": [
+     "0x081cba42"
+    ],
+    "steering_tries": 9,
+    "joint_tries": 0,
+    "joint_diag": {
+     "0x081cba42": "no flag-setting site governs the gate branch"
+    },
+    "gu_config": {
+     "frame_relativize": true,
+     "entry_apsr": 0,
+     "joint_steering": true,
+     "fw_build_fixes": true,
+     "gi_ext": true,
+     "joint_max_depth": 12,
+     "joint_budget": 48,
+     "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+    },
+    "gi_extensions_used": [],
+    "gu_formed_via": "gi_formed.adjudicate_sized"
+   }
+  },
+  {
+   "address": "0x081cba58",
+   "census_row": true,
+   "origin": "Task KZ pilot (best entry: GU, 1 uncovered)",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081cba58__081cba58.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "size": 46,
+   "old_formed": {
+    "comparable": 112,
+    "blocks_total": 6,
+    "blocks_covered": 5,
+    "blocks_uncovered": [
+     "0x081cba80"
+    ],
+    "steering_tries": 9,
+    "joint_tries": 0,
+    "joint_diag": {
+     "0x081cba80": "global-array index is itself steered on the same path"
+    },
+    "gu_config": {
+     "frame_relativize": true,
+     "entry_apsr": 0,
+     "joint_steering": true,
+     "fw_build_fixes": true,
+     "gi_ext": true,
+     "joint_max_depth": 12,
+     "joint_budget": 48,
+     "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+    },
+    "gi_extensions_used": [],
+    "gu_formed_via": "gi_formed.adjudicate_sized"
+   }
+  },
+  {
+   "address": "0x081cba94",
+   "census_row": true,
+   "origin": "Task KZ pilot (best entry: GU, 1 uncovered)",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081cba94__081cba94.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "size": 46,
+   "old_formed": {
+    "comparable": 112,
+    "blocks_total": 6,
+    "blocks_covered": 5,
+    "blocks_uncovered": [
+     "0x081cbabc"
+    ],
+    "steering_tries": 9,
+    "joint_tries": 0,
+    "joint_diag": {
+     "0x081cbabc": "global-array index is itself steered on the same path"
+    },
+    "gu_config": {
+     "frame_relativize": true,
+     "entry_apsr": 0,
+     "joint_steering": true,
+     "fw_build_fixes": true,
+     "gi_ext": true,
+     "joint_max_depth": 12,
+     "joint_budget": 48,
+     "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+    },
+    "gi_extensions_used": [],
+    "gu_formed_via": "gi_formed.adjudicate_sized"
+   }
+  },
+  {
+   "address": "0x081cbad0",
+   "census_row": true,
+   "origin": "Task KZ pilot (best entry: GU, 1 uncovered)",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081cbad0__081cbad0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "size": 46,
+   "old_formed": {
+    "comparable": 112,
+    "blocks_total": 6,
+    "blocks_covered": 5,
+    "blocks_uncovered": [
+     "0x081cbaf8"
+    ],
+    "steering_tries": 9,
+    "joint_tries": 0,
+    "joint_diag": {
+     "0x081cbaf8": "global-array index is itself steered on the same path"
+    },
+    "gu_config": {
+     "frame_relativize": true,
+     "entry_apsr": 0,
+     "joint_steering": true,
+     "fw_build_fixes": true,
+     "gi_ext": true,
+     "joint_max_depth": 12,
+     "joint_budget": 48,
+     "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+    },
+    "gi_extensions_used": [],
+    "gu_formed_via": "gi_formed.adjudicate_sized"
+   }
+  },
+  {
+   "address": "0x081cbca4",
+   "census_row": true,
+   "origin": "Task KZ pilot (best entry: GU, 1 uncovered)",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081cbca4__081cbca4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "size": 48,
+   "old_formed": {
+    "comparable": 13,
+    "blocks_total": 5,
+    "blocks_covered": 4,
+    "blocks_uncovered": [
+     "0x081cbcd0"
+    ],
+    "steering_tries": 18,
+    "joint_tries": 2,
+    "joint_diag": {
+     "0x081cbcd0": "joint assignment drawn but the original does not complete on it (not completable under the full contract)"
+    },
+    "gu_config": {
+     "frame_relativize": true,
+     "entry_apsr": 0,
+     "joint_steering": true,
+     "fw_build_fixes": true,
+     "gi_ext": true,
+     "joint_max_depth": 12,
+     "joint_budget": 48,
+     "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+    },
+    "gi_extensions_used": [
+     "global-array field steering (E-PROV arr)"
+    ],
+    "gu_formed_via": "gi_formed.adjudicate_sized"
+   }
+  },
+  {
+   "address": "0x081cc000",
+   "census_row": true,
+   "origin": "Task KZ pilot (best entry: GU, 1 uncovered)",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081cc000__081cc000.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "size": 70,
+   "old_formed": {
+    "comparable": 23,
+    "blocks_total": 6,
+    "blocks_covered": 5,
+    "blocks_uncovered": [
+     "0x081cc040"
+    ],
+    "steering_tries": 9,
+    "joint_tries": 0,
+    "joint_diag": {
+     "0x081cc040": "global-array index is itself steered on the same path"
+    },
+    "gu_config": {
+     "frame_relativize": true,
+     "entry_apsr": 0,
+     "joint_steering": true,
+     "fw_build_fixes": true,
+     "gi_ext": true,
+     "joint_max_depth": 12,
+     "joint_budget": 48,
+     "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+    },
+    "gi_extensions_used": [],
+    "gu_formed_via": "gi_formed.adjudicate_sized"
+   }
+  },
+  {
+   "address": "0x081cc3c4",
+   "census_row": true,
+   "origin": "Task KZ pilot (best entry: HB, 1 uncovered)",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081cc3c4__081cc3c4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "size": 104,
+   "old_formed": {
+    "blocks_covered": 7,
+    "blocks_total": 8,
+    "blocks_uncovered": [
+     "0x081cc3f2"
+    ],
+    "comparable": 113,
+    "ha_config": {
+     "entry_apsr": 0,
+     "frame_relativize": true,
+     "fw_build_fixes": true,
+     "gi_ext": true,
+     "ha_ext": true,
+     "ha_production": "ha_produce depth-1 + depth-2/3 callee-store chasing (Task HB; RESULTS-HB \u00a71)",
+     "joint_budget": 48,
+     "joint_max_depth": 12,
+     "joint_steering": true,
+     "m1": false,
+     "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+    },
+    "ha_formed_via": "gi_formed.adjudicate_sized",
+    "joint_diag": {
+     "0x081cc3f2": "gate value provenance not steerable (no-operand)"
+    },
+    "joint_tries": 1,
+    "steering_tries": 9
+   }
+  },
+  {
+   "address": "0x081ccab8",
+   "census_row": true,
+   "origin": "Task KZ pilot (best entry: HB, 1 uncovered)",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081ccab8__081ccab8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "size": 94,
+   "old_formed": {
+    "blocks_covered": 9,
+    "blocks_total": 10,
+    "blocks_uncovered": [
+     "0x081ccaf6"
+    ],
+    "comparable": 131,
+    "ha_config": {
+     "entry_apsr": 0,
+     "frame_relativize": true,
+     "fw_build_fixes": true,
+     "gi_ext": true,
+     "ha_ext": true,
+     "ha_production": "ha_produce depth-1 + depth-2/3 callee-store chasing (Task HB; RESULTS-HB \u00a71)",
+     "joint_budget": 48,
+     "joint_max_depth": 12,
+     "joint_steering": true,
+     "m1": false,
+     "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+    },
+    "ha_formed_via": "gi_formed.adjudicate_sized",
+    "joint_diag": {
+     "0x081ccaf6": "gate value provenance not steerable (entry-const)"
+    },
+    "joint_tries": 1,
+    "steering_tries": 27
+   }
+  },
+  {
+   "address": "0x081ccfd8",
+   "census_row": true,
+   "origin": "Task KZ pilot (best entry: HB, 1 uncovered)",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081ccfd8__081ccfd8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "size": 76,
+   "old_formed": {
+    "blocks_covered": 9,
+    "blocks_total": 10,
+    "blocks_uncovered": [
+     "0x081cd01e"
+    ],
+    "comparable": 44,
+    "ha_config": {
+     "entry_apsr": 0,
+     "frame_relativize": true,
+     "fw_build_fixes": true,
+     "gi_ext": true,
+     "ha_ext": true,
+     "ha_production": "ha_produce depth-1 + depth-2/3 callee-store chasing (Task HB; RESULTS-HB \u00a71)",
+     "joint_budget": 48,
+     "joint_max_depth": 12,
+     "joint_steering": true,
+     "m1": false,
+     "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+    },
+    "ha_formed_via": "gi_formed.adjudicate_sized",
+    "joint_diag": {
+     "0x081cd01e": "gate value provenance not steerable (no-operand)"
+    },
+    "joint_tries": 0,
+    "steering_tries": 9
+   }
+  },
+  {
+   "address": "0x081ced78",
+   "census_row": true,
+   "origin": "Task KZ pilot (best entry: HM, 1 uncovered)",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081ced78__081ced78.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "size": 52,
+   "old_formed": {
+    "comparable": 86,
+    "blocks_total": 10,
+    "blocks_covered": 9,
+    "blocks_uncovered": [
+     "0x081ceda4"
+    ],
+    "steering_tries": 7,
+    "joint_tries": 0,
+    "joint_diag": {
+     "0x081ceda4": "gate value provenance not steerable (no-operand)"
+    },
+    "ha_config": {
+     "frame_relativize": true,
+     "entry_apsr": 0,
+     "joint_steering": true,
+     "fw_build_fixes": true,
+     "gi_ext": true,
+     "joint_max_depth": 12,
+     "joint_budget": 48,
+     "m1": false,
+     "ha_ext": true,
+     "ha_production": "ha_produce with Task HM coupled callee-store productions",
+     "hm_chain": "gen_band flag-model fix (item 1); cand_sp_shift frame-base alignment (item 2); coupled solver + getter modelling (item 3); block-map callees declaration (item 4)",
+     "runner": "ae2run daemon (wired chain, GS/GV; rebuilt + GV-admitted for HM); no Python adjudication (maintainer directive 2026-12-25)"
+    },
+    "ha_formed_via": "gi_formed.adjudicate_sized"
+   }
+  },
+  {
+   "address": "0x081cf1b2",
+   "census_row": true,
+   "origin": "Task KZ pilot (best entry: GU, 1 uncovered)",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081cf1b2__081cf1b2.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "size": 64,
+   "old_formed": {
+    "comparable": 49,
+    "blocks_total": 7,
+    "blocks_covered": 6,
+    "blocks_uncovered": [
+     "0x081cf1de"
+    ],
+    "steering_tries": 22,
+    "joint_tries": 1,
+    "joint_diag": {
+     "0x081cf1de": "joint assignment drawn but the original does not complete on it (not completable under the full contract)"
+    },
+    "gu_config": {
+     "frame_relativize": true,
+     "entry_apsr": 0,
+     "joint_steering": true,
+     "fw_build_fixes": true,
+     "gi_ext": true,
+     "joint_max_depth": 12,
+     "joint_budget": 48,
+     "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+    },
+    "gi_extensions_used": [],
+    "gu_formed_via": "gi_formed.adjudicate_sized"
+   }
+  },
+  {
+   "address": "0x081cfb5e",
+   "census_row": true,
+   "origin": "Task KZ pilot (best entry: HM, 1 uncovered)",
+   "prior": {
+    "probe_source": "cwork/hm-gen4/sim/fn_081cfb5e__081cfb5e.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "size": 812,
+   "old_formed": {
+    "comparable": 35,
+    "blocks_total": 5,
+    "blocks_covered": 4,
+    "blocks_uncovered": [
+     "0x081cfe86"
+    ],
+    "steering_tries": 0,
+    "joint_tries": 0,
+    "joint_diag": {
+     "0x081cfe86": "no compare site at the gate branch"
+    },
+    "ha_config": {
+     "frame_relativize": true,
+     "entry_apsr": 0,
+     "joint_steering": true,
+     "fw_build_fixes": true,
+     "gi_ext": true,
+     "joint_max_depth": 12,
+     "joint_budget": 48,
+     "m1": false,
+     "ha_ext": true,
+     "ha_production": "ha_produce with Task HM coupled callee-store productions",
+     "hm_chain": "gen_band flag-model fix (item 1); cand_sp_shift frame-base alignment (item 2); coupled solver + getter modelling (item 3); block-map callees declaration (item 4)",
+     "runner": "ae2run daemon (wired chain, GS/GV; rebuilt + GV-admitted for HM); no Python adjudication (maintainer directive 2026-12-25)"
+    },
+    "ha_formed_via": "gi_formed.adjudicate_sized"
+   }
+  }
+ ]
+}

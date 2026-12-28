@@ -544,6 +544,32 @@ def _gi_add_hook(ins, base_mn, ops, prov):
     return False
 
 
+def _kz_can_fall_through(ins):
+    """Task KZ: conservative fall-through test used only
+    by derive's branch-join reconciliation. Returns False
+    only for instructions that unconditionally transfer
+    control away (unconditional b, bx, pop/ldm restoring
+    pc, mov to pc); everything else — calls, conditional
+    branches, ordinary instructions — may fall through.
+    A False answer licenses the branch-only reconcile in
+    derive; a wrong True only degrades that reconcile to
+    the merge rule, never to a wrong restore."""
+    mn = ins.mnemonic
+    stem = mn[:-2] if mn.endswith((".w", ".n")) else mn
+    if stem in ("b", "bx"):
+        return False
+    ops = ins.operands
+    if stem.startswith(("pop", "ldm")):
+        return not any(o.type == ARM_OP_REG and
+                       ins.reg_name(o.reg) == "pc"
+                       for o in ops)
+    if stem in ("mov", "movs") and ops and \
+            ops[0].type == ARM_OP_REG and \
+            ins.reg_name(ops[0].reg) == "pc":
+        return False
+    return True
+
+
 def derive(addr, size, img, sites=None):
     """Static provenance sweep. Provenance forms:
     ('arg', k, off) ('fld', argk, foff) ('gld', gaddr)
@@ -663,10 +689,89 @@ def derive(addr, size, img, sites=None):
             return raw
         return resolve(raw)
 
-    for ins in MD.disasm(code, addr):
+    # Task KZ: branch-join provenance reconciliation. The
+    # sweep below is linear (address order), so a register
+    # redefined on a sibling arm between a literal load
+    # and its use poisons the use's keying (proven
+    # instance, RESULTS-KS phase 3: record 0x08346a0c —
+    # `movs r3, #1` at 0x08346a28 on the fall-through arm
+    # overwrote r3's pool-loaded pointer provenance, so
+    # the load at 0x08346a46, reachable only via the beq
+    # at 0x08346a20, keyed ('gld', 1) and the joint
+    # solver poked phantom address 0x1 instead of the
+    # real gate byte 0x0402445c). Fix shape per KS:
+    # snapshot prov at every direct branch; when the
+    # sweep reaches a branch target, reconcile BEFORE
+    # the instruction is processed:
+    #   * target not reachable by fall-through (previous
+    #     instruction cannot fall through): its prov IS
+    #     the merge of the branch snapshots — a register
+    #     whose snapshots disagree is unknown (None),
+    #     never one sibling path's value;
+    #   * target also reachable by fall-through: prov is
+    #     the merge of the linear state and the branch
+    #     snapshots, same disagreement rule.
+    # Only forward targets reconcile (a snapshot is
+    # recorded when its branch is swept); back-edge
+    # targets keep the linear state, a documented limit.
+    # No gate moves: this changes WHERE the solver
+    # pokes, never what counts as a pass.
+    _CONTESTED = object()
+    _join_snap = {}     # target -> {reg: prov | _CONTESTED}
+    _insns = list(MD.disasm(code, addr))
+    _falls_into = {}
+    _prev = None
+    for _i2 in _insns:
+        _falls_into[_i2.address] = _prev is not None and \
+            _kz_can_fall_through(_prev)
+        _prev = _i2
+
+    def _kz_snapshot(tgt):
+        cur = _join_snap.get(tgt)
+        if cur is None:
+            _join_snap[tgt] = dict(prov)
+            return
+        for r in set(cur) | set(prov):
+            if r not in cur:
+                cur[r] = prov[r]
+            elif r not in prov:
+                cur[r] = _CONTESTED
+            elif cur[r] is not _CONTESTED and \
+                    cur[r] != prov[r]:
+                cur[r] = _CONTESTED
+
+    def _kz_reconcile(at):
+        snap = _join_snap.get(at)
+        if snap is None:
+            return
+        branch_only = not _falls_into.get(at, True)
+        for r in set(prov) | set(snap):
+            sv = snap.get(r, _CONTESTED)
+            if branch_only:
+                prov[r] = None if sv is _CONTESTED else sv
+            elif sv is _CONTESTED or prov.get(r) != sv:
+                prov[r] = None
+            # else: linear state and branch states agree
+
+    for ins in _insns:
         mn = ins.mnemonic
         ops = ins.operands
         base_mn = mn.split(".")[0]
+        if ins.address != addr:
+            _kz_reconcile(ins.address)
+        _stem = mn[:-2] if mn.endswith((".w", ".n")) else mn
+        if (_stem.startswith("b") and not _stem.startswith(
+                ("bl", "bx", "bic"))) or \
+                mn in ("cbz", "cbnz"):
+            # direct branch (bl/blx are calls, bx is
+            # indirect, bic/bfc/bfi are data ops): record
+            # the taken-edge provenance for its target
+            _tgt = None
+            if ops and ops[-1].type == ARM_OP_IMM:
+                _tgt = ops[-1].imm & ~1
+            if _tgt is not None and \
+                    addr < _tgt < addr + size:
+                _kz_snapshot(_tgt)
         if sites is not None:
             _derive_site(ins, mn, base_mn, ops, _pv, _pv_reg,
                          sites)

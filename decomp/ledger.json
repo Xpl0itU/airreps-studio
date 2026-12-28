@@ -1850,10 +1850,10 @@
  "0x081cc3c4": {
   "address": 136102852,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task KZ",
+   "date": "2026-12-28",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 7/8"
+   "reason": "STAY asm: coverage-partial (formed chain, Task KZ re-run on the fixed derive) \u2014 89 comparable cases, zero failures, coverage 7/8 (uncovered 0x081cc3f2); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -2301,10 +2301,11 @@
  "0x081ccab8": {
   "address": 136104632,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 9/10"
+   "by": "Task KZ",
+   "date": "2026-12-28",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task KZ \u2014 1-2-block tail pilot)",
+   "source": "src/app/081c/app_fn_081ccab8.c"
   },
   "caller_count": 1,
   "calls": [
@@ -42121,10 +42122,10 @@
  "0x081fd440": {
   "address": 136303680,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
+   "by": "Task KZ",
+   "date": "2026-12-28",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 131 comparable, blocks 15/17"
+   "reason": "STAY asm: coverage-partial (formed chain, Task KZ re-run on the fixed derive) \u2014 131 comparable cases, zero failures, coverage 15/17 (uncovered 0x081fd46c, 0x081fd4c2); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -50063,10 +50064,10 @@
  "0x08208b5c": {
   "address": 136350556,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task KZ",
+   "date": "2026-12-28",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 7/34"
+   "reason": "STAY asm: coverage-partial (formed chain, Task KZ re-run on the fixed derive) \u2014 85 comparable cases, zero failures, coverage 15/34 (uncovered 0x08208b96, 0x08208b9a, 0x08208bd0, 0x08208bd4, 0x08208bd8, 0x08208c2a, 0x08208c4e, 0x08208c52, 0x08208c5c, 0x08208c6e, 0x08208c74, 0x08208c76, 0x08208c90, 0x08208c9a, 0x08208ca2, 0x08208ca4, 0x08208caa, 0x08208cac, 0x08208cbc); joint steering drew 7 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -51064,10 +51065,11 @@
  "0x08209de0": {
   "address": 136355296,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 94 comparable cases, zero failures, coverage 9/11 (uncovered 0x08209e44, 0x08209e56); joint steering drew 6 case(s)"
+   "by": "Task KZ",
+   "date": "2026-12-28",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task KZ \u2014 reach sample, poisoned derivation)",
+   "source": "src/app/0820/app_fn_08209de0.c"
   },
   "caller_count": 0,
   "calls": [
@@ -52163,10 +52165,11 @@
  "0x0820c1c4": {
   "address": 136364484,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 30 comparable cases, zero failures, coverage 7/8 (uncovered 0x0820c1e2); joint steering drew 2 case(s)"
+   "by": "Task KZ",
+   "date": "2026-12-28",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task KZ \u2014 reach sample, poisoned derivation)",
+   "source": "src/app/0820/app_fn_0820c1c4.c"
   },
   "caller_count": 1,
   "calls": [],
@@ -69185,10 +69188,10 @@
  "0x08223398": {
   "address": 136459160,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task KZ",
+   "date": "2026-12-28",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 114 comparable cases, zero failures, coverage 10/12 (uncovered 0x082233c6, 0x082233f2); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task KZ re-run on the fixed derive) \u2014 123 comparable cases, zero failures, coverage 10/12 (uncovered 0x082233c6, 0x082233f2); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -71674,10 +71677,11 @@
  "0x0822a2e4": {
   "address": 136487652,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 116 comparable cases, zero failures, coverage 10/12 (uncovered 0x0822a300, 0x0822a30a); joint steering drew 4 case(s)"
+   "by": "Task KZ",
+   "date": "2026-12-28",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task KZ \u2014 reach sample, poisoned derivation)",
+   "source": "src/app/0822/app_fn_0822a2e4.c"
   },
   "caller_count": 1,
   "calls": [
@@ -79407,10 +79411,10 @@
  "0x08238800": {
   "address": 136546304,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
+   "by": "Task KZ",
+   "date": "2026-12-28",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 136 comparable, blocks 6/12"
+   "reason": "STAY asm: coverage-partial (formed chain, Task KZ re-run on the fixed derive) \u2014 130 comparable cases, zero failures, coverage 6/12 (uncovered 0x0823882e, 0x08238834, 0x0823883c, 0x08238852, 0x08238866, 0x0823886e); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -83199,10 +83203,11 @@
  "0x0823d728": {
   "address": 136566568,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 38 comparable cases, zero failures, coverage 9/11 (uncovered 0x0823d756, 0x0823d75e); joint steering drew 3 case(s)"
+   "by": "Task KZ",
+   "date": "2026-12-28",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task KZ \u2014 reach sample, poisoned derivation)",
+   "source": "src/app/0823/app_fn_0823d728.c"
   },
   "caller_count": 1,
   "calls": [
@@ -124818,10 +124823,11 @@
  "0x08277764": {
   "address": 136804196,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 104 comparable, blocks 4/5"
+   "by": "Task KZ",
+   "date": "2026-12-28",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task KZ \u2014 reach sample, poisoned derivation)",
+   "source": "src/app/0827/app_fn_08277764.c"
   },
   "caller_count": 1,
   "calls": [
@@ -127333,10 +127339,11 @@
  "0x0827a0c8": {
   "address": 136814792,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 9/11"
+   "by": "Task KZ",
+   "date": "2026-12-28",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task KZ \u2014 reach sample, poisoned derivation)",
+   "source": "src/app/0827/app_fn_0827a0c8.c"
   },
   "caller_count": 1,
   "calls": [
@@ -157691,10 +157698,10 @@
  "0x082a14ae": {
   "address": 136975534,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task KZ",
+   "date": "2026-12-28",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 31 comparable cases, zero failures, coverage 6/7 (uncovered 0x082a1516); joint steering drew 3 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task KZ re-run on the fixed derive) \u2014 37 comparable cases, zero failures, coverage 6/7 (uncovered 0x082a1516); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -159087,10 +159094,11 @@
  "0x082a2b40": {
   "address": 136981312,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 7/8"
+   "by": "Task KZ",
+   "date": "2026-12-28",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task KZ \u2014 reach sample, poisoned derivation)",
+   "source": "src/app/082a/app_fn_082a2b40.c"
   },
   "caller_count": 1,
   "calls": [
@@ -162171,10 +162179,10 @@
  "0x082a6624": {
   "address": 136996388,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task KZ",
+   "date": "2026-12-28",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 33 comparable cases, zero failures, coverage 6/7 (uncovered 0x082a6658); joint steering drew 3 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task KZ re-run on the fixed derive) \u2014 25 comparable cases, zero failures, coverage 6/7 (uncovered 0x082a6658); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -182533,10 +182541,10 @@
  "0x082c5880": {
   "address": 137123968,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task KZ",
+   "date": "2026-12-28",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 25/29"
+   "reason": "STAY asm: coverage-partial (formed chain, Task KZ re-run on the fixed derive) \u2014 106 comparable cases, zero failures, coverage 25/29 (uncovered 0x082c5966, 0x082c5980, 0x082c59d4, 0x082c59e4); joint steering drew 11 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -183705,10 +183713,10 @@
  "0x082c9d7c": {
   "address": 137141628,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task KZ",
+   "date": "2026-12-28",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 20/23"
+   "reason": "STAY asm: coverage-partial (formed chain, Task KZ re-run on the fixed derive) \u2014 139 comparable cases, zero failures, coverage 21/23 (uncovered 0x082c9dec, 0x082c9e46); joint steering drew 8 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -187751,10 +187759,10 @@
  "0x082d0ff4": {
   "address": 137170932,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task KZ",
+   "date": "2026-12-28",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 55 comparable cases, zero failures, coverage 8/9 (uncovered 0x082d1040); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task KZ re-run on the fixed derive) \u2014 53 comparable cases, zero failures, coverage 8/9 (uncovered 0x082d1040); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -193232,10 +193240,10 @@
  "0x082d8bcc": {
   "address": 137202636,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task KZ",
+   "date": "2026-12-28",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 157 comparable cases, zero failures, coverage 25/33 (uncovered 0x082d8c46, 0x082d8c58, 0x082d8c80, 0x082d8c86, 0x082d8cc0, 0x082d8cca, 0x082d8cd8, 0x082d8da4); joint steering drew 14 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task KZ re-run on the fixed derive) \u2014 166 comparable cases, zero failures, coverage 25/33 (uncovered 0x082d8c46, 0x082d8c58, 0x082d8c80, 0x082d8c86, 0x082d8cc0, 0x082d8cca, 0x082d8cd8, 0x082d8da4); joint steering drew 14 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -205163,10 +205171,10 @@
  "0x08302b14": {
   "address": 137374484,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task KZ",
+   "date": "2026-12-28",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 47 comparable cases, zero failures, coverage 7/8 (uncovered 0x08302b40); joint steering drew 3 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task KZ re-run on the fixed derive) \u2014 46 comparable cases, zero failures, coverage 7/8 (uncovered 0x08302b40); joint steering drew 2 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -243840,10 +243848,10 @@
  "0x0833a6b0": {
   "address": 137602736,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task KZ",
+   "date": "2026-12-28",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 4/11"
+   "reason": "STAY asm: coverage-partial (formed chain, Task KZ re-run on the fixed derive) \u2014 47 comparable cases, zero failures, coverage 4/11 (uncovered 0x0833a6dc, 0x0833a6e0, 0x0833a6e8, 0x0833a6ee, 0x0833a702, 0x0833a706, 0x0833a75c); joint steering drew 3 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -253229,10 +253237,11 @@
  "0x083451e8": {
   "address": 137646568,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 31 comparable cases, zero failures, coverage 10/13 (uncovered 0x08345202, 0x0834520e, 0x08345226); joint steering drew 3 case(s)"
+   "by": "Task KZ",
+   "date": "2026-12-28",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task KZ \u2014 reach sample, poisoned derivation)",
+   "source": "src/app/0834/app_fn_083451e8.c"
   },
   "caller_count": 1,
   "calls": [],
@@ -255230,11 +255239,12 @@
  "0x08346a0c": {
   "address": 137652748,
   "c_conversion": {
-   "by": "Task KS",
+   "by": "Task KZ",
    "date": "2026-12-28",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU; reproduced Task KS) \u2014 56 comparable cases, zero failures, coverage 6/7 (uncovered 0x08346a4c). Task KS root cause: the block is REACHABLE and the candidate's arm is correct \u2014 a bespoke Unicorn diagnosis (gate bytes [0x0402445c]=5, [0x040244c4]=1 poked) enters 0x08346a4c and executes the candidate's L08346a4c arm exactly. The chain cannot draw the case because gen_band.derive keys the second gate's load ('gld', 1): derive's linear register provenance lets the sibling arm's 'movs r3, #1' at 0x08346a28 poison r3's provenance, so the load at 0x08346a46 is keyed to phantom global 0x00000001 instead of 0x0402445c. The joint solver therefore poked address 0x1, both sides took the bhi arm on the seeded byte, the case passed, and the block stayed uncovered (the recorded 'further condition not modelled' is this keying bug). Fix shape (follow-on tooling tranche): derive must not key a gld site by an immediate-provenance register redefined between the pointer's literal load and the use along a sibling path. Dead-arm gate does NOT apply (block proven reachable).",
-   "size_correction": "census span 96966 -> adjudicated 92 (Task GU extent adjudication)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task KZ) \u2014 the derive literal-provenance fix keys the second gate's load ('gld', 0x0402445c) instead of the phantom ('gld', 1); the joint case (glob0x40244c4=0x1, glob0x402445c=0x8) enters 0x08346a4c and passes; 56 comparable cases, zero failures, coverage 7/7",
+   "size_correction": "census span 96966 -> adjudicated 92 (Task GU extent adjudication)",
+   "source": "src/app/0834/app_fn_08346a0c.c"
   },
   "caller_count": 0,
   "calls": [

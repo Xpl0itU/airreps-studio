@@ -1,0 +1,1503 @@
+{
+ "0x08346a0c": {
+  "task": "KZ",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_08346a0c__08346a0c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": {
+   "census_span": 96966,
+   "adjudicated_span": 92,
+   "note": "Task GT extent adjudication (unchanged by KS)"
+  },
+  "formed": {
+   "comparable": 56,
+   "blocks_total": 7,
+   "blocks_covered": 7,
+   "blocks_uncovered": [],
+   "steering_tries": 18,
+   "joint_tries": 3,
+   "joint_diag": {},
+   "kz_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "kz_origin": "index case (RESULTS-KS phase 3 root cause)",
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task KZ) \u2014 the derive literal-provenance fix keys the second gate's load ('gld', 0x0402445c) instead of the phantom ('gld', 1); the joint case (glob0x40244c4=0x1, glob0x402445c=0x8) enters 0x08346a4c and passes; 56 comparable cases, zero failures, coverage 7/7"
+ },
+ "0x081fd440": {
+  "task": "KZ",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_081fd440__081fd440.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 131,
+   "blocks_total": 17,
+   "blocks_covered": 15,
+   "blocks_uncovered": [
+    "0x081fd46c",
+    "0x081fd4c2"
+   ],
+   "steering_tries": 27,
+   "joint_tries": 1,
+   "joint_diag": {
+    "0x081fd46c": "joint predicates on one location have no common value in the candidate set",
+    "0x081fd4c2": "gate value provenance not steerable (no-operand)"
+   },
+   "kz_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "kz_origin": "reach batch (Task KZ); standing of record: Task KZ reach sample (standing: HM)",
+  "kz_old_formed": {
+   "comparable": 131,
+   "blocks_total": 17,
+   "blocks_covered": 15,
+   "blocks_uncovered": [
+    "0x081fd486",
+    "0x081fd4c2"
+   ],
+   "steering_tries": 27,
+   "joint_tries": 1,
+   "joint_diag": {
+    "0x081fd486": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x081fd4c2": "gate value provenance not steerable (no-operand)"
+   },
+   "ha_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "m1": false,
+    "ha_ext": true,
+    "ha_production": "ha_produce with Task HM coupled callee-store productions",
+    "hm_chain": "gen_band flag-model fix (item 1); cand_sp_shift frame-base alignment (item 2); coupled solver + getter modelling (item 3); block-map callees declaration (item 4)",
+    "runner": "ae2run daemon (wired chain, GS/GV; rebuilt + GV-admitted for HM); no Python adjudication (maintainer directive 2026-12-25)"
+   },
+   "ha_formed_via": "gi_formed.adjudicate_sized"
+  },
+  "verdict": "STAY asm: coverage-partial (formed chain, Task KZ re-run on the fixed derive) \u2014 131 comparable cases, zero failures, coverage 15/17 (uncovered 0x081fd46c, 0x081fd4c2); joint steering drew 1 case(s)"
+ },
+ "0x08208b5c": {
+  "task": "KZ",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_08208b5c__08208b5c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 85,
+   "blocks_total": 34,
+   "blocks_covered": 15,
+   "blocks_uncovered": [
+    "0x08208b96",
+    "0x08208b9a",
+    "0x08208bd0",
+    "0x08208bd4",
+    "0x08208bd8",
+    "0x08208c2a",
+    "0x08208c4e",
+    "0x08208c52",
+    "0x08208c5c",
+    "0x08208c6e",
+    "0x08208c74",
+    "0x08208c76",
+    "0x08208c90",
+    "0x08208c9a",
+    "0x08208ca2",
+    "0x08208ca4",
+    "0x08208caa",
+    "0x08208cac",
+    "0x08208cbc"
+   ],
+   "steering_tries": 1,
+   "joint_tries": 7,
+   "joint_diag": {
+    "0x08208b96": "joint assignment drawn but the original does not complete on it (not completable under the full contract)",
+    "0x08208b9a": "gate value provenance not steerable (no-operand)",
+    "0x08208bd0": "gate value provenance not steerable (no-operand)",
+    "0x08208bd4": "gate value provenance not steerable (no-operand)",
+    "0x08208bd8": "gate value provenance not steerable (no-operand)",
+    "0x08208c2a": "gate value provenance not steerable (no-operand)",
+    "0x08208c4e": "gate value provenance not steerable (no-operand)",
+    "0x08208c52": "gate value provenance not steerable (no-operand)",
+    "0x08208c5c": "gate value provenance not steerable (no-operand)",
+    "0x08208c6e": "gate value provenance not steerable (no-operand)",
+    "0x08208c74": "gate value provenance not steerable (no-operand)",
+    "0x08208c76": "gate value provenance not steerable (no-operand)",
+    "0x08208c90": "no path of <= 12 edges from the entry block",
+    "0x08208c9a": "gate value provenance not steerable (no-operand)",
+    "0x08208ca2": "gate value provenance not steerable (no-operand)",
+    "0x08208ca4": "gate value provenance not steerable (no-operand)",
+    "0x08208caa": "gate value provenance not steerable (no-operand)",
+    "0x08208cac": "gate value provenance not steerable (no-operand)",
+    "0x08208cbc": "gate value provenance not steerable (no-operand)"
+   },
+   "kz_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "kz_origin": "reach batch (Task KZ); standing of record: Task KZ reach sample (standing: HB)",
+  "kz_old_formed": {
+   "blocks_covered": 7,
+   "blocks_total": 34,
+   "blocks_uncovered": [
+    "0x08208b94",
+    "0x08208b96",
+    "0x08208b9a",
+    "0x08208bca",
+    "0x08208bd0",
+    "0x08208bd4",
+    "0x08208bd8",
+    "0x08208be8",
+    "0x08208c14",
+    "0x08208c18",
+    "0x08208c1a",
+    "0x08208c1e",
+    "0x08208c2a",
+    "0x08208c36",
+    "0x08208c4e",
+    "0x08208c52",
+    "0x08208c5c",
+    "0x08208c6e",
+    "0x08208c74",
+    "0x08208c76",
+    "0x08208c90",
+    "0x08208c9a",
+    "0x08208ca2",
+    "0x08208ca4",
+    "0x08208caa",
+    "0x08208cac",
+    "0x08208cbc"
+   ],
+   "comparable": 101,
+   "ha_config": {
+    "entry_apsr": 0,
+    "frame_relativize": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "ha_ext": true,
+    "ha_production": "ha_produce depth-1 + depth-2/3 callee-store chasing (Task HB; RESULTS-HB \u00a71)",
+    "joint_budget": 48,
+    "joint_max_depth": 12,
+    "joint_steering": true,
+    "m1": false,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   },
+   "ha_formed_via": "gi_formed.adjudicate_sized",
+   "joint_diag": {
+    "0x08208b94": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x08208b96": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x08208b9a": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x08208bca": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x08208bd0": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x08208bd4": "joint predicates on one location have no common value in the candidate set",
+    "0x08208bd8": "joint predicates on one location have no common value in the candidate set",
+    "0x08208be8": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x08208c14": "joint assignment already drawn",
+    "0x08208c18": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x08208c1a": "joint assignment already drawn",
+    "0x08208c1e": "joint predicates on one location have no common value in the candidate set",
+    "0x08208c2a": "joint predicates on one location have no common value in the candidate set",
+    "0x08208c36": "joint predicates on one location have no common value in the candidate set",
+    "0x08208c4e": "joint assignment already drawn",
+    "0x08208c52": "joint assignment already drawn",
+    "0x08208c5c": "gate value provenance not steerable (no-operand)",
+    "0x08208c6e": "gate value provenance not steerable (no-operand)",
+    "0x08208c74": "gate value provenance not steerable (no-operand)",
+    "0x08208c76": "gate value provenance not steerable (no-operand)",
+    "0x08208c90": "no path of <= 12 edges from the entry block",
+    "0x08208c9a": "gate value provenance not steerable (no-operand)",
+    "0x08208ca2": "gate value provenance not steerable (no-operand)",
+    "0x08208ca4": "joint predicates on one location have no common value in the candidate set",
+    "0x08208caa": "gate value provenance not steerable (no-operand)",
+    "0x08208cac": "gate value provenance not steerable (no-operand)",
+    "0x08208cbc": "joint predicates on one location have no common value in the candidate set"
+   },
+   "joint_tries": 11,
+   "steering_tries": 10
+  },
+  "verdict": "STAY asm: coverage-partial (formed chain, Task KZ re-run on the fixed derive) \u2014 85 comparable cases, zero failures, coverage 15/34 (uncovered 0x08208b96, 0x08208b9a, 0x08208bd0, 0x08208bd4, 0x08208bd8, 0x08208c2a, 0x08208c4e, 0x08208c52, 0x08208c5c, 0x08208c6e, 0x08208c74, 0x08208c76, 0x08208c90, 0x08208c9a, 0x08208ca2, 0x08208ca4, 0x08208caa, 0x08208cac, 0x08208cbc); joint steering drew 7 case(s)"
+ },
+ "0x08209de0": {
+  "task": "KZ",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_08209de0__08209de0.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 92,
+   "blocks_total": 11,
+   "blocks_covered": 11,
+   "blocks_uncovered": [],
+   "steering_tries": 9,
+   "joint_tries": 4,
+   "joint_diag": {},
+   "kz_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "kz_origin": "reach batch (Task KZ); standing of record: Task KZ reach sample (standing: GW)",
+  "kz_old_formed": {
+   "comparable": 94,
+   "blocks_total": 11,
+   "blocks_covered": 9,
+   "blocks_uncovered": [
+    "0x08209e44",
+    "0x08209e56"
+   ],
+   "steering_tries": 9,
+   "joint_tries": 6,
+   "joint_diag": {
+    "0x08209e44": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x08209e56": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled"
+   },
+   "gw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "m1": true,
+    "runner": "ae2run daemon (wired chain, GS/GV; M1 contract admitted Task GW); no Python adjudication (maintainer directive 2026-12-25)"
+   },
+   "gw_m1_forms": [
+    "per-callsite callee-return steering (M1)",
+    "per-callsite callret-object return buffers (M1)"
+   ],
+   "gw_formed_via": "gi_formed.adjudicate_sized"
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task KZ \u2014 reach sample, poisoned derivation)"
+ },
+ "0x0820c1c4": {
+  "task": "KZ",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_0820c1c4__0820c1c4.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 30,
+   "blocks_total": 8,
+   "blocks_covered": 8,
+   "blocks_uncovered": [],
+   "steering_tries": 7,
+   "joint_tries": 2,
+   "joint_diag": {},
+   "kz_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "kz_origin": "reach batch (Task KZ); standing of record: Task KZ reach sample (standing: GU)",
+  "kz_old_formed": {
+   "comparable": 30,
+   "blocks_total": 8,
+   "blocks_covered": 7,
+   "blocks_uncovered": [
+    "0x0820c1e2"
+   ],
+   "steering_tries": 7,
+   "joint_tries": 2,
+   "joint_diag": {
+    "0x0820c1e2": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled"
+   },
+   "gu_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   },
+   "gi_extensions_used": [
+    "pointer-value steering (E-PTRVAL)"
+   ],
+   "gu_formed_via": "gi_formed.adjudicate_sized"
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task KZ \u2014 reach sample, poisoned derivation)"
+ },
+ "0x08223398": {
+  "task": "KZ",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_08223398__08223398.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 123,
+   "blocks_total": 12,
+   "blocks_covered": 10,
+   "blocks_uncovered": [
+    "0x082233c6",
+    "0x082233f2"
+   ],
+   "steering_tries": 18,
+   "joint_tries": 2,
+   "joint_diag": {
+    "0x082233c6": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x082233f2": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled"
+   },
+   "kz_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "kz_origin": "reach batch (Task KZ); standing of record: Task KZ reach sample (standing: GU)",
+  "kz_old_formed": {
+   "comparable": 114,
+   "blocks_total": 12,
+   "blocks_covered": 10,
+   "blocks_uncovered": [
+    "0x082233c6",
+    "0x082233f2"
+   ],
+   "steering_tries": 9,
+   "joint_tries": 2,
+   "joint_diag": {
+    "0x082233c6": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x082233f2": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled"
+   },
+   "gu_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   },
+   "gi_extensions_used": [],
+   "gu_formed_via": "gi_formed.adjudicate_sized"
+  },
+  "verdict": "STAY asm: coverage-partial (formed chain, Task KZ re-run on the fixed derive) \u2014 123 comparable cases, zero failures, coverage 10/12 (uncovered 0x082233c6, 0x082233f2); joint steering drew 2 case(s)"
+ },
+ "0x0822a2e4": {
+  "task": "KZ",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_0822a2e4__0822a2e4.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 107,
+   "blocks_total": 12,
+   "blocks_covered": 12,
+   "blocks_uncovered": [],
+   "steering_tries": 0,
+   "joint_tries": 4,
+   "joint_diag": {},
+   "kz_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "kz_origin": "reach batch (Task KZ); standing of record: Task KZ reach sample (standing: GU)",
+  "kz_old_formed": {
+   "comparable": 116,
+   "blocks_total": 12,
+   "blocks_covered": 10,
+   "blocks_uncovered": [
+    "0x0822a300",
+    "0x0822a30a"
+   ],
+   "steering_tries": 9,
+   "joint_tries": 4,
+   "joint_diag": {
+    "0x0822a300": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x0822a30a": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled"
+   },
+   "gu_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   },
+   "gi_extensions_used": [],
+   "gu_formed_via": "gi_formed.adjudicate_sized"
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task KZ \u2014 reach sample, poisoned derivation)"
+ },
+ "0x08238800": {
+  "task": "KZ",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_08238800__08238800.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 130,
+   "blocks_total": 12,
+   "blocks_covered": 6,
+   "blocks_uncovered": [
+    "0x0823882e",
+    "0x08238834",
+    "0x0823883c",
+    "0x08238852",
+    "0x08238866",
+    "0x0823886e"
+   ],
+   "steering_tries": 27,
+   "joint_tries": 0,
+   "joint_diag": {
+    "0x0823882e": "joint predicates on one location have no common value in the candidate set",
+    "0x08238834": "joint predicates on one location have no common value in the candidate set",
+    "0x0823883c": "joint predicates on one location have no common value in the candidate set",
+    "0x08238852": "joint predicates on one location have no common value in the candidate set",
+    "0x08238866": "joint predicates on one location have no common value in the candidate set",
+    "0x0823886e": "joint predicates on one location have no common value in the candidate set"
+   },
+   "kz_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "kz_origin": "reach batch (Task KZ); standing of record: Task KZ reach sample (standing: HM)",
+  "kz_old_formed": {
+   "comparable": 136,
+   "blocks_total": 12,
+   "blocks_covered": 6,
+   "blocks_uncovered": [
+    "0x0823882e",
+    "0x08238834",
+    "0x0823883c",
+    "0x08238852",
+    "0x08238866",
+    "0x0823886e"
+   ],
+   "steering_tries": 27,
+   "joint_tries": 6,
+   "joint_diag": {
+    "0x0823882e": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x08238834": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x0823883c": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x08238852": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x08238866": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x0823886e": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled"
+   },
+   "ha_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "m1": false,
+    "ha_ext": true,
+    "ha_production": "ha_produce with Task HM coupled callee-store productions",
+    "hm_chain": "gen_band flag-model fix (item 1); cand_sp_shift frame-base alignment (item 2); coupled solver + getter modelling (item 3); block-map callees declaration (item 4)",
+    "runner": "ae2run daemon (wired chain, GS/GV; rebuilt + GV-admitted for HM); no Python adjudication (maintainer directive 2026-12-25)"
+   },
+   "ha_formed_via": "gi_formed.adjudicate_sized"
+  },
+  "verdict": "STAY asm: coverage-partial (formed chain, Task KZ re-run on the fixed derive) \u2014 130 comparable cases, zero failures, coverage 6/12 (uncovered 0x0823882e, 0x08238834, 0x0823883c, 0x08238852, 0x08238866, 0x0823886e); joint steering drew 0 case(s)"
+ },
+ "0x0823d728": {
+  "task": "KZ",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_0823d728__0823d728.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 47,
+   "blocks_total": 11,
+   "blocks_covered": 11,
+   "blocks_uncovered": [],
+   "steering_tries": 9,
+   "joint_tries": 3,
+   "joint_diag": {},
+   "kz_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "kz_origin": "reach batch (Task KZ); standing of record: Task KZ reach sample (standing: GW)",
+  "kz_old_formed": {
+   "comparable": 38,
+   "blocks_total": 11,
+   "blocks_covered": 9,
+   "blocks_uncovered": [
+    "0x0823d756",
+    "0x0823d75e"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 3,
+   "joint_diag": {
+    "0x0823d756": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x0823d75e": "gate on fixed values the formed input cannot change"
+   },
+   "gw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "m1": true,
+    "runner": "ae2run daemon (wired chain, GS/GV; M1 contract admitted Task GW); no Python adjudication (maintainer directive 2026-12-25)"
+   },
+   "gw_m1_forms": [
+    "global-array field steering (E-PROV arr)",
+    "per-callsite callee-return steering (M1)"
+   ],
+   "gw_formed_via": "gi_formed.adjudicate_sized"
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task KZ \u2014 reach sample, poisoned derivation)"
+ },
+ "0x08277764": {
+  "task": "KZ",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_08277764__08277764.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 80,
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "blocks_uncovered": [],
+   "steering_tries": 0,
+   "joint_tries": 1,
+   "joint_diag": {},
+   "kz_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "kz_origin": "reach batch (Task KZ); standing of record: Task KZ reach sample (standing: HM)",
+  "kz_old_formed": {
+   "comparable": 104,
+   "blocks_total": 5,
+   "blocks_covered": 4,
+   "blocks_uncovered": [
+    "0x08277792"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 1,
+   "joint_diag": {
+    "0x08277792": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled"
+   },
+   "ha_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "m1": false,
+    "ha_ext": true,
+    "ha_production": "ha_produce with Task HM coupled callee-store productions",
+    "hm_chain": "gen_band flag-model fix (item 1); cand_sp_shift frame-base alignment (item 2); coupled solver + getter modelling (item 3); block-map callees declaration (item 4)",
+    "runner": "ae2run daemon (wired chain, GS/GV; rebuilt + GV-admitted for HM); no Python adjudication (maintainer directive 2026-12-25)"
+   },
+   "ha_formed_via": "gi_formed.adjudicate_sized"
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task KZ \u2014 reach sample, poisoned derivation)"
+ },
+ "0x0827a0c8": {
+  "task": "KZ",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_0827a0c8__0827a0c8.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 33,
+   "blocks_total": 11,
+   "blocks_covered": 11,
+   "blocks_uncovered": [],
+   "steering_tries": 1,
+   "joint_tries": 3,
+   "joint_diag": {},
+   "kz_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "kz_origin": "reach batch (Task KZ); standing of record: Task KZ reach sample (standing: HB)",
+  "kz_old_formed": {
+   "blocks_covered": 9,
+   "blocks_total": 11,
+   "blocks_uncovered": [
+    "0x0827a0e8",
+    "0x0827a0fe"
+   ],
+   "comparable": 32,
+   "ha_config": {
+    "entry_apsr": 0,
+    "frame_relativize": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "ha_ext": true,
+    "ha_production": "ha_produce depth-1 + depth-2/3 callee-store chasing (Task HB; RESULTS-HB \u00a71)",
+    "joint_budget": 48,
+    "joint_max_depth": 12,
+    "joint_steering": true,
+    "m1": false,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   },
+   "ha_formed_via": "gi_formed.adjudicate_sized",
+   "joint_diag": {
+    "0x0827a0e8": "joint assignment drawn but the original does not complete on it (not completable under the full contract)",
+    "0x0827a0fe": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled"
+   },
+   "joint_tries": 3,
+   "steering_tries": 1
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task KZ \u2014 reach sample, poisoned derivation)"
+ },
+ "0x082a14ae": {
+  "task": "KZ",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_082a14ae__082a14ae.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 37,
+   "blocks_total": 7,
+   "blocks_covered": 6,
+   "blocks_uncovered": [
+    "0x082a1516"
+   ],
+   "steering_tries": 7,
+   "joint_tries": 2,
+   "joint_diag": {
+    "0x082a1516": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled"
+   },
+   "kz_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "kz_origin": "reach batch (Task KZ); standing of record: Task KZ reach sample (standing: GW)",
+  "kz_old_formed": {
+   "comparable": 31,
+   "blocks_total": 7,
+   "blocks_covered": 6,
+   "blocks_uncovered": [
+    "0x082a1516"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 3,
+   "joint_diag": {
+    "0x082a1516": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled"
+   },
+   "gw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "m1": true,
+    "runner": "ae2run daemon (wired chain, GS/GV; M1 contract admitted Task GW); no Python adjudication (maintainer directive 2026-12-25)"
+   },
+   "gw_m1_forms": [
+    "per-callsite callret-object return buffers (M1)",
+    "pointer-value steering (E-PTRVAL)"
+   ],
+   "gw_formed_via": "gi_formed.adjudicate_sized"
+  },
+  "verdict": "STAY asm: coverage-partial (formed chain, Task KZ re-run on the fixed derive) \u2014 37 comparable cases, zero failures, coverage 6/7 (uncovered 0x082a1516); joint steering drew 2 case(s)"
+ },
+ "0x082a2b40": {
+  "task": "KZ",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_082a2b40__082a2b40.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 32,
+   "blocks_total": 8,
+   "blocks_covered": 8,
+   "blocks_uncovered": [],
+   "steering_tries": 1,
+   "joint_tries": 2,
+   "joint_diag": {},
+   "kz_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "kz_origin": "reach batch (Task KZ); standing of record: Task KZ reach sample (standing: HB)",
+  "kz_old_formed": {
+   "blocks_covered": 7,
+   "blocks_total": 8,
+   "blocks_uncovered": [
+    "0x082a2b74"
+   ],
+   "comparable": 32,
+   "ha_config": {
+    "entry_apsr": 0,
+    "frame_relativize": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "ha_ext": true,
+    "ha_production": "ha_produce depth-1 + depth-2/3 callee-store chasing (Task HB; RESULTS-HB \u00a71)",
+    "joint_budget": 48,
+    "joint_max_depth": 12,
+    "joint_steering": true,
+    "m1": false,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   },
+   "ha_formed_via": "gi_formed.adjudicate_sized",
+   "joint_diag": {
+    "0x082a2b74": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled"
+   },
+   "joint_tries": 2,
+   "steering_tries": 1
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task KZ \u2014 reach sample, poisoned derivation)"
+ },
+ "0x082a6624": {
+  "task": "KZ",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_082a6624__082a6624.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 25,
+   "blocks_total": 7,
+   "blocks_covered": 6,
+   "blocks_uncovered": [
+    "0x082a6658"
+   ],
+   "steering_tries": 1,
+   "joint_tries": 2,
+   "joint_diag": {
+    "0x082a6658": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled"
+   },
+   "kz_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "kz_origin": "reach batch (Task KZ); standing of record: Task KZ reach sample (standing: GW)",
+  "kz_old_formed": {
+   "comparable": 33,
+   "blocks_total": 7,
+   "blocks_covered": 6,
+   "blocks_uncovered": [
+    "0x082a6658"
+   ],
+   "steering_tries": 1,
+   "joint_tries": 3,
+   "joint_diag": {
+    "0x082a6658": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled"
+   },
+   "gw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "m1": true,
+    "runner": "ae2run daemon (wired chain, GS/GV; M1 contract admitted Task GW); no Python adjudication (maintainer directive 2026-12-25)"
+   },
+   "gw_m1_forms": [
+    "per-callsite callee-return steering (M1)",
+    "pointer-value steering (E-PTRVAL)"
+   ],
+   "gw_formed_via": "gi_formed.adjudicate_sized"
+  },
+  "verdict": "STAY asm: coverage-partial (formed chain, Task KZ re-run on the fixed derive) \u2014 25 comparable cases, zero failures, coverage 6/7 (uncovered 0x082a6658); joint steering drew 2 case(s)"
+ },
+ "0x082c5880": {
+  "task": "KZ",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_082c5880__082c5880.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 106,
+   "blocks_total": 29,
+   "blocks_covered": 25,
+   "blocks_uncovered": [
+    "0x082c5966",
+    "0x082c5980",
+    "0x082c59d4",
+    "0x082c59e4"
+   ],
+   "steering_tries": 16,
+   "joint_tries": 11,
+   "joint_diag": {
+    "0x082c5966": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x082c5980": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x082c59d4": "gate value provenance not steerable (no-operand)",
+    "0x082c59e4": "gate value provenance not steerable (no-operand)"
+   },
+   "kz_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "kz_origin": "reach batch (Task KZ); standing of record: Task KZ reach sample (standing: HB)",
+  "kz_old_formed": {
+   "blocks_covered": 25,
+   "blocks_total": 29,
+   "blocks_uncovered": [
+    "0x082c5966",
+    "0x082c5980",
+    "0x082c59d4",
+    "0x082c59e4"
+   ],
+   "comparable": 106,
+   "ha_config": {
+    "entry_apsr": 0,
+    "frame_relativize": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "ha_ext": true,
+    "ha_production": "ha_produce depth-1 + depth-2/3 callee-store chasing (Task HB; RESULTS-HB \u00a71)",
+    "joint_budget": 48,
+    "joint_max_depth": 12,
+    "joint_steering": true,
+    "m1": false,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   },
+   "ha_formed_via": "gi_formed.adjudicate_sized",
+   "joint_diag": {
+    "0x082c5966": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x082c5980": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x082c59d4": "gate value provenance not steerable (entry-unproduced)",
+    "0x082c59e4": "gate value provenance not steerable (entry-unproduced)"
+   },
+   "joint_tries": 11,
+   "steering_tries": 16
+  },
+  "verdict": "STAY asm: coverage-partial (formed chain, Task KZ re-run on the fixed derive) \u2014 106 comparable cases, zero failures, coverage 25/29 (uncovered 0x082c5966, 0x082c5980, 0x082c59d4, 0x082c59e4); joint steering drew 11 case(s)"
+ },
+ "0x082c9d7c": {
+  "task": "KZ",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_082c9d7c__082c9d7c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 139,
+   "blocks_total": 23,
+   "blocks_covered": 21,
+   "blocks_uncovered": [
+    "0x082c9dec",
+    "0x082c9e46"
+   ],
+   "steering_tries": 52,
+   "joint_tries": 8,
+   "joint_diag": {
+    "0x082c9dec": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x082c9e46": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled"
+   },
+   "kz_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "kz_origin": "reach batch (Task KZ); standing of record: Task KZ reach sample (standing: HB)",
+  "kz_old_formed": {
+   "blocks_covered": 20,
+   "blocks_total": 23,
+   "blocks_uncovered": [
+    "0x082c9dec",
+    "0x082c9dfc",
+    "0x082c9e46"
+   ],
+   "comparable": 128,
+   "ha_config": {
+    "entry_apsr": 0,
+    "frame_relativize": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "ha_ext": true,
+    "ha_production": "ha_produce depth-1 + depth-2/3 callee-store chasing (Task HB; RESULTS-HB \u00a71)",
+    "joint_budget": 48,
+    "joint_max_depth": 12,
+    "joint_steering": true,
+    "m1": false,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   },
+   "ha_formed_via": "gi_formed.adjudicate_sized",
+   "joint_diag": {
+    "0x082c9dec": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x082c9dfc": "gate value provenance not steerable (entry-unproduced)",
+    "0x082c9e46": "gate value provenance not steerable (no-operand)"
+   },
+   "joint_tries": 6,
+   "steering_tries": 43
+  },
+  "verdict": "STAY asm: coverage-partial (formed chain, Task KZ re-run on the fixed derive) \u2014 139 comparable cases, zero failures, coverage 21/23 (uncovered 0x082c9dec, 0x082c9e46); joint steering drew 8 case(s)"
+ },
+ "0x082d0ff4": {
+  "task": "KZ",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_082d0ff4__082d0ff4.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 53,
+   "blocks_total": 9,
+   "blocks_covered": 8,
+   "blocks_uncovered": [
+    "0x082d1040"
+   ],
+   "steering_tries": 25,
+   "joint_tries": 0,
+   "joint_diag": {
+    "0x082d1040": "gate value provenance not steerable (no-operand)"
+   },
+   "kz_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "kz_origin": "reach batch (Task KZ); standing of record: Task KZ reach sample (standing: GW)",
+  "kz_old_formed": {
+   "comparable": 55,
+   "blocks_total": 9,
+   "blocks_covered": 8,
+   "blocks_uncovered": [
+    "0x082d1040"
+   ],
+   "steering_tries": 25,
+   "joint_tries": 2,
+   "joint_diag": {
+    "0x082d1040": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled"
+   },
+   "gw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "m1": true,
+    "runner": "ae2run daemon (wired chain, GS/GV; M1 contract admitted Task GW); no Python adjudication (maintainer directive 2026-12-25)"
+   },
+   "gw_m1_forms": [
+    "per-callsite callee-return steering (M1)"
+   ],
+   "gw_formed_via": "gi_formed.adjudicate_sized"
+  },
+  "verdict": "STAY asm: coverage-partial (formed chain, Task KZ re-run on the fixed derive) \u2014 53 comparable cases, zero failures, coverage 8/9 (uncovered 0x082d1040); joint steering drew 0 case(s)"
+ },
+ "0x082d8bcc": {
+  "task": "KZ",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_082d8bcc__082d8bcc.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 166,
+   "blocks_total": 33,
+   "blocks_covered": 25,
+   "blocks_uncovered": [
+    "0x082d8c46",
+    "0x082d8c58",
+    "0x082d8c80",
+    "0x082d8c86",
+    "0x082d8cc0",
+    "0x082d8cca",
+    "0x082d8cd8",
+    "0x082d8da4"
+   ],
+   "steering_tries": 117,
+   "joint_tries": 14,
+   "joint_diag": {
+    "0x082d8c46": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x082d8c58": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x082d8c80": "joint predicates on one location have no common value in the candidate set",
+    "0x082d8c86": "joint predicates on one location have no common value in the candidate set",
+    "0x082d8cc0": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x082d8cca": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x082d8cd8": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x082d8da4": "no path of <= 12 edges from the entry block"
+   },
+   "kz_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "kz_origin": "reach batch (Task KZ); standing of record: Task KZ reach sample (standing: GW)",
+  "kz_old_formed": {
+   "comparable": 157,
+   "blocks_total": 33,
+   "blocks_covered": 25,
+   "blocks_uncovered": [
+    "0x082d8c46",
+    "0x082d8c58",
+    "0x082d8c80",
+    "0x082d8c86",
+    "0x082d8cc0",
+    "0x082d8cca",
+    "0x082d8cd8",
+    "0x082d8da4"
+   ],
+   "steering_tries": 108,
+   "joint_tries": 14,
+   "joint_diag": {
+    "0x082d8c46": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x082d8c58": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x082d8c80": "joint predicates on one location have no common value in the candidate set",
+    "0x082d8c86": "joint predicates on one location have no common value in the candidate set",
+    "0x082d8cc0": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x082d8cca": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x082d8cd8": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x082d8da4": "no path of <= 12 edges from the entry block"
+   },
+   "gw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "m1": true,
+    "runner": "ae2run daemon (wired chain, GS/GV; M1 contract admitted Task GW); no Python adjudication (maintainer directive 2026-12-25)"
+   },
+   "gw_m1_forms": [
+    "per-callsite callee-return steering (M1)",
+    "pointer-value steering (E-PTRVAL)"
+   ],
+   "gw_formed_via": "gi_formed.adjudicate_sized"
+  },
+  "verdict": "STAY asm: coverage-partial (formed chain, Task KZ re-run on the fixed derive) \u2014 166 comparable cases, zero failures, coverage 25/33 (uncovered 0x082d8c46, 0x082d8c58, 0x082d8c80, 0x082d8c86, 0x082d8cc0, 0x082d8cca, 0x082d8cd8, 0x082d8da4); joint steering drew 14 case(s)"
+ },
+ "0x08302b14": {
+  "task": "KZ",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_08302b14__08302b14.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 46,
+   "blocks_total": 8,
+   "blocks_covered": 7,
+   "blocks_uncovered": [
+    "0x08302b40"
+   ],
+   "steering_tries": 9,
+   "joint_tries": 2,
+   "joint_diag": {
+    "0x08302b40": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled"
+   },
+   "kz_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "kz_origin": "reach batch (Task KZ); standing of record: Task KZ reach sample (standing: GW)",
+  "kz_old_formed": {
+   "comparable": 47,
+   "blocks_total": 8,
+   "blocks_covered": 7,
+   "blocks_uncovered": [
+    "0x08302b40"
+   ],
+   "steering_tries": 9,
+   "joint_tries": 3,
+   "joint_diag": {
+    "0x08302b40": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled"
+   },
+   "gw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "m1": true,
+    "runner": "ae2run daemon (wired chain, GS/GV; M1 contract admitted Task GW); no Python adjudication (maintainer directive 2026-12-25)"
+   },
+   "gw_m1_forms": [
+    "per-callsite callee-return steering (M1)"
+   ],
+   "gw_formed_via": "gi_formed.adjudicate_sized"
+  },
+  "verdict": "STAY asm: coverage-partial (formed chain, Task KZ re-run on the fixed derive) \u2014 46 comparable cases, zero failures, coverage 7/8 (uncovered 0x08302b40); joint steering drew 2 case(s)"
+ },
+ "0x0833a6b0": {
+  "task": "KZ",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_0833a6b0__0833a6b0.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 47,
+   "blocks_total": 11,
+   "blocks_covered": 4,
+   "blocks_uncovered": [
+    "0x0833a6dc",
+    "0x0833a6e0",
+    "0x0833a6e8",
+    "0x0833a6ee",
+    "0x0833a702",
+    "0x0833a706",
+    "0x0833a75c"
+   ],
+   "steering_tries": 22,
+   "joint_tries": 3,
+   "joint_diag": {
+    "0x0833a6dc": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x0833a6e0": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x0833a6e8": "joint predicates on one location have no common value in the candidate set",
+    "0x0833a6ee": "joint predicates on one location have no common value in the candidate set",
+    "0x0833a702": "joint predicates on one location have no common value in the candidate set",
+    "0x0833a706": "joint predicates on one location have no common value in the candidate set",
+    "0x0833a75c": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled"
+   },
+   "kz_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "kz_origin": "reach batch (Task KZ); standing of record: Task KZ reach sample (standing: HB)",
+  "kz_old_formed": {
+   "blocks_covered": 4,
+   "blocks_total": 11,
+   "blocks_uncovered": [
+    "0x0833a6dc",
+    "0x0833a6e0",
+    "0x0833a6e8",
+    "0x0833a6ee",
+    "0x0833a702",
+    "0x0833a706",
+    "0x0833a75c"
+   ],
+   "comparable": 47,
+   "ha_config": {
+    "entry_apsr": 0,
+    "frame_relativize": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "ha_ext": true,
+    "ha_production": "ha_produce depth-1 + depth-2/3 callee-store chasing (Task HB; RESULTS-HB \u00a71)",
+    "joint_budget": 48,
+    "joint_max_depth": 12,
+    "joint_steering": true,
+    "m1": false,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   },
+   "ha_formed_via": "gi_formed.adjudicate_sized",
+   "joint_diag": {
+    "0x0833a6dc": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x0833a6e0": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x0833a6e8": "joint predicates on one location have no common value in the candidate set",
+    "0x0833a6ee": "gate value provenance not steerable (rhs)",
+    "0x0833a702": "gate value provenance not steerable (rhs)",
+    "0x0833a706": "gate value provenance not steerable (rhs)",
+    "0x0833a75c": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled"
+   },
+   "joint_tries": 3,
+   "steering_tries": 22
+  },
+  "verdict": "STAY asm: coverage-partial (formed chain, Task KZ re-run on the fixed derive) \u2014 47 comparable cases, zero failures, coverage 4/11 (uncovered 0x0833a6dc, 0x0833a6e0, 0x0833a6e8, 0x0833a6ee, 0x0833a702, 0x0833a706, 0x0833a75c); joint steering drew 3 case(s)"
+ },
+ "0x083451e8": {
+  "task": "KZ",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_083451e8__083451e8.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 31,
+   "blocks_total": 13,
+   "blocks_covered": 13,
+   "blocks_uncovered": [],
+   "steering_tries": 0,
+   "joint_tries": 3,
+   "joint_diag": {},
+   "kz_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "kz_origin": "reach batch (Task KZ); standing of record: Task KZ reach sample (standing: GU)",
+  "kz_old_formed": {
+   "comparable": 31,
+   "blocks_total": 13,
+   "blocks_covered": 10,
+   "blocks_uncovered": [
+    "0x08345202",
+    "0x0834520e",
+    "0x08345226"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 3,
+   "joint_diag": {
+    "0x08345202": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x0834520e": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x08345226": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled"
+   },
+   "gu_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   },
+   "gi_extensions_used": [],
+   "gu_formed_via": "gi_formed.adjudicate_sized"
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task KZ \u2014 reach sample, poisoned derivation)"
+ },
+ "0x081cc3c4": {
+  "task": "KZ",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_081cc3c4__081cc3c4.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 89,
+   "blocks_total": 8,
+   "blocks_covered": 7,
+   "blocks_uncovered": [
+    "0x081cc3f2"
+   ],
+   "steering_tries": 9,
+   "joint_tries": 1,
+   "joint_diag": {
+    "0x081cc3f2": "gate value provenance not steerable (no-operand)"
+   },
+   "kz_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "kz_origin": "pilot batch (Task KZ); standing of record: Task KZ pilot (best entry: HB, 1 uncovered)",
+  "kz_old_formed": {
+   "blocks_covered": 7,
+   "blocks_total": 8,
+   "blocks_uncovered": [
+    "0x081cc3f2"
+   ],
+   "comparable": 113,
+   "ha_config": {
+    "entry_apsr": 0,
+    "frame_relativize": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "ha_ext": true,
+    "ha_production": "ha_produce depth-1 + depth-2/3 callee-store chasing (Task HB; RESULTS-HB \u00a71)",
+    "joint_budget": 48,
+    "joint_max_depth": 12,
+    "joint_steering": true,
+    "m1": false,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   },
+   "ha_formed_via": "gi_formed.adjudicate_sized",
+   "joint_diag": {
+    "0x081cc3f2": "gate value provenance not steerable (no-operand)"
+   },
+   "joint_tries": 1,
+   "steering_tries": 9
+  },
+  "verdict": "STAY asm: coverage-partial (formed chain, Task KZ re-run on the fixed derive) \u2014 89 comparable cases, zero failures, coverage 7/8 (uncovered 0x081cc3f2); joint steering drew 1 case(s)"
+ },
+ "0x081ccab8": {
+  "task": "KZ",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_081ccab8__081ccab8.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 132,
+   "blocks_total": 10,
+   "blocks_covered": 10,
+   "blocks_uncovered": [],
+   "steering_tries": 27,
+   "joint_tries": 2,
+   "joint_diag": {},
+   "kz_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "kz_origin": "pilot batch (Task KZ); standing of record: Task KZ pilot (best entry: HB, 1 uncovered)",
+  "kz_old_formed": {
+   "blocks_covered": 9,
+   "blocks_total": 10,
+   "blocks_uncovered": [
+    "0x081ccaf6"
+   ],
+   "comparable": 131,
+   "ha_config": {
+    "entry_apsr": 0,
+    "frame_relativize": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "ha_ext": true,
+    "ha_production": "ha_produce depth-1 + depth-2/3 callee-store chasing (Task HB; RESULTS-HB \u00a71)",
+    "joint_budget": 48,
+    "joint_max_depth": 12,
+    "joint_steering": true,
+    "m1": false,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+   },
+   "ha_formed_via": "gi_formed.adjudicate_sized",
+   "joint_diag": {
+    "0x081ccaf6": "gate value provenance not steerable (entry-const)"
+   },
+   "joint_tries": 1,
+   "steering_tries": 27
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task KZ \u2014 1-2-block tail pilot)"
+ }
+}
