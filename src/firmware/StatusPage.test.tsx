@@ -298,6 +298,7 @@ describe("earbuds nobody has an update for", () => {
 
   it("says so instead of sending them to the maker's server", () => {
     expect(body(huilian("H2S Ultra."))).toEqual(["fw.status.noneAnywhere"]);
+    expect(body(huilian("H3slimC"))).toEqual(["fw.status.noneAnywhere"]);
     expect(body(hr("A5G_HZ_G23_M05_ST_001_20250912"))).toEqual(["fw.status.noneAnywhere"]);
   });
 

@@ -44,6 +44,7 @@ export const modelUnread = (session: Session): boolean =>
  */
 const NOTHING_FROM_THE_MAKER: Partial<PairFacts>[] = [
   { huilianProductMode: "H2S Ultra." },
+  { huilianProductMode: "H3slimC" },
   { hrDeviceType: "A5G_HZ_G23_M05_ST" },
 ];
 
