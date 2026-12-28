@@ -82,13 +82,23 @@ describe("parity harvest (Task GO, refined by Task JA)", () => {
     for (const s of ancSteps) expect(s.observed).toBe(s.to);
     expect(m.phases.exercise.steps.some((s) => s.item === "eqPresetIndex")).toBe(true);
 
-    // Stream-state probes bracket the ANC cycle: before, one per mode,
-    // and after the revert — with a non-decreasing packet-log mark.
+    // Stream-state probes bracket the ANC cycle: before, exactly one
+    // per cycled mode in the designed cycle order, and after the
+    // revert. The cycle by design visits every mode OTHER than the
+    // baseline (the baseline mode is never set, so it gets no probe);
+    // the expected sequence is derived from the baseline read above,
+    // so a dropped, duplicated or reordered mode fails this test.
     const points = m.phases.streamState.map((s) => s.point);
-    expect(points[0]).toBe("before-cycle");
-    expect(points).toContain("mode:anc");
-    expect(points).toContain("mode:transparency");
-    expect(points[points.length - 1]).toBe("after-revert");
+    const cycleOrder = ["off", "anc", "transparency", "adaptive"];
+    const expectedPoints = [
+      "before-cycle",
+      ...cycleOrder
+        .filter((mode) => mode !== before?.ancMode)
+        .map((mode) => `mode:${mode}`),
+      "after-revert",
+    ];
+    expect(points).toEqual(expectedPoints);
+    expect(m.phases.streamState.length).toBe(ancSteps.length + 2);
     const marks = m.phases.streamState.map((s) => s.packetLogEntries);
     expect([...marks].sort((a, b) => a - b)).toEqual(marks);
 
