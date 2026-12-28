@@ -1,0 +1,32 @@
+{
+ "0x081dece0": {
+  "symbol": "fn_081dece0",
+  "understanding": "partial",
+  "unsafe_blocks": 10,
+  "file": "fn_081dece0.rs"
+ },
+ "0x08298d18": {
+  "symbol": "hw_block_init_wait_ready__08298d18",
+  "understanding": "full",
+  "unsafe_blocks": 0,
+  "file": "hw_block_init_wait_ready__08298d18.rs"
+ },
+ "0x0833d9ee": {
+  "symbol": "fn_0833d9ee",
+  "understanding": "partial",
+  "unsafe_blocks": 0,
+  "file": "fn_0833d9ee.rs"
+ },
+ "0x0833e464": {
+  "symbol": "fn_0833e464",
+  "understanding": "partial",
+  "unsafe_blocks": 3,
+  "file": "fn_0833e464.rs"
+ },
+ "0x08264bd4": {
+  "symbol": "alloc_buffer_0x408_init__08264bd4",
+  "understanding": "full",
+  "unsafe_blocks": 5,
+  "file": "alloc_buffer_0x408_init__08264bd4.rs"
+ }
+}

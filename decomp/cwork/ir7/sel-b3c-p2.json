@@ -1,0 +1,14 @@
+[
+ {
+  "address": "0x08264bd4",
+  "size": 62,
+  "source": "src/app/0826/alloc_buffer_0x408_init__08264bd4.c",
+  "symbol": "alloc_buffer_0x408_init__08264bd4",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij3",
+  "fp_hard": false,
+  "src_sha256": "3796b2859dc19a6a345f77c374ca20c4e8288fd3ef91d5deff175f0ba25f59fe",
+  "rs_symbol": "alloc_buffer_0x408_init__08264bd4"
+ }
+]
