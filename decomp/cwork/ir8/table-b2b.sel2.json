@@ -1,0 +1,14 @@
+[
+ {
+  "address": "0x082abea4",
+  "size": 44,
+  "source": "src/app/082a/get_buffer_write_header__082abea4.c",
+  "symbol": "get_buffer_write_header__082abea4",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij2",
+  "fp_hard": false,
+  "src_sha256": "7197a684ee8fdf4c5707bfe9140ea7b1c61d5742fec3531c272e16de4ede37f2",
+  "rs_symbol": "get_buffer_write_header__082abea4"
+ }
+]
