@@ -37,6 +37,9 @@
   #define FP_ADDR_UECC_SHARED_SECRET 0x081FC02Cu /* (JZ gate 3) */
   #define FP_ADDR_GATTS_HANDLER     0x082065A0u /* (JZ gate 2) bt_gatts_service_get_attribute_value */
   #define FP_ADDR_ADV_ALLOCATE      0x08270A00u /* (JZ gate 1) bt_gap_le_allocate_adv_set */
+  #define FP_ADDR_GAP_CTX           0x14241034u /* (KX item 3) GAP context base */
+  #define FP_ADDR_DESC_SERVICE_DECL 0x083240FDu /* (KX item 1) stock 0x2800 type descriptor, thumb-bit form as stored in attribute records */
+  #define FP_ADDR_DESC_CHAR_DECL    0x0832408Du /* (KX item 1) stock 0x2803 type descriptor, thumb-bit form */
 #elif defined(TARGET_605) || defined(TARGET_S605)
   #define FP_ADDR_AES_ENCRYPT       0x081FD0BCu /* (MP) */
   #define FP_ADDR_AES_DECRYPT       0x081FD0C2u /* (JZ gate 3) = encrypt + 6, mode halfword 0x2300 */
@@ -54,6 +57,9 @@
   #define FP_ADDR_UECC_SHARED_SECRET 0x081FCB4Cu /* (JZ gate 3) */
   #define FP_ADDR_GATTS_HANDLER     0x082070C0u /* (JZ gate 2) bt_gatts_service_get_attribute_value */
   #define FP_ADDR_ADV_ALLOCATE      0x08272B60u /* (JZ gate 1) bt_gap_le_allocate_adv_set */
+  #define FP_ADDR_GAP_CTX           0x14241014u /* (KX item 3) GAP context base */
+  #define FP_ADDR_DESC_SERVICE_DECL 0x08328019u /* (KX item 1) stock 0x2800 type descriptor, thumb-bit form as stored in attribute records */
+  #define FP_ADDR_DESC_CHAR_DECL    0x08327FA9u /* (KX item 1) stock 0x2803 type descriptor, thumb-bit form */
 #else /* TARGET_865 */
   #define FP_ADDR_AES_ENCRYPT       0x081FC5BCu /* (MP) */
   #define FP_ADDR_AES_DECRYPT       0x081FC5C2u /* (JZ gate 3) = encrypt + 6, mode halfword 0x2300 */
@@ -71,6 +77,9 @@
   #define FP_ADDR_UECC_SHARED_SECRET 0x081FC04Cu /* (JZ gate 3) */
   #define FP_ADDR_GATTS_HANDLER     0x082065C0u /* (JZ gate 2) bt_gatts_service_get_attribute_value */
   #define FP_ADDR_ADV_ALLOCATE      0x08274788u /* (JZ gate 1) bt_gap_le_allocate_adv_set */
+  #define FP_ADDR_GAP_CTX           0x14241518u /* (JZ gate 1) GAP context base */
+  #define FP_ADDR_DESC_SERVICE_DECL 0x0832C201u /* (KX item 1) stock 0x2800 type descriptor, thumb-bit form as stored in attribute records */
+  #define FP_ADDR_DESC_CHAR_DECL    0x0832C191u /* (KX item 1) stock 0x2803 type descriptor, thumb-bit form */
 #endif
 
 #define FN_THUMB(ret, addr, ...) ((ret (*)(__VA_ARGS__))((uintptr_t)(addr) | 1u))
@@ -150,5 +159,13 @@ typedef struct {
  * this; the Phase 1 core declares the wrapper so the seam is
  * source, not intention. */
 #define fw_adv_allocate_set FN_THUMB(int32_t, FP_ADDR_ADV_ALLOCATE, uint32_t, uint32_t, uint32_t, const void *, const void *, const void *, const void *)
+
+/* GAP context field the allocator's one-request-at-a-time
+ * precondition reads (RESULTS-JZ gate 1, RESULTS-KX gate 1b):
+ * the pending-request cell at GAP ctx + 0x124 must be 0 before
+ * fw_adv_allocate_set is entered, or the allocator itself
+ * returns 0x03FFFFF4. fp_adv_acquire checks it first and
+ * reports busy WITHOUT entering the allocator (gate 1b). */
+#define FP_GAP_PENDING_OFFSET 0x124u
 
 #endif /* FP_AIROHA_TARGETS_H */

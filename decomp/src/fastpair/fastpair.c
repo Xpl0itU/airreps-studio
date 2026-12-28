@@ -10,10 +10,17 @@
  * plan wins; those checks are the WhisperPair (CVE-2025-36911)
  * classes and are marked INVARIANT below.
  *
- * Platform wiring (advertising-set ownership, the GATTS formed-
- * list walker, the stock pairing-mode predicate, the SSP passkey
- * source) is Phase 2. The Phase 1 seams are fp_set_pairing_mode,
- * fp_set_own_addresses and fp_set_local_passkey.
+ * Platform wiring is Phase 2 (RESULTS-KX): the advertising-set
+ * acquire with its allocator precondition (fp_adv_acquire) and
+ * the GATTS formed-list node builder (fp_gatt_form_node) are
+ * wired and gate-proven here. Two surfaces remain seams on
+ * recorded evidence, not oversight: the stock pairing-mode
+ * predicate (no gate-grade stock source exists in the image)
+ * and the SSP passkey source (no passkey-shaped field exists at
+ * the GAP auth surface; the remaining gap sits below the GAP
+ * auth dispatcher and only the E4 HCI capture settles it). The
+ * seams are fp_set_pairing_mode, fp_set_own_addresses and
+ * fp_set_local_passkey.
  */
 
 #include "fastpair.h"
@@ -47,10 +54,11 @@
 #define FP_DATA_ID_PERSONALIZED_NAME 0x01u
 
 /* ---- GATT service definition, source form ----------------------
- * The semantic attribute table for the 0xFE2C service. Phase 2's
- * walker enrolment consumes this table; the Phase 1 enrollment
- * proof (gate 2) exercises the register/unregister messages with
- * the descriptor below. Handles are the provisional block from
+ * The semantic attribute table for the 0xFE2C service.
+ * fp_gatt_form_node (below) consumes this table to build the
+ * walker's formed-list node; gate 2 exercised the
+ * register/unregister messages, gate 2b (RESULTS-KX) the walker
+ * itself. Handles are the census-confirmed block from
  * fastpair.h. */
 typedef struct {
     uint16_t handle;
@@ -439,6 +447,151 @@ int fp_gatt_unenroll(void)
     return (int)fw_gatts_message(FP_GATTS_MSG_UNREGISTER, 0, desc);
 }
 
+/* ---- formed-list node (gate 2b surface) ------------------------------
+ * The walker in bt_gatts_service_get_attribute_value consumes a
+ * 0-terminated array of node pointers. Node layout (pinned from
+ * the converted handler, RESULTS-KX item 1): +0 u16 start handle,
+ * +2 u16 end handle, +4 u32 attribute count, +8 u32 pointer to an
+ * array of attribute-record pointers indexed by (handle - start).
+ * Record layout: +0 u32 type-descriptor pointer (the thumb-bit
+ * form, as stock records store it), +5 u8 value length for the
+ * declaration types, +8 value bytes. The walker serialises a
+ * 4-byte header {handle, descriptor UUID word} plus the value for
+ * the ten 16-bit declaration/descriptor types it matches by
+ * 16-byte memcmp against its ladder, and SKIPS any record whose
+ * descriptor matches none of the ten - which is every stock value
+ * attribute and every FP value attribute below. */
+#define FP_FORM_NODE_HDR   12u
+#define FP_FORM_RECORD     28u
+
+static void fp_wr16(uint8_t *p, uint16_t v)
+{
+    p[0] = (uint8_t)v;
+    p[1] = (uint8_t)(v >> 8);
+}
+
+static void fp_wr32(uint8_t *p, uint32_t v)
+{
+    p[0] = (uint8_t)v;
+    p[1] = (uint8_t)(v >> 8);
+    p[2] = (uint8_t)(v >> 16);
+    p[3] = (uint8_t)(v >> 24);
+}
+
+/* Module-built value-attribute descriptors, in the stock 16-byte
+ * layout (the walker's memcmp reads all 16 bytes); the UUID word
+ * carries the characteristic's 128-bit suffix, which matches none
+ * of the ladder's ten 16-bit types, so the walker skips these
+ * records - the same treatment stock value attributes get. */
+#define FP_VALUE_DESC(suffix) { \
+    0x00, 0xFB, 0x34, 0x9B, 0x5F, 0x80, 0x00, 0x00, \
+    0x80, 0x00, 0x10, 0x00, 0x00, \
+    (uint8_t)(suffix), (uint8_t)((suffix) >> 8), 0x00 }
+static const uint8_t fp_desc_model_id[16] =
+    FP_VALUE_DESC(FP_UUID_MODEL_ID);
+static const uint8_t fp_desc_key_pairing[16] =
+    FP_VALUE_DESC(FP_UUID_KEY_PAIRING);
+static const uint8_t fp_desc_passkey[16] =
+    FP_VALUE_DESC(FP_UUID_PASSKEY);
+static const uint8_t fp_desc_account_key[16] =
+    FP_VALUE_DESC(FP_UUID_ACCOUNT_KEY);
+
+static const uint8_t *fp_value_desc(uint16_t suffix)
+{
+    switch (suffix) {
+    case FP_UUID_MODEL_ID:    return fp_desc_model_id;
+    case FP_UUID_KEY_PAIRING: return fp_desc_key_pairing;
+    case FP_UUID_PASSKEY:     return fp_desc_passkey;
+    default:                  return fp_desc_account_key;
+    }
+}
+
+/* The 128-bit characteristic UUID in ATT wire order
+ * (little-endian serialisation of FE2Cxxxx-8366-4814-8EB0-
+ * 01DE32100BEA with the suffix in the xxxx position). */
+static void fp_uuid128_le(uint16_t suffix, uint8_t out[16])
+{
+    static const uint8_t base[16] = {
+        0xEA, 0x0B, 0x10, 0x32, 0xDE, 0x01, 0xB0, 0x8E,
+        0x14, 0x48, 0x66, 0x83, 0x00, 0x00, 0x2C, 0xFE
+    };
+    fp_memcpy(out, base, 16);
+    out[12] = (uint8_t)suffix;
+    out[13] = (uint8_t)(suffix >> 8);
+}
+
+void *fp_gatt_form_node(void *storage, uint32_t storage_len)
+{
+    if (storage == NULL || storage_len < FP_FORM_STORAGE_BYTES)
+        return NULL;
+    uint8_t *node = (uint8_t *)storage;
+    uint8_t *ptrs = node + FP_FORM_NODE_HDR;
+    uint8_t *records = ptrs + FP_HANDLE_COUNT * 4u;
+
+    fp_wr16(node + 0, FP_HANDLE_BASE);
+    fp_wr16(node + 2, (uint16_t)(FP_HANDLE_BASE + FP_HANDLE_COUNT - 1u));
+    fp_wr32(node + 4, FP_HANDLE_COUNT);
+    fp_wr32(node + 8, (uint32_t)(uintptr_t)ptrs);
+
+    for (uint32_t i = 0; i < FP_HANDLE_COUNT; i++) {
+        uint8_t *rec = records + i * FP_FORM_RECORD;
+        const fp_attr_def_t *a = &fp_attrs[i];
+        fp_memset(rec, 0, FP_FORM_RECORD);
+        fp_wr32(ptrs + i * 4u, (uint32_t)(uintptr_t)rec);
+        if (a->uuid_suffix == 0x2800) {
+            /* Service declaration: stock 0x2800 descriptor,
+             * 2-byte value = the 0xFE2C service UUID. */
+            fp_wr32(rec + 0, FP_ADDR_DESC_SERVICE_DECL);
+            rec[5] = 2;
+            fp_wr16(rec + 8, 0xFE2Cu);
+        } else if (a->uuid_suffix == 0x2803) {
+            /* Characteristic declaration: stock 0x2803
+             * descriptor, 19-byte value = properties + value
+             * handle + the 128-bit UUID of the next table row. */
+            const fp_attr_def_t *v = &fp_attrs[i + 1];
+            fp_wr32(rec + 0, FP_ADDR_DESC_CHAR_DECL);
+            rec[5] = 0x13;
+            rec[8] = v->properties;
+            fp_wr16(rec + 9, v->handle);
+            fp_uuid128_le(v->uuid_suffix, rec + 11);
+        } else {
+            /* Value attribute: module-built descriptor; the
+             * walker skips it (see the layout note above). */
+            fp_wr32(rec + 0,
+                    (uint32_t)(uintptr_t)fp_value_desc(a->uuid_suffix));
+        }
+    }
+    return node;
+}
+
+/* ---- advertising-set acquire (gate 1b surface) -----------------------
+ * The allocator's argument blocks, module-owned constants: a
+ * 6-byte field block, the mandatory non-null config-A pointer,
+ * and the interval/params structs whose first u16 the allocator
+ * bounds against the GAP maximum. Their on-air meaning belongs
+ * to the advertising-content wiring; the acquire contract proven
+ * in gate 1b is the precondition discipline below. */
+static const uint8_t fp_adv_params6[6] = { 0, 0, 0, 0, 0, 0 };
+static const uint8_t fp_adv_cfg_a[16] = { 0 };
+static const uint16_t fp_adv_interval[2] = { 0x0020u, 0 };
+static const uint16_t fp_adv_params[2] = { 0x0010u, 0 };
+
+int fp_adv_acquire(void)
+{
+    /* One-request-at-a-time (RESULTS-JZ gate 1): if a GAP
+     * request is already in flight, the allocator would refuse
+     * with 0x03FFFFF4 - the module reports busy WITHOUT entering
+     * it, so the refusal is the module's own contract and the
+     * allocator's state is untouched (gate 1b proves both). */
+    const volatile uint32_t *pending = (const volatile uint32_t *)
+        (uintptr_t)(FP_ADDR_GAP_CTX + FP_GAP_PENDING_OFFSET);
+    if (*pending != 0)
+        return FP_ADV_BUSY;
+    return (int)fw_adv_allocate_set(FP_ADV_HANDLE, 0, 0,
+                                    fp_adv_params6, fp_adv_cfg_a,
+                                    fp_adv_interval, fp_adv_params);
+}
+
 /* ---- Key-based Pairing ------------------------------------------------ */
 
 static int fp_address_accepted(const uint8_t field[6])
@@ -592,10 +745,15 @@ uint16_t fp_handle_passkey(const uint8_t *req, uint16_t len,
 
     /* E4 DEPENDENCY: the provider passkey value originates in the
      * stock BR/EDR SSP flow, whose passkey surface is open
-     * evidence (RESULTS-JL E4). fp_set_local_passkey is the seam;
-     * until Phase 2 wires it, the emitted block carries the seam
-     * value (0 when unset) and the BR/EDR layer remains the
-     * comparison of record. */
+     * evidence (RESULTS-JL E4). Phase 2 mapped the whole GAP auth
+     * surface (RESULTS-KX item 5): it carries no passkey-shaped
+     * field, so the seam cannot be fed at GAP level and the
+     * remaining gap is the controller/LM layer below the GAP auth
+     * dispatcher, for the E4 HCI capture to settle.
+     * fp_set_local_passkey is the seam; until it is fed, the
+     * emitted block carries 0 and fp_passkey_verified() stays 0
+     * (fail closed), and the BR/EDR layer remains the comparison
+     * of record. */
     raw[0] = FP_MSG_PROVIDER_PASSKEY;
     raw[1] = (uint8_t)(fp_state.local_passkey >> 16);
     raw[2] = (uint8_t)(fp_state.local_passkey >> 8);

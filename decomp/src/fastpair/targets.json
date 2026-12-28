@@ -10,6 +10,8 @@
   ".text.fp_build_service_data",
   ".text.fp_gatt_enroll",
   ".text.fp_gatt_unenroll",
+  ".text.fp_gatt_form_node",
+  ".text.fp_adv_acquire",
   ".text"
  ],
  "models": {

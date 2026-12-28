@@ -573,8 +573,19 @@ def build_fp_module(model, tcfg, link_order, module_len, fpwork):
               "        *(.rodata*)\n        . = ALIGN(4);\n"
               "    } > FP_FLASH\n"
               # Module state (.bss) is linked inside the slot for
-              # the Phase 1 harness; the production state home is
-              # a Phase 2 decision (RESULTS-JZ).
+              # the Phase 1 harness. Phase 2 disposition
+              # (RESULTS-KX item 4): this is NOT a production
+              # home - the slot is flash (XIP), so .bss at a flash
+              # VMA is not writable RAM on hardware; the harness
+              # masks the defect because it maps the slot
+              # writable. The decided production home is a
+              # fw_malloc block allocated by fp_init and
+              # re-discovered through a stock node, the
+              # MagicPairing pattern; the wiring is blocked on
+              # one named proof (the adv-set context's write
+              # footprint across the GAP message handlers, which
+              # is where the rediscovery anchor would live).
+              # P3 must not ship a package until the home lands.
               "    .bss (NOLOAD) : { *(.bss) *(.bss.*) *(.data) "
               "*(.data.*) } > FP_FLASH\n"
               "    /DISCARD/ : { *(.ARM.exidx*) *(.ARM.attributes*) "

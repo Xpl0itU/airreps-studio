@@ -49,11 +49,14 @@ typedef struct __attribute__((packed)) {
 /* The AFP1 NV record: header + enable byte + model-visible state,
  * the account-key list with LRU metadata, the personalized name and
  * the battery levels the not-discoverable frame reports.
- * Total 290 bytes, one record. (Whether the NVDM layer accepts a
- * single record of this size on the production path is a Phase 2
- * check; the FC20 precedent is 100 bytes. If a size limit binds,
- * the plan's split into a state record + a key-list record is the
- * recorded fallback.) */
+ * Total 290 bytes, one record. Phase 2 size check (RESULTS-KX
+ * item 4, gate 4): the NVDM record format stores records inside
+ * 4 KiB sectors (12 B sector header + 20 B record header + names
+ * + payload + 2 B checksum, payload size a u16), so the
+ * structural ceiling for the AB15/FC22 name pair is 4,052 B of
+ * payload, and the largest stock record on every model carries a
+ * 960 B payload - the 290 B single record fits with wide margin
+ * and the plan's split-record fallback is NOT needed. */
 typedef struct __attribute__((packed)) {
     uint32_t magic;                 /* FP_RECORD_MAGIC */
     uint8_t  version;               /* FP_RECORD_VERSION */
@@ -67,6 +70,11 @@ typedef struct __attribute__((packed)) {
     uint8_t  battery[3];            /* left, right, case; 0xFF = unknown */
 } fp_nv_record_t;
 
+/* The 290-byte single-record layout is load-bearing (RESULTS-KX
+ * gate 4 checks the NVDM evidence against this number). */
+_Static_assert(sizeof(fp_nv_record_t) == 290,
+               "AFP1 record must stay 290 bytes");
+
 /* GATT service 0xFE2C: characteristic UUID suffixes under the
  * FE2C123x-8366-4814-8EB0-01DE32100BEA base (plan 1.2). */
 #define FP_UUID_MODEL_ID       0x1233u
@@ -75,12 +83,20 @@ typedef struct __attribute__((packed)) {
 #define FP_UUID_ACCOUNT_KEY    0x1236u
 #define FP_UUID_ADDITIONAL     0x1237u
 
-/* Provisional attribute-handle block (Phase 1). Stock handles are
- * pre-assigned (DIS occupies 0x62-0x72); the production block awaits
- * the Phase 2 full stock handle-map census. 7 handles: service
- * declaration, then declaration+value per characteristic for
- * Key-based Pairing, Passkey and Account Key. The Model ID
- * characteristic (read-only) takes the last pair. */
+/* Attribute-handle block, CONFIRMED by the Phase 2 full stock
+ * handle-map census (RESULTS-KX item 2, gate 5): the census scan
+ * over all three stock images attests GAP values at 0x05/0x09/
+ * 0x13, GATT values at 0x17/0x19/0x1B, BAS value 0x33 and the DIS
+ * span 0x64-0x72 (declarations below each span), and NOTHING at
+ * or above 0x73 in any static definition on any model. Stock
+ * handles are pre-assigned (no runtime handle allocator exists
+ * in the image), so 0x00C0-0x00C8 - 0x4D handles above the
+ * highest attested allocation - is collision-free against every
+ * statically-defined allocation. Caveat, same class as the FC22
+ * collision check: runtime-formed services cannot be excluded
+ * from held evidence alone. 9 handles: service declaration, then
+ * declaration+value per characteristic for Key-based Pairing,
+ * Passkey, Account Key and Model ID (read-only). */
 #define FP_HANDLE_BASE         0x00C0u
 #define FP_HANDLE_COUNT        9u
 
@@ -110,10 +126,20 @@ void fp_init(void);
 int fp_is_enabled(void);
 void fp_set_enabled(int on);
 
-/* Pairing-mode predicate seam. Phase 2 wires the stock predicate
- * (plan 4.3: reusing the stock predicate is a design requirement);
- * in Phase 1 the harness drives it. The Key-based Pairing handler
- * consults it on every request (plan 1.3 invariant). */
+/* Pairing-mode predicate seam. Phase 2 outcome (RESULTS-KX
+ * item 5): NO gate-grade stock source exists in the image. The
+ * GAP auth surface carries no pairing-mode boolean; the popup
+ * machinery's conditional mode (NVKEY 0xFB03 value 2) resolves
+ * through the popup trigger chain (the 0xFC04 gate getter + the
+ * FB03 mode getter + prompt logic), not through a reusable
+ * predicate the module can call; the sink/case state that would
+ * answer it is not statically pinned. The seam therefore stays
+ * the production interface until a real-pair observation (the
+ * E4 HCI capture class) or an LM/sink-level RE effort names the
+ * source; the harness drives it in every gate. The Key-based
+ * Pairing handler consults it on every request (plan 1.3
+ * invariant), and it defaults OFF at fp_init, so an unwired
+ * build never advertises discoverable or accepts Case 1. */
 void fp_set_pairing_mode(int in_pairing_mode);
 int fp_in_pairing_mode(void);
 
@@ -149,9 +175,43 @@ uint16_t fp_build_service_data(uint8_t *out, uint16_t cap);
  * unregisters, through bt_gatts_service_get_attribute_value).
  * Return 0 on the manager's success convention. Enrollment is a
  * no-op returning <0 while disabled. The formed-list walker half
- * of registration is a Phase 2 surface (RESULTS-JZ gate 2). */
+ * of registration is proven in Phase 2 (RESULTS-KX gate 2b): with
+ * the walker cell populated, REGISTER runs the real walker over
+ * the formed list and lands a 16-byte record per slot. */
 int fp_gatt_enroll(void);
 int fp_gatt_unenroll(void);
+
+/* Build the module's formed-list node (the walker's input format,
+ * pinned from the converted handler in RESULTS-KX item 1) into
+ * caller-provided storage of FP_FORM_STORAGE_BYTES: a node header
+ * {u16 start handle, u16 end handle, u32 attribute count, u32
+ * record-pointer array}, then the pointer array, then one 28-byte
+ * attribute record per handle in fp_attrs order. Declaration
+ * records carry the stock 0x2800/0x2803 type descriptors (per-model
+ * addresses in airoha_targets.h); value records carry module-built
+ * descriptors in the same layout encoding the 128-bit UUID suffix,
+ * which the walker skips - exactly as it skips every stock value
+ * attribute, whose descriptor matches none of its ten 16-bit
+ * declaration/descriptor types. Returns the node pointer (==
+ * storage) or NULL on a short buffer. The gate appends the node
+ * to a fabricated formed list and drives the REAL walker through
+ * fp_gatt_enroll; appending it to the device's own formed list is
+ * production wiring whose array capacity is not statically
+ * provable (RESULTS-KX item 1, named open half). */
+#define FP_FORM_STORAGE_BYTES 300u
+void *fp_gatt_form_node(void *storage, uint32_t storage_len);
+
+/* Acquire the module's advertising set (handle FP_ADV_HANDLE)
+ * through the stock allocator, honouring the allocator's
+ * one-request-at-a-time precondition (RESULTS-JZ gate 1): when
+ * the GAP pending-request cell (ctx + 0x124) is non-zero, returns
+ * FP_ADV_BUSY WITHOUT entering the allocator. Otherwise returns
+ * the allocator's own result (0 on success, the 0x03FFFFFx error
+ * family on refusal). Proven in RESULTS-KX gate 1b, including
+ * the busy path (zero allocator entries recorded). */
+#define FP_ADV_HANDLE 1u
+#define FP_ADV_BUSY   1
+int fp_adv_acquire(void);
 
 /* Key-based Pairing characteristic (write + notify). req is the
  * raw written value: a 16-byte encrypted block, optionally followed
@@ -169,10 +229,16 @@ uint16_t fp_handle_key_pairing(const uint8_t *req, uint16_t len,
  * E4 DEPENDENCY: the provider's own passkey originates in the
  * stock BR/EDR SSP flow, whose passkey surface is OPEN evidence
  * (RESULTS-JL E4: no passkey entry exists in the image's name
- * tables). Phase 1 implements the characteristic logic against
- * fp_set_local_passkey() as the seam; Phase 2 wires the real
- * source (or the spec's Just-Works-only conditions) with the
- * settling capture in hand. */
+ * tables). Phase 2 sharpened the blocker (RESULTS-KX item 5):
+ * the whole GAP auth surface was mapped (bt_gap_send_auth_
+ * operation at the GAP context + the auth-param handler cluster)
+ * and it carries NO passkey-shaped field - no 3-byte passkey, no
+ * range-checked 0..999999 value, no numeric-comparison value -
+ * so the seam's production feed cannot be wired at GAP level;
+ * the exact remaining gap is the controller/LM layer below the
+ * GAP auth dispatcher, settleable only by the E4 HCI capture.
+ * The seam semantics are unchanged and fail closed:
+ * fp_passkey_verified() is 0 until the seam is fed. */
 void fp_set_local_passkey(uint32_t passkey);
 uint16_t fp_handle_passkey(const uint8_t *req, uint16_t len,
                            uint8_t *rsp);

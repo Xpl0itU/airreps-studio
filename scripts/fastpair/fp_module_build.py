@@ -86,7 +86,8 @@ def build_module(with_identity, tag):
             ".text.fp_handle_account_key",
             ".text.fp_handle_additional_data",
             ".text.fp_build_service_data", ".text.fp_gatt_enroll",
-            ".text.fp_gatt_unenroll", ".text"))
+            ".text.fp_gatt_unenroll", ".text.fp_gatt_form_node",
+            ".text.fp_adv_acquire", ".text"))
     script = (
         "MEMORY { FP_FLASH (rx) : ORIGIN = %#x, LENGTH = %#x }\n"
         "SECTIONS {\n"

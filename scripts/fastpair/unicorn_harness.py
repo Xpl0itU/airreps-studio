@@ -449,6 +449,51 @@ def main():
     res.check("LRU: the newest key still answers Case 2",
               len(fp.key_pairing(req_last)) == 16)
 
+    # -- P2 (KX item 5): passkey seam fail-closed ----------------------------
+    fp.init()
+    fp.set_addresses()
+    fp.set_enabled(1)
+    fp.set_pairing(1)
+    rsp = fp.key_pairing(make_request(K, salt=b"\x51\x52"))
+    res.check("P2 setup: Case 1 session established with the "
+              "passkey seam unfed", len(rsp) == 16)
+    sk0 = bytearray(sk_block)
+    sk0[1:4] = (0).to_bytes(3, "big")
+    rsp = fp.passkey(aes_enc(K, bytes(sk0)))
+    plain = aes_dec(K, rsp) if rsp else b""
+    res.check("P2: with the seam unfed the provider block carries 0",
+              len(rsp) == 16
+              and int.from_bytes(plain[1:4], "big") == 0)
+    res.check("P2: with the seam unfed fp_passkey_verified() == 0 "
+              "(fail closed)", fp.passkey_verified() == 0)
+
+    # -- P2 (KX item 1): formed-list node -------------------------------------
+    storage = h.alloc(300)
+    node = h.call(syms["fp_gatt_form_node"], storage, 300)
+    res.check("P2: fp_gatt_form_node returns the node",
+              node == storage)
+    res.check("P2: node header spans 0xC0..0xC8 with 9 records",
+              h.rd16(node) == 0xC0 and h.rd16(node + 2) == 0xC8
+              and h.rd32(node + 4) == 9)
+    ptrs = h.rd32(node + 8)
+    rec0 = h.rd32(ptrs)
+    rec1 = h.rd32(ptrs + 4)
+    kbp_uuid = bytes([0xEA, 0x0B, 0x10, 0x32, 0xDE, 0x01, 0xB0, 0x8E,
+                      0x14, 0x48, 0x66, 0x83, 0x34, 0x12, 0x2C, 0xFE])
+    res.check("P2: service declaration record carries the stock "
+              "0x2800 descriptor and the 0xFE2C value",
+              h.rd32(rec0) == 0x0832C201 and h.rd8(rec0 + 5) == 2
+              and h.rd16(rec0 + 8) == 0xFE2C)
+    res.check("P2: Key-based Pairing declaration record (stock "
+              "0x2803 descriptor, 19-byte value: props 0x28, value "
+              "handle 0xC2, 128-bit UUID)",
+              h.rd32(rec1) == 0x0832C191 and h.rd8(rec1 + 5) == 0x13
+              and h.rd8(rec1 + 8) == 0x28
+              and h.rd16(rec1 + 9) == 0xC2
+              and h.rd(rec1 + 11, 16) == kbp_uuid)
+    res.check("P2: short storage refused",
+              h.call(syms["fp_gatt_form_node"], storage, 64) == 0)
+
     # -- GATT enroll (gate 2 surface, quick pair) ------------------------------
     fp.set_enabled(1)
     h.call(syms["fp_gatt_enroll"])
