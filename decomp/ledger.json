@@ -2697,11 +2697,11 @@
  "0x081ccf70": {
   "address": 136105840,
   "c_conversion": {
-   "by": "Task IV",
-   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV Rust quality refactor (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic, 35 comparable, 0 failures, blocks 7/7, 196 B; variant C-semantic, 35 comparable, 0 failures, blocks 7/7, 196 B); unsafe blocks 2 -> 2 (finer scoping; lines inside unsafe fall \u2014 see RESULTS-IV); source is the Task IV refactor of the IR3 Rust port",
-   "source": "src/rust/set_bit_in_register__081ccf70.rs"
+   "source": "src/rust/set_bit_in_register__081ccf70.rs",
+   "proof": "PROMOTE C-semantic: standing restated under Task JU (clearing the JC2 Rust-to-package refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): the file-static _shc carry cell is a stack local passed to the shift helper by pointer (the cell is written only, never read); the edited port holds the current port's freshly measured standing exactly (baseline C-semantic 35/0 7/7; variant C-semantic 35/0 7/7); cand_text 196 -> 182 B; source is the Task JU edit of the standing Rust port",
+   "by": "Task JU",
+   "date": "2026-12-28"
   },
   "caller_count": 1,
   "calls": [
@@ -10421,11 +10421,11 @@
  "0x081d6d98": {
   "address": 136146328,
   "c_conversion": {
-   "by": "Task IR4",
-   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR4 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 3/3, C candidate .text 360 B -> Rust candidate .text 300 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 3/3); entry symbol fn_081d6d98; source is the Rust port of the IJ2 readability rewrite",
-   "source": "src/rust/fn_081d6d98.rs"
+   "source": "src/rust/fn_081d6d98.rs",
+   "proof": "PROMOTE C-semantic: standing restated under Task JU (clearing the JC2 Rust-to-package refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): frame-model fix: the 2048-byte FRAME static is a stack-local MaybeUninit frame, initialised by the entry's volatile zeroing; the edited port holds the current port's freshly measured standing exactly (baseline C-semantic 79/0 3/3; variant C-semantic 79/0 3/3); cand_text 300 -> 256 B; source is the Task JU edit of the standing Rust port",
+   "by": "Task JU",
+   "date": "2026-12-28"
   },
   "caller_count": 1,
   "calls": [
@@ -22423,11 +22423,11 @@
  "0x081e5378": {
   "address": 136205176,
   "c_conversion": {
-   "by": "Task IR4",
-   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR4 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 48 comparable, 0 failures, blocks 7/7, C candidate .text 184 B -> Rust candidate .text 156 B; port holds the standing exactly (baseline 48 comparable, 0 failures, blocks 7/7); entry symbol fn_081e5378; source is the Rust port of the IJ2 readability rewrite",
-   "source": "src/rust/fn_081e5378.rs"
+   "source": "src/rust/fn_081e5378.rs",
+   "proof": "PROMOTE C-semantic: standing restated under Task JU (clearing the JC2 Rust-to-package refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): frame-model fix: the 2048-byte FRAME static is a stack-local MaybeUninit frame, initialised by the entry's volatile zeroing; the edited port holds the current port's freshly measured standing exactly (baseline C-semantic 48/0 7/7; variant C-semantic 48/0 7/7); cand_text 156 -> 158 B; source is the Task JU edit of the standing Rust port",
+   "by": "Task JU",
+   "date": "2026-12-28"
   },
   "caller_count": 1,
   "calls": [
@@ -58687,11 +58687,11 @@
  "0x0821480c": {
   "address": 136398860,
   "c_conversion": {
-   "by": "Task IX",
-   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IX idiom standard v2 (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): v2 restatement holds the current port's freshly measured standing exactly (baseline C-semantic, 131 comparable, 0 failures, blocks 8/8, 64 B; variant C-semantic, 131 comparable, 0 failures, blocks 8/8, 82 B; delta +18 B); lines 41 -> 42, unsafe blocks 1 -> 2, lines inside unsafe 16 -> 4; source is the Task IX v2 restatement of the shipped Rust port (flag-byte table probe)",
-   "source": "src/rust/find_free_slot__0821480c.rs"
+   "source": "src/rust/find_free_slot__0821480c.rs",
+   "proof": "PROMOTE C-semantic: standing restated under Task JU (clearing the JC2 Rust-to-package refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): the FLAG_OFFSETS constant table (was materialised in .rodata) is computed arithmetically from the slot stride; the edited port holds the current port's freshly measured standing exactly (baseline C-semantic 131/0 8/8; variant C-semantic 131/0 8/8); cand_text 82 -> 70 B; source is the Task JU edit of the standing Rust port",
+   "by": "Task JU",
+   "date": "2026-12-28"
   },
   "caller_count": 1,
   "calls": [
@@ -61302,11 +61302,11 @@
  "0x08218d80": {
   "address": 136416640,
   "c_conversion": {
-   "by": "Task IR5",
-   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR5 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 13/13, C candidate .text 148 B -> Rust candidate .text 144 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 13/13); entry symbol fn_08218d80; source is the Rust port of the IJ2 readability rewrite",
-   "source": "src/rust/fn_08218d80.rs"
+   "source": "src/rust/fn_08218d80.rs",
+   "proof": "PROMOTE C-semantic: standing restated under Task JU (clearing the JC2 Rust-to-package refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): frame-model fix: the 2048-byte FRAME static is a stack-local MaybeUninit frame, initialised by the entry's volatile zeroing; the edited port holds the current port's freshly measured standing exactly (baseline C-semantic 79/0 13/13; variant C-semantic 79/0 13/13); cand_text 144 -> 138 B; source is the Task JU edit of the standing Rust port",
+   "by": "Task JU",
+   "date": "2026-12-28"
   },
   "caller_count": 1,
   "calls": [
@@ -79603,11 +79603,11 @@
  "0x08238dbc": {
   "address": 136547772,
   "c_conversion": {
-   "by": "Task IR4",
-   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR4 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 21 comparable, 0 failures, blocks 5/5, C candidate .text 212 B -> Rust candidate .text 216 B; port holds the standing exactly (baseline 21 comparable, 0 failures, blocks 5/5); entry symbol init_record_from__08238dbc; source is the Rust port of the IJ readability rewrite",
-   "source": "src/rust/init_record_from__08238dbc.rs"
+   "source": "src/rust/init_record_from__08238dbc.rs",
+   "proof": "PROMOTE C-semantic: standing restated under Task JU (clearing the JC2 Rust-to-package refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): size restatement for package placement: the eight zero word stores are doubleword stores and the +212/+213 zero bytes are one halfword store (216 -> 212 B, fits the 212 B neighbour gap); the edited port holds the current port's freshly measured standing exactly (baseline C-semantic 21/0 5/5; variant C-semantic 21/0 5/5); cand_text 216 -> 212 B; source is the Task JU edit of the standing Rust port",
+   "by": "Task JU",
+   "date": "2026-12-28"
   },
   "caller_count": 0,
   "calls": [
@@ -81252,11 +81252,11 @@
  "0x0823abf4": {
   "address": 136555508,
   "c_conversion": {
-   "by": "Task IX",
-   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IX idiom standard v2 (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): v2 restatement holds the current port's freshly measured standing exactly (baseline C-semantic, 103 comparable, 0 failures, blocks 9/9, 62 B; variant C-semantic, 103 comparable, 0 failures, blocks 9/9, 98 B; delta +36 B); lines 36 -> 68, unsafe blocks 3 -> 3, lines inside unsafe 3 -> 5; source is the Task IX v2 restatement of the shipped Rust port (lookup)",
-   "source": "src/rust/find_entry_by_key__0823abf4.rs"
+   "source": "src/rust/find_entry_by_key__0823abf4.rs",
+   "proof": "PROMOTE C-semantic: standing restated under Task JU (clearing the JC2 Rust-to-package refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): the KeyTable Iterator::next is #[inline(always)] so the object carries exactly one defined text symbol (the package-path audit's rule); the edited port holds the current port's freshly measured standing exactly (baseline C-semantic 103/0 9/9; variant C-semantic 103/0 9/9); cand_text 98 -> 98 B; source is the Task JU edit of the standing Rust port",
+   "by": "Task JU",
+   "date": "2026-12-28"
   },
   "caller_count": 1,
   "calls": [
@@ -89379,11 +89379,11 @@
  "0x0824511c": {
   "address": 136597788,
   "c_conversion": {
-   "by": "Task IR5",
-   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR5 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 144 B -> Rust candidate .text 128 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol pack_fields_and_send__0824511c; source is the Rust port of the IJ2 readability rewrite",
-   "source": "src/rust/pack_fields_and_send__0824511c.rs"
+   "source": "src/rust/pack_fields_and_send__0824511c.rs",
+   "proof": "PROMOTE C-semantic: standing restated under Task JU (clearing the JC2 Rust-to-package refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): frame-model fix: the 2048-byte FRAME static is a stack-local MaybeUninit frame, initialised by the entry's volatile zeroing; the edited port holds the current port's freshly measured standing exactly (baseline C-semantic 35/0 1/1; variant C-semantic 35/0 1/1); cand_text 128 -> 130 B; source is the Task JU edit of the standing Rust port",
+   "by": "Task JU",
+   "date": "2026-12-28"
   },
   "caller_count": 1,
   "calls": [
@@ -99446,11 +99446,11 @@
  "0x08255668": {
   "address": 136664680,
   "c_conversion": {
-   "by": "Task IR4",
-   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR4 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 104 comparable, 0 failures, blocks 7/7, C candidate .text 216 B -> Rust candidate .text 242 B; port holds the standing exactly (baseline 104 comparable, 0 failures, blocks 7/7); entry symbol fn_08255668; source is the Rust port of the IJ3 readability rewrite",
-   "source": "src/rust/fn_08255668.rs"
+   "source": "src/rust/fn_08255668.rs",
+   "proof": "PROMOTE C-semantic: standing restated under Task JU (clearing the JC2 Rust-to-package refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): size restatement for package placement: the C's two zero stores to frame + 992 / + 996, already cleared by the entry zeroing with no intervening observer, are dropped (242 -> 238 B, fits the 240 B neighbour gap); the edited port holds the current port's freshly measured standing exactly (baseline C-semantic 104/0 7/7; variant C-semantic 104/0 7/7); cand_text 242 -> 238 B; source is the Task JU edit of the standing Rust port",
+   "by": "Task JU",
+   "date": "2026-12-28"
   },
   "caller_count": 1,
   "calls": [
@@ -102223,11 +102223,11 @@
  "0x08258c10": {
   "address": 136678416,
   "c_conversion": {
-   "by": "Task IV2",
-   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 103/0 1/1; variant C-semantic 103/0 1/1); unsafe blocks 1 -> 5, lines inside unsafe 18 -> 20; source is the Task IV batch 2 refactor of the IR3 Rust port",
-   "source": "src/rust/fn_08258c10.rs"
+   "source": "src/rust/fn_08258c10.rs",
+   "proof": "PROMOTE C-semantic: standing restated under Task JU (clearing the JC2 Rust-to-package refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): frame-model fix: the 2048-byte FRAME static is a stack-local MaybeUninit frame, initialised by the entry's volatile zeroing; the edited port holds the current port's freshly measured standing exactly (baseline C-semantic 103/0 1/1; variant C-semantic 103/0 1/1); cand_text 132 -> 114 B; source is the Task JU edit of the standing Rust port",
+   "by": "Task JU",
+   "date": "2026-12-28"
   },
   "caller_count": 1,
   "calls": [
@@ -103355,11 +103355,11 @@
  "0x0825a0fc": {
   "address": 136683772,
   "c_conversion": {
-   "by": "Task IR4",
-   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR4 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 4/4, C candidate .text 160 B -> Rust candidate .text 140 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 4/4); entry symbol fn_0825a0fc; source is the Rust port of the IJ2 readability rewrite",
-   "source": "src/rust/fn_0825a0fc.rs"
+   "source": "src/rust/fn_0825a0fc.rs",
+   "proof": "PROMOTE C-semantic: standing restated under Task JU (clearing the JC2 Rust-to-package refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): frame-model fix: the 2048-byte FRAME static is a stack-local MaybeUninit frame, initialised by the entry's volatile zeroing; the edited port holds the current port's freshly measured standing exactly (baseline C-semantic 103/0 4/4; variant C-semantic 103/0 4/4); cand_text 140 -> 138 B; source is the Task JU edit of the standing Rust port",
+   "by": "Task JU",
+   "date": "2026-12-28"
   },
   "caller_count": 0,
   "calls": [
@@ -107216,11 +107216,11 @@
  "0x0825e0ec": {
   "address": 136700140,
   "c_conversion": {
-   "by": "Task IR4",
-   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR4 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 6/6, C candidate .text 136 B -> Rust candidate .text 152 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 6/6); entry symbol fn_0825e0ec; source is the Rust port of the IJ2 readability rewrite",
-   "source": "src/rust/fn_0825e0ec.rs"
+   "source": "src/rust/fn_0825e0ec.rs",
+   "proof": "PROMOTE C-semantic: standing restated under Task JU (clearing the JC2 Rust-to-package refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): frame-model fix: the 2048-byte FRAME static is a stack-local MaybeUninit frame, initialised by the entry's volatile zeroing; the edited port holds the current port's freshly measured standing exactly (baseline C-semantic 103/0 6/6; variant C-semantic 103/0 6/6); cand_text 152 -> 148 B; source is the Task JU edit of the standing Rust port",
+   "by": "Task JU",
+   "date": "2026-12-28"
   },
   "caller_count": 1,
   "calls": [
@@ -118795,11 +118795,11 @@
  "0x0826eba0": {
   "address": 136768416,
   "c_conversion": {
-   "by": "Task IR5",
-   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR5 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 104 comparable, 0 failures, blocks 7/7, C candidate .text 212 B -> Rust candidate .text 214 B; port holds the standing exactly (baseline 104 comparable, 0 failures, blocks 7/7); entry symbol fn_0826eba0; source is the Rust port of the IJ2 readability rewrite",
-   "source": "src/rust/fn_0826eba0.rs"
+   "source": "src/rust/fn_0826eba0.rs",
+   "proof": "PROMOTE C-semantic: standing restated under Task JU (clearing the JC2 Rust-to-package refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): frame-model fix: the 2048-byte FRAME static is a stack-local MaybeUninit frame, initialised by the entry's volatile zeroing; the edited port holds the current port's freshly measured standing exactly (baseline C-semantic 104/0 7/7; variant C-semantic 104/0 7/7); cand_text 214 -> 212 B; source is the Task JU edit of the standing Rust port",
+   "by": "Task JU",
+   "date": "2026-12-28"
   },
   "caller_count": 1,
   "calls": [
@@ -120175,8 +120175,8 @@
   "c_conversion": {
    "form": "C-semantic",
    "source": "src/rust/fn_08270758.rs",
-   "proof": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the port's private volatile accessor copies replaced by imports from src/rust/shared/mod.rs (#[inline(always)] pub helpers; object audit: entry is the sole defined text symbol). fw_opt_driver_rs formed adjudication holds the fresh baseline exactly: comparable 59 == 59, failures 0, blocks 6/6 (baseline 6/6); variant .text 330 B vs baseline 330 B (delta +0 B).",
-   "by": "Task JD",
+   "proof": "PROMOTE C-semantic: standing restated under Task JU (clearing the JC2 Rust-to-package refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): frame-model fix: the 2048-byte FRAME static is a stack-local MaybeUninit frame, initialised by the entry's volatile zeroing; the edited port holds the current port's freshly measured standing exactly (baseline C-semantic 59/0 6/6; variant C-semantic 59/0 6/6); cand_text 330 -> 322 B; source is the Task JU edit of the standing Rust port",
+   "by": "Task JU",
    "date": "2026-12-28"
   },
   "caller_count": 0,
@@ -123708,11 +123708,11 @@
  "0x08275d20": {
   "address": 136797472,
   "c_conversion": {
-   "by": "Task IV2",
-   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 103/0 9/9; variant C-semantic 103/0 9/9); unsafe blocks 1 -> 9, lines inside unsafe 39 -> 32; source is the Task IV batch 2 refactor of the IR3 Rust port",
-   "source": "src/rust/fn_08275d20.rs"
+   "source": "src/rust/fn_08275d20.rs",
+   "proof": "PROMOTE C-semantic: standing restated under Task JU (clearing the JC2 Rust-to-package refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): frame-model fix: the 2048-byte FRAME static is a stack-local MaybeUninit frame, initialised by the entry's volatile zeroing; the edited port holds the current port's freshly measured standing exactly (baseline C-semantic 103/0 9/9; variant C-semantic 103/0 9/9); cand_text 194 -> 174 B; source is the Task JU edit of the standing Rust port",
+   "by": "Task JU",
+   "date": "2026-12-28"
   },
   "caller_count": 1,
   "calls": [
@@ -137468,8 +137468,8 @@
   "c_conversion": {
    "form": "C-semantic",
    "source": "src/rust/build_descriptor__082883bc.rs",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV3 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 35 comparable, 0 failures, blocks 3/3, 100 B; variant C-semantic, 35 comparable, 0 failures, blocks 3/3, 100 B); unsafe blocks 6 -> 6, unsafe lines 12 -> 12; source is the Task IV3 v2 rewrite of the standing Rust port",
-   "by": "Task IV3",
+   "proof": "PROMOTE C-semantic: standing restated under Task JU (clearing the JC2 Rust-to-package refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): frame-model fix: the 2048-byte FRAME static is a stack-local MaybeUninit frame, initialised by the entry's volatile zeroing; the edited port holds the current port's freshly measured standing exactly (baseline C-semantic 35/0 3/3; variant C-semantic 35/0 3/3); cand_text 100 -> 102 B; source is the Task JU edit of the standing Rust port",
+   "by": "Task JU",
    "date": "2026-12-28"
   },
   "caller_count": 0,
@@ -152239,11 +152239,11 @@
  "0x08299468": {
   "address": 136942696,
   "c_conversion": {
-   "by": "Task IR",
-   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 9/9, C candidate .text 466 B -> Rust candidate .text 468 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 9/9); entry symbol fn_08299468; source is the Rust port of the IJ2 readability rewrite",
-   "source": "src/rust/fn_08299468.rs"
+   "source": "src/rust/fn_08299468.rs",
+   "proof": "PROMOTE C-semantic: standing restated under Task JU (clearing the JC2 Rust-to-package refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): size restatement for package placement: the consecutive-value a130 call runs are stated as ranges (468 -> 430 B, fits the 444 B neighbour gap); the edited port holds the current port's freshly measured standing exactly (baseline C-semantic 35/0 9/9; variant C-semantic 35/0 9/9); cand_text 468 -> 430 B; source is the Task JU edit of the standing Rust port",
+   "by": "Task JU",
+   "date": "2026-12-28"
   },
   "caller_count": 1,
   "calls": [
@@ -152624,11 +152624,11 @@
  "0x0829afd0": {
   "address": 136949712,
   "c_conversion": {
-   "by": "Task IR5",
-   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR5 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 38 comparable, 0 failures, blocks 3/3, C candidate .text 440 B -> Rust candidate .text 376 B; port holds the standing exactly (baseline 38 comparable, 0 failures, blocks 3/3); entry symbol fn_0829afd0; source is the Rust port of the IJ2 readability rewrite",
-   "source": "src/rust/fn_0829afd0.rs"
+   "source": "src/rust/fn_0829afd0.rs",
+   "proof": "PROMOTE C-semantic: standing restated under Task JU (clearing the JC2 Rust-to-package refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): frame-model fix: the 2048-byte FRAME static is a stack-local MaybeUninit frame, initialised by the entry's volatile zeroing; the edited port holds the current port's freshly measured standing exactly (baseline C-semantic 38/0 3/3; variant C-semantic 38/0 3/3); cand_text 376 -> 352 B; source is the Task JU edit of the standing Rust port",
+   "by": "Task JU",
+   "date": "2026-12-28"
   },
   "caller_count": 1,
   "calls": [
@@ -197274,8 +197274,8 @@
   "c_conversion": {
    "form": "C-semantic",
    "source": "src/rust/drain_callbacks__082e28c4.rs",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV3 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 28 comparable, 0 failures, blocks 7/7, 90 B; variant C-semantic, 28 comparable, 0 failures, blocks 7/7, 90 B); unsafe blocks 3 -> 3, unsafe lines 3 -> 3; source is the Task IV3 v2 rewrite of the standing Rust port",
-   "by": "Task IV3",
+   "proof": "PROMOTE C-semantic: standing restated under Task JU (clearing the JC2 Rust-to-package refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): the SLOT_OFFSETS constant table (was materialised in .rodata) is computed arithmetically (296 + 4*i); the edited port holds the current port's freshly measured standing exactly (baseline C-semantic 28/0 7/7; variant C-semantic 28/0 7/7); cand_text 90 -> 72 B; source is the Task JU edit of the standing Rust port",
+   "by": "Task JU",
    "date": "2026-12-28"
   },
   "caller_count": 1,
@@ -201633,8 +201633,8 @@
   "c_conversion": {
    "form": "C-semantic",
    "source": "src/rust/init_buffer_descriptor__082ee9f8.rs",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV3 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 30 comparable, 0 failures, blocks 9/9, 58 B; variant C-semantic, 30 comparable, 0 failures, blocks 9/9, 92 B); unsafe blocks 1 -> 2, unsafe lines 10 -> 2; source is the Task IV3 v2 rewrite of the standing Rust port",
-   "by": "Task IV3",
+   "proof": "PROMOTE C-semantic: standing restated under Task JU (clearing the JC2 Rust-to-package refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): the ZERO_WORDS constant table (was materialised in .rodata) is computed arithmetically (16 + 4*i); the edited port holds the current port's freshly measured standing exactly (baseline C-semantic 30/0 9/9; variant C-semantic 30/0 9/9); cand_text 92 -> 62 B; source is the Task JU edit of the standing Rust port",
+   "by": "Task JU",
    "date": "2026-12-28"
   },
   "caller_count": 1,
@@ -206624,11 +206624,11 @@
  "0x08306348": {
   "address": 137388872,
   "c_conversion": {
-   "by": "Task IR4",
-   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR4 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 100 B -> Rust candidate .text 98 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_08306348; source is the Rust port of the IJ2 readability rewrite",
-   "source": "src/rust/fn_08306348.rs"
+   "source": "src/rust/fn_08306348.rs",
+   "proof": "PROMOTE C-semantic: standing restated under Task JU (clearing the JC2 Rust-to-package refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): frame-model fix: the 2048-byte FRAME static is a stack-local MaybeUninit frame, initialised by the entry's volatile zeroing; the edited port holds the current port's freshly measured standing exactly (baseline C-semantic 35/0 1/1; variant C-semantic 35/0 1/1); cand_text 98 -> 86 B; source is the Task JU edit of the standing Rust port",
+   "by": "Task JU",
+   "date": "2026-12-28"
   },
   "caller_count": 1,
   "calls": [
