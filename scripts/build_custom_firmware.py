@@ -118,23 +118,26 @@ import nvdm_assemble as nv  # noqa: E402
 import rofs_build as rb  # noqa: E402
 import unpack_tb  # noqa: E402
 
-TAG_SUFFIX = ".CUSTOM.v3"
+TAG_SUFFIX = ".CUSTOM.v4"
 CHIP = "AB1571AM_Earbuds"
 STATUS_LINE = "Emulator-verified — not tested on real hardware."
 
 # Per-model build parameters. tag_suffix is per model: the suffix
-# counts the model's own custom-build generations — S865/S705 are
-# at v3, S605 at v2 (its first custom build was v1). The v3/v2
+# counts the model's own custom-build generations — S865 is at v4,
+# S705 at v3, S605 at v2 (its first custom build was v1). The v3/v2
 # generation adds the (S) stem-swipe volume memory port (§15.4) and the
-# adopted ULTRA v1.7.0 chime set. The manifest's top-level
-# tagSuffix records the founding models' suffix (TAG_SUFFIX); each
+# adopted ULTRA v1.7.0 chime set. The v4 generation (S865 only) is
+# the first build from the completed full-census C tree with the
+# readability-rewrite programme applied; S705/S605 are not rebuilt
+# in this generation. The manifest's top-level
+# tagSuffix records the lead generation's suffix (TAG_SUFFIX); each
 # model entry's versionTag is the authoritative tag the UI renders.
 MODELS = {
     "865": {
         "model_name": "S865",
         "model_id": "pro3-v7-tb",
         "entry_id": "s865-865.10-custom",
-        "tag_suffix": ".CUSTOM.v3",
+        "tag_suffix": ".CUSTOM.v4",
         "nvdm_records": 320,
     },
     "705": {
@@ -164,7 +167,7 @@ CHANGES = [
         "title": "Built from source in this repo",
         "items": [
             "The CM4 application segment is compiled and linked by the whole-segment source build (decomp/tools/build_segment.py, baseline \"custom\") from the STOCK firmware image and the decompiled source tree — promoted functions as source, the feature changes as native source forms of the functions they modify, and MagicPairing compiled from C. It is not a stock or ULTRA binary with patches applied, and no ULTRA package is opened at any point in the build.",
-            "Bytes the decompilation has not promoted yet are carried as byte-exact residue from the stock image (S865: 999 functions are byte-identical source; S705: the four feature functions are source, the rest is residue — its census of 11,493 functions is landed, its promotion tranche has not run; S605: the four feature functions are source, the rest is residue — its census of 11,631 functions is landed, its promotion tranche has not run). Residue is identical to stock by construction, and the build's provenance report accounts for every byte.",
+            "Bytes the decompilation has not promoted yet are carried as byte-exact residue from the stock image (S865: the full-census conversion programme is landed — 7,238 of its 11,228 active functions are in C as source, the readability-rewrite programme included, the rest is residue; S705: the four feature functions are source, the rest is residue — its census of 11,493 functions is landed, its promotion tranche has not run; S605: the four feature functions are source, the rest is residue — its census of 11,631 functions is landed, its promotion tranche has not run). Residue is identical to stock by construction, and the build's provenance report accounts for every byte.",
             "DSP0 is byte-identical to stock. NVDM and ROFS are assembled by our own builders (decomp/tools/nvdm_assemble.py, decomp/tools/rofs_build.py) from the stock segments plus source-defined data and the adopted ULTRA chime data — see the chime/prompt section below.",
         ],
     },
