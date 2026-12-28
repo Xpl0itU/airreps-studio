@@ -1,0 +1,26 @@
+[
+ {
+  "address": "0x082d17e0",
+  "size": 82,
+  "source": "src/app/082d/claim_object_init_fields__082d17e0.c",
+  "symbol": "claim_object_init_fields__082d17e0",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij3",
+  "fp_hard": false,
+  "src_sha256": "bb7880a1c1b58a2911f7d3b5f9db5e542bdc52b6983f21f9395ebc8a9170f14f",
+  "rs_symbol": "claim_object_init_fields__082d17e0"
+ },
+ {
+  "address": "0x081d7d6e",
+  "size": 1402,
+  "source": "src/app/081d/return_first_arg_2.c",
+  "symbol": "return_first_arg_2",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij",
+  "fp_hard": false,
+  "src_sha256": "cd093fab11f7f6cee7d156605cfc5546a1cef34aeba3eb4b5757465c6d6176c4",
+  "rs_symbol": "return_first_arg_2__081d7d6e"
+ }
+]

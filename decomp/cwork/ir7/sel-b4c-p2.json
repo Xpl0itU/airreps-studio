@@ -1,0 +1,14 @@
+[
+ {
+  "address": "0x082d4d18",
+  "size": 42,
+  "source": "src/app/082d/init_fixed_struct_links.c",
+  "symbol": "init_fixed_struct_links",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij2",
+  "fp_hard": false,
+  "src_sha256": "ae74b3158bb20ee3bdd8b8fee7c74dccedb81145b734b56ef6f1a2922e71a92b",
+  "rs_symbol": "init_fixed_struct_links__082d4d18"
+ }
+]

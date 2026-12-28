@@ -1,0 +1,32 @@
+{
+ "0x082d17e0": {
+  "symbol": "claim_object_init_fields__082d17e0",
+  "understanding": "full",
+  "unsafe_blocks": 5,
+  "file": "claim_object_init_fields__082d17e0.rs"
+ },
+ "0x081d7d6e": {
+  "symbol": "return_first_arg_2__081d7d6e",
+  "understanding": "full",
+  "unsafe_blocks": 0,
+  "file": "return_first_arg_2__081d7d6e.rs"
+ },
+ "0x0825a4d0": {
+  "symbol": "fn_0825a4d0",
+  "understanding": "partial",
+  "unsafe_blocks": 4,
+  "file": "fn_0825a4d0.rs"
+ },
+ "0x08219bf4": {
+  "symbol": "fn_08219bf4",
+  "understanding": "partial",
+  "unsafe_blocks": 2,
+  "file": "fn_08219bf4.rs"
+ },
+ "0x082d4d18": {
+  "symbol": "init_fixed_struct_links__082d4d18",
+  "understanding": "full",
+  "unsafe_blocks": 0,
+  "file": "init_fixed_struct_links__082d4d18.rs"
+ }
+}
