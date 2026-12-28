@@ -198,6 +198,12 @@ pub struct RunOpts {
     pub observe_s0: bool,
     pub entry_regs_addr: Option<u32>,
     pub it_arms: HashSet<u32>,
+    /// Task IU: count instructions executed at in-span
+    /// addresses (see Ctx::insns). Default false; only the
+    /// "pair"/"pair_batch" jobs' opt-in "count" flag sets
+    /// it, via formed::run_pair_counted. No other job kind
+    /// is affected.
+    pub count: bool,
 }
 
 #[derive(Clone, Debug)]
@@ -259,6 +265,17 @@ struct Ctx {
     /// instance restores their pristine bytes at the end of
     /// the run. Unused on the fresh path.
     img_dirty: Vec<u32>,
+    /// Task IU: instruction counting (only when RunOpts::
+    /// count). insns increments once per code-hook firing
+    /// that the hook itself classifies as an executed
+    /// in-span instruction (the branch that sets `prev`):
+    /// abstracted callee targets, the return sentinel and
+    /// out-of-span stub pages never reach that branch, so
+    /// the metric is exactly "instructions executed at
+    /// addresses inside [span_lo, span_hi)". Observational
+    /// only — the hook's behaviour is unchanged.
+    count: bool,
+    insns: u64,
 }
 
 /// Record the image-window pages covered by a host-side
@@ -431,6 +448,9 @@ fn install_vma_hooks(uc: &mut Unicorn<Ctx>, with_env: bool) -> Result<(), RunErr
                                 .ok();
                         }
                     }
+                }
+                if uc.get_data().count {
+                    uc.get_data_mut().insns += 1;
                 }
                 uc.get_data_mut().prev = Some(address);
                 return;
@@ -811,6 +831,8 @@ fn build_vma_pool(image: &[u8], with_env: bool, tag: u64) -> Option<VmaPool> {
         extra_maps: Vec::new(),
         host_img: Vec::new(),
         img_dirty: Vec::new(),
+        count: false,
+        insns: 0,
     };
     let mut uc = Unicorn::new_with_data(Arch::ARM, Mode::THUMB | Mode::MCLASS, ctx).ok()?;
     install_vma_hooks(&mut uc, with_env).ok()?;
@@ -883,6 +905,8 @@ impl VmaPool {
             d.extra_maps.clear();
             d.host_img.clear();
             d.img_dirty.clear();
+            d.count = opts.count;
+            d.insns = 0;
         }
         // RAM windows (Task GS items 2+3): the buffers ARE
         // the guest windows. On a (case, zero_ram) change
@@ -995,6 +1019,9 @@ impl VmaPool {
                 Some(&self.bufs),
             ))
         };
+        if opts.count {
+            LAST_COUNT.with(|c| c.set(Some(self.uc.get_data().insns)));
+        }
         // Task GS item 4 (write-tracked reset): restore
         // exactly the pages the snapshot diffed against the
         // fill -- the run's whole dirty set, host-side
@@ -1158,6 +1185,51 @@ pub fn run_vma(
                    zero_ram, opts, None)
 }
 
+std::thread_local! {
+    /// Task IU: the in-span instruction count of the most
+    /// recent counted run ON THIS THREAD, set by the pooled
+    /// and fresh paths at the end of a run whose opts.count
+    /// was set. run_vma_counted clears it before the run
+    /// and reads it immediately after, on the same thread,
+    /// so parallel pair_batch workers never cross-read.
+    static LAST_COUNT: std::cell::Cell<Option<u64>> =
+        const { std::cell::Cell::new(None) };
+}
+
+/// run_vma_filled with instruction counting forced on:
+/// returns the run's result and its in-span executed-
+/// instruction count (None when the run produced no
+/// snapshot — an errored side has no meaningful total).
+/// The original-side cache is deliberately NOT used here:
+/// a cached snapshot carries no execution to count, and
+/// re-execution is deterministic, so the snapshot (and
+/// therefore every verdict built on it) is the same one
+/// the cached path returns.
+#[allow(clippy::too_many_arguments)]
+pub fn run_vma_counted(
+    image: &[u8],
+    code: &[u8],
+    addr: u32,
+    regs_in: &[u32; 13],
+    scratch_in: &[u8],
+    case: u32,
+    zero_ram: bool,
+    opts: &RunOpts,
+    fills_in: Option<&[std::sync::Arc<Vec<u8>>; 3]>,
+) -> (Result<Snap, RunErr>, Option<u64>) {
+    let mut o = opts.clone();
+    o.count = true;
+    LAST_COUNT.with(|c| c.set(None));
+    let res = run_vma_filled(image, code, addr, regs_in, scratch_in,
+                             case, zero_ram, &o, fills_in);
+    let n = if res.is_ok() {
+        LAST_COUNT.with(|c| c.get())
+    } else {
+        None
+    };
+    (res, n)
+}
+
 /// The fresh-instance implementation behind run_vma_filled:
 /// one new Unicorn instance per run, discarded after. As
 /// run_vma, with the RAM-window fills supplied by the
@@ -1196,6 +1268,8 @@ fn run_vma_fresh(
         extra_maps: Vec::new(),
         host_img: Vec::new(),
         img_dirty: Vec::new(),
+        count: opts.count,
+        insns: 0,
     };
     let mut uc = Unicorn::new_with_data(Arch::ARM, Mode::THUMB | Mode::MCLASS, ctx)
         .map_err(|e| RunErr::Fault(err_str(&e)))?;
@@ -1274,6 +1348,9 @@ fn run_vma_fresh(
     }
     if pc != VMA_SENTINEL {
         return Err(RunErr::DidNotReturn);
+    }
+    if opts.count {
+        LAST_COUNT.with(|c| c.set(Some(uc.get_data().insns)));
     }
 
     Ok(take_snapshot(&mut uc, &fills, case, zero_ram, opts.observe_s0, None))

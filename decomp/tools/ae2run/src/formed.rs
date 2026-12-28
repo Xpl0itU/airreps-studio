@@ -15,7 +15,7 @@
 //! nonreturn/{cand error}.
 
 use crate::compare::{err_text, frame_delta_explains, mem_entries, mem_equal, py_str_list};
-use crate::runner::{run_vma_filled, run_vma_orig_cached, RunOpts, RAM_WINDOWS};
+use crate::runner::{run_vma_counted, run_vma_filled, run_vma_orig_cached, RunOpts, Snap, RAM_WINDOWS};
 
 pub struct PairResult {
     pub status: String,
@@ -56,6 +56,65 @@ pub fn run_pair(
             }
         }
     };
+    compare_snaps(o, c, c_opts, frame_relativize)
+}
+
+/// Task IU: run_pair with per-side executed-instruction
+/// counts (runner::run_vma_counted). The compare is the
+/// same compare_snaps; the original side re-executes
+/// instead of reading the snapshot cache (a cache hit has
+/// no execution to count; re-execution is deterministic,
+/// so the snapshot — and the verdict — is identical).
+/// Counts are None for a side that produced no snapshot.
+#[allow(clippy::too_many_arguments)]
+pub fn run_pair_counted(
+    image: &[u8],
+    orig: &[u8],
+    cand: &[u8],
+    addr: u32,
+    regs: &[u32; 13],
+    scratch: &[u8],
+    case: u32,
+    o_opts: &RunOpts,
+    c_opts: &RunOpts,
+    frame_relativize: bool,
+) -> (PairResult, Option<u64>, Option<u64>) {
+    let fills: [std::sync::Arc<Vec<u8>>; 3] =
+        RAM_WINDOWS.map(|(wb, ws)| crate::cover::wincache::window(wb, ws, case));
+    let (o, o_n) = match run_vma_counted(image, orig, addr, regs, scratch, case, false, o_opts, Some(&fills)) {
+        (Ok(s), n) => (s, n),
+        (Err(e), _) => {
+            return (
+                PairResult {
+                    status: "skip".to_string(),
+                    detail: err_text(&e),
+                },
+                None,
+                None,
+            )
+        }
+    };
+    let (c, c_n) = match run_vma_counted(image, cand, addr, regs, scratch, case, false, c_opts, Some(&fills)) {
+        (Ok(s), n) => (s, n),
+        (Err(e), _) => {
+            return (
+                PairResult {
+                    status: "nonreturn".to_string(),
+                    detail: err_text(&e),
+                },
+                o_n,
+                None,
+            )
+        }
+    };
+    (compare_snaps(o, c, c_opts, frame_relativize), o_n, c_n)
+}
+
+/// The run_case compare shared by run_pair and
+/// run_pair_counted: r0 + r4–r11, SP, and non-stack
+/// memory, strict, with the optional frame-relativization
+/// rule.
+fn compare_snaps(o: Snap, mut c: Snap, c_opts: &RunOpts, frame_relativize: bool) -> PairResult {
     // Task HM item 2: candidate frame-base alignment —
     // the candidate ran with its entry SP shifted (see
     // pair_opts in main.rs); normalise its exit SP back

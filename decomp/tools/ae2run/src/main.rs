@@ -270,6 +270,7 @@ fn pair_opts(job: &Value) -> (RunOpts, RunOpts) {
             .and_then(|v| v.as_u64())
             .map(|x| x as u32),
         it_arms: HashSet::new(),
+        count: false,
     };
     let mut o_opts = base.clone();
     o_opts.it_arms = arms("it_arms_orig");
@@ -344,6 +345,27 @@ fn run_pair_job(image: &[u8], job: &Value) -> Value {
         });
     }
     let (o_opts, c_opts) = pair_opts(job);
+    let frame_relativize = job
+        .get("frame_relativize")
+        .and_then(|v| v.as_bool())
+        .unwrap_or(false);
+    let case = job.get("case").and_then(|v| v.as_u64()).unwrap_or(0) as u32;
+    // Task IU: opt-in instruction counting ("count": true).
+    // Absent/false = the production path, byte-identical.
+    if job.get("count").and_then(|v| v.as_bool()).unwrap_or(false) {
+        let (res, o_n, c_n) = formed::run_pair_counted(
+            image, &orig, &cand, addr, &regs, &scratch, case, &o_opts,
+            &c_opts, frame_relativize,
+        );
+        return json!({
+            "id": job.get("id").cloned().unwrap_or(Value::Null),
+            "status": res.status,
+            "detail": res.detail,
+            "o_insns": o_n,
+            "c_insns": c_n,
+            "elapsed_ms": t0.elapsed().as_secs_f64() * 1000.0,
+        });
+    }
     let res = formed::run_pair(
         image,
         &orig,
@@ -351,12 +373,10 @@ fn run_pair_job(image: &[u8], job: &Value) -> Value {
         addr,
         &regs,
         &scratch,
-        job.get("case").and_then(|v| v.as_u64()).unwrap_or(0) as u32,
+        case,
         &o_opts,
         &c_opts,
-        job.get("frame_relativize")
-            .and_then(|v| v.as_bool())
-            .unwrap_or(false),
+        frame_relativize,
     );
     json!({
         "id": job.get("id").cloned().unwrap_or(Value::Null),
@@ -403,6 +423,8 @@ fn run_pair_batch_job(image: &[u8], job: &Value) -> Value {
         let pokes = c.get("pokes").map(|_| parse_pokes(c.get("pokes")));
         parsed.push((regs, scratch, case, pokes));
     }
+    // Task IU: opt-in instruction counting ("count": true).
+    let count = job.get("count").and_then(|v| v.as_bool()).unwrap_or(false);
     let results = crate::mt::run_indexed(parsed.len(), crate::mt::jobs_par(), |i| {
         let (regs, scratch, case, pokes) = &parsed[i];
         if scratch.len() > 0x10000 {
@@ -418,6 +440,14 @@ fn run_pair_batch_job(image: &[u8], job: &Value) -> Value {
             }
             None => (o_opts.clone(), c_opts.clone()),
         };
+        if count {
+            let (res, o_n, c_n) = formed::run_pair_counted(
+                image, &orig, &cand, addr, regs, scratch, *case, &oo, &co,
+                frame_relativize,
+            );
+            return json!({"status": res.status, "detail": res.detail,
+                          "o_insns": o_n, "c_insns": c_n});
+        }
         let res = formed::run_pair(
             image, &orig, &cand, addr, regs, scratch, *case, &oo, &co,
             frame_relativize,
@@ -481,6 +511,7 @@ fn run_job(image: &[u8], job: &Value) -> Value {
             .and_then(|v| v.as_u64())
             .map(|x| x as u32),
         it_arms: HashSet::new(),
+        count: false,
     };
     let _ = &mut base;
     let arms = |key: &str| -> HashSet<u32> {
