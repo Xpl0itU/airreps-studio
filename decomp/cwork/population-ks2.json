@@ -1,0 +1,1 @@
+{"functions":[{"address":"0x082f2278","census_row":true,"origin":"Task FM","prior":{"probe_semantic_build":"gcc13@-Os","probe_source":"cwork/dp/func_082f2278__082f2278.c"},"size":2822},{"address":"0x082e31bc","census_row":true,"origin":"Task FH","prior":{"probe_semantic_build":"gcc13@-Os","probe_source":"cwork/dp/func_082e31bc__082e31bc.c"},"size":2466}]}
