@@ -79,6 +79,8 @@ export function FailedScreen({
     aftermath === "incomplete" ||
     (!failure.stopped && asksToReconnect(failure.error));
   const goOn = connected && !(needsNewLink && session.id === run.link.sessionId);
+  // Which version is on it is known when only the restart failed: it needs the update once more.
+  const showVersion = aftermath === "unknown" && !RESTART_FAILED.test(errorKey);
   const reported = run.after?.version;
   const statement = (text: MessageKey) => {
     if (aftermath !== "unknown" || !goOn) return t(text);
@@ -145,8 +147,8 @@ export function FailedScreen({
             {t(run.family === "bluetrum" ? "fw.fail.otherFile" : "fw.ready.otherVersion")}
           </Button>
         ) : goOn ? (
-          <Button variant="primary" size="lg" className="w-full" onClick={aftermath === "unknown" ? onStatus : onAgain}>
-            {t(aftermath === "unknown" ? "fw.fail.showVersion" : failure.canContinue || sameSide ? "fw.continue" : "common.tryAgain")}
+          <Button variant="primary" size="lg" className="w-full" onClick={showVersion ? onStatus : onAgain}>
+            {t(showVersion ? "fw.fail.showVersion" : failure.canContinue || sameSide ? "fw.continue" : "common.tryAgain")}
           </Button>
         ) : (
           <Button

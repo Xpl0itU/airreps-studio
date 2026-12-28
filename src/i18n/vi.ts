@@ -2605,7 +2605,7 @@ export const VI: Dictionary = {
   "fw.huilian.tuningUnsure":
     "Một lần cập nhật trước đó đã bị gián đoạn. Ở trạng thái này, bên tai nghe này không thể cho biết bản hiệu chỉnh từ nhà máy. Trình duyệt này có bản sao của một bản hiệu chỉnh từ nhà máy, nhưng không có gì cho thấy bản đó là của bên tai nghe này, nên Studio không dùng. Nếu bạn đã bắt đầu lần cập nhật đó trong trình duyệt khác hoặc trên máy tính khác, hãy hoàn tất ở đó. Nếu bạn hoàn tất ở đây, bên tai nghe này sẽ dùng bản hiệu chỉnh trong tệp.",
   "fw.huilian.onlyAsked":
-    "Tai nghe đang kết nối vẫn đang chờ một bản cập nhật. Studio đã yêu cầu bên này chờ, nhưng sau đó không ghi gì vào tai nghe. Đặt bên này vào hộp sạc trong vài giây để khởi động lại.",
+    "Tai nghe đang kết nối vẫn đang chờ một bản cập nhật. Studio đã yêu cầu bên này chờ, nhưng sau đó không ghi gì vào tai nghe. Để cả hai tai nghe ở ngoài hộp sạc và cài lại đúng phiên bản đó.",
   "fw.huilian.tuningNotThere":
     "Studio không tìm thấy bản hiệu chỉnh từ nhà máy trên tai nghe này. Tai nghe sẽ dùng bản hiệu chỉnh trong tệp.",
   "fw.huilian.dropTuning":
@@ -3282,13 +3282,13 @@ export const VI: Dictionary = {
   "flash.hl.checkFailed.both":
     "Bản cập nhật trên tai nghe không qua được kiểm tra. Tai nghe có thể không khởi động bình thường cho đến khi cập nhật xong. Để cả hai tai nghe ở ngoài hộp sạc, kết nối lại rồi cài lại đúng tệp đó.",
   "flash.hl.notRestarted.left":
-    "Bản cập nhật đã được ghi vào tai nghe trái và đã qua kiểm tra, nhưng Studio không khởi động lại được bên này. Đặt bên này vào hộp sạc và đóng nắp trong 5 giây. Sau đó lấy ra, kết nối lại và kiểm tra phiên bản.",
+    "Bản cập nhật đã được ghi vào tai nghe trái và đã qua kiểm tra, nhưng Studio không khởi động lại được bên này. Bên này có thể không khởi động bình thường cho đến khi cập nhật xong. Để cả hai tai nghe ở ngoài hộp sạc, kết nối lại rồi cài lại đúng tệp đó.",
   "flash.hl.notRestarted.right":
-    "Bản cập nhật đã được ghi vào tai nghe phải và đã qua kiểm tra, nhưng Studio không khởi động lại được bên này. Đặt bên này vào hộp sạc và đóng nắp trong 5 giây. Sau đó lấy ra, kết nối lại và kiểm tra phiên bản.",
+    "Bản cập nhật đã được ghi vào tai nghe phải và đã qua kiểm tra, nhưng Studio không khởi động lại được bên này. Bên này có thể không khởi động bình thường cho đến khi cập nhật xong. Để cả hai tai nghe ở ngoài hộp sạc, kết nối lại rồi cài lại đúng tệp đó.",
   "flash.hl.notRestarted.connected":
-    "Bản cập nhật đã được ghi vào tai nghe đang kết nối và đã qua kiểm tra, nhưng Studio không khởi động lại được bên này. Đặt bên này vào hộp sạc và đóng nắp trong 5 giây. Sau đó lấy ra, kết nối lại và kiểm tra phiên bản.",
+    "Bản cập nhật đã được ghi vào tai nghe đang kết nối và đã qua kiểm tra, nhưng Studio không khởi động lại được bên này. Bên này có thể không khởi động bình thường cho đến khi cập nhật xong. Để cả hai tai nghe ở ngoài hộp sạc, kết nối lại rồi cài lại đúng tệp đó.",
   "flash.hl.notRestarted.both":
-    "Bản cập nhật đã được ghi vào cả hai tai nghe và đã qua kiểm tra, nhưng Studio không khởi động lại được tai nghe. Đặt cả hai tai nghe vào hộp sạc và đóng nắp trong 5 giây. Sau đó lấy cả hai ra, kết nối lại và kiểm tra phiên bản.",
+    "Bản cập nhật đã được ghi vào cả hai tai nghe và đã qua kiểm tra, nhưng Studio không khởi động lại được tai nghe. Tai nghe có thể không khởi động bình thường cho đến khi cập nhật xong. Để cả hai tai nghe ở ngoài hộp sạc, kết nối lại rồi cài lại đúng tệp đó.",
   "flash.hl.otherDevice":
     "Tai nghe cũng đang kết nối với một điện thoại hoặc máy tính khác nên không chấp nhận cập nhật. Chưa ghi gì vào tai nghe. Ngắt kết nối tai nghe trên thiết bị đó rồi thử lại.",
   "flash.hl.finishLow":
