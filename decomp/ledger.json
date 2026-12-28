@@ -2979,11 +2979,11 @@
  "0x081cd39c": {
   "address": 136106908,
   "c_conversion": {
-   "by": "Task IT",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE (restated) \u2014 Task IT clean-name migration: entry symbol hw_channel_kick_wait_clear__081cd39c renamed to hw_channel_kick_wait_clear; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it/it-rows.jsonl). Form unchanged.",
-   "source": "src/app/081c/hw_channel_kick_wait_clear.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 11 comparable, 0 failures, blocks 3/3, C candidate .text 56 B -> Rust candidate .text 74 B; port holds the standing exactly (baseline 11 comparable, 0 failures, blocks 3/3); entry symbol hw_channel_kick_wait_clear__081cd39c; source is the Rust port of the IJ4 readability rewrite",
+   "source": "src/rust/hw_channel_kick_wait_clear__081cd39c.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -7840,11 +7840,11 @@
  "0x081d26bc": {
   "address": 136128188,
   "c_conversion": {
-   "by": "Task IJ4",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ4 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 134 comparable, 0 failures, blocks 12/12, candidate .text 584 -> 592 B; rewrite holds the standing exactly (baseline 134 comparable, 0 failures, blocks 12/12)",
-   "source": "src/app/081d/app_fn_081d26bc.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 134 comparable, 0 failures, blocks 12/12, C candidate .text 592 B -> Rust candidate .text 634 B; port holds the standing exactly (baseline 134 comparable, 0 failures, blocks 12/12); entry symbol fn_081d26bc; source is the Rust port of the IJ4 readability rewrite",
+   "source": "src/rust/fn_081d26bc.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -9906,11 +9906,11 @@
  "0x081d5cf0": {
   "address": 136142064,
   "c_conversion": {
-   "by": "Task IJ3",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 56 comparable, 0 failures, blocks 5/5, candidate .text 228 -> 188 B; rewrite holds the standing exactly (baseline 56 comparable, 0 failures, blocks 5/5)",
-   "source": "src/app/081d/app_fn_081d5cf0.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 56 comparable, 0 failures, blocks 5/5, C candidate .text 188 B -> Rust candidate .text 184 B; port holds the standing exactly (baseline 56 comparable, 0 failures, blocks 5/5); entry symbol fn_081d5cf0; source is the Rust port of the IJ3 readability rewrite",
+   "source": "src/rust/fn_081d5cf0.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -10212,11 +10212,11 @@
  "0x081d6a90": {
   "address": 136145552,
   "c_conversion": {
-   "by": "Task IJ4",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ4 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 314 -> 276 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1)",
-   "source": "src/app/081d/app_fn_081d6a90.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 276 B -> Rust candidate .text 286 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081d6a90; source is the Rust port of the IJ4 readability rewrite",
+   "source": "src/rust/fn_081d6a90.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -10710,11 +10710,11 @@
  "0x081d7228": {
   "address": 136147496,
   "c_conversion": {
-   "by": "Task IT",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE (restated) \u2014 Task IT clean-name migration: entry symbol set_register_field_from_arg__081d7228 renamed to set_register_field_from_arg; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it/it-rows.jsonl). Form unchanged.",
-   "source": "src/app/081d/set_register_field_from_arg.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 3/3, C candidate .text 44 B -> Rust candidate .text 46 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 3/3); entry symbol set_register_field_from_arg__081d7228; source is the Rust port of the IJ3 readability rewrite",
+   "source": "src/rust/set_register_field_from_arg__081d7228.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -10918,11 +10918,11 @@
  "0x081d7460": {
   "address": 136148064,
   "c_conversion": {
-   "by": "Task IJ",
-   "date": "2026-12-27",
+   "by": "Task IR6",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 88 -> 58 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1)",
-   "source": "src/app/081d/app_fn_081d7460.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 58 B -> Rust candidate .text 60 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081d7460; source is the Rust port of the IJ readability rewrite",
+   "source": "src/rust/fn_081d7460.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -23733,11 +23733,11 @@
  "0x081e6378": {
   "address": 136209272,
   "c_conversion": {
-   "by": "Task IJ",
-   "date": "2026-12-27",
+   "by": "Task IR6",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (driver route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 8/8, candidate .text 124 -> 124 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 8/8)",
-   "source": "src/app/081e/app_fn_081e6378.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 8/8, C candidate .text 124 B -> Rust candidate .text 162 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 8/8); entry symbol fn_081e6378; source is the Rust port of the IJ readability rewrite",
+   "source": "src/rust/fn_081e6378.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -27760,11 +27760,11 @@
  "0x081ec024": {
   "address": 136232996,
   "c_conversion": {
-   "by": "Task IT",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE (restated) \u2014 Task IT clean-name migration: entry symbol list_find_node_by_probe__081ec024 renamed to list_find_node_by_probe; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it/it-rows.jsonl). Form unchanged.",
-   "source": "src/app/081e/list_find_node_by_probe.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 8/8, C candidate .text 42 B -> Rust candidate .text 64 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 8/8); entry symbol list_find_node_by_probe__081ec024; source is the Rust port of the IJ4 readability rewrite",
+   "source": "src/rust/list_find_node_by_probe__081ec024.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -31511,11 +31511,11 @@
  "0x081f061c": {
   "address": 136250908,
   "c_conversion": {
-   "by": "Task IJ2",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ2 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 38 comparable, 0 failures, blocks 9/9, candidate .text 132 -> 88 B; rewrite holds the standing exactly (baseline 38 comparable, 0 failures, blocks 9/9)",
-   "source": "src/app/081f/app_fn_081f061c.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 38 comparable, 0 failures, blocks 9/9, C candidate .text 88 B -> Rust candidate .text 90 B; port holds the standing exactly (baseline 38 comparable, 0 failures, blocks 9/9); entry symbol fn_081f061c; source is the Rust port of the IJ2 readability rewrite",
+   "source": "src/rust/fn_081f061c.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -33658,11 +33658,11 @@
  "0x081f46e4": {
   "address": 136267492,
   "c_conversion": {
-   "by": "Task IS",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_081f46e4 -> get_buffer_write_one_byte_header__081f46e4 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 35 comparable, 0 failures, blocks 6/6, candidate .text 56 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/081f/get_buffer_write_one_byte_header__081f46e4.c.",
-   "source": "src/app/081f/get_buffer_write_one_byte_header__081f46e4.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 6/6, C candidate .text 56 B -> Rust candidate .text 90 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 6/6); entry symbol get_buffer_write_one_byte_header__081f46e4; source is the Rust port of the IJ4 readability rewrite",
+   "source": "src/rust/get_buffer_write_one_byte_header__081f46e4.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -37366,11 +37366,11 @@
  "0x081f8d70": {
   "address": 136285552,
   "c_conversion": {
-   "by": "Task IS",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_081f8d70 -> record_key_accept_check__081f8d70 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 94 comparable, 0 failures, blocks 16/16, candidate .text 116 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/081f/record_key_accept_check__081f8d70.c.",
-   "source": "src/app/081f/record_key_accept_check__081f8d70.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 94 comparable, 0 failures, blocks 16/16, C candidate .text 116 B -> Rust candidate .text 130 B; port holds the standing exactly (baseline 94 comparable, 0 failures, blocks 16/16); entry symbol record_key_accept_check__081f8d70; source is the Rust port of the IJ2 readability rewrite",
+   "source": "src/rust/record_key_accept_check__081f8d70.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -40932,11 +40932,11 @@
  "0x081fcb3c": {
   "address": 136301372,
   "c_conversion": {
-   "by": "Task IT",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE (restated) \u2014 Task IT clean-name migration: entry symbol find_nearest_entry_above__081fcb3c renamed to find_nearest_entry_above; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it/it-rows.jsonl). Form unchanged.",
-   "source": "src/app/081f/find_nearest_entry_above.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 9/9, C candidate .text 56 B -> Rust candidate .text 76 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 9/9); entry symbol find_nearest_entry_above__081fcb3c; source is the Rust port of the IJ4 readability rewrite",
+   "source": "src/rust/find_nearest_entry_above__081fcb3c.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -53543,11 +53543,11 @@
  "0x0820e3c4": {
   "address": 136373188,
   "c_conversion": {
-   "by": "Task IJ3",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 8/8, candidate .text 152 -> 104 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 8/8)",
-   "source": "src/app/0820/app_fn_0820e3c4.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 8/8, C candidate .text 104 B -> Rust candidate .text 120 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 8/8); entry symbol fn_0820e3c4; source is the Rust port of the IJ3 readability rewrite",
+   "source": "src/rust/fn_0820e3c4.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -56954,11 +56954,11 @@
  "0x082128a4": {
   "address": 136390820,
   "c_conversion": {
-   "by": "Task IJ3",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 108 comparable, 0 failures, blocks 9/9, candidate .text 212 -> 204 B; rewrite holds the standing exactly (baseline 108 comparable, 0 failures, blocks 9/9)",
-   "source": "src/app/0821/app_fn_082128a4.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 108 comparable, 0 failures, blocks 9/9, C candidate .text 204 B -> Rust candidate .text 230 B; port holds the standing exactly (baseline 108 comparable, 0 failures, blocks 9/9); entry symbol fn_082128a4; source is the Rust port of the IJ3 readability rewrite",
+   "source": "src/rust/fn_082128a4.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -57684,11 +57684,11 @@
  "0x082131d4": {
   "address": 136393172,
   "c_conversion": {
-   "by": "Task IS",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082131d4 -> table_find_word_entry__082131d4 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 113 comparable, 0 failures, blocks 6/6, candidate .text 80 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0821/table_find_word_entry__082131d4.c.",
-   "source": "src/app/0821/table_find_word_entry__082131d4.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 113 comparable, 0 failures, blocks 6/6, C candidate .text 80 B -> Rust candidate .text 62 B; port holds the standing exactly (baseline 113 comparable, 0 failures, blocks 6/6); entry symbol table_find_word_entry__082131d4; source is the Rust port of the IJ4 readability rewrite",
+   "source": "src/rust/table_find_word_entry__082131d4.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -59148,11 +59148,11 @@
  "0x082155ec": {
   "address": 136402412,
   "c_conversion": {
-   "by": "Task IJ4",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ4 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 3/3, candidate .text 116 -> 80 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 3/3)",
-   "source": "src/app/0821/app_fn_082155ec.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 3/3, C candidate .text 80 B -> Rust candidate .text 94 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 3/3); entry symbol fn_082155ec; source is the Rust port of the IJ4 readability rewrite",
+   "source": "src/rust/fn_082155ec.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -61180,11 +61180,11 @@
  "0x08218c38": {
   "address": 136416312,
   "c_conversion": {
-   "by": "Task IJ2",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ2 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 55 comparable, 0 failures, blocks 1/1, candidate .text 120 -> 80 B; rewrite holds the standing exactly (baseline 55 comparable, 0 failures, blocks 1/1)",
-   "source": "src/app/0821/app_fn_08218c38.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 55 comparable, 0 failures, blocks 1/1, C candidate .text 80 B -> Rust candidate .text 102 B; port holds the standing exactly (baseline 55 comparable, 0 failures, blocks 1/1); entry symbol fn_08218c38; source is the Rust port of the IJ2 readability rewrite",
+   "source": "src/rust/fn_08218c38.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -66799,11 +66799,11 @@
  "0x082207cc": {
   "address": 136447948,
   "c_conversion": {
-   "by": "Task IJ3",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 79 comparable, 0 failures, blocks 1/1, candidate .text 104 -> 96 B; rewrite holds the standing exactly (baseline 79 comparable, 0 failures, blocks 1/1)",
-   "source": "src/app/0822/app_fn_082207cc.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 1/1, C candidate .text 96 B -> Rust candidate .text 114 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 1/1); entry symbol fn_082207cc; source is the Rust port of the IJ3 readability rewrite",
+   "source": "src/rust/fn_082207cc.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -77424,11 +77424,11 @@
  "0x08236162": {
   "address": 136536418,
   "c_conversion": {
-   "by": "Task IJ3",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 4/4, candidate .text 122 -> 128 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 4/4)",
-   "source": "src/app/0823/app_fn_08236162.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 4/4, C candidate .text 128 B -> Rust candidate .text 128 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 4/4); entry symbol fn_08236162; source is the Rust port of the IJ3 readability rewrite",
+   "source": "src/rust/fn_08236162.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -77929,11 +77929,11 @@
  "0x082369f8": {
   "address": 136538616,
   "c_conversion": {
-   "by": "Task IJ4",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ4 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 4/4, candidate .text 152 -> 148 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 4/4)",
-   "source": "src/app/0823/app_fn_082369f8.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 4/4, C candidate .text 148 B -> Rust candidate .text 176 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 4/4); entry symbol fn_082369f8; source is the Rust port of the IJ4 readability rewrite",
+   "source": "src/rust/fn_082369f8.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -79180,11 +79180,11 @@
  "0x082383c8": {
   "address": 136545224,
   "c_conversion": {
-   "by": "Task IT",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE (restated) \u2014 Task IT clean-name migration: entry symbol header_check_map_byte_outputs__082383c8 renamed to header_check_map_byte_outputs; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it/it-rows.jsonl). Form unchanged.",
-   "source": "src/app/0823/header_check_map_byte_outputs.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 33 comparable, 0 failures, blocks 10/10, C candidate .text 64 B -> Rust candidate .text 64 B; port holds the standing exactly (baseline 33 comparable, 0 failures, blocks 10/10); entry symbol header_check_map_byte_outputs__082383c8; source is the Rust port of the IJ4 readability rewrite",
+   "source": "src/rust/header_check_map_byte_outputs__082383c8.rs"
   },
   "caller_count": 0,
   "calls": [],
@@ -83803,11 +83803,11 @@
  "0x0823e438": {
   "address": 136569912,
   "c_conversion": {
-   "by": "Task IJ3",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 106 comparable, 0 failures, blocks 10/10, candidate .text 220 -> 212 B; rewrite holds the standing exactly (baseline 106 comparable, 0 failures, blocks 10/10)",
-   "source": "src/app/0823/app_fn_0823e438.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 106 comparable, 0 failures, blocks 10/10, C candidate .text 212 B -> Rust candidate .text 210 B; port holds the standing exactly (baseline 106 comparable, 0 failures, blocks 10/10); entry symbol fn_0823e438; source is the Rust port of the IJ3 readability rewrite",
+   "source": "src/rust/fn_0823e438.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -89331,11 +89331,11 @@
  "0x08245044": {
   "address": 136597572,
   "c_conversion": {
-   "by": "Task IJ4",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ4 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 29 comparable, 0 failures, blocks 4/4, candidate .text 104 -> 102 B; rewrite holds the standing exactly (baseline 29 comparable, 0 failures, blocks 4/4)",
-   "source": "src/app/0824/app_fn_08245044.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 29 comparable, 0 failures, blocks 4/4, C candidate .text 102 B -> Rust candidate .text 96 B; port holds the standing exactly (baseline 29 comparable, 0 failures, blocks 4/4); entry symbol fn_08245044; source is the Rust port of the IJ4 readability rewrite",
+   "source": "src/rust/fn_08245044.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -89671,11 +89671,11 @@
  "0x082454dc": {
   "address": 136598748,
   "c_conversion": {
-   "by": "Task IT",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE (restated) \u2014 Task IT clean-name migration: entry symbol stride_record_fields_fill__082454dc renamed to stride_record_fields_fill; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it/it-rows.jsonl). Form unchanged.",
-   "source": "src/app/0824/stride_record_fields_fill.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 38 comparable, 0 failures, blocks 6/6, C candidate .text 144 B -> Rust candidate .text 180 B; port holds the standing exactly (baseline 38 comparable, 0 failures, blocks 6/6); entry symbol stride_record_fields_fill__082454dc; source is the Rust port of the IJ readability rewrite",
+   "source": "src/rust/stride_record_fields_fill__082454dc.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -92110,11 +92110,11 @@
  "0x08248f90": {
   "address": 136613776,
   "c_conversion": {
-   "by": "Task IJ3",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 80 comparable, 0 failures, blocks 3/3, candidate .text 116 -> 108 B; rewrite holds the standing exactly (baseline 80 comparable, 0 failures, blocks 3/3)",
-   "source": "src/app/0824/app_fn_08248f90.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 80 comparable, 0 failures, blocks 3/3, C candidate .text 108 B -> Rust candidate .text 124 B; port holds the standing exactly (baseline 80 comparable, 0 failures, blocks 3/3); entry symbol fn_08248f90; source is the Rust port of the IJ3 readability rewrite",
+   "source": "src/rust/fn_08248f90.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -93487,11 +93487,11 @@
  "0x0824b828": {
   "address": 136624168,
   "c_conversion": {
-   "by": "Task IS",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_0824b828 -> nvkey_f082_write_0x55__0824b828 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 103 comparable, 0 failures, blocks 1/1, candidate .text 80 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0824/nvkey_f082_write_0x55__0824b828.c.",
-   "source": "src/app/0824/nvkey_f082_write_0x55__0824b828.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, C candidate .text 80 B -> Rust candidate .text 144 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1); entry symbol nvkey_f082_write_0x55__0824b828; source is the Rust port of the IJ readability rewrite",
+   "source": "src/rust/nvkey_f082_write_0x55__0824b828.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -96467,11 +96467,11 @@
  "0x08251160": {
   "address": 136647008,
   "c_conversion": {
-   "by": "Task IJ4",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ4 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 79 comparable, 0 failures, blocks 3/3, candidate .text 116 -> 116 B; rewrite holds the standing exactly (baseline 79 comparable, 0 failures, blocks 3/3)",
-   "source": "src/app/0825/app_fn_08251160.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 3/3, C candidate .text 116 B -> Rust candidate .text 120 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 3/3); entry symbol fn_08251160; source is the Rust port of the IJ4 readability rewrite",
+   "source": "src/rust/fn_08251160.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -96995,11 +96995,11 @@
  "0x08251f08": {
   "address": 136650504,
   "c_conversion": {
-   "by": "Task IJ2",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ2 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 104 comparable, 0 failures, blocks 9/9, candidate .text 156 -> 76 B; rewrite holds the standing exactly (baseline 104 comparable, 0 failures, blocks 9/9)",
-   "source": "src/app/0825/app_fn_08251f08.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 104 comparable, 0 failures, blocks 9/9, C candidate .text 76 B -> Rust candidate .text 100 B; port holds the standing exactly (baseline 104 comparable, 0 failures, blocks 9/9); entry symbol fn_08251f08; source is the Rust port of the IJ2 readability rewrite",
+   "source": "src/rust/fn_08251f08.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -100051,11 +100051,11 @@
  "0x0825644c": {
   "address": 136668236,
   "c_conversion": {
-   "by": "Task IJ2",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ2 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 3/3, candidate .text 112 -> 72 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 3/3)",
-   "source": "src/app/0825/app_fn_0825644c.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 3/3, C candidate .text 72 B -> Rust candidate .text 80 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 3/3); entry symbol fn_0825644c; source is the Rust port of the IJ2 readability rewrite",
+   "source": "src/rust/fn_0825644c.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -119974,11 +119974,11 @@
  "0x082704d0": {
   "address": 136774864,
   "c_conversion": {
-   "by": "Task IJ4",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ4 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 4/4, candidate .text 108 -> 108 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 4/4)",
-   "source": "src/app/0827/app_fn_082704d0.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 4/4, C candidate .text 108 B -> Rust candidate .text 118 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 4/4); entry symbol fn_082704d0; source is the Rust port of the IJ4 readability rewrite",
+   "source": "src/rust/fn_082704d0.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -126483,11 +126483,11 @@
  "0x0827923c": {
   "address": 136811068,
   "c_conversion": {
-   "by": "Task IJ",
-   "date": "2026-12-27",
+   "by": "Task IR6",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 79 comparable, 0 failures, blocks 5/5, candidate .text 140 -> 108 B; rewrite holds the standing exactly (baseline 79 comparable, 0 failures, blocks 5/5)",
-   "source": "src/app/0827/app_fn_0827923c.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 5/5, C candidate .text 108 B -> Rust candidate .text 104 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 5/5); entry symbol fn_0827923c; source is the Rust port of the IJ readability rewrite",
+   "source": "src/rust/fn_0827923c.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -126808,11 +126808,11 @@
  "0x08279960": {
   "address": 136812896,
   "c_conversion": {
-   "by": "Task IS",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename, mechanics-proof record): entry symbol renamed fn_08279960 -> bt_packet_fill_and_timer_arm__08279960 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 29 comparable, 0 failures, blocks 13/13, candidate .text 264 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged; caller baselines re-gated clean (RESULTS-IS.md). Source moved to src/app/0827/bt_packet_fill_and_timer_arm__08279960.c.",
-   "source": "src/app/0827/bt_packet_fill_and_timer_arm__08279960.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 29 comparable, 0 failures, blocks 13/13, C candidate .text 264 B -> Rust candidate .text 286 B; port holds the standing exactly (baseline 29 comparable, 0 failures, blocks 13/13); entry symbol bt_packet_fill_and_timer_arm__08279960; source is the Rust port of the IJ4 readability rewrite",
+   "source": "src/rust/bt_packet_fill_and_timer_arm__08279960.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -132551,11 +132551,11 @@
  "0x082821ec": {
   "address": 136847852,
   "c_conversion": {
-   "by": "Task IJ4",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ4 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 9/9, candidate .text 136 -> 100 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 9/9)",
-   "source": "src/app/0828/app_fn_082821ec.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 9/9, C candidate .text 100 B -> Rust candidate .text 98 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 9/9); entry symbol fn_082821ec; source is the Rust port of the IJ4 readability rewrite",
+   "source": "src/rust/fn_082821ec.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -134371,11 +134371,11 @@
  "0x08283940": {
   "address": 136853824,
   "c_conversion": {
-   "by": "Task IJ",
-   "date": "2026-12-27",
+   "by": "Task IR6",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 58 comparable, 0 failures, blocks 8/8, candidate .text 200 -> 160 B; rewrite holds the standing exactly (baseline 58 comparable, 0 failures, blocks 8/8)",
-   "source": "src/app/0828/app_fn_08283940.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 58 comparable, 0 failures, blocks 8/8, C candidate .text 160 B -> Rust candidate .text 188 B; port holds the standing exactly (baseline 58 comparable, 0 failures, blocks 8/8); entry symbol fn_08283940; source is the Rust port of the IJ readability rewrite",
+   "source": "src/rust/fn_08283940.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -139686,11 +139686,11 @@
  "0x0828b230": {
   "address": 136884784,
   "c_conversion": {
-   "by": "Task IJ3",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 79 comparable, 0 failures, blocks 1/1, candidate .text 128 -> 124 B; rewrite holds the standing exactly (baseline 79 comparable, 0 failures, blocks 1/1)",
-   "source": "src/app/0828/app_fn_0828b230.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 1/1, C candidate .text 124 B -> Rust candidate .text 140 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 1/1); entry symbol fn_0828b230; source is the Rust port of the IJ3 readability rewrite",
+   "source": "src/rust/fn_0828b230.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -139956,11 +139956,11 @@
  "0x0828b604": {
   "address": 136885764,
   "c_conversion": {
-   "by": "Task IJ3",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 88 comparable, 0 failures, blocks 11/11, candidate .text 288 -> 224 B; rewrite holds the standing exactly (baseline 88 comparable, 0 failures, blocks 11/11)",
-   "source": "src/app/0828/app_fn_0828b604.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 88 comparable, 0 failures, blocks 11/11, C candidate .text 224 B -> Rust candidate .text 242 B; port holds the standing exactly (baseline 88 comparable, 0 failures, blocks 11/11); entry symbol fn_0828b604; source is the Rust port of the IJ3 readability rewrite",
+   "source": "src/rust/fn_0828b604.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -154038,11 +154038,11 @@
  "0x0829cc48": {
   "address": 136957000,
   "c_conversion": {
-   "by": "Task IJ4",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ4 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 29 comparable, 0 failures, blocks 3/3, candidate .text 140 -> 104 B; rewrite holds the standing exactly (baseline 29 comparable, 0 failures, blocks 3/3)",
-   "source": "src/app/0829/app_fn_0829cc48.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 29 comparable, 0 failures, blocks 3/3, C candidate .text 104 B -> Rust candidate .text 124 B; port holds the standing exactly (baseline 29 comparable, 0 failures, blocks 3/3); entry symbol fn_0829cc48; source is the Rust port of the IJ4 readability rewrite",
+   "source": "src/rust/fn_0829cc48.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -154277,11 +154277,11 @@
  "0x0829cfa8": {
   "address": 136957864,
   "c_conversion": {
-   "by": "Task IS",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_0829cfa8 -> buffer_append_trailer_fields__0829cfa8 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 35 comparable, 0 failures, blocks 3/3, candidate .text 76 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/0829/buffer_append_trailer_fields__0829cfa8.c.",
-   "source": "src/app/0829/buffer_append_trailer_fields__0829cfa8.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 3/3, C candidate .text 76 B -> Rust candidate .text 82 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 3/3); entry symbol buffer_append_trailer_fields__0829cfa8; source is the Rust port of the IJ3 readability rewrite",
+   "source": "src/rust/buffer_append_trailer_fields__0829cfa8.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -159003,11 +159003,11 @@
  "0x082a2698": {
   "address": 136980120,
   "c_conversion": {
-   "by": "Task IJ2",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ2 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 37 comparable, 0 failures, blocks 12/12, candidate .text 218 -> 118 B; rewrite holds the standing exactly (baseline 37 comparable, 0 failures, blocks 12/12)",
-   "source": "src/app/082a/app_fn_082a2698.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 37 comparable, 0 failures, blocks 12/12, C candidate .text 118 B -> Rust candidate .text 122 B; port holds the standing exactly (baseline 37 comparable, 0 failures, blocks 12/12); entry symbol fn_082a2698; source is the Rust port of the IJ2 readability rewrite",
+   "source": "src/rust/fn_082a2698.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -161341,11 +161341,11 @@
  "0x082a5ab0": {
   "address": 136993456,
   "c_conversion": {
-   "by": "Task IJ2",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ2 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 36 comparable, 0 failures, blocks 7/7, candidate .text 128 -> 92 B; rewrite holds the standing exactly (baseline 36 comparable, 0 failures, blocks 7/7)",
-   "source": "src/app/082a/app_fn_082a5ab0.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 36 comparable, 0 failures, blocks 7/7, C candidate .text 92 B -> Rust candidate .text 92 B; port holds the standing exactly (baseline 36 comparable, 0 failures, blocks 7/7); entry symbol fn_082a5ab0; source is the Rust port of the IJ2 readability rewrite",
+   "source": "src/rust/fn_082a5ab0.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -174959,11 +174959,11 @@
  "0x082b7c4c": {
   "address": 137067596,
   "c_conversion": {
-   "by": "Task IT",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE (restated) \u2014 Task IT clean-name migration: entry symbol record_field_product_sum__082b7c4c renamed to record_field_product_sum; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it/it-rows.jsonl). Form unchanged.",
-   "source": "src/app/082b/record_field_product_sum.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 4/4, C candidate .text 44 B -> Rust candidate .text 52 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 4/4); entry symbol record_field_product_sum__082b7c4c; source is the Rust port of the IJ3 readability rewrite",
+   "source": "src/rust/record_field_product_sum__082b7c4c.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -176682,11 +176682,11 @@
  "0x082ba988": {
   "address": 137079176,
   "c_conversion": {
-   "by": "Task IJ3",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, candidate .text 140 -> 112 B; rewrite holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1)",
-   "source": "src/app/082b/app_fn_082ba988.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 112 B -> Rust candidate .text 88 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol fn_082ba988; source is the Rust port of the IJ3 readability rewrite",
+   "source": "src/rust/fn_082ba988.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -180509,11 +180509,11 @@
  "0x082c0948": {
   "address": 137103688,
   "c_conversion": {
-   "by": "Task IJ4",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ4 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 21 comparable, 0 failures, blocks 25/25, candidate .text 240 -> 208 B; rewrite holds the standing exactly (baseline 21 comparable, 0 failures, blocks 25/25)",
-   "source": "src/app/082c/app_fn_082c0948.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 21 comparable, 0 failures, blocks 25/25, C candidate .text 208 B -> Rust candidate .text 208 B; port holds the standing exactly (baseline 21 comparable, 0 failures, blocks 25/25); entry symbol apply_base_record_bitmask__082c0948; source is the Rust port of the IJ4 readability rewrite",
+   "source": "src/rust/apply_base_record_bitmask__082c0948.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -181627,11 +181627,11 @@
  "0x082c3820": {
   "address": 137115680,
   "c_conversion": {
-   "by": "Task IJ",
-   "date": "2026-12-27",
+   "by": "Task IR6",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 112 -> 100 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1)",
-   "source": "src/app/082c/app_fn_082c3820.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 100 B -> Rust candidate .text 106 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_082c3820; source is the Rust port of the IJ readability rewrite",
+   "source": "src/rust/fn_082c3820.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -183022,11 +183022,11 @@
  "0x082c7ce8": {
   "address": 137133288,
   "c_conversion": {
-   "by": "Task IJ",
-   "date": "2026-12-27",
+   "by": "Task IR6",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 79 comparable, 0 failures, blocks 10/10, candidate .text 260 -> 244 B; rewrite holds the standing exactly (baseline 79 comparable, 0 failures, blocks 10/10)",
-   "source": "src/app/082c/app_fn_082c7ce8.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 10/10, C candidate .text 244 B -> Rust candidate .text 288 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 10/10); entry symbol fn_082c7ce8; source is the Rust port of the IJ readability rewrite",
+   "source": "src/rust/fn_082c7ce8.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -187314,11 +187314,11 @@
  "0x082d09dc": {
   "address": 137169372,
   "c_conversion": {
-   "by": "Task IJ3",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 7/7, candidate .text 196 -> 160 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 7/7)",
-   "source": "src/app/082d/app_fn_082d09dc.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 7/7, C candidate .text 160 B -> Rust candidate .text 170 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 7/7); entry symbol fn_082d09dc; source is the Rust port of the IJ3 readability rewrite",
+   "source": "src/rust/fn_082d09dc.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -191182,11 +191182,11 @@
  "0x082d49f8": {
   "address": 137185784,
   "c_conversion": {
-   "by": "Task IS",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (gcc13@-Os formed chain via fw_opt_driver.py, Task IS entry rename): entry symbol renamed fn_082d49f8 -> write_record_tail_fields__082d49f8 under the Task IS naming standard (descriptive__<addr>, pattern class; evidence in RESULTS-IS.md and decomp/cwork/is/decisions.json). Rename is an exact hold: baseline and renamed variant both C-semantic, 21 comparable, 0 failures, blocks 1/1, candidate .text 52 B both. Callers bind by ext_<addr> (cprobe ABI) and are unchanged. Source moved to src/app/082d/write_record_tail_fields__082d49f8.c.",
-   "source": "src/app/082d/write_record_tail_fields__082d49f8.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 21 comparable, 0 failures, blocks 1/1, C candidate .text 52 B -> Rust candidate .text 66 B; port holds the standing exactly (baseline 21 comparable, 0 failures, blocks 1/1); entry symbol write_record_tail_fields__082d49f8; source is the Rust port of the IJ3 readability rewrite",
+   "source": "src/rust/write_record_tail_fields__082d49f8.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -191205,11 +191205,11 @@
  "0x082d4a34": {
   "address": 137185844,
   "c_conversion": {
-   "by": "Task IJ2",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ2 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 22 comparable, 0 failures, blocks 7/7, candidate .text 124 -> 88 B; rewrite holds the standing exactly (baseline 22 comparable, 0 failures, blocks 7/7)",
-   "source": "src/app/082d/app_fn_082d4a34.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 22 comparable, 0 failures, blocks 7/7, C candidate .text 88 B -> Rust candidate .text 98 B; port holds the standing exactly (baseline 22 comparable, 0 failures, blocks 7/7); entry symbol fn_082d4a34; source is the Rust port of the IJ2 readability rewrite",
+   "source": "src/rust/fn_082d4a34.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -192127,11 +192127,11 @@
  "0x082d5760": {
   "address": 137189216,
   "c_conversion": {
-   "by": "Task IJ3",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 140 -> 112 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1)",
-   "source": "src/app/082d/app_fn_082d5760.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 112 B -> Rust candidate .text 82 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_082d5760; source is the Rust port of the IJ3 readability rewrite",
+   "source": "src/rust/fn_082d5760.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -193326,11 +193326,11 @@
  "0x082d901c": {
   "address": 137203740,
   "c_conversion": {
-   "by": "Task IJ3",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 29 comparable, 0 failures, blocks 1/1, candidate .text 88 -> 36 B; rewrite holds the standing exactly (baseline 29 comparable, 0 failures, blocks 1/1)",
-   "source": "src/app/082d/app_fn_082d901c.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 29 comparable, 0 failures, blocks 1/1, C candidate .text 36 B -> Rust candidate .text 46 B; port holds the standing exactly (baseline 29 comparable, 0 failures, blocks 1/1); entry symbol fn_082d901c; source is the Rust port of the IJ3 readability rewrite",
+   "source": "src/rust/fn_082d901c.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -195040,11 +195040,11 @@
  "0x082ddf38": {
   "address": 137223992,
   "c_conversion": {
-   "by": "Task IT",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE (restated) \u2014 Task IT clean-name migration: entry symbol init_pointer_table_slots__082ddf38 renamed to init_pointer_table_slots; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it/it-rows.jsonl). Form unchanged.",
-   "source": "src/app/082d/init_pointer_table_slots.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 52 B -> Rust candidate .text 50 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol init_pointer_table_slots__082ddf38; source is the Rust port of the IJ4 readability rewrite",
+   "source": "src/rust/init_pointer_table_slots__082ddf38.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -195370,11 +195370,11 @@
  "0x082de568": {
   "address": 137225576,
   "c_conversion": {
-   "by": "Task IJ2",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ2 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, candidate .text 212 -> 180 B; rewrite holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1)",
-   "source": "src/app/082d/app_fn_082de568.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 180 B -> Rust candidate .text 150 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol fn_082de568; source is the Rust port of the IJ2 readability rewrite",
+   "source": "src/rust/fn_082de568.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -200168,11 +200168,11 @@
  "0x082e8c66": {
   "address": 137268326,
   "c_conversion": {
-   "by": "Task IT",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE (restated) \u2014 Task IT clean-name migration: entry symbol copy_strided_word_pairs__082e8c66 renamed to copy_strided_word_pairs; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it/it-rows.jsonl). Form unchanged.",
-   "source": "src/app/082e/copy_strided_word_pairs.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 7 comparable, 0 failures, blocks 4/4, C candidate .text 38 B -> Rust candidate .text 52 B; port holds the standing exactly (baseline 7 comparable, 0 failures, blocks 4/4); entry symbol copy_strided_word_pairs__082e8c66; source is the Rust port of the IJ4 readability rewrite",
+   "source": "src/rust/copy_strided_word_pairs__082e8c66.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -203506,11 +203506,11 @@
  "0x082fcbe4": {
   "address": 137350116,
   "c_conversion": {
-   "by": "Task IJ2",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ2 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 128 -> 124 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1)",
-   "source": "src/app/082f/app_fn_082fcbe4.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 124 B -> Rust candidate .text 138 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_082fcbe4; source is the Rust port of the IJ2 readability rewrite",
+   "source": "src/rust/fn_082fcbe4.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -204016,11 +204016,11 @@
  "0x082fd580": {
   "address": 137352576,
   "c_conversion": {
-   "by": "Task IJ2",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ2 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 45 comparable, 0 failures, blocks 5/5, candidate .text 128 -> 124 B; rewrite holds the standing exactly (baseline 45 comparable, 0 failures, blocks 5/5)",
-   "source": "src/app/082f/app_fn_082fd580.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 45 comparable, 0 failures, blocks 5/5, C candidate .text 124 B -> Rust candidate .text 128 B; port holds the standing exactly (baseline 45 comparable, 0 failures, blocks 5/5); entry symbol fn_082fd580; source is the Rust port of the IJ2 readability rewrite",
+   "source": "src/rust/fn_082fd580.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -253009,11 +253009,11 @@
  "0x083445d8": {
   "address": 137643480,
   "c_conversion": {
-   "by": "Task IT",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE (restated) \u2014 Task IT clean-name migration: entry symbol ring_buffer_push_word__083445d8 renamed to ring_buffer_push_word; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it/it-rows.jsonl). Form unchanged.",
-   "source": "src/app/0834/ring_buffer_push_word.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 36 comparable, 0 failures, blocks 6/6, C candidate .text 46 B -> Rust candidate .text 46 B; port holds the standing exactly (baseline 36 comparable, 0 failures, blocks 6/6); entry symbol ring_buffer_push_word__083445d8; source is the Rust port of the IJ3 readability rewrite",
+   "source": "src/rust/ring_buffer_push_word__083445d8.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -255140,11 +255140,11 @@
  "0x08346874": {
   "address": 137652340,
   "c_conversion": {
-   "by": "Task IJ3",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 7/7, candidate .text 216 -> 192 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 7/7)",
-   "source": "src/app/0834/app_fn_08346874.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 7/7, C candidate .text 192 B -> Rust candidate .text 214 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 7/7); entry symbol fn_08346874; source is the Rust port of the IJ3 readability rewrite",
+   "source": "src/rust/fn_08346874.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -257154,11 +257154,11 @@
  "0x0834ab7c": {
   "address": 137669500,
   "c_conversion": {
-   "by": "Task IJ4",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ4 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 3/3, candidate .text 130 -> 122 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 3/3)",
-   "source": "src/app/0834/app_fn_0834ab7c.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 3/3, C candidate .text 122 B -> Rust candidate .text 132 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 3/3); entry symbol fn_0834ab7c; source is the Rust port of the IJ4 readability rewrite",
+   "source": "src/rust/fn_0834ab7c.rs"
   },
   "caller_count": 2,
   "calls": [
@@ -260583,11 +260583,11 @@
  "0x08353534": {
   "address": 137704756,
   "c_conversion": {
-   "by": "Task IJ2",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ2 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 72 comparable, 0 failures, blocks 8/8, candidate .text 248 -> 208 B; rewrite holds the standing exactly (baseline 72 comparable, 0 failures, blocks 8/8)",
-   "source": "src/app/0835/app_fn_08353534.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 72 comparable, 0 failures, blocks 8/8, C candidate .text 208 B -> Rust candidate .text 188 B; port holds the standing exactly (baseline 72 comparable, 0 failures, blocks 8/8); entry symbol fn_08353534; source is the Rust port of the IJ2 readability rewrite",
+   "source": "src/rust/fn_08353534.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -269905,11 +269905,11 @@
  "0x08363000": {
   "address": 137768960,
   "c_conversion": {
-   "by": "Task IJ4",
+   "by": "Task IR6",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ4 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 22 comparable, 0 failures, blocks 3/3, candidate .text 320 -> 276 B; rewrite holds the standing exactly (baseline 22 comparable, 0 failures, blocks 3/3)",
-   "source": "src/app/0836/app_fn_08363000.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 22 comparable, 0 failures, blocks 3/3, C candidate .text 276 B -> Rust candidate .text 258 B; port holds the standing exactly (baseline 22 comparable, 0 failures, blocks 3/3); entry symbol copy_record_fields__08363000; source is the Rust port of the IJ4 readability rewrite",
+   "source": "src/rust/copy_record_fields__08363000.rs"
   },
   "caller_count": 1,
   "calls": [
