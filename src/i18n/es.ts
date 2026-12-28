@@ -4502,7 +4502,7 @@ export const ES: Dictionary = {
     "Para quienes asienten y su iPhone no lo reconoce. Prueba un auricular cada vez y deja el otro en el estuche.",
   "lab.nod.upright": "Corrección vertical",
   "lab.nod.uprightHelp":
-    "Los auriculares detectan cómo están colocados en el oído y corrigen el movimiento. Se aplica a los dos. Si los gestos de asentir funcionan peor, desactívalo y ajusta un ángulo.",
+    "Pruébala solo si no funciona ningún ángulo. Los auriculares detectan entonces cómo están colocados en el oído y corrigen el movimiento. Se aplica a los dos.",
   "lab.nod.formula": "Corrección",
   "lab.nod.offHelp":
     "Solo cuentan los ángulos de abajo. Con 0°, el iPhone recibe el movimiento de tu cabeza sin cambios.",
@@ -4513,7 +4513,7 @@ export const ES: Dictionary = {
     "Funcionó en un auricular derecho y falló en el izquierdo. No necesita ningún ángulo.",
   "lab.nod.angle": "Ángulo de cada auricular",
   "lab.nod.angleHelp":
-    "Para un auricular al que no le ayude la corrección de arriba. Primero desactívala. Imagina un reloj delante de tu cara. ¿En qué línea funciona el gesto de asentir sin ella? De 12:30 a 6:30 es +15°, de 10:30 a 4:30 es −45°.",
+    "Empieza por aquí, con la corrección de arriba desactivada. Imagina un reloj delante de tu cara. ¿En qué línea funciona hoy el gesto de asentir? De 12:30 a 6:30 es +15°, de 10:30 a 4:30 es −45°. Un usuario necesitó −35° en el izquierdo y +15° en el derecho.",
   "lab.nod.line": "de {from} a {to}",
   "lab.nod.toZero": "Poner a 0°",
   "lab.nod.forgets": "Los auriculares olvidan esto en el estuche.",

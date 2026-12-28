@@ -4385,7 +4385,7 @@ export const VI: Dictionary = {
     "Dành cho người có iPhone không nhận ra cử chỉ gật đầu. Hãy thử từng bên tai nghe và để bên kia trong hộp sạc.",
   "lab.nod.upright": "Chỉnh theo phương thẳng đứng",
   "lab.nod.uprightHelp":
-    "Tai nghe tự xác định vị trí của mình trong tai và chỉnh lại chuyển động. Mục này áp dụng cho cả hai bên. Nếu gật đầu được nhận kém hơn, hãy tắt đi và đặt góc.",
+    "Chỉ thử mục này nếu không góc nào có tác dụng. Khi đó tai nghe tự xác định vị trí của mình trong tai và chỉnh lại chuyển động. Mục này áp dụng cho cả hai bên.",
   "lab.nod.formula": "Cách chỉnh",
   "lab.nod.offHelp":
     "Chỉ các góc bên dưới có tác dụng. Ở 0°, iPhone nhận nguyên chuyển động đầu của bạn.",
@@ -4396,7 +4396,7 @@ export const VI: Dictionary = {
     "Cách này có tác dụng với một tai nghe bên phải, nhưng không có tác dụng với bên trái. Không cần đặt góc.",
   "lab.nod.angle": "Góc cho từng bên tai nghe",
   "lab.nod.angleHelp":
-    "Dành cho bên tai nghe mà mục chỉnh ở trên không giúp được. Trước tiên hãy tắt mục đó. Hãy hình dung một chiếc đồng hồ trước mặt bạn. Khi đã tắt, gật đầu theo đường nào thì được nhận ra? Từ 12:30 đến 6:30 là +15°, từ 10:30 đến 4:30 là −45°.",
+    "Hãy bắt đầu từ đây, khi mục chỉnh ở trên đang tắt. Hãy hình dung một chiếc đồng hồ trước mặt bạn. Hiện giờ gật đầu theo đường nào thì được nhận ra? Từ 12:30 đến 6:30 là +15°, từ 10:30 đến 4:30 là −45°. Một người dùng cần −35° ở bên trái và +15° ở bên phải.",
   "lab.nod.line": "từ {from} đến {to}",
   "lab.nod.toZero": "Đặt về 0°",
   "lab.nod.forgets": "Tai nghe sẽ quên các giá trị này khi vào hộp sạc.",

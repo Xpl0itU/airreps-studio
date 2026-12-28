@@ -4503,7 +4503,7 @@ export const IT: Dictionary = {
     "Per chi annuisce senza che l’iPhone lo riconosca. Prova un auricolare alla volta e lascia l’altro nella custodia.",
   "lab.nod.upright": "Correzione verticale",
   "lab.nod.uprightHelp":
-    "Gli auricolari capiscono da soli come sono posizionati nell’orecchio e correggono il movimento. Vale per entrambi. Se i cenni funzionano peggio, disattivala e imposta un angolo.",
+    "Provala solo se non funziona nessun angolo. Gli auricolari capiscono allora da soli come sono posizionati nell’orecchio e correggono il movimento. Vale per entrambi.",
   "lab.nod.formula": "Correzione",
   "lab.nod.offHelp":
     "Contano solo gli angoli qui sotto. Con 0° l’iPhone riceve il movimento della testa senza modifiche.",
@@ -4514,7 +4514,7 @@ export const IT: Dictionary = {
     "Ha funzionato con un auricolare destro, ma non con il sinistro. Non serve nessun angolo.",
   "lab.nod.angle": "Angolo di ogni auricolare",
   "lab.nod.angleHelp":
-    "Per un auricolare a cui la correzione qui sopra non è d’aiuto. Prima disattivala. Immagina un orologio davanti al viso. Lungo quale linea funziona un sì con la testa senza correzione? Da 12:30 a 6:30 è +15°, da 10:30 a 4:30 è −45°.",
+    "Inizia da qui, con la correzione qui sopra disattivata. Immagina un orologio davanti al viso. Lungo quale linea funziona oggi un sì con la testa? Da 12:30 a 6:30 è +15°, da 10:30 a 4:30 è −45°. A un utente servivano −35° a sinistra e +15° a destra.",
   "lab.nod.line": "da {from} a {to}",
   "lab.nod.toZero": "Imposta 0°",
   "lab.nod.forgets": "Nella custodia gli auricolari dimenticano questi valori.",
