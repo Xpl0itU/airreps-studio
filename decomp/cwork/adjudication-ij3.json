@@ -1,0 +1,707 @@
+{
+ "0x081ce5f4": {
+  "census_row": true,
+  "source": "src/app/081c/app_fn_081ce5f4.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 104 comparable, 0 failures, blocks 4/4, candidate .text 112 -> 104 B; rewrite holds the standing exactly (baseline 104 comparable, 0 failures, blocks 4/4)"
+ },
+ "0x081cf78c": {
+  "census_row": true,
+  "source": "src/app/081c/app_fn_081cf78c.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 29 comparable, 0 failures, blocks 1/1, candidate .text 112 -> 80 B; rewrite holds the standing exactly (baseline 29 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x081d4440": {
+  "census_row": true,
+  "source": "src/app/081d/app_fn_081d4440.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 122 comparable, 0 failures, blocks 13/13, candidate .text 232 -> 184 B; rewrite holds the standing exactly (baseline 122 comparable, 0 failures, blocks 13/13)"
+ },
+ "0x081d5808": {
+  "census_row": true,
+  "source": "src/app/081d/app_fn_081d5808.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 47 comparable, 0 failures, blocks 5/5, candidate .text 148 -> 124 B; rewrite holds the standing exactly (baseline 47 comparable, 0 failures, blocks 5/5)"
+ },
+ "0x081d5cf0": {
+  "census_row": true,
+  "source": "src/app/081d/app_fn_081d5cf0.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 56 comparable, 0 failures, blocks 5/5, candidate .text 228 -> 188 B; rewrite holds the standing exactly (baseline 56 comparable, 0 failures, blocks 5/5)"
+ },
+ "0x081d7228": {
+  "census_row": true,
+  "source": "src/app/081d/app_fn_081d7228.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 3/3, candidate .text 76 -> 44 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 3/3)"
+ },
+ "0x081d7508": {
+  "census_row": true,
+  "source": "src/app/081d/app_fn_081d7508.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, candidate .text 92 -> 60 B; rewrite holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x081d8d58": {
+  "census_row": true,
+  "source": "src/app/081d/app_fn_081d8d58.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 4/4, candidate .text 152 -> 104 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 4/4)"
+ },
+ "0x081dbc1c": {
+  "census_row": true,
+  "source": "src/app/081d/app_fn_081dbc1c.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 140 -> 100 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x081dbf6c": {
+  "census_row": true,
+  "source": "src/app/081d/app_fn_081dbf6c.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 113 comparable, 0 failures, blocks 5/5, candidate .text 172 -> 136 B; rewrite holds the standing exactly (baseline 113 comparable, 0 failures, blocks 5/5)"
+ },
+ "0x081dc1c0": {
+  "census_row": true,
+  "source": "src/app/081d/app_fn_081dc1c0.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, candidate .text 172 -> 132 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x081dc5ec": {
+  "census_row": true,
+  "source": "src/app/081d/app_fn_081dc5ec.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, candidate .text 168 -> 120 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x081dd85c": {
+  "census_row": true,
+  "source": "src/app/081d/app_fn_081dd85c.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 113 comparable, 0 failures, blocks 4/4, candidate .text 332 -> 296 B; rewrite holds the standing exactly (baseline 113 comparable, 0 failures, blocks 4/4)"
+ },
+ "0x081e05d8": {
+  "census_row": true,
+  "source": "src/app/081e/app_fn_081e05d8.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 105 comparable, 0 failures, blocks 20/20, candidate .text 384 -> 316 B; rewrite holds the standing exactly (baseline 105 comparable, 0 failures, blocks 20/20)"
+ },
+ "0x081e3044": {
+  "census_row": true,
+  "source": "src/app/081e/app_fn_081e3044.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 21 comparable, 0 failures, blocks 1/1, candidate .text 98 -> 68 B; rewrite holds the standing exactly (baseline 21 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x081e61a8": {
+  "census_row": true,
+  "source": "src/app/081e/app_fn_081e61a8.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 104 comparable, 0 failures, blocks 4/4, candidate .text 108 -> 72 B; rewrite holds the standing exactly (baseline 104 comparable, 0 failures, blocks 4/4)"
+ },
+ "0x081eaea8": {
+  "census_row": true,
+  "source": "src/app/081e/app_fn_081eaea8.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 4/4, candidate .text 116 -> 80 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 4/4)"
+ },
+ "0x081ed070": {
+  "census_row": true,
+  "source": "src/app/081e/app_fn_081ed070.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 6/6, candidate .text 76 -> 44 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 6/6)"
+ },
+ "0x081f3aa4": {
+  "census_row": true,
+  "source": "src/app/081f/app_fn_081f3aa4.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 13/13, candidate .text 384 -> 388 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 13/13)"
+ },
+ "0x081f4618": {
+  "census_row": true,
+  "source": "src/app/081f/app_fn_081f4618.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 36 comparable, 0 failures, blocks 5/5, candidate .text 116 -> 68 B; rewrite holds the standing exactly (baseline 36 comparable, 0 failures, blocks 5/5)"
+ },
+ "0x081f470c": {
+  "census_row": true,
+  "source": "src/app/081f/app_fn_081f470c.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 104 comparable, 0 failures, blocks 5/5, candidate .text 136 -> 80 B; rewrite holds the standing exactly (baseline 104 comparable, 0 failures, blocks 5/5)"
+ },
+ "0x081f67d4": {
+  "census_row": true,
+  "source": "src/app/081f/app_fn_081f67d4.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 41 comparable, 0 failures, blocks 6/6, candidate .text 156 -> 140 B; rewrite holds the standing exactly (baseline 41 comparable, 0 failures, blocks 6/6)"
+ },
+ "0x081f7560": {
+  "census_row": true,
+  "source": "src/app/081f/app_fn_081f7560.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 86 -> 86 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x081fea6c": {
+  "census_row": true,
+  "source": "src/app/081f/app_fn_081fea6c.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 108 comparable, 0 failures, blocks 14/14, candidate .text 352 -> 336 B; rewrite holds the standing exactly (baseline 108 comparable, 0 failures, blocks 14/14)"
+ },
+ "0x081ff6d4": {
+  "census_row": true,
+  "source": "src/app/081f/app_fn_081ff6d4.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 104 comparable, 0 failures, blocks 10/10, candidate .text 168 -> 152 B; rewrite holds the standing exactly (baseline 104 comparable, 0 failures, blocks 10/10)"
+ },
+ "0x08201074": {
+  "census_row": true,
+  "source": "src/app/0820/app_fn_08201074.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 6/6, candidate .text 196 -> 192 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 6/6)"
+ },
+ "0x082030dc": {
+  "census_row": true,
+  "source": "src/app/0820/app_fn_082030dc.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 10/10, candidate .text 280 -> 220 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 10/10)"
+ },
+ "0x08206cd0": {
+  "census_row": true,
+  "source": "src/app/0820/app_fn_08206cd0.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 6/6, candidate .text 124 -> 116 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 6/6)"
+ },
+ "0x082097c8": {
+  "census_row": true,
+  "source": "src/app/0820/app_fn_082097c8.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 6/6, candidate .text 108 -> 72 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 6/6)"
+ },
+ "0x0820e3c4": {
+  "census_row": true,
+  "source": "src/app/0820/app_fn_0820e3c4.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 8/8, candidate .text 152 -> 104 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 8/8)"
+ },
+ "0x0820ecd4": {
+  "census_row": true,
+  "source": "src/app/0820/app_fn_0820ecd4.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 80 comparable, 0 failures, blocks 3/3, candidate .text 88 -> 56 B; rewrite holds the standing exactly (baseline 80 comparable, 0 failures, blocks 3/3)"
+ },
+ "0x0820f2dc": {
+  "census_row": true,
+  "source": "src/app/0820/app_fn_0820f2dc.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 83 comparable, 0 failures, blocks 5/5, candidate .text 144 -> 116 B; rewrite holds the standing exactly (baseline 83 comparable, 0 failures, blocks 5/5)"
+ },
+ "0x082114b8": {
+  "census_row": true,
+  "source": "src/app/0821/app_fn_082114b8.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 113 comparable, 0 failures, blocks 9/9, candidate .text 140 -> 96 B; rewrite holds the standing exactly (baseline 113 comparable, 0 failures, blocks 9/9)"
+ },
+ "0x0821283c": {
+  "census_row": true,
+  "source": "src/app/0821/app_fn_0821283c.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 5/5, candidate .text 84 -> 52 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 5/5)"
+ },
+ "0x082128a4": {
+  "census_row": true,
+  "source": "src/app/0821/app_fn_082128a4.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 108 comparable, 0 failures, blocks 9/9, candidate .text 212 -> 204 B; rewrite holds the standing exactly (baseline 108 comparable, 0 failures, blocks 9/9)"
+ },
+ "0x08212e28": {
+  "census_row": true,
+  "source": "src/app/0821/app_fn_08212e28.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 5/5, candidate .text 104 -> 64 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 5/5)"
+ },
+ "0x0821a27a": {
+  "census_row": true,
+  "source": "src/app/0821/app_fn_0821a27a.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 28 comparable, 0 failures, blocks 9/9, candidate .text 80 -> 44 B; rewrite holds the standing exactly (baseline 28 comparable, 0 failures, blocks 9/9)"
+ },
+ "0x0821abdc": {
+  "census_row": true,
+  "source": "src/app/0821/app_fn_0821abdc.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 7/7, candidate .text 152 -> 92 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 7/7)"
+ },
+ "0x0821c3a8": {
+  "census_row": true,
+  "source": "src/app/0821/app_fn_0821c3a8.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, candidate .text 136 -> 104 B; rewrite holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x082207cc": {
+  "census_row": true,
+  "source": "src/app/0822/app_fn_082207cc.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 79 comparable, 0 failures, blocks 1/1, candidate .text 104 -> 96 B; rewrite holds the standing exactly (baseline 79 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x08220c20": {
+  "census_row": true,
+  "source": "src/app/0822/app_fn_08220c20.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 79 comparable, 0 failures, blocks 1/1, candidate .text 96 -> 52 B; rewrite holds the standing exactly (baseline 79 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x08223954": {
+  "census_row": true,
+  "source": "src/app/0822/app_fn_08223954.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 37 comparable, 0 failures, blocks 5/5, candidate .text 132 -> 126 B; rewrite holds the standing exactly (baseline 37 comparable, 0 failures, blocks 5/5)"
+ },
+ "0x0822f010": {
+  "census_row": true,
+  "source": "src/app/0822/app_fn_0822f010.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 53 comparable, 0 failures, blocks 6/6, candidate .text 176 -> 168 B; rewrite holds the standing exactly (baseline 53 comparable, 0 failures, blocks 6/6)"
+ },
+ "0x08230c26": {
+  "census_row": true,
+  "source": "src/app/0823/app_fn_08230c26.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 7 comparable, 0 failures, blocks 4/4, candidate .text 118 -> 56 B; rewrite holds the standing exactly (baseline 7 comparable, 0 failures, blocks 4/4)"
+ },
+ "0x08236162": {
+  "census_row": true,
+  "source": "src/app/0823/app_fn_08236162.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 4/4, candidate .text 122 -> 128 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 4/4)"
+ },
+ "0x08236a6c": {
+  "census_row": true,
+  "source": "src/app/0823/app_fn_08236a6c.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 4/4, candidate .text 160 -> 156 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 4/4)"
+ },
+ "0x08239dc0": {
+  "census_row": true,
+  "source": "src/app/0823/app_fn_08239dc0.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 52 comparable, 0 failures, blocks 8/8, candidate .text 110 -> 72 B; rewrite holds the standing exactly (baseline 52 comparable, 0 failures, blocks 8/8)"
+ },
+ "0x0823ba54": {
+  "census_row": true,
+  "source": "src/app/0823/app_fn_0823ba54.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 36 comparable, 0 failures, blocks 3/3, candidate .text 152 -> 148 B; rewrite holds the standing exactly (baseline 36 comparable, 0 failures, blocks 3/3)"
+ },
+ "0x0823cce8": {
+  "census_row": true,
+  "source": "src/app/0823/app_fn_0823cce8.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 114 comparable, 0 failures, blocks 8/8, candidate .text 212 -> 156 B; rewrite holds the standing exactly (baseline 114 comparable, 0 failures, blocks 8/8)"
+ },
+ "0x0823d668": {
+  "census_row": true,
+  "source": "src/app/0823/app_fn_0823d668.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 5/5, candidate .text 128 -> 76 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 5/5)"
+ },
+ "0x0823e438": {
+  "census_row": true,
+  "source": "src/app/0823/app_fn_0823e438.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 106 comparable, 0 failures, blocks 10/10, candidate .text 220 -> 212 B; rewrite holds the standing exactly (baseline 106 comparable, 0 failures, blocks 10/10)"
+ },
+ "0x0823f23c": {
+  "census_row": true,
+  "source": "src/app/0823/app_fn_0823f23c.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 7 comparable, 0 failures, blocks 4/4, candidate .text 84 -> 48 B; rewrite holds the standing exactly (baseline 7 comparable, 0 failures, blocks 4/4)"
+ },
+ "0x08240a0c": {
+  "census_row": true,
+  "source": "src/app/0824/app_fn_08240a0c.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 4/4, candidate .text 120 -> 76 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 4/4)"
+ },
+ "0x08245aa4": {
+  "census_row": true,
+  "source": "src/app/0824/app_fn_08245aa4.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 54 comparable, 0 failures, blocks 4/4, candidate .text 192 -> 152 B; rewrite holds the standing exactly (baseline 54 comparable, 0 failures, blocks 4/4)"
+ },
+ "0x08245b18": {
+  "census_row": true,
+  "source": "src/app/0824/app_fn_08245b18.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 204 -> 160 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x08246fb4": {
+  "census_row": true,
+  "source": "src/app/0824/app_fn_08246fb4.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 67 comparable, 0 failures, blocks 6/6, candidate .text 112 -> 104 B; rewrite holds the standing exactly (baseline 67 comparable, 0 failures, blocks 6/6)"
+ },
+ "0x082476bc": {
+  "census_row": true,
+  "source": "src/app/0824/app_fn_082476bc.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 30 comparable, 0 failures, blocks 6/6, candidate .text 132 -> 92 B; rewrite holds the standing exactly (baseline 30 comparable, 0 failures, blocks 6/6)"
+ },
+ "0x08248f90": {
+  "census_row": true,
+  "source": "src/app/0824/app_fn_08248f90.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 80 comparable, 0 failures, blocks 3/3, candidate .text 116 -> 108 B; rewrite holds the standing exactly (baseline 80 comparable, 0 failures, blocks 3/3)"
+ },
+ "0x0825319c": {
+  "census_row": true,
+  "source": "src/app/0825/app_fn_0825319c.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 4/4, candidate .text 132 -> 88 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 4/4)"
+ },
+ "0x082551bc": {
+  "census_row": true,
+  "source": "src/app/0825/app_fn_082551bc.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 104 comparable, 0 failures, blocks 4/4, candidate .text 76 -> 40 B; rewrite holds the standing exactly (baseline 104 comparable, 0 failures, blocks 4/4)"
+ },
+ "0x08255668": {
+  "census_row": true,
+  "source": "src/app/0825/app_fn_08255668.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 104 comparable, 0 failures, blocks 7/7, candidate .text 216 -> 216 B; rewrite holds the standing exactly (baseline 104 comparable, 0 failures, blocks 7/7)"
+ },
+ "0x082596a4": {
+  "census_row": true,
+  "source": "src/app/0825/app_fn_082596a4.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 89 comparable, 0 failures, blocks 6/6, candidate .text 152 -> 116 B; rewrite holds the standing exactly (baseline 89 comparable, 0 failures, blocks 6/6)"
+ },
+ "0x0825d288": {
+  "census_row": true,
+  "source": "src/app/0825/app_fn_0825d288.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 6/6, candidate .text 132 -> 92 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 6/6)"
+ },
+ "0x0825e8fc": {
+  "census_row": true,
+  "source": "src/app/0825/app_fn_0825e8fc.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 89 comparable, 0 failures, blocks 5/5, candidate .text 116 -> 76 B; rewrite holds the standing exactly (baseline 89 comparable, 0 failures, blocks 5/5)"
+ },
+ "0x0825f67c": {
+  "census_row": true,
+  "source": "src/app/0825/app_fn_0825f67c.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 3/3, candidate .text 184 -> 176 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 3/3)"
+ },
+ "0x0825fa00": {
+  "census_row": true,
+  "source": "src/app/0825/app_fn_0825fa00.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 128 comparable, 0 failures, blocks 10/10, candidate .text 180 -> 144 B; rewrite holds the standing exactly (baseline 128 comparable, 0 failures, blocks 10/10)"
+ },
+ "0x082603a0": {
+  "census_row": true,
+  "source": "src/app/0826/app_fn_082603a0.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 3/3, candidate .text 152 -> 108 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 3/3)"
+ },
+ "0x0826378c": {
+  "census_row": true,
+  "source": "src/app/0826/app_fn_0826378c.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 125 comparable, 0 failures, blocks 13/13, candidate .text 176 -> 112 B; rewrite holds the standing exactly (baseline 125 comparable, 0 failures, blocks 13/13)"
+ },
+ "0x08264bd4": {
+  "census_row": true,
+  "source": "src/app/0826/app_fn_08264bd4.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 36 comparable, 0 failures, blocks 4/4, candidate .text 128 -> 92 B; rewrite holds the standing exactly (baseline 36 comparable, 0 failures, blocks 4/4)"
+ },
+ "0x08264e64": {
+  "census_row": true,
+  "source": "src/app/0826/app_fn_08264e64.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 88 comparable, 0 failures, blocks 5/5, candidate .text 160 -> 152 B; rewrite holds the standing exactly (baseline 88 comparable, 0 failures, blocks 5/5)"
+ },
+ "0x08265674": {
+  "census_row": true,
+  "source": "src/app/0826/app_fn_08265674.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 113 comparable, 0 failures, blocks 3/3, candidate .text 124 -> 112 B; rewrite holds the standing exactly (baseline 113 comparable, 0 failures, blocks 3/3)"
+ },
+ "0x08266534": {
+  "census_row": true,
+  "source": "src/app/0826/app_fn_08266534.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 134 comparable, 0 failures, blocks 12/12, candidate .text 204 -> 140 B; rewrite holds the standing exactly (baseline 134 comparable, 0 failures, blocks 12/12)"
+ },
+ "0x08266a08": {
+  "census_row": true,
+  "source": "src/app/0826/app_fn_08266a08.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 113 comparable, 0 failures, blocks 6/6, candidate .text 124 -> 120 B; rewrite holds the standing exactly (baseline 113 comparable, 0 failures, blocks 6/6)"
+ },
+ "0x08277cc4": {
+  "census_row": true,
+  "source": "src/app/0827/app_fn_08277cc4.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, candidate .text 108 -> 96 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x0827ab5c": {
+  "census_row": true,
+  "source": "src/app/0827/app_fn_0827ab5c.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 82 comparable, 0 failures, blocks 5/5, candidate .text 144 -> 132 B; rewrite holds the standing exactly (baseline 82 comparable, 0 failures, blocks 5/5)"
+ },
+ "0x0827abbc": {
+  "census_row": true,
+  "source": "src/app/0827/app_fn_0827abbc.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 82 comparable, 0 failures, blocks 3/3, candidate .text 120 -> 108 B; rewrite holds the standing exactly (baseline 82 comparable, 0 failures, blocks 3/3)"
+ },
+ "0x082827a8": {
+  "census_row": true,
+  "source": "src/app/0828/app_fn_082827a8.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 79 comparable, 0 failures, blocks 5/5, candidate .text 136 -> 80 B; rewrite holds the standing exactly (baseline 79 comparable, 0 failures, blocks 5/5)"
+ },
+ "0x082867b0": {
+  "census_row": true,
+  "source": "src/app/0828/app_fn_082867b0.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 88 comparable, 0 failures, blocks 7/7, candidate .text 164 -> 132 B; rewrite holds the standing exactly (baseline 88 comparable, 0 failures, blocks 7/7)"
+ },
+ "0x0828b230": {
+  "census_row": true,
+  "source": "src/app/0828/app_fn_0828b230.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 79 comparable, 0 failures, blocks 1/1, candidate .text 128 -> 124 B; rewrite holds the standing exactly (baseline 79 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x0828b604": {
+  "census_row": true,
+  "source": "src/app/0828/app_fn_0828b604.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 88 comparable, 0 failures, blocks 11/11, candidate .text 288 -> 224 B; rewrite holds the standing exactly (baseline 88 comparable, 0 failures, blocks 11/11)"
+ },
+ "0x0828bf00": {
+  "census_row": true,
+  "source": "src/app/0828/app_fn_0828bf00.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 80 comparable, 0 failures, blocks 7/7, candidate .text 172 -> 124 B; rewrite holds the standing exactly (baseline 80 comparable, 0 failures, blocks 7/7)"
+ },
+ "0x0828f67c": {
+  "census_row": true,
+  "source": "src/app/0828/app_fn_0828f67c.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 88 comparable, 0 failures, blocks 8/8, candidate .text 188 -> 180 B; rewrite holds the standing exactly (baseline 88 comparable, 0 failures, blocks 8/8)"
+ },
+ "0x0828f704": {
+  "census_row": true,
+  "source": "src/app/0828/app_fn_0828f704.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 80 comparable, 0 failures, blocks 4/4, candidate .text 124 -> 116 B; rewrite holds the standing exactly (baseline 80 comparable, 0 failures, blocks 4/4)"
+ },
+ "0x08294a64": {
+  "census_row": true,
+  "source": "src/app/0829/app_fn_08294a64.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 82 comparable, 0 failures, blocks 8/8, candidate .text 248 -> 224 B; rewrite holds the standing exactly (baseline 82 comparable, 0 failures, blocks 8/8)"
+ },
+ "0x08294d14": {
+  "census_row": true,
+  "source": "src/app/0829/app_fn_08294d14.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 79 comparable, 0 failures, blocks 2/2, candidate .text 40 -> 8 B; rewrite holds the standing exactly (baseline 79 comparable, 0 failures, blocks 2/2)"
+ },
+ "0x08294ecc": {
+  "census_row": true,
+  "source": "src/app/0829/app_fn_08294ecc.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 104 comparable, 0 failures, blocks 4/4, candidate .text 84 -> 52 B; rewrite holds the standing exactly (baseline 104 comparable, 0 failures, blocks 4/4)"
+ },
+ "0x08296b54": {
+  "census_row": true,
+  "source": "src/app/0829/app_fn_08296b54.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 7/7, candidate .text 136 -> 96 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 7/7)"
+ },
+ "0x0829cfa8": {
+  "census_row": true,
+  "source": "src/app/0829/app_fn_0829cfa8.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 3/3, candidate .text 120 -> 76 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 3/3)"
+ },
+ "0x0829f4e8": {
+  "census_row": true,
+  "source": "src/app/0829/app_fn_0829f4e8.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 101 comparable, 0 failures, blocks 10/10, candidate .text 188 -> 148 B; rewrite holds the standing exactly (baseline 101 comparable, 0 failures, blocks 10/10)"
+ },
+ "0x0829f638": {
+  "census_row": true,
+  "source": "src/app/0829/app_fn_0829f638.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 89 comparable, 0 failures, blocks 5/5, candidate .text 128 -> 88 B; rewrite holds the standing exactly (baseline 89 comparable, 0 failures, blocks 5/5)"
+ },
+ "0x082a1484": {
+  "census_row": true,
+  "source": "src/app/082a/app_fn_082a1484.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 29 comparable, 0 failures, blocks 4/4, candidate .text 94 -> 54 B; rewrite holds the standing exactly (baseline 29 comparable, 0 failures, blocks 4/4)"
+ },
+ "0x082a32d0": {
+  "census_row": true,
+  "source": "src/app/082a/app_fn_082a32d0.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 28 comparable, 0 failures, blocks 3/3, candidate .text 104 -> 72 B; rewrite holds the standing exactly (baseline 28 comparable, 0 failures, blocks 3/3)"
+ },
+ "0x082a5498": {
+  "census_row": true,
+  "source": "src/app/082a/app_fn_082a5498.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 105 comparable, 0 failures, blocks 8/8, candidate .text 244 -> 204 B; rewrite holds the standing exactly (baseline 105 comparable, 0 failures, blocks 8/8)"
+ },
+ "0x082a56b0": {
+  "census_row": true,
+  "source": "src/app/082a/app_fn_082a56b0.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 36 comparable, 0 failures, blocks 4/4, candidate .text 108 -> 72 B; rewrite holds the standing exactly (baseline 36 comparable, 0 failures, blocks 4/4)"
+ },
+ "0x082ac034": {
+  "census_row": true,
+  "source": "src/app/082a/app_fn_082ac034.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, candidate .text 68 -> 40 B; rewrite holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x082aeae2": {
+  "census_row": true,
+  "source": "src/app/082a/app_fn_082aeae2.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 11/11, candidate .text 152 -> 110 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 11/11)"
+ },
+ "0x082afc58": {
+  "census_row": true,
+  "source": "src/app/082a/app_fn_082afc58.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, candidate .text 224 -> 196 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x082b08f8": {
+  "census_row": true,
+  "source": "src/app/082b/app_fn_082b08f8.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, candidate .text 88 -> 60 B; rewrite holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x082b3e56": {
+  "census_row": true,
+  "source": "src/app/082b/app_fn_082b3e56.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 21 comparable, 0 failures, blocks 1/1, candidate .text 88 -> 58 B; rewrite holds the standing exactly (baseline 21 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x082b54c4": {
+  "census_row": true,
+  "source": "src/app/082b/app_fn_082b54c4.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, candidate .text 128 -> 88 B; rewrite holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x082b7c4c": {
+  "census_row": true,
+  "source": "src/app/082b/app_fn_082b7c4c.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 28 comparable, 0 failures, blocks 4/4, candidate .text 74 -> 44 B; rewrite holds the standing exactly (baseline 28 comparable, 0 failures, blocks 4/4)"
+ },
+ "0x082ba988": {
+  "census_row": true,
+  "source": "src/app/082b/app_fn_082ba988.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, candidate .text 140 -> 112 B; rewrite holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x082bd16c": {
+  "census_row": true,
+  "source": "src/app/082b/app_fn_082bd16c.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 37 comparable, 0 failures, blocks 7/7, candidate .text 148 -> 100 B; rewrite holds the standing exactly (baseline 37 comparable, 0 failures, blocks 7/7)"
+ },
+ "0x082c5d40": {
+  "census_row": true,
+  "source": "src/app/082c/app_fn_082c5d40.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 96 comparable, 0 failures, blocks 13/13, candidate .text 236 -> 156 B; rewrite holds the standing exactly (baseline 96 comparable, 0 failures, blocks 13/13)"
+ },
+ "0x082cacec": {
+  "census_row": true,
+  "source": "src/app/082c/app_fn_082cacec.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 79 comparable, 0 failures, blocks 9/9, candidate .text 136 -> 96 B; rewrite holds the standing exactly (baseline 79 comparable, 0 failures, blocks 9/9)"
+ },
+ "0x082cd3b8": {
+  "census_row": true,
+  "source": "src/app/082c/app_fn_082cd3b8.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 134 comparable, 0 failures, blocks 26/26, candidate .text 460 -> 400 B; rewrite holds the standing exactly (baseline 134 comparable, 0 failures, blocks 26/26)"
+ },
+ "0x082cf578": {
+  "census_row": true,
+  "source": "src/app/082c/app_fn_082cf578.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 3/3, candidate .text 124 -> 74 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 3/3)"
+ },
+ "0x082d09dc": {
+  "census_row": true,
+  "source": "src/app/082d/app_fn_082d09dc.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 7/7, candidate .text 196 -> 160 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 7/7)"
+ },
+ "0x082d17e0": {
+  "census_row": true,
+  "source": "src/app/082d/app_fn_082d17e0.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 7/7, candidate .text 184 -> 124 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 7/7)"
+ },
+ "0x082d4994": {
+  "census_row": true,
+  "source": "src/app/082d/app_fn_082d4994.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 22 comparable, 0 failures, blocks 1/1, candidate .text 140 -> 104 B; rewrite holds the standing exactly (baseline 22 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x082d49f8": {
+  "census_row": true,
+  "source": "src/app/082d/app_fn_082d49f8.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 21 comparable, 0 failures, blocks 1/1, candidate .text 88 -> 52 B; rewrite holds the standing exactly (baseline 21 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x082d4b00": {
+  "census_row": true,
+  "source": "src/app/082d/app_fn_082d4b00.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 31 comparable, 0 failures, blocks 3/3, candidate .text 68 -> 34 B; rewrite holds the standing exactly (baseline 31 comparable, 0 failures, blocks 3/3)"
+ },
+ "0x082d4e24": {
+  "census_row": true,
+  "source": "src/app/082d/app_fn_082d4e24.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 36 comparable, 0 failures, blocks 8/8, candidate .text 88 -> 50 B; rewrite holds the standing exactly (baseline 36 comparable, 0 failures, blocks 8/8)"
+ },
+ "0x082d5760": {
+  "census_row": true,
+  "source": "src/app/082d/app_fn_082d5760.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 140 -> 112 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x082d5f30": {
+  "census_row": true,
+  "source": "src/app/082d/app_fn_082d5f30.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 8/8, candidate .text 156 -> 132 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 8/8)"
+ },
+ "0x082d901c": {
+  "census_row": true,
+  "source": "src/app/082d/app_fn_082d901c.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 29 comparable, 0 failures, blocks 1/1, candidate .text 88 -> 36 B; rewrite holds the standing exactly (baseline 29 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x082de130": {
+  "census_row": true,
+  "source": "src/app/082d/app_fn_082de130.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 29 comparable, 0 failures, blocks 1/1, candidate .text 112 -> 80 B; rewrite holds the standing exactly (baseline 29 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x082de898": {
+  "census_row": true,
+  "source": "src/app/082d/app_fn_082de898.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, candidate .text 480 -> 420 B; rewrite holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x082deafc": {
+  "census_row": true,
+  "source": "src/app/082d/app_fn_082deafc.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 29 comparable, 0 failures, blocks 1/1, candidate .text 72 -> 44 B; rewrite holds the standing exactly (baseline 29 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x082e5cb0": {
+  "census_row": true,
+  "source": "src/app/082e/app_fn_082e5cb0.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 79 comparable, 0 failures, blocks 3/3, candidate .text 392 -> 344 B; rewrite holds the standing exactly (baseline 79 comparable, 0 failures, blocks 3/3)"
+ },
+ "0x082e5e74": {
+  "census_row": true,
+  "source": "src/app/082e/app_fn_082e5e74.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 156 -> 128 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x082ec204": {
+  "census_row": true,
+  "source": "src/app/082e/app_fn_082ec204.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 28 comparable, 0 failures, blocks 8/8, candidate .text 166 -> 90 B; rewrite holds the standing exactly (baseline 28 comparable, 0 failures, blocks 8/8)"
+ },
+ "0x082ec2de": {
+  "census_row": true,
+  "source": "src/app/082e/app_fn_082ec2de.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 36 comparable, 0 failures, blocks 5/5, candidate .text 188 -> 136 B; rewrite holds the standing exactly (baseline 36 comparable, 0 failures, blocks 5/5)"
+ },
+ "0x082f7d78": {
+  "census_row": true,
+  "source": "src/app/082f/app_fn_082f7d78.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 3/3, candidate .text 108 -> 96 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 3/3)"
+ },
+ "0x082f7ec0": {
+  "census_row": true,
+  "source": "src/app/082f/app_fn_082f7ec0.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 23 comparable, 0 failures, blocks 12/12, candidate .text 184 -> 160 B; rewrite holds the standing exactly (baseline 23 comparable, 0 failures, blocks 12/12)"
+ },
+ "0x08303694": {
+  "census_row": true,
+  "source": "src/app/0830/app_fn_08303694.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, candidate .text 124 -> 96 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x0833a06c": {
+  "census_row": true,
+  "source": "src/app/0833/app_fn_0833a06c.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 15/15, candidate .text 252 -> 248 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 15/15)"
+ },
+ "0x0833bed8": {
+  "census_row": true,
+  "source": "src/app/0833/app_fn_0833bed8.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 5/5, candidate .text 144 -> 136 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 5/5)"
+ },
+ "0x0833cab0": {
+  "census_row": true,
+  "source": "src/app/0833/app_fn_0833cab0.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 7/7, candidate .text 136 -> 104 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 7/7)"
+ },
+ "0x0833d9ee": {
+  "census_row": true,
+  "source": "src/app/0833/app_fn_0833d9ee.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 32 comparable, 0 failures, blocks 6/6, candidate .text 80 -> 46 B; rewrite holds the standing exactly (baseline 32 comparable, 0 failures, blocks 6/6)"
+ },
+ "0x083445d8": {
+  "census_row": true,
+  "source": "src/app/0834/app_fn_083445d8.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 36 comparable, 0 failures, blocks 6/6, candidate .text 80 -> 46 B; rewrite holds the standing exactly (baseline 36 comparable, 0 failures, blocks 6/6)"
+ },
+ "0x0834460e": {
+  "census_row": true,
+  "source": "src/app/0834/app_fn_0834460e.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 36 comparable, 0 failures, blocks 8/8, candidate .text 84 -> 50 B; rewrite holds the standing exactly (baseline 36 comparable, 0 failures, blocks 8/8)"
+ },
+ "0x08346874": {
+  "census_row": true,
+  "source": "src/app/0834/app_fn_08346874.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 7/7, candidate .text 216 -> 192 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 7/7)"
+ },
+ "0x08346e0c": {
+  "census_row": true,
+  "source": "src/app/0834/app_fn_08346e0c.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 21 comparable, 0 failures, blocks 1/1, candidate .text 192 -> 116 B; rewrite holds the standing exactly (baseline 21 comparable, 0 failures, blocks 1/1)"
+ },
+ "0x0834ae68": {
+  "census_row": true,
+  "source": "src/app/0834/app_fn_0834ae68.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 36 comparable, 0 failures, blocks 3/3, candidate .text 100 -> 88 B; rewrite holds the standing exactly (baseline 36 comparable, 0 failures, blocks 3/3)"
+ },
+ "0x08358b58": {
+  "census_row": true,
+  "source": "src/app/0835/app_fn_08358b58.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 36 comparable, 0 failures, blocks 4/4, candidate .text 94 -> 56 B; rewrite holds the standing exactly (baseline 36 comparable, 0 failures, blocks 4/4)"
+ },
+ "0x0835e978": {
+  "census_row": true,
+  "source": "src/app/0835/app_fn_0835e978.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 28 comparable, 0 failures, blocks 5/5, candidate .text 112 -> 68 B; rewrite holds the standing exactly (baseline 28 comparable, 0 failures, blocks 5/5)"
+ },
+ "0x0835f558": {
+  "census_row": true,
+  "source": "src/app/0835/app_fn_0835f558.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 29 comparable, 0 failures, blocks 4/4, candidate .text 192 -> 152 B; rewrite holds the standing exactly (baseline 29 comparable, 0 failures, blocks 4/4)"
+ },
+ "0x08361df4": {
+  "census_row": true,
+  "source": "src/app/0836/app_fn_08361df4.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 104 comparable, 0 failures, blocks 3/3, candidate .text 80 -> 44 B; rewrite holds the standing exactly (baseline 104 comparable, 0 failures, blocks 3/3)"
+ },
+ "0x083644d0": {
+  "census_row": true,
+  "source": "src/app/0836/app_fn_083644d0.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 29 comparable, 0 failures, blocks 4/4, candidate .text 84 -> 48 B; rewrite holds the standing exactly (baseline 29 comparable, 0 failures, blocks 4/4)"
+ },
+ "0x08364e20": {
+  "census_row": true,
+  "source": "src/app/0836/app_fn_08364e20.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IJ3 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 35 comparable, 0 failures, blocks 3/3, candidate .text 102 -> 62 B; rewrite holds the standing exactly (baseline 35 comparable, 0 failures, blocks 3/3)"
+ }
+}
