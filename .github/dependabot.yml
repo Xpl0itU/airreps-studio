@@ -21,3 +21,8 @@ updates:
     groups:
       packages:
         patterns: ["*"]
+    # A new major version needs work by hand. In the group it only makes the whole pull request
+    # fail, and the small updates wait with it. `npm outdated` lists them.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
