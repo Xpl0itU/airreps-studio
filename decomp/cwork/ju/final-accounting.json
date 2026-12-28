@@ -1,0 +1,182 @@
+{
+ "out49": {
+  "0x081ccf70": "PLACED",
+  "0x081d4440": "PLACED",
+  "0x081d6d98": "PLACED (contained alternate)",
+  "0x081d9e5c": "PLACED (contained alternate)",
+  "0x081e5378": "PLACED",
+  "0x081faf6c": "REFUSED: audited span would displace promoted entry 0x81faf9c",
+  "0x081fb3b6": "REFUSED: audited span would displace promoted entry 0x81fb3e8",
+  "0x081fea6c": "REFUSED: audited span would displace promoted entry 0x81feb4c",
+  "0x082006a4": "REFUSED: audited span would displace promoted entry 0x820087c",
+  "0x08202fd0": "REFUSED: audited span would displace promoted entry 0x8203004",
+  "0x0820c2ec": "REFUSED: audited span would displace promoted entry 0x820c358",
+  "0x0821abdc": "REFUSED: audited span would displace promoted entry 0x821ac20",
+  "0x08220810": "REFUSED: audited span would displace promoted entry 0x82208f4",
+  "0x08238dbc": "PLACED",
+  "0x0823abf4": "PLACED",
+  "0x0823ed18": "REFUSED: audited span would displace promoted entry 0x823ee18",
+  "0x08245604": "PLACED",
+  "0x08255668": "PLACED",
+  "0x08258c10": "PLACED",
+  "0x0825a0fc": "PLACED",
+  "0x0825e0ec": "PLACED",
+  "0x0826369c": "PLACED",
+  "0x0826c8e8": "REFUSED: audited span would displace promoted entry 0x826c95c",
+  "0x08270758": "PLACED",
+  "0x08271cdc": "REFUSED: allocated sections besides .text.build_and_send_record__08271cdc: ['.rodata..Lanon.61f286b85a20842f11bb67f1aed076ec.0']",
+  "0x08275d20": "REFUSED: audited span would displace promoted entry 0x8275d80",
+  "0x082883bc": "PLACED",
+  "0x0828ca60": "PLACED",
+  "0x08294d14": "PLACED",
+  "0x08296b54": "REFUSED: audited span would displace promoted entry 0x8296bbc",
+  "0x08299468": "PLACED",
+  "0x082abfb8": "REFUSED: audited span would displace promoted entry 0x82abfe4",
+  "0x082abfe4": "PLACED",
+  "0x082ade88": "PLACED",
+  "0x082b5b2c": "PLACED",
+  "0x082bb9d0": "PLACED",
+  "0x082cac18": "REFUSED: audited span would displace promoted entry 0x82cacec",
+  "0x082cd3b8": "REFUSED: audited span would displace promoted entry 0x82cd4d8",
+  "0x082dd6a0": "PLACED",
+  "0x082e28c4": "PLACED",
+  "0x082eb60e": "PLACED",
+  "0x082ee9f8": "PLACED",
+  "0x082f3108": "PLACED",
+  "0x08303694": "PLACED",
+  "0x08306348": "REFUSED: audited span would displace promoted entry 0x8306388",
+  "0x08308ad0": "PLACED",
+  "0x0834460e": "PLACED",
+  "0x08346da8": "PLACED",
+  "0x08357fac": "PLACED"
+ },
+ "newcomer_refused": {
+  "0x08214188": "audited span would displace promoted entry 0x8214200",
+  "0x08245a30": "audited span would displace promoted entry 0x8245aa4",
+  "0x0828bf00": "audited span would displace promoted entry 0x828bf78",
+  "0x0828f67c": "audited span would displace promoted entry 0x828f704",
+  "0x082d2da8": "audited span would displace promoted entry 0x82d2e0c",
+  "0x08355554": "audited span would displace promoted entry 0x83555cc",
+  "0x083610fc": "audited span would displace promoted entry 0x83611d8",
+  "0x083616c0": "audited span would displace promoted entry 0x836173c",
+  "0x083652c8": "audited span would displace promoted entry 0x8365380",
+  "0x08365380": "audited span would displace promoted entry 0x83653dc"
+ },
+ "shorts": {
+  "0x081d4440": {
+   "addr": "0x81d4440",
+   "audited_span": 212,
+   "census_span": 38072
+  },
+  "0x081f2e9c": {
+   "addr": "0x81f2e9c",
+   "audited_span": 82,
+   "census_span": 96
+  },
+  "0x08245604": {
+   "addr": "0x8245604",
+   "audited_span": 50,
+   "census_span": 74
+  },
+  "0x0826369c": {
+   "addr": "0x826369c",
+   "audited_span": 68,
+   "census_span": 76
+  },
+  "0x0828ca60": {
+   "addr": "0x828ca60",
+   "audited_span": 14,
+   "census_span": 3120
+  },
+  "0x08294d14": {
+   "addr": "0x8294d14",
+   "audited_span": 14,
+   "census_span": 976
+  },
+  "0x082abfe4": {
+   "addr": "0x82abfe4",
+   "audited_span": 38,
+   "census_span": 40
+  },
+  "0x082ade88": {
+   "addr": "0x82ade88",
+   "audited_span": 104,
+   "census_span": 124
+  },
+  "0x082b54c4": {
+   "addr": "0x82b54c4",
+   "audited_span": 68,
+   "census_span": 78
+  },
+  "0x082b5b2c": {
+   "addr": "0x82b5b2c",
+   "audited_span": 58,
+   "census_span": 60
+  },
+  "0x082bb9d0": {
+   "addr": "0x82bb9d0",
+   "audited_span": 66,
+   "census_span": 72
+  },
+  "0x082cab84": {
+   "addr": "0x82cab84",
+   "audited_span": 38,
+   "census_span": 42
+  },
+  "0x082dd6a0": {
+   "addr": "0x82dd6a0",
+   "audited_span": 222,
+   "census_span": 288
+  },
+  "0x082eb60e": {
+   "addr": "0x82eb60e",
+   "audited_span": 80,
+   "census_span": 82
+  },
+  "0x082ee9f8": {
+   "addr": "0x82ee9f8",
+   "audited_span": 62,
+   "census_span": 64
+  },
+  "0x082f3108": {
+   "addr": "0x82f3108",
+   "audited_span": 362,
+   "census_span": 384
+  },
+  "0x08303694": {
+   "addr": "0x8303694",
+   "audited_span": 62,
+   "census_span": 80
+  },
+  "0x08308ad0": {
+   "addr": "0x8308ad0",
+   "audited_span": 98,
+   "census_span": 116
+  },
+  "0x0834460e": {
+   "addr": "0x834460e",
+   "audited_span": 52,
+   "census_span": 58
+  },
+  "0x08346da8": {
+   "addr": "0x8346da8",
+   "audited_span": 68,
+   "census_span": 72
+  },
+  "0x08357fac": {
+   "addr": "0x8357fac",
+   "audited_span": 116,
+   "census_span": 122
+  },
+  "0x08361c0c": {
+   "addr": "0x8361c0c",
+   "audited_span": 64,
+   "census_span": 76
+  },
+  "0x083635d8": {
+   "addr": "0x83635d8",
+   "audited_span": 54,
+   "census_span": 60
+  }
+ }
+}
