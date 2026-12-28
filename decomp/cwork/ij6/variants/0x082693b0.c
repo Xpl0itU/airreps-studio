@@ -7,10 +7,9 @@
  * so no frame is retained. A record validator: the word
  * at +0 must be 0xFF00A5A5, the word at +516 must be
  * 0x5A5A00FF, the word at +4 must equal the entry a0,
- * the word at +508 must be zero, and
- * the XOR of the words at +16/+20/+24/+32/+36/+40/+44/
- * +48/+52/+500/+504 must be zero; any mismatch returns
- * 0. A valid record is passed to ext_081e4fc4 and its
+ * and the XOR of the words at +16/+20/+24/+32/+36/+40/
+ * +44/+48/+52/+500/+504 must equal the word at +508;
+ * any mismatch returns 0. A valid record is passed to ext_081e4fc4 and its
  * output words are compared against the record words at
  * +52..+496, logging a mismatch through ext_0826774c;
  * returns 1.
@@ -45,9 +44,10 @@ uint32_t fn_082693b0(uint32_t arg0, uint32_t rec, uint32_t arg2, uint32_t arg3)
     x ^= w32;
     x ^= w40;
     x ^= *(volatile uint32_t *)(uintptr_t)(rec + 48);
-    if (*(volatile uint32_t *)(uintptr_t)(rec + 508) != 0)
+    uint32_t w508 = *(volatile uint32_t *)(uintptr_t)(rec + 508);
+    if (x != w508)
         return 0;
-    uint32_t v = ext_081e4fc4(w32, x, w16, 0);
+    uint32_t v = ext_081e4fc4(w32, x, w16, w508);
     uint32_t p = rec + 0x34u;
     uint32_t end = rec + 0x1F0u;
     while (p != end) {
