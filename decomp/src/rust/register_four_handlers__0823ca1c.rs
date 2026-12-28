@@ -3,7 +3,9 @@
 //! `src/app/0823/app_fn_0823ca1c.c`. Behaviour transcribed
 //! statement by statement; proof is the fw-opt adjudication
 //! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR2 / adjudication-ir2.json).
+//! RESULTS-IR2 / adjudication-ir2.json). Rewritten to
+//! idiom standard v2 under Task IV3 (each FFI call its
+//! own scoped block).
 //!
 //! Name evidence (the C header's own description): four
 //! registration calls to ext_081d1078 run in order with
@@ -20,16 +22,13 @@ extern "C" {
 
 #[no_mangle]
 pub extern "C" fn register_four_handlers__0823ca1c(_a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
-    // FFI calls are the unsafe boundary.
-    unsafe {
-        ext_081d1078(0, 0x0823C811, 0, 0x01);
-        ext_081d1078(0x01, 0x0823C871, 0, 0x01);
-        ext_081d1078(0x03, 0x0823CCE1, 0, 0x01);
-        ext_081d1078(0x04, 0x0823CCE5, 0, 0x01);
-        let v = ext_0823c74c(0x0823C965, 0x0823CCE5, 0, 0x01);
-        if v != 0 {
-            return 0x08339238;
-        }
-        0
+    unsafe { ext_081d1078(0, 0x0823C811, 0, 0x01) };
+    unsafe { ext_081d1078(0x01, 0x0823C871, 0, 0x01) };
+    unsafe { ext_081d1078(0x03, 0x0823CCE1, 0, 0x01) };
+    unsafe { ext_081d1078(0x04, 0x0823CCE5, 0, 0x01) };
+    let v = unsafe { ext_0823c74c(0x0823C965, 0x0823CCE5, 0, 0x01) };
+    if v != 0 {
+        return 0x08339238;
     }
+    0
 }

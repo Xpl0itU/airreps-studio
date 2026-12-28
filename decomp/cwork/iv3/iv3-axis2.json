@@ -19,7 +19,7 @@
    "INVARIANT"
   ],
   "unjustified_blocks": [],
-  "unsafe_blocks": 1
+  "unsafe_blocks": 3
  },
  "0x081d1138": {
   "header_claim_classes": [
@@ -142,7 +142,7 @@
    "LOCAL FACT"
   ],
   "unjustified_blocks": [],
-  "unsafe_blocks": 1
+  "unsafe_blocks": 10
  },
  "0x081efe60": {
   "header_claim_classes": [
@@ -172,7 +172,7 @@
    "LOCAL FACT"
   ],
   "unjustified_blocks": [],
-  "unsafe_blocks": 1
+  "unsafe_blocks": 5
  },
  "0x081f4838": {
   "header_claim_classes": [
@@ -290,7 +290,7 @@
    "INVARIANT"
   ],
   "unjustified_blocks": [],
-  "unsafe_blocks": 1
+  "unsafe_blocks": 9
  },
  "0x082096c0": {
   "header_claim_classes": [
@@ -342,7 +342,7 @@
    "INVARIANT"
   ],
   "unjustified_blocks": [],
-  "unsafe_blocks": 1
+  "unsafe_blocks": 6
  },
  "0x08210a60": {
   "header_claim_classes": [
@@ -350,7 +350,7 @@
    "INVARIANT"
   ],
   "unjustified_blocks": [],
-  "unsafe_blocks": 1
+  "unsafe_blocks": 5
  },
  "0x08214188": {
   "header_claim_classes": [
@@ -358,7 +358,7 @@
    "INVARIANT"
   ],
   "unjustified_blocks": [],
-  "unsafe_blocks": 1
+  "unsafe_blocks": 6
  },
  "0x08218d80": {
   "header_claim_classes": [
@@ -390,7 +390,7 @@
    "INVARIANT"
   ],
   "unjustified_blocks": [],
-  "unsafe_blocks": 1
+  "unsafe_blocks": 5
  },
  "0x08220810": {
   "header_claim_classes": [
@@ -461,7 +461,7 @@
    "INVARIANT"
   ],
   "unjustified_blocks": [],
-  "unsafe_blocks": 1
+  "unsafe_blocks": 5
  },
  "0x0823d220": {
   "header_claim_classes": [
@@ -476,7 +476,7 @@
    "INVARIANT"
   ],
   "unjustified_blocks": [],
-  "unsafe_blocks": 1
+  "unsafe_blocks": 3
  },
  "0x0823ed18": {
   "header_claim_classes": [
@@ -647,7 +647,7 @@
    "LOCAL FACT"
   ],
   "unjustified_blocks": [],
-  "unsafe_blocks": 1
+  "unsafe_blocks": 6
  },
  "0x0826369c": {
   "header_claim_classes": [
@@ -703,7 +703,7 @@
    "INVARIANT"
   ],
   "unjustified_blocks": [],
-  "unsafe_blocks": 1
+  "unsafe_blocks": 9
  },
  "0x08274d3c": {
   "header_claim_classes": [
@@ -838,7 +838,7 @@
    "LOCAL FACT"
   ],
   "unjustified_blocks": [],
-  "unsafe_blocks": 1
+  "unsafe_blocks": 5
  },
  "0x08299468": {
   "header_claim_classes": [
@@ -873,7 +873,7 @@
    "INVARIANT"
   ],
   "unjustified_blocks": [],
-  "unsafe_blocks": 1
+  "unsafe_blocks": 7
  },
  "0x0829cbf8": {
   "header_claim_classes": [
@@ -881,7 +881,7 @@
    "INVARIANT"
   ],
   "unjustified_blocks": [],
-  "unsafe_blocks": 1
+  "unsafe_blocks": 8
  },
  "0x0829f4e8": {
   "header_claim_classes": [
@@ -1005,7 +1005,7 @@
    "LOCAL FACT"
   ],
   "unjustified_blocks": [],
-  "unsafe_blocks": 1
+  "unsafe_blocks": 2
  },
  "0x082b08f8": {
   "header_claim_classes": [
@@ -1037,7 +1037,7 @@
    "INVARIANT"
   ],
   "unjustified_blocks": [],
-  "unsafe_blocks": 1
+  "unsafe_blocks": 9
  },
  "0x082b4a98": {
   "header_claim_classes": [
@@ -1145,7 +1145,7 @@
    "LOCAL FACT"
   ],
   "unjustified_blocks": [],
-  "unsafe_blocks": 1
+  "unsafe_blocks": 5
  },
  "0x082d057c": {
   "header_claim_classes": [
@@ -1299,7 +1299,7 @@
    "LOCAL FACT"
   ],
   "unjustified_blocks": [],
-  "unsafe_blocks": 1
+  "unsafe_blocks": 2
  },
  "0x082f3108": {
   "header_claim_classes": [
@@ -1322,7 +1322,7 @@
    "LOCAL FACT"
   ],
   "unjustified_blocks": [],
-  "unsafe_blocks": 1
+  "unsafe_blocks": 2
  },
  "0x08306348": {
   "header_claim_classes": [
@@ -1399,7 +1399,7 @@
    "INVARIANT"
   ],
   "unjustified_blocks": [],
-  "unsafe_blocks": 1
+  "unsafe_blocks": 3
  },
  "0x08346e0c": {
   "header_claim_classes": [
@@ -1471,7 +1471,7 @@
    "LOCAL FACT"
   ],
   "unjustified_blocks": [],
-  "unsafe_blocks": 1
+  "unsafe_blocks": 4
  },
  "0x0835ea44": {
   "header_claim_classes": [
@@ -1479,7 +1479,7 @@
    "INVARIANT"
   ],
   "unjustified_blocks": [],
-  "unsafe_blocks": 1
+  "unsafe_blocks": 4
  },
  "0x0835ead4": {
   "header_claim_classes": [
@@ -1533,7 +1533,7 @@
    "INVARIANT"
   ],
   "unjustified_blocks": [],
-  "unsafe_blocks": 1
+  "unsafe_blocks": 3
  },
  "0x0836382c": {
   "header_claim_classes": [
