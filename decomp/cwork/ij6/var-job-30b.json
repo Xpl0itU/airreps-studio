@@ -1,0 +1,10 @@
+{
+ "comment": "Task IJ6 variant batch 30b (correction re-gate)",
+ "records": [
+  {
+   "address": "0x081da798",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij6/variants/0x081da798.c"
+  }
+ ]
+}
