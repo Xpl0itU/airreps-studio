@@ -2,7 +2,9 @@
 //! batch 1), refactored and renamed under Task IV (name:
 //! Task IS2 decision for this record). Original: the Task
 //! IJ2 readability rewrite in
-//! `src/app/082e/app_fn_082ee9f8.c`.
+//! `src/app/082e/app_fn_082ee9f8.c`. Rewritten to idiom
+//! standard v2 under Task IV3 (scoped volatile helpers
+//! with named offsets).
 //!
 //! What it does (traced from the body): when both pointer
 //! arguments are non-null and word-aligned, writes a fixed
@@ -13,22 +15,42 @@
 
 #![no_std]
 
+// Descriptor field offsets (the layout is written once,
+// in this order; roles beyond position are
+// unestablished, so the names stay mechanical).
+const HALF_0: u32 = 0;
+const HALF_2: u32 = 2;
+const WORD_8: u32 = 8;
+const WORD_12: u32 = 12;
+const ZERO_WORDS: [u32; 3] = [16, 20, 24];
+/// The self-relative pointer stored at +8.
+const SELF_REL_68: u32 = 0x68;
+
+/// Volatile halfword store at a raw address (the
+/// caller-supplied block is a raw address of
+/// unprovable extent).
+#[inline(always)]
+fn write_u16(addr: u32, value: u16) {
+    unsafe { core::ptr::write_volatile(addr as *mut u16, value) }
+}
+
+/// Volatile word store at a raw address.
+#[inline(always)]
+fn write_u32(addr: u32, value: u32) {
+    unsafe { core::ptr::write_volatile(addr as *mut u32, value) }
+}
+
 #[no_mangle]
 pub extern "C" fn init_buffer_descriptor__082ee9f8(block: u32, peer: u32, _unused2: u32, _unused3: u32) -> u32 {
     if block == 0 || (block & 3) != 0 || peer == 0 || (peer & 3) != 0 {
         return 0;
     }
-    // Volatile writes over the caller-supplied block:
-    // the unsafe boundary.
-    unsafe {
-        let d = block as *mut u8;
-        core::ptr::write_volatile(d as *mut u16, 0xFFFF);
-        core::ptr::write_volatile(d.add(2) as *mut u16, 2);
-        core::ptr::write_volatile(d.add(8) as *mut u32, block.wrapping_add(0x68));
-        core::ptr::write_volatile(d.add(12) as *mut u32, peer);
-        core::ptr::write_volatile(d.add(16) as *mut u32, 0);
-        core::ptr::write_volatile(d.add(20) as *mut u32, 0);
-        core::ptr::write_volatile(d.add(24) as *mut u32, 0);
+    write_u16(block + HALF_0, 0xFFFF);
+    write_u16(block + HALF_2, 2);
+    write_u32(block + WORD_8, block.wrapping_add(SELF_REL_68));
+    write_u32(block + WORD_12, peer);
+    for off in ZERO_WORDS {
+        write_u32(block + off, 0);
     }
     block
 }

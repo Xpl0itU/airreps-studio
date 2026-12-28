@@ -10,10 +10,36 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 IV3 = ROOT / "decomp/cwork/iv3"
-sys.path.insert(0, str(IV3))
-from audit import line_of, unsafe_spans  # noqa: E402
+
+
+def _unsafe_spans(text):
+    import re
+
+    spans = []
+    for m in re.finditer(r"unsafe\s*\{", text):
+        i = text.index("{", m.start())
+        depth = 0
+        j = i
+        while j < len(text):
+            if text[j] == "{":
+                depth += 1
+            elif text[j] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            j += 1
+        spans.append((m.start(), j))
+    return spans
+
+
+def _line_of(text, pos):
+    return text.count("\n", 0, pos)
+
+
+unsafe_spans = _unsafe_spans
+line_of = _line_of
 
 
 def unsafe_counts(text):

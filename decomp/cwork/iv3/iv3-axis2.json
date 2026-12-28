@@ -1,0 +1,1577 @@
+{
+ "0x081cc090": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x081ccf70": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 2
+ },
+ "0x081cf78c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x081d1138": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x081d6d98": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x081d8d58": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x081d9e5c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 0
+ },
+ "0x081dc5ec": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x081ddc9c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x081de474": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x081e4fc8": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x081e5378": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x081e61a8": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x081e7abc": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x081e9ff8": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x081eb1b8": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x081ec070": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x081ed070": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x081ed7f0": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x081efe60": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x081f2e9c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x081f4618": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 4
+ },
+ "0x081f470c": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x081f4838": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x081f7560": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 5
+ },
+ "0x081faf6c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 5
+ },
+ "0x081fb3b6": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x081fb48a": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x081fc234": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 3
+ },
+ "0x081fcf2c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x081fd3f4": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x081fea6c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082006a4": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08202eb8": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08202fd0": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082045e0": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08206cd0": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 4
+ },
+ "0x082075e8": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082096c0": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08209fbc": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [
+   30,
+   31,
+   34,
+   38,
+   39,
+   43,
+   44,
+   48,
+   52,
+   58,
+   61,
+   67,
+   70,
+   71,
+   74,
+   78,
+   79,
+   82,
+   85,
+   88,
+   89
+  ],
+  "unsafe_blocks": 23
+ },
+ "0x0820ecd4": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0820f2dc": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08210a60": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08214188": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08218d80": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0821c274": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0821d744": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0821fd24": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08220810": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08220c20": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08228ea0": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0822d1fc": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08230c26": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 2
+ },
+ "0x08233574": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08238dbc": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08239dc0": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0823ca1c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0823d220": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0823d668": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0823ed18": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08240064": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 4
+ },
+ "0x08240a0c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08243124": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 2
+ },
+ "0x082431ae": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 2
+ },
+ "0x082434b8": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08244bec": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 4
+ },
+ "0x0824511c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08245a30": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08245aa4": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0824b16c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08254a44": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08255668": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08255fd8": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08256e44": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 5
+ },
+ "0x08257b20": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0825a0fc": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0825b18a": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0825c210": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 3
+ },
+ "0x0825d288": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0825e0ec": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082609b8": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0826369c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0826378c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08263814": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08264e64": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08267e78": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0826eba0": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08271cdc": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08274d3c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082777dc": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0827902c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0827ab5c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0827b290": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 6
+ },
+ "0x08281f64": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 4
+ },
+ "0x082827a8": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082867b0": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082883bc": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 6
+ },
+ "0x0828bf00": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0828ca60": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 0
+ },
+ "0x0828f704": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08290f52": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 0
+ },
+ "0x08294a64": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [
+   27
+  ],
+  "unsafe_blocks": 1
+ },
+ "0x08294d14": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 0
+ },
+ "0x08294ecc": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 2
+ },
+ "0x08296b54": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08299468": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [
+   71,
+   85
+  ],
+  "unsafe_blocks": 5
+ },
+ "0x0829afd0": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0829b89c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 7
+ },
+ "0x0829bda2": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0829cbf8": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0829f4e8": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0829fe1c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082a0c48": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082a0d20": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082a0fe0": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082a13e4": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082a1484": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 5
+ },
+ "0x082a2608": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 6
+ },
+ "0x082a5d48": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082a6a00": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082a8278": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082abfb8": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 2
+ },
+ "0x082abfe4": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 3
+ },
+ "0x082ade88": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082aeae2": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082afe70": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082b08f8": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 4
+ },
+ "0x082b0c40": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082b17f0": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 3
+ },
+ "0x082b2024": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082b4a98": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 7
+ },
+ "0x082b54c4": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082b5b2c": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 3
+ },
+ "0x082b8a94": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 5
+ },
+ "0x082b99c8": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082bba18": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082c2154": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082c5d40": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082cab84": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 3
+ },
+ "0x082cac18": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082cacec": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082cc010": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082cd3b8": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082cf578": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082d057c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 2
+ },
+ "0x082d0d90": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082d2da8": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082d4914": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082d4cc8": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082d4e24": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 0
+ },
+ "0x082d52e8": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082d591c": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 2
+ },
+ "0x082dc472": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082dd6a0": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082de130": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082de19c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082de898": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082dec90": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 3
+ },
+ "0x082e28c4": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 3
+ },
+ "0x082e8370": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082eb4f2": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082ec204": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082edba0": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 2
+ },
+ "0x082ee9f8": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082f3108": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x082f7fec": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08303694": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08306348": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08308ad0": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08339684": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 2
+ },
+ "0x0833a06c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0833cfc4": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0833fa28": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x083439e0": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0834460e": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0834615c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 12
+ },
+ "0x08346da8": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08346e0c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0834a2cc": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 2
+ },
+ "0x0834b6d0": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x083536a4": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x083555cc": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0835833c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [
+   30
+  ],
+  "unsafe_blocks": 1
+ },
+ "0x0835be7c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0835e2b0": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 10
+ },
+ "0x0835e978": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0835ea44": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0835ead4": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 3
+ },
+ "0x083610fc": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0836173c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08361ab4": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08361c0c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0836248c": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x083635d8": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x0836382c": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08364062": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08364e20": {
+  "header_claim_classes": [
+   "LOCAL FACT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 5
+ },
+ "0x083652c8": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ },
+ "0x08365380": {
+  "header_claim_classes": [
+   "LOCAL FACT",
+   "INVARIANT"
+  ],
+  "unjustified_blocks": [],
+  "unsafe_blocks": 1
+ }
+}

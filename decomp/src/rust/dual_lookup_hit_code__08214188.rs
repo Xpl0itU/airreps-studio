@@ -4,7 +4,9 @@
 //! (entry renamed by Task IS). Behaviour transcribed
 //! statement by statement; proof is the fw-opt adjudication
 //! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR5 / adjudication-ir5.json).
+//! RESULTS-IR5 / adjudication-ir5.json). Rewritten to
+//! idiom standard v2 under Task IV3 (scoped volatile
+//! helper, control flow in safe code).
 //!
 //! Understanding: full — runs two lookups with the entry
 //! arguments; a hit is the probe callee accepting (return
@@ -22,28 +24,35 @@ extern "C" {
     fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
+// Probed-word offsets in the two lookup results.
+const FIRST_WORD_164: u32 = 164;
+const SECOND_WORD_12: u32 = 12;
+
+/// Volatile word read at a raw address (the lookup
+/// results are caller buffers of unprovable extent).
+#[inline(always)]
+fn read_u32(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
+
 #[no_mangle]
-pub extern "C" fn dual_lookup_hit_code__08214188(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
-    // FFI calls and volatile reads of the lookup results:
-    // the unsafe boundary (caller buffers).
-    unsafe {
-        let v1 = ext_082114b8(a0, a1, a2, a3);
-        let v2 = ext_08214e18(a0, a1, a2, a3);
-        let mut hit = false;
-        if v1 != 0 {
-            let w = core::ptr::read_volatile(v1.wrapping_add(164) as *const u32);
-            if ext_0820f224(w, a1, a2, a3) != 0 {
-                hit = true;
-            }
+pub extern "C" fn dual_lookup_hit_code__08214188(fwd0: u32, fwd1: u32, fwd2: u32, fwd3: u32) -> u32 {
+    let v1 = unsafe { ext_082114b8(fwd0, fwd1, fwd2, fwd3) };
+    let v2 = unsafe { ext_08214e18(fwd0, fwd1, fwd2, fwd3) };
+    let mut hit = false;
+    if v1 != 0 {
+        let w = read_u32(v1.wrapping_add(FIRST_WORD_164));
+        if unsafe { ext_0820f224(w, fwd1, fwd2, fwd3) } != 0 {
+            hit = true;
         }
-        if !hit && v2 != 0 {
-            let w = core::ptr::read_volatile(v2.wrapping_add(12) as *const u32);
-            if ext_0820f224(w, a1, a2, a3) != 0 {
-                hit = true;
-            }
-        }
-        let code = if hit { 0x0D } else { 0 };
-        ext_08309260(0x08339484, 0x0607729D, 1, code);
-        code
     }
+    if !hit && v2 != 0 {
+        let w = read_u32(v2.wrapping_add(SECOND_WORD_12));
+        if unsafe { ext_0820f224(w, fwd1, fwd2, fwd3) } != 0 {
+            hit = true;
+        }
+    }
+    let code = if hit { 0x0D } else { 0 };
+    unsafe { ext_08309260(0x08339484, 0x0607729D, 1, code) };
+    code
 }
