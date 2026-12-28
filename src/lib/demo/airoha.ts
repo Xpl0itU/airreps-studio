@@ -492,6 +492,10 @@ export class DemoTransport implements ByteTransport {
         if (this.silentNvkeyReads.has(key)) return;
         const value = this.peerNvkeys.get(key) ?? new Uint8Array();
         result = new Uint8Array([value.length & 255, value.length >> 8, ...value]);
+      } else if (innerCmd === RACE_CMD.STORAGE_PAGE_READ) {
+        // The partner answers a relayed page read with the same reply
+        // payload its own direct 0x0403 handler produces.
+        result = this.storagePagePayload(innerPayload);
       }
       const innerResp = buildRaceFrame(innerCmd, result, RACE_TYPE_RESPONSE);
       const wrapped = new Uint8Array(2 + innerResp.length);
@@ -776,29 +780,7 @@ export class DemoTransport implements ByteTransport {
     }
 
     if (cmd === RACE_CMD.STORAGE_PAGE_READ && payload.length >= 6) {
-      const dv = new DataView(
-        payload.buffer,
-        payload.byteOffset,
-        payload.byteLength,
-      );
-      const storage = payload[0];
-      const addr = dv.getUint32(2, true);
-      // Hardware-true response layout: 8-byte header — real buds send one
-      // extra 0x00 byte between the address field and the page data
-      // (docs/boot-region-dossier.md §2.5). out[7] is that byte (0x00,
-      // not the 0xFF erased-flash fill used for the page body).
-      // 0x0403 reply: status, storage, two metadata bytes, address LE32, page.
-      const out = new Uint8Array(8 + 256).fill(0xff);
-      const odv = new DataView(out.buffer);
-      out[0] = 0; // status OK
-      out[1] = storage;
-      out[2] = 0;
-      out[3] = 0xea;
-      odv.setUint32(4, addr, true);
-      if (addr === 0x0046f000) {
-        out.set(enc.encode("ROFS"), 8);
-      }
-      this.emit(buildRaceFrame(cmd, out, RACE_TYPE_RESPONSE));
+      this.emit(buildRaceFrame(cmd, this.storagePagePayload(payload), RACE_TYPE_RESPONSE));
       return;
     }
 
@@ -808,6 +790,32 @@ export class DemoTransport implements ByteTransport {
       );
       return;
     }
+  }
+
+  /**
+   * The 0x0403 reply payload for one page read, shared by the direct
+   * handler and the 0x0D01 relay (the partner answers in the same shape).
+   * Hardware-true layout: 8-byte header — real buds send one extra 0x00
+   * byte between the address field and the page data
+   * (docs/boot-region-dossier.md §2.5); out[7] is that byte (0x00, not
+   * the 0xFF erased-flash fill used for the page body).
+   * Reply: status, storage, two metadata bytes, address LE32, page.
+   */
+  private storagePagePayload(payload: Uint8Array): Uint8Array {
+    const dv = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
+    const storage = payload[0];
+    const addr = dv.getUint32(2, true);
+    const out = new Uint8Array(8 + 256).fill(0xff);
+    const odv = new DataView(out.buffer);
+    out[0] = 0; // status OK
+    out[1] = storage;
+    out[2] = 0;
+    out[3] = 0xea;
+    odv.setUint32(4, addr, true);
+    if (addr === 0x0046f000) {
+      out.set(enc.encode("ROFS"), 8);
+    }
+    return out;
   }
 
   /**

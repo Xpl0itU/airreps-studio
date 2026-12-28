@@ -518,6 +518,9 @@ export async function dumpBootRegion(
   options: {
     storageType?: number;
     signal?: AbortSignal;
+    /** When set, read the partner cup's region through the 0x0D01 relay. */
+    peer?: PeerDestination;
+    targetLabel?: string;
     onProgress: (p: DumpProgress) => void;
   },
 ): Promise<Uint8Array> {
@@ -541,6 +544,9 @@ export async function dumpNvdmArea(
   options: {
     storageType?: number;
     signal?: AbortSignal;
+    /** When set, read the partner cup's area through the 0x0D01 relay. */
+    peer?: PeerDestination;
+    targetLabel?: string;
     onProgress: (p: DumpProgress) => void;
   },
 ): Promise<Uint8Array> {
@@ -564,6 +570,9 @@ export async function dumpNvdmArea0(
   options: {
     storageType?: number;
     signal?: AbortSignal;
+    /** When set, read the partner cup's area through the 0x0D01 relay. */
+    peer?: PeerDestination;
+    targetLabel?: string;
     onProgress: (p: DumpProgress) => void;
   },
 ): Promise<Uint8Array> {

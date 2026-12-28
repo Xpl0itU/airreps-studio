@@ -1,24 +1,37 @@
 /**
- * One-click parity evidence harvest (Task GO).
+ * One-click parity evidence harvest (Task GO; refined by Task JA).
  *
  * A single run collects everything the fork's emulator / firmware work
- * can compare a real TigerBuilder device against, in three phases:
+ * can compare a real TigerBuilder device against, in phases:
  *
  *   A. Snapshot — every readable setting (via the settings-backup
  *      capture), the identity NVKEY records, battery and device info.
  *      Nothing is changed in this phase.
- *   B. Dump — read-only bulk reads: both NVDM areas + the boot region
- *      through the existing dumper (RACE 0x0403 page reads).
+ *   B. Dump — read-only bulk reads through the existing dumper
+ *      (RACE 0x0403 page reads): both NVDM areas + the boot region
+ *      (the emulator-evidence bundle), the agent's FULL flash, and —
+ *      through the 0x0D01 relay — the partner bud's identity records,
+ *      DSP NVKEYs and flash legs (boot region, both NVDM areas, full
+ *      flash). The full-flash legs are the one capture that can settle
+ *      whether any DSP module lives outside the FOTA raw image
+ *      (Task IZ): the package image spans only 0x297000 of the 8 MB
+ *      flash, and the on-device DSP0 range [0x14000, 0xBC000) has
+ *      never been byte-compared against the packaged segment.
  *   C. Exercise + revert — cycle the reversible settings (ANC modes,
  *      EQ preset, feature toggles), recording the observed state after
  *      each change, then restore the Phase A snapshot and verify the
- *      restore by re-reading. The revert runs in a finally path: a
+ *      restore by re-read. Around the ANC cycle the harvest captures
+ *      stream-state probes (the ANC status NVKEY + the packet-log
+ *      high-water mark) — the host-visible shadow of the DSP stream
+ *      framework's transitions. The revert runs in a finally path: a
  *      failed or aborted harvest still reverts, and still produces a
  *      (partial) bundle.
  *
  * Safety contract:
  *   - No firmware write of any kind: this module never calls a FOTA /
  *     flash-write / erase API (asserted structurally in the tests).
+ *     The partner is only ever read (relayed NVKEY reads and relayed
+ *     page reads); nothing is exercised or restored on the partner.
  *   - A setting is only exercised when Phase A read its current value;
  *     the revert restores exactly that captured snapshot, and each
  *     exercised item's revert is verified by re-read.
@@ -30,14 +43,32 @@
  */
 import {
   BOOT_REGION_FILE_NAME,
+  BOOT_REGION_LENGTH,
+  BOOT_REGION_START_ADDR,
+  FlashDumpError,
+  NVDM_AREA0_FILE_NAME,
+  NVDM_AREA0_LENGTH,
+  NVDM_AREA0_START_ADDR,
+  NVDM_AREA_FILE_NAME,
+  NVDM_AREA_LENGTH,
+  NVDM_AREA_START_ADDR,
   classifyFirmwareVariant,
   dumpBootRegion,
   dumpEmulatorEvidence,
+  dumpFlashRegion,
   type EvidenceManifest,
 } from "./dumper";
+import {
+  NVKEY_A2DP_LATENCY,
+  NVKEY_ANC_STATUS,
+  NVKEY_CHIME_VOLUME,
+  parseA2dpLatency,
+  parseAncRuntimeGain,
+  parseChimeVolume,
+} from "./dspControls";
 import { IDENTITY_RECORDS } from "./iphoneIdentity";
-import type { PeqController } from "./peq";
-import { toHex, type PacketLogEntry, type RaceClient } from "./race";
+import { getPeqNvkeyMap, type PeqController } from "./peq";
+import { toHex, type PacketLogEntry, type PeerDestination, type RaceClient } from "./race";
 import {
   captureYfySettingsBackup,
   restoreYfySettingsBackup,
@@ -53,9 +84,14 @@ import {
   type YfySettings,
 } from "./yfy";
 
-export const PARITY_HARVEST_FORMAT = "airreps-parity-harvest-v1" as const;
+export const PARITY_HARVEST_FORMAT = "airreps-parity-harvest-v2" as const;
 export const PARITY_HARVEST_FILE_NAME = "airreps-parity-harvest.zip";
 export const PARITY_MANIFEST_FILE_NAME = "manifest.json";
+
+/** Default full-flash span (the AB157x 8 MB part; smaller parts end at a
+ *  boundary the dump reports, and the partial bytes are the whole part). */
+export const FULL_FLASH_LENGTH = 0x800000;
+const FLASH_SIZE_BOUNDARIES: readonly number[] = [0x200000, 0x400000, 0x800000];
 
 const ANC_CYCLE: readonly AncMode[] = ["off", "anc", "transparency", "adaptive"];
 
@@ -115,6 +151,44 @@ export interface HarvestRevertItem {
   verified: boolean;
 }
 
+/** One read-only flash leg (agent or partner). */
+export interface HarvestFlashLeg {
+  status: "ok" | "failed" | "skipped";
+  file: string | null;
+  startAddr: number;
+  /** Bytes captured (the physical part's size when a smaller part ended
+   *  the full-flash leg at its boundary). */
+  length: number;
+  sha256: string | null;
+  error?: string;
+}
+
+/** The partner bud's DSP NVKEY state, read through the relay. */
+export interface HarvestPartnerDsp {
+  ancStatusHex: string | null;
+  ancRuntimeGain: { ancGainDb: number; passthruGainDb: number } | null;
+  a2dpLatency: { normalMs: number; gameMs: number } | null;
+  a2dpLatencyHex: string | null;
+  chimeVolumeLevel: number | null;
+  chimeVolumeHex: string | null;
+  peqCustomSlots: Array<{ key: string; hex: string | null }>;
+}
+
+/**
+ * A host-visible stream-state probe, taken around the ANC cycle: the
+ * ANC status NVKEY (which carries the runtime gain the DSP reports)
+ * and the harvest packet log's high-water mark, so the RACE traffic of
+ * each transition can be located in packet-log.json afterwards. This
+ * is the shadow the stream framework casts on the host surface — the
+ * DSP's internal module table is not host-readable (docs/parity-harvest.md).
+ */
+export interface HarvestStreamStateCapture {
+  point: string;
+  ancStatusHex: string | null;
+  ancRuntimeGain: { ancGainDb: number; passthruGainDb: number } | null;
+  packetLogEntries: number;
+}
+
 export interface ParityHarvestManifest {
   format: typeof PARITY_HARVEST_FORMAT;
   createdAt: string;
@@ -137,8 +211,22 @@ export interface ParityHarvestManifest {
     snapshot: { status: "ok" | "failed"; identityRecords: number; hasSettings: boolean };
     dump: {
       evidence: EvidenceManifest | null;
-      bootRegion: { status: "ok" | "failed"; file: string; length: number; error?: string };
+      bootRegion: HarvestFlashLeg;
+      fullFlash: HarvestFlashLeg;
     };
+    partner: {
+      status: "ok" | "partial" | "no-partner";
+      peer: { type: number; id: number } | null;
+      identityRecords: number;
+      dsp: HarvestPartnerDsp | null;
+      legs: {
+        bootRegion: HarvestFlashLeg;
+        nvdmArea: HarvestFlashLeg;
+        nvdmArea0: HarvestFlashLeg;
+        fullFlash: HarvestFlashLeg;
+      };
+    };
+    streamState: HarvestStreamStateCapture[];
     exercise: { skipped: boolean; steps: HarvestExerciseStep[] };
     revert: { attempted: boolean; verifiedAll: boolean | null; items: HarvestRevertItem[] };
   };
@@ -155,6 +243,9 @@ export interface ParityHarvestDeps {
 export interface ParityHarvestOptions {
   signal?: AbortSignal;
   onProgress?: (phase: string, detail: string) => void;
+  /** Full-flash span to read per bud (default: the 8 MB part). Tests
+   *  pass a smaller span; the leg logic is identical. */
+  fullFlashLength?: number;
 }
 
 export interface ParityHarvestResult {
@@ -173,6 +264,15 @@ function errText(e: unknown): string {
   return e instanceof Error ? e.message : String(e);
 }
 
+async function sha256Hex(bytes: Uint8Array): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", bytes as BufferSource);
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function skippedLeg(startAddr: number): HarvestFlashLeg {
+  return { status: "skipped", file: null, startAddr, length: 0, sha256: null };
+}
+
 const IDENTITY_EXTRA: ReadonlyArray<{ key: number; id: string }> = [
   { key: YFY_NVKEY.BT_LE_NAME, id: "btLeName" },
   { key: YFY_NVKEY.BT_DEVICE_NAME, id: "btDeviceName" },
@@ -180,6 +280,8 @@ const IDENTITY_EXTRA: ReadonlyArray<{ key: number; id: string }> = [
   { key: YFY_NVKEY.USER_CONFIG, id: "userConfig" },
   { key: YFY_NVKEY.FW_VERSION, id: "fwVersion" },
 ];
+
+const ALL_IDENTITY_RECORDS = [...IDENTITY_RECORDS, ...IDENTITY_EXTRA];
 
 /**
  * Run the full harvest. Never throws for device-side failures: the
@@ -193,6 +295,7 @@ export async function runParityHarvest(
   const { yfy, race, peq, info } = deps;
   const progress = options.onProgress ?? (() => {});
   const aborted = () => options.signal?.aborted === true;
+  const fullFlashLength = options.fullFlashLength ?? FULL_FLASH_LENGTH;
   const errors: string[] = [];
   const entries: Array<{ name: string; data: Uint8Array }> = [];
   const enc = new TextEncoder();
@@ -207,17 +310,106 @@ export async function runParityHarvest(
   let baseline: SettingsBackupSnapshot | null = null;
   let identity: HarvestIdentityRecord[] = [];
   let evidenceManifest: EvidenceManifest | null = null;
-  let bootLeg: ParityHarvestManifest["phases"]["dump"]["bootRegion"] = {
+  let bootLeg: HarvestFlashLeg = {
     status: "failed",
     file: BOOT_REGION_FILE_NAME,
+    startAddr: BOOT_REGION_START_ADDR,
     length: 0,
+    sha256: null,
     error: "not attempted",
   };
+  let fullFlashLeg: HarvestFlashLeg = skippedLeg(0);
+  const partnerLegs: ParityHarvestManifest["phases"]["partner"]["legs"] = {
+    bootRegion: skippedLeg(BOOT_REGION_START_ADDR),
+    nvdmArea: skippedLeg(NVDM_AREA_START_ADDR),
+    nvdmArea0: skippedLeg(NVDM_AREA0_START_ADDR),
+    fullFlash: skippedLeg(0),
+  };
+  let partnerPeer: PeerDestination | null = null;
+  let partnerIdentity: HarvestIdentityRecord[] = [];
+  let partnerDsp: HarvestPartnerDsp | null = null;
+  const streamState: HarvestStreamStateCapture[] = [];
   const steps: HarvestExerciseStep[] = [];
   const exercised: Array<{ item: string; baseline: unknown }> = [];
   let revertAttempted = false;
   const revertItems: HarvestRevertItem[] = [];
   let finalSnapshot: SettingsBackupSnapshot | null = null;
+
+  /** Read one flash region (direct or relayed) into the bundle as a leg. */
+  const captureLeg = async (
+    fileFor: (length: number) => string,
+    startAddr: number,
+    length: number,
+    legOptions: { peer?: PeerDestination; targetLabel?: string; detail: string },
+  ): Promise<HarvestFlashLeg> => {
+    let bytes: Uint8Array | null = null;
+    try {
+      bytes = await dumpFlashRegion(race, startAddr, length, {
+        signal: options.signal,
+        peer: legOptions.peer,
+        targetLabel: legOptions.targetLabel,
+        onProgress: (p) => progress("dump", `${legOptions.detail} ${p.percent}%`),
+      });
+    } catch (e) {
+      // A smaller physical part ends a from-zero full-flash read at its
+      // size boundary with every byte before it captured: those partial
+      // bytes ARE the whole part, not a failed leg.
+      if (
+        e instanceof FlashDumpError &&
+        startAddr === 0 &&
+        e.partialBytes !== null &&
+        e.failedAddr !== null &&
+        FLASH_SIZE_BOUNDARIES.includes(e.failedAddr) &&
+        e.partialBytes.length === e.failedAddr
+      ) {
+        bytes = e.partialBytes;
+      } else {
+        return {
+          status: "failed",
+          file: null,
+          startAddr,
+          length: 0,
+          sha256: null,
+          error: errText(e),
+        };
+      }
+    }
+    const file = fileFor(bytes.length);
+    entries.push({ name: file, data: bytes });
+    return {
+      status: "ok",
+      file,
+      startAddr,
+      length: bytes.length,
+      sha256: await sha256Hex(bytes),
+    };
+  };
+
+  /** One stream-state probe (read-only; failures record as nulls). */
+  const captureStreamState = async (point: string): Promise<void> => {
+    let ancStatusHex: string | null = null;
+    let ancRuntimeGain: HarvestStreamStateCapture["ancRuntimeGain"] = null;
+    try {
+      const raw = await race.readNvkey(NVKEY_ANC_STATUS, 1500).catch(() => null);
+      if (raw && raw.length > 0) {
+        ancStatusHex = toHex(raw);
+        if (raw.length >= 8) {
+          try {
+            const gain = parseAncRuntimeGain(raw);
+            ancRuntimeGain = {
+              ancGainDb: gain.ancGainDb,
+              passthruGainDb: gain.passthruGainDb,
+            };
+          } catch {
+            ancRuntimeGain = null;
+          }
+        }
+      }
+    } catch {
+      // A failed probe never fails the harvest.
+    }
+    streamState.push({ point, ancStatusHex, ancRuntimeGain, packetLogEntries: packetLog.length });
+  };
 
   try {
     // ---- Phase A: snapshot (read-only) ----
@@ -233,7 +425,7 @@ export async function runParityHarvest(
     }
     try {
       const records: HarvestIdentityRecord[] = [];
-      for (const r of [...IDENTITY_RECORDS, ...IDENTITY_EXTRA]) {
+      for (const r of ALL_IDENTITY_RECORDS) {
         const raw = await race
           .readNvkey(r.key, 1500, { privateReply: true })
           .catch(() => null);
@@ -279,11 +471,156 @@ export async function runParityHarvest(
           signal: options.signal,
           onProgress: (p) => progress("dump", `Boot region ${p.percent}%`),
         });
-        bootLeg = { status: "ok", file: BOOT_REGION_FILE_NAME, length: boot.length };
+        bootLeg = {
+          status: "ok",
+          file: BOOT_REGION_FILE_NAME,
+          startAddr: BOOT_REGION_START_ADDR,
+          length: boot.length,
+          sha256: await sha256Hex(boot),
+        };
         entries.push({ name: BOOT_REGION_FILE_NAME, data: boot });
       } catch (e) {
-        bootLeg = { status: "failed", file: BOOT_REGION_FILE_NAME, length: 0, error: errText(e) };
+        bootLeg = {
+          status: "failed",
+          file: BOOT_REGION_FILE_NAME,
+          startAddr: BOOT_REGION_START_ADDR,
+          length: 0,
+          sha256: null,
+          error: errText(e),
+        };
         errors.push(`dump boot region: ${errText(e)}`);
+      }
+      // The agent's full flash — the capture that settles what lives
+      // outside the FOTA raw image (Task IZ).
+      fullFlashLeg = await captureLeg(
+        (len) => `flash-full_0x000000-0x${len.toString(16).padStart(6, "0")}.bin`,
+        0,
+        fullFlashLength,
+        { detail: "Full flash" },
+      );
+      if (fullFlashLeg.status !== "ok") {
+        errors.push(`dump full flash: ${fullFlashLeg.error ?? "failed"}`);
+      }
+
+      // ---- Partner bud (read-only, through the 0x0D01 relay) ----
+      progress("partner", "Locating the partner bud");
+      partnerPeer = await race.currentPeer(info.peer ?? null).catch(() => null);
+      if (partnerPeer) {
+        const peer: PeerDestination = partnerPeer;
+        try {
+          const records: HarvestIdentityRecord[] = [];
+          for (const r of ALL_IDENTITY_RECORDS) {
+            const raw = await race
+              .readPeerNvkey(r.key, peer, 2500, { privateReply: true })
+              .catch(() => null);
+            records.push({
+              key: `0x${r.key.toString(16).padStart(4, "0")}`,
+              id: r.id,
+              hex: raw ? toHex(raw) : null,
+              text: decodeText(raw),
+            });
+          }
+          partnerIdentity = records;
+          entries.push({
+            name: "partner-identity.json",
+            data: enc.encode(JSON.stringify(records, null, 2)),
+          });
+        } catch (e) {
+          errors.push(`partner identity: ${errText(e)}`);
+        }
+        try {
+          const read = (key: number) =>
+            race.readPeerNvkey(key, peer, 2500, { privateReply: true }).catch(() => null);
+          const dsp: HarvestPartnerDsp = {
+            ancStatusHex: null,
+            ancRuntimeGain: null,
+            a2dpLatency: null,
+            a2dpLatencyHex: null,
+            chimeVolumeLevel: null,
+            chimeVolumeHex: null,
+            peqCustomSlots: [],
+          };
+          const ancRaw = await read(NVKEY_ANC_STATUS);
+          if (ancRaw && ancRaw.length > 0) {
+            dsp.ancStatusHex = toHex(ancRaw);
+            if (ancRaw.length >= 8) {
+              try {
+                const gain = parseAncRuntimeGain(ancRaw);
+                dsp.ancRuntimeGain = {
+                  ancGainDb: gain.ancGainDb,
+                  passthruGainDb: gain.passthruGainDb,
+                };
+              } catch {
+                dsp.ancRuntimeGain = null;
+              }
+            }
+          }
+          const latencyRaw = await read(NVKEY_A2DP_LATENCY);
+          if (latencyRaw && latencyRaw.length > 0) {
+            dsp.a2dpLatencyHex = toHex(latencyRaw);
+            try {
+              const latency = parseA2dpLatency(latencyRaw);
+              dsp.a2dpLatency = { normalMs: latency.normalMs, gameMs: latency.gameMs };
+            } catch {
+              dsp.a2dpLatency = null;
+            }
+          }
+          const chimeRaw = await read(NVKEY_CHIME_VOLUME);
+          if (chimeRaw && chimeRaw.length > 0) {
+            dsp.chimeVolumeHex = toHex(chimeRaw);
+            try {
+              dsp.chimeVolumeLevel = parseChimeVolume(chimeRaw).level;
+            } catch {
+              dsp.chimeVolumeLevel = null;
+            }
+          }
+          const peqMap = getPeqNvkeyMap("ab157x");
+          for (let slot = 0; slot < 4; slot++) {
+            const key = peqMap.customCoefBase + slot;
+            const raw = await read(key);
+            dsp.peqCustomSlots.push({
+              key: `0x${key.toString(16).padStart(4, "0")}`,
+              hex: raw ? toHex(raw) : null,
+            });
+          }
+          partnerDsp = dsp;
+          entries.push({
+            name: "partner-dsp.json",
+            data: enc.encode(JSON.stringify(dsp, null, 2)),
+          });
+        } catch (e) {
+          errors.push(`partner dsp: ${errText(e)}`);
+        }
+        // Partner flash legs, relayed page reads only.
+        partnerLegs.bootRegion = await captureLeg(
+          () => `partner-${BOOT_REGION_FILE_NAME}`,
+          BOOT_REGION_START_ADDR,
+          BOOT_REGION_LENGTH,
+          { peer, targetLabel: "partner chip", detail: "Partner boot region" },
+        );
+        partnerLegs.nvdmArea = await captureLeg(
+          () => `partner-${NVDM_AREA_FILE_NAME}`,
+          NVDM_AREA_START_ADDR,
+          NVDM_AREA_LENGTH,
+          { peer, targetLabel: "partner chip", detail: "Partner NVDM area" },
+        );
+        partnerLegs.nvdmArea0 = await captureLeg(
+          () => `partner-${NVDM_AREA0_FILE_NAME}`,
+          NVDM_AREA0_START_ADDR,
+          NVDM_AREA0_LENGTH,
+          { peer, targetLabel: "partner chip", detail: "Partner NVDM area 0" },
+        );
+        partnerLegs.fullFlash = await captureLeg(
+          (len) => `partner-flash-full_0x000000-0x${len.toString(16).padStart(6, "0")}.bin`,
+          0,
+          fullFlashLength,
+          { peer, targetLabel: "partner chip", detail: "Partner full flash" },
+        );
+        for (const [name, leg] of Object.entries(partnerLegs)) {
+          if (leg.status === "failed") {
+            errors.push(`partner dump ${name}: ${leg.error ?? "failed"}`);
+          }
+        }
       }
     } else {
       errors.push("aborted before the dump phase");
@@ -293,6 +630,7 @@ export async function runParityHarvest(
     if (baseline && !aborted()) {
       progress("exercise", "Cycling ANC modes, EQ preset and feature toggles");
       const base = baseline.settings;
+      await captureStreamState("before-cycle");
       const run = async (
         item: string,
         from: unknown,
@@ -315,6 +653,7 @@ export async function runParityHarvest(
         for (const mode of ANC_CYCLE) {
           if (mode !== base.ancMode) {
             await run("ancMode", base.ancMode, () => yfy.setAncMode(mode), (s) => s.ancMode, mode);
+            await captureStreamState(`mode:${mode}`);
           }
         }
       }
@@ -377,12 +716,23 @@ export async function runParityHarvest(
           revertItems.push({ item: ex.item, baseline: ex.baseline, afterRevert: null, verified: false });
         }
       }
+      await captureStreamState("after-revert");
     }
     offLog();
   }
 
   entries.push({ name: "packet-log.json", data: enc.encode(JSON.stringify(packetLog, null, 2)) });
+  entries.push({
+    name: "stream-state.json",
+    data: enc.encode(JSON.stringify(streamState, null, 2)),
+  });
 
+  const partnerStatus: ParityHarvestManifest["phases"]["partner"]["status"] = !partnerPeer
+    ? "no-partner"
+    : Object.values(partnerLegs).some((l) => l.status === "failed") ||
+        partnerIdentity.length === 0
+      ? "partial"
+      : "ok";
   const partial =
     errors.length > 0 || steps.some((s) => s.status === "failed") || evidenceManifest === null;
   const manifest: ParityHarvestManifest = {
@@ -408,7 +758,15 @@ export async function runParityHarvest(
         identityRecords: identity.length,
         hasSettings: baseline !== null,
       },
-      dump: { evidence: evidenceManifest, bootRegion: bootLeg },
+      dump: { evidence: evidenceManifest, bootRegion: bootLeg, fullFlash: fullFlashLeg },
+      partner: {
+        status: partnerStatus,
+        peer: partnerPeer ? { type: partnerPeer.type, id: partnerPeer.id } : null,
+        identityRecords: partnerIdentity.length,
+        dsp: partnerDsp,
+        legs: partnerLegs,
+      },
+      streamState,
       exercise: { skipped: !baseline || exercised.length === 0, steps },
       revert: {
         attempted: revertAttempted,
