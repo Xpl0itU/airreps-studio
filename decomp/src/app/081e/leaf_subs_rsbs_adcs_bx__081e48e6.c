@@ -1,25 +1,24 @@
 /*
- * Conversion proof (Task CX, 2026-12-14): C-byte — byte-identical: gcc13@-Os, gcc15@-Os
- * Proof tools: decomp/cwork/tools/ae2_probe.py; record: decomp/cwork/results-residue2-full.json.
- * leaf_subs_rsbs_adcs_bx__081e48e6 — S865 CM4 image, flash 0x081E48E6, 8 bytes.
- * Module: unassigned [unassigned]. Names registry: names.json.
- * Candidate generated externally (Freebuff batch 2) from the original disassembly and proof-gated by Task CX; candidate source: decomp/cwork/residue2/fn_081e48e6__081e48e6.c.
+ * leaf_subs_rsbs_adcs_bx__081e48e6 — S865 stock function at 0x081E48E6.
  *
- * Original disassembly:
- *   subs r3, r0, #1
- *   rsbs r0, r3, #0
- *   adcs r0, r3
- *   bx lr
+ * Task IJ8 (2026-12-28) readability rewrite of the shipped
+ * C-byte source, under the maintainer's direction of
+ * 2026-12-28 to rewrite the C-byte population too: the byte
+ * identity the shipped source held is relinquished for
+ * readability. Proven by fw-opt formed adjudication at the
+ * C-semantic tier (RESULTS-IJ8 / adjudication-ij8.json).
+ *
+ * The subs/rsbs/adcs leaf chain on value: negates (value - 1), then adds (value - 1) back with the carry out of the negation; the other parameters are not read.
  */
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t leaf_subs_rsbs_adcs_bx__081e48e6(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t leaf_subs_rsbs_adcs_bx__081e48e6(uint32_t value, uint32_t a1, uint32_t a2, uint32_t a3)
 {
-    uint32_t r3 = a0 - 1u;
-    uint32_t r0 = 0u - r3;
-    uint32_t carry = (r3 == 0u) ? 1u : 0u; /* C out of rsbs: no borrow */
+    uint32_t decremented = value - 1u;
+    uint32_t result = 0u - decremented;
+    uint32_t carry = (decremented == 0u) ? 1u : 0u; /* C out of rsbs: no borrow */
 
-    r0 = r0 + r3 + carry;
-    return r0;
+    result = result + decremented + carry;
+    return result;
 }

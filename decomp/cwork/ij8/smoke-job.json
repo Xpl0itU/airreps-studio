@@ -1,0 +1,6 @@
+{
+ "comment": "Task IJ8 surplus baseline smoke-verify (1 record)",
+ "records": [
+  {"address": "0x081e458c", "build": "gcc13@-Os"}
+ ]
+}

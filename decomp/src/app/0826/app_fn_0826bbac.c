@@ -1,14 +1,14 @@
 /*
- * Conversion proof (Task CX, 2026-12-14): C-byte — byte-identical: gcc13@-O1, gcc15@-O1
- * Proof tools: decomp/cwork/tools/ae2_probe.py; record: decomp/cwork/results-residue2-full.json.
- * app_fn_0826bbac — S865 CM4 image, flash 0x0826BBAC, 8 bytes.
- * Module: unassigned [unassigned]. Names registry: names.json.
- * Candidate generated externally (Freebuff batch 2) from the original disassembly and proof-gated by Task CX; candidate source: decomp/cwork/residue2/fn_0826bbac__0826bbac.c.
+ * app_fn_0826bbac — S865 stock function at 0x0826BBAC.
  *
- * Original disassembly:
- *   push {r3, lr}
- *   bl ext_0826bba8
- *   pop {r3, pc}
+ * Task IJ8 (2026-12-28) readability rewrite of the shipped
+ * C-byte source, under the maintainer's direction of
+ * 2026-12-28 to rewrite the C-byte population too: the byte
+ * identity the shipped source held is relinquished for
+ * readability. Proven by fw-opt formed adjudication at the
+ * C-semantic tier (RESULTS-IJ8 / adjudication-ij8.json).
+ *
+ * Wrapper: forwards all four arguments to ext_0826bba8 and returns its result.
  */
 #include <stdint.h>
 #include <stddef.h>

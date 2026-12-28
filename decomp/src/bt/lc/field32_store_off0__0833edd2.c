@@ -1,17 +1,18 @@
 /*
+ * field32_store_off0__0833edd2 — S865 stock function at 0x0833EDD2.
  *
- * Conversion proof (Task AE2, 2026-12-13): C-byte — byte-identical: gcc13@-Os, gcc13@-O1, gcc15@-Os, gcc15@-O1, clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1
- * Proof tool: decomp/cwork/tools/ae2_probe.py; record: decomp/cwork/results-bulk.json.
- * field32_store_off0__0833edd2 — S865 CM4 image, flash 0x0833EDD2, 6 bytes, leaf.
- * GENERATED candidate (tools/gen_bulk.py) from the original:
- *   str r1, [r0, #-0x8]
- *   bx lr
- * Proof decides: this file converts nothing until ae2_probe.py
- * records C-byte or C-semantic for it.
+ * Task IJ8 (2026-12-28) readability rewrite of the shipped
+ * C-byte source, under the maintainer's direction of
+ * 2026-12-28 to rewrite the C-byte population too: the byte
+ * identity the shipped source held is relinquished for
+ * readability. Proven by fw-opt formed adjudication at the
+ * C-semantic tier (RESULTS-IJ8 / adjudication-ij8.json).
+ *
+ * Stores value in the word 8 bytes before obj (str r1, [r0, #-0x8] leaf).
  */
 #include <stdint.h>
 
-void field32_store_off0__0833edd2(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+void field32_store_off0__0833edd2(uint32_t obj, uint32_t value, uint32_t a2, uint32_t a3)
 {
-    *(uint32_t *)((uint8_t *)a0 + -8) = a1;
+    *(uint32_t *)((uint8_t *)(uintptr_t)obj + -8) = value;
 }
