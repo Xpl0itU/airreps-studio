@@ -24,11 +24,10 @@ uint32_t ext_08309c10(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t fn_0829b2b0(uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3)
 {
     (void)arg0; (void)arg1; (void)arg2; (void)arg3;
-    *(volatile uint32_t *)(uintptr_t)0xB0010112u |= 0x00400000u;
-    ext_08309c10(0x15Au, 0x40u, 0xB0010112u,
-                 *(volatile uint32_t *)(uintptr_t)0xB0010112u);
-    ext_08309c10(0x184u, 0x2Au, 0xB0010112u,
-                 *(volatile uint32_t *)(uintptr_t)0xB0010112u);
+    uint32_t w = *(volatile uint32_t *)(uintptr_t)0xB0010112u | 0x00400000u;
+    *(volatile uint32_t *)(uintptr_t)0xB0010112u = w;
+    ext_08309c10(0x15Au, 0x40u, 0xB0010112u, w);
+    ext_08309c10(0x184u, 0x2Au, 0xB0010112u, w);
     *(volatile uint32_t *)(uintptr_t)0xB1000254u = 0x1F041805u;
     *(volatile uint32_t *)(uintptr_t)(0xB1000254u + 4) = 0x00031D00u;
     *(volatile uint32_t *)(uintptr_t)(0xB1000254u + 8) =
