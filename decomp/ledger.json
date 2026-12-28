@@ -1455,10 +1455,10 @@
  "0x081cc090": {
   "address": 136102032,
   "c_conversion": {
-   "by": "Task IV",
+   "by": "Task KQ",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV Rust quality refactor (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic, 29 comparable, 0 failures, blocks 12/12, 26 B; variant C-semantic, 29 comparable, 0 failures, blocks 12/12, 26 B); unsafe blocks 1 -> 1 (finer scoping; lines inside unsafe fall \u2014 see RESULTS-IV); entry renamed fn_081cc090 -> store_value_split_bytes__081cc090 per the IS/IS2 name decision; source is the Task IV refactor of the IR3 Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task KQ daemon re-verification (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): re-measured on the ae2run daemon \u2014 verdict C-semantic, 29 comparable, 0 failures, blocks 12/12 \u2014 exactly the figures of the standing's Task IV measurement. The record's original C confirmation (Task FQ) used the fq_steer Python strict-compare path closed by Task JR (JH item U3); the current standing does not rest on it \u2014 it rests on the Task IV daemon measurement, re-verified here.",
    "source": "src/rust/store_value_split_bytes__081cc090.rs"
   },
   "caller_count": 1,
@@ -5194,10 +5194,10 @@
  "0x081cfd7c": {
   "address": 136117628,
   "c_conversion": {
-   "by": "Task FQ",
-   "date": "2026-12-20",
+   "by": "Task KQ",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic (Task KQ; coverage-partial caveat): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) proves semantic PASS with the extended differential PASS (128 seeded cases identical), blocks 8/9. COVERAGE-PARTIAL CAVEAT: block 0x081cfd84 is unexercised by the daemon case set \u2014 it is reachable only under steering, and post-JR the daemon cannot produce steered confirmations (Task JR closure of JH item U3). The standing's original full-coverage confirmation (Task FQ, via fq_steer) rested on Python strict compares on the path JR closed. This standing is C-semantic at the daemon-proven coverage only; full coverage is not claimed.",
    "source": "src/app/081c/app_fn_081cfd7c.c"
   },
   "caller_count": 1,
@@ -59174,14 +59174,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task AR",
-   "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (128 completed runs); extended differential: only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x410 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
-   "date": "2026-12-13",
-   "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x410 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
-   "results": "decomp/cwork/results-band2.json",
-   "source": "src/app/0821/app_fn_08215634.c",
-   "symbol": "app_fn_08215634"
+   "by": "Task KQ",
+   "date": "2026-12-28",
+   "form": "asm",
+   "reason": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig 0x20007FE0 cand 0x20007BD0), the frame-address divergence \u2014 and verify_band.classify_frame_address refuses in daemon mode (Task JR closure of JH item U2). The standing's confirmation (Task AR payload adjudication-band2.json: 'confirmed C-semantic (frame-address caveat)') rested on that Python classification path. Daemon-proven tier: asm (the raw band2 tier)."
   },
   "caller_count": 1,
   "calls": [
@@ -98771,10 +98767,10 @@
  "0x082547d4": {
   "address": 136660948,
   "c_conversion": {
-   "by": "Task FQ",
-   "date": "2026-12-20",
+   "by": "Task KQ",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic (Task KQ; coverage-partial caveat): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) proves semantic PASS with the extended differential PASS (128 seeded cases identical), blocks 2/3. COVERAGE-PARTIAL CAVEAT: block 0x082547d8 is unexercised by the daemon case set \u2014 it is reachable only under steering, and post-JR the daemon cannot produce steered confirmations (Task JR closure of JH item U3). The standing's original full-coverage confirmation (Task FQ, via fq_steer) rested on Python strict compares on the path JR closed. This standing is C-semantic at the daemon-proven coverage only; full coverage is not claimed.",
    "source": "src/app/0825/app_fn_082547d4.c"
   },
   "caller_count": 1,
@@ -121218,14 +121214,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task AR",
-   "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (128 completed runs); extended differential: only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x418 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
-   "date": "2026-12-13",
-   "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x418 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
-   "results": "decomp/cwork/results-band2.json",
-   "source": "src/app/0827/app_fn_08271d2c.c",
-   "symbol": "app_fn_08271d2c"
+   "by": "Task KQ",
+   "date": "2026-12-28",
+   "form": "asm",
+   "reason": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig 0x20007FF0 cand 0x20007BD8), the frame-address divergence \u2014 and verify_band.classify_frame_address refuses in daemon mode (Task JR closure of JH item U2). The standing's confirmation (Task AR payload adjudication-band2.json: 'confirmed C-semantic (frame-address caveat)') rested on that Python classification path. Daemon-proven tier: asm (the raw band2 tier)."
   },
   "caller_count": 1,
   "calls": [
@@ -121351,14 +121343,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task AR",
-   "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x408 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
-   "date": "2026-12-13",
-   "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x408 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
-   "results": "decomp/cwork/results-band2.json",
-   "source": "src/app/0827/app_fn_08272034.c",
-   "symbol": "app_fn_08272034"
+   "by": "Task KQ",
+   "date": "2026-12-28",
+   "form": "asm",
+   "reason": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig 0x20007FF0 cand 0x20007BE8), the frame-address divergence \u2014 and verify_band.classify_frame_address refuses in daemon mode (Task JR closure of JH item U2). The standing's confirmation (Task AR payload adjudication-band2.json: 'confirmed C-semantic (frame-address caveat)') rested on that Python classification path. Daemon-proven tier: asm (the raw band2 tier)."
   },
   "caller_count": 1,
   "calls": [
@@ -121851,14 +121839,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task AR",
-   "coverage": "basic-block coverage 6/6 blocks over the verify_band coverage case set (128 completed runs); extended differential: only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x410 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
-   "date": "2026-12-13",
-   "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x410 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
-   "results": "decomp/cwork/results-band2.json",
-   "source": "src/app/0827/app_fn_08272dc8.c",
-   "symbol": "app_fn_08272dc8"
+   "by": "Task KQ",
+   "date": "2026-12-28",
+   "form": "asm",
+   "reason": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig 0x20007FF0 cand 0x20007BE0), the frame-address divergence \u2014 and verify_band.classify_frame_address refuses in daemon mode (Task JR closure of JH item U2). The standing's confirmation (Task AR payload adjudication-band2.json: 'confirmed C-semantic (frame-address caveat)') rested on that Python classification path. Daemon-proven tier: asm (the raw band2 tier)."
   },
   "caller_count": 1,
   "calls": [
@@ -122193,14 +122177,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task AR",
-   "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (128 completed runs); extended differential: only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x410 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
-   "date": "2026-12-13",
-   "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x410 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
-   "results": "decomp/cwork/results-band2.json",
-   "source": "src/app/0827/gap_le_adv_config__08273cdc.c",
-   "symbol": "gap_le_adv_config__08273cdc"
+   "by": "Task KQ",
+   "date": "2026-12-28",
+   "form": "asm",
+   "reason": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig 0x20007FF0 cand 0x20007BE0), the frame-address divergence \u2014 and verify_band.classify_frame_address refuses in daemon mode (Task JR closure of JH item U2). The standing's confirmation (Task AR payload adjudication-band2.json: 'confirmed C-semantic (frame-address caveat)') rested on that Python classification path. Daemon-proven tier: asm (the raw band2 tier)."
   },
   "caller_count": 1,
   "calls": [
@@ -124505,14 +124485,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task AR",
-   "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x410 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
-   "date": "2026-12-13",
-   "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x410 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
-   "results": "decomp/cwork/results-band2.json",
-   "source": "src/app/0827/app_fn_08277240.c",
-   "symbol": "app_fn_08277240"
+   "by": "Task KQ",
+   "date": "2026-12-28",
+   "form": "asm",
+   "reason": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig 0x20007FE8 cand 0x20007BD8), the frame-address divergence \u2014 and verify_band.classify_frame_address refuses in daemon mode (Task JR closure of JH item U2). The standing's confirmation (Task AR payload adjudication-band2.json: 'confirmed C-semantic (frame-address caveat)') rested on that Python classification path. Daemon-proven tier: asm (the raw band2 tier)."
   },
   "caller_count": 1,
   "calls": [
@@ -124624,14 +124600,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task AR",
-   "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x410 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
-   "date": "2026-12-13",
-   "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x410 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
-   "results": "decomp/cwork/results-band2.json",
-   "source": "src/app/0827/app_fn_082773ec.c",
-   "symbol": "app_fn_082773ec"
+   "by": "Task KQ",
+   "date": "2026-12-28",
+   "form": "asm",
+   "reason": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig 0x20007FF0 cand 0x20007BE0), the frame-address divergence \u2014 and verify_band.classify_frame_address refuses in daemon mode (Task JR closure of JH item U2). The standing's confirmation (Task AR payload adjudication-band2.json: 'confirmed C-semantic (frame-address caveat)') rested on that Python classification path. Daemon-proven tier: asm (the raw band2 tier)."
   },
   "caller_count": 1,
   "calls": [
@@ -125051,13 +125023,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task DN",
-   "date": "2026-12-15",
-   "form": "C-semantic",
-   "proof": "hand translation from the listing (packed frame struct + C99 VLA of exactly (3*count+8) & ~7, the listing's own bound); 128-case VMA differential: every comparable case identical except r0 = the function's own alloca frame address, offset by a constant frame delta (+4) in all 109 coverage cases - the frame-address caveat class; block coverage 4/4.",
-   "results": "decomp/cwork/adjudication-dn.json",
-   "source": "src/app/0827/app_fn_082779e0.c",
-   "symbol": "app_fn_082779e0"
+   "by": "Task KQ",
+   "date": "2026-12-28",
+   "form": "asm",
+   "reason": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig 0x20007FE0 cand 0x20007FDC, the constant +4 frame delta) \u2014 and verify_band.classify_frame_address refuses in daemon mode (Task JR closure of JH item U2; verify_dn inherits the same refusal). The standing's confirmation (Task DN, via verify_dn) rested on the frame-address caveat class \u2014 the same Python classification family. Daemon-proven tier: asm."
   },
   "caller_count": 1,
   "calls": [
@@ -125082,14 +125051,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task AR",
-   "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x418 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
-   "date": "2026-12-13",
-   "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x418 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
-   "results": "decomp/cwork/results-band2.json",
-   "source": "src/app/0827/app_fn_08277a68.c",
-   "symbol": "app_fn_08277a68"
+   "by": "Task KQ",
+   "date": "2026-12-28",
+   "form": "asm",
+   "reason": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig 0x20007FE8 cand 0x20007BD0), the frame-address divergence \u2014 and verify_band.classify_frame_address refuses in daemon mode (Task JR closure of JH item U2). The standing's confirmation (Task AR payload adjudication-band2.json: 'confirmed C-semantic (frame-address caveat)') rested on that Python classification path. Daemon-proven tier: asm (the raw band2 tier)."
   },
   "caller_count": 1,
   "calls": [
@@ -125292,14 +125257,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task AR",
-   "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x408 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
-   "date": "2026-12-13",
-   "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x408 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
-   "results": "decomp/cwork/results-band2.json",
-   "source": "src/app/0827/app_fn_08277cfc.c",
-   "symbol": "app_fn_08277cfc"
+   "by": "Task KQ",
+   "date": "2026-12-28",
+   "form": "asm",
+   "reason": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig 0x20007FF0 cand 0x20007BE8), the frame-address divergence \u2014 and verify_band.classify_frame_address refuses in daemon mode (Task JR closure of JH item U2). The standing's confirmation (Task AR payload adjudication-band2.json: 'confirmed C-semantic (frame-address caveat)') rested on that Python classification path. Daemon-proven tier: asm (the raw band2 tier)."
   },
   "caller_count": 1,
   "calls": [
@@ -125322,14 +125283,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task AR",
-   "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x408 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
-   "date": "2026-12-13",
-   "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x408 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
-   "results": "decomp/cwork/results-band2.json",
-   "source": "src/app/0827/app_fn_08277d68.c",
-   "symbol": "app_fn_08277d68"
+   "by": "Task KQ",
+   "date": "2026-12-28",
+   "form": "asm",
+   "reason": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig 0x20007FF4 cand 0x20007BEC), the frame-address divergence \u2014 and verify_band.classify_frame_address refuses in daemon mode (Task JR closure of JH item U2). The standing's confirmation (Task AR payload adjudication-band2.json: 'confirmed C-semantic (frame-address caveat)') rested on that Python classification path. Daemon-proven tier: asm (the raw band2 tier)."
   },
   "caller_count": 1,
   "calls": [
@@ -148957,14 +148914,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task AR",
-   "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x408 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
-   "date": "2026-12-13",
-   "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x408 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
-   "results": "decomp/cwork/results-band2.json",
-   "source": "src/app/0829/app_fn_08296654.c",
-   "symbol": "app_fn_08296654"
+   "by": "Task KQ",
+   "date": "2026-12-28",
+   "form": "asm",
+   "reason": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig 0x20007FF0 cand 0x20007BE8), the frame-address divergence \u2014 and verify_band.classify_frame_address refuses in daemon mode (Task JR closure of JH item U2). The standing's confirmation (Task AR payload adjudication-band2.json: 'confirmed C-semantic (frame-address caveat)') rested on that Python classification path. Daemon-proven tier: asm (the raw band2 tier)."
   },
   "caller_count": 1,
   "calls": [
@@ -148986,14 +148939,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task AR",
-   "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x408 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
-   "date": "2026-12-13",
-   "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): only divergence over 32 seeded cases: r0 = the function's own frame address (stack window) echoed through the callee abstraction; orig-cand delta constant at 0x408 (frame-layout difference); r4-r11 and all non-stack memory identical; 128-case extended run agrees modulo the same r0",
-   "results": "decomp/cwork/results-band2.json",
-   "source": "src/app/0829/app_fn_08296680.c",
-   "symbol": "app_fn_08296680"
+   "by": "Task KQ",
+   "date": "2026-12-28",
+   "form": "asm",
+   "reason": "CORRECTION \u2014 DEMOTE to asm (Task KQ): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) FAILS the extended differential \u2014 case 0: r0 differs (orig 0x20007FF0 cand 0x20007BE8), the frame-address divergence \u2014 and verify_band.classify_frame_address refuses in daemon mode (Task JR closure of JH item U2). The standing's confirmation (Task AR payload adjudication-band2.json: 'confirmed C-semantic (frame-address caveat)') rested on that Python classification path. Daemon-proven tier: asm (the raw band2 tier)."
   },
   "caller_count": 1,
   "calls": [
@@ -266463,10 +266412,10 @@
  "0x0835f164": {
   "address": 137752932,
   "c_conversion": {
-   "by": "Task FQ",
-   "date": "2026-12-20",
+   "by": "Task KQ",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic (Task KQ; coverage-partial caveat): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) proves semantic PASS with the extended differential PASS (128 seeded cases identical), blocks 5/6. COVERAGE-PARTIAL CAVEAT: block 0x0835f172 is unexercised by the daemon case set \u2014 it is reachable only under steering, and post-JR the daemon cannot produce steered confirmations (Task JR closure of JH item U3). The standing's original full-coverage confirmation (Task FQ, via fq_steer) rested on Python strict compares on the path JR closed. This standing is C-semantic at the daemon-proven coverage only; full coverage is not claimed.",
    "source": "src/app/0835/app_fn_0835f164.c"
   },
   "caller_count": 1,
@@ -270956,10 +270905,10 @@
  "0x08364400": {
   "address": 137774080,
   "c_conversion": {
-   "by": "Task FQ",
-   "date": "2026-12-20",
+   "by": "Task KQ",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "PROMOTE C-semantic (Task KQ; coverage-partial caveat): daemon re-adjudication (verify_band on the ae2run daemon, standing candidate, gcc13@-Os) proves semantic PASS with the extended differential PASS (128 seeded cases identical), blocks 3/4. COVERAGE-PARTIAL CAVEAT: block 0x08364408 is unexercised by the daemon case set \u2014 it is reachable only under steering, and post-JR the daemon cannot produce steered confirmations (Task JR closure of JH item U3). The standing's original full-coverage confirmation (Task FQ, via fq_steer) rested on Python strict compares on the path JR closed. This standing is C-semantic at the daemon-proven coverage only; full coverage is not claimed.",
    "source": "src/app/0836/app_fn_08364400.c"
   },
   "caller_count": 0,
