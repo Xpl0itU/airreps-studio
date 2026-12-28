@@ -1,0 +1,20 @@
+{
+ "name": "rs_driver_rust",
+ "cmd": [
+  "/home/hatch/workspace/airreps/decomp-tools/venv/bin/python3",
+  "decomp/tools/fw-opt/fw_opt_driver_rs.py",
+  "0x0823abf4",
+  "64",
+  "src/rust/find_entry_by_key__0823abf4.rs",
+  "gcc13@-Os",
+  "find_entry_by_key__0823abf4"
+ ],
+ "wall_s": 25.396,
+ "child_user_s": 0.595,
+ "child_sys_s": 0.366,
+ "rc": 0,
+ "stdout_tail": [
+  "{\"address\": \"0x0823abf4\", \"verdict\": \"C-semantic\", \"formed_verdict\": \"C-semantic\", \"byte_identical\": false, \"comparable\": 103, \"failures\": 0, \"fail_detail\": null, \"blocks_total\": 9, \"blocks_covered\": 9, \"cand_text_bytes\": 62, \"orig_bytes\": 64, \"secs\": 22.3, \"secs_adjudicate\": 22.0}"
+ ],
+ "stderr_tail": []
+}

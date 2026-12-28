@@ -1,0 +1,35 @@
+{
+ "0x081ceac8": {
+  "baseline": {
+   "address": "0x081ceac8",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 91,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "cand_text_bytes": 64,
+   "orig_bytes": 40,
+   "secs": 20.1,
+   "secs_adjudicate": 20.0
+  },
+  "variant": {
+   "address": "0x081ceac8",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 91,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "cand_text_bytes": 64,
+   "orig_bytes": 40,
+   "secs": 20.1,
+   "secs_adjudicate": 19.9
+  },
+  "restored_sha": "9e1dc449b4a200e4798eff1e90c14cc9d485f8f234f98c57b7d5960982b6718b"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "name": "ir_baseline_c",
+ "cmd": [
+  "/home/hatch/workspace/airreps/decomp-tools/venv/bin/python3",
+  "decomp/tools/fw-opt/fw_opt_driver.py",
+  "0x0823abf4",
+  "64",
+  "cwork/ij/variants/0x0823abf4.c",
+  "gcc13@-Os",
+  "fn_0823abf4"
+ ],
+ "wall_s": 24.58,
+ "child_user_s": 0.584,
+ "child_sys_s": 0.248,
+ "rc": 0,
+ "stdout_tail": [
+  "{\"address\": \"0x0823abf4\", \"verdict\": \"C-semantic\", \"formed_verdict\": \"C-semantic\", \"byte_identical\": false, \"comparable\": 103, \"failures\": 0, \"fail_detail\": null, \"blocks_total\": 9, \"blocks_covered\": 9, \"cand_text_bytes\": 56, \"orig_bytes\": 64, \"secs\": 22.4, \"secs_adjudicate\": 22.1}"
+ ],
+ "stderr_tail": []
+}

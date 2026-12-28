@@ -1,0 +1,24 @@
+{
+ "name": "rs_driver_c",
+ "cmd": [
+  "/home/hatch/workspace/airreps/decomp-tools/venv/bin/python3",
+  "decomp/tools/fw-opt/fw_opt_driver_rs.py",
+  "0x0823abf4",
+  "64",
+  "cwork/ij/variants/0x0823abf4.c",
+  "gcc13@-Os",
+  "fn_0823abf4"
+ ],
+ "wall_s": 39.365,
+ "child_user_s": 0.545,
+ "child_sys_s": 0.777,
+ "rc": 1,
+ "stdout_tail": [],
+ "stderr_tail": [
+  "    obj = rust_compile(cfg, src, opt, tag)",
+  "          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+  "  File \"/home/hatch/workspace/airreps/iw-worktree/decomp/tools/fw-opt/fw_opt_driver_rs.py\", line 133, in rust_compile",
+  "    raise RuntimeError(",
+  "RuntimeError: rustc failed for 0x0823abf4.c: error: aborting due to 1 previous error"
+ ]
+}

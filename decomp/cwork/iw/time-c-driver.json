@@ -1,0 +1,20 @@
+{
+ "name": "c_driver",
+ "cmd": [
+  "/home/hatch/workspace/airreps/decomp-tools/venv/bin/python3",
+  "decomp/tools/fw-opt/fw_opt_driver.py",
+  "0x0823ae2a",
+  "354",
+  "src/app/0823/app_fn_0823ae2a.c",
+  "gcc13@-Os",
+  "fn_0823ae2a"
+ ],
+ "wall_s": 25.449,
+ "child_user_s": 0.637,
+ "child_sys_s": 0.476,
+ "rc": 0,
+ "stdout_tail": [
+  "{\"address\": \"0x0823ae2a\", \"verdict\": \"C-semantic\", \"formed_verdict\": \"C-semantic\", \"byte_identical\": false, \"comparable\": 28, \"failures\": 0, \"fail_detail\": null, \"blocks_total\": 7, \"blocks_covered\": 7, \"cand_text_bytes\": 388, \"orig_bytes\": 354, \"secs\": 21.3, \"secs_adjudicate\": 20.6}"
+ ],
+ "stderr_tail": []
+}

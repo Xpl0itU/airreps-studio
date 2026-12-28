@@ -1,0 +1,18 @@
+{
+ "name": "is_route",
+ "cmd": [
+  "/home/hatch/workspace/airreps/decomp-tools/venv/bin/python3",
+  "decomp/cwork/is/driver_run_is.py",
+  "decomp/cwork/iw/is-pool-one.json",
+  "decomp/cwork/iw/is-variants",
+  "decomp/cwork/iw/is-out-one.json"
+ ],
+ "wall_s": 45.331,
+ "child_user_s": 1.069,
+ "child_sys_s": 0.429,
+ "rc": 0,
+ "stdout_tail": [
+  "0x081ceac8 {\"baseline\": {\"address\": \"0x081ceac8\", \"verdict\": \"C-semantic\", \"formed_verdict\": \"C-semantic\", \"byte_identical\": false, \"comparable\": 91, \"failures\": 0, \"fail_detail\": null, \"blocks_total\": 5, \"blocks_covered\": 5, \"cand"
+ ],
+ "stderr_tail": []
+}

@@ -1,0 +1,21 @@
+{
+ "name": "segment_build",
+ "cmd": [
+  "python3",
+  "decomp/tools/build_segment.py",
+  "--model",
+  "865",
+  "--baseline",
+  "custom"
+ ],
+ "wall_s": 19.372,
+ "child_user_s": 1.779,
+ "child_sys_s": 1.563,
+ "rc": 0,
+ "stdout_tail": [
+  "  \"confinement_pass\": true",
+  " }",
+  "}"
+ ],
+ "stderr_tail": []
+}
