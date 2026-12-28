@@ -410,8 +410,8 @@ describe("the third formula, in v1.9T2 only", () => {
         expect(html, `${locale} ${key}`).toContain(MESSAGES[locale][`lab.nod.${key}`]);
       }
       expect(html, locale).not.toContain(MESSAGES[locale]["lab.nod.uprightHelp"]);
-      // An angle only belongs to the upright one.
-      expect(html, locale).not.toContain("data-nod=");
+      // With off the angles are the only correction, and one earbud can need just that (#76).
+      expect(html, locale).toContain("data-nod=");
       expect(chosen(html), locale).toEqual([MESSAGES[locale]["common.off"]]);
     }
     for (const profile of ["705.59-t8", "705.59-v190"] as const) {
@@ -460,14 +460,15 @@ describe("the third formula, in v1.9T2 only", () => {
     // The angle was moved while the earbuds had not answered yet, so the page still showed the old choice.
     await Promise.all([
       setNod(session, { formula: "matched", left: 0, right: 0 }),
-      setNod(session, { right: 30 }, "upright"),
+      setNod(session, { right: 30 }, "matched"),
     ]);
     expect(sent).toEqual([0x82, 0x4c, 0x6c]);
     expect(transport.nod).toMatchObject({ formula: 2, right: 0, left: 0 });
     expect(kept()).toMatchObject([{ formula: "matched", right: 0, left: 0 }]);
+    // Off and upright keep an angle, also one that waited.
     await setNod(session, { formula: "upright" });
-    await setNod(session, { right: 30 }, "upright");
-    expect(transport.nod).toMatchObject({ formula: 1, right: 30 });
+    await Promise.all([setNod(session, { formula: "off" }), setNod(session, { right: 30 }, "matched")]);
+    expect(transport.nod).toMatchObject({ formula: 0, right: 30 });
   });
 
   it("shows an angle that is still set, so that it can be taken away", async () => {

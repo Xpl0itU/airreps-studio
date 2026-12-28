@@ -170,7 +170,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
   },
   "s705-705.59-ultra-v190": {
     notes:
-      "Test build only for people whose iPhone doesn't recognise their nods, also while they sit still. If most of your nods count, take v1.8.0 instead: on a second real pair the correction made nods worse. It is v1.8.0 plus a correction for nods and shakes, which the earbuds keep, also in the case. It works on one real pair: natural nods and shakes count with both earbuds, also after a stay in the case and without Studio. Its code is that of Test 1, bit for bit. Everything is off until you set it in Studio. Sounds and noise cancelling are the same as in v1.8.0. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.8.0, v1.7.0 or the official firmware.",
+      "Test build only for people whose iPhone doesn't recognise their nods, also while they sit still. If most of your nods count, take v1.8.0 instead: on a second real pair the correction made nods worse. It is v1.8.0 plus a correction for nods and shakes, which the earbuds keep, also in the case. It works on one real pair: natural nods and shakes count with both earbuds, also after a stay in the case and without Studio. That pair needs the upright correction for the right earbud, and an angle without it for the left one. Its code is that of Test 1, bit for bit. Everything is off until you set it in Studio. Sounds and noise cancelling are the same as in v1.8.0. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.8.0, v1.7.0 or the official firmware.",
     features: [
       "Everything in ULTRA v1.8.0",
       "Lets you correct nods that your iPhone doesn't recognise (works on one real pair)",
@@ -193,8 +193,9 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
         items: [
           "The same pair runs this final version too: the update went through, and both earbuds have saved the correction. The values had to be set by hand that time, because Studio didn't know them in that browser. From Studio 2.4.2 on it reads them from the earbuds before an update.",
           "The update went fine, and Studio sent the values again by itself.",
-          "Upright correction on and -35 on the left, saved in both earbuds: after 10 seconds in the case, with Studio closed, nods and shakes count at once.",
-          "The right earbud needed only the upright correction. Your pair can sit in the ear differently, so your angle may be another one. We'd like to know which one you end up with.",
+          "What was saved in both earbuds is still there after 10 seconds in the case, and nods and shakes count at once, with Studio closed.",
+          "The right earbud needs only the upright correction. For the left one it was wrong: it needs an angle of -35 with the upright correction off. Both together made shakes fail. We noticed that late, because only one earbud sends the movement, and with both in it was the right one.",
+          "Your pair can sit in the ear differently, so your angle may be another one. We'd like to know which one you end up with.",
           "That is while standing or sitting. With Test 8, 8 to 9 of 10 counted while walking, and nods rarely did while running. The iPhone decides what is a nod, and it gets every step too.",
           "Music with head tracking sounds right. To this owner it even follows the head better than before.",
         ],
@@ -202,7 +203,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
       {
         title: "What the second owner found with Test 1 (#76)",
         items: [
-          "It isn't for every pair. Here 7 to 8 of 10 nods counted without a correction, and only 3 to 4 of 10 with the upright correction. The earbuds had the direction right already.",
+          "It isn't for every pair. Here 7 to 8 of 10 nods counted without a correction, and only 3 to 4 of 10 with the upright correction. That was the left earbud too.",
           "So leave everything off if most of your nods count while you sit still. If the upright correction makes it worse, switch it off again. Nods that get lost only while walking are not what this corrects.",
         ],
       },
@@ -217,7 +218,8 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
         title: "Please check",
         items: [
           "Both earbuds show ULTRA.v1.9.0 in Studio after the update.",
-          "With both earbuds in, open Device, Advanced Lab in Studio. If you had values with Test 1 or Test 8, Studio has sent them already. If not, switch the upright correction on, and only if one earbud needs more, set its angle.",
+          "With both earbuds in, open Device, Advanced Lab in Studio. If you had values with Test 1 or Test 8, Studio has sent them already. If not, test one earbud at a time. Switch the upright correction on. If nods or shakes fail with it, switch it off and set an angle for that earbud: -35 on the left and +15 on the right are good values to start with.",
+          "The upright correction counts for both earbuds. If one of them only works without it, leave it off and find an angle for each. Nobody has confirmed yet that this works for the right one.",
           "Let your iPhone ring, or open Head Gestures in the settings of the earbuds. Nod and shake a few times. If that works, press Save in the earbuds. Studio should say that both have saved it.",
           "Close Studio. Put both earbuds in the case for 10 seconds and take them out again. Do nods still work?",
           "Open Studio again. It should still say that both have saved it.",
@@ -236,34 +238,28 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
   },
   "s705-705.59-ultra-v190t2-tester": {
     notes:
-      "Test build for owners who want to help with nods (#76). It is ULTRA v1.9.0 plus a third choice, the matched correction. The upright correction of v1.9.0 fixed nods on one real pair and made them worse on another. The matched one is made for both kinds of pair, but nobody has run it on real earbuds yet. It rests on an assumption about how an iPhone reads head movement. If that is wrong, nods can get worse while it is on. Everything is off until you set it in Studio. Sounds and noise cancelling are the same as in v1.8.0. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.9.0, v1.8.0, v1.7.0 or the official firmware.",
+      "Test build that is no longer in the list. It is ULTRA v1.9.0 plus a third choice, the matched correction, which was meant to work for every pair without an angle. It doesn't: on the first real pair no nod counted with the left earbud (#76). Take v1.9.0 instead, it is the same without that choice. Everything is off until you set it in Studio. Sounds and noise cancelling are the same as in v1.8.0. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.9.0, v1.8.0, v1.7.0 or the official firmware.",
     features: [
       "Everything in ULTRA v1.8.0 and v1.9.0",
       "Lets you correct nods that your iPhone doesn't recognise (v1.9.0 does that on one real pair)",
-      "Adds the matched correction, meant for every pair (not yet tried on real earbuds)",
+      "Adds the matched correction (works on one right earbud, fails on the left one)",
     ],
     releaseNotes: [
       {
         title: "What is new",
         items: [
           "The earbuds send the iPhone two things: how your head is held, and how fast it turns. The upright correction puts the second one straight. If the iPhone then turns it by the first, it ends up slanted again. The matched correction allows for that.",
-          "This would explain why nods got worse on the second pair (#76). Only real earbuds can show whether it is right.",
-          "It needs no angle. One that you found with the upright correction doesn't belong to it, so Studio sets both to 0° when you choose Off or the matched correction.",
+          "It needs no angle, so Studio sets both to 0° when you choose it.",
           "It is off until you choose it in Studio, under Device, Advanced Lab, Head gestures test. The earbuds can keep it like the upright one: press Save in the earbuds.",
           "Until you choose something, the iPhone gets the same head movement as with v1.8.0.",
           "A firmware update resets what the earbuds have saved, also one from v1.9.0 to this version or back.",
         ],
       },
       {
-        title: "Please check",
+        title: "What the first owner found (#76)",
         items: [
-          "Both earbuds show ULTRA.v1.9T2 in Studio after the update.",
-          "Put one earbud in and leave the other in the case. Open Device, Advanced Lab in Studio. Sit, hold your head still for a second before each round, and nod ten times straight down while your iPhone rings or shows Head Gestures in the settings of the earbuds. Count how many it recognises.",
-          "Do four rounds: Off, Matched correction, Matched correction again, Off again.",
-          "After each matched round press Ask the earbuds. The round only counts if Studio says On and working, and that movements were corrected.",
-          "If you have a minute, shake your head ten times in the same way. And try the matched correction once more with your head held normally, then leaning well forward. Both should work alike.",
-          "Listen to music with head tracking for a moment, if you use that. Does it sound as usual?",
-          "Then Send your result with the four numbers, and say which earbud it was. The log comes with it.",
+          "Left earbud, matched correction: 0 of 10 straight nods, although Studio said On and working. With the right earbud nods and shakes counted.",
+          "So the idea behind it is wrong, or it is wrong for the left earbud. Nobody needs to test it any more.",
         ],
       },
       {

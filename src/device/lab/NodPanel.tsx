@@ -74,7 +74,7 @@ function NodTest({ session }: { session: YfySession }) {
               />
             </SettingRow>
           )}
-          {(!canMatch(session) || wanted.formula === "upright" || wanted.left !== 0 || wanted.right !== 0) && (
+          {(wanted.formula !== "matched" || wanted.left !== 0 || wanted.right !== 0) && (
             <SettingRow stack group title={t("lab.nod.angle")} help={t("lab.nod.angleHelp")}>
               {(["left", "right"] as const).map((side) => (
                 <AngleRow
@@ -82,7 +82,7 @@ function NodTest({ session }: { session: YfySession }) {
                   side={side}
                   stored={wanted[side]}
                   write={(v) =>
-                    act("nodAngle", () => setNod(session, { [side]: v }, canMatch(session) ? wanted.formula : undefined))
+                    act("nodAngle", () => setNod(session, { [side]: v }, wanted.formula === "matched" ? undefined : "matched"))
                   }
                 />
               ))}
@@ -136,12 +136,12 @@ function NodTest({ session }: { session: YfySession }) {
   );
 }
 
-/** Only upright is meant to go with an angle, so the other two set both to 0. */
+/** An angle doesn't belong with matched, which sets both to 0. With off it is the only correction (#76). */
 function Formulas({ stored, write }: { stored: NodFormula; write: (change: Partial<NodSetting>) => Promise<unknown> }) {
   const { t } = useI18n();
   const { value, onCommit } = useDeviceValue(NOD_FORMULAS.indexOf(stored), (i) => {
     const formula = NOD_FORMULAS[i];
-    return write(formula === "upright" ? { formula } : { formula, left: 0, right: 0 });
+    return write(formula === "matched" ? { formula, left: 0, right: 0 } : { formula });
   });
   const name = useId();
   return (

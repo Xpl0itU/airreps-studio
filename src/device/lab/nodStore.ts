@@ -167,12 +167,12 @@ async function bring(session: YfySession, wanted: NodSetting, change: Partial<No
 }
 
 /**
- * Changes a part and keeps it, once the earbuds have answered. With `onlyWith` nothing happens when another
- * formula was chosen in the meantime: an angle that waited for its turn would undo what came with that one.
+ * Changes a part and keeps it, once the earbuds have answered. Nothing happens when the formula `unless` was
+ * chosen in the meantime: an angle that waited for its turn would undo the 0 that came with that one.
  */
-export const setNod = (session: YfySession, change: Partial<NodSetting>, onlyWith?: NodFormula): Promise<void> =>
+export const setNod = (session: YfySession, change: Partial<NodSetting>, unless?: NodFormula): Promise<void> =>
   inTurn(async () => {
-    if (onlyWith && stateOf(session).wanted.formula !== onlyWith) return;
+    if (unless && stateOf(session).wanted.formula === unless) return;
     const wanted = { ...stateOf(session).wanted, ...change };
     await bring(session, wanted, change);
     keep(session, wanted);

@@ -4501,16 +4501,18 @@ export const IT: Dictionary = {
     "Per chi annuisce senza che l’iPhone lo riconosca. Prova un auricolare alla volta e lascia l’altro nella custodia.",
   "lab.nod.upright": "Correzione verticale",
   "lab.nod.uprightHelp":
-    "Gli auricolari capiscono da soli come sono posizionati nell’orecchio e correggono il movimento. Prova prima questa. Se i cenni funzionano peggio, disattivala.",
+    "Gli auricolari capiscono da soli come sono posizionati nell’orecchio e correggono il movimento. Vale per entrambi. Se i cenni funzionano peggio, disattivala e imposta un angolo.",
   "lab.nod.formula": "Correzione",
-  "lab.nod.offHelp": "L’iPhone riceve il movimento della testa senza modifiche.",
-  "lab.nod.uprightShort": "Come nella v1.9.0. Ha sistemato i cenni con un paio e li ha peggiorati con un altro.",
+  "lab.nod.offHelp":
+    "Contano solo gli angoli qui sotto. Con 0° l’iPhone riceve il movimento della testa senza modifiche.",
+  "lab.nod.uprightShort":
+    "Come nella v1.9.0. Ha funzionato con un auricolare destro, ma non con due sinistri.",
   "lab.nod.matched": "Correzione adattata",
   "lab.nod.matchedHelp":
-    "Nuova e pensata per ogni paio, anche se i tuoi cenni vengono già riconosciuti. Non serve nessun angolo.",
+    "Ha funzionato con un auricolare destro, ma non con il sinistro. Non serve nessun angolo.",
   "lab.nod.angle": "Angolo di ogni auricolare",
   "lab.nod.angleHelp":
-    "Solo per un auricolare a cui non basta la correzione qui sopra. Lasciala attiva. Immagina un orologio davanti al viso. Lungo quale linea funziona oggi un sì con la testa? Da 12:30 a 6:30 è +15°, da 10:30 a 4:30 è −45°.",
+    "Per un auricolare a cui la correzione qui sopra non è d’aiuto. Prima disattivala. Immagina un orologio davanti al viso. Lungo quale linea funziona un sì con la testa senza correzione? Da 12:30 a 6:30 è +15°, da 10:30 a 4:30 è −45°.",
   "lab.nod.line": "da {from} a {to}",
   "lab.nod.toZero": "Imposta 0°",
   "lab.nod.forgets": "Nella custodia gli auricolari dimenticano questi valori.",

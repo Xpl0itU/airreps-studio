@@ -561,16 +561,18 @@ export const DEVICE_EN = {
     "For people whose iPhone doesn’t recognise their nods. Test one earbud at a time and leave the other in the case.",
   "lab.nod.upright": "Upright correction",
   "lab.nod.uprightHelp":
-    "The earbuds find out how they sit in your ear and correct the movement themselves. Try this first. If nods get worse, switch it off again.",
+    "The earbuds find out how they sit in your ear and correct the movement themselves. This counts for both. If nods get worse, switch it off and set an angle instead.",
   "lab.nod.formula": "Correction",
-  "lab.nod.offHelp": "The iPhone gets your head movement as it is.",
-  "lab.nod.uprightShort": "As in v1.9.0. It fixed nods for one pair and made them worse on another.",
+  "lab.nod.offHelp":
+    "Only the angles below count. At 0° the iPhone gets your head movement as it is.",
+  "lab.nod.uprightShort":
+    "As in v1.9.0. It worked on one right earbud and failed on two left ones.",
   "lab.nod.matched": "Matched correction",
   "lab.nod.matchedHelp":
-    "New, and meant for every pair, also one whose nods already count. It needs no angle.",
+    "It worked on one right earbud and failed on the left one. It needs no angle.",
   "lab.nod.angle": "Angle for each earbud",
   "lab.nod.angleHelp":
-    "Only for an earbud that needs more than the correction above. Leave that on. Imagine a clock in front of your face. Along which line does a nod work today? 12:30 to 6:30 is +15°, 10:30 to 4:30 is −45°.",
+    "For an earbud that the correction above doesn’t help. Switch that off first. Imagine a clock in front of your face. Along which line does a nod work without it? 12:30 to 6:30 is +15°, 10:30 to 4:30 is −45°.",
   "lab.nod.line": "{from} to {to}",
   "lab.nod.toZero": "Set to 0°",
   "lab.nod.forgets": "The earbuds forget this in the case.",

@@ -342,8 +342,8 @@ describe("firmware catalog honesty", () => {
       expect(count("firmware.advisoryChimesOnly"), locale).toBe(7);
       expect(count("firmware.advisoryNameFixOnly"), locale).toBe(3);
       const lines = (key: keyof typeof MESSAGES.en) => html.split(MESSAGES[locale][key].slice(0, 50)).length - 1;
-      // ULTRA v1.8.0 on S865 (two), Test 2 of v1.9.0 on S705, five sound packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
-      expect(lines("firmware.advisoryTester"), locale).toBe(8);
+      // ULTRA v1.8.0 on S865 (two), five sound packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
+      expect(lines("firmware.advisoryTester"), locale).toBe(7);
       // ULTRA v1.8.0 Test 6 and Test 11 and v1.9.0 on S705, and the S52 build for iOS 27.
       expect(lines("firmware.advisoryTesterOne"), locale).toBe(4);
       expect(lines("firmware.advisoryErasesChimes"), locale).toBe(1);
@@ -370,7 +370,7 @@ describe("tester builds", () => {
   const ONE_REAL = ["s705-705.59-ultra-v180t6-tester", "s705-705.59-ultra-v180t11-tester", FINISHED, S52];
   const testers = OFFERED_FIRMWARES.filter((f) => f.tester && f.id !== ROUGH);
 
-  it("lists exactly the fifteen builds for testers, each marked with what is known", () => {
+  it("lists exactly the fourteen builds for testers, each marked with what is known", () => {
     expect(testers.map((f) => f.id).sort()).toEqual([
       "h20-20.125-ios27-tester",
       "h20-20.126-ios27-tester",
@@ -384,7 +384,6 @@ describe("tester builds", () => {
       "s705-705.59-ultra-v180t11-tester",
       "s705-705.59-ultra-v180t6-tester",
       "s705-705.59-ultra-v190",
-      "s705-705.59-ultra-v190t2-tester",
       "s865-865.10-ultra-v180t6-tester",
       "s865-865.10-ultra-v180t7-tester",
     ]);
@@ -1249,11 +1248,12 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     // It helps some pairs and spoils others, so it stays apart from v1.8.0.
     expect(replacementFor(item)).toBeNull();
     expect(COMMUNITY_FIRMWARES.filter((f) => f.supersededBy === id).map((f) => f.id)).toEqual([
+      "s705-705.59-ultra-v190t2-tester",
       "s705-705.59-ultra-v190t1-tester",
       "s705-705.59-ultra-v180t8-tester",
     ]);
     const listed = OFFERED_FIRMWARES.filter((f) => f.modelId === item.modelId && f.tester).map((f) => f.id);
-    expect(listed).toEqual([id, "s705-705.59-ultra-v190t2-tester", "s705-705.59-ultra-v180t11-tester", "s705-705.59-ultra-v180t6-tester"]);
+    expect(listed).toEqual([id, "s705-705.59-ultra-v180t11-tester", "s705-705.59-ultra-v180t6-tester"]);
     expect(item.advisories).toEqual(["testerBuildOne"]);
     expect(item.recommended).toBeFalsy();
     const text = catalogText(id);
@@ -1262,7 +1262,8 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     expect(text).toMatch(/The same pair runs this final version too/);
     expect(text).toMatch(/on a second real pair the correction made nods worse/);
     expect(text).toMatch(/leave everything off if most of your nods count while you sit still/);
-    expect(text).toMatch(/Upright correction on and -35 on the left, saved in both earbuds/);
+    expect(text).toMatch(/an angle of -35 with the upright correction off/);
+    expect(text).toMatch(/The upright correction counts for both earbuds/);
     expect(text).toMatch(/Everything is off until you set it in Studio/);
     expect(text).toMatch(/A firmware update resets it/);
     expect(text).toMatch(/Forget This Device and the button on the case don't remove it/);
@@ -1270,7 +1271,7 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     expect(text).toMatch(/Stop and go back if/);
   });
 
-  it("offers Test 2 of v1.9.0, the matched correction, next to v1.9.0 and not in its place", async () => {
+  it("keeps Test 2 of v1.9.0, the matched correction, for those who run it, and leads back to v1.9.0", async () => {
     const id = "s705-705.59-ultra-v190t2-tester";
     const build = S705_ULTRA_V190_TEST2_BUILD;
     const item = entry(id);
@@ -1306,16 +1307,16 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
       expect(runsTesterBase(item, v), v).toBe(false);
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(false);
     }
-    expect(replacementFor(item)).toBeNull();
+    expect(OFFERED_FIRMWARES).not.toContain(item);
+    expect(replacementFor(item)?.id).toBe("s705-705.59-ultra-v190");
     expect(COMMUNITY_FIRMWARES.some((f) => f.supersededBy === id)).toBe(false);
-    expect(item.advisories).toEqual(["testerBuild"]);
+    expect(item.advisories).toEqual(["testerBuildOne"]);
     expect(item.recommended).toBeFalsy();
     const text = catalogText(id);
-    expect(text).toMatch(/nobody has run it on real earbuds yet/);
-    expect(text).toMatch(/If that is wrong, nods can get worse while it is on/);
+    expect(text).toMatch(/no nod counted with the left earbud/);
+    expect(text).toMatch(/Take v1\.9\.0 instead/);
     expect(text).toMatch(/Everything is off until you set it in Studio/);
     expect(text).toMatch(/It needs no angle/);
-    expect(text).toMatch(/Do four rounds: Off, Matched correction, Matched correction again, Off again/);
     expect(text).toMatch(/A firmware update resets what the earbuds have saved/);
     expect(text).toMatch(/To go back, flash ULTRA v1\.9\.0, v1\.8\.0, v1\.7\.0 or the official firmware/);
     expect(text).toMatch(/Stop and go back if/);

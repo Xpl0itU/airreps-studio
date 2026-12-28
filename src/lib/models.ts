@@ -860,7 +860,8 @@ export const S705_ULTRA_V190_BUILD = {
  * formula, "matched" (`82`), for pairs whose nods "upright" makes worse (#76). It rests on the assumption
  * that iOS turns the turning rate by the head position, which only real pairs can confirm. The log line for
  * the product number of a connected device, `0D 40`, is out to make room.
- * The earbuds report `V310.1.705.59.ULTRA.v1.9T2`. Never run on real earbuds when it was added.
+ * The earbuds report `V310.1.705.59.ULTRA.v1.9T2`. The first real pair got no nod through with it on the left
+ * earbud, so it left the list again.
  */
 export const S705_ULTRA_V190_TEST2_BUILD = {
   file: "V310.1.705.59_ultra_v1.9T2_TEST2_fota.bin",
@@ -1076,7 +1077,9 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     channel: "community-mod",
     experimental: true,
     tester: { fromVersions: ["310.1.705.59"] },
-    advisories: ["testerBuild"],
+    // One owner, 2026-12-28 (#76, 8136366221, AR-3NGRCT): 0 of 10 nods with "matched" on the left earbud.
+    advisories: ["testerBuildOne"],
+    supersededBy: "s705-705.59-ultra-v190",
     sha256: S705_ULTRA_V190_TEST2_BUILD.headerSha256,
     activePartitions: {
       cm4: {

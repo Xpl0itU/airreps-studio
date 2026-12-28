@@ -14,8 +14,9 @@ export const NOD_FORMULAS = ["off", "upright", "matched"] as const;
 
 /**
  * How the earbuds correct the movement by themselves. `upright` turns it so that down is down. `matched`, only
- * in v1.9T2, also allows for the iPhone turning it by the head position that comes along. It should suit pairs
- * whose nods `upright` makes worse, and belongs with both angles at 0.
+ * in v1.9T2, also allows for the iPhone turning it by the head position that comes along, and belongs with both
+ * angles at 0. On real earbuds (#76) both worked while the right one was the main earbud, and failed on the left
+ * one: `upright` on two pairs, `matched` on the one that tried it. There an angle of -35 with `off` did it.
  */
 export type NodFormula = (typeof NOD_FORMULAS)[number];
 

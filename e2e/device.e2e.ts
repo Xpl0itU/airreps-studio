@@ -652,12 +652,15 @@ describe("Lab", () => {
       const formula = (key: "common.off" | "lab.nod.upright" | "lab.nod.matched") =>
         page.getByRole("radiogroup", { name: EN["lab.nod.formula"], exact: true }).getByRole("radio", { name: EN[key] });
       await says("allOff");
-      expect(await page.locator("[data-nod]").count()).toBe(0);
+      expect(await page.locator("[data-nod]").count()).toBe(2);
       await formula("lab.nod.upright").check();
       await page.locator("[data-nod=left]").getByRole("slider").focus();
       await page.keyboard.press("ArrowRight");
       await expect.poll(() => page.locator("[data-nod=left] output").innerText(), until).toBe("+5°");
-      // The angle belongs to the upright one and goes with it.
+      // It stays with off, where it can be the only correction (#76). It doesn't belong to the matched one.
+      await formula("common.off").check();
+      await says("wrongSide");
+      expect(await page.locator("[data-nod=left] output").innerText()).toBe("+5°");
       await formula("lab.nod.matched").check();
       await expect.poll(() => page.locator("[data-nod]").count(), until).toBe(0);
       await says("now");
