@@ -13,9 +13,22 @@ extended check PASSes, every block is covered by the standard
 case set plus the steered cases, and every steered case
 compares equal. No models, no relaxations.
 
-Usage: fq_steer.py --merged results.json --addr 0x... 
+Usage: fq_steer.py --merged results.json --addr 0x...
        --out adjudication-fq-steer.json
 Run with the decomp-tools venv python.
+
+Task JR (JH item U3 closure): the extended check and the
+steered strict compares originally ran on the Python
+runner (ae2.semantic_check_vma / ae2._run_vma)
+unconditionally — Python adjudication, banned outside
+declared ground-truth harnesses (maintainer directive
+2026-12-25, Task GV). Now the extended check routes
+through the ae2run daemon (semantic_check_vma_rs) in
+daemon mode, and strict_compare — which needs the raw
+per-case register/memory state no daemon job exposes —
+refuses in daemon mode with a clear error. Both Python
+paths remain available in declared ground-truth mode
+(AE2RUN_CHAIN=0 with AE2RUN_GROUND_TRUTH=1).
 """
 import argparse
 import importlib.util
@@ -48,6 +61,22 @@ SCRATCH = ae2.VMA_SCRATCH
 
 def strict_compare(orig, cand, addr, regs, scratch, case,
                    returns_value):
+    # Task JR (JH item U3): this compare executes the
+    # Python runner (ae2._run_vma) on both sides. No
+    # daemon job returns the raw run state it compares,
+    # so in daemon mode it refuses — the steered
+    # adjudication is never produced by Python. Declared
+    # ground-truth mode (vb._rs_enabled() False) keeps it.
+    if vb._rs_enabled():
+        raise RuntimeError(
+            "fq_steer.strict_compare: refused -- this "
+            "compare runs the Python runner (ae2._run_vma) "
+            "and would adjudicate the steered cases; "
+            "Python adjudication is banned in daemon mode "
+            "(maintainer directive 2026-12-25, Task GV; "
+            "Task JR closure of JH item U3). Declared "
+            "ground-truth harnesses set AE2RUN_CHAIN=0 with "
+            "AE2RUN_GROUND_TRUTH=1.")
     o, oerr, _ = ae2._run_vma(orig, addr, regs, scratch, case)
     if o is None:
         return None  # original does not complete: not a case
@@ -150,9 +179,19 @@ def main():
         except RuntimeError:
             pass
     rv = rec.get("returns_value", True)
-    verdict, detail = ae2.semantic_check_vma(
-        orig, cand, addr, cases=128, returns_value=rv,
-        observe_s0=fp_rec)
+    if vb._rs_enabled():
+        # Task JR (JH item U3): the extended check runs in
+        # the ae2run daemon; the Python twin below is the
+        # ground-truth reference for declared harnesses.
+        sys.path.insert(0, str(DECOMP / "tools" / "gl"))
+        from ae2run_client import semantic_check_vma_rs
+        verdict, detail = semantic_check_vma_rs(
+            orig, cand, addr, cases=128, returns_value=rv,
+            observe_s0=fp_rec)
+    else:
+        verdict, detail = ae2.semantic_check_vma(
+            orig, cand, addr, cases=128, returns_value=rv,
+            observe_s0=fp_rec)
     fn = gen_band.Func(addr, size, md)
     covered, uncovered, completed = vb.block_coverage(fn, orig)
     total = len(fn.blocks)

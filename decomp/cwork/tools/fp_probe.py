@@ -14,6 +14,7 @@ Usage: fp_probe.py --population cwork/population-fp-band1.json
 Run with the decomp-tools venv python.
 """
 import argparse
+import hashlib
 import importlib.util
 import json
 import os
@@ -25,6 +26,7 @@ DECOMP = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(DECOMP / "tools"))
 
+import cprobe  # noqa: E402
 import gen_band  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("ae2_probe", HERE / "ae2_probe.py")
@@ -39,6 +41,107 @@ import ae2run_probe  # noqa: E402
 os.environ.setdefault("AE2RUN_PROBE_PAR", "4")
 
 TIER_RANK = {"C-byte": 3, "C-semantic": 2, "asm": 1, "unproven": 0}
+
+# ---- Task JR: checkpoint provenance (JH-1 closure) ----
+# Every entry this tool writes carries a provenance block
+# binding it to the population row, the generated candidate
+# source bytes, the original span, the probe configuration
+# and a tool/daemon stamp. On resume an entry is counted
+# only if its provenance re-verifies against the CURRENT
+# inputs; a mismatch (or a legacy entry with no provenance)
+# is moved to provenance_excluded — never counted — and
+# re-probed if in the run window. Legacy entries count
+# only under --allow-legacy-resume, logged per entry.
+PROVENANCE_SCHEMA = 1
+_stamp_cache = None
+
+
+def _sha256(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def _canon(obj):
+    return json.dumps(obj, sort_keys=True).encode()
+
+
+def _tool_stamp():
+    global _stamp_cache
+    if _stamp_cache is not None:
+        return _stamp_cache
+    tools = {}
+    for name in ("fp_probe.py", "gen_band.py", "ae2_probe.py",
+                 "cprobe.py"):
+        p = HERE / name
+        tools[name] = _sha256(p.read_bytes()) if p.exists() \
+            else "missing"
+    gl = DECOMP / "tools" / "gl"
+    p = gl / "ae2run_probe.py"
+    tools["ae2run_probe.py"] = _sha256(p.read_bytes()) \
+        if p.exists() else "missing"
+    if os.environ.get("AE2RUN_CHAIN", "1") == "0":
+        backend = {"mode": "python-ground-truth"}
+    else:
+        daemon = {}
+        try:
+            sys.path.insert(0, str(gl))
+            import ae2run_client
+            path = ae2run_client._resolve_bin()
+            daemon = {"bin": str(path),
+                      "sha256": _sha256(Path(path).read_bytes())}
+        except Exception as e:
+            daemon = {"bin": "unresolved", "error": repr(e)}
+        backend = {"mode": "ae2run-daemon", "daemon": daemon}
+    _stamp_cache = {"tools": tools, "backend": backend}
+    return _stamp_cache
+
+
+def _probe_config_sha256(cases):
+    cfgs = {}
+    for name, base in cprobe.COMPILERS.items():
+        cfg = dict(base)
+        cfg["extra"] = list(base.get("extra", [])) + \
+            ["-include", str(HERE / "ghidra_types.h")]
+        cfgs[name] = cfg
+    return _sha256(_canon({
+        "cases": cases, "compilers": cfgs,
+        "opt_levels": cprobe.OPT_LEVELS,
+        "cpu_flags": cprobe.CPU_FLAGS}))
+
+
+def _entry_provenance(row, entry, cases, img):
+    addr = int(row["address"], 16)
+    size = entry["size"]
+    orig = img[addr - cprobe.FLASH_OF_RAW0:
+               addr - cprobe.FLASH_OF_RAW0 + size]
+    src_sha = None
+    if entry.get("source"):
+        sp = DECOMP / entry["source"]
+        src_sha = _sha256(sp.read_bytes()) if sp.exists() \
+            else "missing"
+    return {
+        "schema": PROVENANCE_SCHEMA,
+        "row_sha256": _sha256(_canon(row)),
+        "orig_span": {"addr": addr, "size": size,
+                      "sha256": _sha256(orig)},
+        "source_sha256": src_sha,
+        "probe_config_sha256": _probe_config_sha256(cases),
+        "tool_stamp_sha256": _sha256(_canon(_tool_stamp())),
+    }
+
+
+def _verify_entry(entry, row, cases, img):
+    """Resume gate: (ok, reason) — see verify_band's twin."""
+    prov = entry.get("provenance") if isinstance(entry, dict) \
+        else None
+    if prov is None:
+        return False, "no provenance (legacy entry)"
+    if row is None:
+        return False, "record absent from population"
+    exp = _entry_provenance(row, entry, cases, img)
+    bad = [k for k in exp if prov.get(k) != exp[k]]
+    if bad:
+        return False, f"provenance mismatch on {bad}"
+    return True, "verified"
 
 
 LEDGER_ADDRS = sorted(v["address"] for v in
@@ -134,50 +237,110 @@ def main():
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--offset", type=int, default=0)
     ap.add_argument("--cases", type=int, default=32)
+    ap.add_argument("--allow-legacy-resume", action="store_true",
+                    help="count pre-provenance checkpoint entries "
+                         "(JH-1 legacy files); every acceptance is "
+                         "logged loudly. Without this flag such "
+                         "entries are excluded from the counts and "
+                         "re-probed if in the run window (Task JR).")
     args = ap.parse_args()
     from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB, CS_MODE_MCLASS
     md = Cs(CS_ARCH_ARM, CS_MODE_THUMB | CS_MODE_MCLASS)
     md.detail = True
     pop = json.loads((DECOMP / args.population).read_text())
+    pop_by_addr = {r["address"]: r for r in pop["functions"]}
     rows = pop["functions"][args.offset:]
     if args.limit:
         rows = rows[:args.limit]
     outp = DECOMP / args.out
+    img = cprobe.IMAGE.read_bytes()
     merged = {"functions": {}}
+    excluded = {}
+    legacy_count = 0
     if outp.exists():
-        merged = json.loads(outp.read_text())
+        raw = json.loads(outp.read_text())
+        excluded = raw.get("provenance_excluded", {})
+        # Task JR resume gate (JH-1): count a pre-existing
+        # entry only if its provenance re-verifies against
+        # the current population/config; anything else is
+        # moved to provenance_excluded and re-probed if in
+        # the run window.
+        for addr_s, entry in raw.get("functions", {}).items():
+            prov = entry.get("provenance") \
+                if isinstance(entry, dict) else None
+            if prov is None and args.allow_legacy_resume:
+                entry["provenance_status"] = \
+                    "legacy-accepted (--allow-legacy-resume)"
+                merged["functions"][addr_s] = entry
+                legacy_count += 1
+                print(f"[JR] LEGACY RESUME {addr_s}: entry "
+                      "without provenance counted under "
+                      "--allow-legacy-resume (JH-1)", flush=True)
+                continue
+            ok, reason = _verify_entry(
+                entry, pop_by_addr.get(addr_s), args.cases, img)
+            if ok:
+                entry["provenance_status"] = "verified-resume"
+                merged["functions"][addr_s] = entry
+            else:
+                excluded[addr_s] = {"reason": reason,
+                                    "entry": entry}
+                print(f"[JR] PROVENANCE EXCLUDED {addr_s}: "
+                      f"{reason} — not counted; re-probed if "
+                      "in window (JH-1)", flush=True)
     cand_root = DECOMP / args.cand_root
+
+    def _write():
+        outp.write_text(json.dumps(
+            {"functions": merged["functions"],
+             "provenance_excluded": excluded}, indent=1))
+
     for row in rows:
         addr_s = row["address"]
         if addr_s in merged["functions"]:
             continue
         cands, err = gen_candidates(row, cand_root, md)
         if err or not cands:
-            merged["functions"][addr_s] = {
+            ent = {
                 "address": addr_s, "symbol": row["symbol"],
                 "size": row["size"], "leaf": True, "tier": "asm",
                 "tier_detail": f"no candidate generated ({err or 'both backends unsupported'})",
                 "source": None}
-            outp.write_text(json.dumps(merged, indent=1))
+            ent["provenance"] = _entry_provenance(
+                row, ent, args.cases, img)
+            ent["provenance_status"] = "fresh"
+            merged["functions"][addr_s] = ent
+            _write()
             print(f"{addr_s}: no candidate ({err})", flush=True)
             continue
         best = None
         for cand in cands:
-            # Daemon probe (Task HD); ae2.probe_fn stays as ground
-            # truth and as the shim's tripwire fallback.
+            # Daemon probe (Task HD); ae2.probe_fn stays as
+            # ground truth; the shim's tripwire fallback now
+            # refuses outside declared ground-truth mode
+            # (Task JR, JH item U1).
             res, _, _ = ae2run_probe.probe_fn_rs(cand, args.cases)
             if best is None or TIER_RANK.get(res["tier"], 0) > TIER_RANK.get(best["tier"], 0):
                 best = res
             if best["tier"] == "C-byte":
                 break
+        best["provenance"] = _entry_provenance(
+            row, best, args.cases, img)
+        best["provenance_status"] = "fresh"
         merged["functions"][addr_s] = best
-        outp.write_text(json.dumps(merged, indent=1))
+        _write()
         print(f"{addr_s} {row['symbol']}: {best['tier']} "
               f"({best.get('semantic_build', best.get('tier_detail', ''))})",
               flush=True)
     n = merged["functions"]
     from collections import Counter
     print("tiers:", Counter(v["tier"] for v in n.values()))
+    if excluded:
+        print(f"provenance-excluded: {len(excluded)} "
+              "(not counted)")
+    if legacy_count:
+        print(f"legacy-accepted: {legacy_count} (counted "
+              "under --allow-legacy-resume)")
 
 
 if __name__ == "__main__":

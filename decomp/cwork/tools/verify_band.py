@@ -22,6 +22,7 @@ Usage: verify_band.py --merged results-band2.json --out
 Run with the decomp-tools venv python.
 """
 import argparse
+import hashlib
 import importlib.util
 import json
 import random
@@ -80,6 +81,125 @@ def _rs_enabled():
     return True
 
 FLASH_OF_RAW0 = cprobe.FLASH_OF_RAW0
+
+# ---- Task JR: checkpoint provenance (JH-1 closure) ----
+# Every adjudication this tool writes carries a provenance
+# block binding it to the exact inputs that produced it:
+# the merged record, the candidate source bytes, the
+# original span, the build config, and a tool/daemon stamp.
+# On resume an entry is counted only if its provenance
+# re-verifies against the CURRENT inputs; a mismatch (or a
+# legacy entry with no provenance) is excluded from the
+# counts and re-run if in scope — never silently trusted.
+# Legacy entries can be counted only under the explicit
+# --allow-legacy-resume flag, which logs every acceptance.
+PROVENANCE_SCHEMA = 1
+_stamp_cache = None
+
+
+def _sha256(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def _canon(obj):
+    return json.dumps(obj, sort_keys=True).encode()
+
+
+def _tool_stamp():
+    """Stamp of the adjudicating machinery: hashes of the
+    chain's own tool files plus the ae2run daemon binary
+    (resolved through the GV host layer) in daemon mode, or
+    the Python ground-truth marker in declared harness
+    mode."""
+    global _stamp_cache
+    if _stamp_cache is not None:
+        return _stamp_cache
+    tools = {}
+    for name in ("verify_band.py", "cprobe.py", "ae2_probe.py",
+                 "gen_band.py"):
+        p = HERE / name
+        tools[name] = _sha256(p.read_bytes()) if p.exists() \
+            else "missing"
+    if _os.environ.get("AE2RUN_CHAIN", "1") == "0":
+        backend = {"mode": "python-ground-truth"}
+    else:
+        daemon = {}
+        try:
+            sys.path.insert(0, str(DECOMP / "tools" / "gl"))
+            import ae2run_client
+            path = ae2run_client._resolve_bin()
+            daemon = {"bin": str(path),
+                      "sha256": _sha256(Path(path).read_bytes())}
+        except Exception as e:  # resolution is loud elsewhere
+            daemon = {"bin": "unresolved", "error": repr(e)}
+        backend = {"mode": "ae2run-daemon", "daemon": daemon}
+    _stamp_cache = {"tools": tools, "backend": backend}
+    return _stamp_cache
+
+
+def _build_cfg(rec):
+    """The resolved compiler config for a record, exactly
+    as main() builds it."""
+    cname, opt = rec["semantic_build"].split("@")
+    cfg = dict(cprobe.COMPILERS[cname])
+    cfg["extra"] = list(cfg.get("extra", [])) + \
+        ["-include", str(HERE / "ghidra_types.h")]
+    return cname, opt, cfg
+
+
+def _inputs_provenance(addr, rec, img, cand=None):
+    """Provenance over the adjudication inputs for a merged
+    record. With cand=None (resume verification) the
+    candidate-bytes field is omitted: source hash + build
+    config + tool stamp determine the bytes through the
+    same compile path that produced them."""
+    size = rec["size"]
+    orig = img[addr - FLASH_OF_RAW0: addr - FLASH_OF_RAW0 + size]
+    src = Path(rec["source"])
+    if not src.is_absolute():
+        src = DECOMP / src
+    if not src.exists():
+        return None
+    cname, opt, cfg = _build_cfg(rec)
+    prov = {
+        "schema": PROVENANCE_SCHEMA,
+        "rec_sha256": _sha256(_canon(rec)),
+        "source_sha256": _sha256(src.read_bytes()),
+        "orig_span": {"addr": addr, "size": size,
+                      "sha256": _sha256(orig)},
+        "build": {"semantic_build": rec["semantic_build"],
+                  "config_sha256": _sha256(_canon(
+                      {"cfg": cfg, "cpu_flags": cprobe.CPU_FLAGS,
+                       "fp_hard": bool(rec.get("fp_hard")),
+                       "leaf": bool(rec.get("leaf"))}))},
+        "tool_stamp_sha256": _sha256(_canon(_tool_stamp())),
+    }
+    if cand is not None:
+        prov["cand_bytes_sha256"] = _sha256(cand)
+    return prov
+
+
+def _verify_entry(entry, addr_s, rec, img):
+    """Resume gate: (ok, reason). An entry counts only if
+    it carries provenance that re-verifies field-for-field
+    against the current inputs."""
+    prov = entry.get("provenance") if isinstance(entry, dict) \
+        else None
+    if prov is None:
+        return False, "no provenance (legacy entry)"
+    if rec is None:
+        return False, "record absent from merged input"
+    exp = _inputs_provenance(int(addr_s, 16), rec, img)
+    if exp is None:
+        return False, "candidate source missing"
+    bad = [k for k in exp if prov.get(k) != exp[k]]
+    if bad:
+        return False, f"provenance mismatch on {bad}"
+    if not prov.get("cand_bytes_sha256"):
+        return False, "provenance lacks candidate-bytes hash"
+    return True, "verified"
+
+
 VMA_STACK = ae2.VMA_STACK
 VMA_SCRATCH = ae2.VMA_SCRATCH
 VMA_SENTINEL = ae2.VMA_SENTINEL
@@ -270,6 +390,27 @@ def classify_frame_address(orig, cand, addr):
     stack-window address with one constant orig-cand delta (the
     function's own frame address echoed through the callee
     abstraction), return that delta; else None."""
+    # Task JR (JH item U2 closure): this classifier executes
+    # the Python runner (ae2._run_vma) directly. In daemon
+    # mode that is Python adjudication — banned by the
+    # maintainer directive of 2026-12-25 (Task GV). No
+    # daemon job returns the raw per-case register/memory
+    # state this classification needs, so in daemon mode it
+    # refuses; the caller records the refusal and the record
+    # fails closed (downgraded, never confirmed). It remains
+    # available in declared ground-truth mode
+    # (AE2RUN_CHAIN=0 with AE2RUN_GROUND_TRUTH=1), where
+    # _rs_enabled() returns False.
+    if _rs_enabled():
+        raise RuntimeError(
+            "verify_band.classify_frame_address: refused -- "
+            "this classification runs the Python runner "
+            "(ae2._run_vma) and would adjudicate the record; "
+            "Python adjudication is banned in daemon mode "
+            "(maintainer directive 2026-12-25, Task GV; "
+            "Task JR closure of JH item U2). Declared "
+            "ground-truth harnesses set AE2RUN_CHAIN=0 with "
+            "AE2RUN_GROUND_TRUTH=1.")
     rng_master = random.Random(addr)
     deltas = set()
     compared = 0
@@ -357,6 +498,12 @@ def main():
                     default="cwork/dispositions-band2.json")
     ap.add_argument("--addrs", default=None,
                     help="JSON list of addresses to restrict the run to")
+    ap.add_argument("--allow-legacy-resume", action="store_true",
+                    help="count pre-provenance checkpoint entries "
+                         "(JH-1 legacy files); every acceptance is "
+                         "logged loudly. Without this flag such "
+                         "entries are excluded from the counts and "
+                         "re-run if in scope (Task JR).")
     args = ap.parse_args()
     from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB, CS_MODE_MCLASS
     md = Cs(CS_ARCH_ARM, CS_MODE_THUMB | CS_MODE_MCLASS)
@@ -368,12 +515,45 @@ def main():
         disp = json.loads(dispp.read_text())
     img = IMAGE.read_bytes()
     out = {}
+    excluded = {}
+    legacy_count = 0
     outp = Path(args.out)
     if outp.exists():
         try:
-            out = json.loads(outp.read_text())["adjudications"]
+            raw = json.loads(outp.read_text())
+            raw_out = raw.get("adjudications", {})
+            excluded = raw.get("provenance_excluded", {})
         except Exception:
-            out = {}
+            raw_out = {}
+        # Task JR resume gate (JH-1): a pre-existing entry is
+        # counted only if its provenance re-verifies against
+        # the current inputs. Anything else is moved to
+        # provenance_excluded (kept in the file for audit,
+        # never counted) and re-run below if in scope.
+        for addr_s, entry in raw_out.items():
+            prov = entry.get("provenance") \
+                if isinstance(entry, dict) else None
+            if prov is None and args.allow_legacy_resume:
+                entry["provenance_status"] = \
+                    "legacy-accepted (--allow-legacy-resume)"
+                out[addr_s] = entry
+                legacy_count += 1
+                print(f"[JR] LEGACY RESUME {addr_s}: entry "
+                      "without provenance counted under "
+                      "--allow-legacy-resume (JH-1)", flush=True)
+                continue
+            ok, reason = _verify_entry(
+                entry, addr_s, merged["functions"].get(addr_s),
+                img)
+            if ok:
+                entry["provenance_status"] = "verified-resume"
+                out[addr_s] = entry
+            else:
+                excluded[addr_s] = {"reason": reason,
+                                    "entry": entry}
+                print(f"[JR] PROVENANCE EXCLUDED {addr_s}: "
+                      f"{reason} — not counted; re-run if in "
+                      "scope (JH-1)", flush=True)
     only = None
     if args.addrs:
         only = set(json.loads(Path(args.addrs).read_text()))
@@ -392,10 +572,7 @@ def main():
         src = Path(rec["source"])
         if not src.is_absolute():
             src = DECOMP / src
-        cname, opt = rec["semantic_build"].split("@")
-        cfg = dict(cprobe.COMPILERS[cname])
-        cfg["extra"] = list(cfg.get("extra", [])) + \
-            ["-include", str(HERE / "ghidra_types.h")]
+        cname, opt, cfg = _build_cfg(rec)
         symbol = rec["symbol"]
         fp_rec = bool(rec.get("fp_hard"))
         obj = cprobe.compile_obj(
@@ -473,7 +650,18 @@ def main():
                "coverage_cases_completed": completed}
         frame_delta = None
         if verdict != "PASS":
-            frame_delta = classify_frame_address(orig, cand, addr)
+            try:
+                frame_delta = classify_frame_address(
+                    orig, cand, addr)
+            except RuntimeError as e:
+                # Task JR: the Python classifier refused in
+                # daemon mode (JH item U2). The record fails
+                # closed: it adjudicates on the daemon verdict
+                # alone (a downgrade below), and the refusal
+                # is recorded on the entry.
+                adj["frame_classification_refused"] = str(e)
+                print(f"{addr_s}: frame-address classification "
+                      f"refused: {e}", flush=True)
             if frame_delta is not None:
                 adj["frame_delta"] = frame_delta
         if frame_delta is not None and not uncovered:
@@ -497,15 +685,27 @@ def main():
         else:
             adj["adjudication"] = (
                 f"DOWNGRADED to asm: extended differential {verdict}")
+        adj["provenance"] = _inputs_provenance(
+            addr, rec, img, cand=cand)
+        adj["provenance_status"] = "fresh"
         out[addr_s] = adj
         print(f"{addr_s} {rec['symbol']}: {adj['adjudication']} "
               f"(blocks {len(covered)}/{total_blocks})", flush=True)
-        outp.write_text(json.dumps({"adjudications": out}, indent=1))
+        outp.write_text(json.dumps(
+            {"adjudications": out,
+             "provenance_excluded": excluded}, indent=1))
     Path(args.out).write_text(json.dumps(
-        {"adjudications": out}, indent=1))
+        {"adjudications": out,
+         "provenance_excluded": excluded}, indent=1))
     conf = sum(1 for a in out.values()
                if a["adjudication"] == "confirmed C-semantic")
     print(f"confirmed {conf}/{len(out)}")
+    if excluded:
+        print(f"provenance-excluded: {len(excluded)} "
+              "(not counted)")
+    if legacy_count:
+        print(f"legacy-accepted: {legacy_count} (counted "
+              "under --allow-legacy-resume)")
 
 
 if __name__ == "__main__":

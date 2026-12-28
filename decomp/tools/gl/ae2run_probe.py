@@ -16,13 +16,22 @@ probe_fn's decision tree is unchanged; the work moves:
   - the capstone-dependent tripwires stay here with the
     real Python code: _check_vma_orphans over the daemon's
     extraction artifacts, and verify_dn._check_fp_hard's
-    VFP-mnemonic half. If one fires, the record falls back
-    to the Python probe_fn wholesale (counted in
-    FALLBACKS) — the tripwire's own code decides, never a
-    re-implementation.
+    VFP-mnemonic half. If one fires, the record used to
+    fall back to the Python probe_fn wholesale (counted
+    in FALLBACKS) — the tripwire's own code decides, never
+    a re-implementation.
 
-Parity evidence: tools/gl/probe_parity.py (RESULTS-HC).
-The Python probe_fn remains the ground-truth reference.
+Task JR (JH item U1 closure): the wholesale Python
+fallback ADJUDICATES the record, and Python adjudication
+is banned outside declared ground-truth harnesses
+(maintainer directive 2026-12-25, Task GV). _fallback
+therefore refuses — loudly — unless the caller declares
+AE2RUN_GROUND_TRUTH=1, in which mode the Python probe_fn
+runs as the ground-truth reference it is documented to
+be. Parity evidence: tools/gl/probe_parity.py
+(RESULTS-HC); parity runs that rely on the fallback must
+declare ground-truth mode like the other gate harnesses
+(gn_e2e, mutation_battery).
 """
 import importlib.util
 import json
@@ -100,6 +109,24 @@ def _run_probe_job(job):
 
 
 def _fallback(fn, cases, reason):
+    # Task JR (JH item U1): the fallback is wholesale
+    # Python adjudication of the record. Outside a declared
+    # ground-truth harness that is banned (maintainer
+    # directive 2026-12-25, Task GV) — refuse with a clear
+    # error rather than produce a Python verdict. Executed
+    # evidence (RESULTS-JR): pre-fix, this function returned
+    # a Python-produced "C-semantic / semantic PASS" tier
+    # for a real record in the default environment.
+    if os.environ.get("AE2RUN_GROUND_TRUTH") != "1":
+        raise RuntimeError(
+            "ae2run_probe: Python fallback refused -- a "
+            f"tripwire fired for {fn['address']} ({reason}) "
+            "and the Python probe_fn would adjudicate the "
+            "record wholesale. Python adjudication is "
+            "banned (maintainer directive 2026-12-25, "
+            "Task GV; Task JR closure of JH item U1). "
+            "Declared ground-truth harnesses set "
+            "AE2RUN_GROUND_TRUTH=1.")
     FALLBACKS["count"] += 1
     FALLBACKS["reasons"].append(reason)
     return ae2.probe_fn(fn, cases)
