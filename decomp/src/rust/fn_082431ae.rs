@@ -1,9 +1,17 @@
-//! S865 stock function at 0x082431ae — Rust port (Task IR2)
-//! of the Task IJ2 readability rewrite in
-//! `src/app/0824/app_fn_082431ae.c`. Behaviour transcribed
-//! statement by statement; proof is the fw-opt adjudication
-//! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR2 / adjudication-ir2.json).
+//! S865 stock function at 0x082431ae — Rust port (Task IR2),
+//! refactored under Task IV to the human-written bar
+//! (sibling of 0x08243124, key 0x15 in place of 0x11).
+//! Original: the readability rewrite in
+//! `src/app/0824/app_fn_082431ae.c`.
+//!
+//! What it does (traced from the body): builds an 8-byte
+//! local slot whose word at +4 starts as `value`, passes
+//! the slot to the first helper (key 0x15, target
+//! `target`); on success merges the low nibble of `value`
+//! into the slot's byte at +4 (high nibble preserved) and
+//! passes the slot to the second helper. Returns the
+//! failing helper's result, else the second helper's.
+//! Arguments 2..3 are unused.
 
 #![no_std]
 
@@ -13,29 +21,30 @@ extern "C" {
 }
 
 #[no_mangle]
-pub extern "C" fn fn_082431ae(a0: u32, word_arg: u32, _a2: u32, _a3: u32) -> u32 {
-    // The C's 8-byte stack buffer; the byte merge at
-    // offset 4 is plain in the C and plain here, the
-    // zeroing and the word store are volatile in both.
-    let mut fbuf = core::mem::MaybeUninit::<[u32; 2]>::uninit();
-    let bp = fbuf.as_mut_ptr() as *mut u8;
-    // FFI calls and raw buffer accesses: the unsafe
-    // boundary, mirroring the C's access mix.
-    unsafe {
-        let mut zp = bp;
-        while zp < bp.add(8) {
+pub extern "C" fn fn_082431ae(target: u32, value: u32, _unused2: u32, _unused3: u32) -> u32 {
+    let mut slot_buf = [0u32; 2];
+    let slot_word_addr = slot_buf.as_mut_ptr() as u32 + 4;
+    // Volatile local-slot setup and the FFI calls: the
+    // unsafe boundary. The zeroing is volatile byte by
+    // byte and the +4 word store is volatile, both as in
+    // the C; the nibble merge below is a plain access in
+    // the C and stays a safe array access here.
+    let first = unsafe {
+        let base = slot_buf.as_mut_ptr() as *mut u8;
+        let mut zp = base;
+        while zp < base.add(8) {
             core::ptr::write_volatile(zp, 0);
             zp = zp.add(1);
         }
-        core::ptr::write_volatile(bp.add(4) as *mut u32, word_arg);
-        let slot = (bp as u32).wrapping_add(4);
-        let v = ext_08242f58(a0, 0x15, slot, 1);
-        if v != 0 {
-            return v;
-        }
-        let cur = core::ptr::read(bp.add(4)) as u32;
-        let nb = (cur & !0x0F) | (word_arg & 0x0F);
-        core::ptr::write(bp.add(4), nb as u8);
-        ext_08242f66(a0, 0x15, slot, 1)
+        core::ptr::write_volatile(base.add(4) as *mut u32, value);
+        ext_08242f58(target, 0x15, slot_word_addr, 1)
+    };
+    if first != 0 {
+        return first;
     }
+    let bytes = slot_buf[1].to_le_bytes();
+    let merged = (bytes[0] & !0x0Fu8) | (value as u8 & 0x0F);
+    slot_buf[1] = u32::from_le_bytes([merged, bytes[1], bytes[2], bytes[3]]);
+    // FFI call: the unsafe boundary.
+    unsafe { ext_08242f66(target, 0x15, slot_word_addr, 1) }
 }

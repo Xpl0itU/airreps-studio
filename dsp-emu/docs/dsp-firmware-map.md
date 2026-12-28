@@ -184,3 +184,10 @@ match, rollback package). Unbounded ANC/driver gains are a real
 hardware-damage vector (driver overexcursion and heating); the ANC lab
 therefore treats output level as a tested safety dimension with hard
 caps, not as an afterthought (see the lab README).
+
+## Related research
+
+Whether DSP0 can be dumped/flashed independently of the CM4 image
+(routes, verification, relevance to the audio-loop companion-module
+gap) is assessed in `~/workspace/research_notes/dsp-dump-flash-20261228/report.md`
+(2026-12-28, research only).

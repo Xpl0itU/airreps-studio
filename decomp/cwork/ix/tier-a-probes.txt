@@ -1,0 +1,8 @@
+Tier A probe adjudications, Task IX, 2026-12-28
+driver: tools/fw-opt/fw_opt_driver_rs.py, record 0x0820c358 (build_and_send_message), build gcc13@-Os
+
+== probe_copy_0820c358 (only change vs shipped port: byte store at +15 -> slice copy_from_slice)
+RuntimeError: undefined symbol _RNvNvNtCsihm3CQyrWqE_4core5slice20copy_from_slice_impl17len_mismatch_fail is not an ext_<addr> binding, a registered clean name, or the record's own func_ self-call
+
+== probe_fill_0820c358 (only change vs shipped port: volatile zero loop -> slice fill)
+RuntimeError: undefined symbol __aeabi_memclr4 is not an ext_<addr> binding, a registered clean name, or the record's own func_ self-call

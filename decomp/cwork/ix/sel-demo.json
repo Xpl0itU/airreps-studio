@@ -1,0 +1,12 @@
+[
+ {"address": "0x081eaea8", "size": 62, "build": "gcc13@-Os", "base_symbol": "init_entry_table__081eaea8", "var_symbol": "init_entry_table__081eaea8", "category": "state-block user"},
+ {"address": "0x082476bc", "size": 74, "build": "gcc13@-Os", "base_symbol": "gather_copy_records__082476bc", "var_symbol": "gather_copy_records__082476bc", "category": "buffer copier"},
+ {"address": "0x0823abf4", "size": 64, "build": "gcc13@-Os", "base_symbol": "find_entry_by_key__0823abf4", "var_symbol": "find_entry_by_key__0823abf4", "category": "lookup"},
+ {"address": "0x081e05d8", "size": 230, "build": "gcc13@-Os", "base_symbol": "fn_081e05d8", "var_symbol": "fn_081e05d8", "category": "raw-port-era + flag-word user"},
+ {"address": "0x0821480c", "size": 50, "build": "gcc13@-Os", "base_symbol": "find_free_slot__0821480c", "var_symbol": "find_free_slot__0821480c", "category": "flag-byte table probe"},
+ {"address": "0x0820c358", "size": 110, "build": "gcc13@-Os", "base_symbol": "build_and_send_message__0820c358", "var_symbol": "build_and_send_message__0820c358", "category": "message builder (safe-array showcase)"},
+ {"address": "0x081ecfe8", "size": 42, "build": "gcc13@-Os", "base_symbol": "checked_decrement_word__081ecfe8", "var_symbol": "checked_decrement_word__081ecfe8", "category": "micro: Option helper + ?"},
+ {"address": "0x082e5cb0", "size": 268, "build": "gcc13@-Os", "base_symbol": "fn_082e5cb0", "var_symbol": "fn_082e5cb0", "category": "raw-port-era: offset arithmetic over allocated objects"},
+ {"address": "0x0827d4c0", "size": 356, "build": "gcc13@-Os", "base_symbol": "fn_0827d4c0", "var_symbol": "fn_0827d4c0", "category": "raw-port-era: loop state machine"},
+ {"address": "0x081f3aa4", "size": 268, "build": "gcc13@-Os", "base_symbol": "fn_081f3aa4", "var_symbol": "fn_081f3aa4", "category": "raw-port-era: duplicated write script, value-select"}
+]

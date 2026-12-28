@@ -1,0 +1,92 @@
+{
+ "0x082d4914": {
+  "symbol": "fn_082d4914",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_082d4914.rs"
+ },
+ "0x082cab84": {
+  "symbol": "append_two_trailer_bytes__082cab84",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "append_two_trailer_bytes__082cab84.rs"
+ },
+ "0x081efe60": {
+  "symbol": "fn_081efe60",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_081efe60.rs"
+ },
+ "0x081de474": {
+  "symbol": "fn_081de474",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_081de474.rs"
+ },
+ "0x082d0d90": {
+  "symbol": "fn_082d0d90",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_082d0d90.rs"
+ },
+ "0x08220c20": {
+  "symbol": "fn_08220c20",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_08220c20.rs"
+ },
+ "0x0825b18a": {
+  "symbol": "fn_0825b18a",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_0825b18a.rs"
+ },
+ "0x08240064": {
+  "symbol": "alloc_struct_install_handlers__08240064",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "alloc_struct_install_handlers__08240064.rs"
+ },
+ "0x0833cfc4": {
+  "symbol": "fn_0833cfc4",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_0833cfc4.rs"
+ },
+ "0x08218d80": {
+  "symbol": "fn_08218d80",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_08218d80.rs"
+ },
+ "0x082b17f0": {
+  "symbol": "set_global_byte_low_bits__082b17f0",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "set_global_byte_low_bits__082b17f0.rs"
+ },
+ "0x08361c0c": {
+  "symbol": "fn_08361c0c",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_08361c0c.rs"
+ },
+ "0x0828bf00": {
+  "symbol": "fn_0828bf00",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_0828bf00.rs"
+ },
+ "0x082b54c4": {
+  "symbol": "fn_082b54c4",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_082b54c4.rs"
+ },
+ "0x082a8278": {
+  "symbol": "fn_082a8278",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_082a8278.rs"
+ }
+}

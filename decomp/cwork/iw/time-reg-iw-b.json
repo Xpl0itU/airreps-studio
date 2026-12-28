@@ -1,0 +1,18 @@
+{
+ "name": "reg_iw_b",
+ "cmd": [
+  "/home/hatch/workspace/airreps/iw-worktree/iw-target/fw-opt-iw/release/fw-opt-iw",
+  "--repo",
+  "/home/hatch/workspace/airreps/iw-worktree",
+  "--job",
+  "decomp/cwork/iw/job-reg-b.json",
+  "--out",
+  "decomp/cwork/iw/table-reg-iw-b.json"
+ ],
+ "wall_s": 529.478,
+ "child_user_s": 14.522,
+ "child_sys_s": 8.406,
+ "rc": 0,
+ "stdout_tail": [],
+ "stderr_tail": []
+}

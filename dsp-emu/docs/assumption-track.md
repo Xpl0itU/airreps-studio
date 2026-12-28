@@ -462,6 +462,57 @@ stream-open order). Raw records:
 `dsp-emu/audio-loop/ip-stacked-gates.json`; report:
 `decomp/cwork/RESULTS-IP.md`.
 
+## A10 — companion-call stub at export[2]'s Item-1 call site (Task IY, 2026-12-28)
+
+A10 is a default-off, per-drive stub — not a decode/exec
+semantics. It exists to answer one question the verified-track
+closure (RESULTS-IQ) left measured but unexplored: IQ truncated
+export[2] at its call site (0x04694625, `stop_pc`), so every
+instruction of export[2] after that call has never executed in
+any run. A10 lets a drive execute that remainder, under the
+label, and nothing else changes.
+
+- **Site:** the `call8` at runtime 0x04694625 inside export[2]
+  (DSO #00), whose PC-relative target is vivid text base +
+  0x149C8 (0x046B6968 in the genuine single-stream layout).
+  RESULTS-IO Item 1 proved no legitimate load places code
+  there; the target region is zero-filled in every drive.
+- **Mechanism:** the core's own call-stub facility
+  (`Core::register_call_stub`, `xtensa.rs` `do_call` stub
+  path), registered for the decoded target only for the
+  duration of the export[2] call in `iy-drive`
+  (`decomp/tools/xtensa-rs/src/iy.rs`). No core code changes;
+  with no stub registered the core is the standing core.
+- **Stub semantics (the minimum a real callee could do):**
+  return to the caller (the core's stub path sets
+  pc := call site + 3); write **no memory**; change **no
+  register** except the call8 return slot a10, which it
+  leaves at the value the caller placed there (the stub
+  returns its first argument unchanged). It clobbers a
+  subset — in fact none — of the caller-saved registers a
+  real callee could clobber, which the windowed ABI confines
+  to the caller's a10–a15 at this site.
+- **What the stub does NOT model, stated plainly:** a real
+  call8/retw pair rotates the register window (spill/fill
+  traffic, window over/underflow counts); the core's stub
+  path does not rotate. A real companion could also return
+  a computed value in a10: the post-call listing shows a10
+  consumed as a **multiplicand** at 0x04694640
+  (`mull a4, a10, a4`), not tested as a status — so no
+  status-return variant (A10b) is registered: its chartered
+  precondition (post-call code demonstrably testing the
+  return slot) was checked against the disassembly and is
+  **not met**. Any quantity measured downstream of
+  0x04694640 is therefore stub-influenced in a10, and
+  RESULTS-IY's stub-influence analysis bounds that where it
+  matters.
+- **Scope law:** A10 results are assumption-track data of
+  the weakest kind — they describe code executing past a
+  call whose callee is absent. They feed nothing on the
+  verified track, no audit item, no D-claim, and no
+  .CUSTOM content. The RESULTS-IQ closure stands; A10
+  probes only whether the closure extends past the call.
+
 ## What this track is for
 
 Optimisation work that needs the DSP executing *past* a wall to

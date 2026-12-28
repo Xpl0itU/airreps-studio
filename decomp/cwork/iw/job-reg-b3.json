@@ -1,0 +1,16 @@
+{
+ "records": [
+  {
+   "address": "0x08283940",
+   "variant_build": "gcc13@-O2"
+  },
+  {
+   "address": "0x082201ac",
+   "variant_build": "gcc13@-O2"
+  },
+  {
+   "address": "0x08361ab4",
+   "variant_build": "gcc13@-O2"
+  }
+ ]
+}

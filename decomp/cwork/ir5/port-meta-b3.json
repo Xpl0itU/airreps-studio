@@ -1,0 +1,92 @@
+{
+ "0x08245aa4": {
+  "symbol": "fn_08245aa4",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_08245aa4.rs"
+ },
+ "0x083635d8": {
+  "symbol": "round_robin_dispatch_40__083635d8",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "round_robin_dispatch_40__083635d8.rs"
+ },
+ "0x082d2da8": {
+  "symbol": "fn_082d2da8",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_082d2da8.rs"
+ },
+ "0x0827902c": {
+  "symbol": "fn_0827902c",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_0827902c.rs"
+ },
+ "0x0829bda2": {
+  "symbol": "append_byte_fill_tail_fields__0829bda2",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "append_byte_fill_tail_fields__0829bda2.rs"
+ },
+ "0x081d8d58": {
+  "symbol": "log_dump_four_records__081d8d58",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "log_dump_four_records__081d8d58.rs"
+ },
+ "0x08281f64": {
+  "symbol": "init_two_fixed_buffers__08281f64",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "init_two_fixed_buffers__08281f64.rs"
+ },
+ "0x08239dc0": {
+  "symbol": "fn_08239dc0",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_08239dc0.rs"
+ },
+ "0x08214188": {
+  "symbol": "dual_lookup_hit_code__08214188",
+  "understanding": "full",
+  "unsafe_blocks": 1,
+  "file": "dual_lookup_hit_code__08214188.rs"
+ },
+ "0x082d4cc8": {
+  "symbol": "fn_082d4cc8",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_082d4cc8.rs"
+ },
+ "0x08202eb8": {
+  "symbol": "fn_08202eb8",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_08202eb8.rs"
+ },
+ "0x0829fe1c": {
+  "symbol": "fn_0829fe1c",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_0829fe1c.rs"
+ },
+ "0x0827ab5c": {
+  "symbol": "fn_0827ab5c",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_0827ab5c.rs"
+ },
+ "0x0826eba0": {
+  "symbol": "fn_0826eba0",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_0826eba0.rs"
+ },
+ "0x08365380": {
+  "symbol": "fn_08365380",
+  "understanding": "partial",
+  "unsafe_blocks": 1,
+  "file": "fn_08365380.rs"
+ }
+}

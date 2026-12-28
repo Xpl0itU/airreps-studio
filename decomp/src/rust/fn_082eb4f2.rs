@@ -1,35 +1,41 @@
-//! S865 stock function at 0x082eb4f2 — Rust port (Task IR2)
-//! of the Task IJ2 readability rewrite in
-//! `src/app/082e/app_fn_082eb4f2.c`. Behaviour transcribed
-//! statement by statement; proof is the fw-opt adjudication
-//! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR2 / adjudication-ir2.json).
+//! S865 stock function at 0x082eb4f2 — Rust port (Task IR2),
+//! refactored under Task IV to the human-written bar.
+//! Original: the readability rewrite in
+//! `src/app/082e/app_fn_082eb4f2.c`.
+//!
+//! What it does (traced from the body): fixed-point style
+//! update of the two state words at state + 28 and
+//! state + 32. With q = word28 / divisor (0 when the
+//! divisor is 0): when sub_a is 0, word28 becomes
+//! word28 - q*(divisor - sub_b); otherwise word32 becomes
+//! word32 + word28 - q*(divisor - sub_a) and word28
+//! becomes q*(sub_b - sub_a). Returns `state`.
 
 #![no_std]
 
 #[no_mangle]
-pub extern "C" fn fn_082eb4f2(state: u32, a1: u32, a2: u32, a3: u32) -> u32 {
+pub extern "C" fn fn_082eb4f2(state: u32, sub_a: u32, sub_b: u32, divisor: u32) -> u32 {
     // Volatile accesses through the caller's state words:
     // the unsafe boundary, mirroring the C's access mix.
     unsafe {
-        let x = core::ptr::read_volatile(state.wrapping_add(28) as *const u32);
-        let q = if a3 != 0 { x / a3 } else { 0 };
-        if a1 == 0 {
+        let word28 = core::ptr::read_volatile(state.wrapping_add(28) as *const u32);
+        let quotient = if divisor != 0 { word28 / divisor } else { 0 };
+        if sub_a == 0 {
             core::ptr::write_volatile(
                 state.wrapping_add(28) as *mut u32,
-                x.wrapping_sub(q.wrapping_mul(a3.wrapping_sub(a2))),
+                word28.wrapping_sub(quotient.wrapping_mul(divisor.wrapping_sub(sub_b))),
             );
             return state;
         }
-        let y = core::ptr::read_volatile(state.wrapping_add(32) as *const u32);
+        let word32 = core::ptr::read_volatile(state.wrapping_add(32) as *const u32);
         core::ptr::write_volatile(
             state.wrapping_add(32) as *mut u32,
-            y.wrapping_add(x)
-                .wrapping_sub(q.wrapping_mul(a3.wrapping_sub(a1))),
+            word32.wrapping_add(word28)
+                .wrapping_sub(quotient.wrapping_mul(divisor.wrapping_sub(sub_a))),
         );
         core::ptr::write_volatile(
             state.wrapping_add(28) as *mut u32,
-            q.wrapping_mul(a2.wrapping_sub(a1)),
+            quotient.wrapping_mul(sub_b.wrapping_sub(sub_a)),
         );
         state
     }

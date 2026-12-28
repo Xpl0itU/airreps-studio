@@ -1,9 +1,15 @@
-//! S865 stock function at 0x082afe70 — Rust port (Task IR3)
-//! of the Task IJ readability rewrite in
-//! `src/app/082a/app_fn_082afe70.c`. Behaviour transcribed
-//! statement by statement; proof is the fw-opt adjudication
-//! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR3 / adjudication-ir3.json).
+//! S865 stock function at 0x082afe70 — Rust port (Task IR3),
+//! refactored under Task IV to the human-written bar.
+//! Original: the Task IJ readability rewrite in
+//! `src/app/082a/app_fn_082afe70.c`.
+//!
+//! What it does (traced from the body): shifts the
+//! caller's word range at `base` (byte_len bytes) left by
+//! `shift` bits in place, carrying the overflow bits of
+//! each word into the next; a trailing partial word
+//! (byte_len & 3 bytes) is merged under a byte mask so
+//! only its low bytes take the shifted value. Returns
+//! `base`.
 
 #![no_std]
 
@@ -31,37 +37,37 @@ fn lsr_ff(v: u32, n: u32) -> u32 {
 }
 
 #[no_mangle]
-pub extern "C" fn shift_words_left__082afe70(a0: u32, a1: u32, a2: u32, _a3: u32) -> u32 {
+pub extern "C" fn shift_words_left__082afe70(base: u32, byte_len: u32, shift: u32, _unused3: u32) -> u32 {
     // Volatile accesses over the caller's word range:
     // the unsafe boundary.
     unsafe {
-        let count = a1 >> 2;
-        let end = a0.wrapping_add(count << 2);
+        let word_count = byte_len >> 2;
+        let end = base.wrapping_add(word_count << 2);
         let mut carry: u32 = 0;
         let mut used: u32 = 0;
-        let mut cur = a0;
-        while cur != end {
-            let w = core::ptr::read_volatile(cur as *const u32);
+        let mut cursor = base;
+        while cursor != end {
+            let word = core::ptr::read_volatile(cursor as *const u32);
             core::ptr::write_volatile(
-                cur as *mut u32,
-                lsl_ff(w, a2) | carry,
+                cursor as *mut u32,
+                lsl_ff(word, shift) | carry,
             );
             used = carry;
-            carry = lsr_ff(w, 0x20u32.wrapping_sub(a2));
-            cur = cur.wrapping_add(4);
+            carry = lsr_ff(word, 0x20u32.wrapping_sub(shift));
+            cursor = cursor.wrapping_add(4);
         }
-        let rem = a1 & 3;
+        let rem = byte_len & 3;
         if rem != 0 {
             let m = 1u32 << ((rem << 3) & 0xFF);
-            let idx = ((count << 16) as i32) >> 16;
-            let addr = a0.wrapping_add((idx as u32) << 2);
-            let w = core::ptr::read_volatile(addr as *const u32);
+            let idx = ((word_count << 16) as i32) >> 16;
+            let addr = base.wrapping_add((idx as u32) << 2);
+            let word = core::ptr::read_volatile(addr as *const u32);
             let lo = m.wrapping_sub(1);
             core::ptr::write_volatile(
                 addr as *mut u32,
-                (lsl_ff(w, a2) & lo) | (0u32.wrapping_sub(m) & w) | (used & lo),
+                (lsl_ff(word, shift) & lo) | (0u32.wrapping_sub(m) & word) | (used & lo),
             );
         }
-        a0
+        base
     }
 }

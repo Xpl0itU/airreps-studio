@@ -1,9 +1,15 @@
-//! S865 stock function at 0x081e61a8 — Rust port (Task IR3)
-//! of the Task IJ3 readability rewrite in
-//! `src/app/081e/app_fn_081e61a8.c`. Behaviour transcribed
-//! statement by statement; proof is the fw-opt adjudication
-//! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR3 / adjudication-ir3.json).
+//! S865 stock function at 0x081e61a8 — Rust port (Task IR3),
+//! refactored under Task IV to the human-written bar.
+//! Original: the readability rewrite in
+//! `src/app/081e/app_fn_081e61a8.c`.
+//!
+//! What it does (traced from the body): forwards all four
+//! arguments to the status helper; only a status of
+//! exactly 2 continues — the word at 0x14230360 is passed
+//! to the release helper (with -1 and the word's own
+//! address), a non-zero result is returned, otherwise the
+//! report helper runs and the result is the constant
+//! 0x0601B4BE + 0x36. Any other status is returned as-is.
 
 #![no_std]
 
@@ -14,19 +20,19 @@ extern "C" {
 }
 
 #[no_mangle]
-pub extern "C" fn fn_081e61a8(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
+pub extern "C" fn fn_081e61a8(ctx0: u32, ctx1: u32, ctx2: u32, ctx3: u32) -> u32 {
     // FFI calls and the volatile load: the unsafe boundary.
     unsafe {
-        let t = ext_08309630(a0, a1, a2, a3);
-        if t != 2 {
-            return t;
+        let status = ext_08309630(ctx0, ctx1, ctx2, ctx3);
+        if status != 2 {
+            return status;
         }
-        let w = core::ptr::read_volatile(0x14230360 as *const u32);
-        let u = ext_083090b0(w, 0xFFFFFFFF, a2, 0x14230360);
-        if u != 0 {
-            return u;
+        let word = core::ptr::read_volatile(0x14230360 as *const u32);
+        let released = ext_083090b0(word, 0xFFFFFFFF, ctx2, 0x14230360);
+        if released != 0 {
+            return released;
         }
-        ext_08309e10(0x0833936C, 0x0601B480, u, 0x14230360);
+        ext_08309e10(0x0833936C, 0x0601B480, released, 0x14230360);
         0x0601B4BEu32.wrapping_add(0x36)
     }
 }

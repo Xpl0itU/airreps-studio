@@ -1,0 +1,18 @@
+{
+ "name": "reg_incumbent_b2",
+ "cmd": [
+  "/home/hatch/workspace/airreps/fork-rewrite/decomp/tools/fw-opt/target/release/fw-opt",
+  "--repo",
+  "/home/hatch/workspace/airreps/iw-worktree",
+  "--job",
+  "decomp/cwork/iw/job-reg-b2.json",
+  "--out",
+  "decomp/cwork/iw/table-reg-incumbent-b2.json"
+ ],
+ "wall_s": 1710.192,
+ "child_user_s": 333.18,
+ "child_sys_s": 74.145,
+ "rc": 1,
+ "stdout_tail": [],
+ "stderr_tail": []
+}

@@ -1,9 +1,12 @@
-//! S865 stock function at 0x081ed070 — Rust port (Task IR2)
-//! of the Task IJ3 readability rewrite in
-//! `src/app/081e/app_fn_081ed070.c`. Behaviour transcribed
-//! statement by statement; proof is the fw-opt adjudication
-//! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR2 / adjudication-ir2.json).
+//! S865 stock function at 0x081ed070 — Rust port (Task IR2),
+//! refactored under Task IV to the human-written bar.
+//! Original: the Task IJ3 readability rewrite in
+//! `src/app/081e/app_fn_081ed070.c`.
+//!
+//! What it does (traced from the body): logs `value`
+//! through the trace helper, then classifies its low two
+//! bits: both set returns 3, the low bit set returns 1,
+//! otherwise the value of bit 1 (0 or 2).
 
 #![no_std]
 
@@ -12,17 +15,17 @@ extern "C" {
 }
 
 #[no_mangle]
-pub extern "C" fn fn_081ed070(a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
+pub extern "C" fn fn_081ed070(value: u32, _unused1: u32, _unused2: u32, _unused3: u32) -> u32 {
     // The FFI call is the unsafe boundary.
     unsafe {
-        ext_08309260(0x083393DC, 0x060215B9, 1, a0);
+        ext_08309260(0x083393DC, 0x060215B9, 1, value);
     }
-    let m = a0 & 3;
-    if m == 3 {
+    let low_bits = value & 3;
+    if low_bits == 3 {
         return 3;
     }
-    if a0 & 1 != 0 {
+    if value & 1 != 0 {
         return 1;
     }
-    a0 & 2
+    value & 2
 }

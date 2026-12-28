@@ -1,0 +1,122 @@
+[
+ {
+  "address": "0x082afc58",
+  "size": 112,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_082afc58",
+  "var_symbol": "fn_082afc58",
+  "tranche": "IR2"
+ },
+ {
+  "address": "0x082110e0",
+  "size": 114,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_082110e0",
+  "var_symbol": "fn_082110e0",
+  "tranche": "IR2"
+ },
+ {
+  "address": "0x0828f67c",
+  "size": 114,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_0828f67c",
+  "var_symbol": "fn_0828f67c",
+  "tranche": "IR"
+ },
+ {
+  "address": "0x08266534",
+  "size": 118,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_08266534",
+  "var_symbol": "fn_08266534",
+  "tranche": "IR"
+ },
+ {
+  "address": "0x0835b994",
+  "size": 118,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_0835b994",
+  "var_symbol": "fn_0835b994",
+  "tranche": "IR3"
+ },
+ {
+  "address": "0x08270758",
+  "size": 120,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_08270758",
+  "var_symbol": "fn_08270758",
+  "tranche": "IR2"
+ },
+ {
+  "address": "0x08365cf4",
+  "size": 120,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_08365cf4",
+  "var_symbol": "fn_08365cf4",
+  "tranche": "IR3"
+ },
+ {
+  "address": "0x0833f324",
+  "size": 122,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_0833f324",
+  "var_symbol": "fn_0833f324",
+  "tranche": "IR2"
+ },
+ {
+  "address": "0x08357fac",
+  "size": 122,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_08357fac",
+  "var_symbol": "fn_08357fac",
+  "tranche": "IR2"
+ },
+ {
+  "address": "0x082ec2de",
+  "size": 124,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_082ec2de",
+  "var_symbol": "fn_082ec2de",
+  "tranche": "IR"
+ },
+ {
+  "address": "0x083616c0",
+  "size": 124,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_083616c0",
+  "var_symbol": "fn_083616c0",
+  "tranche": "IR3"
+ },
+ {
+  "address": "0x081d4440",
+  "size": 126,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_081d4440",
+  "var_symbol": "fn_081d4440",
+  "tranche": "IR3"
+ },
+ {
+  "address": "0x0827de70",
+  "size": 130,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_0827de70",
+  "var_symbol": "fn_0827de70",
+  "tranche": "IR2"
+ },
+ {
+  "address": "0x081fdbc8",
+  "size": 132,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_081fdbc8",
+  "var_symbol": "fn_081fdbc8",
+  "tranche": "IR3"
+ },
+ {
+  "address": "0x082d1e44",
+  "size": 132,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_082d1e44",
+  "var_symbol": "fn_082d1e44",
+  "tranche": "IR2"
+ }
+]

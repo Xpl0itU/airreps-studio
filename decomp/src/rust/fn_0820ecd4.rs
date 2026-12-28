@@ -1,9 +1,13 @@
-//! S865 stock function at 0x0820ecd4 — Rust port (Task IR3)
-//! of the Task IJ3 readability rewrite in
-//! `src/app/0820/app_fn_0820ecd4.c`. Behaviour transcribed
-//! statement by statement; proof is the fw-opt adjudication
-//! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR3 / adjudication-ir3.json).
+//! S865 stock function at 0x0820ecd4 — Rust port (Task IR3),
+//! refactored under Task IV to the human-written bar.
+//! Original: the Task IJ3 readability rewrite in
+//! `src/app/0820/app_fn_0820ecd4.c`.
+//!
+//! What it does (traced from the body): a null `record`
+//! first goes to the diagnostic helper (execution
+//! continues regardless, as in the C); the trace helper
+//! logs the record, `byte_value` is stored at record +
+//! 12, and the trace result is returned.
 
 #![no_std]
 
@@ -13,16 +17,16 @@ extern "C" {
 }
 
 #[no_mangle]
-pub extern "C" fn fn_0820ecd4(a0: u32, a1: u32, _a2: u32, a3: u32) -> u32 {
+pub extern "C" fn fn_0820ecd4(record: u32, byte_value: u32, _unused2: u32, ctx: u32) -> u32 {
     // FFI calls and the volatile store: the unsafe
     // boundary. The null path still falls through to the
     // log call and the store, as in the C.
     unsafe {
-        if a0 == 0 {
-            ext_08267e20(0x06072A47 + 0x4D, 0x06072A47, 0x112, a3);
+        if record == 0 {
+            ext_08267e20(0x06072A47 + 0x4D, 0x06072A47, 0x112, ctx);
         }
-        let r = ext_08309260(0x08339484, 0x06072A9B, 2, a0);
-        core::ptr::write_volatile(a0.wrapping_add(12) as *mut u8, a1 as u8);
-        r
+        let logged = ext_08309260(0x08339484, 0x06072A9B, 2, record);
+        core::ptr::write_volatile(record.wrapping_add(12) as *mut u8, byte_value as u8);
+        logged
     }
 }

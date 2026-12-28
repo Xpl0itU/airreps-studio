@@ -1,0 +1,61 @@
+{
+ "tool": "ir_run",
+ "rows": [
+  {
+   "address": "0x081efe60",
+   "symbol": "fn_081efe60",
+   "rs_symbol": "fn_081efe60",
+   "size": 66,
+   "build": "gcc13@-Os",
+   "standing": "C-semantic",
+   "tranche": "ij2",
+   "baseline_secs": 120.8,
+   "baseline": {
+    "address": "0x081efe60",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 113,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 3,
+    "blocks_covered": 3,
+    "cand_text_bytes": 124,
+    "orig_bytes": 66,
+    "secs": 114.1,
+    "secs_adjudicate": 112.9
+   },
+   "variant_secs": 146.6,
+   "variant": {
+    "address": "0x081efe60",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 113,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 3,
+    "blocks_covered": 3,
+    "cand_text_bytes": 110,
+    "orig_bytes": 66,
+    "secs": 136.4,
+    "secs_adjudicate": 124.1
+   },
+   "decision": "keep",
+   "delta_text_bytes": -14
+  },
+  {
+   "address": "0x0829afd0",
+   "symbol": "fn_0829afd0",
+   "rs_symbol": "fn_0829afd0",
+   "size": 338,
+   "build": "gcc13@-Os",
+   "standing": "C-semantic",
+   "tranche": "ij2",
+   "baseline_secs": 52.8,
+   "decision": "ABORT",
+   "error": "    run(cmd)\n  File \"/home/hatch/workspace/airreps/fork-rewrite/decomp/cwork/tools/cprobe.py\", line 97, in run\n    raise RuntimeError((r.stderr or r.stdout).strip().splitlines()[-1]\nRuntimeError: compilation terminated."
+  }
+ ],
+ "wall_secs": 320.2
+}

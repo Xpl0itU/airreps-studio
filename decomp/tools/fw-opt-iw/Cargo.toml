@@ -1,0 +1,18 @@
+[package]
+name = "fw-opt-iw"
+version = "0.1.0"
+edition = "2021"
+
+# Phase-4 iteration harness for the S865 CM4 C conversions
+# (Task IB; HZ ranked plan item 2). A Rust driver around the
+# existing machinery: build_segment.py for the segment build,
+# the ae2run daemon (via the formed chain) for behaviour
+# verdicts. Std-only, no native code, no target-cpu flags:
+# the binary is portable by construction, so unlike ae2run /
+# xtensa-rs it needs no host stamp or admission layer of its
+# own — the daemon it drives carries that machinery already.
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
