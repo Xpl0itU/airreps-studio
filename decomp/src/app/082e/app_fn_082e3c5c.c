@@ -1,18 +1,22 @@
 /*
- * app_fn_082e3c5c -- S865 stock function at 0x082E3C5C.
+ * app_fn_082E3C5C -- S865 stock function at 0x082e3c5c.
  *
- * C conversion (Task GJ, 2026-12-23) -- promoted to C-semantic
- * under the no-assembly rule. Acceptance is behavioural
- * equivalence on the emulator differential runner, NOT byte
- * identity.
- * Proof (ae2_probe ladder + verify_band coverage adjudication,
- * fresh Task GJ run, 2026-12-23): semantic PASS
- * (gcc13@-Os, 32 seeded cases, probe) and
- * extended differential PASS (128 seeded cases); block
- * coverage 11/11 (full).
- * Candidate generated locally by tools/gen_band.py (sim backend);
- * source of record for the proof is
- * cwork/fp-band1/sim/fn_082e3c5c__082e3c5c.c.
+ * Task IJ6 (2026-12-28) readability rewrite of the shipped
+ * gen_band register-machine render: behaviour transcribed
+ * block by block. The frame is retained for three cells
+ * the callees share: the pointer cell at +980 and the
+ * buffer at +984 (with a word stored at +968). Slot
+ * records live at 0x04026C30 + 0x24C*index, the index
+ * coming from the byte at field-2 minus 0x1A (field =
+ * record + its first halfword). A zero gate byte at
+ * slot+2948 skips the main update; a failed
+ * ext_082d5294 classification or an out-of-range byte at
+ * field+7 fills the slot's +3272/+3273 bytes with 0xFF.
+ * The tail reports through ext_08309540 and returns an
+ * ext_083098b0 / ext_08309150 result. Entry a3 is
+ * overwritten before it is read.
+ * Proof is the fw-opt adjudication of this source (see
+ * RESULTS-IJ6 / adjudication-ij6.json).
  */
 #include <stdint.h>
 #include <stddef.h>
@@ -55,176 +59,58 @@ static inline __attribute__((always_inline)) uint32_t sh_ror(uint32_t v, uint32_
     m = n & 31u;
     if (m == 0) { _shc = (int)((v >> 31) & 1u); return v; }
     v = (v >> m) | (v << (32 - m)); _shc = (int)((v >> 31) & 1u); return v; }
-uint32_t fn_082e3c5c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t fn_082e3c5c(uint32_t rec, uint32_t arg1, uint32_t arg2, uint32_t arg3)
 {
-    uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
-    uint32_t r4 = 0;
-    uint32_t r5 = 0;
-    uint32_t r6 = 0;
-    uint32_t r7 = 0;
-    uint32_t r8 = 0;
-    uint32_t r9 = 0;
-    uint32_t r10 = 0;
-    uint32_t r11 = 0;
-    uint32_t r12 = 0;
-    uint32_t lr_ = 0, _res = 0;
-    uintptr_t _ea = 0; (void)_ea;
-    int fN = 0, fZ = 0, fC = 0, fV = 0;
-    int fpN = 0, fpZ = 0, fpC = 0, fpV = 0;
+    (void)arg3;
     uint8_t _frame[2048];
     for (volatile uint8_t *_p = _frame; _p < _frame + 1024; _p++) *_p = 0;
-    (void)_frame; (void)lr_;
-    goto L082e3c5c;
-L082e3c5c:
-    *(uint32_t *)(_frame + 992) = r4;
-    *(uint32_t *)(_frame + 996) = r5;
-    *(uint32_t *)(_frame + 1000) = r6;
-    *(uint32_t *)(_frame + 1004) = r7;
-    *(uint32_t *)(_frame + 1008) = r8;
-    *(uint32_t *)(_frame + 1012) = r9;
-    *(uint32_t *)(_frame + 1016) = r10;
-    *(uint32_t *)(_frame + 1020) = lr_;
-    r8 = *(volatile uint16_t *)(((uint8_t *)(uintptr_t)r0));
-    r4 = 0x04026C30u;
-    r8 = r8 + r0;
-    r6 = 0x0000024Cu;
-    r5 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r8 + -2));
-    { int64_t _d = (int64_t)(r5) - (0x0000001Au);
-      _res = (uint32_t)_d; fC = (_d >= 0);
-      fV = (int)((((r5) ^ (0x0000001Au)) & ((r5) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r5 = _res;
-    r5 = r5 & 0xFFu;
-    r6 = r5 * r6;
-    _res = r6;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r9 = r4 + r6;
-    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r9 + 2948));
-    r7 = r0;
-    { int64_t _d = (int64_t)(r3) - (0x00000000u);
-      _res = (uint32_t)_d; fC = (_d >= 0);
-      fV = (int)((((r3) ^ (0x00000000u)) & ((r3) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    if (fZ) goto L082e3d2a;
-L082e3c86:
-    r0 = ext_082d5294(r0, r1, r2, r3);
-    r3 = sh_lsl(r0, 0x0000001Eu);
-    _res = r3;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    if (_shc >= 0) fC = _shc;
-    if (fN) goto L082e3d62;
-L082e3c8e:
-    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r8 + 7));
-    { int64_t _d = (int64_t)(r3) - (0x00000003u);
-      _res = (uint32_t)_d; fC = (_d >= 0);
-      fV = (int)((((r3) ^ (0x00000003u)) & ((r3) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    if ((fC && !fZ)) goto L082e3d62;
-L082e3c96:
-    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r8 + 6));
-    *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r9 + 3272)) = (uint8_t)r3;
-    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r8 + 7));
-    *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r9 + 3273)) = (uint8_t)r3;
-    r0 = r6 + 0x00000B84u;
-    r0 = r0 + r4;
-    *(volatile uint32_t *)((_frame + 980)) = (uint32_t)r0;
-    r0 = ext_08309780(r0, r1, r2, r3);
-    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r9 + 3272));
-    r0 = *(volatile uint32_t *)((_frame + 980));
-    r3 = r3 + 0x0000056Au;
-    r3 = r4 + sh_lsl(r3, 2u);
-    r3 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r3 + 4));
-    if (r3 == 0) goto L082e3cc8;
-L082e3cc4:
-    *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r9 + 3504)) = (uint32_t)r3;
-L082e3cc8:
-    r9 = 0x0000024Cu;
-    r9 = r9 * r5 + r4;
-    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r9 + 3273));
-    r3 = r3 + 0x0000056Eu;
-    r3 = r4 + sh_lsl(r3, 2u);
-    r3 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r3 + 4));
-    *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r9 + 3508)) = (uint32_t)r3;
-    r0 = ext_082e3028(r0, r1, r2, r3);
-    r0 = r6 + 0x00000D90u;
-    r0 = r0 + r4;
-    r0 = ext_081fd2b0(r0, r1, r2, r3);
-    r1 = r6 + 0x00000C04u;
-    r10 = r0;
-    r2 = (uint32_t)(uintptr_t)(_frame + 968) + 0x00000010u;
-    r0 = 0x00030D40u;
-    r1 = r1 + r4;
-    r0 = ext_08309500(r0, r1, r2, r3);
-    r1 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r9 + 3164));
-    r2 = r6 + 0x00000C44u;
-    { uint64_t _s = (uint64_t)(r1) + (0x0000006Cu);
-      _res = (uint32_t)_s; fC = (int)((_s >> 32) & 1u);
-      fV = (int)((((r1) ^ _res) & ((0x0000006Cu) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r1 = _res;
-    r0 = (uint32_t)(uintptr_t)(_frame + 968) + 0x00000010u;
-    r2 = r2 + r4;
-    r0 = ext_083092a0(r0, r1, r2, r3);
-    r3 = 0x1424609Cu;
-    r2 = 0xFFFFFFFFu;
-    *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r3 + 4)) = (uint32_t)r2;
-    r0 = ext_08309110(r0, r1, r2, r3);
-    r3 = *(volatile uint32_t *)((_frame + 984));
-    r0 = 0x060D1F71u;
-    r2 = r10;
-    r1 = 0x00000002u;
-    _res = r1;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r0 = ext_08309540(r0, r1, r2, r3);
-L082e3d2a:
-    r3 = 0x0000024Cu;
-    r4 = r3 * r5 + r4;
-    r3 = *(volatile uint16_t *)(((uint8_t *)(uintptr_t)r7));
-    r0 = 0x060D1FCAu;
-    r3 = r3 + r7;
-    r1 = 0x00000003u;
-    _res = r1;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r2 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r3 + -2));
-    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 2965));
-    *(volatile uint32_t *)((_frame + 968)) = (uint32_t)r3;
-    { int64_t _d = (int64_t)(r2) - (0x0000001Au);
-      _res = (uint32_t)_d; fC = (_d >= 0);
-      fV = (int)((((r2) ^ (0x0000001Au)) & ((r2) ^ _res)) >> 31) & 1; }
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r2 = _res;
-    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r4 + 3272));
-    r2 = r2 & 0xFFu;
-    r0 = ext_08309540(r0, r1, r2, r3);
-    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r8 + 10));
-    if (r3 != 0) goto L082e3d76;
-L082e3d56:
-    r0 = r7;
-    r0 = ext_08309150(r0, r1, r2, r3);
-L082e3d5c:
-    r4 = *(uint32_t *)(_frame + 992);
-    r5 = *(uint32_t *)(_frame + 996);
-    r6 = *(uint32_t *)(_frame + 1000);
-    r7 = *(uint32_t *)(_frame + 1004);
-    r8 = *(uint32_t *)(_frame + 1008);
-    r9 = *(uint32_t *)(_frame + 1012);
-    r10 = *(uint32_t *)(_frame + 1016);
-    return r0;
-L082e3d62:
-    r3 = 0x0000024Cu;
-    r3 = r3 * r5 + r4;
-    r2 = 0x000000FFu;
-    _res = r2;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r3 + 3272)) = (uint8_t)r2;
-    *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r3 + 3273)) = (uint8_t)r2;
-    goto L082e3d2a;
-L082e3d76:
-    r1 = 0x00000000u;
-    _res = r1;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    r0 = r7;
-    r0 = ext_083098b0(r0, r1, r2, r3);
-    goto L082e3d5c;
-    return r0;
+    uint32_t field = rec + *(volatile uint16_t *)(uintptr_t)rec;
+    uint32_t idx = (*(volatile uint8_t *)(uintptr_t)(field - 2) - 0x1Au) & 0xFFu;
+    uint32_t off = idx * 0x24Cu;
+    uint32_t slot = 0x04026C30u + off;
+    uint32_t gate = *(volatile uint8_t *)(uintptr_t)(slot + 2948);
+    if (gate != 0) {
+        uint32_t res = ext_082d5294(rec, arg1, arg2, gate);
+        if ((int32_t)(res << 30) < 0 ||
+            *(volatile uint8_t *)(uintptr_t)(field + 7) > 3) {
+            *(volatile uint8_t *)(uintptr_t)(slot + 3272) = 0xFFu;
+            *(volatile uint8_t *)(uintptr_t)(slot + 3273) = 0xFFu;
+        } else {
+            *(volatile uint8_t *)(uintptr_t)(slot + 3272) =
+                *(volatile uint8_t *)(uintptr_t)(field + 6);
+            *(volatile uint8_t *)(uintptr_t)(slot + 3273) =
+                *(volatile uint8_t *)(uintptr_t)(field + 7);
+            uint32_t a980 = off + 0xB84u + 0x04026C30u;
+            *(volatile uint32_t *)(_frame + 980) = a980;
+            ext_08309780(a980, arg1, arg2,
+                         *(volatile uint8_t *)(uintptr_t)(field + 7));
+            uint32_t v = *(volatile uint8_t *)(uintptr_t)(slot + 3272);
+            uint32_t w = *(volatile uint32_t *)(uintptr_t)(0x04026C30u + ((v + 0x56Au) << 2) + 4);
+            if (w != 0)
+                *(volatile uint32_t *)(uintptr_t)(slot + 3504) = w;
+            uint32_t v2 = *(volatile uint8_t *)(uintptr_t)(slot + 3273);
+            uint32_t w2 = *(volatile uint32_t *)(uintptr_t)(0x04026C30u + ((v2 + 0x56Eu) << 2) + 4);
+            *(volatile uint32_t *)(uintptr_t)(slot + 3508) = w2;
+            ext_082e3028(*(volatile uint32_t *)(_frame + 980), arg1, arg2, w2);
+            uint32_t last = ext_081fd2b0(off + 0xD90u + 0x04026C30u, arg1, arg2, w2);
+            ext_08309500(0x30D40u, 0x04026C30u + off + 0xC04u,
+                         (uint32_t)(uintptr_t)(_frame + 984), w2);
+            uint32_t w3 = *(volatile uint32_t *)(uintptr_t)(slot + 3164);
+            uint32_t rr = ext_083092a0((uint32_t)(uintptr_t)(_frame + 984), w3 + 0x6Cu,
+                                       0x04026C30u + off + 0xC44u, w2);
+            *(volatile uint32_t *)(uintptr_t)(0x1424609Cu + 4) = 0xFFFFFFFFu;
+            ext_08309110(rr, w3 + 0x6Cu, 0xFFFFFFFFu, 0x1424609Cu);
+            ext_08309540(0x060D1F71u, 2, last,
+                         *(volatile uint32_t *)(_frame + 984));
+        }
+    }
+    *(volatile uint32_t *)(_frame + 968) =
+        *(volatile uint8_t *)(uintptr_t)(slot + 2965);
+    uint32_t idx2 = (*(volatile uint8_t *)(uintptr_t)(field - 2) - 0x1Au) & 0xFFu;
+    uint32_t b3 = *(volatile uint8_t *)(uintptr_t)(slot + 3272);
+    ext_08309540(0x060D1FCAu, 3, idx2, b3);
+    uint32_t b4 = *(volatile uint8_t *)(uintptr_t)(field + 10);
+    if (b4 != 0)
+        return ext_083098b0(rec, 0, idx2, b4);
+    return ext_08309150(rec, 3, idx2, b4);
 }
