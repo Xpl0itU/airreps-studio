@@ -587,12 +587,22 @@ audit assertions; 0 new firmware code.
 
 ## 8. Open questions — only the maintainer can answer
 
+- **DECISION (2026-12-28): Q1 is decided — Route B.** The
+  model-ID route is **debug model IDs only, for development**.
+  Registration and certification (Route A) are not pursued at
+  this time; Route D (borrowed IDs) remains excluded outright.
+  Consequences per §2: the module is built and proven against
+  debug model IDs and accept-listed/debug test phones only; no
+  phase promises a popup or pairing on a stock consumer phone
+  under this route. Q2 (runtime default OFF) and Q3 (separate
+  .CUSTOM variant) stand as the plan's recommendations, not yet
+  maintainer-decided.
 - **Q1. Model-ID route (§2):** pursue full registration +
   certification under your own product identity (Route A, the
   only route to a consumer popup — needs a Bluetooth-SIG
   registered company name), develop against debug model IDs only
   (Route B), or build the module dark with no identity decision
-  yet (Route C posture)?
+  yet (Route C posture)? **DECIDED: Route B (see above).**
 - **Q2. Runtime default:** in FP builds, should the runtime
   switch default to OFF (plan's recommendation) until Q1 resolves?
 - **Q3. Packaging posture:** FP as a separate .CUSTOM variant
