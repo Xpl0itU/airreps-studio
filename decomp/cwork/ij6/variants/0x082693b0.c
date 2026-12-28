@@ -6,7 +6,8 @@
  * block by block. The render's frame spill slots are dead,
  * so no frame is retained. A record validator: the word
  * at +0 must be 0xFF00A5A5, the word at +516 must be
- * 0x5A5A00FF, the words at +4 and +508 must be zero, and
+ * 0x5A5A00FF, the word at +4 must equal the entry a0,
+ * the word at +508 must be zero, and
  * the XOR of the words at +16/+20/+24/+32/+36/+40/+44/
  * +48/+52/+500/+504 must be zero; any mismatch returns
  * 0. A valid record is passed to ext_081e4fc4 and its
@@ -23,12 +24,12 @@ uint32_t ext_081e4fc4(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_0826774c(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t fn_082693b0(uint32_t arg0, uint32_t rec, uint32_t arg2, uint32_t arg3)
 {
-    (void)arg0; (void)arg2; (void)arg3;
+    (void)arg2; (void)arg3;
     if (*(volatile uint32_t *)(uintptr_t)rec != 0xFF00A5A5u)
         return 0;
     if (*(volatile uint32_t *)(uintptr_t)(rec + 516) != 0x5A5A00FFu)
         return 0;
-    if (*(volatile uint32_t *)(uintptr_t)(rec + 4) != 0)
+    if (*(volatile uint32_t *)(uintptr_t)(rec + 4) != arg0)
         return 0;
     uint32_t w32 = *(volatile uint32_t *)(uintptr_t)(rec + 32);
     uint32_t x = *(volatile uint32_t *)(uintptr_t)(rec + 20);

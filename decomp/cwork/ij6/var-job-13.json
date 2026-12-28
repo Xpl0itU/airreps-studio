@@ -1,0 +1,10 @@
+{
+ "comment": "Task IJ6 variant batch 13",
+ "records": [
+  {
+   "address": "0x08219020",
+   "build": "gcc13@-Os",
+   "variant_source": "decomp/cwork/ij6/variants/0x08219020.c"
+  }
+ ]
+}
