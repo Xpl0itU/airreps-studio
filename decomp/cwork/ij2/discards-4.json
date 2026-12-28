@@ -1,0 +1,42 @@
+[
+ {
+  "address": "0x0829803c",
+  "baseline": {
+   "verdict": "C-semantic",
+   "comparable": 80,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_text_bytes": 136
+  },
+  "variant": {
+   "verdict": "FAIL",
+   "comparable": 0,
+   "failures": 80,
+   "blocks_covered": 0,
+   "blocks_total": 1,
+   "cand_text_bytes": 136
+  },
+  "fw_opt_decision": "discard"
+ },
+ {
+  "address": "0x0834a9dc",
+  "baseline": {
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 4,
+   "blocks_total": 4,
+   "cand_text_bytes": 98
+  },
+  "variant": {
+   "verdict": "FAIL",
+   "comparable": 28,
+   "failures": 7,
+   "blocks_covered": 4,
+   "blocks_total": 4,
+   "cand_text_bytes": 96
+  },
+  "fw_opt_decision": "discard"
+ }
+]

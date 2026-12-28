@@ -23,7 +23,7 @@ uint32_t ext_08281b34(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_08281b4c(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_082824b0(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_08309de0(uint32_t, uint32_t, uint32_t, uint32_t);
-static void b34pair(uint32_t self, uint32_t r8v, uint32_t a1v,
+static inline __attribute__((always_inline)) void b34pair(uint32_t self, uint32_t r8v, uint32_t a1v,
                     uint32_t r2v, uint32_t r3v)
 {
     uint32_t g1 = *(volatile uint32_t *)((uint8_t *)(uintptr_t)self + 52);

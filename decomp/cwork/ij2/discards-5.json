@@ -1,0 +1,62 @@
+[
+ {
+  "address": "0x081ed224",
+  "baseline": {
+   "verdict": "C-semantic",
+   "comparable": 104,
+   "failures": 0,
+   "blocks_covered": 9,
+   "blocks_total": 9,
+   "cand_text_bytes": 240
+  },
+  "variant": {
+   "verdict": "FAIL",
+   "comparable": 99,
+   "failures": 4,
+   "blocks_covered": 3,
+   "blocks_total": 9,
+   "cand_text_bytes": 248
+  },
+  "fw_opt_decision": "discard"
+ },
+ {
+  "address": "0x0826bc54",
+  "baseline": {
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 4,
+   "blocks_total": 4,
+   "cand_text_bytes": 164
+  },
+  "variant": {
+   "verdict": "FAIL",
+   "comparable": 34,
+   "failures": 1,
+   "blocks_covered": 3,
+   "blocks_total": 4,
+   "cand_text_bytes": 120
+  },
+  "fw_opt_decision": "discard"
+ },
+ {
+  "address": "0x083558ac",
+  "baseline": {
+   "verdict": "C-semantic",
+   "comparable": 29,
+   "failures": 0,
+   "blocks_covered": 7,
+   "blocks_total": 7,
+   "cand_text_bytes": 148
+  },
+  "variant": {
+   "verdict": "FAIL",
+   "comparable": 0,
+   "failures": 28,
+   "blocks_covered": 0,
+   "blocks_total": 7,
+   "cand_text_bytes": 116
+  },
+  "fw_opt_decision": "discard"
+ }
+]

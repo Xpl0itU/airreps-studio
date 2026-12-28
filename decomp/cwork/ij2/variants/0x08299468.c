@@ -6,6 +6,9 @@
  * flag bookkeeping dropped as scaffolding; behaviour
  * transcribed block by block.
  * A fixed register-programming sequence: every
+ * Helpers are always_inline: an out-of-line
+ * helper clone trips the chain's orphan-section
+ * tripwire. Every
  * call's argument registers are the constants the
  * render leaves in them, with a2/a3 tracked where
  * the sequence overwrites them.
@@ -19,18 +22,18 @@ uint32_t ext_08309c10(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_083093c0(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_0830a130(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_0830a1a0(uint32_t, uint32_t, uint32_t, uint32_t);
-static void c10(uint32_t v, uint32_t r, uint32_t r2, uint32_t r3)
+static inline __attribute__((always_inline)) void c10(uint32_t v, uint32_t r, uint32_t r2, uint32_t r3)
 {
     ext_08309c10(v, r, r2, r3);
 }
-static void wait5(uint32_t r3)
+static inline __attribute__((always_inline)) void wait5(uint32_t r3)
 {
     uint32_t v;
     do {
         v = ext_0830a1a0(0x90u, 5u, 5u, r3);
     } while (v == 0);
 }
-static void a130(uint32_t v, uint32_t r3)
+static inline __attribute__((always_inline)) void a130(uint32_t v, uint32_t r3)
 {
     ext_0830a130(v, 5u, 5u, r3);
 }
