@@ -73,6 +73,35 @@ row cites its table verdict.
 | `MaybeUninit` frame, pointer-walk zeroing | `MaybeUninit` frame kept (zero-init arrays are refused); zeroing as a range loop in one scoped block | COMPATIBLE (Tier A: demos) |
 | `MaybeUninit::write` + `assume_init_read` for single cells | permitted where a cell is written once and read back | COMPATIBLE (Tier B) |
 
+Measured deviations from this catalogue (Task ME,
+RESULTS-ME §2.3 and §2.4; annotations only: every verdict
+above stands, and each catalogue form remains the default
+absent per-record measurement):
+
+- **Stride-iterator rows** (index loop over an unproven
+  extent; fixed-stride table walk with terminator): on
+  the rows' own Tier A demo record, find_entry_by_key
+  (0x0823abf4), the iterator form measured 13 executed
+  instructions per walk step against the C's 7 (ratio
+  1.8571). A cursor-carrying iterator variant reached
+  only 1.5716; a plain walking-cursor loop in the C's
+  own shape measured 0.8574 over the 95 case keys common
+  to the C leg, the standing port and the fix (RS
+  3,264,296 → 1,507,125, −53.8%; .text 98 → 62 B) and
+  was kept. On long terminator walks the iterator
+  abstraction itself is the cost.
+- **MaybeUninit-frame zeroing row**: on
+  process_table_entry (0x082075e8) the kept fix builds
+  the 8-byte buffer only on the branch that uses it, in
+  the C's own store shape (one volatile word store and
+  two volatile halfword stores over the MaybeUninit
+  frame; every byte written before the address is used),
+  instead of an unconditional 8-step volatile element
+  loop: RS 6,341 → 3,871 (−38.9%), ratio 1.9997 →
+  1.2208, .text 140 → 132 B, gate held exactly. The
+  chain accepts the wide-store form (no refused symbols,
+  volatile semantics kept).
+
 ## 2. Copies, fills and buffers
 
 The chain has no `memcpy`/`memset` to give us: both lower
