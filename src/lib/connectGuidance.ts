@@ -193,6 +193,8 @@ export type ConnectFailureReason =
   | "bridge-no-bluetooth"
   /** The macOS Bridge is running but sees no connected earbuds. */
   | "bridge-no-devices"
+  /** The Bridge sees an audio device that is connected, and has no entry Studio knows. */
+  | "bridge-no-entry"
   /** The browser has no usable API for this transport. */
   | "unsupported"
   | "unknown";
@@ -497,6 +499,14 @@ function bridgeGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         together: true,
         actions: ["bridge"],
       };
+    case "bridge-no-entry":
+      return {
+        ...base,
+        title: "connect.couldntConnect",
+        summary: "connect2.bridgeNoEntry",
+        steps: ["guide.bridgeNoDevicesStep", "connect2.macRepair", "guide.bridgeOtherChipStep"],
+        actions: ["bridge"],
+      };
     case "bridge-no-devices":
       return {
         ...base,
@@ -603,6 +613,11 @@ function awayGuidance(i: ConnectGuidanceInput): ConnectGuidance {
  * remembers, and lists none of them when that fails for one (`DiscoverServices` in its
  * bluetooth_task_manager_win.cc, read 2026-12-27, #104). It looks again twice a second, so nothing
  * has to be restarted. Not yet confirmed on a real PC.
+ *
+ * `guide.androidRestart`: Chrome on Android lists the devices once and later looks at one again only
+ * when it pairs or connects (`BluetoothSerialDeviceEnumerator`, read 2026-12-28, #69). A new pair has
+ * no services yet at that moment, so it stays out until it connects once more or Chrome starts again.
+ * Not yet confirmed on a phone.
  */
 function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
   const win = i.os === "windows";
@@ -610,7 +625,7 @@ function serialGuidance(i: ConnectGuidanceInput): ConnectGuidance {
   const { pair, repair } = pairingSteps(i.os);
   // On a phone the browser needs the very Bluetooth the desktop tip says to switch off.
   const closeApps: MessageKey = android ? "guide.phoneCloseApps" : "guide.stepCloseApps";
-  const others: MessageKey[] = win ? ["guide.winOthers"] : [];
+  const others: MessageKey[] = win ? ["guide.winOthers"] : android ? ["guide.androidRestart"] : [];
   // No Bluetooth LE here: outside the Mac it has not connected a single pair in the reports.
   const actions: ConnectAction[] = ["serial"];
   const base = { bridge: "hidden", braveFlag: false, actions } as const;
@@ -968,7 +983,8 @@ function pickGuidance(i: ConnectGuidanceInput): ConnectGuidance {
   if (i.reason === "ble-disabled") return bluetoothDisabledGuidance(i);
   if (i.reason === "link-dropped") return droppedGuidance(i);
   // A Mac whose browser never connected is better off with the Bridge, wherever the earbuds are.
-  if (i.reason === "earbuds-away" && (i.os !== "macos" || i.knownEntry)) return awayGuidance(i);
+  // The Bridge itself knows that they are paired and somewhere else.
+  if (i.reason === "earbuds-away" && (i.os !== "macos" || i.knownEntry || i.transport === "bridge")) return awayGuidance(i);
   if (i.os === "macos") return macGuidance(i);
   if (i.reason === "picker-not-shown") return noListGuidance(i);
   if (i.transport === "webbluetooth") return bleGuidance(i);

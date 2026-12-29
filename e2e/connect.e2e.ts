@@ -225,6 +225,25 @@ describe("the step-by-step help", () => {
     await close();
   });
 
+  it("goes on after the step that stops the browser on Android, and does not ask for it twice", async () => {
+    const { page, errors, close } = await openStudio({ ...PHONE, ...withBluetooth({ device: "android", list: "close" }) });
+    await press(page, "Connect earbuds");
+    await press(page, "No, they were missing");
+    await heading(page, "Connect them in the Bluetooth settings").waitFor();
+    await press(page, "Done, connect again");
+    await heading(page, "Forget them and pair again").waitFor();
+    await press(page, "Done, connect again");
+    await heading(page, "Force-stop your browser").waitFor();
+    const later = await page.context().newPage();
+    await page.close();
+    await later.goto(page.url());
+    await press(later, "Connect earbuds");
+    await heading(later, "Close the maker’s app on your phone").waitFor();
+    expect(await later.getByText("Step 4 of 4").isVisible()).toBe(true);
+    expect(errors).toEqual([]);
+    await close();
+  });
+
   it("does not say they were missing before the owner does", async () => {
     const { page, close } = await openStudio(withBluetooth({ device: "windows", list: "close" }));
     await press(page, "Connect earbuds");

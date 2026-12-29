@@ -33,6 +33,9 @@ vi.mock("../lib/huilianFota", async (original) => {
   };
 });
 
+// A whole update is over a hundred parts, and each simulated answer takes a timer tick.
+vi.setConfig({ testTimeout: 30_000 });
+
 const [ENTER, PREPARE, DATA, REBOOT] = [0x80, 0x81, 0x83, 0x04];
 const [LEFT, RIGHT, BOTH, UNNAMED] = [0x11, 0x22, 0x33, 0];
 const MODEL = "H2S Ultra";
@@ -104,6 +107,12 @@ class Earbud extends HuilianDemoTransport {
     return is(this.tuning) ? "own" : is(pkg.rawBytes.subarray(HUILIAN_UP_HEADER_LENGTH + offset)) ? "file" : "other";
   }
 }
+
+/** As after an erase: what is where the tuning was no longer matches its checksum. */
+const erased = (earbud: Earbud) => {
+  earbud.setDemoFlashBytes(0x7000, new Uint8Array(64).fill(0xff));
+  return earbud;
+};
 
 const enc = (text: string) => new TextEncoder().encode(`${text}\0`);
 let nextId = 1;
@@ -688,5 +697,45 @@ describe("the restart at the end", () => {
     });
     expect(offered).toEqual([false, false]);
     expect(hook.now.halfDone).toMatchObject({ done: "left", cutOff: null });
+    // It can still be in its updater, so the copy of its tuning stays.
+    expect(JSON.parse(window.localStorage.getItem(TUNING)!)).toMatchObject([{ side: "left" }]);
+  });
+
+  it("keeps the copy of the tuning when the link closes without an answer to it", async () => {
+    const left = await connect(new Earbud(LEFT, 1));
+    left.on = (cmd) => {
+      if (cmd !== REBOOT) return;
+      void left.close();
+      return "swallow";
+    };
+    expect(await install()).toMatchObject({ phase: "restarting", restartConfirmed: false });
+    expect(JSON.parse(window.localStorage.getItem(TUNING)!)).toMatchObject([{ side: "left" }]);
+
+    // It never restarted, and what it holds there is gone: the copy is what goes back.
+    await connect(erased(left), WAITS);
+    expect(hook.now.tuningLost).toBeNull();
+    expect(await install()).toMatchObject({ phase: "restarting", tuningLost: false });
+    expect(left.written).toBe("own");
+    expect(window.localStorage.getItem(TUNING)).toBe("[]");
+  });
+});
+
+describe("a link that drops before anything is erased", () => {
+  it("does not leave a half-written earbud", async () => {
+    const left = await connect(new Earbud(LEFT, 1));
+    left.on = (cmd) => {
+      if (cmd !== PREPARE) return;
+      void left.close();
+      return "swallow";
+    };
+    const failed = await install();
+    expect(failed).toMatchObject({ aftermath: "nothing-written", error: "flash.linkDropped" });
+    expect(failed.halfWritten).toBeUndefined();
+    expect(parseNotes(window.localStorage.getItem(UPDATE))).toEqual([]);
+
+    await connect(left, WAITS);
+    expect(hook.now).toMatchObject({ cutOff: null, onlyAsked: true, tuningLost: null });
+    expect(await install()).toMatchObject({ phase: "restarting", tuningLost: false });
+    expect(left.written).toBe("own");
   });
 });

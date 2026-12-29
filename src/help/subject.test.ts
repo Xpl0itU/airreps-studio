@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { COMMUNITY_FIRMWARES, SUPPORTED_MODELS } from "../lib/models";
+import { describeSession } from "../deviceView";
 import type { Session } from "../session";
-import { buildsFor, dependsOnVersion } from "./builds";
+import { buildsFor, dependsOnVersion, heldBackFor } from "./builds";
+import { iosVerdict } from "./iosPairing";
+import { lineFor } from "./news";
+import { abilities } from "./WhichPage";
 import {
   decodeFirmwareText,
   numberOf,
@@ -141,6 +145,35 @@ describe("subjectOfSession", () => {
     expect(hr("A5G_BY_G23_M05_ST_007_20260122_L").hrProfile).toBe("A5G_BY_G23_M05_ST");
     expect(hr("03E_HR_V53_1_1_100503_20250901_L").hrProfile).toBeNull();
     expect(hr(null)).toMatchObject({ hrProfile: null, version: "HR" });
+  });
+
+  it("promises nothing to a pair that borrowed the number of another model", () => {
+    for (const [firmwareVersion, company] of [
+      ["31.3.45.121", "S45_cc ultra"],
+      ["31.6.505.121", "S505_cc pro"],
+      ["152.6.23.41", "H23_cc ultra max"],
+    ]) {
+      const info = { firmwareVersion, fotaModule: "AB1562A_L", buildInfo: [] };
+      const tb = (fotaCompany: string) => connected({ chipset: "yfy", info: { ...info, fotaCompany } });
+      expect(tb(company).board, firmwareVersion).toBe(company.split("_")[0]);
+      const s = tb("Airoha_L");
+      expect(s).toMatchObject({ models: [], board: null, borrowed: true, version: firmwareVersion });
+      expect([buildsFor(s), heldBackFor(s)], firmwareVersion).toEqual([[], []]);
+      expect(iosVerdict(s)).toEqual({ kind: "none" });
+      expect(lineFor(s, firmwareVersion, [])).toBeNull();
+    }
+  });
+
+  it("promises a headset with a borrowed number no popup and no Find Me", () => {
+    const info = { firmwareVersion: "152.6.23.41", fotaCompany: "Airoha_L", fotaModule: "AB1562A_L", buildInfo: [] };
+    const session = { chipset: "yfy", info, settings: { isAirPodsMax: true } } as unknown as Session;
+    const s = subjectOfSession(session);
+    expect(s).toMatchObject({ models: [], borrowed: true });
+    const [max, unknown] = [describeSession(session).model, null].map((model) => abilities(s, model));
+    for (const key of ["help.can.popup", "help.can.findMe"] as const) {
+      expect(max, key).not.toContain(key);
+      expect(unknown, key).toContain(key);
+    }
   });
 });
 

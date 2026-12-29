@@ -7,7 +7,7 @@ import {
   type HostOs,
 } from "../lib/connectGuidance";
 import { BRIDGE_STEP, VERDICT_SEEN, helperCard, offerOtherDevice, type HelperCard } from "./helper";
-import { clearJournal, KEEP_MS, describeJournal, forgetTried, noteAttempt, noteListed, noteTried, readJournal, restartSteps, type Attempt } from "./journal";
+import { clearJournal, KEEP_MS, describeJournal, forgetTried, noteAttempt, noteClosing, noteListed, noteTried, readJournal, restartSteps, type Attempt } from "./journal";
 import { STEP_LOOK } from "./steps";
 import { likelyUnsupported } from "./verdict";
 
@@ -156,6 +156,17 @@ describe("the step-by-step help", () => {
     ]);
   });
 
+  it("stops the browser on Android only after they were paired again and the list was still empty (#69)", () => {
+    noteListed("webserial", false);
+    expect(walk({ os: "android", transport: "webserial", reason: "picker-dismissed" })).toEqual([
+      "guide.androidPair > serial",
+      "guide.androidRepair > serial",
+      "guide.androidRestart > serial",
+      "guide.phoneCloseApps > serial",
+      "end",
+    ]);
+  });
+
   it("goes back to the same earbuds over the Bridge too, and never on to another pair", () => {
     const away: Failure = { os: "macos", transport: "bridge", reason: "earbuds-away", bridgeRunning: true, knownEntry: true };
     const c = card(away);
@@ -243,6 +254,23 @@ describe("earbuds that most likely can't work with Studio", () => {
     noteTried("guide.stepCloseApps");
   };
 
+  it("does not diagnose a new visit from old failures in a tab left open", () => {
+    const now = Date.now();
+    const clock = vi.spyOn(Date, "now").mockReturnValue(now);
+    try {
+      ruledOut();
+      noteAttempt(silent);
+      noteAttempt(silent);
+      noteListed("webserial", false);
+      clock.mockReturnValue(now + KEEP_MS);
+      noteAttempt(noTigerBuilder);
+      expect(likelyUnsupported(readJournal(), false)).toBeNull();
+      expect(readJournal()).toEqual({ attempts: [noTigerBuilder], tried: [], listed: {} });
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
   it("takes two different signs, not the same one twice", () => {
     ruledOut();
     noteAttempt(silent);
@@ -273,6 +301,28 @@ describe("earbuds that most likely can't work with Studio", () => {
     noteAttempt(silent);
     noteAttempt(noTigerBuilder);
     expect(likelyUnsupported(readJournal(), false)).toBeNull();
+  });
+
+  it("counts an Airoha chip that is not from TigerBuilder, but not alone", () => {
+    ruledOut();
+    // HR earbuds have such a chip too, and answer on the standard entry.
+    noteAttempt(attempt({ serialEntry: "airoha", otherAiroha: true }));
+    noteAttempt(attempt({ serialEntry: "airoha", otherAiroha: true }));
+    expect(likelyUnsupported(readJournal(), false)).toBeNull();
+    noteAttempt(silent);
+    noteAttempt(silent);
+    expect(likelyUnsupported(readJournal(), false)).toEqual(["connect2.signSilent", "connect2.signOtherAiroha"]);
+  });
+
+  it("does not call such a chip silent over the Bridge as well", () => {
+    ruledOut();
+    const answered = attempt({ transport: "bridge", otherAiroha: true });
+    noteAttempt(answered);
+    noteAttempt(answered);
+    expect(likelyUnsupported(readJournal(), true)).toBeNull();
+    noteAttempt(attempt({ transport: "bridge" }));
+    noteAttempt(attempt({ transport: "bridge" }));
+    expect(likelyUnsupported(readJournal(), true)).toEqual(["connect2.signOtherAiroha", "connect2.signBridgeSilent"]);
   });
 
   it("does not count what proves nothing", () => {
@@ -313,6 +363,18 @@ describe("earbuds that most likely can't work with Studio", () => {
     noteTried("guide.winOthers");
     expect(likelyUnsupported(readJournal(), false)).toEqual(["connect2.signSilent", "connect2.signNotListed"]);
   });
+
+  it("only believes 'not in the list' on Android after the browser was stopped too (#69)", () => {
+    ruledOut();
+    noteAttempt(silent);
+    noteAttempt(silent);
+    noteAttempt(attempt({ reason: "picker-dismissed" }));
+    noteListed("webserial", false);
+    noteTried("guide.androidRepair");
+    expect(likelyUnsupported(readJournal(), false)).toBeNull();
+    noteTried("guide.androidRestart");
+    expect(likelyUnsupported(readJournal(), false)).toEqual(["connect2.signSilent", "connect2.signNotListed"]);
+  });
 });
 
 describe("the journal", () => {
@@ -323,6 +385,23 @@ describe("the journal", () => {
     const fresh = await import("./journal");
     expect(fresh.readJournal().attempts).toHaveLength(1);
     expect(fresh.readJournal().tried).toEqual(["connect2.iosReload"]);
+  });
+
+  it("counts a step that stops the browser as done once Studio is opened again", async () => {
+    noteTried("guide.androidRepair");
+    noteClosing("guide.androidRestart");
+    // Still on the screen: not done yet.
+    expect(readJournal().tried).toEqual(["guide.androidRepair"]);
+    for (let opened = 0; opened < 2; opened++) {
+      vi.resetModules();
+      const fresh = await import("./journal");
+      expect(fresh.readJournal().tried).toEqual(["guide.androidRepair", "guide.androidRestart"]);
+      expect(fresh.describeJournal(fresh.readJournal())).toContain("steps done: androidRepair, androidRestart");
+    }
+    // Another step took its place, so opening Studio again says nothing about it.
+    noteClosing(undefined);
+    vi.resetModules();
+    expect((await import("./journal")).readJournal().tried).toEqual(["guide.androidRepair"]);
   });
 
   it("survives a restart of the browser, but not until the next visit", async () => {
@@ -336,6 +415,27 @@ describe("the journal", () => {
       expect(fresh.readJournal().tried).toEqual(tried);
     }
     clock.mockRestore();
+  });
+
+  it("keeps the original deadline after a reload and extends it on the next write", async () => {
+    const now = Date.now();
+    const clock = vi.spyOn(Date, "now").mockReturnValue(now);
+    try {
+      noteTried("guide.winRepair");
+      vi.resetModules();
+      const fresh = await import("./journal");
+      clock.mockReturnValue(now + KEEP_MS - 1);
+      expect(fresh.readJournal().tried).toEqual(["guide.winRepair"]);
+      clock.mockReturnValue(now + KEEP_MS);
+      expect(fresh.readJournal().tried).toEqual([]);
+      fresh.noteTried("guide.winPair");
+      clock.mockReturnValue(now + 2 * KEEP_MS - 1);
+      fresh.noteTried("guide.winRepair");
+      clock.mockReturnValue(now + 2 * KEEP_MS);
+      expect(fresh.readJournal().tried).toEqual(["guide.winPair", "guide.winRepair"]);
+    } finally {
+      clock.mockRestore();
+    }
   });
 
   it("puts everything that was tried into one line for a report", () => {

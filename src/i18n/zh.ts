@@ -169,7 +169,7 @@ export const ZH: Record<MessageKey, string> = {
   "guide.bridgeWhy": "对于许多这类耳机，macOS 会阻止浏览器使用正确的蓝牙通道。Bridge 是只在这台 Mac 上运行的小工具，负责把蓝牙数据转交给本页。",
   "guide.bridgeReady": "macOS Bridge v{version} 已在这台 Mac 上运行，直接通过它连接即可。",
   "guide.bridgeUpdateTitle": "更新 macOS Bridge",
-  "guide.bridgeOutdated": "这台 Mac 上的 Bridge 是旧版本 v{version}，可能会打开错误的蓝牙通道。{latest} 版本已修复此问题。",
+  "guide.bridgeOutdated": "这台 Mac 上的 Bridge 是旧版本 v{version}。{latest} 版本修复了一些连接问题，找不到耳机时也会说明原因。",
   "guide.bridgeUpdateStep": "在运行它的“终端”窗口按 Ctrl+C 停止，然后粘贴以下命令：",
   "guide.bridgeStep1": "在 Mac 的蓝牙设置中连接耳机。将两只耳机从充电盒中取出，AirPods Max 请先开机。",
   "guide.bridgeStep2": "打开“终端”：按 ⌘ 空格，输入 Terminal 并按回车。然后粘贴以下命令：",
@@ -193,7 +193,8 @@ export const ZH: Record<MessageKey, string> = {
   "guide.androidPickerSummary":
     "这个列表只显示已在这部手机的蓝牙设置中连接的耳机。",
   "guide.androidPair": "打开安卓的蓝牙设置，在那里配对或连接耳机。将两只耳机从充电盒中取出，等到它们显示为“已连接”。",
-  "guide.androidRepair": "在安卓的蓝牙设置中忽略耳机（有些手机叫“取消保存”），然后重新配对。接着关闭浏览器并重新打开。列表一直为空时，这样做也有帮助。",
+  "guide.androidRepair": "在安卓的蓝牙设置中忽略耳机（有些手机叫“取消保存”），然后重新配对。配对好以后，在那里点“断开连接”，等 5 秒，再重新连接。",
+  "guide.androidRestart": "如果耳机是在浏览器开着的时候配对的，浏览器可能发现不了它们。打开安卓的设置，进入“应用”，选择你的浏览器，点“强行停止”，然后重新打开 Studio。只是关闭浏览器，往往并没有真正结束它。",
   "guide.androidOtherChip":
     "安卓的蓝牙设置中显示“已连接”，列表却仍是空的？那么它们可能是正品 AirPods，或使用了 Studio 不支持的芯片。这在很便宜的复刻耳机中很常见。",
   "guide.androidBleConnectSummary": "低功耗蓝牙连接没有完成。在安卓上，“连接耳机”效果最好。",

@@ -127,6 +127,7 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
   "flash.model.deviceUnknown": "耳机没有报告型号。因此 Studio 无法确认这个适用于 {file} 的文件是否适合它们。没有写入任何内容。",
   "flash.model.fileUnknown": "此文件没有说明适用的型号。因此 Studio 无法确认它是否适合你的耳机（{device}）。没有写入任何内容。",
   "flash.model.wrong": "此固件适用于其他型号（{file}）。你的耳机是 {device}。安装它可能导致耳机无法使用。没有写入任何内容。",
+  "flash.model.borrowed": "这副耳机使用的是其他型号的版本号，也没有说明自己用的是哪种主板。安装此文件可能导致耳机无法使用。没有写入任何内容。",
   "flash.model.wipesSounds": "安装此文件会清除这副耳机上的提示音和所有其他声音，所以 Studio 不会安装它。没有写入任何内容。",
   "flash.maxLayout.checking": "正在检查此更新是否适合这副头戴耳机。现在还没有写入任何内容…",
   "flash.maxLayout.failed": "这副头戴耳机没有通过 {version} 的检查。没有写入任何内容。",
@@ -209,12 +210,12 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
   "flash.hl.checkFailed.connected":
     "已连接的耳机上的内容未通过检查。在更新完成之前，它可能无法正常启动。请将两只耳机放在充电盒外，重新连接，再次安装同一个文件。",
   "flash.hl.checkFailed.both": "耳机上的内容未通过检查。在更新完成之前，耳机可能无法正常启动。请将两只耳机放在充电盒外，重新连接，再次安装同一个文件。",
-  "flash.hl.notRestarted.left": "更新已写入左耳机并通过检查，但 Studio 无法重启它。请将它放入充电盒，合上盒盖 5 秒。然后将它取出，重新连接并检查版本。",
-  "flash.hl.notRestarted.right": "更新已写入右耳机并通过检查，但 Studio 无法重启它。请将它放入充电盒，合上盒盖 5 秒。然后将它取出，重新连接并检查版本。",
+  "flash.hl.notRestarted.left": "更新已写入左耳机并通过检查，但 Studio 无法重启它。在更新完成之前，它可能无法正常启动。请将两只耳机放在充电盒外，重新连接，再次安装同一个文件。",
+  "flash.hl.notRestarted.right": "更新已写入右耳机并通过检查，但 Studio 无法重启它。在更新完成之前，它可能无法正常启动。请将两只耳机放在充电盒外，重新连接，再次安装同一个文件。",
   "flash.hl.notRestarted.connected":
-    "更新已写入已连接的耳机并通过检查，但 Studio 无法重启它。请将它放入充电盒，合上盒盖 5 秒。然后将它取出，重新连接并检查版本。",
+    "更新已写入已连接的耳机并通过检查，但 Studio 无法重启它。在更新完成之前，它可能无法正常启动。请将两只耳机放在充电盒外，重新连接，再次安装同一个文件。",
   "flash.hl.notRestarted.both":
-    "更新已写入两只耳机并通过检查，但 Studio 无法重启它们。请将两只耳机放入充电盒，合上盒盖 5 秒。然后将它们取出，重新连接并检查版本。",
+    "更新已写入两只耳机并通过检查，但 Studio 无法重启它们。在更新完成之前，耳机可能无法正常启动。请将两只耳机放在充电盒外，重新连接，再次安装同一个文件。",
   "flash.hl.otherDevice": "耳机还连接着另一部手机或电脑，因此不接受更新。没有写入任何内容。请在那台设备上断开耳机，然后重试。",
   "flash.hl.finishLow":
     "电量太低，无法完成更新：现在 {lowest}%，至少需要 {needed}%。这次没有写入任何内容。耳机只能在充电盒中充电。更新中断的那只放回去之后，可能无法再启动。如果你给它们充电，充好后请将两只耳机都取出，重新连接，再次安装同一个文件。如果那只耳机不再回应，请反馈给我们。",

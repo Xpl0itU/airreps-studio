@@ -111,7 +111,7 @@ describe("recommendation", () => {
     // The release they were tests of is out.
     for (const test of ["1.8T5", "1.8T4", "1.8T1", "1.7T1"]) expect(state(s705, `V310.1.705.59.ULTRA.v${test}`), test).toBe("update");
     // These have something that didn't become part of it, so they are still in the list.
-    for (const test of [11, 6]) {
+    for (const test of [12, 6]) {
       expect(recommendFor(s705, `V310.1.705.59.ULTRA.v1.8T${test}`), String(test)).toEqual({
         state: "testing",
         build: pick,
@@ -119,7 +119,7 @@ describe("recommendation", () => {
       });
     }
     // Another test build took their place, so the release would take away what they are for.
-    for (const test of [8, 10]) {
+    for (const test of [8, 10, 11]) {
       expect(recommendFor(s705, `V310.1.705.59.ULTRA.v1.8T${test}`), String(test)).toEqual({
         state: "testing",
         build: pick,

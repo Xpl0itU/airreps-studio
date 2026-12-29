@@ -37,6 +37,10 @@ export const FIRMWARE2_EN = {
   "fw.status.lastInstalled": "Studio last installed {name} on these earbuds, on {date}.",
   "fw.status.none": "There is no AirReps version for these earbuds yet",
   "fw.status.noneBody": "Studio only offers versions made for exactly your model.",
+  "fw.status.noneAnywhere":
+    "The maker’s server has no update for exactly these earbuds either. Nothing is missing: Controls and Sound work without one.",
+  "fw.status.boardUnknown":
+    "These earbuds use the version number of a TigerBuilder model, but they don’t say which board they have. TigerBuilder earbuds do. Firmware for that model could leave them unusable, so Studio offers none.",
   "fw.status.noneBodyMaker":
     "Studio only offers versions made for exactly your model. The maker may have an update of its own. Check the maker’s server.",
   "fw.unread.title": "Studio could not read which model this is",
@@ -284,7 +288,7 @@ export const FIRMWARE2_EN = {
   "fw.huilian.tuningUnsure":
     "An earlier update was interrupted. In this state the earbud cannot report its factory tuning. This browser has a copy of a factory tuning, but nothing shows that it is from this earbud, so Studio does not use it. If you started that update in another browser or on another computer, finish it there. If you finish it here, the earbud uses the tuning in the file.",
   "fw.huilian.onlyAsked":
-    "The connected earbud still waits for an update. Studio told it to, but then wrote nothing. A few seconds in the case restart it.",
+    "The connected earbud still waits for an update. Studio told it to, but then wrote nothing. Keep both earbuds out of the case and install the same version again.",
   "fw.huilian.tuningNotThere":
     "Studio found no factory tuning on these earbuds. They use the tuning in the file.",
   "fw.huilian.dropTuning":
@@ -435,7 +439,7 @@ export const FIRMWARE2_EN = {
   "fw.fail.halfBoth":
     "Your earbuds may not work until the update is finished. Leave both out of the case, connect again and install the same version.",
   "fw.fail.updateMode":
-    "Nothing was written this time. The earbud may still be waiting for an update. A few seconds in the case restart it.",
+    "Nothing was written this time. The earbud may still be waiting for an update. Keep both earbuds out of the case and install the same version again.",
   "fw.fail.unknown":
     "Studio cannot tell whether the new version was installed. Connect again, and Studio reads the version.",
   "fw.fail.incomplete": "The update is not complete. The new version is not installed.",

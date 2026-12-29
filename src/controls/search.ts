@@ -45,8 +45,8 @@ export const missingFeatures = (session: Session) =>
     missing: true,
   }));
 
-/** Lower case and without accents: people leave those out when they search. */
-const plain = (s: string) => s.toLocaleLowerCase().normalize("NFKD").replace(/\p{M}/gu, "");
+/** Lower case, without accents and without the marks where a long word may break: nobody types those. */
+const plain = (s: string) => s.toLocaleLowerCase().normalize("NFKD").replace(/[\p{M}\u00AD]/gu, "");
 
 const BETWEEN_WORDS = /[^\p{L}\p{N}]+/u;
 

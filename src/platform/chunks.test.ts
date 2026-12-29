@@ -1,12 +1,11 @@
 import fs from "node:fs";
-import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { reachableFrom } from "./modules";
 
 const engines = fs
   .readdirSync("src/lib")
   .filter((name) => /fota/i.test(name) && !/\.test\./.test(name))
-  .map((name) => path.join("src/lib", name));
+  .map((name) => `src/lib/${name}`);
 const start = reachableFrom("src/main.tsx");
 const firmware = reachableFrom("src/tabs/FirmwareTab.tsx");
 

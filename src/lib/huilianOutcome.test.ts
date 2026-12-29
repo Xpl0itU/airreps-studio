@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { HuilianClient } from "./huilian";
 import { HuilianDemoTransport } from "./demo/huilian";
@@ -13,8 +14,10 @@ import {
   parseHuilianUpPackage,
   readHuilianLivePartitionTable,
   type HuilianBefore,
+  type HuilianLivePartitionTable,
   type HuilianOtaOptions,
   type HuilianOtaProgress,
+  type HuilianUpPackageInfo,
 } from "./huilianFota";
 import { lineOf, saying } from "./testing/flashLines";
 
@@ -63,6 +66,9 @@ async function setUp(options: HuilianOtaOptions = {}) {
       }),
   };
 }
+
+// A whole update is over a hundred parts, and each simulated answer takes a timer tick.
+vi.setConfig({ testTimeout: 20_000 });
 
 const LEFT_CUT_OFF: HuilianBefore = { halfWritten: "left", sure: true, onlyAsked: null };
 const ONLY_ASKED: HuilianBefore = { halfWritten: null, sure: false, onlyAsked: "connected" };
@@ -143,8 +149,36 @@ describe("what a stopped Huilian update means for the earbud", () => {
     expect(earbud.sent).not.toContain(HUILIAN_OTA_CMD.PREPARE);
   });
 
+  it("nothing was written, and no step said so, when it is cancelled during the prepare command", async () => {
+    const { earbud, flash, progress } = await setUp();
+    const stop = new AbortController();
+    const write = earbud.write.bind(earbud);
+    earbud.write = async (data) => {
+      await write(data);
+      if (data[2] === HUILIAN_OTA_CMD.PREPARE) {
+        // The answer is there before the cancellation.
+        await new Promise((done) => setTimeout(done, 5));
+        stop.abort();
+      }
+    };
+    await expect(flash({ signal: stop.signal })).rejects.toEqual(saying("flash.cancelledEarly"));
+    expect(earbud.sent).toContain(HUILIAN_OTA_CMD.PREPARE);
+    expect(earbud.sent).not.toContain(HUILIAN_OTA_CMD.METADATA);
+    expect(progress.map((p) => p.stage)).not.toContain("metadata");
+  });
+
   it.each([
-    ["the prepare command", HUILIAN_OTA_CMD.PREPARE],
+    ["at the prepare command, which it does not receive", "before", HUILIAN_OTA_CMD.PREPARE],
+    ["right after the prepare command", "after", HUILIAN_OTA_CMD.PREPARE],
+  ] as const)("says that nothing was installed when the link drops %s", async (_, when, cmd) => {
+    const { earbud, flash } = await setUp();
+    earbud.leaveOn = { cmd, when };
+    await expect(flash()).rejects.toEqual(saying("flash.linkDropped"));
+    expect(earbud.sent).not.toContain(HUILIAN_OTA_CMD.METADATA);
+  });
+
+  it.each([
+    ["the metadata command", HUILIAN_OTA_CMD.METADATA],
     ["the first part", HUILIAN_OTA_CMD.DATA],
     ["the check", HUILIAN_OTA_CMD.VERIFY],
   ])("never promises the old firmware still works after %s", async (_, cmd) => {
@@ -347,7 +381,7 @@ describe("the EQ calibration on Huilian earbuds", () => {
     await expect(early).rejects.toEqual(saying("flash.cancelledEarly"));
     expect(given).toEqual([]);
     earbud.setState(0x11, new Uint8Array([0]));
-    earbud.leaveOn = { cmd: HUILIAN_OTA_CMD.PREPARE, when: "before" };
+    earbud.leaveOn = { cmd: HUILIAN_OTA_CMD.METADATA, when: "before" };
     await expect(flash()).rejects.toEqual(saying("flash.hl.partway.left"));
     expect(given).toEqual(["left"]);
   });
@@ -412,6 +446,50 @@ describe("the EQ calibration on Huilian earbuds", () => {
     earbud.setDemoFlashBytes(0x7000, new Uint8Array([0xde, 0xad]));
     await expect(flash()).rejects.toEqual(saying("flash.hl.eq.unreadable"));
     expect(earbud.sent).toEqual([]);
+  });
+});
+
+describe("what a Huilian update may erase", () => {
+  const gate = (pkg: HuilianUpPackageInfo, livePartitionTable: HuilianLivePartitionTable) =>
+    checkHuilianSafetyGates({
+      pkg,
+      livePartitionTable,
+      deviceProductModel: pkg.productMode,
+      deviceChipModel: "SL6801",
+      deviceFirmwareVersion: "2312191611",
+    }).gates.partitionLock;
+
+  it.each([
+    ["has its index below 0x3000", { indexPosition: 0x2000 }],
+    ["has its index above 0x3000", { indexPosition: 0x4000 }],
+    ["announces less than 0xD000 bytes, which erases the whole chip", { transferRegionLength: 0xcfff }],
+    ["announces more than there is below the updater", { transferRegionLength: 0x1d2000 }],
+  ])("sends nothing for a file that %s", async (_, change) => {
+    const { client, earbud, pkg } = await setUp();
+    const changed = { ...pkg, ...change };
+    // Only the updater of this earbud starts where the demo file has its own.
+    earbud.setDemoPartitionTable({
+      version: 261118,
+      partitions: ["FIRM", "OTAP"].map((tag) => ({ tag, offset: tag === "OTAP" ? pkg.otaPosition : 0x4000, length: 0x100, crc: 0 })),
+    });
+    const table = await readHuilianLivePartitionTable(client);
+    expect(gate(pkg, table)).toMatchObject({ ok: true });
+    expect(gate(changed, table)).toMatchObject({ ok: false, text: { key: "flash.hl.layout.other" } });
+    for (const enforceLivePartitionLock of [true, false]) {
+      await expect(flashHuilianOta(client, changed, { enforceLivePartitionLock })).rejects.toEqual(
+        saying("flash.hl.layout.other"),
+      );
+    }
+    expect(earbud.sent).toEqual([]);
+  });
+
+  const bundled = fs.readdirSync("public/firmware").filter((name) => name.endsWith(".up"));
+
+  it.each(bundled)("lets the bundled %s through", async (name) => {
+    const pkg = await parseHuilianUpPackage(new Uint8Array(fs.readFileSync(`public/firmware/${name}`)));
+    const part = (tag: string) => pkg.partitions.find((p) => p.tag === tag) ?? null;
+    const table = { otap: part("OTAP"), psmp: part("PSMP") } as HuilianLivePartitionTable;
+    expect(gate(pkg, table)).toMatchObject({ ok: true });
   });
 });
 

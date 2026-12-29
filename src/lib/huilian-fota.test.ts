@@ -57,10 +57,11 @@ describe("Huilian (StarFun) .up package parser & validator", () => {
     expect(pkg.indexPosition).toBe(0x3000);
     expect(pkg.indexLength).toBe(80);
     expect(pkg.firmwareLength).toBe(4096);
-    expect(pkg.dataRegionLength).toBe(4096 + 512 + 512);
-    expect(pkg.transferRegionLength).toBe(80 + 4096 + 512 + 512);
-    // 5120 / 512 = 10 firmware/tone/eq chunks + 1 trailing index chunk
-    expect(pkg.chunkCount).toBe(11);
+    // Padded to the smallest region that an update may announce: 0xD000 bytes from the index on.
+    expect(pkg.transferRegionLength).toBe(0xd000);
+    expect(pkg.dataRegionLength).toBe(0xd000 - 80);
+    // 103 whole chunks, one shorter one and the trailing index chunk
+    expect(pkg.chunkCount).toBe(105);
     expect(pkg.crc16Ccitt).toBe(crc16Ccitt(0xffff, pkg.withIndexBytes));
     expect(pkg.sha256).toMatch(/^[0-9a-f]{64}$/);
   });

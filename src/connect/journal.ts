@@ -20,6 +20,8 @@ export interface Attempt {
   timedOut?: boolean;
   /** The entry only repeated what Studio sent. */
   echo?: boolean;
+  /** An Airoha chip answered, but not the way TigerBuilder earbuds do. */
+  otherAiroha?: boolean;
 }
 
 export interface Journal {
@@ -28,6 +30,8 @@ export interface Journal {
   tried: MessageKey[];
   /** Whether the earbuds were in the device list, for the lists of each transport. */
   listed: Partial<Record<ConnectTransport, boolean>>;
+  /** The step on the screen that ends this page. Once Studio is opened again, it was done. */
+  closing?: MessageKey;
 }
 
 const KEY = "airreps.connectJournal";
@@ -39,12 +43,15 @@ const KEEP = 40;
 
 const listeners = new Set<() => void>();
 let journal: Journal | null = null;
+let lastUpdate = 0;
 
 function load(): Journal {
   try {
     const v = JSON.parse(window.localStorage.getItem(KEY) ?? "null") as (Partial<Journal> & { at?: number }) | null;
-    if (v && Date.now() - (v.at ?? 0) < KEEP_MS && Array.isArray(v.attempts) && Array.isArray(v.tried)) {
-      return { attempts: v.attempts, tried: v.tried, listed: v.listed ?? {} };
+    if (v && typeof v.at === "number" && Array.isArray(v.attempts) && Array.isArray(v.tried)) {
+      lastUpdate = v.at;
+      const tried = v.closing && !v.tried.includes(v.closing) ? [...v.tried, v.closing] : v.tried;
+      return { attempts: v.attempts, tried, listed: v.listed ?? {} };
     }
   } catch {
     // Storage blocked or damaged: start over.
@@ -54,14 +61,17 @@ function load(): Journal {
 
 export function readJournal(): Journal {
   journal ??= load();
+  // An open tab can outlive a visit. Expire the old attempts before adding a new one.
+  if (journal !== EMPTY && Date.now() - lastUpdate >= KEEP_MS) journal = EMPTY;
   return journal;
 }
 
 function update(next: Journal): void {
   journal = next;
+  lastUpdate = Date.now();
   try {
     if (next === EMPTY) window.localStorage.removeItem(KEY);
-    else window.localStorage.setItem(KEY, JSON.stringify({ ...next, at: Date.now() }));
+    else window.localStorage.setItem(KEY, JSON.stringify({ ...next, at: lastUpdate }));
   } catch {
     // Kept in memory only.
   }
@@ -76,6 +86,15 @@ export function noteAttempt(attempt: Attempt): void {
 export function noteTried(step: MessageKey): void {
   const j = readJournal();
   if (!j.tried.includes(step)) update({ ...j, tried: [...j.tried, step] });
+}
+
+/**
+ * A step that stops the browser is on the screen, or no longer. Nobody can press "Done" there, the
+ * page is gone by then.
+ */
+export function noteClosing(step: MessageKey | undefined): void {
+  const j = readJournal();
+  if (j.closing !== step) update({ ...j, closing: step });
 }
 
 /** Back to this step. */

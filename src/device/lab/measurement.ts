@@ -88,7 +88,7 @@ export class Measurement {
         `Lines: ${this.lines}. Lost: ${this.lost}. Older entries left out: ${leftOut}.`,
         ...(this.entries.length ? [`First entry: ${new Date(this.entries[0].at).toISOString()}. The times below are local.`] : []),
         "",
-        "Time | seconds since the earbud started | step | connected devices | sound and other earbud | repair A and B | line in hex",
+        "Time | seconds since the earbud started | step | connected devices | sound and other earbud | repairs | line in hex",
         "",
       ].join("\n");
     // Everything in it is ASCII, so a character is a byte.

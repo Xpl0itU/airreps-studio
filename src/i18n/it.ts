@@ -166,7 +166,7 @@ export const IT: Dictionary = {
     "Il macOS Bridge v{version} è già attivo su questo Mac. Usalo per connettere gli auricolari.",
   "guide.bridgeUpdateTitle": "Aggiorna il macOS Bridge",
   "guide.bridgeOutdated":
-    "Il Bridge su questo Mac è una versione vecchia, v{version}. Può aprire il canale Bluetooth sbagliato. La versione {latest} risolve il problema.",
+    "Il Bridge su questo Mac è una versione vecchia, v{version}. La versione {latest} risolve problemi di connessione e, se non trova auricolari, dice perché.",
   "guide.bridgeUpdateStep":
     "Vai alla finestra del Terminale in cui è attivo e premi Ctrl+C per interromperlo. Poi incolla questo comando:",
   "guide.bridgeStep1":
@@ -205,7 +205,9 @@ export const IT: Dictionary = {
   "guide.androidPair":
     "Apri le impostazioni Bluetooth di Android e abbina o connetti lì gli auricolari. Togli entrambi gli auricolari dalla custodia e aspetta che compaia “Connesso”.",
   "guide.androidRepair":
-    "Rimuovi gli auricolari dalle impostazioni Bluetooth di Android e abbinali di nuovo. Poi chiudi il browser e riaprilo. Aiuta anche quando l’elenco resta vuoto.",
+    "Rimuovi gli auricolari dalle impostazioni Bluetooth di Android e abbinali di nuovo. Quando sono abbinati, tocca lì “Disconnetti”, aspetta 5 secondi e connettili di nuovo.",
+  "guide.androidRestart":
+    "Se gli auricolari sono stati abbinati mentre il browser era aperto, il browser può non vederli. Apri le impostazioni di Android, App, il tuo browser, e tocca “Termina” (o “Forza interruzione”). Poi riapri Studio. Spesso chiudere il browser non basta a fermarlo.",
   "guide.androidOtherChip":
     "Sono connessi nelle impostazioni Bluetooth di Android e l’elenco è ancora vuoto? Allora potrebbero essere AirPods di Apple, oppure hanno un chip che Studio non supporta. Succede spesso con le repliche molto economiche.",
   "guide.androidBleConnectSummary":
@@ -2429,6 +2431,10 @@ export const IT: Dictionary = {
     "Ultima versione installata da Studio su questi auricolari: {name} ({date}).",
   "fw.status.none": "Non c’è ancora una versione AirReps per questi auricolari",
   "fw.status.noneBody": "Studio offre solo versioni fatte proprio per il tuo modello.",
+  "fw.status.noneAnywhere":
+    "Nemmeno il server del produttore ha un aggiornamento proprio per questi auricolari. Non ti manca nulla: “Comandi” e “Suono” funzionano anche senza.",
+  "fw.status.boardUnknown":
+    "Questi auricolari usano il numero di versione di un modello TigerBuilder, ma non dicono quale scheda hanno. Gli auricolari TigerBuilder lo dicono. Il firmware di quel modello potrebbe renderli inutilizzabili, quindi Studio non ne offre nessuno.",
   "fw.status.noneBodyMaker":
     "Studio offre solo versioni fatte proprio per il tuo modello. Il produttore potrebbe avere un suo aggiornamento. Controlla il server del produttore.",
   "fw.unread.title": "Studio non è riuscito a leggere di che modello si tratta",
@@ -2688,7 +2694,7 @@ export const IT: Dictionary = {
   "fw.huilian.tuningUnsure":
     "Un aggiornamento precedente si è interrotto. In questo stato l’auricolare non può comunicare la sua calibrazione di fabbrica. Questo browser ha una copia di una calibrazione di fabbrica, ma nulla indica che sia di questo auricolare, quindi Studio non la usa. Se hai avviato quell’aggiornamento in un altro browser o su un altro computer, completalo lì. Se lo completi qui, l’auricolare usa la calibrazione del file.",
   "fw.huilian.onlyAsked":
-    "L’auricolare connesso sta ancora aspettando un aggiornamento. Studio gliel’aveva annunciato, ma poi non ha scritto nulla. Per riavviarlo bastano pochi secondi nella custodia.",
+    "L’auricolare connesso sta ancora aspettando un aggiornamento. Studio gliel’aveva annunciato, ma poi non ha scritto nulla. Tieni entrambi gli auricolari fuori dalla custodia e installa di nuovo la stessa versione.",
   "fw.huilian.tuningNotThere":
     "Su questi auricolari Studio non ha trovato una calibrazione di fabbrica. Usano la calibrazione del file.",
   "fw.huilian.dropTuning":
@@ -2838,7 +2844,7 @@ export const IT: Dictionary = {
   "fw.fail.halfBoth":
     "I tuoi auricolari potrebbero non funzionare finché l’aggiornamento non è completo. Tieni entrambi fuori dalla custodia, riconnettili e installa la stessa versione.",
   "fw.fail.updateMode":
-    "Questa volta non è stato scritto nulla. L’auricolare potrebbe essere ancora in attesa di un aggiornamento. Per riavviarlo bastano pochi secondi nella custodia.",
+    "Questa volta non è stato scritto nulla. L’auricolare potrebbe essere ancora in attesa di un aggiornamento. Tieni entrambi gli auricolari fuori dalla custodia e installa di nuovo la stessa versione.",
   "fw.fail.unknown":
     "Studio non può sapere se la nuova versione è stata installata. Premi “Riconnetti” e Studio leggerà la versione.",
   "fw.fail.incomplete": "L’aggiornamento non è completo. La nuova versione non è installata.",
@@ -2939,6 +2945,7 @@ export const IT: Dictionary = {
   "connect2.signSilent": "La connessione si è aperta, ma non è arrivata nessuna risposta.",
   "connect2.signNoTbEntry":
     "L’elenco degli auricolari TigerBuilder è stato chiuso senza scegliere nulla.",
+  "connect2.signOtherAiroha": "In uno dei tentativi ha risposto un chip Airoha, ma non come fanno gli auricolari TigerBuilder.",
   "connect2.signNotListed":
     "Non erano nell’elenco del browser, nemmeno dopo che li hai abbinati di nuovo.",
   "connect2.signBridgeSilent": "Il Bridge li ha raggiunti, ma non è arrivata nessuna risposta.",
@@ -2959,6 +2966,7 @@ export const IT: Dictionary = {
   "connect2.tPair": "Connettili nelle impostazioni Bluetooth",
   "connect2.tRepair": "Rimuovili e abbinali di nuovo",
   "connect2.tOldDevices": "Rimuovi i dispositivi che non usi più",
+  "connect2.tRestart": "Forza la chiusura del browser",
   "connect2.tPick": "Scegli la riga giusta",
   "connect2.tApps": "Chiudi l’app del produttore sul telefono",
   "connect2.tBusy": "Chiudi le altre app che potrebbero usarli",
@@ -3026,6 +3034,8 @@ export const IT: Dictionary = {
     "Il Bridge è attivo, ma il Bluetooth è disattivato oppure macOS non permette al Terminale di usarlo.",
   "connect2.macBtTerminal":
     "Apri “Impostazioni di Sistema” → “Privacy e sicurezza” → “Bluetooth” e attiva l’interruttore del Terminale.",
+  "connect2.macRepair":
+    "Apri “Impostazioni di Sistema” → “Bluetooth”, rimuovi gli auricolari e abbinali di nuovo. Così il Mac chiede di nuovo agli auricolari che cosa sanno fare.",
   "connect2.bridgeOtherChannel":
     "I tuoi auricolari hanno più di un canale Bluetooth. Questo non ha funzionato, quindi lascia che Studio provi il successivo.",
   "connect2.errNotSecure":
@@ -3044,6 +3054,8 @@ export const IT: Dictionary = {
   "connect2.errBridgeSilent": "Il Bridge non ha risposto in tempo.",
   "connect2.errBridgeNoDevices":
     "Il macOS Bridge è attivo, ma non ha trovato repliche di AirPods connesse.",
+  "connect2.bridgeNoEntry":
+    "A questo Mac è connesso un dispositivo audio Bluetooth, ma il Bridge non riesce a comunicare con lui.",
   "connect2.errBridgeOther":
     "Il macOS Bridge ha trovato altri auricolari, ma non quelli che erano connessi prima.",
   "connect2.errCancelled": "La connessione è stata annullata.",
@@ -3260,6 +3272,8 @@ export const IT: Dictionary = {
     "Questo file non indica per quale modello è fatto. Quindi Studio non può confermare che sia adatto ai tuoi auricolari ({device}). Non è stato scritto nulla.",
   "flash.model.wrong":
     "Questo firmware è per un altro modello ({file}). I tuoi auricolari sono {device}. Installarlo potrebbe renderli inutilizzabili. Non è stato scritto nulla.",
+  "flash.model.borrowed":
+    "Questi auricolari usano il numero di versione di un altro modello e non dicono quale scheda hanno. Installare questo file potrebbe renderli inutilizzabili. Non è stato scritto nulla.",
   "flash.model.wipesSounds":
     "L’installazione di questo file cancella gli avvisi sonori e tutti gli altri suoni di questi auricolari, quindi Studio non lo installa. Non è stato scritto nulla.",
   "flash.maxLayout.checking":
@@ -3384,13 +3398,13 @@ export const IT: Dictionary = {
   "flash.hl.checkFailed.both":
     "La copia sugli auricolari non ha superato il controllo. Gli auricolari potrebbero non avviarsi normalmente finché l’aggiornamento non è completo. Tieni entrambi fuori dalla custodia, riconnettili e installa di nuovo lo stesso file.",
   "flash.hl.notRestarted.left":
-    "L’aggiornamento è sull’auricolare sinistro e ha superato il controllo, ma Studio non è riuscito a riavviare l’auricolare. Mettilo nella custodia e tieni chiuso il coperchio per 5 secondi. Poi toglilo, riconnettilo e controlla la versione.",
+    "L’aggiornamento è sull’auricolare sinistro e ha superato il controllo, ma Studio non è riuscito a riavviare l’auricolare. L’auricolare potrebbe non avviarsi normalmente finché l’aggiornamento non è completo. Tieni entrambi gli auricolari fuori dalla custodia, riconnettili e installa di nuovo lo stesso file.",
   "flash.hl.notRestarted.right":
-    "L’aggiornamento è sull’auricolare destro e ha superato il controllo, ma Studio non è riuscito a riavviare l’auricolare. Mettilo nella custodia e tieni chiuso il coperchio per 5 secondi. Poi toglilo, riconnettilo e controlla la versione.",
+    "L’aggiornamento è sull’auricolare destro e ha superato il controllo, ma Studio non è riuscito a riavviare l’auricolare. L’auricolare potrebbe non avviarsi normalmente finché l’aggiornamento non è completo. Tieni entrambi gli auricolari fuori dalla custodia, riconnettili e installa di nuovo lo stesso file.",
   "flash.hl.notRestarted.connected":
-    "L’aggiornamento è sull’auricolare connesso e ha superato il controllo, ma Studio non è riuscito a riavviare l’auricolare. Mettilo nella custodia e tieni chiuso il coperchio per 5 secondi. Poi toglilo, riconnettilo e controlla la versione.",
+    "L’aggiornamento è sull’auricolare connesso e ha superato il controllo, ma Studio non è riuscito a riavviare l’auricolare. L’auricolare potrebbe non avviarsi normalmente finché l’aggiornamento non è completo. Tieni entrambi gli auricolari fuori dalla custodia, riconnettili e installa di nuovo lo stesso file.",
   "flash.hl.notRestarted.both":
-    "L’aggiornamento è su entrambi gli auricolari e ha superato il controllo, ma Studio non è riuscito a riavviarli. Metti entrambi nella custodia e tieni chiuso il coperchio per 5 secondi. Poi toglili, riconnettili e controlla la versione.",
+    "L’aggiornamento è su entrambi gli auricolari e ha superato il controllo, ma Studio non è riuscito a riavviarli. Gli auricolari potrebbero non avviarsi normalmente finché l’aggiornamento non è completo. Tieni entrambi fuori dalla custodia, riconnettili e installa di nuovo lo stesso file.",
   "flash.hl.otherDevice":
     "Gli auricolari sono connessi anche a un altro telefono o computer, quindi non accettano aggiornamenti. Non è stato scritto nulla. Disconnettili da lì e riprova.",
   "flash.hl.finishLow":
@@ -4567,28 +4581,32 @@ export const IT: Dictionary = {
   "lab.nod.savedFailed": "Il salvataggio non è riuscito. Premi di nuovo “{button}”.",
   "lab.two.title": "Test con due dispositivi",
   "lab.two.intro":
-    "Per chi ci aiuta perché glielo abbiamo chiesto su GitHub. Gli auricolari registrano come iPhone e computer si alternano nell’audio e possono provare due correzioni. Connetti entrambi agli auricolari, indossa tutti e due gli auricolari e lascia aperta questa pagina finché non hai inviato il risultato.",
+    "Per chi ci aiuta con i test. Gli auricolari registrano come iPhone e computer si alternano nell’audio e possono provare tre correzioni. Connetti entrambi agli auricolari, indossa tutti e due gli auricolari e lascia aperta questa pagina finché non hai inviato il risultato.",
   "lab.two.choose": "1. Scegli un giro",
   "lab.two.chooseHelp":
     "I passaggi sono uguali in ogni giro, cambia solo il comportamento degli auricolari. Se hai poco tempo, fai i giri 1 e 4.",
   "lab.two.round1": "Giro 1: come nella v1.8.0",
-  "lab.two.round1Help": "Entrambe le correzioni sono disattivate.",
-  "lab.two.round2": "Giro 2: con la correzione A",
+  "lab.two.round1Help": "Tutte le correzioni sono disattivate.",
+  "lab.two.round2": "Giro 2: con la correzione C",
   "lab.two.round2Help":
-    "Quando un dispositivo smette di dire agli auricolari che sta riproducendo, glielo chiedono di nuovo. Così sanno quale mettere in pausa.",
-  "lab.two.round3": "Giro 3: con la correzione B",
-  "lab.two.round3Help": "Quando un auricolare resta muto, gli auricolari provano di nuovo a portargli l’audio.",
-  "lab.two.round4": "Giro 4: con entrambe le correzioni",
-  "lab.two.round4Help": "Entrambe le correzioni sono attive.",
+    "Finora gli auricolari non reagivano se premevi play su un dispositivo pochi secondi dopo che era andato in pausa. Con questa correzione l’audio dovrebbe passare subito.",
+  "lab.two.round3": "Giro 3: con le correzioni C e D",
+  "lab.two.round3Help":
+    "La correzione D evita che un video messo in pausa dagli auricolari riparta quando il computer emette un breve suono.",
+  "lab.two.round4": "Giro 4: con tutte e tre le correzioni",
+  "lab.two.round4Help":
+    "Con la correzione A, gli auricolari chiedono di nuovo quando un dispositivo smette di dire che sta riproducendo. Se hai tempo, lascia poi attivo questo giro e usa i due dispositivi come al solito per dieci minuti.",
   "lab.two.steps": "2. Esegui questi tre passaggi",
   "lab.two.step1":
     "Disattiva e riattiva il Bluetooth sull’iPhone e sul computer. Quando entrambi sono di nuovo connessi agli auricolari, connetti anche Studio.",
   "lab.two.step2":
-    "Riproduci musica sull’iPhone. Premi play sul computer e aspetta 5 secondi. Poi premi play sull’iPhone e aspetta 5 secondi. Fai entrambe le cose cinque volte, così l’audio cambia dieci volte.",
-  "lab.two.step3": "Riproduci musica sull’iPhone. Fai emettere al computer tre brevi suoni di sistema.",
+    "Riproduci musica sull’iPhone. Premi play sul computer e aspetta 5 secondi. Poi premi play sull’iPhone e aspetta 5 secondi. Fai entrambe le cose cinque volte, così l’audio cambia dieci volte. Premi solo play, mai pausa.",
+  "lab.two.step3":
+    "Riproduci un video sul computer, poi musica sull’iPhone, così gli auricolari mettono in pausa il video. Ora fai emettere al computer tre brevi suoni di sistema. Nei giri 3 e 4 il video dovrebbe restare in pausa e la musica continuare.",
   "lab.two.heard": "3. Dopo ogni cambio, di’ cosa è successo",
   "lab.two.heardHelp": "Se suona un solo auricolare, premi subito “{button}”. Poi non toccare nulla per 10 secondi.",
   "lab.two.heard.good": "Tutto bene",
+  "lab.two.heard.stayed": "Ho premuto play, ma l’audio non è passato",
   "lab.two.heard.noPause": "L’altro dispositivo non è andato in pausa",
   "lab.two.heard.late": "L’audio è arrivato tardi",
   "lab.two.heard.gap": "La musica si è fermata un momento, poi è ripartita",
@@ -4608,7 +4626,8 @@ export const IT: Dictionary = {
   "lab.two.sound": "Ha l’audio",
   "lab.two.otherEarbud": "L’altro auricolare segue",
   "lab.two.repairA": "Correzione A",
-  "lab.two.repairB": "Correzione B",
+  "lab.two.repairC": "Correzione C",
+  "lab.two.repairD": "Correzione D",
   "lab.two.apart":
     "L’altro auricolare non è connesso al dispositivo che riproduce, quindi può essere muto. Se ne senti solo uno, premi “{button}”.",
   "lab.two.others": "Gli auricolari non sono impostati sul giro {round}. Premi “{button}”.",
@@ -4909,7 +4928,7 @@ export const IT: Dictionary = {
     "Usi già Chrome o Edge? Premi l’icona accanto all’indirizzo e apri le impostazioni del sito. Controlla che Bluetooth e porte seriali non siano bloccati. Poi ricarica la pagina.",
   "reports2.known.oldBridge.title": "Su questo Mac c’è una vecchia versione del Bridge",
   "reports2.known.oldBridge.body":
-    "Le vecchie versioni possono aprire il canale Bluetooth sbagliato. In quel caso gli auricolari non rispondono.",
+    "Le vecchie versioni possono aprire il canale Bluetooth sbagliato, oppure non trovare auricolari senza dire perché.",
   "reports2.known.oldBridge.step":
     "Premi il pulsante qui sotto. Studio ti mostra come sostituire il Bridge.",
   "reports2.known.bridgeEmpty.title": "Il Bridge non trova auricolari su questo Mac",

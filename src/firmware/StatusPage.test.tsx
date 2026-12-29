@@ -1,12 +1,12 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { I18nProvider } from "../i18n";
-import type { YfySession } from "../session";
+import type { Session, YfySession } from "../session";
 import type { ChimePlayer } from "../useChimePlayer";
 import { OFFERED_FIRMWARES, SUPPORTED_MODELS } from "../lib/models";
 import { tigerBuilderDemo } from "../testing/demo";
 import { MESSAGES } from "../testing/messages";
-import { buildsForPair, resetsText } from "./compatible";
+import { buildsForPair, fitsPair, resetsText } from "./compatible";
 import type { Flashers } from "./flashers";
 import type { InstalledCheck } from "./installedCheck";
 import { BuildList } from "./BuildList";
@@ -38,7 +38,7 @@ const twoBuilds = (session: YfySession) => {
   return [official, ours];
 };
 
-const page = (session: YfySession, check: InstalledCheck | null = null, canInstall = true) =>
+const page = (session: Session, check: InstalledCheck | null = null, canInstall = true) =>
   text(
     renderToStaticMarkup(
       <I18nProvider initialLocale="en">
@@ -118,6 +118,42 @@ describe("earbuds whose model could not be read", () => {
     for (const row of rows) {
       const names = SUPPORTED_MODELS.filter((m) => row.includes(`>${m.name}</span>`) && row.includes(` for ${m.name}"`));
       expect(names, row.slice(0, 400)).toHaveLength(1);
+    }
+  });
+});
+
+describe("earbuds that borrowed the version number of another model", () => {
+  it("get no version for that model, and are told why", async () => {
+    const real = await earbuds({ firmwareVersion: "31.3.45.121", fotaCompany: "S45_cc ultra" });
+    expect(firmwareStatus(real, null, null).recommendation.build?.id).toBe("s45-45.153-ultra-chimes");
+
+    const copy = await earbuds({ firmwareVersion: "31.3.45.121", fotaCompany: "Airoha_L" });
+    const status = firmwareStatus(copy, null, null);
+    expect(status).toMatchObject({ builds: [], recommendation: { state: "none", build: null } });
+    expect(summaryOf(status)).toMatchObject({ installed: "45.121", recommended: null });
+    expect(OFFERED_FIRMWARES.filter((b) => fitsPair(copy, b))).toEqual([]);
+    const html = page(copy);
+    expect(html).toContain(en["fw.status.boardUnknown"]);
+    expect(html).not.toContain(en["fw.status.get"]);
+  });
+
+  it("are told that and nothing else, whichever number they borrowed", async () => {
+    for (const firmwareVersion of ["130.6.52.29", "130.6.52.128", "130.6.400.10", "310.1.865.10", null]) {
+      const copy = await earbuds({ firmwareVersion, fotaCompany: "Airoha_L" });
+      const status = firmwareStatus(copy, null, null);
+      expect(status, String(firmwareVersion)).toMatchObject({ builds: [], recommendation: { state: "none" } });
+      const html = page(copy);
+      expect(html).toContain(en["fw.status.boardUnknown"]);
+      // Neither what is true for the model they name, nor the versions of every model.
+      for (const other of [
+        "s52.offer.why",
+        "s52.offer.open",
+        "sounds.check.open",
+        "firmware.officialWipesSounds",
+        "fw.row.anyModel",
+      ] as const) {
+        expect(html, `${firmwareVersion} ${other}`).not.toContain(en[other]);
+      }
     }
   });
 });
@@ -251,10 +287,12 @@ describe("a test build", () => {
     for (const old of [".8T8", ".9T1"]) {
       expect(page(await earbuds({ firmwareVersion: `V310.1.705.59.ULTRA.v1${old}` })), old).toContain("Get ULTRA 1.9.0");
     }
-    // Studio's page for two devices works with Test 11 only.
-    expect(page(await earbuds({ firmwareVersion: "V310.1.705.59.ULTRA.v1.8T10" }))).toContain("Get ULTRA 1.8 Test 11");
+    // Studio's page for two devices works with Test 12 only.
+    for (const old of [".8T10", ".8T11"]) {
+      expect(page(await earbuds({ firmwareVersion: `V310.1.705.59.ULTRA.v1${old}` })), old).toContain("Get ULTRA 1.8 Test 12");
+    }
     // Two are only for nods and the other for two devices, so they stay as they are.
-    for (const current of [".9.0", ".9T2", ".8T11"]) {
+    for (const current of [".9.0", ".9T2", ".8T12"]) {
       const html = page(await earbuds({ firmwareVersion: `V310.1.705.59.ULTRA.v1${current}` }));
       expect(html, current).toContain("Go back to ULTRA 1.8.0");
       expect(html, current).not.toContain(`>${en["fw.status.get"]}<`);
@@ -281,5 +319,29 @@ describe("the way to an update", () => {
     const html = page(session, null, false);
     expect(html).not.toContain(en["fw.status.get"]);
     expect(html).toContain(en["fw.status.notHere"]);
+  });
+});
+
+describe("earbuds nobody has an update for", () => {
+  const huilian = (productModel: string) =>
+    ({ id: 1, kind: "webserial", chipset: "huilian", info: { productModel, firmwareVersion: "2407161631" } }) as unknown as Session;
+  const hr = (otaVersion: string) =>
+    ({ id: 1, kind: "webserial", chipset: "hr", info: { otaVersion, firmwareVersion: null } }) as unknown as Session;
+  const body = (session: Session) =>
+    (["fw.status.noneAnywhere", "fw.status.noneBody", "fw.status.noneBodyMaker"] as const).filter((key) =>
+      page(session).includes(en[key]),
+    );
+
+  it("says so instead of sending them to the maker's server", () => {
+    expect(body(huilian("H2S Ultra."))).toEqual(["fw.status.noneAnywhere"]);
+    expect(body(huilian("H3slimC"))).toEqual(["fw.status.noneAnywhere"]);
+    expect(body(hr("A5G_HZ_G23_M05_ST_001_20250912"))).toEqual(["fw.status.noneAnywhere"]);
+  });
+
+  it("claims nothing about other boards", () => {
+    expect(body(huilian("H2S Turbo"))).not.toContain("fw.status.noneAnywhere");
+    expect(body(hr("A5G_HZ_G23_M06_ST_001_20250912"))).not.toContain("fw.status.noneAnywhere");
+    // The same name without the dot has files.
+    expect(body(huilian("H2S Ultra"))).toEqual([]);
   });
 });

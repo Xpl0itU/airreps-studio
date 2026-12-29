@@ -159,7 +159,7 @@ export const KNOWN_PROBLEMS: readonly KnownProblem[] = [
     goTo: TO_CONNECT,
     matches: (f) => {
       const { bridge, failure } = f.diagnostics.connection;
-      return cannotConnect(f) && f.os === "macos" && !!bridge && !!failure && isBridgeOutdated(bridge.version);
+      return cannotConnect(f) && f.os === "macos" && !!bridge && !!failure && isBridgeOutdated(bridge.version, failure.reason);
     },
   },
   {
@@ -168,7 +168,17 @@ export const KNOWN_PROBLEMS: readonly KnownProblem[] = [
     body: "reports2.known.bridgeEmpty.body",
     steps: ["guide.bridgeNoDevicesStep", "reports2.known.otherChip"],
     goTo: TO_CONNECT,
-    matches: (f) => cannotConnect(f) && lastTryWas(f, ["bridge-no-devices"], "bridge"),
+    issue: 128,
+    matches: (f) => cannotConnect(f) && lastTryWas(f, ["bridge-no-devices", "bridge-no-entry"], "bridge"),
+  },
+  {
+    // The Bridge may list other earbuds at the same time.
+    id: "bridge-earbuds-away",
+    title: "connect2.awayTitle",
+    body: "connect2.awaySummary",
+    steps: ["guide.bridgeNoDevicesStep", "connect2.droppedOtherDevice"],
+    goTo: TO_CONNECT,
+    matches: (f) => cannotConnect(f) && lastTryWas(f, ["earbuds-away"], "bridge"),
   },
   {
     id: "bridge-silent",

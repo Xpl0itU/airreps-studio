@@ -198,7 +198,7 @@ export const EN = {
     "The macOS Bridge v{version} is already running on this Mac. Connect through it.",
   "guide.bridgeUpdateTitle": "Update the macOS Bridge",
   "guide.bridgeOutdated":
-    "The Bridge on this Mac is an old version, v{version}. It can open the wrong Bluetooth channel. Version {latest} fixes that.",
+    "The Bridge on this Mac is an old version, v{version}. Version {latest} fixes problems with connecting, and says why when it finds no earbuds.",
   "guide.bridgeUpdateStep":
     "Go to the Terminal window where it is running and press Ctrl+C to stop it. Then paste this command:",
   "guide.bridgeStep1":
@@ -239,7 +239,9 @@ export const EN = {
   "guide.androidPair":
     "Open Android’s Bluetooth settings and pair or connect the earbuds there. Take both earbuds out of the case and wait until they show as “Connected”.",
   "guide.androidRepair":
-    "Forget the earbuds in Android’s Bluetooth settings and pair them again. Then close the browser and open it again. This also helps when the list stays empty.",
+    "Forget the earbuds in Android’s Bluetooth settings and pair them again. Once they are paired, tap “Disconnect” there, wait 5 seconds and connect them again.",
+  "guide.androidRestart":
+    "The browser can miss earbuds that were paired while it was open. Open Android’s settings, Apps, your browser, and tap “Force stop”. Then open Studio again. Just closing the browser often doesn’t end it.",
   "guide.androidOtherChip":
     "Connected in Android’s Bluetooth settings, and the list is still empty? Then they may be real AirPods, or they use a chip Studio does not support. That is common in very cheap replicas.",
   "guide.androidBleConnectSummary":

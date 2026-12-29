@@ -1,12 +1,13 @@
 import { Bluetooth, HardDriveDownload, Smartphone } from "lucide-react";
 import { CHIP_THEME } from "../components/Chipset";
 import { Button, Card, ListCard, ListRow, Subpage } from "../components/ui";
+import { describeSession } from "../deviceView";
 import { BENEFIT_TEXT } from "../firmware/benefits";
 import { MODEL_PAGE, buildLabel, buildsForModel } from "../firmware/builds";
 import { useI18n, type I18nContextValue, type MessageKey } from "../i18n";
 import { deriveCapabilities, type CapabilityId } from "../lib/capabilities";
 import { updateWipesSounds } from "../lib/fota";
-import type { CommunityFirmwareEntry } from "../lib/models";
+import type { AirRepsModelSpec, CommunityFirmwareEntry } from "../lib/models";
 import { useSession } from "../session";
 import { cx, withGap } from "../util";
 import { SESSION_CHIPSET, buildsFor, dependsOnVersion, heldBackFor, isFallback } from "./builds";
@@ -30,11 +31,12 @@ const CAN: Partial<Record<CapabilityId, MessageKey>> = {
 
 /**
  * What Studio can do with these earbuds. When the number fits two models: with either of them. A
- * connected pair works without a known model too.
+ * connected pair works without a known model too. Then `connected` is what the rest of Studio takes it
+ * for: a headset with a borrowed version number has no model here, and still no popup.
  */
-function abilities({ maker, models, board }: Subject, live: boolean): MessageKey[] {
+export function abilities({ maker, models, board }: Subject, connected?: AirRepsModelSpec | null): MessageKey[] {
   const chipset = SESSION_CHIPSET[maker];
-  const candidates = models.length === 0 && live ? [null] : models;
+  const candidates = models.length === 0 && connected !== undefined ? [connected] : models;
   const perModel = candidates.map((model) =>
     deriveCapabilities({ chipset, model }).flatMap((c) => (c.available && CAN[c.id] ? [c.id] : [])),
   );
@@ -97,7 +99,8 @@ function Builds({ subject, live }: { subject: Subject; live: boolean }) {
   const lines = [...pairingLines(t, subject), ...buildLines(subject)];
   if (lines.length === 0) {
     let why: MessageKey = "help.which.noBuilds";
-    if (subject.board === "S52") why = "s52.offer.why";
+    if (subject.borrowed) why = "fw.status.boardUnknown";
+    else if (subject.board === "S52") why = "s52.offer.why";
     else if (updateWipesSounds(subject.board)) why = "firmware.officialWipesSounds";
     else if (dependsOnVersion(subject)) why = live ? "help.which.buildsUnread" : "help.which.buildsDepend";
     return <p className="text-[13.5px] leading-snug text-ink-3">{t(why)}</p>;
@@ -136,7 +139,7 @@ function ConnectButton({ label }: { label: MessageKey }) {
 function Result({ subject, live, onBack }: { subject: Subject; live: boolean; onBack: () => void }) {
   const { session, setTab } = useSession();
   const { t } = useI18n();
-  const can = abilities(subject, live);
+  const can = abilities(subject, live && session ? describeSession(session).model : undefined);
   const maker = makerName(t, subject.maker);
   // Bluetrum has no phone app of its own.
   const app = subject.maker === "bluetrum" ? null : CHIP_THEME[subject.maker].app;

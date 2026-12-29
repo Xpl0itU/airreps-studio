@@ -278,11 +278,11 @@ describe("frames sent by the Huilian engine", () => {
   };
 
   it.each([
-    { name: "clean", preserveLiveEq2p: false, golden: { frames: 18, ms: 105, sha256: "0b26f6a5091c3c18a03e34742c78ae888ce10f0f51a0cbac7a5978a095efcd34" } },
-    { name: "clean", preserveLiveEq2p: true, golden: { frames: 24, ms: 129, sha256: "7bd7d4ae2a9bc1c4caf5caf8a2892257d22acb2b9daf6b188d8ae27ded761ad0" } },
-    { name: "with lost answers", preserveLiveEq2p: false, golden: { frames: 21, ms: 195, sha256: "0199822faac873b3c7a51d51be737022a7532302b6962173ebac3c2c06285326" } },
-    { name: "earbud already in update mode", preserveLiveEq2p: true, golden: { frames: 18, ms: 105, sha256: "0b26f6a5091c3c18a03e34742c78ae888ce10f0f51a0cbac7a5978a095efcd34" } },
-    { name: "earbud restarts at once", preserveLiveEq2p: false, golden: { frames: 18, ms: 105, sha256: "0b26f6a5091c3c18a03e34742c78ae888ce10f0f51a0cbac7a5978a095efcd34" } },
+    { name: "clean", preserveLiveEq2p: false, golden: { frames: 114, ms: 585, sha256: "631e470cdcb9ea083a4241eb60ca5bcf865009973a569f75ecf36b50d79550ee" } },
+    { name: "clean", preserveLiveEq2p: true, golden: { frames: 120, ms: 609, sha256: "56695206f4e55a6188ac6b5e3ddb1cb91454a19ea2eb78986395c961dc8b5186" } },
+    { name: "with lost answers", preserveLiveEq2p: false, golden: { frames: 117, ms: 675, sha256: "8ac5191e93fb818247790f5665b2ae889a6f1e117cf3a94e29321707f4346ca9" } },
+    { name: "earbud already in update mode", preserveLiveEq2p: true, golden: { frames: 114, ms: 585, sha256: "631e470cdcb9ea083a4241eb60ca5bcf865009973a569f75ecf36b50d79550ee" } },
+    { name: "earbud restarts at once", preserveLiveEq2p: false, golden: { frames: 114, ms: 585, sha256: "631e470cdcb9ea083a4241eb60ca5bcf865009973a569f75ecf36b50d79550ee" } },
   ])("$name, keep the EQ calibration: $preserveLiveEq2p", async ({ name, preserveLiveEq2p, golden }) => {
     const recorder = new Recorder();
     const raw = new Uint8Array(

@@ -2,6 +2,7 @@ import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { I18nProvider, type MessageKey } from "../i18n";
+import { LOCALE_IDS } from "../i18n/locales";
 import { asksToReconnect, FlashError } from "../lib/flashText";
 import { say, StudioError } from "../lib/say";
 import { MESSAGES } from "../testing/messages";
@@ -293,6 +294,29 @@ describe("when an update fails", () => {
       expect(html).toContain(MESSAGES.en["flash.hl.notRestarted.right"]);
       expect(html).not.toContain(MESSAGES.en["fw.fail.askVersion"]);
       expect(failed({ error, stopped, halfWritten: "left" }, { family: "huilian" })).toContain(MESSAGES.en["fw.fail.halfLeft"]);
+    }
+    // The text says to connect again, then to install again. So do the buttons.
+    const again = (id: number) => {
+      state.session = { ...session, id, chipset: "huilian" };
+      return failed({ error, aftermath: "unknown" }, { family: "huilian" });
+    };
+    expect(again(1)).toContain(MESSAGES.en["common.connectAgain"]);
+    expect(again(2)).toContain(MESSAGES.en["common.tryAgain"]);
+    expect(again(2)).not.toContain(MESSAGES.en["fw.fail.showVersion"]);
+  });
+
+  // An earbud leaves its updater only at the end of an update. In the case it starts right into it again.
+  it("never sends a Huilian earbud that still waits for its update into the case", () => {
+    const lastSentence = (text: string) => text.match(/[^.。]+[.。]$/)![0].trim();
+    for (const locale of LOCALE_IDS) {
+      const texts = MESSAGES[locale];
+      for (const which of ["left", "right", "connected", "both"] as const) {
+        const said = texts[`flash.hl.notRestarted.${which}`];
+        expect(lastSentence(said), `${locale} ${which}`).toBe(lastSentence(texts[`flash.hl.partway.${which}`]));
+        expect(said, `${locale} ${which}: 5 seconds in the case`).not.toContain("5");
+      }
+      expect(texts["fw.second.reportedBody"], locale).toContain(lastSentence(texts["fw.huilian.onlyAsked"]));
+      expect(lastSentence(texts["fw.fail.updateMode"]), locale).toBe(lastSentence(texts["fw.huilian.onlyAsked"]));
     }
   });
 

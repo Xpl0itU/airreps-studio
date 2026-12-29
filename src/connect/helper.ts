@@ -42,6 +42,7 @@ const STEP_ACTION: Partial<Record<MessageKey, ConnectAction>> = {
   "guide.linuxRepair": "serial",
   "guide.androidPair": "serial",
   "guide.androidRepair": "serial",
+  "guide.androidRestart": "serial",
   "guide.pickEntry": "serial",
   "guide.standardEntryTb": "serial-tb",
   "guide.tbListEmpty": "serial",
@@ -81,6 +82,7 @@ const NEEDS_LIST: readonly MessageKey[] = [
   "guide.winOthers",
   "guide.linuxRepair",
   "guide.androidRepair",
+  "guide.androidRestart",
 ];
 
 /** The way that failed, once more. */
@@ -96,6 +98,9 @@ function actionFor(step: MessageKey, transport: ConnectTransport, actions: Conne
   const onceMore = action === "serial" || action === "bridge";
   return onceMore && actions.includes("known") && !NEEDS_LIST.includes(step) ? "known" : action;
 }
+
+/** Steps that end this page, so that their own button may never be pressed. */
+export const CLOSES_PAGE: readonly MessageKey[] = ["guide.androidRestart", "connect2.iosRestartBluefy"];
 
 export function listWasOpen(reason: ConnectFailureReason): boolean {
   return reason === "picker-dismissed" || reason === "ble-nothing-found";

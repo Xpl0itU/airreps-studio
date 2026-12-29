@@ -1,0 +1,4 @@
+# Text files have LF everywhere, on Windows too: tests compare whole files, and a build must not depend on the system.
+* text=auto eol=lf
+# Firmware is never changed, whatever its first bytes look like.
+*.bin -text

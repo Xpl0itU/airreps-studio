@@ -70,6 +70,7 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.unlikelyCheck": "可以查看商品页面来确认，上面可能写有芯片名称，例如 TB 或 Huilian。正品 AirPods 同样无法与 Studio 配合使用。",
   "connect2.signSilent": "连接已打开，但没有任何回应。",
   "connect2.signNoTbEntry": "悦虎 (TigerBuilder) 耳机的列表已关闭，没有选择设备。",
+  "connect2.signOtherAiroha": "有一次尝试时，洛达 (Airoha) 芯片作出了回应，但方式与悦虎 (TigerBuilder) 耳机不同。",
   "connect2.signNotListed": "它们不在浏览器的列表中，重新配对后也没有出现。",
   "connect2.signBridgeSilent": "Bridge 连上了耳机，但没有任何回应。",
   "connect2.signBridgeEmpty": "耳机已连接到这台 Mac，但 Bridge 找不到可以通信的通道。",
@@ -86,6 +87,7 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.tPair": "在蓝牙设置中连接耳机",
   "connect2.tRepair": "忽略耳机后重新配对",
   "connect2.tOldDevices": "移除不再使用的设备",
+  "connect2.tRestart": "强行停止浏览器",
   "connect2.tPick": "选对条目",
   "connect2.tApps": "关闭手机上厂商的 App",
   "connect2.tBusy": "关闭其他可能占用耳机的程序",
@@ -144,6 +146,8 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.bridgeNoBtTitle": "Bridge 无法使用蓝牙",
   "connect2.bridgeNoBtSummary": "Bridge 正在运行，但蓝牙已关闭，或 macOS 不允许“终端”使用蓝牙。",
   "connect2.macBtTerminal": "打开“系统设置 → 隐私与安全性 → 蓝牙”，为“终端”打开开关。",
+  "connect2.macRepair":
+    "打开“系统设置 → 蓝牙”，忽略耳机，然后重新配对。这样 Mac 会重新读取耳机支持的功能。",
   "connect2.bridgeOtherChannel": "你的耳机有多个蓝牙通道。这一个没有成功，请让 Studio 尝试下一个。",
 
   "connect2.errNotSecure": "Studio 只能在安全页面上连接。请使用以 https 开头的地址打开。",
@@ -156,6 +160,8 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.errBridgeBlocked": "浏览器阻止了与这台 Mac 上 Bridge (127.0.0.1:47321) 的连接。",
   "connect2.errBridgeSilent": "Bridge 没有及时回应。",
   "connect2.errBridgeNoDevices": "macOS Bridge 正在运行，但没有找到已连接的 AirPods 复刻耳机。",
+  "connect2.bridgeNoEntry":
+    "有一台蓝牙音频设备已连接到这台 Mac，但 Bridge 无法与它通信。",
   "connect2.errBridgeOther": "macOS Bridge 找到了其他耳机，但没有找到之前连接的那一副。",
   "connect2.errCancelled": "连接已取消。",
   "connect2.errBleDropped": "低功耗蓝牙连接在建立过程中断开了。",

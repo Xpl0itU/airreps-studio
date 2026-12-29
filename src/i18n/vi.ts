@@ -165,7 +165,7 @@ export const VI: Dictionary = {
     "macOS Bridge v{version} đang chạy sẵn trên máy Mac này. Hãy kết nối qua đó.",
   "guide.bridgeUpdateTitle": "Cập nhật macOS Bridge",
   "guide.bridgeOutdated":
-    "Bridge trên máy Mac này là phiên bản cũ, v{version}. Phiên bản này có thể mở nhầm kênh Bluetooth. Phiên bản {latest} đã khắc phục điều đó.",
+    "Bridge trên máy Mac này là phiên bản cũ, v{version}. Phiên bản {latest} khắc phục các lỗi kết nối và cho biết lý do khi không tìm thấy tai nghe.",
   "guide.bridgeUpdateStep":
     "Mở cửa sổ Terminal đang chạy Bridge và bấm Ctrl+C để dừng. Sau đó dán lệnh này:",
   "guide.bridgeStep1":
@@ -203,7 +203,9 @@ export const VI: Dictionary = {
   "guide.androidPair":
     "Mở cài đặt Bluetooth của Android rồi ghép đôi hoặc kết nối tai nghe ở đó. Lấy cả hai tai nghe ra khỏi hộp sạc và chờ đến khi tai nghe hiện là “Đã kết nối”.",
   "guide.androidRepair":
-    "Xóa tai nghe khỏi cài đặt Bluetooth của Android rồi ghép đôi lại. Sau đó đóng trình duyệt và mở lại. Cách này cũng có ích khi danh sách vẫn trống.",
+    "Xóa tai nghe khỏi cài đặt Bluetooth của Android rồi ghép đôi lại. Khi đã ghép đôi xong, chạm “Ngắt kết nối” ở đó, đợi 5 giây rồi kết nối lại.",
+  "guide.androidRestart":
+    "Trình duyệt có thể không thấy tai nghe được ghép đôi trong lúc nó đang mở. Mở cài đặt Android, Ứng dụng, trình duyệt của bạn, rồi chạm “Buộc dừng”. Sau đó mở lại Studio. Chỉ đóng trình duyệt thì nhiều khi nó vẫn chạy.",
   "guide.androidOtherChip":
     "Đã kết nối trong cài đặt Bluetooth của Android mà danh sách vẫn trống? Vậy đó có thể là AirPods chính hãng, hoặc tai nghe dùng chip mà Studio không hỗ trợ. Điều này thường gặp ở tai nghe rep rất rẻ.",
   "guide.androidBleConnectSummary":
@@ -2359,6 +2361,10 @@ export const VI: Dictionary = {
     "Phiên bản gần nhất Studio cài cho tai nghe này là {name}, vào ngày {date}.",
   "fw.status.none": "Chưa có phiên bản AirReps cho tai nghe này",
   "fw.status.noneBody": "Studio chỉ cung cấp những phiên bản dành cho đúng mẫu tai nghe của bạn.",
+  "fw.status.noneAnywhere":
+    "Máy chủ của nhà sản xuất cũng không có bản cập nhật nào dành cho đúng tai nghe này. Bạn không thiếu gì cả: “Điều khiển” và “Âm thanh” vẫn hoạt động mà không cần cập nhật.",
+  "fw.status.boardUnknown":
+    "Tai nghe này dùng số phiên bản của một mẫu TigerBuilder nhưng không cho biết có bo mạch nào, trong khi tai nghe TigerBuilder đều cho biết. Firmware của mẫu đó có thể khiến tai nghe không dùng được nữa, nên Studio không đề xuất phiên bản nào.",
   "fw.status.noneBodyMaker":
     "Studio chỉ cung cấp những phiên bản dành cho đúng mẫu tai nghe của bạn. Nhà sản xuất có thể có bản cập nhật riêng. Hãy kiểm tra máy chủ của nhà sản xuất.",
   "fw.unread.title": "Studio không đọc được đây là mẫu tai nghe nào",
@@ -2612,7 +2618,7 @@ export const VI: Dictionary = {
   "fw.huilian.tuningUnsure":
     "Một lần cập nhật trước đó đã bị gián đoạn. Ở trạng thái này, bên tai nghe này không thể cho biết bản hiệu chỉnh từ nhà máy. Trình duyệt này có bản sao của một bản hiệu chỉnh từ nhà máy, nhưng không có gì cho thấy bản đó là của bên tai nghe này, nên Studio không dùng. Nếu bạn đã bắt đầu lần cập nhật đó trong trình duyệt khác hoặc trên máy tính khác, hãy hoàn tất ở đó. Nếu bạn hoàn tất ở đây, bên tai nghe này sẽ dùng bản hiệu chỉnh trong tệp.",
   "fw.huilian.onlyAsked":
-    "Tai nghe đang kết nối vẫn đang chờ một bản cập nhật. Studio đã yêu cầu bên này chờ, nhưng sau đó không ghi gì vào tai nghe. Đặt bên này vào hộp sạc trong vài giây để khởi động lại.",
+    "Tai nghe đang kết nối vẫn đang chờ một bản cập nhật. Studio đã yêu cầu bên này chờ, nhưng sau đó không ghi gì vào tai nghe. Để cả hai tai nghe ở ngoài hộp sạc và cài lại đúng phiên bản đó.",
   "fw.huilian.tuningNotThere":
     "Studio không tìm thấy bản hiệu chỉnh từ nhà máy trên tai nghe này. Tai nghe sẽ dùng bản hiệu chỉnh trong tệp.",
   "fw.huilian.dropTuning":
@@ -2759,7 +2765,7 @@ export const VI: Dictionary = {
   "fw.fail.halfBoth":
     "Cả hai tai nghe có thể không hoạt động cho đến khi cập nhật xong. Để cả hai tai nghe ở ngoài hộp sạc, kết nối lại rồi cài lại đúng phiên bản đó.",
   "fw.fail.updateMode":
-    "Lần này chưa ghi gì vào tai nghe. Bên tai nghe này có thể vẫn đang chờ một bản cập nhật. Đặt bên này vào hộp sạc trong vài giây để khởi động lại.",
+    "Lần này chưa ghi gì vào tai nghe. Bên tai nghe này có thể vẫn đang chờ một bản cập nhật. Để cả hai tai nghe ở ngoài hộp sạc và cài lại đúng phiên bản đó.",
   "fw.fail.unknown":
     "Studio không xác định được phiên bản mới đã được cài hay chưa. Kết nối lại để Studio đọc phiên bản.",
   "fw.fail.incomplete": "Cập nhật chưa hoàn tất. Phiên bản mới chưa được cài.",
@@ -2858,6 +2864,7 @@ export const VI: Dictionary = {
   "connect2.signSilent": "Đã mở được kết nối, nhưng không có gì phản hồi.",
   "connect2.signNoTbEntry":
     "Danh sách tai nghe TigerBuilder đã đóng mà chưa có tai nghe nào được chọn.",
+  "connect2.signOtherAiroha": "Trong một lần thử, có một chip Airoha phản hồi, nhưng không giống cách tai nghe TigerBuilder phản hồi.",
   "connect2.signNotListed":
     "Tai nghe không có trong danh sách của trình duyệt, kể cả sau khi bạn ghép đôi lại.",
   "connect2.signBridgeSilent": "Bridge đã kết nối được với tai nghe, nhưng không có gì phản hồi.",
@@ -2877,6 +2884,7 @@ export const VI: Dictionary = {
   "connect2.tPair": "Kết nối tai nghe trong cài đặt Bluetooth",
   "connect2.tRepair": "Xóa tai nghe khỏi Bluetooth rồi ghép đôi lại",
   "connect2.tOldDevices": "Xóa các thiết bị không dùng nữa",
+  "connect2.tRestart": "Buộc dừng trình duyệt",
   "connect2.tPick": "Chọn đúng mục",
   "connect2.tApps": "Đóng ứng dụng của nhà sản xuất trên điện thoại",
   "connect2.tBusy": "Đóng mọi thứ khác có thể đang dùng tai nghe",
@@ -2944,6 +2952,8 @@ export const VI: Dictionary = {
     "Bridge đang chạy, nhưng Bluetooth đang tắt hoặc macOS không cho Terminal dùng Bluetooth.",
   "connect2.macBtTerminal":
     "Mở Cài đặt hệ thống → Quyền riêng tư & Bảo mật → Bluetooth và bật quyền cho Terminal.",
+  "connect2.macRepair":
+    "Mở Cài đặt hệ thống → Bluetooth, xóa tai nghe rồi ghép đôi lại. Khi đó máy Mac sẽ hỏi lại tai nghe xem có những chức năng nào.",
   "connect2.bridgeOtherChannel":
     "Tai nghe của bạn có nhiều kênh Bluetooth. Kênh vừa rồi không dùng được, nên hãy để Studio thử kênh tiếp theo.",
   "connect2.errNotSecure":
@@ -2961,6 +2971,8 @@ export const VI: Dictionary = {
   "connect2.errBridgeSilent": "Bridge không phản hồi kịp thời.",
   "connect2.errBridgeNoDevices":
     "macOS Bridge đang chạy, nhưng không tìm thấy AirPods rep nào đang kết nối.",
+  "connect2.bridgeNoEntry":
+    "Có một thiết bị âm thanh Bluetooth đang kết nối với máy Mac này, nhưng Bridge không giao tiếp được với thiết bị đó.",
   "connect2.errBridgeOther":
     "macOS Bridge tìm thấy tai nghe khác, nhưng không tìm thấy tai nghe đã kết nối trước đó.",
   "connect2.errCancelled": "Đã hủy kết nối.",
@@ -3161,6 +3173,8 @@ export const VI: Dictionary = {
     "Tệp này không cho biết dành cho mẫu nào. Vì vậy, Studio không xác nhận được tệp này có phù hợp với tai nghe của bạn ({device}) hay không. Chưa ghi gì vào tai nghe.",
   "flash.model.wrong":
     "Firmware này dành cho mẫu khác ({file}). Tai nghe của bạn là {device}. Cài firmware này có thể khiến tai nghe không dùng được nữa. Chưa ghi gì vào tai nghe.",
+  "flash.model.borrowed":
+    "Tai nghe này dùng số phiên bản của mẫu khác và không cho biết có bo mạch nào. Cài tệp này có thể khiến tai nghe không dùng được nữa. Chưa ghi gì vào tai nghe.",
   "flash.model.wipesSounds":
     "Cài tệp này sẽ xóa âm báo và mọi âm thanh khác của tai nghe này, nên Studio không cài. Chưa ghi gì vào tai nghe.",
   "flash.maxLayout.checking":
@@ -3285,13 +3299,13 @@ export const VI: Dictionary = {
   "flash.hl.checkFailed.both":
     "Bản cập nhật trên tai nghe không qua được kiểm tra. Tai nghe có thể không khởi động bình thường cho đến khi cập nhật xong. Để cả hai tai nghe ở ngoài hộp sạc, kết nối lại rồi cài lại đúng tệp đó.",
   "flash.hl.notRestarted.left":
-    "Bản cập nhật đã được ghi vào tai nghe trái và đã qua kiểm tra, nhưng Studio không khởi động lại được bên này. Đặt bên này vào hộp sạc và đóng nắp trong 5 giây. Sau đó lấy ra, kết nối lại và kiểm tra phiên bản.",
+    "Bản cập nhật đã được ghi vào tai nghe trái và đã qua kiểm tra, nhưng Studio không khởi động lại được bên này. Bên này có thể không khởi động bình thường cho đến khi cập nhật xong. Để cả hai tai nghe ở ngoài hộp sạc, kết nối lại rồi cài lại đúng tệp đó.",
   "flash.hl.notRestarted.right":
-    "Bản cập nhật đã được ghi vào tai nghe phải và đã qua kiểm tra, nhưng Studio không khởi động lại được bên này. Đặt bên này vào hộp sạc và đóng nắp trong 5 giây. Sau đó lấy ra, kết nối lại và kiểm tra phiên bản.",
+    "Bản cập nhật đã được ghi vào tai nghe phải và đã qua kiểm tra, nhưng Studio không khởi động lại được bên này. Bên này có thể không khởi động bình thường cho đến khi cập nhật xong. Để cả hai tai nghe ở ngoài hộp sạc, kết nối lại rồi cài lại đúng tệp đó.",
   "flash.hl.notRestarted.connected":
-    "Bản cập nhật đã được ghi vào tai nghe đang kết nối và đã qua kiểm tra, nhưng Studio không khởi động lại được bên này. Đặt bên này vào hộp sạc và đóng nắp trong 5 giây. Sau đó lấy ra, kết nối lại và kiểm tra phiên bản.",
+    "Bản cập nhật đã được ghi vào tai nghe đang kết nối và đã qua kiểm tra, nhưng Studio không khởi động lại được bên này. Bên này có thể không khởi động bình thường cho đến khi cập nhật xong. Để cả hai tai nghe ở ngoài hộp sạc, kết nối lại rồi cài lại đúng tệp đó.",
   "flash.hl.notRestarted.both":
-    "Bản cập nhật đã được ghi vào cả hai tai nghe và đã qua kiểm tra, nhưng Studio không khởi động lại được tai nghe. Đặt cả hai tai nghe vào hộp sạc và đóng nắp trong 5 giây. Sau đó lấy cả hai ra, kết nối lại và kiểm tra phiên bản.",
+    "Bản cập nhật đã được ghi vào cả hai tai nghe và đã qua kiểm tra, nhưng Studio không khởi động lại được tai nghe. Tai nghe có thể không khởi động bình thường cho đến khi cập nhật xong. Để cả hai tai nghe ở ngoài hộp sạc, kết nối lại rồi cài lại đúng tệp đó.",
   "flash.hl.otherDevice":
     "Tai nghe cũng đang kết nối với một điện thoại hoặc máy tính khác nên không chấp nhận cập nhật. Chưa ghi gì vào tai nghe. Ngắt kết nối tai nghe trên thiết bị đó rồi thử lại.",
   "flash.hl.finishLow":
@@ -4449,28 +4463,32 @@ export const VI: Dictionary = {
   "lab.nod.savedFailed": "Không lưu được. Hãy nhấn lại “{button}”.",
   "lab.two.title": "Thử với hai thiết bị",
   "lab.two.intro":
-    "Dành cho những người chúng tôi đã nhờ trên GitHub. Tai nghe ghi lại cách iPhone và máy tính thay nhau dùng âm thanh, và có thể thử hai cách sửa. Hãy kết nối cả hai với tai nghe, đeo cả hai bên và giữ trang này mở cho đến khi bạn gửi kết quả.",
+    "Dành cho những người giúp chúng tôi thử nghiệm. Tai nghe ghi lại cách iPhone và máy tính thay nhau dùng âm thanh, và có thể thử ba cách sửa. Hãy kết nối cả hai với tai nghe, đeo cả hai bên và giữ trang này mở cho đến khi bạn gửi kết quả.",
   "lab.two.choose": "1. Chọn một lượt",
   "lab.two.chooseHelp":
     "Các bước giống nhau ở mọi lượt, chỉ cách hoạt động của tai nghe là khác. Nếu có ít thời gian, hãy làm lượt 1 và lượt 4.",
   "lab.two.round1": "Lượt 1: như v1.8.0",
-  "lab.two.round1Help": "Cả hai cách sửa đều tắt.",
-  "lab.two.round2": "Lượt 2: với cách sửa A",
+  "lab.two.round1Help": "Tất cả cách sửa đều tắt.",
+  "lab.two.round2": "Lượt 2: với cách sửa C",
   "lab.two.round2Help":
-    "Khi một thiết bị không còn báo là đang phát, tai nghe sẽ hỏi lại. Nhờ vậy tai nghe biết cần tạm dừng thiết bị nào.",
-  "lab.two.round3": "Lượt 3: với cách sửa B",
-  "lab.two.round3Help": "Khi một bên không có tiếng, tai nghe thử đưa âm thanh đến bên đó lần nữa.",
-  "lab.two.round4": "Lượt 4: với cả hai cách sửa",
-  "lab.two.round4Help": "Cả hai cách sửa đều bật.",
+    "Trước đây, nếu bạn nhấn phát trên một thiết bị chỉ vài giây sau khi nó tạm dừng, tai nghe không phản ứng. Với cách sửa này, âm thanh sẽ chuyển sang ngay.",
+  "lab.two.round3": "Lượt 3: với cách sửa C và D",
+  "lab.two.round3Help":
+    "Cách sửa D giúp video đã bị tai nghe tạm dừng không tự phát lại khi máy tính phát một âm báo ngắn.",
+  "lab.two.round4": "Lượt 4: với cả ba cách sửa",
+  "lab.two.round4Help":
+    "Với cách sửa A, khi một thiết bị không còn báo là đang phát, tai nghe sẽ hỏi lại. Nếu có thời gian, sau đó hãy giữ lượt này và dùng cả hai thiết bị như bình thường trong mười phút.",
   "lab.two.steps": "2. Làm ba bước này",
   "lab.two.step1":
     "Tắt rồi bật lại Bluetooth trên iPhone và trên máy tính. Khi cả hai đã kết nối lại với tai nghe, hãy kết nối cả Studio.",
   "lab.two.step2":
-    "Phát nhạc trên iPhone. Nhấn phát trên máy tính và chờ 5 giây. Sau đó nhấn phát trên iPhone và chờ 5 giây. Làm cả hai việc năm lần, để âm thanh chuyển mười lần.",
-  "lab.two.step3": "Phát nhạc trên iPhone. Cho máy tính phát ba âm báo hệ thống ngắn.",
+    "Phát nhạc trên iPhone. Nhấn phát trên máy tính và chờ 5 giây. Sau đó nhấn phát trên iPhone và chờ 5 giây. Làm cả hai việc năm lần, để âm thanh chuyển mười lần. Chỉ nhấn phát, đừng nhấn tạm dừng.",
+  "lab.two.step3":
+    "Phát video trên máy tính, rồi phát nhạc trên iPhone để tai nghe tạm dừng video. Sau đó cho máy tính phát ba âm báo hệ thống ngắn. Ở lượt 3 và 4, video sẽ vẫn tạm dừng và nhạc tiếp tục.",
   "lab.two.heard": "3. Sau mỗi lần chuyển, hãy cho biết điều gì đã xảy ra",
   "lab.two.heardHelp": "Nếu chỉ một bên có tiếng, hãy nhấn “{button}” ngay. Sau đó đừng chạm vào gì trong 10 giây.",
   "lab.two.heard.good": "Mọi thứ đều ổn",
+  "lab.two.heard.stayed": "Tôi đã nhấn phát nhưng âm thanh không chuyển",
   "lab.two.heard.noPause": "Thiết bị kia không tạm dừng",
   "lab.two.heard.late": "Âm thanh đến muộn",
   "lab.two.heard.gap": "Nhạc dừng một lát rồi phát tiếp",
@@ -4490,7 +4508,8 @@ export const VI: Dictionary = {
   "lab.two.sound": "Đang có âm thanh",
   "lab.two.otherEarbud": "Bên tai nghe kia theo",
   "lab.two.repairA": "Cách sửa A",
-  "lab.two.repairB": "Cách sửa B",
+  "lab.two.repairC": "Cách sửa C",
+  "lab.two.repairD": "Cách sửa D",
   "lab.two.apart":
     "Bên kia không được nối với thiết bị đang phát nên có thể không có tiếng. Nếu bạn chỉ nghe thấy một bên, hãy nhấn “{button}”.",
   "lab.two.others": "Tai nghe không ở lượt {round}. Hãy nhấn “{button}”.",
@@ -4786,7 +4805,7 @@ export const VI: Dictionary = {
     "Bạn đang dùng Chrome hoặc Edge rồi? Bấm biểu tượng bên cạnh địa chỉ trang và mở cài đặt trang web. Kiểm tra để chắc chắn Bluetooth và cổng nối tiếp không bị chặn. Sau đó tải lại trang.",
   "reports2.known.oldBridge.title": "Bridge trên máy Mac này là phiên bản cũ",
   "reports2.known.oldBridge.body":
-    "Các phiên bản cũ có thể mở nhầm kênh Bluetooth. Khi đó, tai nghe không phản hồi.",
+    "Các phiên bản cũ có thể mở nhầm kênh Bluetooth, hoặc không tìm thấy tai nghe mà không cho biết lý do.",
   "reports2.known.oldBridge.step": "Bấm nút bên dưới. Studio sẽ chỉ cho bạn cách thay Bridge cũ.",
   "reports2.known.bridgeEmpty.title": "Bridge không tìm thấy tai nghe nào trên máy Mac này",
   "reports2.known.bridgeEmpty.body":

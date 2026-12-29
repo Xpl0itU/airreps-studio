@@ -1,10 +1,11 @@
 /**
- * Two repairs to try in one test build: ULTRA v1.8T11 for Pro 2 V5.3 TB (S705). With two devices
- * connected the other one often isn't paused, or one earbud stays silent (#80, #84). The earbuds send a
- * line, `0D 44`, for every step, and the two repairs can be switched one by one while they run.
+ * Three repairs to try in one test build: ULTRA v1.8T12 for Pro 2 V5.3 TB (S705). With two devices
+ * connected the other one often isn't paused, or a press on play does nothing (#80, #84). The earbuds
+ * send a line, `0D 44`, for every step, and the repairs can be switched one by one while they run.
  *
- * v1.8T10 sent an earlier format of the line and had other changes behind the same commands. What it
- * measured is known, so Studio no longer has a page for it.
+ * v1.8T10 and v1.8T11 sent earlier formats of the line and had other changes behind the same commands.
+ * What they measured is known, so Studio no longer has a page for them. Repair A is the one of v1.8T11.
+ * Its repair B, for a silent earbud, never had anything to do and is gone. Its letter is not used again.
  *
  * How the commands are sent is in `testBuild.ts`. The switches are kept in RAM, and each earbud has its
  * own: in the case they are gone, and after a change of the main earbud those of the other one count.
@@ -12,21 +13,24 @@
 import { isTwoDevicesBuild, type TestBuild } from "./testBuild";
 
 /**
- * The two repairs. A: a device says that it plays only while it is asked to, and the original firmware
- * stops asking after one failure. With A it asks again. B: the other earbud is moved from device to
- * device only once, also when that fails. With B it is tried again.
+ * The repairs. A: a device says that it plays only while it is asked to, and the original firmware stops
+ * asking after one failure. With A it asks again. C: a device that was paused keeps its stream open for
+ * some seconds, and the original firmware ignores play on it in that time. With C it gets the sound.
+ * D: the original firmware tells a device it has paused to go on as soon as that one opens a stream, also
+ * for a notification sound. With D it doesn't.
  */
 export interface Switches {
   a: boolean;
-  b: boolean;
+  c: boolean;
+  d: boolean;
 }
 
 /** The four ways to do the test. The first is what v1.8.0 does. */
 export const ROUNDS = {
-  1: { a: false, b: false },
-  2: { a: true, b: false },
-  3: { a: false, b: true },
-  4: { a: true, b: true },
+  1: { a: false, c: false, d: false },
+  2: { a: false, c: true, d: false },
+  3: { a: false, c: true, d: true },
+  4: { a: true, c: true, d: true },
 } as const satisfies Record<number, Switches>;
 export type Round = keyof typeof ROUNDS;
 export const ROUND_IDS = [1, 2, 3, 4] as const satisfies readonly Round[];
@@ -34,9 +38,12 @@ export const ROUND_IDS = [1, 2, 3, 4] as const satisfies readonly Round[];
 /** Changes nothing, only asks for a line. */
 export const ASK_LINE = 0xd4;
 
-export const roundCommands = (round: Round): number[] => [ROUNDS[round].a ? 0xd1 : 0xd0, ROUNDS[round].b ? 0xd3 : 0xd2];
+export function roundCommands(round: Round): number[] {
+  const { a, c, d } = ROUNDS[round];
+  return [a ? 0xd1 : 0xd0, c ? 0xd3 : 0xd2, d ? 0xd6 : 0xd5];
+}
 
-export const sameSwitches = (x: Switches, y: Switches): boolean => x.a === y.a && x.b === y.b;
+export const sameSwitches = (x: Switches, y: Switches): boolean => x.a === y.a && x.c === y.c && x.d === y.d;
 
 const PLAYER = ["stopped", "playing", "paused", "unknown"] as const;
 export type Player = (typeof PLAYER)[number];
@@ -64,7 +71,7 @@ type LinkState = (typeof LINK_STATE)[number];
 
 const STEP = {
   opens: 1, closes: 2, says: 3, key: 4, getsSound: 5, otherEarbud: 6, link: 7, answer: 8,
-  asks: 9, answers: 10, noLink: 11,
+  asks: 9, answers: 10, noLink: 11, movesSound: 12,
 } as const;
 
 export interface TwoDevicesLine {
@@ -84,8 +91,8 @@ export interface TwoDevicesLine {
   switches: Switches;
 }
 
-const START = [0x0d, 0x44, 0x02];
-/** `0D 44 02` and 15 more. */
+const START = [0x0d, 0x44, 0x03];
+/** `0D 44 03` and 15 more. */
 export const LINE_BYTES = 18;
 /** The time in a line has 24 bits. */
 const TIME = 0xffffff;
@@ -114,7 +121,7 @@ export function parseTwoDevicesLine(payload: Uint8Array): TwoDevicesLine | null 
     productId: p[8] | (p[9] << 8),
     devices: [deviceState(p[10], p[13]), deviceState(p[11], p[13] >> 4), deviceState(p[12], p[14] >> 4)],
     hasSound: p[14] & 0x0f,
-    switches: { a: (p[15] & 1) !== 0, b: (p[15] & 2) !== 0 },
+    switches: { a: (p[15] & 1) !== 0, c: (p[15] & 2) !== 0, d: (p[15] & 4) !== 0 },
   };
 }
 
@@ -162,8 +169,8 @@ const NO_ANSWER = ["", "refused", "not supported", "no answer", "failed"];
 const ORDER = ["not known", "open", "asked for", "lost"];
 /** Why there is no link, by the bits of the byte: the first three when they are 0, the others when they are 1. */
 const NO_LINK = [
-  "wrong role", "other earbud not ready", "not encrypted",
-  "repair B asks again", "role is changing", "was refused", "other links are closing", "is being moved",
+  // The fourth was repair B in v1.8T11.
+  "wrong role", "other earbud not ready", "not encrypted", "bit 3", "role is changing", "was refused", "other links are closing", "is being moved",
 ];
 const LINK: Record<number, string> = { 4: "off", 5: "on its way", 6: "on" };
 const hex = (value: number, digits: number) => `0x${value.toString(16).toUpperCase().padStart(digits, "0")}`;
@@ -182,7 +189,8 @@ function stepInWords({ step, device, detail, productId }: TwoDevicesLine): strin
     case STEP.key:
       return `${who} is told: ${KEYS[detail] ?? hex(detail, 2)}`;
     case STEP.getsSound:
-      return `${who} gets the sound`;
+      // A detail means that the sound chip of an earbud could not go on and asked for a new start.
+      return `${who} gets the sound${detail ? ` again, asked for by the sound chip, buffer ${detail * 2} ms` : ""}`;
     case STEP.otherEarbud:
       return `other earbud is told: ${(detail & 0x0f) === 1 ? "stop" : "start"} ${who}, link ${link}`;
     case STEP.link:
@@ -204,13 +212,15 @@ function stepInWords({ step, device, detail, productId }: TwoDevicesLine): strin
       const why = NO_LINK.filter((_, bit) => ((detail ^ 7) >> bit) & 1).join(", ");
       return `no link to the other earbud, meant for ${who}: ${why || "no reason known"}`;
     }
+    case STEP.movesSound:
+      return `${who} is to get the sound, play was pressed on it, repair C`;
     default:
       return `step ${step}, ${who}, ${hex(detail, 2)}`;
   }
 }
 
 const onOff = (on: boolean) => (on ? "on" : "off");
-export const switchesInWords = ({ a, b }: Switches): string => `A ${onOff(a)}, B ${onOff(b)}`;
+export const switchesInWords = ({ a, c, d }: Switches): string => `A ${onOff(a)}, C ${onOff(c)}, D ${onOff(d)}`;
 
 /** A line in English, for whoever reads the measurement: the step, then the state the line itself gives. */
 export function lineInWords(line: TwoDevicesLine): string {

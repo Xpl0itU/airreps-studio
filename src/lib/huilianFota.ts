@@ -94,6 +94,11 @@ export const HUILIAN_INDEX_START_ADDRESS = 0x3000;
 export const HUILIAN_INDEX_READ_LENGTH = 200;
 export const HUILIAN_FLASH_READ_CHUNK_SIZE = 100;
 export const HUILIAN_SECTOR_SIZE = 0x1000;
+/**
+ * The updater erases from 0x4000 to 0x3000 plus the announced length, and does not check it.
+ * Below this the end lies before the start, and then it erases the whole chip.
+ */
+export const HUILIAN_MIN_OTA_REGION_BYTES = 0xd000;
 export const HUILIAN_SUPPORTED_CHIP_ID = "SL6801";
 
 const HUILIAN_IMMUTABLE_PARTITIONS = new Set(["FIRM", "OTAP", "PSMP"]);
@@ -1252,7 +1257,24 @@ function checkPartitionLock(
     const inFile = layoutOf(pkg.otaPosition, pkg.psmpPosition);
     return failed("flash.hl.layout.other", {}, `earbuds: ${inEarbuds}; file: ${inFile}`);
   }
+  const outside = outsideUpdaterRegion(pkg, live.otap.offset);
+  if (outside) return failed("flash.hl.layout.other", {}, outside);
   return passed("flash.hl.layout.ok", {}, `${pkg.flashSizeMb} MB, ${inEarbuds}`);
+}
+
+/**
+ * What the update would erase and write has to start at the partition index and end before the
+ * updater in the earbud (`otap`). Returns what is wrong with that, or null.
+ */
+function outsideUpdaterRegion(pkg: HuilianUpPackageInfo, otap: number): string | null {
+  const { indexPosition: start, transferRegionLength: length } = pkg;
+  const fits =
+    start === HUILIAN_INDEX_START_ADDRESS &&
+    length >= HUILIAN_MIN_OTA_REGION_BYTES &&
+    start + length <= otap;
+  return fits
+    ? null
+    : `${length} bytes from ${hexAddress(start)}, OTAP at ${hexAddress(otap)}`;
 }
 
 function checkProductMode(pkgMode: string, devMode: string): HuilianGate {
@@ -1868,7 +1890,7 @@ export function huilianEqRefusal(input: {
 }
 
 /**
- * How far an update got. A Huilian earbud has no room for a second copy: from the prepare
+ * How far an update got. A Huilian earbud has no room for a second copy: from the metadata
  * command on its old firmware may be damaged, and only the full update makes it whole again.
  */
 type HuilianWriteState = "untouched" | "partway" | "complete";
@@ -2005,6 +2027,9 @@ export async function flashHuilianOta(
       throw refusalError(gates.refusals[0]);
     }
   }
+  // Checked on every path, before the command that sends the earbud into its updater.
+  const outside = outsideUpdaterRegion(pkg, liveTable?.otap?.offset ?? pkg.otaPosition);
+  if (outside) throw refusalError(refusal("flash.hl.layout.other", {}, outside));
 
   let eqNotKept = preserveLiveEq2p
     ? huilianEqRefusal({ pkg, livePartitionTable: liveTable, inOtaMode: waiting })
@@ -2219,8 +2244,8 @@ export async function flashHuilianOta(
 
     throwIfAborted();
     if (eq2p) onEq2p?.(eq2p, earbud);
-    // This command may already erase, so from here on the old firmware is no longer safe.
-    written = "partway";
+    // Nothing is erased yet: the updater only acknowledges this, and an earbud that is still on
+    // its way into it does not answer at all.
     const prepResp = await sendWithRetry(
       () => buildHuilianOtaControlFrame(HUILIAN_OTA_CMD.PREPARE, activeSide),
       HUILIAN_OTA_CMD.PREPARE,
@@ -2229,6 +2254,9 @@ export async function flashHuilianOta(
     if (prepResp.status !== 0x00) {
       throw stopped("refused", `55 AA 81: ${hexStatus(prepResp.status)}`);
     }
+
+    // Before the report too: who keeps a note of it takes the earbud for half-written from there on.
+    throwIfAborted();
 
     // Stage 3: Send CRC-16/CCITT + length metadata (`55 AA 82`)
     emit({
@@ -2241,6 +2269,9 @@ export async function flashHuilianOta(
       ),
     });
 
+    throwIfAborted();
+    // This command erases, so from here on the old firmware is no longer safe.
+    written = "partway";
     const metaResp = await sendWithRetry(
       () =>
         buildHuilianOtaMetadataFrame(
@@ -2419,7 +2450,10 @@ export async function buildDemoHuilianUpPackage(
   const firmOffset = indexPosition + indexLength;
   const toneOffset = firmOffset + firmwareLen;
   const eqOffset = toneOffset + toneLen;
-  const otapOffset = opts.otaPosition ?? eqOffset + eqLen;
+  // The small demo firmware is padded out to the smallest region that an update may announce.
+  const otapOffset =
+    opts.otaPosition ??
+    Math.max(eqOffset + eqLen, HUILIAN_INDEX_START_ADDRESS + HUILIAN_MIN_OTA_REGION_BYTES);
   const psmpOffset = opts.psmpPosition ?? (otapOffset >= 0x100000 ? 0x1fc000 : 0xfc000);
   const bodyLength = otapOffset + otapLen;
 

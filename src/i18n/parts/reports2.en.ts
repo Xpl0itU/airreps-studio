@@ -55,7 +55,7 @@ export const REPORTS2_EN = {
 
   "reports2.known.oldBridge.title": "The Bridge on this Mac is an old version",
   "reports2.known.oldBridge.body":
-    "Old versions can open the wrong Bluetooth channel. The earbuds then don’t answer.",
+    "Old versions can open the wrong Bluetooth channel, or find no earbuds and don’t say why.",
   "reports2.known.oldBridge.step":
     "Press the button below. Studio shows you how to replace the Bridge.",
 

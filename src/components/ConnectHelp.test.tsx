@@ -9,7 +9,7 @@ import { MESSAGES } from "../testing/messages";
 import { BridgeUpdateView } from "./ConnectHelp";
 import { ConnectPanel } from "./ConnectPanel";
 
-const BRIDGE_DOWNLOAD = "releases/download/v1.14.1/airreps-macos-bridge";
+const BRIDGE_DOWNLOAD = "releases/download/bridge-v1.15.0/airreps-macos-bridge";
 const CHROME = "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36";
 const NAV = {
   mac: {
@@ -172,7 +172,7 @@ describe("connect failure guidance", () => {
         </I18nProvider>,
       );
       expect(html).toContain("v1.12.3");
-      expect(html).toContain("v1.14.1");
+      expect(html).toContain("1.15.0");
       expect(html).toContain(stop);
       expect(html).toContain(BRIDGE_DOWNLOAD);
     }

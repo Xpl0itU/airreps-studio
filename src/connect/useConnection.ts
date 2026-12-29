@@ -242,12 +242,12 @@ export function useConnection(host: ConnectionHost) {
   const bridgeSeen = useRef<{ devices: BridgeDeviceInfo[]; tried: string[] }>({ devices: [], tried: [] });
 
   const pickBridgeEntry = useCallback(async (connectTimeoutMs: number | undefined, signal: AbortSignal, back?: BridgeDeviceInfo) => {
-    const probe = await probeLocalBridge({ connectTimeoutMs, signal });
+    const probe = await probeLocalBridge({ connectTimeoutMs, signal, ask: true });
     reportLog.noteBridgeDevices(probe.devices);
-    reportLog.event("connect.bridge-list", describeBridgeProbe(probe.version, probe.devices));
+    reportLog.event("connect.bridge-list", describeBridgeProbe(probe));
     setBridgeDetected({ version: probe.version, deviceCount: probe.devices.length });
     bridgeSeen.current = { devices: probe.devices, tried: [] };
-    if (probe.devices.length === 0) throw noBridgeDevices(probe.bluetooth);
+    if (probe.devices.length === 0) throw noBridgeDevices(probe);
     if (!back) return bestEntry(probe.devices, knownRef.current?.bridgeEntry);
     // The Bridge only lists what is connected to this Mac, so these may be missing while others are there.
     const again = sameEntry(probe.devices, back);
@@ -293,6 +293,7 @@ export function useConnection(host: ConnectionHost) {
           ...(tbOnly ? { tbOnly } : {}),
           ...(timedOut ? { timedOut } : {}),
           ...(trace.echo ? { echo: true } : {}),
+          ...(trace.otherAiroha ? { otherAiroha: true } : {}),
         });
         reportLog.event("connect.so-far", describeJournal(readJournal()));
       }

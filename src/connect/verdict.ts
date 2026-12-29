@@ -4,8 +4,11 @@ import type { Attempt, Journal } from "./journal";
 /** Closing a list this fast says nothing about what was in it. */
 const LOOKED_MS = 1_500;
 
-/** On Windows another device can empty the whole list, so that step has to be done as well. */
-const PAIRED_AGAIN: readonly MessageKey[] = ["guide.winOthers", "guide.linuxRepair", "guide.androidRepair"];
+/**
+ * The last of the steps for a list without the earbuds. On Windows another device can empty the whole
+ * list, and on Android the browser can miss a new pair until it starts again.
+ */
+const PAIRED_AGAIN: readonly MessageKey[] = ["guide.winOthers", "guide.linuxRepair", "guide.androidRestart"];
 const APPS_CLOSED: readonly MessageKey[] = ["guide.stepCloseApps", "guide.phoneCloseApps"];
 
 const did = (j: Journal, steps: readonly MessageKey[]) => steps.some((k) => j.tried.includes(k));
@@ -39,6 +42,11 @@ const SIGNS: ReadonlyArray<{ key: MessageKey; notOnMac?: true; seen(j: Journal):
       j.attempts.some((a) => a.reason === "picker-dismissed" && a.tbOnly === true && a.ms >= LOOKED_MS),
   },
   {
+    // HR earbuds have an Airoha chip as well, so this is no verdict without the other entry.
+    key: "connect2.signOtherAiroha",
+    seen: (j) => j.attempts.some((a) => a.otherAiroha === true),
+  },
+  {
     key: "connect2.signNotListed",
     seen: (j) =>
       j.attempts.some((a) => a.transport === "webserial" && a.reason === "picker-dismissed") &&
@@ -47,11 +55,14 @@ const SIGNS: ReadonlyArray<{ key: MessageKey; notOnMac?: true; seen(j: Journal):
   },
   {
     key: "connect2.signBridgeSilent",
-    seen: (j) => staysSilent(j, (a) => a.transport === "bridge" && a.reason === "handshake" && !a.echo),
+    seen: (j) =>
+      staysSilent(j, (a) => a.transport === "bridge" && a.reason === "handshake" && !a.echo && !a.otherAiroha),
   },
   {
     key: "connect2.signBridgeEmpty",
-    seen: (j) => j.attempts.some((a) => a.reason === "bridge-no-devices") && did(j, ["guide.bridgeNoDevicesStep"]),
+    seen: (j) =>
+      j.attempts.some((a) => a.reason === "bridge-no-devices" || a.reason === "bridge-no-entry") &&
+      did(j, ["guide.bridgeNoDevicesStep"]),
   },
   {
     key: "connect2.signNoService",

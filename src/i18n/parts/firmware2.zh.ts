@@ -34,6 +34,10 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
   "fw.status.lastInstalled": "Studio 上次于 {date} 为这副耳机安装了 {name}。",
   "fw.status.none": "这副耳机还没有 AirReps 版本",
   "fw.status.noneBody": "Studio 只提供专为你的型号制作的版本。",
+  "fw.status.noneAnywhere":
+    "厂商服务器上也没有专为这款耳机提供的更新。你不会因此缺少什么：“控制”和“声音”无需更新即可使用。",
+  "fw.status.boardUnknown":
+    "这副耳机使用的是某个 TigerBuilder 型号的版本号，但没有说明自己用的是哪种主板，而 TigerBuilder 耳机都会说明。那个型号的固件可能导致这副耳机无法使用，所以 Studio 不提供任何版本。",
   "fw.status.noneBodyMaker": "Studio 只提供专为你的型号制作的版本。厂商可能有自己的更新。请查询厂商服务器。",
   "fw.unread.title": "Studio 无法读取耳机的型号",
   "fw.unread.body": "Studio 从耳机上的版本判断型号。没有读到版本时，Studio 不推荐任何版本。",
@@ -249,7 +253,7 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
     "之前的更新中断了。在这种状态下，耳机无法报告自己的出厂声音校准，此浏览器中也没有保存副本。如果那次更新是在其他浏览器或电脑上开始的，请在那里完成。如果在这里完成，耳机会使用文件中的校准。",
   "fw.huilian.tuningUnsure":
     "之前的更新中断了。在这种状态下，耳机无法报告自己的出厂声音校准。此浏览器中保存了一份出厂声音校准，但无法确定它来自这只耳机，因此 Studio 不会使用它。如果那次更新是在其他浏览器或电脑上开始的，请在那里完成。如果在这里完成，耳机会使用文件中的校准。",
-  "fw.huilian.onlyAsked": "当前连接的耳机仍在等待更新。Studio 向它发出了更新指令，但之后没有写入任何内容。放入充电盒几秒钟，它就会重启。",
+  "fw.huilian.onlyAsked": "当前连接的耳机仍在等待更新。Studio 向它发出了更新指令，但之后没有写入任何内容。请将两只耳机放在充电盒外，然后再次安装同一版本。",
   "fw.huilian.tuningNotThere": "Studio 在这副耳机上没有找到出厂声音校准。它们会使用文件中的校准。",
   "fw.huilian.dropTuning": "我了解这只耳机的出厂声音校准已无法读取，它将使用文件中的校准。",
   "fw.bluetrum.notAsked": "Studio 还没有询问耳机。",
@@ -372,7 +376,7 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
   "fw.fail.halfLeft": "在更新完成之前，左耳机可能无法使用。请将它放在充电盒外，重新连接，然后在它上面安装同一版本。",
   "fw.fail.halfRight": "在更新完成之前，右耳机可能无法使用。请将它放在充电盒外，重新连接，然后在它上面安装同一版本。",
   "fw.fail.halfBoth": "在更新完成之前，两只耳机都可能无法使用。请将两只耳机放在充电盒外，重新连接，然后安装同一版本。",
-  "fw.fail.updateMode": "这次没有写入任何内容。这只耳机可能仍在等待更新。放入充电盒几秒钟，它就会重启。",
+  "fw.fail.updateMode": "这次没有写入任何内容。这只耳机可能仍在等待更新。请将两只耳机放在充电盒外，然后再次安装同一版本。",
   "fw.fail.unknown": "Studio 无法判断新版本是否已安装。请重新连接，Studio 会读取版本。",
   "fw.fail.incomplete": "更新没有完成。新版本没有安装。",
   "fw.fail.oneOfTwo": "其中一只可能已经在运行新版本。两只需要相同的版本才能一起工作，因此请再次安装此版本。",

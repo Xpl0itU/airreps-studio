@@ -335,6 +335,8 @@ describe("search", () => {
     expect(found("SÍRI")).toContain("siri");
     expect(found("delay", "zh")).toContain("soundDelay");
     expect(found("降噪", "zh")).toContain("noise");
+    // The title holds a mark where the long word may break.
+    expect(found("Konversationserkennung", "de")[0]).toBe("conversation");
   });
 
   it("does not find a setting by the middle of a word people use for it", async () => {

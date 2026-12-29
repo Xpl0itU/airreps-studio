@@ -105,6 +105,12 @@ body::before {
     outline-offset: 2px;
     border-radius: 8px;
   }
+
+  /* Windows draws the open list of a select on white unless its choices bring their own ground. */
+  option {
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
 }
 
 /* A page heading or a dialog takes the focus when it opens. Neither is a control. */
@@ -329,10 +335,6 @@ h1:focus-visible,
   select.input:disabled {
     opacity: 0.55;
     cursor: progress;
-  }
-  select.input option {
-    background: #1c1c1c;
-    color: var(--color-ink);
   }
   textarea.input {
     height: auto;
@@ -1482,10 +1484,6 @@ h1:focus-visible,
   }
   .wrap-select select[aria-busy="true"] {
     cursor: progress;
-  }
-  .wrap-select option {
-    background: #1c1c1c;
-    color: var(--color-ink);
   }
   @media (hover: hover) {
     .wrap-select:hover:not([data-disabled]) {

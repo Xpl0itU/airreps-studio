@@ -12,9 +12,13 @@ describe("describeBridgeProbe", () => {
       { ...base, id: "rfcomm:02-00-00-00-00-01:3:spp", mode: "rfcomm", protocol: "spp", channel: 3, address: "02-00-00-00-00-01" },
       { ...base, id: "ble:0", mode: "ble", protocol: "airoha", channel: null, address: null },
     ];
-    const text = describeBridgeProbe("1.10.4", devices);
+    const old = { bluetooth: "unknown", away: 0, noEntry: 0 } as const;
+    const text = describeBridgeProbe({ ...old, version: "1.10.4", devices });
     expect(text).toBe("v1.10.4, entries: rfcomm spp ch 3; ble airoha");
-    expect(describeBridgeProbe("1.14.1", [])).toBe("v1.14.1, entries: none");
+    expect(describeBridgeProbe({ ...old, version: "1.14.1", devices: [] })).toBe("v1.14.1, entries: none");
+    expect(describeBridgeProbe({ version: "1.15.0", devices: [], bluetooth: "on", away: 1, noEntry: 0 })).toBe(
+      "v1.15.0, entries: none, Bluetooth on, 1 paired elsewhere, 0 connected without an entry",
+    );
   });
 });
 

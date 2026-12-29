@@ -187,6 +187,9 @@ const askedOf = (all: Asked[], pair: PairId, now: number) =>
 export const askedEarbud = (pair: PairId, now = Date.now()): WhichEarbud | null =>
   askedOf(askedOnes(now), pair, now)?.which ?? null;
 
+/** Any earbud waits in its updater because Studio told it to. The case does not get it out of there. */
+export const anyAsked = (now = Date.now()): boolean => askedOnes(now).some((a) => !isDemo(a.pair));
+
 function noteAsked(pair: PairId, which: WhichEarbud | null): void {
   const at = Date.now();
   const all = askedOnes(at);

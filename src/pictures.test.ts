@@ -32,6 +32,7 @@ describe("pictures", () => {
   it("carries no sounds that nobody can play", () => {
     const code = sources.map((file) => fs.readFileSync(file, "utf8")).join("\n");
     const unused = (fs.readdirSync("public/chimes", { recursive: true }) as string[])
+      .map((f) => f.replaceAll("\\", "/"))
       .filter((f) => f.endsWith(".mp3"))
       .filter((f) => !code.includes(f.startsWith("ultra-v170") ? path.basename(f) : `chimes/${f}`));
     expect(unused).toEqual([]);

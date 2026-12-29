@@ -168,7 +168,7 @@ export const ES: Dictionary = {
     "El macOS Bridge v{version} ya se está ejecutando en tu Mac. Conecta los auriculares a través de él.",
   "guide.bridgeUpdateTitle": "Actualiza el macOS Bridge",
   "guide.bridgeOutdated":
-    "El Bridge de tu Mac es una versión antigua, la v{version}. Puede abrir el canal Bluetooth equivocado. La versión {latest} lo corrige.",
+    "El Bridge de tu Mac es una versión antigua, la v{version}. La versión {latest} corrige problemas de conexión y dice por qué cuando no encuentra auriculares.",
   "guide.bridgeUpdateStep":
     "Ve a la ventana de Terminal donde se está ejecutando y pulsa Ctrl+C para detenerlo. Luego pega este comando:",
   "guide.bridgeStep1":
@@ -206,7 +206,9 @@ export const ES: Dictionary = {
   "guide.androidPair":
     "Abre los ajustes de Bluetooth de Android y empareja o conecta ahí los auriculares. Saca los dos auriculares del estuche y espera hasta que aparezcan como “Conectado”.",
   "guide.androidRepair":
-    "Olvida los auriculares en los ajustes de Bluetooth de Android y vuelve a emparejarlos. Luego cierra el navegador y ábrelo de nuevo. Esto también ayuda cuando la lista se queda vacía.",
+    "Olvida los auriculares en los ajustes de Bluetooth de Android y vuelve a emparejarlos. Cuando estén emparejados, toca allí “Desconectar”, espera 5 segundos y conéctalos otra vez.",
+  "guide.androidRestart":
+    "Si los auriculares se emparejaron con el navegador abierto, puede que no los vea. Abre los ajustes de Android, Aplicaciones, tu navegador, y toca “Forzar detención”. Luego abre Studio de nuevo. Con solo cerrar el navegador muchas veces no se detiene.",
   "guide.androidOtherChip":
     "¿Están conectados en los ajustes de Bluetooth de Android y la lista sigue vacía? Entonces puede que sean unos AirPods de Apple, o que usen un chip que Studio no admite. Eso es habitual en réplicas muy baratas.",
   "guide.androidBleConnectSummary":
@@ -2431,6 +2433,10 @@ export const ES: Dictionary = {
     "La última versión que Studio instaló en estos auriculares fue {name}, el {date}.",
   "fw.status.none": "Todavía no hay ninguna versión de AirReps para estos auriculares",
   "fw.status.noneBody": "Studio solo ofrece versiones hechas exactamente para tu modelo.",
+  "fw.status.noneAnywhere":
+    "El servidor del fabricante tampoco tiene una actualización para exactamente estos auriculares. No te falta nada: “Controles” y “Sonido” funcionan sin ella.",
+  "fw.status.boardUnknown":
+    "Estos auriculares usan el número de versión de un modelo TigerBuilder, pero no dicen qué placa tienen. Los auriculares TigerBuilder sí lo dicen. El firmware de ese modelo podría dejarlos inservibles, así que Studio no ofrece ninguno.",
   "fw.status.noneBodyMaker":
     "Studio solo ofrece versiones hechas exactamente para tu modelo. Puede que el fabricante tenga una actualización propia. Consulta el servidor del fabricante.",
   "fw.unread.title": "Studio no pudo leer qué modelo es",
@@ -2689,7 +2695,7 @@ export const ES: Dictionary = {
   "fw.huilian.tuningUnsure":
     "Una actualización anterior se interrumpió. En este estado, el auricular no puede indicar su calibración de fábrica. Este navegador tiene una copia de una calibración de fábrica, pero nada demuestra que sea de este auricular, así que Studio no la usa. Si empezaste esa actualización en otro navegador o en otra computadora, termínala allí. Si la terminas aquí, el auricular usará la calibración del archivo.",
   "fw.huilian.onlyAsked":
-    "El auricular conectado todavía está esperando una actualización. Studio le indicó que la esperara, pero después no escribió nada. Si lo pones unos segundos en el estuche, se reinicia.",
+    "El auricular conectado todavía está esperando una actualización. Studio le indicó que la esperara, pero después no escribió nada. Deja los dos auriculares fuera del estuche e instala otra vez la misma versión.",
   "fw.huilian.tuningNotThere":
     "Studio no encontró ninguna calibración de fábrica en estos auriculares. Usan la calibración del archivo.",
   "fw.huilian.dropTuning":
@@ -2839,7 +2845,7 @@ export const ES: Dictionary = {
   "fw.fail.halfBoth":
     "Puede que tus auriculares no funcionen hasta que termine la actualización. Deja los dos fuera del estuche, vuelve a conectarlos e instala la misma versión.",
   "fw.fail.updateMode":
-    "Esta vez no se escribió nada. Puede que el auricular todavía esté esperando una actualización. Si lo pones unos segundos en el estuche, se reinicia.",
+    "Esta vez no se escribió nada. Puede que el auricular todavía esté esperando una actualización. Deja los dos auriculares fuera del estuche e instala otra vez la misma versión.",
   "fw.fail.unknown":
     "Studio no puede saber si se instaló la versión nueva. Vuelve a conectarlos y Studio leerá la versión.",
   "fw.fail.incomplete": "La actualización no está completa. La versión nueva no está instalada.",
@@ -2939,6 +2945,7 @@ export const ES: Dictionary = {
     "Para confirmarlo, consulta la página de la tienda. Puede que indique el chip, por ejemplo TB o Huilian. Los AirPods de Apple tampoco funcionan con Studio.",
   "connect2.signSilent": "La conexión se abrió, pero no hubo respuesta.",
   "connect2.signNoTbEntry": "La lista de auriculares TigerBuilder se cerró sin elegir nada.",
+  "connect2.signOtherAiroha": "En uno de los intentos respondió un chip Airoha, pero no como lo hacen los auriculares TigerBuilder.",
   "connect2.signNotListed":
     "No estaban en la lista del navegador, ni siquiera después de volver a emparejarlos.",
   "connect2.signBridgeSilent": "El Bridge se conectó a los auriculares, pero no hubo respuesta.",
@@ -2959,6 +2966,7 @@ export const ES: Dictionary = {
   "connect2.tPair": "Conéctalos en los ajustes de Bluetooth",
   "connect2.tRepair": "Olvídalos y vuelve a emparejarlos",
   "connect2.tOldDevices": "Quita los dispositivos que ya no usas",
+  "connect2.tRestart": "Fuerza la detención del navegador",
   "connect2.tPick": "Elige la entrada correcta",
   "connect2.tApps": "Cierra la app del fabricante en tu teléfono",
   "connect2.tBusy": "Cierra todo lo demás que pueda estar usándolos",
@@ -3027,6 +3035,8 @@ export const ES: Dictionary = {
     "El Bridge se está ejecutando, pero el Bluetooth está desactivado o macOS no deja que Terminal lo use.",
   "connect2.macBtTerminal":
     "Abre Ajustes (o Configuración) del Sistema → Privacidad y seguridad → Bluetooth, y activa Terminal.",
+  "connect2.macRepair":
+    "Abre Ajustes (o Configuración) del Sistema → Bluetooth, olvida los auriculares y vuelve a emparejarlos. Así tu Mac les pregunta de nuevo qué pueden hacer.",
   "connect2.bridgeOtherChannel":
     "Tus auriculares tienen más de un canal Bluetooth. Este no funcionó, así que deja que Studio pruebe el siguiente.",
   "connect2.errNotSecure":
@@ -3045,6 +3055,8 @@ export const ES: Dictionary = {
   "connect2.errBridgeSilent": "El Bridge no respondió a tiempo.",
   "connect2.errBridgeNoDevices":
     "El macOS Bridge se está ejecutando, pero no se encontraron réplicas de AirPods conectadas.",
+  "connect2.bridgeNoEntry":
+    "Hay un dispositivo de audio Bluetooth conectado a tu Mac, pero el Bridge no puede comunicarse con él.",
   "connect2.errBridgeOther":
     "El macOS Bridge encontró otros auriculares, pero no los que estaban conectados antes.",
   "connect2.errCancelled": "Se canceló la conexión.",
@@ -3263,6 +3275,8 @@ export const ES: Dictionary = {
     "Este archivo no indica para qué modelo es. Por eso, Studio no puede confirmar que sea adecuado para tus auriculares ({device}). No se escribió nada.",
   "flash.model.wrong":
     "Este firmware es para otro modelo ({file}). Tus auriculares son {device}. Instalarlo podría dejarlos inservibles. No se escribió nada.",
+  "flash.model.borrowed":
+    "Estos auriculares usan el número de versión de otro modelo y no dicen qué placa tienen. Instalar este archivo podría dejarlos inservibles. No se escribió nada.",
   "flash.model.wipesSounds":
     "Instalar este archivo borra los tonos de aviso y todos los demás sonidos de estos auriculares, así que Studio no lo instala. No se escribió nada.",
   "flash.maxLayout.checking":
@@ -3387,13 +3401,13 @@ export const ES: Dictionary = {
   "flash.hl.checkFailed.both":
     "La copia en los auriculares no superó la comprobación. Puede que los auriculares no arranquen con normalidad hasta que termine la actualización. Deja los dos fuera del estuche, vuelve a conectarlos e instala otra vez el mismo archivo.",
   "flash.hl.notRestarted.left":
-    "La actualización está en el auricular izquierdo y superó la comprobación, pero Studio no pudo reiniciarlo. Ponlo en el estuche y cierra la tapa durante 5 segundos. Luego sácalo, vuelve a conectarlo y comprueba la versión.",
+    "La actualización está en el auricular izquierdo y superó la comprobación, pero Studio no pudo reiniciarlo. Puede que este auricular no arranque con normalidad hasta que termine la actualización. Deja los dos auriculares fuera del estuche, vuelve a conectarlos e instala otra vez el mismo archivo.",
   "flash.hl.notRestarted.right":
-    "La actualización está en el auricular derecho y superó la comprobación, pero Studio no pudo reiniciarlo. Ponlo en el estuche y cierra la tapa durante 5 segundos. Luego sácalo, vuelve a conectarlo y comprueba la versión.",
+    "La actualización está en el auricular derecho y superó la comprobación, pero Studio no pudo reiniciarlo. Puede que este auricular no arranque con normalidad hasta que termine la actualización. Deja los dos auriculares fuera del estuche, vuelve a conectarlos e instala otra vez el mismo archivo.",
   "flash.hl.notRestarted.connected":
-    "La actualización está en el auricular conectado y superó la comprobación, pero Studio no pudo reiniciarlo. Ponlo en el estuche y cierra la tapa durante 5 segundos. Luego sácalo, vuelve a conectarlo y comprueba la versión.",
+    "La actualización está en el auricular conectado y superó la comprobación, pero Studio no pudo reiniciarlo. Puede que este auricular no arranque con normalidad hasta que termine la actualización. Deja los dos auriculares fuera del estuche, vuelve a conectarlos e instala otra vez el mismo archivo.",
   "flash.hl.notRestarted.both":
-    "La actualización está en los dos auriculares y superó la comprobación, pero Studio no pudo reiniciarlos. Pon los dos en el estuche y cierra la tapa durante 5 segundos. Luego sácalos, vuelve a conectarlos y comprueba la versión.",
+    "La actualización está en los dos auriculares y superó la comprobación, pero Studio no pudo reiniciarlos. Puede que los auriculares no arranquen con normalidad hasta que termine la actualización. Deja los dos fuera del estuche, vuelve a conectarlos e instala otra vez el mismo archivo.",
   "flash.hl.otherDevice":
     "Los auriculares también están conectados a otro teléfono u otra computadora, así que no aceptan ninguna actualización. No se escribió nada. Desconéctalos de ese dispositivo e inténtalo de nuevo.",
   "flash.hl.finishLow":
@@ -4566,30 +4580,33 @@ export const ES: Dictionary = {
   "lab.nod.savedFailed": "No se ha podido guardar. Pulsa “{button}” otra vez.",
   "lab.two.title": "Prueba con dos dispositivos",
   "lab.two.intro":
-    "Para quienes nos ayudan porque se lo pedimos en GitHub. Los auriculares registran cómo se turnan el sonido tu iPhone y tu computadora, y pueden probar dos arreglos. Conecta los dos a los auriculares, ponte ambos auriculares y deja esta página abierta hasta que hayas enviado el resultado.",
+    "Para quienes nos ayudan a probar. Los auriculares registran cómo se turnan el sonido tu iPhone y tu computadora, y pueden probar tres arreglos. Conecta los dos a los auriculares, ponte ambos auriculares y deja esta página abierta hasta que hayas enviado el resultado.",
   "lab.two.choose": "1. Elige una ronda",
   "lab.two.chooseHelp":
     "Los pasos son iguales en todas las rondas, solo cambia cómo se comportan los auriculares. Si tienes poco tiempo, haz las rondas 1 y 4.",
   "lab.two.round1": "Ronda 1: como en la v1.8.0",
-  "lab.two.round1Help": "Los dos arreglos están desactivados.",
-  "lab.two.round2": "Ronda 2: con el arreglo A",
+  "lab.two.round1Help": "Todos los arreglos están desactivados.",
+  "lab.two.round2": "Ronda 2: con el arreglo C",
   "lab.two.round2Help":
-    "Cuando un dispositivo deja de avisar a los auriculares de que está reproduciendo, se lo preguntan de nuevo. Así saben cuál deben pausar.",
-  "lab.two.round3": "Ronda 3: con el arreglo B",
+    "Hasta ahora los auriculares no hacían caso si pulsabas reproducir en un dispositivo pocos segundos después de que se pausara. Con este arreglo el sonido debería cambiar enseguida.",
+  "lab.two.round3": "Ronda 3: con los arreglos C y D",
   "lab.two.round3Help":
-    "Cuando un auricular se queda en silencio, los auriculares intentan otra vez llevarle el sonido.",
-  "lab.two.round4": "Ronda 4: con los dos arreglos",
-  "lab.two.round4Help": "Los dos arreglos están activados.",
+    "El arreglo D evita que un video que los auriculares han pausado empiece otra vez cuando la computadora emite un sonido corto.",
+  "lab.two.round4": "Ronda 4: con los tres arreglos",
+  "lab.two.round4Help":
+    "Con el arreglo A, los auriculares preguntan de nuevo cuando un dispositivo deja de avisarles de que está reproduciendo. Si tienes tiempo, deja después esta ronda activada y usa los dos dispositivos como siempre durante diez minutos.",
   "lab.two.steps": "2. Haz estos tres pasos",
   "lab.two.step1":
     "Desactiva y vuelve a activar el Bluetooth en el iPhone y en la computadora. Cuando los dos estén conectados de nuevo a los auriculares, conecta también Studio.",
   "lab.two.step2":
-    "Pon música en el iPhone. Pulsa reproducir en la computadora y espera 5 segundos. Luego pulsa reproducir en el iPhone y espera 5 segundos. Haz las dos cosas cinco veces, para que el sonido cambie diez veces.",
-  "lab.two.step3": "Pon música en el iPhone. Haz que la computadora emita tres sonidos cortos del sistema.",
+    "Pon música en el iPhone. Pulsa reproducir en la computadora y espera 5 segundos. Luego pulsa reproducir en el iPhone y espera 5 segundos. Haz las dos cosas cinco veces, para que el sonido cambie diez veces. Pulsa solo reproducir, nunca pausa.",
+  "lab.two.step3":
+    "Pon un video en la computadora y luego música en el iPhone, para que los auriculares pausen el video. Ahora haz que la computadora emita tres sonidos cortos del sistema. En las rondas 3 y 4 el video debería seguir en pausa y la música continuar.",
   "lab.two.heard": "3. Después de cada cambio, di qué pasó",
   "lab.two.heardHelp":
     "Si solo suena un auricular, pulsa “{button}” enseguida. Después no toques nada durante 10 segundos.",
   "lab.two.heard.good": "Todo bien",
+  "lab.two.heard.stayed": "Pulsé reproducir, pero el sonido no cambió",
   "lab.two.heard.noPause": "El otro dispositivo no se pausó",
   "lab.two.heard.late": "El sonido llegó tarde",
   "lab.two.heard.gap": "La música se paró un momento y luego siguió",
@@ -4609,7 +4626,8 @@ export const ES: Dictionary = {
   "lab.two.sound": "Tiene el sonido",
   "lab.two.otherEarbud": "El otro auricular sigue a",
   "lab.two.repairA": "Arreglo A",
-  "lab.two.repairB": "Arreglo B",
+  "lab.two.repairC": "Arreglo C",
+  "lab.two.repairD": "Arreglo D",
   "lab.two.apart":
     "El otro auricular no está conectado al dispositivo que reproduce, así que puede estar en silencio. Si solo oyes uno, pulsa “{button}”.",
   "lab.two.others": "Los auriculares no están en la ronda {round}. Pulsa “{button}”.",
@@ -4909,7 +4927,7 @@ export const ES: Dictionary = {
     "¿Ya estás en Chrome o Edge? Pulsa el icono que está junto a la dirección y abre la configuración de sitios. Comprueba que el Bluetooth y los puertos serie no estén bloqueados. Luego recarga la página.",
   "reports2.known.oldBridge.title": "El Bridge de tu Mac es una versión antigua",
   "reports2.known.oldBridge.body":
-    "Las versiones antiguas pueden abrir el canal Bluetooth equivocado. Entonces los auriculares no responden.",
+    "Las versiones antiguas pueden abrir el canal Bluetooth equivocado, o no encontrar auriculares sin decir por qué.",
   "reports2.known.oldBridge.step":
     "Pulsa el botón de abajo. Studio te muestra cómo reemplazar el Bridge.",
   "reports2.known.bridgeEmpty.title": "El Bridge no encuentra auriculares en tu Mac",

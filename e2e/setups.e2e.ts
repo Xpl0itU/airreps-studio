@@ -263,6 +263,8 @@ describe("a setup", () => {
     await page.getByRole("button", { name: /^Office/ }).waitFor();
 
     await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+    // Chrome on Windows has a share window of its own. This is about the way without one.
+    await page.evaluate(() => Object.defineProperty(navigator, "share", { value: undefined }));
     await menu("Share the link")();
     await page.getByText("Link copied").waitFor();
     const link = await page.evaluate(() => navigator.clipboard.readText());
