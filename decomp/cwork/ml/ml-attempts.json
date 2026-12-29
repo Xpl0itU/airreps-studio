@@ -1,0 +1,335 @@
+[
+ {
+  "alone": 0,
+  "closure_size": 37,
+  "direct_blocked": 8,
+  "hub": "0x082d2e18",
+  "hub_state": "unconverted (no registry entry)",
+  "migratable_members": [
+   "0x082b506c",
+   "0x082b7028",
+   "0x082c1650",
+   "0x082c462c",
+   "0x082c68cc",
+   "0x082c6f90",
+   "0x082c7780",
+   "0x082ca248"
+  ],
+  "simulation": {
+   "duplicates": [],
+   "not_landing": [],
+   "renamed_others": []
+  },
+  "unit_verdict": "REFUSED WHOLE",
+  "variant_passed": [],
+  "variant_refusals": [
+   {
+    "detail": "0x082b506c: callee 0x081fd344 has no bindable clean name; record is not callee-closed",
+    "record": "0x082b506c",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x082b7028: callee 0x08267dd4 has no bindable clean name; record is not callee-closed",
+    "record": "0x082b7028",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x082c1650: callee 0x08267dd4 has no bindable clean name; record is not callee-closed",
+    "record": "0x082c1650",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x082c462c: callee 0x081fd344 has no bindable clean name; record is not callee-closed",
+    "record": "0x082c462c",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x082c68cc: callee 0x082d2ac4 has no bindable clean name; record is not callee-closed",
+    "record": "0x082c68cc",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x082c6f90: callee 0x081e4e00 has no bindable clean name; record is not callee-closed",
+    "record": "0x082c6f90",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x082c7780: callee 0x081fd344 has no bindable clean name; record is not callee-closed",
+    "record": "0x082c7780",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x082ca248: callee 0x081fd344 has no bindable clean name; record is not callee-closed",
+    "record": "0x082ca248",
+    "stage": "variant-transform"
+   }
+  ]
+ },
+ {
+  "alone": 0,
+  "closure_size": 44,
+  "direct_blocked": 7,
+  "hub": "0x082d287c",
+  "hub_state": "unconverted (no registry entry)",
+  "migratable_members": [
+   "0x082b506c",
+   "0x082b7028",
+   "0x082c1650",
+   "0x082c462c",
+   "0x082c6f90",
+   "0x082c7780",
+   "0x082ca248"
+  ],
+  "simulation": {
+   "duplicates": [],
+   "not_landing": [],
+   "renamed_others": []
+  },
+  "unit_verdict": "REFUSED WHOLE",
+  "variant_passed": [],
+  "variant_refusals": [
+   {
+    "detail": "0x082b506c: callee 0x081fd344 has no bindable clean name; record is not callee-closed",
+    "record": "0x082b506c",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x082b7028: callee 0x08267dd4 has no bindable clean name; record is not callee-closed",
+    "record": "0x082b7028",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x082c1650: callee 0x08267dd4 has no bindable clean name; record is not callee-closed",
+    "record": "0x082c1650",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x082c462c: callee 0x081fd344 has no bindable clean name; record is not callee-closed",
+    "record": "0x082c462c",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x082c6f90: callee 0x081e4e00 has no bindable clean name; record is not callee-closed",
+    "record": "0x082c6f90",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x082c7780: callee 0x081fd344 has no bindable clean name; record is not callee-closed",
+    "record": "0x082c7780",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x082ca248: callee 0x081fd344 has no bindable clean name; record is not callee-closed",
+    "record": "0x082ca248",
+    "stage": "variant-transform"
+   }
+  ]
+ },
+ {
+  "alone": 0,
+  "closure_size": 45,
+  "direct_blocked": 6,
+  "hub": "0x082cf614",
+  "hub_state": "in-registry unnamed placeholder",
+  "migratable_members": [
+   "0x082c1650",
+   "0x082c462c",
+   "0x082c68cc",
+   "0x082c6f90",
+   "0x082c7780",
+   "0x082ca248"
+  ],
+  "simulation": {
+   "duplicates": [],
+   "not_landing": [],
+   "renamed_others": []
+  },
+  "unit_verdict": "REFUSED WHOLE",
+  "variant_passed": [],
+  "variant_refusals": [
+   {
+    "detail": "0x082c1650: callee 0x08267dd4 has no bindable clean name; record is not callee-closed",
+    "record": "0x082c1650",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x082c462c: callee 0x081fd344 has no bindable clean name; record is not callee-closed",
+    "record": "0x082c462c",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x082c68cc: callee 0x082d2ac4 has no bindable clean name; record is not callee-closed",
+    "record": "0x082c68cc",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x082c6f90: callee 0x081e4e00 has no bindable clean name; record is not callee-closed",
+    "record": "0x082c6f90",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x082c7780: callee 0x081fd344 has no bindable clean name; record is not callee-closed",
+    "record": "0x082c7780",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x082ca248: callee 0x081fd344 has no bindable clean name; record is not callee-closed",
+    "record": "0x082ca248",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x082cf614: callee 0x082665c0 has no bindable clean name; record is not callee-closed",
+    "record": "0x082cf614",
+    "stage": "variant-transform"
+   }
+  ]
+ },
+ {
+  "alone": 0,
+  "closure_size": 34,
+  "direct_blocked": 5,
+  "hub": "0x08272104",
+  "hub_state": "in-registry unnamed placeholder",
+  "migratable_members": [
+   "0x08272404",
+   "0x08272764",
+   "0x08273894",
+   "0x082743c4",
+   "0x08275d80",
+   "0x0827928c"
+  ],
+  "simulation": {
+   "duplicates": [],
+   "not_landing": [],
+   "renamed_others": []
+  },
+  "unit_verdict": "REFUSED WHOLE",
+  "variant_passed": [],
+  "variant_refusals": [
+   {
+    "detail": "0x08272404: callee 0x081fc2e4 has no bindable clean name; record is not callee-closed",
+    "record": "0x08272404",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x08272764: callee 0x081fc2e4 has no bindable clean name; record is not callee-closed",
+    "record": "0x08272764",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x08273894: callee 0x081fc2e4 has no bindable clean name; record is not callee-closed",
+    "record": "0x08273894",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x082743c4: callee 0x0826c668 has no bindable clean name; record is not callee-closed",
+    "record": "0x082743c4",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x08275d80: callee 0x081fc33c has no bindable clean name; record is not callee-closed",
+    "record": "0x08275d80",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x0827928c: callee 0x081fc2e4 has no bindable clean name; record is not callee-closed",
+    "record": "0x0827928c",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x08272104: callee 0x08234638 has no bindable clean name; record is not callee-closed",
+    "record": "0x08272104",
+    "stage": "variant-transform"
+   }
+  ]
+ },
+ {
+  "alone": 0,
+  "closure_size": 16,
+  "direct_blocked": 5,
+  "hub": "0x082d32dc",
+  "hub_state": "in-registry unnamed placeholder",
+  "migratable_members": [
+   "0x082b3600",
+   "0x082bdcac",
+   "0x082c648c",
+   "0x082c744c",
+   "0x082ca914"
+  ],
+  "simulation": {
+   "duplicates": [],
+   "not_landing": [],
+   "renamed_others": []
+  },
+  "unit_verdict": "REFUSED WHOLE",
+  "variant_passed": [],
+  "variant_refusals": [
+   {
+    "detail": "0x082b3600: callee 0x082d2bc8 has no bindable clean name; record is not callee-closed",
+    "record": "0x082b3600",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x082bdcac: callee 0x082bba9c has no bindable clean name; record is not callee-closed",
+    "record": "0x082bdcac",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x082c648c: callee 0x082c8fdc has no bindable clean name; record is not callee-closed",
+    "record": "0x082c648c",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x082c744c: callee 0x082c3890 has no bindable clean name; record is not callee-closed",
+    "record": "0x082c744c",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x082ca914: callee 0x081fd344 has no bindable clean name; record is not callee-closed",
+    "record": "0x082ca914",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x082d32dc: callee 0x082665c0 has no bindable clean name; record is not callee-closed",
+    "record": "0x082d32dc",
+    "stage": "variant-transform"
+   }
+  ]
+ },
+ {
+  "alone": 3,
+  "closure_size": 4,
+  "direct_blocked": 3,
+  "hub": "0x082f58d8",
+  "hub_state": "unconverted (no registry entry)",
+  "migratable_members": [
+   "0x082f59d4",
+   "0x082f5fc4",
+   "0x082f6574"
+  ],
+  "simulation": {
+   "duplicates": [],
+   "not_landing": [],
+   "renamed_others": []
+  },
+  "unit_verdict": "REFUSED WHOLE",
+  "variant_passed": [],
+  "variant_refusals": [
+   {
+    "detail": "0x082f59d4: callee 0x082f58d8 has no bindable clean name; record is not callee-closed",
+    "record": "0x082f59d4",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x082f5fc4: callee 0x082f58d8 has no bindable clean name; record is not callee-closed",
+    "record": "0x082f5fc4",
+    "stage": "variant-transform"
+   },
+   {
+    "detail": "0x082f6574: callee 0x082f58d8 has no bindable clean name; record is not callee-closed",
+    "record": "0x082f6574",
+    "stage": "variant-transform"
+   }
+  ]
+ }
+]
