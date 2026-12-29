@@ -1,0 +1,234 @@
+{
+ "task": "NC1-A",
+ "kind": "nc1a population: NC0 AUDIO coverage-partial asm standings, standing candidates re-derived from cited tranche payloads",
+ "count": 20,
+ "functions": [
+  {
+   "address": "0x081d895c",
+   "size": 228,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081d895c__081d895c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x08210424",
+   "size": 372,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08210424__08210424.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x0822600c",
+   "size": 476,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0822600c__0822600c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x0823710c",
+   "size": 104,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0823710c__0823710c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x08238024",
+   "size": 92,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08238024__08238024.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x08239884",
+   "size": 360,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08239884__08239884.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x08260c08",
+   "size": 394,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08260c08__08260c08.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x08289596",
+   "size": 120,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08289596__08289596.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x08289b0c",
+   "size": 614,
+   "census_row": true,
+   "origin": "Task FH",
+   "prior": {
+    "probe_source": "cwork/dp/func_08289b0c__08289b0c.c",
+    "probe_semantic_build": "gcc13@-Os"
+   }
+  },
+  {
+   "address": "0x0828dce0",
+   "size": 118,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0828dce0__0828dce0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x0828dd64",
+   "size": 110,
+   "census_row": true,
+   "origin": "Task FZ",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0828dd64__0828dd64.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x0828de10",
+   "size": 766,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0828de10__0828de10.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 262,
+     "adjudicated_span": 766,
+     "note": "Task GJ extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   }
+  },
+  {
+   "address": "0x0828e460",
+   "size": 86,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0828e460__0828e460.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x0828f5bc",
+   "size": 116,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0828f5bc__0828f5bc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x082fbf0c",
+   "size": 154,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082fbf0c__082fbf0c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x082fbfb0",
+   "size": 458,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082fbfb0__082fbfb0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x082fc6d0",
+   "size": 486,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082fc6d0__082fc6d0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 324,
+     "adjudicated_span": 486,
+     "note": "Task GJ extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   }
+  },
+  {
+   "address": "0x082fc8c0",
+   "size": 392,
+   "census_row": true,
+   "origin": "Task GI",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082fc8c0__082fc8c0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x08355af0",
+   "size": 188,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08355af0__08355af0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x0822f0e0",
+   "size": 6734,
+   "census_row": true,
+   "origin": "Task GT",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0822f0e0__0822f0e0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  }
+ ]
+}
