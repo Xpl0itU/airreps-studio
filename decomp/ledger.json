@@ -2173,10 +2173,10 @@
  "0x081cc8e0": {
   "address": 136104160,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 9/11"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 70 comparable cases, zero failures, coverage 9/11 (uncovered ['0x081cc920', '0x081cc936']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -4113,10 +4113,10 @@
  "0x081cedc8": {
   "address": 136113608,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 10/12"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 112 comparable cases, zero failures, coverage 10/12 (uncovered ['0x081cee0c', '0x081cee26']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -7591,10 +7591,10 @@
  "0x081d1d74": {
   "address": 136125812,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 2/3"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 103 comparable cases, zero failures, coverage 2/3 (uncovered ['0x081d1dee']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -8374,10 +8374,10 @@
  "0x081d37ec": {
   "address": 136132588,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 3/5"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 88 comparable cases, zero failures, coverage 3/5 (uncovered ['0x081d3804', '0x081d3810']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -8397,10 +8397,10 @@
  "0x081d3850": {
   "address": 136132688,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 3/5"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 88 comparable cases, zero failures, coverage 3/5 (uncovered ['0x081d3868', '0x081d3872']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -9049,10 +9049,10 @@
  "0x081d4870": {
   "address": 136136816,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 9/11"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 130 comparable cases, zero failures, coverage 9/11 (uncovered ['0x081d48c2', '0x081d48ca']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -9479,10 +9479,10 @@
  "0x081d4eb0": {
   "address": 136138416,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 4/5"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 104 comparable cases, zero failures, coverage 4/5 (uncovered ['0x081d4ece']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -9578,10 +9578,10 @@
  "0x081d568c": {
   "address": 136140428,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 9/10"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 112 comparable cases, zero failures, coverage 9/10 (uncovered ['0x081d5732']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -9813,10 +9813,10 @@
  "0x081d59cc": {
   "address": 136141260,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 7/8"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 47 comparable cases, zero failures, coverage 7/8 (uncovered ['0x081d5a4a']); joint steering drew 3 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -9838,10 +9838,10 @@
  "0x081d5a80": {
   "address": 136141440,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 7/8"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 47 comparable cases, zero failures, coverage 7/8 (uncovered ['0x081d5afe']); joint steering drew 3 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -9863,10 +9863,10 @@
  "0x081d5b34": {
   "address": 136141620,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 7/8"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 47 comparable cases, zero failures, coverage 7/8 (uncovered ['0x081d5bb2']); joint steering drew 3 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -10018,10 +10018,10 @@
  "0x081d5fac": {
   "address": 136142764,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 4/5"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 139 comparable cases, zero failures, coverage 4/5 (uncovered ['0x081d6132']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -10092,10 +10092,10 @@
  "0x081d63e4": {
   "address": 136143844,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 7/8"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 55 comparable cases, zero failures, coverage 7/8 (uncovered ['0x081d6478']); joint steering drew 2 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -10117,10 +10117,10 @@
  "0x081d6524": {
   "address": 136144164,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 7/8"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 54 comparable cases, zero failures, coverage 7/8 (uncovered ['0x081d65c4']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -14878,10 +14878,10 @@
  "0x081dbff4": {
   "address": 136167412,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 4/5"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 104 comparable cases, zero failures, coverage 4/5 (uncovered ['0x081dc020']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -18198,10 +18198,10 @@
  "0x081e0aa4": {
   "address": 136186532,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 132 comparable cases, zero failures, coverage 23/25 (uncovered 0x081e0b22, 0x081e0b24); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 113 comparable cases, zero failures, coverage 18/25 (uncovered ['0x081e0afa', '0x081e0b14', '0x081e0b16', '0x081e0b18', '0x081e0b22', '0x081e0b24', '0x081e0b3e']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -19299,10 +19299,10 @@
  "0x081e1f24": {
   "address": 136191780,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 9/11"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 79 comparable cases, zero failures, coverage 9/11 (uncovered ['0x081e1f3c', '0x081e1f50']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -20407,10 +20407,10 @@
  "0x081e3968": {
   "address": 136198504,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 6/7"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 103 comparable cases, zero failures, coverage 6/7 (uncovered ['0x081e3994']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -21699,10 +21699,10 @@
  "0x081e4a74": {
   "address": 136202868,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 5/7"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 53 comparable cases, zero failures, coverage 5/7 (uncovered ['0x081e4a94', '0x081e4a9c']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -22307,10 +22307,11 @@
  "0x081e5154": {
   "address": 136204628,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 8/10"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 48 comparable cases, zero failures, coverage 10/10",
+   "source": "src/app/081e/app_fn_081e5154.c"
   },
   "caller_count": 0,
   "calls": [
@@ -22918,10 +22919,10 @@
  "0x081e58a4": {
   "address": 136206500,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 7/8"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 113 comparable cases, zero failures, coverage 7/8 (uncovered ['0x081e58f8']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -23124,10 +23125,10 @@
  "0x081e5cd8": {
   "address": 136207576,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 13/14"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 89 comparable cases, zero failures, coverage 13/14 (uncovered ['0x081e5d3e']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -24588,10 +24589,10 @@
  "0x081e7b60": {
   "address": 136215392,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 14/15"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 39 comparable cases, zero failures, coverage 14/15 (uncovered ['0x081e7bd6']); joint steering drew 2 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -24614,10 +24615,10 @@
  "0x081e7c14": {
   "address": 136215572,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 12/13"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 39 comparable cases, zero failures, coverage 12/13 (uncovered ['0x081e7c80']); joint steering drew 2 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -25791,10 +25792,10 @@
  "0x081e9638": {
   "address": 136222264,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 8/9"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 38 comparable cases, zero failures, coverage 8/9 (uncovered ['0x081e966c']); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -25903,10 +25904,10 @@
  "0x081e97a4": {
   "address": 136222628,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 124 comparable cases, zero failures, coverage 4/6 (uncovered 0x081e97ce, 0x081e97e0); joint steering drew 3 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 123 comparable cases, zero failures, coverage 4/6 (uncovered ['0x081e97ce', '0x081e97e0']); joint steering drew 2 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -25993,10 +25994,10 @@
  "0x081e98ec": {
   "address": 136222956,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 4/5"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 104 comparable cases, zero failures, coverage 4/5 (uncovered ['0x081e9942']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -26216,10 +26217,10 @@
  "0x081e9d60": {
   "address": 136224096,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 10/12"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 80 comparable cases, zero failures, coverage 10/12 (uncovered ['0x081e9df0', '0x081e9df8']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -26495,10 +26496,11 @@
  "0x081ea3b8": {
   "address": 136225720,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 40 comparable cases, zero failures, coverage 12/13 (uncovered 0x081ea40e); joint steering drew 5 case(s)"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task GU) on the current chain; 41 comparable cases, zero failures, coverage 13/13",
+   "source": "src/app/081e/app_fn_081ea3b8.c"
   },
   "caller_count": 0,
   "calls": [
@@ -26563,10 +26565,10 @@
  "0x081ea4a8": {
   "address": 136225960,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 103 comparable, blocks 9/10"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 112 comparable cases, zero failures, coverage 9/10 (uncovered ['0x081ea4d6']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -27170,10 +27172,10 @@
  "0x081eb2cc": {
   "address": 136229580,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 14/16"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 84 comparable cases, zero failures, coverage 15/16 (uncovered ['0x081eb328']); joint steering drew 5 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -27561,10 +27563,10 @@
  "0x081ebd64": {
   "address": 136232292,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 10/11"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 23 comparable cases, zero failures, coverage 10/11 (uncovered ['0x081ebd82']); joint steering drew 2 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -28494,10 +28496,10 @@
  "0x081ecc94": {
   "address": 136236180,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 107 comparable cases, zero failures, coverage 13/15 (uncovered 0x081ecce0, 0x081eccfc); joint steering drew 4 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 105 comparable cases, zero failures, coverage 13/15 (uncovered ['0x081ecce0', '0x081eccfc']); joint steering drew 2 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -29090,10 +29092,10 @@
  "0x081ed13c": {
   "address": 136237372,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 5/6"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 35 comparable cases, zero failures, coverage 5/6 (uncovered ['0x081ed14a']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -29112,10 +29114,10 @@
  "0x081ed15c": {
   "address": 136237404,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 6/7"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 35 comparable cases, zero failures, coverage 6/7 (uncovered ['0x081ed16a']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -32513,10 +32515,10 @@
  "0x081f2014": {
   "address": 136257556,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 36 comparable cases, zero failures, coverage 7/9 (uncovered 0x081f207a, 0x081f207e); joint steering drew 4 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 35 comparable cases, zero failures, coverage 7/9 (uncovered ['0x081f207a', '0x081f207e']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -32708,10 +32710,10 @@
  "0x081f2320": {
   "address": 136258336,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 29 comparable cases, zero failures, coverage 8/10 (uncovered 0x081f2388, 0x081f238c); joint steering drew 4 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 28 comparable cases, zero failures, coverage 8/10 (uncovered ['0x081f2388', '0x081f238c']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -33496,10 +33498,10 @@
  "0x081f4470": {
   "address": 136266864,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 44 comparable cases, zero failures, coverage 9/11 (uncovered 0x081f44a0, 0x081f44a4); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 37 comparable cases, zero failures, coverage 9/11 (uncovered ['0x081f44a0', '0x081f44a4']); joint steering drew 2 case(s)"
   },
   "caller_count": 1,
   "calls": [],
@@ -33907,10 +33909,10 @@
  "0x081f48a8": {
   "address": 136267944,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 6/7"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 88 comparable cases, zero failures, coverage 6/7 (uncovered ['0x081f4918']); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -34123,10 +34125,10 @@
  "0x081f4e54": {
   "address": 136269396,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 8/9"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 21 comparable cases, zero failures, coverage 8/9 (uncovered ['0x081f4e6e']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -34194,10 +34196,10 @@
  "0x081f4efc": {
   "address": 136269564,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 6/8"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 46 comparable cases, zero failures, coverage 6/8 (uncovered ['0x081f4f52', '0x081f4f60']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -34543,10 +34545,10 @@
  "0x081f5758": {
   "address": 136271704,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 104 comparable cases, zero failures, coverage 19/20 (uncovered 0x081f57ba); joint steering drew 11 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 104 comparable cases, zero failures, coverage 16/20 (uncovered ['0x081f57ac', '0x081f57ba', '0x081f57c0', '0x081f57fa']); joint steering drew 11 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -35191,10 +35193,10 @@
  "0x081f629c": {
   "address": 136274588,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 3/4"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 103 comparable cases, zero failures, coverage 3/4 (uncovered ['0x081f62bc']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -35469,10 +35471,10 @@
  "0x081f690c": {
   "address": 136276236,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 99 comparable cases, zero failures, coverage 15/16 (uncovered 0x081f69ec); joint steering drew 6 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 95 comparable cases, zero failures, coverage 15/16 (uncovered ['0x081f69ec']); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -35519,10 +35521,10 @@
  "0x081f6a50": {
   "address": 136276560,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 89 comparable cases, zero failures, coverage 13/14 (uncovered 0x081f6ac4); joint steering drew 3 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 89 comparable cases, zero failures, coverage 12/14 (uncovered ['0x081f6ac4', '0x081f6af0']); joint steering drew 3 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -35961,10 +35963,11 @@
  "0x081f6ff8": {
   "address": 136278008,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 83 comparable cases, zero failures, coverage 12/13 (uncovered 0x081f701a); joint steering drew 2 case(s)"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task GU) on the current chain; 83 comparable cases, zero failures, coverage 13/13",
+   "source": "src/app/081f/app_fn_081f6ff8.c"
   },
   "caller_count": 1,
   "calls": [
@@ -37050,10 +37053,10 @@
  "0x081f817c": {
   "address": 136282492,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 10/11"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 93 comparable cases, zero failures, coverage 10/11 (uncovered ['0x081f8210']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -38445,10 +38448,10 @@
  "0x081fa148": {
   "address": 136290632,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 5/6"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 54 comparable cases, zero failures, coverage 5/6 (uncovered ['0x081fa178']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -38945,10 +38948,11 @@
  "0x081fa8f8": {
   "address": 136292600,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 103 comparable cases, zero failures, coverage 9/10 (uncovered 0x081fa92a); joint steering drew 1 case(s)"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task GU) on the current chain; 81 comparable cases, zero failures, coverage 10/10",
+   "source": "src/app/081f/app_fn_081fa8f8.c"
   },
   "caller_count": 0,
   "calls": [
@@ -39970,10 +39974,10 @@
  "0x081fbd8c": {
   "address": 136297868,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 5/7"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 12 comparable cases, zero failures, coverage 5/7 (uncovered ['0x081fbeda', '0x081fbeea']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -43386,10 +43390,10 @@
  "0x081fe100": {
   "address": 136306944,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 38 comparable cases, zero failures, coverage 9/10 (uncovered 0x081fe140); joint steering drew 3 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 39 comparable cases, zero failures, coverage 8/10 (uncovered ['0x081fe128', '0x081fe136']); joint steering drew 4 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -44005,10 +44009,10 @@
  "0x081fec5c": {
   "address": 136309852,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 113 comparable, blocks 9/10"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 105 comparable cases, zero failures, coverage 9/10 (uncovered ['0x081fec84']); joint steering drew 2 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -44097,10 +44101,10 @@
  "0x081fed7c": {
   "address": 136310140,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 118 comparable, blocks 23/24"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 97 comparable cases, zero failures, coverage 19/24 (uncovered ['0x081fee08', '0x081fee10', '0x081fee14', '0x081fee38', '0x081fee46']); joint steering drew 2 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -45160,10 +45164,11 @@
  "0x082010f0": {
   "address": 136319216,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 112 comparable cases, zero failures, coverage 6/7 (uncovered 0x08201116); joint steering drew 0 case(s)"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task GU) on the current chain; 113 comparable cases, zero failures, coverage 7/7",
+   "source": "src/app/0820/app_fn_082010f0.c"
   },
   "caller_count": 1,
   "calls": [
@@ -45596,10 +45601,10 @@
  "0x08201e24": {
   "address": 136322596,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 16/17"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 118 comparable cases, zero failures, coverage 16/17 (uncovered ['0x08201ea2']); joint steering drew 6 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -45752,10 +45757,11 @@
  "0x082020b4": {
   "address": 136323252,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 10/12"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 107 comparable cases, zero failures, coverage 12/12",
+   "source": "src/app/0820/app_fn_082020b4.c"
   },
   "caller_count": 0,
   "calls": [
@@ -47145,10 +47151,10 @@
  "0x08203998": {
   "address": 136329624,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 94 comparable, blocks 14/16"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 95 comparable cases, zero failures, coverage 15/16 (uncovered ['0x08203a1c']); joint steering drew 9 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -47934,10 +47940,10 @@
  "0x08204934": {
   "address": 136333620,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 7/8"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 104 comparable cases, zero failures, coverage 7/8 (uncovered ['0x0820498e']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -48335,10 +48341,10 @@
  "0x0820542c": {
   "address": 136336428,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 7/8"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 112 comparable cases, zero failures, coverage 7/8 (uncovered ['0x08205456']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -49180,10 +49186,10 @@
  "0x08206ed8": {
   "address": 136343256,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 7/9"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 27 comparable cases, zero failures, coverage 7/9 (uncovered ['0x08206f06', '0x08206f86']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -49264,10 +49270,10 @@
  "0x0820723c": {
   "address": 136344124,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 7/9"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 112 comparable cases, zero failures, coverage 7/9 (uncovered ['0x08207274', '0x08207278']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -49396,10 +49402,10 @@
  "0x082073dc": {
   "address": 136344540,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 12/13"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 102 comparable cases, zero failures, coverage 12/13 (uncovered ['0x08207440']); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -49421,10 +49427,11 @@
  "0x08207470": {
   "address": 136344688,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 113 comparable cases, zero failures, coverage 12/13 (uncovered 0x082074e0); joint steering drew 1 case(s)"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task GU) on the current chain; 114 comparable cases, zero failures, coverage 13/13",
+   "source": "src/app/0820/app_fn_08207470.c"
   },
   "caller_count": 0,
   "calls": [
@@ -49444,10 +49451,10 @@
  "0x082074f8": {
   "address": 136344824,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 7/8"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 86 comparable cases, zero failures, coverage 7/8 (uncovered ['0x08207524']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -49825,10 +49832,10 @@
  "0x08208498": {
   "address": 136348824,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 24/26"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 134 comparable cases, zero failures, coverage 24/26 (uncovered ['0x08208536', '0x08208564']); joint steering drew 5 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -49892,10 +49899,10 @@
  "0x08208664": {
   "address": 136349284,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 5/6"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 103 comparable cases, zero failures, coverage 5/6 (uncovered ['0x08208682']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [],
@@ -49954,10 +49961,10 @@
  "0x08208720": {
   "address": 136349472,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 86 comparable cases, zero failures, coverage 6/7 (uncovered 0x08208746); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 87 comparable cases, zero failures, coverage 6/7 (uncovered ['0x08208746']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -51012,10 +51019,11 @@
  "0x08209b84": {
   "address": 136354692,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 121 comparable cases, zero failures, coverage 13/14 (uncovered 0x08209b9e); joint steering drew 0 case(s)"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task GU) on the current chain; 98 comparable cases, zero failures, coverage 14/14",
+   "source": "src/app/0820/app_fn_08209b84.c"
   },
   "caller_count": 0,
   "calls": [
@@ -51977,10 +51985,10 @@
  "0x0820c0cc": {
   "address": 136364236,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 9/11"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 53 comparable cases, zero failures, coverage 9/11 (uncovered ['0x0820c0ee', '0x0820c0f8']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [],
@@ -52870,10 +52878,10 @@
  "0x0820c808": {
   "address": 136366088,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 4/6"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 96 comparable cases, zero failures, coverage 4/6 (uncovered ['0x0820c822', '0x0820c82a']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -54191,10 +54199,10 @@
  "0x0820e750": {
   "address": 136374096,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 12/14"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 106 comparable cases, zero failures, coverage 12/14 (uncovered ['0x0820e77e', '0x0820e7d4']); joint steering drew 3 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -55001,10 +55009,10 @@
  "0x0820f3f0": {
   "address": 136377328,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 82 comparable cases, zero failures, coverage 7/8 (uncovered 0x0820f410); joint steering drew 1 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 80 comparable cases, zero failures, coverage 7/8 (uncovered ['0x0820f410']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -55347,10 +55355,10 @@
  "0x0820fc38": {
   "address": 136379448,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 6/7"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 103 comparable cases, zero failures, coverage 6/7 (uncovered ['0x0820fc54']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -56166,10 +56174,11 @@
  "0x08210fc4": {
   "address": 136384452,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 105 comparable, blocks 13/15"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HM) on the current chain; 107 comparable cases, zero failures, coverage 15/15",
+   "source": "src/app/0821/app_fn_08210fc4.c"
   },
   "caller_count": 0,
   "calls": [
@@ -56428,10 +56437,10 @@
  "0x08211584": {
   "address": 136385924,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 6/7"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 112 comparable cases, zero failures, coverage 6/7 (uncovered ['0x082115a6']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -56807,10 +56816,10 @@
  "0x082125e8": {
   "address": 136390120,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 113 comparable cases, zero failures, coverage 10/12 (uncovered 0x0821260e, 0x08212614); joint steering drew 10 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 104 comparable cases, zero failures, coverage 5/12 (uncovered ['0x08212606', '0x0821260e', '0x08212614', '0x08212620', '0x0821263c', '0x0821263e', '0x08212642']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -58907,10 +58916,10 @@
  "0x08214ed8": {
   "address": 136400600,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 11/13"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 80 comparable cases, zero failures, coverage 11/13 (uncovered ['0x08214f64', '0x08214fa4']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -60510,10 +60519,10 @@
  "0x082175c0": {
   "address": 136410560,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 108 comparable cases, zero failures, coverage 10/11 (uncovered 0x0821760c); joint steering drew 8 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 107 comparable cases, zero failures, coverage 10/11 (uncovered ['0x0821760c']); joint steering drew 7 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -61652,10 +61661,10 @@
  "0x082191d8": {
   "address": 136417752,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 16/18"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 79 comparable cases, zero failures, coverage 16/18 (uncovered ['0x08219288', '0x08219298']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -61996,10 +62005,10 @@
  "0x082198f4": {
   "address": 136419572,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 21/22"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 85 comparable cases, zero failures, coverage 21/22 (uncovered ['0x08219a18']); joint steering drew 6 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -62401,10 +62410,11 @@
  "0x08219fb0": {
   "address": 136421296,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 12/13"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 111 comparable cases, zero failures, coverage 13/13",
+   "source": "src/app/0821/app_fn_08219fb0.c"
   },
   "caller_count": 0,
   "calls": [
@@ -63001,10 +63011,10 @@
  "0x0821ab78": {
   "address": 136424312,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 7/9"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 86 comparable cases, zero failures, coverage 7/9 (uncovered ['0x0821abb4', '0x0821abbc']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -63488,10 +63498,10 @@
  "0x0821bc78": {
   "address": 136428664,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 32/33"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 110 comparable cases, zero failures, coverage 32/33 (uncovered ['0x0821bcf6']); joint steering drew 7 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -65853,10 +65863,10 @@
  "0x0821f25c": {
   "address": 136442460,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 5/6"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 112 comparable cases, zero failures, coverage 5/6 (uncovered ['0x0821f2a8']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -65999,10 +66009,10 @@
  "0x0821f628": {
   "address": 136443432,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 8/9"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 89 comparable cases, zero failures, coverage 8/9 (uncovered ['0x0821f666']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -67148,10 +67158,10 @@
  "0x08220fe4": {
   "address": 136450020,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 32/33"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 152 comparable cases, zero failures, coverage 32/33 (uncovered ['0x08221078']); joint steering drew 22 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -67283,10 +67293,10 @@
  "0x08221300": {
   "address": 136450816,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 6/7"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 103 comparable cases, zero failures, coverage 6/7 (uncovered ['0x0822136a']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -67334,10 +67344,10 @@
  "0x082213c8": {
   "address": 136451016,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 13/14"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 102 comparable cases, zero failures, coverage 13/14 (uncovered ['0x08221426']); joint steering drew 5 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -68371,10 +68381,10 @@
  "0x08222220": {
   "address": 136454688,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 4/5"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 79 comparable cases, zero failures, coverage 4/5 (uncovered ['0x0822224a']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -69173,10 +69183,10 @@
  "0x0822316c": {
   "address": 136458604,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 117 comparable cases, zero failures, coverage 8/9 (uncovered 0x082231b8); joint steering drew 5 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 115 comparable cases, zero failures, coverage 5/9 (uncovered ['0x082231a2', '0x082231ae', '0x082231b8', '0x082231d0']); joint steering drew 3 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -69941,10 +69951,10 @@
  "0x08225ed0": {
   "address": 136470224,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 135 comparable cases, zero failures, coverage 14/16 (uncovered 0x08225f0a, 0x08225f1c); joint steering drew 5 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 117 comparable cases, zero failures, coverage 14/16 (uncovered ['0x08225f0a', '0x08225f1c']); joint steering drew 5 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -70686,10 +70696,10 @@
  "0x08227120": {
   "address": 136474912,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 96 comparable, blocks 19/21"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 87 comparable cases, zero failures, coverage 19/21 (uncovered ['0x082271d2', '0x082271dc']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -71112,10 +71122,10 @@
  "0x0822880c": {
   "address": 136480780,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 5/7"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 35 comparable cases, zero failures, coverage 5/7 (uncovered ['0x08228844', '0x08228866']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -71153,10 +71163,10 @@
  "0x08228b88": {
   "address": 136481672,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 7/9"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 104 comparable cases, zero failures, coverage 7/9 (uncovered ['0x08228be6', '0x08228c06']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -71197,10 +71207,11 @@
  "0x08228d30": {
   "address": 136482096,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 76 comparable cases, zero failures, coverage 10/11 (uncovered 0x08228d66); joint steering drew 5 case(s)"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task GU) on the current chain; 76 comparable cases, zero failures, coverage 11/11",
+   "source": "src/app/0822/app_fn_08228d30.c"
   },
   "caller_count": 1,
   "calls": [],
@@ -72046,10 +72057,10 @@
  "0x0822ada0": {
   "address": 136490400,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 5/6"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 35 comparable cases, zero failures, coverage 5/6 (uncovered ['0x0822adae']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -72476,10 +72487,10 @@
  "0x0822b738": {
   "address": 136492856,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 137 comparable cases, zero failures, coverage 21/23 (uncovered 0x0822b7d2, 0x0822b8aa); joint steering drew 7 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 136 comparable cases, zero failures, coverage 21/23 (uncovered ['0x0822b7d2', '0x0822b8aa']); joint steering drew 6 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -72723,10 +72734,11 @@
  "0x0822bb78": {
   "address": 136493944,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 8/9"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 107 comparable cases, zero failures, coverage 9/9",
+   "source": "src/app/0822/app_fn_0822bb78.c"
   },
   "caller_count": 0,
   "calls": [
@@ -73822,10 +73834,11 @@
  "0x0822ec34": {
   "address": 136506420,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 109 comparable, blocks 12/14"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HM) on the current chain; 111 comparable cases, zero failures, coverage 14/14",
+   "source": "src/app/0822/app_fn_0822ec34.c"
   },
   "caller_count": 1,
   "calls": [
@@ -74100,10 +74113,11 @@
  "0x08230b6e": {
   "address": 136514414,
   "c_conversion": {
-   "by": "Task GX",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GX) \u2014 29 comparable cases, zero failures, coverage 9/10."
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task GX) on the current chain; 30 comparable cases, zero failures, coverage 10/10",
+   "source": "src/app/0823/app_fn_08230b6e.c"
   },
   "caller_count": 1,
   "calls": [],
@@ -74139,10 +74153,10 @@
  "0x08230bf4": {
   "address": 136514548,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 30 comparable cases, zero failures, coverage 7/8 (uncovered 0x08230c08); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 29 comparable cases, zero failures, coverage 7/8 (uncovered ['0x08230c08']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -74418,10 +74432,10 @@
  "0x082314dc": {
   "address": 136516828,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 6/8"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 28 comparable cases, zero failures, coverage 6/8 (uncovered ['0x0823150e', '0x08231512']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -74742,10 +74756,10 @@
  "0x08232418": {
   "address": 136520728,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 22/23"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 85 comparable cases, zero failures, coverage 22/23 (uncovered ['0x082324ca']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -76023,10 +76037,10 @@
  "0x08234f88": {
   "address": 136531848,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 101 comparable cases, zero failures, coverage 14/15 (uncovered 0x08234fe0); joint steering drew 8 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 96 comparable cases, zero failures, coverage 11/15 (uncovered ['0x08234fe0', '0x08235056', '0x0823505e', '0x0823507e']); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -77438,10 +77452,10 @@
  "0x08235fe0": {
   "address": 136536032,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 13/15"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 86 comparable cases, zero failures, coverage 13/15 (uncovered ['0x08236052', '0x082360d8']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -78802,10 +78816,10 @@
  "0x08237d64": {
   "address": 136543588,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 6/8"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 103 comparable cases, zero failures, coverage 6/8 (uncovered ['0x08237d98', '0x08237dae']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -79568,10 +79582,10 @@
  "0x08238bac": {
   "address": 136547244,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 5/6"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 112 comparable cases, zero failures, coverage 5/6 (uncovered ['0x08238c20']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -79615,10 +79629,10 @@
  "0x08238ca4": {
   "address": 136547492,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 4/6"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 112 comparable cases, zero failures, coverage 4/6 (uncovered ['0x08238cd6', '0x08238ce6']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -80103,10 +80117,10 @@
  "0x08239430": {
   "address": 136549424,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 9/10"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 32 comparable cases, zero failures, coverage 9/10 (uncovered ['0x08239480']); joint steering drew 4 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -80222,10 +80236,10 @@
  "0x08239818": {
   "address": 136550424,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 10/11"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 73 comparable cases, zero failures, coverage 10/11 (uncovered ['0x0823986e']); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -80780,10 +80794,10 @@
  "0x0823a480": {
   "address": 136553600,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 7/9"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 28 comparable cases, zero failures, coverage 7/9 (uncovered ['0x0823a49e', '0x0823a4ac']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -80850,10 +80864,10 @@
  "0x0823a640": {
   "address": 136554048,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 5/6"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 37 comparable cases, zero failures, coverage 5/6 (uncovered ['0x0823a66a']); joint steering drew 2 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -81764,10 +81778,10 @@
  "0x0823b92c": {
   "address": 136558892,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 11/13"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 29 comparable cases, zero failures, coverage 11/13 (uncovered ['0x0823b974', '0x0823b98a']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -81993,10 +82007,10 @@
  "0x0823bc10": {
   "address": 136559632,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 40 comparable cases, zero failures, coverage 15/16 (uncovered 0x0823bcae); joint steering drew 3 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 34 comparable cases, zero failures, coverage 15/16 (uncovered ['0x0823bcae']); joint steering drew 3 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -82200,10 +82214,10 @@
  "0x0823c564": {
   "address": 136562020,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 11/13"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 29 comparable cases, zero failures, coverage 11/13 (uncovered ['0x0823c5ac', '0x0823c5c2']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -84380,10 +84394,11 @@
  "0x0823f004": {
   "address": 136572932,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 16/17"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 146 comparable cases, zero failures, coverage 17/17",
+   "source": "src/app/0823/app_fn_0823f004.c"
   },
   "caller_count": 0,
   "calls": [
@@ -84562,10 +84577,10 @@
  "0x0823f678": {
   "address": 136574584,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 15/17"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 90 comparable cases, zero failures, coverage 15/17 (uncovered ['0x0823f6b8', '0x0823f766']); joint steering drew 2 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -84857,10 +84872,10 @@
  "0x0823fd14": {
   "address": 136576276,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 17/18"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 38 comparable cases, zero failures, coverage 17/18 (uncovered ['0x0823fd78']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -86300,10 +86315,10 @@
  "0x08241824": {
   "address": 136583204,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 5/7"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 36 comparable cases, zero failures, coverage 5/7 (uncovered ['0x0824186a', '0x08241872']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -88009,10 +88024,10 @@
  "0x0824320a": {
   "address": 136589834,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 5/6"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 28 comparable cases, zero failures, coverage 5/6 (uncovered ['0x08243238']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -88331,10 +88346,10 @@
  "0x082436e4": {
   "address": 136591076,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 3/4"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 28 comparable cases, zero failures, coverage 3/4 (uncovered ['0x08243718']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -88817,10 +88832,11 @@
  "0x082440f8": {
   "address": 136593656,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 131 comparable cases, zero failures, coverage 9/10 (uncovered 0x0824418a); joint steering drew 1 case(s); unblocked by the Task GU fix (i) for the __aeabi FP-helper class (RESULTS-GU \u00a72)"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task GU) on the current chain; 132 comparable cases, zero failures, coverage 10/10",
+   "source": "src/app/0824/app_fn_082440f8.c"
   },
   "caller_count": 0,
   "calls": [
@@ -89120,10 +89136,11 @@
  "0x0824455e": {
   "address": 136594782,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 22 comparable, blocks 12/13"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HM) on the current chain; 23 comparable cases, zero failures, coverage 13/13",
+   "source": "src/app/0824/app_fn_0824455e.c"
   },
   "caller_count": 1,
   "calls": [
@@ -89331,10 +89348,10 @@
  "0x08244df8": {
   "address": 136596984,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 11/12"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 55 comparable cases, zero failures, coverage 11/12 (uncovered ['0x08244e6a']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -91973,10 +91990,10 @@
  "0x08248998": {
   "address": 136612248,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 6/7"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 80 comparable cases, zero failures, coverage 6/7 (uncovered ['0x082489ca']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -93651,10 +93668,11 @@
  "0x0824b90c": {
   "address": 136624396,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 86 comparable cases, zero failures, coverage 6/7 (uncovered 0x0824b956); joint steering drew 0 case(s)"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task GU) on the current chain; 87 comparable cases, zero failures, coverage 7/7",
+   "source": "src/app/0824/app_fn_0824b90c.c"
   },
   "caller_count": 1,
   "calls": [
@@ -94258,10 +94276,10 @@
  "0x0824d120": {
   "address": 136630560,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 105 comparable cases, zero failures, coverage 10/11 (uncovered 0x0824d1cc); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 105 comparable cases, zero failures, coverage 8/11 (uncovered ['0x0824d18c', '0x0824d192', '0x0824d1cc']); joint steering drew 2 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -95144,10 +95162,11 @@
  "0x0824ea80": {
   "address": 136637056,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 10/11"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 120 comparable cases, zero failures, coverage 11/11",
+   "source": "src/app/0824/app_fn_0824ea80.c"
   },
   "caller_count": 0,
   "calls": [
@@ -95286,10 +95305,10 @@
  "0x0824eebc": {
   "address": 136638140,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 121 comparable cases, zero failures, coverage 18/19 (uncovered 0x0824ef2a); joint steering drew 7 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 123 comparable cases, zero failures, coverage 18/19 (uncovered ['0x0824ef2a']); joint steering drew 9 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -99479,10 +99498,10 @@
  "0x082553a4": {
   "address": 136663972,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 97 comparable cases, zero failures, coverage 18/20 (uncovered 0x082554ee, 0x082554f2); joint steering drew 11 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 87 comparable cases, zero failures, coverage 12/20 (uncovered ['0x08255490', '0x082554a4', '0x082554aa', '0x082554bc', '0x082554e4', '0x082554ea', '0x082554ee', '0x082554f2']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -99940,10 +99959,11 @@
  "0x08255d94": {
   "address": 136666516,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 81 comparable cases, zero failures, coverage 9/10 (uncovered 0x08255dfc); joint steering drew 2 case(s)"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task GU) on the current chain; 83 comparable cases, zero failures, coverage 10/10",
+   "source": "src/app/0825/app_fn_08255d94.c"
   },
   "caller_count": 1,
   "calls": [
@@ -100710,10 +100730,10 @@
  "0x08256cfc": {
   "address": 136670460,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 111 comparable, blocks 16/18"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 106 comparable cases, zero failures, coverage 15/18 (uncovered ['0x08256d80', '0x08256ddc', '0x08256de0']); joint steering drew 3 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -101570,10 +101590,11 @@
  "0x082578e0": {
   "address": 136673504,
   "c_conversion": {
-   "by": "Task GX",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GX) \u2014 105 comparable cases, zero failures, coverage 7/9."
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task GX) on the current chain; 108 comparable cases, zero failures, coverage 9/9",
+   "source": "src/app/0825/app_fn_082578e0.c"
   },
   "caller_count": 1,
   "calls": [
@@ -101595,10 +101616,10 @@
  "0x0825795c": {
   "address": 136673628,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 121 comparable cases, zero failures, coverage 15/16 (uncovered 0x082579e4); joint steering drew 9 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 124 comparable cases, zero failures, coverage 3/16 (uncovered ['0x08257974', '0x0825797c', '0x08257982', '0x0825798c', '0x08257990', '0x082579a8', '0x082579c0', '0x082579ce', '0x082579d4', '0x082579dc', '0x082579e0', '0x082579e4', '0x082579ec']); joint steering drew 12 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -101879,10 +101900,10 @@
  "0x08257f68": {
   "address": 136675176,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 17/18"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 79 comparable cases, zero failures, coverage 17/18 (uncovered ['0x0825800c']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -101958,10 +101979,11 @@
  "0x082581d4": {
   "address": 136675796,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 144 comparable, blocks 12/13"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HM) on the current chain; 166 comparable cases, zero failures, coverage 13/13",
+   "source": "src/app/0825/app_fn_082581d4.c"
   },
   "caller_count": 1,
   "calls": [
@@ -102773,10 +102795,10 @@
  "0x082597e8": {
   "address": 136681448,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 36 comparable cases, zero failures, coverage 5/6 (uncovered 0x08259810); joint steering drew 3 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 38 comparable cases, zero failures, coverage 2/6 (uncovered ['0x082597f2', '0x08259800', '0x08259806', '0x08259810']); joint steering drew 3 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -103015,10 +103037,10 @@
  "0x08259a80": {
   "address": 136682112,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 9/10"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 35 comparable cases, zero failures, coverage 9/10 (uncovered ['0x08259ad0']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -103093,10 +103115,10 @@
  "0x08259bc0": {
   "address": 136682432,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 9/11"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 28 comparable cases, zero failures, coverage 9/11 (uncovered ['0x08259c16', '0x08259c18']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -104020,10 +104042,10 @@
  "0x0825add4": {
   "address": 136687060,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 1/3"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 35 comparable cases, zero failures, coverage 1/3 (uncovered ['0x0825addc', '0x0825adfa']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -104069,10 +104091,10 @@
  "0x0825ae64": {
   "address": 136687204,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 1/2"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 103 comparable cases, zero failures, coverage 1/2 (uncovered ['0x0825ae6c']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -104856,10 +104878,10 @@
  "0x0825b7e0": {
   "address": 136689632,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 105 comparable cases, zero failures, coverage 7/8 (uncovered 0x0825b836); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 105 comparable cases, zero failures, coverage 2/8 (uncovered ['0x0825b7ee', '0x0825b828', '0x0825b82c', '0x0825b830', '0x0825b832', '0x0825b836']); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -105919,10 +105941,11 @@
  "0x0825c648": {
   "address": 136693320,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 103 comparable cases, zero failures, coverage 9/10 (uncovered 0x0825c67a); joint steering drew 0 case(s)"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task GU) on the current chain; 104 comparable cases, zero failures, coverage 10/10",
+   "source": "src/app/0825/app_fn_0825c648.c"
   },
   "caller_count": 1,
   "calls": [
@@ -106231,10 +106254,10 @@
  "0x0825caf8": {
   "address": 136694520,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 109 comparable cases, zero failures, coverage 14/15 (uncovered 0x0825cb3e); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 108 comparable cases, zero failures, coverage 14/15 (uncovered ['0x0825cb3e']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -107028,10 +107051,11 @@
  "0x0825da24": {
   "address": 136698404,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 15/16"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 127 comparable cases, zero failures, coverage 16/16",
+   "source": "src/app/0825/app_fn_0825da24.c"
   },
   "caller_count": 0,
   "calls": [
@@ -107494,10 +107518,10 @@
  "0x0825e6e0": {
   "address": 136701664,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 105 comparable cases, zero failures, coverage 11/12 (uncovered 0x0825e762); joint steering drew 4 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 107 comparable cases, zero failures, coverage 7/12 (uncovered ['0x0825e706', '0x0825e736', '0x0825e73c', '0x0825e744', '0x0825e762']); joint steering drew 4 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -107672,10 +107696,10 @@
  "0x0825e994": {
   "address": 136702356,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 107 comparable cases, zero failures, coverage 7/8 (uncovered 0x0825e9dc); joint steering drew 4 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 105 comparable cases, zero failures, coverage 7/8 (uncovered ['0x0825e9dc']); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -108515,10 +108539,10 @@
  "0x0825f0b0": {
   "address": 136704176,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 122 comparable cases, zero failures, coverage 24/25 (uncovered 0x0825f100); joint steering drew 10 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 122 comparable cases, zero failures, coverage 2/25 (uncovered ['0x0825f0be', '0x0825f0c2', '0x0825f0c4', '0x0825f0cc', '0x0825f0f0', '0x0825f0f4', '0x0825f0fc', '0x0825f100', '0x0825f11e', '0x0825f124', '0x0825f12c', '0x0825f154', '0x0825f15c', '0x0825f164', '0x0825f168', '0x0825f16c', '0x0825f170', '0x0825f174', '0x0825f192', '0x0825f196', '0x0825f1a0', '0x0825f1a4', '0x0825f1ae']); joint steering drew 10 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -109369,10 +109393,10 @@
  "0x082602f0": {
   "address": 136708848,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 117 comparable cases, zero failures, coverage 12/13 (uncovered 0x08260356); joint steering drew 5 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 117 comparable cases, zero failures, coverage 5/13 (uncovered ['0x0826031c', '0x08260324', '0x08260328', '0x0826034c', '0x08260352', '0x08260356', '0x08260378', '0x0826037c']); joint steering drew 5 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -111108,10 +111132,10 @@
  "0x08261db0": {
   "address": 136715696,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 12/13"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 103 comparable cases, zero failures, coverage 12/13 (uncovered ['0x08261e4a']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -111210,10 +111234,10 @@
  "0x082620e8": {
   "address": 136716520,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 112 comparable cases, zero failures, coverage 20/21 (uncovered 0x08262266); joint steering drew 9 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 108 comparable cases, zero failures, coverage 19/21 (uncovered ['0x08262266', '0x08262276']); joint steering drew 5 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -111843,10 +111867,10 @@
  "0x08262c24": {
   "address": 136719396,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 81 comparable cases, zero failures, coverage 6/7 (uncovered 0x08262cc0); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 79 comparable cases, zero failures, coverage 6/7 (uncovered ['0x08262cc0']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -111918,10 +111942,10 @@
  "0x08262e34": {
   "address": 136719924,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 23/24"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 102 comparable cases, zero failures, coverage 23/24 (uncovered ['0x08262ee0']); joint steering drew 14 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -112870,10 +112894,10 @@
  "0x08264868": {
   "address": 136726632,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 100 comparable cases, zero failures, coverage 21/22 (uncovered 0x0826491a); joint steering drew 12 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 92 comparable cases, zero failures, coverage 16/22 (uncovered ['0x0826491a', '0x08264946', '0x08264950', '0x0826496a', '0x0826498c', '0x082649cc']); joint steering drew 4 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -114110,10 +114134,10 @@
  "0x08265a68": {
   "address": 136731240,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 113 comparable, blocks 5/7"
+   "reason": "STAY asm: divergence (formed chain, Task MU) \u2014 joint steering joint@08265aa6:arg1=0x19,glob0x14240500=0x30003800: memory writes differ (['win_14000000'])"
   },
   "caller_count": 0,
   "calls": [
@@ -114698,10 +114722,10 @@
  "0x082662fc": {
   "address": 136733436,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 19/20"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 109 comparable cases, zero failures, coverage 19/20 (uncovered ['0x08266338']); joint steering drew 7 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -115384,10 +115408,10 @@
  "0x08266ebc": {
   "address": 136736444,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 13/14"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 57 comparable cases, zero failures, coverage 13/14 (uncovered ['0x08266f62']); joint steering drew 2 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -116097,10 +116121,11 @@
  "0x08267ebc": {
   "address": 136740540,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 8/9"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 65 comparable cases, zero failures, coverage 9/9",
+   "source": "src/app/0826/app_fn_08267ebc.c"
   },
   "caller_count": 1,
   "calls": [],
@@ -116159,10 +116184,10 @@
  "0x08267f7c": {
   "address": 136740732,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 5/6"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 29 comparable cases, zero failures, coverage 5/6 (uncovered ['0x08267fa2']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -116180,10 +116205,10 @@
  "0x08267fac": {
   "address": 136740780,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 6/7"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 29 comparable cases, zero failures, coverage 6/7 (uncovered ['0x08267fe2']); joint steering drew 1 case(s)"
   },
   "caller_count": 2,
   "calls": [
@@ -116353,10 +116378,10 @@
  "0x082685dc": {
   "address": 136742364,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 131 comparable cases, zero failures, coverage 17/19 (uncovered 0x08268636, 0x08268660); joint steering drew 1 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 140 comparable cases, zero failures, coverage 17/19 (uncovered ['0x08268636', '0x08268660']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -116719,10 +116744,10 @@
  "0x0826acd4": {
   "address": 136752340,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 125 comparable cases, zero failures, coverage 11/13 (uncovered 0x0826ad9a, 0x0826ada8); joint steering drew 4 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 123 comparable cases, zero failures, coverage 11/13 (uncovered ['0x0826ad9a', '0x0826ada8']); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -118045,10 +118070,10 @@
  "0x0826d700": {
   "address": 136763136,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 13/15"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 132 comparable cases, zero failures, coverage 13/15 (uncovered ['0x0826d74c', '0x0826d766']); joint steering drew 2 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -118353,10 +118378,10 @@
  "0x0826e06c": {
   "address": 136765548,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 13/14"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 130 comparable cases, zero failures, coverage 13/14 (uncovered ['0x0826e0c2']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -118855,10 +118880,11 @@
  "0x0826ead0": {
   "address": 136768208,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 103 comparable, blocks 5/6"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HM) on the current chain; 79 comparable cases, zero failures, coverage 6/6",
+   "source": "src/app/0826/app_fn_0826ead0.c"
   },
   "caller_count": 1,
   "calls": [
@@ -119020,10 +119046,10 @@
  "0x0826ed48": {
   "address": 136768840,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 9/10"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 88 comparable cases, zero failures, coverage 9/10 (uncovered ['0x0826edca']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -119639,10 +119665,10 @@
  "0x0826f818": {
   "address": 136771608,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 35 comparable cases, zero failures, coverage 5/6 (uncovered 0x0826f826); joint steering drew 1 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 28 comparable cases, zero failures, coverage 5/6 (uncovered ['0x0826f826']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -119885,10 +119911,10 @@
  "0x0827014c": {
   "address": 136773964,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 50 comparable cases, zero failures, coverage 17/19 (uncovered 0x082701fa, 0x08270230); joint steering drew 13 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 49 comparable cases, zero failures, coverage 17/19 (uncovered ['0x082701fa', '0x08270230']); joint steering drew 12 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -120606,10 +120632,11 @@
  "0x08270a78": {
   "address": 136776312,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 36 comparable cases, zero failures, coverage 7/8 (uncovered 0x08270a90); joint steering drew 1 case(s)"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task GU) on the current chain; 37 comparable cases, zero failures, coverage 8/8",
+   "source": "src/app/0827/app_fn_08270a78.c"
   },
   "caller_count": 0,
   "calls": [
@@ -121361,10 +121388,11 @@
  "0x08271d9c": {
   "address": 136781212,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 89 comparable, blocks 10/12"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HM) on the current chain; 96 comparable cases, zero failures, coverage 12/12",
+   "source": "src/app/0827/app_fn_08271d9c.c"
   },
   "caller_count": 1,
   "calls": [
@@ -122051,10 +122079,11 @@
  "0x08273808": {
   "address": 136787976,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 37 comparable cases, zero failures, coverage 12/13 (uncovered 0x08273836); joint steering drew 2 case(s)"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task GU) on the current chain; 38 comparable cases, zero failures, coverage 13/13",
+   "source": "src/app/0827/app_fn_08273808.c"
   },
   "caller_count": 1,
   "calls": [
@@ -122905,10 +122934,10 @@
  "0x08274f8c": {
   "address": 136793996,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 124 comparable cases, zero failures, coverage 3/5 (uncovered 0x08274fb6, 0x08274fc6); joint steering drew 3 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 123 comparable cases, zero failures, coverage 3/5 (uncovered ['0x08274fb6', '0x08274fc6']); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -123021,10 +123050,11 @@
  "0x08275060": {
   "address": 136794208,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 104 comparable, blocks 6/7"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HM) on the current chain; 105 comparable cases, zero failures, coverage 7/7",
+   "source": "src/app/0827/app_fn_08275060.c"
   },
   "caller_count": 1,
   "calls": [
@@ -126193,10 +126223,10 @@
  "0x082788d4": {
   "address": 136808660,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 4/5"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 37 comparable cases, zero failures, coverage 4/5 (uncovered ['0x082788ec']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -127334,10 +127364,11 @@
  "0x08279f7c": {
   "address": 136814460,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 29 comparable cases, zero failures, coverage 5/6 (uncovered 0x08279fa8); joint steering drew 1 case(s)"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task GU) on the current chain; 30 comparable cases, zero failures, coverage 6/6",
+   "source": "src/app/0827/app_fn_08279f7c.c"
   },
   "caller_count": 1,
   "calls": [
@@ -128322,10 +128353,10 @@
  "0x0827b6b0": {
   "address": 136820400,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 19/21"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 72 comparable cases, zero failures, coverage 19/21 (uncovered ['0x0827b740', '0x0827b74c']); joint steering drew 3 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -128466,10 +128497,10 @@
  "0x0827bad0": {
   "address": 136821456,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 18/19"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 89 comparable cases, zero failures, coverage 10/19 (uncovered ['0x0827bae8', '0x0827baf4', '0x0827bb1a', '0x0827bb42', '0x0827bb8a', '0x0827bb90', '0x0827bb9c', '0x0827bbc2', '0x0827bbca']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -128866,10 +128897,10 @@
  "0x0827c144": {
   "address": 136823108,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 62 comparable cases, zero failures, coverage 10/11 (uncovered 0x0827c1ac); joint steering drew 7 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 63 comparable cases, zero failures, coverage 10/11 (uncovered ['0x0827c1ac']); joint steering drew 7 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -130454,10 +130485,10 @@
  "0x0827dce8": {
   "address": 136830184,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 9/10"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 23 comparable cases, zero failures, coverage 9/10 (uncovered ['0x0827dd34']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -131145,10 +131176,11 @@
  "0x0827f214": {
   "address": 136835604,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 128 comparable, blocks 25/26"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HM) on the current chain; 120 comparable cases, zero failures, coverage 26/26",
+   "source": "src/app/0827/app_fn_0827f214.c"
   },
   "caller_count": 1,
   "calls": [
@@ -132984,10 +133016,10 @@
  "0x08282a38": {
   "address": 136849976,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 12/13"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 67 comparable cases, zero failures, coverage 12/13 (uncovered ['0x08282af4']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -134919,10 +134951,11 @@
  "0x08284d60": {
   "address": 136858976,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 5/6"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 86 comparable cases, zero failures, coverage 6/6",
+   "source": "src/app/0828/app_fn_08284d60.c"
   },
   "caller_count": 1,
   "calls": [
@@ -135013,10 +135046,10 @@
  "0x08285328": {
   "address": 136860456,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 4/6"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 7 comparable cases, zero failures, coverage 4/6 (uncovered ['0x08285346', '0x0828536e']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -136511,10 +136544,10 @@
  "0x08286df6": {
   "address": 136867318,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 2/3"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 35 comparable cases, zero failures, coverage 2/3 (uncovered ['0x08286e02']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -136579,10 +136612,11 @@
  "0x08286e78": {
   "address": 136867448,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 14/15"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 86 comparable cases, zero failures, coverage 15/15",
+   "source": "src/app/0828/app_fn_08286e78.c"
   },
   "caller_count": 0,
   "calls": [
@@ -136605,10 +136639,10 @@
  "0x08286f48": {
   "address": 136867656,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 96 comparable cases, zero failures, coverage 21/22 (uncovered 0x08286fa4); joint steering drew 10 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 93 comparable cases, zero failures, coverage 20/22 (uncovered ['0x08286fda', '0x08287024']); joint steering drew 7 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -137462,10 +137496,10 @@
  "0x08288310": {
   "address": 136872720,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 5/7"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 90 comparable cases, zero failures, coverage 5/7 (uncovered ['0x08288340', '0x08288346']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -137800,10 +137834,11 @@
  "0x08288bbc": {
   "address": 136874940,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 6/7"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 87 comparable cases, zero failures, coverage 7/7",
+   "source": "src/app/0828/app_fn_08288bbc.c"
   },
   "caller_count": 0,
   "calls": [
@@ -141535,10 +141570,10 @@
  "0x0828c7c8": {
   "address": 136890312,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 33 comparable cases, zero failures, coverage 9/10 (uncovered 0x0828c802); joint steering drew 6 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 35 comparable cases, zero failures, coverage 9/10 (uncovered ['0x0828c802']); joint steering drew 6 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -141558,10 +141593,10 @@
  "0x0828c820": {
   "address": 136890400,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 81 comparable cases, zero failures, coverage 10/11 (uncovered 0x0828c866); joint steering drew 3 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 83 comparable cases, zero failures, coverage 10/11 (uncovered ['0x0828c866']); joint steering drew 3 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -141754,10 +141789,11 @@
  "0x0828ca64": {
   "address": 136890980,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 14/16"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 86 comparable cases, zero failures, coverage 16/16",
+   "source": "src/app/0828/app_fn_0828ca64.c"
   },
   "caller_count": 0,
   "calls": [
@@ -141942,10 +141978,11 @@
  "0x0828d02c": {
   "address": 136892460,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 12/14"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 96 comparable cases, zero failures, coverage 14/14",
+   "source": "src/app/0828/app_fn_0828d02c.c"
   },
   "caller_count": 0,
   "calls": [
@@ -143206,10 +143243,10 @@
  "0x0828e76c": {
   "address": 136898412,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 72 comparable cases, zero failures, coverage 11/13 (uncovered 0x0828e79c, 0x0828e7a6); joint steering drew 5 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 68 comparable cases, zero failures, coverage 12/13 (uncovered ['0x0828e7a6']); joint steering drew 5 case(s)"
   },
   "caller_count": 1,
   "calls": [],
@@ -143600,10 +143637,10 @@
  "0x0828eb12": {
   "address": 136899346,
   "c_conversion": {
-   "by": "Task GX",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GX) \u2014 32 comparable cases, zero failures, coverage 20/22."
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 19 comparable cases, zero failures, coverage 21/22 (uncovered ['0x0828ebe6']); joint steering drew 8 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -143751,10 +143788,10 @@
  "0x0828ef2c": {
   "address": 136900396,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 34/36"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 68 comparable cases, zero failures, coverage 35/36 (uncovered ['0x0828ef66']); joint steering drew 11 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -144432,10 +144469,10 @@
  "0x0828fa28": {
   "address": 136903208,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 20/22"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 89 comparable cases, zero failures, coverage 21/22 (uncovered ['0x0828fa7a']); joint steering drew 8 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -145256,10 +145293,10 @@
  "0x082915ec": {
   "address": 136910316,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 89 comparable cases, zero failures, coverage 3/5 (uncovered 0x08291606, 0x08291624); joint steering drew 3 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 88 comparable cases, zero failures, coverage 3/5 (uncovered ['0x08291606', '0x08291624']); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -146540,10 +146577,10 @@
  "0x082942dc": {
   "address": 136921820,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 4/5"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 103 comparable cases, zero failures, coverage 4/5 (uncovered ['0x08294304']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -146911,10 +146948,11 @@
  "0x08294c04": {
   "address": 136924164,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 16/18"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 66 comparable cases, zero failures, coverage 18/18",
+   "source": "src/app/0829/app_fn_08294c04.c"
   },
   "caller_count": 0,
   "calls": [
@@ -151372,10 +151410,10 @@
  "0x0829815c": {
   "address": 136937820,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 7/9"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 45 comparable cases, zero failures, coverage 7/9 (uncovered ['0x0829819e', '0x082981b8']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -151565,10 +151603,10 @@
  "0x082989c0": {
   "address": 136939968,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 7/8"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 75 comparable cases, zero failures, coverage 7/8 (uncovered ['0x082989ea']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -153777,10 +153815,10 @@
  "0x0829c368": {
   "address": 136954728,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 36 comparable, blocks 15/16"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 45 comparable cases, zero failures, coverage 15/16 (uncovered ['0x0829c3ea']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -153853,10 +153891,10 @@
  "0x0829c5a0": {
   "address": 136955296,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 73 comparable cases, zero failures, coverage 12/13 (uncovered 0x0829c6b6); joint steering drew 3 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 80 comparable cases, zero failures, coverage 12/13 (uncovered ['0x0829c6b6']); joint steering drew 3 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -153996,10 +154034,10 @@
  "0x0829c820": {
   "address": 136955936,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 3/4"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 103 comparable cases, zero failures, coverage 3/4 (uncovered ['0x0829c854']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -155758,10 +155796,10 @@
  "0x0829ed74": {
   "address": 136965492,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 94 comparable cases, zero failures, coverage 8/9 (uncovered 0x0829edb2); joint steering drew 8 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 93 comparable cases, zero failures, coverage 8/9 (uncovered ['0x0829edb2']); joint steering drew 6 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -156853,10 +156891,10 @@
  "0x082a05e8": {
   "address": 136971752,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 99 comparable cases, zero failures, coverage 8/9 (uncovered 0x082a062e); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 98 comparable cases, zero failures, coverage 8/9 (uncovered ['0x082a062e']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -158009,10 +158047,10 @@
  "0x082a167c": {
   "address": 136975996,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 12/13"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 44 comparable cases, zero failures, coverage 12/13 (uncovered ['0x082a16c0']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -158151,10 +158189,10 @@
  "0x082a1846": {
   "address": 136976454,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 3/4"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 28 comparable cases, zero failures, coverage 3/4 (uncovered ['0x082a1870']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -158198,10 +158236,10 @@
  "0x082a18a8": {
   "address": 136976552,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 13/15"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 54 comparable cases, zero failures, coverage 14/15 (uncovered ['0x082a190a']); joint steering drew 5 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -158421,10 +158459,11 @@
  "0x082a1ba0": {
   "address": 136977312,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 9/10"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 39 comparable cases, zero failures, coverage 10/10",
+   "source": "src/app/082a/app_fn_082a1ba0.c"
   },
   "caller_count": 0,
   "calls": [
@@ -158520,10 +158559,10 @@
  "0x082a1d80": {
   "address": 136977792,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 38 comparable cases, zero failures, coverage 3/5 (uncovered 0x082a1dac, 0x082a1db2); joint steering drew 3 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 37 comparable cases, zero failures, coverage 3/5 (uncovered ['0x082a1dac', '0x082a1db2']); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -158662,10 +158701,10 @@
  "0x082a2058": {
   "address": 136978520,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 14/16"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 39 comparable cases, zero failures, coverage 14/16 (uncovered ['0x082a20ae', '0x082a20fa']); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -159129,10 +159168,11 @@
  "0x082a28ac": {
   "address": 136980652,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 38 comparable cases, zero failures, coverage 24/26 (uncovered 0x082a28ea, 0x082a28fa); joint steering drew 10 case(s)"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task GU) on the current chain; 40 comparable cases, zero failures, coverage 26/26",
+   "source": "src/app/082a/app_fn_082a28ac.c"
   },
   "caller_count": 1,
   "calls": [
@@ -159172,10 +159212,10 @@
  "0x082a2ad0": {
   "address": 136981200,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 58 comparable, blocks 12/14"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 59 comparable cases, zero failures, coverage 12/14 (uncovered ['0x082a2b02', '0x082a2b24']); joint steering drew 2 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -159808,10 +159848,10 @@
  "0x082a35fc": {
   "address": 136984060,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 97 comparable cases, zero failures, coverage 24/25 (uncovered 0x082a36f6); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 115 comparable cases, zero failures, coverage 24/25 (uncovered ['0x082a36f6']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -160508,10 +160548,10 @@
  "0x082a48a4": {
   "address": 136988836,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 10/12"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 80 comparable cases, zero failures, coverage 10/12 (uncovered ['0x082a48de', '0x082a4906']); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -161274,10 +161314,10 @@
  "0x082a58d0": {
   "address": 136992976,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 11/12"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 36 comparable cases, zero failures, coverage 11/12 (uncovered ['0x082a592c']); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -161545,10 +161585,11 @@
  "0x082a5c88": {
   "address": 136993928,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 12/13"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 45 comparable cases, zero failures, coverage 13/13",
+   "source": "src/app/082a/app_fn_082a5c88.c"
   },
   "caller_count": 0,
   "calls": [
@@ -161934,10 +161975,11 @@
  "0x082a6168": {
   "address": 136995176,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 6/8"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 31 comparable cases, zero failures, coverage 8/8",
+   "source": "src/app/082a/app_fn_082a6168.c"
   },
   "caller_count": 0,
   "calls": [
@@ -161959,10 +162001,10 @@
  "0x082a61cc": {
   "address": 136995276,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 38 comparable cases, zero failures, coverage 11/13 (uncovered 0x082a61f4, 0x082a622c); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 36 comparable cases, zero failures, coverage 12/13 (uncovered ['0x082a61f4']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -163317,10 +163359,10 @@
  "0x082a793c": {
   "address": 137001276,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 46 comparable cases, zero failures, coverage 9/11 (uncovered 0x082a79b4, 0x082a79bc); joint steering drew 4 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 45 comparable cases, zero failures, coverage 9/11 (uncovered ['0x082a79b4', '0x082a79bc']); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -163730,10 +163772,10 @@
  "0x082a8094": {
   "address": 137003156,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 9/11"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 38 comparable cases, zero failures, coverage 9/11 (uncovered ['0x082a80ec', '0x082a80fa']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -164099,10 +164141,10 @@
  "0x082a85a0": {
   "address": 137004448,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 21/23"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 43 comparable cases, zero failures, coverage 21/23 (uncovered ['0x082a85d4', '0x082a862a']); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -164431,10 +164473,10 @@
  "0x082a90cc": {
   "address": 137007308,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 29 comparable cases, zero failures, coverage 28/29 (uncovered 0x082a916a); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 22 comparable cases, zero failures, coverage 28/29 (uncovered ['0x082a916a']); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -165032,10 +165074,10 @@
  "0x082a9f68": {
   "address": 137011048,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 45 comparable cases, zero failures, coverage 9/10 (uncovered 0x082a9fa2); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 43 comparable cases, zero failures, coverage 9/10 (uncovered ['0x082a9fa2']); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -168513,10 +168555,10 @@
  "0x082af18c": {
   "address": 137032076,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 13/14"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 88 comparable cases, zero failures, coverage 13/14 (uncovered ['0x082af1c8']); joint steering drew 2 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -169347,10 +169389,10 @@
  "0x082afec6": {
   "address": 137035462,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 22/24"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 7 comparable cases, zero failures, coverage 22/24 (uncovered ['0x082affee', '0x082b0020']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -171725,10 +171767,10 @@
  "0x082b3168": {
   "address": 137048424,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 17/18"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 87 comparable cases, zero failures, coverage 17/18 (uncovered ['0x082b320e']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -172363,10 +172405,10 @@
  "0x082b3d54": {
   "address": 137051476,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 91 comparable cases, zero failures, coverage 21/23 (uncovered 0x082b3dec, 0x082b3df6); joint steering drew 5 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 90 comparable cases, zero failures, coverage 21/23 (uncovered ['0x082b3dec', '0x082b3df6']); joint steering drew 4 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -173000,10 +173042,10 @@
  "0x082b4b38": {
   "address": 137055032,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 98 comparable cases, zero failures, coverage 11/12 (uncovered 0x082b4b6a); joint steering drew 3 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 97 comparable cases, zero failures, coverage 11/12 (uncovered ['0x082b4b6a']); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -173278,10 +173320,10 @@
  "0x082b5304": {
   "address": 137057028,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 18/19"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 114 comparable cases, zero failures, coverage 18/19 (uncovered ['0x082b53fc']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -173510,10 +173552,11 @@
  "0x082b5a48": {
   "address": 137058888,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 14/15"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 97 comparable cases, zero failures, coverage 15/15",
+   "source": "src/app/082b/app_fn_082b5a48.c"
   },
   "caller_count": 0,
   "calls": [
@@ -175153,10 +175196,10 @@
  "0x082b8098": {
   "address": 137068696,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 6/8"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 36 comparable cases, zero failures, coverage 6/8 (uncovered ['0x082b80da', '0x082b80e8']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [],
@@ -175756,10 +175799,11 @@
  "0x082b9344": {
   "address": 137073476,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 14/15"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 97 comparable cases, zero failures, coverage 15/15",
+   "source": "src/app/082b/app_fn_082b9344.c"
   },
   "caller_count": 0,
   "calls": [
@@ -175940,10 +175984,10 @@
  "0x082b9754": {
   "address": 137074516,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 16/18"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 97 comparable cases, zero failures, coverage 16/18 (uncovered ['0x082b97dc', '0x082b97f4']); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -176691,10 +176735,10 @@
  "0x082ba870": {
   "address": 137078896,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 5/6"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 103 comparable cases, zero failures, coverage 5/6 (uncovered ['0x082ba8a6']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -177080,10 +177124,10 @@
  "0x082bb550": {
   "address": 137082192,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 11/13"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 96 comparable cases, zero failures, coverage 11/13 (uncovered ['0x082bb5ca', '0x082bb5d6']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -177852,10 +177896,10 @@
  "0x082bc108": {
   "address": 137085192,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 14/15"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 45 comparable cases, zero failures, coverage 14/15 (uncovered ['0x082bc1b2']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -177907,10 +177951,10 @@
  "0x082bc4c4": {
   "address": 137086148,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 15/16"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 95 comparable cases, zero failures, coverage 15/16 (uncovered ['0x082bc53c']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -178482,10 +178526,10 @@
  "0x082bd5a0": {
   "address": 137090464,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 91 comparable cases, zero failures, coverage 15/16 (uncovered 0x082bd650); joint steering drew 4 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 90 comparable cases, zero failures, coverage 15/16 (uncovered ['0x082bd650']); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -178536,10 +178580,10 @@
  "0x082bd6c8": {
   "address": 137090760,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 16/18"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 107 comparable cases, zero failures, coverage 16/18 (uncovered ['0x082bd732', '0x082bd738']); joint steering drew 3 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -178699,10 +178743,10 @@
  "0x082bd92e": {
   "address": 137091374,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 5/7"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 34 comparable cases, zero failures, coverage 5/7 (uncovered ['0x082bd948', '0x082bd950']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -178853,10 +178897,10 @@
  "0x082bda08": {
   "address": 137091592,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 3/4"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 20 comparable cases, zero failures, coverage 3/4 (uncovered ['0x082bda10']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -179137,10 +179181,10 @@
  "0x082bdc10": {
   "address": 137092112,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 3/5"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 35 comparable cases, zero failures, coverage 3/5 (uncovered ['0x082bdc2a', '0x082bdc34']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -179162,10 +179206,10 @@
  "0x082bdc70": {
   "address": 137092208,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 4/5"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 35 comparable cases, zero failures, coverage 4/5 (uncovered ['0x082bdc88']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -179258,10 +179302,10 @@
  "0x082be1f8": {
   "address": 137093624,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 17/18"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 107 comparable cases, zero failures, coverage 17/18 (uncovered ['0x082be264']); joint steering drew 3 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -179313,10 +179357,10 @@
  "0x082be370": {
   "address": 137094000,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 18/20"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 83 comparable cases, zero failures, coverage 18/20 (uncovered ['0x082be3e6', '0x082be466']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -179685,10 +179729,10 @@
  "0x082befd4": {
   "address": 137097172,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 106 comparable cases, zero failures, coverage 14/16 (uncovered 0x082bf04a, 0x082bf08e); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 104 comparable cases, zero failures, coverage 14/16 (uncovered ['0x082bf04a', '0x082bf08e']); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -179872,10 +179916,10 @@
  "0x082bf940": {
   "address": 137099584,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 52 comparable cases, zero failures, coverage 22/23 (uncovered 0x082bf9e4); joint steering drew 6 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 51 comparable cases, zero failures, coverage 22/23 (uncovered ['0x082bf9e4']); joint steering drew 5 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -180044,10 +180088,11 @@
  "0x082c03b4": {
   "address": 137102260,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 14/16"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 98 comparable cases, zero failures, coverage 16/16",
+   "source": "src/app/082c/app_fn_082c03b4.c"
   },
   "caller_count": 0,
   "calls": [
@@ -180892,10 +180937,11 @@
  "0x082c1030": {
   "address": 137105456,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 5/6"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 30 comparable cases, zero failures, coverage 6/6",
+   "source": "src/app/082c/app_fn_082c1030.c"
   },
   "caller_count": 0,
   "calls": [
@@ -181227,10 +181273,10 @@
  "0x082c28f8": {
   "address": 137111800,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 10/11"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 96 comparable cases, zero failures, coverage 10/11 (uncovered ['0x082c297a']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -181390,10 +181436,10 @@
  "0x082c2e14": {
   "address": 137113108,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 18/19"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 138 comparable cases, zero failures, coverage 18/19 (uncovered ['0x082c2e80']); joint steering drew 12 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -182395,10 +182441,10 @@
  "0x082c4234": {
   "address": 137118260,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 107 comparable cases, zero failures, coverage 16/17 (uncovered 0x082c42ce); joint steering drew 6 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 106 comparable cases, zero failures, coverage 15/17 (uncovered ['0x082c42ce', '0x082c42f2']); joint steering drew 3 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -182454,10 +182500,10 @@
  "0x082c4a34": {
   "address": 137120308,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 91 comparable cases, zero failures, coverage 19/20 (uncovered 0x082c4b10); joint steering drew 6 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 90 comparable cases, zero failures, coverage 19/20 (uncovered ['0x082c4b10']); joint steering drew 3 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -182522,10 +182568,10 @@
  "0x082c50b0": {
   "address": 137121968,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 113 comparable cases, zero failures, coverage 30/31 (uncovered 0x082c5204); joint steering drew 9 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 111 comparable cases, zero failures, coverage 29/31 (uncovered ['0x082c5178', '0x082c5204']); joint steering drew 6 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -182675,10 +182721,10 @@
  "0x082c5a2c": {
   "address": 137124396,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 25/26"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 98 comparable cases, zero failures, coverage 25/26 (uncovered ['0x082c5aa6']); joint steering drew 3 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -182698,10 +182744,10 @@
  "0x082c5be0": {
   "address": 137124832,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 26/27"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 105 comparable cases, zero failures, coverage 26/27 (uncovered ['0x082c5cf8']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -183041,10 +183087,10 @@
  "0x082c79e4": {
   "address": 137132516,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 21/22"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 89 comparable cases, zero failures, coverage 21/22 (uncovered ['0x082c7a5e']); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -183348,10 +183394,10 @@
  "0x082c8af4": {
   "address": 137136884,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 16/17"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 104 comparable cases, zero failures, coverage 16/17 (uncovered ['0x082c8b60']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -184733,10 +184779,11 @@
  "0x082cbd0c": {
   "address": 137149708,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 17/18"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 93 comparable cases, zero failures, coverage 18/18",
+   "source": "src/app/082c/app_fn_082cbd0c.c"
   },
   "caller_count": 0,
   "calls": [
@@ -186041,10 +186088,10 @@
  "0x082ced0c": {
   "address": 137161996,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 16/17"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 96 comparable cases, zero failures, coverage 16/17 (uncovered ['0x082ced6e']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -186064,10 +186111,10 @@
  "0x082cedcc": {
   "address": 137162188,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 15/16"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 95 comparable cases, zero failures, coverage 15/16 (uncovered ['0x082cee44']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -186167,10 +186214,10 @@
  "0x082cf170": {
   "address": 137163120,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 14/15"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 96 comparable cases, zero failures, coverage 14/15 (uncovered ['0x082cf1ec']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -186189,10 +186236,10 @@
  "0x082cf234": {
   "address": 137163316,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 97 comparable cases, zero failures, coverage 15/16 (uncovered 0x082cf2d2); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 96 comparable cases, zero failures, coverage 15/16 (uncovered ['0x082cf2d2']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -186242,10 +186289,10 @@
  "0x082cf38c": {
   "address": 137163660,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 11/12"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 96 comparable cases, zero failures, coverage 11/12 (uncovered ['0x082cf3f0']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -186293,10 +186340,10 @@
  "0x082cf4b8": {
   "address": 137163960,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 3/4"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 87 comparable cases, zero failures, coverage 3/4 (uncovered ['0x082cf4e6']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -186626,10 +186673,10 @@
  "0x082cf880": {
   "address": 137164928,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 49 comparable cases, zero failures, coverage 8/10 (uncovered 0x082cf96c, 0x082cf9d4); joint steering drew 5 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 46 comparable cases, zero failures, coverage 8/10 (uncovered ['0x082cf96c', '0x082cf9d4']); joint steering drew 2 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -187053,10 +187100,10 @@
  "0x082d0364": {
   "address": 137167716,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 72 comparable cases, zero failures, coverage 10/11 (uncovered 0x082d037a); joint steering drew 1 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 70 comparable cases, zero failures, coverage 10/11 (uncovered ['0x082d037a']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -187098,10 +187145,10 @@
  "0x082d0448": {
   "address": 137167944,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 82 comparable, blocks 10/11"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 81 comparable cases, zero failures, coverage 4/11 (uncovered ['0x082d0462', '0x082d0482', '0x082d0488', '0x082d0496', '0x082d04ba', '0x082d04be', '0x082d04ca']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -187121,10 +187168,10 @@
  "0x082d04f0": {
   "address": 137168112,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 8/9"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 44 comparable cases, zero failures, coverage 8/9 (uncovered ['0x082d051c']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -187188,10 +187235,10 @@
  "0x082d05bc": {
   "address": 137168316,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 7/9"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 35 comparable cases, zero failures, coverage 7/9 (uncovered ['0x082d05d6', '0x082d05e6']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -188534,10 +188581,11 @@
  "0x082d1a98": {
   "address": 137173656,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 14/15"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 56 comparable cases, zero failures, coverage 15/15",
+   "source": "src/app/082d/app_fn_082d1a98.c"
   },
   "caller_count": 0,
   "calls": [
@@ -189453,10 +189501,10 @@
  "0x082d2bc8": {
   "address": 137178056,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 7/8"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 7 comparable cases, zero failures, coverage 7/8 (uncovered ['0x082d2c04']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -190399,10 +190447,10 @@
  "0x082d39fc": {
   "address": 137181692,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 13/14"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 88 comparable cases, zero failures, coverage 13/14 (uncovered ['0x082d3a6a']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -190550,10 +190598,10 @@
  "0x082d3d98": {
   "address": 137182616,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 4/6"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 30 comparable cases, zero failures, coverage 4/6 (uncovered ['0x082d3db4', '0x082d3db8']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -190596,10 +190644,10 @@
  "0x082d3e10": {
   "address": 137182736,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 10/12"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 31 comparable cases, zero failures, coverage 10/12 (uncovered ['0x082d3e46', '0x082d3e50']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -190617,10 +190665,11 @@
  "0x082d3e64": {
   "address": 137182820,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 53 comparable cases, zero failures, coverage 12/13 (uncovered 0x082d3e92); joint steering drew 2 case(s)"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task GU) on the current chain; 62 comparable cases, zero failures, coverage 13/13",
+   "source": "src/app/082d/app_fn_082d3e64.c"
   },
   "caller_count": 1,
   "calls": [],
@@ -190727,10 +190776,10 @@
  "0x082d3fa0": {
   "address": 137183136,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 14/16"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 81 comparable cases, zero failures, coverage 13/16 (uncovered ['0x082d3fd4', '0x082d402a', '0x082d4034']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -190866,10 +190915,10 @@
  "0x082d41ac": {
   "address": 137183660,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 14/15"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 46 comparable cases, zero failures, coverage 14/15 (uncovered ['0x082d4234']); joint steering drew 2 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -191592,10 +191641,10 @@
  "0x082d4db0": {
   "address": 137186736,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 4/5"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 112 comparable cases, zero failures, coverage 4/5 (uncovered ['0x082d4dca']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [],
@@ -191763,10 +191812,10 @@
  "0x082d4fac": {
   "address": 137187244,
   "c_conversion": {
-   "by": "Task HG",
-   "date": "2026-12-27",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial confirmed on the fixed daemon (Task HG item 1): comparable 81, blocks 2/3; matches the Python reference exactly; the pre-fix daemon FAIL was pooled-state residue, not a property of the record (Task HG)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 81 comparable cases, zero failures, coverage 2/3 (uncovered ['0x082d4fb2']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -193177,10 +193226,10 @@
  "0x082d85c0": {
   "address": 137201088,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 18/19"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 177 comparable cases, zero failures, coverage 18/19 (uncovered ['0x082d874a']); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -193291,10 +193340,11 @@
  "0x082d8966": {
   "address": 137202022,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 8/10"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 43 comparable cases, zero failures, coverage 10/10",
+   "source": "src/app/082d/app_fn_082d8966.c"
   },
   "caller_count": 0,
   "calls": [],
@@ -193696,10 +193746,10 @@
  "0x082d9670": {
   "address": 137205360,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 8/9"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 37 comparable cases, zero failures, coverage 8/9 (uncovered ['0x082d96bc']); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -194736,10 +194786,10 @@
  "0x082dce6c": {
   "address": 137219692,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 99 comparable cases, zero failures, coverage 40/42 (uncovered 0x082dcee4, 0x082dd096); joint steering drew 1 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 108 comparable cases, zero failures, coverage 40/42 (uncovered ['0x082dcee4', '0x082dd096']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -196150,10 +196200,10 @@
  "0x082dfbb8": {
   "address": 137231288,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 7/9"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 55 comparable cases, zero failures, coverage 7/9 (uncovered ['0x082dfbfa', '0x082dfc04']); joint steering drew 2 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -197294,10 +197344,10 @@
  "0x082e2814": {
   "address": 137242644,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 5/6"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 46 comparable cases, zero failures, coverage 5/6 (uncovered ['0x082e286e']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -198133,10 +198183,10 @@
  "0x082e430c": {
   "address": 137249548,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 11/12"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 37 comparable cases, zero failures, coverage 11/12 (uncovered ['0x082e43d4']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -200495,10 +200545,10 @@
  "0x082eb280": {
   "address": 137278080,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 1/2"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 21 comparable cases, zero failures, coverage 1/2 (uncovered ['0x082eb28e']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [],
@@ -200555,10 +200605,10 @@
  "0x082eb2c4": {
   "address": 137278148,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 2/3"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 23 comparable cases, zero failures, coverage 2/3 (uncovered ['0x082eb2ec']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [],
@@ -201031,10 +201081,10 @@
  "0x082ec790": {
   "address": 137283472,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 8/10"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 79 comparable cases, zero failures, coverage 8/10 (uncovered ['0x082ec7ba', '0x082ec7bc']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [],
@@ -201460,10 +201510,10 @@
  "0x082ee220": {
   "address": 137290272,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 8/9"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 9 comparable cases, zero failures, coverage 8/9 (uncovered ['0x082ee23a']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [],
@@ -202451,10 +202501,11 @@
  "0x082f77f8": {
   "address": 137328632,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 46 comparable cases, zero failures, coverage 6/7 (uncovered 0x082f7818); joint steering drew 2 case(s)"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task GU) on the current chain; 48 comparable cases, zero failures, coverage 7/7",
+   "source": "src/app/082f/app_fn_082f77f8.c"
   },
   "caller_count": 1,
   "calls": [],
@@ -203280,10 +203331,10 @@
  "0x082f97b0": {
   "address": 137336752,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 10/11"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 36 comparable cases, zero failures, coverage 10/11 (uncovered ['0x082f9812']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -204854,10 +204905,11 @@
  "0x0830115c": {
   "address": 137367900,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 9/11"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 46 comparable cases, zero failures, coverage 11/11",
+   "source": "src/app/0830/app_fn_0830115c.c"
   },
   "caller_count": 1,
   "calls": [],
@@ -205147,10 +205199,11 @@
  "0x083028c0": {
   "address": 137373888,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 9/11"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 46 comparable cases, zero failures, coverage 11/11",
+   "source": "src/app/0830/app_fn_083028c0.c"
   },
   "caller_count": 1,
   "calls": [],
@@ -205577,10 +205630,11 @@
  "0x08303320": {
   "address": 137376544,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 46 comparable cases, zero failures, coverage 41/43 (uncovered 0x083034b4, 0x08303504); joint steering drew 0 case(s)"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task GU) on the current chain; 48 comparable cases, zero failures, coverage 43/43",
+   "source": "src/app/0830/app_fn_08303320.c"
   },
   "caller_count": 1,
   "calls": [],
@@ -207254,10 +207308,10 @@
  "0x08307954": {
   "address": 137394516,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 33 comparable cases, zero failures, coverage 9/11 (uncovered 0x0830799e, 0x083079ae); joint steering drew 5 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 31 comparable cases, zero failures, coverage 9/11 (uncovered ['0x0830799e', '0x083079ae']); joint steering drew 3 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -243065,10 +243119,11 @@
  "0x083394f6": {
   "address": 137598198,
   "c_conversion": {
-   "by": "Task GX",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GX) \u2014 28 comparable cases, zero failures, coverage 6/8."
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task GX) on the current chain; 23 comparable cases, zero failures, coverage 8/8",
+   "source": "src/app/0833/app_fn_083394f6.c"
   },
   "caller_count": 0,
   "calls": [],
@@ -243103,10 +243158,10 @@
  "0x08339604": {
   "address": 137598468,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 3/5"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 35 comparable cases, zero failures, coverage 3/5 (uncovered ['0x08339610', '0x0833961c']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [],
@@ -243216,10 +243271,11 @@
  "0x0833987c": {
   "address": 137599100,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 6/7"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 104 comparable cases, zero failures, coverage 7/7",
+   "source": "src/app/0833/app_fn_0833987c.c"
   },
   "caller_count": 0,
   "calls": [
@@ -243880,10 +243936,10 @@
  "0x0833a564": {
   "address": 137602404,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 6/7"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 56 comparable cases, zero failures, coverage 6/7 (uncovered ['0x0833a580']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -243954,10 +244010,10 @@
  "0x0833a680": {
   "address": 137602688,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 4/5"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 31 comparable cases, zero failures, coverage 4/5 (uncovered ['0x0833a6a0']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -244382,10 +244438,10 @@
  "0x0833b21c": {
   "address": 137605660,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 3/4"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 45 comparable cases, zero failures, coverage 3/4 (uncovered ['0x0833b234']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -244471,10 +244527,10 @@
  "0x0833b3a4": {
   "address": 137606052,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 19/21"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 89 comparable cases, zero failures, coverage 19/21 (uncovered ['0x0833b552', '0x0833b558']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -244941,10 +244997,10 @@
  "0x0833c360": {
   "address": 137610080,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 37 comparable, blocks 9/11"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 36 comparable cases, zero failures, coverage 9/11 (uncovered ['0x0833c3b0', '0x0833c412']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -245830,10 +245886,10 @@
  "0x0833d3a0": {
   "address": 137614240,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 7/8"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 23 comparable cases, zero failures, coverage 7/8 (uncovered ['0x0833d3f0']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -246936,10 +246992,10 @@
  "0x0833e79a": {
   "address": 137619354,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 1/2"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 16 comparable cases, zero failures, coverage 1/2 (uncovered ['0x0833e7a2']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -247371,10 +247427,10 @@
  "0x0833edd8": {
   "address": 137620952,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 125 comparable cases, zero failures, coverage 14/15 (uncovered 0x0833ee66); joint steering drew 4 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 134 comparable cases, zero failures, coverage 14/15 (uncovered ['0x0833ee66']); joint steering drew 4 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -251680,10 +251736,10 @@
  "0x08342d50": {
   "address": 137637200,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 10/12"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 22 comparable cases, zero failures, coverage 10/12 (uncovered ['0x08342d88', '0x08342da6']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -253576,10 +253632,10 @@
  "0x083456ec": {
   "address": 137647852,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 18/19"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 112 comparable cases, zero failures, coverage 18/19 (uncovered ['0x083457fe']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -255119,10 +255175,10 @@
  "0x08346620": {
   "address": 137651744,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 6/8"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 60 comparable cases, zero failures, coverage 6/8 (uncovered ['0x0834666a', '0x083466b0']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -255670,10 +255726,10 @@
  "0x08346fa8": {
   "address": 137654184,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 7/8"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 37 comparable cases, zero failures, coverage 7/8 (uncovered ['0x08346fcc']); joint steering drew 2 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -255884,10 +255940,10 @@
  "0x0834730c": {
   "address": 137655052,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 24/25"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 130 comparable cases, zero failures, coverage 24/25 (uncovered ['0x08347438']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -257923,10 +257979,10 @@
  "0x0834bb04": {
   "address": 137673476,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 4/5"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 35 comparable cases, zero failures, coverage 4/5 (uncovered ['0x0834bb30']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -258184,10 +258240,11 @@
  "0x0834c4a4": {
   "address": 137675940,
   "c_conversion": {
-   "by": "Task GX",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GX) \u2014 35 comparable cases, zero failures, coverage 8/9."
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task GX) on the current chain; 36 comparable cases, zero failures, coverage 9/9",
+   "source": "src/app/0834/app_fn_0834c4a4.c"
   },
   "caller_count": 1,
   "calls": [
@@ -258440,10 +258497,10 @@
  "0x0834e810": {
   "address": 137685008,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 13/15"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 105 comparable cases, zero failures, coverage 13/15 (uncovered ['0x0834e838', '0x0834e840']); joint steering drew 2 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -258598,10 +258655,10 @@
  "0x0834ee48": {
   "address": 137686600,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 13/14"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 121 comparable cases, zero failures, coverage 13/14 (uncovered ['0x0834eec6']); joint steering drew 0 case(s)"
   },
   "caller_count": 2,
   "calls": [
@@ -258697,10 +258754,10 @@
  "0x0834f0bc": {
   "address": 137687228,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 53 comparable cases, zero failures, coverage 10/12 (uncovered 0x0834f0e4, 0x0834f108); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 46 comparable cases, zero failures, coverage 10/12 (uncovered ['0x0834f0e4', '0x0834f108']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [],
@@ -260747,10 +260804,10 @@
  "0x083535d0": {
   "address": 137704912,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 9/10"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 53 comparable cases, zero failures, coverage 9/10 (uncovered ['0x08353638']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -260874,10 +260931,10 @@
  "0x08353894": {
   "address": 137705620,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 8/10"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 53 comparable cases, zero failures, coverage 8/10 (uncovered ['0x0835399c', '0x083539a4']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -260901,10 +260958,11 @@
  "0x083539c4": {
   "address": 137705924,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 125 comparable cases, zero failures, coverage 13/14 (uncovered 0x08353a42); joint steering drew 1 case(s)"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task GU) on the current chain; 126 comparable cases, zero failures, coverage 14/14",
+   "source": "src/app/0835/app_fn_083539c4.c"
   },
   "caller_count": 1,
   "calls": [
@@ -261127,10 +261185,10 @@
  "0x08354058": {
   "address": 137707608,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 64 comparable cases, zero failures, coverage 9/10 (uncovered 0x0835408e); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 63 comparable cases, zero failures, coverage 9/10 (uncovered ['0x0835408e']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -261502,10 +261560,10 @@
  "0x08355128": {
   "address": 137711912,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 5/6"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 22 comparable cases, zero failures, coverage 5/6 (uncovered ['0x08355152']); joint steering drew 0 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -261745,10 +261803,10 @@
  "0x08355660": {
   "address": 137713248,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 18/20"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 65 comparable cases, zero failures, coverage 18/20 (uncovered ['0x0835570c', '0x08355718']); joint steering drew 3 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -263039,10 +263097,10 @@
  "0x08358a10": {
   "address": 137726480,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GW) \u2014 57 comparable cases, zero failures, coverage 16/17 (uncovered 0x08358b02); joint steering drew 13 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 55 comparable cases, zero failures, coverage 16/17 (uncovered ['0x08358b02']); joint steering drew 11 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -263228,10 +263286,10 @@
  "0x08359070": {
   "address": 137728112,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 4/6"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 31 comparable cases, zero failures, coverage 3/6 (uncovered ['0x0835907e', '0x083590b8', '0x083590c0']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -263251,10 +263309,10 @@
  "0x083590d0": {
   "address": 137728208,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 4/6"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 31 comparable cases, zero failures, coverage 3/6 (uncovered ['0x083590dc', '0x0835910a', '0x08359112']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -263374,10 +263432,11 @@
  "0x08359290": {
   "address": 137728656,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 15/17"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 128 comparable cases, zero failures, coverage 17/17",
+   "source": "src/app/0835/app_fn_08359290.c"
   },
   "caller_count": 0,
   "calls": [
@@ -265144,10 +265203,10 @@
  "0x0835e174": {
   "address": 137748852,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 5/6"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 44 comparable cases, zero failures, coverage 5/6 (uncovered ['0x0835e1ac']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -265838,10 +265897,11 @@
  "0x0835e8d4": {
   "address": 137750740,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 9/10"
+   "by": "Task MU",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task MU) \u2014 re-run of a coverage-partial tail standing (Task HB) on the current chain; 54 comparable cases, zero failures, coverage 10/10",
+   "source": "src/app/0835/app_fn_0835e8d4.c"
   },
   "caller_count": 1,
   "calls": [
@@ -270587,10 +270647,10 @@
  "0x08363cb8": {
   "address": 137772216,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task MU",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 8/10"
+   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 51 comparable cases, zero failures, coverage 8/10 (uncovered ['0x08363ce2', '0x08363cfa']); joint steering drew 2 case(s)"
   },
   "caller_count": 1,
   "calls": [

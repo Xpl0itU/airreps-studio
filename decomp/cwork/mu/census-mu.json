@@ -1,0 +1,97 @@
+{
+ "ledger_rows": 11650,
+ "asm_total": 3893,
+ "classes": {
+  "no-candidate": {
+   "n": 135,
+   "census_bytes": 310492
+  },
+  "coverage-partial": {
+   "n": 2004,
+   "census_bytes": 515812
+  },
+  "other:unparsed": {
+   "n": 114,
+   "census_bytes": 17232
+  },
+  "fragment": {
+   "n": 348,
+   "census_bytes": 36702
+  },
+  "unit-alternate": {
+   "n": 574,
+   "census_bytes": 326254
+  },
+  "no-comparable": {
+   "n": 405,
+   "census_bytes": 110670
+  },
+  "divergence-convicted": {
+   "n": 88,
+   "census_bytes": 201306
+  },
+  "other:thin": {
+   "n": 11,
+   "census_bytes": 2100
+  },
+  "other:extended-inconclusive": {
+   "n": 7,
+   "census_bytes": 2584
+  },
+  "other:tooling error during formed adjudication": {
+   "n": 3,
+   "census_bytes": 312
+  },
+  "other:formed-input no-comparable": {
+   "n": 71,
+   "census_bytes": 5956
+  },
+  "other:candidate-invalid": {
+   "n": 19,
+   "census_bytes": 794
+  },
+  "other:candidate-build ceiling": {
+   "n": 1,
+   "census_bytes": 34
+  },
+  "other:formed-input thin": {
+   "n": 13,
+   "census_bytes": 984
+  },
+  "other:probe-timeout": {
+   "n": 10,
+   "census_bytes": 1562
+  },
+  "other:candidate-nontermination": {
+   "n": 51,
+   "census_bytes": 3346
+  },
+  "other:probe-stay": {
+   "n": 7,
+   "census_bytes": 852
+  },
+  "other:tooling-limit": {
+   "n": 1,
+   "census_bytes": 140
+  },
+  "other:non-function": {
+   "n": 28,
+   "census_bytes": 1180
+  },
+  "other:extent adjudication": {
+   "n": 3,
+   "census_bytes": 2362
+  }
+ },
+ "tail_ledger_figures": 868,
+ "tail_already_on_fixed_chain": 133,
+ "tail_fresh": 735,
+ "tail_fresh_with_prior": 735,
+ "tail_fresh_no_prior": [],
+ "strata": {
+  "1": 520,
+  "2": 215
+ },
+ "candidate_files": 735,
+ "candidate_files_missing_in_shared": []
+}
