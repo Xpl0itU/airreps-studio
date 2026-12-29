@@ -1,0 +1,14 @@
+[
+ {
+  "address": "0x0828662c",
+  "size": 54,
+  "source": "src/app/0828/pack_two_fields_word__0828662c.c",
+  "symbol": "pack_two_fields_word__0828662c",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij4",
+  "fp_hard": false,
+  "src_sha256": "ad5e598fb10c95d5b12cfc2cdfa778e672e970c0a01565f81d7c7b35b56137aa",
+  "rs_symbol": "pack_two_fields_word__0828662c"
+ }
+]
