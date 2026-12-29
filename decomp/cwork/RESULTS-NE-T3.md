@@ -192,3 +192,134 @@ file itself is gitignored). The C sources of record
 and the asm for 0x0826E2F8 are untouched (a keep would
 replace them only after a gate verdict, per the
 standing route).
+
+## 6. Completion addendum (Task NE-T3C, 2026-12-29)
+
+The §4 blocker is resolved and the gate has run. No gate
+file was edited; no admission bypass was used.
+
+### 6.1 Parity sample provisioning
+
+Mechanical resolution of every entry of the seven
+payloads (adjudication-{gi,ge,fz,fx,gc,fq,fr}.json)
+against this tree: 5,864 recorded sources present, exactly
+ONE missing — `cwork/fy/cand/fn_0833f2ac__0833f2ac.c`
+(the fz payload's probe source for 0x0833f2ac, tier asm) —
+and zero recorded sources absent from the main checkout
+as well. The one missing file was copied from the main
+checkout at the same relative path under `decomp/`
+(provisioned recorded source, left untracked like the
+earlier fp-band1/ + fv/ provisioning). Sample size
+(`parity.build_sample(2)`): 8 before the copy and 8 after
+(the earlier fp-band1/ provisioning is what restored the
+sample from 2 to 8; all eight sample rows resolve under
+`cwork/fp-band1/`; the fy file changes no sample row).
+
+### 6.2 Admission + cross-validation
+
+`gv_admit.py` on the in-worktree v2 daemon
+(`tools/ae2run/target-v2/release/ae2run`): first two fresh
+runs (native, then v2) were REJECTED with the daemon
+killed mid-job (EOFError, "ae2run daemon closed the job
+channel") under box-wide memory exhaustion (the exec
+sandbox recorded OOM kills; sibling worktrees were running
+their own gv_admit/daemon processes concurrently; the
+death point differed per run — after parity record 5 on
+native, after record 3 on v2 — i.e. not record-specific).
+Third fresh run, v2, verbatim tail:
+
+  parity 0x0828e88e ok
+  parity 0x082ba8f8 ok
+  parity 0x081cb500 ok
+  parity 0x081cba16 ok
+  parity 0x081cb512 ok
+  parity 0x081cbca4 ok
+  parity 0x081cb26c ok
+  parity 0x081cb2d4 ok
+  fail probe ok: 36 comparisons, 0 mismatches
+  gv_admit: ADMITTED .../target-v2/release/ae2run
+
+Admission recorded via `ae2run_host._record_admission`;
+`ae2run_host.ensure_binary()` now resolves the v2 binary
+(usable: True, admitted: True). The native binary was not
+re-admitted; the chain dispatches to the admitted v2.
+
+Cross-validation before trusting the daemon:
+`fw_opt_driver_rs.py` on the shipped port 0x0820C358
+reproduced its recorded verdict exactly — C-semantic,
+103 comparable, 0 failures, blocks 4/4, 182 B.
+
+### 6.3 Gate verdicts (ir_run.py, selection.json, fresh)
+
+KEEPS (port holds the baseline standing exactly):
+
+- 0x082954dc base C-semantic 104/0 4/4 104B -> rs
+  C-semantic 104/0 4/4 114B (+10) keep
+- 0x08295d64 base C-semantic 102/0 10/10 192B -> rs
+  C-semantic 102/0 10/10 210B (+18) keep
+- 0x0827cbd8 base C-semantic 105/0 8/8 112B -> rs
+  C-semantic 105/0 8/8 128B (+16) keep
+
+BASELINE EXCLUSIONS (the C baseline leg did not reproduce
+the ledger standing, so per ir_run's rule the variant leg
+never ran; these are not port verdicts and no ledger
+standing changed):
+
+- 0x082966b8 baseline coverage-partial 105/0 != standing
+  C-semantic — excluded (baseline detail: comparable 105,
+  failures 0, blocks 9/11, C .text 240 B)
+- 0x0826df18 baseline FAIL 0/1 != standing C-semantic —
+  excluded (baseline detail: comparable 0, failures 1,
+  fail_detail "case all-zero: r0 differs", blocks 0/6,
+  C .text 140 B; the C baseline itself diverges from
+  stock on the all-zero case — consistent with, not
+  proof of, the NE-T1 §1.1 suspected C-view defect this
+  record's port documents)
+- 0x082ca248 baseline coverage-partial 97/0 != standing
+  C-semantic — excluded (baseline detail: comparable 97,
+  failures 0, blocks 26/32, C .text 636 B)
+
+Table: `decomp/cwork/ne3/ir-table.json` (wall 213.5 s,
+3 keeps of 6 rows).
+
+### 6.4 0x0826E2F8 (FM stock-bytes route)
+
+Ran `fw_opt_driver_rs.py 0x0826e2f8 528
+src/rust/bt_hci_rho_release_rx_queue.rs gcc13@-Os
+bt_hci_rho_release_rx_queue` (baseline = the stock bytes;
+the record has no C source). Fresh verdict, verbatim:
+
+  {"address": "0x0826e2f8", "verdict": "coverage-partial",
+   "formed_verdict": "coverage-partial",
+   "byte_identical": false, "comparable": 1, "failures": 0,
+   "fail_detail": null, "blocks_total": 41,
+   "blocks_covered": 7, "cand_text_bytes": 910,
+   "orig_bytes": 528}
+
+No UC_ERR_MAP fault occurred in this run, but coverage
+7/41 is far below FM's recorded 38/41 (uncovered blocks
+there: 0x0826e374, 0x0826e37a, 0x0826e380; std
+INCONCLUSIVE on the UC_ERR_MAP artefact). The port does
+NOT keep; the record stays asm, gate-blocked on the FM
+condition as recorded — not forced, no ledger change.
+The port source stays as an unlanded source on the
+branch.
+
+### 6.5 Payload integrations
+
+Payload `decomp/cwork/adjudication-ne3.json` (3 rows)
+merged into `decomp/ledger.json`, one commit per record,
+each verified by diff to touch exactly that record's
+`c_conversion` (by/date/form/proof/source only):
+
+- 0aab045a5 — 0x082954dc
+- 4429143a6 — 0x08295d64
+- 489519d4b — 0x0827cbd8
+
+Headline unmoved: 7,330 in C of 11,228 (standings
+restated to the Rust ports, forms unchanged). The three
+baseline-excluded records and 0x0826E2F8 keep their
+existing ledger standings and their C/asm sources of
+record; their ports remain unlanded sources on this
+branch. Nothing was built into a package, nothing
+flashed, bootloader untouched, branch not pushed.
