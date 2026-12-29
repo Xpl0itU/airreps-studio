@@ -1,0 +1,17 @@
+{
+ "address": "0x08296b54",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 103,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 7,
+ "blocks_covered": 7,
+ "cand_text_bytes": 114,
+ "orig_bytes": 74,
+ "secs": 142.5,
+ "secs_adjudicate": 142.2,
+ "ms2_src": "src/rust/lookup_and_fill_record__08296b54.rs",
+ "ms2_tag": "base"
+}

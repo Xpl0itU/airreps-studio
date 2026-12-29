@@ -44,6 +44,12 @@ fn write_u8(addr: u32, value: u8) {
     unsafe { core::ptr::write_volatile(addr as *mut u8, value) }
 }
 
+/// Volatile word store at a raw address.
+#[inline(always)]
+fn write_u32(addr: u32, value: u32) {
+    unsafe { core::ptr::write_volatile(addr as *mut u32, value) }
+}
+
 #[no_mangle]
 pub extern "C" fn lookup_and_fill_record__08296b54(mode: u32, value: u32, _unused2: u32, _unused3: u32) -> u32 {
     if mode > 1 {
@@ -56,11 +62,14 @@ pub extern "C" fn lookup_and_fill_record__08296b54(mode: u32, value: u32, _unuse
         return 0;
     }
     if mode == 1 {
-        write_u16(record.wrapping_add(HALF_4), key as u16);
-        write_u8(record.wrapping_add(BYTE_16), mode as u8);
-        write_u8(record.wrapping_add(BYTE_6), 0);
-        write_u8(record.wrapping_add(BYTE_7), 0);
-        write_u8(record.wrapping_add(BYTE_17), mode as u8);
+        // Merged stores (MS2 shrink): mode is 1 in this
+        // branch, so the byte pairs at +6/+7 (0, 0) and
+        // +16/+17 (mode, mode) are the halfwords 0x0000
+        // and 0x0101 — the same bytes in the same order
+        // of effect, stored wide as in the C's own wide
+        // shapes elsewhere (ME §2.4 form).
+        write_u32(record.wrapping_add(HALF_4), key & 0xFFFF);
+        write_u16(record.wrapping_add(BYTE_16), 0x0101);
     }
     record
 }

@@ -1,0 +1,17 @@
+{
+ "address": "0x08202fd0",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 103,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 4,
+ "blocks_covered": 4,
+ "cand_text_bytes": 62,
+ "orig_bytes": 44,
+ "secs": 8.5,
+ "secs_adjudicate": 8.0,
+ "ms2_src": "cwork/ms2/variants/fn_08202fd0.rs",
+ "ms2_tag": "ms2"
+}

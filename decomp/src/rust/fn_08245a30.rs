@@ -69,6 +69,12 @@ fn write_u16(addr: u32, value: u16) {
     unsafe { core::ptr::write_volatile(addr as *mut u16, value) }
 }
 
+/// Volatile word store at a raw address.
+#[inline(always)]
+fn write_u32(addr: u32, value: u32) {
+    unsafe { core::ptr::write_volatile(addr as *mut u32, value) }
+}
+
 #[no_mangle]
 pub extern "C" fn fn_08245a30(_unused0: u32, _unused1: u32, _unused2: u32, _unused3: u32) -> u32 {
     let gate_byte = read_u8(GATE.wrapping_add(GATE_BYTE_OFF));
@@ -79,8 +85,17 @@ pub extern "C" fn fn_08245a30(_unused0: u32, _unused1: u32, _unused2: u32, _unus
     } else {
         (0x50, 6)
     };
-    write_u8(BLOCK.wrapping_add(PAIR_BYTE_OFF_162), first as u8);
-    write_u8(BLOCK.wrapping_add(PAIR_BYTE_OFF_163), second as u8);
+    // Merged store (MS2 shrink): the byte pair at
+    // +162/+163 is one halfword (first | second << 8)
+    // — both bytes are the C's to write. (Wider
+    // merges at +158 and +950 were tried and the
+    // gate convicted them: bytes +161 and +953 are
+    // NOT written by the C, so a word store zeroing
+    // them diverges. Those stores stay as the C's.)
+    write_u16(
+        BLOCK.wrapping_add(PAIR_BYTE_OFF_162),
+        (first | (second << 8)) as u16,
+    );
     write_u16(BLOCK.wrapping_add(HALF_OFF_158), 1);
     write_u8(BLOCK.wrapping_add(BYTE_OFF_160), 1);
     unsafe { ext_08245604(BLOCK, 0, 0, 1) };
@@ -89,8 +104,9 @@ pub extern "C" fn fn_08245a30(_unused0: u32, _unused1: u32, _unused2: u32, _unus
     write_u8(BLOCK.wrapping_add(BYTE_OFF_952), 1);
     unsafe { ext_082458c8(BLOCK, 0, 0, 0x0D3F) };
     let byte_at_20 = read_u8(GATE.wrapping_add(GATE_BYTE_OFF_20));
-    write_u16(BLOCK.wrapping_add(HALF_OFF_10), 0x101);
-    write_u16(BLOCK.wrapping_add(HALF_OFF_12), 0x101);
+    // The two halfwords at +10/+12 are both 0x0101:
+    // one word store of 0x0101_0101 (MS2 shrink).
+    write_u32(BLOCK.wrapping_add(HALF_OFF_10), 0x0101_0101);
     unsafe { ext_0824554c(BLOCK, byte_at_20, 0, 0x101) };
     0
 }

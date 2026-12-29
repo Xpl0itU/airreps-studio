@@ -33,8 +33,9 @@ pub extern "C" fn build_message__082abfb8(
     // also as in the C).
     unsafe {
         core::ptr::write_volatile(buf as *mut u16, 0x000Cu16);
-        core::ptr::write_volatile(buf.wrapping_add(12) as *mut u8, 0x08u8);
-        core::ptr::write_volatile(buf.wrapping_add(13) as *mut u8, 0x04u8);
+        // MS2 merged store: the bytes 0x08/0x04 at
+        // +12/+13 are the halfword 0x0408.
+        core::ptr::write_volatile(buf.wrapping_add(12) as *mut u16, 0x0408u16);
         core::ptr::write_volatile(buf.wrapping_add(14) as *mut u8, field_byte as u8);
         core::ptr::write_unaligned(buf.wrapping_add(15) as *mut u16, field_half as u16);
         core::ptr::write_volatile(buf.wrapping_add(17) as *mut u8, tail_byte as u8);

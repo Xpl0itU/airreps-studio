@@ -1,0 +1,17 @@
+{
+ "address": "0x08296b54",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 103,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 7,
+ "blocks_covered": 7,
+ "cand_text_bytes": 110,
+ "orig_bytes": 74,
+ "secs": 3.6,
+ "secs_adjudicate": 3.5,
+ "ms2_src": "cwork/ms2/variants/lookup_and_fill_record__08296b54.rs",
+ "ms2_tag": "ms2"
+}

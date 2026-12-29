@@ -1,0 +1,62 @@
+{
+ "0x08202fd0": {
+  "census_row": true,
+  "source": "src/rust/fn_08202fd0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MS2 (Programme MS Phase 2: clearing the displacement size refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): size restatement (JU \u00a72c's word-zeroing, re-derived on the current source): the 8-byte buffer's byte-loop zeroing is two word stores (84 -> 62 B; the buffer initialisation itself is the callee's handoff and is NOT dropped \u2014 JU's refusal of that move stands); the edited port holds the current port's freshly measured standing (baseline C-semantic 103/0 4/4; variant C-semantic 103/0 4/4); cand_text 84 -> 62 B; source is the Task MS2 edit of the standing Rust port"
+ },
+ "0x08214188": {
+  "census_row": true,
+  "source": "src/rust/dual_lookup_hit_code__08214188.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MS2 (Programme MS Phase 2: clearing the displacement size refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): size restatement for package placement: the two probe blocks are one short-circuit expression over an #[inline(always)] probe helper (130 -> 114 B, fits the 120 B neighbour gap; PLACED in the MS2 verification ON build); the edited port holds the current port's freshly measured standing (baseline C-semantic 104/0 8/8; variant C-semantic 104/0 8/8); cand_text 130 -> 114 B; source is the Task MS2 edit of the standing Rust port"
+ },
+ "0x08245a30": {
+  "census_row": true,
+  "source": "src/rust/fn_08245a30.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MS2 (Programme MS Phase 2: clearing the displacement size refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): size restatement: the byte pair at block +162/+163 is one halfword store (first | second << 8) and the equal halfwords at +10/+12 are one word store 0x01010101 (138 -> 132 B; wider merges at +158/+950 were gate-convicted and reverted \u2014 bytes +161/+953 are not the C's to write); the edited port holds the current port's freshly measured standing (baseline C-semantic 54/0 4/4; variant C-semantic 54/0 4/4); cand_text 138 -> 132 B; source is the Task MS2 edit of the standing Rust port"
+ },
+ "0x083652c8": {
+  "census_row": true,
+  "source": "src/rust/fn_083652c8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MS2 (Programme MS Phase 2: clearing the displacement size refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): size restatement: the twelve header bytes at +18..+29 (two identical FF FF FF FF 00 00 groups) are stored as word+halfword pairs (198 -> 186 B); the edited port holds the current port's freshly measured standing (baseline C-semantic 35/0 5/5; variant C-semantic 35/0 5/5); cand_text 198 -> 186 B; source is the Task MS2 edit of the standing Rust port"
+ },
+ "0x08271cdc": {
+  "census_row": true,
+  "source": "src/rust/build_and_send_record__08271cdc.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MS2 (Programme MS Phase 2: clearing the displacement size refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): audit fix plus size restatement: the materialised TAIL_BYTES offset table (was .rodata) is computed arithmetically and the five tail zero bytes are one unaligned word store plus one byte store (172 -> 138 B; the object now carries no allocated section besides .text); the edited port holds the current port's freshly measured standing (baseline C-semantic 103/0 1/1; variant C-semantic 103/0 1/1); cand_text 172 -> 138 B; source is the Task MS2 edit of the standing Rust port"
+ },
+ "0x08306348": {
+  "census_row": true,
+  "source": "src/rust/fn_08306348.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MS2 (Programme MS Phase 2: clearing the displacement size refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): frame-model fix (JU \u00a71a, re-derived on the current source): the 2048-byte FRAME static is a stack-local MaybeUninit frame, initialised by the entry's volatile zeroing (98 -> 86 B; the object now carries no .bss section); the edited port holds the current port's freshly measured standing (baseline C-semantic 35/0 1/1; variant C-semantic 35/0 1/1); cand_text 98 -> 86 B; source is the Task MS2 edit of the standing Rust port"
+ },
+ "0x0826c8e8": {
+  "census_row": true,
+  "source": "src/rust/fn_0826c8e8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MS2 (Programme MS Phase 2: clearing the displacement size refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): dead-work removal (LX \u00a73.4 precedent): the C's word stores to block +8/+12 are fully overwritten before the block address escapes, and the zeroing is observable only at +15..+19, so the block is built with only the surviving stores, the tail word by write_unaligned (190 -> 178 B); the edited port holds the current port's freshly measured standing (baseline C-semantic 97/0 6/6; variant C-semantic 97/0 6/6); cand_text 190 -> 178 B; source is the Task MS2 edit of the standing Rust port"
+ },
+ "0x08355554": {
+  "census_row": true,
+  "source": "src/rust/fn_08355554.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MS2 (Programme MS Phase 2: clearing the displacement size refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): size restatement: the register byte at +1297 and the zero byte at +1296 are one halfword store (byte << 8) (188 -> 178 B); the edited port holds the current port's freshly measured standing (baseline C-semantic 35/0 1/1; variant C-semantic 35/0 1/1); cand_text 188 -> 178 B; source is the Task MS2 edit of the standing Rust port"
+ },
+ "0x08275d20": {
+  "census_row": true,
+  "source": "src/rust/fn_08275d20.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MS2 (Programme MS Phase 2: clearing the displacement size refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): dead-work removal (LX \u00a73.4 precedent): the first store to frame +1012 (word3) is overwritten by the next store before any read or callee, and is dropped (174 -> 172 B); the edited port holds the current port's freshly measured standing (baseline C-semantic 103/0 9/9; variant C-semantic 103/0 9/9); cand_text 174 -> 172 B; source is the Task MS2 edit of the standing Rust port"
+ },
+ "0x082cd3b8": {
+  "census_row": true,
+  "source": "src/rust/fn_082cd3b8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MS2 (Programme MS Phase 2: clearing the displacement size refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): range restatement: the three symmetric handle drains at +116/+92/+96 are one loop body over a match-selected offset (438 -> 420 B); the edited port holds the current port's freshly measured standing (baseline C-semantic 134/0 26/26; variant C-semantic 134/0 26/26); cand_text 438 -> 420 B; source is the Task MS2 edit of the standing Rust port"
+ },
+ "0x082abfb8": {
+  "census_row": true,
+  "source": "src/rust/build_message__082abfb8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MS2 (Programme MS Phase 2: clearing the displacement size refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): size restatement: the header bytes 0x08/0x04 at +12/+13 are one halfword store 0x0408 (50 -> 48 B); the edited port holds the current port's freshly measured standing (baseline C-semantic 35/0 3/3; variant C-semantic 35/0 3/3); cand_text 50 -> 48 B; source is the Task MS2 edit of the standing Rust port"
+ },
+ "0x08296b54": {
+  "census_row": true,
+  "source": "src/rust/lookup_and_fill_record__08296b54.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MS2 (Programme MS Phase 2: clearing the displacement size refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): size restatement against the current (IV3) source: in the mode==1 branch the byte pairs at +6/+7 and +16/+17 are halfword stores and the key halfword plus zero halfword at +4/+6 are one word store of key & 0xFFFF (114 -> 110 B); the edited port holds the current port's freshly measured standing (baseline C-semantic 103/0 7/7; variant C-semantic 103/0 7/7); cand_text 114 -> 110 B; source is the Task MS2 edit of the standing Rust port"
+ }
+}

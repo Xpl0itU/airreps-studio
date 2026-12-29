@@ -25,7 +25,7 @@
 #[path = "shared/mod.rs"]
 mod shared;
 
-use shared::{read_byte, read_halfword_wide as read_halfword, read_word, write_byte, write_word};
+use shared::{read_byte, read_halfword_wide as read_halfword, read_word, write_byte, write_halfword, write_word};
 
 // The chain binds each ext_ name to the stock callee at
 // the address in its name.
@@ -53,8 +53,13 @@ pub extern "C" fn fn_08355554(_unused0: u32, word1: u32, word2: u32, word3: u32)
     result = unsafe { ext_0835e14c(result, word1, word2, word1404) };
     let word1412 = read_word(rec.wrapping_add(1412));
     result = unsafe { ext_0835e598(word1412.wrapping_add(0x48), word1, word2, word1404) };
-    write_byte(REGS.wrapping_add(1297), read_byte(TABLE.wrapping_add(925)) as u8);
-    write_byte(REGS.wrapping_add(1296), 0);
+    // MS2 merged store: the byte at +1297 and the
+    // zero byte at +1296 are one halfword, value
+    // (byte << 8).
+    write_halfword(
+        REGS.wrapping_add(1296),
+        ((read_byte(TABLE.wrapping_add(925)) as u16) << 8) as u16,
+    );
     write_word(REGS.wrapping_add(416), 0xEB31);
     write_byte(REGS.wrapping_add(420), 1);
     let half = read_halfword(rec.wrapping_add(1676));

@@ -26,15 +26,12 @@ pub extern "C" fn fn_08202fd0(ctx0: u32, ctx1: u32, ctx2: u32, ctx3: u32) -> u32
     // its address is the second callee's argument.
     let mut fbuf = core::mem::MaybeUninit::<[u32; 2]>::uninit();
     let bp = fbuf.as_mut_ptr() as *mut u8;
-    // Buffer zeroing: one scoped block for the compound
-    // raw operation (the volatile loop is the chain-
-    // honest initialisation; see the v2 standard §2).
+    // Buffer zeroing as two word stores (JU §2c's
+    // restatement, re-derived under MS2): the same
+    // eight zero bytes the byte loop wrote.
     unsafe {
-        let mut zp = bp;
-        while zp < bp.add(8) {
-            core::ptr::write_volatile(zp, 0);
-            zp = zp.add(1);
-        }
+        core::ptr::write_volatile(bp as *mut u32, 0);
+        core::ptr::write_volatile(bp.add(4) as *mut u32, 0);
     }
     let first = unsafe { ext_08221a30(ctx0, ctx1, ctx2, ctx3) };
     let second = unsafe { ext_083056a8(first, bp as u32, 6, ctx3) };

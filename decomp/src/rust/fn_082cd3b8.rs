@@ -116,25 +116,26 @@ pub extern "C" fn fn_082cd3b8(state_ptr: u32, _unused1: u32, _unused2: u32, _unu
                 ret = 0;
             }
         }
-        let mut v = read_u32(G.wrapping_add(G_OFF_HANDLE_116));
-        if v != 0 {
-            // FFI call in its own scoped block.
-            unsafe { ext_08309150(v, 0x0605AAEE, 1, c3) };
-            write_u32(G.wrapping_add(G_OFF_HANDLE_116), 0);
-            c3 = 0;
-        }
-        v = read_u32(G.wrapping_add(G_OFF_HANDLE_92));
-        if v != 0 {
-            // FFI call in its own scoped block.
-            unsafe { ext_08309150(v, 0x0605AAEE, 1, c3) };
-            write_u32(G.wrapping_add(G_OFF_HANDLE_92), 0);
-            c3 = 0;
-        }
-        v = read_u32(G.wrapping_add(G_OFF_HANDLE_96));
-        if v != 0 {
-            // FFI call in its own scoped block.
-            unsafe { ext_08309150(v, 0x0605AAEE, 1, c3) };
-            write_u32(G.wrapping_add(G_OFF_HANDLE_96), 0);
+        // MS2 range restatement: the three handle
+        // drains at +116/+92/+96 are one loop body —
+        // read the handle, forward it if set, clear
+        // the cell, and clear c3 (the C clears c3
+        // after the first two drains; after the third
+        // c3 is never read again, so the loop's
+        // uniform clear is unobservable).
+        for i in 0..3u32 {
+            let off = match i {
+                0 => G_OFF_HANDLE_116,
+                1 => G_OFF_HANDLE_92,
+                _ => G_OFF_HANDLE_96,
+            };
+            let v = read_u32(G.wrapping_add(off));
+            if v != 0 {
+                // FFI call in its own scoped block.
+                unsafe { ext_08309150(v, 0x0605AAEE, 1, c3) };
+                write_u32(G.wrapping_add(off), 0);
+                c3 = 0;
+            }
         }
         write_u8(CELL2, 0);
         return ret;

@@ -60,7 +60,11 @@ pub extern "C" fn fn_08275d20(word0: u32, word1: u32, word2: u32, word3: u32) ->
         core::ptr::write_volatile(frame_ptr.add(1000) as *mut u32, word0);
         core::ptr::write_volatile(frame_ptr.add(1004) as *mut u32, word1);
         core::ptr::write_volatile(frame_ptr.add(1008) as *mut u32, word2);
-        core::ptr::write_volatile(frame_ptr.add(1012) as *mut u32, word3);
+        // MS2 dead-work removal (LX §3.4 precedent):
+        // the C's first +1012 store (word3) is
+        // overwritten by the next store before any
+        // read or callee; only the second store is
+        // observable.
         core::ptr::write_volatile(frame_ptr.add(1012) as *mut u32, word0);
     }
     // FFI lookup call: the unsafe boundary. The chain binds

@@ -35,23 +35,23 @@ fn read_u32(addr: u32) -> u32 {
     unsafe { core::ptr::read_volatile(addr as *const u32) }
 }
 
+/// One probe: a null result misses; otherwise the
+/// probe callee decides on the word at `off`.
+#[inline(always)]
+fn probe(result: u32, off: u32, fwd1: u32, fwd2: u32, fwd3: u32) -> bool {
+    result != 0
+        && unsafe { ext_0820f224(read_u32(result.wrapping_add(off)), fwd1, fwd2, fwd3) } != 0
+}
+
 #[no_mangle]
 pub extern "C" fn dual_lookup_hit_code__08214188(fwd0: u32, fwd1: u32, fwd2: u32, fwd3: u32) -> u32 {
     let v1 = unsafe { ext_082114b8(fwd0, fwd1, fwd2, fwd3) };
     let v2 = unsafe { ext_08214e18(fwd0, fwd1, fwd2, fwd3) };
-    let mut hit = false;
-    if v1 != 0 {
-        let w = read_u32(v1.wrapping_add(FIRST_WORD_164));
-        if unsafe { ext_0820f224(w, fwd1, fwd2, fwd3) } != 0 {
-            hit = true;
-        }
-    }
-    if !hit && v2 != 0 {
-        let w = read_u32(v2.wrapping_add(SECOND_WORD_12));
-        if unsafe { ext_0820f224(w, fwd1, fwd2, fwd3) } != 0 {
-            hit = true;
-        }
-    }
+    // MS2 shrink restatement: the two probes as one
+    // short-circuit expression (the second probe runs
+    // only when the first missed, as in the C).
+    let hit = probe(v1, FIRST_WORD_164, fwd1, fwd2, fwd3)
+        || probe(v2, SECOND_WORD_12, fwd1, fwd2, fwd3);
     let code = if hit { 0x0D } else { 0 };
     unsafe { ext_08309260(0x08339484, 0x0607729D, 1, code) };
     code

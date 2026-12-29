@@ -1,0 +1,17 @@
+{
+ "address": "0x08214188",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 104,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 8,
+ "blocks_covered": 8,
+ "cand_text_bytes": 114,
+ "orig_bytes": 68,
+ "secs": 3.7,
+ "secs_adjudicate": 3.6,
+ "ms2_src": "cwork/ms2/variants/dual_lookup_hit_code__08214188.rs",
+ "ms2_tag": "ms2"
+}

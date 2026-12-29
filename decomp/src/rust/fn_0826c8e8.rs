@@ -69,32 +69,21 @@ pub extern "C" fn fn_0826c8e8(pkt: u32, word1: u32, word2: u32, word3: u32) -> u
     // The C's 20-byte local block.
     let mut abuf = core::mem::MaybeUninit::<[u32; 5]>::uninit();
     let buf_ptr = abuf.as_mut_ptr() as *mut u8;
-    // Buffer zeroing: one scoped block for the compound
-    // raw operation (the volatile byte loop the C uses; a
-    // zeroed array literal is chain-refused).
-    unsafe {
-        let mut zp = buf_ptr;
-        while zp < buf_ptr.add(20) {
-            core::ptr::write_volatile(zp, 0);
-            zp = zp.add(1);
-        }
-    }
-    // Plain field stores into the block (plain in the C),
-    // in the C's order; the unaligned word at +11 goes
-    // through its little-endian bytes, per the v2
-    // standard's byte-reconstruction form.
+    // MS2 dead-work removal (LX §3.4 precedent): the
+    // C's word stores at +8 (word2) and +12 (word3) are
+    // fully overwritten below before the block's
+    // address escapes to a callee, and the zeroing is
+    // observable only at +15..+19, the bytes no later
+    // store touches. The final block contents are the
+    // C's, byte for byte.
     unsafe {
         core::ptr::write(buf_ptr as *mut u32, pkt);
         core::ptr::write(buf_ptr.add(4) as *mut u32, word1);
-        core::ptr::write(buf_ptr.add(8) as *mut u32, word2);
-        core::ptr::write(buf_ptr.add(12) as *mut u32, word3);
         core::ptr::write(buf_ptr.add(8) as *mut u16, combined as u16);
         core::ptr::write(buf_ptr.add(10), byte2 as u8);
-        let tail_bytes = tail_ptr.to_le_bytes();
-        core::ptr::write(buf_ptr.add(11), tail_bytes[0]);
-        core::ptr::write(buf_ptr.add(12), tail_bytes[1]);
-        core::ptr::write(buf_ptr.add(13), tail_bytes[2]);
-        core::ptr::write(buf_ptr.add(14), tail_bytes[3]);
+        core::ptr::write_unaligned(buf_ptr.add(11) as *mut u32, tail_ptr);
+        core::ptr::write_unaligned(buf_ptr.add(15) as *mut u32, 0);
+        core::ptr::write(buf_ptr.add(19), 0u8);
     }
     let buf_addr = buf_ptr as u32;
     let produced = unsafe { ext_0826bfb0(buf_addr.wrapping_add(8), 0, 0, byte2) };

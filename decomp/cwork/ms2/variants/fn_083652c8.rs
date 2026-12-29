@@ -92,36 +92,29 @@ fn state_word(off: u32) -> u32 {
 
 #[no_mangle]
 pub extern "C" fn fn_083652c8(input: u32, fwd1: u32, _unused2: u32, _unused3: u32) -> u32 {
-    // MS2 shrink restatement: every state access is
-    // taken relative to the mode-byte anchor
-    // (STATE + 340), the anchor the codegen already
-    // materialises; the byte at +0x100D then rides
-    // the same register instead of an absolute
-    // movw/movt pair. Addresses are unchanged.
-    let anchor = STATE.wrapping_add(STATE_OFF_MODE);
-    let mode = read_u8(anchor);
+    let mode = read_u8(STATE.wrapping_add(STATE_OFF_MODE));
     if mode & 0x20 != 0 {
         return input;
     }
     if mode & 0x80 != 0 {
         return input;
     }
-    let obj = read_u32(anchor.wrapping_add(STATE_OFF_OBJECT - STATE_OFF_MODE));
+    let obj = state_word(STATE_OFF_OBJECT);
     let x = read_u32(obj.wrapping_add(OBJ_OFF_WORD_184));
     let y = read_u32(obj.wrapping_add(OBJ_OFF_WORD_176));
     if x == y {
         return input;
     }
-    let hdrp = read_u32(anchor.wrapping_add(STATE_OFF_HEADER - STATE_OFF_MODE));
+    let hdrp = state_word(STATE_OFF_HEADER);
     let hp = hdrp.wrapping_add(read_u16(hdrp));
     let old16 = read_u16(hp.wrapping_add(HDR_OFF_HALF_16));
     // FFI call in its own scoped block.
     unsafe { ext_08364e74(3, fwd1, x.wrapping_sub(y), read_u16(hdrp)) };
-    let obj_r = read_u32(anchor.wrapping_add(STATE_OFF_OBJECT - STATE_OFF_MODE));
+    let obj_r = state_word(STATE_OFF_OBJECT);
     let y2 = read_u32(obj_r.wrapping_add(OBJ_OFF_WORD_176));
     write_u32(hp.wrapping_add(HDR_OFF_WORD_8), y2);
     write_u32(hp.wrapping_add(HDR_OFF_WORD_12), y2.wrapping_add(0x40) & !0xF0000000);
-    let obj2 = read_u32(anchor.wrapping_add(STATE_OFF_OBJECT - STATE_OFF_MODE));
+    let obj2 = state_word(STATE_OFF_OBJECT);
     let n16 = read_u16(obj2.wrapping_add(OBJ_OFF_HALF_192));
     let b31 = read_u8(hp.wrapping_add(HDR_OFF_BYTE_31));
     write_u16(hp.wrapping_add(HDR_OFF_HALF_16), n16 as u16);
@@ -132,19 +125,11 @@ pub extern "C" fn fn_083652c8(input: u32, fwd1: u32, _unused2: u32, _unused3: u3
     write_u8(hp.wrapping_add(HDR_OFF_BYTE_31), nb31 as u8);
     write_u8(hp.wrapping_add(HDR_OFF_BYTE_33), (b33 & !7) as u8);
     if ne {
-        write_u8(anchor.wrapping_add(STATE_OFF_FLAG_852 - STATE_OFF_MODE), 1);
+        write_u8(STATE.wrapping_add(STATE_OFF_FLAG_852), 1);
     }
-    // MS2: the C reloads the +31 byte here, but the
-    // only intervening writes are to +33 and to the
-    // state block — the value is the nb31 just stored,
-    // so the reload is a local fact, not a read.
-    let b31b = nb31 & !2;
+    let b31b = read_u8(hp.wrapping_add(HDR_OFF_BYTE_31)) & !2;
     write_u8(hp.wrapping_add(HDR_OFF_BYTE_31), b31b as u8);
-    let b30 = unsafe {
-        core::ptr::read_volatile(
-            (anchor as *const u8).add((STATE_OFF_BYTE_100D - STATE_OFF_MODE) as usize),
-        )
-    };
+    let b30 = read_byte(STATE.wrapping_add(STATE_OFF_BYTE_100D));
     write_u8(hp.wrapping_add(HDR_OFF_BYTE_30), b30);
     // The twelve bytes at +18..+29 are two identical
     // 6-byte groups (FF FF FF FF 00 00); stored wide
@@ -153,7 +138,7 @@ pub extern "C" fn fn_083652c8(input: u32, fwd1: u32, _unused2: u32, _unused3: u3
     write_u16(hp.wrapping_add(HDR_OFF_BYTE_18 + 4), 0);
     write_u32(hp.wrapping_add(HDR_OFF_BYTE_18 + 6), 0xFFFF_FFFF);
     write_u16(hp.wrapping_add(HDR_OFF_BYTE_18 + 10), 0);
-    let obj3 = read_u32(anchor.wrapping_add(STATE_OFF_OBJECT - STATE_OFF_MODE));
+    let obj3 = state_word(STATE_OFF_OBJECT);
     let tail = read_u32(obj3.wrapping_add(OBJ_OFF_WORD_176));
     write_u32(obj3.wrapping_add(OBJ_OFF_WORD_184), tail);
     input

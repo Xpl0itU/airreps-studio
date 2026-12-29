@@ -29,8 +29,10 @@ extern "C" {
     fn ext_08308220(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
-/// Frame backing store (the C's function-local static).
-static mut FRAME: [u32; 512] = [0; 512];
+// Task JU §1a frame fix, re-derived under MS2: the
+// frame is a stack local (MaybeUninit, initialised
+// by the entry's volatile zeroing) rather than a
+// static, so this object carries no .bss section.
 /// Global passed as the callee's first argument.
 const GLOBAL_CELL: u32 = 0x14208D8C;
 // Frame offsets of the descriptor's fields (the chain's
@@ -68,7 +70,8 @@ fn write_u8(addr: u32, value: u8) {
 
 #[no_mangle]
 pub extern "C" fn fn_08306348(value: u32, _unused1: u32, _unused2: u32, _unused3: u32) -> u32 {
-    let bp = core::ptr::addr_of_mut!(FRAME) as *mut u8;
+    let mut frame = core::mem::MaybeUninit::<[u32; 512]>::uninit();
+    let bp = frame.as_mut_ptr() as *mut u8;
     // Frame zeroing: one scoped block for the compound
     // raw operation (only the first 1024 bytes, as in
     // the C).

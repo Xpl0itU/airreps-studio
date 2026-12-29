@@ -31,7 +31,9 @@ const WORD_1004: usize = 1004;
 const WORD_1008: usize = 1008;
 const WORD_1012: usize = 1012;
 const HALF_1008: usize = 1008;
-const TAIL_BYTES: [usize; 5] = [1010, 1011, 1012, 1013, 1014];
+/// First tail byte offset; the five tail bytes are
+/// 1010..=1014, computed arithmetically (JU §1c form).
+const TAIL_FIRST: usize = 1010;
 /// Send argument: the record address + 8.
 const SEND_OFF_8: u32 = 0x08;
 
@@ -52,6 +54,13 @@ fn frame_write_u32(bp: *mut u8, off: usize, value: u32) {
 #[inline(always)]
 fn frame_write_u16(bp: *mut u8, off: usize, value: u16) {
     unsafe { core::ptr::write_volatile(bp.add(off) as *mut u16, value) }
+}
+
+/// Volatile unaligned word store into the frame at
+/// `off` (the tail run at 1010 is 2-aligned only).
+#[inline(always)]
+fn frame_write_u32_unaligned(bp: *mut u8, off: usize, value: u32) {
+    unsafe { core::ptr::write_unaligned(bp.add(off) as *mut u32, value) }
 }
 
 /// Volatile byte store into the frame at `off`.
@@ -84,9 +93,11 @@ pub extern "C" fn build_and_send_record__08271cdc(word0: u32, word1: u32, word2:
     unsafe { ext_082832d0(word0, word1, word2, word3) };
     unsafe { ext_081fc2e4(0x0830F803, 0x0604A4C4, 0, word3) };
     frame_write_u16(bp, HALF_1008, 0x200E);
-    for off in TAIL_BYTES {
-        frame_write_u8(bp, off, 0);
-    }
+    // Merged tail zeroing (MS2): bytes 1010..=1014 are
+    // zeroed as a halfword at 1010, a halfword at 1012
+    // and the byte at 1014 — the same zero bytes.
+    frame_write_u32_unaligned(bp, TAIL_FIRST, 0);
+    frame_write_u8(bp, TAIL_FIRST + 4, 0);
     let sent = unsafe {
         ext_0826bfb0(
             frame_addr.wrapping_add(WORD_1000 as u32).wrapping_add(SEND_OFF_8),

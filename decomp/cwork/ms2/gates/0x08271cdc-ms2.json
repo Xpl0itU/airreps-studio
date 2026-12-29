@@ -1,0 +1,17 @@
+{
+ "address": "0x08271cdc",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 103,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 1,
+ "blocks_covered": 1,
+ "cand_text_bytes": 138,
+ "orig_bytes": 68,
+ "secs": 9.6,
+ "secs_adjudicate": 9.6,
+ "ms2_src": "cwork/ms2/variants/build_and_send_record__08271cdc.rs",
+ "ms2_tag": "ms2"
+}

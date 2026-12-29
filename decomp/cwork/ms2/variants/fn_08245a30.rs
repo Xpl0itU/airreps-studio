@@ -85,21 +85,23 @@ pub extern "C" fn fn_08245a30(_unused0: u32, _unused1: u32, _unused2: u32, _unus
     } else {
         (0x50, 6)
     };
-    // Merged stores (MS2 shrink, ME §2.4 form): the
-    // byte pair at +162/+163 is one halfword
-    // (first | second << 8); the bytes at +158..+161
-    // (01 00 01 00) are the word 0x0001_0001; the
-    // bytes at +950..+953 (02 01 01 00) are the word
-    // 0x0001_0102. Same bytes, wide stores; no read
-    // intervenes between the merged stores.
+    // Merged store (MS2 shrink): the byte pair at
+    // +162/+163 is one halfword (first | second << 8)
+    // — both bytes are the C's to write. (Wider
+    // merges at +158 and +950 were tried and the
+    // gate convicted them: bytes +161 and +953 are
+    // NOT written by the C, so a word store zeroing
+    // them diverges. Those stores stay as the C's.)
     write_u16(
         BLOCK.wrapping_add(PAIR_BYTE_OFF_162),
         (first | (second << 8)) as u16,
     );
-    write_u32(BLOCK.wrapping_add(HALF_OFF_158), 0x0001_0001);
+    write_u16(BLOCK.wrapping_add(HALF_OFF_158), 1);
+    write_u8(BLOCK.wrapping_add(BYTE_OFF_160), 1);
     unsafe { ext_08245604(BLOCK, 0, 0, 1) };
-    write_u32(GATE.wrapping_add(48 + HALF_OFF_950), 0x0001_0102);
-    write_u16(GATE.wrapping_add(48 + HALF_OFF_954), 0x0D3F);
+    write_u16(BLOCK.wrapping_add(HALF_OFF_950), 0x102);
+    write_u16(BLOCK.wrapping_add(HALF_OFF_954), 0x0D3F);
+    write_u8(BLOCK.wrapping_add(BYTE_OFF_952), 1);
     unsafe { ext_082458c8(BLOCK, 0, 0, 0x0D3F) };
     let byte_at_20 = read_u8(GATE.wrapping_add(GATE_BYTE_OFF_20));
     // The two halfwords at +10/+12 are both 0x0101:

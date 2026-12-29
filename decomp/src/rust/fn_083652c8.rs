@@ -131,18 +131,13 @@ pub extern "C" fn fn_083652c8(input: u32, fwd1: u32, _unused2: u32, _unused3: u3
     write_u8(hp.wrapping_add(HDR_OFF_BYTE_31), b31b as u8);
     let b30 = read_byte(STATE.wrapping_add(STATE_OFF_BYTE_100D));
     write_u8(hp.wrapping_add(HDR_OFF_BYTE_30), b30);
-    write_u8(hp.wrapping_add(HDR_OFF_BYTE_18), 0xFF);
-    write_u8(hp.wrapping_add(HDR_OFF_BYTE_18 + 1), 0xFF);
-    write_u8(hp.wrapping_add(HDR_OFF_BYTE_18 + 2), 0xFF);
-    write_u8(hp.wrapping_add(HDR_OFF_BYTE_18 + 3), 0xFF);
-    write_u8(hp.wrapping_add(HDR_OFF_BYTE_18 + 4), 0);
-    write_u8(hp.wrapping_add(HDR_OFF_BYTE_18 + 5), 0);
-    write_u8(hp.wrapping_add(HDR_OFF_BYTE_18 + 6), 0xFF);
-    write_u8(hp.wrapping_add(HDR_OFF_BYTE_18 + 7), 0xFF);
-    write_u8(hp.wrapping_add(HDR_OFF_BYTE_18 + 8), 0xFF);
-    write_u8(hp.wrapping_add(HDR_OFF_BYTE_18 + 9), 0xFF);
-    write_u8(hp.wrapping_add(HDR_OFF_BYTE_18 + 10), 0);
-    write_u8(hp.wrapping_add(HDR_OFF_BYTE_18 + 11), 0);
+    // The twelve bytes at +18..+29 are two identical
+    // 6-byte groups (FF FF FF FF 00 00); stored wide
+    // (MS2 shrink, ME §2.4 form): the same bytes.
+    write_u32(hp.wrapping_add(HDR_OFF_BYTE_18), 0xFFFF_FFFF);
+    write_u16(hp.wrapping_add(HDR_OFF_BYTE_18 + 4), 0);
+    write_u32(hp.wrapping_add(HDR_OFF_BYTE_18 + 6), 0xFFFF_FFFF);
+    write_u16(hp.wrapping_add(HDR_OFF_BYTE_18 + 10), 0);
     let obj3 = state_word(STATE_OFF_OBJECT);
     let tail = read_u32(obj3.wrapping_add(OBJ_OFF_WORD_176));
     write_u32(obj3.wrapping_add(OBJ_OFF_WORD_184), tail);
