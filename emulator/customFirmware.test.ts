@@ -2,8 +2,12 @@
  * Smoke flash: the bundled custom source-built packages go through
  * Studio's real flashTwsFota end-to-end against the emulator's
  * virtual device — the same path the web UI drives — and the buds
- * reboot reporting our .CUSTOM version tag from NVKEY 0xFC06
- * (v2 for S865/S705, v1 for S605's first custom build).
+ * reboot reporting our .CUSTOM version tag from NVKEY 0xFC06.
+ * The expected tag and package file are read from the committed
+ * custom manifest (public/firmware/custom/manifest.json), so this
+ * test tracks the shipped generation instead of pinning one:
+ * a generation bump (v4 -> v5) updates the manifest, and the
+ * package's own FC06/parse version is still checked against it.
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -12,26 +16,34 @@ import { RaceClient } from "../src/lib/race";
 import { flashTwsFota, parseFotaPackage } from "../src/lib/fota";
 import { VirtualTbDevice } from "./virtualDevice";
 
-const CASES = [
-  {
-    model: "S865",
-    stock: "V310.1.865.10",
-    tag: "V310.1.865.10.CUSTOM.v4",
-    file: "V310.1.865.10_custom_fota.bin",
-  },
-  {
-    model: "S705",
-    stock: "V310.1.705.59",
-    tag: "V310.1.705.59.CUSTOM.v3",
-    file: "V310.1.705.59_custom_fota.bin",
-  },
-  {
-    model: "S605",
-    stock: "V310.1.605.27",
-    tag: "V310.1.605.27.CUSTOM.v2",
-    file: "V310.1.605.27_custom_fota.bin",
-  },
-] as const;
+const customManifest = JSON.parse(
+  readFileSync(
+    resolve(process.cwd(), "public/firmware/custom/manifest.json"),
+    "utf8",
+  ),
+) as {
+  models: { model: string; versionTag: string; file: string }[];
+};
+
+function manifestEntry(model: string) {
+  const entry = customManifest.models.find((m) => m.model === model);
+  if (!entry) {
+    throw new Error(`custom manifest has no entry for ${model}`);
+  }
+  return entry;
+}
+
+const CASES = (
+  [
+    { model: "S865", stock: "V310.1.865.10" },
+    { model: "S705", stock: "V310.1.705.59" },
+    { model: "S605", stock: "V310.1.605.27" },
+  ] as const
+).map((c) => ({
+  ...c,
+  tag: manifestEntry(c.model).versionTag,
+  file: manifestEntry(c.model).file,
+}));
 
 describe("custom firmware — virtual-device smoke flash", () => {
   for (const c of CASES) {

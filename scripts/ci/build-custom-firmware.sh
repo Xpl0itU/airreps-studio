@@ -20,6 +20,10 @@
 #   - arm-none-eabi-gcc 15.2.x must be on PATH or MP_GCC must point
 #     at it (the MagicPairing module's characterised near-match is
 #     toolchain-pinned).
+#   - for a Rust-bearing generation (a rustPorts block in the
+#     committed manifest), rustc 1.100.1 must be installed at
+#     ~/.cargo/bin/rustc (the path the segment build pins), with
+#     the thumbv7em-none-eabi / thumbv7em-none-eabihf targets.
 #   - node >= 22 must be on PATH (the build's audit includes the
 #     emulator boot-trace comparison via emulator/cli.ts).
 #   - a firmware corpus with the STOCK packages + raws only:
@@ -72,6 +76,25 @@ fi
 
 REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$REPO_ROOT"
+
+# Rust-bearing generations (a rustPorts block in the committed
+# manifest — the v5 S865 package) place Rust ports compiled by
+# the segment build with the rustc at ~/.cargo/bin/rustc (the
+# path decomp/tools/build_segment.py pins); JV2's v5 build used
+# rustc 1.100.1. Same rule as MP_GCC above: refuse any other
+# rustc rather than reporting its codegen drift as a package
+# mismatch. Generations without a rustPorts entry need no rustc.
+if grep -q '"rustPorts"' public/firmware/custom/manifest.json; then
+  RUSTC_BIN="$HOME/.cargo/bin/rustc"
+  RUSTC_VER="$("$RUSTC_BIN" --version 2>/dev/null || true)"
+  case "$RUSTC_VER" in
+    "rustc 1.100.1 "*) ;;
+    *)
+      echo "rustc ($RUSTC_BIN) reports '${RUSTC_VER:-missing}', not the pinned 1.100.1 — refusing to rebuild a Rust-bearing generation under a substitute compiler." >&2
+      exit 4
+      ;;
+  esac
+fi
 
 # Corpus staging (see header): the custom build reads the stock
 # packages from the corpus, and the segment build it drives reads

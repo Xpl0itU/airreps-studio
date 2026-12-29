@@ -269,13 +269,67 @@ jobs:
             } >> "$GITHUB_STEP_SUMMARY"
           fi
 
+      # Pinned Rust toolchain: the v5 S865 generation places the
+      # ledger's Rust ports, and the segment build compiles them
+      # with the rustc at ~/.cargo/bin/rustc (the path
+      # decomp/tools/build_segment.py pins). JV2's v5 build used
+      # rustc 1.100.1 with the thumbv7em-none-eabi /
+      # thumbv7em-none-eabihf targets. Same contract as the Arm
+      # step above: no substitute compiler — if 1.100.1 cannot be
+      # obtained, the rebuild is SKIPPED with the reason in the
+      # job summary. (Without this step the rebuild silently
+      # produced the C-only segment under the v5 tag and the
+      # witness failed on the package hash.)
+      - name: Cache Rust toolchain 1.100.1
+        if: steps.secrets_check.outputs.present == 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo
+            ~/.rustup
+          key: rustup-1.100.1-thumbv7em-v1
+
+      - id: rust_toolchain
+        name: Install pinned Rust toolchain (1.100.1)
+        if: steps.secrets_check.outputs.present == 'true'
+        run: |
+          ok=true
+          reason=""
+          ver="$("$HOME/.cargo/bin/rustc" --version 2>/dev/null | awk '{print $2}')"
+          if [ "$ver" != "1.100.1" ]; then
+            if ! curl -fsSL https://sh.rustup.rs -o "$RUNNER_TEMP/rustup-init.sh"; then
+              ok=false
+              reason="the rustup installer could not be downloaded"
+            elif ! sh "$RUNNER_TEMP/rustup-init.sh" -y --default-toolchain 1.100.1 --profile minimal >/dev/null; then
+              ok=false
+              reason="rustup could not install toolchain 1.100.1"
+            fi
+          fi
+          if [ "$ok" = true ]; then
+            if ! "$HOME/.cargo/bin/rustup" target add thumbv7em-none-eabi thumbv7em-none-eabihf >/dev/null 2>&1; then
+              ok=false
+              reason="the thumbv7em targets could not be installed for rustc 1.100.1"
+            elif [ "$("$HOME/.cargo/bin/rustc" --version 2>/dev/null | awk '{print $2}')" != "1.100.1" ]; then
+              ok=false
+              reason="the installed rustc does not report version 1.100.1"
+            fi
+          fi
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+          if [ "$ok" != true ]; then
+            echo "::warning::Pinned Rust toolchain unavailable — $reason. The custom-firmware rebuild was NOT run in this run."
+            {
+              echo "### Custom firmware: SKIPPED — pinned Rust toolchain unavailable"
+              echo "The rebuild was not attempted: $reason. A rebuild under a substitute rustc cannot reproduce the committed v5 package, so it was not attempted. The committed public/firmware/custom packages stand."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       # No continue-on-error: this job is a witness outside the
       # deploy chain, so a genuine rebuild mismatch must show red —
       # previously the step's failure (including a missing +x bit on
       # the script) was silently masked and the job reported green
       # without ever running the rebuild.
       - name: Rebuild custom firmware and compare with committed packages
-        if: steps.secrets_check.outputs.present == 'true' && steps.toolchain.outputs.ok == 'true'
+        if: steps.secrets_check.outputs.present == 'true' && steps.toolchain.outputs.ok == 'true' && steps.rust_toolchain.outputs.ok == 'true'
         env:
           FOTA_KEY_HEX: ${{ secrets.FOTA_KEY_HEX }}
           FOTA_IV_HEX: ${{ secrets.FOTA_IV_HEX }}

@@ -763,7 +763,10 @@ def main():
     ap.add_argument("--check", action="store_true",
                     help="rebuild into a temp dir and compare "
                          "against the committed packages + "
-                         "manifest (writes nothing)")
+                         "manifest (writes nothing); each model "
+                         "is rebuilt in the generation its "
+                         "committed manifest entry records "
+                         "(a rustPorts entry implies --rust-ports)")
     ap.add_argument("--skip-boot", action="store_true",
                     help="omit the boot audit (manifest stays "
                          "pending)")
@@ -783,8 +786,28 @@ def main():
     work_dir = ROOT / "decomp" / "build" / "custom"
     work_dir.mkdir(parents=True, exist_ok=True)
 
+    # A --check rebuild must reproduce each model in the
+    # generation the committed manifest records for it: a model
+    # whose committed entry carries a rustPorts block (the v5
+    # S865 generation) is rebuilt with the Rust placements,
+    # whether or not --rust-ports was passed. Outside --check,
+    # --rust-ports stays the explicit generation switch that
+    # creates such an entry. (JV2's publish witness was run by
+    # hand as `--check --rust-ports`; the CI witness runs plain
+    # `--check`, which rebuilt S865 from the C-only segment
+    # under the v5 tag and could never match the v5 package.)
+    committed = None
+    rust_ports_for = {m: args.rust_ports for m in models}
+    if args.check:
+        committed = json.loads(
+            (ROOT / "public" / "firmware" / "custom" /
+             "manifest.json").read_text())
+        for entry in committed["models"]:
+            if "rustPorts" in entry:
+                rust_ports_for[entry["model"].removeprefix("S")] = True
+
     results = [build_model(m, out_dir, work_dir, not args.skip_boot,
-                           args.rust_ports)
+                           rust_ports_for[m])
                for m in models]
     verified = all(r["audit"]["bootTraceMatchesStock"]
                    and r["audit"]["mpHarnessPass"]
@@ -794,9 +817,6 @@ def main():
     doc = manifest_doc(results, verified)
 
     if args.check:
-        committed = json.loads(
-            (ROOT / "public" / "firmware" / "custom" /
-             "manifest.json").read_text())
         by_model = {m["model"]: m for m in committed["models"]}
         for r in results:
             c = by_model[r["model"]]
