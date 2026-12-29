@@ -116,8 +116,53 @@ was written; these verdicts use the observables directly.)
   the teardown; there is no second visible connection to show a setup
   difference, and no AACP channel exists on this host to race.
 
-## What remains undecided, and what would decide it
+## Scoring against NL's §6.4 discrimination spec
 
+This capture was taken **before the §6.4 spec existed** (it follows the
+earlier, simpler recipe), so it is scored where it applies and flagged
+where the spec's setup was not met:
+
+- **Item 1 (who ends it, reason): fully answered.** No host Disconnect
+  command; orderly remote reason 0x13. The spec's "phone ended it"
+  branch (which would kill all firmware hypotheses together) is
+  excluded, as is the timeout/wedge branch (0x08/0x22 absent). The
+  bud's stack closed the link deliberately — the spec's
+  H1/H2/H6-state-reset shape.
+- **Item 2 (drop latency): one repro only (n=1).** The single measured
+  latency is **30.609 s** (Connection Complete t=3.401 → Disconnection
+  Complete t=34.010), stated precisely because the spec asks for a
+  **distribution across ≥3 repros, which remains open**. The single
+  value also matches neither of the spec's predicted bands: not the
+  tight ~1 s timer cluster (H2's form), and not the few-hundred-ms to
+  ~2 s event-driven spread (H1/H6's form). One out-of-band point does
+  not kill either family, but any surviving account must explain a
+  ~30 s horizon in this instance.
+- **Item 3 (Role Change): answered for the connect-to-drop window**
+  (absent — see H6 above); only partially answered for
+  drop-to-reconnect (1.148 s of delivered log, no event, reconnect
+  itself unobserved).
+- **Item 4 (inter-connection gap): unmeasured, one bound only.** The
+  reconnect had not occurred within 1.148 s of the drop in the
+  delivered records, so the spec's "sub-second, bud immediately
+  connectable" branch is excluded for this instance; whether the gap
+  is a few seconds (state reset) or longer (cold re-setup) is in the
+  untransmitted tail.
+- **Item 5 (bud identity): not yet run.** This capture is the right
+  bud alone; the other-bud block (≥3 repros) and the dual-bud controls
+  (item: setup) are still owed.
+- **Setup caveat (spec condition not verifiable for this capture):**
+  §6.4 requires the cased partner to be in another room, unable to
+  form the AWS link. This capture predates the spec; the partner was
+  in the closed case per the recipe, but its room placement is not on
+  record, and HCI cannot show whether it woke — AWS is bud-to-bud and
+  invisible in this log (no second bud link appears at the phone, which
+  proves nothing about the inter-bud link). **If the cased partner did
+  wake and participate silently, the single-bud condition this note
+  assumes could be void.** The verdicts above are therefore conditioned
+  on the maintainer's report that this was single-bud use; a spec-exact
+  re-run is the way to remove the caveat.
+
+## What remains undecided, and what would decide it
 - **The reconnect**: its delay and whether its phone-link role differs —
   in the untransmitted tail of this same log. Re-sending the log without
   the 320 KiB cut (or in parts) settles the gap measurement.
