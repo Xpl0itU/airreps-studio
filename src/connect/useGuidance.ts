@@ -15,7 +15,7 @@ export function useGuidance(failure: ConnectFailure): ConnectGuidance {
     serialSupported: support.supported,
     bleSupported: bleSupport.supported,
     bridgeRunning: bridgeDetected !== null,
-    bridgeOutdated: bridgeDetected !== null && isBridgeOutdated(bridgeDetected.version),
+    bridgeOutdated: bridgeDetected !== null && isBridgeOutdated(bridgeDetected.version, failure.reason),
     serialEntry: failure.serialEntry,
     serialTbOnly: failure.serialTbOnly,
     knownEntry: failure.knownEntry,

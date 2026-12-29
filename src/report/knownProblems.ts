@@ -159,7 +159,7 @@ export const KNOWN_PROBLEMS: readonly KnownProblem[] = [
     goTo: TO_CONNECT,
     matches: (f) => {
       const { bridge, failure } = f.diagnostics.connection;
-      return cannotConnect(f) && f.os === "macos" && !!bridge && !!failure && isBridgeOutdated(bridge.version);
+      return cannotConnect(f) && f.os === "macos" && !!bridge && !!failure && isBridgeOutdated(bridge.version, failure.reason);
     },
   },
   {

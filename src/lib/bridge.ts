@@ -3,10 +3,10 @@ import type { ByteTransport } from "./race";
 import { StudioError } from "./say";
 
 export const LOCAL_BRIDGE_URL = "ws://127.0.0.1:47321";
-// Studio releases can ship without a Bridge. Update the version and digest together.
-export const BRIDGE_VERSION = "1.14.1";
-const BRIDGE_DOWNLOAD = `https://github.com/airpodsreplicas/airreps-studio/releases/download/v${BRIDGE_VERSION}/airreps-macos-bridge`;
-const BRIDGE_SHA256 = "8f8a04483526fa8aa892102e4a8a9694028a857f5e1fbf5885e0fc8b576d6e8d";
+// The Bridge has releases of its own: `v1.15.0` is an old Studio. Update the version and digest together.
+export const BRIDGE_VERSION = "1.15.0";
+const BRIDGE_DOWNLOAD = `https://github.com/airpodsreplicas/airreps-studio/releases/download/bridge-v${BRIDGE_VERSION}/airreps-macos-bridge`;
+const BRIDGE_SHA256 = "629f408e5e84580fed01bcd3429d609c824b35270ffd84b471e039e3fa61b1b6";
 // " *" instead of two spaces: a page turns two spaces into one when the text is copied by
 // hand, and then shasum finds no checksum in it (AR-TCQ58B).
 export const LOCAL_BRIDGE_INSTALL_CMD =
@@ -14,15 +14,18 @@ export const LOCAL_BRIDGE_INSTALL_CMD =
   `curl -fsSL ${BRIDGE_DOWNLOAD} -o "$bridge" && ` +
   `echo "${BRIDGE_SHA256} *$bridge" | shasum -a 256 -c - && chmod u+x "$bridge" && "$bridge")`;
 
+/** Bridges before this one open the wrong RFCOMM channel. */
+const RIGHT_CHANNEL_SINCE = "1.14.1";
+
 /**
- * True when the Bridge that answered is older than the one Studio offers. People leave an
- * old Bridge running, and those open the wrong RFCOMM channel (fixed in v1.14.1). An
- * unreadable version is not reported as old.
+ * Whether a newer Bridge would help. People leave an old one running. One that opens the right
+ * channel is good enough, unless it found nothing: only the newest says why, and asks the earbuds
+ * for their services first. An unreadable version is not reported as old.
  */
-export function isBridgeOutdated(version: string): boolean {
+export function isBridgeOutdated(version: string, failedWith?: string): boolean {
   const parse = (v: string) => /^v?(\d+)\.(\d+)\.(\d+)/.exec(v)?.slice(1).map(Number);
   const running = parse(version);
-  const current = parse(BRIDGE_VERSION);
+  const current = parse(failedWith === "bridge-no-devices" ? BRIDGE_VERSION : RIGHT_CHANNEL_SINCE);
   if (!running || !current) return false;
   const diff = running.map((n, i) => n - current[i]).find((d) => d !== 0) ?? 0;
   return diff < 0;

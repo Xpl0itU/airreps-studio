@@ -168,7 +168,7 @@ export const ES: Dictionary = {
     "El macOS Bridge v{version} ya se está ejecutando en tu Mac. Conecta los auriculares a través de él.",
   "guide.bridgeUpdateTitle": "Actualiza el macOS Bridge",
   "guide.bridgeOutdated":
-    "El Bridge de tu Mac es una versión antigua, la v{version}. Puede abrir el canal Bluetooth equivocado. La versión {latest} lo corrige.",
+    "El Bridge de tu Mac es una versión antigua, la v{version}. La versión {latest} corrige problemas de conexión y dice por qué cuando no encuentra auriculares.",
   "guide.bridgeUpdateStep":
     "Ve a la ventana de Terminal donde se está ejecutando y pulsa Ctrl+C para detenerlo. Luego pega este comando:",
   "guide.bridgeStep1":
@@ -4914,7 +4914,7 @@ export const ES: Dictionary = {
     "¿Ya estás en Chrome o Edge? Pulsa el icono que está junto a la dirección y abre la configuración de sitios. Comprueba que el Bluetooth y los puertos serie no estén bloqueados. Luego recarga la página.",
   "reports2.known.oldBridge.title": "El Bridge de tu Mac es una versión antigua",
   "reports2.known.oldBridge.body":
-    "Las versiones antiguas pueden abrir el canal Bluetooth equivocado. Entonces los auriculares no responden.",
+    "Las versiones antiguas pueden abrir el canal Bluetooth equivocado, o no encontrar auriculares sin decir por qué.",
   "reports2.known.oldBridge.step":
     "Pulsa el botón de abajo. Studio te muestra cómo reemplazar el Bridge.",
   "reports2.known.bridgeEmpty.title": "El Bridge no encuentra auriculares en tu Mac",

@@ -77,14 +77,18 @@ it("has a Terminal command that survives being copied by hand", () => {
 it("offers the Bridge version the Swift source is at, and spots an older running one", () => {
   const swift = readFileSync("bridge/macos/AirRepsBridge.swift", "utf8");
   expect(swift).toContain(`let BRIDGE_VERSION = "${BRIDGE_VERSION}"`);
-  expect(LOCAL_BRIDGE_INSTALL_CMD).toContain(`/v${BRIDGE_VERSION}/`);
+  expect(LOCAL_BRIDGE_INSTALL_CMD).toContain(`/bridge-v${BRIDGE_VERSION}/`);
   // The versions seen in AR-RSH9D8, AR-EHSZ8K (1.10.4) and AR-QGMJ77, AR-SCJP5E (1.12.3).
   for (const old of ["1.10.4", "1.12.3", "1.14.0", "0.99.99"]) {
     expect(isBridgeOutdated(old), old).toBe(true);
   }
-  for (const fine of [BRIDGE_VERSION, "1.14.2", "1.15.0", "2.0.0", "unknown", ""]) {
+  for (const fine of [BRIDGE_VERSION, "1.14.1", "2.0.0", "unknown", ""]) {
     expect(isBridgeOutdated(fine), fine).toBe(false);
   }
+  // It connects as well as the newest, so nobody has to replace it before it finds nothing.
+  expect(isBridgeOutdated("1.14.1", "handshake")).toBe(false);
+  expect(isBridgeOutdated("1.14.1", "bridge-no-devices")).toBe(true);
+  expect(isBridgeOutdated(BRIDGE_VERSION, "bridge-no-devices")).toBe(false);
 });
 
 describe("what stands between the page and the Bridge", () => {

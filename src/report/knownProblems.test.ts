@@ -89,6 +89,11 @@ describe("known problems while nothing is connected", () => {
       null,
     ],
     [
+      "a Bridge that finds nothing and can't say why",
+      notConnected("macos", { transport: "bridge", reason: "bridge-no-devices" }, {}, { bridge: { version: "1.14.1", deviceCount: 0 } }),
+      "bridge-outdated",
+    ],
+    [
       "a Bridge without earbuds",
       notConnected("macos", { transport: "bridge", reason: "bridge-no-devices" }, {}, { bridge: { version: BRIDGE_VERSION, deviceCount: 0 } }),
       "bridge-finds-nothing",

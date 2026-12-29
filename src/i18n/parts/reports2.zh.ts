@@ -41,7 +41,7 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
     "已经在使用 Chrome 或 Edge？请点按地址栏旁的图标，打开网站设置，确认蓝牙和串口没有被禁用。然后重新加载本页。",
 
   "reports2.known.oldBridge.title": "这台 Mac 上的 Bridge 是旧版本",
-  "reports2.known.oldBridge.body": "旧版本可能会打开错误的蓝牙通道，耳机就不会回应。",
+  "reports2.known.oldBridge.body": "旧版本可能会打开错误的蓝牙通道，或者找不到耳机却不说明原因。",
   "reports2.known.oldBridge.step": "请点按下面的按钮。Studio 会告诉你怎样更换 Bridge。",
 
   "reports2.known.bridgeEmpty.title": "Bridge 没有在这台 Mac 上找到耳机",

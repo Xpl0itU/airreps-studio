@@ -198,7 +198,7 @@ export const EN = {
     "The macOS Bridge v{version} is already running on this Mac. Connect through it.",
   "guide.bridgeUpdateTitle": "Update the macOS Bridge",
   "guide.bridgeOutdated":
-    "The Bridge on this Mac is an old version, v{version}. It can open the wrong Bluetooth channel. Version {latest} fixes that.",
+    "The Bridge on this Mac is an old version, v{version}. Version {latest} fixes problems with connecting, and says why when it finds no earbuds.",
   "guide.bridgeUpdateStep":
     "Go to the Terminal window where it is running and press Ctrl+C to stop it. Then paste this command:",
   "guide.bridgeStep1":

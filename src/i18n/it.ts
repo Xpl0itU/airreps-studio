@@ -166,7 +166,7 @@ export const IT: Dictionary = {
     "Il macOS Bridge v{version} è già attivo su questo Mac. Usalo per connettere gli auricolari.",
   "guide.bridgeUpdateTitle": "Aggiorna il macOS Bridge",
   "guide.bridgeOutdated":
-    "Il Bridge su questo Mac è una versione vecchia, v{version}. Può aprire il canale Bluetooth sbagliato. La versione {latest} risolve il problema.",
+    "Il Bridge su questo Mac è una versione vecchia, v{version}. La versione {latest} risolve problemi di connessione e, se non trova auricolari, dice perché.",
   "guide.bridgeUpdateStep":
     "Vai alla finestra del Terminale in cui è attivo e premi Ctrl+C per interromperlo. Poi incolla questo comando:",
   "guide.bridgeStep1":
@@ -4915,7 +4915,7 @@ export const IT: Dictionary = {
     "Usi già Chrome o Edge? Premi l’icona accanto all’indirizzo e apri le impostazioni del sito. Controlla che Bluetooth e porte seriali non siano bloccati. Poi ricarica la pagina.",
   "reports2.known.oldBridge.title": "Su questo Mac c’è una vecchia versione del Bridge",
   "reports2.known.oldBridge.body":
-    "Le vecchie versioni possono aprire il canale Bluetooth sbagliato. In quel caso gli auricolari non rispondono.",
+    "Le vecchie versioni possono aprire il canale Bluetooth sbagliato, oppure non trovare auricolari senza dire perché.",
   "reports2.known.oldBridge.step":
     "Premi il pulsante qui sotto. Studio ti mostra come sostituire il Bridge.",
   "reports2.known.bridgeEmpty.title": "Il Bridge non trova auricolari su questo Mac",

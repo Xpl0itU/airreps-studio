@@ -169,7 +169,7 @@ export const ZH: Record<MessageKey, string> = {
   "guide.bridgeWhy": "对于许多这类耳机，macOS 会阻止浏览器使用正确的蓝牙通道。Bridge 是只在这台 Mac 上运行的小工具，负责把蓝牙数据转交给本页。",
   "guide.bridgeReady": "macOS Bridge v{version} 已在这台 Mac 上运行，直接通过它连接即可。",
   "guide.bridgeUpdateTitle": "更新 macOS Bridge",
-  "guide.bridgeOutdated": "这台 Mac 上的 Bridge 是旧版本 v{version}，可能会打开错误的蓝牙通道。{latest} 版本已修复此问题。",
+  "guide.bridgeOutdated": "这台 Mac 上的 Bridge 是旧版本 v{version}。{latest} 版本修复了一些连接问题，找不到耳机时也会说明原因。",
   "guide.bridgeUpdateStep": "在运行它的“终端”窗口按 Ctrl+C 停止，然后粘贴以下命令：",
   "guide.bridgeStep1": "在 Mac 的蓝牙设置中连接耳机。将两只耳机从充电盒中取出，AirPods Max 请先开机。",
   "guide.bridgeStep2": "打开“终端”：按 ⌘ 空格，输入 Terminal 并按回车。然后粘贴以下命令：",

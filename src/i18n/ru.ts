@@ -165,7 +165,7 @@ export const RU: Dictionary = {
     "macOS Bridge v{version} уже запущен на этом Mac. Подключите наушники через него.",
   "guide.bridgeUpdateTitle": "Обновите macOS Bridge",
   "guide.bridgeOutdated":
-    "На этом Mac старая версия Bridge, v{version}. Она может открыть не тот канал Bluetooth. В версии {latest} это исправлено.",
+    "На этом Mac старая версия Bridge, v{version}. В версии {latest} исправлены проблемы с подключением, и она говорит, почему не нашла наушников.",
   "guide.bridgeUpdateStep":
     "Перейдите в окно «Терминал», где запущен Bridge, и нажмите Ctrl+C, чтобы остановить его. Затем вставьте эту команду:",
   "guide.bridgeStep1":
@@ -4844,7 +4844,7 @@ export const RU: Dictionary = {
     "Studio уже открыта в Chrome или Edge? Нажмите значок рядом с адресом и откройте «Настройки сайтов». Проверьте, что Bluetooth и последовательные порты не заблокированы. Затем перезагрузите страницу.",
   "reports2.known.oldBridge.title": "На этом Mac старая версия Bridge",
   "reports2.known.oldBridge.body":
-    "Старые версии могут открыть не тот канал Bluetooth. Тогда наушники не отвечают.",
+    "Старые версии могут открыть не тот канал Bluetooth или не найти наушников и не сказать почему.",
   "reports2.known.oldBridge.step": "Нажмите кнопку ниже. Studio покажет, как заменить Bridge.",
   "reports2.known.bridgeEmpty.title": "Bridge не находит наушников на этом Mac",
   "reports2.known.bridgeEmpty.body": "Он видит только наушники, подключённые к этому Mac.",

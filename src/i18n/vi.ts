@@ -165,7 +165,7 @@ export const VI: Dictionary = {
     "macOS Bridge v{version} đang chạy sẵn trên máy Mac này. Hãy kết nối qua đó.",
   "guide.bridgeUpdateTitle": "Cập nhật macOS Bridge",
   "guide.bridgeOutdated":
-    "Bridge trên máy Mac này là phiên bản cũ, v{version}. Phiên bản này có thể mở nhầm kênh Bluetooth. Phiên bản {latest} đã khắc phục điều đó.",
+    "Bridge trên máy Mac này là phiên bản cũ, v{version}. Phiên bản {latest} khắc phục các lỗi kết nối và cho biết lý do khi không tìm thấy tai nghe.",
   "guide.bridgeUpdateStep":
     "Mở cửa sổ Terminal đang chạy Bridge và bấm Ctrl+C để dừng. Sau đó dán lệnh này:",
   "guide.bridgeStep1":
@@ -4792,7 +4792,7 @@ export const VI: Dictionary = {
     "Bạn đang dùng Chrome hoặc Edge rồi? Bấm biểu tượng bên cạnh địa chỉ trang và mở cài đặt trang web. Kiểm tra để chắc chắn Bluetooth và cổng nối tiếp không bị chặn. Sau đó tải lại trang.",
   "reports2.known.oldBridge.title": "Bridge trên máy Mac này là phiên bản cũ",
   "reports2.known.oldBridge.body":
-    "Các phiên bản cũ có thể mở nhầm kênh Bluetooth. Khi đó, tai nghe không phản hồi.",
+    "Các phiên bản cũ có thể mở nhầm kênh Bluetooth, hoặc không tìm thấy tai nghe mà không cho biết lý do.",
   "reports2.known.oldBridge.step": "Bấm nút bên dưới. Studio sẽ chỉ cho bạn cách thay Bridge cũ.",
   "reports2.known.bridgeEmpty.title": "Bridge không tìm thấy tai nghe nào trên máy Mac này",
   "reports2.known.bridgeEmpty.body":
