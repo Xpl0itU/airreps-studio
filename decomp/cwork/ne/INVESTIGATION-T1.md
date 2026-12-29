@@ -444,3 +444,323 @@ without a capture.
 - Consumer of [0x142418C4] bit 1 (the rollback notify target).
 - The §1.1 C-view defect in the rollback conversion (documented,
   not fixed, per investigation-only scope).
+
+## 6. Addendum, 2026-12-29 (evening): single-bud field evidence
+
+Investigation record only. No new code evidence was produced in
+this pass: §6.1 is field evidence, §6.2 and §6.3 reason over §2's
+proven facts plus that evidence (inferences labelled as such),
+and §6.4 specifies the capture that discriminates the survivors.
+§4's ranking is the pre-evidence record; the ranking in §6.2
+supersedes it. The mechanism sections (§2) are unchanged.
+
+### 6.1 The evidence
+
+On 2026-12-29 the maintainer reported, of his real pair (Pro 3
+V7 TB, stock V310.1.865.8, the Task NH harvest pair): the
+double-connection bug **happens when he uses only one bud at a
+time**. His words: "Double pair/disconnect bug happens when you
+only use one bud at a time if that helps, I can get some logs
+too from my android". He offered Android logs; §6.4 is written
+against that offer.
+
+Scope, stated plainly: this establishes **occurrence under the
+absent-partner condition** (one bud in use, the other not
+participating). It does not establish non-occurrence in dual-bud
+use: no dual-bud repro has been logged either way, and the only
+dual-bud capture on record (Task NF's first-pairing capture)
+held one clean 95.7 s connection with no repro in it. The
+re-ranking below rests on occurrence in single-bud use, which
+holds under either reading.
+
+Carry-over of the code evidence: §2 was read off the .10 image
+and his pair runs .8. Per Task NI's delta map and per-record
+classification, every §2 function (0x081FA390, 0x081FA608,
+0x0826DF18, 0x0826E2F8, 0x0827CBD8, 0x08283348, 0x082954DC,
+0x08295D64, 0x082966B8, 0x082CA248) is classified **identical**
+between .8 and .10: all ten lie outside the changed core
+(VMA [0x082429DA, 0x082650C8)), none is among the 88
+scattered-diff records, and none straddles. The §2 mechanism
+evidence therefore applies to his pair's build on the same
+footing as to .10. **Proven** as a lookup in NI's published
+classification, re-checked in this pass.
+
+### 6.2 What the absent partner does to the proven machinery
+
+**The retry path's home is the absent-partner condition.**
+`rhos_schedule` runs `rhos_retry_check` exactly on its
+zero-peer path (peer field +0x1C/+0x20 == 0, §2.6), and the
+retry loop's exit is the peer field landing. In dual-bud use
+that state is transient: the partner is awake nearby, the AWS
+link forms, the peer field lands, the 5000 arm takes over. In
+single-bud use the peer field has nothing to land from, so the
+zero-peer regime is not a transient around first connect, it
+is the steady state for the whole window in which the bug
+fires. Whatever the retry/query machinery can do wrong,
+single-bud use gives it the most opportunities to do it, at
+exactly the symptom's moment. Branch structure **proven**
+(§2.6); the regime reading is **inferred**.
+
+**The query gate's partner-free satisfiability is now the
+decisive open question.** The gate (§2.2) needs the channel
+lookup (id 0xD, on the peer field) to return 0, `link` (+8) ==
+0x40, and the latch (+9) == 0. None of the three is proven to
+require a live partner: both lookups (0x08282898 in the query,
+0x082950F2 in the update) are table lookups whose behaviour on
+a partner-less state is **unknown**, and `link` == 0x40
+requires an `aws_mce_partner_state_update` call with arg 0x40
+whose own lookup succeeded, from one of two caller functions
+whose bodies were not read (§5). If those callers are driven
+by partner-link events, the gate can never pass in single-bud
+use and H1/H2 are dead. If either can run on local state, the
+gate passes with no partner present. The field evidence
+promotes this §5 item from background to decisive, and it is
+settleable on paper (read 0x081FE148 and 0x08295C10) without
+any capture.
+
+**The scan's fall-through points at the release branch when
+nobody answers.** Role scan walks a record table
+(0x082757A0(buf, 2)) and a 13-entry callback table per record
+(§2.2). The values that take the copy path (0 / 0x03FFFFF9,
+latch left set) come out of that walk. If the table holds
+partner/AWS records and the partner is absent, the walk has
+nothing to resolve against, and the scan falls through to
+0x081FC7D8() and 0x08296680's query-struct call toward the
+peer (0x0826BFB0); a nonzero return there makes role scan
+itself call release(0x40, ..., 0x03FFFFF1), the full rollback.
+The record table's identity and 0x0826BFB0's no-peer return
+value are **unknown**, so this is a shape, not a proof. But
+the shape is that an absent partner routes the scan toward
+its release branch, not away from the chain: the naive
+objection to H1 ("no partner, no AWS activity, chain inert")
+is not supported by the code as read.
+
+**The partner-state writers lose their subject.** H3's flap
+needs `aws_mce_partner_state_update` calls interleaving with
+the query. In single-bud use there is no partner state to
+report; any update traffic that remains is local-state driven
+(same two unread caller bodies). The proven facts under H3
+(unconditional +8 write, no recheck in the query) stand, but
+the flap's original fuel, partner-state churn during first
+connect, is absent exactly where the bug is now known to fire.
+
+### Re-ranked hypotheses
+
+| # | Hypothesis | Was | Effect of the field evidence |
+|---|---|---|---|
+| 1 | H1 AWS-triggered rollback on first role resolution | 1 | Strengthened |
+| 2 | H2 RHOS retry loop | 2 | Strengthened |
+| 3 | H6 Late role promotion of the lone bud (new, §6.3) | n/a | New |
+| 4 | H3 Partner-state flap | 3 | Weakened |
+| 5 | H4 LM dispatch mis-step | 4 | No bearing |
+| 6 | H5 L2CAP republication race | 5 | No bearing; overtaken |
+
+Per hypothesis (mechanism statements remain §4's; this is the
+delta reasoning only):
+
+- **H1 (rank 1, strengthened).** The chain's trigger
+  conditions are the zero-peer regime's own machinery (§6.2):
+  the retry path that reaches the query is the path taken
+  when the peer field is zero, and the scan's no-answer
+  fall-through ends at the release call. Single-bud use is
+  the condition that holds the firmware in that regime
+  longest. The one-shot shape still fits: after the drop, the
+  reconnect is built on whatever the first pass settled, and
+  §2.2's latch asymmetry gives the machinery a way to not
+  repeat itself. Residual weaknesses unchanged: no byte in
+  §2.3 disconnects anything, and the gate's partner-free
+  satisfiability is the open question above.
+- **H2 (rank 2, strengthened).** The retry loop's exit
+  condition is the peer field landing; in single-bud use it
+  never lands, so retries accumulate around first connect
+  instead of ending after a pass or two. This also gives H2 a
+  dual-bud reading consistent with the field report: the
+  partner lands the field early, the 5000 arm takes over, and
+  the window in which a retry pass can take the release
+  branch closes before it is used. The ~1 s accounting is
+  unchanged and still conditional (timer unit unknown,
+  0x03FFFFFA producer unknown).
+- **H6 (rank 3, new).** See §6.3.
+- **H3 (rank 4, weakened).** Per §6.2: the flap's fuel is
+  gone under the condition where the bug fires. It survives
+  only in a local-writer form (two local callers racing the
+  query), which is a different and less motivated claim than
+  the original. The bodies of 0x081FE148 / 0x08295C10 decide
+  both this and the gate question.
+- **H4 (rank 5, no bearing).** The field evidence adds no
+  path from the rollback globals into `rho_state_dispatch`'s
+  inputs, and takes none away. Its weakness was never
+  partner-related.
+- **H5 (rank 6, no bearing; overtaken).** The republication
+  fan-out runs on the used bud with or without a partner, so
+  the evidence neither feeds nor starves it. It falls to last
+  because H1/H2 gained and H6 entered above it, and because
+  its kill test remains a paper read (0x0827CA40 / 0x0827CAA4)
+  that needs no capture and still has not happened.
+
+### 6.3 H6: late role promotion of the lone bud (new)
+
+Mechanism: the bud he takes out is, at connect time, holding
+the secondary (partner-side) role, either because roles in
+this pair are elected and the election has not run yet, or
+because the bud that stayed in the case is the pair's
+designated agent. The lone bud accepts the phone connection
+in that unresolved state; its role resolution then completes
+late (driven by the same RHOS retry machinery of §2.6, now
+resolving with no peer to consult), it promotes itself to
+agent, and the connection built against the old role is torn
+down and rebuilt under the resolved role. The second connect
+holds because the role is settled and, if stored, stays
+settled.
+
+For: it is the only hypothesis that explains single-bud
+specificity by itself rather than by degree. In dual-bud use
+the agent bud is present and takes the phone link from the
+start, so no promotion is needed and no drop occurs. The RHOS
+context carries role as acquired state (ctx+6, "0x40 = role
+held", §2.6), and the L2CAP layer republishes role to two
+different per-role appliers (§2.5), so a mid-connection role
+change has real, divergent work attached to it.
+
+Against: no byte read so far shows a promotion path, a stored
+per-bud role, or the first connection being accepted in the
+secondary role. If roles are fixed per bud (one bud always the
+agent), H6 predicts the bug follows one physical bud, which
+the maintainer's report does not say: he reported the
+condition, not a bud. If he reproduces with either bud alone,
+the fixed-role form of H6 dies, and only a dynamic-election
+form survives; that form then owes an explanation of why
+election completes late only when the peer is absent, at
+which point H6's mechanism collapses into H1/H2's regime with
+a different teardown step.
+
+Kill/confirm tests: the bud-identity contrast and the Role
+Change observables in §6.4 (items 5 and 3). A Role Change
+event (0x12) on the phone link at the drop, present across
+repros, promotes H6 into contention for rank 1. Either-bud
+reproduction with no role change anywhere kills the
+fixed-role form and demotes the rest.
+
+### 6.4 Discrimination spec: the Android HCI capture
+
+Purpose: one capture, taken under the setup below, settles or
+kills most of the table in §6.2. The existing capture (Task
+NF) cannot be mined for this: it is a dual-bud pairing session
+with no repro in it. A new capture is required.
+
+Setup (all of it matters):
+
+- HCI snoop log: Enabled (full), then Bluetooth off/on so the
+  setting takes effect, as before.
+- ONE bud out and in use; the other bud in the closed case in
+  another room. The partner must be unable to form the AWS
+  link; a partner in a closed case on the same table may still
+  wake and participate, which would silently void the
+  condition.
+- Note which physical bud (left or right) for every run.
+- At least 3 repros with one bud, then at least 3 with the
+  OTHER bud alone (item 5 is void without this).
+- Two blocks: block A, consecutive repros without returning
+  the bud to the case between attempts; block B, the bud
+  returned to the case (case closed, a few seconds) between
+  attempts (item 7).
+- If feasible, 2 dual-bud control runs (both buds out): the
+  signature's absence there is what would upgrade "happens in
+  single-bud use" to "only in single-bud use".
+- Optional, if timing allows: one run where the partner is
+  brought out about 5 s after the first connect (item 8).
+
+Observables, and what each decides:
+
+1. **Who ends the first connection, and with what reason.**
+   Read whether an HCI Disconnect command (0x0406) from the
+   host precedes the Disconnection Complete event (0x05), and
+   the event's reason code. A host Disconnect command first
+   means the phone ended it: all six firmware hypotheses die
+   together and the investigation moves to the phone stack. No
+   host command, with an orderly remote reason (0x13 Remote
+   User Terminated Connection, or its orderly neighbours
+   0x14/0x15): the bud's stack closed the link deliberately,
+   consistent with H1/H2/H6's state-reset shape. Reason 0x08
+   (Connection Timeout) or 0x22 (LMP Response Timeout): the
+   bud stopped answering, a reset/wedge-class event; H1 then
+   survives only in a form where the rollback's downstream
+   effect wedges the link, and a controller-reset mechanism
+   enters the table.
+2. **Drop latency.** Connection Complete (0x03) to
+   Disconnection Complete, per repro. A tight cluster at one
+   constant (about 1 s, spread of tens of ms) points at a
+   timer or budget expiry: supports H2, and bounds the timer
+   unit (if the acting expiry is the first retry, the unit is
+   about latency/101, the 10 ms reading of §2.6). A wide
+   spread (a few hundred ms to about 2 s) points at
+   event-driven resolution: supports H1/H6 over H2.
+3. **Role Change events (0x12).** Any Role Change on the
+   phone link between connect and drop, or between drop and
+   reconnect, supports H6's phone-link form. None across all
+   repros kills that form of H6 (its AWS-role form is then
+   decided by item 5 alone). Compare the second connection
+   too: a role change appearing only around the first
+   connection is the H6 signature; identical (absent) role
+   behaviour on both connections is neutral.
+4. **Inter-connection gap.** Disconnection Complete to the
+   next Connection Complete. Sub-second, with the bud
+   immediately connectable again: the bud stayed alive and
+   reset state, not silicon (supports H1/H2/H6 as state
+   mechanisms). Several seconds with a cold re-setup:
+   consistent with a bud reboot, and would reopen the reset
+   question alongside item 1's timeout reasons.
+5. **Bud identity.** The bug follows the CONDITION (either
+   bud alone reproduces): H1/H2 gain, H6's stored-role form
+   dies. The bug follows ONE BUD (only one of them, used
+   alone): H6 gains decisively, and H1/H2 owe an explanation
+   of why the absent-partner condition bites on one bud only,
+   which is H6's claim restated.
+6. **Second connection's build-up vs the first.** Compare the
+   L2CAP/profile sequence channel by channel (SDP, RFCOMM,
+   AVDTP, AVCTP, HFP, and any AACP channel on PSM 0x1001,
+   which NF's capture showed an Android host does not open). A
+   step the first connection attempts and stalls at, at about
+   the drop point, or a channel that only the second
+   connection establishes: the first connection was built on a
+   different, pre-resolution state (supports H1/H6). Identical
+   sequences, the second simply surviving: a one-shot state or
+   timer event on the first pass (supports H2, or H1's latch
+   asymmetry).
+7. **Case-return contrast (block A vs block B).** If the bug
+   recurs on every block-B first connect but not within
+   block-A sessions, the state that protects later connects
+   is volatile (RAM): consistent with the +9 latch and RHOS
+   RAM-state readings in H1/H2. If it does not recur even in
+   block B once the pair has connected that day, the
+   resolution persists somewhere; no proven step in §2 writes
+   it to NVDM, so that outcome would push toward H6's stored
+   form or an unexamined persistent record, and would itself
+   be a finding.
+8. **Late-partner control (optional run).** Partner brought
+   out about 5 s after the first connect. If its arrival
+   before the usual drop point prevents the drop, the absent
+   partner is causally on the path (H1/H2 gain decisively).
+   If the drop happens anyway at the usual latency, the
+   trigger was already committed before the partner could
+   matter (weakens the pure absent-partner readings; favours
+   H6 or a first-connect-local mechanism).
+
+What this capture cannot show, stated once so nobody asks it
+to: the firmware log ids used in §4's kill tests (0x0603119A,
+0x06030FE2, 0x06040FA8, 0x06041201, 0x06026F0B, 0x06026F55,
+0x06031933) are internal debug-log lines; they do not traverse
+HCI and will never appear in btsnoop. Only a UART/debug
+capture from the bud itself would show them, and no such route
+is established for a retail pair. LMP is below HCI: the
+role-switch negotiation itself, and any LMP-level rejection,
+are invisible except through their HCI shadows (items 1 and
+3). The AWS bud-to-bud link is a separate radio link the phone
+is not a party to: whether the partner woke, what the scan's
+record table held, and all partner-directed traffic are
+invisible from the phone, inferable only from the used bud's
+phone-side behaviour. The timer unit and the 0x03FFFFFA
+producer stay invisible; item 2 can bound the unit but cannot
+name it. Btsnoop timestamps are the phone controller's and are
+good to the millisecond class, which is sufficient for every
+item above.
