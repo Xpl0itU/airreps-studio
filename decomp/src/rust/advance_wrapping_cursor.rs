@@ -23,13 +23,13 @@ use shared::{read_word, write_word};
 
 #[no_mangle]
 pub extern "C" fn advance_wrapping_cursor(a0: u32, a1: u32, _a2: u32, _a3: u32) -> u32 {
-    let f32 = read_word(a0 + 32);
+    let field32 = read_word(a0 + 32);
     let f44 = read_word(a0 + 44);
-    let v = if f32 + a1 >= f44 {
+    let v = if field32 + a1 >= f44 {
         let f40 = read_word(a0 + 40);
-        f40 + f32 + a1 - f44
+        f40 + field32 + a1 - f44
     } else {
-        f32 + a1
+        field32 + a1
     };
     write_word(a0 + 32, v);
     let f56 = read_word(a0 + 56);
