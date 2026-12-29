@@ -17,7 +17,7 @@ import Network
 //
 // Listens strictly on loopback 127.0.0.1:47321 and checks Origin headers.
 
-let BRIDGE_VERSION = "1.14.1"
+let BRIDGE_VERSION = "1.15.0"
 let DEFAULT_PORT: UInt16 = 47321
 
 let AIROHA_GATT_SERVICE = CBUUID(string: "5052494D-2DAB-0341-6972-6F6861424C45")
@@ -358,9 +358,22 @@ final class BLEManager: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate
   private var writeQueue: [Data] = []
   private var writing = false
 
+  /// macOS has said whether Bluetooth can be used. Before that, asking again a moment later can help.
+  private var isSettled: Bool { central.state != .unknown && central.state != .resetting }
+
+  /// Without Bluetooth the list is always empty, so Studio has to know.
+  var stateName: String {
+    switch central.state {
+    case .poweredOn: return "on"
+    case .poweredOff: return "off"
+    case .unauthorized: return "unauthorized"
+    default: return "unknown"
+    }
+  }
+
   func ensureReady(_ block: @escaping () -> Void) {
     DispatchQueue.main.async {
-      if self.ready || self.central.state == .poweredOn || self.central.state == .unauthorized || self.central.state == .unsupported {
+      if self.ready || self.isSettled {
         block()
       } else {
         self.readyWaiters.append(block)
@@ -375,7 +388,7 @@ final class BLEManager: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate
   }
 
   func centralManagerDidUpdateState(_ central: CBCentralManager) {
-    if central.state == .poweredOn || central.state == .unauthorized || central.state == .unsupported {
+    if isSettled {
       ready = true
       let waiters = readyWaiters
       readyWaiters.removeAll()
@@ -652,66 +665,121 @@ final class BLELinkHandle: ActiveLink {
 
 // MARK: - Device Discovery Combining CoreBluetooth + IOBluetooth Raw SDP
 
-func listAllDevices(completion: @escaping ([BridgeDevice]) -> Void) {
+/// Entries of a paired device that Studio can talk to. Empty when macOS has not stored its services yet.
+func classicEntries(of dev: IOBluetoothDevice) -> [BridgeDevice] {
+  guard let addr = dev.addressString, let records = dev.services as? [IOBluetoothSDPServiceRecord] else { return [] }
+  let name = (dev.name ?? addr).trimmingCharacters(in: .whitespacesAndNewlines)
+
+  // Collect channels claimed by Headset or Handsfree.
+  var voiceChannels = Set<UInt8>()
+  for rec in records {
+    let uuids = collectServiceClassUUIDs(rec)
+    let isVoice = uuids.contains {
+      uuidMatchesShort($0, 0x111E) || uuidMatchesShort($0, 0x1203) ||
+      uuidMatchesShort($0, 0x1108) || uuidMatchesShort($0, 0x1112)
+    }
+    if isVoice, let ch = extractRFCOMMChannelFromRawSDP(rec) {
+      voiceChannels.insert(ch)
+    }
+  }
+
+  let pnp = extractPnPIds(from: records)
+  return records.compactMap { rec in
+    guard let cls = classifySDPRecord(rec) else { return nil }
+    guard let ch = extractRFCOMMChannelFromRawSDP(rec) else { return nil }
+    // Leave shared voice channels to macOS, including channel 1 on V5.2 TB.
+    if voiceChannels.contains(ch) { return nil }
+    return BridgeDevice(
+      id: "rfcomm:\(addr):\(ch):\(cls.proto)",
+      name: name,
+      mode: "rfcomm",
+      protocol: cls.proto,
+      channel: Int(ch),
+      address: addr,
+      detail: "IOBluetooth RFCOMM ch \(ch) (\(cls.label))",
+      connected: dev.isConnected(),
+      pnpVendorId: pnp.vendorId,
+      pnpProductId: pnp.productId
+    )
+  }
+}
+
+/// Asks connected devices for their services. macOS lists none for a device nobody has asked yet,
+/// and then it looks as if there were nothing to connect to.
+final class ServiceQuery: NSObject, IOBluetoothDeviceAsyncCallbacks {
+  private var waitingFor: Int
+  private var done: (() -> Void)?
+  /// Never let go: IOBluetooth does not hold on to who asked, and may still answer after the timeout.
+  private static var asked: [ServiceQuery] = []
+
+  init(_ devices: [IOBluetoothDevice], timeoutSec: Double, done: @escaping () -> Void) {
+    self.waitingFor = devices.count
+    self.done = done
+    super.init()
+    ServiceQuery.asked.append(self)
+    for dev in devices where dev.performSDPQuery(self) != kIOReturnSuccess { answered() }
+    DispatchQueue.main.asyncAfter(deadline: .now() + timeoutSec) { self.finish() }
+  }
+
+  private func answered() {
+    waitingFor -= 1
+    if waitingFor <= 0 { finish() }
+  }
+
+  private func finish() {
+    let block = done
+    done = nil
+    // Not from inside `init`, nor from inside a callback of IOBluetooth.
+    if let block = block { DispatchQueue.main.async(execute: block) }
+  }
+
+  func sdpQueryComplete(_ device: IOBluetoothDevice!, status: IOReturn) { answered() }
+  func remoteNameRequestComplete(_ device: IOBluetoothDevice!, status: IOReturn) {}
+  func connectionComplete(_ device: IOBluetoothDevice!, status: IOReturn) {}
+}
+
+/// What Studio gets to know. With no devices, the two numbers say why.
+struct Listing {
+  var devices: [BridgeDevice] = []
+  /// Paired with this Mac and with an entry Studio knows, but not connected to it now.
+  var away = 0
+  /// Audio devices that are connected, and have no entry Studio knows.
+  var noEntry = 0
+}
+
+/// `ask`: when nothing is found, ask the connected devices for their services first. Takes up to 3 s.
+func listAllDevices(ask: Bool, completion: @escaping (Listing) -> Void) {
   BLEManager.shared.ensureReady {
-    var devices: [BridgeDevice] = []
+    var list = Listing()
     var seen = Set<String>()
 
     // 1. CoreBluetooth already-connected BLE GATT devices (solves #1 Pro 2 V5.2 TB).
-    for d in BLEManager.shared.listConnectedGattDevices() {
-      if seen.insert(d.id).inserted {
-        devices.append(d)
-      }
+    for d in BLEManager.shared.listConnectedGattDevices() where seen.insert(d.id).inserted {
+      list.devices.append(d)
     }
 
     // 2. IOBluetooth Classic RFCOMM endpoints parsed from raw SDP attr 4 (solves #6 Pro 2 V5.4 Huilian).
-    if let paired = IOBluetoothDevice.pairedDevices() as? [IOBluetoothDevice] {
-      for dev in paired {
-        guard dev.isConnected() else { continue }
-        guard let addr = dev.addressString else { continue }
-        let name = (dev.name ?? addr).trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let records = dev.services as? [IOBluetoothSDPServiceRecord] else { continue }
-
-        // Collect channels claimed by Headset or Handsfree.
-        var voiceChannels = Set<UInt8>()
-        for rec in records {
-          let uuids = collectServiceClassUUIDs(rec)
-          let isVoice = uuids.contains {
-            uuidMatchesShort($0, 0x111E) || uuidMatchesShort($0, 0x1203) ||
-            uuidMatchesShort($0, 0x1108) || uuidMatchesShort($0, 0x1112)
-          }
-          if isVoice, let ch = extractRFCOMMChannelFromRawSDP(rec) {
-            voiceChannels.insert(ch)
-          }
-        }
-
-        let pnp = extractPnPIds(from: records)
-        for rec in records {
-          guard let cls = classifySDPRecord(rec) else { continue }
-          guard let ch = extractRFCOMMChannelFromRawSDP(rec) else { continue }
-          // Leave shared voice channels to macOS, including channel 1 on V5.2 TB.
-          if voiceChannels.contains(ch) { continue }
-          let id = "rfcomm:\(addr):\(ch):\(cls.proto)"
-          if seen.insert(id).inserted {
-            devices.append(BridgeDevice(
-              id: id,
-              name: name,
-              mode: "rfcomm",
-              protocol: cls.proto,
-              channel: Int(ch),
-              address: addr,
-              detail: "IOBluetooth RFCOMM ch \(ch) (\(cls.label))",
-              connected: true,
-              pnpVendorId: pnp.vendorId,
-              pnpProductId: pnp.productId
-            ))
-          }
-        }
+    var silent: [IOBluetoothDevice] = []
+    for dev in (IOBluetoothDevice.pairedDevices() as? [IOBluetoothDevice]) ?? [] {
+      let entries = classicEntries(of: dev)
+      let isAudio = Int(dev.deviceClassMajor) == kBluetoothDeviceClassMajorAudio
+      if dev.isConnected() {
+        for d in entries where seen.insert(d.id).inserted { list.devices.append(d) }
+        if entries.isEmpty && isAudio { silent.append(dev) }
+      } else if !entries.isEmpty && isAudio {
+        list.away += 1
       }
+    }
+    list.noEntry = silent.count
+
+    if ask && list.devices.isEmpty && !silent.isEmpty {
+      fputs("[bridge] asking \(silent.count) connected device(s) for their services\n", stderr)
+      _ = ServiceQuery(silent, timeoutSec: 3) { listAllDevices(ask: false, completion: completion) }
+      return
     }
 
     // Prefer high-channel RFCOMM (Airoha RACE / SL_SPP ch 3+) & CoreBluetooth BLE cleanly.
-    devices.sort { a, b in
+    list.devices.sort { a, b in
       let score: (BridgeDevice) -> Int = { d in
         if d.mode == "rfcomm" && d.protocol == "airoha" { return 0 }
         if d.mode == "rfcomm" && d.protocol == "spp" { return 1 }
@@ -721,7 +789,7 @@ func listAllDevices(completion: @escaping ([BridgeDevice]) -> Void) {
       return score(a) < score(b)
     }
 
-    completion(devices)
+    completion(list)
   }
 }
 
@@ -800,11 +868,11 @@ final class ClientSession {
       sendJSON(["type": "pong", "version": BRIDGE_VERSION])
 
     case "list":
-      listAllDevices { [weak self] devices in
+      listAllDevices(ask: obj["ask"] as? Bool ?? false) { [weak self] list in
         guard let self = self else { return }
         let enc = JSONEncoder()
         let arr: [[String: Any]]
-        if let raw = try? enc.encode(devices),
+        if let raw = try? enc.encode(list.devices),
            let parsed = try? JSONSerialization.jsonObject(with: raw) as? [[String: Any]] {
           arr = parsed
         } else {
@@ -814,6 +882,9 @@ final class ClientSession {
           "type": "devices",
           "version": BRIDGE_VERSION,
           "devices": arr,
+          "bluetoothState": BLEManager.shared.stateName,
+          "away": list.away,
+          "noEntry": list.noEntry,
         ])
       }
 
