@@ -64,9 +64,9 @@ it("shows Home from the top after connecting, also in a low window", async () =>
 
 describe.each(DEMOS)("Home and Controls on %s", (demo) => {
   describe.each([
-    [320, 700, ["en-US", "zh-CN"]],
+    [320, 700, ["en-US", "zh-CN", "de-DE"]],
     [360, 740, ["en-US", "ru-RU"]],
-    [390, 844, ["en-US", "zh-CN", "es-ES", "ru-RU"]],
+    [390, 844, ["en-US", "zh-CN", "de-DE", "es-ES", "ru-RU"]],
     [768, 1024, ["en-US"]],
     [1024, 768, ["en-US"]],
     [1440, 900, ["en-US", "zh-CN"]],

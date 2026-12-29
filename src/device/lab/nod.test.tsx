@@ -406,7 +406,7 @@ describe("a connection on which no report arrives", () => {
       transport.nodReportsLost = true;
       const e = await askNod(session).catch((e: unknown) => e);
       expect((e as Error).message, profile).toBe("The earbuds took the nod command but sent no report.");
-      for (const locale of ["en", "zh", "es", "it", "ru", "vi"] as const) {
+      for (const locale of ["en", "zh", "de", "es", "it", "ru", "vi"] as const) {
         expect(reasonOf((key, params) => translate(locale, key, params), e), locale).toBe(MESSAGES[locale]["lab.noReport"]);
       }
       transport.nodReportsLost = false;
@@ -421,7 +421,7 @@ describe("the third formula, in v1.9T2 only", () => {
     [...(html.split('role="radiogroup"')[1]?.split("data-nod-status")[0] ?? "").matchAll(/<input type="radio"([^>]*)>.*?<span class="block[^>]*>([^<]+)</g)].filter(([, a]) => a.includes("checked")).map(([, , name]) => name);
 
   it("is a choice there, and a switch for the others", async () => {
-    for (const locale of ["en", "zh", "es", "it", "ru", "vi"] as const) {
+    for (const locale of ["en", "zh", "de", "es", "it", "ru", "vi"] as const) {
       const html = lab((await connect(T2)).session, locale);
       for (const key of ["formula", "offHelp", "upright", "uprightShort", "matched", "matchedHelp"] as const) {
         expect(html, `${locale} ${key}`).toContain(MESSAGES[locale][`lab.nod.${key}`]);
@@ -538,7 +538,7 @@ describe("what the answer means", () => {
 
 describe("the page for it in the Lab", () => {
   it("is there for the builds that know it and for nobody else", async () => {
-    for (const locale of ["en", "zh", "es", "it", "ru", "vi"] as const) {
+    for (const locale of ["en", "zh", "de", "es", "it", "ru", "vi"] as const) {
       const { session } = await connect();
       expect(lab(session, locale), locale).toContain(MESSAGES[locale]["lab.nod.title"]);
       const saves = await connect("705.59-v190");

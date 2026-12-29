@@ -351,7 +351,7 @@ describe("the page for it in the Lab", () => {
   it("is there for this one build and for nobody else", async () => {
     const { session } = await connect({ watch: false });
     vi.useRealTimers();
-    for (const locale of ["en", "zh", "es", "it", "ru", "vi"] as const) {
+    for (const locale of ["en", "zh", "de", "es", "it", "ru", "vi"] as const) {
       const html = lab(session, locale);
       for (const key of ["title", "round1", "round2", "round3", "round4", "step1", "step3", "heard.stayed", "heard.oneSide", "heard.itself", "send"] as const) {
         expect(html, `${locale} ${key}`).toContain(MESSAGES[locale][`lab.two.${key}`]);
