@@ -264551,10 +264551,10 @@
  "0x0835be7c": {
   "address": 137739900,
   "c_conversion": {
-   "by": "Task IT",
-   "date": "2026-12-28",
+   "by": "Task MS-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE (restated) \u2014 Task IT clean-name migration: entry symbol init_fixed_struct__0835be7c renamed to init_fixed_struct; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it/it-rows.jsonl). Form unchanged.",
+   "proof": "RESTATE (census classification only, Task MS-C): this record is a landed Task IR2 Rust port, not an IR7 source-not-c non-port. IR2 gate: PROMOTE C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 64 B -> Rust candidate .text 46 B (RESULTS-IR2 table; adjudication-ir2.json row stands unchanged). Task IT later renamed the entry symbol to the clean name init_fixed_struct and repointed the source to src/rust/init_fixed_struct.rs. Form and proof unchanged; the IR9 closing census double-counted the record (counted in the 480 landed ports and again in the 5 named non-ports).",
    "source": "src/rust/init_fixed_struct.rs"
   },
   "caller_count": 1,
@@ -270803,10 +270803,10 @@
  "0x08364062": {
   "address": 137773154,
   "c_conversion": {
-   "by": "Task IT",
-   "date": "2026-12-28",
+   "by": "Task MS-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE (restated) \u2014 Task IT clean-name migration: entry symbol first_set_bit__08364062 renamed to first_set_bit; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it/it-rows.jsonl). Form unchanged.",
+   "proof": "RESTATE (census classification only, Task MS-C): this record is a landed Task IR2 Rust port, not an IR7 source-not-c non-port. IR2 gate: PROMOTE C-semantic, 35 comparable, 0 failures, blocks 9/9, C candidate .text 56 B -> Rust candidate .text 62 B (RESULTS-IR2 table; adjudication-ir2.json row stands unchanged). Task IT later renamed the entry symbol to the clean name first_set_bit and repointed the source to src/rust/first_set_bit.rs. Form and proof unchanged; the IR9 closing census double-counted the record (counted in the 480 landed ports and again in the 5 named non-ports).",
    "source": "src/rust/first_set_bit.rs"
   },
   "caller_count": 0,
