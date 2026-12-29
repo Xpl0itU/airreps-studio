@@ -1,0 +1,37 @@
+{
+ "functions": [
+  {
+   "address": "0x081d0004",
+   "size": 50,
+   "census_row": true,
+   "origin": "NC1B sim-backend variant",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081d0004__081d0004.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x081d003c",
+   "size": 50,
+   "census_row": true,
+   "origin": "NC1B sim-backend variant",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081d003c__081d003c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x081d00fc",
+   "size": 52,
+   "census_row": true,
+   "origin": "NC1B sim-backend variant",
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081d00fc__081d00fc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  }
+ ]
+}

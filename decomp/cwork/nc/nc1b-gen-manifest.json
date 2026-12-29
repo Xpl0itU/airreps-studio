@@ -1,0 +1,47 @@
+{
+ "0x081f915c": {
+  "entries": [],
+  "err": null,
+  "size_used": 106
+ },
+ "0x081f9176": {
+  "entries": [
+   {
+    "address": "0x081f9176",
+    "symbol": "fn_081f9176",
+    "size": 348,
+    "leaf": true,
+    "returns_value": true,
+    "source": "cwork/fp-band1/sim/fn_081f9176__081f9176.c",
+    "group": "fp-band1-sim"
+   }
+  ],
+  "err": null,
+  "size_used": 348
+ },
+ "0x081f91ec": {
+  "entries": [
+   {
+    "address": "0x081f91ec",
+    "symbol": "fn_081f91ec",
+    "size": 146,
+    "leaf": true,
+    "returns_value": true,
+    "source": "cwork/fp-band1/sim/fn_081f91ec__081f91ec.c",
+    "group": "fp-band1-sim"
+   }
+  ],
+  "err": null,
+  "size_used": 146
+ },
+ "0x08289248": {
+  "entries": [],
+  "err": null,
+  "size_used": 244
+ },
+ "0x082ff52c": {
+  "entries": [],
+  "err": null,
+  "size_used": 1576
+ }
+}

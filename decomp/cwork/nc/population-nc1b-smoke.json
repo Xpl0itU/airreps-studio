@@ -1,0 +1,87 @@
+{
+ "functions": [
+  {
+   "address": "0x0827f430",
+   "census_row": true,
+   "origin": "Task LN re-run (standing: Task HM)",
+   "size": 192,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0827f430__0827f430.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "old_formed": {
+    "comparable": 93,
+    "blocks_total": 12,
+    "blocks_covered": 11,
+    "blocks_uncovered": [
+     "0x0827f49e"
+    ],
+    "steering_tries": 9,
+    "joint_tries": 5,
+    "joint_diag": {
+     "0x0827f49e": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled"
+    },
+    "ha_config": {
+     "frame_relativize": true,
+     "entry_apsr": 0,
+     "joint_steering": true,
+     "fw_build_fixes": true,
+     "gi_ext": true,
+     "joint_max_depth": 12,
+     "joint_budget": 48,
+     "m1": false,
+     "ha_ext": true,
+     "ha_production": "ha_produce with Task HM coupled callee-store productions",
+     "hm_chain": "gen_band flag-model fix (item 1); cand_sp_shift frame-base alignment (item 2); coupled solver + getter modelling (item 3); block-map callees declaration (item 4)",
+     "runner": "ae2run daemon (wired chain, GS/GV; rebuilt + GV-admitted for HM); no Python adjudication (maintainer directive 2026-12-25)"
+    },
+    "ha_formed_via": "gi_formed.adjudicate_sized"
+   },
+   "ln_route": "A",
+   "ln_standing_by": "Task HM"
+  },
+  {
+   "address": "0x08346a0c",
+   "census_row": true,
+   "origin": "Task LN re-run (standing: Task GU)",
+   "size": 92,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08346a0c__08346a0c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": {
+     "census_span": 96966,
+     "adjudicated_span": 92,
+     "note": "Task GT extent adjudication (gen_band reachable set; Ghidra extent as hypothesis): the proof ran over the adjudicated span"
+    }
+   },
+   "old_formed": {
+    "comparable": 56,
+    "blocks_total": 7,
+    "blocks_covered": 6,
+    "blocks_uncovered": [
+     "0x08346a4c"
+    ],
+    "steering_tries": 18,
+    "joint_tries": 3,
+    "joint_diag": {
+     "0x08346a4c": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled"
+    },
+    "gu_config": {
+     "frame_relativize": true,
+     "entry_apsr": 0,
+     "joint_steering": true,
+     "fw_build_fixes": true,
+     "gi_ext": true,
+     "joint_max_depth": 12,
+     "joint_budget": 48,
+     "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)"
+    },
+    "gi_extensions_used": [],
+    "gu_formed_via": "gi_formed.adjudicate_sized"
+   },
+   "ln_route": "A",
+   "ln_standing_by": "Task GU"
+  }
+ ]
+}
