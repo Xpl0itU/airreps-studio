@@ -32882,10 +32882,10 @@
  "0x081f2e9c": {
   "address": 136261276,
   "c_conversion": {
-   "by": "Task IV5",
+   "by": "Task MO",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV5 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 104 comparable, 0 failures, blocks 3/3, 82 B; variant C-semantic, 104 comparable, 0 failures, blocks 3/3, 82 B); unsafe blocks 1 -> 6, unsafe lines 20 -> 6; source is the Task IV5 v2 rewrite of the standing Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task MO optimisation fix (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): fix holds the standing exactly (C-semantic, 104 comparable, 0 failures, blocks 3/3), candidate .text 82 -> 84 B; EMULATOR executed instructions (MJ counting route, Unicorn/ae2run) over the 104-case intersection 5,685 -> 3,316, ratio vs the C leg 1.8931 -> 1.1042; change: the seven zero byte stores at +4..+10 are written explicitly, as the C writes them, instead of through a store loop (four instructions per byte where the C pays one store); the volatile store sequence is unchanged; no semantics moved (see RESULTS-MO)",
    "source": "src/rust/fn_081f2e9c.rs"
   },
   "caller_count": 0,
@@ -57728,10 +57728,10 @@
  "0x082131d4": {
   "address": 136393172,
   "c_conversion": {
-   "by": "Task IR6",
+   "by": "Task MO",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 113 comparable, 0 failures, blocks 6/6, C candidate .text 80 B -> Rust candidate .text 62 B; port holds the standing exactly (baseline 113 comparable, 0 failures, blocks 6/6); entry symbol table_find_word_entry__082131d4; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task MO optimisation fix (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): fix holds the standing exactly (C-semantic, 113 comparable, 0 failures, blocks 6/6), candidate .text 62 -> 84 B; EMULATOR executed instructions (MJ counting route, Unicorn/ae2run) over the 113-case intersection 3,919 -> 1,921, ratio vs the C leg 2.3094 -> 1.1320; change: the fixed four-entry scan loop unrolled to the C's sequential-probe shape (GCC unrolls the C's fixed-trip loop; the port's loop paid index/pointer bookkeeping per probe) \u2014 same volatile reads, same order, stops at the same match; no semantics moved (see RESULTS-MO)",
    "source": "src/rust/table_find_word_entry__082131d4.rs"
   },
   "caller_count": 1,
@@ -93545,10 +93545,10 @@
  "0x0824b828": {
   "address": 136624168,
   "c_conversion": {
-   "by": "Task IR6",
+   "by": "Task MO",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, C candidate .text 80 B -> Rust candidate .text 144 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1); entry symbol nvkey_f082_write_0x55__0824b828; source is the Rust port of the IJ readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task MO optimisation fix (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): fix holds the standing exactly (C-semantic, 103 comparable, 0 failures, blocks 1/1), candidate .text 144 -> 80 B; EMULATOR executed instructions (MJ counting route, Unicorn/ae2run) over the 103-case intersection 19,570 -> 3,090, ratio vs the C leg 1.5574 -> 0.2459; change: the 16-byte MaybeUninit buffer is laid down with four volatile word stores (the three argument words and a zero word) plus the 0x55 byte store \u2014 the C's own wide-store shape \u2014 instead of a 16-iteration volatile zero loop plus three 4-iteration to_le_bytes copy loops; every byte is still written before the address escapes and the byte contents are the standing port's, byte for byte; the sub-1.0 ratio is the C leg's own 17-iteration fill loop costing more than the invariant requires, not a divergence; no semantics moved (see RESULTS-MO)",
    "source": "src/rust/nvkey_f082_write_0x55__0824b828.rs"
   },
   "caller_count": 1,
@@ -201661,10 +201661,10 @@
  "0x082ee9f8": {
   "address": 137292280,
   "c_conversion": {
-   "by": "Task JU",
+   "by": "Task MO",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task JU (clearing the JC2 Rust-to-package refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): the ZERO_WORDS constant table (was materialised in .rodata) is computed arithmetically (16 + 4*i); the edited port holds the current port's freshly measured standing exactly (baseline C-semantic 30/0 9/9; variant C-semantic 30/0 9/9); cand_text 92 -> 62 B; source is the Task JU edit of the standing Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task MO optimisation fix (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): fix holds the standing exactly (C-semantic, 30 comparable, 0 failures, blocks 9/9), candidate .text 62 -> 58 B; EMULATOR executed instructions (MJ counting route, Unicorn/ae2run) over the 30-case intersection 824 -> 594, ratio vs the C leg 2.0147 -> 1.4523; change: the three zeroed words at +16/+20/+24 are stored explicitly, as the C stores them, instead of through a 3-iteration store loop (five instructions per word where the C pays one store); the volatile store sequence is unchanged; no semantics moved (see RESULTS-MO)",
    "source": "src/rust/init_buffer_descriptor__082ee9f8.rs"
   },
   "caller_count": 1,
