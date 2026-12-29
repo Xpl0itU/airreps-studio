@@ -1762,3 +1762,279 @@ no host-connection arrival) still block one.
   0x142313B0 subscriber membership; the left-bud
   capture block (§6.4 item 5), which remains
   the field test of H6's fixed-role form.
+
+## 10. Addendum, 2026-12-29 (night): the role-adoption fix — approved, implemented as gated source, staged for the next build (Task NR)
+
+The fix §9.4 scoped is implemented. This section is
+both the investigation's close-out for the fix and the
+per-record divergence entry the next build (JV3)
+inherits. No package was built, nothing was placed,
+nothing was flashed; the .CUSTOM v5 package and its
+manifest are untouched (neither unit is in v5's placed
+set — both are C-semantic records with no Rust port).
+
+### 10.1 The flagged item and the approval
+
+Flagged item, as put to the maintainer: in the
+refresh adoption path (rhos_event_handler's id-9 case
+at 0x081FAD48 and the refresh function 0x081FA540), a
+refresh sourced from the local partner-info mirror may
+not finalise role state while no AWS link exists.
+Case evidence: NN's capture
+(`docs/hci-capture-single-bud-2026-12-29.md` — a
+bud-initiated orderly teardown, reason 0x13, right
+after in-ear insertion, single-bud), §8's elimination
+of every query-routed mechanism, and §9's trace of
+the unconditional adoption. The maintainer approved
+it for the next build on 2026-12-29 21:51: "Approve
+the role-adoption fix for the next build." All three
+legs of his behaviour-change rule are satisfied:
+demonstrated case, flagged exact list, his approval
+before any build includes it.
+
+### 10.2 Field evidence update: the left bud (2026-12-29 21:53)
+
+The maintainer reported the same evening that the
+disconnect/connect chimes also happen on the LEFT
+bud. Consequences, recorded:
+
+- H6's fixed-role / stored-role form is **dead**:
+  the bug does not follow one physical bud. (§6.4
+  item 5 is thereby answered by report; no left-bud
+  capture block is owed any more.)
+- The condition-driven form is **strengthened**:
+  both buds carry the same unconditional-adoption
+  path over a local mirror, so whichever bud is
+  alone runs it. That is the form §§8–9 convicted.
+- The fix of 10.5 is **symmetric by construction**:
+  the same code ships in both buds, so no per-bud
+  variant exists or is needed, and the differential
+  scenario class of 10.6 is bud-agnostic.
+
+### 10.3 Conversion state found
+
+No conversion step was needed. Both containing
+units were already in C, stock-faithful, before this
+task: the refresh 0x081FA540 as C-semantic by Task
+CP (2026-12-14, `src/app/081f/app_fn_081fa540.c`,
+9/9 blocks) and rhos_event_handler 0x081FAB14 as
+C-semantic by Task FA2 (2026-12-18,
+`src/app/081f/rhos_event_handler__081fab14.c`,
+69/69 blocks). The fix therefore landed as two
+commits on the faithful sources — one per unit,
+separate from the historical conversion commits,
+per the separate-commits discipline. The sources'
+headers carry a Task NR addendum stating that the
+conversion proofs cover the pre-fix sources and are
+not restated for the modified ones.
+
+### 10.4 The condition: "no AWS link exists"
+
+Defined from a proven in-code observable only: the
+AWS link byte L at 0x1424193C + 8 (0x14241944).
+
+- L == 0x40 is stored only by update() called with
+  argument 0x40, whose sole call site is in
+  sync_proc (0x08295CA0) — §7.2, **proven**.
+- That site requires latch ≠ 0 at sync_proc entry
+  with link == 0x30. The latch's nonzero writers
+  are the query (:= 1 on its own pass path, which
+  itself first requires L == 0x40 — it cannot
+  bootstrap), 0x08296238 (:= 2, sole caller inside
+  the parser 0x08295A78 on the partner-frame record
+  path), and 0x08295DF8 (:= 2, gated on link ==
+  0x40 at entry — also cannot bootstrap) —
+  §7.3 census as corrected by §9.5, **proven**
+  within the census evidence class.
+- The parser's input graph bottoms out at a
+  registered receive upcall fed by the partner
+  channel; no local generator of its record stream
+  exists — §8.2, **proven** within the census
+  evidence class.
+- The local handler 0x081FE148, the only other
+  update() caller, can store link ∈ {0, 0x10, 0x30,
+  0x34, 0x38} but can never store 0x40 — §7.2,
+  **proven** from bytes.
+
+Therefore L == 0x40 implies a partner frame has
+been received this session: the designed sync
+sequence ran and the AWS link exists. In the
+partner-absent state L ≠ 0x40 always. **The fix's
+condition is: no AWS link exists ⟺ L ≠ 0x40.** It
+is also the firmware's own established-link
+predicate — the query gate's leg 2 (§7.3) tests
+exactly this byte for exactly this value. One
+honesty note: L is sticky — it proves the link was
+established, not that the partner is still in range
+at the adoption instant; the fix claims the
+established-link predicate, which is the meaning of
+"AWS link exists" the code itself uses.
+
+### 10.5 The change (minimal, per unit)
+
+**Refresh 0x081FA540** (commit 6755a49a2). The
+function's own structure separates the adoption
+write from finalisation: the write ([ctx+6] :=
+mirror byte) happens early and also precedes all
+three non-finalising stock exits (0xF8300001
+already-finalised, 0xF8300002 no peer field /
+no payload, 0xF8300000 adopted value ≠ 0x40), so in
+the code's own terms the write is state sync, not
+finalisation. Finalisation is the block behind the
+[ctx+6] == 0x40 compare at 0x081FA58E: [ctx+7] := 1,
+[ctx+0x2C] := 10, the 0x081FA0C8 subscriber
+fan-out, and the success return via 0x081FAF9C.
+(The OS post 0x08309DE0 sits before that compare
+and also fires on the non-finalising 0xF8300000
+exit, so it is not finalisation-specific and is
+left alone.) The change inserts one test at that
+compare point: if the adopted byte is 0x40 and
+L ≠ 0x40, branch to the existing 0xF8300002
+epilogue (cluster unlock + the function's existing
+precondition-failure code) instead of entering the
+finalise block. Nothing else moves: the [ctx+6]
+write, the log call, the post, and every other
+exit are byte-for-byte the stock flow.
+
+**rhos_event_handler id-9 case** (commit
+fbf739679). Here the finalise block is the
+arg1 == 0 sequence after the payload check:
+[ctx+7] := 1, the OS post, the fan-out, and the
+message-field processing into [ctx+0x30] /
+[ctx+0x34] — in this case the post sits inside the
+block, after the [ctx+7] store. The change inserts
+one test between the payload check and the
+[ctx+7] store: if the adopted byte (re-read from
+[ctx+6], as the refresh's own compare does) is
+0x40 and L ≠ 0x40, return 0 — the same value as
+this case's other early exits — skipping the whole
+block. Non-0x40 adoptions, the arg1 ≠ 0 exit, and
+all other event ids are untouched.
+
+In both units the deferral is self-healing in
+dual-bud use: the state that blocked finalisation
+([ctx+7] still 0, role byte still adopted) is the
+state the units' callers re-present on later
+invocations (the refresh's caller 0x0824B7C6 is
+gated on the persistent condition byte == 0x40 ∧
+[ctx+7] == 0), so once the sync sequence sets
+L == 0x40 a subsequent refresh finalises exactly
+as stock. In single-bud use L never reaches 0x40
+(10.4), so finalisation never happens. **Inferred**
+from the caller gates read in §9.2; the static
+evidence cannot show a re-invocation actually
+occurring on hardware.
+
+### 10.6 The gate (Task NR evidence, decomp/cwork/nr/)
+
+- **fn_diff_test.py proper: UNTESTABLE** for both
+  records — "no Rust port for this record" (run
+  2026-12-29, output in the task record). The
+  tester requires a Rust leg; neither record has
+  one, and its auto-derived corpora have no axis
+  for absolute-address global state, so it cannot
+  construct the partner-absent scenario. The legs
+  below are the strongest constructible evidence,
+  run on the tester's own execution engine.
+- **Scenario differential** (`nr_scenario_diff.py`:
+  ft_formed.run_case daemon pair jobs — the
+  tester's engine and compare semantics — over a
+  directed corpus poking the ctx object and the
+  AWS link byte at their real addresses, with the
+  getter and payload-lookup returns steered via
+  call_model; same case id on both legs):
+  - Refresh: 192 cases. Control (faithful C vs
+    stock bytes): 192/192 comparable, 0 failures.
+    Fixed vs stock: in-class (adopted 0x40 ∧
+    L ≠ 0x40 ∧ [ctx+7] == 0 ∧ [ctx+8] ≠ 0 ∧ payload
+    ≠ 0): **5/5 diverged**. Out-of-class: **187/187
+    identical**, including every L == 0x40 control.
+  - Handler: 212 cases (192 id-9 + 20 control ids
+    1/2/6/7/8). Control: 212/212 comparable, 0
+    failures. Fixed vs stock: in-class (id-9 ∧
+    arg1 == 0 ∧ adopted 0x40 ∧ L ≠ 0x40 ∧ payload
+    ≠ 0): **20/20 diverged**. Out-of-class:
+    **192/192 identical**.
+  - Full-diff inspection of one in-class case per
+    unit (ground-truth backend, inspection only —
+    no verdict taken from it; `nr_diff_probe.py`):
+    the refresh diverges on r0 (0xF8300002 vs the
+    stock success-path result), [ctx+7] (stock 1,
+    fixed 0) and [ctx+0x2C] (stock 10, fixed 0) —
+    exactly the finalising writes, nothing else;
+    the handler on [ctx+7] alone in the inspected
+    case (message fields zero on both sides).
+    Named model boundary: the pair model abstracts
+    callee effects, so the skipped OS-post and
+    fan-out calls are not themselves compared
+    state — they are the fix's mechanism, and the
+    unit's own observable writes are what diverge,
+    as designed.
+- **Corpus (a), the chain's formed + steered
+  adjudication** (fn_diff_test's corpus_a C leg,
+  `nr_corpus_a.py`): refresh 132/132 pass on both
+  the faithful and the fixed source; handler
+  111/111 pass on both; **zero per-case status
+  flips**. (The formed corpus never presents a
+  divergent state for these units — consistent
+  with CP/FA2 having needed bespoke machinery to
+  reach the finalise blocks at all.)
+- **Confinement / boot**: `build_segment.py
+  --model 865 --baseline custom` on the fixed
+  tree: built segment sha256
+  3996c307f25244d30b1203a457f44abb0a5c29f3b6bf5d3087e59e3e681a2148
+  — identical to the standing figure; stock
+  confinement 8,012 diff bytes, all inside the
+  change set, 0 outside, confinement_pass true.
+  The changed sources are C-semantic and feed no
+  segment or package build, so the built segment
+  — and any boot trace over it — is byte-identical
+  by construction: **boot unchanged, proven by
+  segment identity**, not merely untested.
+- The records' standing conversion harnesses
+  (Task CP's cp_recovery runs; Task FA2's
+  verify_ej HAND cases) were **not** re-run: their
+  presented link state is uncontrolled (emulator
+  RAM initialises to 0, a single point on the axis
+  the scenario differential sweeps in full). The
+  ledger standings for both records are untouched
+  by this task and now describe the pre-fix
+  sources; any future re-adjudication of these
+  records must run against the fixed sources with
+  this section's scenario class as the
+  expected-divergence set.
+
+### 10.7 Divergence entry for the next build (JV3)
+
+Programme divergence list — one entry, two records,
+staged as source only, in no package:
+
+- **0x081FA540 (refresh) and 0x081FAB14
+  (rhos_event_handler, id-9 case)** — deliberate
+  divergence from stock: finalisation of a
+  local-mirror role adoption (adopted byte 0x40)
+  is deferred while the AWS link byte
+  (0x1424193C + 8) is not 0x40, i.e. while no AWS
+  link exists. Stock finalises unconditionally;
+  the fixed units return their existing
+  non-finalising exits (0xF8300002 / 0) with
+  [ctx+7], the retry budget and the subscriber
+  fan-out suppressed. Failing case: the
+  maintainer's single-bud captures and reports
+  (NN's capture, `docs/hci-capture-single-bud-
+  2026-12-29.md`; both buds affected, §10.2) —
+  the lone bud's unconditional adoption rebuilds
+  its phone link ~1 s after in-ear insertion.
+  Evidence: §§8–9 (mechanism elimination + trace),
+  §10.4 (condition proof), §10.6 (differential:
+  divergence confined to the partner-absent
+  finalisation class; link-present paths
+  identical). Approval: the maintainer,
+  2026-12-29 21:51. Symmetry: the same code ships
+  in both buds; the divergence is bud-agnostic.
+  Residual, stated plainly: the dynamic hop from
+  in-ear insertion to the refresh firing remains
+  unproven (§9.4) — the fix removes the convicted
+  decision point's partner-absent finalisation
+  whichever poster fires it; hardware verdict
+  awaits a build the maintainer chooses to flash.
