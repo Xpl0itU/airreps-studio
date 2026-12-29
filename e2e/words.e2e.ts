@@ -29,9 +29,9 @@ function reader(page: Page, lang: string) {
   const look = async (name: string) => {
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 740 });
+      // Studio starts in English when the texts are late, and there it would find nothing.
+      await page.waitForFunction((want) => document.documentElement.lang === want, lang, { timeout: 20_000 });
       await atRest(page);
-      // Studio falls back to English when the texts don't arrive, and that would find nothing.
-      expect(await page.evaluate(() => document.documentElement.lang), name).toBe(lang);
       for (const words of await brokenWords(page)) if (!found.has(words)) found.set(words, `${name}, ${width} px`);
     }
   };
