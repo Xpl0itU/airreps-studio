@@ -1,0 +1,191 @@
+{
+ "0x081cc1d4": {
+  "lz_raw": "0x081cc1d4 IDENTICAL [a:28 b:62 c:untestable: no harvest file supplied]",
+  "lz": "IDENTICAL",
+  "c_insns": 224,
+  "rs_insns": 280,
+  "iu_cases": 28
+ },
+ "0x081cc1e6": {
+  "lz_raw": "0x081cc1e6 IDENTICAL [a:28 b:62 c:untestable: no harvest file supplied]",
+  "lz": "IDENTICAL",
+  "c_insns": 308,
+  "rs_insns": 336,
+  "iu_cases": 28
+ },
+ "0x081cc200": {
+  "lz_raw": "0x081cc200 IDENTICAL [a:28 b:62 c:untestable: no harvest file supplied]",
+  "lz": "IDENTICAL",
+  "c_insns": 308,
+  "rs_insns": 364,
+  "iu_cases": 28
+ },
+ "0x081cc21c": {
+  "lz_raw": "0x081cc21c IDENTICAL [a:28 b:62 c:untestable: no harvest file supplied]",
+  "lz": "IDENTICAL",
+  "c_insns": 172396,
+  "rs_insns": 168,
+  "iu_cases": 28
+ },
+ "0x081cc23c": {
+  "lz_raw": "0x081cc23c IDENTICAL [a:28 b:62 c:untestable: no harvest file supplied]",
+  "lz": "IDENTICAL",
+  "c_insns": 172481,
+  "rs_insns": 225,
+  "iu_cases": 28
+ },
+ "0x081cc254": {
+  "lz_raw": "0x081cc254 IDENTICAL [a:36 b:68 c:untestable: no harvest file supplied]",
+  "lz": "IDENTICAL",
+  "c_insns": 222087,
+  "rs_insns": 565,
+  "iu_cases": 36
+ },
+ "0x081cc2ac": {
+  "lz_raw": "0x081cc2ac IDENTICAL [a:112 b:130 c:untestable: no harvest file supplied]",
+  "lz": "IDENTICAL",
+  "c_insns": 691277,
+  "rs_insns": 2493,
+  "iu_cases": 112
+ },
+ "0x081cc354": {
+  "lz_raw": "0x081cc354 IDENTICAL [a:28 b:62 c:untestable: no harvest file supplied]",
+  "lz": "IDENTICAL",
+  "c_insns": 168,
+  "rs_insns": 112,
+  "iu_cases": 28
+ },
+ "0x081cc358": {
+  "lz_raw": "0x081cc358 IDENTICAL [a:28 b:62 c:untestable: no harvest file supplied]",
+  "lz": "IDENTICAL",
+  "c_insns": 172900,
+  "rs_insns": 672,
+  "iu_cases": 28
+ },
+ "0x081cc444": {
+  "lz_raw": "0x081cc444 IDENTICAL [a:28 b:62 c:untestable: no harvest file supplied]",
+  "lz": "IDENTICAL",
+  "c_insns": 172676,
+  "rs_insns": 392,
+  "iu_cases": 28
+ },
+ "0x081cc46c": {
+  "lz_raw": "0x081cc46c IDENTICAL [a:36 b:62 c:untestable: no harvest file supplied]",
+  "lz": "IDENTICAL",
+  "c_insns": 221970,
+  "rs_insns": 495,
+  "iu_cases": 36
+ },
+ "0x081cc494": {
+  "lz_raw": "0x081cc494 IDENTICAL [a:36 b:62 c:untestable: no harvest file supplied]",
+  "lz": "IDENTICAL",
+  "c_insns": 222075,
+  "rs_insns": 460,
+  "iu_cases": 36
+ },
+ "0x081cc4c0": {
+  "lz_raw": "0x081cc4c0 IDENTICAL [a:36 b:62 c:untestable: no harvest file supplied]",
+  "lz": "IDENTICAL",
+  "c_insns": 221970,
+  "rs_insns": 495,
+  "iu_cases": 36
+ },
+ "0x081cc4e8": {
+  "lz_raw": "0x081cc4e8 IDENTICAL [a:35 b:62 c:untestable: no harvest file supplied]",
+  "lz": "IDENTICAL",
+  "c_insns": 216320,
+  "rs_insns": 144847,
+  "iu_cases": 35
+ },
+ "0x081cc568": {
+  "lz_raw": "0x081cc568 IDENTICAL [a:40 b:62 c:untestable: no harvest file supplied]",
+  "lz": "IDENTICAL",
+  "c_insns": 246549,
+  "rs_insns": 292,
+  "iu_cases": 40
+ },
+ "0x081cc5f4": {
+  "lz_raw": "0x081cc5f4 IDENTICAL [a:36 b:62 c:untestable: no harvest file supplied]",
+  "lz": "IDENTICAL",
+  "c_insns": 222134,
+  "rs_insns": 379,
+  "iu_cases": 36
+ },
+ "0x081cc65c": {
+  "lz_raw": "0x081cc65c IDENTICAL [a:38 b:62 c:untestable: no harvest file supplied]",
+  "lz": "IDENTICAL",
+  "c_insns": 234842,
+  "rs_insns": 156979,
+  "iu_cases": 38
+ },
+ "0x081cc7f0": {
+  "lz_raw": "0x081cc7f0 IDENTICAL [a:103 b:130 c:untestable: no harvest file supplied]",
+  "lz": "IDENTICAL",
+  "c_insns": 635201,
+  "rs_insns": 1751,
+  "iu_cases": 103
+ },
+ "0x081cc874": {
+  "lz_raw": "0x081cc874 IDENTICAL [a:103 b:130 c:untestable: no harvest file supplied]",
+  "lz": "IDENTICAL",
+  "c_insns": 638551,
+  "rs_insns": 5500,
+  "iu_cases": 103
+ },
+ "0x081cc95c": {
+  "lz_raw": "0x081cc95c IDENTICAL [a:28 b:62 c:untestable: no harvest file supplied]",
+  "lz": "IDENTICAL",
+  "c_insns": 172704,
+  "rs_insns": 420,
+  "iu_cases": 28
+ },
+ "0x081cc984": {
+  "lz_raw": "0x081cc984 IDENTICAL [a:28 b:62 c:untestable: no harvest file supplied]",
+  "lz": "IDENTICAL",
+  "c_insns": 172704,
+  "rs_insns": 420,
+  "iu_cases": 28
+ },
+ "0x081cc9ac": {
+  "lz_raw": "0x081cc9ac IDENTICAL [a:28 b:62 c:untestable: no harvest file supplied]",
+  "lz": "IDENTICAL",
+  "c_insns": 172704,
+  "rs_insns": 420,
+  "iu_cases": 28
+ },
+ "0x081cc9d4": {
+  "lz_raw": "0x081cc9d4 IDENTICAL [a:35 b:62 c:untestable: no harvest file supplied]",
+  "lz": "IDENTICAL",
+  "c_insns": 216219,
+  "rs_insns": 905,
+  "iu_cases": 35
+ },
+ "0x081ccab8": {
+  "lz_raw": "0x081ccab8 IDENTICAL [a:132 b:130 c:untestable: no harvest file supplied]",
+  "lz": "IDENTICAL",
+  "c_insns": 815525,
+  "rs_insns": 545216,
+  "iu_cases": 132
+ },
+ "0x081ccc48": {
+  "lz_raw": "0x081ccc48 IDENTICAL [a:103 b:130 c:untestable: no harvest file supplied]",
+  "lz": "IDENTICAL",
+  "c_insns": 634631,
+  "rs_insns": 508,
+  "iu_cases": 103
+ },
+ "0x081ccc78": {
+  "lz_raw": "0x081ccc78 IDENTICAL [a:103 b:130 c:untestable: no harvest file supplied]",
+  "lz": "IDENTICAL",
+  "c_insns": 634465,
+  "rs_insns": 525,
+  "iu_cases": 103
+ },
+ "0x081ccce0": {
+  "lz_raw": "0x081ccce0 IDENTICAL [a:28 b:62 c:untestable: no harvest file supplied]",
+  "lz": "IDENTICAL",
+  "c_insns": 172480,
+  "rs_insns": 161,
+  "iu_cases": 28
+ }
+}

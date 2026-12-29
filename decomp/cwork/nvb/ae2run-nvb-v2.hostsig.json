@@ -1,0 +1,13 @@
+{
+ "variant": "v2",
+ "required_flags": [
+  "pni",
+  "ssse3",
+  "sse4_1",
+  "sse4_2",
+  "popcnt"
+ ],
+ "md5": "51ad2e046334ba7131a94dbae42a9a86",
+ "hostsig": "c9b9d56074ffdc1d",
+ "built_at": "2026-12-29T21:58:43+0000"
+}
