@@ -1954,3 +1954,41 @@ source-only rule leaves it catalogued, not adopted. The rest of the batch
 is host/UI work merged normally (German i18n, Mac Bridge 1.15.0 texts and
 offers, connect fixes); the reuse review for this batch is recorded with
 the sync state (reuse-review-2026-12-29-v251.md).
+
+## 21. Addendum (2026-12-29): no firmware deltas — Studio v2.5.2–v2.5.3
+
+Upstream 19f50f03 (19 commits, 14fc7776..19f50f03). No firmware packages
+in this batch at all (`public/firmware/` untouched): no ULTRA deltas, no
+S865/S705/S605 package changes, .CUSTOM unchanged. Nothing to byte-verify
+and no PORTs — there is no firmware delta, closed or otherwise. The batch
+is host work, merged normally:
+
+- Settings offer and name handling: a new name that reached one earbud is
+  not replaced by the old one; the name is offered again when an update
+  put back only part of it; "Hey Siri" counts as saved only when the
+  earbuds have confirmed it, and an earlier Hey Siri change does not vouch
+  for the next one. Upstream also records, from owner reports, that the
+  earbuds drop the link a good second after "Hey Siri" is switched on
+  (Pro 2 V5.3 TB and Pro 3 V7 TB pairs; `HEY_SIRI_DROPS` in
+  `src/lib/yfy.ts`). NOTED for the double-connection track: that is a
+  settings-triggered drop documented host-side, a distinct shape from the
+  connect-time drop we track; nothing in it changes the firmware picture.
+- Adaptive on the Pro 2 V5.2 TB now follows the noise around you (host
+  fix); the HR board is named `A5G_BY_G25_M05_ST`, and Studio says when
+  nobody has an update.
+- Huilian naming: the Pro 2 V5.4 that reports `H3sProMax.` on a 377H3 is
+  named as such. Host-side naming only, out of TigerBuilder scope — the
+  same noted-only class as the "247" naming in §20.
+- i18n: German fixes (a short drop, and noise-mode labels breaking
+  mid-word on phones); the fork's German `lab.*` keys survived the merge
+  (verified in the merged tree).
+- Docs-only notes: Siri/dictation behaviour on Pro 2 V5.3 TB, a fifth
+  real pair on iCloud Connect (Pro 2 V5.2 TB), longer chimes on one real
+  pair (Pro 2 V5.2 TB).
+
+Fork-feature unions verified in the merged tree: `models.ts` keeps the
+manifest-driven custom-build wiring, `yfy.ts` carries both the fork's
+setting map and upstream's additions, and `race.ts`, `fota.ts`,
+`firmwareVerify.ts` and `customFirmware.ts` are untouched by this batch.
+The reuse review for this batch is recorded with the sync state
+(reuse-review-2026-12-29-v253.md).
