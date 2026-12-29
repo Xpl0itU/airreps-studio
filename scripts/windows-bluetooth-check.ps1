@@ -73,6 +73,7 @@ public static class BtCheck {
   const int LUP_RETURN_ALL = 0x0FF0; // Without LUP_FLUSHCACHE: only what Windows has stored.
   const int NS_BTH = 16;
   const int WSAENOMORE = 10102, WSA_E_NO_MORE = 10110;
+  const int ERROR_NO_MORE_ITEMS = 259;
   const int BufferSize = 5000; // As in Chromium. A bigger answer fails there too.
   static readonly Guid L2Cap = new Guid("00000100-0000-1000-8000-00805f9b34fb");
 
@@ -148,7 +149,13 @@ public static class BtCheck {
       lines.Add(count + ". " + kind + (i.Connected != 0 ? ", connected" : "") + ": " + result + (ok ? "" : "  <-- " + i.Name));
       i = NewInfo();
     } while (BluetoothFindNextDevice(h, ref i));
+    int end = Marshal.GetLastWin32Error();
     BluetoothFindDeviceClose(h);
+    // BluetoothFindNextDevice also returns false when it fails, and Chromium then gives up.
+    if (end != ERROR_NO_MORE_ITEMS) {
+      lines.Add("Windows stopped listing after " + count + " (error " + end + "). Chrome and Edge then drop the list for ALL devices.");
+      return lines;
+    }
     lines.Add(failed == 0
       ? "All " + count + " devices answered. Chrome and Edge can fill their list."
       : failed + " of " + count + " devices failed. Chrome and Edge then drop the list for ALL devices.");
