@@ -130,6 +130,11 @@ export function resolveHrModel(
     if (known && (!ic || !known.icLine || icLine(ic) === known.icLine)) {
       return { model: byId(known.modelId), code: profile };
     }
+    // AR-SRQYGP: chip 05E, and the owner names a Pro 2 V5.3 HR+. For the name only: builds and the
+    // board check go by the profile, and nothing exists for this one.
+    if (profile === "A5G_BY_G25_M05_ST" && ic && /^AB1562A/.test(ic)) {
+      return { model: byId("pro2-v53-hr"), code: profile };
+    }
     return { model: null, code: profile };
   }
   if (ic && /^AB1562A/.test(ic)) return { model: byId("pro2-v53-hr"), code: "" };

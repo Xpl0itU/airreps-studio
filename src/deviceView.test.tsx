@@ -1,12 +1,14 @@
 import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
+import { buildsForPair } from "./firmware/compatible";
 import { I18nProvider } from "./i18n";
 import { MESSAGES } from "./testing/messages";
 import { isCatalogEntryCompatible } from "./lib/fota";
 import { checkHuilianSafetyGates, parseHuilianUpPackage } from "./lib/huilianFota";
 import { COMMUNITY_FIRMWARES, SUPPORTED_MODELS } from "./lib/models";
 import {
+  HR_PROFILE_FAMILY_MODELS,
   HUILIAN_PRODUCT_MODE_MODELS,
   describeSession,
   inReport,
@@ -343,6 +345,16 @@ describe("HR model on Home", () => {
     const known = describeSession(hrSession("A5G_BY_G23_M03_EQ2_012_20250715_L", "05E"));
     expect(known.model?.id).toBe("pro2-v53-hr");
     expect(known.unrecognizedModelCode).toBeNull();
+  });
+
+  it("names the G25 board for display only, and offers it no firmware", () => {
+    const profile = "A5G_BY_G25_M05_ST";
+    const session = hrSession(`${profile}_001_20250701_L`, "05E");
+    expect(describeSession(session).model?.id).toBe("pro2-v53-hr");
+    expect(describeSession(hrSession(`${profile}_001_20250701_L`, "15E")).model).toBeNull();
+    expect(describeSession(hrSession("A5G_BY_G25_M03_ST_001_20250701_L", "05E")).model).toBeNull();
+    expect(HR_PROFILE_FAMILY_MODELS.has("A5G_BY_G25")).toBe(false);
+    expect(buildsForPair(session)).toEqual([]);
   });
 
   it.each(["en", "zh"] as const)("shows the HR unrecognised name and a report link in %s", async (locale) => {

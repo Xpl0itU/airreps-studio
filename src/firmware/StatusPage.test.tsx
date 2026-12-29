@@ -336,6 +336,8 @@ describe("earbuds nobody has an update for", () => {
     expect(body(huilian("H2S Ultra."))).toEqual(["fw.status.noneAnywhere"]);
     expect(body(huilian("H3slimC"))).toEqual(["fw.status.noneAnywhere"]);
     expect(body(hr("A5G_HZ_G23_M05_ST_001_20250912"))).toEqual(["fw.status.noneAnywhere"]);
+    expect(body(hr("A5G_BY_G25_M05_ST_001_20250701_L"))).toEqual(["fw.status.noneAnywhere"]);
+    expect(body(huilian("H3sProMax."))).toEqual(["fw.status.noneAnywhere"]);
   });
 
   it("claims nothing about other boards", () => {

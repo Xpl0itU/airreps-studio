@@ -44,12 +44,14 @@ export const modelUnread = (session: Session): boolean =>
 
 /**
  * Boards the maker's own server has no file for, whatever version it is asked about (checked
- * 2026-12-28). Their owners are told so instead of being sent there. Exactly as the earbuds say it.
+ * 2026-12-29). Their owners are told so instead of being sent there. Exactly as the earbuds say it.
  */
 const NOTHING_FROM_THE_MAKER: Partial<PairFacts>[] = [
   { huilianProductMode: "H2S Ultra." },
   { huilianProductMode: "H3slimC" },
+  { huilianProductMode: "H3sProMax." },
   { hrDeviceType: "A5G_HZ_G23_M05_ST" },
+  { hrDeviceType: "A5G_BY_G25_M05_ST" },
 ];
 
 export function makerHasNothing(session: Session | null): boolean {
