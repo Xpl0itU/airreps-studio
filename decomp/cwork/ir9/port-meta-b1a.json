@@ -1,0 +1,32 @@
+{
+ "0x08258c5c": {
+  "file": "fn_08258c5c.rs",
+  "symbol": "fn_08258c5c",
+  "understanding": "partial",
+  "unsafe_blocks": 3
+ },
+ "0x0825ef5c": {
+  "file": "update_cached_byte_if_changed__0825ef5c.rs",
+  "symbol": "update_cached_byte_if_changed__0825ef5c",
+  "understanding": "full",
+  "unsafe_blocks": 1
+ },
+ "0x08262a68": {
+  "file": "fn_08262a68.rs",
+  "symbol": "fn_08262a68",
+  "understanding": "partial",
+  "unsafe_blocks": 2
+ },
+ "0x08262d04": {
+  "file": "fn_08262d04.rs",
+  "symbol": "fn_08262d04",
+  "understanding": "partial",
+  "unsafe_blocks": 7
+ },
+ "0x0826ef6c": {
+  "file": "fn_0826ef6c.rs",
+  "symbol": "fn_0826ef6c",
+  "understanding": "partial",
+  "unsafe_blocks": 5
+ }
+}
