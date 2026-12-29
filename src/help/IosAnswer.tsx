@@ -221,7 +221,7 @@ function StillNot({ verdict, subject, live }: { verdict: IosVerdict; subject: Su
           {t("help.ios.noPopup")}
         </Button>
       )}
-      {live && iphoneIdentityCheckApplies(subject.board) && (
+      {live && iphoneIdentityCheckApplies(subject.board, subject.version) && (
         <Button variant="ghost" icon={Smartphone} onClick={() => setTab("identity", "iphone")}>
           {t("help.next.identity")}
         </Button>

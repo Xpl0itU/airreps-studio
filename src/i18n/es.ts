@@ -685,10 +685,10 @@ export const ES: Dictionary = {
     "Studio solo comprueba si están los números de serie y el número de compilación, y qué longitud tienen. No los muestra aquí, los oculta en la consola de paquetes y nunca los incluye en un informe.",
   "identity.check.okTitle": "Los auriculares le dicen al iPhone todo lo que necesita",
   "identity.check.okBody":
-    "Los ocho datos están guardados en los dos auriculares y el modo Apple está activado, así que el iPhone debería mostrar el modelo y el número de serie.",
+    "Todo lo que necesita el iPhone está guardado en los dos auriculares y el modo Apple está activado, así que debería mostrar el modelo y el número de serie.",
   "identity.check.okGapsTitle": "El iPhone debería recibir el modelo y el número de serie",
   "identity.check.okGapsBody":
-    "Todo lo que necesita esta versión ULTRA está guardado y el modo Apple está activado. Si falta otro dato o es demasiado largo, los auriculares envían un valor estándar en su lugar.",
+    "Todo lo que necesita este firmware está guardado y el modo Apple está activado. Si falta otro dato o es demasiado largo, los auriculares envían un valor estándar en su lugar.",
   "identity.check.neededBody":
     "Esta versión ULTRA necesita el modo Apple, el número de serie principal y el número de modelo. Si falta uno de ellos o es demasiado largo, el iPhone muestra “Desconocido” y puede que oculte funciones.",
   "identity.check.okSteps":
@@ -697,7 +697,7 @@ export const ES: Dictionary = {
     "¿Sigue saliendo “Desconocido” después de eso? Entonces la causa es otra. Cuéntanoslo:",
   "identity.check.okOneTitle": "El auricular conectado está bien",
   "identity.check.okOneBody":
-    "Los ocho datos están guardados y el modo Apple está activado. El otro auricular tiene sus propios datos. No se pudo acceder a él, así que no se comprobó. Saca los dos del estuche y vuelve a comprobarlo.",
+    "Todo está guardado y el modo Apple está activado. El otro auricular tiene sus propios datos. No se pudo acceder a él, así que no se comprobó. Saca los dos del estuche y vuelve a comprobarlo.",
   "identity.check.missingTitle": "Falta algo que el iPhone necesita",
   "identity.check.missingBody":
     "Si falta uno solo de los ocho datos, los auriculares no le dicen nada al iPhone. Entonces el iPhone muestra “Desconocido” y puede que oculte funciones.",
@@ -729,6 +729,8 @@ export const ES: Dictionary = {
   "identity.check.enableAppleModeDoneTitle": "El modo Apple está activado en los dos auriculares",
   "identity.check.enableAppleModeDoneBody":
     "Studio lo comprobó leyéndolo en los dos. Ahora pon los dos auriculares en el estuche, cierra la tapa durante unos 10 segundos y luego conéctalos a tu iPhone. El modelo, el número de serie y funciones como la Traducción en tiempo real pueden tardar un rato en aparecer. Una persona tuvo que esperar unos 20 minutos y conectarlos una vez más. Si no cambia nada, elige “Omitir dispositivo” u “Olvidar este dispositivo” en el iPhone y vuelve a emparejarlos.",
+  "identity.check.enableAppleModeDoneS505":
+    "Studio lo comprobó leyéndolo en los dos. Ahora pon los dos auriculares en el estuche, cierra la tapa durante unos 10 segundos y luego conéctalos a tu iPhone. Después mostrará un número de modelo y un número de serie. En el primer par real, los dos aparecieron enseguida, sin volver a emparejar. Otros pares de este modelo pueden mostrar el mismo número de serie, porque puede venir del firmware. Si no cambia nada, elige “Omitir dispositivo” u “Olvidar este dispositivo” en el iPhone y vuelve a emparejarlos.",
   "identity.check.enableAppleModeNeedsUltra":
     "Studio podrá activarlo cuando los dos auriculares tengan instalado {firmware}. Instálalo primero y luego vuelve a comprobarlo.",
   "identity.check.enableAppleModeNeedsPartner":
@@ -1754,7 +1756,7 @@ export const ES: Dictionary = {
   "sound.refusedSlot":
     "Estos auriculares solo reproducen curvas que están guardadas en ellos. Puedes probar la tuya en la ranura 4 y volver al sonido anterior si no te gusta.",
   "sound.refusedHuilian":
-    "Los auriculares no responden cuando Studio envía una curva. Puede que este modelo solo tenga sus sonidos integrados.",
+    "Los auriculares no responden cuando Studio envía una curva de prueba. Algunos solo reproducen tu propia curva cuando ya está guardada. Pulsa “{save}” para escucharla.",
   "sound.saveFailed": "No se guardó el sonido",
   "sound.chooseFailed": "Los auriculares no cambiaron de sonido",
   "sound.replaceTitle": "¿Reemplazar “{name}”?",
@@ -1774,6 +1776,9 @@ export const ES: Dictionary = {
   "sound.savedStays":
     "Los dos auriculares lo tienen. Se queda ahí, sea cual sea el teléfono o la computadora que uses.",
   "sound.savedStaysOne": "Se queda ahí, sea cual sea el teléfono o la computadora que uses.",
+  "sound.savedOneUnchecked": "Studio no pudo comprobar si “{name}” se guardó",
+  "sound.savedOneUncheckedBody":
+    "Si lo escuchas, probablemente sí. Vuelve a conectarlos para ver qué hay guardado en los auriculares.",
   "sound.savedDifferent": "Los auriculares guardaron una curva distinta",
   "sound.savedDifferentBody":
     "Guárdala otra vez. Si pasa siempre, es que estos auriculares redondean los valores.",
@@ -4024,7 +4029,7 @@ export const ES: Dictionary = {
   "identity.check.rowOk": "Todo bien",
   "identity.check.rowProblem": "Problema detectado",
   "identity.repair.wrongModel":
-    "Studio solo puede activar el modo Apple en los AirPods Pro 3 V7 TB y los AirPods Pro 2 V5.3 TB.",
+    "Studio solo puede activar el modo Apple en los AirPods Pro 3 V7 TB, los AirPods Pro 2 V5.3 TB y los AirPods Pro 2 V5.2 TB con 505.190.",
   "identity.repair.needsUltra":
     "Los dos auriculares necesitan primero el firmware ULTRA. No se cambió nada.",
   "identity.repair.needsBoth":

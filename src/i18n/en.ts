@@ -725,10 +725,10 @@ export const EN = {
     "Studio only checks whether the serial numbers and the build number are there and how long they are. It does not show them here, hides them in the packet console and never puts them into a report.",
   "identity.check.okTitle": "The earbuds tell the iPhone everything it needs",
   "identity.check.okBody":
-    "All eight entries are stored on both earbuds and Apple mode is on, so the iPhone should show the model and the serial number.",
+    "Everything the iPhone needs is stored on both earbuds and Apple mode is on, so it should show the model and the serial number.",
   "identity.check.okGapsTitle": "The iPhone should get the model and serial number",
   "identity.check.okGapsBody":
-    "Everything this ULTRA version needs is stored, and Apple mode is on. If another entry is missing or too long, the earbuds send a standard value instead.",
+    "Everything this firmware needs is stored, and Apple mode is on. If another entry is missing or too long, the earbuds send a standard value instead.",
   "identity.check.neededBody":
     "This ULTRA version needs Apple mode, the main serial number and the model number. When one of them is missing or too long, the iPhone shows “Unknown” and may hide features.",
   "identity.check.okSteps":
@@ -737,7 +737,7 @@ export const EN = {
     "Still “Unknown” after that? Then the cause is something else. Please tell us:",
   "identity.check.okOneTitle": "The connected earbud is fine",
   "identity.check.okOneBody":
-    "All eight entries are stored and Apple mode is on. The other earbud has entries of its own. It could not be reached, so it was not checked. Take both out of the case and check again.",
+    "Everything is stored and Apple mode is on. The other earbud has entries of its own. It could not be reached, so it was not checked. Take both out of the case and check again.",
   "identity.check.missingTitle": "Something the iPhone needs is missing",
   "identity.check.missingBody":
     "If even one of the eight entries is missing, the earbuds tell the iPhone nothing. The iPhone then shows “Unknown” and may hide features.",
@@ -769,6 +769,8 @@ export const EN = {
   "identity.check.enableAppleModeDoneTitle": "Apple mode is on for both earbuds",
   "identity.check.enableAppleModeDoneBody":
     "Studio read it back from both. Now put both earbuds in the case, close the lid for about 10 seconds, then connect them to your iPhone. The model, the serial number and features such as Live Translation can take a while to appear. One owner had to wait about 20 minutes and connect once more. If nothing changes, choose “Forget This Device” on the iPhone and pair them again.",
+  "identity.check.enableAppleModeDoneS505":
+    "Studio read it back from both. Now put both earbuds in the case, close the lid for about 10 seconds, then connect them to your iPhone. It should then show a model number and a serial number. On the first real pair both were there right away, without pairing again. Other pairs of this model may show the same serial number, because it can come from the firmware. If nothing changes, choose “Forget This Device” on the iPhone and pair them again.",
   "identity.check.enableAppleModeNeedsUltra":
     "Studio can turn it on once {firmware} is installed on both earbuds. Install it first, then check again.",
   "identity.check.enableAppleModeNeedsPartner":

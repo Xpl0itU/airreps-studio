@@ -606,9 +606,9 @@ export const ZH: Record<MessageKey, string> = {
   "identity.check.cellNotReached": "未连上",
   "identity.check.valuesHidden": "Studio 只检查序列号和构建编号是否存在，以及它们的长度。这里不会显示它们，数据包控制台会隐藏它们，反馈里也绝不会包含它们。",
   "identity.check.okTitle": "耳机已把 iPhone 需要的全部信息告诉它",
-  "identity.check.okBody": "两只耳机都保存了全部八项，Apple 模式也已开启，所以 iPhone 应该会显示型号和序列号。",
+  "identity.check.okBody": "两只耳机都保存了 iPhone 需要的全部内容，Apple 模式也已开启，所以 iPhone 应该会显示型号和序列号。",
   "identity.check.okGapsTitle": "iPhone 应该能收到型号和序列号",
-  "identity.check.okGapsBody": "这个 ULTRA 版本需要的内容都已保存，Apple 模式也已开启。如果其他项目缺少或太长，耳机会改为发送标准值。",
+  "identity.check.okGapsBody": "这个固件需要的内容都已保存，Apple 模式也已开启。如果其他项目缺少或太长，耳机会改为发送标准值。",
   "identity.check.neededBody":
     "这个 ULTRA 版本需要 Apple 模式、主序列号和型号代码。只要其中一项缺少或太长，iPhone 就会显示“未知”，并可能隐藏功能。",
   "identity.check.okSteps":
@@ -616,7 +616,7 @@ export const ZH: Record<MessageKey, string> = {
   "identity.check.okStill": "这样做之后仍然显示“未知”？那么原因在别处。请告诉我们：",
   "identity.check.okOneTitle": "已连接的耳机一切正常",
   "identity.check.okOneBody":
-    "全部八项都已保存，Apple 模式也已开启。另一只耳机有自己的一份，但 Studio 联系不上它，所以没有检查。请将两只都从充电盒中取出，然后重新检查。",
+    "需要的内容都已保存，Apple 模式也已开启。另一只耳机有自己的一份，但 Studio 联系不上它，所以没有检查。请将两只都从充电盒中取出，然后重新检查。",
   "identity.check.missingTitle": "缺少 iPhone 需要的信息",
   "identity.check.missingBody": "八项中只要缺少一项，耳机就什么都不告诉 iPhone。这时 iPhone 会显示“未知”，并可能隐藏功能。",
   "identity.check.modeOffTitle": "Apple 模式已关闭",
@@ -645,6 +645,8 @@ export const ZH: Record<MessageKey, string> = {
   "identity.check.enableAppleModeDoneTitle": "两只耳机都已开启 Apple 模式",
   "identity.check.enableAppleModeDoneBody":
     "Studio 已从两只耳机读回确认。现在把两只耳机放入充电盒，合上盒盖约 10 秒，然后连接 iPhone。型号、序列号以及实时翻译等功能可能要过一会儿才出现。有一位用户等了大约 20 分钟，并重新连接了一次。如果没有变化，请在 iPhone 上选择“忽略此设备”，然后重新配对。",
+  "identity.check.enableAppleModeDoneS505":
+    "Studio 已从两只耳机读回确认。现在把两只耳机放入充电盒，合上盒盖约 10 秒，然后连接 iPhone。之后 iPhone 会显示型号和序列号。在第一副真实耳机上，两者立刻就出现了，无需重新配对。同型号的其他耳机可能显示相同的序列号，因为它可能来自固件。如果没有变化，请在 iPhone 上选择“忽略此设备”，然后重新配对。",
   "identity.check.enableAppleModeNeedsUltra": "两只耳机都安装 {firmware} 后，Studio 才能开启它。请先安装，然后重新检查。",
   "identity.check.enableAppleModeNeedsPartner": "Studio 必须联系上两只耳机才能开启它。请将两只都从充电盒中取出，然后重新检查。",
   "identity.check.enableAppleModeFailed": "Apple 模式没有开启",

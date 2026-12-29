@@ -79,7 +79,7 @@ export const DEVICE_ZH: Record<keyof typeof DEVICE_EN, string> = {
   "identity.check.rowOk": "一切正常",
   "identity.check.rowProblem": "发现问题",
   "identity.repair.wrongModel":
-    "Studio 只能为 AirPods Pro 3 V7 TB 和 AirPods Pro 2 V5.3 TB 开启 Apple 模式。",
+    "Studio 只能为 AirPods Pro 3 V7 TB、AirPods Pro 2 V5.3 TB 以及运行 505.190 的 AirPods Pro 2 V5.2 TB 开启 Apple 模式。",
   "identity.repair.needsUltra": "两只耳机都需要先安装 ULTRA 固件。没有做任何更改。",
   "identity.repair.needsBoth": "需要两只耳机都已连接。请将两只耳机从充电盒中取出，然后重试。没有做任何更改。",
   "identity.repair.alreadyOn": "两只耳机的 Apple 模式都已经打开。",

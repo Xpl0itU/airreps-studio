@@ -140,7 +140,7 @@ export const SOUND_EN = {
   "sound.refusedSlot":
     "These earbuds only play curves that are stored on them. You can try yours in slot 4 and go back if you do not like it.",
   "sound.refusedHuilian":
-    "The earbuds do not answer when Studio sends a curve. This model may only have its built-in sounds.",
+    "The earbuds do not answer when Studio sends a curve to try. Some only play your own curve once it is stored, so press “{save}” to hear it.",
   "sound.saveFailed": "The sound was not saved",
   "sound.chooseFailed": "The earbuds did not switch",
   "sound.replaceTitle": "Replace “{name}”?",
@@ -157,6 +157,9 @@ export const SOUND_EN = {
   "sound.savedOne": "“{name}” is saved on your earbuds",
   "sound.savedStays": "Both earbuds have it. It stays there, whichever phone or computer you use.",
   "sound.savedStaysOne": "It stays there, whichever phone or computer you use.",
+  "sound.savedOneUnchecked": "Studio could not check if “{name}” was saved",
+  "sound.savedOneUncheckedBody":
+    "If you hear it, it probably was. Connect again to see what is stored on the earbuds.",
   "sound.savedDifferent": "The earbuds stored a different curve",
   "sound.savedDifferentBody": "Save it again. If it happens every time, these earbuds round the values.",
   "sound.savedOnlyLeft": "Saved on the left earbud only",

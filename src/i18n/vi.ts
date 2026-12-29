@@ -668,10 +668,10 @@ export const VI: Dictionary = {
     "Studio chỉ kiểm tra xem tai nghe có các số sê-ri và số bản dựng hay không, và các số đó dài bao nhiêu. Studio không hiện chúng ở đây, ẩn chúng trong console gói tin và không bao giờ đưa vào báo cáo.",
   "identity.check.okTitle": "Tai nghe cho iPhone biết mọi thông tin cần thiết",
   "identity.check.okBody":
-    "Cả tám mục đều đã được lưu trên cả hai tai nghe và chế độ Apple đang bật, nên thông thường iPhone sẽ hiện mẫu tai nghe và số sê-ri.",
+    "Mọi thứ iPhone cần đều đã được lưu trên cả hai tai nghe và chế độ Apple đang bật, nên thông thường iPhone sẽ hiện mẫu tai nghe và số sê-ri.",
   "identity.check.okGapsTitle": "Thông thường iPhone sẽ nhận được mẫu tai nghe và số sê-ri",
   "identity.check.okGapsBody":
-    "Mọi thứ mà phiên bản ULTRA này cần đều đã được lưu, và chế độ Apple đang bật. Nếu một mục khác bị thiếu hoặc quá dài, tai nghe sẽ gửi giá trị tiêu chuẩn thay cho mục đó.",
+    "Mọi thứ mà firmware này cần đều đã được lưu, và chế độ Apple đang bật. Nếu một mục khác bị thiếu hoặc quá dài, tai nghe sẽ gửi giá trị tiêu chuẩn thay cho mục đó.",
   "identity.check.neededBody":
     "Phiên bản ULTRA này cần chế độ Apple, số sê-ri chính và số kiểu máy. Khi một trong ba mục này bị thiếu hoặc quá dài, iPhone hiện “Không xác định” và có thể ẩn một số tính năng.",
   "identity.check.okSteps":
@@ -680,7 +680,7 @@ export const VI: Dictionary = {
     "Sau đó vẫn hiện “Không xác định”? Vậy thì nguyên nhân nằm ở chỗ khác. Vui lòng cho chúng tôi biết:",
   "identity.check.okOneTitle": "Tai nghe đang kết nối không có vấn đề gì",
   "identity.check.okOneBody":
-    "Cả tám mục đều đã được lưu và chế độ Apple đang bật. Tai nghe còn lại có các mục riêng. Studio không kết nối được với tai nghe đó nên chưa kiểm tra. Lấy cả hai tai nghe ra khỏi hộp sạc rồi kiểm tra lại.",
+    "Mọi thứ đều đã được lưu và chế độ Apple đang bật. Tai nghe còn lại có các mục riêng. Studio không kết nối được với tai nghe đó nên chưa kiểm tra. Lấy cả hai tai nghe ra khỏi hộp sạc rồi kiểm tra lại.",
   "identity.check.missingTitle": "Thiếu thông tin mà iPhone cần",
   "identity.check.missingBody":
     "Chỉ cần thiếu một trong tám mục, tai nghe sẽ không cho iPhone biết gì cả. Khi đó iPhone hiện “Không xác định” và có thể ẩn một số tính năng.",
@@ -712,6 +712,8 @@ export const VI: Dictionary = {
   "identity.check.enableAppleModeDoneTitle": "Chế độ Apple đã bật trên cả hai tai nghe",
   "identity.check.enableAppleModeDoneBody":
     "Studio đã đọc lại từ cả hai để xác nhận. Bây giờ, đặt cả hai tai nghe vào hộp sạc, đóng nắp trong khoảng 10 giây, rồi kết nối với iPhone. Mẫu tai nghe, số sê-ri và các tính năng như Dịch trực tiếp có thể mất một lúc mới hiện. Một người dùng phải chờ khoảng 20 phút và kết nối lại thêm một lần. Nếu không có gì thay đổi, hãy chọn “Quên thiết bị này” trên iPhone rồi ghép đôi lại.",
+  "identity.check.enableAppleModeDoneS505":
+    "Studio đã đọc lại từ cả hai để xác nhận. Bây giờ, đặt cả hai tai nghe vào hộp sạc, đóng nắp trong khoảng 10 giây, rồi kết nối với iPhone. Sau đó iPhone sẽ hiện số kiểu máy và số sê-ri. Trên cặp tai nghe thực tế đầu tiên, cả hai hiện ra ngay mà không cần ghép đôi lại. Các cặp khác của mẫu này có thể hiện cùng một số sê-ri, vì số đó có thể đến từ firmware. Nếu không có gì thay đổi, hãy chọn “Quên thiết bị này” trên iPhone rồi ghép đôi lại.",
   "identity.check.enableAppleModeNeedsUltra":
     "Studio có thể bật chế độ này sau khi cả hai tai nghe đã cài {firmware}. Hãy cài phiên bản đó trước, rồi kiểm tra lại.",
   "identity.check.enableAppleModeNeedsPartner":
@@ -1698,7 +1700,7 @@ export const VI: Dictionary = {
   "sound.refusedSlot":
     "Tai nghe này chỉ dùng được những đường EQ đã lưu trên tai nghe. Bạn có thể thử đường EQ này ở ô lưu 4 và trở về như cũ nếu không thích.",
   "sound.refusedHuilian":
-    "Tai nghe không phản hồi khi Studio gửi đường EQ. Có thể mẫu này chỉ có các chất âm tích hợp.",
+    "Tai nghe không phản hồi khi Studio gửi đường EQ để nghe thử. Một số tai nghe chỉ phát đường EQ của bạn sau khi đã lưu. Nhấn “{save}” để nghe.",
   "sound.saveFailed": "Chất âm chưa được lưu",
   "sound.chooseFailed": "Tai nghe không chuyển chất âm",
   "sound.replaceTitle": "Thay thế “{name}”?",
@@ -1718,6 +1720,9 @@ export const VI: Dictionary = {
   "sound.savedStays":
     "Cả hai tai nghe đều đã có. Chất âm vẫn ở đó, dù bạn dùng điện thoại hay máy tính nào.",
   "sound.savedStaysOne": "Chất âm vẫn ở đó, dù bạn dùng điện thoại hay máy tính nào.",
+  "sound.savedOneUnchecked": "Studio không kiểm tra được “{name}” đã được lưu hay chưa",
+  "sound.savedOneUncheckedBody":
+    "Nếu bạn nghe thấy chất âm này thì có lẽ đã lưu xong. Kết nối lại để xem tai nghe đang lưu gì.",
   "sound.savedDifferent": "Tai nghe đã lưu một đường EQ khác",
   "sound.savedDifferentBody":
     "Hãy lưu lại. Nếu lần nào cũng vậy thì tai nghe này làm tròn các giá trị.",
@@ -3912,7 +3917,7 @@ export const VI: Dictionary = {
   "identity.check.rowOk": "Mọi thứ đều ổn",
   "identity.check.rowProblem": "Phát hiện vấn đề",
   "identity.repair.wrongModel":
-    "Studio chỉ có thể bật chế độ Apple cho AirPods Pro 3 V7 TB và AirPods Pro 2 V5.3 TB.",
+    "Studio chỉ có thể bật chế độ Apple cho AirPods Pro 3 V7 TB, AirPods Pro 2 V5.3 TB và AirPods Pro 2 V5.2 TB chạy 505.190.",
   "identity.repair.needsUltra":
     "Trước tiên, cả hai tai nghe cần có firmware ULTRA. Không có gì thay đổi.",
   "identity.repair.needsBoth":

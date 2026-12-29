@@ -676,10 +676,10 @@ export const DE: Dictionary = {
     "Studio prüft nur, ob die Seriennummern und die Build-Nummer da sind und wie lang sie sind. Es zeigt sie hier nicht an, versteckt sie in der Paketkonsole und schreibt sie nie in einen Bericht.",
   "identity.check.okTitle": "Die Kopfhörer sagen dem iPhone alles, was es braucht",
   "identity.check.okBody":
-    "Alle acht Einträge sind auf beiden Kopfhörern gespeichert und der Apple-Modus ist an. Das iPhone sollte also Modell und Seriennummer anzeigen.",
+    "Alles, was das iPhone braucht, ist auf beiden Kopfhörern gespeichert, und der Apple-Modus ist an. Es sollte also Modell und Seriennummer anzeigen.",
   "identity.check.okGapsTitle": "Das iPhone sollte Modell und Seriennummer kriegen",
   "identity.check.okGapsBody":
-    "Alles, was diese ULTRA-Version braucht, ist gespeichert, und der Apple-Modus ist an. Fehlt ein anderer Eintrag oder ist er zu lang, schicken die Kopfhörer einfach einen Standardwert.",
+    "Alles, was diese Firmware braucht, ist gespeichert, und der Apple-Modus ist an. Fehlt ein anderer Eintrag oder ist er zu lang, schicken die Kopfhörer einfach einen Standardwert.",
   "identity.check.neededBody":
     "Diese ULTRA-Version braucht den Apple-Modus, die Hauptseriennummer und die Modellnummer. Fehlt eines davon oder ist es zu lang, zeigt das iPhone „Unbekannt“ und blendet vielleicht Funktionen aus.",
   "identity.check.okSteps":
@@ -688,7 +688,7 @@ export const DE: Dictionary = {
     "Danach immer noch „Unbekannt“? Dann liegt’s an was anderem. Sag uns bitte Bescheid:",
   "identity.check.okOneTitle": "Beim verbundenen Kopfhörer passt alles",
   "identity.check.okOneBody":
-    "Alle acht Einträge sind gespeichert und der Apple-Modus ist an. Der andere Kopfhörer hat eigene Einträge. An den kam Studio nicht ran, er ist also ungeprüft. Nimm beide aus dem Case und prüf noch mal.",
+    "Alles ist gespeichert und der Apple-Modus ist an. Der andere Kopfhörer hat eigene Einträge. An den kam Studio nicht ran, er ist also ungeprüft. Nimm beide aus dem Case und prüf noch mal.",
   "identity.check.missingTitle": "Etwas, das das iPhone braucht, fehlt",
   "identity.check.missingBody":
     "Fehlt auch nur einer der acht Einträge, sagen die Kopfhörer dem iPhone gar nichts. Das iPhone zeigt dann „Unbekannt“ und blendet vielleicht Funktionen aus.",
@@ -720,6 +720,8 @@ export const DE: Dictionary = {
   "identity.check.enableAppleModeDoneTitle": "Der Apple-Modus ist für beide Kopfhörer an",
   "identity.check.enableAppleModeDoneBody":
     "Studio hat’s bei beiden nachgeprüft. Leg jetzt beide Kopfhörer ins Case, mach den Deckel für etwa 10 Sekunden zu und verbinde sie dann mit deinem iPhone. Bis Modell, Seriennummer und Funktionen wie Live-Übersetzung auftauchen, kann’s dauern. Ein Besitzer musste etwa 20 Minuten warten und noch mal verbinden. Tut sich nichts, wähl auf dem iPhone „Dieses Gerät ignorieren“ und kopple sie neu.",
+  "identity.check.enableAppleModeDoneS505":
+    "Studio hat’s bei beiden nachgeprüft. Leg jetzt beide Kopfhörer ins Case, mach den Deckel für etwa 10 Sekunden zu und verbinde sie dann mit deinem iPhone. Danach zeigt es eine Modellnummer und eine Seriennummer an. Beim ersten echten Paar war beides sofort da, ohne neu zu koppeln. Andere Paare dieses Modells zeigen vielleicht dieselbe Seriennummer, denn sie kann aus der Firmware kommen. Tut sich nichts, wähl auf dem iPhone „Dieses Gerät ignorieren“ und kopple sie neu.",
   "identity.check.enableAppleModeNeedsUltra":
     "Studio kann ihn einschalten, sobald {firmware} auf beiden Kopfhörern installiert ist. Installier sie erst und prüf dann noch mal.",
   "identity.check.enableAppleModeNeedsPartner":
@@ -1723,7 +1725,7 @@ export const DE: Dictionary = {
   "sound.refusedSlot":
     "Diese Kopfhörer spielen nur Kurven, die auf ihnen gespeichert sind. Du kannst deine auf Platz 4 testen und zurückgehen, wenn sie dir nicht gefällt.",
   "sound.refusedHuilian":
-    "Die Kopfhörer antworten nicht, wenn Studio eine Kurve sendet. Dieses Modell hat vielleicht nur seine eingebauten Klänge.",
+    "Die Kopfhörer antworten nicht, wenn Studio eine Kurve zum Testen sendet. Manche spielen deine eigene Kurve erst, wenn sie gespeichert ist. Drück auf „{save}“, um sie zu hören.",
   "sound.saveFailed": "Das Klangprofil wurde nicht gespeichert",
   "sound.chooseFailed": "Die Kopfhörer haben nicht gewechselt",
   "sound.replaceTitle": "„{name}“ ersetzen?",
@@ -1743,6 +1745,9 @@ export const DE: Dictionary = {
   "sound.savedStays":
     "Beide Kopfhörer haben es. Da bleibt es, egal welches Handy oder welchen Computer du nimmst.",
   "sound.savedStaysOne": "Da bleibt es, egal welches Handy oder welchen Computer du nimmst.",
+  "sound.savedOneUnchecked": "Studio konnte nicht prüfen, ob „{name}“ gespeichert wurde",
+  "sound.savedOneUncheckedBody":
+    "Wenn du den Klang hörst, hat es wahrscheinlich geklappt. Verbinde neu, um zu sehen, was auf den Kopfhörern gespeichert ist.",
   "sound.savedDifferent": "Die Kopfhörer haben eine andere Kurve gespeichert",
   "sound.savedDifferentBody":
     "Speichere sie noch mal. Passiert das jedes Mal, runden diese Kopfhörer die Werte.",
@@ -3974,7 +3979,7 @@ export const DE: Dictionary = {
   "identity.check.rowOk": "Alles in Ordnung",
   "identity.check.rowProblem": "Problem gefunden",
   "identity.repair.wrongModel":
-    "Studio kann den Apple-Modus nur für die AirPods Pro 3 V7 TB und die AirPods Pro 2 V5.3 TB einschalten.",
+    "Studio kann den Apple-Modus nur für die AirPods Pro 3 V7 TB, die AirPods Pro 2 V5.3 TB und die AirPods Pro 2 V5.2 TB mit 505.190 einschalten.",
   "identity.repair.needsUltra":
     "Beide Kopfhörer brauchen erst die ULTRA-Firmware. Es wurde nichts geändert.",
   "identity.repair.needsBoth":

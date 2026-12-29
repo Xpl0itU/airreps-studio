@@ -70,8 +70,9 @@ export function devicePageGroups(session: Session): DevicePageId[][] {
 
 /** The project the iPhone check is verified on, or null when it does not apply to this pair. */
 export function iphoneCheckProject(session: Session): string | null {
-  const project = session.chipset === "yfy" ? describeSession(session).model?.yfyProject : null;
-  return project && iphoneIdentityCheckApplies(project) ? project : null;
+  if (session.chipset !== "yfy") return null;
+  const project = describeSession(session).model?.yfyProject;
+  return project && iphoneIdentityCheckApplies(project, session.info.firmwareVersion) ? project : null;
 }
 
 /**
