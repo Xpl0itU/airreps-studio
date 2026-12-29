@@ -36,6 +36,8 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.toastDemo": "演示耳机已连接",
   "connect2.lostTitle": "连接已断开",
   "connect2.lostFrom": "与 {name} 的连接已断开",
+  "connect2.siriDropTitle": "耳机正在重新连接",
+  "connect2.siriDropBody": "切换“嘿 Siri”后会这样。更改已保存，Studio 会自动重新连接。",
   "connect2.lostEarbuds": "请将两只耳机从充电盒中取出，然后重新连接。",
   "connect2.lostHeadset": "请确认头戴耳机已开机并在你身边，然后重新连接。",
   "connect2.lostIos": "请把两只耳机放入充电盒，保持盒盖打开，然后重新连接。",

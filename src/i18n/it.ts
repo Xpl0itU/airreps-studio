@@ -1492,6 +1492,8 @@ export const IT: Dictionary = {
   "controls2.hrAncStrengthHelp": "Funziona quando l’ANC è attiva.",
   "controls2.hrTransStrengthHelp": "Funziona quando la modalità Trasparenza è attiva.",
   "controls2.popup.help": "Mostra il popup quando apri la custodia vicino a un iPhone.",
+  "controls2.siri.drops":
+    "Gli auricolari restano in ascolto di “Ehi Siri”. Dopo una modifica la connessione può interrompersi per qualche secondo.",
   "controls2.popup.look": "Guarda com’è",
   "controls2.popup.previewOn": "Ecco cosa mostra un iPhone vicino quando apri la custodia.",
   "controls2.popup.previewOff": "Quando apri la custodia, su un iPhone vicino non compare nulla.",
@@ -2890,6 +2892,9 @@ export const IT: Dictionary = {
   "connect2.toastDemo": "Auricolari demo connessi",
   "connect2.lostTitle": "La connessione si è interrotta",
   "connect2.lostFrom": "La connessione con {name} si è interrotta",
+  "connect2.siriDropTitle": "Gli auricolari si stanno riconnettendo",
+  "connect2.siriDropBody":
+    "Succede quando cambi “Ehi Siri”. La modifica è salvata e Studio si riconnette da solo.",
   "connect2.lostEarbuds": "Togli entrambi gli auricolari dalla custodia, poi riconnettili.",
   "connect2.lostHeadset": "Controlla che le cuffie siano accese e vicine a te, poi riconnettile.",
   "connect2.lostIos":

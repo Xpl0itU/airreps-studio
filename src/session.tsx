@@ -27,6 +27,7 @@ import { focusConnect } from "./connect/focusConnect";
 import type { RestartNote } from "./connect/restart";
 import { useConnection } from "./connect/useConnection";
 import { MAIN_TAB_IDS, TAB_IDS, useNavigation, type TabId } from "./navigation";
+import { inReport } from "./deviceView";
 import { useI18n } from "./i18n";
 import { isNodTestBuild, isTwoDevicesBuild } from "./lib/testBuild";
 import { hasUpdateRecords } from "./lib/updateRecords";
@@ -430,7 +431,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       });
       return;
     }
-    if (s.kind !== "demo") reportLog.event("disconnect", "by user");
+    if (s.kind !== "demo") reportLog.event("disconnect", `by user: ${inReport(s)}`);
     commitSession(null);
     clearPending();
     focusConnect();

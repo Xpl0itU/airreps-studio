@@ -374,3 +374,8 @@ export function reportedVersion(session: Session): string | null {
   if (session.chipset === "bluetrum") return session.info.fot?.versionLabel ?? null;
   return describeSession(session).firmware;
 }
+
+/** For the log of a report, which often comes after the earbuds have gone: which ones they were. */
+export function inReport(session: Session): string {
+  return `${describeSession(session).modelName}, firmware ${reportedVersion(session) ?? "unknown"}`;
+}

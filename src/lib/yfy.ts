@@ -211,6 +211,13 @@ export function serialBlocksIdentity(
 }
 
 /**
+ * On these projects the earbuds keep "Hey Siri" and then drop the link, a good second after it
+ * was switched on: all three pairs in the reports. One S505 and one S62 stayed connected.
+ * Nobody has reported what switching it off does.
+ */
+export const HEY_SIRI_DROPS: ReadonlySet<string> = new Set(["S705", "S865"]);
+
+/**
  * `0x2100/0x0F` setting IDs that the 865.10 (S865, Pro 3 V7 TB) firmware ACKs but ignores.
  * Decoded from the SET_SETTING jump table at `0x081f9e66` (`tbb` on `id - 1`, default case
  * `0x081f9e96` = ACK only). IDs above 38 (FlyCC gyro calibrate 100 / sync 101) also fall
@@ -1155,8 +1162,12 @@ export class YfyDevice {
     }
   }
 
+  /** When "Hey Siri" was last switched (epoch ms). See `HEY_SIRI_DROPS`. */
+  heySiriSetAt = 0;
+
   async setSetting(settingId: number, value: number): Promise<YfySettings> {
     this.assertVerified();
+    if (settingId === YFY_SETTING_ID.HEY_SIRI) this.heySiriSetAt = Date.now();
     await this.sendSettingCommand(settingId, value);
     await new Promise((r) => setTimeout(r, 80));
     const refreshed = await this.readSettings();

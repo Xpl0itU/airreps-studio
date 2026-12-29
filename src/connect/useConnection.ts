@@ -3,7 +3,7 @@
  * `SessionProvider` holds the session itself and hands in what it shares with the other parts.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
-import { describeSession } from "../deviceView";
+import { describeSession, inReport } from "../deviceView";
 import type { MessageKey } from "../i18n";
 import type { TextParams } from "../i18n/format";
 import { localAccess, noBridgeDevices, probeLocalBridge, type BridgeDeviceInfo, type LocalAccess } from "../lib/bridge";
@@ -33,7 +33,7 @@ import {
 } from "../lib/transport";
 import { reportLog } from "../report/sessionLog";
 import type { Chipset, ConnectTarget, DemoProfile, LogEntry, Session, Toast } from "../session";
-import { isRestartDrop, type RestartNote } from "./restart";
+import { isHeySiriDrop, isRestartDrop, type RestartNote } from "./restart";
 import { readStore, writeStore } from "../util";
 import { mayReconnect, startReconnecting } from "./autoReconnect";
 import { bestEntry, nextChannel, nextEntry, sameEntry } from "./bridgeEntries";
@@ -566,7 +566,7 @@ export function useConnection(host: ConnectionHost) {
 
   /** The link of the current session is gone, and nobody asked for it. */
   const onDrop = (lost: Session) => {
-    reportLog.event("disconnect", "link dropped");
+    reportLog.event("disconnect", `link dropped: ${inReport(lost)}`);
     const back = leaveSection(tabRef.current);
     commitSession(null);
     clearPending();
@@ -590,7 +590,11 @@ export function useConnection(host: ConnectionHost) {
       setReconnecting(last);
       reportLog.event("reconnect.start", describePlan(plan));
       // The start page says it itself.
-      if (tabRef.current !== "home") toast({ tone: "warning", title: t("connect2.lostFrom", { name: last.name }) });
+      if (tabRef.current !== "home") {
+        toast(isHeySiriDrop(lost)
+          ? { tone: "info", title: t("connect2.siriDropTitle"), body: t("connect2.siriDropBody") }
+          : { tone: "warning", title: t("connect2.lostFrom", { name: last.name }) });
+      }
       const way = plan.kind === "webserial" ? plan.way : undefined;
       stopRetrying.current = startReconnecting({
         attempt: async (signal) => (await attempt(plan, true, signal)) === "connected",

@@ -469,6 +469,33 @@ describe("Pre-flash settings backup & post-flash restore", () => {
     await race.close();
   });
 
+  it("writes Hey Siri last, because S705 and S865 drop the link right after it", async () => {
+    const race = new RaceClient(new DemoTransport("705.59"));
+    const yfy = new YfyDevice(race);
+    const peq = new PeqController(race, "ab157x");
+    const { settings } = await yfy.handshakeAndRead();
+    const backup = parseSettingsBackup(
+      JSON.stringify({
+        format: SETTINGS_BACKUP_FORMAT,
+        version: 1,
+        createdAt: "2026-12-29T12:00:00.000Z",
+        device: { chipset: "yfy", chipFamily: "ab157x", bluetoothName: "Kitchen buds" },
+        settings: { heySiri: !settings.heySiri, gameMode: !settings.gameMode, eqPresetIndex: 1 },
+      }),
+    );
+    const setHeySiri = yfy.setHeySiri.bind(yfy);
+    vi.spyOn(yfy, "setHeySiri").mockImplementation(async (on) => {
+      const now = await setHeySiri(on);
+      await race.close();
+      return now;
+    });
+
+    const result = await restoreYfySettingsBackup(backup, yfy, race, peq);
+    expect(result.restored).toEqual(["Game Mode", "Active EQ Preset", "Bluetooth Name", "Hey Siri"]);
+    expect(result.failed).toEqual([]);
+    expect(result.settings.heySiri).toBe(!settings.heySiri);
+  });
+
   it("rejects malformed, out-of-range, or invalid Airoha PEQ header blobs in backup files", () => {
     expect(isValidAirohaPeqBlob(new Uint8Array([0x01, 0x00, 0x02, 0x00, 0x03, 0x00, 0x04, 0x00, 0x05, 0x00, 0x06, 0x00, 0x07, 0x00, 0x08, 0x00]))).toBe(false);
     expect(isValidAirohaPeqBlob(buildSavePeqCoefPayload(createDefaultBands()))).toBe(true);

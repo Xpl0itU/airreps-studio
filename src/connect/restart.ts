@@ -1,3 +1,5 @@
+import type { Session } from "../session";
+
 export interface RestartNote {
   /** The build that was installed, as shown to the user. */
   build: string;
@@ -11,3 +13,10 @@ export interface RestartNote {
  */
 export const isRestartDrop = (note: RestartNote | null, now = Date.now()): boolean =>
   note !== null && now - note.since < 60_000;
+
+/**
+ * Whether the earbuds dropped the link because "Hey Siri" was switched (`HEY_SIRI_DROPS`). They
+ * take 1.1 to 1.2 seconds for it, and up to 0.7 seconds more to answer.
+ */
+export const isHeySiriDrop = (lost: Session, now = Date.now()): boolean =>
+  lost.chipset === "yfy" && now - lost.yfy.heySiriSetAt < 4_000;

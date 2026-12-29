@@ -1480,6 +1480,8 @@ export const DE: Dictionary = {
   "controls2.hrAncStrengthHelp": "Wirkt, solange ANC an ist.",
   "controls2.hrTransStrengthHelp": "Wirkt, solange Transparenz an ist.",
   "controls2.popup.help": "Zeigt das Pop-up, wenn du das Case nah am iPhone öffnest.",
+  "controls2.siri.drops":
+    "Die Kopfhörer hören auf „Hey Siri“. Nach dem Umschalten kann die Verbindung für ein paar Sekunden abreißen.",
   "controls2.popup.look": "Ansehen, wie es aussieht",
   "controls2.popup.previewOn": "Das zeigt ein iPhone in der Nähe, wenn du das Case öffnest.",
   "controls2.popup.previewOff":
@@ -2854,6 +2856,9 @@ export const DE: Dictionary = {
   "connect2.toastDemo": "Demo-Kopfhörer verbunden",
   "connect2.lostTitle": "Die Verbindung ist abgerissen",
   "connect2.lostFrom": "Die Verbindung zu {name} ist abgerissen",
+  "connect2.siriDropTitle": "Die Kopfhörer verbinden sich neu",
+  "connect2.siriDropBody":
+    "Das passiert, wenn du „Hey Siri“ umschaltest. Die Änderung ist gespeichert, und Studio verbindet von selbst neu.",
   "connect2.lostEarbuds": "Nimm beide Kopfhörer aus dem Case und verbinde dann neu.",
   "connect2.lostHeadset":
     "Schau, ob der Kopfhörer an und in deiner Nähe ist, und verbinde dann neu.",

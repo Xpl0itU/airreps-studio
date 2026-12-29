@@ -9,6 +9,7 @@ import { COMMUNITY_FIRMWARES, SUPPORTED_MODELS } from "./lib/models";
 import {
   HUILIAN_PRODUCT_MODE_MODELS,
   describeSession,
+  inReport,
   resolveHuilianModel,
 } from "./deviceView";
 import type { HuilianDeviceInfo } from "./lib/huilian";
@@ -300,6 +301,10 @@ const hrSession = (otaVersion: string | null, chipCode: string) =>
     },
     settings: {},
   }) as unknown as Session;
+
+it("names the earbuds and their firmware for the log of a report", () => {
+  expect(inReport(huilianSession("H2S Ultra", "SL6801"))).toMatch(/^AirPods Pro 2 V5\.4 .*, firmware \S/);
+});
 
 describe("HR model on Home", () => {
   it("shows an HR board Studio cannot place under a neutral name and picture", () => {

@@ -1473,6 +1473,8 @@ export const RU: Dictionary = {
   "controls2.hrAncStrengthHelp": "Работает, пока включён ANC.",
   "controls2.hrTransStrengthHelp": "Работает в режиме прозрачности.",
   "controls2.popup.help": "Показывает окно, когда вы открываете кейс рядом с iPhone.",
+  "controls2.siri.drops":
+    "Наушники ждут фразу «Привет, Siri». После переключения соединение может прерваться на несколько секунд.",
   "controls2.popup.look": "Посмотреть, как это выглядит",
   "controls2.popup.previewOn": "Вот что появляется на iPhone рядом, когда вы открываете кейс.",
   "controls2.popup.previewOff": "Когда вы открываете кейс, на iPhone рядом ничего не появляется.",
@@ -2854,6 +2856,9 @@ export const RU: Dictionary = {
   "connect2.toastDemo": "Демо: наушники подключены",
   "connect2.lostTitle": "Соединение прервалось",
   "connect2.lostFrom": "{name}: соединение прервалось",
+  "connect2.siriDropTitle": "Наушники подключаются заново",
+  "connect2.siriDropBody":
+    "Так бывает после переключения «Привет, Siri». Изменение сохранено, Studio подключится сама.",
   "connect2.lostEarbuds": "Достаньте оба наушника из кейса, затем подключите их снова.",
   "connect2.lostHeadset":
     "Проверьте, что AirPods Max включены и находятся рядом с вами, затем подключите их снова.",

@@ -54,9 +54,11 @@ const fitted = (wanted: Plain[], sides: number) => Array.from({ length: sides },
 
 /**
  * While "Pause when removed" is on, earbuds that are not worn refuse some changes, such as the
- * noise mode. So it goes first when it is switched off, and last when it is switched on.
+ * noise mode. So it goes first when it is switched off, and last when it is switched on. After it
+ * only "Hey Siri", because some earbuds drop the link for that (`HEY_SIRI_DROPS`).
  */
-const turn = ({ id, to }: Pick<Change, "id" | "to">) => (id === "inEar" ? (to[0] ? 1 : -1) : 0);
+const turn = ({ id, to }: Pick<Change, "id" | "to">) =>
+  id === "siri" ? 2 : id === "inEar" ? (to[0] ? 1 : -1) : 0;
 export const inTurn = <T extends Pick<Change, "id" | "to">>(changes: T[]): T[] =>
   [...changes].sort((a, b) => turn(a) - turn(b));
 

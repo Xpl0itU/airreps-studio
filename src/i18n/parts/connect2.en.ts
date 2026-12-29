@@ -42,6 +42,9 @@ export const CONNECT2_EN = {
   "connect2.toastDemo": "Demo earbuds connected",
   "connect2.lostTitle": "The connection was lost",
   "connect2.lostFrom": "The connection to {name} was lost",
+  "connect2.siriDropTitle": "The earbuds are reconnecting",
+  "connect2.siriDropBody":
+    "Switching “Hey Siri” does that. The change is saved, and Studio connects again by itself.",
   "connect2.lostEarbuds": "Take both earbuds out of the case, then connect again.",
   "connect2.lostHeadset":
     "Check that the headset is turned on and close to you, then connect again.",

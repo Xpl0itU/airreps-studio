@@ -1456,6 +1456,8 @@ export const VI: Dictionary = {
   "controls2.hrAncStrengthHelp": "Hoạt động khi ANC đang bật.",
   "controls2.hrTransStrengthHelp": "Hoạt động khi chế độ Xuyên âm đang bật.",
   "controls2.popup.help": "Hiện popup khi bạn mở hộp sạc gần iPhone.",
+  "controls2.siri.drops":
+    "Tai nghe lắng nghe câu “Hey Siri”. Sau khi bật hoặc tắt, kết nối có thể bị ngắt vài giây.",
   "controls2.popup.look": "Xem thử popup",
   "controls2.popup.previewOn": "iPhone ở gần sẽ hiện như thế này khi bạn mở hộp sạc.",
   "controls2.popup.previewOff": "iPhone ở gần không hiện gì khi bạn mở hộp sạc.",
@@ -2810,6 +2812,9 @@ export const VI: Dictionary = {
   "connect2.toastDemo": "Đã kết nối tai nghe demo",
   "connect2.lostTitle": "Đã mất kết nối",
   "connect2.lostFrom": "Đã mất kết nối với {name}",
+  "connect2.siriDropTitle": "Tai nghe đang kết nối lại",
+  "connect2.siriDropBody":
+    "Điều này xảy ra khi bạn bật hoặc tắt “Hey Siri”. Thay đổi đã được lưu và Studio sẽ tự kết nối lại.",
   "connect2.lostEarbuds": "Lấy cả hai tai nghe ra khỏi hộp sạc rồi kết nối lại.",
   "connect2.lostHeadset":
     "Kiểm tra xem tai nghe chụp tai đã bật nguồn và ở gần bạn chưa, rồi kết nối lại.",
