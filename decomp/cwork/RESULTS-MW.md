@@ -142,4 +142,59 @@ flight); otherwise the patch stays in the mw branch for the parent.
 
 ### SPIKE 2 — harness fuzzing: _(pending)_
 
-### SPIKE 3 — BSim propagation: _(pending)_
+### SPIKE 3 — BSim propagation: **REJECTED** (rule not met, measured)
+
+Artefacts: mw3-wt branch `mw3-spike`, commit 46c462946
+(`decomp/cwork/mw3/`: QueryBSim.java, query_results.jsonl,
+control_results.jsonl, mw3-results.json,
+mw3-verification-notes.md). The agent ended without a chat
+report; the verdict below is integrated by the coordinator from
+its committed artefacts, quoted as printed.
+
+Rule (pre-registered): proposals count only at similarity
+≥ 0.70; every proposal verified against the disassembly;
+**ADOPT iff verified precision ≥ 80% among ≥0.70 proposals AND
+≥ 8/30 verified identifications.**
+
+Measured, as printed in mw3-verification-notes.md:
+
+```
+proposals 0 verified 0 precision None yield 0/30
+```
+
+DB composition (commit 46c462946 message): BSim H2 DB
+(medium_32) over named census functions only — S865 668,
+S705 46, S605 48, boot 145 (907 program functions; 2 boot
+signature timeouts). Functions were created at census
+addresses (the Polypyus handling); signature generation is
+proven on both sides (DB listfuncs 670/48/50/146 lines vs
+program counts 668/46/48/145; query side signed all 30).
+
+Of the 30 sampled callees, exactly one returned any match at
+all (raw line, query_results.jsonl):
+
+```
+{"sample":"0x081fcd20","matches":[{"exe":"cm4_s865.bin","name":"alloc_struct_install_handlers","addr":"08240064","sim":0.16531074409372373,"signif":2.7395707582482114}, …]}
+```
+
+sim 0.165 — far below the 0.70 proposal threshold. The other
+29 returned empty match lists.
+
+Positive control (same query path, same DB): 34 S705 functions
+whose decided names also exist in the S865 registry — only
+1/34 returned any match (nvdm_cksum_section, its S865 twin at
+sim 1.0, raw in control_results.jsonl); 33/34 returned no
+matches at all, not even self-matches.
+
+**Verdict: REJECT.** Precision is undefined (0/0) and yield is
+0/30 against the ≥8 bar. The mechanism is measured, not a setup
+failure: BSim's P-code feature vectors return no nearest
+neighbours for this corpus — the functions are call-heavy and
+feature-sparse, so even known cross-model twins are
+vector-invisible (33/34 control misses). BSim joins BinDiff
+(KB) as evaluated-and-rejected for naming propagation on this
+firmware, for a different measured reason: KB's tool matched
+too loosely (operand-blind), BSim here matches effectively
+nothing. The 523-callee naming blockage stays with the
+ordinary naming programme (B3) and conversion of the 148.
+No names were assigned; no ledger/registry was touched.
