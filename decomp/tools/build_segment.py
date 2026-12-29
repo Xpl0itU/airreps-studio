@@ -629,6 +629,16 @@ RUST_OPT_MAP = {"-Os": "s", "-O2": "2", "-O1": "1", "-O0": "0"}
 # environment). Fail-closed: a contained entry is admissible only
 # on positive evidence (at least one site, every site inside the
 # span); no findable sites refuses, as does any outside site.
+#
+# Task MS-F extension: the victim set is EVERY census entry
+# strictly inside the audited span, of any form — converted,
+# asm/STAY, or no ledger row at all. MS-D singleton-convicted
+# 0x081d6a90, whose span overwrites two independent UNCONVERTED
+# stock functions (0x081d6b08, 0x081d6b70) the converted-only
+# victim set could not see. The discriminator stays entry
+# independence (reference sites), never span size: alternate
+# entries whose sites are all internal remain admissible.
+# Other Rust candidates stay excluded — guard A covers them.
 
 def _sext(v, bits):
     return v - (1 << bits) if v & (1 << (bits - 1)) else v
@@ -706,16 +716,15 @@ def reference_site_index(seg, base):
 
 def contained_entry_violations(entries, census, ledger, seg, base):
     """Inadmissible (entry, victim) pairs for the contained-entry
-    guard. A victim is a census entry strictly inside an accepted
-    Rust entry's audited span that carries its own ledger
-    conversion — a C-semantic/C-byte standing (an "asm" STAY row
-    is an adjudication, not a conversion; LO's victims are all
-    C-semantic residue entries) — and is not itself a Rust
-    candidate. A victim is admissible only if at least one
-    reference site exists in the stock image and every site lies
-    inside the span. Returns a list of
-    {"addr", "victim", "sites", "outside"} dicts (int addresses;
-    sites/outside are sorted site-address lists)."""
+    guard. A victim is ANY census entry strictly inside an
+    accepted Rust entry's audited span (Task MS-F: any form —
+    converted, asm/STAY, or no ledger row; the converted-only
+    set missed MS-D's unconverted victims), except a victim that
+    is itself a Rust candidate (guard A's remit). A victim is
+    admissible only if at least one reference site exists in the
+    stock image and every site lies inside the span. Returns a
+    list of {"addr", "victim", "sites", "outside"} dicts (int
+    addresses; sites/outside are sorted site-address lists)."""
     by_addr = {int(k, 16): row for k, row in ledger.items()}
     rust_cands = {a for a, row in by_addr.items()
                   if ((row.get("c_conversion") or {})
@@ -728,10 +737,7 @@ def contained_entry_violations(entries, census, ledger, seg, base):
         for v in census_addrs:
             if not lo < v < hi:
                 continue
-            cc = (by_addr.get(v) or {}).get("c_conversion")
-            if not cc or v in rust_cands:
-                continue
-            if not str(cc.get("form") or "").startswith("C-"):
+            if v in rust_cands:
                 continue
             pairs.append((e, v, lo, hi))
     if not pairs:
@@ -748,6 +754,18 @@ def contained_entry_violations(entries, census, ledger, seg, base):
     return out
 
 
+def standing_placement_refusal(row):
+    """True iff a ledger row carries a standing placement refusal
+    block (Task MS-F). Every recovery route (TRUNCATE today; any
+    future route must pass through this check) refuses such a
+    record outright: MS-A's TRUNCATE recovery re-placed the
+    LO-convicted 0x08339684 and MS-D convicted it again by
+    singleton — a standing refusal is a placement fact no
+    recovery may silently override."""
+    return ((row or {}).get("placement") or {}).get("status") \
+        == "refused"
+
+
 def truncate_proof(obj, entry, addr, G, work):
     """Task MS-A TRUNCATE proof for a contained-entry-refused port.
 
@@ -756,7 +774,11 @@ def truncate_proof(obj, entry, addr, G, work):
     an instruction boundary, no fallthrough reaches G, no branch
     from the head targets [G, S), no head literal-load targets
     >= G, no head literal word holds an address inside (G, S),
-    and no relocation site sits at >= G. Fail-closed: any doubt
+    and no relocation site sits at >= G. Task MS-F: the compiled
+    section must also contain no TBB/TBH — computed dispatch into
+    the tail cannot be enumerated by the branch-target analysis
+    (0x08339684's tail is TBB-reachable; MS-D convicted its
+    truncated placement by singleton). Fail-closed: any doubt
     returns None. On success returns the proof dict recorded in
     the build report."""
     objdump = str(P.TC_BIN / "arm-none-eabi-objdump")
@@ -802,6 +824,8 @@ def truncate_proof(obj, entry, addr, G, work):
                 or (mn == "mov" and ops.strip().startswith("pc"))
                 or (mn == "ldr" and ops.strip().startswith("pc")))
 
+    if any(mn in ("tbb", "tbh") for _, _, mn, _, _, _ in insns):
+        return None  # computed dispatch: tail reachability unprovable
     boundary = any(o == G for o, *_ in insns)
     if not boundary:
         return None
@@ -832,7 +856,8 @@ def truncate_proof(obj, entry, addr, G, work):
                      "boundary; no fallthrough into G; no head "
                      "branch target in [G,S); no head literal-load "
                      "target >= G; no head literal word into "
-                     "(G,S); no relocation site >= G"}
+                     "(G,S); no relocation site >= G; no TBB/TBH "
+                     "in the compiled section"}
 
 
 def rust_port_entries(work, subset=None):
@@ -1148,11 +1173,13 @@ def main():
         # entry's audited span — placement overwrites the
         # contained function's head bytes, and LO boot-convicted
         # five records of exactly that (RESULTS-LO §4.1–§4.5).
-        # A contained entry with its own ledger conversion is
-        # admissible only on positive evidence that every
-        # reference site in the stock image lies inside the span;
-        # no findable sites, or any site outside, refuses the
-        # container BY NAME.
+        # A contained census entry of any form (Task MS-F:
+        # converted, asm/STAY, or no ledger row — MS-D convicted
+        # an overshoot into unconverted entries) is admissible
+        # only on positive evidence that every reference site in
+        # the stock image lies inside the span; no findable
+        # sites, or any site outside, refuses the container
+        # BY NAME.
         cg_census = {f["address"]: f for f in
                      json.loads(P.CENSUS.read_text())["functions"]}
         cg_ledger = json.loads(P.LEDGER.read_text())
@@ -1177,19 +1204,24 @@ def main():
                 # guard as-is then admits it (no victim strictly
                 # inside the truncated span).
                 espan0 = e.get("audited_span") or e["span"]
+                # Task MS-F: G is set by the first victim of ANY
+                # form (the extended victim set), not the first
+                # converted victim — a truncated placement must
+                # leave stock bytes from the first contained
+                # census entry on, whatever its form.
                 all_victims = [
                     v for v in sorted(cg_census)
                     if e["addr"] < v < e["addr"] + espan0
-                    and (cg_ledger.get(f"{v:#010x}") or {}).get(
-                        "c_conversion")
                     and not str(((cg_ledger.get(f"{v:#010x}") or {})
                                  .get("c_conversion") or {})
-                                .get("source") or "").endswith(".rs")
-                    and str(((cg_ledger.get(f"{v:#010x}") or {})
-                             .get("c_conversion") or {})
-                            .get("form") or "").startswith("C-")]
+                                .get("source") or "").endswith(".rs")]
                 proof = None
-                if all_victims:
+                # Task MS-F recovery gate: a standing placement
+                # refusal on the ledger row blocks every recovery
+                # route, TRUNCATE included (MS-D §2).
+                recovery_blocked = standing_placement_refusal(
+                    cg_ledger.get(f"{e['addr']:#010x}"))
+                if all_victims and not recovery_blocked:
                     G = all_victims[0] - e["addr"]
                     proof = truncate_proof(e["obj"], e["entry"],
                                            e["addr"], G, work)
@@ -1233,10 +1265,14 @@ def main():
                             f"{hex(vio['victim'])} (referenced "
                             f"from outside the span at "
                             f"{hex(vio['outside'][0])}{extra})")
+                if recovery_blocked:
+                    parts.insert(0, "recovery blocked by standing "
+                                    "placement refusal on the "
+                                    "ledger row (Task MS-F)")
                 rust_report["refused"].append(
                     {"addr": hex(e["addr"]),
                      "reason": "contained-entry guard: audited "
-                               "span contains converted census "
+                               "span contains census "
                                "entry " + "; ".join(parts)})
                 rust_report["placed"] = [
                     x for x in rust_report["placed"]

@@ -17,12 +17,18 @@ any site outside the span, refuses.
 Three legs: (1) decoder unit checks on synthetic halfwords
 plus real instruction bytes whose targets objdump confirms;
 (2) guard verdicts on a synthetic image/ledger/census
-(admissible-inside, outside-site, no-sites, asm-STAY victim,
-no-ledger-row victim, Rust-candidate victim, span-boundary
-victims);
+(admissible-inside, outside-site, no-sites, Rust-candidate
+victim, span-boundary victims);
 (3) the five real LO-convicted records, with audited spans
 measured by compiling each port exactly as rust_port_entries
 does, against the real census/ledger/stock image.
+
+Task MS-F leg (4): the extended victim set (asm-STAY and
+no-ledger-row victims now refuse — leg 2's V4/V6 expectations
+are the MS-F ones), the real MS-D-convicted record 0x081d6a90
+refused with its two unconverted victims, the standing
+placement-refusal recovery gate, and the truncate proof's
+TBB/TBH refusal on a synthetic assembled object.
 Run: python3 test_lw.py (exit 0 = all pass).
 """
 import json
@@ -134,7 +140,12 @@ def t_synthetic():
     vios = bs.contained_entry_violations(
         entries, census, ledger, bytes(seg), base)
     got = {(v["addr"], v["victim"]) for v in vios}
-    want = {(0x1100, 0x1150), (0x1200, 0x1240), (0x1300, 0x1340)}
+    # Task MS-F: V4 (0x11C0, asm STAY) and V6 (0x11C8, no ledger
+    # row) inside 0x1180's span are victims now — both have an
+    # outside reference site, so both refuse their container.
+    # V5 (0x11D0, Rust candidate) stays excluded (guard A).
+    want = {(0x1100, 0x1150), (0x1200, 0x1240), (0x1300, 0x1340),
+            (0x1180, 0x11C0), (0x1180, 0x11C8)}
     check("synthetic violation set", got == want,
           f"got={sorted(hex(a) + '/' + hex(v) for a, v in got)}")
     by = {(v["addr"], v["victim"]): v for v in vios}
@@ -152,7 +163,10 @@ FIVE = {
     0x081D1138: {0x081D117C},
     0x081E4FC8: {0x081E50A0, 0x081E50AC},
     0x08339684: {0x0833979C},
-    0x081DE474: {0x081DE5B4},
+    # Task MS-F: 0x081de548/0x081de5c8 are asm-STAY census
+    # entries inside this span — victims under the extended
+    # set, inadmissible on their site evidence.
+    0x081DE474: {0x081DE5B4, 0x081DE548, 0x081DE5C8},
 }
 
 
@@ -225,10 +239,72 @@ def t_real():
                         for a, vs in got.items()}))
 
 
+# ---- leg 4: Task MS-F ----------------------------------------------
+def t_msf():
+    # Standing placement-refusal recovery gate.
+    check("standing refusal: refused block",
+          bs.standing_placement_refusal(
+              {"placement": {"status": "refused"}}) is True)
+    check("standing refusal: no block",
+          bs.standing_placement_refusal({}) is False)
+    check("standing refusal: other status",
+          bs.standing_placement_refusal(
+              {"placement": {"status": "placed"}}) is False)
+
+    # The real MS-D conviction: 0x081d6a90's audited span (286 B)
+    # contains the unconverted census entries 0x081d6b08 and
+    # 0x081d6b70; the extended guard must refuse it, naming both.
+    cfg = bs.MODELS["865"]
+    image = (bs.CORPUS / cfg["stock"]).read_bytes()
+    seg = image[cfg["app_raw"]:cfg["app_raw"] + cfg["seg_len"]]
+    census = {f["address"]: f for f in
+              json.loads(bs.P.CENSUS.read_text())["functions"]}
+    ledger = json.loads(bs.P.LEDGER.read_text())
+    work = Path(tempfile.mkdtemp(prefix="test_msf_"))
+    span = audited_span(0x081D6A90, ledger, work)
+    vios = bs.contained_entry_violations(
+        [{"addr": 0x081D6A90, "span": census[0x081D6A90]["size"],
+          "audited_span": span}], census, ledger, seg, bs.APP_BASE)
+    got = {v["victim"] for v in vios if v["addr"] == 0x081D6A90}
+    check("MS-D record 0x081d6a90 refused, unconverted victims",
+          {0x081D6B08, 0x081D6B70} <= got,
+          f"span={span} got={[hex(x) for x in sorted(got)]}")
+
+    # Truncate proof refuses a section containing TBB (computed
+    # dispatch into the tail is unprovable). Synthetic objects,
+    # G=8, all 32-bit instructions (the proof's objdump line
+    # parser does not match 16-bit insn lines): [0] nop.w ·
+    # [4] <4 B unconditional transfer ending at G, target 0
+    # (< G)> · [8] mov.w (tail). With a plain b.w as the
+    # transfer the proof PASSES (control — every other proof
+    # leg is satisfied); with tbb it must refuse, and the TBB
+    # check is the only difference.
+    as_exe = str(bs.P.TC_BIN / "arm-none-eabi-as")
+
+    def tbb_obj(name, transfer):
+        src = work / f"{name}.s"
+        src.write_text(
+            ".syntax unified\n.thumb\n"
+            f".section .text.{name},\"ax\",%progbits\n"
+            f".globl {name}\n.type {name},%function\n"
+            f"{name}:\n1: nop.w\n {transfer}\n mov.w r0, r0\n")
+        obj = work / f"{name}.o"
+        bs.run([as_exe, "-mcpu=cortex-m4", "-mthumb", str(src),
+                "-o", str(obj)])
+        return bs.truncate_proof(str(obj), name, 0x1000, 8,
+                                 str(work))
+
+    check("truncate proof control (b.w) passes",
+          tbb_obj("testctl", "b.w 1b") is not None)
+    check("truncate proof refuses TBB section",
+          tbb_obj("testtbb", "tbb [pc, r0]") is None)
+
+
 def main():
     t_decoder()
     t_synthetic()
     t_real()
+    t_msf()
     print(f"\n{'ALL PASS' if not FAILURES else 'FAILURES: ' + str(FAILURES)}")
     return 1 if FAILURES else 0
 
