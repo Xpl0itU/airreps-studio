@@ -1,0 +1,192 @@
+{
+ "task": "MU-MW s2 partial readjudicate",
+ "functions": [
+  {
+   "address": "0x081f1c20",
+   "size": 150,
+   "uncovered": [
+    "0x081f1c44",
+    "0x081f1c4a"
+   ],
+   "blocks_total": 7,
+   "blocks_covered": 5,
+   "comparable": 103,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081f1c20__081f1c20.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "origin": "Task HM"
+  },
+  {
+   "address": "0x08214454",
+   "size": 56,
+   "uncovered": [
+    "0x08214468",
+    "0x08214486"
+   ],
+   "blocks_total": 8,
+   "blocks_covered": 6,
+   "comparable": 63,
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08214454__08214454.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "origin": "Task GU"
+  },
+  {
+   "address": "0x08214490",
+   "size": 62,
+   "uncovered": [
+    "0x082144a6",
+    "0x082144c4"
+   ],
+   "blocks_total": 9,
+   "blocks_covered": 7,
+   "comparable": 131,
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08214490__08214490.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "origin": "Task GU"
+  },
+  {
+   "address": "0x08214508",
+   "size": 42,
+   "uncovered": [
+    "0x0821451c",
+    "0x0821452a"
+   ],
+   "blocks_total": 8,
+   "blocks_covered": 6,
+   "comparable": 63,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08214508__08214508.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "origin": "Task GU"
+  },
+  {
+   "address": "0x082390b0",
+   "size": 44,
+   "uncovered": [
+    "0x082390c4",
+    "0x082390d2"
+   ],
+   "blocks_total": 8,
+   "blocks_covered": 6,
+   "comparable": 63,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082390b0__082390b0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "origin": "Task GU"
+  },
+  {
+   "address": "0x0825d2d8",
+   "size": 50,
+   "uncovered": [
+    "0x0825d2f8",
+    "0x0825d2fa"
+   ],
+   "blocks_total": 9,
+   "blocks_covered": 7,
+   "comparable": 65,
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0825d2d8__0825d2d8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "origin": "Task GU"
+  },
+  {
+   "address": "0x082685dc",
+   "size": 166,
+   "uncovered": [
+    "0x08268636",
+    "0x08268660"
+   ],
+   "blocks_total": 19,
+   "blocks_covered": 17,
+   "comparable": 140,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082685dc__082685dc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "origin": "Task GW"
+  },
+  {
+   "address": "0x082915ec",
+   "size": 80,
+   "uncovered": [
+    "0x08291606",
+    "0x08291624"
+   ],
+   "blocks_total": 5,
+   "blocks_covered": 3,
+   "comparable": 88,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082915ec__082915ec.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "origin": "Task GW"
+  },
+  {
+   "address": "0x08339604",
+   "size": 38,
+   "uncovered": [
+    "0x08339610",
+    "0x0833961c"
+   ],
+   "blocks_total": 5,
+   "blocks_covered": 3,
+   "comparable": 35,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08339604__08339604.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "origin": "Task HB"
+  },
+  {
+   "address": "0x08356338",
+   "size": 74,
+   "uncovered": [
+    "0x08356346",
+    "0x0835637c"
+   ],
+   "blocks_total": 4,
+   "blocks_covered": 2,
+   "comparable": 103,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08356338__08356338.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "origin": "Task HM"
+  },
+  {
+   "address": "0x08357278",
+   "size": 150,
+   "uncovered": [
+    "0x0835729c",
+    "0x083572f6"
+   ],
+   "blocks_total": 11,
+   "blocks_covered": 9,
+   "comparable": 39,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08357278__08357278.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "origin": "Task HM"
+  }
+ ]
+}

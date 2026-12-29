@@ -1,0 +1,2087 @@
+{
+ "0x081d1d74": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_081d1d74__081d1d74.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 104,
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": [],
+   "gate_comparable": 103,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HB, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HB, restated by Task MU) completed by solved seed cases; 104 comparable cases (gate 103 + 1 seed), zero failures, coverage 3/3",
+   "source": "src/app/081d/app_fn_081d1d74.c"
+  }
+ },
+ "0x081d37ec": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_081d37ec__081d37ec.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 88,
+   "blocks_total": 5,
+   "blocks_covered": 3,
+   "blocks_uncovered": [
+    "0x081d3804",
+    "0x081d3810"
+   ],
+   "seed_target": "0x081d3804",
+   "seed_replay": "memory writes differ (['scratch'])",
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HB, via Task MU)",
+  "mumw_class": "fail",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "STAY asm: divergence (Z3 seed case, Task MU-MW) \u2014 solved seed reaches previously uncovered block 0x081d3804 and the candidate diverges there (memory writes differ (['scratch'])); defect look owed before any corpus growth can certify this record"
+  }
+ },
+ "0x081d3850": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_081d3850__081d3850.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 88,
+   "blocks_total": 5,
+   "blocks_covered": 3,
+   "blocks_uncovered": [
+    "0x081d3868",
+    "0x081d3872"
+   ],
+   "seed_target": "0x081d3868",
+   "seed_replay": "memory writes differ (['scratch'])",
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HB, via Task MU)",
+  "mumw_class": "fail",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "STAY asm: divergence (Z3 seed case, Task MU-MW) \u2014 solved seed reaches previously uncovered block 0x081d3868 and the candidate diverges there (memory writes differ (['scratch'])); defect look owed before any corpus growth can certify this record"
+  }
+ },
+ "0x081d5fac": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_081d5fac__081d5fac.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 139,
+   "blocks_total": 5,
+   "blocks_covered": 4,
+   "blocks_uncovered": [
+    "0x081d6132"
+   ],
+   "seed_target": "0x081d6132",
+   "seed_replay": "r0 differs",
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HB, via Task MU)",
+  "mumw_class": "fail",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "STAY asm: divergence (Z3 seed case, Task MU-MW) \u2014 solved seed reaches previously uncovered block 0x081d6132 and the candidate diverges there (r0 differs); defect look owed before any corpus growth can certify this record"
+  }
+ },
+ "0x081d9a8a": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_081d9a8a__081d9a8a.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 46,
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "blocks_uncovered": [],
+   "gate_comparable": 44,
+   "seed_cases": 2,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task GU, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 46 comparable cases (gate 44 + 2 seed), zero failures, coverage 4/4",
+   "source": "src/app/081d/app_fn_081d9a8a.c"
+  }
+ },
+ "0x081dea30": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_081dea30__081dea30.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 89,
+   "blocks_total": 13,
+   "blocks_covered": 13,
+   "blocks_uncovered": [],
+   "gate_comparable": 88,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HM, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HM, restated by Task MU) completed by solved seed cases; 89 comparable cases (gate 88 + 1 seed), zero failures, coverage 13/13",
+   "source": "src/app/081d/app_fn_081dea30.c"
+  }
+ },
+ "0x081e98a4": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_081e98a4__081e98a4.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 114,
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "blocks_uncovered": [],
+   "gate_comparable": 113,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task GU, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 114 comparable cases (gate 113 + 1 seed), zero failures, coverage 5/5",
+   "source": "src/app/081e/app_fn_081e98a4.c"
+  }
+ },
+ "0x081ea4a8": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_081ea4a8__081ea4a8.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 113,
+   "blocks_total": 10,
+   "blocks_covered": 10,
+   "blocks_uncovered": [],
+   "gate_comparable": 112,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HM, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HM, restated by Task MU) completed by solved seed cases; 113 comparable cases (gate 112 + 1 seed), zero failures, coverage 10/10",
+   "source": "src/app/081e/app_fn_081ea4a8.c"
+  }
+ },
+ "0x081ed13c": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_081ed13c__081ed13c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 36,
+   "blocks_total": 6,
+   "blocks_covered": 6,
+   "blocks_uncovered": [],
+   "gate_comparable": 35,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HB, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HB, restated by Task MU) completed by solved seed cases; 36 comparable cases (gate 35 + 1 seed), zero failures, coverage 6/6",
+   "source": "src/app/081e/app_fn_081ed13c.c"
+  }
+ },
+ "0x081ed15c": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_081ed15c__081ed15c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 36,
+   "blocks_total": 7,
+   "blocks_covered": 7,
+   "blocks_uncovered": [],
+   "gate_comparable": 35,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HB, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HB, restated by Task MU) completed by solved seed cases; 36 comparable cases (gate 35 + 1 seed), zero failures, coverage 7/7",
+   "source": "src/app/081e/app_fn_081ed15c.c"
+  }
+ },
+ "0x081f1c20": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_081f1c20__081f1c20.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 103,
+   "blocks_total": 7,
+   "blocks_covered": 5,
+   "blocks_uncovered": [
+    "0x081f1c44",
+    "0x081f1c4a"
+   ],
+   "seed_target": "0x081f1c44",
+   "seed_replay": "r0 differs",
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HM, via Task MU)",
+  "mumw_class": "fail",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "STAY asm: divergence (Z3 seed case, Task MU-MW) \u2014 solved seed reaches previously uncovered block 0x081f1c44 and the candidate diverges there (r0 differs); defect look owed before any corpus growth can certify this record"
+  }
+ },
+ "0x081f826c": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_081f826c__081f826c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 80,
+   "blocks_total": 6,
+   "blocks_covered": 6,
+   "blocks_uncovered": [],
+   "gate_comparable": 79,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task GU, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 80 comparable cases (gate 79 + 1 seed), zero failures, coverage 6/6",
+   "source": "src/app/081f/app_fn_081f826c.c"
+  }
+ },
+ "0x081fce0c": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_081fce0c__081fce0c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 114,
+   "blocks_total": 7,
+   "blocks_covered": 7,
+   "blocks_uncovered": [],
+   "gate_comparable": 112,
+   "seed_cases": 2,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HM, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HM, restated by Task MU) completed by solved seed cases; 114 comparable cases (gate 112 + 2 seed), zero failures, coverage 7/7",
+   "source": "src/app/081f/app_fn_081fce0c.c"
+  }
+ },
+ "0x0820f3f0": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_0820f3f0__0820f3f0.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 81,
+   "blocks_total": 8,
+   "blocks_covered": 8,
+   "blocks_uncovered": [],
+   "gate_comparable": 80,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task GU, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 81 comparable cases (gate 80 + 1 seed), zero failures, coverage 8/8",
+   "source": "src/app/0820/app_fn_0820f3f0.c"
+  }
+ },
+ "0x0821302c": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_0821302c__0821302c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 58,
+   "blocks_total": 8,
+   "blocks_covered": 8,
+   "blocks_uncovered": [],
+   "gate_comparable": 56,
+   "seed_cases": 2,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task GU, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 58 comparable cases (gate 56 + 2 seed), zero failures, coverage 8/8",
+   "source": "src/app/0821/app_fn_0821302c.c"
+  }
+ },
+ "0x08214454": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_08214454__08214454.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 65,
+   "blocks_total": 8,
+   "blocks_covered": 7,
+   "blocks_uncovered": [
+    "0x08214486"
+   ],
+   "gate_comparable": 63,
+   "seed_cases": 2,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task GU, via Task MU)",
+  "mumw_class": "improved",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "STAY asm: coverage-partial (formed chain + Z3 seed cases, Task MU-MW) \u2014 65 comparable cases, zero failures, coverage 7/8 (uncovered ['0x08214486']); seed case(s) exercised 1 further block(s)"
+  }
+ },
+ "0x08214490": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_08214490__08214490.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 133,
+   "blocks_total": 9,
+   "blocks_covered": 8,
+   "blocks_uncovered": [
+    "0x082144c4"
+   ],
+   "gate_comparable": 131,
+   "seed_cases": 2,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task GU, via Task MU)",
+  "mumw_class": "improved",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "STAY asm: coverage-partial (formed chain + Z3 seed cases, Task MU-MW) \u2014 133 comparable cases, zero failures, coverage 8/9 (uncovered ['0x082144c4']); seed case(s) exercised 1 further block(s)"
+  }
+ },
+ "0x08214508": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_08214508__08214508.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 64,
+   "blocks_total": 8,
+   "blocks_covered": 7,
+   "blocks_uncovered": [
+    "0x0821452a"
+   ],
+   "gate_comparable": 63,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task GU, via Task MU)",
+  "mumw_class": "improved",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "STAY asm: coverage-partial (formed chain + Z3 seed cases, Task MU-MW) \u2014 64 comparable cases, zero failures, coverage 7/8 (uncovered ['0x0821452a']); seed case(s) exercised 1 further block(s)"
+  }
+ },
+ "0x08214604": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_08214604__08214604.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 113,
+   "blocks_total": 8,
+   "blocks_covered": 8,
+   "blocks_uncovered": [],
+   "gate_comparable": 112,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HM, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HM, restated by Task MU) completed by solved seed cases; 113 comparable cases (gate 112 + 1 seed), zero failures, coverage 8/8",
+   "source": "src/app/0821/app_fn_08214604.c"
+  }
+ },
+ "0x0821c144": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_0821c144__0821c144.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 81,
+   "blocks_total": 6,
+   "blocks_covered": 6,
+   "blocks_uncovered": [],
+   "gate_comparable": 79,
+   "seed_cases": 2,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HM, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HM, restated by Task MU) completed by solved seed cases; 81 comparable cases (gate 79 + 2 seed), zero failures, coverage 6/6",
+   "source": "src/app/0821/app_fn_0821c144.c"
+  }
+ },
+ "0x0821c55c": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_0821c55c__0821c55c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 104,
+   "blocks_total": 7,
+   "blocks_covered": 7,
+   "blocks_uncovered": [],
+   "gate_comparable": 103,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HM, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HM, restated by Task MU) completed by solved seed cases; 104 comparable cases (gate 103 + 1 seed), zero failures, coverage 7/7",
+   "source": "src/app/0821/app_fn_0821c55c.c"
+  }
+ },
+ "0x0822ada0": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_0822ada0__0822ada0.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 36,
+   "blocks_total": 6,
+   "blocks_covered": 6,
+   "blocks_uncovered": [],
+   "gate_comparable": 35,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HB, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HB, restated by Task MU) completed by solved seed cases; 36 comparable cases (gate 35 + 1 seed), zero failures, coverage 6/6",
+   "source": "src/app/0822/app_fn_0822ada0.c"
+  }
+ },
+ "0x08230bf4": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_08230bf4__08230bf4.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 30,
+   "blocks_total": 8,
+   "blocks_covered": 8,
+   "blocks_uncovered": [],
+   "gate_comparable": 29,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task GW, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GW, restated by Task MU) completed by solved seed cases; 30 comparable cases (gate 29 + 1 seed), zero failures, coverage 8/8",
+   "source": "src/app/0823/app_fn_08230bf4.c"
+  }
+ },
+ "0x08237d64": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_08237d64__08237d64.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 103,
+   "blocks_total": 8,
+   "blocks_covered": 6,
+   "blocks_uncovered": [
+    "0x08237d98",
+    "0x08237dae"
+   ],
+   "seed_target": "0x08237d98",
+   "seed_replay": "r0 differs",
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HB, via Task MU)",
+  "mumw_class": "fail",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "STAY asm: divergence (Z3 seed case, Task MU-MW) \u2014 solved seed reaches previously uncovered block 0x08237d98 and the candidate diverges there (r0 differs); defect look owed before any corpus growth can certify this record"
+  }
+ },
+ "0x082390b0": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_082390b0__082390b0.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 64,
+   "blocks_total": 8,
+   "blocks_covered": 7,
+   "blocks_uncovered": [
+    "0x082390d2"
+   ],
+   "gate_comparable": 63,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task GU, via Task MU)",
+  "mumw_class": "improved",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "STAY asm: coverage-partial (formed chain + Z3 seed cases, Task MU-MW) \u2014 64 comparable cases, zero failures, coverage 7/8 (uncovered ['0x082390d2']); seed case(s) exercised 1 further block(s)"
+  }
+ },
+ "0x082408dc": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_082408dc__082408dc.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 54,
+   "blocks_total": 6,
+   "blocks_covered": 6,
+   "blocks_uncovered": [],
+   "gate_comparable": 53,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task GU, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 54 comparable cases (gate 53 + 1 seed), zero failures, coverage 6/6",
+   "source": "src/app/0824/app_fn_082408dc.c"
+  }
+ },
+ "0x08251b70": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_08251b70__08251b70.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 113,
+   "blocks_total": 8,
+   "blocks_covered": 8,
+   "blocks_uncovered": [],
+   "gate_comparable": 112,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task GU, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 113 comparable cases (gate 112 + 1 seed), zero failures, coverage 8/8",
+   "source": "src/app/0825/app_fn_08251b70.c"
+  }
+ },
+ "0x0825d2d8": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_0825d2d8__0825d2d8.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 66,
+   "blocks_total": 9,
+   "blocks_covered": 8,
+   "blocks_uncovered": [
+    "0x0825d2fa"
+   ],
+   "gate_comparable": 65,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task GU, via Task MU)",
+  "mumw_class": "improved",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "STAY asm: coverage-partial (formed chain + Z3 seed cases, Task MU-MW) \u2014 66 comparable cases, zero failures, coverage 8/9 (uncovered ['0x0825d2fa']); seed case(s) exercised 1 further block(s)"
+  }
+ },
+ "0x08260764": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_08260764__08260764.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 114,
+   "blocks_total": 7,
+   "blocks_covered": 7,
+   "blocks_uncovered": [],
+   "gate_comparable": 113,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task GU, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 114 comparable cases (gate 113 + 1 seed), zero failures, coverage 7/7",
+   "source": "src/app/0826/app_fn_08260764.c"
+  }
+ },
+ "0x08267bdc": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_08267bdc__08267bdc.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 104,
+   "blocks_total": 17,
+   "blocks_covered": 17,
+   "blocks_uncovered": [],
+   "gate_comparable": 103,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task GU, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 104 comparable cases (gate 103 + 1 seed), zero failures, coverage 17/17",
+   "source": "src/app/0826/app_fn_08267bdc.c"
+  }
+ },
+ "0x082685dc": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_082685dc__082685dc.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 141,
+   "blocks_total": 19,
+   "blocks_covered": 18,
+   "blocks_uncovered": [
+    "0x08268660"
+   ],
+   "gate_comparable": 140,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task GW, via Task MU)",
+  "mumw_class": "improved",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "STAY asm: coverage-partial (formed chain + Z3 seed cases, Task MU-MW) \u2014 141 comparable cases, zero failures, coverage 18/19 (uncovered ['0x08268660']); seed case(s) exercised 1 further block(s)"
+  }
+ },
+ "0x0826b964": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_0826b964__0826b964.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 104,
+   "blocks_total": 9,
+   "blocks_covered": 9,
+   "blocks_uncovered": [],
+   "gate_comparable": 103,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task GX, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GX, restated by Task MU) completed by solved seed cases; 104 comparable cases (gate 103 + 1 seed), zero failures, coverage 9/9",
+   "source": "src/app/0826/app_fn_0826b964.c"
+  }
+ },
+ "0x0826f674": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_0826f674__0826f674.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 47,
+   "blocks_total": 7,
+   "blocks_covered": 7,
+   "blocks_uncovered": [],
+   "gate_comparable": 46,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task GU, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 47 comparable cases (gate 46 + 1 seed), zero failures, coverage 7/7",
+   "source": "src/app/0826/app_fn_0826f674.c"
+  }
+ },
+ "0x082710b8": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_082710b8__082710b8.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 104,
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "blocks_uncovered": [],
+   "gate_comparable": 103,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task GU, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 104 comparable cases (gate 103 + 1 seed), zero failures, coverage 4/4",
+   "source": "src/app/0827/app_fn_082710b8.c"
+  }
+ },
+ "0x0827b7fc": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_0827b7fc__0827b7fc.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 113,
+   "blocks_total": 7,
+   "blocks_covered": 7,
+   "blocks_uncovered": [],
+   "gate_comparable": 112,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HM, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HM, restated by Task MU) completed by solved seed cases; 113 comparable cases (gate 112 + 1 seed), zero failures, coverage 7/7",
+   "source": "src/app/0827/app_fn_0827b7fc.c"
+  }
+ },
+ "0x08281c58": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_08281c58__08281c58.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 29,
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "blocks_uncovered": [],
+   "gate_comparable": 28,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task GU, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 29 comparable cases (gate 28 + 1 seed), zero failures, coverage 4/4",
+   "source": "src/app/0828/app_fn_08281c58.c"
+  }
+ },
+ "0x08282bac": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_08282bac__08282bac.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 104,
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "blocks_uncovered": [],
+   "gate_comparable": 103,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HM, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HM, restated by Task MU) completed by solved seed cases; 104 comparable cases (gate 103 + 1 seed), zero failures, coverage 5/5",
+   "source": "src/app/0828/app_fn_08282bac.c"
+  }
+ },
+ "0x082866ac": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_082866ac__082866ac.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 81,
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "blocks_uncovered": [],
+   "gate_comparable": 80,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task GU, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 81 comparable cases (gate 80 + 1 seed), zero failures, coverage 5/5",
+   "source": "src/app/0828/app_fn_082866ac.c"
+  }
+ },
+ "0x08286df6": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_08286df6__08286df6.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 36,
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "blocks_uncovered": [],
+   "gate_comparable": 35,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HB, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HB, restated by Task MU) completed by solved seed cases; 36 comparable cases (gate 35 + 1 seed), zero failures, coverage 3/3",
+   "source": "src/app/0828/app_fn_08286df6.c"
+  }
+ },
+ "0x0828791c": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_0828791c__0828791c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 57,
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "blocks_uncovered": [],
+   "gate_comparable": 56,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task GU, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 57 comparable cases (gate 56 + 1 seed), zero failures, coverage 5/5",
+   "source": "src/app/0828/app_fn_0828791c.c"
+  }
+ },
+ "0x082915ec": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_082915ec__082915ec.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 89,
+   "blocks_total": 5,
+   "blocks_covered": 4,
+   "blocks_uncovered": [
+    "0x08291624"
+   ],
+   "gate_comparable": 88,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task GW, via Task MU)",
+  "mumw_class": "improved",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "STAY asm: coverage-partial (formed chain + Z3 seed cases, Task MU-MW) \u2014 89 comparable cases, zero failures, coverage 4/5 (uncovered ['0x08291624']); seed case(s) exercised 1 further block(s)"
+  }
+ },
+ "0x0829bd40": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_0829bd40__0829bd40.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 30,
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "blocks_uncovered": [],
+   "gate_comparable": 28,
+   "seed_cases": 2,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HM, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HM, restated by Task MU) completed by solved seed cases; 30 comparable cases (gate 28 + 2 seed), zero failures, coverage 4/4",
+   "source": "src/app/0829/app_fn_0829bd40.c"
+  }
+ },
+ "0x082a6f4c": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_082a6f4c__082a6f4c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 39,
+   "blocks_total": 9,
+   "blocks_covered": 9,
+   "blocks_uncovered": [],
+   "gate_comparable": 38,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task GU, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 39 comparable cases (gate 38 + 1 seed), zero failures, coverage 9/9",
+   "source": "src/app/082a/app_fn_082a6f4c.c"
+  }
+ },
+ "0x082af18c": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_082af18c__082af18c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 89,
+   "blocks_total": 14,
+   "blocks_covered": 14,
+   "blocks_uncovered": [],
+   "gate_comparable": 88,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HB, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HB, restated by Task MU) completed by solved seed cases; 89 comparable cases (gate 88 + 1 seed), zero failures, coverage 14/14",
+   "source": "src/app/082a/app_fn_082af18c.c"
+  }
+ },
+ "0x082b7a68": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_082b7a68__082b7a68.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 55,
+   "blocks_total": 6,
+   "blocks_covered": 6,
+   "blocks_uncovered": [],
+   "gate_comparable": 54,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task GU, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 55 comparable cases (gate 54 + 1 seed), zero failures, coverage 6/6",
+   "source": "src/app/082b/app_fn_082b7a68.c"
+  }
+ },
+ "0x082d4db0": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_082d4db0__082d4db0.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 113,
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "blocks_uncovered": [],
+   "gate_comparable": 112,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HB, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HB, restated by Task MU) completed by solved seed cases; 113 comparable cases (gate 112 + 1 seed), zero failures, coverage 5/5",
+   "source": "src/app/082d/app_fn_082d4db0.c"
+  }
+ },
+ "0x082e2618": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_082e2618__082e2618.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 83,
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "blocks_uncovered": [],
+   "gate_comparable": 82,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task GU, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 83 comparable cases (gate 82 + 1 seed), zero failures, coverage 4/4",
+   "source": "src/app/082e/app_fn_082e2618.c"
+  }
+ },
+ "0x082eb220": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/hm-gen4/sim/fn_082eb220__082eb220.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 24,
+   "blocks_total": 4,
+   "blocks_covered": 3,
+   "blocks_uncovered": [
+    "0x082eb234"
+   ],
+   "seed_target": "0x082eb234",
+   "seed_replay": "r0 differs",
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HM, via Task MU)",
+  "mumw_class": "fail",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "STAY asm: divergence (Z3 seed case, Task MU-MW) \u2014 solved seed reaches previously uncovered block 0x082eb234 and the candidate diverges there (r0 differs); defect look owed before any corpus growth can certify this record"
+  }
+ },
+ "0x082fd7cc": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_082fd7cc__082fd7cc.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 73,
+   "blocks_total": 14,
+   "blocks_covered": 14,
+   "blocks_uncovered": [],
+   "gate_comparable": 71,
+   "seed_cases": 2,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HM, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HM, restated by Task MU) completed by solved seed cases; 73 comparable cases (gate 71 + 2 seed), zero failures, coverage 14/14",
+   "source": "src/app/082f/app_fn_082fd7cc.c"
+  }
+ },
+ "0x08339604": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_08339604__08339604.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 36,
+   "blocks_total": 5,
+   "blocks_covered": 4,
+   "blocks_uncovered": [
+    "0x0833961c"
+   ],
+   "gate_comparable": 35,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HB, via Task MU)",
+  "mumw_class": "improved",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "STAY asm: coverage-partial (formed chain + Z3 seed cases, Task MU-MW) \u2014 36 comparable cases, zero failures, coverage 4/5 (uncovered ['0x0833961c']); seed case(s) exercised 1 further block(s)"
+  }
+ },
+ "0x0833a564": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_0833a564__0833a564.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 57,
+   "blocks_total": 7,
+   "blocks_covered": 7,
+   "blocks_uncovered": [],
+   "gate_comparable": 56,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HB, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HB, restated by Task MU) completed by solved seed cases; 57 comparable cases (gate 56 + 1 seed), zero failures, coverage 7/7",
+   "source": "src/app/0833/app_fn_0833a564.c"
+  }
+ },
+ "0x0833b21c": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_0833b21c__0833b21c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 46,
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "blocks_uncovered": [],
+   "gate_comparable": 45,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HB, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HB, restated by Task MU) completed by solved seed cases; 46 comparable cases (gate 45 + 1 seed), zero failures, coverage 4/4",
+   "source": "src/app/0833/app_fn_0833b21c.c"
+  }
+ },
+ "0x08346fa8": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_08346fa8__08346fa8.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 38,
+   "blocks_total": 8,
+   "blocks_covered": 8,
+   "blocks_uncovered": [],
+   "gate_comparable": 37,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HB, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HB, restated by Task MU) completed by solved seed cases; 38 comparable cases (gate 37 + 1 seed), zero failures, coverage 8/8",
+   "source": "src/app/0834/app_fn_08346fa8.c"
+  }
+ },
+ "0x08348960": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_08348960__08348960.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 52,
+   "blocks_total": 15,
+   "blocks_covered": 15,
+   "blocks_uncovered": [],
+   "gate_comparable": 51,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HM, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HM, restated by Task MU) completed by solved seed cases; 52 comparable cases (gate 51 + 1 seed), zero failures, coverage 15/15",
+   "source": "src/app/0834/app_fn_08348960.c"
+  }
+ },
+ "0x0834ae10": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_0834ae10__0834ae10.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 23,
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "blocks_uncovered": [],
+   "gate_comparable": 21,
+   "seed_cases": 2,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HM, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HM, restated by Task MU) completed by solved seed cases; 23 comparable cases (gate 21 + 2 seed), zero failures, coverage 5/5",
+   "source": "src/app/0834/app_fn_0834ae10.c"
+  }
+ },
+ "0x0834bb04": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_0834bb04__0834bb04.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 36,
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "blocks_uncovered": [],
+   "gate_comparable": 35,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HB, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HB, restated by Task MU) completed by solved seed cases; 36 comparable cases (gate 35 + 1 seed), zero failures, coverage 5/5",
+   "source": "src/app/0834/app_fn_0834bb04.c"
+  }
+ },
+ "0x083531d0": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_083531d0__083531d0.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 55,
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "blocks_uncovered": [],
+   "gate_comparable": 53,
+   "seed_cases": 2,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HM, via Task MU)",
+  "mumw_class": "converted",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HM, restated by Task MU) completed by solved seed cases; 55 comparable cases (gate 53 + 2 seed), zero failures, coverage 5/5",
+   "source": "src/app/0835/app_fn_083531d0.c"
+  }
+ },
+ "0x08356338": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_08356338__08356338.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 104,
+   "blocks_total": 4,
+   "blocks_covered": 3,
+   "blocks_uncovered": [
+    "0x0835637c"
+   ],
+   "gate_comparable": 103,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HM, via Task MU)",
+  "mumw_class": "improved",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "STAY asm: coverage-partial (formed chain + Z3 seed cases, Task MU-MW) \u2014 104 comparable cases, zero failures, coverage 3/4 (uncovered ['0x0835637c']); seed case(s) exercised 1 further block(s)"
+  }
+ },
+ "0x08357278": {
+  "task": "MU-MW",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_08357278__08357278.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 40,
+   "blocks_total": 11,
+   "blocks_covered": 10,
+   "blocks_uncovered": [
+    "0x083572f6"
+   ],
+   "gate_comparable": 39,
+   "seed_cases": 1,
+   "mumw_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon v2 (admitted, gv_admit parity 8/8 + fail probe 36/0; LN cross-validation digit-exact); no Python adjudication (maintainer directive 2026-12-25)",
+    "solver": "Z3 guard-condition solving over the record's modelled path condition (mw1_solve pattern; generic symbolic execution in tools/mumw_solve.py for Stages 1-2, hand models in mw1_solve.py for Stage 0)"
+   }
+  },
+  "mumw_origin": "Task MU-MW (standing: Task HM, via Task MU)",
+  "mumw_class": "improved",
+  "c_conversion": {
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "STAY asm: coverage-partial (formed chain + Z3 seed cases, Task MU-MW) \u2014 40 comparable cases, zero failures, coverage 10/11 (uncovered ['0x083572f6']); seed case(s) exercised 1 further block(s)"
+  }
+ }
+}

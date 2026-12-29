@@ -7591,10 +7591,11 @@
  "0x081d1d74": {
   "address": 136125812,
   "c_conversion": {
-   "by": "Task MU",
+   "by": "Task MU-MW",
    "date": "2026-12-29",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 103 comparable cases, zero failures, coverage 2/3 (uncovered ['0x081d1dee']); joint steering drew 0 case(s)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HB, restated by Task MU) completed by solved seed cases; 104 comparable cases (gate 103 + 1 seed), zero failures, coverage 3/3",
+   "source": "src/app/081d/app_fn_081d1d74.c"
   },
   "caller_count": 1,
   "calls": [
@@ -8374,10 +8375,10 @@
  "0x081d37ec": {
   "address": 136132588,
   "c_conversion": {
-   "by": "Task MU",
+   "by": "Task MU-MW",
    "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 88 comparable cases, zero failures, coverage 3/5 (uncovered ['0x081d3804', '0x081d3810']); joint steering drew 0 case(s)"
+   "reason": "STAY asm: divergence (Z3 seed case, Task MU-MW) \u2014 solved seed reaches previously uncovered block 0x081d3804 and the candidate diverges there (memory writes differ (['scratch'])); defect look owed before any corpus growth can certify this record"
   },
   "caller_count": 1,
   "calls": [
@@ -8397,10 +8398,10 @@
  "0x081d3850": {
   "address": 136132688,
   "c_conversion": {
-   "by": "Task MU",
+   "by": "Task MU-MW",
    "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 88 comparable cases, zero failures, coverage 3/5 (uncovered ['0x081d3868', '0x081d3872']); joint steering drew 0 case(s)"
+   "reason": "STAY asm: divergence (Z3 seed case, Task MU-MW) \u2014 solved seed reaches previously uncovered block 0x081d3868 and the candidate diverges there (memory writes differ (['scratch'])); defect look owed before any corpus growth can certify this record"
   },
   "caller_count": 1,
   "calls": [
@@ -10018,10 +10019,10 @@
  "0x081d5fac": {
   "address": 136142764,
   "c_conversion": {
-   "by": "Task MU",
+   "by": "Task MU-MW",
    "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 139 comparable cases, zero failures, coverage 4/5 (uncovered ['0x081d6132']); joint steering drew 0 case(s)"
+   "reason": "STAY asm: divergence (Z3 seed case, Task MU-MW) \u2014 solved seed reaches previously uncovered block 0x081d6132 and the candidate diverges there (r0 differs); defect look owed before any corpus growth can certify this record"
   },
   "caller_count": 1,
   "calls": [
@@ -12393,10 +12394,11 @@
  "0x081d9a8a": {
   "address": 136157834,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 44 comparable cases, zero failures, coverage 2/4 (uncovered 0x081d9aaa, 0x081d9aac); joint steering drew 2 case(s)"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 46 comparable cases (gate 44 + 2 seed), zero failures, coverage 4/4",
+   "source": "src/app/081d/app_fn_081d9a8a.c"
   },
   "caller_count": 1,
   "calls": [
@@ -17235,10 +17237,11 @@
  "0x081dea30": {
   "address": 136178224,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 88 comparable, blocks 12/13"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HM, restated by Task MU) completed by solved seed cases; 89 comparable cases (gate 88 + 1 seed), zero failures, coverage 13/13",
+   "source": "src/app/081d/app_fn_081dea30.c"
   },
   "caller_count": 1,
   "calls": [
@@ -25952,10 +25955,11 @@
  "0x081e98a4": {
   "address": 136222884,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 113 comparable cases, zero failures, coverage 4/5 (uncovered 0x081e98bc); joint steering drew 1 case(s)"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 114 comparable cases (gate 113 + 1 seed), zero failures, coverage 5/5",
+   "source": "src/app/081e/app_fn_081e98a4.c"
   },
   "caller_count": 1,
   "calls": [
@@ -26565,10 +26569,11 @@
  "0x081ea4a8": {
   "address": 136225960,
   "c_conversion": {
-   "by": "Task MU",
+   "by": "Task MU-MW",
    "date": "2026-12-29",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 112 comparable cases, zero failures, coverage 9/10 (uncovered ['0x081ea4d6']); joint steering drew 0 case(s)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HM, restated by Task MU) completed by solved seed cases; 113 comparable cases (gate 112 + 1 seed), zero failures, coverage 10/10",
+   "source": "src/app/081e/app_fn_081ea4a8.c"
   },
   "caller_count": 1,
   "calls": [
@@ -29092,10 +29097,11 @@
  "0x081ed13c": {
   "address": 136237372,
   "c_conversion": {
-   "by": "Task MU",
+   "by": "Task MU-MW",
    "date": "2026-12-29",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 35 comparable cases, zero failures, coverage 5/6 (uncovered ['0x081ed14a']); joint steering drew 0 case(s)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HB, restated by Task MU) completed by solved seed cases; 36 comparable cases (gate 35 + 1 seed), zero failures, coverage 6/6",
+   "source": "src/app/081e/app_fn_081ed13c.c"
   },
   "caller_count": 1,
   "calls": [
@@ -29114,10 +29120,11 @@
  "0x081ed15c": {
   "address": 136237404,
   "c_conversion": {
-   "by": "Task MU",
+   "by": "Task MU-MW",
    "date": "2026-12-29",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 35 comparable cases, zero failures, coverage 6/7 (uncovered ['0x081ed16a']); joint steering drew 0 case(s)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HB, restated by Task MU) completed by solved seed cases; 36 comparable cases (gate 35 + 1 seed), zero failures, coverage 7/7",
+   "source": "src/app/081e/app_fn_081ed15c.c"
   },
   "caller_count": 1,
   "calls": [
@@ -32414,10 +32421,10 @@
  "0x081f1c20": {
   "address": 136256544,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 103 comparable, blocks 5/7"
+   "reason": "STAY asm: divergence (Z3 seed case, Task MU-MW) \u2014 solved seed reaches previously uncovered block 0x081f1c44 and the candidate diverges there (r0 differs); defect look owed before any corpus growth can certify this record"
   },
   "caller_count": 1,
   "calls": [
@@ -37101,10 +37108,11 @@
  "0x081f826c": {
   "address": 136282732,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 79 comparable cases, zero failures, coverage 5/6 (uncovered 0x081f829e); joint steering drew 1 case(s)"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 80 comparable cases (gate 79 + 1 seed), zero failures, coverage 6/6",
+   "source": "src/app/081f/app_fn_081f826c.c"
   },
   "caller_count": 0,
   "calls": [
@@ -41130,10 +41138,11 @@
  "0x081fce0c": {
   "address": 136302092,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 112 comparable, blocks 5/7"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HM, restated by Task MU) completed by solved seed cases; 114 comparable cases (gate 112 + 2 seed), zero failures, coverage 7/7",
+   "source": "src/app/081f/app_fn_081fce0c.c"
   },
   "caller_count": 1,
   "calls": [
@@ -55009,10 +55018,11 @@
  "0x0820f3f0": {
   "address": 136377328,
   "c_conversion": {
-   "by": "Task MU",
+   "by": "Task MU-MW",
    "date": "2026-12-29",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 80 comparable cases, zero failures, coverage 7/8 (uncovered ['0x0820f410']); joint steering drew 1 case(s)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 81 comparable cases (gate 80 + 1 seed), zero failures, coverage 8/8",
+   "source": "src/app/0820/app_fn_0820f3f0.c"
   },
   "caller_count": 1,
   "calls": [
@@ -57659,10 +57669,11 @@
  "0x0821302c": {
   "address": 136392748,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 56 comparable cases, zero failures, coverage 6/8 (uncovered 0x0821304a, 0x08213056); joint steering drew 1 case(s)"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 58 comparable cases (gate 56 + 2 seed), zero failures, coverage 8/8",
+   "source": "src/app/0821/app_fn_0821302c.c"
   },
   "caller_count": 0,
   "calls": [
@@ -58481,10 +58492,10 @@
  "0x08214454": {
   "address": 136397908,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 63 comparable cases, zero failures, coverage 6/8 (uncovered 0x08214468, 0x08214486); joint steering drew 1 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain + Z3 seed cases, Task MU-MW) \u2014 65 comparable cases, zero failures, coverage 7/8 (uncovered ['0x08214486']); seed case(s) exercised 1 further block(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -58502,10 +58513,10 @@
  "0x08214490": {
   "address": 136397968,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 131 comparable cases, zero failures, coverage 7/9 (uncovered 0x082144a6, 0x082144c4); joint steering drew 1 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain + Z3 seed cases, Task MU-MW) \u2014 133 comparable cases, zero failures, coverage 8/9 (uncovered ['0x082144c4']); seed case(s) exercised 1 further block(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -58545,10 +58556,10 @@
  "0x08214508": {
   "address": 136398088,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 63 comparable cases, zero failures, coverage 6/8 (uncovered 0x0821451c, 0x0821452a); joint steering drew 1 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain + Z3 seed cases, Task MU-MW) \u2014 64 comparable cases, zero failures, coverage 7/8 (uncovered ['0x0821452a']); seed case(s) exercised 1 further block(s)"
   },
   "caller_count": 1,
   "calls": [],
@@ -58616,10 +58627,11 @@
  "0x08214604": {
   "address": 136398340,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 112 comparable, blocks 7/8"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HM, restated by Task MU) completed by solved seed cases; 113 comparable cases (gate 112 + 1 seed), zero failures, coverage 8/8",
+   "source": "src/app/0821/app_fn_08214604.c"
   },
   "caller_count": 1,
   "calls": [
@@ -63892,10 +63904,11 @@
  "0x0821c144": {
   "address": 136429892,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 79 comparable, blocks 4/6"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HM, restated by Task MU) completed by solved seed cases; 81 comparable cases (gate 79 + 2 seed), zero failures, coverage 6/6",
+   "source": "src/app/0821/app_fn_0821c144.c"
   },
   "caller_count": 0,
   "calls": [
@@ -64088,10 +64101,11 @@
  "0x0821c55c": {
   "address": 136430940,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 103 comparable, blocks 6/7"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HM, restated by Task MU) completed by solved seed cases; 104 comparable cases (gate 103 + 1 seed), zero failures, coverage 7/7",
+   "source": "src/app/0821/app_fn_0821c55c.c"
   },
   "caller_count": 0,
   "calls": [
@@ -72057,10 +72071,11 @@
  "0x0822ada0": {
   "address": 136490400,
   "c_conversion": {
-   "by": "Task MU",
+   "by": "Task MU-MW",
    "date": "2026-12-29",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 35 comparable cases, zero failures, coverage 5/6 (uncovered ['0x0822adae']); joint steering drew 0 case(s)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HB, restated by Task MU) completed by solved seed cases; 36 comparable cases (gate 35 + 1 seed), zero failures, coverage 6/6",
+   "source": "src/app/0822/app_fn_0822ada0.c"
   },
   "caller_count": 1,
   "calls": [
@@ -74153,10 +74168,11 @@
  "0x08230bf4": {
   "address": 136514548,
   "c_conversion": {
-   "by": "Task MU",
+   "by": "Task MU-MW",
    "date": "2026-12-29",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 29 comparable cases, zero failures, coverage 7/8 (uncovered ['0x08230c08']); joint steering drew 1 case(s)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GW, restated by Task MU) completed by solved seed cases; 30 comparable cases (gate 29 + 1 seed), zero failures, coverage 8/8",
+   "source": "src/app/0823/app_fn_08230bf4.c"
   },
   "caller_count": 1,
   "calls": [
@@ -78816,10 +78832,10 @@
  "0x08237d64": {
   "address": 136543588,
   "c_conversion": {
-   "by": "Task MU",
+   "by": "Task MU-MW",
    "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 103 comparable cases, zero failures, coverage 6/8 (uncovered ['0x08237d98', '0x08237dae']); joint steering drew 0 case(s)"
+   "reason": "STAY asm: divergence (Z3 seed case, Task MU-MW) \u2014 solved seed reaches previously uncovered block 0x08237d98 and the candidate diverges there (r0 differs); defect look owed before any corpus growth can certify this record"
   },
   "caller_count": 1,
   "calls": [
@@ -79859,10 +79875,10 @@
  "0x082390b0": {
   "address": 136548528,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 63 comparable cases, zero failures, coverage 6/8 (uncovered 0x082390c4, 0x082390d2); joint steering drew 1 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain + Z3 seed cases, Task MU-MW) \u2014 64 comparable cases, zero failures, coverage 7/8 (uncovered ['0x082390d2']); seed case(s) exercised 1 further block(s)"
   },
   "caller_count": 1,
   "calls": [],
@@ -85511,10 +85527,11 @@
  "0x082408dc": {
   "address": 136579292,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 53 comparable cases, zero failures, coverage 5/6 (uncovered 0x082408f4); joint steering drew 0 case(s)"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 54 comparable cases (gate 53 + 1 seed), zero failures, coverage 6/6",
+   "source": "src/app/0824/app_fn_082408dc.c"
   },
   "caller_count": 1,
   "calls": [
@@ -96885,10 +96902,11 @@
  "0x08251b70": {
   "address": 136649584,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 112 comparable cases, zero failures, coverage 7/8 (uncovered 0x08251b88); joint steering drew 0 case(s)"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 113 comparable cases (gate 112 + 1 seed), zero failures, coverage 8/8",
+   "source": "src/app/0825/app_fn_08251b70.c"
   },
   "caller_count": 0,
   "calls": [
@@ -106635,10 +106653,10 @@
  "0x0825d2d8": {
   "address": 136696536,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 65 comparable cases, zero failures, coverage 7/9 (uncovered 0x0825d2f8, 0x0825d2fa); joint steering drew 3 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain + Z3 seed cases, Task MU-MW) \u2014 66 comparable cases, zero failures, coverage 8/9 (uncovered ['0x0825d2fa']); seed case(s) exercised 1 further block(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -109949,10 +109967,11 @@
  "0x08260764": {
   "address": 136709988,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 113 comparable cases, zero failures, coverage 6/7 (uncovered 0x08260790); joint steering drew 1 case(s)"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 114 comparable cases (gate 113 + 1 seed), zero failures, coverage 7/7",
+   "source": "src/app/0826/app_fn_08260764.c"
   },
   "caller_count": 0,
   "calls": [
@@ -115987,10 +116006,11 @@
  "0x08267bdc": {
   "address": 136739804,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 103 comparable cases, zero failures, coverage 16/17 (uncovered 0x08267c2e); joint steering drew 0 case(s)"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 104 comparable cases (gate 103 + 1 seed), zero failures, coverage 17/17",
+   "source": "src/app/0826/app_fn_08267bdc.c"
   },
   "caller_count": 1,
   "calls": [
@@ -116378,10 +116398,10 @@
  "0x082685dc": {
   "address": 136742364,
   "c_conversion": {
-   "by": "Task MU",
+   "by": "Task MU-MW",
    "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 140 comparable cases, zero failures, coverage 17/19 (uncovered ['0x08268636', '0x08268660']); joint steering drew 1 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain + Z3 seed cases, Task MU-MW) \u2014 141 comparable cases, zero failures, coverage 18/19 (uncovered ['0x08268660']); seed case(s) exercised 1 further block(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -117229,10 +117249,11 @@
  "0x0826b964": {
   "address": 136755556,
   "c_conversion": {
-   "by": "Task GX",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GX) \u2014 103 comparable cases, zero failures, coverage 8/9. The standing divergence diagnosis is refuted by the modern std chain (semantic PASS, 128 cases) where applicable."
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GX, restated by Task MU) completed by solved seed cases; 104 comparable cases (gate 103 + 1 seed), zero failures, coverage 9/9",
+   "source": "src/app/0826/app_fn_0826b964.c"
   },
   "caller_count": 1,
   "calls": [
@@ -119487,10 +119508,11 @@
  "0x0826f674": {
   "address": 136771188,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 46 comparable cases, zero failures, coverage 6/7 (uncovered 0x0826f690); joint steering drew 2 case(s)"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 47 comparable cases (gate 46 + 1 seed), zero failures, coverage 7/7",
+   "source": "src/app/0826/app_fn_0826f674.c"
   },
   "caller_count": 1,
   "calls": [
@@ -120749,10 +120771,11 @@
  "0x082710b8": {
   "address": 136777912,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 103 comparable cases, zero failures, coverage 3/4 (uncovered 0x082710de); joint steering drew 0 case(s)"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 104 comparable cases (gate 103 + 1 seed), zero failures, coverage 4/4",
+   "source": "src/app/0827/app_fn_082710b8.c"
   },
   "caller_count": 1,
   "calls": [
@@ -128401,10 +128424,11 @@
  "0x0827b7fc": {
   "address": 136820732,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 112 comparable, blocks 6/7"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HM, restated by Task MU) completed by solved seed cases; 113 comparable cases (gate 112 + 1 seed), zero failures, coverage 7/7",
+   "source": "src/app/0827/app_fn_0827b7fc.c"
   },
   "caller_count": 1,
   "calls": [],
@@ -132266,10 +132290,11 @@
  "0x08281c58": {
   "address": 136846424,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 28 comparable cases, zero failures, coverage 3/4 (uncovered 0x08281c74); joint steering drew 1 case(s)"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 29 comparable cases (gate 28 + 1 seed), zero failures, coverage 4/4",
+   "source": "src/app/0828/app_fn_08281c58.c"
   },
   "caller_count": 1,
   "calls": [
@@ -133121,10 +133146,11 @@
  "0x08282bac": {
   "address": 136850348,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 103 comparable, blocks 4/5"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HM, restated by Task MU) completed by solved seed cases; 104 comparable cases (gate 103 + 1 seed), zero failures, coverage 5/5",
+   "source": "src/app/0828/app_fn_08282bac.c"
   },
   "caller_count": 1,
   "calls": [
@@ -136197,10 +136223,11 @@
  "0x082866ac": {
   "address": 136865452,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 80 comparable cases, zero failures, coverage 4/5 (uncovered 0x082866d8); joint steering drew 1 case(s)"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 81 comparable cases (gate 80 + 1 seed), zero failures, coverage 5/5",
+   "source": "src/app/0828/app_fn_082866ac.c"
   },
   "caller_count": 1,
   "calls": [
@@ -136544,10 +136571,11 @@
  "0x08286df6": {
   "address": 136867318,
   "c_conversion": {
-   "by": "Task MU",
+   "by": "Task MU-MW",
    "date": "2026-12-29",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 35 comparable cases, zero failures, coverage 2/3 (uncovered ['0x08286e02']); joint steering drew 0 case(s)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HB, restated by Task MU) completed by solved seed cases; 36 comparable cases (gate 35 + 1 seed), zero failures, coverage 3/3",
+   "source": "src/app/0828/app_fn_08286df6.c"
   },
   "caller_count": 0,
   "calls": [
@@ -136910,10 +136938,11 @@
  "0x0828791c": {
   "address": 136870172,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 56 comparable cases, zero failures, coverage 4/5 (uncovered 0x08287934); joint steering drew 2 case(s)"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 57 comparable cases (gate 56 + 1 seed), zero failures, coverage 5/5",
+   "source": "src/app/0828/app_fn_0828791c.c"
   },
   "caller_count": 1,
   "calls": [
@@ -145293,10 +145322,10 @@
  "0x082915ec": {
   "address": 136910316,
   "c_conversion": {
-   "by": "Task MU",
+   "by": "Task MU-MW",
    "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 88 comparable cases, zero failures, coverage 3/5 (uncovered ['0x08291606', '0x08291624']); joint steering drew 2 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain + Z3 seed cases, Task MU-MW) \u2014 89 comparable cases, zero failures, coverage 4/5 (uncovered ['0x08291624']); seed case(s) exercised 1 further block(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -153542,10 +153571,11 @@
  "0x0829bd40": {
   "address": 136953152,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 28 comparable, blocks 2/4"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HM, restated by Task MU) completed by solved seed cases; 30 comparable cases (gate 28 + 2 seed), zero failures, coverage 4/4",
+   "source": "src/app/0829/app_fn_0829bd40.c"
   },
   "caller_count": 0,
   "calls": [
@@ -162924,10 +162954,11 @@
  "0x082a6f4c": {
   "address": 136998732,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 38 comparable cases, zero failures, coverage 8/9 (uncovered 0x082a6f86); joint steering drew 1 case(s)"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 39 comparable cases (gate 38 + 1 seed), zero failures, coverage 9/9",
+   "source": "src/app/082a/app_fn_082a6f4c.c"
   },
   "caller_count": 0,
   "calls": [
@@ -168555,10 +168586,11 @@
  "0x082af18c": {
   "address": 137032076,
   "c_conversion": {
-   "by": "Task MU",
+   "by": "Task MU-MW",
    "date": "2026-12-29",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 88 comparable cases, zero failures, coverage 13/14 (uncovered ['0x082af1c8']); joint steering drew 2 case(s)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HB, restated by Task MU) completed by solved seed cases; 89 comparable cases (gate 88 + 1 seed), zero failures, coverage 14/14",
+   "source": "src/app/082a/app_fn_082af18c.c"
   },
   "caller_count": 1,
   "calls": [
@@ -174957,10 +174989,11 @@
  "0x082b7a68": {
   "address": 137067112,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 54 comparable cases, zero failures, coverage 5/6 (uncovered 0x082b7a7a); joint steering drew 1 case(s)"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 55 comparable cases (gate 54 + 1 seed), zero failures, coverage 6/6",
+   "source": "src/app/082b/app_fn_082b7a68.c"
   },
   "caller_count": 1,
   "calls": [],
@@ -191641,10 +191674,11 @@
  "0x082d4db0": {
   "address": 137186736,
   "c_conversion": {
-   "by": "Task MU",
+   "by": "Task MU-MW",
    "date": "2026-12-29",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 112 comparable cases, zero failures, coverage 4/5 (uncovered ['0x082d4dca']); joint steering drew 0 case(s)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HB, restated by Task MU) completed by solved seed cases; 113 comparable cases (gate 112 + 1 seed), zero failures, coverage 5/5",
+   "source": "src/app/082d/app_fn_082d4db0.c"
   },
   "caller_count": 0,
   "calls": [],
@@ -197170,10 +197204,11 @@
  "0x082e2618": {
   "address": 137242136,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 82 comparable cases, zero failures, coverage 3/4 (uncovered 0x082e2624); joint steering drew 1 case(s)"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task GU, restated by Task MU) completed by solved seed cases; 83 comparable cases (gate 82 + 1 seed), zero failures, coverage 4/4",
+   "source": "src/app/082e/app_fn_082e2618.c"
   },
   "caller_count": 0,
   "calls": [
@@ -200504,10 +200539,10 @@
  "0x082eb220": {
   "address": 137277984,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 24 comparable, blocks 3/4"
+   "reason": "STAY asm: divergence (Z3 seed case, Task MU-MW) \u2014 solved seed reaches previously uncovered block 0x082eb234 and the candidate diverges there (r0 differs); defect look owed before any corpus growth can certify this record"
   },
   "caller_count": 0,
   "calls": [],
@@ -204358,10 +204393,11 @@
  "0x082fd7cc": {
   "address": 137353164,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 71 comparable, blocks 12/14"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HM, restated by Task MU) completed by solved seed cases; 73 comparable cases (gate 71 + 2 seed), zero failures, coverage 14/14",
+   "source": "src/app/082f/app_fn_082fd7cc.c"
   },
   "caller_count": 0,
   "calls": [
@@ -243157,10 +243193,10 @@
  "0x08339604": {
   "address": 137598468,
   "c_conversion": {
-   "by": "Task MU",
+   "by": "Task MU-MW",
    "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 35 comparable cases, zero failures, coverage 3/5 (uncovered ['0x08339610', '0x0833961c']); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain + Z3 seed cases, Task MU-MW) \u2014 36 comparable cases, zero failures, coverage 4/5 (uncovered ['0x0833961c']); seed case(s) exercised 1 further block(s)"
   },
   "caller_count": 1,
   "calls": [],
@@ -243935,10 +243971,11 @@
  "0x0833a564": {
   "address": 137602404,
   "c_conversion": {
-   "by": "Task MU",
+   "by": "Task MU-MW",
    "date": "2026-12-29",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 56 comparable cases, zero failures, coverage 6/7 (uncovered ['0x0833a580']); joint steering drew 1 case(s)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HB, restated by Task MU) completed by solved seed cases; 57 comparable cases (gate 56 + 1 seed), zero failures, coverage 7/7",
+   "source": "src/app/0833/app_fn_0833a564.c"
   },
   "caller_count": 0,
   "calls": [
@@ -244437,10 +244474,11 @@
  "0x0833b21c": {
   "address": 137605660,
   "c_conversion": {
-   "by": "Task MU",
+   "by": "Task MU-MW",
    "date": "2026-12-29",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 45 comparable cases, zero failures, coverage 3/4 (uncovered ['0x0833b234']); joint steering drew 0 case(s)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HB, restated by Task MU) completed by solved seed cases; 46 comparable cases (gate 45 + 1 seed), zero failures, coverage 4/4",
+   "source": "src/app/0833/app_fn_0833b21c.c"
   },
   "caller_count": 0,
   "calls": [
@@ -255725,10 +255763,11 @@
  "0x08346fa8": {
   "address": 137654184,
   "c_conversion": {
-   "by": "Task MU",
+   "by": "Task MU-MW",
    "date": "2026-12-29",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 37 comparable cases, zero failures, coverage 7/8 (uncovered ['0x08346fcc']); joint steering drew 2 case(s)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HB, restated by Task MU) completed by solved seed cases; 38 comparable cases (gate 37 + 1 seed), zero failures, coverage 8/8",
+   "source": "src/app/0834/app_fn_08346fa8.c"
   },
   "caller_count": 1,
   "calls": [
@@ -256839,10 +256878,11 @@
  "0x08348960": {
   "address": 137660768,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 51 comparable, blocks 14/15"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HM, restated by Task MU) completed by solved seed cases; 52 comparable cases (gate 51 + 1 seed), zero failures, coverage 15/15",
+   "source": "src/app/0834/app_fn_08348960.c"
   },
   "caller_count": 1,
   "calls": [
@@ -257476,10 +257516,11 @@
  "0x0834ae10": {
   "address": 137670160,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 21 comparable, blocks 3/5"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HM, restated by Task MU) completed by solved seed cases; 23 comparable cases (gate 21 + 2 seed), zero failures, coverage 5/5",
+   "source": "src/app/0834/app_fn_0834ae10.c"
   },
   "caller_count": 1,
   "calls": [
@@ -257978,10 +258019,11 @@
  "0x0834bb04": {
   "address": 137673476,
   "c_conversion": {
-   "by": "Task MU",
+   "by": "Task MU-MW",
    "date": "2026-12-29",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task MU re-run of the 1-2-block tail) \u2014 35 comparable cases, zero failures, coverage 4/5 (uncovered ['0x0834bb30']); joint steering drew 0 case(s)"
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HB, restated by Task MU) completed by solved seed cases; 36 comparable cases (gate 35 + 1 seed), zero failures, coverage 5/5",
+   "source": "src/app/0834/app_fn_0834bb04.c"
   },
   "caller_count": 1,
   "calls": [
@@ -260542,10 +260584,11 @@
  "0x083531d0": {
   "address": 137703888,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 53 comparable, blocks 3/5"
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain + Z3 seed cases, Task MU-MW) \u2014 coverage-partial tail standing (Task HM, restated by Task MU) completed by solved seed cases; 55 comparable cases (gate 53 + 2 seed), zero failures, coverage 5/5",
+   "source": "src/app/0835/app_fn_083531d0.c"
   },
   "caller_count": 1,
   "calls": [
@@ -262306,10 +262349,10 @@
  "0x08356338": {
   "address": 137716536,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 103 comparable, blocks 2/4"
+   "reason": "STAY asm: coverage-partial (formed chain + Z3 seed cases, Task MU-MW) \u2014 104 comparable cases, zero failures, coverage 3/4 (uncovered ['0x0835637c']); seed case(s) exercised 1 further block(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -262470,10 +262513,10 @@
  "0x08357278": {
   "address": 137720440,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
+   "by": "Task MU-MW",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 39 comparable, blocks 9/11"
+   "reason": "STAY asm: coverage-partial (formed chain + Z3 seed cases, Task MU-MW) \u2014 40 comparable cases, zero failures, coverage 10/11 (uncovered ['0x083572f6']); seed case(s) exercised 1 further block(s)"
   },
   "caller_count": 1,
   "calls": [

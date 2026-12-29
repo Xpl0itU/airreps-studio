@@ -41,8 +41,8 @@ sys.path.insert(0, str(CW / "tools"))
 sys.path.insert(0, str(DECOMP / "tools"))
 sys.path.insert(0, str(CW / "mw1"))
 
+import mw1_solve as mw  # noqa: E402  (sets up z3 path first)
 import z3  # noqa: E402
-import mw1_solve as mw  # noqa: E402
 import ft_formed as ft  # noqa: E402
 import gen_band  # noqa: E402
 
@@ -57,7 +57,8 @@ SOLVE_TIMEOUT_MS = 30000
 WALL_CAP_S = 120.0
 
 REGN = {f"r{i}": i for i in range(13)}
-REGN.update({"sp": 13, "lr": 14, "pc": 15})
+REGN.update({"sp": 13, "lr": 14, "pc": 15, "sb": 9, "sl": 10,
+             "fp": 11, "ip": 12})
 
 
 class ModelFail(Exception):
@@ -95,11 +96,13 @@ def flags_sub(a, b, width=32):
                     a if width == 32 else z3.Extract(width - 1, 0, a))
     sb = z3.Extract(width - 1, width - 1,
                     b if width == 32 else z3.Extract(width - 1, 0, b))
-    V = z3.And(sa != sb, (z3.Extract(width - 1, width - 1, r) == 1) != sa)
+    V = z3.And(sa != sb, z3.Extract(width - 1, width - 1, r) != sa)
     return {"N": N, "Z": Z, "C": C, "V": V}, r
 
 
 def flags_logic(r):
+    if isinstance(r, int):
+        r = z3.BitVecVal(r, 32)
     return {"N": z3.Extract(31, 31, r) == 1, "Z": r == 0,
             "C": z3.BoolVal(False), "V": z3.BoolVal(False)}
 
@@ -148,6 +151,15 @@ class Exec:
             e, w = self.mem[addr]
             if w == width:
                 return self.extend(e, width, signed)
+        if SCRATCH <= addr < SCRATCH + 0x40000 and \
+                self.mode == "B":
+            img, _pk = self.ctx.images.get("all-zero", (None, None))
+            if img is not None:
+                off = addr - SCRATCH
+                fv = int.from_bytes(img[off:off + width // 8],
+                                    "little")
+                if fv != 0:
+                    return fv
         if FLASH <= addr < FLASH + len(IMG):
             v = int.from_bytes(
                 IMG[addr - FLASH: addr - FLASH + width // 8],
@@ -195,10 +207,14 @@ class Exec:
                 return (s >> amt) & 0xFFFFFFFF
             if typ == 4:
                 return ((val >> amt) | (val << (32 - amt))) & 0xFFFFFFFF
+        if isinstance(val, int):
+            val = z3.BitVecVal(val, 32)
+        if isinstance(amt, int):
+            amt = z3.BitVecVal(amt, 32)
         if typ == 1:
             return val << amt
         if typ == 2:
-            return z3.LogicalShiftRight(val, amt)
+            return z3.LShR(val, amt)
         if typ == 3:
             return val >> amt
         if typ == 4:
@@ -249,14 +265,18 @@ def run_path(blocks, path, ctx, target, mode):
         for ins in blocks[b]:
             insns[ins.address] = ins
     seq = []
-    for b in path:
-        seq.extend(blocks[b])
+    for bi, b in enumerate(path):
+        for ins in blocks[b]:
+            seq.append((bi, ins))
     i = 0
     it_cond = None
     while i < len(seq):
-        ins = seq[i]
+        bi, ins = seq[i]
         i += 1
+        nxt_block = path[bi + 1] if bi + 1 < len(path) else None
         m = ins.mnemonic.lower()
+        if m.endswith(".w") or m.endswith(".n"):
+            m = m[:-2]
         cc = cc_of(ins)
         if m.startswith("it"):
             it_cond = cc_of(ins)
@@ -277,13 +297,19 @@ def run_path(blocks, path, ctx, target, mode):
                 if cc != "al":
                     if ex.flags is None:
                         raise ModelFail("branch without flags")
-                    ex.cons.append(cond_holds(cc, ex.flags))
-                # path must continue at nxt (caller chose path)
+                    h = cond_holds(cc, ex.flags)
+                    # taken iff the path continues at the target
+                    ex.cons.append(h if nxt_block == nxt else
+                                   z3.Not(h))
                 continue
             raise ModelFail(f"branch {m} {ins.op_str}")
         if m in ("cbz", "cbnz"):
             v = ex.rv(ins.reg_name(ins.operands[0].reg))
-            ex.cons.append(v == 0 if m == "cbz" else v != 0)
+            tgt = ins.operands[1].imm
+            zero = v == 0
+            iszero = zero if m == "cbz" else z3.Not(zero)
+            ex.cons.append(iszero if nxt_block == tgt else
+                           z3.Not(iszero))
             continue
         if m in ("bl", "blx"):
             tgt = None
@@ -300,22 +326,52 @@ def run_path(blocks, path, ctx, target, mode):
             continue
         if m in ("bx",):
             break  # return: path ends (target already entered)
+        if m in ("ldm", "ldmia", "stm", "stmia", "stmdb"):
+            o0 = ins.operands[0]
+            base_name = ins.reg_name(o0.reg)
+            base = ex.rv(base_name)
+            if isinstance(base, (z3.BitVecRef, z3.ArithRef)):
+                raise ModelFail("ldm/stm symbolic base")
+            addr = int(base)
+            regs_l = [ins.reg_name(o.reg) for o in ins.operands[1:]]
+            if m.startswith("stm"):
+                addr = addr - 4 * len(regs_l) if m == "stmdb" else addr
+                for k, rn_ in enumerate(regs_l):
+                    ex.mem_write(addr + 4 * k, ex.rv(rn_), 32)
+            else:
+                for k, rn_ in enumerate(regs_l):
+                    ex.set_reg(rn_, ex.mem_read(addr + 4 * k, 32))
+            if "!" in ins.op_str:
+                ex.set_reg(base_name, addr + (0 if m == "stmdb"
+                           else 4 * len(regs_l)) if not
+                           m.startswith("stm") else
+                           (addr if m == "stmdb" else
+                            int(base) + 4 * len(regs_l)))
+            continue
         if m in ("pop",):
+            sp = ex.regs[13]
+            if isinstance(sp, (z3.BitVecRef, z3.ArithRef)):
+                raise ModelFail("pop symbolic sp")
             for o in ins.operands:
                 rn = ins.reg_name(o.reg)
-                ex.set_reg(rn, ex.mem_read(
-                    (SP + ex.sp_off) & 0xFFFFFFFF, 32))
-                ex.sp_off += 4
+                if rn == "pc":
+                    ex.mem_read(sp & 0xFFFFFFFF, 32)
+                else:
+                    ex.set_reg(rn, ex.mem_read(sp & 0xFFFFFFFF, 32))
+                sp += 4
+            ex.regs[13] = sp
             continue
         if m in ("push",):
             n = len(ins.operands)
-            ex.sp_off -= 4 * n
-            k = 0
-            for o in ins.operands:
+            sp = ex.regs[13]
+            if isinstance(sp, (z3.BitVecRef, z3.ArithRef)):
+                raise ModelFail("push symbolic sp")
+            sp -= 4 * n
+            for k, o in enumerate(ins.operands):
                 rn = ins.reg_name(o.reg)
-                ex.mem_write((SP + ex.sp_off + 4 * k) & 0xFFFFFFFF,
+                ex.mem_write((sp + 4 * k) & 0xFFFFFFFF,
                              ex.rv(rn), 32)
-                k += 1
+            ex.regs[13] = sp
             continue
         # conditional non-branch: add holding constraint
         if cc != "al":
@@ -507,6 +563,48 @@ def exec_insn(ex, ins, m):
                        if m.startswith("s") else
                        z3.ZeroExt(32 - w, z3.Extract(w - 1, 0, a)))
         return
+    if m in ("mla", "mls"):
+        a = ex.rv(rn(1)); b = ex.opnd(ins, 2); c = ex.rv(rn(3))
+        if isinstance(a, int) and isinstance(b, int) and \
+                isinstance(c, int):
+            r = (a * b + c) & 0xFFFFFFFF if m == "mla" else \
+                (a * b - c) & 0xFFFFFFFF
+        else:
+            aa = a if not isinstance(a, int) else z3.BitVecVal(a, 32)
+            bb = b if not isinstance(b, int) else z3.BitVecVal(b, 32)
+            cc2 = c if not isinstance(c, int) else z3.BitVecVal(c, 32)
+            r = aa * bb + cc2 if m == "mla" else aa * bb - cc2
+        ex.set_reg(rn(0), r)
+        return
+    if m in ("mvn", "mvns"):
+        v = ex.opnd(ins, 1)
+        r = (~v) & 0xFFFFFFFF if isinstance(v, int) else ~v
+        ex.set_reg(rn(0), r)
+        if m == "mvns":
+            ex.flags = flags_logic(r if not isinstance(r, int)
+                                   else z3.BitVecVal(r, 32))
+        return
+    if m in ("sdiv", "udiv"):
+        a = ex.rv(rn(1)) if len(ops) > 2 else ex.rv(rn(0))
+        b = ex.opnd(ins, 2) if len(ops) > 2 else ex.opnd(ins, 1)
+        aa = a if not isinstance(a, int) else z3.BitVecVal(a, 32)
+        bb = b if not isinstance(b, int) else z3.BitVecVal(b, 32)
+        ex.set_reg(rn(0), aa / bb if m == "sdiv" else z3.UDiv(aa, bb))
+        return
+    if m in ("ubfx", "sbfx"):
+        a = ex.rv(rn(1))
+        lsb = ops[2].imm
+        wdt = ops[3].imm
+        if isinstance(a, int):
+            v = (a >> lsb) & ((1 << wdt) - 1)
+            if m == "sbfx" and v >= (1 << (wdt - 1)):
+                v -= (1 << wdt)
+            ex.set_reg(rn(0), v & 0xFFFFFFFF)
+        else:
+            e = z3.Extract(lsb + wdt - 1, lsb, a)
+            ex.set_reg(rn(0), z3.SignExt(32 - wdt, e) if
+                       m == "sbfx" else z3.ZeroExt(32 - wdt, e))
+        return
     raise ModelFail(f"unmodelled {m}")
 
 
@@ -574,6 +672,8 @@ def find_paths(blocks, entry, target, max_blocks=48, max_paths=6):
         outs = []
         for ins in insns:
             m = ins.mnemonic.lower()
+        if m.endswith(".w") or m.endswith(".n"):
+            m = m[:-2]
             if ins.operands and ins.operands[0].type == 2 and \
                     (m.startswith("b") or m in ("cbz", "cbnz")):
                 outs.append(ins.operands[0].imm)
