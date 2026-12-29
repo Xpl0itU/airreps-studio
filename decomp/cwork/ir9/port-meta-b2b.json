@@ -1,0 +1,32 @@
+{
+ "0x082ce82c": {
+  "file": "fn_082ce82c.rs",
+  "symbol": "fn_082ce82c",
+  "understanding": "partial",
+  "unsafe_blocks": 12
+ },
+ "0x082d2250": {
+  "file": "fn_082d2250.rs",
+  "symbol": "fn_082d2250",
+  "understanding": "partial",
+  "unsafe_blocks": 9
+ },
+ "0x082d4b00": {
+  "file": "get_buffer_write_header__082d4b00.rs",
+  "symbol": "get_buffer_write_header__082d4b00",
+  "understanding": "full",
+  "unsafe_blocks": 1
+ },
+ "0x082e4570": {
+  "file": "fn_082e4570.rs",
+  "symbol": "fn_082e4570",
+  "understanding": "partial",
+  "unsafe_blocks": 10
+ },
+ "0x082e5e74": {
+  "file": "fn_082e5e74.rs",
+  "symbol": "fn_082e5e74",
+  "understanding": "partial",
+  "unsafe_blocks": 0
+ }
+}
