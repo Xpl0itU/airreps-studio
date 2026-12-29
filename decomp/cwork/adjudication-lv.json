@@ -1,0 +1,461 @@
+{
+ "0x081cb170": {
+  "by": "Task LV",
+  "census_row": "0x081cb170",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/app/081c/scan_loop_app.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__081cb170 renamed to scan_loop_app; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x081cb184": {
+  "by": "Task LV",
+  "census_row": "0x081cb184",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/app/081c/scan_loop_app_2.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__081cb184 renamed to scan_loop_app_2; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x081cc0c6": {
+  "by": "Task LV",
+  "census_row": "0x081cc0c6",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/app/081c/struct_init_fields_app.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol struct_init_fields__081cc0c6 renamed to struct_init_fields_app; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x081cc1d4": {
+  "by": "Task LV",
+  "census_row": "0x081cc1d4",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/app/081c/struct_init_fields_app_2.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol struct_init_fields__081cc1d4 renamed to struct_init_fields_app_2; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x081ce834": {
+  "by": "Task LV",
+  "census_row": "0x081ce834",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/app/081c/ret_const_0_app.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_0__081ce834 renamed to ret_const_0_app; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x081cee8c": {
+  "by": "Task LV",
+  "census_row": "0x081cee8c",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/app/081c/scan_loop_app_3.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__081cee8c renamed to scan_loop_app_3; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x081df340": {
+  "by": "Task LV",
+  "census_row": "0x081df340",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/app/081d/ret_const_0_app_2.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_0__081df340 renamed to ret_const_0_app_2; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x081e309c": {
+  "by": "Task LV",
+  "census_row": "0x081e309c",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/app/081e/scan_loop_app_4.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__081e309c renamed to scan_loop_app_4; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x081e30ac": {
+  "by": "Task LV",
+  "census_row": "0x081e30ac",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/app/081e/scan_loop_app_5.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__081e30ac renamed to scan_loop_app_5; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x081e3964": {
+  "by": "Task LV",
+  "census_row": "0x081e3964",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/app/081e/ret_const_0_app_3.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_0__081e3964 renamed to ret_const_0_app_3; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x081e448c": {
+  "by": "Task LV",
+  "census_row": "0x081e448c",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/app/081e/ret_const_0_app_4.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_0__081e448c renamed to ret_const_0_app_4; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x081e44b0": {
+  "by": "Task LV",
+  "census_row": "0x081e44b0",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/app/081e/ret_const_0_app_5.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_0__081e44b0 renamed to ret_const_0_app_5; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x081e44b4": {
+  "by": "Task LV",
+  "census_row": "0x081e44b4",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/app/081e/ret_const_0_app_6.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_0__081e44b4 renamed to ret_const_0_app_6; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x081e4570": {
+  "by": "Task LV",
+  "census_row": "0x081e4570",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/app/081e/ret_const_0_app_7.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_0__081e4570 renamed to ret_const_0_app_7; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x081e4588": {
+  "by": "Task LV",
+  "census_row": "0x081e4588",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/app/081e/ret_const_0_app_8.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_0__081e4588 renamed to ret_const_0_app_8; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x081e458c": {
+  "by": "Task LV",
+  "census_row": "0x081e458c",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/app/081e/ret_const_0_app_9.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_0__081e458c renamed to ret_const_0_app_9; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x081e4960": {
+  "by": "Task LV",
+  "census_row": "0x081e4960",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/app/081e/ret_const_1_app.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_1__081e4960 renamed to ret_const_1_app; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x081e4ab8": {
+  "by": "Task LV",
+  "census_row": "0x081e4ab8",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/app/081e/ret_const_neg1_app.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_neg1__081e4ab8 renamed to ret_const_neg1_app; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x082a35e4": {
+  "by": "Task LV",
+  "census_row": "0x082a35e4",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/dm2l/dm2l_event/word_copy_loop_bt.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol word_copy_loop__082a35e4 renamed to word_copy_loop_bt; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x082a3794": {
+  "by": "Task LV",
+  "census_row": "0x082a3794",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/dm2l/dm2l_event/ret_const_0_bt.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_0__082a3794 renamed to ret_const_0_bt; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x082ac82c": {
+  "by": "Task LV",
+  "census_row": "0x082ac82c",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/dm2l/hci_cmd_evt/ret_const_1_bt.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_1__082ac82c renamed to ret_const_1_bt; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x082aeac8": {
+  "by": "Task LV",
+  "census_row": "0x082aeac8",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/dm2l/hci_vcmd_vevt/scan_loop_bt.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__082aeac8 renamed to scan_loop_bt; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x082b02d4": {
+  "by": "Task LV",
+  "census_row": "0x082b02d4",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/dm2l/ll/scan_loop_bt_2.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__082b02d4 renamed to scan_loop_bt_2; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x082b4748": {
+  "by": "Task LV",
+  "census_row": "0x082b4748",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/dm2l/ll/word_copy_loop_bt_2.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol word_copy_loop__082b4748 renamed to word_copy_loop_bt_2; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x082b5f34": {
+  "by": "Task LV",
+  "census_row": "0x082b5f34",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/dm2l/ll/scan_loop_bt_3.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__082b5f34 renamed to scan_loop_bt_3; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x082c376c": {
+  "by": "Task LV",
+  "census_row": "0x082c376c",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/dm2l/lm/word_copy_loop_bt_3.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol word_copy_loop__082c376c renamed to word_copy_loop_bt_3; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x082cc06c": {
+  "by": "Task LV",
+  "census_row": "0x082cc06c",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/dm2l/lm/leaf_ldr_cbz_ldr_subs_bt.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol leaf_ldr_cbz_ldr_subs__082cc06c renamed to leaf_ldr_cbz_ldr_subs_bt; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x082d2604": {
+  "by": "Task LV",
+  "census_row": "0x082d2604",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/dm2l/dm2l_core/scan_loop_bt_4.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__082d2604 renamed to scan_loop_bt_4; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x082d2e0c": {
+  "by": "Task LV",
+  "census_row": "0x082d2e0c",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/dm2l/dm2l_core/struct_init_fields_bt.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol struct_init_fields__082d2e0c renamed to struct_init_fields_bt; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x082d3134": {
+  "by": "Task LV",
+  "census_row": "0x082d3134",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/dm2l/dm2l_core/struct_init_fields_bt_2.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol struct_init_fields__082d3134 renamed to struct_init_fields_bt_2; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x082d3a9c": {
+  "by": "Task LV",
+  "census_row": "0x082d3a9c",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/dm2l/dm2l_core/ret_const_0_bt_2.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_0__082d3a9c renamed to ret_const_0_bt_2; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x082d3aa0": {
+  "by": "Task LV",
+  "census_row": "0x082d3aa0",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/dm2l/dm2l_core/ret_const_0_bt_3.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_0__082d3aa0 renamed to ret_const_0_bt_3; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x082d3aa4": {
+  "by": "Task LV",
+  "census_row": "0x082d3aa4",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/dm2l/dm2l_core/field8_store_off4_bt.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol field8_store_off4__082d3aa4 renamed to field8_store_off4_bt; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x082d3df0": {
+  "by": "Task LV",
+  "census_row": "0x082d3df0",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/dm2l/dm2l_core/scan_loop_bt_7.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__082d3df0 renamed to scan_loop_bt_7; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x082d5124": {
+  "by": "Task LV",
+  "census_row": "0x082d5124",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/lc/ret_const_0_bt_4.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_0__082d5124 renamed to ret_const_0_bt_4; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x082da360": {
+  "by": "Task LV",
+  "census_row": "0x082da360",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/lc/lc_fn_3.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol lc_fn_082da360 renamed to lc_fn_3; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x082e4706": {
+  "by": "Task LV",
+  "census_row": "0x082e4706",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/lc/scan_loop_bt_8.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__082e4706 renamed to scan_loop_bt_8; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x082e660c": {
+  "by": "Task LV",
+  "census_row": "0x082e660c",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/lc/scan_loop_bt_9.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__082e660c renamed to scan_loop_bt_9; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x082e8ab2": {
+  "by": "Task LV",
+  "census_row": "0x082e8ab2",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/lc/word_copy_loop_bt_4.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol word_copy_loop__082e8ab2 renamed to word_copy_loop_bt_4; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x082e8ac8": {
+  "by": "Task LV",
+  "census_row": "0x082e8ac8",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/lc/word_copy_loop_bt_5.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol word_copy_loop__082e8ac8 renamed to word_copy_loop_bt_5; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x082e8bb0": {
+  "by": "Task LV",
+  "census_row": "0x082e8bb0",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/lc/leaf_movw_bx_bt.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol leaf_movw_bx__082e8bb0 renamed to leaf_movw_bx_bt; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x082ec7dc": {
+  "by": "Task LV",
+  "census_row": "0x082ec7dc",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/lc/word_copy_loop_bt_6.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol word_copy_loop__082ec7dc renamed to word_copy_loop_bt_6; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x082ed6ae": {
+  "by": "Task LV",
+  "census_row": "0x082ed6ae",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/lc/scan_loop_bt_10.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__082ed6ae renamed to scan_loop_bt_10; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x082f7846": {
+  "by": "Task LV",
+  "census_row": "0x082f7846",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/lc/ret_const_neg1_bt.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_neg1__082f7846 renamed to ret_const_neg1_bt; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x08302b78": {
+  "by": "Task LV",
+  "census_row": "0x08302b78",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/lc/fill_loop_bt.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol fill_loop__08302b78 renamed to fill_loop_bt; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x083056a8": {
+  "by": "Task LV",
+  "census_row": "0x083056a8",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/lc/scan_loop_bt_11.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__083056a8 renamed to scan_loop_bt_11; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x083063e4": {
+  "by": "Task LV",
+  "census_row": "0x083063e4",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/lc/scan_loop_bt_12.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__083063e4 renamed to scan_loop_bt_12; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x08306458": {
+  "by": "Task LV",
+  "census_row": "0x08306458",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/lc/lc_fn_25.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol lc_fn_08306458 renamed to lc_fn_25; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x0831bbaa": {
+  "by": "Task LV",
+  "census_row": "0x0831bbaa",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/lc/leaf_push_lsls_cmp_ldrh.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol leaf_push_lsls_cmp_ldrh__0831bbaa renamed to leaf_push_lsls_cmp_ldrh; source file renamed; Migrated jointly with its unit sibling 0x0831bc3e (shared symbol; the pair migrates together or not at all). callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x0831bc3e": {
+  "by": "Task LV",
+  "census_row": "0x0831bc3e",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/lc/leaf_push_lsls_cmp_ldrh_alt.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol leaf_push_lsls_cmp_ldrh__0831bbaa renamed to leaf_push_lsls_cmp_ldrh; source file renamed; Unit sibling of 0x0831bbaa, migrated jointly with it (shared symbol). Its gate ran at the unit address/span (0x0831bbaa, 152) over this source \u2014 Task DQ's unit proof shape. Source file renamed keeping the _alt distinguisher. callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ },
+ "0x0834fa94": {
+  "by": "Task LV",
+  "census_row": "0x0834fa94",
+  "date": "2026-12-28",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/lv/lv-rows.jsonl",
+  "source": "src/bt/lc/field32_load_off8_bt.c",
+  "verdict": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol field32_load_off8__0834fa94 renamed to field32_load_off8_bt; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged."
+ }
+}
