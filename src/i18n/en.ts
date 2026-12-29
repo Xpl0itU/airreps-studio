@@ -805,7 +805,7 @@ export const EN = {
     "One .zip bundle: both live NVDM areas (0x408000–0x427FFF and 0x7F0000–0x7FFFFF) + a manifest recording the reported firmware identity (stock, ULTRA or custom) — the inputs the firmware emulator's genuine boot needs. The flash security registers can't be read over the host link on stock or ULTRA firmware, so the manifest records that instead of bytes.",
   "lab.harvestBtn": "Capture parity evidence (full harvest)",
   "lab.harvestDesc":
-    "One .zip bundle for emulator / firmware parity work: a snapshot of every readable setting and identity record, both NVDM areas + the boot region, the session's packet log, and a cycle through the ANC modes, EQ presets and feature toggles — after which every change is restored to the snapshot and verified by re-reading. Nothing is flashed; dumps are read-only.",
+    "One .zip bundle for emulator / firmware parity work: a snapshot of every readable setting and identity record on both buds, both NVDM areas + the boot region, a full-flash dump of each bud, the session's packet log, and a cycle through the ANC modes, EQ presets and feature toggles — after which every change is restored to the snapshot and verified by re-reading. Nothing is flashed; dumps are read-only. Reading the whole flash twice over can take a long while — keep this tab open and the buds nearby until it finishes.",
   "lab.harvestDone": "Parity evidence captured",
   "lab.harvestPartial": "Parity evidence captured (partial — see manifest)",
   "lab.harvestFailed": "Parity harvest failed",

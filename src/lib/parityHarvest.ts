@@ -196,6 +196,10 @@ export interface ParityHarvestManifest {
   errors: string[];
   /** Dumped material is evidence for comparison only — never a build input. */
   evidenceOnly: true;
+  /** The retained packet log: snapshot + exercise traffic (the bulk
+   *  dump page reads are counted in `dumpOmitted`, not retained — see
+   *  `packetLog` in runParityHarvest). */
+  packetLog: { retained: number; dumpOmitted: number };
   device: {
     firmwareVersion: string | null;
     variant: ReturnType<typeof classifyFirmwareVariant>;
@@ -301,9 +305,23 @@ export async function runParityHarvest(
   const enc = new TextEncoder();
 
   // The harvest's own RACE traffic log — one of the evidence kinds the
-  // emulator work compares against. Capped so a long dump stays sane.
+  // emulator work compares against. Capped so a long run stays sane.
+  // The bulk dump page reads are NOT retained: a full harvest issues
+  // tens of thousands of them, and first-in-first-kept retention would
+  // fill the log with page traffic long before the exercise phase —
+  // the stream-state probes segment this log at the ANC transitions,
+  // so the traffic that must survive is the snapshot's and the
+  // exercise's. Dump frames arriving while a dump read runs are
+  // counted instead (`dumpLogOmitted` in the manifest); the dumped
+  // bytes themselves are the .bin files, hashed per leg.
   const packetLog: PacketLogEntry[] = [];
+  let dumpLogOmitted = 0;
+  let inDumpRead = false;
   const offLog = race.onLog((e) => {
+    if (inDumpRead) {
+      dumpLogOmitted++;
+      return;
+    }
     if (packetLog.length < 20000) packetLog.push(e);
   });
 
@@ -326,6 +344,7 @@ export async function runParityHarvest(
     fullFlash: skippedLeg(0),
   };
   let partnerPeer: PeerDestination | null = null;
+  let partnerAborted = false;
   let partnerIdentity: HarvestIdentityRecord[] = [];
   let partnerDsp: HarvestPartnerDsp | null = null;
   const streamState: HarvestStreamStateCapture[] = [];
@@ -343,6 +362,7 @@ export async function runParityHarvest(
     legOptions: { peer?: PeerDestination; targetLabel?: string; detail: string },
   ): Promise<HarvestFlashLeg> => {
     let bytes: Uint8Array | null = null;
+    inDumpRead = true;
     try {
       bytes = await dumpFlashRegion(race, startAddr, length, {
         signal: options.signal,
@@ -363,6 +383,27 @@ export async function runParityHarvest(
         e.partialBytes.length === e.failedAddr
       ) {
         bytes = e.partialBytes;
+      } else if (
+        e instanceof FlashDumpError &&
+        e.partialBytes !== null &&
+        e.partialBytes.length > 0
+      ) {
+        // A leg that died mid-way (a page that stayed unanswered, an
+        // abort): the pages already read are evidence too. Keep them
+        // under a `.partial` name — never under the complete leg's
+        // name, which would claim a whole region was captured — and
+        // record the leg as failed with the truncation in its error.
+        const partial = e.partialBytes;
+        const file = `${fileFor(partial.length)}.partial`;
+        entries.push({ name: file, data: partial });
+        return {
+          status: "failed",
+          file,
+          startAddr,
+          length: partial.length,
+          sha256: await sha256Hex(partial),
+          error: `${errText(e)} — partial capture kept (${partial.length} of ${length} bytes)`,
+        };
       } else {
         return {
           status: "failed",
@@ -373,6 +414,8 @@ export async function runParityHarvest(
           error: errText(e),
         };
       }
+    } finally {
+      inDumpRead = false;
     }
     const file = fileFor(bytes.length);
     entries.push({ name: file, data: bytes });
@@ -451,6 +494,7 @@ export async function runParityHarvest(
     // ---- Phase B: bulk dumps (read-only) ----
     if (!aborted()) {
       progress("dump", "Dumping NVDM areas and boot region");
+      inDumpRead = true;
       try {
         const ev = await dumpEmulatorEvidence(race, {
           signal: options.signal,
@@ -490,6 +534,7 @@ export async function runParityHarvest(
         };
         errors.push(`dump boot region: ${errText(e)}`);
       }
+      inDumpRead = false;
       // The agent's full flash — the capture that settles what lives
       // outside the FOTA raw image (Task IZ).
       fullFlashLeg = await captureLeg(
@@ -504,7 +549,15 @@ export async function runParityHarvest(
 
       // ---- Partner bud (read-only, through the 0x0D01 relay) ----
       progress("partner", "Locating the partner bud");
-      partnerPeer = await race.currentPeer(info.peer ?? null).catch(() => null);
+      if (aborted()) {
+        // An abort must stop the run, not just the current leg: without
+        // this check the whole partner phase (identity, DSP, four flash
+        // legs) would still run to completion after the user stopped.
+        partnerAborted = true;
+        errors.push("aborted before the partner phase");
+      } else {
+        partnerPeer = await race.currentPeer(info.peer ?? null).catch(() => null);
+      }
       if (partnerPeer) {
         const peer: PeerDestination = partnerPeer;
         try {
@@ -592,30 +645,41 @@ export async function runParityHarvest(
           errors.push(`partner dsp: ${errText(e)}`);
         }
         // Partner flash legs, relayed page reads only.
-        partnerLegs.bootRegion = await captureLeg(
-          () => `partner-${BOOT_REGION_FILE_NAME}`,
-          BOOT_REGION_START_ADDR,
-          BOOT_REGION_LENGTH,
-          { peer, targetLabel: "partner chip", detail: "Partner boot region" },
-        );
-        partnerLegs.nvdmArea = await captureLeg(
-          () => `partner-${NVDM_AREA_FILE_NAME}`,
-          NVDM_AREA_START_ADDR,
-          NVDM_AREA_LENGTH,
-          { peer, targetLabel: "partner chip", detail: "Partner NVDM area" },
-        );
-        partnerLegs.nvdmArea0 = await captureLeg(
-          () => `partner-${NVDM_AREA0_FILE_NAME}`,
-          NVDM_AREA0_START_ADDR,
-          NVDM_AREA0_LENGTH,
-          { peer, targetLabel: "partner chip", detail: "Partner NVDM area 0" },
-        );
-        partnerLegs.fullFlash = await captureLeg(
-          (len) => `partner-flash-full_0x000000-0x${len.toString(16).padStart(6, "0")}.bin`,
-          0,
-          fullFlashLength,
-          { peer, targetLabel: "partner chip", detail: "Partner full flash" },
-        );
+        // Partner flash legs, relayed page reads only. An abort leaves
+        // the legs not yet attempted at "skipped" instead of running
+        // each one into its cancellation error.
+        if (!aborted()) {
+          partnerLegs.bootRegion = await captureLeg(
+            () => `partner-${BOOT_REGION_FILE_NAME}`,
+            BOOT_REGION_START_ADDR,
+            BOOT_REGION_LENGTH,
+            { peer, targetLabel: "partner chip", detail: "Partner boot region" },
+          );
+        }
+        if (!aborted()) {
+          partnerLegs.nvdmArea = await captureLeg(
+            () => `partner-${NVDM_AREA_FILE_NAME}`,
+            NVDM_AREA_START_ADDR,
+            NVDM_AREA_LENGTH,
+            { peer, targetLabel: "partner chip", detail: "Partner NVDM area" },
+          );
+        }
+        if (!aborted()) {
+          partnerLegs.nvdmArea0 = await captureLeg(
+            () => `partner-${NVDM_AREA0_FILE_NAME}`,
+            NVDM_AREA0_START_ADDR,
+            NVDM_AREA0_LENGTH,
+            { peer, targetLabel: "partner chip", detail: "Partner NVDM area 0" },
+          );
+        }
+        if (!aborted()) {
+          partnerLegs.fullFlash = await captureLeg(
+            (len) => `partner-flash-full_0x000000-0x${len.toString(16).padStart(6, "0")}.bin`,
+            0,
+            fullFlashLength,
+            { peer, targetLabel: "partner chip", detail: "Partner full flash" },
+          );
+        }
         for (const [name, leg] of Object.entries(partnerLegs)) {
           if (leg.status === "failed") {
             errors.push(`partner dump ${name}: ${leg.error ?? "failed"}`);
@@ -727,12 +791,19 @@ export async function runParityHarvest(
     data: enc.encode(JSON.stringify(streamState, null, 2)),
   });
 
-  const partnerStatus: ParityHarvestManifest["phases"]["partner"]["status"] = !partnerPeer
-    ? "no-partner"
-    : Object.values(partnerLegs).some((l) => l.status === "failed") ||
-        partnerIdentity.length === 0
-      ? "partial"
-      : "ok";
+  // Identity counts in the manifest count the records actually read
+  // (a record whose read returned nothing is in identity.json with a
+  // null hex, but it was not captured and must not be counted as one).
+  const identityCaptured = identity.filter((r) => r.hex !== null).length;
+  const partnerIdentityCaptured = partnerIdentity.filter((r) => r.hex !== null).length;
+  const partnerStatus: ParityHarvestManifest["phases"]["partner"]["status"] = partnerAborted
+    ? "partial"
+    : !partnerPeer
+      ? "no-partner"
+      : Object.values(partnerLegs).some((l) => l.status === "failed") ||
+          partnerIdentityCaptured === 0
+        ? "partial"
+        : "ok";
   const partial =
     errors.length > 0 || steps.some((s) => s.status === "failed") || evidenceManifest === null;
   const manifest: ParityHarvestManifest = {
@@ -741,6 +812,7 @@ export async function runParityHarvest(
     partial,
     errors,
     evidenceOnly: true,
+    packetLog: { retained: packetLog.length, dumpOmitted: dumpLogOmitted },
     device: {
       firmwareVersion: info.firmwareVersion ?? null,
       variant: classifyFirmwareVariant(info.firmwareVersion ?? null),
@@ -755,14 +827,14 @@ export async function runParityHarvest(
     phases: {
       snapshot: {
         status: baseline ? "ok" : "failed",
-        identityRecords: identity.length,
+        identityRecords: identityCaptured,
         hasSettings: baseline !== null,
       },
       dump: { evidence: evidenceManifest, bootRegion: bootLeg, fullFlash: fullFlashLeg },
       partner: {
         status: partnerStatus,
         peer: partnerPeer ? { type: partnerPeer.type, id: partnerPeer.id } : null,
-        identityRecords: partnerIdentity.length,
+        identityRecords: partnerIdentityCaptured,
         dsp: partnerDsp,
         legs: partnerLegs,
       },

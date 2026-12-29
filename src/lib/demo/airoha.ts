@@ -124,6 +124,15 @@ export class DemoTransport implements ByteTransport {
   relayedWrites = 0;
   /** Test hook: page addresses whose next program is acknowledged but silently lost. */
   dropWrites = new Set<number>();
+  /** Test hook: page address → how many of its next storage reads (direct or relayed) get no reply. */
+  readonly dropStorageReads = new Map<number, number>();
+  private consumeStorageDrop(addr: number): boolean {
+    const n = this.dropStorageReads.get(addr) ?? 0;
+    if (n <= 0) return false;
+    if (n <= 1) this.dropStorageReads.delete(addr);
+    else this.dropStorageReads.set(addr, n - 1);
+    return true;
+  }
   /** Test hook: simulate AWS partner connected (true) or disconnected/in-case (false). */
   peerConnected = true;
   /**
@@ -542,6 +551,12 @@ export class DemoTransport implements ByteTransport {
       } else if (innerCmd === RACE_CMD.STORAGE_PAGE_READ) {
         // The partner answers a relayed page read with the same reply
         // payload its own direct 0x0403 handler produces.
+        const addr = new DataView(
+          innerPayload.buffer,
+          innerPayload.byteOffset + 2,
+          4,
+        ).getUint32(0, true);
+        if (this.consumeStorageDrop(addr)) return;
         result = this.storagePagePayload(innerPayload);
       }
       const innerResp = buildRaceFrame(innerCmd, result, RACE_TYPE_RESPONSE);
@@ -827,6 +842,12 @@ export class DemoTransport implements ByteTransport {
     }
 
     if (cmd === RACE_CMD.STORAGE_PAGE_READ && payload.length >= 6) {
+      const addr = new DataView(
+        payload.buffer,
+        payload.byteOffset + 2,
+        4,
+      ).getUint32(0, true);
+      if (this.consumeStorageDrop(addr)) return;
       this.emit(buildRaceFrame(cmd, this.storagePagePayload(payload), RACE_TYPE_RESPONSE));
       return;
     }

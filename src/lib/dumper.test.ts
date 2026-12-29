@@ -805,6 +805,45 @@ describe("firmware dumper", () => {
     await race.close();
   });
 
+  it("does not re-ask after an explicit partner relay rejection", async () => {
+    const transport = new ScriptedTransport();
+    const race = new RaceClient(transport);
+    const peer: PeerDestination = { type: 5, id: 6 };
+
+    const dump = dumpFlashRegion(race, 0x2000, 256, {
+      peer,
+      onProgress: () => {},
+    });
+    await flush();
+    transport.deliver(
+      buildRaceFrame(RACE_CMD.RELAY_PASS_TO_DST, Uint8Array.of(0x01), RACE_TYPE_RESPONSE),
+    );
+    await expect(dump).rejects.toThrow(/Partner relay rejected/i);
+    // A refusal is an answer: the page was asked exactly once.
+    expect(transport.sent).toHaveLength(1);
+    await race.close();
+  });
+
+  it("re-asks a page whose read goes unanswered instead of failing the dump", async () => {
+    const transport = new ScriptedTransport();
+    const race = new RaceClient(transport);
+
+    const dump = dumpFlashRegion(race, 0x1000, 256, {
+      pageTimeoutMs: 1000,
+      onProgress: () => {},
+    });
+    await flush();
+    expect(transport.sent).toHaveLength(1);
+    // The first read is never answered (a lost frame on a real link):
+    // the page timeout fires and the same page is asked again.
+    await vi.advanceTimersByTimeAsync(1000);
+    await flush();
+    expect(transport.sent).toHaveLength(2);
+    transport.deliver(pageFrame(0x1000, 0x5a));
+    await expect(dump).resolves.toEqual(new Uint8Array(256).fill(0x5a));
+    await race.close();
+  });
+
   it("surfaces a short non-zero status on both direct and relayed reads without copying data", async () => {
     const transport = new ScriptedTransport();
     const race = new RaceClient(transport);

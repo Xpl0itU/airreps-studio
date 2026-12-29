@@ -9,6 +9,7 @@ import type { TextParams } from "../i18n/format";
 import { hexAddress, sayWith, whyOf } from "./flashText";
 import { say, type Said } from "./say";
 import {
+  PartnerRelayRejectedError,
   RACE_CMD,
   RACE_TYPE_RESPONSE,
   RaceClient,
@@ -391,6 +392,13 @@ export async function dumpFlashRegion(
     targetLabel?: string;
     /** How long to wait for one page. Default 3 s, or 5 s through the relay. */
     pageTimeoutMs?: number;
+    /**
+     * Extra attempts for a page whose read goes unanswered (a lost frame
+     * or a slow link). Default 2 (three attempts in total). An explicit
+     * refusal — a status reply, or the connected bud rejecting the relay —
+     * is an answer, not a lost frame, and is never retried.
+     */
+    pageRetries?: number;
     onProgress: (p: DumpProgress) => void;
   },
 ): Promise<Uint8Array> {
@@ -435,23 +443,37 @@ export async function dumpFlashRegion(
     const frame = buildRaceFrame(RACE_STORAGE_READ_PAGE, reqPayload);
     const matchReply = (f: RaceFrame) =>
       matchesStorageReadPageReply(f, storageType, addr);
-    let resp: RaceFrame;
-    try {
-      resp = options.peer
-        ? await race.relayRaceFrame(
-            frame,
-            options.peer,
-            RACE_STORAGE_READ_PAGE,
-            RACE_TYPE_RESPONSE,
-            pageTimeoutMs,
-            matchReply,
-          )
-        : await race.request(frame, matchReply, pageTimeoutMs);
-    } catch (e) {
+    // One page, re-asked while its reads go unanswered: on a real link a
+    // single lost frame must not kill a dump of tens of thousands of
+    // pages. The reply matcher pins the answer to this exact address, so
+    // a late reply to an earlier attempt is still this page's own bytes.
+    const readPage = async (): Promise<RaceFrame> => {
+      const maxAttempts = 1 + (options.pageRetries ?? 2);
+      let lastError: unknown;
+      for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+        if (attempt > 1 && options.signal?.aborted) break;
+        try {
+          return options.peer
+            ? await race.relayRaceFrame(
+                frame,
+                options.peer,
+                RACE_STORAGE_READ_PAGE,
+                RACE_TYPE_RESPONSE,
+                pageTimeoutMs,
+                matchReply,
+              )
+            : await race.request(frame, matchReply, pageTimeoutMs);
+        } catch (e) {
+          lastError = e;
+          // The connected bud answered and refused the relay: final.
+          if (e instanceof PartnerRelayRejectedError) break;
+        }
+      }
       const why = race.transport.connected ? "noAnswer" : "linkDropped";
-      const line = sayWith(`${target}${hexAddress(addr)}: ${whyOf(e)}`, `flash.read.${why}`);
+      const line = sayWith(`${target}${hexAddress(addr)}: ${whyOf(lastError)}`, `flash.read.${why}`);
       throw makeError(line, addr, Boolean(options.signal?.aborted));
-    }
+    };
+    const resp = await readPage();
 
     if (options.signal?.aborted) {
       throw makeError(say("flash.read.cancelled"), addr, true);

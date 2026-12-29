@@ -11,7 +11,7 @@ import {
 import { parseSettingsBackup } from "./settingsBackup";
 import { DemoTransport } from "./demo/airoha";
 import { readZip } from "./zipStore";
-import { YfyDevice } from "./yfy";
+import { YfyDevice, YFY_NVKEY } from "./yfy";
 
 /** Small full-flash span so the simulator tests stay fast; the leg
  *  logic is identical at the real 8 MB span. */
@@ -254,6 +254,103 @@ describe("parity harvest (Task GO, refined by Task JA)", () => {
     expect(after?.ancMode).toBe(before?.ancMode);
     await d.race.close();
   });
+
+  it("retries a transient page drop and still captures every leg in full", async () => {
+    const d = await makeDevice();
+    // One page of the boot region loses its first reply — the shape a
+    // real link produces sooner or later in a ~68,000-page harvest.
+    d.transport.dropStorageReads.set(0x1000, 1);
+    const result = await runParityHarvest(d, FAST);
+    const m = result.manifest;
+    expect(m.errors).toEqual([]);
+    expect(m.partial).toBe(false);
+    expect(m.phases.dump.bootRegion.status).toBe("ok");
+    expect(m.phases.dump.fullFlash.status).toBe("ok");
+    expect(m.phases.partner.status).toBe("ok");
+    expect(m.phases.revert.verifiedAll).toBe(true);
+    await d.race.close();
+  }, 300_000);
+
+  it("keeps the partial bytes of a full-flash leg that fails mid-way", async () => {
+    const d = await makeDevice();
+    // The page at 0x20000 never answers, however often it is asked.
+    d.transport.dropStorageReads.set(0x20000, 99);
+    const result = await runParityHarvest(d, { fullFlashLength: 0x40000 });
+    const m = result.manifest;
+    const leg = m.phases.dump.fullFlash;
+    expect(leg.status).toBe("failed");
+    expect(leg.length).toBe(0x20000);
+    expect(leg.file).toBe("flash-full_0x000000-0x020000.bin.partial");
+    expect(leg.error).toContain("partial capture kept");
+    const files = readZip(result.bundle);
+    const kept = files.get(leg.file!);
+    expect(kept?.length).toBe(0x20000);
+    const digest = await crypto.subtle.digest("SHA-256", kept! as BufferSource);
+    const hex = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+    expect(leg.sha256).toBe(hex);
+    // The rest of the harvest is intact and the run says it is partial.
+    expect(m.partial).toBe(true);
+    expect(m.phases.dump.bootRegion.status).toBe("ok");
+    expect(m.phases.revert.verifiedAll).toBe(true);
+    await d.race.close();
+  }, 300_000);
+
+  it("keeps dump page traffic out of the packet log and counts it in the manifest", async () => {
+    const d = await makeDevice();
+    const result = await runParityHarvest(d, FAST);
+    const m = result.manifest;
+    // The page reads happened (the legs are captured) but their frames
+    // did not consume the retained log; the count says how many went by.
+    expect(m.phases.dump.fullFlash.status).toBe("ok");
+    expect(m.packetLog.dumpOmitted).toBeGreaterThan(0);
+    const files = readZip(result.bundle);
+    const log = JSON.parse(new TextDecoder().decode(files.get("packet-log.json")!)) as unknown[];
+    expect(log.length).toBe(m.packetLog.retained);
+    // The stream-state marks index into the retained log, so its last
+    // mark is the retained length itself — the ANC-cycle traffic the
+    // probes segment is in this log, not crowded out by page reads.
+    const last = m.phases.streamState[m.phases.streamState.length - 1];
+    expect(last.packetLogEntries).toBe(m.packetLog.retained);
+    await d.race.close();
+  }, 300_000);
+
+  it("counts only the identity records that were actually read", async () => {
+    const d = await makeDevice();
+    // The user-config record's read is never answered, on either bud.
+    d.transport.silentNvkeyReads.add(YFY_NVKEY.USER_CONFIG);
+    const result = await runParityHarvest(d, FAST);
+    const m = result.manifest;
+    expect(m.phases.snapshot.identityRecords).toBe(12);
+    expect(m.phases.partner.identityRecords).toBe(12);
+    // The record is still listed in identity.json — as not captured.
+    const files = readZip(result.bundle);
+    const identity = JSON.parse(new TextDecoder().decode(files.get("identity.json")!)) as Array<{
+      id: string;
+      hex: string | null;
+    }>;
+    expect(identity).toHaveLength(13);
+    expect(identity.find((r) => r.id === "userConfig")?.hex).toBeNull();
+    await d.race.close();
+  }, 300_000);
+
+  it("skips the partner phase when aborted after the agent dump", async () => {
+    const d = await makeDevice();
+    const ctrl = new AbortController();
+    const result = await runParityHarvest(d, {
+      ...FAST,
+      signal: ctrl.signal,
+      onProgress: (phase) => {
+        if (phase === "partner") ctrl.abort();
+      },
+    });
+    const m = result.manifest;
+    expect(m.phases.partner.status).toBe("partial");
+    expect(m.errors.some((e) => e.includes("aborted before the partner"))).toBe(true);
+    const files = readZip(result.bundle);
+    expect(files.has("partner-identity.json")).toBe(false);
+    expect(m.phases.dump.fullFlash.status).toBe("ok");
+    await d.race.close();
+  }, 300_000);
 
   it("has no firmware-write path (structural)", () => {
     const src = readFileSync(new URL("./parityHarvest.ts", import.meta.url), "utf8");

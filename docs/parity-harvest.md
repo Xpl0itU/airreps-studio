@@ -6,8 +6,8 @@ TigerBuilder device, everything the fork's emulator and firmware work
 can use to verify parity against the real V7 TB (and the other YFY
 models the dumper already supports). Implementation:
 `src/lib/parityHarvest.ts` (`runParityHarvest`), UI:
-`ParityHarvestButton` in `src/tabs/LabTab.tsx`, next to the existing
-emulator-evidence button.
+`ParityHarvestButton` in `src/device/lab/FirmwareDumper.tsx`, next to
+the existing emulator-evidence button.
 
 ## Upstream first
 
@@ -68,7 +68,12 @@ awareness, adaptive ANC, vivid transparency, in-ear detection). The
 observed state after each change is recorded. Then the Phase A
 snapshot is restored and every exercised item is verified by re-read.
 
-Plus the harvest's own RACE packet log (capped at 20,000 entries).
+Plus the harvest's own RACE packet log. The retained log is capped
+at 20,000 entries, and since the Task ND hardening (below) the
+frames of the flash page reads themselves are counted, not
+retained — a full run reads ~68,000 pages per bud, and retaining
+that traffic would crowd the exercise-phase frames (the traffic
+the stream-state probes segment) out of the log entirely.
 
 ## Task JA refinement (format v2)
 
@@ -114,6 +119,49 @@ missing that the command surface can actually take. New in v2:
   DSP reports in each mode. There is no host-side control that opens
   an A2DP stream (playback belongs to the phone), so the ANC cycle
   remains the stream-framework exercise this surface offers.
+
+### Task ND real-run hardening (format v2, additive)
+
+The v2 flow was simulator-verified only. Before the first real run
+the flow was audited as a real bud will experience it — real link
+latency, lost frames, a partner on relay timing — and hardened.
+The format stays `airreps-parity-harvest-v2`; every change is
+additive, and the existing readers are unaffected.
+
+- **Page-read retry** (`src/lib/dumper.ts`): a storage page read
+  that goes unanswered is re-asked (2 extra attempts by default)
+  before the dump fails. One lost frame previously killed a leg of
+  up to 32,768 sequential page reads. An explicit refusal (a relay
+  rejection, a storage error status) is an answer and is never
+  retried.
+- **Partial legs are kept**: when a flash leg fails mid-way, the
+  pages already read are bundled as a `.bin.partial` file (the name
+  carries the captured range) and the manifest leg records
+  `status: "failed"` with the partial file, its length, its SHA-256
+  and the error saying how much was kept. Previously those bytes
+  were discarded except when the failure fell exactly on a flash
+  size boundary. A part smaller than the requested span still ends
+  at its size boundary as a complete leg, as before.
+- **Packet log**: page-read frames during the dump phases are
+  counted in the manifest's new `packetLog.dumpOmitted` instead of
+  being retained, so `packet-log.json` holds the snapshot and
+  exercise traffic the stream-state probes index into;
+  `packetLog.retained` is the retained entry count, and the probes'
+  `packetLogEntries` marks are indices into that retained log.
+- **Identity counts count captures**: `identityRecords` (snapshot
+  and partner) counts the records actually read. A record whose
+  read returned nothing is still listed in `identity.json` /
+  `partner-identity.json` with a null `hex`, but is not counted —
+  and a partner with zero captured identity records reports
+  `partner.status: "partial"`, never `"ok"`.
+- **Abort reaches the partner phase**: an abort signalled during
+  the agent dump now skips the partner phase (recorded as
+  `partner.status: "partial"` with the reason in `errors[]`)
+  instead of running it to completion. The UI passes a real
+  `AbortSignal` and offers a Stop button while the harvest runs;
+  the card keeps the run's outcome (complete/partial + revert
+  verdict) visible after the toast fades, holds a wake lock, and
+  asks before the tab is closed or refreshed mid-run.
 
 ### Needs audit — what a real pair can and cannot settle
 
@@ -171,7 +219,9 @@ the surface, not by omission in the harvest.
 
 - `manifest.json` — format `airreps-parity-harvest-v2`: `createdAt`,
   `partial`, `errors[]`, `evidenceOnly: true` (dumped material is
-  evidence for comparison, never a firmware build input), a `device`
+  evidence for comparison, never a firmware build input), a
+  `packetLog` block (`retained` entry count + `dumpOmitted`, the
+  page-read frames counted instead of retained), a `device`
   block (firmware version + classified variant, SDK version, build
   info, model, names, serials), and `phases` — snapshot status;
   the dump record (the embedded evidence manifest, the boot-region
@@ -193,7 +243,11 @@ the surface, not by omission in the harvest.
 - `flash-boot-region_0x00000-0x14000.bin` — raw boot region bytes.
 - `flash-full_0x000000-0x800000.bin` — the agent's full flash (the
   filename's end address is the captured length; a smaller part ends
-  at its size boundary).
+  at its size boundary). A leg that fails mid-way instead appears
+  as the same name with a `.partial` suffix and the captured range
+  (e.g. `flash-full_0x000000-0x040000.bin.partial`), with the leg's
+  manifest entry recording the failure and the kept length; the
+  partner legs follow the same rule.
 - `partner-identity.json` / `partner-dsp.json` — the partner's 13
   records (same shape as `identity.json`) and its DSP NVKEY state
   (raw hex + parsed fields, custom PEQ slots raw).
@@ -226,8 +280,71 @@ schema shape (manifest round-trip, baseline snapshot parses,
 identity records present). The simulator's relay now answers inner
 0x0403 page reads with the same reply shape as its direct handler,
 so the partner legs are exercised end-to-end in simulation.
+Task ND added (each fails on the pre-ND code): a transiently
+dropped page is retried and every leg still completes; a page that
+never answers leaves a `.bin.partial` leg whose SHA-256 matches the
+kept bytes; dump page traffic is counted in `packetLog.dumpOmitted`
+and absent from `packet-log.json`, whose length equals
+`packetLog.retained` and the last probe's mark; a silent identity
+record drops both buds' `identityRecords` to 12 while staying
+listed with a null `hex`; an abort raised at the partner phase
+skips it (status `partial`, no `partner-identity.json`). The
+dumper's own tests cover the retry directly (an unanswered page is
+re-asked and the dump completes; an explicit relay rejection is
+asked exactly once).
 Full-suite results are recorded in the commit message / sync state.
 
 No real device was available to this task: all verification is
 simulator-side. The maintainer runs the button on real V7 TB hardware
 himself; the first real-device run is the remaining check.
+
+## First run on the real pair (operator card)
+
+For the maintainer, with the Pro 3 V7 TB pair:
+
+1. Do NOT update the buds' firmware in the vendor app (seller
+   warning: the update removes the popup + serial menu; restore is
+   via FlyCC).
+2. If the first-pairing HCI capture is wanted (it settles the Fast
+   Pair passkey question): on the phone, Developer options →
+   Bluetooth HCI snoop log → **Enabled (full)**, then Bluetooth
+   off → on (the setting only takes effect on a stack restart),
+   then pair. The capture lands at
+   `/data/misc/bluetooth/logs/btsnoop_hci.log`.
+3. Open AirReps Studio, connect to the buds as usual, go to the Lab
+   tab → Firmware Dumper → **"Capture parity evidence (full
+   harvest)"**.
+4. Press it once and wait. The card shows the current phase as it
+   goes. Reading the full flash of both buds is ~137,000 page reads
+   over a real Bluetooth link — expect a long run (tens of minutes
+   is plausible; the exact duration is one of the things this first
+   run measures). Keep the tab open (it asks before closing), the
+   screen on (the page holds a wake lock) and the buds nearby. The
+   Stop button aborts cleanly: whatever was already exercised is
+   still reverted and a partial bundle is still saved.
+5. During the run the buds cycle their ANC modes, EQ preset and
+   feature toggles once — that is the exercise phase, and it is
+   expected. Afterwards every change is restored and verified; the
+   card's final line and the toast both say whether the revert
+   verified (✓) or not (✗). If it says ✗, note which item — that is
+   the first thing to report.
+6. Send back the downloaded `airreps-parity-harvest-<timestamp>.zip`
+   unchanged. If the run reports itself partial, send it anyway: a
+   partial bundle names exactly which leg is missing and why, and
+   any leg that failed mid-way keeps the pages already read as a
+   `.bin.partial` file.
+
+The bundle will contain: both buds' full 8 MB flash, both NVDM
+areas + the boot region per bud, both buds' 13 identity records and
+DSP NVKEY state, the settings snapshots before/after, the battery
+snapshot, the retained packet log (snapshot + exercise traffic;
+page-read frames are counted in the manifest, not retained), the
+stream-state probes around the ANC cycle, and the revert record.
+
+Still unproven until this run: real-transport timing end to end
+(page-read latency and loss rate over the real link, relayed 0x0403
+against AB157x firmware — implemented in-tree, never
+capture-proven on hardware), the real duration, and whether the
+firmware answers every read the simulator answers. Stream-open
+module load ORDER remains not servable by this surface (see the
+needs audit) — the bundle does not claim it.

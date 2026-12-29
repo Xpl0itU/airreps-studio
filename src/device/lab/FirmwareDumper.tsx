@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Download, HardDrive, X } from "lucide-react";
 import { Button, Card, Modal, ProgressBar } from "../../components/ui";
 import { useI18n, type I18nContextValue } from "../../i18n";
@@ -115,12 +115,17 @@ export function ParityHarvestButton({
   disabled,
   running,
   detail,
+  note,
   onHarvest,
+  onCancel,
 }: {
   disabled: boolean;
   running: boolean;
   detail: string;
+  /** Outcome of the last run, kept visible after the toast fades. */
+  note?: string;
   onHarvest: () => void;
+  onCancel?: () => void;
 }) {
   const { t } = useI18n();
   return (
@@ -133,6 +138,14 @@ export function ParityHarvestButton({
       </p>
       {running && detail && (
         <p className="mt-1.5 text-[11.5px] leading-snug text-ink-2">{detail}</p>
+      )}
+      {running && onCancel && (
+        <Button variant="danger" icon={X} className="mt-2.5" onClick={onCancel}>
+          {t("lab.cancelDump")}
+        </Button>
+      )}
+      {!running && note && (
+        <p className="mt-1.5 text-[11.5px] leading-snug text-ink-2">{note}</p>
       )}
     </div>
   );
@@ -219,32 +232,61 @@ function DumpForm({ yfy, state }: { yfy: YfySession; state: DumpState }) {
   const [harvest, setHarvest] = useState<
     | { phase: "idle" }
     | { phase: "running"; detail: string }
-    | { phase: "done"; partial: boolean; verified: boolean | null }
+    | { phase: "done"; partial: boolean; verified: boolean | null; note: string }
   >({ phase: "idle" });
+  const harvestAbort = useRef<AbortController | null>(null);
+  // A real harvest reads the whole flash of both buds and can run for a
+  // long while: hold the screen awake and make closing or refreshing
+  // the tab ask first, like the dump's LeaveGuard does — a killed tab
+  // would lose the bundle and, mid-exercise, the settings revert.
+  useEffect(() => {
+    if (harvest.phase !== "running") return;
+    const letScreenSleep = keepScreenAwake();
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => {
+      letScreenSleep();
+      window.removeEventListener("beforeunload", onBeforeUnload);
+    };
+  }, [harvest.phase]);
   const startHarvest = async () => {
     if (harvest.phase === "running") return;
+    const ctrl = new AbortController();
+    harvestAbort.current = ctrl;
     setHarvest({ phase: "running", detail: "" });
     try {
       const res = await runParityHarvest(
         { yfy: yfy.yfy, race: yfy.race, peq: yfy.peq, info: yfy.info },
         {
+          signal: ctrl.signal,
           onProgress: (_phase, detail) =>
             setHarvest({ phase: "running", detail }),
         },
       );
       saveBytes(res.bundle, res.fileName);
       const verified = res.manifest.phases.revert.verifiedAll;
-      setHarvest({ phase: "done", partial: res.manifest.partial, verified });
+      const revertText = t("lab.harvestRevert", {
+        revert: verified === null ? "n/a" : verified ? "✓" : "✗",
+      });
+      setHarvest({
+        phase: "done",
+        partial: res.manifest.partial,
+        verified,
+        note: `${t(res.manifest.partial ? "lab.harvestPartial" : "lab.harvestDone")} · ${revertText}`,
+      });
       toast({
         tone: res.manifest.partial ? "info" : "success",
         title: t(res.manifest.partial ? "lab.harvestPartial" : "lab.harvestDone"),
-        body: t("lab.harvestRevert", {
-          revert: verified === null ? "n/a" : verified ? "✓" : "✗",
-        }),
+        body: revertText,
       });
     } catch (e) {
       setHarvest({ phase: "idle" });
       toast({ tone: "error", title: t("lab.harvestFailed"), body: errorMessage(e) });
+    } finally {
+      if (harvestAbort.current === ctrl) harvestAbort.current = null;
     }
   };
 
@@ -321,7 +363,9 @@ function DumpForm({ yfy, state }: { yfy: YfySession; state: DumpState }) {
           disabled={running || harvest.phase === "running"}
           running={harvest.phase === "running"}
           detail={harvest.phase === "running" ? harvest.detail : ""}
+          note={harvest.phase === "done" ? harvest.note : undefined}
           onHarvest={() => void startHarvest()}
+          onCancel={() => harvestAbort.current?.abort()}
         />
       )}
 
