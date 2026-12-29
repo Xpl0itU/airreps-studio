@@ -208,7 +208,157 @@ the closing section's MU integration note). Head-to-head vs
 Spike 2 and the role split are recorded there once Spike 2
 reports.
 
-### SPIKE 2 — harness fuzzing: _(pending)_
+### SPIKE 2 — harness fuzzing: **NOT ADOPTED** (rule missed, measured)
+
+Artefacts: mw2-wt branch `mw2-work`, commits 45e9e82e5 +
+2044119d7 (`decomp/cwork/mw2/`: RESULTS-MW2.md, mw2_fuzz.py,
+mw2_replay.py, fuzz-results.json, replay-results.json,
+replay-run.log, seeds/, gv-admit*.log).
+
+Rule (pre-registered): same 20 records, ≤20 CPU-min/record,
+≤7 CPU-hours; daemon-green replay scores; **ADOPT if ≥10/20.**
+
+Measured, as printed (replay-run.log):
+
+```
+0x081dea30:0x081deaa8 pass block_hit SCORED
+0x081e39c4:0x081e39f4 pass no-hit not-scored
+0x0821c144:0x0821c198 pass block_hit SCORED
+0x08229fe0:0x0822a05a pass block_hit SCORED
+0x0822ec34:0x0822ecce pass block_hit SCORED
+0x0822ec34:0x0822ece2 pass block_hit SCORED
+0x0827f430:0x0827f49e pass block_hit SCORED
+0x08282bac:0x08282bd4 fail block_hit not-scored
+0x0829bd40:0x0829bd62 pass block_hit SCORED
+0x0829bd40:0x0829bd6c pass block_hit SCORED
+0x082e1c4c:0x082e22e0 nonreturn block_hit not-scored
+0x082eb220:0x082eb234 pass no-hit not-scored
+0x082fd7cc:0x082fd85c pass block_hit SCORED
+0x08347db0:0x08347e00 pass block_hit SCORED
+0x083531d0:0x083531e0 pass block_hit SCORED
+replayed 15 seeds, 11 scored
+```
+
+**Totals: 9/20 records scored (bar ≥10 — missed by one),
+11 newly-exercised blocks.** Loop: 206,148 iterations,
+9.05 CPU-min; every record ≤2.60 CPU-min; arm total ≈85
+CPU-min incl. daemon infrastructure (cap 420). All 20 read
+sets resolved to the access-trace derivation (the formed-
+profile fallback was never needed). Daemon admission as
+printed (gv-admit-v2d.log): the same 8 parity lines + "fail
+probe ok: 36 comparisons, 0 mismatches" + ADMITTED as
+Spike 1's, on the in-worktree x86-64-v2 build.
+
+Non-scores classed: 2 loop hits the daemon coverage runner
+does not reproduce (0x081e39c4, 0x082eb220 — the loop's
+Unicorn hit does not transfer to the daemon harness), 1 hit
+with a failing case (0x08282bac, r0 differs), 1 hit that does
+not return under the daemon (0x082e1c4c). 7 records produced
+no seed at all in ≤2.60 CPU-min each.
+
+**Verdict: NOT ADOPTED** — 9/20 misses the pre-registered
+≥10 bar. Recorded as evaluated-and-rejected with its numbers,
+in the KB/lemmeknow style; the rejection is of the standing
+route, not of the measurement, which is solid (loop and
+replay both complete, daemon admitted through the full GV
+gate).
+
+### Head-to-head (Spikes 1 vs 2, same 20 records)
+
+| | Spike 1 (symbolic) | Spike 2 (fuzzing) |
+|---|---|---|
+| Records scored | **14/20** | 9/20 |
+| Newly-exercised blocks | **20** | 11 |
+| Arm cost, gross (incl. infra) | ≈66 CPU-min | ≈85 CPU-min |
+| Blocks / CPU-hour, gross | **≈18** | ≈7.8 |
+| Marginal cost (solve/loop+replay only) | ≈1.85 CPU-min | 9.08 CPU-min |
+| Blocks / CPU-hour, marginal | **≈649** | ≈73 |
+
+Spike 1 wins on both accountings and is the only arm that
+cleared its bar, so the pre-registered both-adopt branch does
+not trigger: **the symbolic route is adopted alone.** Record
+overlap: 7 records scored by both arms; 7 by Spike 1 only;
+2 by Spike 2 only (0x08229fe0, and 0x08347db0 — the record
+whose table base lies outside the modelled image, which
+fuzzing reached and symbolic modelling could not); 4 by
+neither (0x082eb220 — both arms reached the block, neither
+replay is green: Spike 1's seed exposes a candidate
+divergence there; 0x082e1c4c; 0x081e39c4; 0x081edfc0).
+Union coverage if both were run: 16/20 — recorded as the
+measured ceiling of the pair, not adopted as a route.
+
+### Environment finding (both arms, programme-level)
+
+The box presented three different CPU-flag sets across VM
+reboots (hostsigs 45258db9…, c9b9d560…, ce3fd053…), and each
+flip invalidated the `-march=native` ae2run daemon stamps
+(GV fail-closed working as designed), while host memory
+pressure OOM-killed daemons mid-gate in both arms. The
+x86-64-v2 daemon build is the only stamp that survived every
+observed hostsig. **Standing recommendation: future
+daemon-gated tranches on this box build the v2 variant
+first.** (Spike 1's adjudicating binary was the chain
+recovery's admitted rebuild under the then-current hostsig;
+Spike 2's was the v2 build, admitted in full.)
+
+## Phase 3 — adoption summary
+
+| Survey item | Verdict |
+|---|---|
+| #1 gate emits the ledger (Spike 4) | **ADOPTED** — gate_report.py + ledger_row.py, tests 5/5, historical match 681/681 |
+| #2 Jetset symbolic solving (Spike 1) | **ADOPTED** — 14/20, 20 blocks, ≈1.1 CPU-h gross |
+| #4 Fuzzware/afl-unicorn fuzzing (Spike 2) | Rejected — 9/20 vs the ≥10 bar, 11 blocks |
+| #5 BSim propagation (Spike 3) | Rejected — 0 proposals ≥0.70, yield 0/30, control 33/34 invisible |
+| #3 shifted two-tier build | Rejected (paper) — conflicts with the fixed-segment package format |
+| #6 symbol-rich variant first | Rejected (paper) — no such artefact in the corpus; standing note recorded |
+| #7 permuter | Rejected (paper) — no eligible near-miss population |
+| #8 model-less harvesting | Already adopted in substance (LZ corpus (c); LX §5 extension owned by the LZ line) |
+| #9 literal-lift tier | Rejected (paper) — programme-rules conflict |
+| #10 Nexmon placement | Paper only — per-file-flag half already in flight as Programme MT |
+
+### Integration note for Task MU (the parent relays this)
+
+The adopted corpus-growth route is **per-record symbolic
+solving of the guard condition** (Spike 1's mw1_solve.py
+pattern, Z3 over the record's modelled path condition):
+
+1. Work the coverage-partial population in the measured
+   order: records at 1–2 uncovered blocks first (the spike's
+   class: 14/20 scored, worst record 0.42 min). Seeds are
+   ordinary cases in the chain's format — produce them via
+   the ft_formed case path and replay through the daemon
+   exactly as the spike did (ft_formed.run_case; coverage
+   via verify_band._run_cov). Adjudication stays in the
+   daemon; the solver emits inputs only.
+2. Build the daemon as the **v2 variant first** (see the
+   environment finding above) and keep gv_admit's full gate
+   before any verdict is taken.
+3. Expected non-scores, from the spike's measurement: table
+   bases outside the gate segment image (0x08347db0 class —
+   needs the table mapped or the record skipped, named);
+   modelled equalities with no witness in the flash tables
+   (0x081e39c4 class); large records whose path model is
+   incomplete (0x082e1c4c, 1,974 B — pass-but-no-hit).
+4. **Finding for the conversion line, not MU's corpus work:**
+   0x082eb220's solved seed reaches its previously uncovered
+   block and the candidate DIVERGES there (daemon replay
+   fail). That record's candidate needs a defect look before
+   any corpus growth can certify it.
+5. Fuzzing is not a standing route (Spike 2, 9/20). Its one
+   measured advantage — reaching 0x08347db0, whose guard
+   table is unmodelable in-image — is recorded; if MU hits a
+   cluster of that class, a fuzz pre-pass for those records
+   specifically is a fresh decision with this spike's numbers
+   as its evidence, not an MW adoption.
+
+### Landing
+
+RESULTS-MW.md, the two sample files, the Spike 4 tools +
+tests, and the three spikes' artefact directories
+(decomp/cwork/mw1/, mw2/, mw3/) land on origin/main from the
+mw worktrees in one integration commit set, verified by
+content. The Spike 4 tools are opt-in (new files only); no
+in-flight gate was modified at any point in MW.
 
 ### SPIKE 3 — BSim propagation: **REJECTED** (rule not met, measured)
 
