@@ -518,6 +518,13 @@ export interface CommunityFirmwareEntry {
    * in `buildNotes.ts` already claims for exactly this build (checked by a test).
    */
   benefits?: FirmwareBenefit[];
+  /**
+   * The build's own description paragraph, where the build carries one itself
+   * (the manifest-driven custom builds); catalog builds keep theirs in `buildNotes.ts`.
+   */
+  notes?: string;
+  /** The build's own feature list, where the build carries one itself (the manifest-driven custom builds). */
+  features?: string[];
 }
 
 /**

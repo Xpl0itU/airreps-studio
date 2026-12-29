@@ -83,7 +83,7 @@ describe("iosVerdict", () => {
   });
 
   it("covers every pairing build in the catalog, and says test exactly when the catalog does", () => {
-    const builds = OFFERED_FIRMWARES.filter((f) => /iOS ?2\d/.test(`${f.version} ${notesOf(f).features.join(" ")}`));
+    const builds = OFFERED_FIRMWARES.filter((f) => /iOS ?2\d/.test(`${f.version} ${notesOf(f)!.features.join(" ")}`));
     expect(builds.length).toBeGreaterThanOrEqual(5);
     for (const f of builds) {
       const asked = f.tester?.fromVersions ?? [f.hrDeviceType!];

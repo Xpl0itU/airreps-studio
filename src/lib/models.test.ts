@@ -56,7 +56,7 @@ const entry = (id: string) => {
 };
 
 const catalogText = (id: string) => {
-  const { notes, features, releaseNotes = [] } = notesOf({ id });
+  const { notes, features, releaseNotes = [] } = notesOf({ id })!;
   return [entry(id).version, notes, ...features, ...releaseNotes.flatMap((s) => [s.title, ...s.items])].join("\n");
 };
 
@@ -81,7 +81,7 @@ describe("firmware catalog honesty", () => {
       expect(beta.recommended, beta.id).toBeFalsy();
       expect(beta.advisories, beta.id).toContain("icloudBetaUnconfirmed");
       // The stronger wording that was already there stays.
-      expect(notesOf(beta).notes, beta.id).toMatch(/^Experimental Beta/);
+      expect(notesOf(beta)!.notes, beta.id).toMatch(/^Experimental Beta/);
     }
     for (const locale of ["en", "zh"] as const) {
       const text = MESSAGES[locale]["firmware.advisoryIcloudBeta"];
@@ -128,11 +128,11 @@ describe("firmware catalog honesty", () => {
     expect(packs.map((f) => f.id).sort()).toEqual(Object.keys(expected).sort());
     for (const pack of packs) {
       expect(pack.advisories, pack.id).toEqual([expected[pack.id]]);
-      expect(notesOf(pack).features, pack.id).toContain("Does not include iCloud Connect");
+      expect(notesOf(pack)!.features, pack.id).toContain("Does not include iCloud Connect");
       expect(pack.version, pack.id).toMatch(/ULTRA/);
       // The pack's own text never claims the feature.
       expect(
-        [notesOf(pack).notes, ...notesOf(pack).features.filter((f) => !/^Does not include/.test(f))].join("\n"),
+        [notesOf(pack)!.notes, ...notesOf(pack)!.features.filter((f) => !/^Does not include/.test(f))].join("\n"),
         pack.id,
       ).not.toMatch(/iCloud Connect|MagicPairing/i);
     }
@@ -148,7 +148,7 @@ describe("firmware catalog honesty", () => {
       expect(entry(id).advisories ?? [], id).not.toEqual(
         expect.arrayContaining(["chimesAndNameOnly"]),
       );
-      expect(notesOf(entry(id)).features, id).not.toContain("Does not include iCloud Connect");
+      expect(notesOf(entry(id))!.features, id).not.toContain("Does not include iCloud Connect");
     }
     const en = MESSAGES.en;
     expect(en["firmware.advisoryChimesAndNameOnly"]).toMatch(
@@ -251,8 +251,8 @@ describe("firmware catalog honesty", () => {
     // A build nobody has flashed on hardware must not carry the "Recommended" badge or sit
     // in the Recommended group above the official stock build.
     expect(s605.recommended).toBeFalsy();
-    expect(notesOf(s605).notes).toMatch(/directional up\/down volume clicks/i);
-    expect(notesOf(s605).features).toContain("Directional up/down volume clicks");
+    expect(notesOf(s605)!.notes).toMatch(/directional up\/down volume clicks/i);
+    expect(notesOf(s605)!.features).toContain("Directional up/down volume clicks");
     expect(s605.chimePreviews?.map((c) => c.chime)).toEqual(
       expect.arrayContaining(["volumeClick", "volumeMax", "volumeMin"]),
     );
@@ -309,7 +309,7 @@ describe("firmware catalog honesty", () => {
   it("describes the popup-only build as the fallback without the pairing module", () => {
     const patched = entry("s865-865.10-patched");
     expect(patched.advisories).toContain("patchedFallback");
-    expect(notesOf(patched).notes).toMatch(/without the iCloud Connect pairing module/);
+    expect(notesOf(patched)!.notes).toMatch(/without the iCloud Connect pairing module/);
     expect(MESSAGES.en["firmware.advisoryPatchedFallback"]).toMatch(
       /if ULTRA causes problems.*does not include iCloud Connect/,
     );
@@ -408,7 +408,7 @@ describe("tester builds", () => {
             ? f.id.replace(/.*-v1(\d)0t(\d+)-.*/, ".v1.$1T$2")
             : ".TST1",
       );
-      expect(notesOf(f).notes, f.id).toMatch(/^Test build/);
+      expect(notesOf(f)!.notes, f.id).toMatch(/^Test build/);
       // Only for a device on the very version the file was made from.
       const url = (f.bundledUrl ?? f.bundledLeftUrl)!;
       expect(f.tester!.fromVersions, f.id).toEqual([
@@ -563,7 +563,7 @@ describe("tester builds", () => {
     expect(fs.readFileSync("src/firmware/ReadyExtras.tsx", "utf8")).toContain('t("firmware.testerVersionChange", tb.testerChange)');
     // One of a kind: no other catalog entry offers anything for H22.
     expect(COMMUNITY_FIRMWARES.filter((f) => f.targetProject === "H22")).toEqual([h22]);
-    expect(notesOf(h22).notes).toMatch(/Two code bytes differ from the official 152\.6\.22\.131 and nothing else/);
+    expect(notesOf(h22)!.notes).toMatch(/Two code bytes differ from the official 152\.6\.22\.131 and nothing else/);
     // The flasher gets the layout guard for exactly this file, whatever way it was loaded.
     const source = fs.readFileSync("src/firmware/useTbFlasher.ts", "utf8");
     expect(source).toContain(
@@ -742,8 +742,8 @@ describe("ULTRA v1.7.0 for Pro 3 V7 TB, with v1.5.0 kept as the rollback", () =>
     }
     expect(catalogText("s865-865.10-ultra-v180t6-tester")).toMatch(/Stop and go back to v1\.7\.0 if/);
     // Never on real earbuds, so the two new parts are not promised.
-    expect(notesOf(test6).features).toContain("Follows and keeps the volume of an Apple TV (untested)");
-    expect(notesOf(test6).features).toContain("Recording in Voice Memos and Messages on the iPhone (untested)");
+    expect(notesOf(test6)!.features).toContain("Follows and keeps the volume of an Apple TV (untested)");
+    expect(notesOf(test6)!.features).toContain("Recording in Voice Memos and Messages on the iPhone (untested)");
     // The reset most people know, holding the case button, does not clear the iCloud pairing.
     expect(catalogText("s865-865.10-ultra-v180t6-tester")).toMatch(
       /Holding the button on the case does not start that reset, so it leaves the iCloud pairing alone/,
@@ -1049,7 +1049,7 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     }
     // One owner ran it, 2026-12-25, and confirmed the Apple TV part.
     expect(test5.advisories).toEqual(["testerBuildOne"]);
-    expect(notesOf(test5).features).toContain("Keeps the volume of an Apple TV");
+    expect(notesOf(test5)!.features).toContain("Keeps the volume of an Apple TV");
     const text = catalogText("s705-705.59-ultra-v180t5-tester");
     expect(text).toMatch(/One owner tried it/);
     expect(text).toMatch(/The earbuds hold three devices at the same time/);

@@ -194,7 +194,7 @@ describe("what a build brings", () => {
       recordsWell: /confirmed on real earbuds.*messages, voice memos and notes record from the first second/i,
     } as const;
     for (const b of OFFERED_FIRMWARES) {
-      const { notes: text, features, releaseNotes = [] } = notesOf(b);
+      const { notes: text, features, releaseNotes = [] } = notesOf(b)!;
       const notes = [b.version, text, ...features, ...releaseNotes.flatMap((r) => [r.title, ...r.items])].join(" ");
       for (const benefit of b.benefits ?? []) {
         const words = backing[benefit as keyof typeof backing];

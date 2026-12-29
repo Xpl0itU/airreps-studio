@@ -99,7 +99,12 @@ export function BuildDetails({
   const { t, locale } = useI18n();
   const { toast } = useSession();
   const tech = useTechNames();
-  const { notes, features, releaseNotes } = notesOf(build);
+  // Builds with no written notes of their own (the manifest-driven custom
+  // builds) show the notes and features they carry on the entry instead.
+  const { notes, features, releaseNotes } = notesOf(build) ?? {
+    notes: build.notes ?? "",
+    features: build.features ?? [],
+  };
   return (
     <div className="grid gap-3.5 text-[13px] leading-relaxed text-ink-2">
       {chimes && build.benefits && <BuildBenefits benefits={build.benefits} />}

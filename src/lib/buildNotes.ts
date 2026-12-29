@@ -1898,4 +1898,10 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
   },
 };
 
-export const notesOf = (build: { id: string }): BuildNotes => BUILD_NOTES[build.id];
+/**
+ * The notes written for a build, or undefined where none were written for its id.
+ * The manifest-driven custom builds are not listed here: they carry their own
+ * notes and features on the entry (see customFirmware.ts), and their callers
+ * fall back to those.
+ */
+export const notesOf = (build: { id: string }): BuildNotes | undefined => BUILD_NOTES[build.id];

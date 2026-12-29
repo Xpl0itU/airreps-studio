@@ -133,6 +133,6 @@ export function iosVerdict(s: Subject): IosVerdict {
  * null when they name none. Then the page simply doesn't claim one.
  */
 export function confirmedOnIos(f: CommunityFirmwareEntry): string | null {
-  const items = notesOf(f).releaseNotes?.flatMap((n) => n.items) ?? [];
+  const items = notesOf(f)?.releaseNotes?.flatMap((n) => n.items) ?? [];
   return /iPhone \d+ \/ iOS (\d+(?:\.\d+)*)/.exec(items.join("\n"))?.[1] ?? null;
 }
