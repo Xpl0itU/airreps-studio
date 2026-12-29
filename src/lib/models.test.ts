@@ -343,10 +343,10 @@ describe("firmware catalog honesty", () => {
       expect(count("firmware.advisoryChimesOnly"), locale).toBe(7);
       expect(count("firmware.advisoryNameFixOnly"), locale).toBe(3);
       const lines = (key: keyof typeof MESSAGES.en) => html.split(MESSAGES[locale][key].slice(0, 50)).length - 1;
-      // ULTRA v1.8.0 on S865 (two), five sound packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
-      expect(lines("firmware.advisoryTester"), locale).toBe(7);
-      // ULTRA v1.8.0 Test 6 and Test 12 and v1.9.0 on S705, and the S52 build for iOS 27.
-      expect(lines("firmware.advisoryTesterOne"), locale).toBe(4);
+      // ULTRA v1.8.0 on S865 (two), four sound packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
+      expect(lines("firmware.advisoryTester"), locale).toBe(6);
+      // ULTRA v1.8.0 Test 6 and Test 12 and v1.9.0 on S705, longer chimes on S505, and the S52 build for iOS 27.
+      expect(lines("firmware.advisoryTesterOne"), locale).toBe(5);
       expect(lines("firmware.advisoryErasesChimes"), locale).toBe(1);
       expect(lines("firmware.advisoryTesterMax"), locale).toBe(2);
       expect(lines("firmware.advisoryTesterMaxFew"), locale).toBe(1);
@@ -368,7 +368,8 @@ describe("tester builds", () => {
   // Test 6: two owners run it, its change needs two devices (#80, #84).
   // S52: one owner went all the way with it, from .128 (#78).
   const S52 = "s52-52.128-ios27-tester";
-  const ONE_REAL = ["s705-705.59-ultra-v180t6-tester", "s705-705.59-ultra-v180t12-tester", FINISHED, S52];
+  // The longer chimes of the 5.2 TB: one owner compared them on the earbuds (#65).
+  const ONE_REAL = ["s705-705.59-ultra-v180t6-tester", "s705-705.59-ultra-v180t12-tester", "s505-505.190-chimes-tester", FINISHED, S52];
   const testers = OFFERED_FIRMWARES.filter((f) => f.tester && f.id !== ROUGH);
 
   it("lists exactly the fourteen builds for testers, each marked with what is known", () => {

@@ -1643,7 +1643,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
   },
   "s505-505.190-chimes-tester": {
     notes:
-      "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack or the official firmware.",
+      "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. It works on one real pair: the update went through, the sounds on the earbuds match the file, and they sound good (#65). To go back, flash that pack: its firmware code is the official one. The maker's server has no file for earbuds that already run this version.",
     features: [
       "Pro 2 V5.2 TB (S505) dual L+R",
       "Three chimes with a natural ending",
@@ -1729,7 +1729,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
   },
   "s65-65.6-chimes-tester": {
     notes:
-      "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack or the official firmware.",
+      "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack: its firmware code is the official one.",
     features: [
       "AirPods 4 V2 TB (S65) dual L+R",
       "Three chimes with a natural ending",
@@ -1762,7 +1762,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
   },
   "s45-45.153-chimes-tester": {
     notes:
-      "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack or the official firmware.",
+      "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack: its firmware code is the official one.",
     features: [
       "AirPods 3 V1E TB (S45) dual L+R",
       "Three chimes with a natural ending",
@@ -1795,7 +1795,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
   },
   "s235-235.138-chimes-tester": {
     notes:
-      "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack or the official firmware.",
+      "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack: its firmware code is the official one.",
     features: [
       "AirPods 2 V3E TB (S235) dual L+R",
       "Three chimes with a natural ending",
