@@ -1,0 +1,13 @@
+[
+ {
+  "address": "0x0828e3a0",
+  "size": 38,
+  "source": "src/app/0828/app_fn_0828e3a0.c",
+  "symbol": "fn_0828e3a0",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "fp_hard": false,
+  "src_sha256": "95288517cc757571e4b36ff3cc3308aa6372e971bfbb8dcb16cb51e2276d1c64",
+  "rs_symbol": "fn_0828e3a0"
+ }
+]
