@@ -57,7 +57,7 @@ const TEST_FACTS: Partial<Record<FirmwareAdvisory, MessageKey>> = {
   testerBuildOne: "firmware.advisoryTesterOne",
   testerBuildMax: "firmware.advisoryTesterMax",
   testerBuildMaxFew: "firmware.advisoryTesterMaxFew",
-  testerRoughStart: "firmware.advisoryTesterRough",
+  roughStart: "firmware.advisoryRoughStart",
   erasesChimes: "firmware.advisoryErasesChimes",
 };
 

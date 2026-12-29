@@ -908,8 +908,8 @@ export const VI: Dictionary = {
     "Thử nghiệm: chưa có ai chạy phiên bản này trên tai nghe chụp tai thực tế. Phiên bản này mới chỉ được kiểm tra trên máy tính. Nếu cập nhật thất bại thì không thể cứu được AirPods Max. Chỉ thử nếu bạn chấp nhận được điều đó.",
   "firmware.advisoryTesterMaxFew":
     "Thử nghiệm: đến nay mới chỉ có hai chiếc tai nghe chụp tai thực tế chạy phiên bản này. Cả hai chiếc đều ghép đôi lại được với iOS 27, nhưng không chiếc nào tự động chuyển đổi giữa iPhone và máy Mac. Nếu cập nhật thất bại thì không thể cứu được AirPods Max. Chỉ thử nếu bạn chấp nhận được điều đó.",
-  "firmware.advisoryTesterRough":
-    "Thử nghiệm: đến nay mới chỉ có năm cặp tai nghe thực tế, của bốn người dùng, chạy phiên bản này. Cả năm cặp đều hoạt động. Nhưng ba người gặp vấn đề ngay sau khi cập nhật: âm thanh hai bên bị lệch nhau, các chế độ nghe bị lẫn lộn, Studio không kết nối được hoặc popup iPhone không hiện. Đặt lại tai nghe đã giải quyết được vấn đề.",
+  "firmware.advisoryRoughStart":
+    "Bạn có thể cần đặt lại tai nghe sau khi cập nhật. Phiên bản này hoạt động trên cả năm cặp tai nghe thực tế mà chúng tôi biết. Nhưng ba trong bốn người dùng gặp vấn đề lúc đầu: âm thanh hai bên bị lệch nhau, các chế độ nghe bị lẫn lộn, Studio không kết nối được hoặc popup iPhone không hiện. Đặt lại tai nghe đã giải quyết được vấn đề.",
   "firmware.advisoryAppleTv":
     "Với Apple TV, âm lượng có thể ở mức tối đa trong chốc lát khi bắt đầu phát. Hãy bắt đầu phát trước rồi mới đeo tai nghe.",
   "firmware.advisoryErasesChimes":
@@ -940,8 +940,6 @@ export const VI: Dictionary = {
   "firmware.testerVersionChange":
     "Tai nghe chụp tai của bạn đang chạy {from}. Sau khi cập nhật, tai nghe sẽ hiện {to} và dùng bản hiệu chỉnh khử tiếng ồn mặc định của phiên bản đó. Không có tệp nào của nhà sản xuất để quay lại {from}. Vì vậy, trước tiên hãy sao lưu bản hiệu chỉnh của riêng bạn.",
   "firmware.testerVersionChangeLink": "Cách sao lưu",
-  "firmware.testerAckRough":
-    "Tôi hiểu rằng đây là phiên bản thử nghiệm, đến nay mới chỉ có năm cặp tai nghe thực tế chạy phiên bản này, và tôi có thể cần đặt lại tai nghe một hoặc hai lần sau khi cập nhật. Tôi muốn thử.",
   "firmware.testerSendResult": "Gửi kết quả",
   "appleModeHint.title": "iPhone của bạn có thể đang ẩn một số tính năng",
   "appleModeHint.body":
@@ -970,15 +968,14 @@ export const VI: Dictionary = {
     "Chụp tai thứ hai không phản hồi. Cả hai bên đều phải được kết nối để mỗi bên nhận đúng tệp của mình.",
   "firmware.gatePairNeedsPartner":
     "Mỗi bên tai nghe có một tệp riêng, nhưng tai nghe còn lại không phản hồi. Cả hai đều phải được kết nối để mỗi bên nhận đúng tệp của mình.",
-  "firmware.checkTesterVersion": "Đang chạy {version}, phiên bản cần có cho bản thử nghiệm này",
+  "firmware.checkTesterVersion": "Đang chạy {version}, phiên bản cần có cho bản này",
   "firmware.gateTesterVersion":
-    "Bản thử nghiệm này chỉ cài được vào tai nghe đang chạy {version}. Trước tiên, cài {name} rồi kết nối lại. Sau đó chọn lại bản thử nghiệm này.",
-  "firmware.gateTesterVersionOnly":
-    "Bản thử nghiệm này chỉ cài được vào tai nghe đang chạy {version}.",
+    "Phiên bản này chỉ cài được vào tai nghe đang chạy {version}. Trước tiên, cài {name} rồi kết nối lại. Sau đó chọn lại phiên bản này.",
+  "firmware.gateTesterVersionOnly": "Phiên bản này chỉ cài được vào tai nghe đang chạy {version}.",
   "firmware.gateTesterVersionMax":
     "Bản thử nghiệm này chỉ dành cho {version}, còn tai nghe chụp tai này đang chạy {current}. Chỉ dùng bản thử nghiệm dành cho phiên bản của bạn. Đừng cài phiên bản khác chỉ vì bản thử nghiệm này.",
   "firmware.gateTesterUnread":
-    "Studio không đọc được tai nghe đang chạy phiên bản nào. Kết nối lại rồi chọn lại bản thử nghiệm này.",
+    "Studio không đọc được tai nghe đang chạy phiên bản nào. Kết nối lại rồi chọn lại phiên bản này.",
   "firmware.gateWithheldBuild":
     "Phiên bản này chưa được xác nhận trên tai nghe thực tế nên Studio không cài. Chọn phiên bản khác dành cho mẫu tai nghe của bạn.",
   "firmware.gateBleIos":
@@ -2344,6 +2341,9 @@ export const VI: Dictionary = {
   "fw.status.testing": "Bạn đang thử {name}",
   "fw.status.testingBody":
     "Đây là bản thử nghiệm. Nếu có gì không hoạt động, hãy quay về {recommended}.",
+  "fw.status.chosen": "Bạn đang có {name}",
+  "fw.status.chosenBody":
+    "Đa số người dùng cài {recommended}. Bản của bạn có thứ mà bản đó không có, nên Studio không gợi ý cập nhật.",
   "fw.status.goBack": "Quay về {name}",
   "fw.status.noted": "Bạn đã cài phiên bản này",
   "fw.status.notedBody":

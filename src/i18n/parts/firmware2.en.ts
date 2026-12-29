@@ -26,6 +26,9 @@ export const FIRMWARE2_EN = {
     "There is nothing to do. If you want to try another version, you find them below.",
   "fw.status.testing": "You are testing {name}",
   "fw.status.testingBody": "This is a test build. If something does not work, go back to {recommended}.",
+  "fw.status.chosen": "You have {name}",
+  "fw.status.chosenBody":
+    "Most people get {recommended}. Yours has something that one doesn’t, so Studio doesn’t suggest an update.",
   "fw.status.goBack": "Go back to {name}",
   "fw.status.noted": "You installed this version",
   "fw.status.notedBody":

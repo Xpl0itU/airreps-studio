@@ -5,8 +5,9 @@ import {
   SUPPORTED_MODELS,
   readBaseVersion,
   replacementFor,
-  runsTesterBase,
+  runsStartVersion,
   shownVersionAfterUpdate,
+  startVersions,
   type AirRepsModelSpec,
   type CommunityFirmwareEntry,
 } from "../lib/models";
@@ -138,6 +139,8 @@ export type Recommendation =
   | { state: "update" | "installed"; build: CommunityFirmwareEntry }
   /** They run a test build that is no older than our pick. `test` is null when the list has lost it. */
   | { state: "testing"; build: CommunityFirmwareEntry; test: CommunityFirmwareEntry | null }
+  /** They run a finished build with iCloud Connect, and our pick would take that away. */
+  | { state: "chosen"; build: CommunityFirmwareEntry; own: CommunityFirmwareEntry }
   /** The catalog's pick is made from older firmware than these earbuds run. */
   | { state: "newer-base"; build: CommunityFirmwareEntry }
   /** There are builds, but none the catalog recommends. */
@@ -200,17 +203,19 @@ export function recommendFor(
   }
   const test = testRunning(build, compatible, reported, verifiedId, noted);
   if (test !== undefined) return { state: "testing", build, test };
+  const own = compatible.find((b) => b.id === (verifiedId ?? noted?.id));
+  if (own?.benefits?.includes("icloud") && !build.benefits?.includes("icloud")) return { state: "chosen", build, own };
   if (compareBaseVersion(reported, build.version) === "older") return { state: "newer-base", build };
   return { state: "update", build };
 }
 
-/** The version to install before a test build that only goes on top of it. Our own pick first. */
+/** The version to install before a build that only goes on top of it. Our own pick first. */
 export function testerBase(
   build: CommunityFirmwareEntry,
   compatible: CommunityFirmwareEntry[],
 ): CommunityFirmwareEntry | undefined {
   const fits = compatible.filter(
-    (b) => !b.tester && runsTesterBase(build, shownVersionAfterUpdate(b.version) ?? b.version),
+    (b) => !startVersions(b) && runsStartVersion(build, shownVersionAfterUpdate(b.version) ?? b.version),
   );
   return fits.find((b) => b.recommended) ?? fits.find((b) => b.channel === "official") ?? fits[0];
 }

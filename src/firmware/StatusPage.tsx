@@ -173,8 +173,10 @@ function Recommended({
   }
 
   const testing = recommendation.state === "testing";
-  /** What this page describes: our pick, or the test build that runs. */
-  const about = testing ? recommendation.test : build;
+  /** They run something our pick lacks, so that one is a way back and no update. */
+  const stays = testing || recommendation.state === "chosen";
+  /** What this page describes: our pick, or the build that runs. */
+  const about = recommendation.state === "testing" ? recommendation.test : recommendation.state === "chosen" ? recommendation.own : build;
   const testName = about ? buildLabel(about) : reported ? shortVersion(reported) : "";
   /** The test build that took the place of the one that runs. */
   const newerTest = testing && about ? replacementFor(about) : null;
@@ -182,7 +184,7 @@ function Recommended({
   const installedBefore = state === "update" && noted?.build.id === build.id;
   const offer = state === "update" && !installedBefore;
   const previews = about?.chimePreviews ?? [];
-  const resets = (offer || testing) && !build.advisories?.includes("chimesOnly") ? resetsText(session) : null;
+  const resets = (offer || stays) && !build.advisories?.includes("chimesOnly") ? resetsText(session) : null;
   const get = onChoose && (
     <Button
       variant={offer ? "primary" : "secondary"}
@@ -191,18 +193,23 @@ function Recommended({
       disabled={locked}
       onClick={() => onChoose(build)}
     >
-      {testing
+      {stays
         ? t("fw.status.goBack", { name: buildLabel(build) })
         : t(offer ? "fw.status.get" : older ? "fw.status.getAnyway" : "fw.status.again")}
     </Button>
   );
   return (
     <section className="card grid grid-cols-1 gap-5 p-4 sm:p-6">
-      <VersionPair reported={reported} channel={channel} target={state === "installed" || testing ? null : build} />
+      <VersionPair reported={reported} channel={channel} target={state === "installed" || stays ? null : build} />
       {state === "installed" && <Headline title={t("fw.status.latest")}>{t("fw.status.latestBody")}</Headline>}
       {testing && (
         <Headline test title={t("fw.status.testing", { name: testName })}>
           {t("fw.status.testingBody", { recommended: buildLabel(build) })}
+        </Headline>
+      )}
+      {state === "chosen" && (
+        <Headline title={t("fw.status.chosen", { name: testName })}>
+          {t("fw.status.chosenBody", { recommended: buildLabel(build) })}
         </Headline>
       )}
       {installedBefore && (
@@ -224,7 +231,7 @@ function Recommended({
       {about?.benefits && (
         <div>
           <h2 className="mb-3 text-[16px] leading-tight font-semibold tracking-[-0.02em]">
-            {t(state === "installed" || testing ? "fw.status.have" : "fw.status.gets")}
+            {t(state === "installed" || stays ? "fw.status.have" : "fw.status.gets")}
           </h2>
           <BuildBenefits benefits={about.benefits} />
         </div>

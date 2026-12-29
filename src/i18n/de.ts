@@ -919,8 +919,8 @@ export const DE: Dictionary = {
     "Experimentell: Diese Version hatte noch niemand auf einem echten Kopfhörer laufen. Sie wurde nur am Computer geprüft. Geht ein Update schief, ist ein Max nicht mehr zu retten. Teste sie nur, wenn du damit leben kannst.",
   "firmware.advisoryTesterMaxFew":
     "Experimentell: Bisher läuft diese Version nur auf zwei echten Kopfhörern. Beide lassen sich wieder mit iOS 27 koppeln, aber keiner wechselt von selbst zwischen iPhone und Mac. Geht ein Update schief, ist ein Max nicht mehr zu retten. Teste sie nur, wenn du damit leben kannst.",
-  "firmware.advisoryTesterRough":
-    "Experimentell: Bisher läuft diese Version nur auf fünf echten Paaren von vier Besitzern. Bei allen funktioniert sie. Drei hatten aber direkt nach dem Update Probleme: Die Kopfhörer liefen nicht synchron, die Geräuschmodi waren vertauscht, Studio kam nicht ran oder das iPhone zeigte kein Pop-up. Zurücksetzen hat’s behoben.",
+  "firmware.advisoryRoughStart":
+    "Vielleicht musst du die Kopfhörer nach dem Update zurücksetzen. Diese Version funktioniert auf allen fünf echten Paaren, von denen wir wissen. Drei der vier Besitzer hatten aber am Anfang Probleme: Die Kopfhörer liefen nicht synchron, die Geräuschmodi waren vertauscht, Studio kam nicht ran oder das iPhone zeigte kein Pop-up. Zurücksetzen hat’s behoben.",
   "firmware.advisoryAppleTv":
     "Mit einem Apple TV kann die Wiedergabe kurz mit voller Lautstärke loslegen. Starte sie, bevor du die Kopfhörer einsetzt.",
   "firmware.advisoryErasesChimes":
@@ -951,8 +951,6 @@ export const DE: Dictionary = {
   "firmware.testerVersionChange":
     "Auf deinem Kopfhörer läuft {from}. Nach dem Update zeigt er {to} an und nutzt die Standardabstimmung der Geräuschunterdrückung dieser Version. Vom Hersteller gibt’s keine Datei, mit der du zu {from} zurückkommst. Sichere also erst eine Kopie deiner eigenen Abstimmung.",
   "firmware.testerVersionChangeLink": "So sicherst du sie",
-  "firmware.testerAckRough":
-    "Mir ist klar, dass das eine experimentelle Version ist, die bisher nur auf fünf echten Paaren läuft, und dass ich meine Kopfhörer nach dem Update vielleicht ein- oder zweimal zurücksetzen muss. Ich will sie testen.",
   "firmware.testerSendResult": "Ergebnis senden",
   "appleModeHint.title": "Dein iPhone blendet vielleicht Funktionen aus",
   "appleModeHint.body":
@@ -980,16 +978,15 @@ export const DE: Dictionary = {
     "Die zweite Hörmuschel antwortet nicht. Beide müssen verbunden sein, damit jede ihre eigene Datei kriegt.",
   "firmware.gatePairNeedsPartner":
     "Jeder Kopfhörer hat seine eigene Datei, aber der andere antwortet nicht. Beide müssen verbunden sein, damit jeder seine kriegt.",
-  "firmware.checkTesterVersion":
-    "Hat {version}, die Version, für die diese Testversion gemacht ist",
+  "firmware.checkTesterVersion": "Hat {version}, die Version, für die diese hier gemacht ist",
   "firmware.gateTesterVersion":
-    "Diese Testversion kommt nur auf Kopfhörer, auf denen schon {version} läuft. Installier erst {name} und verbinde neu. Wähl danach die Testversion noch mal aus.",
+    "Diese Version kommt nur auf Kopfhörer, auf denen schon {version} läuft. Installier erst {name} und verbinde neu. Wähl sie danach noch mal aus.",
   "firmware.gateTesterVersionOnly":
-    "Diese Testversion kommt nur auf Kopfhörer, auf denen schon {version} läuft.",
+    "Diese Version kommt nur auf Kopfhörer, auf denen schon {version} läuft.",
   "firmware.gateTesterVersionMax":
     "Diese Testversion ist nur für {version}, und auf diesem Kopfhörer läuft {current}. Nimm nur eine Testversion, die für deine Version gemacht ist. Installier nicht extra für den Test eine andere Version.",
   "firmware.gateTesterUnread":
-    "Studio konnte nicht auslesen, welche Version auf den Kopfhörern läuft. Verbinde neu und wähl dann die Testversion noch mal aus.",
+    "Studio konnte nicht auslesen, welche Version auf den Kopfhörern läuft. Verbinde neu und wähl diese hier dann noch mal aus.",
   "firmware.gateWithheldBuild":
     "Diese Version ist noch nicht auf echten Kopfhörern bestätigt, deshalb installiert Studio sie nicht. Nimm eine andere Version für dein Modell.",
   "firmware.gateBleIos":
@@ -2385,6 +2382,9 @@ export const DE: Dictionary = {
   "fw.status.testing": "Du testest {name}",
   "fw.status.testingBody":
     "Das ist eine Testversion. Wenn was nicht geht, geh zurück zu {recommended}.",
+  "fw.status.chosen": "Du hast {name}",
+  "fw.status.chosenBody":
+    "Die meisten nehmen {recommended}. Deine Version kann etwas, das der fehlt. Darum schlägt Studio kein Update vor.",
   "fw.status.goBack": "Zurück zu {name}",
   "fw.status.noted": "Du hast diese Version installiert",
   "fw.status.notedBody":

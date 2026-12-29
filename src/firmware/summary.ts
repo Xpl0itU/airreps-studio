@@ -1,6 +1,6 @@
 import { reportedVersion } from "../deviceView";
 import { stableDeviceKey } from "../lib/deviceKey";
-import { shownVersionAfterUpdate, type CommunityFirmwareEntry } from "../lib/models";
+import type { CommunityFirmwareEntry } from "../lib/models";
 import { useSession, type Session } from "../session";
 import { buildLabel, recommendFor, sameVersion, shortVersion, type Recommendation } from "./builds";
 import { buildsForPair, modelUnread } from "./compatible";
@@ -40,10 +40,9 @@ function channelOf(
   if (verified) return verified.channel;
   // Early builds of the community kept the number of the official one.
   if (session.chipset === "yfy" && session.info.isUnpatched86510) return null;
-  const matching = builds.filter((b) =>
-    // A test build goes on earbuds that show this number already, so it says nothing about them.
-    [b.version, b.tester ? null : shownVersionAfterUpdate(b.version)].some((v) => sameVersion(reported, v)),
-  );
+  // Only the whole version counts. Where our builds report no more than the number they are made
+  // from, the maker's own firmware reports the same one.
+  const matching = builds.filter((b) => sameVersion(reported, b.version));
   const channels = new Set(matching.map((b) => b.channel));
   return channels.size === 1 ? matching[0].channel : null;
 }
@@ -81,7 +80,7 @@ export function summaryOf({ reported, recommendation, noted }: FirmwareStatus): 
   const { state, build } = recommendation;
   if (state === "installed") return { installed, recommended: null, state: "latest" };
   if (state === "none" || state === "unread") return { installed, recommended: null, state: "none" };
-  // Installed by Studio before, older than a test build, or made from older firmware: nothing to push.
+  // Installed by Studio before, less than what they run, or made from older firmware: nothing to push.
   if (state !== "update" || noted?.build.id === build.id) return { installed, recommended: null, state: "unknown" };
   return { installed, recommended: buildLabel(build), state: "update" };
 }

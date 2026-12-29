@@ -53,7 +53,7 @@ export type YfyFlashRefusal =
   | "side-specific-file"
   /** A build that is deliberately not offered until it is confirmed on hardware. */
   | "withheld-build"
-  /** A tester build on a device that runs another version than the one it was made from. */
+  /** A tester build, or another one with `startVersions`, on a device that runs none of those. */
   | "tester-other-version";
 
 export interface YfyFlashPlanInput {
@@ -71,7 +71,7 @@ export interface YfyFlashPlanInput {
   pkg: Pick<FotaPackageInfo, "version" | "targetBoard"> | null;
   /** True when the loaded image is on the catalog's withheld list (`isWithheldFirmwareSha`). */
   packageWithheld?: boolean;
-  /** For a tester build (`testerBuildForSha`): does the device run the version it is made from? */
+  /** For a build with `startVersions` (`limitedBuildForSha`): does the device run one of them? */
   testerBaseOk?: boolean;
   /** How Studio is connected to the earbuds. Left out in tests that do not care. */
   transport?: "webserial" | "webbluetooth" | "bridge" | "demo" | null;

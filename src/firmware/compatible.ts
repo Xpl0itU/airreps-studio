@@ -4,7 +4,7 @@ import { borrowsVersion, extractProjectCode } from "../lib/airohaProject";
 import { isCatalogEntryCompatible, updateWipesSounds } from "../lib/fota";
 import { getBullSuperOtaLookup } from "../lib/bullSuper";
 import { projectOf, usableSerial } from "../lib/identityGuard";
-import { OFFERED_FIRMWARES, runsTesterBase, type CommunityFirmwareEntry } from "../lib/models";
+import { OFFERED_FIRMWARES, runsStartVersion, type CommunityFirmwareEntry } from "../lib/models";
 import type { Session } from "../session";
 import { modelOf } from "./builds";
 
@@ -97,6 +97,6 @@ export function buildsForPair(session: Session | null): CommunityFirmwareEntry[]
   return OFFERED_FIRMWARES.filter((b) => {
     if (!fitsPair(session, b)) return false;
     // A build with a page of its own is for these very versions, and nothing leads there from others.
-    return b.guide ? runsTesterBase(b, reportedVersion(session)) : !erases;
+    return b.guide ? runsStartVersion(b, reportedVersion(session)) : !erases;
   });
 }

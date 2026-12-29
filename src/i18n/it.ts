@@ -926,8 +926,8 @@ export const IT: Dictionary = {
     "Sperimentale: nessuno ha ancora usato questa versione su cuffie reali. È stata controllata solo al computer. Se un aggiornamento non riesce, le AirPods Max non si possono recuperare. Provala solo se puoi accettarlo.",
   "firmware.advisoryTesterMaxFew":
     "Sperimentale: finora solo due paia di cuffie reali usano questa versione. Entrambe le paia si abbinano di nuovo con iOS 27, ma non passano automaticamente dall’iPhone al Mac e viceversa. Se un aggiornamento non riesce, le AirPods Max non si possono recuperare. Provala solo se puoi accettarlo.",
-  "firmware.advisoryTesterRough":
-    "Sperimentale: finora solo cinque paia reali, di quattro persone, usano questa versione. Funziona su tutte. Tre persone però hanno avuto problemi subito dopo l’aggiornamento: gli auricolari non suonavano in sincronia, le modalità di ascolto erano scambiate tra loro, Studio non riusciva a connettersi o l’iPhone non mostrava il popup. Dopo aver reimpostato gli auricolari il problema è sparito.",
+  "firmware.advisoryRoughStart":
+    "Dopo l’aggiornamento potresti dover reimpostare gli auricolari. Questa versione funziona su tutte e cinque le paia reali che conosciamo. Tre dei quattro proprietari però hanno avuto problemi all’inizio: gli auricolari non suonavano in sincronia, le modalità di ascolto erano scambiate tra loro, Studio non riusciva a connettersi o l’iPhone non mostrava il popup. Dopo averli reimpostati il problema è sparito.",
   "firmware.advisoryAppleTv":
     "Con un’Apple TV, all’inizio della riproduzione il volume può essere al massimo per un attimo. Avvia la riproduzione prima di indossare gli auricolari.",
   "firmware.advisoryErasesChimes":
@@ -958,8 +958,6 @@ export const IT: Dictionary = {
   "firmware.testerVersionChange":
     "Le tue cuffie hanno la versione {from}. Dopo l’aggiornamento mostrano {to} e per la cancellazione del rumore usano la calibrazione predefinita di quella versione. Non esiste un file del produttore per tornare a {from}. Quindi salva prima una copia della tua calibrazione.",
   "firmware.testerVersionChangeLink": "Come salvarla",
-  "firmware.testerAckRough":
-    "Ho capito che questa è una versione sperimentale, che finora solo cinque paia reali la usano e che dopo l’aggiornamento potrei dover reimpostare i miei auricolari una o due volte. Voglio provarla.",
   "firmware.testerSendResult": "Invia il tuo risultato",
   "appleModeHint.title": "Il tuo iPhone potrebbe nascondere alcune funzioni",
   "appleModeHint.body":
@@ -987,15 +985,15 @@ export const IT: Dictionary = {
     "Il secondo padiglione non risponde. Devono essere connessi entrambi, così ciascuno riceve il proprio file.",
   "firmware.gatePairNeedsPartner":
     "C’è un file per ciascun auricolare, ma l’altro auricolare non risponde. Devono essere connessi entrambi, così ciascuno riceve il proprio file.",
-  "firmware.checkTesterVersion": "Hai {version}, quella per cui è fatta questa versione di test",
+  "firmware.checkTesterVersion": "Hai {version}, quella per cui è fatta questa",
   "firmware.gateTesterVersion":
-    "Questa versione di test si installa solo su auricolari che hanno già {version}. Prima installa {name} e riconnettili. Poi scegli di nuovo la versione di test.",
+    "Questa versione si installa solo su auricolari che hanno già {version}. Prima installa {name} e riconnettili. Poi scegli di nuovo questa.",
   "firmware.gateTesterVersionOnly":
-    "Questa versione di test si installa solo su auricolari che hanno già {version}.",
+    "Questa versione si installa solo su auricolari che hanno già {version}.",
   "firmware.gateTesterVersionMax":
     "Questa versione di test è solo per {version} e queste cuffie hanno {current}. Usa solo una versione di test fatta per la tua versione. Non installare un’altra versione solo per fare questo test.",
   "firmware.gateTesterUnread":
-    "Studio non è riuscito a leggere quale versione hanno gli auricolari. Riconnettili, poi scegli di nuovo la versione di test.",
+    "Studio non è riuscito a leggere quale versione hanno gli auricolari. Riconnettili, poi scegli di nuovo questa.",
   "firmware.gateWithheldBuild":
     "Questa versione non è ancora confermata su auricolari reali, quindi Studio non la installa. Scegli un’altra versione per il tuo modello.",
   "firmware.gateBleIos":
@@ -2414,6 +2412,9 @@ export const IT: Dictionary = {
   "fw.status.testing": "Stai provando {name}",
   "fw.status.testingBody":
     "Questa è una versione di test. Se qualcosa non funziona, torna a {recommended}.",
+  "fw.status.chosen": "Hai {name}",
+  "fw.status.chosenBody":
+    "La maggior parte installa {recommended}. La tua ha qualcosa che a quella manca, quindi Studio non propone un aggiornamento.",
   "fw.status.goBack": "Torna a {name}",
   "fw.status.noted": "Hai installato questa versione",
   "fw.status.notedBody":

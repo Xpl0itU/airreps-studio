@@ -10,8 +10,8 @@
 import { buildLabel } from "../firmware/builds";
 import type { MessageKey } from "../i18n";
 import { H23_IOS27_CANDIDATE } from "../lib/maxLayout";
-import { readBaseVersion, shownVersionAfterUpdate, type CommunityFirmwareEntry } from "../lib/models";
-import { buildsFor, isFallback, listedFor } from "./builds";
+import { isFallback, readBaseVersion, shownVersionAfterUpdate, type CommunityFirmwareEntry } from "../lib/models";
+import { buildsFor, listedFor } from "./builds";
 import { iosVerdict, type IosVerdict } from "./iosPairing";
 import type { Subject } from "./subject";
 

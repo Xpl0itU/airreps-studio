@@ -810,8 +810,7 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.advisoryTesterMax": "实验版：还没有人在真实的头戴耳机上运行过此版本，只在电脑上检查过。如果更新失败，Max 无法恢复。请只在能接受这一点时测试。",
   "firmware.advisoryTesterMaxFew":
     "实验版：目前只有两副真实的头戴耳机在运行此版本。两副都能重新与 iOS 27 配对，但都不能在 iPhone 和 Mac 之间自动切换。如果更新失败，Max 无法恢复。请只在能接受这一点时测试。",
-  "firmware.advisoryTesterRough":
-    "实验版：目前只有五副真实耳机（来自四位用户）在运行此版本，全部可以正常使用。但其中三位用户在刚更新后遇到了问题：两只耳机播放不同步、降噪模式混乱、Studio 无法连接，或 iPhone 没有弹窗。重置后恢复正常。",
+  "firmware.advisoryRoughStart": "更新后，你的耳机可能需要重置。我们所知的五副真实耳机都能正常使用此版本。但四位用户中有三位起初遇到了问题：两只耳机播放不同步、降噪模式混乱、Studio 无法连接，或 iPhone 没有弹窗。重置后恢复正常。",
   "firmware.advisoryAppleTv": "连接 Apple TV 时，播放开始的瞬间可能会是最大音量。请先开始播放，再戴上耳机。",
   "firmware.advisoryErasesChimes": "安装会清除提示音。Studio 会一步一步带你完成，最后把提示音写回去。",
   "firmware.advisoryBeforeFlash": "安装前请了解",
@@ -833,7 +832,6 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.testerVersionChange":
     "你的头戴耳机运行 {from}。更新后会显示 {to}，并使用该版本的默认降噪调校。厂商没有提供 {from} 的文件，无法退回。所以请先保存一份你自己的调校。",
   "firmware.testerVersionChangeLink": "怎样保存",
-  "firmware.testerAckRough": "我了解这是实验版，目前只有五副真实耳机在运行它，更新后我的耳机可能需要重置一两次。我愿意测试它。",
   "firmware.testerSendResult": "发送测试结果",
   "appleModeHint.title": "iPhone 可能隐藏了部分功能",
   "appleModeHint.body": "这副耳机的 Apple 模式已关闭。iPhone 可能会把型号和序列号显示为“未知”，并缺少实时翻译等功能。可以在 iPhone 检查中开启它。",
@@ -854,12 +852,12 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.gateDualCupNeedsPair": "这副头戴耳机的两个耳罩需要不同的文件，而这里只有一个。请从列表中选择版本，或下载厂商成对的左右文件。",
   "firmware.gateDualCupNeedsPartner": "第二个耳罩没有回应。两个耳罩都必须处于连接状态，才能各自装入对应的文件。",
   "firmware.gatePairNeedsPartner": "左右耳机各有一个文件，但另一只耳机没有回应。两只耳机都必须处于连接状态，才能各自装入对应的文件。",
-  "firmware.checkTesterVersion": "正在运行 {version}，此测试版正适用于它",
-  "firmware.gateTesterVersion": "此测试版只能安装到已经运行 {version} 的耳机上。请先安装 {name}，然后重新连接，再次选择此测试版。",
-  "firmware.gateTesterVersionOnly": "此测试版只能安装到已经运行 {version} 的耳机上。",
+  "firmware.checkTesterVersion": "正在运行 {version}，此版本正适用于它",
+  "firmware.gateTesterVersion": "此版本只能安装到已经运行 {version} 的耳机上。请先安装 {name}，然后重新连接，再次选择此版本。",
+  "firmware.gateTesterVersionOnly": "此版本只能安装到已经运行 {version} 的耳机上。",
   "firmware.gateTesterVersionMax":
     "此测试版只适用于 {version}，而这副头戴耳机运行 {current}。请只使用为你的版本制作的测试版。不要只为了这次测试而安装其他版本。",
-  "firmware.gateTesterUnread": "Studio 无法读取耳机正在运行的版本。请重新连接，然后再次选择此测试版。",
+  "firmware.gateTesterUnread": "Studio 无法读取耳机正在运行的版本。请重新连接，然后再次选择此版本。",
   "firmware.gateWithheldBuild": "此版本尚未在真实耳机上确认，因此 Studio 不会安装它。请为你的型号选择其他版本。",
   "firmware.gateBleIos": "iPhone 和 iPad 无法更新耳机，因为连接可能会中途断开。请在电脑上使用 Chrome 或 Edge，或在安卓手机上使用 Chrome。",
   "firmware.checkTransport": "这种连接支持更新",

@@ -41,9 +41,11 @@ import {
 import {
   isWithheldFirmwareSha,
   readBaseVersion,
-  runsTesterBase,
+  runsStartVersion,
   SUPPORTED_MODELS,
   testerAckKeyFor,
+  limitedBuildForSha,
+  startVersions,
   testerBuildForSha,
   testerVersionChange,
   type CommunityFirmwareEntry,
@@ -387,17 +389,19 @@ export function useTbFlasher() {
     : null;
   // Looked up by hash, so a tester build keeps its rules when it is loaded as a local file.
   const testerBuild = testerBuildForSha(pkg?.headerSha256);
-  const testerVersions = testerBuild?.tester?.fromVersions.join(" / ") ?? "";
+  /** The same, or a finished build that goes on certain versions only. */
+  const limitedBuild = limitedBuildForSha(pkg?.headerSha256);
+  const testerVersions = (limitedBuild && startVersions(limitedBuild)?.join(" / ")) ?? "";
   const testerIsMax =
     testerBuild?.advisories?.some((a) => a === "testerBuildMax" || a === "testerBuildMaxFew") ?? false;
   const testerAckKey = testerAckKeyFor(testerBuild);
   const testerChange = testerVersionChange(testerBuild, info?.firmwareVersion);
-  const testerBaseOk = testerBuild
-    ? runsTesterBase(testerBuild, info?.firmwareVersion)
+  const testerBaseOk = limitedBuild
+    ? runsStartVersion(limitedBuild, info?.firmwareVersion)
     : undefined;
   // A headset is not to be changed for a test, so only earbuds get a version to start from.
   const testerFirst =
-    testerBuild && !testerBaseOk && !testerIsMax ? testerBase(testerBuild, buildsForPair(session)) : undefined;
+    limitedBuild && !testerBaseOk && !testerIsMax ? testerBase(limitedBuild, buildsForPair(session)) : undefined;
   const testerVersionMessage = !readBaseVersion(info?.firmwareVersion)
     ? t("firmware.gateTesterUnread")
     : testerIsMax
@@ -570,7 +574,7 @@ export function useTbFlasher() {
       detail: t("firmware.transportBleIosDetail"),
     });
   }
-  if (testerBuild) {
+  if (limitedBuild) {
     checks.push({
       id: "tester",
       title: t("firmware.checkTesterVersion", { version: testerVersions }),
@@ -671,10 +675,10 @@ export function useTbFlasher() {
       family: "yfy",
       build: {
         name,
-        entryId: (catalogEntry ?? testerBuild)?.id ?? null,
+        entryId: (catalogEntry ?? limitedBuild)?.id ?? null,
         sha256: pkg?.headerSha256 ?? "",
         soundsOnly,
-        newSounds: soundsOnly || bringsNewSounds((catalogEntry ?? testerBuild)?.benefits),
+        newSounds: soundsOnly || bringsNewSounds((catalogEntry ?? limitedBuild)?.benefits),
         tester: Boolean(testerBuild),
       },
       ...runDevice(yfy, isMaxHeadset ? "headset" : "pair"),
@@ -857,7 +861,7 @@ export function useTbFlasher() {
     flasher,
     pkg,
     /** The build the file belongs to, also when it was opened as a file. */
-    entry: catalogEntry ?? testerBuild ?? null,
+    entry: catalogEntry ?? limitedBuild ?? null,
     testerChange,
     recovery:
       recoveryToken && pkg

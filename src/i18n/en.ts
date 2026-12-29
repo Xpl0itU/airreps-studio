@@ -977,8 +977,8 @@ export const EN = {
     "Experimental: nobody has run this version on a real headset yet. It has only been checked on a computer. If an update fails, a Max can’t be recovered. Only test it if you can accept that.",
   "firmware.advisoryTesterMaxFew":
     "Experimental: only two real headsets run this version so far. Both pair with iOS 27 again, but neither switches automatically between an iPhone and a Mac. If an update fails, a Max can’t be recovered. Only test it if you can accept that.",
-  "firmware.advisoryTesterRough":
-    "Experimental: only five real pairs, from four owners, run this version so far. It works on all of them. But for three owners something was wrong right after the update: the earbuds played out of sync, the noise modes were mixed up, Studio could not connect, or the iPhone showed no popup. A reset fixed it.",
+  "firmware.advisoryRoughStart":
+    "These earbuds may need a reset after the update. This version works on all five real pairs we know of. But for three of their four owners something was wrong at first: the earbuds played out of sync, the noise modes were mixed up, Studio could not connect, or the iPhone showed no popup. A reset fixed it.",
   "firmware.advisoryAppleTv":
     "With an Apple TV, playback can start with a short moment at full volume. Start playing before you put the earbuds in.",
   "firmware.advisoryErasesChimes":
@@ -1009,8 +1009,6 @@ export const EN = {
   "firmware.testerVersionChange":
     "Your headset runs {from}. After the update it shows {to} and uses the default noise cancelling tuning of that version. There is no file from the maker to go back to {from}. So save a copy of your own tuning first.",
   "firmware.testerVersionChangeLink": "How to save it",
-  "firmware.testerAckRough":
-    "I understand that this is an experimental version, that only five real pairs run it so far, and that my earbuds may need a reset or two after the update. I want to test it.",
   "firmware.testerSendResult": "Send your result",
   "appleModeHint.title": "Your iPhone may be hiding features",
   "appleModeHint.body":
@@ -1040,14 +1038,14 @@ export const EN = {
     "The second ear cup does not answer. Both have to be connected, so that each gets its own file.",
   "firmware.gatePairNeedsPartner":
     "There is one file for each earbud, but the other earbud does not answer. Both have to be connected, so that each gets its own file.",
-  "firmware.checkTesterVersion": "Has {version}, the version this test build is made for",
+  "firmware.checkTesterVersion": "Has {version}, the version this one is made for",
   "firmware.gateTesterVersion":
-    "This test build only goes on earbuds that already run {version}. Install {name} first and connect again. Then choose the test build once more.",
-  "firmware.gateTesterVersionOnly": "This test build only goes on earbuds that already run {version}.",
+    "This version only goes on earbuds that already run {version}. Install {name} first and connect again. Then choose this one once more.",
+  "firmware.gateTesterVersionOnly": "This version only goes on earbuds that already run {version}.",
   "firmware.gateTesterVersionMax":
     "This test build is only for {version}, and this headset runs {current}. Only use a test build made for your version. Don’t install another version just for this test.",
   "firmware.gateTesterUnread":
-    "Studio could not read which version the earbuds run. Connect again, then choose the test build once more.",
+    "Studio could not read which version the earbuds run. Connect again, then choose this one once more.",
   "firmware.gateWithheldBuild":
     "This version is not confirmed on real earbuds yet, so Studio does not install it. Choose another version for your model.",
   "firmware.gateBleIos":

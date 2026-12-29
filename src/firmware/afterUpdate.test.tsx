@@ -153,7 +153,7 @@ describe("the receipt", () => {
     expect(real(false)).not.toContain(send);
     // The file is known by its fingerprint, so the result names the build and not the file.
     expect(fs.readFileSync("src/firmware/useTbFlasher.ts", "utf8")).toContain(
-      "entryId: (catalogEntry ?? testerBuild)?.id ?? null,",
+      "entryId: (catalogEntry ?? limitedBuild)?.id ?? null,",
     );
   });
 
