@@ -1,0 +1,26 @@
+[
+ {
+  "address": "0x082d5550",
+  "size": 26,
+  "source": "src/bt/lc/default_bt_a2dp_sink_vendor_frame_size_parser__082d5528_alt.c",
+  "symbol": "default_bt_a2dp_sink_vendor_frame_size_parser",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "nc2c",
+  "fp_hard": false,
+  "src_sha256": "30d2d2655f556bc6c44a6f3f81775daa369cb5b489dfd30c63471e8bcfcd7492",
+  "rs_symbol": "default_bt_a2dp_sink_vendor_audio_payload_parser__082d5550"
+ },
+ {
+  "address": "0x082f7db4",
+  "size": 104,
+  "source": "src/app/082f/app_fn_082f7db4.c",
+  "symbol": "fn_082f7db4",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "nc2c",
+  "fp_hard": false,
+  "src_sha256": "f2d8e4530d8f2f9e845d891ad7f13261c7ee9bc0c605e18425db8d34d9bb6e9b",
+  "rs_symbol": "fn_082f7db4"
+ }
+]
