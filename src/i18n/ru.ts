@@ -1374,6 +1374,7 @@ export const RU: Dictionary = {
   "home.mode.transparencyBody": "Вы слышите звуки вокруг.",
   "home.mode.adaptive": "Адаптивный.",
   "home.mode.adaptiveBody": "Подстраивается под шум вокруг.",
+  "home.mode.adaptiveFixed": "На этих наушниках почти как прозрачность.",
   "home.mode.wind": "Ветер.",
   "home.mode.windBody": "Меньше шума ветра, без ANC.",
   "home.mode.unread": "Наушники не сообщили режим прослушивания.",

@@ -6,6 +6,7 @@ import { useMark } from "../controls/marks";
 import { isUnread, type ControlItem } from "../controls/types";
 import { describeSession } from "../deviceView";
 import { useI18n, type MessageKey } from "../i18n";
+import { extractProjectCode } from "../lib/airohaProject";
 import { productName } from "../productName";
 import { ReportThisButton } from "../report/ReportButtons";
 import { useSession, type Session } from "../session";
@@ -63,8 +64,18 @@ function PairBadge({ demo, together }: { demo: boolean; together: Together }) {
   );
 }
 
+/**
+ * What a noise mode does on these earbuds. On the Pro 2 V5.2 TB, Adaptive is a second Transparency with
+ * a fixed filter: nothing in its firmware follows the noise around (read in 505.190, #65).
+ */
+function modeBody(session: Session, mode: NoiseMode): MessageKey {
+  return mode === "adaptive" && extractProjectCode(session.info.firmwareVersion) === "S505"
+    ? "home.mode.adaptiveFixed"
+    : MODE_TEXT[mode][1];
+}
+
 /** What the noise mode means, in one sentence. */
-function ModeLine({ item }: { item: ControlItem }) {
+function ModeLine({ item, session }: { item: ControlItem; session: Session }) {
   const { t } = useI18n();
   const mark = useMark(item.key);
   const mode = item.control.kind === "choice" ? (item.control.value as NoiseMode | null) : null;
@@ -79,7 +90,7 @@ function ModeLine({ item }: { item: ControlItem }) {
     rest = t("home.mode.lastSetHere");
   } else {
     strong = t(MODE_TEXT[mode][0]);
-    rest = t(mark === "sent" ? "controls2.mark.sent" : MODE_TEXT[mode][1]);
+    rest = t(mark === "sent" ? "controls2.mark.sent" : modeBody(session, mode));
   }
   return (
     <p className="text-center text-[14px] leading-snug text-balance text-ink-2 sm:text-[15px]" role="status">
@@ -139,7 +150,7 @@ export function Stage({ session, noise }: { session: Session; noise: ControlItem
       </div>
       {noise && control && (
         <>
-          <ModeLine item={noise} />
+          <ModeLine item={noise} session={session} />
           <Segmented
             tall
             label={t(noise.titleKey)}

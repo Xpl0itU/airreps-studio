@@ -1391,6 +1391,7 @@ export const IT: Dictionary = {
   "home.mode.transparencyBody": "Senti ciò che ti circonda.",
   "home.mode.adaptive": "Adattivo.",
   "home.mode.adaptiveBody": "Si adatta al rumore intorno a te.",
+  "home.mode.adaptiveFixed": "Su questi auricolari è molto simile alla trasparenza.",
   "home.mode.wind": "Vento.",
   "home.mode.windBody": "Meno rumore del vento, senza ANC.",
   "home.mode.unread": "I tuoi auricolari non hanno comunicato la modalità di ascolto.",

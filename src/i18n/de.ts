@@ -1381,6 +1381,7 @@ export const DE: Dictionary = {
   "home.mode.transparencyBody": "Du hörst, was um dich rum los ist.",
   "home.mode.adaptive": "Adaptiv.",
   "home.mode.adaptiveBody": "Passt sich an die Geräusche um dich rum an.",
+  "home.mode.adaptiveFixed": "Klingt bei diesen Kopfhörern fast wie Transparenz.",
   "home.mode.wind": "Wind.",
   "home.mode.windBody": "Weniger Windgeräusche, ohne ANC.",
   "home.mode.unread": "Deine Kopfhörer haben ihren Geräuschmodus nicht gemeldet.",

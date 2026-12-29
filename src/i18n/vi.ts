@@ -1359,6 +1359,7 @@ export const VI: Dictionary = {
   "home.mode.transparencyBody": "Bạn nghe được mọi thứ xung quanh.",
   "home.mode.adaptive": "Thích ứng.",
   "home.mode.adaptiveBody": "Tự điều chỉnh theo tiếng ồn xung quanh.",
+  "home.mode.adaptiveFixed": "Trên tai nghe này gần giống xuyên âm.",
   "home.mode.wind": "Chống gió.",
   "home.mode.windBody": "Giảm tiếng gió, không có ANC.",
   "home.mode.unread": "Tai nghe của bạn không cho biết đang ở chế độ nghe nào.",
