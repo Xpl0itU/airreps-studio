@@ -1167,6 +1167,8 @@ export class YfyDevice {
 
   async setSetting(settingId: number, value: number): Promise<YfySettings> {
     this.assertVerified();
+    // An earlier change says nothing about this one.
+    if (settingId === YFY_SETTING_ID.HEY_SIRI) this.heySiriSetAt = 0;
     await this.sendSettingCommand(settingId, value);
     await new Promise((r) => setTimeout(r, 80));
     const refreshed = await this.readSettings();

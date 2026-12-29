@@ -23,6 +23,10 @@ it("knows a drop that the earbuds make after Hey Siri was switched", async () =>
   expect(isHeySiriDrop(lost)).toBe(true);
   // Much later it is a real one.
   expect(isHeySiriDrop(lost, Date.now() + 5_000)).toBe(false);
+  // Switched back at once, and gone before that was confirmed.
+  yfy.readSettings = async () => null;
+  await expect(yfy.setHeySiri(false)).rejects.toThrow();
+  expect(isHeySiriDrop(lost)).toBe(false);
   expect(isHeySiriDrop({ chipset: "hr" } as Session)).toBe(false);
   await race.close();
 });
