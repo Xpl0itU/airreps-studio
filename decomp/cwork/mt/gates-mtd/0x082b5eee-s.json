@@ -1,0 +1,18 @@
+{
+ "address": "0x082b5eee",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 29,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 9,
+ "blocks_covered": 9,
+ "cand_text_bytes": 72,
+ "orig_bytes": 70,
+ "secs": 4.1,
+ "secs_adjudicate": 3.8,
+ "mtd_src": "src/rust/distribute_offsets_four_records.rs",
+ "mtd_tag": "s",
+ "mtd_build": "gcc13@-Os"
+}

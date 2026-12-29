@@ -1,0 +1,18 @@
+{
+ "address": "0x08202fd0",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 103,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 4,
+ "blocks_covered": 4,
+ "cand_text_bytes": 62,
+ "orig_bytes": 44,
+ "secs": 12.9,
+ "secs_adjudicate": 12.3,
+ "mtd_src": "src/rust/fn_08202fd0.rs",
+ "mtd_tag": "s",
+ "mtd_build": "gcc13@-Os"
+}

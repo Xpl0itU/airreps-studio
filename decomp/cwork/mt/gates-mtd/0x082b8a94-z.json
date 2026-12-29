@@ -1,0 +1,18 @@
+{
+ "address": "0x082b8a94",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 79,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 7,
+ "blocks_covered": 7,
+ "cand_text_bytes": 68,
+ "orig_bytes": 60,
+ "secs": 9.6,
+ "secs_adjudicate": 9.4,
+ "mtd_src": "src/rust/state_byte_transition__082b8a94.rs",
+ "mtd_tag": "z",
+ "mtd_build": "gcc13@-Oz"
+}

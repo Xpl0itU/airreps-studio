@@ -1,0 +1,18 @@
+{
+ "address": "0x0829cbf8",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 29,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 3,
+ "blocks_covered": 3,
+ "cand_text_bytes": 112,
+ "orig_bytes": 72,
+ "secs": 3.9,
+ "secs_adjudicate": 3.6,
+ "mtd_src": "src/rust/build_and_send_message__0829cbf8.rs",
+ "mtd_tag": "z",
+ "mtd_build": "gcc13@-Oz"
+}

@@ -1,0 +1,18 @@
+{
+ "address": "0x08299468",
+ "verdict": "FAIL",
+ "formed_verdict": "FAIL",
+ "byte_identical": false,
+ "comparable": 0,
+ "failures": 0,
+ "fail_detail": "candidate did not return at cap 300000 where the original completed (35 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+ "blocks_total": 9,
+ "blocks_covered": 0,
+ "cand_text_bytes": 436,
+ "orig_bytes": 306,
+ "secs": 15.4,
+ "secs_adjudicate": 15.2,
+ "mtd_src": "src/rust/fn_08299468.rs",
+ "mtd_tag": "z",
+ "mtd_build": "gcc13@-Oz"
+}

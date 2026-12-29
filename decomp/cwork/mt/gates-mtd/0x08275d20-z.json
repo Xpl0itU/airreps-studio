@@ -1,0 +1,18 @@
+{
+ "address": "0x08275d20",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 103,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 9,
+ "blocks_covered": 9,
+ "cand_text_bytes": 160,
+ "orig_bytes": 80,
+ "secs": 26.7,
+ "secs_adjudicate": 13.9,
+ "mtd_src": "src/rust/fn_08275d20.rs",
+ "mtd_tag": "z",
+ "mtd_build": "gcc13@-Oz"
+}

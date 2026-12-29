@@ -1,0 +1,18 @@
+{
+ "address": "0x0827ab5c",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 82,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 5,
+ "blocks_covered": 5,
+ "cand_text_bytes": 136,
+ "orig_bytes": 84,
+ "secs": 12.6,
+ "secs_adjudicate": 12.3,
+ "mtd_src": "src/rust/fn_0827ab5c.rs",
+ "mtd_tag": "z",
+ "mtd_build": "gcc13@-Oz"
+}

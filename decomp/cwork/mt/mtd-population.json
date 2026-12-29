@@ -1,0 +1,425 @@
+[
+ {
+  "addr": "0x081cd39c",
+  "S_s": 74,
+  "S_z": 64,
+  "outliner": false,
+  "source": "src/rust/hw_channel_kick_wait_clear__081cd39c.rs",
+  "entry": "hw_channel_kick_wait_clear__081cd39c",
+  "census": 48
+ },
+ {
+  "addr": "0x081e3044",
+  "S_s": 90,
+  "S_z": 70,
+  "outliner": false,
+  "source": "src/rust/fn_081e3044.rs",
+  "entry": "fn_081e3044",
+  "census": 68
+ },
+ {
+  "addr": "0x081e6378",
+  "S_s": 162,
+  "S_z": 124,
+  "outliner": false,
+  "source": "src/rust/fn_081e6378.rs",
+  "entry": "fn_081e6378",
+  "census": 80
+ },
+ {
+  "addr": "0x081fea6c",
+  "S_s": 342,
+  "S_z": 340,
+  "outliner": false,
+  "source": "src/rust/fn_081fea6c.rs",
+  "entry": "fn_081fea6c",
+  "census": 208
+ },
+ {
+  "addr": "0x082006a4",
+  "S_s": 694,
+  "S_z": 644,
+  "outliner": true,
+  "source": "src/rust/fn_082006a4.rs",
+  "entry": "fn_082006a4",
+  "census": 422
+ },
+ {
+  "addr": "0x08202fd0",
+  "S_s": 62,
+  "S_z": 56,
+  "outliner": false,
+  "source": "src/rust/fn_08202fd0.rs",
+  "entry": "fn_08202fd0",
+  "census": 44
+ },
+ {
+  "addr": "0x0820c2ec",
+  "S_s": 134,
+  "S_z": 132,
+  "outliner": false,
+  "source": "src/rust/fn_0820c2ec.rs",
+  "entry": "fn_0820c2ec",
+  "census": 92
+ },
+ {
+  "addr": "0x082155ec",
+  "S_s": 94,
+  "S_z": 92,
+  "outliner": false,
+  "source": "src/rust/fn_082155ec.rs",
+  "entry": "fn_082155ec",
+  "census": 56
+ },
+ {
+  "addr": "0x0821e0c0",
+  "S_s": 60,
+  "S_z": 56,
+  "outliner": false,
+  "source": "src/rust/broadcast_byte_six_strided_fields__0821e0c0.rs",
+  "entry": "broadcast_byte_six_strided_fields__0821e0c0",
+  "census": 40
+ },
+ {
+  "addr": "0x082207cc",
+  "S_s": 114,
+  "S_z": 104,
+  "outliner": false,
+  "source": "src/rust/fn_082207cc.rs",
+  "entry": "fn_082207cc",
+  "census": 56
+ },
+ {
+  "addr": "0x08220810",
+  "S_s": 330,
+  "S_z": 308,
+  "outliner": false,
+  "source": "src/rust/fn_08220810.rs",
+  "entry": "fn_08220810",
+  "census": 202
+ },
+ {
+  "addr": "0x082369f8",
+  "S_s": 176,
+  "S_z": 168,
+  "outliner": false,
+  "source": "src/rust/fn_082369f8.rs",
+  "entry": "fn_082369f8",
+  "census": 104
+ },
+ {
+  "addr": "0x0823920c",
+  "S_s": 152,
+  "S_z": 148,
+  "outliner": false,
+  "source": "src/rust/fn_0823920c.rs",
+  "entry": "fn_0823920c",
+  "census": 108
+ },
+ {
+  "addr": "0x0823e438",
+  "S_s": 210,
+  "S_z": 200,
+  "outliner": false,
+  "source": "src/rust/fn_0823e438.rs",
+  "entry": "fn_0823e438",
+  "census": 118
+ },
+ {
+  "addr": "0x08245a30",
+  "S_s": 132,
+  "S_z": 128,
+  "outliner": false,
+  "source": "src/rust/fn_08245a30.rs",
+  "entry": "fn_08245a30",
+  "census": 106
+ },
+ {
+  "addr": "0x08245aa4",
+  "S_s": 138,
+  "S_z": 132,
+  "outliner": false,
+  "source": "src/rust/fn_08245aa4.rs",
+  "entry": "fn_08245aa4",
+  "census": 106
+ },
+ {
+  "addr": "0x08251160",
+  "S_s": 120,
+  "S_z": 116,
+  "outliner": false,
+  "source": "src/rust/fn_08251160.rs",
+  "entry": "fn_08251160",
+  "census": 72
+ },
+ {
+  "addr": "0x08254a44",
+  "S_s": 90,
+  "S_z": 88,
+  "outliner": true,
+  "source": "src/rust/fn_08254a44.rs",
+  "entry": "fn_08254a44",
+  "census": 46
+ },
+ {
+  "addr": "0x08258c10",
+  "S_s": 114,
+  "S_z": 108,
+  "outliner": false,
+  "source": "src/rust/fn_08258c10.rs",
+  "entry": "fn_08258c10",
+  "census": 62
+ },
+ {
+  "addr": "0x0825a02c",
+  "S_s": 248,
+  "S_z": 236,
+  "outliner": false,
+  "source": "src/rust/fn_0825a02c.rs",
+  "entry": "fn_0825a02c",
+  "census": 202
+ },
+ {
+  "addr": "0x082603a0",
+  "S_s": 110,
+  "S_z": 104,
+  "outliner": false,
+  "source": "src/rust/fn_082603a0.rs",
+  "entry": "fn_082603a0",
+  "census": 72
+ },
+ {
+  "addr": "0x0826c8e8",
+  "S_s": 178,
+  "S_z": 176,
+  "outliner": false,
+  "source": "src/rust/fn_0826c8e8.rs",
+  "entry": "fn_0826c8e8",
+  "census": 100
+ },
+ {
+  "addr": "0x08270490",
+  "S_s": 68,
+  "S_z": 64,
+  "outliner": false,
+  "source": "src/rust/fn_08270490.rs",
+  "entry": "fn_08270490",
+  "census": 50
+ },
+ {
+  "addr": "0x08271cdc",
+  "S_s": 138,
+  "S_z": 132,
+  "outliner": false,
+  "source": "src/rust/build_and_send_record__08271cdc.rs",
+  "entry": "build_and_send_record__08271cdc",
+  "census": 68
+ },
+ {
+  "addr": "0x08275d20",
+  "S_s": 172,
+  "S_z": 160,
+  "outliner": false,
+  "source": "src/rust/fn_08275d20.rs",
+  "entry": "fn_08275d20",
+  "census": 80
+ },
+ {
+  "addr": "0x08277cc4",
+  "S_s": 100,
+  "S_z": 96,
+  "outliner": false,
+  "source": "src/rust/fn_08277cc4.rs",
+  "entry": "fn_08277cc4",
+  "census": 52
+ },
+ {
+  "addr": "0x0827923c",
+  "S_s": 104,
+  "S_z": 84,
+  "outliner": false,
+  "source": "src/rust/fn_0827923c.rs",
+  "entry": "fn_0827923c",
+  "census": 56
+ },
+ {
+  "addr": "0x0827ab5c",
+  "S_s": 144,
+  "S_z": 136,
+  "outliner": false,
+  "source": "src/rust/fn_0827ab5c.rs",
+  "entry": "fn_0827ab5c",
+  "census": 84
+ },
+ {
+  "addr": "0x0828bf00",
+  "S_s": 168,
+  "S_z": 124,
+  "outliner": false,
+  "source": "src/rust/fn_0828bf00.rs",
+  "entry": "fn_0828bf00",
+  "census": 110
+ },
+ {
+  "addr": "0x0828f67c",
+  "S_s": 180,
+  "S_z": 172,
+  "outliner": false,
+  "source": "src/rust/fn_0828f67c.rs",
+  "entry": "fn_0828f67c",
+  "census": 114
+ },
+ {
+  "addr": "0x082925a4",
+  "S_s": 450,
+  "S_z": 420,
+  "outliner": false,
+  "source": "src/rust/fn_082925a4.rs",
+  "entry": "fn_082925a4",
+  "census": 348
+ },
+ {
+  "addr": "0x08296b54",
+  "S_s": 110,
+  "S_z": 104,
+  "outliner": false,
+  "source": "src/rust/lookup_and_fill_record__08296b54.rs",
+  "entry": "lookup_and_fill_record__08296b54",
+  "census": 74
+ },
+ {
+  "addr": "0x08299468",
+  "S_s": 468,
+  "S_z": 436,
+  "outliner": true,
+  "source": "src/rust/fn_08299468.rs",
+  "entry": "fn_08299468",
+  "census": 306
+ },
+ {
+  "addr": "0x0829cbf8",
+  "S_s": 118,
+  "S_z": 112,
+  "outliner": false,
+  "source": "src/rust/build_and_send_message__0829cbf8.rs",
+  "entry": "build_and_send_message__0829cbf8",
+  "census": 72
+ },
+ {
+  "addr": "0x0829f638",
+  "S_s": 112,
+  "S_z": 96,
+  "outliner": false,
+  "source": "src/rust/fn_0829f638.rs",
+  "entry": "fn_0829f638",
+  "census": 64
+ },
+ {
+  "addr": "0x082b5eee",
+  "S_s": 72,
+  "S_z": 70,
+  "outliner": false,
+  "source": "src/rust/distribute_offsets_four_records.rs",
+  "entry": "distribute_offsets_four_records",
+  "census": 70
+ },
+ {
+  "addr": "0x082b8a94",
+  "S_s": 74,
+  "S_z": 68,
+  "outliner": false,
+  "source": "src/rust/state_byte_transition__082b8a94.rs",
+  "entry": "state_byte_transition__082b8a94",
+  "census": 60
+ },
+ {
+  "addr": "0x082cac18",
+  "S_s": 292,
+  "S_z": 284,
+  "outliner": false,
+  "source": "src/rust/fn_082cac18.rs",
+  "entry": "fn_082cac18",
+  "census": 192
+ },
+ {
+  "addr": "0x082d2da8",
+  "S_s": 140,
+  "S_z": 120,
+  "outliner": false,
+  "source": "src/rust/fn_082d2da8.rs",
+  "entry": "fn_082d2da8",
+  "census": 90
+ },
+ {
+  "addr": "0x082d49f8",
+  "S_s": 66,
+  "S_z": 64,
+  "outliner": false,
+  "source": "src/rust/write_record_tail_fields__082d49f8.rs",
+  "entry": "write_record_tail_fields__082d49f8",
+  "census": 56
+ },
+ {
+  "addr": "0x082edba0",
+  "S_s": 318,
+  "S_z": 312,
+  "outliner": true,
+  "source": "src/rust/fn_082edba0.rs",
+  "entry": "fn_082edba0",
+  "census": 200
+ },
+ {
+  "addr": "0x08306348",
+  "S_s": 86,
+  "S_z": 84,
+  "outliner": false,
+  "source": "src/rust/fn_08306348.rs",
+  "entry": "fn_08306348",
+  "census": 56
+ },
+ {
+  "addr": "0x08355554",
+  "S_s": 178,
+  "S_z": 168,
+  "outliner": false,
+  "source": "src/rust/fn_08355554.rs",
+  "entry": "fn_08355554",
+  "census": 100
+ },
+ {
+  "addr": "0x0835b94c",
+  "S_s": 76,
+  "S_z": 72,
+  "outliner": false,
+  "source": "src/rust/register_value_two_slot_table__0835b94c.rs",
+  "entry": "register_value_two_slot_table__0835b94c",
+  "census": 64
+ },
+ {
+  "addr": "0x083652c8",
+  "S_s": 186,
+  "S_z": 184,
+  "outliner": false,
+  "source": "src/rust/fn_083652c8.rs",
+  "entry": "fn_083652c8",
+  "census": 178
+ },
+ {
+  "addr": "0x08365380",
+  "S_s": 100,
+  "S_z": 96,
+  "outliner": false,
+  "source": "src/rust/fn_08365380.rs",
+  "entry": "fn_08365380",
+  "census": 86
+ },
+ {
+  "addr": "0x08365c28",
+  "S_s": 210,
+  "S_z": 204,
+  "outliner": false,
+  "source": "src/rust/fn_08365c28.rs",
+  "entry": "fn_08365c28",
+  "census": 166
+ }
+]

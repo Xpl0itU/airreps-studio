@@ -1,0 +1,18 @@
+{
+ "address": "0x082006a4",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 83,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 20,
+ "blocks_covered": 20,
+ "cand_text_bytes": 644,
+ "orig_bytes": 422,
+ "secs": 13.5,
+ "secs_adjudicate": 12.5,
+ "mtd_src": "src/rust/fn_082006a4.rs",
+ "mtd_tag": "z",
+ "mtd_build": "gcc13@-Oz"
+}

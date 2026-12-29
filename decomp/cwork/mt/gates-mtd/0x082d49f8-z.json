@@ -1,0 +1,18 @@
+{
+ "address": "0x082d49f8",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 21,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 1,
+ "blocks_covered": 1,
+ "cand_text_bytes": 64,
+ "orig_bytes": 56,
+ "secs": 3.2,
+ "secs_adjudicate": 2.9,
+ "mtd_src": "src/rust/write_record_tail_fields__082d49f8.rs",
+ "mtd_tag": "z",
+ "mtd_build": "gcc13@-Oz"
+}

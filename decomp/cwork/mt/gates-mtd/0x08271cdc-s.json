@@ -1,0 +1,18 @@
+{
+ "address": "0x08271cdc",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 103,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 1,
+ "blocks_covered": 1,
+ "cand_text_bytes": 138,
+ "orig_bytes": 68,
+ "secs": 49.2,
+ "secs_adjudicate": 36.4,
+ "mtd_src": "src/rust/build_and_send_record__08271cdc.rs",
+ "mtd_tag": "s",
+ "mtd_build": "gcc13@-Os"
+}

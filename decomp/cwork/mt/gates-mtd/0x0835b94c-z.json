@@ -1,0 +1,18 @@
+{
+ "address": "0x0835b94c",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 47,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 9,
+ "blocks_covered": 9,
+ "cand_text_bytes": 72,
+ "orig_bytes": 64,
+ "secs": 5.4,
+ "secs_adjudicate": 5.2,
+ "mtd_src": "src/rust/register_value_two_slot_table__0835b94c.rs",
+ "mtd_tag": "z",
+ "mtd_build": "gcc13@-Oz"
+}

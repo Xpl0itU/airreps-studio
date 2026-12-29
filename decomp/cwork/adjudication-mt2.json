@@ -1,0 +1,272 @@
+{
+ "0x081cd39c": {
+  "census_row": true,
+  "source": "src/rust/hw_channel_kick_wait_clear__081cd39c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 11/0 blocks 3/3; candidate gcc13@-Oz C-semantic 11/0 blocks 3/3); cand_text 74 -> 64 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x081e3044": {
+  "census_row": true,
+  "source": "src/rust/fn_081e3044.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 21/0 blocks 1/1; candidate gcc13@-Oz C-semantic 21/0 blocks 1/1); cand_text 90 -> 70 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x081e6378": {
+  "census_row": true,
+  "source": "src/rust/fn_081e6378.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 103/0 blocks 8/8; candidate gcc13@-Oz C-semantic 103/0 blocks 8/8); cand_text 162 -> 124 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x081fea6c": {
+  "census_row": true,
+  "source": "src/rust/fn_081fea6c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 108/0 blocks 14/14; candidate gcc13@-Oz C-semantic 108/0 blocks 14/14); cand_text 342 -> 340 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x082006a4": {
+  "census_row": true,
+  "source": "src/rust/fn_082006a4.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; this record's plain-z object failed the build audit on LLVM machine-outliner symbols, so its z span is the MT-C final-recipe figure (z + outliner disabled); source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 83/0 blocks 20/20; candidate gcc13@-Oz C-semantic 83/0 blocks 20/20); cand_text 694 -> 644 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x08202fd0": {
+  "census_row": true,
+  "source": "src/rust/fn_08202fd0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 103/0 blocks 4/4; candidate gcc13@-Oz C-semantic 103/0 blocks 4/4); cand_text 62 -> 56 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x0820c2ec": {
+  "census_row": true,
+  "source": "src/rust/fn_0820c2ec.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 80/0 blocks 11/11; candidate gcc13@-Oz C-semantic 80/0 blocks 11/11); cand_text 134 -> 132 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x082155ec": {
+  "census_row": true,
+  "source": "src/rust/fn_082155ec.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 103/0 blocks 3/3; candidate gcc13@-Oz C-semantic 103/0 blocks 3/3); cand_text 94 -> 92 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x0821e0c0": {
+  "census_row": true,
+  "source": "src/rust/broadcast_byte_six_strided_fields__0821e0c0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 103/0 blocks 1/1; candidate gcc13@-Oz C-semantic 103/0 blocks 1/1); cand_text 60 -> 56 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x082207cc": {
+  "census_row": true,
+  "source": "src/rust/fn_082207cc.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 79/0 blocks 1/1; candidate gcc13@-Oz C-semantic 79/0 blocks 1/1); cand_text 114 -> 104 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x08220810": {
+  "census_row": true,
+  "source": "src/rust/fn_08220810.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 105/0 blocks 10/10; candidate gcc13@-Oz C-semantic 105/0 blocks 10/10); cand_text 330 -> 308 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x082369f8": {
+  "census_row": true,
+  "source": "src/rust/fn_082369f8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 103/0 blocks 4/4; candidate gcc13@-Oz C-semantic 103/0 blocks 4/4); cand_text 176 -> 168 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x0823920c": {
+  "census_row": true,
+  "source": "src/rust/fn_0823920c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 29/0 blocks 8/8; candidate gcc13@-Oz C-semantic 29/0 blocks 8/8); cand_text 152 -> 148 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x0823e438": {
+  "census_row": true,
+  "source": "src/rust/fn_0823e438.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 106/0 blocks 10/10; candidate gcc13@-Oz C-semantic 106/0 blocks 10/10); cand_text 210 -> 200 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x08245a30": {
+  "census_row": true,
+  "source": "src/rust/fn_08245a30.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 54/0 blocks 4/4; candidate gcc13@-Oz C-semantic 54/0 blocks 4/4); cand_text 132 -> 128 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x08245aa4": {
+  "census_row": true,
+  "source": "src/rust/fn_08245aa4.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 54/0 blocks 4/4; candidate gcc13@-Oz C-semantic 54/0 blocks 4/4); cand_text 138 -> 132 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x08251160": {
+  "census_row": true,
+  "source": "src/rust/fn_08251160.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 79/0 blocks 3/3; candidate gcc13@-Oz C-semantic 79/0 blocks 3/3); cand_text 120 -> 116 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x08254a44": {
+  "census_row": true,
+  "source": "src/rust/fn_08254a44.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; this record's plain-z object failed the build audit on LLVM machine-outliner symbols, so its z span is the MT-C final-recipe figure (z + outliner disabled); source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 103/0 blocks 1/1; candidate gcc13@-Oz C-semantic 103/0 blocks 1/1); cand_text 90 -> 88 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x08258c10": {
+  "census_row": true,
+  "source": "src/rust/fn_08258c10.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 103/0 blocks 1/1; candidate gcc13@-Oz C-semantic 103/0 blocks 1/1); cand_text 114 -> 108 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x0825a02c": {
+  "census_row": true,
+  "source": "src/rust/fn_0825a02c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 79/0 blocks 9/9; candidate gcc13@-Oz C-semantic 79/0 blocks 9/9); cand_text 248 -> 236 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x082603a0": {
+  "census_row": true,
+  "source": "src/rust/fn_082603a0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 103/0 blocks 3/3; candidate gcc13@-Oz C-semantic 103/0 blocks 3/3); cand_text 110 -> 104 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x0826c8e8": {
+  "census_row": true,
+  "source": "src/rust/fn_0826c8e8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 97/0 blocks 6/6; candidate gcc13@-Oz C-semantic 97/0 blocks 6/6); cand_text 178 -> 176 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x08270490": {
+  "census_row": true,
+  "source": "src/rust/fn_08270490.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 115/0 blocks 6/6; candidate gcc13@-Oz C-semantic 115/0 blocks 6/6); cand_text 68 -> 64 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x08271cdc": {
+  "census_row": true,
+  "source": "src/rust/build_and_send_record__08271cdc.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 103/0 blocks 1/1; candidate gcc13@-Oz C-semantic 103/0 blocks 1/1); cand_text 138 -> 132 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x08275d20": {
+  "census_row": true,
+  "source": "src/rust/fn_08275d20.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 103/0 blocks 9/9; candidate gcc13@-Oz C-semantic 103/0 blocks 9/9); cand_text 172 -> 160 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x08277cc4": {
+  "census_row": true,
+  "source": "src/rust/fn_08277cc4.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 103/0 blocks 1/1; candidate gcc13@-Oz C-semantic 103/0 blocks 1/1); cand_text 100 -> 96 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x0827923c": {
+  "census_row": true,
+  "source": "src/rust/fn_0827923c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 79/0 blocks 5/5; candidate gcc13@-Oz C-semantic 79/0 blocks 5/5); cand_text 104 -> 84 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x0827ab5c": {
+  "census_row": true,
+  "source": "src/rust/fn_0827ab5c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 82/0 blocks 5/5; candidate gcc13@-Oz C-semantic 82/0 blocks 5/5); cand_text 144 -> 136 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x0828bf00": {
+  "census_row": true,
+  "source": "src/rust/fn_0828bf00.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 80/0 blocks 7/7; candidate gcc13@-Oz C-semantic 80/0 blocks 7/7); cand_text 168 -> 124 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x0828f67c": {
+  "census_row": true,
+  "source": "src/rust/fn_0828f67c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 88/0 blocks 8/8; candidate gcc13@-Oz C-semantic 88/0 blocks 8/8); cand_text 180 -> 172 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x082925a4": {
+  "census_row": true,
+  "source": "src/rust/fn_082925a4.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 81/0 blocks 12/12; candidate gcc13@-Oz C-semantic 81/0 blocks 12/12); cand_text 450 -> 420 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x08296b54": {
+  "census_row": true,
+  "source": "src/rust/lookup_and_fill_record__08296b54.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 103/0 blocks 7/7; candidate gcc13@-Oz C-semantic 103/0 blocks 7/7); cand_text 110 -> 104 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x0829cbf8": {
+  "census_row": true,
+  "source": "src/rust/build_and_send_message__0829cbf8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 29/0 blocks 3/3; candidate gcc13@-Oz C-semantic 29/0 blocks 3/3); cand_text 118 -> 112 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x0829f638": {
+  "census_row": true,
+  "source": "src/rust/fn_0829f638.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 89/0 blocks 5/5; candidate gcc13@-Oz C-semantic 89/0 blocks 5/5); cand_text 112 -> 96 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x082b5eee": {
+  "census_row": true,
+  "source": "src/rust/distribute_offsets_four_records.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 29/0 blocks 9/9; candidate gcc13@-Oz C-semantic 29/0 blocks 9/9); cand_text 72 -> 70 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x082b8a94": {
+  "census_row": true,
+  "source": "src/rust/state_byte_transition__082b8a94.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 79/0 blocks 7/7; candidate gcc13@-Oz C-semantic 79/0 blocks 7/7); cand_text 74 -> 68 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x082cac18": {
+  "census_row": true,
+  "source": "src/rust/fn_082cac18.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 79/0 blocks 13/13; candidate gcc13@-Oz C-semantic 79/0 blocks 13/13); cand_text 292 -> 284 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x082d2da8": {
+  "census_row": true,
+  "source": "src/rust/fn_082d2da8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 79/0 blocks 13/13; candidate gcc13@-Oz C-semantic 79/0 blocks 13/13); cand_text 140 -> 120 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x082d49f8": {
+  "census_row": true,
+  "source": "src/rust/write_record_tail_fields__082d49f8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 21/0 blocks 1/1; candidate gcc13@-Oz C-semantic 21/0 blocks 1/1); cand_text 66 -> 64 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x08306348": {
+  "census_row": true,
+  "source": "src/rust/fn_08306348.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 35/0 blocks 1/1; candidate gcc13@-Oz C-semantic 35/0 blocks 1/1); cand_text 86 -> 84 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x08355554": {
+  "census_row": true,
+  "source": "src/rust/fn_08355554.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 35/0 blocks 1/1; candidate gcc13@-Oz C-semantic 35/0 blocks 1/1); cand_text 178 -> 168 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x0835b94c": {
+  "census_row": true,
+  "source": "src/rust/register_value_two_slot_table__0835b94c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 47/0 blocks 9/9; candidate gcc13@-Oz C-semantic 47/0 blocks 9/9); cand_text 76 -> 72 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x083652c8": {
+  "census_row": true,
+  "source": "src/rust/fn_083652c8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 35/0 blocks 5/5; candidate gcc13@-Oz C-semantic 35/0 blocks 5/5); cand_text 186 -> 184 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x08365380": {
+  "census_row": true,
+  "source": "src/rust/fn_08365380.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 28/0 blocks 3/3; candidate gcc13@-Oz C-semantic 28/0 blocks 3/3); cand_text 100 -> 96 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x08365c28": {
+  "census_row": true,
+  "source": "src/rust/fn_08365c28.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 73/0 blocks 16/16; candidate gcc13@-Oz C-semantic 73/0 blocks 16/16); cand_text 210 -> 204 B; source is the standing Rust port",
+  "probe_semantic_build": "gcc13@-Oz"
+ }
+}

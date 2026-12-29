@@ -1,0 +1,18 @@
+{
+ "address": "0x0821e0c0",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 103,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 1,
+ "blocks_covered": 1,
+ "cand_text_bytes": 60,
+ "orig_bytes": 40,
+ "secs": 13.5,
+ "secs_adjudicate": 13.3,
+ "mtd_src": "src/rust/broadcast_byte_six_strided_fields__0821e0c0.rs",
+ "mtd_tag": "s",
+ "mtd_build": "gcc13@-Os"
+}

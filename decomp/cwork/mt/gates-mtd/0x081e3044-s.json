@@ -1,0 +1,18 @@
+{
+ "address": "0x081e3044",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 21,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 1,
+ "blocks_covered": 1,
+ "cand_text_bytes": 90,
+ "orig_bytes": 68,
+ "secs": 3.7,
+ "secs_adjudicate": 3.5,
+ "mtd_src": "src/rust/fn_081e3044.rs",
+ "mtd_tag": "s",
+ "mtd_build": "gcc13@-Os"
+}

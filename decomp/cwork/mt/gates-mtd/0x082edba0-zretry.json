@@ -1,0 +1,18 @@
+{
+ "address": "0x082edba0",
+ "verdict": "FAIL",
+ "formed_verdict": "FAIL",
+ "byte_identical": false,
+ "comparable": 0,
+ "failures": 0,
+ "fail_detail": "candidate did not return at cap 300000 where the original completed (35 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+ "blocks_total": 4,
+ "blocks_covered": 0,
+ "cand_text_bytes": 312,
+ "orig_bytes": 200,
+ "secs": 11.4,
+ "secs_adjudicate": 10.5,
+ "mtd_src": "src/rust/fn_082edba0.rs",
+ "mtd_tag": "zretry",
+ "mtd_build": "gcc13@-Oz"
+}

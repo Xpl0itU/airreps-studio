@@ -1,0 +1,18 @@
+{
+ "address": "0x081cd39c",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 11,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 3,
+ "blocks_covered": 3,
+ "cand_text_bytes": 64,
+ "orig_bytes": 48,
+ "secs": 3.7,
+ "secs_adjudicate": 3.5,
+ "mtd_src": "src/rust/hw_channel_kick_wait_clear__081cd39c.rs",
+ "mtd_tag": "z",
+ "mtd_build": "gcc13@-Oz"
+}
