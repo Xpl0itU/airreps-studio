@@ -192173,12 +192173,11 @@
   "attempts": 3,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task DQ (C-conversion tranche 5)",
-   "date": "2026-12-15",
+   "by": "Task NC3-5550",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "Deferred fragment converted as part of its enclosing prologue-scan unit 0x082d5528 (span 66); the fragment's blocks are inside the unit span and covered by the unit proof in the source header.",
-   "source": "src/bt/lc/default_bt_a2dp_sink_vendor_frame_size_parser__082d5528_alt.c",
-   "symbol": "default_bt_a2dp_sink_vendor_frame_size_parser"
+   "proof": "PROMOTE C-semantic: standing restated under Task NC3-5550 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, C candidate .text 76 B -> Rust candidate .text 48 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1); entry symbol default_bt_a2dp_sink_vendor_audio_payload_parser__082d5550; source is the Rust port of the NC3-5550 standalone C candidate derived from the record's own stock disassembly (Task NC3-B section 2; the previous C source of record was sibling 0x082d5528's body, fresh baseline FAIL 0 comparable / 103 failures, blocks 0/1)",
+   "source": "src/rust/default_bt_a2dp_sink_vendor_audio_payload_parser__082d5550.rs"
   },
   "caller_count": 0,
   "calls": [
