@@ -1,0 +1,17 @@
+{
+ "address": "0x083439e0",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 18,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 6,
+ "blocks_covered": 6,
+ "cand_text_bytes": 144,
+ "orig_bytes": 140,
+ "secs": 141.2,
+ "secs_adjudicate": 141.1,
+ "ms5_src": "src/rust/fn_083439e0.rs",
+ "ms5_tag": "xcheck"
+}

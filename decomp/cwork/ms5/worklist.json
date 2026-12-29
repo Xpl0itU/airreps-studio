@@ -1,0 +1,1017 @@
+[
+ {
+  "addr": "0x81d7228",
+  "source": "src/rust/set_register_field_from_arg__081d7228.rs",
+  "entry": "set_register_field_from_arg__081d7228",
+  "audited_span_S": 46,
+  "gap_G": 44,
+  "overshoot": 2,
+  "victims": [
+   "0x81d7254"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x81d7d6e",
+  "source": "src/rust/return_first_arg_2__081d7d6e.rs",
+  "entry": "return_first_arg_2__081d7d6e",
+  "audited_span_S": 6,
+  "gap_G": 4,
+  "overshoot": 2,
+  "victims": [
+   "0x81d7d72"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x81e61a8",
+  "source": "src/rust/fn_081e61a8.rs",
+  "entry": "fn_081e61a8",
+  "audited_span_S": 74,
+  "gap_G": 72,
+  "overshoot": 2,
+  "victims": [
+   "0x81e61f0"
+  ],
+  "fallthrough_into_G": true
+ },
+ {
+  "addr": "0x81f2210",
+  "source": "src/rust/fn_081f2210.rs",
+  "entry": "fn_081f2210",
+  "audited_span_S": 78,
+  "gap_G": 76,
+  "overshoot": 2,
+  "victims": [
+   "0x81f225c"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x82596a4",
+  "source": "src/rust/fn_082596a4.rs",
+  "entry": "fn_082596a4",
+  "audited_span_S": 94,
+  "gap_G": 92,
+  "overshoot": 2,
+  "victims": [
+   "0x8259700"
+  ],
+  "fallthrough_into_G": true
+ },
+ {
+  "addr": "0x82a32d0",
+  "source": "src/rust/fn_082a32d0.rs",
+  "entry": "fn_082a32d0",
+  "audited_span_S": 86,
+  "gap_G": 84,
+  "overshoot": 2,
+  "victims": [
+   "0x82a3324"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x82b17f0",
+  "source": "src/rust/set_global_byte_low_bits__082b17f0.rs",
+  "entry": "set_global_byte_low_bits__082b17f0",
+  "audited_span_S": 50,
+  "gap_G": 48,
+  "overshoot": 2,
+  "victims": [
+   "0x82b1820"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x82cacec",
+  "source": "src/rust/state_byte_transition__082cacec.rs",
+  "entry": "state_byte_transition__082cacec",
+  "audited_span_S": 94,
+  "gap_G": 92,
+  "overshoot": 2,
+  "victims": [
+   "0x82cad48"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x82d591c",
+  "source": "src/rust/clamp_value__082d591c.rs",
+  "entry": "clamp_value__082d591c",
+  "audited_span_S": 70,
+  "gap_G": 68,
+  "overshoot": 2,
+  "victims": [
+   "0x82d5960"
+  ],
+  "fallthrough_into_G": true
+ },
+ {
+  "addr": "0x833fa28",
+  "source": "src/rust/fn_0833fa28.rs",
+  "entry": "fn_0833fa28",
+  "audited_span_S": 58,
+  "gap_G": 56,
+  "overshoot": 2,
+  "victims": [
+   "0x833fa60"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x8358b58",
+  "source": "src/rust/fn_08358b58.rs",
+  "entry": "fn_08358b58",
+  "audited_span_S": 64,
+  "gap_G": 62,
+  "overshoot": 2,
+  "victims": [
+   "0x8358b96"
+  ],
+  "fallthrough_into_G": true
+ },
+ {
+  "addr": "0x835ead4",
+  "source": "src/rust/hw_field_table_select__0835ead4.rs",
+  "entry": "hw_field_table_select__0835ead4",
+  "audited_span_S": 74,
+  "gap_G": 72,
+  "overshoot": 2,
+  "victims": [
+   "0x835eb1c"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x81d7460",
+  "source": "src/rust/fn_081d7460.rs",
+  "entry": "fn_081d7460",
+  "audited_span_S": 60,
+  "gap_G": 56,
+  "overshoot": 4,
+  "victims": [
+   "0x81d7498"
+  ],
+  "fallthrough_into_G": true
+ },
+ {
+  "addr": "0x820fc80",
+  "source": "src/rust/fn_0820fc80.rs",
+  "entry": "fn_0820fc80",
+  "audited_span_S": 84,
+  "gap_G": 80,
+  "overshoot": 4,
+  "victims": [
+   "0x820fcd0"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x821a27a",
+  "source": "src/rust/table_search_three_word_keys__0821a27a.rs",
+  "entry": "table_search_three_word_keys__0821a27a",
+  "audited_span_S": 52,
+  "gap_G": 48,
+  "overshoot": 4,
+  "victims": [
+   "0x821a2aa"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x8257594",
+  "source": "src/rust/fn_08257594.rs",
+  "entry": "fn_08257594",
+  "audited_span_S": 88,
+  "gap_G": 84,
+  "overshoot": 4,
+  "victims": [
+   "0x82575e8"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x829bda2",
+  "source": "src/rust/append_byte_fill_tail_fields__0829bda2.rs",
+  "entry": "append_byte_fill_tail_fields__0829bda2",
+  "audited_span_S": 68,
+  "gap_G": 64,
+  "overshoot": 4,
+  "victims": [
+   "0x829bde2"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x82b109c",
+  "source": "src/rust/state_byte_transition__082b109c.rs",
+  "entry": "state_byte_transition__082b109c",
+  "audited_span_S": 104,
+  "gap_G": 100,
+  "overshoot": 4,
+  "victims": [
+   "0x82b1100"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x82b4a98",
+  "source": "src/rust/get_buffer_fill_tail_fields__082b4a98.rs",
+  "entry": "get_buffer_fill_tail_fields__082b4a98",
+  "audited_span_S": 60,
+  "gap_G": 56,
+  "overshoot": 4,
+  "victims": [
+   "0x82b4ad0"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x82ba988",
+  "source": "src/rust/fn_082ba988.rs",
+  "entry": "fn_082ba988",
+  "audited_span_S": 88,
+  "gap_G": 84,
+  "overshoot": 4,
+  "victims": [
+   "0x82ba9dc"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x821283c",
+  "source": "src/rust/fn_0821283c.rs",
+  "entry": "fn_0821283c",
+  "audited_span_S": 58,
+  "gap_G": 52,
+  "overshoot": 6,
+  "victims": [
+   "0x8212870"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x8248088",
+  "source": "src/rust/fn_08248088.rs",
+  "entry": "fn_08248088",
+  "audited_span_S": 86,
+  "gap_G": 80,
+  "overshoot": 6,
+  "victims": [
+   "0x82480d8"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x82de130",
+  "source": "src/rust/fn_082de130.rs",
+  "entry": "fn_082de130",
+  "audited_span_S": 66,
+  "gap_G": 60,
+  "overshoot": 6,
+  "victims": [
+   "0x82de16c"
+  ],
+  "fallthrough_into_G": true
+ },
+ {
+  "addr": "0x81cf78c",
+  "source": "src/rust/init_struct_fields.rs",
+  "entry": "init_struct_fields",
+  "audited_span_S": 92,
+  "gap_G": 84,
+  "overshoot": 8,
+  "victims": [
+   "0x81cf7e0"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x820ecd4",
+  "source": "src/rust/fn_0820ecd4.rs",
+  "entry": "fn_0820ecd4",
+  "audited_span_S": 64,
+  "gap_G": 56,
+  "overshoot": 8,
+  "victims": [
+   "0x820ed0c"
+  ],
+  "fallthrough_into_G": true
+ },
+ {
+  "addr": "0x81d4768",
+  "source": "src/rust/fn_081d4768.rs",
+  "entry": "fn_081d4768",
+  "audited_span_S": 110,
+  "gap_G": 100,
+  "overshoot": 10,
+  "victims": [
+   "0x81d47cc"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x81e6128",
+  "source": "src/rust/fn_081e6128.rs",
+  "entry": "fn_081e6128",
+  "audited_span_S": 78,
+  "gap_G": 68,
+  "overshoot": 10,
+  "victims": [
+   "0x81e616c"
+  ],
+  "fallthrough_into_G": true
+ },
+ {
+  "addr": "0x8210a60",
+  "source": "src/rust/find_table_entry__08210a60.rs",
+  "entry": "find_table_entry__08210a60",
+  "audited_span_S": 98,
+  "gap_G": 88,
+  "overshoot": 10,
+  "victims": [
+   "0x8210ab8"
+  ],
+  "fallthrough_into_G": true
+ },
+ {
+  "addr": "0x82114b8",
+  "source": "src/rust/table_lookup_by_key__082114b8.rs",
+  "entry": "table_lookup_by_key__082114b8",
+  "audited_span_S": 94,
+  "gap_G": 84,
+  "overshoot": 10,
+  "victims": [
+   "0x821150c"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x8212e28",
+  "source": "src/rust/fn_08212e28.rs",
+  "entry": "fn_08212e28",
+  "audited_span_S": 78,
+  "gap_G": 68,
+  "overshoot": 10,
+  "victims": [
+   "0x8212e6c"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x8240064",
+  "source": "src/rust/alloc_struct_install_handlers__08240064.rs",
+  "entry": "alloc_struct_install_handlers__08240064",
+  "audited_span_S": 66,
+  "gap_G": 56,
+  "overshoot": 10,
+  "victims": [
+   "0x824009c"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x82b7c4c",
+  "source": "src/rust/record_field_product_sum__082b7c4c.rs",
+  "entry": "record_field_product_sum__082b7c4c",
+  "audited_span_S": 52,
+  "gap_G": 42,
+  "overshoot": 10,
+  "victims": [
+   "0x82b7c76"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x82cc010",
+  "source": "src/rust/fn_082cc010.rs",
+  "entry": "fn_082cc010",
+  "audited_span_S": 50,
+  "gap_G": 40,
+  "overshoot": 10,
+  "victims": [
+   "0x82cc038"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x82d4a34",
+  "source": "src/rust/fn_082d4a34.rs",
+  "entry": "fn_082d4a34",
+  "audited_span_S": 98,
+  "gap_G": 88,
+  "overshoot": 10,
+  "victims": [
+   "0x82d4a8c"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x836382c",
+  "source": "src/rust/fn_0836382c.rs",
+  "entry": "fn_0836382c",
+  "audited_span_S": 186,
+  "gap_G": 176,
+  "overshoot": 10,
+  "victims": [
+   "0x83638dc"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x820ebcc",
+  "source": "src/rust/update_cached_byte_if_changed__0820ebcc.rs",
+  "entry": "update_cached_byte_if_changed__0820ebcc",
+  "audited_span_S": 68,
+  "gap_G": 56,
+  "overshoot": 12,
+  "victims": [
+   "0x820ec04"
+  ],
+  "fallthrough_into_G": true
+ },
+ {
+  "addr": "0x821fd24",
+  "source": "src/rust/call_table_handlers__0821fd24.rs",
+  "entry": "call_table_handlers__0821fd24",
+  "audited_span_S": 92,
+  "gap_G": 80,
+  "overshoot": 12,
+  "victims": [
+   "0x821fd74"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x823cce8",
+  "source": "src/rust/fn_0823cce8.rs",
+  "entry": "fn_0823cce8",
+  "audited_span_S": 168,
+  "gap_G": 156,
+  "overshoot": 12,
+  "victims": [
+   "0x823cd84"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x8298d18",
+  "source": "src/rust/hw_block_init_wait_ready__08298d18.rs",
+  "entry": "hw_block_init_wait_ready__08298d18",
+  "audited_span_S": 64,
+  "gap_G": 52,
+  "overshoot": 12,
+  "victims": [
+   "0x8298d4c"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x82e5e74",
+  "source": "src/rust/fn_082e5e74.rs",
+  "entry": "fn_082e5e74",
+  "audited_span_S": 136,
+  "gap_G": 124,
+  "overshoot": 12,
+  "victims": [
+   "0x82e5ef0"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x81efe60",
+  "source": "src/rust/fn_081efe60.rs",
+  "entry": "fn_081efe60",
+  "audited_span_S": 110,
+  "gap_G": 96,
+  "overshoot": 14,
+  "victims": [
+   "0x81efec0",
+   "0x81efecc"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x829b89c",
+  "source": "src/rust/build_and_send_message__0829b89c.rs",
+  "entry": "build_and_send_message__0829b89c",
+  "audited_span_S": 60,
+  "gap_G": 46,
+  "overshoot": 14,
+  "victims": [
+   "0x829b8ca"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x82a0c48",
+  "source": "src/rust/fn_082a0c48.rs",
+  "entry": "fn_082a0c48",
+  "audited_span_S": 64,
+  "gap_G": 50,
+  "overshoot": 14,
+  "victims": [
+   "0x82a0c7a"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x82d17e0",
+  "source": "src/rust/claim_object_init_fields__082d17e0.rs",
+  "entry": "claim_object_init_fields__082d17e0",
+  "audited_span_S": 150,
+  "gap_G": 136,
+  "overshoot": 14,
+  "victims": [
+   "0x82d1868",
+   "0x82d1874"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x820e3c4",
+  "source": "src/rust/fn_0820e3c4.rs",
+  "entry": "fn_0820e3c4",
+  "audited_span_S": 120,
+  "gap_G": 104,
+  "overshoot": 16,
+  "victims": [
+   "0x820e42c"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x821480c",
+  "source": "src/rust/find_free_slot__0821480c.rs",
+  "entry": "find_free_slot__0821480c",
+  "audited_span_S": 80,
+  "gap_G": 64,
+  "overshoot": 16,
+  "victims": [
+   "0x821484c"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x8230c26",
+  "source": "src/rust/bytes_to_hex_ascii__08230c26.rs",
+  "entry": "bytes_to_hex_ascii__08230c26",
+  "audited_span_S": 70,
+  "gap_G": 54,
+  "overshoot": 16,
+  "victims": [
+   "0x8230c5c",
+   "0x8230c5e"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x82d1e44",
+  "source": "src/rust/fn_082d1e44.rs",
+  "entry": "fn_082d1e44",
+  "audited_span_S": 152,
+  "gap_G": 136,
+  "overshoot": 16,
+  "victims": [
+   "0x82d1ecc"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x81dab64",
+  "source": "src/rust/fn_081dab64.rs",
+  "entry": "fn_081dab64",
+  "audited_span_S": 90,
+  "gap_G": 72,
+  "overshoot": 18,
+  "victims": [
+   "0x81dabac"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x81ddc9c",
+  "source": "src/rust/fn_081ddc9c.rs",
+  "entry": "fn_081ddc9c",
+  "audited_span_S": 68,
+  "gap_G": 50,
+  "overshoot": 18,
+  "victims": [
+   "0x81ddcce"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x81f470c",
+  "source": "src/rust/get_buffer_write_two_byte_header__081f470c.rs",
+  "entry": "get_buffer_write_two_byte_header__081f470c",
+  "audited_span_S": 94,
+  "gap_G": 76,
+  "overshoot": 18,
+  "victims": [
+   "0x81f4758"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x8255fd8",
+  "source": "src/rust/state_byte_clamp_transition__08255fd8.rs",
+  "entry": "state_byte_clamp_transition__08255fd8",
+  "audited_span_S": 106,
+  "gap_G": 88,
+  "overshoot": 18,
+  "victims": [
+   "0x8256030"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x8281f64",
+  "source": "src/rust/init_two_fixed_buffers__08281f64.rs",
+  "entry": "init_two_fixed_buffers__08281f64",
+  "audited_span_S": 70,
+  "gap_G": 52,
+  "overshoot": 18,
+  "victims": [
+   "0x8281f98",
+   "0x8281fa0"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x829cfa8",
+  "source": "src/rust/buffer_append_trailer_fields__0829cfa8.rs",
+  "entry": "buffer_append_trailer_fields__0829cfa8",
+  "audited_span_S": 82,
+  "gap_G": 64,
+  "overshoot": 18,
+  "victims": [
+   "0x829cfe8"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x82a2608",
+  "source": "src/rust/copy_header_and_forward__082a2608.rs",
+  "entry": "copy_header_and_forward__082a2608",
+  "audited_span_S": 82,
+  "gap_G": 64,
+  "overshoot": 18,
+  "victims": [
+   "0x82a2648"
+  ],
+  "fallthrough_into_G": true
+ },
+ {
+  "addr": "0x82d52e8",
+  "source": "src/rust/fn_082d52e8.rs",
+  "entry": "fn_082d52e8",
+  "audited_span_S": 78,
+  "gap_G": 60,
+  "overshoot": 18,
+  "victims": [
+   "0x82d5324"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x833e464",
+  "source": "src/rust/fn_0833e464.rs",
+  "entry": "fn_0833e464",
+  "audited_span_S": 66,
+  "gap_G": 48,
+  "overshoot": 18,
+  "victims": [
+   "0x833e494"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x83484c0",
+  "source": "src/rust/fn_083484c0.rs",
+  "entry": "fn_083484c0",
+  "audited_span_S": 134,
+  "gap_G": 116,
+  "overshoot": 18,
+  "victims": [
+   "0x8348534",
+   "0x8348542"
+  ],
+  "fallthrough_into_G": true
+ },
+ {
+  "addr": "0x834b6d0",
+  "source": "src/rust/fn_0834b6d0.rs",
+  "entry": "fn_0834b6d0",
+  "audited_span_S": 62,
+  "gap_G": 44,
+  "overshoot": 18,
+  "victims": [
+   "0x834b6fc"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x8364e20",
+  "source": "src/rust/get_record_init_fields__08364e20.rs",
+  "entry": "get_record_init_fields__08364e20",
+  "audited_span_S": 74,
+  "gap_G": 56,
+  "overshoot": 18,
+  "victims": [
+   "0x8364e58"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x81ec024",
+  "source": "src/rust/list_find_node_by_probe__081ec024.rs",
+  "entry": "list_find_node_by_probe__081ec024",
+  "audited_span_S": 64,
+  "gap_G": 44,
+  "overshoot": 20,
+  "victims": [
+   "0x81ec050"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x81ecfe8",
+  "source": "src/rust/checked_decrement_word__081ecfe8.rs",
+  "entry": "checked_decrement_word__081ecfe8",
+  "audited_span_S": 62,
+  "gap_G": 42,
+  "overshoot": 20,
+  "victims": [
+   "0x81ed012"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x81fcb3c",
+  "source": "src/rust/find_nearest_entry_above__081fcb3c.rs",
+  "entry": "find_nearest_entry_above__081fcb3c",
+  "audited_span_S": 76,
+  "gap_G": 56,
+  "overshoot": 20,
+  "victims": [
+   "0x81fcb74",
+   "0x81fcb78"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x825644c",
+  "source": "src/rust/fn_0825644c.rs",
+  "entry": "fn_0825644c",
+  "audited_span_S": 80,
+  "gap_G": 60,
+  "overshoot": 20,
+  "victims": [
+   "0x8256488"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x8258c5c",
+  "source": "src/rust/fn_08258c5c.rs",
+  "entry": "fn_08258c5c",
+  "audited_span_S": 80,
+  "gap_G": 60,
+  "overshoot": 20,
+  "victims": [
+   "0x8258c98"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x8294340",
+  "source": "src/rust/fn_08294340.rs",
+  "entry": "fn_08294340",
+  "audited_span_S": 68,
+  "gap_G": 48,
+  "overshoot": 20,
+  "victims": [
+   "0x8294370"
+  ],
+  "fallthrough_into_G": true
+ },
+ {
+  "addr": "0x82c2154",
+  "source": "src/rust/state_transition__082c2154.rs",
+  "entry": "state_transition__082c2154",
+  "audited_span_S": 224,
+  "gap_G": 204,
+  "overshoot": 20,
+  "victims": [
+   "0x82c2220"
+  ],
+  "fallthrough_into_G": true
+ },
+ {
+  "addr": "0x82cf578",
+  "source": "src/rust/build_record__082cf578.rs",
+  "entry": "build_record__082cf578",
+  "audited_span_S": 88,
+  "gap_G": 68,
+  "overshoot": 20,
+  "victims": [
+   "0x82cf5bc"
+  ],
+  "fallthrough_into_G": true
+ },
+ {
+  "addr": "0x82fcedc",
+  "source": "src/rust/alloc_five_word_table_slot__082fcedc.rs",
+  "entry": "alloc_five_word_table_slot__082fcedc",
+  "audited_span_S": 96,
+  "gap_G": 76,
+  "overshoot": 20,
+  "victims": [
+   "0x82fcf28"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x8346e0c",
+  "source": "src/rust/link_node_and_count__08346e0c.rs",
+  "entry": "link_node_and_count__08346e0c",
+  "audited_span_S": 124,
+  "gap_G": 104,
+  "overshoot": 20,
+  "victims": [
+   "0x8346e74"
+  ],
+  "fallthrough_into_G": true
+ },
+ {
+  "addr": "0x8359d14",
+  "source": "src/rust/fn_08359d14.rs",
+  "entry": "fn_08359d14",
+  "audited_span_S": 68,
+  "gap_G": 48,
+  "overshoot": 20,
+  "victims": [
+   "0x8359d44"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x81f4838",
+  "source": "src/rust/init_record_ffff_fields__081f4838.rs",
+  "entry": "init_record_ffff_fields__081f4838",
+  "audited_span_S": 98,
+  "gap_G": 76,
+  "overshoot": 22,
+  "victims": [
+   "0x81f4884"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x8217338",
+  "source": "src/rust/scan_range_first_match__08217338.rs",
+  "entry": "scan_range_first_match__08217338",
+  "audited_span_S": 74,
+  "gap_G": 52,
+  "overshoot": 22,
+  "victims": [
+   "0x821736c"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x82a6a94",
+  "source": "src/rust/fn_082a6a94.rs",
+  "entry": "fn_082a6a94",
+  "audited_span_S": 98,
+  "gap_G": 76,
+  "overshoot": 22,
+  "victims": [
+   "0x82a6ae0"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x82de568",
+  "source": "src/rust/fn_082de568.rs",
+  "entry": "fn_082de568",
+  "audited_span_S": 150,
+  "gap_G": 128,
+  "overshoot": 22,
+  "victims": [
+   "0x82de5e8"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x8363000",
+  "source": "src/rust/copy_record_fields__08363000.rs",
+  "entry": "copy_record_fields__08363000",
+  "audited_span_S": 258,
+  "gap_G": 236,
+  "overshoot": 22,
+  "victims": [
+   "0x83630ec"
+  ],
+  "fallthrough_into_G": true
+ },
+ {
+  "addr": "0x82045e0",
+  "source": "src/rust/claim_byte_slot__082045e0.rs",
+  "entry": "claim_byte_slot__082045e0",
+  "audited_span_S": 140,
+  "gap_G": 116,
+  "overshoot": 24,
+  "victims": [
+   "0x8204654"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x82091d8",
+  "source": "src/rust/fn_082091d8.rs",
+  "entry": "fn_082091d8",
+  "audited_span_S": 72,
+  "gap_G": 48,
+  "overshoot": 24,
+  "victims": [
+   "0x8209208"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x821d744",
+  "source": "src/rust/fn_0821d744.rs",
+  "entry": "fn_0821d744",
+  "audited_span_S": 84,
+  "gap_G": 60,
+  "overshoot": 24,
+  "victims": [
+   "0x821d780"
+  ],
+  "fallthrough_into_G": true
+ },
+ {
+  "addr": "0x822ba44",
+  "source": "src/rust/fn_0822ba44.rs",
+  "entry": "fn_0822ba44",
+  "audited_span_S": 120,
+  "gap_G": 96,
+  "overshoot": 24,
+  "victims": [
+   "0x822baa4",
+   "0x822baa8"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x82a56b0",
+  "source": "src/rust/fn_082a56b0.rs",
+  "entry": "fn_082a56b0",
+  "audited_span_S": 76,
+  "gap_G": 52,
+  "overshoot": 24,
+  "victims": [
+   "0x82a56e4"
+  ],
+  "fallthrough_into_G": true
+ },
+ {
+  "addr": "0x82a5ab0",
+  "source": "src/rust/fn_082a5ab0.rs",
+  "entry": "fn_082a5ab0",
+  "audited_span_S": 92,
+  "gap_G": 68,
+  "overshoot": 24,
+  "victims": [
+   "0x82a5af4"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x82e6840",
+  "source": "src/rust/fn_082e6840.rs",
+  "entry": "fn_082e6840",
+  "audited_span_S": 78,
+  "gap_G": 54,
+  "overshoot": 24,
+  "victims": [
+   "0x82e6876"
+  ],
+  "fallthrough_into_G": false
+ },
+ {
+  "addr": "0x834615c",
+  "source": "src/rust/stage_frame_copy__0834615c.rs",
+  "entry": "stage_frame_copy__0834615c",
+  "audited_span_S": 84,
+  "gap_G": 60,
+  "overshoot": 24,
+  "victims": [
+   "0x8346198"
+  ],
+  "fallthrough_into_G": false
+ }
+]

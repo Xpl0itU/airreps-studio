@@ -1,0 +1,17 @@
+{
+ "address": "0x81f4838",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 104,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 3,
+ "blocks_covered": 3,
+ "cand_text_bytes": 68,
+ "orig_bytes": 92,
+ "secs": 4.0,
+ "secs_adjudicate": 3.9,
+ "ms5_src": "cwork/ms5/variants/81f4838-v1.rs",
+ "ms5_tag": "v1"
+}

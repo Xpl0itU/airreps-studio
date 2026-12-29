@@ -1,0 +1,11 @@
+{
+ "0x81f4838": {
+  "by": "Task MS-E",
+  "census_row": "0x81f4838",
+  "date": "2026-12-29",
+  "form": "C-semantic",
+  "proof": "decomp/cwork/ms5/gates/0x81f4838-base.json + decomp/cwork/ms5/gates/0x81f4838-v1.json; ON-build verification in decomp/cwork/ms5/on-build.log",
+  "source": "src/rust/init_record_ffff_fields__081f4838.rs",
+  "verdict": "PROMOTE (restated) \u2014 Task MS-E SHRINK tranche (Programme MS Phase 1 follow-on): the [6, 8, 10] halfword-fill loop unrolled to three explicit volatile writes (same writes, same order, same values; no behaviour change). Audited .text 98 B -> 68 B, gap G = 76 B (classification.json SHRINK, overshoot 22 B): the contained-entry guard now admits the record. Exact-hold re-gate (gcc13@-Os, fw_opt_driver_rs.py, standing port measured fresh the same way): baseline C-semantic, 104 comparable, 0 failures, blocks 3/3, cand_text 98 B; variant C-semantic, 104 comparable, 0 failures, blocks 3/3, cand_text 68 B. ON build (build_segment.py --rust-ports): record placed (not contained-refused); placed 195 -> 196, contained refusals 206 -> 205, confinement PASS. RESULTS-MS5."
+ }
+}

@@ -40,9 +40,9 @@ pub extern "C" fn init_record_ffff_fields__081f4838(_a0: u32, _a1: u32, _a2: u32
         }
         ext_082665c0(block, 0, 0xC, block);
         let block = core::ptr::read_volatile(CELL as *const u32) as *mut u8;
-        for off in [6, 8, 10] {
-            core::ptr::write_volatile(block.add(off) as *mut u16, 0xFFFF);
-        }
+        core::ptr::write_volatile(block.add(6) as *mut u16, 0xFFFF);
+        core::ptr::write_volatile(block.add(8) as *mut u16, 0xFFFF);
+        core::ptr::write_volatile(block.add(10) as *mut u16, 0xFFFF);
         0x0D
     }
 }
