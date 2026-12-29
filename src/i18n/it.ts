@@ -1836,7 +1836,7 @@ export const IT: Dictionary = {
   "sound.styleLeft": "Si sente la tua curva al posto del suono integrato “{name}”.",
   "sound.hrOwnPlaying":
     "È attivo l’equalizzatore di un’altra app. Scegli un suono integrato per sostituirlo.",
-  "sound.hrStyle.0": "Equilibrato",
+  "sound.hrStyle.0": "Equili\u00adbrato",
   "sound.hrStyle.1": "Più bassi",
   "sound.hrStyle.2": "Acuti morbidi",
   "sound.hrStyle.3": "Voci in risalto",
