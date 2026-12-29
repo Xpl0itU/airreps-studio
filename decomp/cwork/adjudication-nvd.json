@@ -1,0 +1,184 @@
+{
+ "0x081ce4e4": {
+  "by": "Task NV-D",
+  "date": "2026-12-29",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 48 B -> Rust candidate .text 46 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081ce4e4; LZ differential IDENTICAL; C insns 215565, RS insns 143850",
+  "source": "src/rust/fn_081ce4e4.rs"
+ },
+ "0x081ce4f4": {
+  "by": "Task NV-D",
+  "date": "2026-12-29",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 52 B -> Rust candidate .text 52 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081ce4f4; LZ differential IDENTICAL; C insns 215570, RS insns 143905",
+  "source": "src/rust/fn_081ce4f4.rs"
+ },
+ "0x081ce50c": {
+  "by": "Task NV-D",
+  "date": "2026-12-29",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 92 B -> Rust candidate .text 98 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081ce50c; LZ differential IDENTICAL; C insns 216020, RS insns 144445",
+  "source": "src/rust/fn_081ce50c.rs"
+ },
+ "0x081ce548": {
+  "by": "Task NV-D",
+  "date": "2026-12-29",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 200 B -> Rust candidate .text 190 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081ce548; LZ differential IDENTICAL; C insns 217385, RS insns 145740",
+  "source": "src/rust/fn_081ce548.rs"
+ },
+ "0x081ce5cc": {
+  "by": "Task NV-D",
+  "date": "2026-12-29",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 56 B -> Rust candidate .text 54 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081ce5cc; LZ differential IDENTICAL; C insns 215670, RS insns 143955",
+  "source": "src/rust/fn_081ce5cc.rs"
+ },
+ "0x081ce5e4": {
+  "by": "Task NV-D",
+  "date": "2026-12-29",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 44 B -> Rust candidate .text 44 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081ce5e4; LZ differential IDENTICAL; C insns 215495, RS insns 143815",
+  "source": "src/rust/fn_081ce5e4.rs"
+ },
+ "0x081ce640": {
+  "by": "Task NV-D",
+  "date": "2026-12-29",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 104 comparable, 0 failures, blocks 4/4, C candidate .text 92 B -> Rust candidate .text 110 B; port holds the standing exactly (baseline 104 comparable, 0 failures, blocks 4/4); entry symbol fn_081ce640; LZ differential IDENTICAL; C insns 641781, RS insns 429616",
+  "source": "src/rust/fn_081ce640.rs"
+ },
+ "0x081ce838": {
+  "by": "Task NV-D",
+  "date": "2026-12-29",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 36 comparable, 0 failures, blocks 7/7, C candidate .text 80 B -> Rust candidate .text 80 B; port holds the standing exactly (baseline 36 comparable, 0 failures, blocks 7/7); entry symbol fn_081ce838; LZ differential IDENTICAL; C insns 221824, RS insns 148061",
+  "source": "src/rust/fn_081ce838.rs"
+ },
+ "0x081ce868": {
+  "by": "Task NV-D",
+  "date": "2026-12-29",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 29 comparable, 0 failures, blocks 5/5, C candidate .text 84 B -> Rust candidate .text 76 B; port holds the standing exactly (baseline 29 comparable, 0 failures, blocks 5/5); entry symbol fn_081ce868; LZ differential IDENTICAL; C insns 178675, RS insns 119188",
+  "source": "src/rust/fn_081ce868.rs"
+ },
+ "0x081ce8a0": {
+  "by": "Task NV-D",
+  "date": "2026-12-29",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 36 comparable, 0 failures, blocks 7/7, C candidate .text 80 B -> Rust candidate .text 80 B; port holds the standing exactly (baseline 36 comparable, 0 failures, blocks 7/7); entry symbol fn_081ce8a0; LZ differential IDENTICAL; C insns 221824, RS insns 148061",
+  "source": "src/rust/fn_081ce8a0.rs"
+ },
+ "0x081ce970": {
+  "by": "Task NV-D",
+  "date": "2026-12-29",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 80 comparable, 0 failures, blocks 7/7, C candidate .text 152 B -> Rust candidate .text 138 B; port holds the standing exactly (baseline 80 comparable, 0 failures, blocks 7/7); entry symbol fn_081ce970; LZ differential IDENTICAL; C insns 493045, RS insns 329350",
+  "source": "src/rust/fn_081ce970.rs"
+ },
+ "0x081ce9c4": {
+  "by": "Task NV-D",
+  "date": "2026-12-29",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 80 comparable, 0 failures, blocks 7/7, C candidate .text 152 B -> Rust candidate .text 138 B; port holds the standing exactly (baseline 80 comparable, 0 failures, blocks 7/7); entry symbol fn_081ce9c4; LZ differential IDENTICAL; C insns 493045, RS insns 329350",
+  "source": "src/rust/fn_081ce9c4.rs"
+ },
+ "0x081cea18": {
+  "by": "Task NV-D",
+  "date": "2026-12-29",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 80 comparable, 0 failures, blocks 7/7, C candidate .text 148 B -> Rust candidate .text 136 B; port holds the standing exactly (baseline 80 comparable, 0 failures, blocks 7/7); entry symbol fn_081cea18; LZ differential IDENTICAL; C insns 493119, RS insns 329424",
+  "source": "src/rust/fn_081cea18.rs"
+ },
+ "0x081cea64": {
+  "by": "Task NV-D",
+  "date": "2026-12-29",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 9/9, C candidate .text 84 B -> Rust candidate .text 74 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 9/9); entry symbol fn_081cea64; LZ differential IDENTICAL; C insns 215650, RS insns 143797",
+  "source": "src/rust/fn_081cea64.rs"
+ },
+ "0x081cea98": {
+  "by": "Task NV-D",
+  "date": "2026-12-29",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 91 comparable, 0 failures, blocks 5/5, C candidate .text 104 B -> Rust candidate .text 94 B; port holds the standing exactly (baseline 91 comparable, 0 failures, blocks 5/5); entry symbol fn_081cea98; LZ differential IDENTICAL; C insns 560514, RS insns 374058",
+  "source": "src/rust/fn_081cea98.rs"
+ },
+ "0x081ceb68": {
+  "by": "Task NV-D",
+  "date": "2026-12-29",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 4/4, C candidate .text 148 B -> Rust candidate .text 148 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 4/4); entry symbol fn_081ceb68; LZ differential IDENTICAL; C insns 635064, RS insns 424647",
+  "source": "src/rust/fn_081ceb68.rs"
+ },
+ "0x081cebb4": {
+  "by": "Task NV-D",
+  "date": "2026-12-29",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 4/4, C candidate .text 96 B -> Rust candidate .text 104 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 4/4); entry symbol fn_081cebb4; LZ differential IDENTICAL; C insns 486660, RS insns 324962",
+  "source": "src/rust/fn_081cebb4.rs"
+ },
+ "0x081ceca8": {
+  "by": "Task NV-D",
+  "date": "2026-12-29",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 3/3, C candidate .text 92 B -> Rust candidate .text 88 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 3/3); entry symbol fn_081ceca8; LZ differential IDENTICAL; C insns 215765, RS insns 144090",
+  "source": "src/rust/fn_081ceca8.rs"
+ },
+ "0x081cedb0": {
+  "by": "Task NV-D",
+  "date": "2026-12-29",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 54 B -> Rust candidate .text 58 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081cedb0; LZ differential IDENTICAL; C insns 215635, RS insns 143955",
+  "source": "src/rust/fn_081cedb0.rs"
+ },
+ "0x081cee40": {
+  "by": "Task NV-D",
+  "date": "2026-12-29",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, C candidate .text 48 B -> Rust candidate .text 48 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1); entry symbol fn_081cee40; LZ differential IDENTICAL; C insns 634274, RS insns 423227",
+  "source": "src/rust/fn_081cee40.rs"
+ },
+ "0x081cee80": {
+  "by": "Task NV-D",
+  "date": "2026-12-29",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 44 B -> Rust candidate .text 42 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081cee80; LZ differential IDENTICAL; C insns 215495, RS insns 143780",
+  "source": "src/rust/fn_081cee80.rs"
+ },
+ "0x081cee8c": {
+  "by": "Task NV-D",
+  "date": "2026-12-29",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 4/4, C candidate .text 22 B -> Rust candidate .text 32 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 4/4); entry symbol fn_081cee8c; LZ differential IDENTICAL; C insns 275, RS insns 357",
+  "source": "src/rust/fn_081cee8c.rs"
+ },
+ "0x081cef04": {
+  "by": "Task NV-D",
+  "date": "2026-12-29",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 68 B -> Rust candidate .text 64 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081cef04; LZ differential IDENTICAL; C insns 215775, RS insns 144130",
+  "source": "src/rust/fn_081cef04.rs"
+ },
+ "0x081cef2c": {
+  "by": "Task NV-D",
+  "date": "2026-12-29",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 92 comparable, 0 failures, blocks 6/6, C candidate .text 100 B -> Rust candidate .text 104 B; port holds the standing exactly (baseline 92 comparable, 0 failures, blocks 6/6); entry symbol fn_081cef2c; LZ differential IDENTICAL; C insns 567103, RS insns 378965",
+  "source": "src/rust/fn_081cef2c.rs"
+ },
+ "0x081cf04c": {
+  "by": "Task NV-D",
+  "date": "2026-12-29",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 36 comparable, 0 failures, blocks 4/4, C candidate .text 56 B -> Rust candidate .text 60 B; port holds the standing exactly (baseline 36 comparable, 0 failures, blocks 4/4); entry symbol fn_081cf04c; LZ differential IDENTICAL; C insns 221867, RS insns 148105",
+  "source": "src/rust/fn_081cf04c.rs"
+ },
+ "0x081cf064": {
+  "by": "Task NV-D",
+  "date": "2026-12-29",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 34 B -> Rust candidate .text 32 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081cf064; LZ differential IDENTICAL; C insns 215425, RS insns 143675",
+  "source": "src/rust/fn_081cf064.rs"
+ }
+}
