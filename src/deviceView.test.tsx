@@ -1,14 +1,17 @@
 import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
+import { buildsForPair } from "./firmware/compatible";
 import { I18nProvider } from "./i18n";
 import { MESSAGES } from "./testing/messages";
 import { isCatalogEntryCompatible } from "./lib/fota";
 import { checkHuilianSafetyGates, parseHuilianUpPackage } from "./lib/huilianFota";
 import { COMMUNITY_FIRMWARES, SUPPORTED_MODELS } from "./lib/models";
 import {
+  HR_PROFILE_FAMILY_MODELS,
   HUILIAN_PRODUCT_MODE_MODELS,
   describeSession,
+  inReport,
   resolveHuilianModel,
 } from "./deviceView";
 import type { HuilianDeviceInfo } from "./lib/huilian";
@@ -163,6 +166,31 @@ describe("Huilian model resolution", () => {
     }
   });
 
+  it("names H3sProMax. (377H3, type 03) a Pro 2, although its chip is otherwise a Pro 3", () => {
+    const seen = { productModel: "H3sProMax.", productType: "03", chipModel: "377H3" };
+    expect(resolveHuilianModel(seen)?.id).toBe("pro2-v54-huilian");
+    // Only the exact combination the report shows: anything else keeps the chip rule.
+    expect(resolveHuilianModel({ ...seen, productType: "04" })?.id).toBe("pro3-v7-huilian");
+    expect(resolveHuilianModel({ ...seen, productModel: "H3sProMax" })?.id).toBe("pro3-v7-huilian");
+    expect(HUILIAN_PRODUCT_MODE_MODELS.has("h3spromax.")).toBe(false);
+    // The Pro 2 builds are for the SL6801 pairs and must not follow the new name to this one.
+    for (const entry of huilianCatalog) {
+      expect(
+        isCatalogEntryCompatible({
+          sessionChipset: "huilian",
+          connectedProject: null,
+          connectedHrDeviceType: null,
+          connectedHuilianProductMode: "H3sProMax.",
+          entryChipset: "huilian",
+          entryProject: undefined,
+          entryHrDeviceType: undefined,
+          entryHuilianProductMode: entry.huilianProductMode,
+        }),
+        entry.id,
+      ).toBe(false);
+    }
+  });
+
   it.each(["247B", "247"])("names H3slimC (%s, type 03) for display only, and still offers it no firmware", (chipModel) => {
     const seen = { productModel: "H3slimC", productType: "03", chipModel };
     expect(resolveHuilianModel(seen)?.id).toBe("pro3-v7-huilian");
@@ -301,6 +329,10 @@ const hrSession = (otaVersion: string | null, chipCode: string) =>
     settings: {},
   }) as unknown as Session;
 
+it("names the earbuds and their firmware for the log of a report", () => {
+  expect(inReport(huilianSession("H2S Ultra", "SL6801"))).toMatch(/^AirPods Pro 2 V5\.4 .*, firmware \S/);
+});
+
 describe("HR model on Home", () => {
   it("shows an HR board Studio cannot place under a neutral name and picture", () => {
     const view = describeSession(hrSession("A6E_BY_G02_A6F_ST_009_20250705_L", "15E"));
@@ -313,6 +345,16 @@ describe("HR model on Home", () => {
     const known = describeSession(hrSession("A5G_BY_G23_M03_EQ2_012_20250715_L", "05E"));
     expect(known.model?.id).toBe("pro2-v53-hr");
     expect(known.unrecognizedModelCode).toBeNull();
+  });
+
+  it("names the G25 board for display only, and offers it no firmware", () => {
+    const profile = "A5G_BY_G25_M05_ST";
+    const session = hrSession(`${profile}_001_20250701_L`, "05E");
+    expect(describeSession(session).model?.id).toBe("pro2-v53-hr");
+    expect(describeSession(hrSession(`${profile}_001_20250701_L`, "15E")).model).toBeNull();
+    expect(describeSession(hrSession("A5G_BY_G25_M03_ST_001_20250701_L", "05E")).model).toBeNull();
+    expect(HR_PROFILE_FAMILY_MODELS.has("A5G_BY_G25")).toBe(false);
+    expect(buildsForPair(session)).toEqual([]);
   });
 
   it.each(["en", "zh"] as const)("shows the HR unrecognised name and a report link in %s", async (locale) => {

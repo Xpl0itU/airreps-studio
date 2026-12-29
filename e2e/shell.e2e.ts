@@ -82,7 +82,7 @@ describe("shell", () => {
     await close();
   });
 
-  it("gives the languages in the list a dark ground, which Windows would draw white", async () => {
+  it("gives the languages in the list a dark ground, which some browsers would draw white", async () => {
     const { page, close } = await openStudio();
     await page.locator("header [aria-haspopup]").last().click();
     const looks = await page

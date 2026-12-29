@@ -81,6 +81,9 @@ describe("Pre-flash settings backup & post-flash restore", () => {
     // Round-trip serialize -> parse
     const parsed = parseSettingsBackup(serializeSettingsBackup(backup));
     expect(parsed).toEqual(backup);
+    expect(backup.device.namesDiffer).toBeUndefined();
+    const differ = { ...backup, device: { ...backup.device, namesDiffer: true as const } };
+    expect(parseSettingsBackup(serializeSettingsBackup(differ))).toEqual(differ);
     await srcRace.close();
 
     // Fresh "post-flash" earbuds with reset NVDM defaults
@@ -467,6 +470,33 @@ describe("Pre-flash settings backup & post-flash restore", () => {
     expect(res.restored).not.toContain("iOS Connect Popup");
     expect(res.failed.some((f) => f.item === "iOS Connect Popup")).toBe(true);
     await race.close();
+  });
+
+  it("writes Hey Siri last, because S705 and S865 drop the link right after it", async () => {
+    const race = new RaceClient(new DemoTransport("705.59"));
+    const yfy = new YfyDevice(race);
+    const peq = new PeqController(race, "ab157x");
+    const { settings } = await yfy.handshakeAndRead();
+    const backup = parseSettingsBackup(
+      JSON.stringify({
+        format: SETTINGS_BACKUP_FORMAT,
+        version: 1,
+        createdAt: "2026-12-29T12:00:00.000Z",
+        device: { chipset: "yfy", chipFamily: "ab157x", bluetoothName: "Kitchen buds" },
+        settings: { heySiri: !settings.heySiri, gameMode: !settings.gameMode, eqPresetIndex: 1 },
+      }),
+    );
+    const setHeySiri = yfy.setHeySiri.bind(yfy);
+    vi.spyOn(yfy, "setHeySiri").mockImplementation(async (on) => {
+      const now = await setHeySiri(on);
+      await race.close();
+      return now;
+    });
+
+    const result = await restoreYfySettingsBackup(backup, yfy, race, peq);
+    expect(result.restored).toEqual(["Game Mode", "Active EQ Preset", "Bluetooth Name", "Hey Siri"]);
+    expect(result.failed).toEqual([]);
+    expect(result.settings.heySiri).toBe(!settings.heySiri);
   });
 
   it("rejects malformed, out-of-range, or invalid Airoha PEQ header blobs in backup files", () => {

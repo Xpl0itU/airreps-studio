@@ -184,7 +184,13 @@ jobs:
     name: Verify custom firmware packages (rebuild witness)
     runs-on: ubuntu-latest
     steps:
+      # Full history: the witness rebuilds pinned package
+      # generations from their recorded commits (GENERATION_TREES
+      # in scripts/build_custom_firmware.py), which a shallow
+      # checkout does not contain.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:

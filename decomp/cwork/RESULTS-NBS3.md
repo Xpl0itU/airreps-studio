@@ -266,3 +266,19 @@ Three modified ports, all keeps under §0's rule:
 byte-identical to origin/main. No recipe, driver,
 harness or gate file is modified. Emulator-only;
 nothing flashed, no packages, no placement work.
+
+## §6 Addendum (2026-12-29, Task NK): the 0x08210a60 keep is unshipped
+
+`find_table_entry__08210a60` is a PLACED record in .CUSTOM v5
+(manifest `rustPorts`, 88 B span). The §1 keep changed its shipped
+source after the v5 build, which broke the CI rebuild witness: the
+tree no longer reproduced the committed package (NJ pre-flight
+finding). Task NK reverted the source to its JV2-era (shipped)
+content, so the tree again builds the committed v5 byte-exact.
+
+The measurement stands and is NOT deleted: RS 5,273 → 2,944,
+ratio 2.0226 → 1.1293 (−44.2%), exact-hold, LZ IDENTICAL — a
+measured-but-unshipped optimisation. It rides the next package
+build (JV3) instead, together with a republish decision. The other
+two §1 keeps (0x0820f2dc, 0x082e28c4) are not placed records; their
+sources are untouched by this reconciliation.

@@ -25,6 +25,7 @@ export const HOME_ZH: Record<keyof typeof HOME_EN, string> = {
   "home.mode.transparencyBody": "你能听到周围的声音。",
   "home.mode.adaptive": "自适应音频。",
   "home.mode.adaptiveBody": "随周围噪声自动调整。",
+  "home.mode.adaptiveFixed": "在这副耳机上，与通透模式很接近。",
   "home.mode.wind": "抗风噪。",
   "home.mode.windBody": "减少风噪，没有主动降噪。",
   "home.mode.unread": "耳机没有报告降噪模式。",

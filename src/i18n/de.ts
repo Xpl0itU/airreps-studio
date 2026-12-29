@@ -424,10 +424,10 @@ export const DE: Dictionary = {
   "controls.actPlayPause": "Wiedergabe oder Pause",
   "controls.actNextTrack": "Nächster Titel",
   "controls.actPrevTrack": "Vorheriger Titel",
-  "controls.actAncTrans": "Geräuschmodus: ANC, Transparenz",
-  "controls.actAncOffTrans": "Geräuschmodus: ANC, Aus, Transparenz",
-  "controls.actOffTransAdaptive": "Geräuschmodus: Aus, Transparenz, Adaptiv",
-  "controls.actCycleAll4": "Geräuschmodus: alle vier",
+  "controls.actAncTrans": "Modus: ANC, Transparenz",
+  "controls.actAncOffTrans": "Modus: ANC, Aus, Transparenz",
+  "controls.actOffTransAdaptive": "Modus: Aus, Transparenz, Adaptiv",
+  "controls.actCycleAll4": "Modus: alle vier",
   "controls.actToggleGameMode": "Spielmodus ein oder aus",
   "controls.spatialAudio": "3D-Audio",
   "controls.htHeadTracked": "Folgt dem Kopf",
@@ -931,7 +931,7 @@ export const DE: Dictionary = {
   "firmware.advisoryTesterMaxFew":
     "Experimentell: Bisher läuft diese Version nur auf zwei echten Kopfhörern. Beide lassen sich wieder mit iOS 27 koppeln, aber keiner wechselt von selbst zwischen iPhone und Mac. Geht ein Update schief, ist ein Max nicht mehr zu retten. Teste sie nur, wenn du damit leben kannst.",
   "firmware.advisoryTesterRough":
-    "Experimentell: Bisher läuft diese Version nur auf vier echten Paaren von drei Besitzern. Bei einem hat alles sofort geklappt. Die anderen beiden hatten direkt nach dem Update Probleme: Die Kopfhörer liefen nicht synchron, die Geräuschmodi waren vertauscht oder Studio kam nicht ran. Zurücksetzen hat’s behoben.",
+    "Experimentell: Bisher läuft diese Version nur auf fünf echten Paaren von vier Besitzern. Bei allen funktioniert sie. Drei hatten aber direkt nach dem Update Probleme: Die Kopfhörer liefen nicht synchron, die Geräuschmodi waren vertauscht, Studio kam nicht ran oder das iPhone zeigte kein Pop-up. Zurücksetzen hat’s behoben.",
   "firmware.advisoryAppleTv":
     "Mit einem Apple TV kann die Wiedergabe kurz mit voller Lautstärke loslegen. Starte sie, bevor du die Kopfhörer einsetzt.",
   "firmware.advisoryErasesChimes":
@@ -963,7 +963,7 @@ export const DE: Dictionary = {
     "Auf deinem Kopfhörer läuft {from}. Nach dem Update zeigt er {to} an und nutzt die Standardabstimmung der Geräuschunterdrückung dieser Version. Vom Hersteller gibt’s keine Datei, mit der du zu {from} zurückkommst. Sichere also erst eine Kopie deiner eigenen Abstimmung.",
   "firmware.testerVersionChangeLink": "So sicherst du sie",
   "firmware.testerAckRough":
-    "Mir ist klar, dass das eine experimentelle Version ist, die bisher nur auf vier echten Paaren läuft, und dass ich meine Kopfhörer nach dem Update vielleicht ein- oder zweimal zurücksetzen muss. Ich will sie testen.",
+    "Mir ist klar, dass das eine experimentelle Version ist, die bisher nur auf fünf echten Paaren läuft, und dass ich meine Kopfhörer nach dem Update vielleicht ein- oder zweimal zurücksetzen muss. Ich will sie testen.",
   "firmware.testerSendResult": "Ergebnis senden",
   "appleModeHint.title": "Dein iPhone blendet vielleicht Funktionen aus",
   "appleModeHint.body":
@@ -1109,7 +1109,7 @@ export const DE: Dictionary = {
   "postFlashRestore.group.headGestures": "Anrufe per Kopfbewegung",
   "postFlashRestore.group.multipoint": "zwei Geräte gleichzeitig",
   "backup.desc":
-    "Eine Datei mit deinen Klangeinstellungen, Tipp- und Drückaktionen, der Lautstärke der Hinweistöne, der Feineinstellung, gespeicherten Klangprofilen und dem Namen. Speicher eine, bevor du ein Update installierst: Manche Updates setzen das zurück.",
+    "Eine Datei mit deinen Klangeinstellungen, Tipp- und Drückaktionen, der Lautstärke der Hinweistöne, der Feineinstellung, gespeicherten Klangprofilen und dem Namen. Speichere eine, bevor du ein Update installierst: Manche Updates setzen das zurück.",
   "backup.exportBtn": "In Datei speichern",
   "backup.exportSuccess": "Sicherung gespeichert",
   "backup.exportFailed": "Die Sicherung wurde nicht gespeichert",
@@ -1394,6 +1394,7 @@ export const DE: Dictionary = {
   "home.mode.transparencyBody": "Du hörst, was um dich rum los ist.",
   "home.mode.adaptive": "Adaptiv.",
   "home.mode.adaptiveBody": "Passt sich an die Geräusche um dich rum an.",
+  "home.mode.adaptiveFixed": "Klingt bei diesen Kopfhörern fast wie Transparenz.",
   "home.mode.wind": "Wind.",
   "home.mode.windBody": "Weniger Windgeräusche, ohne ANC.",
   "home.mode.unread": "Deine Kopfhörer haben ihren Geräuschmodus nicht gemeldet.",
@@ -1493,6 +1494,8 @@ export const DE: Dictionary = {
   "controls2.hrAncStrengthHelp": "Wirkt, solange ANC an ist.",
   "controls2.hrTransStrengthHelp": "Wirkt, solange Transparenz an ist.",
   "controls2.popup.help": "Zeigt das Pop-up, wenn du das Case nah am iPhone öffnest.",
+  "controls2.siri.drops":
+    "Die Kopfhörer hören auf „Hey Siri“. Nach dem Umschalten kann die Verbindung kurz abreißen.",
   "controls2.popup.look": "Ansehen, wie es aussieht",
   "controls2.popup.previewOn": "Das zeigt ein iPhone in der Nähe, wenn du das Case öffnest.",
   "controls2.popup.previewOff":
@@ -1516,7 +1519,7 @@ export const DE: Dictionary = {
   "controls2.gesture.tapTwice": "Zweimal tippen",
   "controls2.gesture.nothing": "Nichts",
   "controls2.gesture.changeNoise": "Geräuschmodus wechseln",
-  "controls2.gesture.allThree": "Geräuschmodus: alle drei",
+  "controls2.gesture.allThree": "Modus: alle drei",
   "controls2.gesture.hlSpatial": "3D-Audio und Spielmodus",
   "controls2.pair.split": "Links und rechts getrennt einstellen",
   "controls2.pair.link": "Beide Kopfhörer gleich einstellen",
@@ -2867,6 +2870,9 @@ export const DE: Dictionary = {
   "connect2.toastDemo": "Demo-Kopfhörer verbunden",
   "connect2.lostTitle": "Die Verbindung ist abgerissen",
   "connect2.lostFrom": "Die Verbindung zu {name} ist abgerissen",
+  "connect2.siriDropTitle": "Die Kopfhörer verbinden sich neu",
+  "connect2.siriDropBody":
+    "Das passiert, wenn du „Hey Siri“ umschaltest. Die Änderung ist gespeichert, und Studio verbindet von selbst neu.",
   "connect2.lostEarbuds": "Nimm beide Kopfhörer aus dem Case und verbinde dann neu.",
   "connect2.lostHeadset":
     "Schau, ob der Kopfhörer an und in deiner Nähe ist, und verbinde dann neu.",
@@ -4606,7 +4612,7 @@ export const DE: Dictionary = {
   "lab.dump.settingsDesc": "Seriennummer, ANC, EQ und die anderen Einstellungen.",
   "lab.dump.boot": "Bootloader und Partitionstabelle",
   "lab.dump.bootDesc": "Die Speicheraufteilung und der Teil, der die Kopfhörer startet.",
-  "lab.dump.full": "Der ganze {size}-Speicher",
+  "lab.dump.full": "Der ganze Speicher ({size})",
   "lab.dump.fullDesc": "Eine vollständige Kopie der Firmware.",
   "lab.dump.custom": "Eigener Adressbereich",
   "lab.dump.customDesc": "Beliebiger Bereich in 256-Byte-Schritten, bis 16 MB.",

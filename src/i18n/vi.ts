@@ -920,7 +920,7 @@ export const VI: Dictionary = {
   "firmware.advisoryTesterMaxFew":
     "Thử nghiệm: đến nay mới chỉ có hai chiếc tai nghe chụp tai thực tế chạy phiên bản này. Cả hai chiếc đều ghép đôi lại được với iOS 27, nhưng không chiếc nào tự động chuyển đổi giữa iPhone và máy Mac. Nếu cập nhật thất bại thì không thể cứu được AirPods Max. Chỉ thử nếu bạn chấp nhận được điều đó.",
   "firmware.advisoryTesterRough":
-    "Thử nghiệm: đến nay mới chỉ có bốn cặp tai nghe thực tế, của ba người dùng, chạy phiên bản này. Với một người, mọi thứ hoạt động ngay. Hai người còn lại gặp vấn đề ngay sau khi cập nhật: âm thanh hai bên bị lệch nhau, các chế độ nghe bị lẫn lộn hoặc Studio không kết nối được. Đặt lại tai nghe đã giải quyết được vấn đề.",
+    "Thử nghiệm: đến nay mới chỉ có năm cặp tai nghe thực tế, của bốn người dùng, chạy phiên bản này. Cả năm cặp đều hoạt động. Nhưng ba người gặp vấn đề ngay sau khi cập nhật: âm thanh hai bên bị lệch nhau, các chế độ nghe bị lẫn lộn, Studio không kết nối được hoặc popup iPhone không hiện. Đặt lại tai nghe đã giải quyết được vấn đề.",
   "firmware.advisoryAppleTv":
     "Với Apple TV, âm lượng có thể ở mức tối đa trong chốc lát khi bắt đầu phát. Hãy bắt đầu phát trước rồi mới đeo tai nghe.",
   "firmware.advisoryErasesChimes":
@@ -952,7 +952,7 @@ export const VI: Dictionary = {
     "Tai nghe chụp tai của bạn đang chạy {from}. Sau khi cập nhật, tai nghe sẽ hiện {to} và dùng bản hiệu chỉnh khử tiếng ồn mặc định của phiên bản đó. Không có tệp nào của nhà sản xuất để quay lại {from}. Vì vậy, trước tiên hãy sao lưu bản hiệu chỉnh của riêng bạn.",
   "firmware.testerVersionChangeLink": "Cách sao lưu",
   "firmware.testerAckRough":
-    "Tôi hiểu rằng đây là phiên bản thử nghiệm, đến nay mới chỉ có bốn cặp tai nghe thực tế chạy phiên bản này, và tôi có thể cần đặt lại tai nghe một hoặc hai lần sau khi cập nhật. Tôi muốn thử.",
+    "Tôi hiểu rằng đây là phiên bản thử nghiệm, đến nay mới chỉ có năm cặp tai nghe thực tế chạy phiên bản này, và tôi có thể cần đặt lại tai nghe một hoặc hai lần sau khi cập nhật. Tôi muốn thử.",
   "firmware.testerSendResult": "Gửi kết quả",
   "appleModeHint.title": "iPhone của bạn có thể đang ẩn một số tính năng",
   "appleModeHint.body":
@@ -1372,6 +1372,7 @@ export const VI: Dictionary = {
   "home.mode.transparencyBody": "Bạn nghe được mọi thứ xung quanh.",
   "home.mode.adaptive": "Thích ứng.",
   "home.mode.adaptiveBody": "Tự điều chỉnh theo tiếng ồn xung quanh.",
+  "home.mode.adaptiveFixed": "Trên tai nghe này gần giống xuyên âm.",
   "home.mode.wind": "Chống gió.",
   "home.mode.windBody": "Giảm tiếng gió, không có ANC.",
   "home.mode.unread": "Tai nghe của bạn không cho biết đang ở chế độ nghe nào.",
@@ -1469,6 +1470,8 @@ export const VI: Dictionary = {
   "controls2.hrAncStrengthHelp": "Hoạt động khi ANC đang bật.",
   "controls2.hrTransStrengthHelp": "Hoạt động khi chế độ Xuyên âm đang bật.",
   "controls2.popup.help": "Hiện popup khi bạn mở hộp sạc gần iPhone.",
+  "controls2.siri.drops":
+    "Tai nghe lắng nghe câu “Hey Siri”. Sau khi bật hoặc tắt, kết nối có thể bị ngắt vài giây.",
   "controls2.popup.look": "Xem thử popup",
   "controls2.popup.previewOn": "iPhone ở gần sẽ hiện như thế này khi bạn mở hộp sạc.",
   "controls2.popup.previewOff": "iPhone ở gần không hiện gì khi bạn mở hộp sạc.",
@@ -2823,6 +2826,9 @@ export const VI: Dictionary = {
   "connect2.toastDemo": "Đã kết nối tai nghe demo",
   "connect2.lostTitle": "Đã mất kết nối",
   "connect2.lostFrom": "Đã mất kết nối với {name}",
+  "connect2.siriDropTitle": "Tai nghe đang kết nối lại",
+  "connect2.siriDropBody":
+    "Điều này xảy ra khi bạn bật hoặc tắt “Hey Siri”. Thay đổi đã được lưu và Studio sẽ tự kết nối lại.",
   "connect2.lostEarbuds": "Lấy cả hai tai nghe ra khỏi hộp sạc rồi kết nối lại.",
   "connect2.lostHeadset":
     "Kiểm tra xem tai nghe chụp tai đã bật nguồn và ở gần bạn chưa, rồi kết nối lại.",

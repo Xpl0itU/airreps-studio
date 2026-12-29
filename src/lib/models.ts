@@ -398,8 +398,8 @@ export interface ActivePartitionMap {
  *   - `testerBuildOne`: one or two owners run this tester build on real earbuds. The release notes say
  *     what they found.
  *   - `testerBuildMaxFew`: a Max tester build that only a few real headsets run, and that does what it is for.
- *   - `testerRoughStart`: a tester build that four real pairs run, and that misbehaved right after
- *     the update for two of the three owners, until the buds had been reset.
+ *   - `testerRoughStart`: a tester build that five real pairs run, and that misbehaved right after
+ *     the update for three of the four owners, until the buds had been reset.
  *   - `appleTvFullVolume`: loud enough to matter before the first song, so it is not left to the notes.
  *   - `erasesChimes`: installing it erases the sounds, and its guided page puts them back.
  */
@@ -2080,7 +2080,8 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     channel: "community-mod",
     experimental: true,
     tester: { fromVersions: ["31.6.505.190"] },
-    advisories: ["testerBuild", "chimesAndNameOnly"],
+    // One owner, 2026-12-29 (#65, 8185170058): both the code and all 624 KB of sounds match the file.
+    advisories: ["testerBuildOne", "chimesAndNameOnly"],
     sha256: "f9a3270c0170605d0744dc2039658553af7b090402148c653d7097091904efb7",
     rightSha256: "7ed9cc29c7fab6795165922d5181d8adf58cfb687c366efdb4c76d96f57ecbfb",
     bundledLeftUrl: "./firmware/S505_V310.6.505.190_ultra_chimes_TEST1_L_fota.bin?v=f9a3270c",
