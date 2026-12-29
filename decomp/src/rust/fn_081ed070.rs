@@ -20,12 +20,8 @@ pub extern "C" fn fn_081ed070(value: u32, _unused1: u32, _unused2: u32, _unused3
     unsafe {
         ext_08309260(0x083393DC, 0x060215B9, 1, value);
     }
-    let low_bits = value & 3;
-    if low_bits == 3 {
-        return 3;
-    }
-    if value & 1 != 0 {
-        return 1;
-    }
-    value & 2
+    // MS-G range restatement: the branch tree reads only
+    // value & 3 and returns 3, 1, 2, 0 for inputs 3, 1, 2, 0
+    // respectively -- it is exactly value & 3 on every input.
+    value & 3
 }

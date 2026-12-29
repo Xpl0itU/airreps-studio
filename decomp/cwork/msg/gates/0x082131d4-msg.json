@@ -1,0 +1,17 @@
+{
+ "address": "0x082131d4",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 113,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 6,
+ "blocks_covered": 6,
+ "cand_text_bytes": 62,
+ "orig_bytes": 62,
+ "secs": 3.6,
+ "secs_adjudicate": 3.6,
+ "msg_src": "cwork/msg/variants/table_find_word_entry__082131d4.rs",
+ "msg_tag": "msg"
+}

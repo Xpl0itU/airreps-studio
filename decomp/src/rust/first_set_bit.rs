@@ -24,12 +24,10 @@ pub extern "C" fn first_set_bit(bytes: u32, _a1: u32, _a2: u32, _a3: u32) -> u32
                 return 0xFF;
             }
             let c = core::ptr::read_volatile(ptr as *const u8) as u32;
-            let mut bit: u32 = 0;
-            while bit != 8 {
-                if (c >> bit) & 1 != 0 {
-                    return (bit + (i << 3)) & 0xFF;
-                }
-                bit += 1;
+            // MS-G restatement: the inner scan returns the
+            // index of the lowest set bit, i.e. trailing_zeros.
+            if c != 0 {
+                return (c.trailing_zeros() + (i << 3)) & 0xFF;
             }
             ptr = ptr.wrapping_add(1);
             i = (i + 1) & 0xFF;

@@ -1,0 +1,17 @@
+{
+ "address": "0x08364062",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 35,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 9,
+ "blocks_covered": 9,
+ "cand_text_bytes": 62,
+ "orig_bytes": 50,
+ "secs": 1.1,
+ "secs_adjudicate": 1.1,
+ "msg_src": "src/rust/first_set_bit.rs",
+ "msg_tag": "base"
+}

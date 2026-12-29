@@ -46,12 +46,14 @@ pub extern "C" fn header_check_map_byte_outputs__082383c8(header: u32, dst_fixed
         return FAIL_CODE;
     }
     let b = unsafe { read_byte(header.wrapping_add(6)) } as u32;
-    let out = match b {
-        0x20 => 0x50,
-        0x40 => 0xA0,
-        0x10 => 0x28,
-        _ => return FAIL_CODE,
-    };
+    // MS-G restatement: the three accepted bytes are the
+    // single bits 0x10/0x20/0x40 and each output is
+    // (b << 1) | (b >> 1) (0x28/0x50/0xA0); every other
+    // byte fails, as before.
+    if !matches!(b, 0x10 | 0x20 | 0x40) {
+        return FAIL_CODE;
+    }
+    let out = (b << 1) | (b >> 1);
     unsafe { write_word(dst_value, out) };
     unsafe { write_word(dst_fixed, 0x280) };
     0

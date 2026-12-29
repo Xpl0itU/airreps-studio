@@ -1,0 +1,17 @@
+{
+ "address": "0x082bef30",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 87,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 9,
+ "blocks_covered": 9,
+ "cand_text_bytes": 154,
+ "orig_bytes": 152,
+ "secs": 2.7,
+ "secs_adjudicate": 2.6,
+ "msg_src": "cwork/msg/variants/fn_082bef30.rs",
+ "msg_tag": "msg"
+}

@@ -1,0 +1,17 @@
+{
+ "address": "0x081ed070",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 103,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 6,
+ "blocks_covered": 6,
+ "cand_text_bytes": 36,
+ "orig_bytes": 42,
+ "secs": 3.1,
+ "secs_adjudicate": 3.0,
+ "msg_src": "cwork/msg/variants/fn_081ed070.rs",
+ "msg_tag": "msg"
+}

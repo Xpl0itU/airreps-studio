@@ -42,21 +42,15 @@ unsafe fn read_word(addr: u32) -> u32 {
 
 #[no_mangle]
 pub extern "C" fn table_find_word_entry__082131d4(key: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
-    if unsafe { read_word(TABLE_BASE + 16) } == key {
-        unsafe { ext_08309260(0x08339484, 0x060762F0, 2, 0) };
-        return TABLE_BASE;
-    }
-    if unsafe { read_word(TABLE_BASE + STRIDE + 16) } == key {
-        unsafe { ext_08309260(0x08339484, 0x060762F0, 2, 1) };
-        return TABLE_BASE + STRIDE;
-    }
-    if unsafe { read_word(TABLE_BASE + 2 * STRIDE + 16) } == key {
-        unsafe { ext_08309260(0x08339484, 0x060762F0, 2, 2) };
-        return TABLE_BASE + 2 * STRIDE;
-    }
-    if unsafe { read_word(TABLE_BASE + 3 * STRIDE + 16) } == key {
-        unsafe { ext_08309260(0x08339484, 0x060762F0, 2, 3) };
-        return TABLE_BASE + 3 * STRIDE;
+    // MS-G restatement: the four unrolled probes are one
+    // loop over the four table entries, in the same order,
+    // with the same call and result per entry.
+    for i in 0..4u32 {
+        let base = TABLE_BASE + i * STRIDE;
+        if unsafe { read_word(base + 16) } == key {
+            unsafe { ext_08309260(0x08339484, 0x060762F0, 2, i) };
+            return base;
+        }
     }
     key
 }

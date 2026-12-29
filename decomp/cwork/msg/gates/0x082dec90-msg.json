@@ -1,0 +1,17 @@
+{
+ "address": "0x082dec90",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 29,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 1,
+ "blocks_covered": 1,
+ "cand_text_bytes": 38,
+ "orig_bytes": 40,
+ "secs": 1.0,
+ "secs_adjudicate": 0.9,
+ "msg_src": "cwork/msg/variants/copy_halfwords_to_indexed_slot__082dec90.rs",
+ "msg_tag": "msg"
+}

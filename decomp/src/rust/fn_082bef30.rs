@@ -65,13 +65,19 @@ pub extern "C" fn fn_082bef30(a0: u32, _a1: u32, a2: u32, _a3: u32) -> u32 {
         let dst = node + read_halfword_wide(node);
         write_byte(dst + 2, 0);
         write_halfword(dst + 3, read_halfword(read_word(read_word(GLOB_CELL) + 680)));
-        write_byte(dst + 5, read_byte(glob + 559) as u8);
-        write_byte(dst + 6, read_byte(glob + 560) as u8);
-        write_word(dst + 7, read_word(glob + 564));
-        write_word(dst + 11, read_word(glob + 568));
-        write_word(dst + 15, read_word(glob + 572));
-        let last = read_word(glob + 576);
-        write_word(dst + 19, last);
+        // MS-G merged wide store: the bytes at dst+5/+6 are
+        // the halfword at glob+559, written in one store.
+        write_halfword(dst + 5, read_halfword_wide(glob + 559) as u16);
+        // MS-G restatement: the four word copies glob+564..
+        // -> dst+7.. are one walking loop, same order.
+        let (mut d, mut g) = (dst + 7, glob + 564);
+        let mut last = 0;
+        for _ in 0..4 {
+            last = read_word(g);
+            write_word(d, last);
+            d += 4;
+            g += 4;
+        }
         unsafe { ext_082abc2c(node, 0xD, last, dst) };
         return 0;
     }

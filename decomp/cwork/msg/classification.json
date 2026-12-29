@@ -1,0 +1,1080 @@
+{
+ "0x81d8d58": {
+  "addr": "0x81d8d58",
+  "source": "src/rust/log_dump_four_records__081d8d58.rs",
+  "census_size": 108,
+  "listed_victim": "0x81d8dd8",
+  "placement_refusal": false,
+  "entry": "log_dump_four_records__081d8d58",
+  "S": 132,
+  "victims": [
+   "0x81d8dd8"
+  ],
+  "G": 128,
+  "overshoot": 4
+ },
+ "0x81dc1c0": {
+  "addr": "0x81dc1c0",
+  "source": "src/rust/fn_081dc1c0.rs",
+  "census_size": 86,
+  "listed_victim": "0x81dc224",
+  "placement_refusal": false,
+  "entry": "fn_081dc1c0",
+  "S": 124,
+  "victims": [
+   "0x81dc224"
+  ],
+  "G": 100,
+  "overshoot": 24
+ },
+ "0x81e5378": {
+  "addr": "0x81e5378",
+  "source": "src/rust/fn_081e5378.rs",
+  "census_size": 122,
+  "listed_victim": "0x81e53fc",
+  "placement_refusal": false,
+  "entry": "fn_081e5378",
+  "S": 158,
+  "victims": [
+   "0x81e53fc"
+  ],
+  "G": 132,
+  "overshoot": 26
+ },
+ "0x81e7abc": {
+  "addr": "0x81e7abc",
+  "source": "src/rust/fn_081e7abc.rs",
+  "census_size": 158,
+  "listed_victim": "0x81e7b60",
+  "placement_refusal": false,
+  "entry": "fn_081e7abc",
+  "S": 198,
+  "victims": [
+   "0x81e7b60"
+  ],
+  "G": 164,
+  "overshoot": 34
+ },
+ "0x81e7d04": {
+  "addr": "0x81e7d04",
+  "source": "src/rust/fn_081e7d04.rs",
+  "census_size": 72,
+  "listed_victim": "0x81e7d54",
+  "placement_refusal": false,
+  "entry": "fn_081e7d04",
+  "S": 116,
+  "victims": [
+   "0x81e7d54"
+  ],
+  "G": 80,
+  "overshoot": 36
+ },
+ "0x81e95cc": {
+  "addr": "0x81e95cc",
+  "source": "src/rust/fn_081e95cc.rs",
+  "census_size": 98,
+  "listed_victim": "0x81e9638",
+  "placement_refusal": false,
+  "entry": "fn_081e95cc",
+  "S": 158,
+  "victims": [
+   "0x81e9638"
+  ],
+  "G": 108,
+  "overshoot": 50
+ },
+ "0x81e9ff8": {
+  "addr": "0x81e9ff8",
+  "source": "src/rust/fn_081e9ff8.rs",
+  "census_size": 66,
+  "listed_victim": "0x81ea04c",
+  "placement_refusal": false,
+  "entry": "fn_081e9ff8",
+  "S": 104,
+  "victims": [
+   "0x81ea04c"
+  ],
+  "G": 84,
+  "overshoot": 20
+ },
+ "0x81eaea8": {
+  "addr": "0x81eaea8",
+  "source": "src/rust/init_entry_table__081eaea8.rs",
+  "census_size": 62,
+  "listed_victim": "0x81eaef4",
+  "placement_refusal": false,
+  "entry": "init_entry_table__081eaea8",
+  "S": 114,
+  "victims": [
+   "0x81eaef4"
+  ],
+  "G": 76,
+  "overshoot": 38
+ },
+ "0x81eb1b8": {
+  "addr": "0x81eb1b8",
+  "source": "src/rust/count_matching_records__081eb1b8.rs",
+  "census_size": 108,
+  "listed_victim": "0x81eb238",
+  "placement_refusal": false,
+  "entry": "count_matching_records__081eb1b8",
+  "S": 148,
+  "victims": [
+   "0x81eb238"
+  ],
+  "G": 128,
+  "overshoot": 20
+ },
+ "0x81ed070": {
+  "addr": "0x81ed070",
+  "source": "src/rust/fn_081ed070.rs",
+  "census_size": 42,
+  "listed_victim": "0x81ed0a4",
+  "placement_refusal": false,
+  "entry": "fn_081ed070",
+  "S": 60,
+  "victims": [
+   "0x81ed0a4"
+  ],
+  "G": 52,
+  "overshoot": 8
+ },
+ "0x81f061c": {
+  "addr": "0x81f061c",
+  "source": "src/rust/fn_081f061c.rs",
+  "census_size": 52,
+  "listed_victim": "0x81f0654",
+  "placement_refusal": false,
+  "entry": "fn_081f061c",
+  "S": 90,
+  "victims": [
+   "0x81f0654"
+  ],
+  "G": 56,
+  "overshoot": 34
+ },
+ "0x81f67d4": {
+  "addr": "0x81f67d4",
+  "source": "src/rust/fn_081f67d4.rs",
+  "census_size": 96,
+  "listed_victim": "0x81f6834",
+  "placement_refusal": false,
+  "entry": "fn_081f67d4",
+  "S": 134,
+  "victims": [
+   "0x81f6834"
+  ],
+  "G": 96,
+  "overshoot": 38
+ },
+ "0x81fcf2c": {
+  "addr": "0x81fcf2c",
+  "source": "src/rust/copy_adjust_table__081fcf2c.rs",
+  "census_size": 110,
+  "listed_victim": "0x81fcfac",
+  "placement_refusal": false,
+  "entry": "copy_adjust_table__081fcf2c",
+  "S": 190,
+  "victims": [
+   "0x81fcfac"
+  ],
+  "G": 128,
+  "overshoot": 62
+ },
+ "0x8201074": {
+  "addr": "0x8201074",
+  "source": "src/rust/fn_08201074.rs",
+  "census_size": 106,
+  "listed_victim": "0x82010f0",
+  "placement_refusal": false,
+  "entry": "fn_08201074",
+  "S": 192,
+  "victims": [
+   "0x82010f0"
+  ],
+  "G": 124,
+  "overshoot": 68
+ },
+ "0x82030dc": {
+  "addr": "0x82030dc",
+  "source": "src/rust/fn_082030dc.rs",
+  "census_size": 154,
+  "listed_victim": "0x8203194",
+  "placement_refusal": false,
+  "entry": "fn_082030dc",
+  "S": 250,
+  "victims": [
+   "0x8203194"
+  ],
+  "G": 184,
+  "overshoot": 66
+ },
+ "0x82096c0": {
+  "addr": "0x82096c0",
+  "source": "src/rust/fn_082096c0.rs",
+  "census_size": 40,
+  "listed_victim": "0x82096f4",
+  "placement_refusal": false,
+  "entry": "fn_082096c0",
+  "S": 80,
+  "victims": [
+   "0x82096f4"
+  ],
+  "G": 52,
+  "overshoot": 28
+ },
+ "0x8210f54": {
+  "addr": "0x8210f54",
+  "source": "src/rust/fn_08210f54.rs",
+  "census_size": 98,
+  "listed_victim": "0x8210fc4",
+  "placement_refusal": false,
+  "entry": "fn_08210f54",
+  "S": 170,
+  "victims": [
+   "0x8210fc4"
+  ],
+  "G": 112,
+  "overshoot": 58
+ },
+ "0x82124a4": {
+  "addr": "0x82124a4",
+  "source": "src/rust/find_record_by_mask__082124a4.rs",
+  "census_size": 48,
+  "listed_victim": "0x82124d8",
+  "placement_refusal": false,
+  "entry": "find_record_by_mask__082124a4",
+  "S": 56,
+  "victims": [
+   "0x82124d8"
+  ],
+  "G": 52,
+  "overshoot": 4
+ },
+ "0x82131d4": {
+  "addr": "0x82131d4",
+  "source": "src/rust/table_find_word_entry__082131d4.rs",
+  "census_size": 62,
+  "listed_victim": "0x8213220",
+  "placement_refusal": false,
+  "entry": "table_find_word_entry__082131d4",
+  "S": 84,
+  "victims": [
+   "0x8213220"
+  ],
+  "G": 76,
+  "overshoot": 8
+ },
+ "0x82156e4": {
+  "addr": "0x82156e4",
+  "source": "src/rust/fn_082156e4.rs",
+  "census_size": 170,
+  "listed_victim": "0x82157a0",
+  "placement_refusal": false,
+  "entry": "fn_082156e4",
+  "S": 274,
+  "victims": [
+   "0x82157a0"
+  ],
+  "G": 188,
+  "overshoot": 86
+ },
+ "0x821c274": {
+  "addr": "0x821c274",
+  "source": "src/rust/fn_0821c274.rs",
+  "census_size": 100,
+  "listed_victim": "0x821c2dc",
+  "placement_refusal": false,
+  "entry": "fn_0821c274",
+  "S": 186,
+  "victims": [
+   "0x821c2dc"
+  ],
+  "G": 104,
+  "overshoot": 82
+ },
+ "0x82383c8": {
+  "addr": "0x82383c8",
+  "source": "src/rust/header_check_map_byte_outputs__082383c8.rs",
+  "census_size": 56,
+  "listed_victim": "0x8238404",
+  "placement_refusal": false,
+  "entry": "header_check_map_byte_outputs__082383c8",
+  "S": 64,
+  "victims": [
+   "0x8238404"
+  ],
+  "G": 60,
+  "overshoot": 4
+ },
+ "0x8239dc0": {
+  "addr": "0x8239dc0",
+  "source": "src/rust/fn_08239dc0.rs",
+  "census_size": 70,
+  "listed_victim": "0x8239e06",
+  "placement_refusal": false,
+  "entry": "fn_08239dc0",
+  "S": 78,
+  "victims": [
+   "0x8239e06"
+  ],
+  "G": 70,
+  "overshoot": 8
+ },
+ "0x823d220": {
+  "addr": "0x823d220",
+  "source": "src/rust/fn_0823d220.rs",
+  "census_size": 44,
+  "listed_victim": "0x823d258",
+  "placement_refusal": false,
+  "entry": "fn_0823d220",
+  "S": 70,
+  "victims": [
+   "0x823d258"
+  ],
+  "G": 56,
+  "overshoot": 14
+ },
+ "0x823f23c": {
+  "addr": "0x823f23c",
+  "source": "src/rust/sum_strided_words__0823f23c.rs",
+  "census_size": 40,
+  "listed_victim": "0x823f268",
+  "placement_refusal": false,
+  "entry": "sum_strided_words__0823f23c",
+  "S": 72,
+  "victims": [
+   "0x823f268"
+  ],
+  "G": 44,
+  "overshoot": 28
+ },
+ "0x8244bec": {
+  "addr": "0x8244bec",
+  "source": "src/rust/indexed_byte_bit7_update__08244bec.rs",
+  "census_size": 52,
+  "listed_victim": "0x8244c20",
+  "placement_refusal": false,
+  "entry": "indexed_byte_bit7_update__08244bec",
+  "S": 84,
+  "victims": [
+   "0x8244c20"
+  ],
+  "G": 52,
+  "overshoot": 32
+ },
+ "0x8248f90": {
+  "addr": "0x8248f90",
+  "source": "src/rust/fn_08248f90.rs",
+  "census_size": 64,
+  "listed_victim": "0x8248fdc",
+  "placement_refusal": false,
+  "entry": "fn_08248f90",
+  "S": 124,
+  "victims": [
+   "0x8248fdc"
+  ],
+  "G": 76,
+  "overshoot": 48
+ },
+ "0x825a0fc": {
+  "addr": "0x825a0fc",
+  "source": "src/rust/fn_0825a0fc.rs",
+  "census_size": 72,
+  "listed_victim": "0x825a148",
+  "placement_refusal": false,
+  "entry": "fn_0825a0fc",
+  "S": 138,
+  "victims": [
+   "0x825a148"
+  ],
+  "G": 76,
+  "overshoot": 62
+ },
+ "0x825d288": {
+  "addr": "0x825d288",
+  "source": "src/rust/apply_mode_change__0825d288.rs",
+  "census_size": 68,
+  "listed_victim": "0x825d2d8",
+  "placement_refusal": false,
+  "entry": "apply_mode_change__0825d288",
+  "S": 96,
+  "victims": [
+   "0x825d2d8"
+  ],
+  "G": 80,
+  "overshoot": 16
+ },
+ "0x825ef5c": {
+  "addr": "0x825ef5c",
+  "source": "src/rust/update_cached_byte_if_changed__0825ef5c.rs",
+  "census_size": 40,
+  "listed_victim": "0x825ef5e",
+  "placement_refusal": false,
+  "entry": "update_cached_byte_if_changed__0825ef5c",
+  "S": 52,
+  "victims": [
+   "0x825ef5e"
+  ],
+  "G": 2,
+  "overshoot": 50
+ },
+ "0x82609b8": {
+  "addr": "0x82609b8",
+  "source": "src/rust/set_or_clear_flag__082609b8.rs",
+  "census_size": 70,
+  "listed_victim": "0x8260a10",
+  "placement_refusal": false,
+  "entry": "set_or_clear_flag__082609b8",
+  "S": 104,
+  "victims": [
+   "0x8260a10"
+  ],
+  "G": 88,
+  "overshoot": 16
+ },
+ "0x8264e64": {
+  "addr": "0x8264e64",
+  "source": "src/rust/fn_08264e64.rs",
+  "census_size": 86,
+  "listed_victim": "0x8264ec4",
+  "placement_refusal": false,
+  "entry": "fn_08264e64",
+  "S": 158,
+  "victims": [
+   "0x8264ec4"
+  ],
+  "G": 96,
+  "overshoot": 62
+ },
+ "0x8266a08": {
+  "addr": "0x8266a08",
+  "source": "src/rust/fn_08266a08.rs",
+  "census_size": 60,
+  "listed_victim": "0x8266a58",
+  "placement_refusal": false,
+  "entry": "fn_08266a08",
+  "S": 124,
+  "victims": [
+   "0x8266a58"
+  ],
+  "G": 80,
+  "overshoot": 44
+ },
+ "0x826ef6c": {
+  "addr": "0x826ef6c",
+  "source": "src/rust/fn_0826ef6c.rs",
+  "census_size": 144,
+  "listed_victim": "0x826f000",
+  "placement_refusal": false,
+  "entry": "fn_0826ef6c",
+  "S": 216,
+  "victims": [
+   "0x826f000"
+  ],
+  "G": 148,
+  "overshoot": 68
+ },
+ "0x8270758": {
+  "addr": "0x8270758",
+  "source": "src/rust/fn_08270758.rs",
+  "census_size": 120,
+  "listed_victim": "0x8270826",
+  "placement_refusal": false,
+  "entry": "fn_08270758",
+  "S": 322,
+  "victims": [
+   "0x8270826"
+  ],
+  "G": 206,
+  "overshoot": 116
+ },
+ "0x827d4c0": {
+  "addr": "0x827d4c0",
+  "source": "src/rust/fn_0827d4c0.rs",
+  "census_size": 356,
+  "listed_victim": "0x827d62c",
+  "placement_refusal": false,
+  "entry": "fn_0827d4c0",
+  "S": 594,
+  "victims": [
+   "0x827d62c"
+  ],
+  "G": 364,
+  "overshoot": 230
+ },
+ "0x827eeb0": {
+  "addr": "0x827eeb0",
+  "source": "src/rust/fn_0827eeb0.rs",
+  "census_size": 112,
+  "listed_victim": "0x827ef3c",
+  "placement_refusal": false,
+  "entry": "fn_0827eeb0",
+  "S": 202,
+  "victims": [
+   "0x827ef3c"
+  ],
+  "G": 140,
+  "overshoot": 62
+ },
+ "0x82867b0": {
+  "addr": "0x82867b0",
+  "source": "src/rust/fn_082867b0.rs",
+  "census_size": 98,
+  "listed_victim": "0x828682c",
+  "placement_refusal": false,
+  "entry": "fn_082867b0",
+  "S": 150,
+  "victims": [
+   "0x828682c"
+  ],
+  "G": 124,
+  "overshoot": 26
+ },
+ "0x828b604": {
+  "addr": "0x828b604",
+  "source": "src/rust/fn_0828b604.rs",
+  "census_size": 76,
+  "listed_victim": "0x828b6b8",
+  "placement_refusal": false,
+  "entry": "fn_0828b604",
+  "S": 242,
+  "victims": [
+   "0x828b6b8"
+  ],
+  "G": 180,
+  "overshoot": 62
+ },
+ "0x8290f52": {
+  "addr": "0x8290f52",
+  "source": "src/rust/find_set_bit__08290f52.rs",
+  "census_size": 50,
+  "listed_victim": "0x8290f84",
+  "placement_refusal": false,
+  "entry": "find_set_bit__08290f52",
+  "S": 88,
+  "victims": [
+   "0x8290f84"
+  ],
+  "G": 50,
+  "overshoot": 38
+ },
+ "0x8294bc0": {
+  "addr": "0x8294bc0",
+  "source": "src/rust/build_frame_record_dispatch__08294bc0.rs",
+  "census_size": 58,
+  "listed_victim": "0x8294c04",
+  "placement_refusal": false,
+  "entry": "build_frame_record_dispatch__08294bc0",
+  "S": 114,
+  "victims": [
+   "0x8294c04"
+  ],
+  "G": 68,
+  "overshoot": 46
+ },
+ "0x8294ecc": {
+  "addr": "0x8294ecc",
+  "source": "src/rust/fn_08294ecc.rs",
+  "census_size": 42,
+  "listed_victim": "0x8294f04",
+  "placement_refusal": false,
+  "entry": "fn_08294ecc",
+  "S": 62,
+  "victims": [
+   "0x8294f04"
+  ],
+  "G": 56,
+  "overshoot": 6
+ },
+ "0x829ed10": {
+  "addr": "0x829ed10",
+  "source": "src/rust/fn_0829ed10.rs",
+  "census_size": 88,
+  "listed_victim": "0x829ed74",
+  "placement_refusal": false,
+  "entry": "fn_0829ed10",
+  "S": 128,
+  "victims": [
+   "0x829ed74"
+  ],
+  "G": 100,
+  "overshoot": 28
+ },
+ "0x829f4e8": {
+  "addr": "0x829f4e8",
+  "source": "src/rust/fn_0829f4e8.rs",
+  "census_size": 90,
+  "listed_victim": "0x829f550",
+  "placement_refusal": false,
+  "entry": "fn_0829f4e8",
+  "S": 160,
+  "victims": [
+   "0x829f550"
+  ],
+  "G": 104,
+  "overshoot": 56
+ },
+ "0x82a1484": {
+  "addr": "0x82a1484",
+  "source": "src/rust/resolve_and_dispatch__082a1484.rs",
+  "census_size": 42,
+  "listed_victim": "0x82a14ae",
+  "placement_refusal": false,
+  "entry": "resolve_and_dispatch__082a1484",
+  "S": 62,
+  "victims": [
+   "0x82a14ae"
+  ],
+  "G": 42,
+  "overshoot": 20
+ },
+ "0x82a2698": {
+  "addr": "0x82a2698",
+  "source": "src/rust/fn_082a2698.rs",
+  "census_size": 108,
+  "listed_victim": "0x82a2704",
+  "placement_refusal": false,
+  "entry": "fn_082a2698",
+  "S": 122,
+  "victims": [
+   "0x82a2704"
+  ],
+  "G": 108,
+  "overshoot": 14
+ },
+ "0x82a5498": {
+  "addr": "0x82a5498",
+  "source": "src/rust/fn_082a5498.rs",
+  "census_size": 114,
+  "listed_victim": "0x82a553c",
+  "placement_refusal": false,
+  "entry": "fn_082a5498",
+  "S": 222,
+  "victims": [
+   "0x82a553c"
+  ],
+  "G": 164,
+  "overshoot": 58
+ },
+ "0x82a7b70": {
+  "addr": "0x82a7b70",
+  "source": "src/rust/apply_ops_to_found_record__082a7b70.rs",
+  "census_size": 50,
+  "listed_victim": "0x82a7ba4",
+  "placement_refusal": false,
+  "entry": "apply_ops_to_found_record__082a7b70",
+  "S": 80,
+  "victims": [
+   "0x82a7ba4"
+  ],
+  "G": 52,
+  "overshoot": 28
+ },
+ "0x82a8278": {
+  "addr": "0x82a8278",
+  "source": "src/rust/fn_082a8278.rs",
+  "census_size": 56,
+  "listed_victim": "0x82a82bc",
+  "placement_refusal": false,
+  "entry": "fn_082a8278",
+  "S": 88,
+  "victims": [
+   "0x82a82bc"
+  ],
+  "G": 68,
+  "overshoot": 20
+ },
+ "0x82a9d28": {
+  "addr": "0x82a9d28",
+  "source": "src/rust/fn_082a9d28.rs",
+  "census_size": 56,
+  "listed_victim": "0x82a9d64",
+  "placement_refusal": false,
+  "entry": "fn_082a9d28",
+  "S": 100,
+  "victims": [
+   "0x82a9d64"
+  ],
+  "G": 60,
+  "overshoot": 40
+ },
+ "0x82b3e56": {
+  "addr": "0x82b3e56",
+  "source": "src/rust/fn_082b3e56.rs",
+  "census_size": 60,
+  "listed_victim": "0x82b3e94",
+  "placement_refusal": false,
+  "entry": "fn_082b3e56",
+  "S": 70,
+  "victims": [
+   "0x82b3e94"
+  ],
+  "G": 62,
+  "overshoot": 8
+ },
+ "0x82b8484": {
+  "addr": "0x82b8484",
+  "source": "src/rust/fn_082b8484.rs",
+  "census_size": 42,
+  "listed_victim": "0x82b84b0",
+  "placement_refusal": false,
+  "entry": "fn_082b8484",
+  "S": 48,
+  "victims": [
+   "0x82b84b0"
+  ],
+  "G": 44,
+  "overshoot": 4
+ },
+ "0x82bef30": {
+  "addr": "0x82bef30",
+  "source": "src/rust/fn_082bef30.rs",
+  "census_size": 152,
+  "listed_victim": "0x82befd4",
+  "placement_refusal": false,
+  "entry": "fn_082bef30",
+  "S": 176,
+  "victims": [
+   "0x82befd4"
+  ],
+  "G": 164,
+  "overshoot": 12
+ },
+ "0x82c7ce8": {
+  "addr": "0x82c7ce8",
+  "source": "src/rust/fn_082c7ce8.rs",
+  "census_size": 160,
+  "listed_victim": "0x82c7d98",
+  "placement_refusal": false,
+  "entry": "fn_082c7ce8",
+  "S": 288,
+  "victims": [
+   "0x82c7d98"
+  ],
+  "G": 176,
+  "overshoot": 112
+ },
+ "0x82c84b0": {
+  "addr": "0x82c84b0",
+  "source": "src/rust/fn_082c84b0.rs",
+  "census_size": 68,
+  "listed_victim": "0x82c8504",
+  "placement_refusal": false,
+  "entry": "fn_082c84b0",
+  "S": 104,
+  "victims": [
+   "0x82c8504"
+  ],
+  "G": 84,
+  "overshoot": 20
+ },
+ "0x82d057c": {
+  "addr": "0x82d057c",
+  "source": "src/rust/fn_082d057c.rs",
+  "census_size": 58,
+  "listed_victim": "0x82d05bc",
+  "placement_refusal": false,
+  "entry": "fn_082d057c",
+  "S": 80,
+  "victims": [
+   "0x82d05bc"
+  ],
+  "G": 64,
+  "overshoot": 16
+ },
+ "0x82d890c": {
+  "addr": "0x82d890c",
+  "source": "src/rust/fn_082d890c.rs",
+  "census_size": 90,
+  "listed_victim": "0x82d8966",
+  "placement_refusal": false,
+  "entry": "fn_082d890c",
+  "S": 118,
+  "victims": [
+   "0x82d8966"
+  ],
+  "G": 90,
+  "overshoot": 28
+ },
+ "0x82de19c": {
+  "addr": "0x82de19c",
+  "source": "src/rust/fn_082de19c.rs",
+  "census_size": 146,
+  "listed_victim": "0x82de23c",
+  "placement_refusal": false,
+  "entry": "fn_082de19c",
+  "S": 184,
+  "victims": [
+   "0x82de23c"
+  ],
+  "G": 160,
+  "overshoot": 24
+ },
+ "0x82dec90": {
+  "addr": "0x82dec90",
+  "source": "src/rust/copy_halfwords_to_indexed_slot__082dec90.rs",
+  "census_size": 40,
+  "listed_victim": "0x82decbc",
+  "placement_refusal": false,
+  "entry": "copy_halfwords_to_indexed_slot__082dec90",
+  "S": 46,
+  "victims": [
+   "0x82decbc"
+  ],
+  "G": 44,
+  "overshoot": 2
+ },
+ "0x82e28c4": {
+  "addr": "0x82e28c4",
+  "source": "src/rust/drain_callbacks__082e28c4.rs",
+  "census_size": 54,
+  "listed_victim": "0x82e28fc",
+  "placement_refusal": false,
+  "entry": "drain_callbacks__082e28c4",
+  "S": 72,
+  "victims": [
+   "0x82e28fc"
+  ],
+  "G": 56,
+  "overshoot": 16
+ },
+ "0x82e6690": {
+  "addr": "0x82e6690",
+  "source": "src/rust/copy_split_for_short_lengths__082e6690.rs",
+  "census_size": 84,
+  "listed_victim": "0x82e66ec",
+  "placement_refusal": false,
+  "entry": "copy_split_for_short_lengths__082e6690",
+  "S": 112,
+  "victims": [
+   "0x82e66ec"
+  ],
+  "G": 92,
+  "overshoot": 20
+ },
+ "0x82e8370": {
+  "addr": "0x82e8370",
+  "source": "src/rust/pack_byte_fields__082e8370.rs",
+  "census_size": 176,
+  "listed_victim": "0x82e8420",
+  "placement_refusal": false,
+  "entry": "pack_byte_fields__082e8370",
+  "S": 188,
+  "victims": [
+   "0x82e8420"
+  ],
+  "G": 176,
+  "overshoot": 12
+ },
+ "0x82e8c66": {
+  "addr": "0x82e8c66",
+  "source": "src/rust/copy_strided_word_pairs__082e8c66.rs",
+  "census_size": 40,
+  "listed_victim": "0x82e8c90",
+  "placement_refusal": false,
+  "entry": "copy_strided_word_pairs__082e8c66",
+  "S": 52,
+  "victims": [
+   "0x82e8c90"
+  ],
+  "G": 42,
+  "overshoot": 10
+ },
+ "0x82ec2de": {
+  "addr": "0x82ec2de",
+  "source": "src/rust/fn_082ec2de.rs",
+  "census_size": 124,
+  "listed_victim": "0x82ec35c",
+  "placement_refusal": false,
+  "entry": "fn_082ec2de",
+  "S": 196,
+  "victims": [
+   "0x82ec35c"
+  ],
+  "G": 126,
+  "overshoot": 70
+ },
+ "0x82edcaa": {
+  "addr": "0x82edcaa",
+  "source": "src/rust/fn_082edcaa.rs",
+  "census_size": 98,
+  "listed_victim": "0x82edd0c",
+  "placement_refusal": false,
+  "entry": "fn_082edcaa",
+  "S": 144,
+  "victims": [
+   "0x82edd0c"
+  ],
+  "G": 98,
+  "overshoot": 46
+ },
+ "0x82fcbe4": {
+  "addr": "0x82fcbe4",
+  "source": "src/rust/fn_082fcbe4.rs",
+  "census_size": 78,
+  "listed_victim": "0x82fcc38",
+  "placement_refusal": false,
+  "entry": "fn_082fcbe4",
+  "S": 138,
+  "victims": [
+   "0x82fcc38"
+  ],
+  "G": 84,
+  "overshoot": 54
+ },
+ "0x833bed8": {
+  "addr": "0x833bed8",
+  "source": "src/rust/fn_0833bed8.rs",
+  "census_size": 72,
+  "listed_victim": "0x833bf2c",
+  "placement_refusal": false,
+  "entry": "fn_0833bed8",
+  "S": 136,
+  "victims": [
+   "0x833bf2c"
+  ],
+  "G": 84,
+  "overshoot": 52
+ },
+ "0x833cab0": {
+  "addr": "0x833cab0",
+  "source": "src/rust/fn_0833cab0.rs",
+  "census_size": 66,
+  "listed_victim": "0x833cb00",
+  "placement_refusal": false,
+  "entry": "fn_0833cab0",
+  "S": 124,
+  "victims": [
+   "0x833cb00"
+  ],
+  "G": 80,
+  "overshoot": 44
+ },
+ "0x834a2cc": {
+  "addr": "0x834a2cc",
+  "source": "src/rust/store_diff_halfword__0834a2cc.rs",
+  "census_size": 46,
+  "listed_victim": "0x834a300",
+  "placement_refusal": false,
+  "entry": "store_diff_halfword__0834a2cc",
+  "S": 54,
+  "victims": [
+   "0x834a300"
+  ],
+  "G": 52,
+  "overshoot": 2
+ },
+ "0x834ab7c": {
+  "addr": "0x834ab7c",
+  "source": "src/rust/fn_0834ab7c.rs",
+  "census_size": 72,
+  "listed_victim": "0x834abc4",
+  "placement_refusal": false,
+  "entry": "fn_0834ab7c",
+  "S": 132,
+  "victims": [
+   "0x834abc4"
+  ],
+  "G": 72,
+  "overshoot": 60
+ },
+ "0x8353534": {
+  "addr": "0x8353534",
+  "source": "src/rust/fn_08353534.rs",
+  "census_size": 140,
+  "listed_victim": "0x83535d0",
+  "placement_refusal": false,
+  "entry": "fn_08353534",
+  "S": 188,
+  "victims": [
+   "0x83535d0"
+  ],
+  "G": 156,
+  "overshoot": 32
+ },
+ "0x835833c": {
+  "addr": "0x835833c",
+  "source": "src/rust/fn_0835833c.rs",
+  "census_size": 186,
+  "listed_victim": "0x83583fc",
+  "placement_refusal": false,
+  "entry": "fn_0835833c",
+  "S": 282,
+  "victims": [
+   "0x83583fc"
+  ],
+  "G": 192,
+  "overshoot": 90
+ },
+ "0x835b994": {
+  "addr": "0x835b994",
+  "source": "src/rust/fn_0835b994.rs",
+  "census_size": 118,
+  "listed_victim": "0x835ba28",
+  "placement_refusal": false,
+  "entry": "fn_0835b994",
+  "S": 214,
+  "victims": [
+   "0x835ba28"
+  ],
+  "G": 148,
+  "overshoot": 66
+ },
+ "0x835f558": {
+  "addr": "0x835f558",
+  "source": "src/rust/fn_0835f558.rs",
+  "census_size": 104,
+  "listed_victim": "0x835f5d4",
+  "placement_refusal": false,
+  "entry": "fn_0835f558",
+  "S": 160,
+  "victims": [
+   "0x835f5d4"
+  ],
+  "G": 124,
+  "overshoot": 36
+ },
+ "0x8360c94": {
+  "addr": "0x8360c94",
+  "source": "src/rust/fn_08360c94.rs",
+  "census_size": 244,
+  "listed_victim": "0x8360d90",
+  "placement_refusal": false,
+  "entry": "fn_08360c94",
+  "S": 304,
+  "victims": [
+   "0x8360d90"
+  ],
+  "G": 252,
+  "overshoot": 52
+ },
+ "0x836173c": {
+  "addr": "0x836173c",
+  "source": "src/rust/fn_0836173c.rs",
+  "census_size": 82,
+  "listed_victim": "0x8361790",
+  "placement_refusal": false,
+  "entry": "fn_0836173c",
+  "S": 94,
+  "victims": [
+   "0x8361790"
+  ],
+  "G": 84,
+  "overshoot": 10
+ },
+ "0x8364062": {
+  "addr": "0x8364062",
+  "source": "src/rust/first_set_bit.rs",
+  "census_size": 50,
+  "listed_victim": "0x8364094",
+  "placement_refusal": false,
+  "entry": "first_set_bit",
+  "S": 62,
+  "victims": [
+   "0x8364094"
+  ],
+  "G": 50,
+  "overshoot": 12
+ }
+}
