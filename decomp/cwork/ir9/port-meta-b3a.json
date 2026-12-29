@@ -1,0 +1,14 @@
+{
+ "0x0836258c": {
+  "file": "fn_0836258c.rs",
+  "symbol": "fn_0836258c",
+  "understanding": "partial",
+  "unsafe_blocks": 2
+ },
+ "0x08365c28": {
+  "file": "fn_08365c28.rs",
+  "symbol": "fn_08365c28",
+  "understanding": "partial",
+  "unsafe_blocks": 0
+ }
+}
