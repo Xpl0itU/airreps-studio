@@ -14,7 +14,7 @@
 #![no_std]
 
 #[no_mangle]
-pub extern "C" fn leaf_cbz_cmp_b_cmp(a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
+pub extern "C" fn leaf_cbz_cmp_b_cmp__081cd37e(a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
     let mut r0 = a0;
     if r0 == 0 {
         return r0;

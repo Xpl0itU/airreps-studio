@@ -21,7 +21,7 @@ mod shared;
 use shared::{read_word, write_word};
 
 #[no_mangle]
-pub extern "C" fn leaf_sub_ldr_str_ldr(a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
+pub extern "C" fn leaf_sub_ldr_str_ldr__081cd3d0(a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
     let slot = read_word(a0.wrapping_add(0xC));
     let cleared = read_word(a0.wrapping_add(0xC)) & !1u32;
     write_word(a0.wrapping_add(0xC), cleared);

@@ -147,7 +147,7 @@
   "build": "gcc13@-Os",
   "form": "C-semantic",
   "src_sha256": "c4b9af0e2eb491ce058f8df7eb87f99f14b4d4799a50c2c7128df50e0a2eca74",
-  "rs_symbol": "leaf_cbz_cmp_b_cmp"
+  "rs_symbol": "leaf_cbz_cmp_b_cmp__081cd37e"
  },
  {
   "address": "0x081cd3d0",
@@ -157,7 +157,7 @@
   "build": "gcc13@-Os",
   "form": "C-semantic",
   "src_sha256": "9ac24d2c7ec295ffeadacaabcb317e8a18de2fd22cee3bb15fff66258de5aee3",
-  "rs_symbol": "leaf_sub_ldr_str_ldr"
+  "rs_symbol": "leaf_sub_ldr_str_ldr__081cd3d0"
  },
  {
   "address": "0x081cd3e4",
