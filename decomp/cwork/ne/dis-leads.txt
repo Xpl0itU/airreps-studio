@@ -1,0 +1,1040 @@
+== 0x82966b8 census={'address': 136931000, 'size': 136, 'leaf': False, 'calls': [136299280, 136300504, 136766200, 136796064, 136930944], 'called_by_sites': 1, 'evidence': ['call_target_p'], 'confidence': 'probable', 'pointer_refs': 0, 'has_literal_pool': True, 'name': None, 'caller_count': 1}
+0x082966b8  push.w   {r4, r5, r6, r7, r8, sb, sl, fp, lr}
+0x082966bc  sub      sp, #0x1c
+0x082966be  add.w    fp, sp, #0x10
+0x082966c2  mov      r5, r0
+0x082966c4  mov      r8, r1
+0x082966c6  mov      r0, fp
+0x082966c8  movs     r1, #2
+0x082966ca  bl       #0x82757a0
+0x082966ce  movs     r6, #0
+0x082966d0  mov      sb, r0
+0x082966d2  cmp      r6, sb
+0x082966d4  bne      #0x82966fe
+0x082966d6  bl       #0x81fc7d8
+0x082966da  ldr      r3, [pc, #0x64]
+0x082966dc  mov      r1, r8
+0x082966de  str      r0, [r3]
+0x082966e0  mov      r0, r5
+0x082966e2  bl       #0x8296680
+0x082966e6  mov      r4, r0
+0x082966e8  cbz      r0, #0x8296734
+0x082966ea  ldr      r3, [pc, #0x58]
+0x082966ec  str      r3, [sp]
+0x082966ee  movs     r3, #0
+0x082966f0  mov      r2, r3
+0x082966f2  add.w    r1, r5, #0x23
+0x082966f6  movs     r0, #0x40
+0x082966f8  bl       #0x826e2f8
+0x082966fc  b        #0x8296734
+0x082966fe  ldr.w    r0, [fp, r6, lsl #2]
+0x08296702  ldr      r3, [pc, #0x44]
+0x08296704  add.w    sl, r0, #0x23
+0x08296708  movs     r7, #0
+0x0829670a  cmp      r7, #0xd
+0x0829670c  bne      #0x8296712
+0x0829670e  adds     r6, #1
+0x08296710  b        #0x82966d2
+0x08296712  ldr      r2, [r3], #4
+0x08296716  mov      r0, sl
+0x08296718  strd     r3, r3, [sp, #8]
+0x0829671c  blx      r2
+0x0829671e  ldr      r3, [sp, #8]
+0x08296720  mov      r4, r0
+0x08296722  cbz      r0, #0x829673c
+0x08296724  mov      r3, r0
+0x08296726  strd     r5, r7, [sp]
+0x0829672a  ldr      r1, [pc, #0x20]
+0x0829672c  ldr      r0, [pc, #0x20]
+0x0829672e  movs     r2, #3
+0x08296730  bl       #0x81fc310
+0x08296734  mov      r0, r4
+0x08296736  add      sp, #0x1c
+0x08296738  pop.w    {r4, r5, r6, r7, r8, sb, sl, fp, pc}
+0x0829673c  adds     r7, #1
+0x0829673e  b        #0x829670a
+== 0x82954dc census={'address': 136926428, 'size': 66, 'leaf': False, 'calls': [136299280, 136803456, 136852176, 136852204, 136925426, 136926388], 'called_by_sites': 2, 'evidence': ['call_target_p'], 'confidence': 'probable', 'pointer_refs': 0, 'has_literal_pool': True, 'name': None, 'caller_count': 1}
+0x082954dc  push     {r3, r4, r5, lr}
+0x082954de  mov      r4, r0
+0x082954e0  bl       #0x82832d0
+0x082954e4  mov      r0, r4
+0x082954e6  bl       #0x82950f2
+0x082954ea  cmp      r0, #0
+0x082954ec  ite      ne
+0x082954ee  movne    r5, r4
+0x082954f0  moveq    r5, #0
+0x082954f2  mov      r0, r5
+0x082954f4  bl       #0x8277480
+0x082954f8  ldr      r3, [pc, #0x24]
+0x082954fa  cmp      r4, #0x38
+0x082954fc  strb     r5, [r3, #8]
+0x082954fe  beq      #0x8295504
+0x08295500  cmp      r4, #0x34
+0x08295502  bne      #0x829550a
+0x08295504  movs     r0, #1
+0x08295506  bl       #0x82954b4
+0x0829550a  mov      r3, r4
+0x0829550c  ldr      r1, [pc, #0x14]
+0x0829550e  ldr      r0, [pc, #0x18]
+0x08295510  movs     r2, #1
+0x08295512  bl       #0x81fc310
+0x08295516  pop.w    {r3, r4, r5, lr}
+0x0829551a  b.w      #0x82832ec
+== 0x8295d64 census={'address': 136928612, 'size': 124, 'leaf': False, 'calls': [136299324, 136766200, 136849560, 136852176, 136852204, 136853400, 136931000], 'called_by_sites': 1, 'evidence': ['call_target_p'], 'confidence': 'probable', 'pointer_refs': 0, 'has_literal_pool': True, 'name': None, 'caller_count': 1}
+0x08295d64  push.w   {r0, r1, r2, r4, r5, r6, r7, r8, sb, lr}
+0x08295d68  ldr      r6, [pc, #0x74]
+0x08295d6a  ldr.w    sb, [r0, #4]
+0x08295d6e  ldrb     r7, [r6, #8]
+0x08295d70  ldrb     r5, [r6, #9]
+0x08295d72  mov      r4, r0
+0x08295d74  mov      r8, r1
+0x08295d76  bl       #0x82832d0
+0x08295d7a  mov      r1, r4
+0x08295d7c  movs     r0, #0xd
+0x08295d7e  bl       #0x8282898
+0x08295d82  cbnz     r0, #0x8295d8a
+0x08295d84  cmp      r7, #0x40
+0x08295d86  bne      #0x8295d8a
+0x08295d88  cbz      r5, #0x8295da6
+0x08295d8a  ldr      r1, [pc, #0x58]
+0x08295d8c  ldr      r0, [pc, #0x58]
+0x08295d8e  str      r5, [sp]
+0x08295d90  mov      r3, r7
+0x08295d92  movs     r2, #2
+0x08295d94  bl       #0x81fc33c
+0x08295d98  bl       #0x82832ec
+0x08295d9c  ldr      r4, [pc, #0x4c]
+0x08295d9e  mov      r0, r4
+0x08295da0  add      sp, #0xc
+0x08295da2  pop.w    {r4, r5, r6, r7, r8, sb, pc}
+0x08295da6  movs     r1, #1
+0x08295da8  mov      r0, sb
+0x08295daa  strb     r1, [r6, #9]
+0x08295dac  bl       #0x82966b8
+0x08295db0  mov      r4, r0
+0x08295db2  cbz      r0, #0x8295dba
+0x08295db4  ldr      r3, [pc, #0x38]
+0x08295db6  cmp      r0, r3
+0x08295db8  bne      #0x8295dca
+0x08295dba  ldr      r0, [pc, #0x38]
+0x08295dbc  movs     r2, #6
+0x08295dbe  mov      r1, r8
+0x08295dc0  bl       #0x8283798
+0x08295dc4  bl       #0x82832ec
+0x08295dc8  b        #0x8295d9e
+0x08295dca  ldr      r3, [pc, #0x20]
+0x08295dcc  str      r3, [sp]
+0x08295dce  mov      r2, r5
+0x08295dd0  mov      r3, r5
+0x08295dd2  add.w    r1, sb, #0x23
+0x08295dd6  mov      r0, r7
+0x08295dd8  bl       #0x826e2f8
+0x08295ddc  strb     r5, [r6, #9]
+0x08295dde  b        #0x8295dc4
+== 0x826df18 census={'address': 136765208, 'size': 104, 'leaf': False, 'calls': [136299236, 136847012, 136847034, 136848560, 136852296, 136931468, 136931532], 'called_by_sites': 3, 'evidence': ['call_target_p'], 'confidence': 'probable', 'pointer_refs': 0, 'has_literal_pool': True, 'name': None, 'caller_count': 1}
+0x0826df18  push     {r3, r4, r5, r6, r7, lr}
+0x0826df1a  ldr      r5, [pc, #0x64]
+0x0826df1c  ldr      r6, [pc, #0x64]
+0x0826df1e  ldr      r7, [pc, #0x68]
+0x0826df20  ldr      r4, [r5]
+0x0826df22  cbnz     r4, #0x826df46
+0x0826df24  ldr      r3, [pc, #0x64]
+0x0826df26  ldr      r5, [pc, #0x68]
+0x0826df28  strb     r4, [r3]
+0x0826df2a  ldr      r1, [r5]
+0x0826df2c  ldr      r3, [pc, #0x64]
+0x0826df2e  strb     r4, [r3]
+0x0826df30  cbz      r1, #0x826df3e
+0x0826df32  ldr      r2, [pc, #0x64]
+0x0826df34  movs     r3, #0xe1
+0x0826df36  mov      r0, r4
+0x0826df38  bl       #0x82824b0
+0x0826df3c  str      r4, [r5]
+0x0826df3e  pop.w    {r3, r4, r5, r6, r7, lr}
+0x0826df42  b.w      #0x8283348
+0x0826df46  movs     r1, #0
+0x0826df48  mov      r0, r5
+0x0826df4a  bl       #0x8281eba
+0x0826df4e  mov      r4, r0
+0x0826df50  movs     r2, #1
+0x0826df52  mov      r1, r6
+0x0826df54  mov      r3, r0
+0x0826df56  mov      r0, r7
+0x0826df58  bl       #0x81fc2e4
+0x0826df5c  ldrb     r3, [r4, #0x12]
+0x0826df5e  lsls     r2, r3, #0x1f
+0x0826df60  itt      mi
+0x0826df62  bicmi    r3, r3, #1
+0x0826df66  strbmi   r3, [r4, #0x12]
+0x0826df68  bl       #0x829688c
+0x0826df6c  ldr      r3, [pc, #0x2c]
+0x0826df6e  ldr      r0, [r3]
+0x0826df70  movs     r2, #0
+0x0826df72  mov      r1, r4
+0x0826df74  adds     r0, #0x20
+0x0826df76  bl       #0x8281ea4
+0x0826df7a  bl       #0x82968cc
+0x0826df7e  b        #0x826df20
+== 0x826e2f8 census={'address': 136766200, 'size': 528, 'leaf': False, 'calls': [136299236, 136300540, 136765208, 136794812, 136846020, 136847012, 136847034, 136848560, 136852296, 136853400, 136931468, 136931532], 'called_by_sites': 7, 'evidence': ['call_target_p'], 'confidence': 'probable', 'pointer_refs': 0, 'has_literal_pool': True, 'name': None, 'caller_count': 1}
+0x0826e2f8  push.w   {r4, r5, r6, r7, r8, sb, sl, fp, lr}
+0x0826e2fc  sub      sp, #0x24
+0x0826e2fe  mov      r4, r0
+0x0826e300  ldr      r6, [sp, #0x48]
+0x0826e302  str      r3, [sp]
+0x0826e304  strd     r2, r6, [sp, #4]
+0x0826e308  mov      r7, r1
+0x0826e30a  mov      r5, r2
+0x0826e30c  ldr      r1, [pc, #0x1f8]
+0x0826e30e  movs     r2, #4
+0x0826e310  mov      fp, r3
+0x0826e312  mov      r3, r0
+0x0826e314  ldr      r0, [pc, #0x1f4]
+0x0826e316  bl       #0x81fc2e4
+0x0826e31a  ldr      r2, [pc, #0x1f4]
+0x0826e31c  movs     r3, #0
+0x0826e31e  strb     r3, [r2]
+0x0826e320  ldr      r2, [pc, #0x1f0]
+0x0826e322  cmp      r4, #0x40
+0x0826e324  strb     r3, [r2]
+0x0826e326  bne      #0x826e3a8
+0x0826e328  cmp      r6, #0
+0x0826e32a  bne      #0x826e3a2
+0x0826e32c  ldr      r5, [pc, #0x1e8]
+0x0826e32e  ldr      r6, [pc, #0x1ec]
+0x0826e330  ldr      r7, [pc, #0x1d8]
+0x0826e332  ldr      r3, [r5]
+0x0826e334  cbnz     r3, #0x826e358
+0x0826e336  strb     r3, [r5]
+0x0826e338  strb     r3, [r5, #1]
+0x0826e33a  strb     r3, [r5, #2]
+0x0826e33c  strb     r3, [r5, #3]
+0x0826e33e  ldr      r3, [pc, #0x1e0]
+0x0826e340  ldr      r3, [r3]
+0x0826e342  ldr      r3, [r3, #0x20]
+0x0826e344  cbz      r3, #0x826e34a
+0x0826e346  bl       #0x8283348
+0x0826e34a  ldr      r4, [pc, #0x1d8]
+0x0826e34c  ldr      r1, [r4]
+0x0826e34e  cmp      r1, #0
+0x0826e350  beq      #0x826e3ca
+0x0826e352  movw     r3, #0x233
+0x0826e356  b        #0x826e3be
+0x0826e358  movs     r1, #0
+0x0826e35a  mov      r0, r5
+0x0826e35c  bl       #0x8281eba
+0x0826e360  mov      r4, r0
+0x0826e362  mov      r3, r0
+0x0826e364  movs     r2, #1
+0x0826e366  mov      r1, r6
+0x0826e368  mov      r0, r7
+0x0826e36a  bl       #0x81fc2e4
+0x0826e36e  ldrb     r3, [r4, #0x13]
+0x0826e370  cmp      r3, #2
+0x0826e372  bne      #0x826e390
+0x0826e374  ldrb     r3, [r4, #0x12]
+0x0826e376  lsls     r2, r3, #0x1f
+0x0826e378  bpl      #0x826e394
+0x0826e37a  bic      r3, r3, #1
+0x0826e37e  strb     r3, [r4, #0x12]
+0x0826e380  ldr      r3, [pc, #0x19c]
+0x0826e382  ldr      r0, [r3]
+0x0826e384  movs     r2, #0
+0x0826e386  mov      r1, r4
+0x0826e388  adds     r0, #0x20
+0x0826e38a  bl       #0x8281ea4
+0x0826e38e  b        #0x826e332
+0x0826e390  cmp      r3, #4
+0x0826e392  beq      #0x826e380
+0x0826e394  ldr      r2, [pc, #0x190]
+0x0826e396  movs     r3, #0xcb
+0x0826e398  mov      r1, r4
+0x0826e39a  movs     r0, #1
+0x0826e39c  bl       #0x82824b0
+0x0826e3a0  b        #0x826e332
+0x0826e3a2  bl       #0x826df18
+0x0826e3a6  b        #0x826e34a
+0x0826e3a8  cmp      r6, #0
+0x0826e3aa  bne      #0x826e33e
+0x0826e3ac  cmp.w    fp, #0
+0x0826e3b0  beq      #0x826e3b4
+0x0826e3b2  cbnz     r5, #0x826e3d0
+0x0826e3b4  ldr      r4, [pc, #0x16c]
+0x0826e3b6  ldr      r1, [r4]
+0x0826e3b8  cbz      r1, #0x826e3ca
+0x0826e3ba  movw     r3, #0x1f9
+0x0826e3be  ldr      r2, [pc, #0x16c]
+0x0826e3c0  movs     r0, #0
+0x0826e3c2  bl       #0x82824b0
+0x0826e3c6  movs     r3, #0
+0x0826e3c8  str      r3, [r4]
+0x0826e3ca  add      sp, #0x24
+0x0826e3cc  pop.w    {r4, r5, r6, r7, r8, sb, sl, fp, pc}
+0x0826e3d0  mov      r0, r7
+0x0826e3d2  ldrh     r6, [r5, #4]
+0x0826e3d4  bl       #0x82752bc
+0x0826e3d8  uxtb     r6, r6
+0x0826e3da  mov      r7, r0
+0x0826e3dc  cbnz     r0, #0x826e3ec
+0x0826e3de  ldr      r2, [pc, #0x150]
+0x0826e3e0  mov.w    r3, #0x204
+0x0826e3e4  add.w    r1, r2, #0x4a
+0x0826e3e8  bl       #0x81fc7fc
+0x0826e3ec  ldr.w    sb, [pc, #0x11c]
+0x0826e3f0  mov.w    r8, #0
+0x0826e3f4  cmp      r8, fp
+0x0826e3f6  bhs      #0x826e33e
+0x0826e3f8  sub.w    sl, r6, #0x13
+0x0826e3fc  mov      r0, sl
+0x0826e3fe  bl       #0x8281ac4
+0x0826e402  mov      r4, r0
+0x0826e404  cmp      r0, #0
+0x0826e406  beq      #0x826e4ec
+0x0826e408  add.w    r3, r5, #0x13
+0x0826e40c  mov      r1, r3
+0x0826e40e  mov      r2, sl
+0x0826e410  str      r3, [sp, #0x18]
+0x0826e412  bl       #0x8283798
+0x0826e416  ldrb     r3, [r4]
+0x0826e418  cmp      r3, #2
+0x0826e41a  beq      #0x826e42c
+0x0826e41c  ldr      r2, [pc, #0x114]
+0x0826e41e  movw     r3, #0x20d
+0x0826e422  add.w    r1, r2, #0x4a
+0x0826e426  movs     r0, #0
+0x0826e428  bl       #0x81fc7fc
+0x0826e42c  ldr      r3, [pc, #0xf4]
+0x0826e42e  ldr      r1, [r3]
+0x0826e430  cbz      r1, #0x826e47a
+0x0826e432  ldrb.w   ip, [r1]
+0x0826e436  cmp.w    ip, #0
+0x0826e43a  beq      #0x826e47a
+0x0826e43c  movs     r2, #0
+0x0826e43e  b        #0x826e442
+0x0826e440  adds     r2, #1
+0x0826e442  cmp      ip, r2
+0x0826e444  bls      #0x826e474
+0x0826e446  ldrb     r3, [r4, #2]
+0x0826e448  ldrb     r0, [r4, #1]
+0x0826e44a  str      r3, [sp, #0x1c]
+0x0826e44c  and      lr, r3, #0xf
+0x0826e450  orr.w    r3, r0, lr, lsl #8
+0x0826e454  add.w    lr, r1, r2, lsl #2
+0x0826e458  ldrh.w   r0, [lr, #1]
+0x0826e45c  cmp      r3, r0
+0x0826e45e  bne      #0x826e440
+0x0826e460  ldrh.w   r0, [lr, #3]
+0x0826e464  ldr      r3, [sp, #0x1c]
+0x0826e466  strb     r0, [r4, #1]
+0x0826e468  bic      r3, r3, #0xf
+0x0826e46c  ubfx     r0, r0, #8, #4
+0x0826e470  orrs     r3, r0
+0x0826e472  strb     r3, [r4, #2]
+0x0826e474  ldrb     r3, [r1]
+0x0826e476  cmp      r3, r2
+0x0826e478  bne      #0x826e48e
+0x0826e47a  ldrb     r3, [r7, #0x16]
+0x0826e47c  strb     r3, [r4, #1]
+0x0826e47e  ldrb     r3, [r7, #0x17]
+0x0826e480  and      r2, r3, #0xf
+0x0826e484  ldrb     r3, [r4, #2]
+0x0826e486  bic      r3, r3, #0xf
+0x0826e48a  orrs     r3, r2
+0x0826e48c  strb     r3, [r4, #2]
+0x0826e48e  str.w    sl, [sp, #0x10]
+0x0826e492  ldrb     r2, [r4, #2]
+0x0826e494  ldrb     r3, [r4, #1]
+0x0826e496  ldr      r1, [pc, #0xa0]
+0x0826e498  and      r2, r2, #0xf
+0x0826e49c  orr.w    r3, r3, r2, lsl #8
+0x0826e4a0  str      r3, [sp, #0xc]
+0x0826e4a2  ldrb     r3, [r4]
+0x0826e4a4  str      r3, [sp, #8]
+0x0826e4a6  ldr      r3, [sp, #0x18]
+0x0826e4a8  mov      r0, sb
+0x0826e4aa  strd     r5, r3, [sp]
+0x0826e4ae  movs     r2, #6
+0x0826e4b0  mov      r3, r4
+0x0826e4b2  bl       #0x81fc2e4
+0x0826e4b6  bl       #0x829688c
+0x0826e4ba  ldr      r3, [pc, #0x64]
+0x0826e4bc  ldr      r0, [r3]
+0x0826e4be  add      r5, r6
+0x0826e4c0  sub.w    r1, r4, #0x13
+0x0826e4c4  movs     r2, #0
+0x0826e4c6  adds     r0, #0x20
+0x0826e4c8  bl       #0x8281ea4
+0x0826e4cc  add      r8, r6
+0x0826e4ce  bl       #0x82968cc
+0x0826e4d2  ldrh     r6, [r5, #4]
+0x0826e4d4  ldr      r1, [pc, #0x64]
+0x0826e4d6  uxtb.w   r8, r8
+0x0826e4da  uxtb     r6, r6
+0x0826e4dc  strd     r6, r8, [sp]
+0x0826e4e0  mov      r3, r5
+0x0826e4e2  movs     r2, #3
+0x0826e4e4  mov      r0, sb
+0x0826e4e6  bl       #0x81fc2e4
+0x0826e4ea  b        #0x826e3f4
+0x0826e4ec  mov      r2, r0
+0x0826e4ee  ldr      r1, [pc, #0x50]
+0x0826e4f0  mov      r0, sb
+0x0826e4f2  bl       #0x81fc2e4
+0x0826e4f6  ldr      r2, [pc, #0x4c]
+0x0826e4f8  movw     r3, #0x22a
+0x0826e4fc  add.w    r1, r2, #0x4a
+0x0826e500  mov      r0, r4
+0x0826e502  bl       #0x81fc7fc
+0x0826e506  b        #0x826e3f4
+== 0x82ca248 census={'address': 137142856, 'size': 382, 'leaf': False, 'calls': [136303428, 136740308, 137178424], 'called_by_sites': 0, 'evidence': ['pointer_target'], 'confidence': 'probable', 'pointer_refs': 1, 'has_literal_pool': True, 'name': None, 'caller_count': 0}
+0x082ca248  push     {r0, r1, r2, r4, r5, r6, r7, lr}
+0x082ca24a  ldr      r6, [pc, #0x17c]
+0x082ca24c  ldr      r5, [r6]
+0x082ca24e  mov      r4, r0
+0x082ca250  mov      r1, r0
+0x082ca252  ldrb     r0, [r5, #4]
+0x082ca254  bl       #0x82d2d38
+0x082ca258  cbz      r0, #0x82ca288
+0x082ca25a  ldrb     r3, [r4]
+0x082ca25c  ldr      r1, [pc, #0x16c]
+0x082ca25e  movs     r2, #1
+0x082ca260  movs     r0, #0
+0x082ca262  bl       #0x81fd344
+0x082ca266  ldrb     r3, [r4]
+0x082ca268  cmp      r3, #4
+0x082ca26a  bhi.w    #0x82ca3ba
+0x082ca26e  tbb      [pc, r3]
+0x082ca272  lsrs     r3, r0, #0x14
+0x082ca274  ldr      r7, [pc, #0x94]
+0x082ca276  lsls     r0, r0, #2
+0x082ca278  ldrb     r5, [r5, #5]
+0x082ca27a  cmp      r5, #1
+0x082ca27c  bne      #0x82ca2ae
+0x082ca27e  movs     r0, #9
+0x082ca280  bl       #0x82cf654
+0x082ca284  strb     r5, [r4]
+0x082ca286  strh     r0, [r4, #8]
+0x082ca288  movs     r0, #1
+0x082ca28a  b        #0x82ca36e
+0x082ca28c  ldrb     r0, [r5, #4]
+0x082ca28e  ldr      r3, [r4, #0xc]
+0x082ca290  movs     r2, #9
+0x082ca292  movs     r1, #0
+0x082ca294  bl       #0x82cf614
+0x082ca298  ldrb     r1, [r4, #1]
+0x082ca29a  ldr      r5, [r6]
+0x082ca29c  str      r1, [sp]
+0x082ca29e  mov      r0, r4
+0x082ca2a0  bl       #0x82d2e18
+0x082ca2a4  ldr      r1, [sp]
+0x082ca2a6  mov      r2, r0
+0x082ca2a8  mov      r0, r5
+0x082ca2aa  bl       #0x82ca1e8
+0x082ca2ae  movs     r0, #5
+0x082ca2b0  bl       #0x82cf654
+0x082ca2b4  movs     r3, #2
+0x082ca2b6  strh     r0, [r4, #8]
+0x082ca2b8  strb     r3, [r4]
+0x082ca2ba  b        #0x82ca288
+0x082ca2bc  ldr      r3, [r4, #0xc]
+0x082ca2be  ldrb     r0, [r5, #4]
+0x082ca2c0  movs     r2, #5
+0x082ca2c2  movs     r1, #0
+0x082ca2c4  bl       #0x82cf614
+0x082ca2c8  ldr.w    r1, [r5, #0x248]
+0x082ca2cc  ldrb     r2, [r4, #1]
+0x082ca2ce  ldr      r6, [r6]
+0x082ca2d0  str      r1, [sp, #4]
+0x082ca2d2  mov      r0, r4
+0x082ca2d4  str      r2, [sp]
+0x082ca2d6  bl       #0x82d2e18
+0x082ca2da  ldrd     r2, r1, [sp]
+0x082ca2de  mov      r3, r0
+0x082ca2e0  mov      r0, r6
+0x082ca2e2  bl       #0x82ca21c
+0x082ca2e6  movs     r0, #8
+0x082ca2e8  bl       #0x829b5d8
+0x082ca2ec  mov      r5, r0
+0x082ca2ee  movs     r0, #8
+0x082ca2f0  bl       #0x82abd62
+0x082ca2f4  cmp      r5, r0
+0x082ca2f6  mov.w    r0, #8
+0x082ca2fa  bls      #0x82ca30a
+0x082ca2fc  bl       #0x829b5d8
+0x082ca300  strh     r0, [r4, #8]
+0x082ca302  movs     r3, #3
+0x082ca304  strb     r3, [r4]
+0x082ca306  movs     r0, #0
+0x082ca308  b        #0x82ca36e
+0x082ca30a  bl       #0x82abd62
+0x082ca30e  b        #0x82ca300
+0x082ca310  ldr      r0, [r6]
+0x082ca312  ldrb     r1, [r4, #1]
+0x082ca314  movs     r2, #0x13
+0x082ca316  add.w    r0, r0, #0x334
+0x082ca31a  bl       #0x82d2854
+0x082ca31e  mov      r7, r0
+0x082ca320  cbz      r0, #0x82ca34a
+0x082ca322  ldr      r2, [r4, #0xc]
+0x082ca324  ldrb     r0, [r5, #4]
+0x082ca326  movs     r1, #1
+0x082ca328  bl       #0x829b5ce
+0x082ca32c  mov      r0, r4
+0x082ca32e  bl       #0x82d2e18
+0x082ca332  ldr      r1, [r6]
+0x082ca334  bl       #0x829bd84
+0x082ca338  mov      r0, r7
+0x082ca33a  bl       #0x8309150
+0x082ca33e  movs     r0, #8
+0x082ca340  bl       #0x82abd62
+0x082ca344  movs     r3, #4
+0x082ca346  strh     r0, [r4, #8]
+0x082ca348  b        #0x82ca304
+0x082ca34a  ldr      r0, [r6]
+0x082ca34c  ldrb     r1, [r4, #1]
+0x082ca34e  movs     r2, #0x13
+0x082ca350  add.w    r0, r0, #0x334
+0x082ca354  bl       #0x82d2868
+0x082ca358  mov      r3, r0
+0x082ca35a  cmp      r0, #0
+0x082ca35c  beq      #0x82ca306
+0x082ca35e  ldrh     r2, [r0]
+0x082ca360  add      r3, r2
+0x082ca362  ldrb     r3, [r3, #2]
+0x082ca364  strb.w   r3, [r5, #0x24f]
+0x082ca368  bl       #0x8309150
+0x082ca36c  movs     r0, #2
+0x082ca36e  add      sp, #0xc
+0x082ca370  pop      {r4, r5, r6, r7, pc}
+0x082ca372  ldr      r0, [r6]
+0x082ca374  movs     r2, #6
+0x082ca376  movs     r1, #0xf
+0x082ca378  add.w    r0, r0, #0x334
+0x082ca37c  bl       #0x82d287c
+0x082ca380  mov      r4, r0
+0x082ca382  cmp      r0, #0
+0x082ca384  beq      #0x82ca306
+0x082ca386  ldrh     r3, [r0]
+0x082ca388  add      r3, r0
+0x082ca38a  ldrb     r3, [r3, #1]
+0x082ca38c  cbnz     r3, #0x82ca396
+0x082ca38e  strb.w   r3, [r5, #0x24f]
+0x082ca392  mov      r0, r4
+0x082ca394  b        #0x82ca368
+0x082ca396  cmp      r3, #4
+0x082ca398  bne      #0x82ca39e
+0x082ca39a  movs     r3, #0x35
+0x082ca39c  b        #0x82ca38e
+0x082ca39e  cmp      r3, #5
+0x082ca3a0  bne      #0x82ca3a6
+0x082ca3a2  movs     r3, #0x28
+0x082ca3a4  b        #0x82ca38e
+0x082ca3a6  cmp      r3, #6
+0x082ca3a8  bne      #0x82ca3ae
+0x082ca3aa  movs     r3, #0x3a
+0x082ca3ac  b        #0x82ca38e
+0x082ca3ae  ldr      r1, [pc, #0x20]
+0x082ca3b0  ldr      r0, [pc, #0x20]
+0x082ca3b2  movs     r2, #0xef
+0x082ca3b4  bl       #0x8267dd4
+0x082ca3b8  b        #0x82ca392
+0x082ca3ba  ldr      r1, [pc, #0x14]
+0x082ca3bc  ldr      r0, [pc, #0x14]
+0x082ca3be  movs     r2, #0xf9
+0x082ca3c0  bl       #0x8267dd4
+0x082ca3c4  b        #0x82ca306
+== 0x827cbd8 census={'address': 136825816, 'size': 72, 'leaf': False, 'calls': [136203776, 136300540, 136825408, 136825508], 'called_by_sites': 11, 'evidence': ['call_target_p'], 'confidence': 'probable', 'pointer_refs': 0, 'has_literal_pool': True, 'name': None, 'caller_count': 1}
+0x0827cbd8  push     {r3, r4, r5, lr}
+0x0827cbda  mov      r5, r0
+0x0827cbdc  mov      r4, r1
+0x0827cbde  cbnz     r1, #0x827cbee
+0x0827cbe0  ldr      r2, [pc, #0x3c]
+0x0827cbe2  movs     r3, #0x70
+0x0827cbe4  add.w    r1, r2, #0x4e
+0x0827cbe8  mov      r0, r4
+0x0827cbea  bl       #0x81fc7fc
+0x0827cbee  ldr      r0, [pc, #0x34]
+0x0827cbf0  mov      r1, r5
+0x0827cbf2  bl       #0x81e4e00
+0x0827cbf6  cmp      r5, #0x40
+0x0827cbf8  bne      #0x827cc04
+0x0827cbfa  mov      r0, r4
+0x0827cbfc  bl       #0x827ca40
+0x0827cc00  movs     r0, #0
+0x0827cc02  pop      {r3, r4, r5, pc}
+0x0827cc04  cmp      r5, #0x20
+0x0827cc06  bne      #0x827cc10
+0x0827cc08  mov      r0, r4
+0x0827cc0a  bl       #0x827caa4
+0x0827cc0e  b        #0x827cc00
+0x0827cc10  ldr      r2, [pc, #0x14]
+0x0827cc12  movs     r3, #0x78
+0x0827cc14  add.w    r1, r2, #0x4e
+0x0827cc18  movs     r0, #0
+0x0827cc1a  bl       #0x81fc7fc
+0x0827cc1e  b        #0x827cc00
+== 0x8283348 census={'address': 136852296, 'size': 36, 'leaf': False, 'calls': [136300480, 136300484, 136301080], 'called_by_sites': 6, 'evidence': ['call_target_p'], 'confidence': 'probable', 'pointer_refs': 0, 'has_literal_pool': True, 'name': None, 'caller_count': 1}
+0x08283348  push     {r0, r1, r2, lr}
+0x0828334a  add      r0, sp, #4
+0x0828334c  bl       #0x81fc7c0
+0x08283350  ldr      r2, [pc, #0x18]
+0x08283352  ldr      r0, [sp, #4]
+0x08283354  ldr      r3, [r2]
+0x08283356  orr      r3, r3, #2
+0x0828335a  str      r3, [r2]
+0x0828335c  bl       #0x81fc7c4
+0x08283360  movs     r0, #0
+0x08283362  bl       #0x81fca18
+0x08283366  add      sp, #0xc
+0x08283368  ldr      pc, [sp], #4
+== 0x81fa390 census={'address': 136291216, 'size': 86, 'leaf': False, 'calls': [136291104, 136300504, 136305404, 136928612, 137400928, 137403920], 'called_by_sites': 5, 'evidence': ['call_target_p'], 'confidence': 'probable', 'pointer_refs': 0, 'has_literal_pool': True, 'name': None, 'caller_count': 1}
+0x081fa390  push     {r0, r1, r2, r4, r5, lr}
+0x081fa392  bl       #0x81fdafc
+0x081fa396  ldr      r5, [pc, #0x50]
+0x081fa398  mov      r4, r0
+0x081fa39a  bl       #0x81fc7d8
+0x081fa39e  ldr      r3, [r5, #0x10]
+0x081fa3a0  ldr      r1, [pc, #0x48]
+0x081fa3a2  subs     r0, r0, r3
+0x081fa3a4  str      r0, [sp]
+0x081fa3a6  ldrb     r3, [r5, #6]
+0x081fa3a8  ldr      r0, [pc, #0x44]
+0x081fa3aa  movs     r2, #2
+0x081fa3ac  bl       #0x8309e10
+0x081fa3b0  ldrb     r3, [r5, #0x14]
+0x081fa3b2  cmp      r3, #0x60
+0x081fa3b4  beq      #0x81fa3c8
+0x081fa3b6  ldr      r1, [pc, #0x3c]
+0x081fa3b8  ldr      r0, [pc, #0x34]
+0x081fa3ba  ldr      r4, [pc, #0x3c]
+0x081fa3bc  movs     r2, #0
+0x081fa3be  bl       #0x8309260
+0x081fa3c2  mov      r0, r4
+0x081fa3c4  add      sp, #0xc
+0x081fa3c6  pop      {r4, r5, pc}
+0x081fa3c8  mov      r1, r4
+0x081fa3ca  ldr      r0, [r5, #8]
+0x081fa3cc  bl       #0x8295d64
+0x081fa3d0  ldr      r3, [pc, #0x28]
+0x081fa3d2  cmp      r0, r3
+0x081fa3d4  mov      r4, r0
+0x081fa3d6  bne      #0x81fa3c2
+0x081fa3d8  ldr      r0, [pc, #0x24]
+0x081fa3da  movs     r2, #0x64
+0x081fa3dc  add.w    r1, r5, #0x28
+0x081fa3e0  bl       #0x81fa320
+0x081fa3e4  b        #0x81fa3c2
+== 0x81fa608 census={'address': 136291848, 'size': 96, 'leaf': False, 'calls': [136290504, 136291104, 136291216, 136291332, 136294380, 137400928], 'called_by_sites': 2, 'evidence': ['call_target_p'], 'confidence': 'probable', 'pointer_refs': 0, 'has_literal_pool': True, 'name': None, 'caller_count': 1}
+0x081fa608  push     {r0, r1, r2, r4, r5, lr}
+0x081fa60a  ldr      r5, [pc, #0x5c]
+0x081fa60c  mov      r0, r5
+0x081fa60e  bl       #0x81fafec
+0x081fa612  mov      r4, r0
+0x081fa614  cbnz     r0, #0x81fa644
+0x081fa616  ldr      r3, [r5, #0x20]
+0x081fa618  str      r3, [sp]
+0x081fa61a  movs     r2, #2
+0x081fa61c  ldr      r3, [r5, #0x1c]
+0x081fa61e  ldr      r1, [pc, #0x4c]
+0x081fa620  ldr      r0, [pc, #0x4c]
+0x081fa622  bl       #0x8309260
+0x081fa626  ldrd     r2, r3, [r5, #0x1c]
+0x081fa62a  orrs     r3, r2
+0x081fa62c  beq      #0x81fa64a
+0x081fa62e  ldr      r0, [pc, #0x44]
+0x081fa630  add.w    r1, r5, #0x24
+0x081fa634  movw     r2, #0x1388
+0x081fa638  bl       #0x81fa320
+0x081fa63c  mov      r1, r4
+0x081fa63e  movs     r0, #1
+0x081fa640  bl       #0x81fa0c8
+0x081fa644  mov      r0, r4
+0x081fa646  add      sp, #0xc
+0x081fa648  pop      {r4, r5, pc}
+0x081fa64a  mov      r1, r4
+0x081fa64c  movs     r0, #1
+0x081fa64e  bl       #0x81fa0c8
+0x081fa652  bl       #0x81fa390
+0x081fa656  mov      r4, r0
+0x081fa658  cmp      r0, #0
+0x081fa65a  beq      #0x81fa644
+0x081fa65c  ldr      r3, [pc, #0x18]
+0x081fa65e  cmp      r0, r3
+0x081fa660  beq      #0x81fa644
+0x081fa662  bl       #0x81fa404
+0x081fa666  b        #0x81fa644
+== 0x81fab14 census={'address': 136293140, 'size': 672, 'leaf': False, 'calls': [136291400, 137400928], 'called_by_sites': 0, 'evidence': ['pointer_target'], 'confidence': 'probable', 'pointer_refs': 1, 'has_literal_pool': True, 'name': None, 'caller_count': 0}
+0x081fab14  push     {r4, r5, r6, r7, lr}
+0x081fab16  mov      r7, r2
+0x081fab18  add.w    r2, r0, #-0x50000000
+0x081fab1c  subs     r2, #1
+0x081fab1e  cmp      r2, #1
+0x081fab20  sub      sp, #0x1c
+0x081fab22  mov      r3, r0
+0x081fab24  mov      r6, r1
+0x081fab26  add.w    r4, r0, #-0x50000000
+0x081fab2a  bls      #0x81fab34
+0x081fab2c  subs     r2, r4, #6
+0x081fab2e  cmp      r2, #3
+0x081fab30  bhi.w    #0x81fadb0
+0x081fab34  ldr      r5, [pc, #0x27c]
+0x081fab36  ldr      r1, [pc, #0x280]
+0x081fab38  ldrb     r2, [r5, #7]
+0x081fab3a  ldr      r0, [pc, #0x280]
+0x081fab3c  strd     r6, r2, [sp]
+0x081fab40  movs     r2, #3
+0x081fab42  bl       #0x8309260
+0x081fab46  ldr      r3, [r5, #0xc]
+0x081fab48  lsls     r2, r3, #0x1d
+0x081fab4a  bpl      #0x81fab64
+0x081fab4c  ldr      r0, [pc, #0x26c]
+0x081fab4e  ldr      r1, [pc, #0x270]
+0x081fab50  movs     r2, #1
+0x081fab52  bl       #0x8309260
+0x081fab56  ldr      r3, [r5, #0xc]
+0x081fab58  movs     r0, #0
+0x081fab5a  bic      r3, r3, #4
+0x081fab5e  str      r3, [r5, #0xc]
+0x081fab60  bl       #0x81fa448
+0x081fab64  subs     r4, #1
+0x081fab66  cmp      r4, #8
+0x081fab68  bhi      #0x81fab86
+0x081fab6a  tbh      [pc, r4, lsl #1]
+0x081fab6e  movs     r1, r1
+0x081fab70  movs     r5, r2
+0x081fab72  movs     r4, r1
+0x081fab74  movs     r4, r1
+0x081fab76  movs     r4, r1
+0x081fab78  movs     r6, r7
+0x081fab7a  lsls     r2, r2, #2
+0x081fab7c  lsls     r3, r4, #3
+0x081fab7e  lsls     r5, r5, #3
+0x081fab80  ldr      r4, [r5, #8]
+0x081fab82  orrs     r4, r6
+0x081fab84  beq      #0x81fab8a
+0x081fab86  movs     r4, #0
+0x081fab88  b        #0x81fab92
+0x081fab8a  ldr      r0, [r7]
+0x081fab8c  mov      r1, r4
+0x081fab8e  bl       #0x81fa2c4
+0x081fab92  mov      r0, r4
+0x081fab94  add      sp, #0x1c
+0x081fab96  pop      {r4, r5, r6, r7, pc}
+0x081fab98  ldrb     r3, [r5, #7]
+0x081fab9a  cmp      r3, #1
+0x081fab9c  bne      #0x81fabb2
+0x081fab9e  ldr      r2, [r5, #8]
+0x081faba0  ldr      r3, [r7]
+0x081faba2  cmp      r2, r3
+0x081faba4  bne      #0x81fabb2
+0x081faba6  ldrb     r3, [r5, #6]
+0x081faba8  ldr      r0, [r7, #4]
+0x081fabaa  cmp      r3, #0x40
+0x081fabac  bne      #0x81fabd6
+0x081fabae  bl       #0x81fa404
+0x081fabb2  ldr      r3, [r7]
+0x081fabb4  ldr      r2, [r5, #8]
+0x081fabb6  cmp      r3, r2
+0x081fabb8  bne      #0x81fabdc
+0x081fabba  movs     r4, #0
+0x081fabbc  ldr      r1, [pc, #0x204]
+0x081fabbe  ldr      r0, [pc, #0x1fc]
+0x081fabc0  movs     r2, #0
+0x081fabc2  bl       #0x8309260
+0x081fabc6  movs     r2, #6
+0x081fabc8  mov      r1, r4
+0x081fabca  ldr      r0, [pc, #0x1e8]
+0x081fabcc  str      r4, [r5, #8]
+0x081fabce  strb     r4, [r5, #0x14]
+0x081fabd0  bl       #0x82665c0
+0x081fabd4  b        #0x81fab92
+0x081fabd6  bl       #0x81fa1a8
+0x081fabda  b        #0x81fabb2
+0x081fabdc  ldr      r1, [pc, #0x1e8]
+0x081fabde  str      r2, [sp]
+0x081fabe0  movs     r2, #2
+0x081fabe2  ldr      r0, [pc, #0x1d8]
+0x081fabe4  bl       #0x8309260
+0x081fabe8  b        #0x81fab86
+0x081fabea  ldr      r3, [r7]
+0x081fabec  ldr      r2, [r5, #8]
+0x081fabee  ldrb     r1, [r7, #4]
+0x081fabf0  cmp      r3, r2
+0x081fabf2  bne      #0x81fac38
+0x081fabf4  ldrb     r3, [r5, #7]
+0x081fabf6  ldrb     r2, [r5, #0x14]
+0x081fabf8  strb     r1, [r5, #0x14]
+0x081fabfa  cmp      r3, #1
+0x081fabfc  bne      #0x81fac52
+0x081fabfe  ldrb     r3, [r5, #6]
+0x081fac00  cmp      r3, #0x40
+0x081fac02  bne      #0x81fac5e
+0x081fac04  cmp      r2, #0x60
+0x081fac06  bne      #0x81fac68
+0x081fac08  cbnz     r1, #0x81fac68
+0x081fac0a  cmp      r6, #0
+0x081fac0c  bne      #0x81fac8a
+0x081fac0e  cmp      r3, #0x40
+0x081fac10  bne      #0x81fac7e
+0x081fac12  ldr      r0, [pc, #0x1a0]
+0x081fac14  bl       #0x81fb0e8
+0x081fac18  bl       #0x81fa298
+0x081fac1c  add      r0, sp, #0x14
+0x081fac1e  bl       #0x81fc7c0
+0x081fac22  ldr      r3, [r5, #0xc]
+0x081fac24  ldr      r0, [sp, #0x14]
+0x081fac26  orr      r3, r3, #4
+0x081fac2a  str      r3, [r5, #0xc]
+0x081fac2c  bl       #0x81fc7c4
+0x081fac30  movs     r0, #0
+0x081fac32  bl       #0x81fca18
+0x081fac36  b        #0x81fab86
+0x081fac38  cmp      r1, #0x60
+0x081fac3a  bne      #0x81fac4a
+0x081fac3c  ldrb     r0, [r5, #0x14]
+0x081fac3e  cmp      r0, #0x60
+0x081fac40  beq      #0x81fac4a
+0x081fac42  mov      r0, r3
+0x081fac44  bl       #0x81fa2c4
+0x081fac48  b        #0x81fab86
+0x081fac4a  str      r2, [sp]
+0x081fac4c  ldr      r1, [pc, #0x17c]
+0x081fac4e  movs     r2, #2
+0x081fac50  b        #0x81fabe2
+0x081fac52  ldr      r1, [pc, #0x17c]
+0x081fac54  ldr      r0, [pc, #0x164]
+0x081fac56  movs     r2, #0
+0x081fac58  bl       #0x8309260
+0x081fac5c  b        #0x81fab86
+0x081fac5e  cmp      r3, #0x20
+0x081fac60  bne      #0x81fac68
+0x081fac62  cbnz     r2, #0x81fac68
+0x081fac64  cmp      r1, #0x60
+0x081fac66  beq      #0x81fac0a
+0x081fac68  strd     r2, r1, [sp]
+0x081fac6c  ldr      r0, [pc, #0x14c]
+0x081fac6e  ldr      r1, [pc, #0x164]
+0x081fac70  movs     r2, #3
+0x081fac72  bl       #0x8309e10
+0x081fac76  cmp      r6, #0
+0x081fac78  beq      #0x81fab86
+0x081fac7a  mov      r0, r6
+0x081fac7c  b        #0x81facc6
+0x081fac7e  ldrh     r2, [r5, #0x34]
+0x081fac80  ldr      r1, [r5, #0x30]
+0x081fac82  ldr      r0, [pc, #0x130]
+0x081fac84  bl       #0x81fb0ec
+0x081fac88  b        #0x81fac18
+0x081fac8a  mov      r0, r6
+0x081fac8c  bl       #0x81fa448
+0x081fac90  b        #0x81fab86
+0x081fac92  ldrb     r4, [r5, #7]
+0x081fac94  cbnz     r4, #0x81faca2
+0x081fac96  ldr      r1, [pc, #0x140]
+0x081fac98  ldr      r0, [pc, #0x120]
+0x081fac9a  mov      r2, r4
+0x081fac9c  bl       #0x8309260
+0x081faca0  b        #0x81fab92
+0x081faca2  cbnz     r6, #0x81facf2
+0x081faca4  ldr      r1, [pc, #0x134]
+0x081faca6  sub.w    r0, r1, #0x36
+0x081facaa  bl       #0x81faff0
+0x081facae  str      r0, [sp, #0xc]
+0x081facb0  bl       #0x8265430
+0x081facb4  ldr      r3, [sp, #0xc]
+0x081facb6  cmp      r3, r0
+0x081facb8  bls      #0x81faccc
+0x081facba  ldr      r0, [pc, #0x100]
+0x081facbc  ldr      r1, [pc, #0x120]
+0x081facbe  movs     r2, #1
+0x081facc0  bl       #0x8309260
+0x081facc4  ldr      r0, [pc, #0x11c]
+0x081facc6  bl       #0x81fa404
+0x081facca  b        #0x81fab86
+0x081faccc  mov      r0, r3
+0x081facce  str      r3, [sp, #0xc]
+0x081facd0  bl       #0x81fa204
+0x081facd4  ldr      r3, [sp, #0xc]
+0x081facd6  str      r0, [r5, #0x30]
+0x081facd8  mov      r1, r0
+0x081facda  cbz      r0, #0x81fad1e
+0x081facdc  ldr      r2, [pc, #0xfc]
+0x081facde  sub.w    r0, r2, #0x36
+0x081face2  bl       #0x81fb03c
+0x081face6  ldr      r1, [r5, #0x30]
+0x081face8  mov      r2, r0
+0x081facea  ldr      r0, [r5, #8]
+0x081facec  bl       #0x8295df8
+0x081facf0  mov      r6, r0
+0x081facf2  ldr      r0, [r5, #0x30]
+0x081facf4  cbz      r0, #0x81facfe
+0x081facf6  bl       #0x81fa184
+0x081facfa  movs     r3, #0
+0x081facfc  str      r3, [r5, #0x30]
+0x081facfe  cmp      r6, #0
+0x081fad00  beq.w    #0x81fab86
+0x081fad04  ldr      r3, [pc, #0xe0]
+0x081fad06  cmp      r6, r3
+0x081fad08  bne      #0x81fac7a
+0x081fad0a  ldr      r4, [r5, #0x2c]
+0x081fad0c  subs     r3, r4, #1
+0x081fad0e  str      r3, [r5, #0x2c]
+0x081fad10  cbz      r4, #0x81fad2c
+0x081fad12  ldr      r1, [pc, #0xd8]
+0x081fad14  ldr      r0, [pc, #0xd8]
+0x081fad16  movs     r2, #0x64
+0x081fad18  bl       #0x81fa320
+0x081fad1c  b        #0x81fab86
+0x081fad1e  ldr      r0, [pc, #0x9c]
+0x081fad20  ldr      r1, [pc, #0xd0]
+0x081fad22  movs     r2, #1
+0x081fad24  bl       #0x8309260
+0x081fad28  ldr      r0, [pc, #0xcc]
+0x081fad2a  b        #0x81facc6
+0x081fad2c  mov      r0, r6
+0x081fad2e  bl       #0x81fa404
+0x081fad32  b        #0x81fab92
+0x081fad34  cmp      r6, #0
+0x081fad36  beq.w    #0x81fab86
+0x081fad3a  ldr      r3, [pc, #0xac]
+0x081fad3c  cmp      r6, r3
+0x081fad3e  bne      #0x81fac7a
+0x081fad40  ldr      r1, [pc, #0xa8]
+0x081fad42  ldr      r0, [pc, #0xb8]
+0x081fad44  movs     r2, #0x64
+0x081fad46  b        #0x81fad18
+0x081fad48  bl       #0x81fdb00
+0x081fad4c  strb     r0, [r5, #6]
+0x081fad4e  cmp      r6, #0
+0x081fad50  bne.w    #0x81fab86
+0x081fad54  ldr      r0, [r5, #8]
+0x081fad56  bl       #0x8295e70
+0x081fad5a  mov      r1, r0
+0x081fad5c  cmp      r0, #0
+0x081fad5e  beq.w    #0x81fab86
+0x081fad62  movs     r2, #6
+0x081fad64  ldr      r0, [pc, #0x4c]
+0x081fad66  movs     r4, #1
+0x081fad68  strb     r4, [r5, #7]
+0x081fad6a  bl       #0x8309de0
+0x081fad6e  mov      r1, r6
+0x081fad70  mov      r0, r6
+0x081fad72  bl       #0x81fa0c8
+0x081fad76  ldr      r6, [r7, #0x28]
+0x081fad78  cbz      r6, #0x81fad96
+0x081fad7a  ldrh     r3, [r7, #0x24]
+0x081fad7c  cbz      r3, #0x81fad96
+0x081fad7e  mov      r0, r3
+0x081fad80  str      r3, [sp, #0xc]
+0x081fad82  bl       #0x81fa204
+0x081fad86  ldr      r3, [sp, #0xc]
+0x081fad88  str      r0, [r5, #0x30]
+0x081fad8a  cbz      r0, #0x81fad9e
+0x081fad8c  mov      r2, r3
+0x081fad8e  mov      r1, r6
+0x081fad90  strh     r3, [r5, #0x34]
+0x081fad92  bl       #0x8309de0
+0x081fad96  adds     r0, r7, #4
+0x081fad98  bl       #0x81faa8c
+0x081fad9c  b        #0x81fab86
+0x081fad9e  ldr      r1, [pc, #0x60]
+0x081fada0  ldr      r0, [pc, #0x18]
+0x081fada2  mov      r2, r4
+0x081fada4  bl       #0x8309260
+0x081fada8  ldr      r0, [pc, #0x4c]
+0x081fadaa  bl       #0x81fa1a8
+0x081fadae  b        #0x81fad96
+0x081fadb0  ldr      r4, [pc, #0x50]
+0x081fadb2  b        #0x81fab92
+== 0x8282e60 census={'address': 136851040, 'size': 176, 'leaf': False, 'calls': [136299236, 136849804, 136850612, 136852220, 136852230, 136852252], 'called_by_sites': 3, 'evidence': ['call_target_p'], 'confidence': 'probable', 'pointer_refs': 0, 'has_literal_pool': True, 'name': None, 'caller_count': 1}
+0x08282e60  push.w   {r0, r1, r4, r5, r6, r7, r8, lr}
+0x08282e64  ldr      r6, [sp, #0x20]
+0x08282e66  mov      r7, r0
+0x08282e68  mov      r5, r2
+0x08282e6a  mov      r4, r3
+0x08282e6c  bl       #0x8283306
+0x08282e70  cbz      r6, #0x8282eaa
+0x08282e72  cmp      r7, #0x20
+0x08282e74  bne      #0x8282e7c
+0x08282e76  cbz      r4, #0x8282e7c
+0x08282e78  cmp      r5, #0
+0x08282e7a  bne      #0x8282f06
+0x08282e7c  ldr      r4, [pc, #0x90]
+0x08282e7e  ldr      r3, [r4]
+0x08282e80  ldr      r3, [r3]
+0x08282e82  cmp      r3, #0
+0x08282e84  beq      #0x8282f00
+0x08282e86  bl       #0x828331c
+0x08282e8a  ldr      r3, [r4]
+0x08282e8c  ldr      r3, [r3]
+0x08282e8e  ldr      r3, [r3, #0xc]
+0x08282e90  subs     r0, r3, r0
+0x08282e92  bic.w    r0, r0, r0, asr #31
+0x08282e96  bl       #0x82832fc
+0x08282e9a  ldr      r1, [pc, #0x78]
+0x08282e9c  ldr      r0, [pc, #0x78]
+0x08282e9e  movs     r2, #0
+0x08282ea0  add      sp, #8
+0x08282ea2  pop.w    {r4, r5, r6, r7, r8, lr}
+0x08282ea6  b.w      #0x81fc2e4
+0x08282eaa  ldr      r3, [pc, #0x64]
+0x08282eac  ldr.w    r8, [pc, #0x70]
+0x08282eb0  ldr      r6, [r3]
+0x08282eb2  cmp      r6, #0
+0x08282eb4  beq      #0x8282e72
+0x08282eb6  ldr      r1, [r6]
+0x08282eb8  cbz      r1, #0x8282ed8
+0x08282eba  ldr      r3, [r1, #0x14]
+0x08282ebc  ands     r0, r3, #1
+0x08282ec0  bne      #0x8282ed8
+0x08282ec2  ldr      r3, [r1]
+0x08282ec4  str      r3, [r6]
+0x08282ec6  mov      r2, r8
+0x08282ec8  strb     r0, [r1]
+0x08282eca  strb     r0, [r1, #1]
+0x08282ecc  strb     r0, [r1, #2]
+0x08282ece  strb     r0, [r1, #3]
+0x08282ed0  movs     r3, #0x84
+0x08282ed2  bl       #0x828298c
+0x08282ed6  mov      r1, r6
+0x08282ed8  mov      r6, r1
+0x08282eda  b        #0x8282eb2
+0x08282edc  subs     r6, r5, r4
+0x08282ede  subs     r4, #0x10
+0x08282ee0  ldr      r3, [r6, #0xc]
+0x08282ee2  ldr      r2, [r6, #8]
+0x08282ee4  ldr      r1, [r6, #4]
+0x08282ee6  ldr      r0, [r6]
+0x08282ee8  bl       #0x8282cb4
+0x08282eec  ldr      r2, [r6, #8]
+0x08282eee  ldr      r3, [r6]
+0x08282ef0  str      r2, [sp]
+0x08282ef2  mov      r1, r7
+0x08282ef4  movs     r2, #2
+0x08282ef6  mov      r0, r8
+0x08282ef8  bl       #0x81fc2e4
+0x08282efc  cmp      r4, #0
+0x08282efe  bne      #0x8282edc
+0x08282f00  add      sp, #8
+0x08282f02  pop.w    {r4, r5, r6, r7, r8, pc}
+0x08282f06  ldr      r7, [pc, #0x14]
+0x08282f08  ldr.w    r8, [pc, #0xc]
+0x08282f0c  add      r5, r4
+0x08282f0e  b        #0x8282efc
+== 0x8296680 census={'address': 136930944, 'size': 52, 'leaf': False, 'calls': [136757168], 'called_by_sites': 3, 'evidence': ['call_target_p'], 'confidence': 'probable', 'pointer_refs': 0, 'has_literal_pool': True, 'name': None, 'caller_count': 1}
+0x08296680  push     {r0, r1, r2, r3, r4, lr}
+0x08296682  movw     r3, #0xfdba
+0x08296686  strh.w   r3, [sp, #8]
+0x0829668a  movs     r3, #3
+0x0829668c  strb.w   r3, [sp, #0xa]
+0x08296690  eor      r1, r1, #1
+0x08296694  add      r3, sp, #4
+0x08296696  str.w    r3, [sp, #0xb]
+0x0829669a  strb.w   r1, [sp, #6]
+0x0829669e  ldrh     r3, [r0, #0x16]
+0x082966a0  ldr      r2, [pc, #0x10]
+0x082966a2  strh.w   r3, [sp, #4]
+0x082966a6  mov      r1, r0
+0x082966a8  add      r0, sp, #8
+0x082966aa  bl       #0x826bfb0
+0x082966ae  add      sp, #0x14
+0x082966b0  ldr      pc, [sp], #4
