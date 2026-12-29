@@ -135,3 +135,15 @@ attempts across stages): a table/index-aware model
 extension is the named follow-on, not attempted here.
 The ≥3-uncovered 21 and 0x0833d920 (ERROR-hang singleton)
 were out of scope and untouched.
+
+## Landing
+
+origin/main moved during the run (NC3 close, b3e4f0c0b;
+headline still 7,398, zero overlap with the 59 payload
+rows — checked address-by-address). Rebased onto it;
+record-diff re-verified exactly the 59 payload rows and
+confinement re-run PASS (8,012 inside / 0 outside, sha
+3996c307…) before push. Pushed: b3e4f0c0b..f5f6dcc57.
+Landing verified by content: git show
+origin/main:decomp/ledger.json recounts 7,441 in C,
+3,782 asm, of 11,650 rows.
