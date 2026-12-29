@@ -167,7 +167,7 @@ export const DE: Dictionary = {
     "Die macOS Bridge v{version} läuft schon auf diesem Mac. Verbinde dich darüber.",
   "guide.bridgeUpdateTitle": "macOS Bridge aktualisieren",
   "guide.bridgeOutdated":
-    "Die Bridge auf diesem Mac ist eine alte Version, v{version}. Sie kann den falschen Bluetooth-Kanal öffnen. Version {latest} behebt das.",
+    "Die Bridge auf diesem Mac ist eine alte Version, v{version}. Version {latest} behebt Probleme beim Verbinden und sagt, woran es liegt, wenn sie keine Kopfhörer findet.",
   "guide.bridgeUpdateStep":
     "Geh ins Terminal-Fenster, in dem sie läuft, und stopp sie mit Ctrl+C. Dann füg diesen Befehl ein:",
   "guide.bridgeStep1":
@@ -1461,7 +1461,7 @@ export const DE: Dictionary = {
   "controls2.shorter": "Kürzer",
   "controls2.longer": "Länger",
   "controls2.trimUnknown":
-    "Diese Kopfhörer können Studio ihren Wert nicht sagen. Wähl unter „Geräuschkontrolle“ ANC oder Transparenz. Dann kannst du ihn hier ändern.",
+    "Studio kann diesen Wert nicht lesen. Wähl unter „Geräuschkontrolle“ ANC oder Transparenz. Dann kannst du ihn hier ändern.",
   "controls2.tech.setting": "Einstellung {id}",
   "controls2.mark.done": "Geändert",
   "controls2.mark.sent": "Gesendet. Deine Kopfhörer haben’s nicht bestätigt.",
@@ -2591,7 +2591,7 @@ export const DE: Dictionary = {
     "Diese Datei ist für einen anderen Chip. Auf deinen Kopfhörern würde sie nicht laufen.",
   "fw.check.batteryUnread": "Der Akkustand ist noch nicht gelesen.",
   "fw.check.batteryOneMissing":
-    "{levels}. Studio braucht beide Akkustände, und beide müssen mindestens {min} % sein. Nimm beide Kopfhörer außerhalb des Case.",
+    "{levels}. Studio braucht beide Akkustände, und beide müssen mindestens {min} % sein. Nimm beide Kopfhörer aus dem Case.",
   "fw.check.batteryLow": "{levels}. Lade erst auf mindestens {min} %.",
   "fw.check.batteryFinish":
     "{levels}. Um das Update fertigzukriegen, braucht’s mindestens {min} %. Kopfhörer laden nur im Case. Kommt der mit dem unterbrochenen Update ins Case, startet er vielleicht nicht mehr. Wenn du sie lädst, nimm danach beide raus, verbinde neu und mach das Update fertig. Antwortet dieser Kopfhörer nicht mehr, meld das Problem.",
@@ -2986,6 +2986,8 @@ export const DE: Dictionary = {
     "Die Bridge läuft, aber Bluetooth ist aus oder macOS lässt Terminal nicht ran.",
   "connect2.macBtTerminal":
     "Geh auf „Systemeinstellungen“ → „Datenschutz & Sicherheit“ → „Bluetooth“ und schalt Terminal ein.",
+  "connect2.macRepair":
+    "Geh auf „Systemeinstellungen“ → „Bluetooth“, entkopple die Kopfhörer und kopple sie neu. Dann fragt der Mac sie noch mal, was sie können.",
   "connect2.bridgeOtherChannel":
     "Deine Kopfhörer haben mehr als einen Bluetooth-Kanal. Der hier hat nicht geklappt, also lass Studio den nächsten probieren.",
   "connect2.errNotSecure":
@@ -3004,6 +3006,8 @@ export const DE: Dictionary = {
   "connect2.errBridgeSilent": "Die Bridge hat nicht rechtzeitig geantwortet.",
   "connect2.errBridgeNoDevices":
     "Die macOS Bridge läuft, hat aber keine verbundenen AirPods-Replicas gefunden.",
+  "connect2.bridgeNoEntry":
+    "Mit diesem Mac ist ein Bluetooth-Audiogerät verbunden, aber die Bridge kann nicht mit ihm sprechen.",
   "connect2.errBridgeOther":
     "Die macOS Bridge hat andere Kopfhörer gefunden, aber nicht die, die vorher verbunden waren.",
   "connect2.errCancelled": "Die Verbindung wurde abgebrochen.",
@@ -4865,7 +4869,7 @@ export const DE: Dictionary = {
     "Schon in Chrome oder Edge? Drück auf das Symbol neben der Adresse und geh in die Website-Einstellungen. Schau, dass Bluetooth und serielle Anschlüsse nicht blockiert sind. Lade dann die Seite neu.",
   "reports2.known.oldBridge.title": "Die Bridge auf diesem Mac ist veraltet",
   "reports2.known.oldBridge.body":
-    "Alte Versionen öffnen manchmal den falschen Bluetooth-Kanal. Die Kopfhörer antworten dann nicht.",
+    "Alte Versionen öffnen manchmal den falschen Bluetooth-Kanal, oder sie finden keine Kopfhörer und sagen nicht, warum.",
   "reports2.known.oldBridge.step":
     "Drück auf den Knopf unten. Studio zeigt dir, wie du die Bridge ersetzt.",
   "reports2.known.bridgeEmpty.title": "Die Bridge findet keine Kopfhörer auf diesem Mac",
