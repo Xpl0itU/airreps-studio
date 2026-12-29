@@ -194,7 +194,7 @@ describe("goals", () => {
     await close();
   });
 
-  it.each(["en-US", "zh-CN"])("asks for the goal on the first screen of a small phone (%s)", async (locale) => {
+  it.each(["en-US", "zh-CN", "de-DE"])("asks for the goal on the first screen of a small phone (%s)", async (locale) => {
     const { page, close } = await openStudio({ width: 360, height: 740, touch: true, locale });
     const question = page.locator("#goals-heading");
     expect(await question.evaluate((el) => el.getBoundingClientRect().bottom)).toBeLessThanOrEqual(740);

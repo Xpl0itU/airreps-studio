@@ -19,6 +19,11 @@ export const LOCALES = {
     htmlLang: "zh-CN",
     load: () => import("./zh").then((m) => m.ZH),
   },
+  de: {
+    name: "Deutsch",
+    htmlLang: "de",
+    load: () => import("./de").then((m) => m.DE),
+  },
   es: {
     name: "Español",
     htmlLang: "es",
