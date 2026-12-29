@@ -8,5 +8,10 @@
   "census_row": true,
   "source": "src/rust/aws_mce_partner_state_query__08295d64.rs",
   "verdict": "PROMOTE C-semantic: standing restated under Task NE-T3 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 102 comparable, 0 failures, blocks 10/10, C candidate .text 192 B -> Rust candidate .text 210 B; port holds the standing exactly (baseline 102 comparable, 0 failures, blocks 10/10); entry symbol aws_mce_partner_state_query__08295d64; source is the Rust port of the NE-T1 handover cluster record"
+ },
+ "0x0827cbd8": {
+  "census_row": true,
+  "source": "src/rust/bt_l2cap_rho_update_context_internal__0827cbd8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NE-T3 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 105 comparable, 0 failures, blocks 8/8, C candidate .text 112 B -> Rust candidate .text 128 B; port holds the standing exactly (baseline 105 comparable, 0 failures, blocks 8/8); entry symbol bt_l2cap_rho_update_context_internal__0827cbd8; source is the Rust port of the NE-T1 handover cluster record"
  }
 }

@@ -129541,14 +129541,11 @@
   "attempts": 3,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task AR",
-   "coverage": "basic-block coverage 8/8 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
-   "date": "2026-12-13",
+   "by": "Task NE-T3",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
-   "results": "decomp/cwork/results-band2.json",
-   "source": "src/app/0827/bt_l2cap_rho_update_context_internal__0827cbd8.c",
-   "symbol": "bt_l2cap_rho_update_context_internal"
+   "proof": "PROMOTE C-semantic: standing restated under Task NE-T3 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 105 comparable, 0 failures, blocks 8/8, C candidate .text 112 B -> Rust candidate .text 128 B; port holds the standing exactly (baseline 105 comparable, 0 failures, blocks 8/8); entry symbol bt_l2cap_rho_update_context_internal__0827cbd8; source is the Rust port of the NE-T1 handover cluster record",
+   "source": "src/rust/bt_l2cap_rho_update_context_internal__0827cbd8.rs"
   },
   "caller_count": 1,
   "calls": [
