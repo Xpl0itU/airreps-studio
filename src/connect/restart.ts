@@ -16,7 +16,7 @@ export const isRestartDrop = (note: RestartNote | null, now = Date.now()): boole
 
 /**
  * Whether the earbuds dropped the link because "Hey Siri" was switched (`HEY_SIRI_DROPS`). They
- * take 1.1 to 1.2 seconds for it, and up to 0.7 seconds more to answer.
+ * confirm the change first and are gone within a second. Without that nobody knows if it is saved.
  */
 export const isHeySiriDrop = (lost: Session, now = Date.now()): boolean =>
   lost.chipset === "yfy" && now - lost.yfy.heySiriSetAt < 4_000;

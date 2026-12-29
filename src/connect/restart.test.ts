@@ -13,6 +13,12 @@ it("knows a drop that the earbuds make after Hey Siri was switched", async () =>
   expect(isHeySiriDrop(lost)).toBe(false);
   await yfy.setGameMode(true);
   expect(isHeySiriDrop(lost)).toBe(false);
+  const read = yfy.readSettings.bind(yfy);
+  yfy.readSettings = async () => null;
+  await expect(yfy.setHeySiri(true)).rejects.toThrow();
+  // Not confirmed: Studio must not say that it is saved.
+  expect(isHeySiriDrop(lost)).toBe(false);
+  yfy.readSettings = read;
   await yfy.setHeySiri(true);
   expect(isHeySiriDrop(lost)).toBe(true);
   // Much later it is a real one.

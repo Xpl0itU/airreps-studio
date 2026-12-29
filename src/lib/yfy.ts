@@ -1162,17 +1162,19 @@ export class YfyDevice {
     }
   }
 
-  /** When "Hey Siri" was last switched (epoch ms). See `HEY_SIRI_DROPS`. */
+  /** When the earbuds last confirmed a change to "Hey Siri" (epoch ms). See `HEY_SIRI_DROPS`. */
   heySiriSetAt = 0;
 
   async setSetting(settingId: number, value: number): Promise<YfySettings> {
     this.assertVerified();
-    if (settingId === YFY_SETTING_ID.HEY_SIRI) this.heySiriSetAt = Date.now();
     await this.sendSettingCommand(settingId, value);
     await new Promise((r) => setTimeout(r, 80));
     const refreshed = await this.readSettings();
     if (!refreshed) {
       throw noReply("Could not read back updated settings from earbuds.");
+    }
+    if (settingId === YFY_SETTING_ID.HEY_SIRI && refreshed.heySiri === (value === 1)) {
+      this.heySiriSetAt = Date.now();
     }
     return refreshed;
   }

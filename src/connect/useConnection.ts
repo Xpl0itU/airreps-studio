@@ -395,7 +395,9 @@ export function useConnection(host: ConnectionHost) {
         const { session: next, transport, way, service, bridgeEntry } = opened;
 
         transport.onDisconnect(() => {
-          if (sessionRef.current?.id === id) onDropRef.current(next);
+          // Not `next`: what was read since then is only in the session of this moment.
+          const lost = sessionRef.current;
+          if (lost?.id === id) onDropRef.current(lost);
         });
         // Checked in the same breath as the commit: a dead link must never look connected.
         if (!transport.connected) throw linkDropped();
