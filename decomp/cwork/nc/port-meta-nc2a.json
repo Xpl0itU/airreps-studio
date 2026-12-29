@@ -1,0 +1,176 @@
+{
+ "0x081cffcc": {
+  "file": "fn_081cffcc.rs",
+  "symbol": "fn_081cffcc",
+  "understanding": "partial",
+  "unsafe_blocks": 2
+ },
+ "0x081d0004": {
+  "file": "fn_081d0004.rs",
+  "symbol": "fn_081d0004",
+  "understanding": "partial",
+  "unsafe_blocks": 2
+ },
+ "0x081d003c": {
+  "file": "fn_081d003c.rs",
+  "symbol": "fn_081d003c",
+  "understanding": "partial",
+  "unsafe_blocks": 2
+ },
+ "0x081d00fc": {
+  "file": "fn_081d00fc.rs",
+  "symbol": "fn_081d00fc",
+  "understanding": "partial",
+  "unsafe_blocks": 2
+ },
+ "0x081d0134": {
+  "file": "fn_081d0134.rs",
+  "symbol": "fn_081d0134",
+  "understanding": "full",
+  "unsafe_blocks": 2
+ },
+ "0x081d014c": {
+  "file": "fn_081d014c.rs",
+  "symbol": "fn_081d014c",
+  "understanding": "partial",
+  "unsafe_blocks": 0
+ },
+ "0x081d053c": {
+  "file": "fn_081d053c.rs",
+  "symbol": "fn_081d053c",
+  "understanding": "partial",
+  "unsafe_blocks": 0
+ },
+ "0x081d895c": {
+  "file": "fn_081d895c.rs",
+  "symbol": "fn_081d895c",
+  "understanding": "partial",
+  "unsafe_blocks": 15
+ },
+ "0x081e4fa0": {
+  "file": "fn_081e4fa0.rs",
+  "symbol": "fn_081e4fa0",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ },
+ "0x0820e544": {
+  "file": "fn_0820e544.rs",
+  "symbol": "fn_0820e544",
+  "understanding": "full",
+  "unsafe_blocks": 1
+ },
+ "0x082111b0": {
+  "file": "bt_sink_srv_hf_call_state_change__082111b0.rs",
+  "symbol": "bt_sink_srv_hf_call_state_change__082111b0",
+  "understanding": "full",
+  "unsafe_blocks": 2
+ },
+ "0x082115cc": {
+  "file": "hf_event_dispatch__082115cc.rs",
+  "symbol": "hf_event_dispatch__082115cc",
+  "understanding": "full",
+  "unsafe_blocks": 159
+ },
+ "0x082221b4": {
+  "file": "fn_082221b4.rs",
+  "symbol": "fn_082221b4",
+  "understanding": "partial",
+  "unsafe_blocks": 3
+ },
+ "0x08225fa0": {
+  "file": "fn_08225fa0.rs",
+  "symbol": "fn_08225fa0",
+  "understanding": "partial",
+  "unsafe_blocks": 2
+ },
+ "0x08226340": {
+  "file": "fn_08226340.rs",
+  "symbol": "fn_08226340",
+  "understanding": "partial",
+  "unsafe_blocks": 4
+ },
+ "0x08228f20": {
+  "file": "fn_08228f20.rs",
+  "symbol": "fn_08228f20",
+  "understanding": "full",
+  "unsafe_blocks": 0
+ },
+ "0x08228f34": {
+  "file": "fn_08228f34.rs",
+  "symbol": "fn_08228f34",
+  "understanding": "full",
+  "unsafe_blocks": 0
+ },
+ "0x0822a578": {
+  "file": "fn_0822a578.rs",
+  "symbol": "fn_0822a578",
+  "understanding": "full",
+  "unsafe_blocks": 0
+ },
+ "0x082350c4": {
+  "file": "fn_082350c4.rs",
+  "symbol": "fn_082350c4",
+  "understanding": "partial",
+  "unsafe_blocks": 3
+ },
+ "0x08236f38": {
+  "file": "fn_08236f38.rs",
+  "symbol": "fn_08236f38",
+  "understanding": "partial",
+  "unsafe_blocks": 8
+ },
+ "0x08236fe4": {
+  "file": "fn_08236fe4.rs",
+  "symbol": "fn_08236fe4",
+  "understanding": "partial",
+  "unsafe_blocks": 10
+ },
+ "0x08237e78": {
+  "file": "fn_08237e78.rs",
+  "symbol": "fn_08237e78",
+  "understanding": "full",
+  "unsafe_blocks": 0
+ },
+ "0x08237ea0": {
+  "file": "fn_08237ea0.rs",
+  "symbol": "fn_08237ea0",
+  "understanding": "partial",
+  "unsafe_blocks": 8
+ },
+ "0x08239030": {
+  "file": "fn_08239030.rs",
+  "symbol": "fn_08239030",
+  "understanding": "partial",
+  "unsafe_blocks": 2
+ },
+ "0x0825d514": {
+  "file": "fn_0825d514.rs",
+  "symbol": "fn_0825d514",
+  "understanding": "partial",
+  "unsafe_blocks": 0
+ },
+ "0x0825dc38": {
+  "file": "fn_0825dc38.rs",
+  "symbol": "fn_0825dc38",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ },
+ "0x0825e02c": {
+  "file": "fn_0825e02c.rs",
+  "symbol": "fn_0825e02c",
+  "understanding": "partial",
+  "unsafe_blocks": 2
+ },
+ "0x08265370": {
+  "file": "fn_08265370.rs",
+  "symbol": "fn_08265370",
+  "understanding": "full",
+  "unsafe_blocks": 0
+ },
+ "0x0826537c": {
+  "file": "fn_0826537c.rs",
+  "symbol": "fn_0826537c",
+  "understanding": "full",
+  "unsafe_blocks": 0
+ }
+}

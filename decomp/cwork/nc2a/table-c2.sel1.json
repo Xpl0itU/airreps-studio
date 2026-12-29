@@ -1,0 +1,22 @@
+[
+ {
+  "address": "0x082111b0",
+  "size": 22,
+  "source": "src/app/0821/bt_sink_srv_hf_call_state_change__082111b0.c",
+  "symbol": "bt_sink_srv_hf_call_state_change",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "src_sha256": "a3a4a01dd12586825085b57b10ed7a502b02950630aedce51b45b1a132bc9920",
+  "rs_symbol": "bt_sink_srv_hf_call_state_change__082111b0"
+ },
+ {
+  "address": "0x082115cc",
+  "size": 160,
+  "source": "src/app/0821/hf_event_dispatch__082115cc.c",
+  "symbol": "hf_event_dispatch__082115cc",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "src_sha256": "56818695db43d0590c8255a73b74300d318a739a56f0474ca47a24b8f002632c",
+  "rs_symbol": "hf_event_dispatch__082115cc"
+ }
+]

@@ -1,0 +1,147 @@
+{
+ "0x081cffcc": {
+  "census_row": true,
+  "source": "src/rust/fn_081cffcc.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 3/3, C candidate .text 108 B -> Rust candidate .text 82 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 3/3); entry symbol fn_081cffcc; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 233 comparable"
+ },
+ "0x081d0004": {
+  "census_row": true,
+  "source": "src/rust/fn_081d0004.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 36 comparable, 0 failures, blocks 4/4, C candidate .text 96 B -> Rust candidate .text 62 B; port holds the standing exactly (baseline 36 comparable, 0 failures, blocks 4/4); entry symbol fn_081d0004; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 98 comparable"
+ },
+ "0x081d003c": {
+  "census_row": true,
+  "source": "src/rust/fn_081d003c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 36 comparable, 0 failures, blocks 4/4, C candidate .text 96 B -> Rust candidate .text 62 B; port holds the standing exactly (baseline 36 comparable, 0 failures, blocks 4/4); entry symbol fn_081d003c; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 98 comparable"
+ },
+ "0x081d00fc": {
+  "census_row": true,
+  "source": "src/rust/fn_081d00fc.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 36 comparable, 0 failures, blocks 4/4, C candidate .text 100 B -> Rust candidate .text 68 B; port holds the standing exactly (baseline 36 comparable, 0 failures, blocks 4/4); entry symbol fn_081d00fc; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 98 comparable"
+ },
+ "0x081d0134": {
+  "census_row": true,
+  "source": "src/rust/fn_081d0134.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 68 B -> Rust candidate .text 40 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081d0134; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 97 comparable"
+ },
+ "0x081d014c": {
+  "census_row": true,
+  "source": "src/rust/fn_081d014c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 52 B -> Rust candidate .text 26 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081d014c; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 97 comparable"
+ },
+ "0x081d053c": {
+  "census_row": true,
+  "source": "src/rust/fn_081d053c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 3/3, C candidate .text 88 B -> Rust candidate .text 64 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 3/3); entry symbol fn_081d053c; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 97 comparable"
+ },
+ "0x081d895c": {
+  "census_row": true,
+  "source": "src/rust/fn_081d895c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 113 comparable, 0 failures, blocks 29/29, C candidate .text 392 B -> Rust candidate .text 366 B; port holds the standing exactly (baseline 113 comparable, 0 failures, blocks 29/29); entry symbol fn_081d895c; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 243 comparable"
+ },
+ "0x081e4fa0": {
+  "census_row": true,
+  "source": "src/rust/fn_081e4fa0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 104 comparable, 0 failures, blocks 3/3, C candidate .text 72 B -> Rust candidate .text 34 B; port holds the standing exactly (baseline 104 comparable, 0 failures, blocks 3/3); entry symbol fn_081e4fa0; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 234 comparable"
+ },
+ "0x0820e544": {
+  "census_row": true,
+  "source": "src/rust/fn_0820e544.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 3/3, C candidate .text 112 B -> Rust candidate .text 88 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 3/3); entry symbol fn_0820e544; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 208 comparable"
+ },
+ "0x082111b0": {
+  "census_row": true,
+  "source": "src/rust/bt_sink_srv_hf_call_state_change__082111b0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, C candidate .text 44 B -> Rust candidate .text 56 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1); entry symbol bt_sink_srv_hf_call_state_change__082111b0; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 233 comparable"
+ },
+ "0x082115cc": {
+  "census_row": true,
+  "source": "src/rust/hf_event_dispatch__082115cc.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 116 comparable, 0 failures, blocks 9/9, C candidate .text 3116 B -> Rust candidate .text 3488 B; port holds the standing exactly (baseline 116 comparable, 0 failures, blocks 9/9); entry symbol hf_event_dispatch__082115cc; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 246 comparable"
+ },
+ "0x082221b4": {
+  "census_row": true,
+  "source": "src/rust/fn_082221b4.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 7/7, C candidate .text 184 B -> Rust candidate .text 138 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 7/7); entry symbol fn_082221b4; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 233 comparable"
+ },
+ "0x08225fa0": {
+  "census_row": true,
+  "source": "src/rust/fn_08225fa0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 122 comparable, 0 failures, blocks 17/17, C candidate .text 164 B -> Rust candidate .text 114 B; port holds the standing exactly (baseline 122 comparable, 0 failures, blocks 17/17); entry symbol fn_08225fa0; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 252 comparable"
+ },
+ "0x08226340": {
+  "census_row": true,
+  "source": "src/rust/fn_08226340.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, C candidate .text 104 B -> Rust candidate .text 74 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1); entry symbol fn_08226340; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 233 comparable"
+ },
+ "0x08228f20": {
+  "census_row": true,
+  "source": "src/rust/fn_08228f20.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 56 B -> Rust candidate .text 24 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_08228f20; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 97 comparable"
+ },
+ "0x08228f34": {
+  "census_row": true,
+  "source": "src/rust/fn_08228f34.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 45 comparable, 0 failures, blocks 3/3, C candidate .text 60 B -> Rust candidate .text 30 B; port holds the standing exactly (baseline 45 comparable, 0 failures, blocks 3/3); entry symbol fn_08228f34; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 107 comparable"
+ },
+ "0x0822a578": {
+  "census_row": true,
+  "source": "src/rust/fn_0822a578.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 44 B -> Rust candidate .text 16 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_0822a578; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 97 comparable"
+ },
+ "0x082350c4": {
+  "census_row": true,
+  "source": "src/rust/fn_082350c4.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 3/3, C candidate .text 108 B -> Rust candidate .text 72 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 3/3); entry symbol fn_082350c4; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 97 comparable"
+ },
+ "0x08236f38": {
+  "census_row": true,
+  "source": "src/rust/fn_08236f38.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 123 comparable, 0 failures, blocks 11/11, C candidate .text 300 B -> Rust candidate .text 232 B; port holds the standing exactly (baseline 123 comparable, 0 failures, blocks 11/11); entry symbol fn_08236f38; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 253 comparable"
+ },
+ "0x08236fe4": {
+  "census_row": true,
+  "source": "src/rust/fn_08236fe4.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 117 comparable, 0 failures, blocks 23/23, C candidate .text 480 B -> Rust candidate .text 376 B; port holds the standing exactly (baseline 117 comparable, 0 failures, blocks 23/23); entry symbol fn_08236fe4; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 264 comparable"
+ },
+ "0x08237e78": {
+  "census_row": true,
+  "source": "src/rust/fn_08237e78.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 21 comparable, 0 failures, blocks 5/5, C candidate .text 88 B -> Rust candidate .text 50 B; port holds the standing exactly (baseline 21 comparable, 0 failures, blocks 5/5); entry symbol fn_08237e78; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 81 comparable"
+ },
+ "0x08237ea0": {
+  "census_row": true,
+  "source": "src/rust/fn_08237ea0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 135 comparable, 0 failures, blocks 12/12, C candidate .text 300 B -> Rust candidate .text 262 B; port holds the standing exactly (baseline 135 comparable, 0 failures, blocks 12/12); entry symbol fn_08237ea0; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 265 comparable"
+ },
+ "0x08239030": {
+  "census_row": true,
+  "source": "src/rust/fn_08239030.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 143 comparable, 0 failures, blocks 10/10, C candidate .text 176 B -> Rust candidate .text 114 B; port holds the standing exactly (baseline 143 comparable, 0 failures, blocks 10/10); entry symbol fn_08239030; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 273 comparable"
+ },
+ "0x0825d514": {
+  "census_row": true,
+  "source": "src/rust/fn_0825d514.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, C candidate .text 52 B -> Rust candidate .text 26 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1); entry symbol fn_0825d514; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 233 comparable"
+ },
+ "0x0825dc38": {
+  "census_row": true,
+  "source": "src/rust/fn_0825dc38.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 68 B -> Rust candidate .text 44 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_0825dc38; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 97 comparable"
+ },
+ "0x0825e02c": {
+  "census_row": true,
+  "source": "src/rust/fn_0825e02c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, C candidate .text 88 B -> Rust candidate .text 44 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1); entry symbol fn_0825e02c; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 233 comparable"
+ },
+ "0x08265370": {
+  "census_row": true,
+  "source": "src/rust/fn_08265370.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 44 B -> Rust candidate .text 16 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_08265370; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 97 comparable"
+ },
+ "0x0826537c": {
+  "census_row": true,
+  "source": "src/rust/fn_0826537c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 40 B -> Rust candidate .text 16 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_0826537c; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 97 comparable"
+ }
+}

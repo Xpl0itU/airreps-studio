@@ -1,0 +1,22 @@
+[
+ {
+  "address": "0x082512ac",
+  "size": 432,
+  "source": "src/app/0825/sink_status_dispatch__082512ac.c",
+  "symbol": "sink_status_dispatch__082512ac",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "src_sha256": "3bb3570c99029114a142766d402869c46c11a42d5db706c731c65b17cf3a5615",
+  "rs_symbol": "sink_status_dispatch__082512ac"
+ },
+ {
+  "address": "0x0825d514",
+  "size": 16,
+  "source": "src/app/0825/app_fn_0825d514.c",
+  "symbol": "fn_0825d514",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "src_sha256": "f47d057103b104df80c42bf3ccc3af5a37e879b538e36ce8622224be73e53269",
+  "rs_symbol": "fn_0825d514"
+ }
+]

@@ -1,0 +1,82 @@
+[
+ {
+  "address": "0x081e4fa0",
+  "size": 26,
+  "source": "src/app/081e/app_fn_081e4fa0.c",
+  "symbol": "fn_081e4fa0",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "src_sha256": "d010049bc20710d779266790b528b0d939c04a6f7aac269d55313b133c992782",
+  "rs_symbol": "fn_081e4fa0"
+ },
+ {
+  "address": "0x0820e544",
+  "size": 56,
+  "source": "src/app/0820/app_fn_0820e544.c",
+  "symbol": "fn_0820e544",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "src_sha256": "a0b8a718ef47d966acaa270d0b6fb45272b5ca9a899fd196d7389a8ee302554c",
+  "rs_symbol": "fn_0820e544"
+ },
+ {
+  "address": "0x082111b0",
+  "size": 22,
+  "source": "src/app/0821/bt_sink_srv_hf_call_state_change__082111b0.c",
+  "symbol": "bt_sink_srv_hf_call_state_change",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "src_sha256": "a3a4a01dd12586825085b57b10ed7a502b02950630aedce51b45b1a132bc9920",
+  "rs_symbol": "bt_sink_srv_hf_call_state_change__082111b0"
+ },
+ {
+  "address": "0x082115cc",
+  "size": 160,
+  "source": "src/app/0821/hf_event_dispatch__082115cc.c",
+  "symbol": "hf_event_dispatch__082115cc",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "src_sha256": "56818695db43d0590c8255a73b74300d318a739a56f0474ca47a24b8f002632c",
+  "rs_symbol": "hf_event_dispatch__082115cc"
+ },
+ {
+  "address": "0x082221b4",
+  "size": 96,
+  "source": "src/app/0822/app_fn_082221b4.c",
+  "symbol": "fn_082221b4",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "src_sha256": "071d74745990658789fccb6946ac3543e82cac758d573a7e628b1a71c954828e",
+  "rs_symbol": "fn_082221b4"
+ },
+ {
+  "address": "0x08225fa0",
+  "size": 96,
+  "source": "src/app/0822/app_fn_08225fa0.c",
+  "symbol": "fn_08225fa0",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "src_sha256": "41af778556cfa3523c8bf38197ea36883f08df5430af29f0d534044339a387ea",
+  "rs_symbol": "fn_08225fa0"
+ },
+ {
+  "address": "0x08226340",
+  "size": 62,
+  "source": "src/app/0822/app_fn_08226340.c",
+  "symbol": "fn_08226340",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "src_sha256": "775556945a0ed62ed24a37f9b18e87c6ec282048b98246145ddc2c6f3d440635",
+  "rs_symbol": "fn_08226340"
+ },
+ {
+  "address": "0x08228f20",
+  "size": 14,
+  "source": "src/app/0822/app_fn_08228f20.c",
+  "symbol": "fn_08228f20",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "src_sha256": "a0716f4604b5f825bb01ca5f08957584eb251d5c269c807d2fdeaeca3ef68a7d",
+  "rs_symbol": "fn_08228f20"
+ }
+]
