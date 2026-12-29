@@ -1,0 +1,58 @@
+
+/home/hatch/workspace/airreps/msb-wt/decomp/cwork/ms2/obj/dual_lookup_hit_code__08214188.o:     file format elf32-littlearm
+
+
+Disassembly of section .text.dual_lookup_hit_code__08214188:
+
+00000000 <dual_lookup_hit_code__08214188>:
+   0:	b5f0      	push	{r4, r5, r6, r7, lr}
+   2:	af03      	add	r7, sp, #12
+   4:	e92d 0700 	stmdb	sp!, {r8, r9, sl}
+   8:	4698      	mov	r8, r3
+   a:	4692      	mov	sl, r2
+   c:	460e      	mov	r6, r1
+   e:	4605      	mov	r5, r0
+  10:	f7ff fffe 	bl	0 <ext_082114b8>
+  14:	4604      	mov	r4, r0
+  16:	4628      	mov	r0, r5
+  18:	4631      	mov	r1, r6
+  1a:	4652      	mov	r2, sl
+  1c:	4643      	mov	r3, r8
+  1e:	f7ff fffe 	bl	0 <ext_08214e18>
+  22:	4681      	mov	r9, r0
+  24:	b15c      	cbz	r4, 3e <dual_lookup_hit_code__08214188+0x3e>
+  26:	f8d4 00a4 	ldr.w	r0, [r4, #164]	@ 0xa4
+  2a:	4631      	mov	r1, r6
+  2c:	4652      	mov	r2, sl
+  2e:	4643      	mov	r3, r8
+  30:	f7ff fffe 	bl	0 <ext_0820f224>
+  34:	4604      	mov	r4, r0
+  36:	2800      	cmp	r0, #0
+  38:	bf18      	it	ne
+  3a:	2401      	movne	r4, #1
+  3c:	e000      	b.n	40 <dual_lookup_hit_code__08214188+0x40>
+  3e:	2400      	movs	r4, #0
+  40:	f1b9 0f00 	cmp.w	r9, #0
+  44:	d00a      	beq.n	5c <dual_lookup_hit_code__08214188+0x5c>
+  46:	b94c      	cbnz	r4, 5c <dual_lookup_hit_code__08214188+0x5c>
+  48:	f8d9 000c 	ldr.w	r0, [r9, #12]
+  4c:	4631      	mov	r1, r6
+  4e:	4652      	mov	r2, sl
+  50:	4643      	mov	r3, r8
+  52:	f7ff fffe 	bl	0 <ext_0820f224>
+  56:	b108      	cbz	r0, 5c <dual_lookup_hit_code__08214188+0x5c>
+  58:	240d      	movs	r4, #13
+  5a:	e002      	b.n	62 <dual_lookup_hit_code__08214188+0x62>
+  5c:	2c00      	cmp	r4, #0
+  5e:	bf18      	it	ne
+  60:	240d      	movne	r4, #13
+  62:	f249 4084 	movw	r0, #38020	@ 0x9484
+  66:	f247 219d 	movw	r1, #29341	@ 0x729d
+  6a:	f6c0 0033 	movt	r0, #2099	@ 0x833
+  6e:	f2c0 6107 	movt	r1, #1543	@ 0x607
+  72:	2201      	movs	r2, #1
+  74:	4623      	mov	r3, r4
+  76:	f7ff fffe 	bl	0 <ext_08309260>
+  7a:	4620      	mov	r0, r4
+  7c:	e8bd 0700 	ldmia.w	sp!, {r8, r9, sl}
+  80:	bdf0      	pop	{r4, r5, r6, r7, pc}

@@ -1,0 +1,71 @@
+
+/home/hatch/workspace/airreps/msb-wt/decomp/cwork/ms2/obj/w_fn_0826c8e8.o:     file format elf32-littlearm
+
+
+Disassembly of section .text.fn_0826c8e8:
+
+00000000 <fn_0826c8e8>:
+   0:	b5f0      	push	{r4, r5, r6, r7, lr}
+   2:	af03      	add	r7, sp, #12
+   4:	e92d 0b00 	stmdb	sp!, {r8, r9, fp}
+   8:	b086      	sub	sp, #24
+   a:	f24f 78b1 	movw	r8, #63409	@ 0xf7b1
+   e:	f242 59df 	movw	r9, #9695	@ 0x25df
+  12:	461c      	mov	r4, r3
+  14:	460e      	mov	r6, r1
+  16:	4605      	mov	r5, r0
+  18:	f6c0 0830 	movt	r8, #2096	@ 0x830
+  1c:	f2c0 6904 	movt	r9, #1540	@ 0x604
+  20:	f7ff fffe 	bl	0 <ext_082832d0>
+  24:	f109 0145 	add.w	r1, r9, #69	@ 0x45
+  28:	4640      	mov	r0, r8
+  2a:	2200      	movs	r2, #0
+  2c:	4623      	mov	r3, r4
+  2e:	f7ff fffe 	bl	0 <ext_081fc2e4>
+  32:	f241 402c 	movw	r0, #5164	@ 0x142c
+  36:	f2c1 4024 	movt	r0, #5156	@ 0x1424
+  3a:	6800      	ldr	r0, [r0, #0]
+  3c:	b340      	cbz	r0, 90 <fn_0826c8e8+0x90>
+  3e:	2802      	cmp	r0, #2
+  40:	d104      	bne.n	4c <fn_0826c8e8+0x4c>
+  42:	8828      	ldrh	r0, [r5, #0]
+  44:	f640 4103 	movw	r1, #3075	@ 0xc03
+  48:	4288      	cmp	r0, r1
+  4a:	d121      	bne.n	90 <fn_0826c8e8+0x90>
+  4c:	7868      	ldrb	r0, [r5, #1]
+  4e:	7829      	ldrb	r1, [r5, #0]
+  50:	78ac      	ldrb	r4, [r5, #2]
+  52:	ea41 2100 	orr.w	r1, r1, r0, lsl #8
+  56:	1cea      	adds	r2, r5, #3
+  58:	a801      	add	r0, sp, #4
+  5a:	3008      	adds	r0, #8
+  5c:	f8ad 100c 	strh.w	r1, [sp, #12]
+  60:	f8cd 200f 	str.w	r2, [sp, #15]
+  64:	2100      	movs	r1, #0
+  66:	2200      	movs	r2, #0
+  68:	4623      	mov	r3, r4
+  6a:	e9cd 5601 	strd	r5, r6, [sp, #4]
+  6e:	f88d 400e 	strb.w	r4, [sp, #14]
+  72:	f8cd 1013 	str.w	r1, [sp, #19]
+  76:	f88d 1017 	strb.w	r1, [sp, #23]
+  7a:	f7ff fffe 	bl	0 <ext_0826bfb0>
+  7e:	2100      	movs	r1, #0
+  80:	2200      	movs	r2, #0
+  82:	4623      	mov	r3, r4
+  84:	f7ff fffe 	bl	0 <ext_082832ec>
+  88:	b006      	add	sp, #24
+  8a:	e8bd 0b00 	ldmia.w	sp!, {r8, r9, fp}
+  8e:	bdf0      	pop	{r4, r5, r6, r7, pc}
+  90:	882c      	ldrh	r4, [r5, #0]
+  92:	4640      	mov	r0, r8
+  94:	4649      	mov	r1, r9
+  96:	2202      	movs	r2, #2
+  98:	4623      	mov	r3, r4
+  9a:	f7ff fffe 	bl	0 <ext_081fc33c>
+  9e:	4649      	mov	r1, r9
+  a0:	2202      	movs	r2, #2
+  a2:	4623      	mov	r3, r4
+  a4:	b006      	add	sp, #24
+  a6:	e8bd 0b00 	ldmia.w	sp!, {r8, r9, fp}
+  aa:	e8bd 40f0 	ldmia.w	sp!, {r4, r5, r6, r7, lr}
+  ae:	f7ff bffe 	b.w	0 <ext_082832ec>

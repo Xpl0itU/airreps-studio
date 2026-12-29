@@ -1,0 +1,261 @@
+
+/home/hatch/workspace/airreps/msb-wt/decomp/cwork/ms2/obj/fn_082006a4.o:     file format elf32-littlearm
+
+
+Disassembly of section .text.fn_082006a4:
+
+00000000 <fn_082006a4>:
+   0:	b5f0      	push	{r4, r5, r6, r7, lr}
+   2:	af03      	add	r7, sp, #12
+   4:	e92d 0f00 	stmdb	sp!, {r8, r9, sl, fp}
+   8:	b08f      	sub	sp, #60	@ 0x3c
+   a:	4689      	mov	r9, r1
+   c:	4604      	mov	r4, r0
+   e:	2000      	movs	r0, #0
+  10:	ae01      	add	r6, sp, #4
+  12:	2100      	movs	r1, #0
+  14:	5470      	strb	r0, [r6, r1]
+  16:	3101      	adds	r1, #1
+  18:	2938      	cmp	r1, #56	@ 0x38
+  1a:	d1fb      	bne.n	14 <fn_082006a4+0x14>
+  1c:	f106 0b18 	add.w	fp, r6, #24
+  20:	4658      	mov	r0, fp
+  22:	2100      	movs	r1, #0
+  24:	2214      	movs	r2, #20
+  26:	2500      	movs	r5, #0
+  28:	f7ff fffe 	bl	0 <ext_082665c0>
+  2c:	7ca0      	ldrb	r0, [r4, #18]
+  2e:	4621      	mov	r1, r4
+  30:	f88d 002e 	strb.w	r0, [sp, #46]	@ 0x2e
+  34:	6a23      	ldr	r3, [r4, #32]
+  36:	2000      	movs	r0, #0
+  38:	2214      	movs	r2, #20
+  3a:	e9cd 330c 	strd	r3, r3, [sp, #48]	@ 0x30
+  3e:	f7ff fffe 	bl	0 <ext_081fec5c>
+  42:	7ca0      	ldrb	r0, [r4, #18]
+  44:	f010 0ffd 	tst.w	r0, #253	@ 0xfd
+  48:	9000      	str	r0, [sp, #0]
+  4a:	d106      	bne.n	5a <fn_082006a4+0x5a>
+  4c:	62e5      	str	r5, [r4, #44]	@ 0x2c
+  4e:	f894 0024 	ldrb.w	r0, [r4, #36]	@ 0x24
+  52:	f040 0002 	orr.w	r0, r0, #2
+  56:	f884 0024 	strb.w	r0, [r4, #36]	@ 0x24
+  5a:	f8b9 3004 	ldrh.w	r3, [r9, #4]
+  5e:	f8d9 0008 	ldr.w	r0, [r9, #8]
+  62:	f5b3 4f00 	cmp.w	r3, #32768	@ 0x8000
+  66:	d91b      	bls.n	a0 <fn_082006a4+0xa0>
+  68:	2101      	movs	r1, #1
+  6a:	2214      	movs	r2, #20
+  6c:	f7ff fffe 	bl	0 <ext_0821f4a4>
+  70:	f640 251f 	movw	r5, #2591	@ 0xa1f
+  74:	f648 4050 	movw	r0, #35920	@ 0x8c50
+  78:	f2c0 6506 	movt	r5, #1542	@ 0x606
+  7c:	f04f 0a05 	mov.w	sl, #5
+  80:	f6c0 0033 	movt	r0, #2099	@ 0x833
+  84:	4629      	mov	r1, r5
+  86:	2200      	movs	r2, #0
+  88:	2305      	movs	r3, #5
+  8a:	f884 a012 	strb.w	sl, [r4, #18]
+  8e:	f7ff fffe 	bl	0 <ext_08309260>
+  92:	2000      	movs	r0, #0
+  94:	4629      	mov	r1, r5
+  96:	2200      	movs	r2, #0
+  98:	2305      	movs	r3, #5
+  9a:	f7ff fffe 	bl	0 <ext_081ff8a0>
+  9e:	e058      	b.n	152 <fn_082006a4+0x152>
+  a0:	4621      	mov	r1, r4
+  a2:	2214      	movs	r2, #20
+  a4:	f7ff fffe 	bl	0 <ext_081fecdc>
+  a8:	b178      	cbz	r0, ca <fn_082006a4+0xca>
+  aa:	2105      	movs	r1, #5
+  ac:	74a1      	strb	r1, [r4, #18]
+  ae:	4621      	mov	r1, r4
+  b0:	2214      	movs	r2, #20
+  b2:	2305      	movs	r3, #5
+  b4:	f7ff fffe 	bl	0 <ext_08221b84>
+  b8:	2840      	cmp	r0, #64	@ 0x40
+  ba:	d111      	bne.n	e0 <fn_082006a4+0xe0>
+  bc:	20ff      	movs	r0, #255	@ 0xff
+  be:	21ff      	movs	r1, #255	@ 0xff
+  c0:	2214      	movs	r2, #20
+  c2:	2305      	movs	r3, #5
+  c4:	f04f 0a05 	mov.w	sl, #5
+  c8:	e007      	b.n	da <fn_082006a4+0xda>
+  ca:	f04f 0a04 	mov.w	sl, #4
+  ce:	20ff      	movs	r0, #255	@ 0xff
+  d0:	21ff      	movs	r1, #255	@ 0xff
+  d2:	2214      	movs	r2, #20
+  d4:	2304      	movs	r3, #4
+  d6:	f884 a012 	strb.w	sl, [r4, #18]
+  da:	f7ff fffe 	bl	0 <ext_081ff084>
+  de:	e038      	b.n	152 <fn_082006a4+0x152>
+  e0:	f641 7a44 	movw	sl, #8004	@ 0x1f44
+  e4:	4621      	mov	r1, r4
+  e6:	2214      	movs	r2, #20
+  e8:	2305      	movs	r3, #5
+  ea:	46d8      	mov	r8, fp
+  ec:	f2c1 4a23 	movt	sl, #5155	@ 0x1423
+  f0:	f7ff fffe 	bl	0 <ext_0821e998>
+  f4:	4683      	mov	fp, r0
+  f6:	2000      	movs	r0, #0
+  f8:	4621      	mov	r1, r4
+  fa:	2214      	movs	r2, #20
+  fc:	2305      	movs	r3, #5
+  fe:	f7ff fffe 	bl	0 <ext_081ff8a0>
+ 102:	f640 201f 	movw	r0, #2591	@ 0xa1f
+ 106:	f2c0 6006 	movt	r0, #1542	@ 0x606
+ 10a:	f100 0160 	add.w	r1, r0, #96	@ 0x60
+ 10e:	f648 4050 	movw	r0, #35920	@ 0x8c50
+ 112:	f6c0 0033 	movt	r0, #2099	@ 0x833
+ 116:	2200      	movs	r2, #0
+ 118:	2305      	movs	r3, #5
+ 11a:	f7ff fffe 	bl	0 <ext_08309260>
+ 11e:	f88a 5000 	strb.w	r5, [sl]
+ 122:	f8d9 5008 	ldr.w	r5, [r9, #8]
+ 126:	4658      	mov	r0, fp
+ 128:	4629      	mov	r1, r5
+ 12a:	2206      	movs	r2, #6
+ 12c:	4653      	mov	r3, sl
+ 12e:	f7ff fffe 	bl	0 <ext_0820c214>
+ 132:	b168      	cbz	r0, 150 <fn_082006a4+0x150>
+ 134:	4658      	mov	r0, fp
+ 136:	4629      	mov	r1, r5
+ 138:	2206      	movs	r2, #6
+ 13a:	4653      	mov	r3, sl
+ 13c:	f7ff fffe 	bl	0 <ext_081ff3a4>
+ 140:	2804      	cmp	r0, #4
+ 142:	d305      	bcc.n	150 <fn_082006a4+0x150>
+ 144:	2000      	movs	r0, #0
+ 146:	4629      	mov	r1, r5
+ 148:	2206      	movs	r2, #6
+ 14a:	4653      	mov	r3, sl
+ 14c:	f7ff fffe 	bl	0 <ext_081ff6d4>
+ 150:	46c3      	mov	fp, r8
+ 152:	f8d9 1008 	ldr.w	r1, [r9, #8]
+ 156:	4658      	mov	r0, fp
+ 158:	2206      	movs	r2, #6
+ 15a:	4653      	mov	r3, sl
+ 15c:	f7ff fffe 	bl	0 <ext_0820c1e6>
+ 160:	7ca1      	ldrb	r1, [r4, #18]
+ 162:	f88d 102f 	strb.w	r1, [sp, #47]	@ 0x2f
+ 166:	6b21      	ldr	r1, [r4, #48]	@ 0x30
+ 168:	b129      	cbz	r1, 176 <fn_082006a4+0x176>
+ 16a:	4605      	mov	r5, r0
+ 16c:	69a0      	ldr	r0, [r4, #24]
+ 16e:	b110      	cbz	r0, 176 <fn_082006a4+0x176>
+ 170:	f04f 0806 	mov.w	r8, #6
+ 174:	e013      	b.n	19e <fn_082006a4+0x19e>
+ 176:	2502      	movs	r5, #2
+ 178:	f6cf 0521 	movt	r5, #63521	@ 0xf821
+ 17c:	4628      	mov	r0, r5
+ 17e:	4659      	mov	r1, fp
+ 180:	2214      	movs	r2, #20
+ 182:	2300      	movs	r3, #0
+ 184:	f04f 0814 	mov.w	r8, #20
+ 188:	f04f 0a00 	mov.w	sl, #0
+ 18c:	f7ff fffe 	bl	0 <ext_08252344>
+ 190:	4628      	mov	r0, r5
+ 192:	4659      	mov	r1, fp
+ 194:	2214      	movs	r2, #20
+ 196:	2300      	movs	r3, #0
+ 198:	f7ff fffe 	bl	0 <ext_081ff7fc>
+ 19c:	4605      	mov	r5, r0
+ 19e:	9800      	ldr	r0, [sp, #0]
+ 1a0:	2803      	cmp	r0, #3
+ 1a2:	f200 8083 	bhi.w	2ac <fn_082006a4+0x2ac>
+ 1a6:	f8d9 0000 	ldr.w	r0, [r9]
+ 1aa:	2504      	movs	r5, #4
+ 1ac:	f104 0113 	add.w	r1, r4, #19
+ 1b0:	4642      	mov	r2, r8
+ 1b2:	4653      	mov	r3, sl
+ 1b4:	f2c1 0500 	movt	r5, #4096	@ 0x1000
+ 1b8:	60a0      	str	r0, [r4, #8]
+ 1ba:	f7ff fffe 	bl	0 <ext_08277440>
+ 1be:	42a8      	cmp	r0, r5
+ 1c0:	d074      	beq.n	2ac <fn_082006a4+0x2ac>
+ 1c2:	f8d9 1008 	ldr.w	r1, [r9, #8]
+ 1c6:	f104 090c 	add.w	r9, r4, #12
+ 1ca:	f648 4850 	movw	r8, #35920	@ 0x8c50
+ 1ce:	f640 2b1f 	movw	fp, #2591	@ 0xa1f
+ 1d2:	4648      	mov	r0, r9
+ 1d4:	2206      	movs	r2, #6
+ 1d6:	4653      	mov	r3, sl
+ 1d8:	f6c0 0833 	movt	r8, #2099	@ 0x833
+ 1dc:	f2c0 6b06 	movt	fp, #1542	@ 0x606
+ 1e0:	f7ff fffe 	bl	0 <ext_0820c1e6>
+ 1e4:	2001      	movs	r0, #1
+ 1e6:	4621      	mov	r1, r4
+ 1e8:	2202      	movs	r2, #2
+ 1ea:	4653      	mov	r3, sl
+ 1ec:	f7ff fffe 	bl	0 <ext_081febf4>
+ 1f0:	f641 7044 	movw	r0, #8004	@ 0x1f44
+ 1f4:	f2c1 4023 	movt	r0, #5155	@ 0x1423
+ 1f8:	68c1      	ldr	r1, [r0, #12]
+ 1fa:	f10b 0aac 	add.w	sl, fp, #172	@ 0xac
+ 1fe:	788a      	ldrb	r2, [r1, #2]
+ 200:	3201      	adds	r2, #1
+ 202:	708a      	strb	r2, [r1, #2]
+ 204:	68c0      	ldr	r0, [r0, #12]
+ 206:	4651      	mov	r1, sl
+ 208:	7885      	ldrb	r5, [r0, #2]
+ 20a:	7800      	ldrb	r0, [r0, #0]
+ 20c:	2202      	movs	r2, #2
+ 20e:	9001      	str	r0, [sp, #4]
+ 210:	4640      	mov	r0, r8
+ 212:	462b      	mov	r3, r5
+ 214:	f7ff fffe 	bl	0 <ext_08309260>
+ 218:	4648      	mov	r0, r9
+ 21a:	4651      	mov	r1, sl
+ 21c:	2202      	movs	r2, #2
+ 21e:	462b      	mov	r3, r5
+ 220:	f7ff fffe 	bl	0 <ext_081fecdc>
+ 224:	b130      	cbz	r0, 234 <fn_082006a4+0x234>
+ 226:	f894 0024 	ldrb.w	r0, [r4, #36]	@ 0x24
+ 22a:	f040 0002 	orr.w	r0, r0, #2
+ 22e:	f884 0024 	strb.w	r0, [r4, #36]	@ 0x24
+ 232:	e02f      	b.n	294 <fn_082006a4+0x294>
+ 234:	f44f 6080 	mov.w	r0, #1024	@ 0x400
+ 238:	2112      	movs	r1, #18
+ 23a:	2202      	movs	r2, #2
+ 23c:	462b      	mov	r3, r5
+ 23e:	f7ff fffe 	bl	0 <ext_082777dc>
+ 242:	68a0      	ldr	r0, [r4, #8]
+ 244:	f44f 51fa 	mov.w	r1, #8000	@ 0x1f40
+ 248:	2202      	movs	r2, #2
+ 24a:	462b      	mov	r3, r5
+ 24c:	f7ff fffe 	bl	0 <ext_082778e0>
+ 250:	68e5      	ldr	r5, [r4, #12]
+ 252:	f10b 01f4 	add.w	r1, fp, #244	@ 0xf4
+ 256:	4640      	mov	r0, r8
+ 258:	2201      	movs	r2, #1
+ 25a:	462b      	mov	r3, r5
+ 25c:	f7ff fffe 	bl	0 <ext_08309260>
+ 260:	f106 040c 	add.w	r4, r6, #12
+ 264:	4648      	mov	r0, r9
+ 266:	4621      	mov	r1, r4
+ 268:	2201      	movs	r2, #1
+ 26a:	462b      	mov	r3, r5
+ 26c:	f7ff fffe 	bl	0 <ext_0821f954>
+ 270:	b180      	cbz	r0, 294 <fn_082006a4+0x294>
+ 272:	2007      	movs	r0, #7
+ 274:	f64f 3312 	movw	r3, #64274	@ 0xfb12
+ 278:	f8ad 001c 	strh.w	r0, [sp, #28]
+ 27c:	f106 0014 	add.w	r0, r6, #20
+ 280:	f6c0 0330 	movt	r3, #2096	@ 0x830
+ 284:	4621      	mov	r1, r4
+ 286:	2201      	movs	r2, #1
+ 288:	f8cd 9018 	str.w	r9, [sp, #24]
+ 28c:	e9cd 3908 	strd	r3, r9, [sp, #32]
+ 290:	f7ff fffe 	bl	0 <ext_082840a4>
+ 294:	2001      	movs	r0, #1
+ 296:	f240 3291 	movw	r2, #913	@ 0x391
+ 29a:	f6c8 0004 	movt	r0, #34820	@ 0x8804
+ 29e:	f6c0 0220 	movt	r2, #2080	@ 0x820
+ 2a2:	210a      	movs	r1, #10
+ 2a4:	2300      	movs	r3, #0
+ 2a6:	f7ff fffe 	bl	0 <ext_082011d4>
+ 2aa:	4605      	mov	r5, r0
+ 2ac:	4628      	mov	r0, r5
+ 2ae:	b00f      	add	sp, #60	@ 0x3c
+ 2b0:	e8bd 0f00 	ldmia.w	sp!, {r8, r9, sl, fp}
+ 2b4:	bdf0      	pop	{r4, r5, r6, r7, pc}

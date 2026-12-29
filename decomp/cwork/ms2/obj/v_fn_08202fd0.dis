@@ -1,0 +1,31 @@
+
+/home/hatch/workspace/airreps/msb-wt/decomp/cwork/ms2/obj/v_fn_08202fd0.o:     file format elf32-littlearm
+
+
+Disassembly of section .text.fn_08202fd0:
+
+00000000 <fn_08202fd0>:
+   0:	b5b0      	push	{r4, r5, r7, lr}
+   2:	af02      	add	r7, sp, #8
+   4:	b082      	sub	sp, #8
+   6:	2500      	movs	r5, #0
+   8:	461c      	mov	r4, r3
+   a:	9500      	str	r5, [sp, #0]
+   c:	9501      	str	r5, [sp, #4]
+   e:	f7ff fffe 	bl	0 <ext_08221a30>
+  12:	4669      	mov	r1, sp
+  14:	2206      	movs	r2, #6
+  16:	4623      	mov	r3, r4
+  18:	f7ff fffe 	bl	0 <ext_083056a8>
+  1c:	b960      	cbnz	r0, 38 <fn_08202fd0+0x38>
+  1e:	f648 4050 	movw	r0, #35920	@ 0x8c50
+  22:	f642 1169 	movw	r1, #10601	@ 0x2969
+  26:	f6c0 0033 	movt	r0, #2099	@ 0x833
+  2a:	f2c0 6106 	movt	r1, #1542	@ 0x606
+  2e:	2200      	movs	r2, #0
+  30:	4623      	mov	r3, r4
+  32:	f7ff fffe 	bl	0 <ext_08309260>
+  36:	2501      	movs	r5, #1
+  38:	4628      	mov	r0, r5
+  3a:	b002      	add	sp, #8
+  3c:	bdb0      	pop	{r4, r5, r7, pc}

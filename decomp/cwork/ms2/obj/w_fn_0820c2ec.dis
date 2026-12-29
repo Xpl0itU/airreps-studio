@@ -1,0 +1,59 @@
+
+/home/hatch/workspace/airreps/msb-wt/decomp/cwork/ms2/obj/w_fn_0820c2ec.o:     file format elf32-littlearm
+
+
+Disassembly of section .text.fn_0820c2ec:
+
+00000000 <fn_0820c2ec>:
+   0:	b5f0      	push	{r4, r5, r6, r7, lr}
+   2:	af03      	add	r7, sp, #12
+   4:	e92d 0700 	stmdb	sp!, {r8, r9, sl}
+   8:	f648 1824 	movw	r8, #35108	@ 0x8924
+   c:	f640 29aa 	movw	r9, #2730	@ 0xaaa
+  10:	4605      	mov	r5, r0
+  12:	f6c0 0833 	movt	r8, #2099	@ 0x833
+  16:	f2c0 6907 	movt	r9, #1543	@ 0x607
+  1a:	461e      	mov	r6, r3
+  1c:	4692      	mov	sl, r2
+  1e:	460c      	mov	r4, r1
+  20:	4640      	mov	r0, r8
+  22:	4649      	mov	r1, r9
+  24:	2202      	movs	r2, #2
+  26:	462b      	mov	r3, r5
+  28:	f7ff fffe 	bl	0 <ext_08309260>
+  2c:	b1a4      	cbz	r4, 58 <fn_0820c2ec+0x58>
+  2e:	b1ad      	cbz	r5, 5c <fn_0820c2ec+0x5c>
+  30:	2d01      	cmp	r5, #1
+  32:	d123      	bne.n	7c <fn_0820c2ec+0x7c>
+  34:	2e02      	cmp	r6, #2
+  36:	d10f      	bne.n	58 <fn_0820c2ec+0x58>
+  38:	2002      	movs	r0, #2
+  3a:	4621      	mov	r1, r4
+  3c:	4652      	mov	r2, sl
+  3e:	2301      	movs	r3, #1
+  40:	2402      	movs	r4, #2
+  42:	f7ff fffe 	bl	0 <ext_08266460>
+  46:	f8ba 3000 	ldrh.w	r3, [sl]
+  4a:	f109 0151 	add.w	r1, r9, #81	@ 0x51
+  4e:	4640      	mov	r0, r8
+  50:	2201      	movs	r2, #1
+  52:	f7ff fffe 	bl	0 <ext_08309260>
+  56:	e012      	b.n	7e <fn_0820c2ec+0x7e>
+  58:	2400      	movs	r4, #0
+  5a:	e010      	b.n	7e <fn_0820c2ec+0x7e>
+  5c:	b176      	cbz	r6, 7c <fn_0820c2ec+0x7c>
+  5e:	2001      	movs	r0, #1
+  60:	4621      	mov	r1, r4
+  62:	4652      	mov	r2, sl
+  64:	4633      	mov	r3, r6
+  66:	f7ff fffe 	bl	0 <ext_082663fc>
+  6a:	4603      	mov	r3, r0
+  6c:	f8aa 0000 	strh.w	r0, [sl]
+  70:	f109 0197 	add.w	r1, r9, #151	@ 0x97
+  74:	4640      	mov	r0, r8
+  76:	2201      	movs	r2, #1
+  78:	f7ff fffe 	bl	0 <ext_08309260>
+  7c:	2402      	movs	r4, #2
+  7e:	4620      	mov	r0, r4
+  80:	e8bd 0700 	ldmia.w	sp!, {r8, r9, sl}
+  84:	bdf0      	pop	{r4, r5, r6, r7, pc}

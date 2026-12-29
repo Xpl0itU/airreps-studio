@@ -1,0 +1,114 @@
+
+/home/hatch/workspace/airreps/msb-wt/decomp/cwork/ms2/obj/fn_082cac18.o:     file format elf32-littlearm
+
+
+Disassembly of section .text.fn_082cac18:
+
+00000000 <fn_082cac18>:
+   0:	b5f0      	push	{r4, r5, r6, r7, lr}
+   2:	af03      	add	r7, sp, #12
+   4:	e92d 0700 	stmdb	sp!, {r8, r9, sl}
+   8:	f5ad 6d00 	sub.w	sp, sp, #2048	@ 0x800
+   c:	4698      	mov	r8, r3
+   e:	4616      	mov	r6, r2
+  10:	4604      	mov	r4, r0
+  12:	2000      	movs	r0, #0
+  14:	466a      	mov	r2, sp
+  16:	2300      	movs	r3, #0
+  18:	54d0      	strb	r0, [r2, r3]
+  1a:	3301      	adds	r3, #1
+  1c:	f5b3 6f80 	cmp.w	r3, #1024	@ 0x400
+  20:	d1fa      	bne.n	18 <fn_082cac18+0x18>
+  22:	f642 5acc 	movw	sl, #11724	@ 0x2dcc
+  26:	f2c1 4a24 	movt	sl, #5156	@ 0x1424
+  2a:	94f8      	str	r4, [sp, #992]	@ 0x3e0
+  2c:	91f9      	str	r1, [sp, #996]	@ 0x3e4
+  2e:	96fa      	str	r6, [sp, #1000]	@ 0x3e8
+  30:	f8da 9000 	ldr.w	r9, [sl]
+  34:	4621      	mov	r1, r4
+  36:	f8d9 5004 	ldr.w	r5, [r9, #4]
+  3a:	4632      	mov	r2, r6
+  3c:	4628      	mov	r0, r5
+  3e:	4643      	mov	r3, r8
+  40:	f7ff fffe 	bl	0 <ext_082d2d38>
+  44:	b308      	cbz	r0, 8a <fn_082cac18+0x8a>
+  46:	7820      	ldrb	r0, [r4, #0]
+  48:	2800      	cmp	r0, #0
+  4a:	d04e      	beq.n	ea <fn_082cac18+0xea>
+  4c:	2801      	cmp	r0, #1
+  4e:	d01e      	beq.n	8e <fn_082cac18+0x8e>
+  50:	2802      	cmp	r0, #2
+  52:	d154      	bne.n	fe <fn_082cac18+0xfe>
+  54:	f8da 0000 	ldr.w	r0, [sl]
+  58:	7861      	ldrb	r1, [r4, #1]
+  5a:	f500 704d 	add.w	r0, r0, #820	@ 0x334
+  5e:	f041 01fe 	orr.w	r1, r1, #254	@ 0xfe
+  62:	2211      	movs	r2, #17
+  64:	2304      	movs	r3, #4
+  66:	f7ff fffe 	bl	0 <ext_082d261e>
+  6a:	b170      	cbz	r0, 8a <fn_082cac18+0x8a>
+  6c:	f242 23a4 	movw	r3, #8868	@ 0x22a4
+  70:	f2c1 4324 	movt	r3, #5156	@ 0x1424
+  74:	2100      	movs	r1, #0
+  76:	f883 107a 	strb.w	r1, [r3, #122]	@ 0x7a
+  7a:	7861      	ldrb	r1, [r4, #1]
+  7c:	2200      	movs	r2, #0
+  7e:	f041 01fe 	orr.w	r1, r1, #254	@ 0xfe
+  82:	f7ff fffe 	bl	0 <ext_08309150>
+  86:	2002      	movs	r0, #2
+  88:	e047      	b.n	11a <fn_082cac18+0x11a>
+  8a:	2001      	movs	r0, #1
+  8c:	e045      	b.n	11a <fn_082cac18+0x11a>
+  8e:	f240 1004 	movw	r0, #260	@ 0x104
+  92:	f2cb 0001 	movt	r0, #45057	@ 0xb001
+  96:	6800      	ldr	r0, [r0, #0]
+  98:	f8d9 10b0 	ldr.w	r1, [r9, #176]	@ 0xb0
+  9c:	68e6      	ldr	r6, [r4, #12]
+  9e:	f020 0003 	bic.w	r0, r0, #3
+  a2:	eb00 0801 	add.w	r8, r0, r1
+  a6:	4628      	mov	r0, r5
+  a8:	2101      	movs	r1, #1
+  aa:	220c      	movs	r2, #12
+  ac:	4633      	mov	r3, r6
+  ae:	f7ff fffe 	bl	0 <ext_082cf614>
+  b2:	7861      	ldrb	r1, [r4, #1]
+  b4:	4620      	mov	r0, r4
+  b6:	220c      	movs	r2, #12
+  b8:	4633      	mov	r3, r6
+  ba:	91f9      	str	r1, [sp, #996]	@ 0x3e4
+  bc:	f7ff fffe 	bl	0 <ext_082d2e18>
+  c0:	99f9      	ldr	r1, [sp, #996]	@ 0x3e4
+  c2:	4602      	mov	r2, r0
+  c4:	4648      	mov	r0, r9
+  c6:	4633      	mov	r3, r6
+  c8:	f7ff fffe 	bl	0 <ext_082cab84>
+  cc:	f8b9 007c 	ldrh.w	r0, [r9, #124]	@ 0x7c
+  d0:	f64f 71fc 	movw	r1, #65532	@ 0xfffc
+  d4:	f6c0 71ff 	movt	r1, #4095	@ 0xfff
+  d8:	eb08 0040 	add.w	r0, r8, r0, lsl #1
+  dc:	3102      	adds	r1, #2
+  de:	4008      	ands	r0, r1
+  e0:	f8c9 008c 	str.w	r0, [r9, #140]	@ 0x8c
+  e4:	2002      	movs	r0, #2
+  e6:	7020      	strb	r0, [r4, #0]
+  e8:	e016      	b.n	118 <fn_082cac18+0x118>
+  ea:	200c      	movs	r0, #12
+  ec:	4621      	mov	r1, r4
+  ee:	4632      	mov	r2, r6
+  f0:	4643      	mov	r3, r8
+  f2:	f7ff fffe 	bl	0 <ext_082cf654>
+  f6:	8120      	strh	r0, [r4, #8]
+  f8:	2001      	movs	r0, #1
+  fa:	7020      	strb	r0, [r4, #0]
+  fc:	e00d      	b.n	11a <fn_082cac18+0x11a>
+  fe:	f64e 0081 	movw	r0, #59521	@ 0xe881
+ 102:	f240 41f9 	movw	r1, #1273	@ 0x4f9
+ 106:	f6c0 0032 	movt	r0, #2098	@ 0x832
+ 10a:	f6c0 0133 	movt	r1, #2099	@ 0x833
+ 10e:	f240 3213 	movw	r2, #787	@ 0x313
+ 112:	4643      	mov	r3, r8
+ 114:	f7ff fffe 	bl	0 <ext_08267dd4>
+ 118:	2000      	movs	r0, #0
+ 11a:	f50d 6d00 	add.w	sp, sp, #2048	@ 0x800
+ 11e:	e8bd 0700 	ldmia.w	sp!, {r8, r9, sl}
+ 122:	bdf0      	pop	{r4, r5, r6, r7, pc}

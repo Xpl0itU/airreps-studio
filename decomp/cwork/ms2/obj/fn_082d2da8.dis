@@ -1,0 +1,58 @@
+
+/home/hatch/workspace/airreps/msb-wt/decomp/cwork/ms2/obj/fn_082d2da8.o:     file format elf32-littlearm
+
+
+Disassembly of section .text.fn_082d2da8:
+
+00000000 <fn_082d2da8>:
+   0:	b5f0      	push	{r4, r5, r6, r7, lr}
+   2:	af03      	add	r7, sp, #12
+   4:	f84d 8d04 	str.w	r8, [sp, #-4]!
+   8:	460c      	mov	r4, r1
+   a:	8909      	ldrh	r1, [r1, #8]
+   c:	4615      	mov	r5, r2
+   e:	4680      	mov	r8, r0
+  10:	b1d1      	cbz	r1, 48 <fn_082d2da8+0x48>
+  12:	68e6      	ldr	r6, [r4, #12]
+  14:	b166      	cbz	r6, 30 <fn_082d2da8+0x30>
+  16:	f64e 0081 	movw	r0, #59521	@ 0xe881
+  1a:	f240 7130 	movw	r1, #1840	@ 0x730
+  1e:	f6c0 0032 	movt	r0, #2098	@ 0x832
+  22:	f6c0 0133 	movt	r1, #2099	@ 0x833
+  26:	f240 3265 	movw	r2, #869	@ 0x365
+  2a:	4633      	mov	r3, r6
+  2c:	f7ff fffe 	bl	0 <ext_08267dd4>
+  30:	8920      	ldrh	r0, [r4, #8]
+  32:	2101      	movs	r1, #1
+  34:	462a      	mov	r2, r5
+  36:	4633      	mov	r3, r6
+  38:	f7ff fffe 	bl	0 <ext_08309bb0>
+  3c:	60e0      	str	r0, [r4, #12]
+  3e:	2800      	cmp	r0, #0
+  40:	f04f 0000 	mov.w	r0, #0
+  44:	d01f      	beq.n	86 <fn_082d2da8+0x86>
+  46:	8120      	strh	r0, [r4, #8]
+  48:	7c20      	ldrb	r0, [r4, #16]
+  4a:	b1d8      	cbz	r0, 84 <fn_082d2da8+0x84>
+  4c:	6a66      	ldr	r6, [r4, #36]	@ 0x24
+  4e:	b166      	cbz	r6, 6a <fn_082d2da8+0x6a>
+  50:	f64e 0081 	movw	r0, #59521	@ 0xe881
+  54:	f240 7130 	movw	r1, #1840	@ 0x730
+  58:	f6c0 0032 	movt	r0, #2098	@ 0x832
+  5c:	f6c0 0133 	movt	r1, #2099	@ 0x833
+  60:	f240 326f 	movw	r2, #879	@ 0x36f
+  64:	4633      	mov	r3, r6
+  66:	f7ff fffe 	bl	0 <ext_08267dd4>
+  6a:	f894 1020 	ldrb.w	r1, [r4, #32]
+  6e:	4640      	mov	r0, r8
+  70:	462a      	mov	r2, r5
+  72:	4633      	mov	r3, r6
+  74:	f7ff fffe 	bl	0 <ext_082d189e>
+  78:	6260      	str	r0, [r4, #36]	@ 0x24
+  7a:	2800      	cmp	r0, #0
+  7c:	f04f 0000 	mov.w	r0, #0
+  80:	d001      	beq.n	86 <fn_082d2da8+0x86>
+  82:	7420      	strb	r0, [r4, #16]
+  84:	2001      	movs	r0, #1
+  86:	f85d 8b04 	ldr.w	r8, [sp], #4
+  8a:	bdf0      	pop	{r4, r5, r6, r7, pc}

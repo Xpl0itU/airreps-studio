@@ -1,0 +1,64 @@
+
+/home/hatch/workspace/airreps/msb-wt/decomp/cwork/ms2/obj/build_and_send_record__08271cdc.o:     file format elf32-littlearm
+
+
+Disassembly of section .text.build_and_send_record__08271cdc:
+
+00000000 <build_and_send_record__08271cdc>:
+   0:	b5f0      	push	{r4, r5, r6, r7, lr}
+   2:	af03      	add	r7, sp, #12
+   4:	f84d 8d04 	str.w	r8, [sp, #-4]!
+   8:	f5ad 6d02 	sub.w	sp, sp, #2080	@ 0x820
+   c:	461e      	mov	r6, r3
+   e:	2300      	movs	r3, #0
+  10:	ad01      	add	r5, sp, #4
+  12:	2400      	movs	r4, #0
+  14:	552b      	strb	r3, [r5, r4]
+  16:	3401      	adds	r4, #1
+  18:	f5b4 6f80 	cmp.w	r4, #1024	@ 0x400
+  1c:	d1fa      	bne.n	14 <build_and_send_record__08271cdc+0x14>
+  1e:	4633      	mov	r3, r6
+  20:	90fb      	str	r0, [sp, #1004]	@ 0x3ec
+  22:	91fc      	str	r1, [sp, #1008]	@ 0x3f0
+  24:	92fd      	str	r2, [sp, #1012]	@ 0x3f4
+  26:	96fe      	str	r6, [sp, #1016]	@ 0x3f8
+  28:	f7ff fffe 	bl	0 <ext_082832d0>
+  2c:	f64f 0003 	movw	r0, #63491	@ 0xf803
+  30:	f24a 41c4 	movw	r1, #42180	@ 0xa4c4
+  34:	f6c0 0030 	movt	r0, #2096	@ 0x830
+  38:	f2c0 6104 	movt	r1, #1540	@ 0x604
+  3c:	2200      	movs	r2, #0
+  3e:	4633      	mov	r3, r6
+  40:	f04f 0800 	mov.w	r8, #0
+  44:	f7ff fffe 	bl	0 <ext_081fc2e4>
+  48:	f242 000e 	movw	r0, #8206	@ 0x200e
+  4c:	f240 0200 	movw	r2, #0
+  50:	f8ad 03f4 	strh.w	r0, [sp, #1012]	@ 0x3f4
+  54:	f2c0 0200 	movt	r2, #0
+  58:	f1a7 0e2c 	sub.w	lr, r7, #44	@ 0x2c
+  5c:	e892 005b 	ldmia.w	r2, {r0, r1, r3, r4, r6}
+  60:	f10e 0c08 	add.w	ip, lr, #8
+  64:	e88c 005b 	stmia.w	ip, {r0, r1, r3, r4, r6}
+  68:	2102      	movs	r1, #2
+  6a:	bf00      	nop
+  6c:	f85e 0021 	ldr.w	r0, [lr, r1, lsl #2]
+  70:	3101      	adds	r1, #1
+  72:	2907      	cmp	r1, #7
+  74:	f805 8000 	strb.w	r8, [r5, r0]
+  78:	d1f8      	bne.n	6c <build_and_send_record__08271cdc+0x6c>
+  7a:	f242 4405 	movw	r4, #9221	@ 0x2405
+  7e:	f6c0 0427 	movt	r4, #2087	@ 0x827
+  82:	f505 707c 	add.w	r0, r5, #1008	@ 0x3f0
+  86:	2100      	movs	r1, #0
+  88:	4622      	mov	r2, r4
+  8a:	f242 030e 	movw	r3, #8206	@ 0x200e
+  8e:	f7ff fffe 	bl	0 <ext_0826bfb0>
+  92:	2100      	movs	r1, #0
+  94:	4622      	mov	r2, r4
+  96:	f242 030e 	movw	r3, #8206	@ 0x200e
+  9a:	90fc      	str	r0, [sp, #1008]	@ 0x3f0
+  9c:	f7ff fffe 	bl	0 <ext_082832ec>
+  a0:	98fc      	ldr	r0, [sp, #1008]	@ 0x3f0
+  a2:	f50d 6d02 	add.w	sp, sp, #2080	@ 0x820
+  a6:	f85d 8b04 	ldr.w	r8, [sp], #4
+  aa:	bdf0      	pop	{r4, r5, r6, r7, pc}

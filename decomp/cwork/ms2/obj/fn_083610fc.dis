@@ -1,0 +1,116 @@
+
+/home/hatch/workspace/airreps/msb-wt/decomp/cwork/ms2/obj/fn_083610fc.o:     file format elf32-littlearm
+
+
+Disassembly of section .text.fn_083610fc:
+
+00000000 <fn_083610fc>:
+   0:	b5f0      	push	{r4, r5, r6, r7, lr}
+   2:	af03      	add	r7, sp, #12
+   4:	e92d 0f00 	stmdb	sp!, {r8, r9, sl, fp}
+   8:	f6ad 0d04 	subw	sp, sp, #2052	@ 0x804
+   c:	469a      	mov	sl, r3
+   e:	4615      	mov	r5, r2
+  10:	460a      	mov	r2, r1
+  12:	4680      	mov	r8, r0
+  14:	2000      	movs	r0, #0
+  16:	ac01      	add	r4, sp, #4
+  18:	2100      	movs	r1, #0
+  1a:	bf00      	nop
+  1c:	5460      	strb	r0, [r4, r1]
+  1e:	3101      	adds	r1, #1
+  20:	f5b1 6f80 	cmp.w	r1, #1024	@ 0x400
+  24:	d1fa      	bne.n	1c <fn_083610fc+0x1c>
+  26:	f8d2 0080 	ldr.w	r0, [r2, #128]	@ 0x80
+  2a:	f504 7972 	add.w	r9, r4, #968	@ 0x3c8
+  2e:	0941      	lsrs	r1, r0, #5
+  30:	290e      	cmp	r1, #14
+  32:	d901      	bls.n	38 <fn_083610fc+0x38>
+  34:	2101      	movs	r1, #1
+  36:	e007      	b.n	48 <fn_083610fc+0x48>
+  38:	b128      	cbz	r0, 46 <fn_083610fc+0x46>
+  3a:	b280      	uxth	r0, r0
+  3c:	f44f 71f0 	mov.w	r1, #480	@ 0x1e0
+  40:	fbb1 f1f0 	udiv	r1, r1, r0
+  44:	e000      	b.n	48 <fn_083610fc+0x48>
+  46:	2100      	movs	r1, #0
+  48:	6910      	ldr	r0, [r2, #16]
+  4a:	8940      	ldrh	r0, [r0, #10]
+  4c:	180e      	adds	r6, r1, r0
+  4e:	4610      	mov	r0, r2
+  50:	464a      	mov	r2, r9
+  52:	4633      	mov	r3, r6
+  54:	f8aa 6010 	strh.w	r6, [sl, #16]
+  58:	f7ff fffe 	bl	0 <ext_08361060>
+  5c:	f105 0044 	add.w	r0, r5, #68	@ 0x44
+  60:	4649      	mov	r1, r9
+  62:	464a      	mov	r2, r9
+  64:	4633      	mov	r3, r6
+  66:	f7ff fffe 	bl	0 <ext_0835e764>
+  6a:	f8b5 1040 	ldrh.w	r1, [r5, #64]	@ 0x40
+  6e:	b141      	cbz	r1, 82 <fn_083610fc+0x82>
+  70:	f240 42e2 	movw	r2, #1250	@ 0x4e2
+  74:	434a      	muls	r2, r1
+  76:	fbb0 f0f2 	udiv	r0, r0, r2
+  7a:	3001      	adds	r0, #1
+  7c:	fa1f fb80 	uxth.w	fp, r0
+  80:	e001      	b.n	86 <fn_083610fc+0x86>
+  82:	f04f 0b01 	mov.w	fp, #1
+  86:	6c68      	ldr	r0, [r5, #68]	@ 0x44
+  88:	fb01 f10b 	mul.w	r1, r1, fp
+  8c:	eb00 0081 	add.w	r0, r0, r1, lsl #2
+  90:	f020 4070 	bic.w	r0, r0, #4026531840	@ 0xf0000000
+  94:	90f7      	str	r0, [sp, #988]	@ 0x3dc
+  96:	f8b5 0048 	ldrh.w	r0, [r5, #72]	@ 0x48
+  9a:	f8ad 03e0 	strh.w	r0, [sp, #992]	@ 0x3e0
+  9e:	6929      	ldr	r1, [r5, #16]
+  a0:	f504 7076 	add.w	r0, r4, #984	@ 0x3d8
+  a4:	698a      	ldr	r2, [r1, #24]
+  a6:	92f9      	str	r2, [sp, #996]	@ 0x3e4
+  a8:	8a8e      	ldrh	r6, [r1, #20]
+  aa:	f504 7178 	add.w	r1, r4, #992	@ 0x3e0
+  ae:	f504 7474 	add.w	r4, r4, #976	@ 0x3d0
+  b2:	4622      	mov	r2, r4
+  b4:	4633      	mov	r3, r6
+  b6:	f8ad 63e8 	strh.w	r6, [sp, #1000]	@ 0x3e8
+  ba:	f7ff fffe 	bl	0 <ext_0835ea44>
+  be:	4648      	mov	r0, r9
+  c0:	4621      	mov	r1, r4
+  c2:	4622      	mov	r2, r4
+  c4:	4633      	mov	r3, r6
+  c6:	f7ff fffe 	bl	0 <ext_0835e764>
+  ca:	f10a 0112 	add.w	r1, sl, #18
+  ce:	4622      	mov	r2, r4
+  d0:	4633      	mov	r3, r6
+  d2:	f7ff fffe 	bl	0 <ext_08361094>
+  d6:	f8b5 0040 	ldrh.w	r0, [r5, #64]	@ 0x40
+  da:	2205      	movs	r2, #5
+  dc:	f8aa 0014 	strh.w	r0, [sl, #20]
+  e0:	6928      	ldr	r0, [r5, #16]
+  e2:	6800      	ldr	r0, [r0, #0]
+  e4:	f8ca 001b 	str.w	r0, [sl, #27]
+  e8:	6928      	ldr	r0, [r5, #16]
+  ea:	7900      	ldrb	r0, [r0, #4]
+  ec:	f88a 001f 	strb.w	r0, [sl, #31]
+  f0:	6928      	ldr	r0, [r5, #16]
+  f2:	7940      	ldrb	r0, [r0, #5]
+  f4:	f88a 0020 	strb.w	r0, [sl, #32]
+  f8:	6928      	ldr	r0, [r5, #16]
+  fa:	7983      	ldrb	r3, [r0, #6]
+  fc:	f10a 0016 	add.w	r0, sl, #22
+ 100:	f88a 3021 	strb.w	r3, [sl, #33]	@ 0x21
+ 104:	6929      	ldr	r1, [r5, #16]
+ 106:	310c      	adds	r1, #12
+ 108:	f7ff fffe 	bl	0 <ext_08342ba0>
+ 10c:	f898 1294 	ldrb.w	r1, [r8, #660]	@ 0x294
+ 110:	f89a 201a 	ldrb.w	r2, [sl, #26]
+ 114:	f001 01e0 	and.w	r1, r1, #224	@ 0xe0
+ 118:	f002 021f 	and.w	r2, r2, #31
+ 11c:	4411      	add	r1, r2
+ 11e:	f88a 101a 	strb.w	r1, [sl, #26]
+ 122:	f8b5 1058 	ldrh.w	r1, [r5, #88]	@ 0x58
+ 126:	4459      	add	r1, fp
+ 128:	f8aa 1022 	strh.w	r1, [sl, #34]	@ 0x22
+ 12c:	f60d 0d04 	addw	sp, sp, #2052	@ 0x804
+ 130:	e8bd 0f00 	ldmia.w	sp!, {r8, r9, sl, fp}
+ 134:	bdf0      	pop	{r4, r5, r6, r7, pc}

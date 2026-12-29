@@ -1,0 +1,47 @@
+
+/home/hatch/workspace/airreps/msb-wt/decomp/cwork/ms2/obj/v_lookup_and_fill_record__08296b54.o:     file format elf32-littlearm
+
+
+Disassembly of section .text.lookup_and_fill_record__08296b54:
+
+00000000 <lookup_and_fill_record__08296b54>:
+   0:	b5f0      	push	{r4, r5, r6, r7, lr}
+   2:	af03      	add	r7, sp, #12
+   4:	f84d bd04 	str.w	fp, [sp, #-4]!
+   8:	4604      	mov	r4, r0
+   a:	2801      	cmp	r0, #1
+   c:	460d      	mov	r5, r1
+   e:	d909      	bls.n	24 <lookup_and_fill_record__08296b54+0x24>
+  10:	f243 423a 	movw	r2, #13370	@ 0x343a
+  14:	f2c0 620e 	movt	r2, #1550	@ 0x60e
+  18:	f102 0156 	add.w	r1, r2, #86	@ 0x56
+  1c:	2000      	movs	r0, #0
+  1e:	2333      	movs	r3, #51	@ 0x33
+  20:	f7ff fffe 	bl	0 <ext_081fc7fc>
+  24:	f105 0613 	add.w	r6, r5, #19
+  28:	f24e 626e 	movw	r2, #58990	@ 0xe66e
+  2c:	f6c0 0232 	movt	r2, #2098	@ 0x832
+  30:	4620      	mov	r0, r4
+  32:	4631      	mov	r1, r6
+  34:	2336      	movs	r3, #54	@ 0x36
+  36:	f7ff fffe 	bl	0 <ext_082822e4>
+  3a:	4605      	mov	r5, r0
+  3c:	b140      	cbz	r0, 50 <lookup_and_fill_record__08296b54+0x50>
+  3e:	2c01      	cmp	r4, #1
+  40:	d112      	bne.n	68 <lookup_and_fill_record__08296b54+0x68>
+  42:	f240 1001 	movw	r0, #257	@ 0x101
+  46:	80ae      	strh	r6, [r5, #4]
+  48:	8228      	strh	r0, [r5, #16]
+  4a:	2000      	movs	r0, #0
+  4c:	80e8      	strh	r0, [r5, #6]
+  4e:	e00b      	b.n	68 <lookup_and_fill_record__08296b54+0x68>
+  50:	f64f 004d 	movw	r0, #63565	@ 0xf84d
+  54:	f640 317b 	movw	r1, #2939	@ 0xb7b
+  58:	f6c0 0030 	movt	r0, #2096	@ 0x830
+  5c:	f2c0 6105 	movt	r1, #1541	@ 0x605
+  60:	2200      	movs	r2, #0
+  62:	2336      	movs	r3, #54	@ 0x36
+  64:	f7ff fffe 	bl	0 <ext_081fc33c>
+  68:	4628      	mov	r0, r5
+  6a:	f85d bb04 	ldr.w	fp, [sp], #4
+  6e:	bdf0      	pop	{r4, r5, r6, r7, pc}

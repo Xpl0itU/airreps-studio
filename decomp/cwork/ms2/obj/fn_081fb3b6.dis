@@ -1,0 +1,45 @@
+
+/home/hatch/workspace/airreps/msb-wt/decomp/cwork/ms2/obj/fn_081fb3b6.o:     file format elf32-littlearm
+
+
+Disassembly of section .text.fn_081fb3b6:
+
+00000000 <fn_081fb3b6>:
+   0:	b5f0      	push	{r4, r5, r6, r7, lr}
+   2:	af03      	add	r7, sp, #12
+   4:	f84d 8d04 	str.w	r8, [sp, #-4]!
+   8:	f5ad 6d00 	sub.w	sp, sp, #2048	@ 0x800
+   c:	4614      	mov	r4, r2
+   e:	4688      	mov	r8, r1
+  10:	4601      	mov	r1, r0
+  12:	2000      	movs	r0, #0
+  14:	466a      	mov	r2, sp
+  16:	2300      	movs	r3, #0
+  18:	54d0      	strb	r0, [r2, r3]
+  1a:	3301      	adds	r3, #1
+  1c:	f5b3 6f80 	cmp.w	r3, #1024	@ 0x400
+  20:	d1fa      	bne.n	18 <fn_081fb3b6+0x18>
+  22:	f502 7674 	add.w	r6, r2, #976	@ 0x3d0
+  26:	4630      	mov	r0, r6
+  28:	4642      	mov	r2, r8
+  2a:	4623      	mov	r3, r4
+  2c:	f7ff fffe 	bl	0 <ext_081fb230>
+  30:	4605      	mov	r5, r0
+  32:	4630      	mov	r0, r6
+  34:	4621      	mov	r1, r4
+  36:	4642      	mov	r2, r8
+  38:	4623      	mov	r3, r4
+  3a:	f7ff fffe 	bl	0 <ext_081fb302>
+  3e:	f04f 31ff 	mov.w	r1, #4294967295	@ 0xffffffff
+  42:	2d00      	cmp	r5, #0
+  44:	bf18      	it	ne
+  46:	f06f 0501 	mvnne.w	r5, #1
+  4a:	bf08      	it	eq
+  4c:	2101      	moveq	r1, #1
+  4e:	2800      	cmp	r0, #0
+  50:	bf18      	it	ne
+  52:	4629      	movne	r1, r5
+  54:	4608      	mov	r0, r1
+  56:	f50d 6d00 	add.w	sp, sp, #2048	@ 0x800
+  5a:	f85d 8b04 	ldr.w	r8, [sp], #4
+  5e:	bdf0      	pop	{r4, r5, r6, r7, pc}

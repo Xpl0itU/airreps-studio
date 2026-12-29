@@ -1,0 +1,67 @@
+
+/home/hatch/workspace/airreps/msb-wt/decomp/cwork/ms2/obj/fn_08355554.o:     file format elf32-littlearm
+
+
+Disassembly of section .text.fn_08355554:
+
+00000000 <fn_08355554>:
+   0:	b5f0      	push	{r4, r5, r6, r7, lr}
+   2:	af03      	add	r7, sp, #12
+   4:	e92d 0700 	stmdb	sp!, {r8, r9, sl}
+   8:	f244 485c 	movw	r8, #17500	@ 0x445c
+   c:	f2c0 4802 	movt	r8, #1026	@ 0x402
+  10:	f898 6000 	ldrb.w	r6, [r8]
+  14:	2009      	movs	r0, #9
+  16:	4614      	mov	r4, r2
+  18:	460d      	mov	r5, r1
+  1a:	f7ff fffe 	bl	0 <ext_0834baf4>
+  1e:	f44f 71da 	mov.w	r1, #436	@ 0x1b4
+  22:	f246 1314 	movw	r3, #24852	@ 0x6114
+  26:	fb06 f201 	mul.w	r2, r6, r1
+  2a:	f2c0 4302 	movt	r3, #1026	@ 0x402
+  2e:	fb16 3901 	smlabb	r9, r6, r1, r3
+  32:	58d6      	ldr	r6, [r2, r3]
+  34:	f240 1a84 	movw	sl, #388	@ 0x184
+  38:	f2cb 0a01 	movt	sl, #45057	@ 0xb001
+  3c:	4629      	mov	r1, r5
+  3e:	4622      	mov	r2, r4
+  40:	4633      	mov	r3, r6
+  42:	f8ca 6000 	str.w	r6, [sl]
+  46:	f7ff fffe 	bl	0 <ext_0835e14c>
+  4a:	f8d9 0008 	ldr.w	r0, [r9, #8]
+  4e:	4629      	mov	r1, r5
+  50:	3048      	adds	r0, #72	@ 0x48
+  52:	4622      	mov	r2, r4
+  54:	4633      	mov	r3, r6
+  56:	f7ff fffe 	bl	0 <ext_0835e598>
+  5a:	f645 7035 	movw	r0, #24373	@ 0x5f35
+  5e:	f2c0 4002 	movt	r0, #1026	@ 0x402
+  62:	7800      	ldrb	r0, [r0, #0]
+  64:	f240 5111 	movw	r1, #1297	@ 0x511
+  68:	f2cb 0101 	movt	r1, #45057	@ 0xb001
+  6c:	7008      	strb	r0, [r1, #0]
+  6e:	2000      	movs	r0, #0
+  70:	f88a 038c 	strb.w	r0, [sl, #908]	@ 0x38c
+  74:	f64e 3031 	movw	r0, #60209	@ 0xeb31
+  78:	f8ca 001c 	str.w	r0, [sl, #28]
+  7c:	2001      	movs	r0, #1
+  7e:	f88a 0020 	strb.w	r0, [sl, #32]
+  82:	f8b9 0110 	ldrh.w	r0, [r9, #272]	@ 0x110
+  86:	4629      	mov	r1, r5
+  88:	4622      	mov	r2, r4
+  8a:	2301      	movs	r3, #1
+  8c:	f7ff fffe 	bl	0 <ext_08365b34>
+  90:	4629      	mov	r1, r5
+  92:	4622      	mov	r2, r4
+  94:	2301      	movs	r3, #1
+  96:	f7ff fffe 	bl	0 <ext_0835e52c>
+  9a:	f645 41b0 	movw	r1, #23728	@ 0x5cb0
+  9e:	f2c1 4124 	movt	r1, #5156	@ 0x1424
+  a2:	6008      	str	r0, [r1, #0]
+  a4:	2106      	movs	r1, #6
+  a6:	f8c8 101c 	str.w	r1, [r8, #28]
+  aa:	f642 31bd 	movw	r1, #11197	@ 0x2bbd
+  ae:	f2c0 4101 	movt	r1, #1025	@ 0x401
+  b2:	f8c8 1014 	str.w	r1, [r8, #20]
+  b6:	e8bd 0700 	ldmia.w	sp!, {r8, r9, sl}
+  ba:	bdf0      	pop	{r4, r5, r6, r7, pc}

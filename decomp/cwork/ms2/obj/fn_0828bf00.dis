@@ -1,0 +1,67 @@
+
+/home/hatch/workspace/airreps/msb-wt/decomp/cwork/ms2/obj/fn_0828bf00.o:     file format elf32-littlearm
+
+
+Disassembly of section .text.fn_0828bf00:
+
+00000000 <fn_0828bf00>:
+   0:	b5f0      	push	{r4, r5, r6, r7, lr}
+   2:	af03      	add	r7, sp, #12
+   4:	e92d 0f00 	stmdb	sp!, {r8, r9, sl, fp}
+   8:	b081      	sub	sp, #4
+   a:	4683      	mov	fp, r0
+   c:	f85b 4f1f 	ldr.w	r4, [fp, #31]!
+  10:	2900      	cmp	r1, #0
+  12:	d045      	beq.n	a0 <fn_0828bf00+0xa0>
+  14:	2c00      	cmp	r4, #0
+  16:	d043      	beq.n	a0 <fn_0828bf00+0xa0>
+  18:	460d      	mov	r5, r1
+  1a:	f8b4 8004 	ldrh.w	r8, [r4, #4]
+  1e:	4621      	mov	r1, r4
+  20:	f831 af06 	ldrh.w	sl, [r1, #6]!
+  24:	f1a8 0601 	sub.w	r6, r8, #1
+  28:	eba6 020a 	sub.w	r2, r6, sl
+  2c:	fa1f f982 	uxth.w	r9, r2
+  30:	454d      	cmp	r5, r9
+  32:	9000      	str	r0, [sp, #0]
+  34:	d32e      	bcc.n	94 <fn_0828bf00+0x94>
+  36:	bf00      	nop
+  38:	4658      	mov	r0, fp
+  3a:	2100      	movs	r1, #0
+  3c:	4632      	mov	r2, r6
+  3e:	464b      	mov	r3, r9
+  40:	f7ff fffe 	bl	0 <ext_08281eba>
+  44:	4620      	mov	r0, r4
+  46:	2100      	movs	r1, #0
+  48:	4632      	mov	r2, r6
+  4a:	464b      	mov	r3, r9
+  4c:	f7ff fffe 	bl	0 <ext_0826be5c>
+  50:	eba5 0008 	sub.w	r0, r5, r8
+  54:	4450      	add	r0, sl
+  56:	3001      	adds	r0, #1
+  58:	b285      	uxth	r5, r0
+  5a:	f24d 404f 	movw	r0, #54351	@ 0xd44f
+  5e:	f64f 4147 	movw	r1, #64583	@ 0xfc47
+  62:	f6c0 0032 	movt	r0, #2098	@ 0x832
+  66:	f2c0 6102 	movt	r1, #1538	@ 0x602
+  6a:	2201      	movs	r2, #1
+  6c:	4623      	mov	r3, r4
+  6e:	f7ff fffe 	bl	0 <ext_081fc2e4>
+  72:	f8db 4000 	ldr.w	r4, [fp]
+  76:	b19d      	cbz	r5, a0 <fn_0828bf00+0xa0>
+  78:	b194      	cbz	r4, a0 <fn_0828bf00+0xa0>
+  7a:	f8b4 8004 	ldrh.w	r8, [r4, #4]
+  7e:	4621      	mov	r1, r4
+  80:	f831 af06 	ldrh.w	sl, [r1, #6]!
+  84:	f1a8 0601 	sub.w	r6, r8, #1
+  88:	eba6 020a 	sub.w	r2, r6, sl
+  8c:	fa1f f982 	uxth.w	r9, r2
+  90:	454d      	cmp	r5, r9
+  92:	d2d1      	bcs.n	38 <fn_0828bf00+0x38>
+  94:	eb0a 0205 	add.w	r2, sl, r5
+  98:	800a      	strh	r2, [r1, #0]
+  9a:	9900      	ldr	r1, [sp, #0]
+  9c:	f8d1 101f 	ldr.w	r1, [r1, #31]
+  a0:	b001      	add	sp, #4
+  a2:	e8bd 0f00 	ldmia.w	sp!, {r8, r9, sl, fp}
+  a6:	bdf0      	pop	{r4, r5, r6, r7, pc}

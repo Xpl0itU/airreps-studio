@@ -1,0 +1,39 @@
+
+/home/hatch/workspace/airreps/msb-wt/decomp/cwork/ms2/obj/post_table_record__081faf6c.o:     file format elf32-littlearm
+
+
+Disassembly of section .text.post_table_record__081faf6c:
+
+00000000 <post_table_record__081faf6c>:
+   0:	b5f0      	push	{r4, r5, r6, r7, lr}
+   2:	af03      	add	r7, sp, #12
+   4:	f84d bd04 	str.w	fp, [sp, #-4]!
+   8:	f5ad 6d00 	sub.w	sp, sp, #2048	@ 0x800
+   c:	2400      	movs	r4, #0
+   e:	466e      	mov	r6, sp
+  10:	2500      	movs	r5, #0
+  12:	bf00      	nop
+  14:	5574      	strb	r4, [r6, r5]
+  16:	3501      	adds	r5, #1
+  18:	f5b5 6f80 	cmp.w	r5, #1024	@ 0x400
+  1c:	d1fa      	bne.n	14 <post_table_record__081faf6c+0x14>
+  1e:	f241 34b0 	movw	r4, #5040	@ 0x13b0
+  22:	f2c1 4423 	movt	r4, #5155	@ 0x1423
+  26:	f7ff fffe 	bl	0 <ext_081fa5d4>
+  2a:	6921      	ldr	r1, [r4, #16]
+  2c:	b979      	cbnz	r1, 4e <post_table_record__081faf6c+0x4e>
+  2e:	f24a 52a0 	movw	r2, #42400	@ 0xa5a0
+  32:	f506 7177 	add.w	r1, r6, #988	@ 0x3dc
+  36:	2000      	movs	r0, #0
+  38:	f6c0 0230 	movt	r2, #2096	@ 0x830
+  3c:	5883      	ldr	r3, [r0, r2]
+  3e:	500b      	str	r3, [r1, r0]
+  40:	3004      	adds	r0, #4
+  42:	2814      	cmp	r0, #20
+  44:	d1fa      	bne.n	3c <post_table_record__081faf6c+0x3c>
+  46:	4620      	mov	r0, r4
+  48:	2214      	movs	r2, #20
+  4a:	f7ff fffe 	bl	0 <ext_08309de0>
+  4e:	f50d 6d00 	add.w	sp, sp, #2048	@ 0x800
+  52:	f85d bb04 	ldr.w	fp, [sp], #4
+  56:	bdf0      	pop	{r4, r5, r6, r7, pc}

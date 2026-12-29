@@ -1,0 +1,55 @@
+
+/home/hatch/workspace/airreps/msb-wt/decomp/cwork/ms2/obj/w_build_and_send_record__08271cdc.o:     file format elf32-littlearm
+
+
+Disassembly of section .text.build_and_send_record__08271cdc:
+
+00000000 <build_and_send_record__08271cdc>:
+   0:	b5f0      	push	{r4, r5, r6, r7, lr}
+   2:	af03      	add	r7, sp, #12
+   4:	f84d bd04 	str.w	fp, [sp, #-4]!
+   8:	f5ad 6d00 	sub.w	sp, sp, #2048	@ 0x800
+   c:	461e      	mov	r6, r3
+   e:	2500      	movs	r5, #0
+  10:	466b      	mov	r3, sp
+  12:	2400      	movs	r4, #0
+  14:	551d      	strb	r5, [r3, r4]
+  16:	3401      	adds	r4, #1
+  18:	f5b4 6f80 	cmp.w	r4, #1024	@ 0x400
+  1c:	d1fa      	bne.n	14 <build_and_send_record__08271cdc+0x14>
+  1e:	f503 757c 	add.w	r5, r3, #1008	@ 0x3f0
+  22:	4633      	mov	r3, r6
+  24:	90fa      	str	r0, [sp, #1000]	@ 0x3e8
+  26:	91fb      	str	r1, [sp, #1004]	@ 0x3ec
+  28:	92fc      	str	r2, [sp, #1008]	@ 0x3f0
+  2a:	96fd      	str	r6, [sp, #1012]	@ 0x3f4
+  2c:	f7ff fffe 	bl	0 <ext_082832d0>
+  30:	f64f 0003 	movw	r0, #63491	@ 0xf803
+  34:	f24a 41c4 	movw	r1, #42180	@ 0xa4c4
+  38:	f6c0 0030 	movt	r0, #2096	@ 0x830
+  3c:	f2c0 6104 	movt	r1, #1540	@ 0x604
+  40:	2200      	movs	r2, #0
+  42:	4633      	mov	r3, r6
+  44:	2400      	movs	r4, #0
+  46:	f7ff fffe 	bl	0 <ext_081fc2e4>
+  4a:	f242 000e 	movw	r0, #8206	@ 0x200e
+  4e:	f8ad 03f0 	strh.w	r0, [sp, #1008]	@ 0x3f0
+  52:	f8ad 43f2 	strh.w	r4, [sp, #1010]	@ 0x3f2
+  56:	f8ad 43f4 	strh.w	r4, [sp, #1012]	@ 0x3f4
+  5a:	f88d 43f6 	strb.w	r4, [sp, #1014]	@ 0x3f6
+  5e:	f242 4405 	movw	r4, #9221	@ 0x2405
+  62:	f6c0 0427 	movt	r4, #2087	@ 0x827
+  66:	4628      	mov	r0, r5
+  68:	2100      	movs	r1, #0
+  6a:	4622      	mov	r2, r4
+  6c:	f242 030e 	movw	r3, #8206	@ 0x200e
+  70:	f7ff fffe 	bl	0 <ext_0826bfb0>
+  74:	2100      	movs	r1, #0
+  76:	4622      	mov	r2, r4
+  78:	f242 030e 	movw	r3, #8206	@ 0x200e
+  7c:	90fb      	str	r0, [sp, #1004]	@ 0x3ec
+  7e:	f7ff fffe 	bl	0 <ext_082832ec>
+  82:	98fb      	ldr	r0, [sp, #1004]	@ 0x3ec
+  84:	f50d 6d00 	add.w	sp, sp, #2048	@ 0x800
+  88:	f85d bb04 	ldr.w	fp, [sp], #4
+  8c:	bdf0      	pop	{r4, r5, r6, r7, pc}

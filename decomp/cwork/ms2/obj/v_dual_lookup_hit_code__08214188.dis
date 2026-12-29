@@ -1,0 +1,50 @@
+
+/home/hatch/workspace/airreps/msb-wt/decomp/cwork/ms2/obj/v_dual_lookup_hit_code__08214188.o:     file format elf32-littlearm
+
+
+Disassembly of section .text.dual_lookup_hit_code__08214188:
+
+00000000 <dual_lookup_hit_code__08214188>:
+   0:	b5f0      	push	{r4, r5, r6, r7, lr}
+   2:	af03      	add	r7, sp, #12
+   4:	e92d 0700 	stmdb	sp!, {r8, r9, sl}
+   8:	4699      	mov	r9, r3
+   a:	4692      	mov	sl, r2
+   c:	460e      	mov	r6, r1
+   e:	4605      	mov	r5, r0
+  10:	f7ff fffe 	bl	0 <ext_082114b8>
+  14:	4604      	mov	r4, r0
+  16:	4628      	mov	r0, r5
+  18:	4631      	mov	r1, r6
+  1a:	4652      	mov	r2, sl
+  1c:	464b      	mov	r3, r9
+  1e:	f7ff fffe 	bl	0 <ext_08214e18>
+  22:	4680      	mov	r8, r0
+  24:	b13c      	cbz	r4, 36 <dual_lookup_hit_code__08214188+0x36>
+  26:	f8d4 00a4 	ldr.w	r0, [r4, #164]	@ 0xa4
+  2a:	4631      	mov	r1, r6
+  2c:	4652      	mov	r2, sl
+  2e:	464b      	mov	r3, r9
+  30:	f7ff fffe 	bl	0 <ext_0820f224>
+  34:	b950      	cbnz	r0, 4c <dual_lookup_hit_code__08214188+0x4c>
+  36:	f1b8 0f00 	cmp.w	r8, #0
+  3a:	d009      	beq.n	50 <dual_lookup_hit_code__08214188+0x50>
+  3c:	f8d8 000c 	ldr.w	r0, [r8, #12]
+  40:	4631      	mov	r1, r6
+  42:	4652      	mov	r2, sl
+  44:	464b      	mov	r3, r9
+  46:	f7ff fffe 	bl	0 <ext_0820f224>
+  4a:	b108      	cbz	r0, 50 <dual_lookup_hit_code__08214188+0x50>
+  4c:	240d      	movs	r4, #13
+  4e:	e000      	b.n	52 <dual_lookup_hit_code__08214188+0x52>
+  50:	2400      	movs	r4, #0
+  52:	f249 4084 	movw	r0, #38020	@ 0x9484
+  56:	f247 219d 	movw	r1, #29341	@ 0x729d
+  5a:	f6c0 0033 	movt	r0, #2099	@ 0x833
+  5e:	f2c0 6107 	movt	r1, #1543	@ 0x607
+  62:	2201      	movs	r2, #1
+  64:	4623      	mov	r3, r4
+  66:	f7ff fffe 	bl	0 <ext_08309260>
+  6a:	4620      	mov	r0, r4
+  6c:	e8bd 0700 	ldmia.w	sp!, {r8, r9, sl}
+  70:	bdf0      	pop	{r4, r5, r6, r7, pc}

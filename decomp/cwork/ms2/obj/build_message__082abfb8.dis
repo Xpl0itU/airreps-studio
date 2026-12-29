@@ -1,0 +1,28 @@
+
+/home/hatch/workspace/airreps/msb-wt/decomp/cwork/ms2/obj/build_message__082abfb8.o:     file format elf32-littlearm
+
+
+Disassembly of section .text.build_message__082abfb8:
+
+00000000 <build_message__082abfb8>:
+   0:	b5f0      	push	{r4, r5, r6, r7, lr}
+   2:	af03      	add	r7, sp, #12
+   4:	f84d bd04 	str.w	fp, [sp, #-4]!
+   8:	460d      	mov	r5, r1
+   a:	4606      	mov	r6, r0
+   c:	2012      	movs	r0, #18
+   e:	2102      	movs	r1, #2
+  10:	4614      	mov	r4, r2
+  12:	f7ff fffe 	bl	0 <ext_08309bb0>
+  16:	b148      	cbz	r0, 2c <build_message__082abfb8+0x2c>
+  18:	210c      	movs	r1, #12
+  1a:	8001      	strh	r1, [r0, #0]
+  1c:	2108      	movs	r1, #8
+  1e:	7301      	strb	r1, [r0, #12]
+  20:	2104      	movs	r1, #4
+  22:	7341      	strb	r1, [r0, #13]
+  24:	7386      	strb	r6, [r0, #14]
+  26:	f8a0 500f 	strh.w	r5, [r0, #15]
+  2a:	7444      	strb	r4, [r0, #17]
+  2c:	f85d bb04 	ldr.w	fp, [sp], #4
+  30:	bdf0      	pop	{r4, r5, r6, r7, pc}
