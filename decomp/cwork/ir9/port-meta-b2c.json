@@ -1,0 +1,32 @@
+{
+ "0x082e6690": {
+  "file": "copy_split_for_short_lengths__082e6690.rs",
+  "symbol": "copy_split_for_short_lengths__082e6690",
+  "understanding": "full",
+  "unsafe_blocks": 5
+ },
+ "0x082fcedc": {
+  "file": "alloc_five_word_table_slot__082fcedc.rs",
+  "symbol": "alloc_five_word_table_slot__082fcedc",
+  "understanding": "full",
+  "unsafe_blocks": 3
+ },
+ "0x0833b188": {
+  "file": "fn_0833b188.rs",
+  "symbol": "fn_0833b188",
+  "understanding": "partial",
+  "unsafe_blocks": 2
+ },
+ "0x0835b94c": {
+  "file": "register_value_two_slot_table__0835b94c.rs",
+  "symbol": "register_value_two_slot_table__0835b94c",
+  "understanding": "full",
+  "unsafe_blocks": 1
+ },
+ "0x0835f558": {
+  "file": "fn_0835f558.rs",
+  "symbol": "fn_0835f558",
+  "understanding": "partial",
+  "unsafe_blocks": 4
+ }
+}

@@ -1,0 +1,26 @@
+[
+ {
+  "address": "0x0833b188",
+  "size": 48,
+  "source": "src/app/0833/app_fn_0833b188.c",
+  "symbol": "fn_0833b188",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij2",
+  "fp_hard": false,
+  "src_sha256": "fc91c44858d9959d9e1f55d2ae2b8f479aa129a577ab8cf0eba93c8e76dcd8e7",
+  "rs_symbol": "fn_0833b188"
+ },
+ {
+  "address": "0x0835b94c",
+  "size": 64,
+  "source": "src/app/0835/register_value_two_slot_table__0835b94c.c",
+  "symbol": "register_value_two_slot_table__0835b94c",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij2",
+  "fp_hard": false,
+  "src_sha256": "3cdec738ab312cf3965470d7b24eed2193822689c8efec638a7548d5e8080ce5",
+  "rs_symbol": "register_value_two_slot_table__0835b94c"
+ }
+]
