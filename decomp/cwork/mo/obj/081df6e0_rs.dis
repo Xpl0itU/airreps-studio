@@ -1,0 +1,21 @@
+Disassembly of section .text.range_check_or_report__081df6e0:
+
+00000000 <range_check_or_report__081df6e0>:
+   0:	4603      	mov	r3, r0
+   2:	286b      	cmp	r0, #107	@ 0x6b
+   4:	bf98      	it	ls
+   6:	2916      	cmpls	r1, #22
+   8:	d311      	bcc.n	2e <range_check_or_report__081df6e0+0x2e>
+   a:	b5d0      	push	{r4, r6, r7, lr}
+   c:	af02      	add	r7, sp, #8
+   e:	f641 64e8 	movw	r4, #7912	@ 0x1ee8
+  12:	f249 3018 	movw	r0, #37656	@ 0x9318
+  16:	f2c0 6401 	movt	r4, #1537	@ 0x601
+  1a:	f6c0 0033 	movt	r0, #2099	@ 0x833
+  1e:	4621      	mov	r1, r4
+  20:	2202      	movs	r2, #2
+  22:	f7ff fffe 	bl	0 <ext_08309e10>
+  26:	f104 0380 	add.w	r3, r4, #128	@ 0x80
+  2a:	e8bd 40d0 	ldmia.w	sp!, {r4, r6, r7, lr}
+  2e:	4618      	mov	r0, r3
+  30:	4770      	bx	lr

@@ -1,0 +1,35 @@
+Disassembly of section .text.fn_081f2e9c:
+
+00000000 <fn_081f2e9c>:
+   0:	b510      	push	{r4, lr}
+   2:	4604      	mov	r4, r0
+   4:	f7ff fffe 	bl	0 <ext_081fdb00>
+   8:	490e      	ldr	r1, [pc, #56]	@ (44 <fn_081f2e9c+0x44>)
+   a:	4603      	mov	r3, r0
+   c:	2208      	movs	r2, #8
+   e:	480e      	ldr	r0, [pc, #56]	@ (48 <fn_081f2e9c+0x48>)
+  10:	f7ff fffe 	bl	0 <ext_08309260>
+  14:	4b0d      	ldr	r3, [pc, #52]	@ (4c <fn_081f2e9c+0x4c>)
+  16:	220b      	movs	r2, #11
+  18:	f893 3060 	ldrb.w	r3, [r3, #96]	@ 0x60
+  1c:	f640 6115 	movw	r1, #3605	@ 0xe15
+  20:	205b      	movs	r0, #91	@ 0x5b
+  22:	f7ff fffe 	bl	0 <ext_081f4214>
+  26:	b160      	cbz	r0, 42 <fn_081f2e9c+0x42>
+  28:	2300      	movs	r3, #0
+  2a:	2202      	movs	r2, #2
+  2c:	b2a4      	uxth	r4, r4
+  2e:	7003      	strb	r3, [r0, #0]
+  30:	7042      	strb	r2, [r0, #1]
+  32:	8044      	strh	r4, [r0, #2]
+  34:	7103      	strb	r3, [r0, #4]
+  36:	7143      	strb	r3, [r0, #5]
+  38:	7183      	strb	r3, [r0, #6]
+  3a:	71c3      	strb	r3, [r0, #7]
+  3c:	7203      	strb	r3, [r0, #8]
+  3e:	7243      	strb	r3, [r0, #9]
+  40:	7283      	strb	r3, [r0, #10]
+  42:	bd10      	pop	{r4, pc}
+  44:	06023e34 	.word	0x06023e34
+  48:	083393dc 	.word	0x083393dc
+  4c:	14230e00 	.word	0x14230e00

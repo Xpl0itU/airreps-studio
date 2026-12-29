@@ -1,0 +1,6 @@
+Disassembly of section .text.return_first_arg__081d1738:
+
+00000000 <return_first_arg__081d1738>:
+   0:	b580      	push	{r7, lr}
+   2:	466f      	mov	r7, sp
+   4:	bd80      	pop	{r7, pc}

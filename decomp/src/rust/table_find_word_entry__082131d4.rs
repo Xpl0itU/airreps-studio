@@ -13,6 +13,15 @@
 //! the key; a match logs the index and returns the
 //! entry address, otherwise the key is returned
 //! unchanged.
+//!
+//! Task MO (2026-12-29): the scan loop is unrolled to
+//! the C's sequential-probe shape — MJ snapshot 3
+//! measured the loop form at 2.3094x the C leg
+//! (emulator counts): GCC unrolls the C's fixed-trip
+//! loop into four load/compare probes, while the port's
+//! loop paid index/pointer bookkeeping per probe. The
+//! unrolled form performs the same volatile reads in
+//! the same order and stops at the same match.
 
 #![no_std]
 
@@ -23,7 +32,6 @@ extern "C" {
 /// Fixed table base; four entries of 0x18 bytes, the
 /// compared word at +16.
 const TABLE_BASE: u32 = 0x14233018;
-const ENTRY_COUNT: u32 = 4;
 const STRIDE: u32 = 0x18;
 
 /// One volatile word read (the compared key word).
@@ -34,14 +42,21 @@ unsafe fn read_word(addr: u32) -> u32 {
 
 #[no_mangle]
 pub extern "C" fn table_find_word_entry__082131d4(key: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
-    let mut p = TABLE_BASE;
-    for i in 0..ENTRY_COUNT {
-        let v = unsafe { read_word(p.wrapping_add(16)) };
-        p = p.wrapping_add(STRIDE);
-        if v == key {
-            unsafe { ext_08309260(0x08339484, 0x060762F0, 2, i) };
-            return STRIDE.wrapping_mul(i).wrapping_add(TABLE_BASE);
-        }
+    if unsafe { read_word(TABLE_BASE + 16) } == key {
+        unsafe { ext_08309260(0x08339484, 0x060762F0, 2, 0) };
+        return TABLE_BASE;
+    }
+    if unsafe { read_word(TABLE_BASE + STRIDE + 16) } == key {
+        unsafe { ext_08309260(0x08339484, 0x060762F0, 2, 1) };
+        return TABLE_BASE + STRIDE;
+    }
+    if unsafe { read_word(TABLE_BASE + 2 * STRIDE + 16) } == key {
+        unsafe { ext_08309260(0x08339484, 0x060762F0, 2, 2) };
+        return TABLE_BASE + 2 * STRIDE;
+    }
+    if unsafe { read_word(TABLE_BASE + 3 * STRIDE + 16) } == key {
+        unsafe { ext_08309260(0x08339484, 0x060762F0, 2, 3) };
+        return TABLE_BASE + 3 * STRIDE;
     }
     key
 }

@@ -1,0 +1,25 @@
+Disassembly of section .text.table_find_word_entry__082131d4:
+
+00000000 <table_find_word_entry__082131d4>:
+   0:	b5d0      	push	{r4, r6, r7, lr}
+   2:	af02      	add	r7, sp, #8
+   4:	f243 0428 	movw	r4, #12328	@ 0x3028
+   8:	2300      	movs	r3, #0
+   a:	f2c1 4423 	movt	r4, #5155	@ 0x1423
+   e:	e005      	b.n	1c <table_find_word_entry__082131d4+0x1c>
+  10:	3301      	adds	r3, #1
+  12:	2b04      	cmp	r3, #4
+  14:	f104 0418 	add.w	r4, r4, #24
+  18:	bf08      	it	eq
+  1a:	bdd0      	popeq	{r4, r6, r7, pc}
+  1c:	6821      	ldr	r1, [r4, #0]
+  1e:	4281      	cmp	r1, r0
+  20:	d1f6      	bne.n	10 <table_find_word_entry__082131d4+0x10>
+  22:	f249 4084 	movw	r0, #38020	@ 0x9484
+  26:	f246 21f0 	movw	r1, #25328	@ 0x62f0
+  2a:	f6c0 0033 	movt	r0, #2099	@ 0x833
+  2e:	f2c0 6107 	movt	r1, #1543	@ 0x607
+  32:	2202      	movs	r2, #2
+  34:	f7ff fffe 	bl	0 <ext_08309260>
+  38:	f1a4 0010 	sub.w	r0, r4, #16
+  3c:	bdd0      	pop	{r4, r6, r7, pc}

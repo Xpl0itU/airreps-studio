@@ -16,6 +16,13 @@
 //! halfword of the first argument at +2), but what the
 //! object is is not established, so the entry keeps its
 //! fn_ name.
+//!
+//! Task MO (2026-12-29): the seven zero byte stores at
+//! +4..+10 are written explicitly, as the C writes
+//! them — MJ snapshot 3 measured the store loop at
+//! 1.8931x the C leg (emulator counts); the loop cost
+//! four instructions per byte where the C pays one
+//! store. The volatile store sequence is unchanged.
 
 #![no_std]
 
@@ -62,8 +69,12 @@ pub extern "C" fn fn_081f2e9c(value: u32, fwd1: u32, fwd2: u32, fwd3: u32) -> u3
     write_u8(object.wrapping_add(HDR_BYTE_OFF_0), 0);
     write_u8(object.wrapping_add(HDR_BYTE_OFF_1), 2);
     write_u16(object.wrapping_add(HDR_HALF_OFF_2), value as u16);
-    for off in 4..11u32 {
-        write_u8(object.wrapping_add(off), 0);
-    }
+    write_u8(object.wrapping_add(4), 0);
+    write_u8(object.wrapping_add(5), 0);
+    write_u8(object.wrapping_add(6), 0);
+    write_u8(object.wrapping_add(7), 0);
+    write_u8(object.wrapping_add(8), 0);
+    write_u8(object.wrapping_add(9), 0);
+    write_u8(object.wrapping_add(10), 0);
     object
 }

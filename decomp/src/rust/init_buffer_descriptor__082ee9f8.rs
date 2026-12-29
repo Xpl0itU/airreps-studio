@@ -12,6 +12,13 @@
 //! and +2, a self-relative pointer (block + 0x68) at +8,
 //! the second argument at +12, and zeroed words at
 //! +16..+28. Returns the block, or 0 on a bad argument.
+//!
+//! Task MO (2026-12-29): the three zeroed words are
+//! stored explicitly, as the C stores them — MJ
+//! snapshot 3 measured the 3-iteration store loop at
+//! 2.0147x the C leg (emulator counts); the loop cost
+//! five instructions per word where the C pays one
+//! store. The volatile store sequence is unchanged.
 
 #![no_std]
 
@@ -52,8 +59,8 @@ pub extern "C" fn init_buffer_descriptor__082ee9f8(block: u32, peer: u32, _unuse
     write_u16(block + HALF_2, 2);
     write_u32(block + WORD_8, block.wrapping_add(SELF_REL_68));
     write_u32(block + WORD_12, peer);
-    for i in 0..3u32 {
-        write_u32(block + 16 + 4 * i, 0);
-    }
+    write_u32(block + 16, 0);
+    write_u32(block + 20, 0);
+    write_u32(block + 24, 0);
     block
 }

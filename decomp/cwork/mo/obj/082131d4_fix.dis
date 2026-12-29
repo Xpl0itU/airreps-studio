@@ -1,0 +1,38 @@
+Disassembly of section .text.table_find_word_entry__082131d4:
+
+00000000 <table_find_word_entry__082131d4>:
+   0:	b5d0      	push	{r4, r6, r7, lr}
+   2:	af02      	add	r7, sp, #8
+   4:	f243 0418 	movw	r4, #12312	@ 0x3018
+   8:	f2c1 4423 	movt	r4, #5155	@ 0x1423
+   c:	6921      	ldr	r1, [r4, #16]
+   e:	4281      	cmp	r1, r0
+  10:	d101      	bne.n	16 <table_find_word_entry__082131d4+0x16>
+  12:	2300      	movs	r3, #0
+  14:	e011      	b.n	3a <table_find_word_entry__082131d4+0x3a>
+  16:	6aa1      	ldr	r1, [r4, #40]	@ 0x28
+  18:	4281      	cmp	r1, r0
+  1a:	d102      	bne.n	22 <table_find_word_entry__082131d4+0x22>
+  1c:	3418      	adds	r4, #24
+  1e:	2301      	movs	r3, #1
+  20:	e00b      	b.n	3a <table_find_word_entry__082131d4+0x3a>
+  22:	6c21      	ldr	r1, [r4, #64]	@ 0x40
+  24:	4281      	cmp	r1, r0
+  26:	d102      	bne.n	2e <table_find_word_entry__082131d4+0x2e>
+  28:	3430      	adds	r4, #48	@ 0x30
+  2a:	2302      	movs	r3, #2
+  2c:	e005      	b.n	3a <table_find_word_entry__082131d4+0x3a>
+  2e:	6da1      	ldr	r1, [r4, #88]	@ 0x58
+  30:	4281      	cmp	r1, r0
+  32:	bf18      	it	ne
+  34:	bdd0      	popne	{r4, r6, r7, pc}
+  36:	3448      	adds	r4, #72	@ 0x48
+  38:	2303      	movs	r3, #3
+  3a:	f249 4084 	movw	r0, #38020	@ 0x9484
+  3e:	f246 21f0 	movw	r1, #25328	@ 0x62f0
+  42:	f6c0 0033 	movt	r0, #2099	@ 0x833
+  46:	f2c0 6107 	movt	r1, #1543	@ 0x607
+  4a:	2202      	movs	r2, #2
+  4c:	f7ff fffe 	bl	0 <ext_08309260>
+  50:	4620      	mov	r0, r4
+  52:	bdd0      	pop	{r4, r6, r7, pc}

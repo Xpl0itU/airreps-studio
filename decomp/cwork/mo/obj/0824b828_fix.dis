@@ -1,0 +1,33 @@
+Disassembly of section .text.nvkey_f082_write_0x55__0824b828:
+
+00000000 <nvkey_f082_write_0x55__0824b828>:
+   0:	b5f0      	push	{r4, r5, r6, r7, lr}
+   2:	af03      	add	r7, sp, #12
+   4:	f84d bd04 	str.w	fp, [sp, #-4]!
+   8:	b084      	sub	sp, #16
+   a:	460d      	mov	r5, r1
+   c:	4606      	mov	r6, r0
+   e:	f249 0008 	movw	r0, #36872	@ 0x9008
+  12:	f246 51c7 	movw	r1, #26055	@ 0x65c7
+  16:	4614      	mov	r4, r2
+  18:	f6c0 0033 	movt	r0, #2099	@ 0x833
+  1c:	f2c0 610a 	movt	r1, #1546	@ 0x60a
+  20:	2201      	movs	r2, #1
+  22:	4633      	mov	r3, r6
+  24:	f7ff fffe 	bl	0 <ext_08309260>
+  28:	2000      	movs	r0, #0
+  2a:	9600      	str	r6, [sp, #0]
+  2c:	9501      	str	r5, [sp, #4]
+  2e:	9402      	str	r4, [sp, #8]
+  30:	9003      	str	r0, [sp, #12]
+  32:	4668      	mov	r0, sp
+  34:	1dc1      	adds	r1, r0, #7
+  36:	2055      	movs	r0, #85	@ 0x55
+  38:	f88d 0007 	strb.w	r0, [sp, #7]
+  3c:	f24f 0082 	movw	r0, #61570	@ 0xf082
+  40:	2201      	movs	r2, #1
+  42:	2355      	movs	r3, #85	@ 0x55
+  44:	f7ff fffe 	bl	0 <ext_081e640c>
+  48:	b004      	add	sp, #16
+  4a:	f85d bb04 	ldr.w	fp, [sp], #4
+  4e:	bdf0      	pop	{r4, r5, r6, r7, pc}

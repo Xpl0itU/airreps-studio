@@ -1,0 +1,21 @@
+Disassembly of section .text.fn_082ee9f8:
+
+00000000 <fn_082ee9f8>:
+   0:	b198      	cbz	r0, 2a <fn_082ee9f8+0x2a>
+   2:	b189      	cbz	r1, 28 <fn_082ee9f8+0x28>
+   4:	ea40 0301 	orr.w	r3, r0, r1
+   8:	f013 0303 	ands.w	r3, r3, #3
+   c:	d10c      	bne.n	28 <fn_082ee9f8+0x28>
+   e:	f64f 72ff 	movw	r2, #65535	@ 0xffff
+  12:	8002      	strh	r2, [r0, #0]
+  14:	2202      	movs	r2, #2
+  16:	8042      	strh	r2, [r0, #2]
+  18:	f100 0268 	add.w	r2, r0, #104	@ 0x68
+  1c:	6082      	str	r2, [r0, #8]
+  1e:	60c1      	str	r1, [r0, #12]
+  20:	6103      	str	r3, [r0, #16]
+  22:	6143      	str	r3, [r0, #20]
+  24:	6183      	str	r3, [r0, #24]
+  26:	4770      	bx	lr
+  28:	2000      	movs	r0, #0
+  2a:	4770      	bx	lr

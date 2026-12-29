@@ -1,0 +1,4 @@
+Disassembly of section .text.return_first_arg_2:
+
+00000000 <return_first_arg_2>:
+   0:	4770      	bx	lr

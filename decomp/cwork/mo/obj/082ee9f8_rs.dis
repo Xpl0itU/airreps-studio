@@ -1,0 +1,29 @@
+Disassembly of section .text.init_buffer_descriptor__082ee9f8:
+
+00000000 <init_buffer_descriptor__082ee9f8>:
+   0:	078a      	lsls	r2, r1, #30
+   2:	f04f 0200 	mov.w	r2, #0
+   6:	d118      	bne.n	3a <init_buffer_descriptor__082ee9f8+0x3a>
+   8:	b1b9      	cbz	r1, 3a <init_buffer_descriptor__082ee9f8+0x3a>
+   a:	b1b0      	cbz	r0, 3a <init_buffer_descriptor__082ee9f8+0x3a>
+   c:	f010 0303 	ands.w	r3, r0, #3
+  10:	d113      	bne.n	3a <init_buffer_descriptor__082ee9f8+0x3a>
+  12:	b580      	push	{r7, lr}
+  14:	466f      	mov	r7, sp
+  16:	f64f 72ff 	movw	r2, #65535	@ 0xffff
+  1a:	8002      	strh	r2, [r0, #0]
+  1c:	2202      	movs	r2, #2
+  1e:	8042      	strh	r2, [r0, #2]
+  20:	f100 0268 	add.w	r2, r0, #104	@ 0x68
+  24:	6082      	str	r2, [r0, #8]
+  26:	60c1      	str	r1, [r0, #12]
+  28:	2110      	movs	r1, #16
+  2a:	2200      	movs	r2, #0
+  2c:	5042      	str	r2, [r0, r1]
+  2e:	3104      	adds	r1, #4
+  30:	291c      	cmp	r1, #28
+  32:	d1fb      	bne.n	2c <init_buffer_descriptor__082ee9f8+0x2c>
+  34:	4602      	mov	r2, r0
+  36:	e8bd 4080 	ldmia.w	sp!, {r7, lr}
+  3a:	4610      	mov	r0, r2
+  3c:	4770      	bx	lr

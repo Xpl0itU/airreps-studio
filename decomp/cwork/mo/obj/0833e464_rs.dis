@@ -1,0 +1,26 @@
+Disassembly of section .text.fn_0833e464:
+
+00000000 <fn_0833e464>:
+   0:	b5f0      	push	{r4, r5, r6, r7, lr}
+   2:	af03      	add	r7, sp, #12
+   4:	f84d bd04 	str.w	fp, [sp, #-4]!
+   8:	461d      	mov	r5, r3
+   a:	4604      	mov	r4, r0
+   c:	b108      	cbz	r0, 12 <fn_0833e464+0x12>
+   e:	4620      	mov	r0, r4
+  10:	e00f      	b.n	32 <fn_0833e464+0x32>
+  12:	f246 5627 	movw	r6, #25895	@ 0x6527
+  16:	f2c0 6601 	movt	r6, #1537	@ 0x601
+  1a:	f106 003a 	add.w	r0, r6, #58	@ 0x3a
+  1e:	4631      	mov	r1, r6
+  20:	f240 721d 	movw	r2, #1821	@ 0x71d
+  24:	462b      	mov	r3, r5
+  26:	f7ff fffe 	bl	0 <ext_083401c0>
+  2a:	2000      	movs	r0, #0
+  2c:	4631      	mov	r1, r6
+  2e:	f240 721d 	movw	r2, #1821	@ 0x71d
+  32:	462b      	mov	r3, r5
+  34:	f7ff fffe 	bl	0 <ext_0833e424>
+  38:	f894 1046 	ldrb.w	r1, [r4, #70]	@ 0x46
+  3c:	f85d bb04 	ldr.w	fp, [sp], #4
+  40:	bdf0      	pop	{r4, r5, r6, r7, pc}
