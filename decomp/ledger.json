@@ -101,10 +101,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task DY (C-conversion tranche 8)",
-   "date": "2026-12-15",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_dy.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 35 comparable, 0 failures, blocks 14/41 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/startup/startup_fn_081ca1ac.c",
    "symbol": "startup_fn_081ca1ac"
   },
@@ -127,12 +127,10 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task DW (C-conversion tranche 7)",
-   "date": "2026-12-15",
-   "form": "C-semantic",
-   "proof": "emulator differential (verify_dw.py): see source header",
-   "source": "src/startup/leaf_teq_itt_mov_bx__081ca424.c",
-   "symbol": "leaf_teq_itt_mov_bx__081ca424"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "CORRECTION \u2014 DEMOTE to asm (Task MM recipe-sensitivity re-certification): the standing candidate FAILS re-adjudication on the current standard route (fw_opt_driver, daemon chain, gcc13@-Os): FAIL, 1 comparable, 34 failures, blocks 1/1; first failure: case all-zero: r0 differs. The failure count reproduces the source tranche's own baseline measurement where one exists (see RESULTS-MM \u00a73). The standing does not reproduce under the current recipe and no second recipe supports it."
   },
   "caller_count": 3,
   "calls": [],
@@ -173,12 +171,10 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task DW (C-conversion tranche 7)",
-   "date": "2026-12-15",
-   "form": "C-semantic",
-   "proof": "emulator differential (verify_dw.py): see source header",
-   "source": "src/startup/leaf_teq_itt_mov_bx__081ca444.c",
-   "symbol": "leaf_teq_itt_mov_bx__081ca444"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "CORRECTION \u2014 DEMOTE to asm (Task MM recipe-sensitivity re-certification): the standing candidate FAILS re-adjudication on the current standard route (fw_opt_driver, daemon chain, gcc13@-Os): FAIL, 1 comparable, 34 failures, blocks 1/1; first failure: case all-zero: r0 differs. The failure count reproduces the source tranche's own baseline measurement where one exists (see RESULTS-MM \u00a73). The standing does not reproduce under the current recipe and no second recipe supports it."
   },
   "caller_count": 2,
   "calls": [],
@@ -219,12 +215,10 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task DY (C-conversion tranche 8)",
-   "date": "2026-12-15",
-   "form": "C-semantic",
-   "proof": "emulator differential (verify_dy.py): see source header",
-   "source": "src/startup/leaf_lsls_asr_rrx_lsl__081ca468.c",
-   "symbol": "leaf_lsls_asr_rrx_lsl__081ca468"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "CORRECTION \u2014 DEMOTE to asm (Task MM recipe-sensitivity re-certification): the standing candidate FAILS re-adjudication on the current standard route (fw_opt_driver, daemon chain, gcc13@-Os): FAIL, 31 comparable, 4 failures, blocks 1/1; first failure: case arg0=0x1: r0 differs. The failure count reproduces the source tranche's own baseline measurement where one exists (see RESULTS-MM \u00a73). The standing does not reproduce under the current recipe and no second recipe supports it."
   },
   "caller_count": 2,
   "calls": [],
@@ -1542,11 +1536,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CX",
+   "by": "Task MM",
    "coverage": "basic-block coverage 2/2 blocks over the verify_band coverage case set (51 completed runs); extended differential: 44 seeded input cases (84 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
-   "date": "2026-12-14",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 44 seeded input cases (84 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "proof": "RESTATE C-semantic WITH RECIPE BINDING (Task MM): on the current standard route (fw_opt_driver, gcc13@-Os) the record yields no comparable cases at all (no-comparable, 0 comparable, 0 failures, blocks 0/2) \u2014 the route's case generation produces nothing measurable for this entry, so the standing is neither confirmed nor contradicted by the current recipe; it rests on its era recipe alone and must be read as recipe-bound. Form unchanged.",
    "results": "decomp/cwork/results-residue2-full.json",
    "source": "src/app/081c/word_copy_loop__081cc1ca.c",
    "symbol": "word_copy_loop__081cc1ca"
@@ -2139,10 +2133,10 @@
  "0x081cc814": {
   "address": 136103956,
   "c_conversion": {
-   "by": "Task GT",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 114 comparable, 0 failures, blocks 6/8 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/081c/app_fn_081cc814.c"
   },
   "caller_count": 0,
@@ -2581,10 +2575,10 @@
  "0x081ccde0": {
   "address": 136105440,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 103 comparable, 0 failures, blocks 4/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/081c/app_fn_081ccde0.c"
   },
   "caller_count": 2,
@@ -3152,10 +3146,10 @@
  "0x081cd780": {
   "address": 136107904,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 35 comparable, 0 failures, blocks 5/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/081c/app_fn_081cd780.c"
   },
   "caller_count": 1,
@@ -3786,10 +3780,10 @@
  "0x081ce8d0": {
   "address": 136112336,
   "c_conversion": {
-   "by": "Task FS",
-   "date": "2026-12-20",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 88 comparable, 0 failures, blocks 4/5 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/081c/app_fn_081ce8d0.c"
   },
   "caller_count": 1,
@@ -4016,10 +4010,10 @@
  "0x081cebe8": {
   "address": 136113128,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 89 comparable, 0 failures, blocks 6/7 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/081c/app_fn_081cebe8.c"
   },
   "caller_count": 1,
@@ -4611,10 +4605,10 @@
  "0x081cf5a8": {
   "address": 136115624,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 38 comparable, 0 failures, blocks 3/11 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/081c/app_fn_081cf5a8.c"
   },
   "caller_count": 1,
@@ -7664,10 +7658,10 @@
  "0x081d1f6c": {
   "address": 136126316,
   "c_conversion": {
-   "by": "Task FZ",
-   "date": "2026-12-22",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 113 comparable, 0 failures, blocks 4/5 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/081d/app_fn_081d1f6c.c"
   },
   "caller_count": 1,
@@ -12314,10 +12308,11 @@
  "0x081d9a04": {
   "address": 136157700,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FV (2026-12-21): STAY asm: extended-INCONCLUSIVE \u2014 the 32-case probe PASSes but the 128-case extended differential does not confirm (candidate did not return (instruction cap or wild branch) where original completed (case 3)); unconvicted at FV"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 28 comparable, 0 failures, blocks 4/4. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 0ff834223a4f63ed7a15ac7bbcfd4a51dd714c8ffcf915389b109b61ed2244f7); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/ghidra/fn_081d9a04__081d9a04.c"
   },
   "caller_count": 2,
   "calls": [
@@ -13742,10 +13737,11 @@
  "0x081dad28": {
   "address": 136162600,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FV (2026-12-21): STAY asm: extended-INCONCLUSIVE \u2014 the 32-case probe PASSes but the 128-case extended differential does not confirm (candidate did not return (instruction cap or wild branch) where original completed (case 48)); unconvicted at FV"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 37 comparable, 0 failures, blocks 7/7. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 d5485bc55ad6ab2ad86944e9684638fd5373e3a0347501aa7a999c8e03e8f690); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_081dad28__081dad28.c"
   },
   "caller_count": 1,
   "calls": [
@@ -16092,10 +16088,11 @@
  "0x081ddb54": {
   "address": 136174420,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FV (2026-12-21): STAY asm: extended-INCONCLUSIVE \u2014 the 32-case probe PASSes but the 128-case extended differential does not confirm (candidate did not return (instruction cap or wild branch) where original completed (case 14)); unconvicted at FV"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 36 comparable, 0 failures, blocks 6/6. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 463b36f7a27389789cdde3442de7f53e603345bed1acb955d9192af3c1a5e577); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/ghidra/fn_081ddb54__081ddb54.c"
   },
   "caller_count": 2,
   "calls": [
@@ -16115,10 +16112,11 @@
  "0x081ddb8c": {
   "address": 136174476,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FV (2026-12-21): STAY asm: extended-INCONCLUSIVE \u2014 the 32-case probe PASSes but the 128-case extended differential does not confirm (candidate did not return (instruction cap or wild branch) where original completed (case 14)); unconvicted at FV"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 36 comparable, 0 failures, blocks 6/6. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 1c89cd206b50e1976513ae8fd529d51a4d7993c710efd79fba9b330f4734ebac); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/ghidra/fn_081ddb8c__081ddb8c.c"
   },
   "caller_count": 2,
   "calls": [
@@ -17959,10 +17957,10 @@
  "0x081df7a8": {
   "address": 136181672,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 80 comparable, 0 failures, blocks 11/13 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/081d/app_fn_081df7a8.c"
   },
   "caller_count": 1,
@@ -19993,11 +19991,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CX",
+   "by": "Task MM",
    "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
-   "date": "2026-12-14",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 35 comparable, 0 failures, blocks 3/4 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "results": "decomp/cwork/results-residue2-full.json",
    "source": "src/app/081e/scan_loop__081e30bc.c",
    "symbol": "scan_loop__081e30bc"
@@ -20674,10 +20672,10 @@
  "0x081e3ea0": {
   "address": 136199840,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GW)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 81 comparable, 0 failures, blocks 17/20 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/081e/app_fn_081e3ea0.c"
   },
   "caller_count": 0,
@@ -21404,10 +21402,10 @@
  "0x081e4824": {
   "address": 136202276,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GW)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 106 comparable, 0 failures, blocks 10/11 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/081e/app_fn_081e4824.c"
   },
   "caller_count": 1,
@@ -21428,10 +21426,10 @@
  "0x081e4880": {
   "address": 136202368,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GW)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 104 comparable, 0 failures, blocks 8/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/081e/app_fn_081e4880.c"
   },
   "caller_count": 1,
@@ -22835,10 +22833,10 @@
  "0x081e57f8": {
   "address": 136206328,
   "c_conversion": {
-   "by": "Task GC",
-   "date": "2026-12-22",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 79 comparable, 0 failures, blocks 6/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/081e/app_fn_081e57f8.c"
   },
   "caller_count": 1,
@@ -25191,10 +25189,10 @@
  "0x081e8b04": {
   "address": 136219396,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GW)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 79 comparable, 0 failures, blocks 4/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/081e/app_fn_081e8b04.c"
   },
   "caller_count": 1,
@@ -27235,10 +27233,10 @@
  "0x081eb5fc": {
   "address": 136230396,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 111 comparable, 0 failures, blocks 7/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/081e/app_fn_081eb5fc.c"
   },
   "caller_count": 1,
@@ -29349,10 +29347,10 @@
  "0x081ed3dc": {
   "address": 136238044,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 88 comparable, 0 failures, blocks 5/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/081e/app_fn_081ed3dc.c"
   },
   "caller_count": 1,
@@ -29374,10 +29372,10 @@
  "0x081ed47c": {
   "address": 136238204,
   "c_conversion": {
-   "by": "Task GT",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 103 comparable, 0 failures, blocks 11/13 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "size_correction": "census span 476162 -> adjudicated 110 (Task GT extent adjudication)",
    "source": "src/app/081e/app_fn_081ed47c.c"
   },
@@ -29577,10 +29575,10 @@
  "0x081ed854": {
   "address": 136239188,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 112 comparable, 0 failures, blocks 6/8 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/081e/app_fn_081ed854.c"
   },
   "caller_count": 1,
@@ -32001,10 +31999,10 @@
  "0x081f0efc": {
   "address": 136253180,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 45 comparable, 0 failures, blocks 9/10 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/081f/app_fn_081f0efc.c"
   },
   "caller_count": 1,
@@ -32955,10 +32953,10 @@
  "0x081f3004": {
   "address": 136261636,
   "c_conversion": {
-   "by": "Task GC",
-   "date": "2026-12-22",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 35 comparable, 0 failures, blocks 3/4 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/081f/app_fn_081f3004.c"
   },
   "caller_count": 0,
@@ -33972,10 +33970,10 @@
  "0x081f4bec": {
   "address": 136268780,
   "c_conversion": {
-   "by": "Task GC",
-   "date": "2026-12-22",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 113 comparable, 0 failures, blocks 4/5 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/081f/app_fn_081f4bec.c"
   },
   "caller_count": 0,
@@ -35611,10 +35609,10 @@
  "0x081f6ba6": {
   "address": 136276902,
   "c_conversion": {
-   "by": "Task FZ",
-   "date": "2026-12-22",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 37 comparable, 0 failures, blocks 6/7 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/081f/app_fn_081f6ba6.c"
   },
   "caller_count": 1,
@@ -42242,10 +42240,11 @@
  "0x081fd5b8": {
   "address": 136304056,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FX (2026-12-21): STAY asm: formed-input thin \u2014 only 2 comparable formed case(s) (below the 4-case promotion bar), zero failures, coverage 3/3"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 2 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 832acd96307c3917f2f25bc48ae105d9f80cc456d58e5dc1cf448d70256249b9); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_081fd5b8__081fd5b8.c"
   },
   "caller_count": 1,
   "calls": [
@@ -42264,10 +42263,11 @@
  "0x081fd5e8": {
   "address": 136304104,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FX (2026-12-21): STAY asm: formed-input thin \u2014 only 2 comparable formed case(s) (below the 4-case promotion bar), zero failures, coverage 2/3"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 3 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 6d770c5ed4578caa9e6706d09d3f0a7684815216cd0da291fadc8b3039e5ff8f); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_081fd5e8__081fd5e8.c"
   },
   "caller_count": 1,
   "calls": [
@@ -42285,10 +42285,11 @@
  "0x081fd60c": {
   "address": 136304140,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FX (2026-12-21): STAY asm: formed-input thin \u2014 only 2 comparable formed case(s) (below the 4-case promotion bar), zero failures, coverage 2/3"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 3 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 e979ca83275c3f39b6b55f12376a2a83dcce03dd19da89f12297373d43b92621); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_081fd60c__081fd60c.c"
   },
   "caller_count": 1,
   "calls": [
@@ -42306,10 +42307,11 @@
  "0x081fd630": {
   "address": 136304176,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FX (2026-12-21): STAY asm: formed-input thin \u2014 only 2 comparable formed case(s) (below the 4-case promotion bar), zero failures, coverage 2/3"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 3 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 1176b620d60ba9b3b4fd3cb7abcef8fbe1e73f2e85dd15209ef6b78cad625b53); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_081fd630__081fd630.c"
   },
   "caller_count": 1,
   "calls": [
@@ -42327,10 +42329,11 @@
  "0x081fd660": {
   "address": 136304224,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FX (2026-12-21): STAY asm: formed-input thin \u2014 only 2 comparable formed case(s) (below the 4-case promotion bar), zero failures, coverage 2/3"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 3 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 9379924dd6b7a2567e45595475fcca7795afa7c095f4f6ff995e3907e3fa4842); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_081fd660__081fd660.c"
   },
   "caller_count": 1,
   "calls": [
@@ -42348,10 +42351,11 @@
  "0x081fd680": {
   "address": 136304256,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FX (2026-12-21): STAY asm: formed-input thin \u2014 only 2 comparable formed case(s) (below the 4-case promotion bar), zero failures, coverage 2/3"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 3 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 1e083c21eef239a0fed53a84c56f3211c39a9278a326648760378934b5925c28); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_081fd680__081fd680.c"
   },
   "caller_count": 1,
   "calls": [
@@ -42369,10 +42373,11 @@
  "0x081fd6b0": {
   "address": 136304304,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FX (2026-12-21): STAY asm: formed-input thin \u2014 only 2 comparable formed case(s) (below the 4-case promotion bar), zero failures, coverage 2/3"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 3 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 c75154b2a39585fdfffd66306b7d989896d8dfc75a328b77ed7243e6ff28963d); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_081fd6b0__081fd6b0.c"
   },
   "caller_count": 1,
   "calls": [
@@ -42421,10 +42426,11 @@
  "0x081fd730": {
   "address": 136304432,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FX (2026-12-21): STAY asm: formed-input thin \u2014 only 2 comparable formed case(s) (below the 4-case promotion bar), zero failures, coverage 2/3"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 3 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 fcb210c502a0e83a39bcd12ba10f5b5511cba37d4366516ba9a7ae33a3f66b7a); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_081fd730__081fd730.c"
   },
   "caller_count": 1,
   "calls": [
@@ -42470,10 +42476,11 @@
  "0x081fd798": {
   "address": 136304536,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FX (2026-12-21): STAY asm: formed-input thin \u2014 only 2 comparable formed case(s) (below the 4-case promotion bar), zero failures, coverage 2/3"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 3 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 da60d06a59a285f2f63d1064d176b99f64e3679e69c0377d56b71d1c88bb6e5f); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_081fd798__081fd798.c"
   },
   "caller_count": 1,
   "calls": [
@@ -42492,10 +42499,11 @@
  "0x081fd7cc": {
   "address": 136304588,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FX (2026-12-21): STAY asm: formed-input thin \u2014 only 2 comparable formed case(s) (below the 4-case promotion bar), zero failures, coverage 2/3"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 3 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 8a8cc8edb3655e0c75dc9ef96129b17aee547bde6d99bd582380d2addd157db5); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_081fd7cc__081fd7cc.c"
   },
   "caller_count": 1,
   "calls": [
@@ -42513,10 +42521,11 @@
  "0x081fd7f8": {
   "address": 136304632,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FX (2026-12-21): STAY asm: formed-input thin \u2014 only 2 comparable formed case(s) (below the 4-case promotion bar), zero failures, coverage 2/3"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 3 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 a3824c25c167830dbc4bf63b31a35a546ccd727de063c5a5fe5bf54a7432a844); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_081fd7f8__081fd7f8.c"
   },
   "caller_count": 1,
   "calls": [
@@ -42534,10 +42543,11 @@
  "0x081fd824": {
   "address": 136304676,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FX (2026-12-21): STAY asm: formed-input thin \u2014 only 2 comparable formed case(s) (below the 4-case promotion bar), zero failures, coverage 2/3"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 3 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 ca7088d2289c64addeaeb7cc7733bc660657d8fd0ee541ceb7b329ce94448f06); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_081fd824__081fd824.c"
   },
   "caller_count": 1,
   "calls": [
@@ -42556,10 +42566,11 @@
  "0x081fd850": {
   "address": 136304720,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FX (2026-12-21): STAY asm: formed-input thin \u2014 only 2 comparable formed case(s) (below the 4-case promotion bar), zero failures, coverage 2/3"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 3 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 8357e20c9e124272e5e5476c5235724fbd77d6c31c1298b8b73001b432828428); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_081fd850__081fd850.c"
   },
   "caller_count": 1,
   "calls": [
@@ -44245,10 +44256,10 @@
  "0x081ff1f4": {
   "address": 136311284,
   "c_conversion": {
-   "by": "Task FZ",
-   "date": "2026-12-22",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 104 comparable, 0 failures, blocks 6/7 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/081f/app_fn_081ff1f4.c"
   },
   "caller_count": 1,
@@ -44560,10 +44571,10 @@
  "0x081ff7fc": {
   "address": 136312828,
   "c_conversion": {
-   "by": "Task GT",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 35 comparable, 0 failures, blocks 5/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/081f/app_fn_081ff7fc.c"
   },
   "caller_count": 1,
@@ -46869,10 +46880,10 @@
  "0x082034c8": {
   "address": 136328392,
   "c_conversion": {
-   "by": "Task GI",
-   "date": "2026-12-23",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 85 comparable, 0 failures, blocks 5/8 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0820/app_fn_082034c8.c"
   },
   "caller_count": 0,
@@ -49970,10 +49981,10 @@
  "0x082087c4": {
   "address": 136349636,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GW)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 107 comparable, 0 failures, blocks 9/10 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0820/app_fn_082087c4.c"
   },
   "caller_count": 1,
@@ -50638,10 +50649,11 @@
  "0x082094f0": {
   "address": 136353008,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FX (2026-12-21): STAY asm: tooling error during formed adjudication (ValueError: invalid literal for int() with base 16: '0x-0000002'): unconvicted, re-run owed"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 133 comparable, 0 failures, blocks 14/14. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 e3ceaf3f1c20b7a83af8b583ccecac8134892e4796a8c9eb96a12bce3564e6c8); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_082094f0__082094f0.c"
   },
   "caller_count": 1,
   "calls": [
@@ -51528,10 +51540,11 @@
  "0x0820a930": {
   "address": 136358192,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FX (2026-12-21): STAY asm: tooling error during formed adjudication (ValueError: invalid literal for int() with base 16: '0x-0000033'): unconvicted, re-run owed"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 79 comparable, 0 failures, blocks 8/8. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 92520022a92f1ec9b1c306565c6edc17c83fedcbab63282a66f9983c3a964aa7); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_0820a930__0820a930.c"
   },
   "caller_count": 1,
   "calls": [
@@ -54552,10 +54565,11 @@
  "0x0820ed80": {
   "address": 136375680,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FV (2026-12-21): STAY asm: extended-INCONCLUSIVE \u2014 the 32-case probe PASSes but the 128-case extended differential does not confirm (candidate did not return (instruction cap or wild branch) where original completed (case 60)); unconvicted at FV"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 29 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 8ea85360d5711abb66212032b670a4d5914a37cf68100aec7cd840b2912fe80f); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_0820ed80__0820ed80.c"
   },
   "caller_count": 1,
   "calls": [
@@ -56473,10 +56487,10 @@
  "0x08211fb4": {
   "address": 136388532,
   "c_conversion": {
-   "by": "Task FZ",
-   "date": "2026-12-22",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 30 comparable, 0 failures, blocks 7/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0821/app_fn_08211fb4.c"
   },
   "caller_count": 1,
@@ -56802,10 +56816,10 @@
  "0x0821265c": {
   "address": 136390236,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GW)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 104 comparable, 0 failures, blocks 7/10 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0821/app_fn_0821265c.c"
   },
   "caller_count": 0,
@@ -60257,10 +60271,11 @@
  "0x082172a4": {
   "address": 136409764,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FX (2026-12-21): STAY asm: candidate-build ceiling \u2014 the candidate references a compiler-runtime helper symbol the VMA link build does not bind (RuntimeError: undefined symbol __aeabi_f2uiz is not an ext_<addr> binding or the record's own func_ self-call; only ext_<addr> callees and the record's own func_ self-call are bound), so no candidate bytes could be built and no formed adjudication was possible: a named tooling ceiling, not a candidate defect"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 103 comparable, 0 failures, blocks 1/1. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 7671f08e3c7979dc7321a8b093b328ec6f28c0279294514ba0d3518c53e092e0); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_082172a4__082172a4.c"
   },
   "caller_count": 1,
   "calls": [
@@ -60325,10 +60340,11 @@
  "0x0821736c": {
   "address": 136409964,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FX (2026-12-21): STAY asm: candidate-build ceiling \u2014 the candidate references a compiler-runtime helper symbol the VMA link build does not bind (RuntimeError: undefined symbol __aeabi_f2uiz is not an ext_<addr> binding or the record's own func_ self-call; only ext_<addr> callees and the record's own func_ self-call are bound), so no candidate bytes could be built and no formed adjudication was possible: a named tooling ceiling, not a candidate defect"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 103 comparable, 0 failures, blocks 1/1. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 7b7aa499855335266f21fa879539507065e97c21af94751ddf3099bd78f30a31); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_0821736c__0821736c.c"
   },
   "caller_count": 1,
   "calls": [
@@ -61910,12 +61926,10 @@
  "0x082197b8": {
   "address": 136419256,
   "c_conversion": {
-   "by": "Task IG",
-   "date": "2026-12-27",
-   "form": "C-semantic",
-   "probe_semantic_build": "gcc13@-Os",
-   "proof": "PROMOTE C-semantic: standing restated under Task IG corrected source (undeclared callee thunk_FUN_08309de0 renamed to the declared ext_08309de0 at 3 call sites, plus an adjacent one-line prototype for the pre-existing unprototyped ext_08267e20() declaration, without which the file cannot compile under gcc15 at all). The correction is candidate-neutral: the corrected candidate's .text is byte-identical to the shipped candidate's under gcc13@-Os (116 B; the only object-level change is the undefined symbol's name). fw-opt cannot certify this record: the harness's entry finder refuses its Ghidra-style void entry; the fw-opt driver run directly link-refuses the shipped source (undefined symbol thunk_FUN_08309de0 is not an ext_<addr> binding) and formed-measures the corrected source FAIL (6 comparable, 1 failure 'case arg2=0x0: r0 differs', blocks 9/12, 116 B) identically under gcc13@-Os and gcc15@-Os - a formed-recipe property of this void-entry Ghidra candidate, not an effect of the correction (byte-identity above; RESULTS-IG S3 attribution). Standing restated unchanged on its Task FV std-chain proof (semantic PASS, 128-case extended PASS, blocks 12/12).",
-   "source": "src/app/0821/app_fn_082197b8.c"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "CORRECTION \u2014 DEMOTE to asm (Task MM recipe-sensitivity re-certification): the standing candidate FAILS re-adjudication on the current standard route (fw_opt_driver, daemon chain, gcc13@-Os): FAIL, 6 comparable, 1 failures, blocks 9/12; first failure: case arg2=0x0: r0 differs. The failure count reproduces the source tranche's own baseline measurement where one exists (see RESULTS-MM \u00a73). The standing does not reproduce under the current recipe and no second recipe supports it."
   },
   "caller_count": 1,
   "calls": [
@@ -62126,10 +62140,10 @@
  "0x08219c40": {
   "address": 136420416,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 35 comparable, 0 failures, blocks 5/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0821/app_fn_08219c40.c"
   },
   "caller_count": 1,
@@ -62815,10 +62829,10 @@
  "0x0821a79c": {
   "address": 136423324,
   "c_conversion": {
-   "by": "Task GC",
-   "date": "2026-12-22",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 33 comparable, 0 failures, blocks 5/7 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0821/app_fn_0821a79c.c"
   },
   "caller_count": 0,
@@ -64401,10 +64415,10 @@
  "0x0821de9c": {
   "address": 136437404,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GW)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 79 comparable, 0 failures, blocks 15/18 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0821/app_fn_0821de9c.c"
   },
   "caller_count": 0,
@@ -64603,11 +64617,11 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task AR",
+   "by": "Task MM",
    "coverage": "basic-block coverage 9/9 blocks over the verify_band coverage case set (328 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
-   "date": "2026-12-13",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 87 comparable, 0 failures, blocks 8/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "results": "decomp/cwork/results-band2.json",
    "source": "src/app/0821/app_fn_0821e264.c",
    "symbol": "app_fn_0821e264"
@@ -69726,10 +69740,10 @@
  "0x08225e0c": {
   "address": 136470028,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH RECIPE BINDING (Task MM): on the current standard route (fw_opt_driver, gcc13@-Os) the record yields no comparable cases at all (no-comparable, 0 comparable, 0 failures, blocks 0/5) \u2014 the route's case generation produces nothing measurable for this entry, so the standing is neither confirmed nor contradicted by the current recipe; it rests on its era recipe alone and must be read as recipe-bound. Form unchanged.",
    "source": "src/app/0822/app_fn_08225e0c.c"
   },
   "caller_count": 1,
@@ -70032,10 +70046,10 @@
  "0x082262b8": {
   "address": 136471224,
   "c_conversion": {
-   "by": "Task FZ",
-   "date": "2026-12-22",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 104 comparable, 0 failures, blocks 5/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0822/app_fn_082262b8.c"
   },
   "caller_count": 1,
@@ -70359,10 +70373,10 @@
  "0x08226990": {
   "address": 136472976,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 113 comparable, 0 failures, blocks 12/13 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0822/app_fn_08226990.c"
   },
   "caller_count": 1,
@@ -71577,10 +71591,10 @@
  "0x08229e0c": {
   "address": 136486412,
   "c_conversion": {
-   "by": "Task FZ",
-   "date": "2026-12-22",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 39 comparable, 0 failures, blocks 2/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0822/app_fn_08229e0c.c"
   },
   "caller_count": 1,
@@ -73007,10 +73021,10 @@
  "0x0822c2b4": {
   "address": 136495796,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 63 comparable, 0 failures, blocks 4/14 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0822/app_fn_0822c2b4.c"
   },
   "caller_count": 1,
@@ -74171,10 +74185,10 @@
  "0x08230c5e": {
   "address": 136514654,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 37 comparable, 0 failures, blocks 11/15 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0823/app_fn_08230c5e.c"
   },
   "caller_count": 1,
@@ -74521,10 +74535,11 @@
  "0x0823197c": {
   "address": 136518012,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FV (2026-12-21): STAY asm: extended-INCONCLUSIVE \u2014 the 32-case probe PASSes but the 128-case extended differential does not confirm (candidate did not return (instruction cap or wild branch) where original completed (case 8)); unconvicted at FV"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 103 comparable, 0 failures, blocks 4/4. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 00c9b0dc8923590fe506eb99f05db1038811abebdddb4438cded2b4aad89b929); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/ghidra/fn_0823197c__0823197c.c"
   },
   "caller_count": 1,
   "calls": [
@@ -74868,10 +74883,10 @@
  "0x08232fb0": {
   "address": 136523696,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GW)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 90 comparable, 0 failures, blocks 18/19 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0823/app_fn_08232fb0.c"
   },
   "caller_count": 0,
@@ -75379,10 +75394,10 @@
  "0x082337e4": {
   "address": 136525796,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GW)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 115 comparable, 0 failures, blocks 17/22 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0823/app_fn_082337e4.c"
   },
   "caller_count": 0,
@@ -77385,10 +77400,11 @@
  "0x08235f54": {
   "address": 136535892,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: thin (formed chain) \u2014 only 2 comparable formed case(s), below the 4-case promotion bar"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 2 comparable, 0 failures, blocks 5/5. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 1860d257636da4101fc7619afa28e625ae4909cbe8e658d932534ecdc53705d7); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fp-band1/sim/fn_08235f54__08235f54.c"
   },
   "caller_count": 1,
   "calls": [
@@ -78422,10 +78438,10 @@
  "0x082375c4": {
   "address": 136541636,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 44 comparable, 0 failures, blocks 6/8 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0823/app_fn_082375c4.c"
   },
   "caller_count": 1,
@@ -78979,10 +78995,10 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task AE2",
-   "date": "2026-12-13",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-byte",
-   "proof": "byte-identical: clang-sys@-Os, clang-sys@-O2, clang-sys@-O1, llvm-et@-Os, llvm-et@-O2, llvm-et@-O1",
+   "proof": "RESTATE C-byte WITH RECIPE BINDING (Task MM): this standing is valid only under its recorded configs (byte-identical: clang-sys@-Os/-O2/-O1, llvm-et@-Os/-O2/-O1, per the standing proof). Re-certification on the current route: the recorded build llvm-et@-Os cannot be built through the route (its clang rejects the chain's GCC-only flag '-fno-isolate-erroneous-paths-dereference' at the baseline compile \u2014 reproduces Task MF's recorded error exactly), and under the standard build gcc13@-Os the candidate measures FAIL (1 comparable, 27 failures, blocks 1/1). The C-byte claim under its named configs is unrefuted \u2014 no current route can execute those configs through the formed chain \u2014 but no re-certification under any other recipe exists or should be inferred. Form unchanged.",
    "results": "decomp/cwork/results-bulk.json",
    "source": "src/app/0823/field_shuffle__08238184.c",
    "symbol": "field_shuffle__08238184"
@@ -89679,10 +89695,11 @@
  "0x08245498": {
   "address": 136598680,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FV (2026-12-21): STAY asm: extended-INCONCLUSIVE \u2014 the 32-case probe PASSes but the 128-case extended differential does not confirm (candidate did not return (instruction cap or wild branch) where original completed (case 3)); unconvicted at FV"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 28 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 fb56f09c27c04cac1726105c473d4a20dc3a751872dfe39ee938a9f96018622b); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/ghidra/fn_08245498__08245498.c"
   },
   "caller_count": 1,
   "calls": [
@@ -92825,10 +92842,10 @@
  "0x08249ea0": {
   "address": 136617632,
   "c_conversion": {
-   "by": "Task FZ",
-   "date": "2026-12-22",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 122 comparable, 0 failures, blocks 5/7 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0824/app_fn_08249ea0.c"
   },
   "caller_count": 0,
@@ -96603,10 +96620,10 @@
  "0x08251738": {
   "address": 136648504,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GW)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 37 comparable, 0 failures, blocks 17/19 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0825/app_fn_08251738.c"
   },
   "caller_count": 1,
@@ -103270,10 +103287,11 @@
  "0x08259e30": {
   "address": 136683056,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FV (2026-12-21): STAY asm: extended-INCONCLUSIVE \u2014 the 32-case probe PASSes but the 128-case extended differential does not confirm (candidate did not return (instruction cap or wild branch) where original completed (case 84)); unconvicted at FV"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 131 comparable, 0 failures, blocks 7/7. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 c1bd7e792ae356a6c004b976ced6da5bd6a96e033f66ead70467d8169c46eb70); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_08259e30__08259e30.c"
   },
   "caller_count": 0,
   "calls": [
@@ -103294,10 +103312,11 @@
  "0x08259e98": {
   "address": 136683160,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FV (2026-12-21): STAY asm: extended-INCONCLUSIVE \u2014 the 32-case probe PASSes but the 128-case extended differential does not confirm (candidate did not return (instruction cap or wild branch) where original completed (case 64)); unconvicted at FV"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 132 comparable, 0 failures, blocks 7/7. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 9d33017c52be7b68b2a659c39019da408f017b3754564b64ad99535fde62f94c); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_08259e98__08259e98.c"
   },
   "caller_count": 0,
   "calls": [
@@ -103588,10 +103607,10 @@
  "0x0825a42c": {
   "address": 136684588,
   "c_conversion": {
-   "by": "Task FZ",
-   "date": "2026-12-22",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 104 comparable, 0 failures, blocks 2/3 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0825/app_fn_0825a42c.c"
   },
   "caller_count": 0,
@@ -105353,10 +105372,11 @@
  "0x0825bf00": {
   "address": 136691456,
   "c_conversion": {
-   "by": "Task GX",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: divergence CONVICTED (Task GX) \u2014 undeclared-callee asymmetry (compare-environment): under the declared model (all out-of-span direct call targets abstracted identically on both sides, frame relativized; daemon semantic check) the record PASSes 128 cases; coverage 5/13 under the flat case set, so it stays as a coverage-partial under the declared model. In the formed run the original executed real in-image callee code while the candidate took the harness stub (the Task GU \u00a74 shape)"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 104 comparable, 0 failures, blocks 13/13. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 d065fa3ad1237dd76e03fc6bd8a150332bb33f317cfda2d6f643fdd2821aa8fb); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fp-band1/sim/fn_0825bf00__0825bf00.c"
   },
   "caller_count": 1,
   "calls": [
@@ -105685,15 +105705,10 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CX",
-   "coverage": "basic-block coverage 5/5 blocks over the verify_band coverage case set plus directed a0==a1==0 cases (144 completed runs); the previously uncovered return-3 block 0x0825c4d0 is exercised by the directed cases",
-   "date": "2026-12-14",
-   "form": "C-semantic",
-   "note": "Supersedes the Task CV asm record: the hold was coverage-only (uncovered return-3 block 0x0825c4d0); the CX directed a0==a1==0 cases exercise it and the differential passes there.",
-   "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical; directed re-run: 16 directed a0==a1==0 cases: registers + non-stack memory writes identical",
-   "results": "decomp/cwork/adjudication-cx-0825c4bc.json",
-   "source": "src/app/0825/leaf_orrs_b_cbz_clz__0825c4bc.c",
-   "symbol": "leaf_orrs_b_cbz_clz__0825c4bc"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "CORRECTION \u2014 DEMOTE to asm (Task MM recipe-sensitivity re-certification): the standing candidate FAILS re-adjudication on the current standard route (fw_opt_driver, daemon chain, gcc13@-Os): FAIL, 34 comparable, 1 failures, blocks 4/5; first failure: case arg1=0x0: r0 differs. The failure count reproduces the source tranche's own baseline measurement where one exists (see RESULTS-MM \u00a73). The standing does not reproduce under the current recipe and no second recipe supports it."
   },
   "caller_count": 1,
   "calls": [],
@@ -105913,10 +105928,10 @@
  "0x0825c6e8": {
   "address": 136693480,
   "c_conversion": {
-   "by": "Task FZ",
-   "date": "2026-12-22",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 104 comparable, 0 failures, blocks 5/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0825/app_fn_0825c6e8.c"
   },
   "caller_count": 1,
@@ -106019,10 +106034,10 @@
  "0x0825c84c": {
   "address": 136693836,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GW)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 109 comparable, 0 failures, blocks 6/15 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0825/app_fn_0825c84c.c"
   },
   "caller_count": 0,
@@ -107357,10 +107372,10 @@
  "0x0825e3fc": {
   "address": 136700924,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GW)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 115 comparable, 0 failures, blocks 23/26 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "size_correction": "census span 212 -> adjudicated 220 (Task GW extent adjudication)",
    "source": "src/app/0825/app_fn_0825e3fc.c"
   },
@@ -109046,10 +109061,10 @@
  "0x0825fa8c": {
   "address": 136706700,
   "c_conversion": {
-   "by": "Task FZ",
-   "date": "2026-12-22",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 126 comparable, 0 failures, blocks 5/10 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0825/app_fn_0825fa8c.c"
   },
   "caller_count": 1,
@@ -109072,10 +109087,10 @@
  "0x0825fb04": {
   "address": 136706820,
   "c_conversion": {
-   "by": "Task FZ",
-   "date": "2026-12-22",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 139 comparable, 0 failures, blocks 5/14 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0825/app_fn_0825fb04.c"
   },
   "caller_count": 0,
@@ -109175,10 +109190,10 @@
  "0x0825fccc": {
   "address": 136707276,
   "c_conversion": {
-   "by": "Task FZ",
-   "date": "2026-12-22",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 126 comparable, 0 failures, blocks 4/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0825/app_fn_0825fccc.c"
   },
   "caller_count": 1,
@@ -109201,10 +109216,10 @@
  "0x0825fd34": {
   "address": 136707380,
   "c_conversion": {
-   "by": "Task FZ",
-   "date": "2026-12-22",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 126 comparable, 0 failures, blocks 4/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0825/app_fn_0825fd34.c"
   },
   "caller_count": 1,
@@ -112780,10 +112795,10 @@
  "0x08264730": {
   "address": 136726320,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GW)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 88 comparable, 0 failures, blocks 8/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0826/app_fn_08264730.c"
   },
   "caller_count": 0,
@@ -112807,10 +112822,10 @@
  "0x082647b4": {
   "address": 136726452,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GW)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 80 comparable, 0 failures, blocks 6/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0826/app_fn_082647b4.c"
   },
   "caller_count": 0,
@@ -112867,10 +112882,10 @@
  "0x08264aa8": {
   "address": 136727208,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GW)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 89 comparable, 0 failures, blocks 11/14 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0826/app_fn_08264aa8.c"
   },
   "caller_count": 0,
@@ -114048,10 +114063,10 @@
  "0x082659d4": {
   "address": 136731092,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 107 comparable, 0 failures, blocks 12/15 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0826/app_fn_082659d4.c"
   },
   "caller_count": 0,
@@ -114553,10 +114568,10 @@
  "0x08266178": {
   "address": 136733048,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 92 comparable, 0 failures, blocks 3/16 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0826/app_fn_08266178.c"
   },
   "caller_count": 0,
@@ -115717,10 +115732,11 @@
  "0x08267818": {
   "address": 136738840,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FV (2026-12-21): STAY asm: extended-INCONCLUSIVE \u2014 the 32-case probe PASSes but the 128-case extended differential does not confirm (candidate did not return (instruction cap or wild branch) where original completed (case 54)); unconvicted at FV"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 35 comparable, 0 failures, blocks 6/6. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 bf1d4c7bb831ab757d90d640b3618df1252338aad72dcd5ada552ee6e10df1ba); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_08267818__08267818.c"
   },
   "caller_count": 1,
   "calls": [
@@ -117692,10 +117708,11 @@
  "0x0826be34": {
   "address": 136756788,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FV (2026-12-21): STAY asm: extended-INCONCLUSIVE \u2014 the 32-case probe PASSes but the 128-case extended differential does not confirm (candidate did not return (instruction cap or wild branch) where original completed (case 3)); unconvicted at FV"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 28 comparable, 0 failures, blocks 4/4. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 672162a7c09e3235e6b4277dd9689034492bc4fc2db093a529b5d4dfe9ec531b); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/ghidra/fn_0826be34__0826be34.c"
   },
   "caller_count": 1,
   "calls": [
@@ -122788,11 +122805,11 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task AR",
+   "by": "Task MM",
    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (328 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
-   "date": "2026-12-13",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 53 comparable, 0 failures, blocks 2/3 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "results": "decomp/cwork/results-band2.json",
    "source": "src/app/0827/app_fn_08274ef8.c",
    "symbol": "app_fn_08274ef8"
@@ -127120,10 +127137,10 @@
  "0x08279d94": {
   "address": 136813972,
   "c_conversion": {
-   "by": "Task GC",
-   "date": "2026-12-22",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 31 comparable, 0 failures, blocks 8/13 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0827/app_fn_08279d94.c"
   },
   "caller_count": 0,
@@ -129979,10 +129996,10 @@
  "0x0827d2b4": {
   "address": 136827572,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 37 comparable, 0 failures, blocks 11/16 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0827/app_fn_0827d2b4.c"
   },
   "caller_count": 1,
@@ -130324,10 +130341,10 @@
  "0x0827db50": {
   "address": 136829776,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 37 comparable, 0 failures, blocks 7/11 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0827/app_fn_0827db50.c"
   },
   "caller_count": 1,
@@ -130442,10 +130459,11 @@
  "0x0827dd3e": {
   "address": 136830270,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FV (2026-12-21): STAY asm: extended-INCONCLUSIVE \u2014 the 32-case probe PASSes but the 128-case extended differential does not confirm (candidate did not return (instruction cap or wild branch) where original completed (case 49)); unconvicted at FV"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 29 comparable, 0 failures, blocks 5/5. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 4600b72c32e6d1d42b7ce13f93ba5a0ce5e5e6d0a49c2184acb22079b11debd4); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_0827dd3e__0827dd3e.c"
   },
   "caller_count": 1,
   "calls": [
@@ -132220,10 +132238,10 @@
  "0x08281c98": {
   "address": 136846488,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 38 comparable, 0 failures, blocks 7/8 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0828/app_fn_08281c98.c"
   },
   "caller_count": 1,
@@ -132260,10 +132278,10 @@
  "0x08281cfc": {
   "address": 136846588,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GW)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 39 comparable, 0 failures, blocks 7/10 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0828/app_fn_08281cfc.c"
   },
   "caller_count": 1,
@@ -137358,10 +137376,11 @@
  "0x08288188": {
   "address": 136872328,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FV (2026-12-21): STAY asm: extended-INCONCLUSIVE \u2014 the 32-case probe PASSes but the 128-case extended differential does not confirm (candidate did not return (instruction cap or wild branch) where original completed (case 3)); unconvicted at FV"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 28 comparable, 0 failures, blocks 5/5. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 c6fc5fc9ab3acca3a275a3759ea679ceb06d2ba9448ba0c32e26bda7865c892c); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/ghidra/fn_08288188__08288188.c"
   },
   "caller_count": 1,
   "calls": [
@@ -139608,11 +139627,11 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task AR",
+   "by": "Task MM",
    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (328 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
-   "date": "2026-12-13",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 112 comparable, 0 failures, blocks 2/3 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "results": "decomp/cwork/results-band2.json",
    "source": "src/app/0828/app_fn_0828b074.c",
    "symbol": "app_fn_0828b074"
@@ -140800,10 +140819,10 @@
  "0x0828bdfc": {
   "address": 136887804,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 2 comparable, 0 failures, blocks 3/5 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0828/app_fn_0828bdfc.c"
   },
   "caller_count": 1,
@@ -141862,10 +141881,10 @@
  "0x0828cc18": {
   "address": 136891416,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GW)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 89 comparable, 0 failures, blocks 14/16 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0828/app_fn_0828cc18.c"
   },
   "caller_count": 1,
@@ -143986,10 +144005,11 @@
  "0x0828f1a8": {
   "address": 136901032,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FX (2026-12-21): STAY asm: formed-input thin \u2014 only 2 comparable formed case(s) (below the 4-case promotion bar), zero failures, coverage 4/6"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 4 comparable, 0 failures, blocks 6/6. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 f1860001834280dce85b9542058632097ebfdf5628e8efd0a551fd4d4d888680); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_0828f1a8__0828f1a8.c"
   },
   "caller_count": 1,
   "calls": [
@@ -146601,10 +146621,11 @@
  "0x08294370": {
   "address": 136921968,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FX (2026-12-21): STAY asm: formed-input thin \u2014 only 1 comparable formed case(s) (below the 4-case promotion bar), zero failures, coverage 5/6"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 2 comparable, 0 failures, blocks 6/6. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 71ce2507de76eae8ccf28f4ae59c2a56c3def437c87e394f66299913b7a8b0c1); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_08294370__08294370.c"
   },
   "caller_count": 1,
   "calls": [
@@ -153404,10 +153425,10 @@
  "0x0829bbf4": {
   "address": 136952820,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 73 comparable, 0 failures, blocks 7/19 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0829/app_fn_0829bbf4.c"
   },
   "caller_count": 0,
@@ -156531,10 +156552,10 @@
  "0x082a0080": {
   "address": 136970368,
   "c_conversion": {
-   "by": "Task GC",
-   "date": "2026-12-22",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 89 comparable, 0 failures, blocks 9/10 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/082a/app_fn_082a0080.c"
   },
   "caller_count": 0,
@@ -156557,10 +156578,10 @@
  "0x082a00dc": {
   "address": 136970460,
   "c_conversion": {
-   "by": "Task GC",
-   "date": "2026-12-22",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 89 comparable, 0 failures, blocks 7/8 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/082a/app_fn_082a00dc.c"
   },
   "caller_count": 0,
@@ -156605,10 +156626,10 @@
  "0x082a0158": {
   "address": 136970584,
   "c_conversion": {
-   "by": "Task GC",
-   "date": "2026-12-22",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 88 comparable, 0 failures, blocks 8/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/082a/app_fn_082a0158.c"
   },
   "caller_count": 0,
@@ -157622,10 +157643,10 @@
  "0x082a12b4": {
   "address": 136975028,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GW)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 31 comparable, 0 failures, blocks 14/15 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/082a/app_fn_082a12b4.c"
   },
   "caller_count": 0,
@@ -159678,10 +159699,10 @@
  "0x082a31c0": {
   "address": 136982976,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 116 comparable, 0 failures, blocks 24/26 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/082a/app_fn_082a31c0.c"
   },
   "caller_count": 1,
@@ -164298,10 +164319,10 @@
  "0x082a8d18": {
   "address": 137006360,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 44 comparable, 0 failures, blocks 9/10 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/082a/app_fn_082a8d18.c"
   },
   "caller_count": 1,
@@ -167873,10 +167894,10 @@
  "0x082ae4fc": {
   "address": 137028860,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 86 comparable, 0 failures, blocks 8/15 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/082a/app_fn_082ae4fc.c"
   },
   "caller_count": 1,
@@ -171247,10 +171268,10 @@
  "0x082b2a1c": {
   "address": 137046556,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 36 comparable, 0 failures, blocks 6/7 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/082b/app_fn_082b2a1c.c"
   },
   "caller_count": 1,
@@ -171431,10 +171452,11 @@
  "0x082b2cc0": {
   "address": 137047232,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FV (2026-12-21): STAY asm: extended-INCONCLUSIVE \u2014 the 32-case probe PASSes but the 128-case extended differential does not confirm (candidate did not return (instruction cap or wild branch) where original completed (case 32)); unconvicted at FV"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 35 comparable, 0 failures, blocks 8/8. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 3cd43c21d3812e0442adb5a47b539b328744ef8b064b0033bfe485762086790f); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_082b2cc0__082b2cc0.c"
   },
   "caller_count": 1,
   "calls": [
@@ -174862,10 +174884,10 @@
  "0x082b7a00": {
   "address": 137067008,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 53 comparable, 0 failures, blocks 6/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/082b/app_fn_082b7a00.c"
   },
   "caller_count": 1,
@@ -176585,11 +176607,10 @@
  "0x082ba358": {
   "address": 137077592,
   "c_conversion": {
-   "by": "Task GZ",
-   "date": "2026-12-26",
-   "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (Task GZ): unit 0x082ba358+298 adjudicated at the extent-oracle span (298 B; oracle confidence moderate) on the wired chain (formed, GC fix set): 88 comparable cases, block coverage 30/30, zero failures. The head row promotes on this proof.",
-   "source": "src/app/082b/app_fn_082ba358.c"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "CORRECTION \u2014 DEMOTE to asm (Task MM recipe-sensitivity re-certification): the standing candidate FAILS re-adjudication on the current standard route (fw_opt_driver, daemon chain, gcc13@-Os): FAIL, 3 comparable, 74 failures, blocks 13/28; first failure: case count2: r0 differs. The failure count reproduces the source tranche's own baseline measurement where one exists (see RESULTS-MM \u00a73). The standing does not reproduce under the current recipe and no second recipe supports it."
   },
   "caller_count": 0,
   "calls": [
@@ -177768,10 +177789,10 @@
  "0x082bbfec": {
   "address": 137084908,
   "c_conversion": {
-   "by": "Task GC",
-   "date": "2026-12-22",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 39 comparable, 0 failures, blocks 4/5 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/082b/app_fn_082bbfec.c"
   },
   "caller_count": 0,
@@ -181336,10 +181357,11 @@
  "0x082c2dd0": {
   "address": 137113040,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FV (2026-12-21): STAY asm: extended-INCONCLUSIVE \u2014 the 32-case probe PASSes but the 128-case extended differential does not confirm (candidate did not return (instruction cap or wild branch) where original completed (case 56)); unconvicted at FV"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 47 comparable, 0 failures, blocks 6/6. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 40ed9a467bfd358e8989b49edb955756d3b733c84bd8bca5577bbb89aa39701e); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_082c2dd0__082c2dd0.c"
   },
   "caller_count": 1,
   "calls": [
@@ -181426,10 +181448,11 @@
  "0x082c2f50": {
   "address": 137113424,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FV (2026-12-21): STAY asm: extended-INCONCLUSIVE \u2014 the 32-case probe PASSes but the 128-case extended differential does not confirm (candidate did not return (instruction cap or wild branch) where original completed (case 56)); unconvicted at FV"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 47 comparable, 0 failures, blocks 6/6. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 9300069da225f8e88194ff85e1f997bc97230cc01510476ba34d5ff2cac5f36b); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_082c2f50__082c2f50.c"
   },
   "caller_count": 1,
   "calls": [
@@ -182531,10 +182554,10 @@
  "0x082c52ec": {
   "address": 137122540,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GW)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 97 comparable, 0 failures, blocks 16/17 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/082c/app_fn_082c52ec.c"
   },
   "caller_count": 0,
@@ -182590,10 +182613,10 @@
  "0x082c5460": {
   "address": 137122912,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GW)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 88 comparable, 0 failures, blocks 12/13 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/082c/app_fn_082c5460.c"
   },
   "caller_count": 0,
@@ -184910,10 +184933,11 @@
  "0x082cc0ba": {
   "address": 137150650,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FV (2026-12-21): STAY asm: extended-INCONCLUSIVE \u2014 the 32-case probe PASSes but the 128-case extended differential does not confirm (candidate did not return (instruction cap or wild branch) where original completed (case 68)); unconvicted at FV"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 38 comparable, 0 failures, blocks 6/6. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 db0f5e2091aaefe6e439a2ff74ff4a1a606509e71735f031efd49a07d636b92c); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_082cc0ba__082cc0ba.c"
   },
   "caller_count": 1,
   "calls": [
@@ -185773,10 +185797,10 @@
  "0x082ce68c": {
   "address": 137160332,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GW)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 48 comparable, 0 failures, blocks 20/21 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/082c/app_fn_082ce68c.c"
   },
   "caller_count": 0,
@@ -188964,11 +188988,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CX",
+   "by": "Task MM",
    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
-   "date": "2026-12-14",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 31 comparable, 0 failures, blocks 2/3 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "results": "decomp/cwork/results-residue2-full.json",
    "source": "src/bt/dm2l/dm2l_core/leaf_ldrh_add_ldrb_cbnz__082d259e.c",
    "symbol": "leaf_ldrh_add_ldrb_cbnz__082d259e"
@@ -189617,10 +189641,11 @@
  "0x082d2e18": {
   "address": 137178648,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FV (2026-12-21): STAY asm: extended-INCONCLUSIVE \u2014 the 32-case probe PASSes but the 128-case extended differential does not confirm (candidate did not return (instruction cap or wild branch) where original completed (case 3)); unconvicted at FV"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 79 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 084299587fb8e0f0641da05a8321b0b7a111a2eb25b07f442c9e47b8b2b766f5); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/ghidra/fn_082d2e18__082d2e18.c"
   },
   "caller_count": 1,
   "calls": [
@@ -189639,10 +189664,11 @@
  "0x082d2e3c": {
   "address": 137178684,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FV (2026-12-21): STAY asm: extended-INCONCLUSIVE \u2014 the 32-case probe PASSes but the 128-case extended differential does not confirm (candidate did not return (instruction cap or wild branch) where original completed (case 2)); unconvicted at FV"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 79 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 119c1e8a58291275521bd41fbe77d0a81a5875ff49569be4f022cff8bfe0d531); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/ghidra/fn_082d2e3c__082d2e3c.c"
   },
   "caller_count": 1,
   "calls": [
@@ -189706,10 +189732,10 @@
  "0x082d2f44": {
   "address": 137178948,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 58 comparable, 0 failures, blocks 2/3 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/082d/app_fn_082d2f44.c"
   },
   "caller_count": 1,
@@ -189730,11 +189756,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task DM",
+   "by": "Task MM",
    "coverage": "basic-block coverage 6/6 blocks (2 completed coverage runs, directed cases included)",
-   "date": "2026-12-15",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "Promoted under the relaxed standard on the directed valid-object corpus: 5/5 directed list cases PASS (match-first, match-second, no-match, zero-key, empty list), block coverage 6/6 including the directed runs; the std families contributed only 1-2 comparable cases because the original faults on garbage list pointers by design.",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 1 comparable, 0 failures, blocks 4/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "results": "decomp/cwork/adjudication-dm-batch.json",
    "source": "src/bt/dm2l/dm2l_core/scan_loop__082d2f80.c",
    "symbol": "scan_loop__082d2f80"
@@ -190008,11 +190034,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task DM",
+   "by": "Task MM",
    "coverage": "basic-block coverage 6/6 blocks (2 completed coverage runs, directed cases included)",
-   "date": "2026-12-15",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "Promoted under the relaxed standard on the directed valid-object corpus: 5/5 directed list cases PASS (match-first, match-second, no-match, zero-key, empty list), block coverage 6/6 including the directed runs; the std families contributed only 1-2 comparable cases because the original faults on garbage list pointers by design.",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 1 comparable, 0 failures, blocks 4/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "results": "decomp/cwork/adjudication-dm-batch.json",
    "source": "src/bt/dm2l/dm2l_core/scan_loop__082d32a0.c",
    "symbol": "scan_loop__082d32a0"
@@ -192910,10 +192936,10 @@
  "0x082d6580": {
   "address": 137192832,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GW)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 36 comparable, 0 failures, blocks 5/7 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/082d/app_fn_082d6580.c"
   },
   "caller_count": 1,
@@ -193563,10 +193589,10 @@
  "0x082d93dc": {
   "address": 137204700,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 132 comparable, 0 failures, blocks 8/10 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/082d/app_fn_082d93dc.c"
   },
   "caller_count": 0,
@@ -195183,10 +195209,10 @@
  "0x082de080": {
   "address": 137224320,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 89 comparable, 0 failures, blocks 3/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/082d/app_fn_082de080.c"
   },
   "caller_count": 0,
@@ -198008,10 +198034,10 @@
  "0x082e4274": {
   "address": 137249396,
   "c_conversion": {
-   "by": "Task GT",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 43 comparable, 0 failures, blocks 4/5 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "size_correction": "census span 153110 -> adjudicated 62 (Task GT extent adjudication)",
    "source": "src/app/082e/app_fn_082e4274.c"
   },
@@ -200023,10 +200049,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task EI (C-conversion tranche 15)",
-   "date": "2026-12-16",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ei.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 57 comparable, 0 failures, blocks 4/17 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/bt/lc/lc_fn_082e87dc.c",
    "symbol": "lc_fn_082e87dc"
   },
@@ -201877,10 +201903,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task FA",
-   "date": "2026-12-18",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 58 comparable, 0 failures, blocks 6/49 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/bt/lc/lc_fn_082f1c7c.c",
    "symbol": "lc_fn_082f1c7c"
   },
@@ -202243,10 +202269,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task EC (C-conversion tranche 11)",
-   "date": "2026-12-15",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ec.py): see source header",
+   "proof": "RESTATE C-semantic WITH RECIPE BINDING (Task MM): on the current standard route (fw_opt_driver, gcc13@-Os) the record yields no comparable cases at all (no-comparable, 0 comparable, 0 failures, blocks 0/47) \u2014 the route's case generation produces nothing measurable for this entry, so the standing is neither confirmed nor contradicted by the current recipe; it rests on its era recipe alone and must be read as recipe-bound. Form unchanged.",
    "source": "src/bt/lc/lc_fn_082f50a0.c",
    "symbol": "lc_fn_082f50a0"
   },
@@ -203025,10 +203051,10 @@
  "0x082f91f0": {
   "address": 137335280,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 42 comparable, 0 failures, blocks 2/4 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/082f/app_fn_082f91f0.c"
   },
   "caller_count": 1,
@@ -204426,10 +204452,10 @@
  "0x082fd8c8": {
   "address": 137353416,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "RESTATE C-semantic WITH RECIPE BINDING (Task MM): on the current standard route (fw_opt_driver, gcc13@-Os) the record yields no comparable cases at all (no-comparable, 0 comparable, 0 failures, blocks 0/7) \u2014 the route's case generation produces nothing measurable for this entry, so the standing is neither confirmed nor contradicted by the current recipe; it rests on its era recipe alone and must be read as recipe-bound. Form unchanged.",
    "source": "src/app/082f/app_fn_082fd8c8.c"
   },
   "caller_count": 1,
@@ -206246,10 +206272,10 @@
  "0x083056c4": {
   "address": 137385668,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 7 comparable, 0 failures, blocks 6/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0830/app_fn_083056c4.c"
   },
   "caller_count": 1,
@@ -207627,10 +207653,10 @@
  "0x0830816a": {
   "address": 137396586,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 45 comparable, 0 failures, blocks 11/13 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0830/app_fn_0830816a.c"
   },
   "caller_count": 1,
@@ -243671,10 +243697,10 @@
  "0x0833a39c": {
   "address": 137601948,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 8 comparable, 0 failures, blocks 13/16 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0833/app_fn_0833a39c.c"
   },
   "caller_count": 1,
@@ -243757,10 +243783,10 @@
  "0x0833a4c8": {
   "address": 137602248,
   "c_conversion": {
-   "by": "Task GT",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 35 comparable, 0 failures, blocks 5/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0833/app_fn_0833a4c8.c"
   },
   "caller_count": 0,
@@ -245283,10 +245309,10 @@
  "0x0833ca10": {
   "address": 137611792,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 56 comparable, 0 failures, blocks 15/16 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0833/app_fn_0833ca10.c"
   },
   "caller_count": 0,
@@ -251917,10 +251943,10 @@
  "0x083430a4": {
   "address": 137638052,
   "c_conversion": {
-   "by": "Task GE",
-   "date": "2026-12-23",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 44 comparable, 0 failures, blocks 7/8 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0834/app_fn_083430a4.c"
   },
   "caller_count": 0,
@@ -252152,10 +252178,11 @@
  "0x08343218": {
   "address": 137638424,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FX (2026-12-21): STAY asm: candidate-build ceiling \u2014 the candidate references a compiler-runtime helper symbol the VMA link build does not bind (RuntimeError: undefined symbol __aeabi_f2uiz is not an ext_<addr> binding or the record's own func_ self-call; only ext_<addr> callees and the record's own func_ self-call are bound), so no candidate bytes could be built and no formed adjudication was possible: a named tooling ceiling, not a candidate defect"
+   "by": "Task MM",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 35 comparable, 0 failures, blocks 1/1. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 8ca55bc735027c09078c6d07329e6b643ea31266902fcccf4b952f56e8966bab); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task.",
+   "source": "cwork/fv/cand/sim/fn_08343218__08343218.c"
   },
   "caller_count": 1,
   "calls": [
@@ -252226,10 +252253,10 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task DZ (C-conversion tranche 9)",
-   "date": "2026-12-15",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_dz.py): see source header",
+   "proof": "RESTATE C-semantic WITH RECIPE BINDING (Task MM): on the current standard route (fw_opt_driver, gcc13@-Os) the record yields no comparable cases at all (no-comparable, 0 comparable, 0 failures, blocks 0/4) \u2014 the route's case generation produces nothing measurable for this entry, so the standing is neither confirmed nor contradicted by the current recipe; it rests on its era recipe alone and must be read as recipe-bound. Form unchanged.",
    "source": "src/bt/lc/scan_loop__0834328e.c",
    "symbol": "scan_loop__0834328e"
   },
@@ -255556,10 +255583,10 @@
  "0x08346e74": {
   "address": 137653876,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GW)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 38 comparable, 0 failures, blocks 8/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0834/app_fn_08346e74.c"
   },
   "caller_count": 2,
@@ -257766,10 +257793,10 @@
  "0x0834b914": {
   "address": 137672980,
   "c_conversion": {
-   "by": "Task GC",
-   "date": "2026-12-22",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 37 comparable, 0 failures, blocks 5/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0834/app_fn_0834b914.c"
   },
   "caller_count": 1,
@@ -258527,10 +258554,10 @@
  "0x0834ec1c": {
   "address": 137686044,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 47 comparable, 0 failures, blocks 3/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0834/app_fn_0834ec1c.c"
   },
   "caller_count": 1,
@@ -258717,10 +258744,10 @@
  "0x0834f110": {
   "address": 137687312,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 7 comparable, 0 failures, blocks 6/10 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0834/app_fn_0834f110.c"
   },
   "caller_count": 1,
@@ -258899,10 +258926,10 @@
  "0x0834fa9a": {
   "address": 137689754,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 30 comparable, 0 failures, blocks 3/5 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0834/app_fn_0834fa9a.c"
   },
   "caller_count": 2,
@@ -261552,10 +261579,10 @@
  "0x08355290": {
   "address": 137712272,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 114 comparable, 0 failures, blocks 5/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0835/app_fn_08355290.c"
   },
   "caller_count": 0,
@@ -261579,10 +261606,10 @@
  "0x08355330": {
   "address": 137712432,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 114 comparable, 0 failures, blocks 5/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0835/app_fn_08355330.c"
   },
   "caller_count": 0,
@@ -262362,10 +262389,10 @@
  "0x083570dc": {
   "address": 137720028,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GW)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 55 comparable, 0 failures, blocks 16/18 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0835/app_fn_083570dc.c"
   },
   "caller_count": 0,
@@ -263655,10 +263682,10 @@
  "0x083599e0": {
   "address": 137730528,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 38 comparable, 0 failures, blocks 11/12 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0835/app_fn_083599e0.c"
   },
   "caller_count": 1,
@@ -264164,10 +264191,10 @@
  "0x0835b230": {
   "address": 137736752,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 37 comparable, 0 failures, blocks 6/10 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0835/app_fn_0835b230.c"
   },
   "caller_count": 1,
@@ -264383,10 +264410,10 @@
  "0x0835b754": {
   "address": 137738068,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 72 comparable, 0 failures, blocks 13/15 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0835/app_fn_0835b754.c"
   },
   "caller_count": 1,
@@ -266554,10 +266581,10 @@
  "0x0835f188": {
   "address": 137752968,
   "c_conversion": {
-   "by": "Task FZ",
-   "date": "2026-12-22",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 43 comparable, 0 failures, blocks 6/7 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0835/app_fn_0835f188.c"
   },
   "caller_count": 1,
@@ -267277,10 +267304,10 @@
  "0x083602b0": {
   "address": 137757360,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 58 comparable, 0 failures, blocks 3/5 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0836/app_fn_083602b0.c"
   },
   "caller_count": 0,
@@ -267493,10 +267520,10 @@
  "0x08360b04": {
   "address": 137759492,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 20 comparable, 0 failures, blocks 16/17 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0836/app_fn_08360b04.c"
   },
   "caller_count": 0,
@@ -269396,10 +269423,10 @@
  "0x08362654": {
   "address": 137766484,
   "c_conversion": {
-   "by": "Task GW",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GW)",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 36 comparable, 0 failures, blocks 4/5 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0836/app_fn_08362654.c"
   },
   "caller_count": 1,
@@ -270152,10 +270179,10 @@
  "0x083633b4": {
   "address": 137769908,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 28 comparable, 0 failures, blocks 9/11 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0836/app_fn_083633b4.c"
   },
   "caller_count": 1,
@@ -271174,10 +271201,10 @@
  "0x0836457c": {
   "address": 137774460,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task MM",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
+   "proof": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 98 comparable, 0 failures, blocks 13/24 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged.",
    "source": "src/app/0836/app_fn_0836457c.c"
   },
   "caller_count": 1,
