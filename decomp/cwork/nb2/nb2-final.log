@@ -1,0 +1,11 @@
+cand_len: C=436 RS=480
+c-trace-0-cycle34280006 C:pass RS:pass o=7308/7308 c=16501 rs=12486
+c-trace-1-cycle34293037 C:pass RS:pass o=7002/7002 c=16119 rs=12188
+c-trace-2-cycle34304068 C:pass RS:pass o=7300/7300 c=16491 rs=12478
+c-trace-0-alloc-fail C:pass RS:pass o=137/137 c=7388 rs=5310
+c-trace-1-alloc-fail C:pass RS:pass o=137/137 c=7388 rs=5310
+c-trace-2-alloc-fail C:pass RS:pass o=137/137 c=7388 rs=5310
+c-trace-0-strcmp-eq C:pass RS:pass o=7312/7312 c=16506 rs=12490
+c-trace-1-strcmp-eq C:pass RS:pass o=926/926 c=8386 rs=6119
+c-trace-2-strcmp-eq C:pass RS:pass o=7300/7300 c=16491 rs=12478
+0x081e672c trace: C comparable=9 fail=0 blocks=23/23 | RS comparable=9 fail=0 blocks=23/23 (5.1s)

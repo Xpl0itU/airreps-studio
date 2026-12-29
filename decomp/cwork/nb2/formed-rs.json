@@ -1,0 +1,1 @@
+{"address": "0x081e672c", "verdict": "no-comparable", "formed_verdict": "no-comparable", "byte_identical": false, "comparable": 0, "failures": 0, "fail_detail": null, "blocks_total": 23, "blocks_covered": 0, "cand_text_bytes": 480, "orig_bytes": 290, "secs": 65.8, "secs_adjudicate": 45.8}

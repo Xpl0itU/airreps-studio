@@ -1,0 +1,146 @@
+{
+ "tool": "nb2_run",
+ "results": [
+  {
+   "address": "0x081e672c",
+   "size": 290,
+   "c_source": "src/app/081e/app_fn_081e672c.c",
+   "rs_source": "src/rust/fn_081e672c.rs",
+   "build": "gcc13@-Os",
+   "c_cand_len": 436,
+   "rs_cand_len": 480,
+   "cases": [
+    {
+     "case": "c-trace-0-cycle34280006",
+     "c_status": "pass",
+     "c_detail": "",
+     "r_status": "pass",
+     "r_detail": "",
+     "o_insns_c": 7308,
+     "c_insns": 16501,
+     "o_insns_r": 7308,
+     "r_insns": 12486,
+     "cycle": 34280006,
+     "model": null
+    },
+    {
+     "case": "c-trace-1-cycle34293037",
+     "c_status": "pass",
+     "c_detail": "",
+     "r_status": "pass",
+     "r_detail": "",
+     "o_insns_c": 7002,
+     "c_insns": 16119,
+     "o_insns_r": 7002,
+     "r_insns": 12188,
+     "cycle": 34293037,
+     "model": null
+    },
+    {
+     "case": "c-trace-2-cycle34304068",
+     "c_status": "pass",
+     "c_detail": "",
+     "r_status": "pass",
+     "r_detail": "",
+     "o_insns_c": 7300,
+     "c_insns": 16491,
+     "o_insns_r": 7300,
+     "r_insns": 12478,
+     "cycle": 34304068,
+     "model": null
+    },
+    {
+     "case": "c-trace-0-alloc-fail",
+     "c_status": "pass",
+     "c_detail": "",
+     "r_status": "pass",
+     "r_detail": "",
+     "o_insns_c": 137,
+     "c_insns": 7388,
+     "o_insns_r": 137,
+     "r_insns": 5310,
+     "cycle": 34280006,
+     "model": "alloc-fail"
+    },
+    {
+     "case": "c-trace-1-alloc-fail",
+     "c_status": "pass",
+     "c_detail": "",
+     "r_status": "pass",
+     "r_detail": "",
+     "o_insns_c": 137,
+     "c_insns": 7388,
+     "o_insns_r": 137,
+     "r_insns": 5310,
+     "cycle": 34293037,
+     "model": "alloc-fail"
+    },
+    {
+     "case": "c-trace-2-alloc-fail",
+     "c_status": "pass",
+     "c_detail": "",
+     "r_status": "pass",
+     "r_detail": "",
+     "o_insns_c": 137,
+     "c_insns": 7388,
+     "o_insns_r": 137,
+     "r_insns": 5310,
+     "cycle": 34304068,
+     "model": "alloc-fail"
+    },
+    {
+     "case": "c-trace-0-strcmp-eq",
+     "c_status": "pass",
+     "c_detail": "",
+     "r_status": "pass",
+     "r_detail": "",
+     "o_insns_c": 7312,
+     "c_insns": 16506,
+     "o_insns_r": 7312,
+     "r_insns": 12490,
+     "cycle": 34280006,
+     "model": "strcmp-eq"
+    },
+    {
+     "case": "c-trace-1-strcmp-eq",
+     "c_status": "pass",
+     "c_detail": "",
+     "r_status": "pass",
+     "r_detail": "",
+     "o_insns_c": 926,
+     "c_insns": 8386,
+     "o_insns_r": 926,
+     "r_insns": 6119,
+     "cycle": 34293037,
+     "model": "strcmp-eq"
+    },
+    {
+     "case": "c-trace-2-strcmp-eq",
+     "c_status": "pass",
+     "c_detail": "",
+     "r_status": "pass",
+     "r_detail": "",
+     "o_insns_c": 7300,
+     "c_insns": 16491,
+     "o_insns_r": 7300,
+     "r_insns": 12478,
+     "cycle": 34304068,
+     "model": "strcmp-eq"
+    }
+   ],
+   "c": {
+    "comparable": 9,
+    "failures": 0,
+    "blocks_total": 23,
+    "blocks_covered": 23
+   },
+   "rs": {
+    "comparable": 9,
+    "failures": 0,
+    "blocks_total": 23,
+    "blocks_covered": 23
+   },
+   "secs": 5.1
+  }
+ ]
+}

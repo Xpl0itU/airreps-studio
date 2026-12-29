@@ -1,0 +1,132 @@
+{
+ "0x081e672c": {
+  "task": "NB-S2",
+  "programme": "NB Stage 2 (Rustify)",
+  "record_size": 290,
+  "c_source_of_record": "src/app/081e/app_fn_081e672c.c (NB1 C-semantic keep; body verified byte-identical from #include on to cwork/fp-band1/sim/fn_081e672c__081e672c.c)",
+  "rs_source": "src/rust/fn_081e672c.rs",
+  "rs_symbol": "fn_081e672c",
+  "build": "gcc13@-Os (chain recipe; rustc opt-level mapped from it)",
+  "c_cand_len": 436,
+  "rs_cand_len": 480,
+  "formed": {
+   "tool": "fw_opt_driver_rs.py",
+   "comparable": 0,
+   "failures": 0,
+   "blocks_total": 23,
+   "blocks_covered": 0,
+   "verdict": "no-comparable",
+   "cand_text_bytes": 480,
+   "note": "0 comparable is the expected GJ ceiling (the formed seeder cannot form the 600-entry typed table), not a port failure; the proof rests on the harvested-state differential below, exactly as NB1's C proof did."
+  },
+  "nb_trace": {
+   "route": "NB1 harvested entry states (cwork/nb1/harvest-soc3.json) + modelled-callee variants via decomp/cwork/tools/nb2_run.py; daemon native pair shape, same case id on C and RS legs, opt-in instruction counting (Task IU shape)",
+   "comparable": 9,
+   "failures": 0,
+   "blocks_total": 23,
+   "blocks_covered": 23,
+   "c_leg": {
+    "comparable": 9,
+    "failures": 0,
+    "blocks_covered": 23
+   },
+   "cases": [
+    {
+     "case": "c-trace-0-cycle34280006",
+     "model": null,
+     "c_status": "pass",
+     "rs_status": "pass",
+     "stock_insns": 7308,
+     "c_insns": 16501,
+     "rs_insns": 12486
+    },
+    {
+     "case": "c-trace-1-cycle34293037",
+     "model": null,
+     "c_status": "pass",
+     "rs_status": "pass",
+     "stock_insns": 7002,
+     "c_insns": 16119,
+     "rs_insns": 12188
+    },
+    {
+     "case": "c-trace-2-cycle34304068",
+     "model": null,
+     "c_status": "pass",
+     "rs_status": "pass",
+     "stock_insns": 7300,
+     "c_insns": 16491,
+     "rs_insns": 12478
+    },
+    {
+     "case": "c-trace-0-alloc-fail",
+     "model": "alloc-fail",
+     "c_status": "pass",
+     "rs_status": "pass",
+     "stock_insns": 137,
+     "c_insns": 7388,
+     "rs_insns": 5310
+    },
+    {
+     "case": "c-trace-1-alloc-fail",
+     "model": "alloc-fail",
+     "c_status": "pass",
+     "rs_status": "pass",
+     "stock_insns": 137,
+     "c_insns": 7388,
+     "rs_insns": 5310
+    },
+    {
+     "case": "c-trace-2-alloc-fail",
+     "model": "alloc-fail",
+     "c_status": "pass",
+     "rs_status": "pass",
+     "stock_insns": 137,
+     "c_insns": 7388,
+     "rs_insns": 5310
+    },
+    {
+     "case": "c-trace-0-strcmp-eq",
+     "model": "strcmp-eq",
+     "c_status": "pass",
+     "rs_status": "pass",
+     "stock_insns": 7312,
+     "c_insns": 16506,
+     "rs_insns": 12490
+    },
+    {
+     "case": "c-trace-1-strcmp-eq",
+     "model": "strcmp-eq",
+     "c_status": "pass",
+     "rs_status": "pass",
+     "stock_insns": 926,
+     "c_insns": 8386,
+     "rs_insns": 6119
+    },
+    {
+     "case": "c-trace-2-strcmp-eq",
+     "model": "strcmp-eq",
+     "c_status": "pass",
+     "rs_status": "pass",
+     "stock_insns": 7300,
+     "c_insns": 16491,
+     "rs_insns": 12478
+    }
+   ],
+   "counts": {
+    "c_total_insns": 112658,
+    "rs_total_insns": 84169,
+    "rs_over_c": 0.7471,
+    "note": "per-case executed instructions on the harvested corpus, candidate side only (stock side identical on both legs per case); emulator numbers"
+   }
+  },
+  "daemon": {
+   "build": "in-worktree decomp/tools/ae2run/build.sh --v2 (x86-64-v2 portable)",
+   "md5": "51ad2e046334ba7131a94dbae42a9a86",
+   "pinned_at": "decomp/cwork/nb2/ae2run-v2 (non-canonical scratch copy, AE2RUN_BIN + AE2RUN_HOST_OFF=1); the iv4-wt binary was never pinned",
+   "cross_validation": "fn_diff_test.py 0x0834615c --corpora a -> IDENTICAL [a:35], exactly the RESULTS-LZ section 3.1 figure; daemon md5 identical to NB1's v2 build",
+   "sigill_note": "no SIGILL during this run; host /proc/cpuinfo currently has no avx512f, hence the v2 build"
+  },
+  "verdict": "PORTED: Rust port reproduces NB1's C verdict shape exactly on the harvested-state differential -- 9 comparable, 0 failures, coverage 23/23; formed chain 0 comparable (GJ ceiling, expected). Comparable 9 >= C baseline 9, failures 0, full coverage."
+ }
+}
