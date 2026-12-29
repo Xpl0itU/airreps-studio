@@ -5402,10 +5402,11 @@
  "0x081d0004": {
   "address": 136118276,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FV (2026-12-21): STAY asm: extended-INCONCLUSIVE \u2014 the 32-case probe PASSes but the 128-case extended differential does not confirm (candidate did not return (instruction cap or wild branch) where original completed (case 1)); unconvicted at FV"
+   "by": "Task NC1B",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task NC1B) \u2014 the FV extended divergence is a compare-environment artefact of the Ghidra candidate (self-referential pool deref overlaid by its own blob; see RESULTS-NC1B \u00a72); the gen_band sim candidate of record, which renders the MMIO address directly, passes the full formed gate: 36 comparable, 0 failures, blocks 4/4",
+   "source": "src/app/081d/app_fn_081d0004.c"
   },
   "caller_count": 1,
   "calls": [
@@ -5424,10 +5425,11 @@
  "0x081d003c": {
   "address": 136118332,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FV (2026-12-21): STAY asm: extended-INCONCLUSIVE \u2014 the 32-case probe PASSes but the 128-case extended differential does not confirm (candidate did not return (instruction cap or wild branch) where original completed (case 3)); unconvicted at FV"
+   "by": "Task NC1B",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task NC1B) \u2014 the FV extended divergence is a compare-environment artefact of the Ghidra candidate (self-referential pool deref overlaid by its own blob; see RESULTS-NC1B \u00a72); the gen_band sim candidate of record, which renders the MMIO address directly, passes the full formed gate: 36 comparable, 0 failures, blocks 4/4",
+   "source": "src/app/081d/app_fn_081d003c.c"
   },
   "caller_count": 1,
   "calls": [
@@ -5446,10 +5448,10 @@
  "0x081d0074": {
   "address": 136118388,
   "c_conversion": {
-   "by": "Task HE",
-   "date": "2026-12-26",
+   "by": "Task NC1B",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 indirect-call placement asymmetry (compare-environment): the candidate loads a function pointer from image data (0x081d014d) that lies inside its longer blob (224 B vs span 116 B) but outside the original span, so the original's indirect call is abstracted while the candidate executes its own overlaid bytes there and faults (UC_ERR_INSN_INVALID). Trace: he-trace-0x081d0074.json. Named fix (not built): paired per-case modelling \u2014 abstract in the candidate run any indirect-call target the original's run abstracted at the same value."
+   "reason": "STAY asm: divergence CONVICTED restated (Task NC1B) \u2014 fresh formed run reproduces the HE conviction exactly (candidate did not return at cap 300000 where the original completed, 75 cases, first all-zero UC_ERR_INSN_INVALID; 0 comparable, blocks 0/12); the gate does not pass as-is, no promotion forced. Mechanism: RESULTS-NC1B \u00a73"
   },
   "caller_count": 0,
   "calls": [
@@ -5467,10 +5469,11 @@
  "0x081d00fc": {
   "address": 136118524,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
-   "form": "asm",
-   "reason": "Task FV (2026-12-21): STAY asm: extended-INCONCLUSIVE \u2014 the 32-case probe PASSes but the 128-case extended differential does not confirm (candidate did not return (instruction cap or wild branch) where original completed (case 2)); unconvicted at FV"
+   "by": "Task NC1B",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task NC1B) \u2014 the FV extended divergence is a compare-environment artefact of the Ghidra candidate (self-referential pool deref overlaid by its own blob; see RESULTS-NC1B \u00a72); the gen_band sim candidate of record, which renders the MMIO address directly, passes the full formed gate: 36 comparable, 0 failures, blocks 4/4",
+   "source": "src/app/081d/app_fn_081d00fc.c"
   },
   "caller_count": 1,
   "calls": [
@@ -11741,10 +11744,11 @@
  "0x081d895c": {
   "address": 136153436,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 105 comparable cases, zero failures, coverage 16/29 (uncovered 0x081d89e8, 0x081d89f6, 0x081d89fa, 0x081d8a08, 0x081d8a0a, 0x081d8a10, 0x081d8a12, 0x081d8a14, 0x081d8a22, 0x081d8a28, 0x081d8a32, 0x081d8a34, 0x081d8a3a); joint steering drew 2 case(s)"
+   "by": "Task NC1-A",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: formed chain, Task NC1-A \u2014 113 comparable cases, zero failures, coverage 29/29; joint steering drew 10 case(s)",
+   "source": "src/app/081d/app_fn_081d895c.c"
   },
   "caller_count": 1,
   "calls": [
@@ -12089,10 +12093,10 @@
  "0x081d92f8": {
   "address": 136155896,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task NC1B",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: no-comparable-cases (formed chain) \u2014 the formed seeder produced no case the original completes; the record's input structure is outside the seeder's derived shapes (named ceilings in RESULTS-GJ)"
+   "reason": "STAY asm: no-comparable restated (Task NC1B) \u2014 fresh formed run: 206/206 cases skip (original did not return at cap); mechanism nailed: the DSP-ready poll loop needs a stateful callee-return sequence from 0x08309770 (2 then 3) that the single-value-per-target call model cannot express; fn_diff_test corpus (b) lens: UNTESTABLE (no converted C counterpart in tree). RESULTS-NC1B \u00a74"
   },
   "caller_count": 1,
   "calls": [
@@ -37592,11 +37596,10 @@
  "0x081f915c": {
   "address": 136286556,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task NC1B",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: no-candidate \u2014 generator produced no candidate for the adjudicated span; refusal recorded in the probe detail",
-   "size_correction": "census span 374 -> adjudicated 106 (Task GJ extent adjudication)"
+   "reason": "STAY asm: no-candidate restated (Task NC1B) \u2014 current generator still refuses the span on both backends (sim: load into r15 \u2014 the jump-table ldr pc; nat: back-edge). RESULTS-NC1B \u00a75"
   },
   "caller_count": 0,
   "calls": [
@@ -37615,10 +37618,10 @@
  "0x081f9176": {
   "address": 136286582,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
+   "by": "Task NC1B",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: no-comparable (formed chain, Task HM)"
+   "reason": "STAY asm: no-comparable restated (Task NC1B) \u2014 fresh formed run: 206/206 cases skip, original faults UC_ERR_INSN_INVALID on every formed entry state; mid-function slice entry state (registers/frame established by the 0x081f915c head) is outside the seeder's derived shapes. RESULTS-NC1B \u00a75"
   },
   "caller_count": 0,
   "calls": [
@@ -37636,11 +37639,10 @@
  "0x081f91ec": {
   "address": 136286700,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task NC1B",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: no-comparable-cases (formed chain) \u2014 the formed seeder produced no case the original completes; the record's input structure is outside the seeder's derived shapes (named ceilings in RESULTS-GJ)",
-   "size_correction": "census span 230 -> adjudicated 146 (Task GJ extent adjudication)"
+   "reason": "STAY asm: no-comparable restated (Task NC1B) \u2014 fresh formed run: 206/206 cases skip (original did not return at cap); jump-table case-slice entry state not derivable by the seeder. RESULTS-NC1B \u00a75"
   },
   "caller_count": 0,
   "calls": [
@@ -55662,10 +55664,10 @@
  "0x08210424": {
   "address": 136381476,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task NC1-A",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 8 comparable cases, zero failures, coverage 19/27 (uncovered 0x08210448, 0x082104ec, 0x082104f4, 0x082104f6, 0x08210500, 0x08210528, 0x0821052e, 0x08210584); joint steering drew 1 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task NC1-A) \u2014 8 comparable cases, zero failures, coverage 19/27 (uncovered ['0x08210448', '0x082104ec', '0x082104f4', '0x082104f6', '0x08210500', '0x08210528', '0x0821052e', '0x08210584']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -69993,10 +69995,10 @@
  "0x0822600c": {
   "address": 136470540,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
+   "by": "Task NC1-A",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 117 comparable, blocks 51/81"
+   "reason": "STAY asm: coverage-partial (formed chain, Task NC1-A) \u2014 124 comparable cases, zero failures, coverage 62/81 (uncovered ['0x082260ae', '0x082260be', '0x082260c2', '0x08226152', '0x08226162', '0x0822617c', '0x08226180', '0x0822619e', '0x082261a0', '0x082261a4', '0x082261ac', '0x082261b0', '0x082261ba', '0x082261be', '0x082261c2', '0x082261c8', '0x082261ca', '0x082261d8', '0x082261e0']); joint steering drew 21 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -73993,10 +73995,10 @@
  "0x0822f0e0": {
   "address": 136507616,
   "c_conversion": {
-   "by": "Task LN",
-   "date": "2026-12-28",
+   "by": "Task NC1-A",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task LN re-run on the fixed derive) \u2014 71 comparable cases, zero failures, coverage 77/388 (uncovered ['0x0822f17e', '0x0822f1c8', '0x0822f1ce', '0x0822f1f2', '0x0822f248', '0x0822f258', '0x0822f266', '0x0822f26e', '0x0822f288', '0x0822f296', '0x0822f2a0', '0x0822f2a8', '0x0822f2b6', '0x0822f2c0', '0x0822f2c6', '0x0822f2f6', '0x0822f302', '0x0822f318', '0x0822f31c', '0x0822f31e', '0x0822f332', '0x0822f352', '0x0822f37a', '0x0822f37e', '0x0822f390', '0x0822f398', '0x0822f39c', '0x0822f3a0', '0x0822f3b8', '0x0822f3c2', '0x0822f3c8', '0x0822f3d2', '0x0822f3d8', '0x0822f45e', '0x0822f46c', '0x0822f47a', '0x0822f486', '0x0822f48c', '0x0822f49a', '0x0822f4b4', '0x0822f4d4', '0x0822f4d6', '0x0822f4dc', '0x0822f4e4', '0x0822f4e8', '0x0822f4ec', '0x0822f4f0', '0x0822f4f4', '0x0822f510', '0x0822f516', '0x0822f51c', '0x0822f522', '0x0822f526', '0x0822f52a', '0x0822f52e', '0x0822f540', '0x0822f548', '0x0822f55a', '0x0822f55e', '0x0822f572', '0x0822f586', '0x0822f5a8', '0x0822f5b4', '0x0822f5be', '0x0822f5c8', '0x0822f5ca', '0x0822f5d0', '0x0822f5d8', '0x0822f5da', '0x0822f5e2', '0x0822f5ea', '0x0822f600', '0x0822f608', '0x0822f60e', '0x0822f622', '0x0822f638', '0x0822f644', '0x0822f652', '0x0822f658', '0x0822f66a', '0x0822f672', '0x0822f67a', '0x0822f684', '0x0822f690', '0x0822f696', '0x0822f6aa', '0x0822f6b2', '0x0822f6cc', '0x0822f6d6', '0x0822f6da', '0x0822f6e2', '0x0822f6f4', '0x0822f6f8', '0x0822f75c', '0x0822f768', '0x0822f77a', '0x0822f784', '0x0822f78a', '0x0822f79c', '0x0822f7a2', '0x0822f7c6', '0x0822f7d4', '0x0822f7e0', '0x0822f810', '0x0822f81c', '0x0822f826', '0x0822f83a', '0x0822f844', '0x0822f870', '0x0822f878', '0x0822f87e', '0x0822f88a', '0x0822f8b4', '0x0822f8c2', '0x0822f8e0', '0x0822f8e4', '0x0822f8f2', '0x0822f902', '0x0822f912', '0x0822f914', '0x0822f926', '0x0822f938', '0x0822f96e', '0x0822f982', '0x0822f9b6', '0x0822f9c8', '0x0822fab6', '0x0822fae4', '0x0822faf8', '0x0822fb04', '0x0822fb0a', '0x0822fb2c', '0x0822fb30', '0x0822fb66', '0x0822fb72', '0x0822fb76', '0x0822fb88', '0x0822fbb0', '0x0822fc2e', '0x0822fc4c', '0x0822fca8', '0x0822fcb4', '0x0822fcba', '0x0822fcdc', '0x0822fce0', '0x0822fd1c', '0x0822fd28', '0x0822fd2c', '0x0822fdcc', '0x0822fe02', '0x0822fe08', '0x0822fe16', '0x0822fe44', '0x0822fe4a', '0x0822fe62', '0x0822fe78', '0x0822fee4', '0x0822fefc', '0x0822ff2e', '0x0822ff32', '0x0822ff44', '0x0822ff56', '0x0822ff5a', '0x0822ff6c', '0x0822ff7e', '0x0822ff90', '0x0822ff94', '0x0822ffa6', '0x0822ffb6', '0x0822ffee', '0x0822fff2', '0x08230004', '0x08230016', '0x08230096', '0x08230150', '0x08230172', '0x08230186', '0x082301a4', '0x082301ae', '0x082301c0', '0x082301d0', '0x082301d6', '0x08230206', '0x0823021c', '0x08230226', '0x08230240', '0x08230248', '0x08230258', '0x082302a0', '0x082302b0', '0x082302ba', '0x082302ce', '0x082302d2', '0x082302ee', '0x08230306', '0x0823030e', '0x08230324', '0x0823032c', '0x08230338', '0x08230344', '0x0823034c', '0x082303b6', '0x082303e6', '0x082303ea', '0x08230400', '0x08230416', '0x0823043a', '0x08230448', '0x08230456', '0x08230462', '0x0823048a', '0x08230490', '0x082304e6', '0x082304e8', '0x0823050a', '0x0823050e', '0x08230514', '0x08230520', '0x0823053a', '0x0823054a', '0x08230554', '0x0823059e', '0x082305ac', '0x082305ba', '0x082305c8', '0x082305d6', '0x082305e4', '0x082305f2', '0x082305f4', '0x08230600', '0x08230610', '0x0823061c', '0x08230620', '0x08230626', '0x0823062a', '0x0823064c', '0x0823064e', '0x08230652', '0x082306cc', '0x082306da', '0x082306f2', '0x082306f8', '0x082306fe', '0x08230704', '0x08230710', '0x08230728', '0x0823072e', '0x08230734', '0x08230736', '0x0823073a', '0x0823073e', '0x08230744', '0x08230748', '0x08230756', '0x0823076e', '0x08230776', '0x0823077c', '0x08230782', '0x082307a6', '0x082307a8', '0x082307ae', '0x082307b4', '0x082307ba', '0x082307c2', '0x082307c6', '0x082307d4', '0x082307ec', '0x082307f4', '0x082307fa', '0x08230800', '0x08230826', '0x0823082e', '0x08230834', '0x0823083c', '0x08230840', '0x0823084e', '0x0823088a', '0x08230894', '0x08230896', '0x082308a0', '0x082308a2', '0x082308ac', '0x082308b4', '0x082308ba', '0x082308c0', '0x082308c4', '0x082308ca', '0x082308d4', '0x082308de', '0x082308e8', '0x082308ec', '0x08230902', '0x08230910', '0x0823092c', '0x08230980', '0x0823098e', '0x082309b0', '0x082309be', '0x082309d2', '0x082309d6', '0x08230a04', '0x08230a0a', '0x08230a34', '0x08230a4e', '0x08230aba', '0x08230ac2', '0x08230ace', '0x08230ae2', '0x08230aec', '0x08230b06', '0x08230b0c']); joint steering drew 5 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task NC1-A) \u2014 71 comparable cases, zero failures, coverage 77/388 (uncovered ['0x0822f17e', '0x0822f1c8', '0x0822f1ce', '0x0822f1f2', '0x0822f248', '0x0822f258', '0x0822f266', '0x0822f26e', '0x0822f288', '0x0822f296', '0x0822f2a0', '0x0822f2a8', '0x0822f2b6', '0x0822f2c0', '0x0822f2c6', '0x0822f2f6', '0x0822f302', '0x0822f318', '0x0822f31c', '0x0822f31e', '0x0822f332', '0x0822f352', '0x0822f37a', '0x0822f37e', '0x0822f390', '0x0822f398', '0x0822f39c', '0x0822f3a0', '0x0822f3b8', '0x0822f3c2', '0x0822f3c8', '0x0822f3d2', '0x0822f3d8', '0x0822f45e', '0x0822f46c', '0x0822f47a', '0x0822f486', '0x0822f48c', '0x0822f49a', '0x0822f4b4', '0x0822f4d4', '0x0822f4d6', '0x0822f4dc', '0x0822f4e4', '0x0822f4e8', '0x0822f4ec', '0x0822f4f0', '0x0822f4f4', '0x0822f510', '0x0822f516', '0x0822f51c', '0x0822f522', '0x0822f526', '0x0822f52a', '0x0822f52e', '0x0822f540', '0x0822f548', '0x0822f55a', '0x0822f55e', '0x0822f572', '0x0822f586', '0x0822f5a8', '0x0822f5b4', '0x0822f5be', '0x0822f5c8', '0x0822f5ca', '0x0822f5d0', '0x0822f5d8', '0x0822f5da', '0x0822f5e2', '0x0822f5ea', '0x0822f600', '0x0822f608', '0x0822f60e', '0x0822f622', '0x0822f638', '0x0822f644', '0x0822f652', '0x0822f658', '0x0822f66a', '0x0822f672', '0x0822f67a', '0x0822f684', '0x0822f690', '0x0822f696', '0x0822f6aa', '0x0822f6b2', '0x0822f6cc', '0x0822f6d6', '0x0822f6da', '0x0822f6e2', '0x0822f6f4', '0x0822f6f8', '0x0822f75c', '0x0822f768', '0x0822f77a', '0x0822f784', '0x0822f78a', '0x0822f79c', '0x0822f7a2', '0x0822f7c6', '0x0822f7d4', '0x0822f7e0', '0x0822f810', '0x0822f81c', '0x0822f826', '0x0822f83a', '0x0822f844', '0x0822f870', '0x0822f878', '0x0822f87e', '0x0822f88a', '0x0822f8b4', '0x0822f8c2', '0x0822f8e0', '0x0822f8e4', '0x0822f8f2', '0x0822f902', '0x0822f912', '0x0822f914', '0x0822f926', '0x0822f938', '0x0822f96e', '0x0822f982', '0x0822f9b6', '0x0822f9c8', '0x0822fab6', '0x0822fae4', '0x0822faf8', '0x0822fb04', '0x0822fb0a', '0x0822fb2c', '0x0822fb30', '0x0822fb66', '0x0822fb72', '0x0822fb76', '0x0822fb88', '0x0822fbb0', '0x0822fc2e', '0x0822fc4c', '0x0822fca8', '0x0822fcb4', '0x0822fcba', '0x0822fcdc', '0x0822fce0', '0x0822fd1c', '0x0822fd28', '0x0822fd2c', '0x0822fdcc', '0x0822fe02', '0x0822fe08', '0x0822fe16', '0x0822fe44', '0x0822fe4a', '0x0822fe62', '0x0822fe78', '0x0822fee4', '0x0822fefc', '0x0822ff2e', '0x0822ff32', '0x0822ff44', '0x0822ff56', '0x0822ff5a', '0x0822ff6c', '0x0822ff7e', '0x0822ff90', '0x0822ff94', '0x0822ffa6', '0x0822ffb6', '0x0822ffee', '0x0822fff2', '0x08230004', '0x08230016', '0x08230096', '0x08230150', '0x08230172', '0x08230186', '0x082301a4', '0x082301ae', '0x082301c0', '0x082301d0', '0x082301d6', '0x08230206', '0x0823021c', '0x08230226', '0x08230240', '0x08230248', '0x08230258', '0x082302a0', '0x082302b0', '0x082302ba', '0x082302ce', '0x082302d2', '0x082302ee', '0x08230306', '0x0823030e', '0x08230324', '0x0823032c', '0x08230338', '0x08230344', '0x0823034c', '0x082303b6', '0x082303e6', '0x082303ea', '0x08230400', '0x08230416', '0x0823043a', '0x08230448', '0x08230456', '0x08230462', '0x0823048a', '0x08230490', '0x082304e6', '0x082304e8', '0x0823050a', '0x0823050e', '0x08230514', '0x08230520', '0x0823053a', '0x0823054a', '0x08230554', '0x0823059e', '0x082305ac', '0x082305ba', '0x082305c8', '0x082305d6', '0x082305e4', '0x082305f2', '0x082305f4', '0x08230600', '0x08230610', '0x0823061c', '0x08230620', '0x08230626', '0x0823062a', '0x0823064c', '0x0823064e', '0x08230652', '0x082306cc', '0x082306da', '0x082306f2', '0x082306f8', '0x082306fe', '0x08230704', '0x08230710', '0x08230728', '0x0823072e', '0x08230734', '0x08230736', '0x0823073a', '0x0823073e', '0x08230744', '0x08230748', '0x08230756', '0x0823076e', '0x08230776', '0x0823077c', '0x08230782', '0x082307a6', '0x082307a8', '0x082307ae', '0x082307b4', '0x082307ba', '0x082307c2', '0x082307c6', '0x082307d4', '0x082307ec', '0x082307f4', '0x082307fa', '0x08230800', '0x08230826', '0x0823082e', '0x08230834', '0x0823083c', '0x08230840', '0x0823084e', '0x0823088a', '0x08230894', '0x08230896', '0x082308a0', '0x082308a2', '0x082308ac', '0x082308b4', '0x082308ba', '0x082308c0', '0x082308c4', '0x082308ca', '0x082308d4', '0x082308de', '0x082308e8', '0x082308ec', '0x08230902', '0x08230910', '0x0823092c', '0x08230980', '0x0823098e', '0x082309b0', '0x082309be', '0x082309d2', '0x082309d6', '0x08230a04', '0x08230a0a', '0x08230a34', '0x08230a4e', '0x08230aba', '0x08230ac2', '0x08230ace', '0x08230ae2', '0x08230aec', '0x08230b06', '0x08230b0c']); joint steering drew 5 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -76078,10 +76080,10 @@
  "0x082350fc": {
   "address": 136532220,
   "c_conversion": {
-   "by": "Task GT",
-   "date": "2026-12-25",
+   "by": "Task NC1B",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: extended-inconclusive \u2014 candidate did not return (instruction cap or wild branch) where original completed (case 70) | candidate built linked at the real VMA (Task GH: section-extraction placeholder \u2014 RESULTS-GH \u00a71); unconvicted at GT"
+   "reason": "STAY asm: coverage-partial restated (Task NC1B) \u2014 formed run: 3 comparable, 0 failures, blocks 16/35 (up from GT's 10/35 verify figure); 86/89 remaining cases skip original-side (did not return at cap \u2014 the AT parser's poll loops on formed inputs), and no comparable case shows the GT extended candidate-non-return. Joint steering blocked on 19 blocks: 'joint predicates on one location have no common value in the candidate set'. RESULTS-NC1B \u00a77"
   },
   "caller_count": 0,
   "calls": [
@@ -78232,10 +78234,10 @@
  "0x0823710c": {
   "address": 136540428,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task NC1-A",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 121 comparable cases, zero failures, coverage 6/10 (uncovered 0x08237144, 0x0823714a, 0x08237154, 0x08237166); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task NC1-A) \u2014 121 comparable cases, zero failures, coverage 6/10 (uncovered ['0x08237144', '0x0823714a', '0x08237154', '0x08237166']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -78943,10 +78945,10 @@
  "0x08238024": {
   "address": 136544292,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task NC1-A",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 5/9"
+   "reason": "STAY asm: coverage-partial (formed chain, Task NC1-A) \u2014 94 comparable cases, zero failures, coverage 5/9 (uncovered ['0x08238042', '0x08238048', '0x0823804e', '0x0823806c']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -80249,10 +80251,10 @@
  "0x08239884": {
   "address": 136550532,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task NC1-A",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 18/21"
+   "reason": "STAY asm: coverage-partial (formed chain, Task NC1-A) \u2014 118 comparable cases, zero failures, coverage 18/21 (uncovered ['0x0823994e', '0x082399ae', '0x082399c4']); joint steering drew 4 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -107134,10 +107136,11 @@
  "0x0825dc38": {
   "address": 136698936,
   "c_conversion": {
-   "by": "Task GC",
-   "date": "2026-12-22",
-   "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at GC"
+   "by": "Task NC1B",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic (Task NC1B) \u2014 on the current chain the GC candidate-nontermination does not reproduce: 35 comparable, 0 failures, blocks 1/1, candidate returns on every comparable case. The GC-era non-return was a property of the pre-fix chain/environment, not of the candidate (no candidate change was needed or made). RESULTS-NC1B \u00a76",
+   "source": "src/app/0825/app_fn_0825dc38.c"
   },
   "caller_count": 0,
   "calls": [
@@ -110243,10 +110246,10 @@
  "0x08260c08": {
   "address": 136711176,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task NC1-A",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 13/17"
+   "reason": "STAY asm: coverage-partial (formed chain, Task NC1-A) \u2014 122 comparable cases, zero failures, coverage 13/17 (uncovered ['0x08260d46', '0x08260d48', '0x08260d64', '0x08260d82']); joint steering drew 7 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -138496,10 +138499,10 @@
  "0x08289248": {
   "address": 136876616,
   "c_conversion": {
-   "by": "Task GC",
-   "date": "2026-12-22",
+   "by": "Task NC1B",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "Task GC (2026-12-22): STAY asm: no-candidate \u2014 generator produced no candidate for the adjudicated span; refusal recorded in the probe detail"
+   "reason": "STAY asm: no-candidate restated (Task NC1B) \u2014 current generator still refuses on both backends (sim: load into r15; nat: back-edge). RESULTS-NC1B \u00a78"
   },
   "caller_count": 1,
   "calls": [
@@ -138697,10 +138700,10 @@
  "0x08289596": {
   "address": 136877462,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task NC1-A",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 7 comparable cases, zero failures, coverage 12/17 (uncovered 0x082895de, 0x082895e0, 0x082895f2, 0x08289606, 0x0828960a); joint steering drew 0 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task NC1-A) \u2014 7 comparable cases, zero failures, coverage 12/17 (uncovered ['0x082895de', '0x082895e0', '0x082895f2', '0x08289606', '0x0828960a']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -138775,10 +138778,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task NC1-A",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 78 comparable cases, zero failures, coverage 18/60 (uncovered 0x08289b4e, 0x08289b9a, 0x08289bbe, 0x08289bc8, 0x08289bd0, 0x08289c20, 0x08289c24, 0x08289c2e, 0x08289c32, 0x08289c36, 0x08289c3a, 0x08289c42, 0x08289c48, 0x08289c4c, 0x08289c58, 0x08289c64, 0x08289c70, 0x08289c78, 0x08289c7c, 0x08289c94, 0x08289caa, 0x08289cb4, 0x08289cb8, 0x08289cc8, 0x08289cce, 0x08289cd2, 0x08289ce0, 0x08289cf0, 0x08289d04, 0x08289d0c, 0x08289d0e, 0x08289d26, 0x08289d2a, 0x08289d30, 0x08289d3e, 0x08289d40, 0x08289d48, 0x08289d4a, 0x08289d5c, 0x08289d64, 0x08289d66, 0x08289d6a); joint steering drew 3 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task NC1-A) \u2014 61 comparable cases, zero failures, coverage 18/60 (uncovered ['0x08289b4e', '0x08289b9a', '0x08289bbe', '0x08289bc8', '0x08289bd0', '0x08289c20', '0x08289c24', '0x08289c2e', '0x08289c32', '0x08289c36', '0x08289c3a', '0x08289c42', '0x08289c48', '0x08289c4c', '0x08289c58', '0x08289c64', '0x08289c70', '0x08289c78', '0x08289c7c', '0x08289c94', '0x08289caa', '0x08289cb4', '0x08289cb8', '0x08289cc8', '0x08289cce', '0x08289cd2', '0x08289ce0', '0x08289cf0', '0x08289d04', '0x08289d0c', '0x08289d0e', '0x08289d26', '0x08289d2a', '0x08289d30', '0x08289d3e', '0x08289d40', '0x08289d48', '0x08289d4a', '0x08289d5c', '0x08289d64', '0x08289d66', '0x08289d6a']); joint steering drew 3 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -142759,10 +142762,10 @@
  "0x0828dce0": {
   "address": 136895712,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task NC1-A",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 4/9"
+   "reason": "STAY asm: coverage-partial (formed chain, Task NC1-A) \u2014 91 comparable cases, zero failures, coverage 4/9 (uncovered ['0x0828dd34', '0x0828dd42', '0x0828dd44', '0x0828dd4a', '0x0828dd50']); joint steering drew 5 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -142785,10 +142788,10 @@
  "0x0828dd64": {
   "address": 136895844,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task NC1-A",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 3/8"
+   "reason": "STAY asm: coverage-partial (formed chain, Task NC1-A) \u2014 91 comparable cases, zero failures, coverage 3/8 (uncovered ['0x0828ddb0', '0x0828ddbe', '0x0828ddc0', '0x0828ddc6', '0x0828ddcc']); joint steering drew 5 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -142835,11 +142838,10 @@
  "0x0828de10": {
   "address": 136896016,
   "c_conversion": {
-   "by": "Task HM",
-   "date": "2026-12-27",
+   "by": "Task NC1-A",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HM) \u2014 84 comparable, blocks 13/57",
-   "size_correction": "census span 262 -> adjudicated 766 (Task HM)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task NC1-A) \u2014 84 comparable cases, zero failures, coverage 13/57 (uncovered ['0x0828de6e', '0x0828dea0', '0x0828deb0', '0x0828deb4', '0x0828dec8', '0x0828decc', '0x0828deda', '0x0828dede', '0x0828dee8', '0x0828deec', '0x0828def2', '0x0828df04', '0x0828df0a', '0x0828df16', '0x0828df1c', '0x0828df4c', '0x0828df66', '0x0828df6e', '0x0828df72', '0x0828df7c', '0x0828df88', '0x0828df8e', '0x0828df98', '0x0828df9e', '0x0828dfa4', '0x0828dfbc', '0x0828dfc0', '0x0828dfd2', '0x0828dfdc', '0x0828dff4', '0x0828e012', '0x0828e018', '0x0828e02a', '0x0828e02e', '0x0828e052', '0x0828e066', '0x0828e0b4', '0x0828e0cc', '0x0828e0d6', '0x0828e0dc', '0x0828e0e2', '0x0828e0ee', '0x0828e0fe', '0x0828e10a']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -142858,10 +142860,10 @@
  "0x0828e124": {
   "address": 136896804,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task NC1-A",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: unit \u2014 alternate entry inside 0x0828de10 (Task GU: follows the unit head; the head's Task GU outcome: STAY asm: coverage-partial (formed chain, Task GU) \u2014 84 comparable cases, zero failures, coverage 13/57 (uncovered 0x0828de6e, 0x0828dea0, 0x0828deb0, 0x0828deb4, 0x0828dec8, 0x0828decc, 0x0828deda, 0x0828dede, 0x0828dee8, 0x0828deec, 0x0828def2, 0x0828df04, 0x0828df0a, 0x0828df16, 0x0828df1c, 0x0828df4c, 0x0828df66, 0x0828df6e, 0x0828df72, 0x0828df7c, 0x0828df88, 0x0828df8e, 0x0828df98, 0x0828df9e, 0x0828dfa4, 0x0828dfbc, 0x0828dfc0, 0x0828dfd2, 0x0828dfdc, 0x0828dff4, 0x0828e012, 0x0828e018, 0x0828e02a, 0x0828e02e, 0x0828e052, 0x0828e066, 0x0828e0b4, 0x0828e0cc, 0x0828e0d6, 0x0828e0dc, 0x0828e0e2, 0x0828e0ee, 0x0828e0fe, 0x0828e10a); joint steering drew 1 case(s))"
+   "reason": "STAY asm: unit \u2014 alternate entry inside 0x0828de10; follows the unit head, whose Task NC1-A outcome is STAY asm coverage-partial 13/57; this row remains a mid-function slice of an unconverted unit"
   },
   "caller_count": 0,
   "calls": [
@@ -143091,10 +143093,11 @@
  "0x0828e460": {
   "address": 136897632,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 5/12"
+   "by": "Task NC1-A",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: formed chain, Task NC1-A \u2014 109 comparable cases, zero failures, coverage 12/12; joint steering drew 6 case(s)",
+   "source": "src/app/0828/app_fn_0828e460.c"
   },
   "caller_count": 0,
   "calls": [
@@ -144293,10 +144296,11 @@
  "0x0828f5bc": {
   "address": 136902076,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
-   "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 9/12"
+   "by": "Task NC1-A",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: formed chain, Task NC1-A \u2014 95 comparable cases, zero failures, coverage 12/12; joint steering drew 2 case(s)",
+   "source": "src/app/0828/app_fn_0828f5bc.c"
   },
   "caller_count": 0,
   "calls": [
@@ -202966,10 +202970,10 @@
  "0x082f85f8": {
   "address": 137332216,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task NC1B",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "Task FR (2026-12-20): STAY asm: candidate-nontermination \u2014 the generated candidate does not return (instruction cap or wild branch) on seeded cases the original completes; unconvicted at FR"
+   "reason": "STAY asm: FAIL restated (Task NC1B) \u2014 FR candidate-nontermination does not reproduce (candidate returns; 21 cases pass), but the gate does not pass: 1 joint case FAILs (joint@082f860e:ptr(arg0)+0=0x0: r4 differs \u2014 sim-model zero-init of callee-saved r4 vs the original preserving the joint seed's entry r4 on the bhi exit path) and coverage is 2/5 (the tbb dispatch blocks 0x082f860e/0x082f8626/0x082f8632 are entered by no comparable case). RESULTS-NC1B \u00a76"
   },
   "caller_count": 1,
   "calls": [],
@@ -203438,10 +203442,10 @@
  "0x082fbf0c": {
   "address": 137346828,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task NC1-A",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 36 comparable cases, zero failures, coverage 5/11 (uncovered 0x082fbf42, 0x082fbf4a, 0x082fbf62, 0x082fbf66, 0x082fbf6e, 0x082fbf96); joint steering drew 1 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task NC1-A) \u2014 36 comparable cases, zero failures, coverage 5/11 (uncovered ['0x082fbf42', '0x082fbf4a', '0x082fbf62', '0x082fbf66', '0x082fbf6e', '0x082fbf96']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -203467,10 +203471,10 @@
  "0x082fbfb0": {
   "address": 137346992,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task NC1-A",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 34/37"
+   "reason": "STAY asm: coverage-partial (formed chain, Task NC1-A) \u2014 35 comparable cases, zero failures, coverage 32/37 (uncovered ['0x082fbfd4', '0x082fbfde', '0x082fc074', '0x082fc094', '0x082fc168']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -203492,11 +203496,10 @@
  "0x082fc6d0": {
   "address": 137348816,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task NC1-A",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 56 comparable cases, zero failures, coverage 5/41 (uncovered 0x082fc70a, 0x082fc716, 0x082fc724, 0x082fc728, 0x082fc746, 0x082fc74a, 0x082fc75a, 0x082fc75e, 0x082fc776, 0x082fc77a, 0x082fc790, 0x082fc794, 0x082fc7ac, 0x082fc7ba, 0x082fc7d2, 0x082fc7dc, 0x082fc7fa, 0x082fc836, 0x082fc83a, 0x082fc840, 0x082fc84e, 0x082fc850, 0x082fc85a, 0x082fc85c, 0x082fc868, 0x082fc86a, 0x082fc876, 0x082fc878, 0x082fc884, 0x082fc886, 0x082fc888, 0x082fc88a, 0x082fc88c, 0x082fc8ac, 0x082fc8ae, 0x082fc8b2); joint steering drew 1 case(s)",
-   "size_correction": "census span 324 -> adjudicated 486 (Task GU extent adjudication)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task NC1-A) \u2014 56 comparable cases, zero failures, coverage 5/41 (uncovered ['0x082fc70a', '0x082fc716', '0x082fc724', '0x082fc728', '0x082fc746', '0x082fc74a', '0x082fc75a', '0x082fc75e', '0x082fc776', '0x082fc77a', '0x082fc790', '0x082fc794', '0x082fc7ac', '0x082fc7ba', '0x082fc7d2', '0x082fc7dc', '0x082fc7fa', '0x082fc836', '0x082fc83a', '0x082fc840', '0x082fc84e', '0x082fc850', '0x082fc85a', '0x082fc85c', '0x082fc868', '0x082fc86a', '0x082fc876', '0x082fc878', '0x082fc884', '0x082fc886', '0x082fc888', '0x082fc88a', '0x082fc88c', '0x082fc8ac', '0x082fc8ae', '0x082fc8b2']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -203542,10 +203545,10 @@
  "0x082fc8c0": {
   "address": 137349312,
   "c_conversion": {
-   "by": "Task GU",
-   "date": "2026-12-25",
+   "by": "Task NC1-A",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task GU) \u2014 104 comparable cases, zero failures, coverage 5/11 (uncovered 0x082fc8f6, 0x082fc902, 0x082fc912, 0x082fc916, 0x082fc934, 0x082fc9fc); joint steering drew 1 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task NC1-A) \u2014 104 comparable cases, zero failures, coverage 5/11 (uncovered ['0x082fc8f6', '0x082fc902', '0x082fc912', '0x082fc916', '0x082fc934', '0x082fc9fc']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -204645,10 +204648,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task FH",
-   "date": "2026-12-19",
+   "by": "Task NC1B",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "Task FH (2026-12-19): Stays asm (generator-support): refreshed (Task FH, 2026-12-19). Task FH added sp-provenance tracking to gen_band.py (a register provably holding entry-sp + k resolves `mov sp, rX` statically); two of this record's three mov-sp sites resolve (0x82ffb3e via r7, 0x82ff81c via fp). The third (0x82ff976, `mov sp, r3`) restores sp from a value that round-trips through s16 (vmov from an FP register), so its provenance crosses the FP boundary the core-register tracker does not model. Ceiling: s-reg provenance for the mov-sp forms \u2014 one named generator extension."
+   "reason": "STAY asm: generator-support restated (Task NC1B) \u2014 current generator still refuses: sim 'mov into sp' (the FH FP-round-trip site class), nat 'IT block'. No candidate exists to adjudicate. RESULTS-NC1B \u00a78"
   },
   "caller_count": 1,
   "calls": [
@@ -261985,10 +261988,10 @@
  "0x08355af0": {
   "address": 137714416,
   "c_conversion": {
-   "by": "Task LN",
-   "date": "2026-12-28",
+   "by": "Task NC1-A",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task LN re-run on the fixed derive) \u2014 125 comparable cases, zero failures, coverage 9/13 (uncovered ['0x08355b06', '0x08355b52', '0x08355b5a', '0x08355b78']); joint steering drew 4 case(s)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task NC1-A) \u2014 125 comparable cases, zero failures, coverage 9/13 (uncovered ['0x08355b06', '0x08355b52', '0x08355b5a', '0x08355b78']); joint steering drew 4 case(s)"
   },
   "caller_count": 0,
   "calls": [
