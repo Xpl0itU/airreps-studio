@@ -1,0 +1,44 @@
+[
+ {
+  "address": "0x08257b20",
+  "size": 180,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_08257b20",
+  "var_symbol": "fn_08257b20"
+ },
+ {
+  "address": "0x081d6d98",
+  "size": 184,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_081d6d98",
+  "var_symbol": "fn_081d6d98"
+ },
+ {
+  "address": "0x082cac18",
+  "size": 192,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_082cac18",
+  "var_symbol": "fn_082cac18"
+ },
+ {
+  "address": "0x081de474",
+  "size": 194,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_081de474",
+  "var_symbol": "fn_081de474"
+ },
+ {
+  "address": "0x08263814",
+  "size": 200,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_08263814",
+  "var_symbol": "fn_08263814"
+ },
+ {
+  "address": "0x082edba0",
+  "size": 200,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_082edba0",
+  "var_symbol": "fn_082edba0"
+ }
+]

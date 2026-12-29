@@ -3,7 +3,10 @@
 //! `src/app/0836/app_fn_083652c8.c`. Behaviour transcribed
 //! statement by statement; proof is the fw-opt adjudication
 //! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR2 / adjudication-ir2.json).
+//! RESULTS-IR2 / adjudication-ir2.json). Rewritten to
+//! idiom standard v2 under Task IV6 (scoped volatile
+//! helpers, FFI call in its own scoped block, control
+//! flow in safe code).
 
 #![no_std]
 
@@ -11,75 +14,137 @@ extern "C" {
     fn ext_08364e74(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
+/// Fixed state block base.
+const STATE: u32 = 0x04025B98;
+/// State block offsets (bytes): the mode byte at +340,
+/// the object pointer at +556, the header pointer at
+/// +736, the flag byte at +852, and the byte at +0x100D.
+const STATE_OFF_MODE: u32 = 340;
+const STATE_OFF_OBJECT: u32 = 556;
+const STATE_OFF_HEADER: u32 = 736;
+const STATE_OFF_FLAG_852: u32 = 852;
+const STATE_OFF_BYTE_100D: u32 = 0x100D;
+/// Object offsets (bytes): the two compared words at
+/// +184/+176 and the halfword at +192.
+const OBJ_OFF_WORD_184: u32 = 184;
+const OBJ_OFF_WORD_176: u32 = 176;
+const OBJ_OFF_HALF_192: u32 = 192;
+/// Header offsets (bytes).
+const HDR_OFF_WORD_8: u32 = 8;
+const HDR_OFF_WORD_12: u32 = 12;
+const HDR_OFF_HALF_16: u32 = 16;
+const HDR_OFF_BYTE_18: u32 = 18;
+const HDR_OFF_BYTE_30: u32 = 30;
+const HDR_OFF_BYTE_31: u32 = 31;
+const HDR_OFF_BYTE_32: u32 = 32;
+const HDR_OFF_BYTE_33: u32 = 33;
+
+/// Volatile byte read at a raw address (the state block,
+/// the object and the header are raw memory).
+#[inline(always)]
+fn read_u8(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u8) as u32 }
+}
+
+/// Volatile byte read at a raw address, unextended (the
+/// byte copied into the header at +30).
+#[inline(always)]
+fn read_byte(addr: u32) -> u8 {
+    unsafe { core::ptr::read_volatile(addr as *const u8) }
+}
+
+/// Volatile halfword read at a raw address.
+#[inline(always)]
+fn read_u16(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u16) as u32 }
+}
+
+/// Volatile word read at a raw address.
+#[inline(always)]
+fn read_u32(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
+
+/// Volatile byte write at a raw address.
+#[inline(always)]
+fn write_u8(addr: u32, value: u8) {
+    unsafe { core::ptr::write_volatile(addr as *mut u8, value) }
+}
+
+/// Volatile halfword write at a raw address.
+#[inline(always)]
+fn write_u16(addr: u32, value: u16) {
+    unsafe { core::ptr::write_volatile(addr as *mut u16, value) }
+}
+
+/// Volatile word write at a raw address.
+#[inline(always)]
+fn write_u32(addr: u32, value: u32) {
+    unsafe { core::ptr::write_volatile(addr as *mut u32, value) }
+}
+
+/// Volatile word read from the state block at a byte
+/// offset.
+#[inline(always)]
+fn state_word(off: u32) -> u32 {
+    read_u32(STATE.wrapping_add(off))
+}
+
 #[no_mangle]
-pub extern "C" fn fn_083652c8(a0: u32, fwd1: u32, _a2: u32, _a3: u32) -> u32 {
-    const B: u32 = 0x04025B98;
-    // Every access below is a volatile read or write
-    // through the fixed state block or through pointers
-    // loaded from it, plus the one ext_ call — the unsafe
-    // block mirrors the C's access pattern exactly.
-    unsafe {
-        let mode = core::ptr::read_volatile(B.wrapping_add(340) as *const u8) as u32;
-        if mode & 0x20 != 0 {
-            return a0;
-        }
-        if mode & 0x80 != 0 {
-            return a0;
-        }
-        let obj = core::ptr::read_volatile(B.wrapping_add(556) as *const u32);
-        let x = core::ptr::read_volatile(obj.wrapping_add(184) as *const u32);
-        let y = core::ptr::read_volatile(obj.wrapping_add(176) as *const u32);
-        if x == y {
-            return a0;
-        }
-        let hdrp = core::ptr::read_volatile(B.wrapping_add(736) as *const u32);
-        let hp = hdrp.wrapping_add(core::ptr::read_volatile(hdrp as *const u16) as u32);
-        let old16 = core::ptr::read_volatile(hp.wrapping_add(16) as *const u16) as u32;
-        ext_08364e74(
-            3,
-            fwd1,
-            x.wrapping_sub(y),
-            core::ptr::read_volatile(hdrp as *const u16) as u32,
-        );
-        let obj_r = core::ptr::read_volatile(B.wrapping_add(556) as *const u32);
-        let y2 = core::ptr::read_volatile(obj_r.wrapping_add(176) as *const u32);
-        core::ptr::write_volatile(hp.wrapping_add(8) as *mut u32, y2);
-        core::ptr::write_volatile(
-            hp.wrapping_add(12) as *mut u32,
-            y2.wrapping_add(0x40) & !0xF0000000,
-        );
-        let obj2 = core::ptr::read_volatile(B.wrapping_add(556) as *const u32);
-        let n16 = core::ptr::read_volatile(obj2.wrapping_add(192) as *const u16) as u32;
-        let b31 = core::ptr::read_volatile(hp.wrapping_add(31) as *const u8) as u32;
-        core::ptr::write_volatile(hp.wrapping_add(16) as *mut u16, n16 as u16);
-        core::ptr::write_volatile(hp.wrapping_add(32) as *mut u8, 7);
-        let nb31 = (b31 | !7) & !1;
-        let b33 = core::ptr::read_volatile(hp.wrapping_add(33) as *const u8) as u32;
-        let ne = n16 != old16;
-        core::ptr::write_volatile(hp.wrapping_add(31) as *mut u8, nb31 as u8);
-        core::ptr::write_volatile(hp.wrapping_add(33) as *mut u8, (b33 & !7) as u8);
-        if ne {
-            core::ptr::write_volatile(B.wrapping_add(852) as *mut u8, 1);
-        }
-        let b31b = core::ptr::read_volatile(hp.wrapping_add(31) as *const u8) as u32 & !2;
-        core::ptr::write_volatile(hp.wrapping_add(31) as *mut u8, b31b as u8);
-        let b30 = core::ptr::read_volatile(B.wrapping_add(0x100D) as *const u8);
-        core::ptr::write_volatile(hp.wrapping_add(30) as *mut u8, b30);
-        core::ptr::write_volatile(hp.wrapping_add(18) as *mut u8, 0xFF);
-        core::ptr::write_volatile(hp.wrapping_add(19) as *mut u8, 0xFF);
-        core::ptr::write_volatile(hp.wrapping_add(20) as *mut u8, 0xFF);
-        core::ptr::write_volatile(hp.wrapping_add(21) as *mut u8, 0xFF);
-        core::ptr::write_volatile(hp.wrapping_add(22) as *mut u8, 0);
-        core::ptr::write_volatile(hp.wrapping_add(23) as *mut u8, 0);
-        core::ptr::write_volatile(hp.wrapping_add(24) as *mut u8, 0xFF);
-        core::ptr::write_volatile(hp.wrapping_add(25) as *mut u8, 0xFF);
-        core::ptr::write_volatile(hp.wrapping_add(26) as *mut u8, 0xFF);
-        core::ptr::write_volatile(hp.wrapping_add(27) as *mut u8, 0xFF);
-        core::ptr::write_volatile(hp.wrapping_add(28) as *mut u8, 0);
-        core::ptr::write_volatile(hp.wrapping_add(29) as *mut u8, 0);
-        let obj3 = core::ptr::read_volatile(B.wrapping_add(556) as *const u32);
-        let tail = core::ptr::read_volatile(obj3.wrapping_add(176) as *const u32);
-        core::ptr::write_volatile(obj3.wrapping_add(184) as *mut u32, tail);
+pub extern "C" fn fn_083652c8(input: u32, fwd1: u32, _unused2: u32, _unused3: u32) -> u32 {
+    let mode = read_u8(STATE.wrapping_add(STATE_OFF_MODE));
+    if mode & 0x20 != 0 {
+        return input;
     }
-    a0
+    if mode & 0x80 != 0 {
+        return input;
+    }
+    let obj = state_word(STATE_OFF_OBJECT);
+    let x = read_u32(obj.wrapping_add(OBJ_OFF_WORD_184));
+    let y = read_u32(obj.wrapping_add(OBJ_OFF_WORD_176));
+    if x == y {
+        return input;
+    }
+    let hdrp = state_word(STATE_OFF_HEADER);
+    let hp = hdrp.wrapping_add(read_u16(hdrp));
+    let old16 = read_u16(hp.wrapping_add(HDR_OFF_HALF_16));
+    // FFI call in its own scoped block.
+    unsafe { ext_08364e74(3, fwd1, x.wrapping_sub(y), read_u16(hdrp)) };
+    let obj_r = state_word(STATE_OFF_OBJECT);
+    let y2 = read_u32(obj_r.wrapping_add(OBJ_OFF_WORD_176));
+    write_u32(hp.wrapping_add(HDR_OFF_WORD_8), y2);
+    write_u32(hp.wrapping_add(HDR_OFF_WORD_12), y2.wrapping_add(0x40) & !0xF0000000);
+    let obj2 = state_word(STATE_OFF_OBJECT);
+    let n16 = read_u16(obj2.wrapping_add(OBJ_OFF_HALF_192));
+    let b31 = read_u8(hp.wrapping_add(HDR_OFF_BYTE_31));
+    write_u16(hp.wrapping_add(HDR_OFF_HALF_16), n16 as u16);
+    write_u8(hp.wrapping_add(HDR_OFF_BYTE_32), 7);
+    let nb31 = (b31 | !7) & !1;
+    let b33 = read_u8(hp.wrapping_add(HDR_OFF_BYTE_33));
+    let ne = n16 != old16;
+    write_u8(hp.wrapping_add(HDR_OFF_BYTE_31), nb31 as u8);
+    write_u8(hp.wrapping_add(HDR_OFF_BYTE_33), (b33 & !7) as u8);
+    if ne {
+        write_u8(STATE.wrapping_add(STATE_OFF_FLAG_852), 1);
+    }
+    let b31b = read_u8(hp.wrapping_add(HDR_OFF_BYTE_31)) & !2;
+    write_u8(hp.wrapping_add(HDR_OFF_BYTE_31), b31b as u8);
+    let b30 = read_byte(STATE.wrapping_add(STATE_OFF_BYTE_100D));
+    write_u8(hp.wrapping_add(HDR_OFF_BYTE_30), b30);
+    write_u8(hp.wrapping_add(HDR_OFF_BYTE_18), 0xFF);
+    write_u8(hp.wrapping_add(HDR_OFF_BYTE_18 + 1), 0xFF);
+    write_u8(hp.wrapping_add(HDR_OFF_BYTE_18 + 2), 0xFF);
+    write_u8(hp.wrapping_add(HDR_OFF_BYTE_18 + 3), 0xFF);
+    write_u8(hp.wrapping_add(HDR_OFF_BYTE_18 + 4), 0);
+    write_u8(hp.wrapping_add(HDR_OFF_BYTE_18 + 5), 0);
+    write_u8(hp.wrapping_add(HDR_OFF_BYTE_18 + 6), 0xFF);
+    write_u8(hp.wrapping_add(HDR_OFF_BYTE_18 + 7), 0xFF);
+    write_u8(hp.wrapping_add(HDR_OFF_BYTE_18 + 8), 0xFF);
+    write_u8(hp.wrapping_add(HDR_OFF_BYTE_18 + 9), 0xFF);
+    write_u8(hp.wrapping_add(HDR_OFF_BYTE_18 + 10), 0);
+    write_u8(hp.wrapping_add(HDR_OFF_BYTE_18 + 11), 0);
+    let obj3 = state_word(STATE_OFF_OBJECT);
+    let tail = read_u32(obj3.wrapping_add(OBJ_OFF_WORD_176));
+    write_u32(obj3.wrapping_add(OBJ_OFF_WORD_184), tail);
+    input
 }

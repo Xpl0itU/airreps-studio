@@ -1,0 +1,9 @@
+[
+ {
+  "address": "0x082edba0",
+  "size": 200,
+  "build": "gcc13@-Os",
+  "base_symbol": "fn_082edba0",
+  "var_symbol": "fn_082edba0"
+ }
+]

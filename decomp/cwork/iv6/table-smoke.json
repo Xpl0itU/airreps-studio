@@ -1,0 +1,28 @@
+{
+ "tool": "iv_run",
+ "rows": [
+  {
+   "address": "0x081e7abc",
+   "base_symbol": "fn_081e7abc",
+   "var_symbol": "fn_081e7abc",
+   "size": 158,
+   "build": "gcc13@-Os",
+   "baseline_secs": 37.6,
+   "baseline": {
+    "address": "0x081e7abc",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 63,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 10,
+    "blocks_covered": 10,
+    "cand_text_bytes": 198,
+    "orig_bytes": 158,
+    "secs": 32.1,
+    "secs_adjudicate": 31.2
+   }
+  }
+ ]
+}
