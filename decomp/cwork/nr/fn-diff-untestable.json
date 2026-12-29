@@ -1,0 +1,31 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x081fa540",
+   "corpora": {},
+   "record": {
+    "size": 110,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/081f/app_fn_081fa540.c",
+    "rs_src": null,
+    "rs_symbol": null
+   },
+   "verdict": "UNTESTABLE",
+   "reason": "no Rust port for this record"
+  },
+  {
+   "address": "0x081fab14",
+   "corpora": {},
+   "record": {
+    "size": 672,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/081f/rhos_event_handler__081fab14.c",
+    "rs_src": null,
+    "rs_symbol": null
+   },
+   "verdict": "UNTESTABLE",
+   "reason": "no Rust port for this record"
+  }
+ ]
+}
