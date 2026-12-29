@@ -1,0 +1,57 @@
+[
+ {
+  "address": "0x082954dc",
+  "size": 66,
+  "source": "src/app/0829/aws_mce_partner_state_update__082954dc.c",
+  "symbol": "aws_mce_partner_state_update__082954dc",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ne3"
+ },
+ {
+  "address": "0x08295d64",
+  "size": 124,
+  "source": "src/app/0829/aws_mce_partner_state_query__08295d64.c",
+  "symbol": "aws_mce_partner_state_query__08295d64",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ne3"
+ },
+ {
+  "address": "0x082966b8",
+  "size": 136,
+  "source": "src/app/0829/aws_mce_role_scan__082966b8.c",
+  "symbol": "aws_mce_role_scan__082966b8",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ne3"
+ },
+ {
+  "address": "0x0826df18",
+  "size": 104,
+  "source": "src/app/0826/bt_hci_rho_rollback_rx_queue__0826df18.c",
+  "symbol": "bt_hci_rho_rollback_rx_queue",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ne3"
+ },
+ {
+  "address": "0x0827cbd8",
+  "size": 72,
+  "source": "src/app/0827/bt_l2cap_rho_update_context_internal__0827cbd8.c",
+  "symbol": "bt_l2cap_rho_update_context_internal",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ne3",
+  "rs_symbol": "bt_l2cap_rho_update_context_internal__0827cbd8"
+ },
+ {
+  "address": "0x082ca248",
+  "size": 382,
+  "source": "src/bt/dm2l/lm/rho_state_dispatch__082ca248.c",
+  "symbol": "rho_state_dispatch__082ca248",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ne3"
+ }
+]
