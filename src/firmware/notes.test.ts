@@ -481,30 +481,30 @@ describe("the offer to put settings back", () => {
   });
 
   it("is empty when the update reset nothing, whatever the owner changes later", () => {
-    const look = firstLook("a", own, "My test buds");
-    expect(settingsOffer(before(own), look, own, "My test buds").reset).toEqual([]);
+    const look = firstLook("a", own, { name: "My test buds" });
+    expect(settingsOffer(before(own), look, own, { name: "My test buds" }).reset).toEqual([]);
     const changed = { ...own, gameMode: !own.gameMode } as YfySettings;
-    const offer = settingsOffer(before(own), firstLook("a", changed, "My test buds"), changed, "New name");
+    const offer = settingsOffer(before(own), firstLook("a", changed, { name: "My test buds" }), changed, { name: "New name" });
     expect(offer).toMatchObject({ reset: [], name: null });
   });
 
   it("offers only what the update reset and nobody touched since", () => {
     const after = { ...own, inEarDetection: !own.inEarDetection, gameMode: !own.gameMode } as YfySettings;
-    const look = firstLook("b", after, "AirPods Pro 3");
-    const all = settingsOffer(before(own), look, after, "AirPods Pro 3");
+    const look = firstLook("b", after, { name: "AirPods Pro 3" });
+    const all = settingsOffer(before(own), look, after, { name: "AirPods Pro 3" });
     expect(all.reset.length).toBeGreaterThan(0);
     expect(all.name).toBe("My test buds");
     // One of the two is set by hand again: that is the owner's choice now.
     const later = { ...after, gameMode: own.gameMode } as YfySettings;
-    const rest = settingsOffer(before(own), firstLook("b", later, "AirPods Pro 3"), later, "AirPods Pro 3");
+    const rest = settingsOffer(before(own), firstLook("b", later, { name: "AirPods Pro 3" }), later, { name: "AirPods Pro 3" });
     expect(rest.reset.length).toBe(all.reset.length - 1);
     expect(Object.keys(rest.snapshot.settings)).not.toContain("gameMode");
   });
 
   it("does not offer the old name once a new one was chosen", () => {
-    const look = firstLook("c", own, "AirPods Pro 3");
-    expect(settingsOffer(before(own), look, own, "AirPods Pro 3").name).toBe("My test buds");
-    expect(settingsOffer(before(own), look, own, "Third name").name).toBeNull();
+    const look = firstLook("c", own, { name: "AirPods Pro 3" });
+    expect(settingsOffer(before(own), look, own, { name: "AirPods Pro 3" }).name).toBe("My test buds");
+    expect(settingsOffer(before(own), look, own, { name: "Third name" }).name).toBeNull();
   });
 
   it("offers the name when the update put back only a part of it", () => {
@@ -513,6 +513,9 @@ describe("the offer to put settings back", () => {
     const name = nameAfterUpdate(before(own), half);
     const look = firstLook("d", own, name);
     expect(settingsOffer(before(own), look, own, name).name).toBe("My test buds");
+    // A new name that reached only one earbud: the names still differ, and the old one is not offered.
+    const renamed = nameAfterUpdate(before(own), { ...half, bluetoothName: "New buds" });
+    expect(settingsOffer(before(own), look, own, renamed).name).toBeNull();
     // Put back, by Studio or by hand.
     const whole = nameAfterUpdate(before(own), { ...half, nameMismatch: false });
     expect(settingsOffer(before(own), look, own, whole).name).toBeNull();

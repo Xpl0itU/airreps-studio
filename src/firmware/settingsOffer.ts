@@ -20,21 +20,31 @@ import { readStore, writeStore } from "../util";
 
 const KEY = "studio.settingsAfterUpdate";
 
+/** What the earbuds go by. */
+export interface NameNow {
+  /** The Bluetooth name, the one Studio shows. */
+  name: string | null;
+  /**
+   * The update put back some of the places a name is kept in, and left this one alone (S505, #65):
+   * a phone sees the other. Kept apart from `name`, or a new name could not be told from the old one.
+   */
+  half?: boolean;
+}
+
 /** What the earbuds reported the first time they were connected after an update. */
-export interface FirstLook {
+export interface FirstLook extends NameNow {
   /** The backup it belongs to. */
   id: string;
-  name: string | null;
   settings: SettingsBackupSettings;
 }
 
 let memory: FirstLook | null = null;
 
 /** The first look for this backup. Takes it when there is none yet. */
-export function firstLook(id: string, current: YfySettings, name: string | null): FirstLook {
+export function firstLook(id: string, current: YfySettings, now: NameNow): FirstLook {
   if (memory?.id !== id) memory = parseLook(readStore(KEY));
   if (memory?.id !== id) {
-    memory = { id, name, settings: backupSettingsFromCurrent(current) };
+    memory = { id, ...now, settings: backupSettingsFromCurrent(current) };
     writeStore(KEY, JSON.stringify(memory));
   }
   return memory;
@@ -49,15 +59,11 @@ function parseLook(raw: string | null): FirstLook | null {
   }
 }
 
-/**
- * The name the earbuds go by now. They keep it in several places, and an update can put back
- * only some of them (S505, #65): the one Studio shows stays, a phone sees the other. Null then,
- * unless it was like that before the update.
- */
+/** The name the earbuds go by now. It is not `half` when the names differed before the update already. */
 export const nameAfterUpdate = (
   before: SettingsBackupSnapshot,
   info: Pick<DeviceInfo, "bluetoothName" | "nameMismatch">,
-): string | null => (info.nameMismatch && !before.device.namesDiffer ? null : info.bluetoothName);
+): NameNow => ({ name: info.bluetoothName, half: Boolean(info.nameMismatch && !before.device.namesDiffer) });
 
 export interface SettingsOffer extends SettingsResetReport {
   /** Only the values this offer is about: nothing else is written back. */
@@ -68,7 +74,7 @@ export function settingsOffer(
   before: SettingsBackupSnapshot,
   look: FirstLook,
   current: YfySettings,
-  name: string | null,
+  { name, half = false }: NameNow,
 ): SettingsOffer {
   const now = backupSettingsFromCurrent(current);
   const untouched = <K extends keyof SettingsBackupSettings>(k: K) =>
@@ -89,10 +95,10 @@ export function settingsOffer(
       ? customPeqSlots?.filter(({ slot }) => lostSlots.includes(slot) || slot === wanted)
       : customPeqSlots,
   };
-  const report = settingsResetReport(snapshot, current, name);
+  const report = settingsResetReport(snapshot, current, half ? null : name);
   return {
     ...report,
-    name: look.name === name ? report.name : null,
+    name: look.name === name && Boolean(look.half) === half ? report.name : null,
     snapshot,
   };
 }

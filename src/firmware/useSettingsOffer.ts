@@ -123,7 +123,7 @@ export function useSettingsOffer(): OpenSettingsOffer | null {
   );
   const name = yfy && copy ? nameAfterUpdate(copy.before, yfy.info) : null;
   const offer =
-    yfy && copy && !fotaLock
+    yfy && copy && name && !fotaLock
       ? settingsOffer(copy.before, firstLook(copy.id, yfy.settings, name), yfy.settings, name)
       : null;
   const resetNothing = copy !== null && offer !== null && !hasResetSettings(offer);
