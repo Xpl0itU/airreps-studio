@@ -1,0 +1,125 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x081cf78c",
+   "corpora": {
+    "a": {
+     "cases": 29,
+     "comparable": 29,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 64,
+     "comparable": 64,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 68,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081cf78c.c",
+    "rs_src": "src/rust/init_struct_fields.rs",
+    "rs_symbol": "init_struct_fields"
+   },
+   "comparable_total": 93,
+   "verdict": "IDENTICAL",
+   "secs": 72.4
+  },
+  {
+   "address": "0x081d4440",
+   "corpora": {
+    "a": {
+     "cases": 122,
+     "comparable": 122,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 126,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081d4440.c",
+    "rs_src": "src/rust/fn_081d4440.rs",
+    "rs_symbol": "fn_081d4440"
+   },
+   "comparable_total": 252,
+   "verdict": "IDENTICAL",
+   "secs": 233.0
+  },
+  {
+   "address": "0x081ddc9c",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 50,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081ddc9c.c",
+    "rs_src": "src/rust/fn_081ddc9c.rs",
+    "rs_symbol": "fn_081ddc9c"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 75.7
+  },
+  {
+   "address": "0x081e5378",
+   "corpora": {
+    "a": {
+     "cases": 48,
+     "comparable": 48,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 122,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081e5378.c",
+    "rs_src": "src/rust/fn_081e5378.rs",
+    "rs_symbol": "fn_081e5378"
+   },
+   "comparable_total": 110,
+   "verdict": "IDENTICAL",
+   "secs": 72.9
+  }
+ ]
+}

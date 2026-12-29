@@ -1,0 +1,125 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x081cb26c",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 82,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081cb26c.c",
+    "rs_src": "src/rust/fn_081cb26c.rs",
+    "rs_symbol": "fn_081cb26c"
+   },
+   "comparable_total": 233,
+   "verdict": "IDENTICAL",
+   "secs": 139.1
+  },
+  {
+   "address": "0x081cc090",
+   "corpora": {
+    "a": {
+     "cases": 29,
+     "comparable": 29,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 54,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081cc090.c",
+    "rs_src": "src/rust/store_value_split_bytes__081cc090.rs",
+    "rs_symbol": "store_value_split_bytes__081cc090"
+   },
+   "comparable_total": 91,
+   "verdict": "IDENTICAL",
+   "secs": 66.3
+  },
+  {
+   "address": "0x081ccf70",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 92,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081ccf70.c",
+    "rs_src": "src/rust/set_bit_in_register__081ccf70.rs",
+    "rs_symbol": "set_bit_in_register__081ccf70"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 332.1
+  },
+  {
+   "address": "0x081ce5f4",
+   "corpora": {
+    "a": {
+     "cases": 104,
+     "comparable": 104,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 66,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081ce5f4.c",
+    "rs_src": "src/rust/fn_081ce5f4.rs",
+    "rs_symbol": "fn_081ce5f4"
+   },
+   "comparable_total": 234,
+   "verdict": "IDENTICAL",
+   "secs": 208.5
+  }
+ ]
+}
