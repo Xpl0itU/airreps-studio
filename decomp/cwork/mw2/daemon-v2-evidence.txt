@@ -1,0 +1,29 @@
+md5:
+51ad2e046334ba7131a94dbae42a9a86  decomp/tools/ae2run/target-v2/release/ae2run
+CMakeCache compiler line:
+CMAKE_C_COMPILER:STRING=/home/hatch/workspace/airreps/mw2-wt/decomp/tools/ae2run/build-flags/cc-v2
+stamp:
+{
+ "variant": "v2",
+ "required_flags": [
+  "pni",
+  "ssse3",
+  "sse4_1",
+  "sse4_2",
+  "popcnt"
+ ],
+ "md5": "51ad2e046334ba7131a94dbae42a9a86",
+ "hostsig": "c9b9d56074ffdc1d",
+ "built_at": "2026-12-29T17:23:43+0000"
+}admitted.json:
+{
+ "entries": [
+  {
+   "md5": "51ad2e046334ba7131a94dbae42a9a86",
+   "hostsig": "ce3fd0536697590d",
+   "variant": "v2",
+   "at": "2026-12-29T19:41:58+0000"
+  }
+ ]
+}ensure_binary resolution (printed 2026-12-29T19:41Z run):
+ensure_binary -> /home/hatch/workspace/airreps/mw2-wt/decomp/tools/ae2run/target-v2/release/ae2run

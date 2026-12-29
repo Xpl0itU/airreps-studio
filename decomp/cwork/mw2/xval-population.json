@@ -1,0 +1,11 @@
+{
+ "functions": [
+  {
+   "address": "0x0827b7fc",
+   "size": 40,
+   "census_row": true,
+   "probe_source": "cwork/fp-band1/sim/fn_0827b7fc__0827b7fc.c",
+   "probe_semantic_build": "gcc13@-Os"
+  }
+ ]
+}

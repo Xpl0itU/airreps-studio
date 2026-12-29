@@ -1,0 +1,16 @@
+0x081dea30:0x081deaa8 pass block_hit SCORED
+0x081e39c4:0x081e39f4 pass no-hit not-scored
+0x0821c144:0x0821c198 pass block_hit SCORED
+0x08229fe0:0x0822a05a pass block_hit SCORED
+0x0822ec34:0x0822ecce pass block_hit SCORED
+0x0822ec34:0x0822ece2 pass block_hit SCORED
+0x0827f430:0x0827f49e pass block_hit SCORED
+0x08282bac:0x08282bd4 fail block_hit not-scored
+0x0829bd40:0x0829bd62 pass block_hit SCORED
+0x0829bd40:0x0829bd6c pass block_hit SCORED
+0x082e1c4c:0x082e22e0 nonreturn block_hit not-scored
+0x082eb220:0x082eb234 pass no-hit not-scored
+0x082fd7cc:0x082fd85c pass block_hit SCORED
+0x08347db0:0x08347e00 pass block_hit SCORED
+0x083531d0:0x083531e0 pass block_hit SCORED
+replayed 15 seeds, 11 scored

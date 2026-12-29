@@ -1,0 +1,20 @@
+0x0822ec34 scored=True new=['0x0822ecca', '0x0822ece2'] wall=0.17min err=None
+0x0827f430 scored=True new=['0x0827f49e'] wall=0.07min err=None
+0x0821c144 scored=True new=['0x0821c1bc'] wall=0.06min err=None
+0x082eb220 scored=False new=[] wall=0.02min err=None
+0x0821c55c scored=False new=[] wall=0.04min err=None
+0x081fce0c scored=True new=['0x081fce58', '0x081fce66'] wall=0.09min err=None
+0x081dea30 scored=True new=['0x081deaa8'] wall=0.03min err=None
+0x08347db0 scored=False new=[] wall=0.01min err=None
+0x082fd7cc scored=True new=['0x082fd858', '0x082fd85c'] wall=0.1min err=None
+0x08214604 scored=True new=['0x0821463c'] wall=0.04min err=None
+0x081e39c4 scored=False new=[] wall=0.01min err=None
+0x081ea4a8 scored=True new=['0x081ea4d6'] wall=0.03min err=None
+0x08282bac scored=True new=['0x08282bd4'] wall=0.05min err=None
+0x082e1c4c scored=False new=[] wall=0.42min err=None
+0x0827b7fc scored=False new=[] wall=0.02min err=None
+0x081edfc0 scored=False new=[] wall=0.05min err=None
+0x08348960 scored=True new=['0x083489c0'] wall=0.07min err=None
+0x083531d0 scored=True new=['0x083531e0', '0x08353248'] wall=0.06min err=None
+0x0829bd40 scored=True new=['0x0829bd62', '0x0829bd6c'] wall=0.06min err=None
+0x08229fe0 scored=False new=[] wall=0.08min err=None

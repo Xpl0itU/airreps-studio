@@ -1,0 +1,226 @@
+{
+ "threshold": 0.7,
+ "samples": 30,
+ "proposals_ge_070": 0,
+ "verified_proposals": 0,
+ "precision": null,
+ "yield_verified_samples": 0,
+ "rows": [
+  {
+   "sample": "0x081fcd20",
+   "size": 204,
+   "best_match": {
+    "exe": "cm4_s865.bin",
+    "name": "alloc_struct_install_handlers",
+    "addr": "08240064",
+    "sim": 0.16531074409372373,
+    "signif": 2.7395707582482114
+   },
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x0820c1e6",
+   "size": 22,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x0820f298",
+   "size": 60,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x08210ae8",
+   "size": 40,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x08210b48",
+   "size": 88,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x0821315c",
+   "size": 24,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x08228ea0",
+   "size": 102,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x082511b4",
+   "size": 74,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x08281984",
+   "size": 30,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x08281b58",
+   "size": 56,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x082828f4",
+   "size": 128,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x08282d90",
+   "size": 24,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x082914b8",
+   "size": 12,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x0829688c",
+   "size": 52,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x082b7bd0",
+   "size": 96,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x082bb66a",
+   "size": 48,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x082d26d0",
+   "size": 128,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x082d285e",
+   "size": 10,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x082d31c8",
+   "size": 208,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x082dc5e8",
+   "size": 336,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x082f3308",
+   "size": 650,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x082f58d8",
+   "size": 250,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x082f9354",
+   "size": 80,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x082fd8c8",
+   "size": 138,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x08308dc0",
+   "size": 10,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x08309010",
+   "size": 10,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x08309180",
+   "size": 10,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x08309530",
+   "size": 10,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x08309a80",
+   "size": 10,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  },
+  {
+   "sample": "0x0830a0e0",
+   "size": 10,
+   "best_match": null,
+   "proposals_ge_070": [],
+   "verified_identification": false
+  }
+ ]
+}

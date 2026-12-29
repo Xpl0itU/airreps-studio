@@ -1,0 +1,10 @@
+parity 0x0828e88e ok
+parity 0x082ba8f8 ok
+parity 0x081cb500 ok
+parity 0x081cba16 ok
+parity 0x081cb512 ok
+parity 0x081cbca4 ok
+parity 0x081cb26c ok
+parity 0x081cb2d4 ok
+fail probe ok: 36 comparisons, 0 mismatches
+gv_admit: ADMITTED /home/hatch/workspace/airreps/mw2-wt/decomp/tools/ae2run/target/release/ae2run

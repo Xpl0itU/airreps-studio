@@ -1,0 +1,167 @@
+{
+ "0x081dea30:0x081deaa8": {
+  "record": "0x081dea30",
+  "target_block": "0x081deaa8",
+  "seed_file": "/home/hatch/workspace/airreps/mw2-wt/decomp/cwork/mw2/seeds/seed_0x081dea30_081deaa8.json",
+  "run_case_status": "pass",
+  "run_case_detail": "",
+  "cov_done": true,
+  "cov_block_hit": true,
+  "scored": true,
+  "cpu_min": 0.01
+ },
+ "0x081e39c4:0x081e39f4": {
+  "record": "0x081e39c4",
+  "target_block": "0x081e39f4",
+  "seed_file": "/home/hatch/workspace/airreps/mw2-wt/decomp/cwork/mw2/seeds/seed_0x081e39c4_081e39f4.json",
+  "run_case_status": "pass",
+  "run_case_detail": "",
+  "cov_done": true,
+  "cov_block_hit": false,
+  "scored": false,
+  "cpu_min": 0.0
+ },
+ "0x0821c144:0x0821c198": {
+  "record": "0x0821c144",
+  "target_block": "0x0821c198",
+  "seed_file": "/home/hatch/workspace/airreps/mw2-wt/decomp/cwork/mw2/seeds/seed_0x0821c144_0821c198.json",
+  "run_case_status": "pass",
+  "run_case_detail": "",
+  "cov_done": true,
+  "cov_block_hit": true,
+  "scored": true,
+  "cpu_min": 0.0
+ },
+ "0x08229fe0:0x0822a05a": {
+  "record": "0x08229fe0",
+  "target_block": "0x0822a05a",
+  "seed_file": "/home/hatch/workspace/airreps/mw2-wt/decomp/cwork/mw2/seeds/seed_0x08229fe0_0822a05a.json",
+  "run_case_status": "pass",
+  "run_case_detail": "",
+  "cov_done": true,
+  "cov_block_hit": true,
+  "scored": true,
+  "cpu_min": 0.0
+ },
+ "0x0822ec34:0x0822ecce": {
+  "record": "0x0822ec34",
+  "target_block": "0x0822ecce",
+  "seed_file": "/home/hatch/workspace/airreps/mw2-wt/decomp/cwork/mw2/seeds/seed_0x0822ec34_0822ecce.json",
+  "run_case_status": "pass",
+  "run_case_detail": "",
+  "cov_done": true,
+  "cov_block_hit": true,
+  "scored": true,
+  "cpu_min": 0.0
+ },
+ "0x0822ec34:0x0822ece2": {
+  "record": "0x0822ec34",
+  "target_block": "0x0822ece2",
+  "seed_file": "/home/hatch/workspace/airreps/mw2-wt/decomp/cwork/mw2/seeds/seed_0x0822ec34_0822ece2.json",
+  "run_case_status": "pass",
+  "run_case_detail": "",
+  "cov_done": true,
+  "cov_block_hit": true,
+  "scored": true,
+  "cpu_min": 0.0
+ },
+ "0x0827f430:0x0827f49e": {
+  "record": "0x0827f430",
+  "target_block": "0x0827f49e",
+  "seed_file": "/home/hatch/workspace/airreps/mw2-wt/decomp/cwork/mw2/seeds/seed_0x0827f430_0827f49e.json",
+  "run_case_status": "pass",
+  "run_case_detail": "",
+  "cov_done": true,
+  "cov_block_hit": true,
+  "scored": true,
+  "cpu_min": 0.0
+ },
+ "0x08282bac:0x08282bd4": {
+  "record": "0x08282bac",
+  "target_block": "0x08282bd4",
+  "seed_file": "/home/hatch/workspace/airreps/mw2-wt/decomp/cwork/mw2/seeds/seed_0x08282bac_08282bd4.json",
+  "run_case_status": "fail",
+  "run_case_detail": "r0 differs",
+  "cov_done": true,
+  "cov_block_hit": true,
+  "scored": false,
+  "cpu_min": 0.0
+ },
+ "0x0829bd40:0x0829bd62": {
+  "record": "0x0829bd40",
+  "target_block": "0x0829bd62",
+  "seed_file": "/home/hatch/workspace/airreps/mw2-wt/decomp/cwork/mw2/seeds/seed_0x0829bd40_0829bd62.json",
+  "run_case_status": "pass",
+  "run_case_detail": "",
+  "cov_done": true,
+  "cov_block_hit": true,
+  "scored": true,
+  "cpu_min": 0.0
+ },
+ "0x0829bd40:0x0829bd6c": {
+  "record": "0x0829bd40",
+  "target_block": "0x0829bd6c",
+  "seed_file": "/home/hatch/workspace/airreps/mw2-wt/decomp/cwork/mw2/seeds/seed_0x0829bd40_0829bd6c.json",
+  "run_case_status": "pass",
+  "run_case_detail": "",
+  "cov_done": true,
+  "cov_block_hit": true,
+  "scored": true,
+  "cpu_min": 0.0
+ },
+ "0x082e1c4c:0x082e22e0": {
+  "record": "0x082e1c4c",
+  "target_block": "0x082e22e0",
+  "seed_file": "/home/hatch/workspace/airreps/mw2-wt/decomp/cwork/mw2/seeds/seed_0x082e1c4c_082e22e0.json",
+  "run_case_status": "nonreturn",
+  "run_case_detail": "did not return (instruction cap or wild branch)",
+  "cov_done": true,
+  "cov_block_hit": true,
+  "scored": false,
+  "cpu_min": 0.02
+ },
+ "0x082eb220:0x082eb234": {
+  "record": "0x082eb220",
+  "target_block": "0x082eb234",
+  "seed_file": "/home/hatch/workspace/airreps/mw2-wt/decomp/cwork/mw2/seeds/seed_0x082eb220_082eb234.json",
+  "run_case_status": "pass",
+  "run_case_detail": "",
+  "cov_done": true,
+  "cov_block_hit": false,
+  "scored": false,
+  "cpu_min": 0.0
+ },
+ "0x082fd7cc:0x082fd85c": {
+  "record": "0x082fd7cc",
+  "target_block": "0x082fd85c",
+  "seed_file": "/home/hatch/workspace/airreps/mw2-wt/decomp/cwork/mw2/seeds/seed_0x082fd7cc_082fd85c.json",
+  "run_case_status": "pass",
+  "run_case_detail": "",
+  "cov_done": true,
+  "cov_block_hit": true,
+  "scored": true,
+  "cpu_min": 0.0
+ },
+ "0x08347db0:0x08347e00": {
+  "record": "0x08347db0",
+  "target_block": "0x08347e00",
+  "seed_file": "/home/hatch/workspace/airreps/mw2-wt/decomp/cwork/mw2/seeds/seed_0x08347db0_08347e00.json",
+  "run_case_status": "pass",
+  "run_case_detail": "",
+  "cov_done": true,
+  "cov_block_hit": true,
+  "scored": true,
+  "cpu_min": 0.0
+ },
+ "0x083531d0:0x083531e0": {
+  "record": "0x083531d0",
+  "target_block": "0x083531e0",
+  "seed_file": "/home/hatch/workspace/airreps/mw2-wt/decomp/cwork/mw2/seeds/seed_0x083531d0_083531e0.json",
+  "run_case_status": "pass",
+  "run_case_detail": "",
+  "cov_done": true,
+  "cov_block_hit": true,
+  "scored": true,
+  "cpu_min": 0.0
+ }
+}

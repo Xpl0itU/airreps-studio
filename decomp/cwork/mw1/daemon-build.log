@@ -1,0 +1,29 @@
+     Removed 260 files, 41.0MiB total
+   Compiling unicorn-engine-sys v2.1.5
+   Compiling unicorn-engine v2.1.5
+   Compiling ae2run v0.1.0 (/home/hatch/workspace/airreps/mw1-wt/decomp/tools/ae2run)
+warning: variable does not need to be mutable
+   --> src/compare.rs:113:9
+    |
+113 |     let mut check = |ov: u32, cv: u32, delta: &mut Option<u32>| -> bool {
+    |         ----^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+  --> src/formed.rs:50:9
+   |
+50 |     let mut c = match run_vma_filled(image, cand, addr, regs, scratch, case, false, c_opts, Some(&fills)) {
+   |         ----^
+   |         |
+   |         help: remove this `mut`
+
+warning: `ae2run` (bin "ae2run") generated 2 warnings (run `cargo fix --bin "ae2run" -p ae2run` to apply 2 suggestions)
+    Finished `release` profile [optimized] target(s) in 17m 28s
+CMakeCache: /home/hatch/workspace/airreps/mw1-wt/decomp/tools/ae2run/target/release/../release/build/unicorn-engine-sys/451dcc280aeafe1f/out/build/CMakeCache.txt
+CMAKE_C_COMPILER:STRING=/home/hatch/workspace/airreps/mw1-wt/decomp/tools/ae2run/build-flags/cc-native
+-rwxrwx--- 2 root nogroup 2433248 Dec 29 11:15 /home/hatch/workspace/airreps/mw1-wt/decomp/tools/ae2run/target/release/ae2run
+28db555cf5830b5206031c602b34e7a5  /home/hatch/workspace/airreps/mw1-wt/decomp/tools/ae2run/target/release/ae2run
+{"variant": "native", "required_flags": ["adx", "aes", "avx", "avx2", "avx512_bf16", "avx512_vnni", "avx512bw", "avx512cd", "avx512dq", "avx512f", "avx512vl", "bmi1", "bmi2", "clflushopt", "clwb", "f16c", "fma", "movbe", "pclmulqdq", "pni", "popcnt", "rdrand", "rdseed", "sse", "sse2", "sse4_1", "sse4_2", "ssse3", "xsave", "xsavec", "xsaveopt", "xsaves"], "md5": "28db555cf5830b5206031c602b34e7a5", "hostsig": "45258db9ba7a15ef", "built_at": "2026-12-29T11:15:54+0000"}

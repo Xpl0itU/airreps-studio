@@ -1,0 +1,38 @@
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode)
+Max-Memory: 2 GBytes
+d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_081fcd20 d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_0820c1e6 d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_0820c1fc d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_0820c214 d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_0820f298 d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_08210ae8 d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_08210b48 d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_0821315c d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_08228ea0 d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_082511b4 d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_082665ee d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_08281984 d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_08281b58 d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_082828f4 d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_08282d90 d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_082914b8 d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_0829688c d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_082b7bd0 d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_082bb66a d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_082d26d0 d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_082d285e d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_082d31c8 d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_082dc5e8 d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_082f3308 d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_082f58d8 d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_082f9354 d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_082fd8c8 d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_08308dc0 d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_08309010 d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_08309180 d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_08309530 d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_08309a80 d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default
+  FUN_0830a0e0 d0b9648ee1a2e0574ffc563becc8f4ee cm4_s865.bin ARM:LE:32:Cortex default

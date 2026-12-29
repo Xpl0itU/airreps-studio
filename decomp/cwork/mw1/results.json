@@ -1,0 +1,690 @@
+{
+ "tool": "mw1_solve",
+ "results": [
+  {
+   "address": "0x0822ec34",
+   "size": 182,
+   "attempts": [
+    {
+     "target": "0x0822ecca",
+     "note": "r0==0xc0 / r0==0x100 arm select",
+     "solver": "sat a0=0xc0",
+     "seed": {
+      "profile": "all-zero",
+      "regs": {
+       "0": 192
+      },
+      "image_mods": {},
+      "pokes": {},
+      "call_model": null
+     },
+     "replay": "pass",
+     "replay_detail": "",
+     "target_hit": true
+    },
+    {
+     "target": "0x0822ece2",
+     "note": "r0==0xc0 / r0==0x100 arm select",
+     "solver": "sat a0=0x100",
+     "seed": {
+      "profile": "all-zero",
+      "regs": {
+       "0": 256
+      },
+      "image_mods": {},
+      "pokes": {},
+      "call_model": null
+     },
+     "replay": "pass",
+     "replay_detail": "",
+     "target_hit": true
+    }
+   ],
+   "scored": true,
+   "new_blocks": [
+    "0x0822ecca",
+    "0x0822ece2"
+   ],
+   "cpu_min": 0.01,
+   "wall_min": 0.17
+  },
+  {
+   "address": "0x0827f430",
+   "size": 192,
+   "attempts": [
+    {
+     "target": "0x0827f49e",
+     "note": "[g+0x34]!=0, r0!=0, ([r0+2]&[g+0x44])&1==1",
+     "solver": "sat g34=buf0x3000d000 b2=255 g44=255",
+     "seed": {
+      "profile": "all-zero",
+      "regs": {},
+      "image_mods": {
+       "0x3000d008": "00d10030",
+       "0x30000102": "ff"
+      },
+      "pokes": {
+       "0x1424154c": "00d00030",
+       "0x1424155c": "ff"
+      },
+      "call_model": null
+     },
+     "replay": "pass",
+     "replay_detail": "",
+     "target_hit": true
+    }
+   ],
+   "scored": true,
+   "new_blocks": [
+    "0x0827f49e"
+   ],
+   "cpu_min": 0.0,
+   "wall_min": 0.07
+  },
+  {
+   "address": "0x0821c144",
+   "size": 140,
+   "attempts": [
+    {
+     "target": "0x0821c198",
+     "note": "alloc ret!=0; [[ret+0x18]+4]==8 / !=8 & [ret+0x10]&1==0",
+     "solver": "error: AttributeError: 'BitVecRef' object has no attribute 'as_long'"
+    },
+    {
+     "target": "0x0821c1bc",
+     "note": "alloc ret!=0; [[ret+0x18]+4]==8 / !=8 & [ret+0x10]&1==0",
+     "solver": "sat f18_word4=4294967287 f10=0x0",
+     "seed": {
+      "profile": "all-zero",
+      "regs": {},
+      "image_mods": {
+       "0x3000d018": "00d20030",
+       "0x3000d010": "00000000",
+       "0x3000d204": "f7ffffff"
+      },
+      "pokes": {},
+      "call_model": {
+       "136414904": [
+        805359616
+       ],
+       "136414896": [
+        805359872
+       ]
+      }
+     },
+     "replay": "pass",
+     "replay_detail": "",
+     "target_hit": true
+    }
+   ],
+   "scored": true,
+   "new_blocks": [
+    "0x0821c1bc"
+   ],
+   "cpu_min": 0.0,
+   "wall_min": 0.06
+  },
+  {
+   "address": "0x082eb220",
+   "size": 210,
+   "attempts": [
+    {
+     "target": "0x082eb234",
+     "note": "stackin ptr: *p>0 signed; [[r0]+8]>=*p",
+     "solver": "error: AttributeError: module 'z3' has no attribute 'SLT'"
+    }
+   ],
+   "scored": false,
+   "new_blocks": [],
+   "cpu_min": 0.0,
+   "wall_min": 0.02
+  },
+  {
+   "address": "0x0821c55c",
+   "size": 132,
+   "attempts": [
+    {
+     "target": "0x0821c5ce",
+     "note": "[alloc+0xc]&0x8000==0; [ctx+4]!=0 and ==alloc",
+     "solver": "error: AttributeError: 'BitVecRef' object has no attribute 'as_long'"
+    }
+   ],
+   "scored": false,
+   "new_blocks": [],
+   "cpu_min": 0.0,
+   "wall_min": 0.04
+  },
+  {
+   "address": "0x081fce0c",
+   "size": 106,
+   "attempts": [
+    {
+     "target": "0x081fce58",
+     "note": "ret(lookup)!=0 and global word == ret",
+     "solver": "sat lookup ret=buf, global==ret, new ret!=0",
+     "seed": {
+      "profile": "all-zero",
+      "regs": {},
+      "image_mods": {
+       "0x3000d108": "00100000"
+      },
+      "pokes": {
+       "0x142319c8": "00d00030"
+      },
+      "call_model": {
+       "136301116": [
+        805359616
+       ],
+       "136301372": [
+        805359872
+       ]
+      }
+     },
+     "replay": "pass",
+     "replay_detail": "",
+     "target_hit": true
+    },
+    {
+     "target": "0x081fce66",
+     "note": "same seed continues: ret(new)!=0",
+     "solver": "sat lookup ret=buf, global==ret, new ret!=0",
+     "seed": {
+      "profile": "all-zero",
+      "regs": {},
+      "image_mods": {
+       "0x3000d308": "00100000"
+      },
+      "pokes": {
+       "0x142319c8": "00d20030"
+      },
+      "call_model": {
+       "136301116": [
+        805360128
+       ],
+       "136301372": [
+        805360384
+       ]
+      }
+     },
+     "replay": "pass",
+     "replay_detail": "",
+     "target_hit": true
+    }
+   ],
+   "scored": true,
+   "new_blocks": [
+    "0x081fce58",
+    "0x081fce66"
+   ],
+   "cpu_min": 0.0,
+   "wall_min": 0.09
+  },
+  {
+   "address": "0x081dea30",
+   "size": 134,
+   "attempts": [
+    {
+     "target": "0x081deaa8",
+     "note": "a0<=2, r2!=0 ptr, r1==0; global & (1<<tbl[a0]) != 0",
+     "solver": "sat a0=0 global=0x100 (1<<table[0])",
+     "seed": {
+      "profile": "all-zero",
+      "regs": {
+       "0": 0,
+       "1": 0
+      },
+      "image_mods": {},
+      "pokes": {
+       "0xa208008c": "00010000"
+      },
+      "call_model": null
+     },
+     "replay": "pass",
+     "replay_detail": "",
+     "target_hit": true
+    }
+   ],
+   "scored": true,
+   "new_blocks": [
+    "0x081deaa8"
+   ],
+   "cpu_min": 0.0,
+   "wall_min": 0.03
+  },
+  {
+   "address": "0x08347db0",
+   "size": 124,
+   "attempts": [
+    {
+     "target": "0x08347e00",
+     "note": "tbl byte&5!=0; byte[tbl+0x578]==global byte",
+     "solver": "error: IndexError: index out of range"
+    }
+   ],
+   "scored": false,
+   "new_blocks": [],
+   "cpu_min": 0.0,
+   "wall_min": 0.01
+  },
+  {
+   "address": "0x082fd7cc",
+   "size": 148,
+   "attempts": [
+    {
+     "target": "0x082fd858",
+     "note": "pushed-arg int16 field == 0x7fff",
+     "solver": "sat lo field of r0 == 0x7fff",
+     "seed": {
+      "profile": "all-zero",
+      "regs": {
+       "0": 805339135
+      },
+      "image_mods": {},
+      "pokes": {},
+      "call_model": null
+     },
+     "replay": "pass",
+     "replay_detail": "",
+     "target_hit": true
+    },
+    {
+     "target": "0x082fd85c",
+     "note": "pushed-arg int16 field == 0x7fff",
+     "solver": "sat hi field of r1 == 0x7fff",
+     "seed": {
+      "profile": "all-zero",
+      "regs": {
+       "1": 2147433472
+      },
+      "image_mods": {},
+      "pokes": {},
+      "call_model": null
+     },
+     "replay": "pass",
+     "replay_detail": "",
+     "target_hit": true
+    }
+   ],
+   "scored": true,
+   "new_blocks": [
+    "0x082fd858",
+    "0x082fd85c"
+   ],
+   "cpu_min": 0.0,
+   "wall_min": 0.1
+  },
+  {
+   "address": "0x08214604",
+   "size": 58,
+   "attempts": [
+    {
+     "target": "0x0821463c",
+     "note": "global ptr == r0 and byte [ptr+0xb]==0",
+     "solver": "sat global == r0 (0x30003800), [r0+0xb]==0",
+     "seed": {
+      "profile": "all-zero",
+      "regs": {},
+      "image_mods": {
+       "0x3000380b": "00"
+      },
+      "pokes": {
+       "0x142330f4": "00380030"
+      },
+      "call_model": null
+     },
+     "replay": "pass",
+     "replay_detail": "",
+     "target_hit": true
+    }
+   ],
+   "scored": true,
+   "new_blocks": [
+    "0x0821463c"
+   ],
+   "cpu_min": 0.0,
+   "wall_min": 0.04
+  },
+  {
+   "address": "0x081e39c4",
+   "size": 72,
+   "attempts": [
+    {
+     "target": "0x081e39f4",
+     "note": "loop: tbl2[0x6c*j] == r1 for j in [b2,b3] of tbl1[r0]",
+     "solver": "error: IndexError: index out of range"
+    }
+   ],
+   "scored": false,
+   "new_blocks": [],
+   "cpu_min": 0.0,
+   "wall_min": 0.01
+  },
+  {
+   "address": "0x081ea4a8",
+   "size": 58,
+   "attempts": [
+    {
+     "target": "0x081ea4d6",
+     "note": "a0 != 0xffff and a0 == halfword at tbl[k]+4",
+     "solver": "sat a0=0x0 (table halfword)",
+     "seed": {
+      "profile": "all-zero",
+      "regs": {
+       "0": 0
+      },
+      "image_mods": {},
+      "pokes": {},
+      "call_model": null
+     },
+     "replay": "pass",
+     "replay_detail": "",
+     "target_hit": true
+    }
+   ],
+   "scored": true,
+   "new_blocks": [
+    "0x081ea4d6"
+   ],
+   "cpu_min": 0.0,
+   "wall_min": 0.03
+  },
+  {
+   "address": "0x08282bac",
+   "size": 58,
+   "attempts": [
+    {
+     "target": "0x08282bd4",
+     "note": "ret!=0; callee-filled [sp+0x10]!=0 -> blx arm",
+     "solver": "sat ret_obj=buf; callee writes [spbuf+0x10]=1",
+     "seed": {
+      "profile": "all-zero",
+      "regs": {},
+      "image_mods": {
+       "0x3000d000": "41414141"
+      },
+      "pokes": {},
+      "call_model": {
+       "136847090": [
+        805359616
+       ],
+       "136853400": [
+        {
+         "ret": 0,
+         "writes": [
+          [
+           0,
+           16,
+           "b'\\x01\\x00\\x00\\x00'"
+          ]
+         ]
+        }
+       ]
+      }
+     },
+     "replay": "pass",
+     "replay_detail": "",
+     "target_hit": true
+    }
+   ],
+   "scored": true,
+   "new_blocks": [
+    "0x08282bd4"
+   ],
+   "cpu_min": 0.0,
+   "wall_min": 0.05
+  },
+  {
+   "address": "0x082e1c4c",
+   "size": 1974,
+   "attempts": [
+    {
+     "target": "0x082e22e0",
+     "note": "byte [sb+5] != 0 deep in the builder loop",
+     "solver": "sat [sb+5]=1 (per-profile sb)",
+     "seed": {
+      "profile": "all-zero",
+      "regs": {},
+      "image_mods": {
+       "0x30008105": "01"
+      },
+      "pokes": {},
+      "call_model": null
+     },
+     "replay": "pass",
+     "replay_detail": "",
+     "target_hit": false
+    },
+    {
+     "target": "0x082e20fe",
+     "note": "[[G+8]+0x14] == 0 at the tail gate",
+     "solver": "sat [G+8]=buf0x3000d000, [buf+0x14]=0",
+     "seed": {
+      "profile": "all-zero",
+      "regs": {},
+      "image_mods": {
+       "0x3000d014": "00000000"
+      },
+      "pokes": {
+       "0x040281dc": "00d00030"
+      },
+      "call_model": null
+     },
+     "replay": "pass",
+     "replay_detail": "",
+     "target_hit": false
+    }
+   ],
+   "scored": false,
+   "new_blocks": [],
+   "cpu_min": 0.02,
+   "wall_min": 0.42
+  },
+  {
+   "address": "0x0827b7fc",
+   "size": 40,
+   "attempts": [
+    {
+     "target": "0x0827b81a",
+     "note": "count>0 and tbl[0] halfword == r0",
+     "solver": "error: AttributeError: 'BitVecRef' object has no attribute 'as_long'"
+    }
+   ],
+   "scored": false,
+   "new_blocks": [],
+   "cpu_min": 0.0,
+   "wall_min": 0.02
+  },
+  {
+   "address": "0x081edfc0",
+   "size": 52,
+   "attempts": [
+    {
+     "target": "0x081edfd6",
+     "note": "callee ret==0 and byte at [sp+7] (r1 byte3) == 0",
+     "solver": "sat byte3(r1)==0, callee ret 0 (default)",
+     "seed": {
+      "profile": "all-zero",
+      "regs": {
+       "1": 0
+      },
+      "image_mods": {},
+      "pokes": {},
+      "call_model": null
+     },
+     "replay": "pass",
+     "replay_detail": "",
+     "target_hit": false
+    }
+   ],
+   "scored": false,
+   "new_blocks": [],
+   "cpu_min": 0.0,
+   "wall_min": 0.05
+  },
+  {
+   "address": "0x08348960",
+   "size": 146,
+   "attempts": [
+    {
+     "target": "0x083489c0",
+     "note": "ret!=0; 1<=[ret+4]<=3; byte[base+0x100c]==0",
+     "solver": "sat ret=buf byte4=1, global byte=0",
+     "seed": {
+      "profile": "all-zero",
+      "regs": {},
+      "image_mods": {
+       "0x3000d004": "01"
+      },
+      "pokes": {
+       "0x04026ba4": "00"
+      },
+      "call_model": {
+       "137658460": [
+        805359616
+       ]
+      }
+     },
+     "replay": "pass",
+     "replay_detail": "",
+     "target_hit": true
+    }
+   ],
+   "scored": true,
+   "new_blocks": [
+    "0x083489c0"
+   ],
+   "cpu_min": 0.0,
+   "wall_min": 0.07
+  },
+  {
+   "address": "0x083531d0",
+   "size": 124,
+   "attempts": [
+    {
+     "target": "0x083531e0",
+     "note": "byte[base+0x1057] == 1",
+     "solver": "sat flag byte == 1",
+     "seed": {
+      "profile": "all-zero",
+      "regs": {},
+      "image_mods": {},
+      "pokes": {
+       "0x04026bef": "01"
+      },
+      "call_model": null
+     },
+     "replay": "pass",
+     "replay_detail": "",
+     "target_hit": true
+    },
+    {
+     "target": "0x08353248",
+     "note": "flag!=1 and word at lit ptr == r0",
+     "solver": "sat flag!=1, global word == r0 (0x30003800)",
+     "seed": {
+      "profile": "all-zero",
+      "regs": {},
+      "image_mods": {},
+      "pokes": {
+       "0x04026bef": "00",
+       "0x04026bf9": "00380030"
+      },
+      "call_model": null
+     },
+     "replay": "pass",
+     "replay_detail": "",
+     "target_hit": true
+    }
+   ],
+   "scored": true,
+   "new_blocks": [
+    "0x083531e0",
+    "0x08353248"
+   ],
+   "cpu_min": 0.0,
+   "wall_min": 0.06
+  },
+  {
+   "address": "0x0829bd40",
+   "size": 68,
+   "attempts": [
+    {
+     "target": "0x0829bd62",
+     "note": "incoming stack byte (entry sp+4) != 0",
+     "solver": "sat stack byte at entry sp+4 = 255",
+     "seed": {
+      "profile": "all-zero",
+      "regs": {},
+      "image_mods": {},
+      "pokes": {
+       "0x20008004": "ff"
+      },
+      "call_model": null
+     },
+     "replay": "pass",
+     "replay_detail": "",
+     "target_hit": true
+    },
+    {
+     "target": "0x0829bd6c",
+     "note": "same seed: also r2 != 0 (formed base)",
+     "solver": "sat stack byte at entry sp+4 = 255",
+     "seed": {
+      "profile": "all-zero",
+      "regs": {},
+      "image_mods": {},
+      "pokes": {
+       "0x20008004": "ff"
+      },
+      "call_model": null
+     },
+     "replay": "pass",
+     "replay_detail": "",
+     "target_hit": true
+    }
+   ],
+   "scored": true,
+   "new_blocks": [
+    "0x0829bd62",
+    "0x0829bd6c"
+   ],
+   "cpu_min": 0.0,
+   "wall_min": 0.06
+  },
+  {
+   "address": "0x08229fe0",
+   "size": 212,
+   "attempts": [
+    {
+     "target": "0x0082a05a",
+     "note": "item len + 0x48 <= r1 and helper ret != 0",
+     "solver": "sat count=1, len=0, limit=0x1000, cmp ret=1",
+     "seed": {
+      "profile": "all-zero",
+      "regs": {
+       "1": 4096
+      },
+      "image_mods": {
+       "0x30000100": "01",
+       "0x30000101": "00",
+       "0x30000106": "0000"
+      },
+      "pokes": {},
+      "call_model": {
+       "136533992": [
+        1
+       ]
+      }
+     },
+     "replay": "pass",
+     "replay_detail": "",
+     "target_hit": false
+    }
+   ],
+   "scored": false,
+   "new_blocks": [],
+   "cpu_min": 0.0,
+   "wall_min": 0.08
+  }
+ ]
+}

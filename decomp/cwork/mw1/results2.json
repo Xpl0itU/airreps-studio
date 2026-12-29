@@ -1,0 +1,200 @@
+{
+ "tool": "mw1_solve",
+ "results": [
+  {
+   "address": "0x0821c144",
+   "size": 140,
+   "attempts": [
+    {
+     "target": "0x0821c198",
+     "note": "alloc ret!=0; [[ret+0x18]+4]==8 / !=8 & [ret+0x10]&1==0",
+     "solver": "sat f18_word4=8 f10=0x0",
+     "seed": {
+      "profile": "all-zero",
+      "regs": {},
+      "image_mods": {
+       "0x3000d018": "00d20030",
+       "0x3000d010": "00000000",
+       "0x3000d204": "08000000"
+      },
+      "pokes": {},
+      "call_model": {
+       "136414904": [
+        805359616
+       ],
+       "136414896": [
+        805359872
+       ]
+      }
+     },
+     "replay": "pass",
+     "replay_detail": "",
+     "target_hit": true
+    },
+    {
+     "target": "0x0821c1bc",
+     "note": "alloc ret!=0; [[ret+0x18]+4]==8 / !=8 & [ret+0x10]&1==0",
+     "solver": "sat f18_word4=4294967287 f10=0x0",
+     "seed": {
+      "profile": "all-zero",
+      "regs": {},
+      "image_mods": {
+       "0x3000d318": "00d50030",
+       "0x3000d310": "00000000",
+       "0x3000d504": "f7ffffff"
+      },
+      "pokes": {},
+      "call_model": {
+       "136414904": [
+        805360384
+       ],
+       "136414896": [
+        805360640
+       ]
+      }
+     },
+     "replay": "pass",
+     "replay_detail": "",
+     "target_hit": true
+    }
+   ],
+   "scored": true,
+   "new_blocks": [
+    "0x0821c198",
+    "0x0821c1bc"
+   ],
+   "cpu_min": 0.01,
+   "wall_min": 0.15
+  },
+  {
+   "address": "0x082eb220",
+   "size": 210,
+   "attempts": [
+    {
+     "target": "0x082eb234",
+     "note": "stackin ptr: *p>0 signed; [[r0]+8]>=*p",
+     "solver": "sat *stackptr=5, [Q+8]=1073741824",
+     "seed": {
+      "profile": "all-zero",
+      "regs": {},
+      "image_mods": {
+       "0x3000d000": "05000000",
+       "0x30000100": "00d10030",
+       "0x3000d108": "00000040"
+      },
+      "pokes": {
+       "0x20008004": "00d00030"
+      },
+      "call_model": null
+     },
+     "replay": "fail",
+     "replay_detail": "r0 differs",
+     "target_hit": true
+    }
+   ],
+   "scored": false,
+   "new_blocks": [],
+   "cpu_min": 0.0,
+   "wall_min": 0.04
+  },
+  {
+   "address": "0x0821c55c",
+   "size": 132,
+   "attempts": [
+    {
+     "target": "0x0821c5ce",
+     "note": "[alloc+0xc]&0x8000==0; [ctx+4]!=0 and ==alloc",
+     "solver": "sat ctx_word4 == alloc_ret",
+     "seed": {
+      "profile": "all-zero",
+      "regs": {},
+      "image_mods": {
+       "0x3000d00c": "00000000",
+       "0x3000d104": "00d00030"
+      },
+      "pokes": {},
+      "call_model": {
+       "136414904": [
+        805359616
+       ],
+       "136414896": [
+        805359872
+       ]
+      }
+     },
+     "replay": "pass",
+     "replay_detail": "",
+     "target_hit": true
+    }
+   ],
+   "scored": true,
+   "new_blocks": [
+    "0x0821c5ce"
+   ],
+   "cpu_min": 0.0,
+   "wall_min": 0.06
+  },
+  {
+   "address": "0x08347db0",
+   "size": 124,
+   "attempts": [
+    {
+     "target": "0x08347e00",
+     "note": "tbl byte&5!=0; byte[tbl+0x578]==global byte",
+     "solver": "error: IndexError: index out of range"
+    }
+   ],
+   "scored": false,
+   "new_blocks": [],
+   "cpu_min": 0.0,
+   "wall_min": 0.02
+  },
+  {
+   "address": "0x081e39c4",
+   "size": 72,
+   "attempts": [
+    {
+     "target": "0x081e39f4",
+     "note": "loop: tbl2[0x6c*j] == r1 for j in [b2,b3] of tbl1[r0]",
+     "solver": "no (index, word) option in tables"
+    }
+   ],
+   "scored": false,
+   "new_blocks": [],
+   "cpu_min": 0.0,
+   "wall_min": 0.03
+  },
+  {
+   "address": "0x0827b7fc",
+   "size": 40,
+   "attempts": [
+    {
+     "target": "0x0827b81a",
+     "note": "count>0 and tbl[0] halfword == r0",
+     "solver": "sat count=1 tbl[0]=0x1234 a0=0x1234",
+     "seed": {
+      "profile": "all-zero",
+      "regs": {
+       "0": 4660
+      },
+      "image_mods": {},
+      "pokes": {
+       "0x0832c9e8": "01",
+       "0x142086e0": "3412"
+      },
+      "call_model": null
+     },
+     "replay": "pass",
+     "replay_detail": "",
+     "target_hit": true
+    }
+   ],
+   "scored": true,
+   "new_blocks": [
+    "0x0827b81a"
+   ],
+   "cpu_min": 0.0,
+   "wall_min": 0.07
+  }
+ ]
+}

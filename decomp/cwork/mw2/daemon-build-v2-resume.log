@@ -1,0 +1,21 @@
+   Compiling ae2run v0.1.0 (/home/hatch/workspace/airreps/mw2-wt/decomp/tools/ae2run)
+warning: variable does not need to be mutable
+   --> src/compare.rs:113:9
+    |
+113 |     let mut check = |ov: u32, cv: u32, delta: &mut Option<u32>| -> bool {
+    |         ----^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+  --> src/formed.rs:50:9
+   |
+50 |     let mut c = match run_vma_filled(image, cand, addr, regs, scratch, case, false, c_opts, Some(&fills)) {
+   |         ----^
+   |         |
+   |         help: remove this `mut`
+
+warning: `ae2run` (bin "ae2run") generated 2 warnings (run `cargo fix --bin "ae2run" -p ae2run` to apply 2 suggestions)
+    Finished `release` profile [optimized] target(s) in 2m 24s
