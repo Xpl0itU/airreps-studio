@@ -314,9 +314,54 @@ def diff_ranges(a, b):
     return out
 
 
-def run_segment_build(model, rust_ports=False):
-    seg_dir = ROOT / "decomp" / "build" / "segment" / f"{model}-custom"
-    cmd = [sys.executable, str(ROOT / "decomp" / "tools" /
+# Pinned generation trees for --check rebuilds of Rust-bearing
+# generations. The v5 S865 package was built and published by
+# Programme JV2 from this commit's decomp tree (RESULTS-JV2); the
+# conversion programme has since moved the live ledger and sources
+# on (new C promotions, new Rust ports, post-build optimisation
+# keeps on placed records), so the live tree no longer reproduces
+# the shipped segment and never again will — that is the tree
+# working as intended, not drift to revert. A --check rebuild of
+# the v5 generation therefore runs its segment build against the
+# generation's own decomp tree, extracted from the commit below,
+# while packaging and the audits stay in this builder (the
+# combination Task NA proved reproduces the v5 package byte-exact).
+# A future package build records its own generation commit here.
+GENERATION_TREES = {
+    "865": "743bb2bd00ddf6de4e82c37adcdae032aed93e55",
+}
+
+
+def extract_generation_tree(model, dest):
+    """Materialise the pinned generation's decomp build inputs
+    (tools, sources, ledger, census) from its commit into dest and
+    return dest. Only the segment build's inputs are extracted;
+    the rest of the generation tree is programme history."""
+    import io
+    import tarfile
+    sha = GENERATION_TREES[model]
+    paths = ["decomp/tools", "decomp/src", "decomp/ledger.json",
+             f"decomp/census-s{model}.json"]
+    arc = subprocess.run(["git", "-C", str(ROOT), "archive", sha,
+                          "--", *paths], capture_output=True)
+    require(arc.returncode == 0,
+            f"cannot extract generation tree {sha[:9]} for "
+            f"{model} (a shallow checkout cannot witness a pinned "
+            f"generation): {arc.stderr.decode(errors='replace')[-300:]}")
+    with tarfile.open(fileobj=io.BytesIO(arc.stdout)) as tf:
+        tf.extractall(dest, filter="data")
+    return dest
+
+
+def run_segment_build(model, rust_ports=False, seg_root=None):
+    # seg_root, when given, is a tree holding the decomp/ directory
+    # of a pinned package generation (see GENERATION_TREES): its
+    # build_segment.py runs and its build/segment dir is read, so a
+    # --check rebuild reproduces the shipped generation even after
+    # the live tree's ledger and sources have moved on.
+    base = seg_root if seg_root is not None else ROOT
+    seg_dir = base / "decomp" / "build" / "segment" / f"{model}-custom"
+    cmd = [sys.executable, str(base / "decomp" / "tools" /
                                "build_segment.py"),
            "--model", model, "--baseline", "custom"]
     if rust_ports:
@@ -422,7 +467,8 @@ def trace_summary(trace):
     }
 
 
-def build_model(model, out_dir, work_dir, do_boot, rust_ports=False):
+def build_model(model, out_dir, work_dir, do_boot, rust_ports=False,
+                seg_root=None):
     cfg = fp.MODELS[model]
     meta = MODELS[model]
     bounds = cfg["bounds"]
@@ -433,7 +479,8 @@ def build_model(model, out_dir, work_dir, do_boot, rust_ports=False):
     # build refuses it for any other model/baseline).
     rust_ports = rust_ports and model == "865"
 
-    report, segment, seg_dir = run_segment_build(model, rust_ports)
+    report, segment, seg_dir = run_segment_build(model, rust_ports,
+                                                 seg_root)
     conf = report["stock_confinement"]
 
     stock_pkg = (CORPUS / cfg["stock_pkg"]).read_bytes()
@@ -766,7 +813,9 @@ def main():
                          "manifest (writes nothing); each model "
                          "is rebuilt in the generation its "
                          "committed manifest entry records "
-                         "(a rustPorts entry implies --rust-ports)")
+                         "(a rustPorts entry implies --rust-ports, "
+                         "built from its pinned generation tree — "
+                         "see GENERATION_TREES)")
     ap.add_argument("--skip-boot", action="store_true",
                     help="omit the boot audit (manifest stays "
                          "pending)")
@@ -806,8 +855,19 @@ def main():
             if "rustPorts" in entry:
                 rust_ports_for[entry["model"].removeprefix("S")] = True
 
+    # In --check mode, a Rust-bearing generation is rebuilt from
+    # its pinned generation tree (GENERATION_TREES), not from the
+    # live tree, whose ledger and sources have moved on since the
+    # generation shipped.
+    seg_roots = {}
+    if args.check:
+        for m in models:
+            if rust_ports_for[m] and m in GENERATION_TREES:
+                seg_roots[m] = extract_generation_tree(
+                    m, tmp / f"generation-{m}")
+
     results = [build_model(m, out_dir, work_dir, not args.skip_boot,
-                           rust_ports_for[m])
+                           rust_ports_for[m], seg_roots.get(m))
                for m in models]
     verified = all(r["audit"]["bootTraceMatchesStock"]
                    and r["audit"]["mpHarnessPass"]
