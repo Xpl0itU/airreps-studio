@@ -1,0 +1,137 @@
+{
+ "0x08288a30": {
+  "census_row": true,
+  "source": "src/rust/fn_08288a30.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 87 comparable, 0 failures, blocks 16/16, C candidate .text 404 B -> Rust candidate .text 438 B; port holds the standing exactly (baseline 87 comparable, 0 failures, blocks 16/16); entry symbol fn_08288a30; source is the Rust port of the ledger C source of record"
+ },
+ "0x08288e00": {
+  "census_row": true,
+  "source": "src/rust/fn_08288e00.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 80 comparable, 0 failures, blocks 3/3, C candidate .text 128 B -> Rust candidate .text 90 B; port holds the standing exactly (baseline 80 comparable, 0 failures, blocks 3/3); entry symbol fn_08288e00; source is the Rust port of the ledger C source of record"
+ },
+ "0x08288ee0": {
+  "census_row": true,
+  "source": "src/rust/fn_08288ee0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 56 comparable, 0 failures, blocks 1/1, C candidate .text 104 B -> Rust candidate .text 74 B; port holds the standing exactly (baseline 56 comparable, 0 failures, blocks 1/1); entry symbol fn_08288ee0; source is the Rust port of the ledger C source of record"
+ },
+ "0x08288f1c": {
+  "census_row": true,
+  "source": "src/rust/fn_08288f1c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 65 comparable, 0 failures, blocks 6/6, C candidate .text 136 B -> Rust candidate .text 102 B; port holds the standing exactly (baseline 65 comparable, 0 failures, blocks 6/6); entry symbol fn_08288f1c; source is the Rust port of the ledger C source of record"
+ },
+ "0x0828b0ec": {
+  "census_row": true,
+  "source": "src/rust/fn_0828b0ec.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 5/5, C candidate .text 76 B -> Rust candidate .text 42 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 5/5); entry symbol fn_0828b0ec; source is the Rust port of the ledger C source of record"
+ },
+ "0x0828b2fc": {
+  "census_row": true,
+  "source": "src/rust/fn_0828b2fc.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 2/2, C candidate .text 40 B -> Rust candidate .text 14 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 2/2); entry symbol fn_0828b2fc; source is the Rust port of the ledger C source of record"
+ },
+ "0x0828b590": {
+  "census_row": true,
+  "source": "src/rust/fn_0828b590.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 83 comparable, 0 failures, blocks 7/7, C candidate .text 176 B -> Rust candidate .text 152 B; port holds the standing exactly (baseline 83 comparable, 0 failures, blocks 7/7); entry symbol fn_0828b590; source is the Rust port of the ledger C source of record"
+ },
+ "0x0828bc5c": {
+  "census_row": true,
+  "source": "src/rust/fn_0828bc5c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 1/1, C candidate .text 36 B -> Rust candidate .text 42 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 1/1); entry symbol fn_0828bc5c; source is the Rust port of the ledger C source of record"
+ },
+ "0x0828bc80": {
+  "census_row": true,
+  "source": "src/rust/bt_hfp_util_alloc_channel__0828bc80.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 3/3, C candidate .text 68 B -> Rust candidate .text 76 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 3/3); entry symbol bt_hfp_util_alloc_channel__0828bc80; source is the Rust port of the ledger C source of record"
+ },
+ "0x0828be3c": {
+  "census_row": true,
+  "source": "src/rust/hfp_channel_register__0828be3c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 6/6, C candidate .text 92 B -> Rust candidate .text 112 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 6/6); entry symbol hfp_channel_register__0828be3c; source is the Rust port of the ledger C source of record"
+ },
+ "0x0828be94": {
+  "census_row": true,
+  "source": "src/rust/hfp_channel_clear__0828be94.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 3/3, C candidate .text 44 B -> Rust candidate .text 54 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 3/3); entry symbol hfp_channel_clear__0828be94; source is the Rust port of the ledger C source of record"
+ },
+ "0x0828d694": {
+  "census_row": true,
+  "source": "src/rust/fn_0828d694.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 68 B -> Rust candidate .text 44 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_0828d694; source is the Rust port of the ledger C source of record"
+ },
+ "0x0828d6b4": {
+  "census_row": true,
+  "source": "src/rust/fn_0828d6b4.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 87 comparable, 0 failures, blocks 6/6, C candidate .text 144 B -> Rust candidate .text 146 B; port holds the standing exactly (baseline 87 comparable, 0 failures, blocks 6/6); entry symbol fn_0828d6b4; source is the Rust port of the ledger C source of record"
+ },
+ "0x0828d720": {
+  "census_row": true,
+  "source": "src/rust/fn_0828d720.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 2/2, C candidate .text 40 B -> Rust candidate .text 14 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 2/2); entry symbol fn_0828d720; source is the Rust port of the ledger C source of record"
+ },
+ "0x0828d724": {
+  "census_row": true,
+  "source": "src/rust/bt_a2dp_allocate_memory__0828d724.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 3/3, C candidate .text 76 B -> Rust candidate .text 94 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 3/3); entry symbol bt_a2dp_allocate_memory__0828d724; source is the Rust port of the ledger C source of record"
+ },
+ "0x0828d7dc": {
+  "census_row": true,
+  "source": "src/rust/bt_a2dp_remove_a2dp_node__0828d7dc.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 3/3, C candidate .text 32 B -> Rust candidate .text 38 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 3/3); entry symbol bt_a2dp_remove_a2dp_node__0828d7dc; source is the Rust port of the ledger C source of record"
+ },
+ "0x0828d860": {
+  "census_row": true,
+  "source": "src/rust/fn_0828d860.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 4/4, C candidate .text 80 B -> Rust candidate .text 52 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 4/4); entry symbol fn_0828d860; source is the Rust port of the ledger C source of record"
+ },
+ "0x0828d8c8": {
+  "census_row": true,
+  "source": "src/rust/fn_0828d8c8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 7/7, C candidate .text 216 B -> Rust candidate .text 188 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 7/7); entry symbol fn_0828d8c8; source is the Rust port of the ledger C source of record"
+ },
+ "0x0828dad4": {
+  "census_row": true,
+  "source": "src/rust/fn_0828dad4.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 89 comparable, 0 failures, blocks 10/10, C candidate .text 132 B -> Rust candidate .text 150 B; port holds the standing exactly (baseline 89 comparable, 0 failures, blocks 10/10); entry symbol fn_0828dad4; source is the Rust port of the ledger C source of record"
+ },
+ "0x0828dbe8": {
+  "census_row": true,
+  "source": "src/rust/fn_0828dbe8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 94 comparable, 0 failures, blocks 8/8, C candidate .text 116 B -> Rust candidate .text 156 B; port holds the standing exactly (baseline 94 comparable, 0 failures, blocks 8/8); entry symbol fn_0828dbe8; source is the Rust port of the ledger C source of record"
+ },
+ "0x0828dc48": {
+  "census_row": true,
+  "source": "src/rust/fn_0828dc48.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 94 comparable, 0 failures, blocks 8/8, C candidate .text 164 B -> Rust candidate .text 156 B; port holds the standing exactly (baseline 94 comparable, 0 failures, blocks 8/8); entry symbol fn_0828dc48; source is the Rust port of the ledger C source of record"
+ },
+ "0x0828e2a0": {
+  "census_row": true,
+  "source": "src/rust/fn_0828e2a0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 82 comparable, 0 failures, blocks 8/8, C candidate .text 100 B -> Rust candidate .text 68 B; port holds the standing exactly (baseline 82 comparable, 0 failures, blocks 8/8); entry symbol fn_0828e2a0; source is the Rust port of the ledger C source of record"
+ },
+ "0x0828e2e8": {
+  "census_row": true,
+  "source": "src/rust/fn_0828e2e8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 7/7, C candidate .text 96 B -> Rust candidate .text 62 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 7/7); entry symbol fn_0828e2e8; source is the Rust port of the ledger C source of record"
+ },
+ "0x0828e328": {
+  "census_row": true,
+  "source": "src/rust/fn_0828e328.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, C candidate .text 76 B -> Rust candidate .text 50 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1); entry symbol fn_0828e328; source is the Rust port of the ledger C source of record"
+ },
+ "0x0828e358": {
+  "census_row": true,
+  "source": "src/rust/fn_0828e358.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 44 B -> Rust candidate .text 16 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_0828e358; source is the Rust port of the ledger C source of record"
+ },
+ "0x0828e364": {
+  "census_row": true,
+  "source": "src/rust/fn_0828e364.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 3/3, C candidate .text 104 B -> Rust candidate .text 70 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 3/3); entry symbol fn_0828e364; source is the Rust port of the ledger C source of record"
+ },
+ "0x0828e3a0": {
+  "census_row": true,
+  "source": "src/rust/fn_0828e3a0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 3/3, C candidate .text 104 B -> Rust candidate .text 70 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 3/3); entry symbol fn_0828e3a0; source is the Rust port of the ledger C source of record"
+ }
+}
