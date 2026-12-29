@@ -569,6 +569,11 @@ describe("Huilian earbuds with fourteen fixed bands", () => {
     session.hl.readCustomEqFile = read;
     await readHuilianEq(session, true);
     expect(pill(session, named(session, deep))).toBe("saved");
+
+    // One look at a file without a curve is enough to believe them, also when the next answers get lost.
+    let looks = 1;
+    session.hl.readCustomEqFile = async () => (looks-- > 0 ? new Uint8Array(464) : null);
+    await expect(saveHuilian(session, sound)).rejects.toThrow("The earbuds answered 1");
   });
 
   it("play their style again when they don't answer to a curve", async () => {

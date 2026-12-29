@@ -679,7 +679,7 @@ export const DE: Dictionary = {
     "Alles, was das iPhone braucht, ist auf beiden Kopfhörern gespeichert, und der Apple-Modus ist an. Es sollte also Modell und Seriennummer anzeigen.",
   "identity.check.okGapsTitle": "Das iPhone sollte Modell und Seriennummer kriegen",
   "identity.check.okGapsBody":
-    "Alles, was diese Firmware braucht, ist gespeichert, und der Apple-Modus ist an. Fehlt ein anderer Eintrag oder ist er zu lang, schicken die Kopfhörer einfach einen Standardwert.",
+    "Alles, was diese Firmware braucht, ist gespeichert, und der Apple-Modus ist an. Fehlt ein anderer Eintrag oder ist er zu lang, macht das nichts: Die Kopfhörer schicken dann einen Standardwert oder kürzen ihn.",
   "identity.check.neededBody":
     "Diese ULTRA-Version braucht den Apple-Modus, die Hauptseriennummer und die Modellnummer. Fehlt eines davon oder ist es zu lang, zeigt das iPhone „Unbekannt“ und blendet vielleicht Funktionen aus.",
   "identity.check.okSteps":
@@ -3987,6 +3987,8 @@ export const DE: Dictionary = {
   "identity.repair.alreadyOn": "Der Apple-Modus ist schon für beide Kopfhörer an.",
   "identity.repair.otherGaps":
     "Was anderes fehlt, ist zu lang oder nicht lesbar, deshalb würde das nichts bringen. Es wurde nichts geändert.",
+  "identity.repair.otherSource":
+    "Mindestens ein Kopfhörer holt sich seine Angaben von einer anderen Stelle im Speicher. So hat den Apple-Modus noch niemand ausprobiert, deshalb wurde nichts geändert. Schick bitte einen Bericht.",
   "identity.repair.otherFirmware":
     "Auf dem anderen Kopfhörer läuft eine andere Firmware. Installier erst ULTRA v1.7.0 oder neuer auf beiden Kopfhörern. Es wurde nichts geändert.",
   "identity.repair.noVersion":

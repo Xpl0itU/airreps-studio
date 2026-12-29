@@ -548,19 +548,20 @@ async function readPartnerFirmware(
 
 /**
  * S505: whether both earbuds take their details from the records this module knows. With the other
- * ones nobody has seen what the switch does. False as well when an earbud did not say.
+ * ones nobody has seen what the switch does. Null when an earbud did not say.
  */
-async function usesKnownIdentity(io: IdentityReader, options: IdentityCheckOptions): Promise<boolean> {
+async function usesKnownIdentity(io: IdentityReader, options: IdentityCheckOptions): Promise<boolean | null> {
   try {
     const peer = await io.getPeerDestination();
-    if (!peer) return false;
+    if (!peer) return null;
     const stored = [
       await io.readNvkey(OTHER_IDENTITY_KEY, options.timeoutMs ?? 1500),
       await io.readPeerNvkey(OTHER_IDENTITY_KEY, peer, options.partnerTimeoutMs ?? 2500),
     ];
-    return stored.every((bytes) => bytes !== null && bytes[0] !== 1);
+    if (stored.some((bytes) => bytes?.[0] === 1)) return false;
+    return stored.includes(null) ? null : true;
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -652,7 +653,8 @@ export async function enableAppleMode(
 
   if (input.project === "S505") {
     stopIfAsked();
-    if (!(await usesKnownIdentity(io, options))) throw new StudioError("identity.repair.otherGaps");
+    const known = await usesKnownIdentity(io, options);
+    if (!known) throw new StudioError(known === null ? "identity.repair.otherGaps" : "identity.repair.otherSource");
   }
 
   stopIfAsked();

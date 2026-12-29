@@ -89,6 +89,8 @@ export const DEVICE_EN = {
   "identity.repair.alreadyOn": "Apple mode is already on for both earbuds.",
   "identity.repair.otherGaps":
     "Something else is missing, too long or unreadable, so this would not help. Nothing was changed.",
+  "identity.repair.otherSource":
+    "At least one earbud takes its details from another place in its memory. Nobody has tried Apple mode that way yet, so nothing was changed. Please send a report.",
   "identity.repair.otherFirmware":
     "The other earbud runs different firmware. Install ULTRA v1.7.0 or newer on both earbuds first. Nothing was changed.",
   "identity.repair.noVersion": "The other earbud did not report its firmware version, so nothing was changed. Keep both earbuds out of the case and try again.",

@@ -13,6 +13,7 @@ import type { HuilianSession, Session, YfySession } from "../session";
 import { sendable, type NamedCurve, type SendableCurve } from "./curve";
 import {
   earbudState,
+  huilianSaved,
   readHuilianSaved,
   setEarbudState,
   type EarbudSound,
@@ -235,11 +236,17 @@ export async function storedCurve(s: HuilianSession): Promise<SendableCurve | nu
   return eq?.saved ?? (await readHuilianSaved(s, eq?.caps)).saved;
 }
 
-/** What they hold after a save. An answer can get lost, so they are asked again before anything is made of it. */
-async function savedNow(s: HuilianSession, caps: HuilianEq["caps"]): Promise<HuilianEq["saved"]> {
+/**
+ * What they hold after a save. An answer can get lost, so they are asked again before anything is
+ * made of it. `answered`: a file came at least once, so without a curve in it they have none.
+ */
+async function savedNow(s: HuilianSession, caps: HuilianEq["caps"]) {
+  let answered = false;
   for (let left = 3; ; ) {
-    const { saved } = await readHuilianSaved(s, caps);
-    if (saved || --left === 0) return saved;
+    const file = await s.hl.readCustomEqFile().catch(() => null);
+    const { saved } = huilianSaved(file, caps);
+    answered ||= file !== null;
+    if (saved || --left === 0) return { saved, answered };
     await new Promise((r) => setTimeout(r, s.kind === "demo" ? 0 : 500));
   }
 }
@@ -253,9 +260,9 @@ export async function saveHuilian(s: HuilianSession, sound: NamedCurve): Promise
   const before = beforeCurve(s);
   const { caps, layout, preGainDb: preGain } = huilianEq(s)!;
   const refusal = await s.hl.writeCustomEqFile(buildHuilianEq({ preGain, bands: curve.bands }, caps!, layout));
-  const saved = await savedNow(s, caps);
+  const { saved, answered } = await savedNow(s, caps);
   const unknown = !saved && refusal !== 0;
-  if (unknown && (await s.hl.readCustomEqFile().catch(() => null))) {
+  if (unknown && answered) {
     patchHuilian(s, { saved });
     throw new DetailedError(`The earbuds answered ${refusal} to the saved curve.`, "sound.errSaveRefused");
   }

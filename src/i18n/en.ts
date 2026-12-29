@@ -728,7 +728,7 @@ export const EN = {
     "Everything the iPhone needs is stored on both earbuds and Apple mode is on, so it should show the model and the serial number.",
   "identity.check.okGapsTitle": "The iPhone should get the model and serial number",
   "identity.check.okGapsBody":
-    "Everything this firmware needs is stored, and Apple mode is on. If another entry is missing or too long, the earbuds send a standard value instead.",
+    "Everything this firmware needs is stored, and Apple mode is on. If another entry is missing or too long, that does no harm: the earbuds send a standard value or shorten it.",
   "identity.check.neededBody":
     "This ULTRA version needs Apple mode, the main serial number and the model number. When one of them is missing or too long, the iPhone shows “Unknown” and may hide features.",
   "identity.check.okSteps":

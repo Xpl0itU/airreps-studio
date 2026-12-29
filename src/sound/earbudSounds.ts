@@ -250,17 +250,23 @@ export function readEarbudSounds(s: YfySession, scope: "playing" | "all", again 
   return inTurn(s.peq, () => readSoundsNow(s.peq, scope, again));
 }
 
-/** The curve saved on Huilian earbuds, in the form Studio compares and sends. */
-export async function readHuilianSaved(
-  s: HuilianSession,
+type HuilianSaved = Pick<HuilianEq, "saved" | "preGainDb" | "layout">;
+
+/** The curve in the file of Huilian earbuds, in the form Studio compares and sends. */
+export function huilianSaved(
+  file: Uint8Array | null | undefined,
   caps: HuilianCustomEqCapabilities | null | undefined,
-): Promise<Pick<HuilianEq, "saved" | "preGainDb" | "layout">> {
-  const file = caps && (await s.hl.readCustomEqFile().catch(() => null));
-  const { config, layout } = file ? parseHuilianEq(file, caps) : { config: null, layout: null };
+): HuilianSaved {
+  const { config, layout } = file && caps ? parseHuilianEq(file, caps) : { config: null, layout: null };
   if (!config) return { saved: null, preGainDb: 0, layout };
   const bands = config.bands.map((b): EqBand => ({ ...b, type: typeof b.type === "string" ? b.type : "peaking" }));
   return { saved: { bands, coefs: null, sig: bandsSig(bands, caps?.paramTypes) }, preGainDb: config.preGain, layout };
 }
+
+export const readHuilianSaved = async (
+  s: HuilianSession,
+  caps: HuilianCustomEqCapabilities | null | undefined,
+): Promise<HuilianSaved> => huilianSaved(caps && (await s.hl.readCustomEqFile().catch(() => null)), caps);
 
 export function readHuilianEq(s: HuilianSession, again = false): Promise<void> {
   return inTurn(s.hl, async () => {

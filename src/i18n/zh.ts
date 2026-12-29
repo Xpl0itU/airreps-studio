@@ -608,7 +608,7 @@ export const ZH: Record<MessageKey, string> = {
   "identity.check.okTitle": "耳机已把 iPhone 需要的全部信息告诉它",
   "identity.check.okBody": "两只耳机都保存了 iPhone 需要的全部内容，Apple 模式也已开启，所以 iPhone 应该会显示型号和序列号。",
   "identity.check.okGapsTitle": "iPhone 应该能收到型号和序列号",
-  "identity.check.okGapsBody": "这个固件需要的内容都已保存，Apple 模式也已开启。如果其他项目缺少或太长，耳机会改为发送标准值。",
+  "identity.check.okGapsBody": "这个固件需要的内容都已保存，Apple 模式也已开启。如果其他项目缺少或太长，也没有关系：耳机会改为发送标准值，或将其截短。",
   "identity.check.neededBody":
     "这个 ULTRA 版本需要 Apple 模式、主序列号和型号代码。只要其中一项缺少或太长，iPhone 就会显示“未知”，并可能隐藏功能。",
   "identity.check.okSteps":

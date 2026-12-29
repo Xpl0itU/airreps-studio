@@ -23,13 +23,15 @@ const PAGES = [
   "tab=help&section=iphone&for=max-v3-tb",
 ];
 
-/** Collects the broken words of every page it is shown, each once. */
-function reader(page: Page) {
+/** Collects the broken words of every page it is shown, each once. `lang` is the language it must be in. */
+function reader(page: Page, lang: string) {
   const found = new Map<string, string>();
   const look = async (name: string) => {
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 740 });
       await atRest(page);
+      // Studio falls back to English when the texts don't arrive, and that would find nothing.
+      expect(await page.evaluate(() => document.documentElement.lang), name).toBe(lang);
       for (const words of await brokenWords(page)) if (!found.has(words)) found.set(words, `${name}, ${width} px`);
     }
   };
@@ -42,7 +44,7 @@ describe.concurrent.each(LOCALE_IDS)("no word breaks without a hyphen on a phone
 
   it("without earbuds", { timeout: 120_000 }, async () => {
     const { page, close } = await openStudio(phone);
-    const { look, found } = reader(page);
+    const { look, found } = reader(page, phone.locale);
     for (const link of PAGES) {
       await page.goto(new URL(`?${link}`, page.url()).href, { waitUntil: "load" });
       await page.locator("main h1, main h2").first().waitFor();
@@ -55,7 +57,7 @@ describe.concurrent.each(LOCALE_IDS)("no word breaks without a hyphen on a phone
 
   it.each(DEMOS)("with %s earbuds", { timeout: 120_000 }, async (demo) => {
     const { page, close } = await openStudio({ ...phone, demo });
-    const { look, found } = reader(page);
+    const { look, found } = reader(page, phone.locale);
     const tab = (at: number) => page.locator(".mobile-tabbar button").nth(at).click();
     await page.locator("main .stage").waitFor();
     await look("home");

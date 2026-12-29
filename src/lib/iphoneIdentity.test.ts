@@ -1060,7 +1060,7 @@ describe("Pro 2 V5.2 TB (S505)", () => {
     const other = { 0xfb15: new Uint8Array([1]) };
     for (const [connected, partner] of [[bud(other), bud()], [bud(), bud(other)]] as const) {
       const { io, writes } = pair(connected, partner);
-      await expect(enableAppleMode(io, input, FAST)).rejects.toMatchObject({ text: { key: "identity.repair.otherGaps" } });
+      await expect(enableAppleMode(io, input, FAST)).rejects.toMatchObject({ text: { key: "identity.repair.otherSource" } });
       expect(writes).toEqual([]);
     }
     const silent = pair();

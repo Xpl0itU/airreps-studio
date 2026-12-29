@@ -671,7 +671,7 @@ export const VI: Dictionary = {
     "Mọi thứ iPhone cần đều đã được lưu trên cả hai tai nghe và chế độ Apple đang bật, nên thông thường iPhone sẽ hiện mẫu tai nghe và số sê-ri.",
   "identity.check.okGapsTitle": "Thông thường iPhone sẽ nhận được mẫu tai nghe và số sê-ri",
   "identity.check.okGapsBody":
-    "Mọi thứ mà firmware này cần đều đã được lưu, và chế độ Apple đang bật. Nếu một mục khác bị thiếu hoặc quá dài, tai nghe sẽ gửi giá trị tiêu chuẩn thay cho mục đó.",
+    "Mọi thứ mà firmware này cần đều đã được lưu, và chế độ Apple đang bật. Nếu một mục khác bị thiếu hoặc quá dài thì cũng không sao: tai nghe sẽ gửi giá trị tiêu chuẩn hoặc rút ngắn mục đó.",
   "identity.check.neededBody":
     "Phiên bản ULTRA này cần chế độ Apple, số sê-ri chính và số kiểu máy. Khi một trong ba mục này bị thiếu hoặc quá dài, iPhone hiện “Không xác định” và có thể ẩn một số tính năng.",
   "identity.check.okSteps":
@@ -3925,6 +3925,8 @@ export const VI: Dictionary = {
   "identity.repair.alreadyOn": "Chế độ Apple đã bật sẵn trên cả hai tai nghe.",
   "identity.repair.otherGaps":
     "Có mục khác bị thiếu, quá dài hoặc không đọc được, nên bật chế độ này cũng không giải quyết được. Không có gì thay đổi.",
+  "identity.repair.otherSource":
+    "Ít nhất một tai nghe lấy thông tin từ một vị trí khác trong bộ nhớ. Chưa ai thử chế độ Apple trong trường hợp này nên không có gì thay đổi. Vui lòng gửi báo cáo.",
   "identity.repair.otherFirmware":
     "Tai nghe còn lại đang chạy firmware khác. Hãy cài ULTRA v1.7.0 hoặc mới hơn trên cả hai tai nghe trước. Không có gì thay đổi.",
   "identity.repair.noVersion":

@@ -84,6 +84,8 @@ export const DEVICE_ZH: Record<keyof typeof DEVICE_EN, string> = {
   "identity.repair.needsBoth": "需要两只耳机都已连接。请将两只耳机从充电盒中取出，然后重试。没有做任何更改。",
   "identity.repair.alreadyOn": "两只耳机的 Apple 模式都已经打开。",
   "identity.repair.otherGaps": "还有其他内容缺失、太长或无法读取，所以打开它也没有用。没有做任何更改。",
+  "identity.repair.otherSource":
+    "至少有一只耳机从存储器的另一个位置读取自己的信息。还没有人在这种情况下试过 Apple 模式，所以没有做任何更改。请发送反馈。",
   "identity.repair.otherFirmware": "另一只耳机运行的是不同的固件。请先在两只耳机上安装 ULTRA v1.7.0 或更新的版本。没有做任何更改。",
   "identity.repair.noVersion": "另一只耳机没有报告固件版本，所以没有做任何更改。请把两只耳机都放在充电盒外，再试一次。",
   "identity.repair.refused": "已连接的耳机拒绝了更改。",

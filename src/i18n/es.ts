@@ -688,7 +688,7 @@ export const ES: Dictionary = {
     "Todo lo que necesita el iPhone está guardado en los dos auriculares y el modo Apple está activado, así que debería mostrar el modelo y el número de serie.",
   "identity.check.okGapsTitle": "El iPhone debería recibir el modelo y el número de serie",
   "identity.check.okGapsBody":
-    "Todo lo que necesita este firmware está guardado y el modo Apple está activado. Si falta otro dato o es demasiado largo, los auriculares envían un valor estándar en su lugar.",
+    "Todo lo que necesita este firmware está guardado y el modo Apple está activado. Si falta otro dato o es demasiado largo, no pasa nada: los auriculares envían un valor estándar o lo acortan.",
   "identity.check.neededBody":
     "Esta versión ULTRA necesita el modo Apple, el número de serie principal y el número de modelo. Si falta uno de ellos o es demasiado largo, el iPhone muestra “Desconocido” y puede que oculte funciones.",
   "identity.check.okSteps":
@@ -4038,6 +4038,8 @@ export const ES: Dictionary = {
   "identity.repair.alreadyOn": "El modo Apple ya está activado en los dos auriculares.",
   "identity.repair.otherGaps":
     "Además, hay otra cosa que falta, que es demasiado larga o que no se puede leer, así que esto no serviría. No se cambió nada.",
+  "identity.repair.otherSource":
+    "Al menos un auricular toma sus datos de otro lugar de su memoria. Nadie ha probado así el modo Apple, así que no se cambió nada. Envía un informe, por favor.",
   "identity.repair.otherFirmware":
     "El otro auricular tiene un firmware distinto. Instala primero ULTRA v1.7.0 o una versión más nueva en los dos auriculares. No se cambió nada.",
   "identity.repair.noVersion":
