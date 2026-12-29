@@ -1,0 +1,8 @@
+{
+ "0x082d5550": {
+  "file": "default_bt_a2dp_sink_vendor_audio_payload_parser__082d5550.rs",
+  "symbol": "default_bt_a2dp_sink_vendor_audio_payload_parser__082d5550",
+  "understanding": "full",
+  "unsafe_blocks": 2
+ }
+}

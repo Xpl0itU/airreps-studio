@@ -1,0 +1,7 @@
+{
+ "0x082d5550": {
+  "census_row": true,
+  "source": "src/bt/lc/default_bt_a2dp_sink_vendor_audio_payload_parser__082d5550.c",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC3-5550 (source derived standalone from the record's own stock disassembly, Task NC3-B section 2; the previous source of record was sibling 0x082d5528's body and its fresh baseline FAILs: 0 comparable / 103 failures, blocks 0/1): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, candidate .text 76 B (fw-opt route via fw_opt_driver.py, chain recipe gcc13@-Os); entry symbol default_bt_a2dp_sink_vendor_audio_payload_parser__082d5550; source is the standalone C candidate for 0x082d5550 (log-name literal 0x08330F1A, report line 0xB6, tail-call return of the report callee 0x08267dd4)"
+ }
+}

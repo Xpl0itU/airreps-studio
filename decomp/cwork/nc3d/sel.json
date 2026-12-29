@@ -1,0 +1,14 @@
+[
+ {
+  "address": "0x082d5550",
+  "size": 26,
+  "source": "src/bt/lc/default_bt_a2dp_sink_vendor_audio_payload_parser__082d5550.c",
+  "symbol": "default_bt_a2dp_sink_vendor_audio_payload_parser__082d5550",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "nc3-5550",
+  "fp_hard": false,
+  "src_sha256": "b87e26859a4436744a957b19079c939d18772d0f8271db6068c54bfdb7d3c523",
+  "rs_symbol": "default_bt_a2dp_sink_vendor_audio_payload_parser__082d5550"
+ }
+]
