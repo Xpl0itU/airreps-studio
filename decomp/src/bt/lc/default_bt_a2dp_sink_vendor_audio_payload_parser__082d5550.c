@@ -20,7 +20,7 @@
 
 uint32_t ext_081fd344(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_08267dd4(uint32_t, uint32_t, uint32_t, uint32_t);
-uint32_t default_bt_a2dp_sink_vendor_audio_payload_parser(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t default_bt_a2dp_sink_vendor_audio_payload_parser__082d5550(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
     uint32_t r4 = 0;
