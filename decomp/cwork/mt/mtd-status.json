@@ -1,4 +1,6 @@
 {
- "draft": true,
- "pending": "MT-E placement simulation on post-MT-B ledger"
+ "draft": false,
+ "placed": 7,
+ "still_refused": 38,
+ "pending": "coordinator integration + batch boot leg"
 }
