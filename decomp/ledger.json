@@ -4690,11 +4690,12 @@
  "0x081cf78c": {
   "address": 136116108,
   "c_conversion": {
-   "by": "Task IV3",
-   "date": "2026-12-28",
+   "by": "Task MT-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV3 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 29 comparable, 0 failures, blocks 1/1, 92 B; variant C-semantic, 29 comparable, 0 failures, blocks 1/1, 92 B); unsafe blocks 1 -> 3, unsafe lines 17 -> 3; source is the Task IV3 v2 rewrite of the standing Rust port",
-   "source": "src/rust/init_struct_fields.rs"
+   "proof": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 29/0 1/1; candidate gate at gcc13@-Oz C-semantic 29/0 1/1); cand_text 92 -> 84 B, fits G'=84 to the first contained census entry 0x081cf7e0; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+   "source": "src/rust/init_struct_fields.rs",
+   "probe_semantic_build": "gcc13@-Oz"
   },
   "caller_count": 1,
   "calls": [],
@@ -10724,11 +10725,12 @@
  "0x081d7228": {
   "address": 136147496,
   "c_conversion": {
-   "by": "Task IR6",
-   "date": "2026-12-28",
+   "by": "Task MT-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 3/3, C candidate .text 44 B -> Rust candidate .text 46 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 3/3); entry symbol set_register_field_from_arg__081d7228; source is the Rust port of the IJ3 readability rewrite",
-   "source": "src/rust/set_register_field_from_arg__081d7228.rs"
+   "proof": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 35/0 3/3; candidate gate at gcc13@-Oz C-semantic 35/0 3/3); cand_text 46 -> 44 B, fits G'=44 to the first contained census entry 0x081d7254; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+   "source": "src/rust/set_register_field_from_arg__081d7228.rs",
+   "probe_semantic_build": "gcc13@-Oz"
   },
   "caller_count": 1,
   "calls": [],
@@ -23494,11 +23496,12 @@
  "0x081e61a8": {
   "address": 136208808,
   "c_conversion": {
-   "by": "Task IV4",
-   "date": "2026-12-28",
+   "by": "Task MT-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 104 comparable, 0 failures, blocks 4/4, 74 B; variant C-semantic, 104 comparable, 0 failures, blocks 4/4, 74 B); unsafe blocks 1 -> 4, unsafe lines 13 -> 4; source is the Task IV4 v2 rewrite of the standing Rust port",
-   "source": "src/rust/fn_081e61a8.rs"
+   "proof": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 104/0 4/4; candidate gate at gcc13@-Oz C-semantic 104/0 4/4); cand_text 74 -> 68 B, fits G'=72 to the first contained census entry 0x081e61f0; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+   "source": "src/rust/fn_081e61a8.rs",
+   "probe_semantic_build": "gcc13@-Oz"
   },
   "caller_count": 1,
   "calls": [
@@ -32603,11 +32606,12 @@
  "0x081f2210": {
   "address": 136258064,
   "c_conversion": {
-   "by": "Task IV2",
-   "date": "2026-12-28",
+   "by": "Task MT-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 79/0 7/7; variant C-semantic 79/0 7/7); unsafe blocks 1 -> 4, lines inside unsafe 16 -> 7; source is the Task IV batch 2 refactor of the IR3 Rust port",
-   "source": "src/rust/fn_081f2210.rs"
+   "proof": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 79/0 7/7; candidate gate at gcc13@-Oz C-semantic 79/0 7/7); cand_text 78 -> 76 B, fits G'=76 to the first contained census entry 0x081f225c; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+   "source": "src/rust/fn_081f2210.rs",
+   "probe_semantic_build": "gcc13@-Oz"
   },
   "caller_count": 0,
   "calls": [
@@ -55360,11 +55364,12 @@
  "0x0820fc80": {
   "address": 136379520,
   "c_conversion": {
-   "by": "Task IR8",
-   "date": "2026-12-28",
+   "by": "Task MT-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR8 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 12 comparable, 0 failures, blocks 5/5, C candidate .text 76 B -> Rust candidate .text 84 B; port holds the standing exactly (baseline 12 comparable, 0 failures, blocks 5/5); entry symbol fn_0820fc80; source is the Rust port of the IJ2 readability rewrite",
-   "source": "src/rust/fn_0820fc80.rs"
+   "proof": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 12/0 5/5; candidate gate at gcc13@-Oz C-semantic 12/0 5/5); cand_text 84 -> 80 B, fits G'=80 to the first contained census entry 0x0820fcd0; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+   "source": "src/rust/fn_0820fc80.rs",
+   "probe_semantic_build": "gcc13@-Oz"
   },
   "caller_count": 0,
   "calls": [
@@ -55879,11 +55884,12 @@
  "0x08210a60": {
   "address": 136383072,
   "c_conversion": {
-   "by": "Task IV3",
-   "date": "2026-12-28",
+   "by": "Task MT-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV3 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 113 comparable, 0 failures, blocks 6/6, 100 B; variant C-semantic, 113 comparable, 0 failures, blocks 6/6, 98 B); unsafe blocks 1 -> 5, unsafe lines 15 -> 5; source is the Task IV3 v2 rewrite of the standing Rust port",
-   "source": "src/rust/find_table_entry__08210a60.rs"
+   "proof": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 113/0 6/6; candidate gate at gcc13@-Oz C-semantic 113/0 6/6); cand_text 98 -> 88 B, fits G'=88 to the first contained census entry 0x08210ab8; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+   "source": "src/rust/find_table_entry__08210a60.rs",
+   "probe_semantic_build": "gcc13@-Oz"
   },
   "caller_count": 1,
   "calls": [
@@ -82699,11 +82705,12 @@
  "0x0823cce8": {
   "address": 136563944,
   "c_conversion": {
-   "by": "Task IR7",
-   "date": "2026-12-28",
+   "by": "Task MT-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR7 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 114 comparable, 0 failures, blocks 8/8, C candidate .text 156 B -> Rust candidate .text 168 B; port holds the standing exactly (baseline 114 comparable, 0 failures, blocks 8/8); entry symbol fn_0823cce8; source is the Rust port of the IJ3 readability rewrite",
-   "source": "src/rust/fn_0823cce8.rs"
+   "proof": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 114/0 8/8; candidate gate at gcc13@-Oz C-semantic 114/0 8/8); cand_text 168 -> 152 B, fits G'=156 to the first contained census entry 0x0823cd84; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+   "source": "src/rust/fn_0823cce8.rs",
+   "probe_semantic_build": "gcc13@-Oz"
   },
   "caller_count": 0,
   "calls": [
@@ -91695,11 +91702,12 @@
  "0x08248088": {
   "address": 136609928,
   "c_conversion": {
-   "by": "Task IR7",
-   "date": "2026-12-28",
+   "by": "Task MT-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR7 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 4/4, C candidate .text 84 B -> Rust candidate .text 86 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 4/4); entry symbol fn_08248088; source is the Rust port of the IJ readability rewrite",
-   "source": "src/rust/fn_08248088.rs"
+   "proof": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 103/0 4/4; candidate gate at gcc13@-Oz C-semantic 103/0 4/4); cand_text 86 -> 80 B, fits G'=80 to the first contained census entry 0x082480d8; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+   "source": "src/rust/fn_08248088.rs",
+   "probe_semantic_build": "gcc13@-Oz"
   },
   "caller_count": 1,
   "calls": [
@@ -102674,11 +102682,12 @@
  "0x082596a4": {
   "address": 136681124,
   "c_conversion": {
-   "by": "Task IR8",
-   "date": "2026-12-28",
+   "by": "Task MT-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR8 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 89 comparable, 0 failures, blocks 6/6, C candidate .text 116 B -> Rust candidate .text 94 B; port holds the standing exactly (baseline 89 comparable, 0 failures, blocks 6/6); entry symbol fn_082596a4; source is the Rust port of the IJ3 readability rewrite",
-   "source": "src/rust/fn_082596a4.rs"
+   "proof": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 89/0 6/6; candidate gate at gcc13@-Oz C-semantic 89/0 6/6); cand_text 94 -> 88 B, fits G'=92 to the first contained census entry 0x08259700; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+   "source": "src/rust/fn_082596a4.rs",
+   "probe_semantic_build": "gcc13@-Oz"
   },
   "caller_count": 0,
   "calls": [
@@ -147124,11 +147133,12 @@
  "0x08294ecc": {
   "address": 136924876,
   "c_conversion": {
-   "by": "Task IV",
-   "date": "2026-12-28",
+   "by": "Task MT-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV Rust quality refactor (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic, 104 comparable, 0 failures, blocks 4/4, 62 B; variant C-semantic, 104 comparable, 0 failures, blocks 4/4, 62 B); unsafe blocks 2 -> 2 (finer scoping; lines inside unsafe fall \u2014 see RESULTS-IV); source is the Task IV refactor of the IR2 Rust port",
-   "source": "src/rust/fn_08294ecc.rs"
+   "proof": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 104/0 4/4; candidate gate at gcc13@-Oz C-semantic 104/0 4/4); cand_text 62 -> 56 B, fits G'=56 to the first contained census entry 0x08294f04; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+   "source": "src/rust/fn_08294ecc.rs",
+   "probe_semantic_build": "gcc13@-Oz"
   },
   "caller_count": 0,
   "calls": [
@@ -159736,11 +159746,12 @@
  "0x082a32d0": {
   "address": 136983248,
   "c_conversion": {
-   "by": "Task IR9",
+   "by": "Task MT-B",
    "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 3/3, C candidate .text 72 B -> Rust candidate .text 86 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 3/3); entry symbol fn_082a32d0; source is the Rust port of the IJ3 readability rewrite",
-   "source": "src/rust/fn_082a32d0.rs"
+   "proof": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 28/0 3/3; candidate gate at gcc13@-Oz C-semantic 28/0 3/3); cand_text 86 -> 84 B, fits G'=84 to the first contained census entry 0x082a3324; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+   "source": "src/rust/fn_082a32d0.rs",
+   "probe_semantic_build": "gcc13@-Oz"
   },
   "caller_count": 1,
   "calls": [],
@@ -170216,11 +170227,12 @@
  "0x082b109c": {
   "address": 137040028,
   "c_conversion": {
-   "by": "Task IR7",
-   "date": "2026-12-28",
+   "by": "Task MT-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR7 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 7/7, C candidate .text 104 B -> Rust candidate .text 104 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 7/7); entry symbol state_byte_transition__082b109c; source is the Rust port of the IJ2 readability rewrite",
-   "source": "src/rust/state_byte_transition__082b109c.rs"
+   "proof": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 79/0 7/7; candidate gate at gcc13@-Oz C-semantic 79/0 7/7); cand_text 104 -> 96 B, fits G'=100 to the first contained census entry 0x082b1100; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+   "source": "src/rust/state_byte_transition__082b109c.rs",
+   "probe_semantic_build": "gcc13@-Oz"
   },
   "caller_count": 0,
   "calls": [
@@ -170563,11 +170575,12 @@
  "0x082b17f0": {
   "address": 137041904,
   "c_conversion": {
-   "by": "Task IV3",
-   "date": "2026-12-28",
+   "by": "Task MT-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV3 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 35 comparable, 0 failures, blocks 1/1, 50 B; variant C-semantic, 35 comparable, 0 failures, blocks 1/1, 50 B); unsafe blocks 3 -> 3, unsafe lines 3 -> 3; source is the Task IV3 v2 rewrite of the standing Rust port",
-   "source": "src/rust/set_global_byte_low_bits__082b17f0.rs"
+   "proof": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 35/0 1/1; candidate gate at gcc13@-Oz C-semantic 35/0 1/1); cand_text 50 -> 48 B, fits G'=48 to the first contained census entry 0x082b1820; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+   "source": "src/rust/set_global_byte_low_bits__082b17f0.rs",
+   "probe_semantic_build": "gcc13@-Oz"
   },
   "caller_count": 1,
   "calls": [
@@ -181103,11 +181116,12 @@
  "0x082c2154": {
   "address": 137109844,
   "c_conversion": {
-   "by": "Task IV4",
-   "date": "2026-12-28",
+   "by": "Task MT-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 98 comparable, 0 failures, blocks 17/17, 224 B; variant C-semantic, 98 comparable, 0 failures, blocks 17/17, 224 B); unsafe blocks 1 -> 11, unsafe lines 47 -> 11; source is the Task IV4 v2 rewrite of the standing Rust port",
-   "source": "src/rust/state_transition__082c2154.rs"
+   "proof": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 98/0 17/17; candidate gate at gcc13@-Oz C-semantic 98/0 17/17); cand_text 224 -> 204 B, fits G'=204 to the first contained census entry 0x082c2220; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+   "source": "src/rust/state_transition__082c2154.rs",
+   "probe_semantic_build": "gcc13@-Oz"
   },
   "caller_count": 0,
   "calls": [
@@ -184185,11 +184199,12 @@
  "0x082cacec": {
   "address": 137145580,
   "c_conversion": {
-   "by": "Task IV5",
-   "date": "2026-12-28",
+   "by": "Task MT-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV5 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 79 comparable, 0 failures, blocks 9/9, 94 B; variant C-semantic, 79 comparable, 0 failures, blocks 9/9, 94 B); unsafe blocks 1 -> 6, unsafe lines 21 -> 6; source is the Task IV5 v2 rewrite of the standing Rust port",
-   "source": "src/rust/state_byte_transition__082cacec.rs"
+   "proof": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 79/0 9/9; candidate gate at gcc13@-Oz C-semantic 79/0 9/9); cand_text 94 -> 88 B, fits G'=92 to the first contained census entry 0x082cad48; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+   "source": "src/rust/state_byte_transition__082cacec.rs",
+   "probe_semantic_build": "gcc13@-Oz"
   },
   "caller_count": 0,
   "calls": [
@@ -188292,11 +188307,12 @@
  "0x082d17e0": {
   "address": 137172960,
   "c_conversion": {
-   "by": "Task IR7",
-   "date": "2026-12-28",
+   "by": "Task MT-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR7 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 7/7, C candidate .text 124 B -> Rust candidate .text 150 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 7/7); entry symbol claim_object_init_fields__082d17e0; source is the Rust port of the IJ3 readability rewrite",
-   "source": "src/rust/claim_object_init_fields__082d17e0.rs"
+   "proof": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 103/0 7/7; candidate gate at gcc13@-Oz C-semantic 103/0 7/7); cand_text 150 -> 132 B, fits G'=136 to the first contained census entry 0x082d1868 (second contained entry 0x082d1874); PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+   "source": "src/rust/claim_object_init_fields__082d17e0.rs",
+   "probe_semantic_build": "gcc13@-Oz"
   },
   "caller_count": 1,
   "calls": [
@@ -192413,11 +192429,12 @@
  "0x082d591c": {
   "address": 137189660,
   "c_conversion": {
-   "by": "Task IV",
-   "date": "2026-12-28",
+   "by": "Task MT-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV Rust quality refactor (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic, 35 comparable, 0 failures, blocks 3/3, 70 B; variant C-semantic, 35 comparable, 0 failures, blocks 3/3, 70 B); unsafe blocks 1 -> 2 (finer scoping; lines inside unsafe fall \u2014 see RESULTS-IV); source is the Task IV refactor of the IR2 Rust port",
-   "source": "src/rust/clamp_value__082d591c.rs"
+   "proof": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 35/0 3/3; candidate gate at gcc13@-Oz C-semantic 35/0 3/3); cand_text 70 -> 68 B, fits G'=68 to the first contained census entry 0x082d5960; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+   "source": "src/rust/clamp_value__082d591c.rs",
+   "probe_semantic_build": "gcc13@-Oz"
   },
   "caller_count": 1,
   "calls": [
@@ -247902,11 +247919,12 @@
  "0x0833fa28": {
   "address": 137624104,
   "c_conversion": {
-   "by": "Task IV4",
-   "date": "2026-12-28",
+   "by": "Task MT-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 35 comparable, 0 failures, blocks 3/3, 58 B; variant C-semantic, 35 comparable, 0 failures, blocks 3/3, 58 B); unsafe blocks 1 -> 3, unsafe lines 11 -> 3; source is the Task IV4 v2 rewrite of the standing Rust port",
-   "source": "src/rust/fn_0833fa28.rs"
+   "proof": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 35/0 3/3; candidate gate at gcc13@-Oz C-semantic 35/0 3/3); cand_text 58 -> 52 B, fits G'=56 to the first contained census entry 0x0833fa60; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+   "source": "src/rust/fn_0833fa28.rs",
+   "probe_semantic_build": "gcc13@-Oz"
   },
   "caller_count": 0,
   "calls": [
@@ -256676,11 +256694,12 @@
  "0x083484c0": {
   "address": 137659584,
   "c_conversion": {
-   "by": "Task IR7",
-   "date": "2026-12-28",
+   "by": "Task MT-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR7 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 125 comparable, 0 failures, blocks 9/9, C candidate .text 136 B -> Rust candidate .text 134 B; port holds the standing exactly (baseline 125 comparable, 0 failures, blocks 9/9); entry symbol fn_083484c0; source is the Rust port of the IJ2 readability rewrite",
-   "source": "src/rust/fn_083484c0.rs"
+   "proof": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 125/0 9/9; candidate gate at gcc13@-Oz C-semantic 125/0 9/9); cand_text 134 -> 116 B, fits G'=116 to the first contained census entry 0x08348534 (second contained entry 0x08348542); PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+   "source": "src/rust/fn_083484c0.rs",
+   "probe_semantic_build": "gcc13@-Oz"
   },
   "caller_count": 1,
   "calls": [
@@ -266095,11 +266114,12 @@
  "0x0835ead4": {
   "address": 137751252,
   "c_conversion": {
-   "by": "Task IV",
-   "date": "2026-12-28",
+   "by": "Task MT-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV Rust quality refactor (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic, 103 comparable, 0 failures, blocks 8/8, 92 B; variant C-semantic, 103 comparable, 0 failures, blocks 8/8, 74 B); unsafe blocks 1 -> 3 (finer scoping; lines inside unsafe fall \u2014 see RESULTS-IV); entry renamed fn_0835ead4 -> hw_field_table_select__0835ead4 per the IS/IS2 name decision; source is the Task IV refactor of the IR3 Rust port",
-   "source": "src/rust/hw_field_table_select__0835ead4.rs"
+   "proof": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 103/0 8/8; candidate gate at gcc13@-Oz C-semantic 103/0 8/8); cand_text 74 -> 68 B, fits G'=72 to the first contained census entry 0x0835eb1c; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+   "source": "src/rust/hw_field_table_select__0835ead4.rs",
+   "probe_semantic_build": "gcc13@-Oz"
   },
   "caller_count": 0,
   "calls": [
