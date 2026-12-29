@@ -25,6 +25,7 @@ export const HOME_EN = {
   "home.mode.transparencyBody": "You hear the room around you.",
   "home.mode.adaptive": "Adaptive.",
   "home.mode.adaptiveBody": "Follows the noise around you.",
+  "home.mode.adaptiveFixed": "Much like Transparency on these earbuds.",
   "home.mode.wind": "Wind.",
   "home.mode.windBody": "Less wind noise, without ANC.",
   "home.mode.unread": "Your earbuds did not report their noise mode.",

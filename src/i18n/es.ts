@@ -942,7 +942,7 @@ export const ES: Dictionary = {
   "firmware.advisoryTesterMaxFew":
     "Experimental: hasta ahora, solo dos pares reales de auriculares de diadema usan esta versión. Los dos vuelven a emparejarse con iOS 27, pero ninguno cambia automáticamente entre iPhone y Mac. Si falla una actualización, los AirPods Max no se pueden recuperar. Pruébala solo si puedes aceptar ese riesgo.",
   "firmware.advisoryTesterRough":
-    "Experimental: hasta ahora, solo cuatro pares reales, de tres personas, tienen esta versión. A una persona le funcionó todo desde el principio. Las otras dos tuvieron problemas justo después de la actualización: los auriculares sonaban desincronizados, los modos de escucha estaban intercambiados o Studio no podía conectarse. Se solucionó al restablecer los auriculares.",
+    "Experimental: hasta ahora, solo cinco pares reales, de cuatro personas, tienen esta versión. Funciona en todos. Pero tres personas tuvieron problemas justo después de la actualización: los auriculares sonaban desincronizados, los modos de escucha estaban intercambiados, Studio no podía conectarse o el iPhone no mostraba la ventana emergente. Se solucionó al restablecer los auriculares.",
   "firmware.advisoryAppleTv":
     "Con un Apple TV, el volumen puede estar un momento al máximo cuando empieza la reproducción. Inicia la reproducción antes de ponerte los auriculares.",
   "firmware.advisoryErasesChimes":
@@ -974,7 +974,7 @@ export const ES: Dictionary = {
     "Tus auriculares de diadema tienen {from}. Después de la actualización mostrarán {to} y usarán la calibración predeterminada de cancelación de ruido de esa versión. No hay ningún archivo del fabricante para volver a {from}. Por eso, guarda primero una copia de tu propia calibración.",
   "firmware.testerVersionChangeLink": "Cómo guardarla",
   "firmware.testerAckRough":
-    "Entiendo que esta es una versión experimental, que hasta ahora solo la usan cuatro pares reales y que es posible que tenga que restablecer mis auriculares una o dos veces después de la actualización. Quiero probarla.",
+    "Entiendo que esta es una versión experimental, que hasta ahora solo la usan cinco pares reales y que es posible que tenga que restablecer mis auriculares una o dos veces después de la actualización. Quiero probarla.",
   "firmware.testerSendResult": "Enviar el resultado",
   "appleModeHint.title": "Puede que tu iPhone esté ocultando funciones",
   "appleModeHint.body":
@@ -1409,6 +1409,7 @@ export const ES: Dictionary = {
   "home.mode.transparencyBody": "Oyes lo que hay a tu alrededor.",
   "home.mode.adaptive": "Adaptativo.",
   "home.mode.adaptiveBody": "Se adapta al ruido que te rodea.",
+  "home.mode.adaptiveFixed": "En estos auriculares se parece mucho al sonido ambiente.",
   "home.mode.wind": "Viento.",
   "home.mode.windBody": "Menos ruido del viento, sin ANC.",
   "home.mode.unread": "Tus auriculares no indicaron su modo de escucha.",
@@ -1511,6 +1512,8 @@ export const ES: Dictionary = {
   "controls2.hrTransStrengthHelp": "Funciona mientras “Sonido ambiente” está activado.",
   "controls2.popup.help":
     "Muestra la ventana emergente cuando abres el estuche cerca de un iPhone.",
+  "controls2.siri.drops":
+    "Los auriculares están atentos a “Oye Siri”. Al cambiarlo, la conexión puede cortarse unos segundos.",
   "controls2.popup.look": "Ver qué aspecto tiene",
   "controls2.popup.previewOn": "Esto es lo que muestra un iPhone cercano cuando abres el estuche.",
   "controls2.popup.previewOff": "En un iPhone cercano no aparece nada cuando abres el estuche.",
@@ -2904,6 +2907,9 @@ export const ES: Dictionary = {
   "connect2.toastDemo": "Auriculares de demo conectados",
   "connect2.lostTitle": "Se perdió la conexión",
   "connect2.lostFrom": "Se perdió la conexión con {name}",
+  "connect2.siriDropTitle": "Los auriculares se están reconectando",
+  "connect2.siriDropBody":
+    "Pasa al cambiar “Oye Siri”. El cambio está guardado y Studio se vuelve a conectar solo.",
   "connect2.lostEarbuds": "Saca los dos auriculares del estuche y luego vuelve a conectarlos.",
   "connect2.lostHeadset":
     "Comprueba que los auriculares de diadema estén encendidos y cerca de ti, y luego vuelve a conectarlos.",

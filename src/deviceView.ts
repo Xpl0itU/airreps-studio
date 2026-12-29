@@ -132,6 +132,11 @@ export function resolveHrModel(
     if (known && (!ic || !known.icLine || icLine(ic) === known.icLine)) {
       return { model: byId(known.modelId), code: profile };
     }
+    // AR-SRQYGP: chip 05E, and the owner names a Pro 2 V5.3 HR+. For the name only: builds and the
+    // board check go by the profile, and nothing exists for this one.
+    if (profile === "A5G_BY_G25_M05_ST" && ic && /^AB1562A/.test(ic)) {
+      return { model: byId("pro2-v53-hr"), code: profile };
+    }
     return { model: null, code: profile };
   }
   if (ic && /^AB1562A/.test(ic)) return { model: byId("pro2-v53-hr"), code: "" };
@@ -155,6 +160,11 @@ export function resolveHuilianModel(
   const p = raw.toLowerCase();
   const c = (info.chipModel ?? "").toLowerCase();
   const byId = (id: string) => SUPPORTED_MODELS.find((m) => m.id === id) ?? null;
+  // A Pro 2 V5.4 with the 377H3 chip, spelled with a dot at the end (one real pair). It has to
+  // come before the chip rule below, which would call it a Pro 3.
+  if (normalizeHuilianProductMode(raw) === "h3spromax." && info.productType === "03" && /^377\s*h3$/.test(c)) {
+    return byId("pro2-v54-huilian");
+  }
   // AirPods Pro 3 V7/V6 Huilian uses the H3Pro / 377H3 chip, even when firmware still reports
   // generic productType "03" ("AirPods Pro") or productModel "AirPods Pro" without "3".
   if (
@@ -379,4 +389,9 @@ export function describeSession(s: Session): DeviceView {
 export function reportedVersion(session: Session): string | null {
   if (session.chipset === "bluetrum") return session.info.fot?.versionLabel ?? null;
   return describeSession(session).firmware;
+}
+
+/** For the log of a report, which often comes after the earbuds have gone: which ones they were. */
+export function inReport(session: Session): string {
+  return `${describeSession(session).modelName}, firmware ${reportedVersion(session) ?? "unknown"}`;
 }

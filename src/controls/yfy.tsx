@@ -26,7 +26,9 @@ import {
   Wind,
 } from "lucide-react";
 import type { YfySession } from "../session";
+import { projectOf } from "../lib/identityGuard";
 import {
+  HEY_SIRI_DROPS,
   IN_EAR_SENSITIVITY_DEFAULT,
   PRESS_SENSITIVITY_DEFAULT,
   YFY_865_10_NOOP_SETTING_IDS,
@@ -531,7 +533,7 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
       items.push(
         toggle("siri", "calls", Mic, "siri", "heySiri", YFY_SETTING_ID.HEY_SIRI, {
           titleKey: "controls.heySiri",
-          help: t("controls.heySiriDesc"),
+          help: t(HEY_SIRI_DROPS.has(projectOf(info) ?? "") ? "controls2.siri.drops" : "controls.heySiriDesc"),
           keywordsKey: "controls2.find.siri",
         }),
       );

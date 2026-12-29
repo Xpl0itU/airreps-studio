@@ -1,14 +1,6 @@
 {
  "ambiguous_clean_names": [
   {
-   "clean_name": "default_bt_a2dp_sink_vendor_frame_size_parser",
-   "rows": [
-    "0x082d5528",
-    "0x082d5550"
-   ],
-   "symbol": "default_bt_a2dp_sink_vendor_frame_size_parser"
-  },
-  {
    "clean_name": "leaf_push_lsls_cmp_ldrh",
    "rows": [
     "0x0831bbaa",
@@ -135,6 +127,8 @@
   "copy_strided_word_pairs": "0x082e8c66",
   "copy_table_to_record": "0x081ed7f0",
   "count_matching_records": "0x081eb1b8",
+  "default_bt_a2dp_sink_vendor_audio_payload_parser": "0x082d5550",
+  "default_bt_a2dp_sink_vendor_frame_size_parser": "0x082d5528",
   "distribute_offsets_four_records": "0x082b5eee",
   "dm2l_cmd_fn": "0x0829c030",
   "dm2l_evt_fn": "0x0829f684",
@@ -44237,11 +44231,11 @@
   },
   "0x082d5550": {
    "basis": "symbol",
-   "clean_name": "default_bt_a2dp_sink_vendor_frame_size_parser",
+   "clean_name": "default_bt_a2dp_sink_vendor_audio_payload_parser",
    "disambiguation": "clean",
    "named": true,
-   "source": "src/bt/lc/default_bt_a2dp_sink_vendor_frame_size_parser__082d5528_alt.c",
-   "symbol": "default_bt_a2dp_sink_vendor_frame_size_parser"
+   "source": "src/bt/lc/default_bt_a2dp_sink_vendor_audio_payload_parser__082d5550.c",
+   "symbol": "default_bt_a2dp_sink_vendor_audio_payload_parser__082d5550"
   },
   "0x082d5578": {
    "basis": null,

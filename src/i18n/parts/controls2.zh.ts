@@ -44,6 +44,7 @@ export const CONTROLS2_ZH: Record<keyof typeof CONTROLS2_EN, string> = {
   "controls2.hrAncStrengthHelp": "在主动降噪开启时生效。",
   "controls2.hrTransStrengthHelp": "在通透模式开启时生效。",
   "controls2.popup.help": "在 iPhone 附近打开充电盒时显示弹窗。",
+  "controls2.siri.drops": "耳机会聆听“嘿 Siri”。切换后，连接可能会断开几秒钟。",
   "controls2.popup.look": "查看效果",
   "controls2.popup.previewOn": "打开充电盒时，附近的 iPhone 会这样显示。",
   "controls2.popup.previewOff": "打开充电盒时，附近的 iPhone 什么都不显示。",

@@ -211,7 +211,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
       {
         title: "From v1.8.0, and confirmed on real earbuds with it",
         items: [
-          "On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality, and dictation with the keyboard works.",
+          "On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality. Dictation with the keyboard works in short pieces: after about 12 seconds it stops writing, and Siri stops listening in the same way (#135).",
           "The volume of an Apple TV follows its remote and your swipes, and stays.",
         ],
       },
@@ -266,7 +266,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
       {
         title: "From v1.8.0, and confirmed on real earbuds with it",
         items: [
-          "On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality, and dictation with the keyboard works.",
+          "On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality. Dictation with the keyboard works in short pieces: after about 12 seconds it stops writing, and Siri stops listening in the same way (#135).",
           "The volume of an Apple TV follows its remote and your swipes, and stays.",
         ],
       },
@@ -318,7 +318,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
       {
         title: "From v1.8.0, and confirmed on real earbuds with it",
         items: [
-          "On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality, and dictation with the keyboard works.",
+          "On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality. Dictation with the keyboard works in short pieces: after about 12 seconds it stops writing, and Siri stops listening in the same way (#135).",
           "The volume of an Apple TV follows its remote and your swipes, and stays.",
         ],
       },
@@ -402,7 +402,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
       "ULTRA v1.8.0 for Pro 2 V5.3 TB (S705): everything in v1.7.0, plus recording and dictation on the iPhone, and an Apple TV can control the volume. Three owners run this code, and two of them installed this very file. Sounds and noise cancelling are the same as in v1.7.0. Flashing resets the earbuds' name and settings to defaults; pairing stays. If recording or dictation doesn't work afterwards, forget the earbuds on the iPhone and pair them again. v1.7.0 stays in the catalog if you want to go back.",
     features: [
       "Voice Memos, Notes and Messages on the iPhone record from the first second",
-      "Dictation with the iPhone's keyboard works",
+      "Dictation with the iPhone's keyboard works, for about 12 seconds at a time",
       "The volume of an Apple TV follows its remote and your swipes, and stays",
       "Everything in ULTRA v1.7.0: iCloud Connect, popup, quieter chimes, volume ticks",
     ],
@@ -411,7 +411,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
         title: "New since v1.7.0, and confirmed on real earbuds",
         items: [
           "Recording on the iPhone: Messages, Voice Memos and Notes record from the first second, in call quality. With v1.7.0, Voice Memos recorded nothing and Messages only started after 5 seconds.",
-          "Dictation with the iPhone's keyboard works, for two owners after they had forgotten the earbuds on the iPhone and paired them again. With v1.7.0, no text appeared.",
+          "Dictation with the iPhone's keyboard works, for two owners after they had forgotten the earbuds on the iPhone and paired them again. With v1.7.0, no text appeared. It only works in short pieces, though: after about 12 seconds it stops writing, for both of them, and Siri stops listening in the same way. The next try fails, the one after that works again. For longer texts, put both earbuds in the case and use the iPhone's own microphone (#135).",
           "Recording on a Mac: Voice Memos and Notes can record. For the one owner who tried it, that only worked every time after forgetting the earbuds on the Mac and pairing them again. Messages on a Mac still doesn't record.",
           "Apple TV: the volume follows the remote and your swipes, and it stays. With v1.7.0 an Apple TV always played at full volume. If you put one earbud in the case, the other one plays on, just as loud.",
           "Conversation Awareness: if you change it on the iPhone, Studio shows it.",
@@ -428,6 +428,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
         title: "Good to know",
         items: [
           "If recording or dictation fails after the update, forget the earbuds on that device and pair them again.",
+          "Dictation and Siri on the iPhone can also stop while a second device is connected. If that happens, put both earbuds in the case for a few seconds (#118).",
           "An Apple TV starts at about half volume while the earbuds don't know its level yet, also after a night in the case.",
           "The earbuds hold three devices at the same time. When a fourth one connects, they disconnect another, often the Apple TV. It is the same with the official firmware.",
         ],
@@ -1642,7 +1643,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
   },
   "s505-505.190-chimes-tester": {
     notes:
-      "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack or the official firmware.",
+      "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. It works on one real pair: the update went through, the sounds on the earbuds match the file, and they sound good (#65). To go back, flash that pack: its firmware code is the official one. The maker's server has no file for earbuds that already run this version.",
     features: [
       "Pro 2 V5.2 TB (S505) dual L+R",
       "Three chimes with a natural ending",
@@ -1653,7 +1654,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
   },
   "s505-505.190-icloud-tester": {
     notes:
-      "Test build with Apple iCloud Connect, ten 48 kHz chimes and the \"AirPods Pro\" name. It was withdrawn in v1.10.1 and is back to find more testers. The newest result, from an iPhone 16 Pro and a Mac: everything worked at once. Head Gestures are the same as with the official firmware: the earbuds still send your head movement to the iPhone, but one owner says nodding stopped working with iOS 26. If the buds glitch after the update: forget them on every device, put both in the case with the lid open, hold the button until the light turns amber and then white, and pair again. If the iPhone popup stays away, turn on iOS Connect Popup under Controls. To go back, flash the Chimes + Name pack above or the official firmware.",
+      "Test build with Apple iCloud Connect, ten 48 kHz chimes and the \"AirPods Pro\" name. It was withdrawn in v1.10.1 and is back to find more testers. It runs on five real pairs. The newest result, from an iPhone 15 and a MacBook (#65): both stay connected at the same time, and the sound moves to the one where you press play. A second iPhone on another Apple Account of the same family works as well. The iPhone may say \"Unknown\" for the model and serial number, as it does with the official firmware: the earbuds only send them while their Apple mode is on, and it is off from the factory. We are finding out with an owner if switching it on helps. Adaptive is a second Transparency with a tuning of its own, also in the official firmware. Nothing in it follows the noise around you. Head Gestures are the same as with the official firmware: the earbuds still send your head movement to the iPhone, but one owner says nodding stopped working with iOS 26. If the buds glitch after the update: forget them on every device, put both in the case with the lid open, hold the button until the light turns amber and then white, and pair again. If the iPhone popup stays away, turn on iOS Connect Popup under Controls and do the same reset. If a Mac doesn't find the earbuds, open Find My on the iPhone: that helped one owner. To go back, flash the Chimes + Name pack above: its firmware code is the official one.",
     features: [
       "Pro 2 V5.2 TB (S505) dual L+R",
       "Apple iCloud Connect (beta)",
@@ -1728,7 +1729,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
   },
   "s65-65.6-chimes-tester": {
     notes:
-      "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack or the official firmware.",
+      "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack: its firmware code is the official one.",
     features: [
       "AirPods 4 V2 TB (S65) dual L+R",
       "Three chimes with a natural ending",
@@ -1761,7 +1762,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
   },
   "s45-45.153-chimes-tester": {
     notes:
-      "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack or the official firmware.",
+      "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack: its firmware code is the official one.",
     features: [
       "AirPods 3 V1E TB (S45) dual L+R",
       "Three chimes with a natural ending",
@@ -1794,7 +1795,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
   },
   "s235-235.138-chimes-tester": {
     notes:
-      "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack or the official firmware.",
+      "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack: its firmware code is the official one.",
     features: [
       "AirPods 2 V3E TB (S235) dual L+R",
       "Three chimes with a natural ending",

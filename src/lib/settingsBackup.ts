@@ -118,6 +118,8 @@ export interface SettingsBackupSnapshot {
     sdkVersion: string | null;
     modelNumber: string | null;
     bluetoothName: string | null;
+    /** The name was not the same everywhere on the earbuds: they keep it in several places. */
+    namesDiffer?: true;
   };
   settings: SettingsBackupSettings;
   dsp?: SettingsBackupDsp;
@@ -364,6 +366,7 @@ export function backupDevice(info: DeviceInfo, chipFamily: PeqChipFamily): Setti
     modelNumber: info.modelNumber ?? null,
     bluetoothName:
       info.bluetoothName && !isFactoryName(info.bluetoothName) ? info.bluetoothName.trim() : null,
+    ...(info.nameMismatch ? { namesDiffer: true as const } : {}),
   };
 }
 
@@ -767,6 +770,7 @@ export function parseSettingsBackup(rawText: string): SettingsBackupSnapshot {
           ? parsed.device.modelNumber
           : null,
       bluetoothName,
+      ...(assertOptionalBool(parsed.device, "namesDiffer") ? { namesDiffer: true as const } : {}),
     },
     settings,
     ...(dsp ? { dsp } : {}),
@@ -1089,14 +1093,16 @@ async function restoreSettings(
   }
 
   // 3. The controls.
-  for (const control of controlsOf(snapshot.settings, current, yfy)) {
+  const controls = controlsOf(snapshot.settings, current, yfy);
+  const putBack = async (control: Control) => {
     await run(named(control.label, `flash.setting.${control.name}`), async () => {
       if (!control.offered(current)) return { skipped: "notOffered" };
       if (control.matches(current)) return "unchanged";
       current = await control.write(current);
       return control.matches(current) ? "restored" : { failed: "notKept" };
     });
-  }
+  };
+  for (const control of controls) if (control.name !== "heySiri") await putBack(control);
 
   // 4. The sound that was on.
   const savedIndex = snapshot.settings.eqPresetIndex;
@@ -1145,7 +1151,11 @@ async function restoreSettings(
     });
   }
 
-  assertConnected();
+  // 6. "Hey Siri", last: some earbuds keep it and drop the link a second later (`HEY_SIRI_DROPS`).
+  // Whatever came after it would be lost.
+  const heySiri = controls.find((control) => control.name === "heySiri");
+  if (heySiri) await putBack(heySiri);
+  else assertConnected();
   const settings = (await yfy.readSettings().catch(() => null)) ?? current;
   const logOf = (outcome: RestoreItem["outcome"]) =>
     items.filter((item) => item.outcome === outcome).map((item) => item.message);
