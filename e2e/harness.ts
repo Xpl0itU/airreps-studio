@@ -1,6 +1,8 @@
 import { existsSync } from "node:fs";
 import { preview, type PreviewServer } from "vite";
 import { chromium, type Browser, type BrowserContext, type Page } from "playwright-core";
+import { expect } from "vitest";
+import { atRest } from "./layout";
 
 /**
  * Browser tests for what unit tests can't see: touch, focus, layout, the Back button.
@@ -104,6 +106,30 @@ export async function openStudio(opts: OpenOptions = {}): Promise<Studio> {
 
 /** The "Demo" mark, there in every language as long as the demo earbuds are connected. */
 export const connected = (page: Page) => page.locator("[data-demo]").filter({ visible: true }).first();
+
+/** Opens every page of Controls in turn, the way a person does, and calls `look` on each. */
+export async function eachControlsPage(page: Page, look: (name: string) => Promise<void>): Promise<void> {
+  // From 1024 px on the list stays next to the page.
+  const beside = page.viewportSize()!.width >= 1024;
+  const links = page.locator(beside ? "main .side-link" : "main .list-row");
+  await links.first().waitFor();
+  const count = await links.count();
+  expect(count).toBeGreaterThan(1);
+  for (let i = 0; i < count; i++) {
+    const list = page.url();
+    await links.nth(i).click();
+    await page.locator("main .subpage").getByRole("heading", { level: 1 }).waitFor();
+    // Setups are the one page without a setting.
+    await page.locator("main .setting-item, main .subpage button.list-row").first().waitFor();
+    await atRest(page);
+    await look(new URL(page.url()).searchParams.get("section") ?? "");
+    if (!beside) {
+      await page.goBack();
+      await links.first().waitFor();
+      expect(page.url()).toBe(list);
+    }
+  }
+}
 
 /** A one-finger swipe with real touch events, from a point in page coordinates. */
 export async function swipe(page: Page, from: { x: number; y: number }, dx: number, dy: number, steps = 12): Promise<void> {

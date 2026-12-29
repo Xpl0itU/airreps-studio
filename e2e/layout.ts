@@ -6,6 +6,37 @@ export const atRest = (page: Page) =>
     document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getTiming().iterations === Infinity),
   );
 
+/**
+ * Words that go on in the next line without a hyphen, like "Geräuschmodu" and "s", or whose colon
+ * does. A soft hyphen in the text is a fine place to break, and so is any between Chinese characters.
+ */
+export function brokenWords(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const word = /[\p{Ps}\p{Pi}¿¡]*(?:(?!\p{Script=Han})[\p{L}\p{M}\p{N}'’])+[\p{Pe}\p{Pf}\p{Pi}.,:;!?…%]*/gu;
+    const found: string[] = [];
+    const range = document.createRange();
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) {
+      const node = walk.currentNode as Text;
+      const parent = node.parentElement!;
+      if (parent.closest("select, script, style, .sr-only")) continue;
+      if (!parent.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
+      // The letter after a soft hyphen has a box in both lines. Its own is the last one.
+      const letter = (at: number) => {
+        range.setStart(node, at);
+        range.setEnd(node, at + 1);
+        return [...range.getClientRects()].at(-1);
+      };
+      for (const { 0: text, index } of node.data.matchAll(word)) {
+        const first = letter(index);
+        const last = letter(index + text.length - 1);
+        if (first && last && last.top - first.top > first.height / 2) found.push(`"${text}" in "${node.data.trim()}"`);
+      }
+    }
+    return found;
+  });
+}
+
 /** What is wrong with the page on screen, or with one part of it, in words. Empty when all is well. */
 export function problems(page: Page, phone: boolean, part = "main"): Promise<string[]> {
   return page.evaluate(({ phone, part }) => {

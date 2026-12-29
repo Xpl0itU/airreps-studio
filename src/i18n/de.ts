@@ -1505,7 +1505,7 @@ export const DE: Dictionary = {
     "{press}: Links und rechts haben vorher Verschiedenes gemacht.",
   "controls2.gesture.tapTwice": "Zweimal tippen",
   "controls2.gesture.nothing": "Nichts",
-  "controls2.gesture.changeNoise": "Geräuschmodus wechseln",
+  "controls2.gesture.changeNoise": "Modus wechseln",
   "controls2.gesture.allThree": "Modus: alle drei",
   "controls2.gesture.hlSpatial": "3D-Audio und Spielmodus",
   "controls2.pair.split": "Links und rechts getrennt einstellen",
@@ -1813,7 +1813,7 @@ export const DE: Dictionary = {
   "sound.styleLeft": "Deine Kurve läuft statt des eingebauten Klangs „{name}“.",
   "sound.hrOwnPlaying":
     "Gerade ist ein Equalizer aus einer anderen App an. Wähl einen eingebauten Klang, um ihn zu ersetzen.",
-  "sound.hrStyle.0": "Ausgewogen",
+  "sound.hrStyle.0": "Ausge\u00adwogen",
   "sound.hrStyle.1": "Bass-Boost",
   "sound.hrStyle.2": "Sanfte Höhen",
   "sound.hrStyle.3": "Stimmen-Boost",
