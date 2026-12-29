@@ -1,0 +1,18 @@
+{
+ "address": "0x083439e0",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 18,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 6,
+ "blocks_covered": 6,
+ "cand_text_bytes": 144,
+ "orig_bytes": 140,
+ "secs": 73.7,
+ "secs_adjudicate": 73.7,
+ "mt_src": "src/rust/fn_083439e0.rs",
+ "mt_tag": "xcheck",
+ "mt_build": "gcc13@-Os"
+}

@@ -612,7 +612,7 @@ def build_fp_module(model, tcfg, link_order, module_len, fpwork):
 # the IR pipeline's recorded rustc config (RESULTS-IR §1) and audited
 # before placement; nothing here runs unless --rust-ports is passed.
 RUSTC = str(Path.home() / ".cargo" / "bin" / "rustc")
-RUST_OPT_MAP = {"-Os": "s", "-O2": "2", "-O1": "1", "-O0": "0"}
+RUST_OPT_MAP = {"-Os": "s", "-O2": "2", "-O1": "1", "-O0": "0", "-Oz": "z"}
 
 
 # ---- contained-entry guard helpers (Task LW) ------------------------

@@ -104,7 +104,7 @@ GCC13_BIN = Path.home() / "workspace/airreps/decomp-tools" / \
     "arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi" / "bin"
 AS = str(GCC13_BIN / "arm-none-eabi-as")
 
-OPT_MAP = {"-Os": "s", "-O2": "2", "-O1": "1", "-O0": "0"}
+OPT_MAP = {"-Os": "s", "-O2": "2", "-O1": "1", "-O0": "0", "-Oz": "z"}
 
 
 def _uses_float(src: Path) -> bool:
