@@ -1,0 +1,106 @@
+# RESULTS-MW — decomp-projects survey: evaluation and adoption (Task MW, 2026-12-29)
+
+Survey of record: `~/workspace/research_notes/decomp-rewrite-projects-survey-20261229-1011/report.md`
+(sections A–J + ranked Top-10 synthesis). This file is the mapping of
+that survey onto our chain, the pre-registered spike rules (written
+before any spike ran), the measured outcomes, and the adopt/reject
+verdicts. Worktree: `~/workspace/airreps/mw-wt` at origin/main
+f801c7d03. Ledger access read-only throughout; no placement, Rust,
+or MT/MU working-set files touched.
+
+Standing constraints applied throughout: the Python-adjudication ban
+(any new tooling adjudicates through the ae2run daemon or is
+ground-truth-reference only); BinDiff stands rejected on measured
+operand-blindness (Task KB) — BSim is a different mechanism (P-code
+feature vectors) and is not covered by that rejection; Nexmon-style
+placement engineering is paper evaluation only (the fail-closed
+placement discipline and Programme MT own that line).
+
+## Phase 1 — mapping of the survey's Top-10 onto our chain
+
+| # | Technique | What it would concretely change here | Cost | Call |
+|---|---|---|---|---|
+| 1 | Gate emits the ledger (objdiff `report.json` pattern) | `decomp/cwork/tools/*_gates.py` drivers emit verdicts that each tranche hand-transcribes into `adjudication-<task>.json`, re-typing the measured numbers into prose (the digit-exactness re-checks in MQ/MN exist because of this). Change: gates emit one structured per-record report (form, comparable, failures, blocks covered/total, insns, size, config, provenance hashes); a renderer builds the payload row from the report so prose numbers can only come from measured fields. | One small tool + tests; opt-in per tranche | **SPIKE 4** (below) |
+| 2 | Jetset-style targeted symbolic solving for named uncovered blocks | New tool in `decomp/cwork/tools/`: given a record + a named uncovered block, solve for an entry state that reaches it (Z3 over the guarding path condition / angr over the lifted function), emit the solution in the chain's existing case format; replay adjudicates in the daemon. Attacks the coverage-partial class (2,170 ledger rows mention it; MU's lead population). | z3-solver in a spike venv; per-record modelling effort; solver CPU | **SPIKE 1** (below) |
+| 3 | Two-tier acceptance as a first-class build (NON_MATCHING / shiftable) | Already our architecture: C-byte vs C-semantic tiers, placement refuses oversize rather than relocating. The untransferred remainder is a *relocated* deliverable build for oversize semantic functions. Our package format is a fixed stock segment (confinement proof, header/segment SHA vs stock); a shifted build is a new package class, and the maintainer's v5 acceptance is defined on the placed set in the real segment. | New package class + new proof basis | **REJECT** (for now): tiers exist; the shifted deliverable conflicts with the fixed-segment package format. Revisit only on a maintainer request for a modding build. |
+| 4 | Fuzzware input-space reduction + afl-unicorn harness fuzzing | Coverage-guided mutator over the entry-state fields a function actually reads (from its daemon access trace), persistent-mode over the gate harness; grows corpora for the same coverage-partial class as #2. | Harness work in the spike; CPU budget per record | **SPIKE 2** (below), head-to-head vs Spike 1 on the same sample |
+| 5 | BSim + Version-Tracking naming propagation, ML proposer-only | Ghidra 11.4.2 headless BSim DB over the named functions of S865/S705/S605 + boot region; query the 523 unbindable callees (RESULTS-ML census); proposals verified against disassembly before they count; ledger/naming provenance recorded per name. Polypyus handling: our census boundaries are the ground truth — functions are created in Ghidra at census addresses, Ghidra's own function-start analysis is not trusted on raw Thumb-2. | Headless Ghidra + BSim DB build (one-off, hours of CPU at census scale — spike samples it) | **SPIKE 3** (below) |
+| 6 | Debug/symbol-rich variant first, port matches outward | No symbol-bearing S865 build exists in the corpus we hold (the three model packages + ULTRA packages are all production). There is nothing to adopt: the primary-target choice was made by what exists. | — | **REJECT** (no artefact): standing note only — if a debug/eval S865 package ever surfaces, it becomes the primary census and names propagate outward per #5. |
+| 7 | decomp-permuter for the last byte-diff | Our C-byte population is 17 records and the class is closed by decision (IJ5 series: 346 of 363 rewritten; the 17 stand by named class — 8 reference-excluded, 3 baseline exclusions, 6 route-refused), i.e. they are excluded for non-diff reasons, not near-miss diffs. A permuter needs a near-miss population to work on; none exists. Byte-tier growth is also not the current bottleneck (maintainer's steer: C-conversion volume, then Rust). | Permuter port to GCC/LLVM + scorer loop | **REJECT** (no eligible population): revisit if a near-miss C-byte population appears. |
+| 8 | HALucinator/Frankenstein "model less" + real entry-state harvesting | Already adopted in substance: LZ's corpus (c) *is* Frankenstein-style harvesting (boot-trace entry states replayed as seeded cases), and RESULTS-LX §5's real-stack seeding is its designed extension (owned by the LZ line). The HAL-boundary half targets full-system execution, which the per-function daemon harness deliberately avoids; the full-system emulator is the separate D-track. | — | **ALREADY ADOPTED** in the part that transfers; no MW spike. Recorded so the mapping is complete. |
+| 9 | Static-recomp literal lift as a fallback tier | Programme-rules conflict: the shipped tree is human-readable source with clean names and no address-named generated code (maintainer's standing direction); a literal ctx-struct lift is neither, and would sit in the tree as a permanent non-source tier. | Lifter build | **REJECT** (rules conflict), paper note only. |
+| 10 | Nexmon-style placement engineering | Paper only, per brief. Note: the per-file-flag half is already in flight as Programme MT's per-record recipe re-gates (gcc13@-Oz restated per record — the SM64 Makefile pattern). Trampoline/compression placement would change the segment format and the confinement proof basis; MT and the fail-closed guard own that line. | — | **PAPER ONLY**, no action in MW. |
+
+## Phase 2 — spikes, rules pre-registered before running
+
+Samples (drawn 2026-12-29 from the live ledger at f801c7d03,
+`random.seed(20261229)`, files in `decomp/cwork/`):
+
+- **Spikes 1+2 sample** (`mw-spike12-sample.json`): 20 records drawn
+  from the 77 ledger rows whose `c_conversion.reason` states
+  coverage-partial with 1–2 uncovered blocks and ≥4 blocks total
+  (all STAY-asm): 0x081dea30, 0x081e39c4, 0x081ea4a8, 0x081edfc0,
+  0x081fce0c, 0x08214604, 0x0821c144, 0x0821c55c, 0x08229fe0,
+  0x0822ec34, 0x0827b7fc, 0x0827f430, 0x08282bac, 0x0829bd40,
+  0x082e1c4c, 0x082eb220, 0x082fd7cc, 0x08347db0, 0x08348960,
+  0x083531d0.
+- **Spike 3 sample** (`mw-spike3-sample.json`): 30 of the 523
+  unbindable callees from RESULTS-ML's census (union of
+  `ml-census2.json: blocked_detail` values, = 523 exactly).
+
+### SPIKE 1 — targeted symbolic solving (Jetset pattern). RULE, pre-registered:
+Budget ≤ 20 CPU-min per record (solver + modelling), ≤ 7 CPU-hours
+for the arm. A record SCORES if ≥1 of its named uncovered blocks is
+exercised by a produced entry-state seed that replays GREEN through
+the daemon gate (the seed added as a case in the record's gate corpus
+via the chain's per-case runner — `ft_formed.run_case` path —
+comparable against stock, no failure; adjudication in the daemon
+only, the solver produces inputs, never verdicts).
+**ADOPT if ≥ 10 of 20 records score within budget.** Report per
+record: target block(s), seed produced or solver outcome, replay
+result, CPU cost.
+
+### SPIKE 2 — coverage-guided harness fuzzing (Fuzzware/afl-unicorn pattern). RULE, pre-registered:
+Same 20 records, same budget class (≤ 20 CPU-min per record,
+≤ 7 CPU-hours total). Mutations constrained to entry-state fields
+the function actually reads (access-trace-derived where available;
+otherwise the formed profile's field structure), coverage objective
+= the record's uncovered blocks. Same scoring as Spike 1 (daemon
+replay green). **ADOPT if ≥ 10 of 20 records score within budget.**
+Head-to-head: the winner is the arm with more newly-exercised
+blocks per CPU-hour. If both arms clear the bar, **adopt both**,
+roles separated by which records each arm scored on (symbolic for
+the records fuzzing plateaued on, fuzzing for broad shallow gaps —
+final role text written from the measured split, not assumed).
+
+### SPIKE 3 — BSim naming/similarity propagation. RULE, pre-registered:
+Ghidra 11.4.2 headless (JAVA_HOME = decomp-tools JDK 21), functions
+created at census addresses (Polypyus handling — Ghidra's own
+function-start analysis on the raw segment is not trusted). BSim
+database built from already-named functions (S865 named rows +
+S705/S605 registries + boot-region ledger). Proposals counted only
+at BSim similarity ≥ 0.70. EVERY proposal is verified against the
+disassembly (structure, constants, callees) before it counts —
+proposer-only discipline, no name is assigned by this spike.
+**ADOPT if verified precision ≥ 80% among ≥0.70 proposals AND
+≥ 8 of the 30 sampled callees receive a verified identification**
+(an existing decided clean name from another census/registry that
+the naming programme could assign, or a verified
+duplicate-of-a-named-function finding). Precision and yield
+reported honestly either way.
+
+### SPIKE 4 — objdiff-pattern gate report (process adoption). RULE, pre-registered:
+**ADOPT if** (a) a shared emitter (`gate_report.py`: gate-out →
+frogress-shaped per-record report) + renderer (`ledger_row.py`:
+report + verdict template → adjudication payload row) land as NEW
+files only (no in-flight gate modified; opt-in import), with tests
+green; **and** (b) on a recorded historical gates-out sample, the
+rendered rows' measured numbers match the hand-integrated payload
+exactly for ≥ 95% of sampled rows (residue explained as prose-only
+differences). Landing only when the tree is quiet (MU/MT in
+flight); otherwise the patch stays in the mw branch for the parent.
+
+## Phase 2/3 — outcomes
+
+_(filled in as spikes report; every verdict states its measured
+numbers against the pre-registered rule above)_
