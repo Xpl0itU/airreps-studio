@@ -1,0 +1,127 @@
+{
+ "0x0828e3dc": {
+  "census_row": true,
+  "source": "src/rust/fn_0828e3dc.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 1/1, C candidate .text 120 B -> Rust candidate .text 106 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 1/1); entry symbol fn_0828e3dc; source is the Rust port of the NC2C readability rewrite"
+ },
+ "0x0828e428": {
+  "census_row": true,
+  "source": "src/rust/fn_0828e428.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, C candidate .text 92 B -> Rust candidate .text 84 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1); entry symbol fn_0828e428; source is the Rust port of the NC2C readability rewrite"
+ },
+ "0x0828e460": {
+  "census_row": true,
+  "source": "src/rust/fn_0828e460.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 109 comparable, 0 failures, blocks 12/12, C candidate .text 152 B -> Rust candidate .text 138 B; port holds the standing exactly (baseline 109 comparable, 0 failures, blocks 12/12); entry symbol fn_0828e460; source is the Rust port of the NC2C readability rewrite"
+ },
+ "0x0828e4c8": {
+  "census_row": true,
+  "source": "src/rust/fn_0828e4c8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 104 comparable, 0 failures, blocks 7/7, C candidate .text 88 B -> Rust candidate .text 56 B; port holds the standing exactly (baseline 104 comparable, 0 failures, blocks 7/7); entry symbol fn_0828e4c8; source is the Rust port of the NC2C readability rewrite"
+ },
+ "0x0828e4fc": {
+  "census_row": true,
+  "source": "src/rust/fn_0828e4fc.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 80 comparable, 0 failures, blocks 10/10, C candidate .text 264 B -> Rust candidate .text 250 B; port holds the standing exactly (baseline 80 comparable, 0 failures, blocks 10/10); entry symbol fn_0828e4fc; source is the Rust port of the NC2C readability rewrite"
+ },
+ "0x0828f154": {
+  "census_row": true,
+  "source": "src/rust/fn_0828f154.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 60 B -> Rust candidate .text 28 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_0828f154; source is the Rust port of the NC2C readability rewrite"
+ },
+ "0x0828f16c": {
+  "census_row": true,
+  "source": "src/rust/fn_0828f16c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 44 B -> Rust candidate .text 16 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_0828f16c; source is the Rust port of the NC2C readability rewrite"
+ },
+ "0x0828f1a8": {
+  "census_row": true,
+  "source": "src/rust/fn_0828f1a8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 4 comparable, 0 failures, blocks 6/6, C candidate .text 152 B -> Rust candidate .text 120 B; port holds the standing exactly (baseline 4 comparable, 0 failures, blocks 6/6); entry symbol fn_0828f1a8; source is the Rust port of the NC2C readability rewrite"
+ },
+ "0x0828f208": {
+  "census_row": true,
+  "source": "src/rust/fn_0828f208.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 94 comparable, 0 failures, blocks 7/7, C candidate .text 128 B -> Rust candidate .text 100 B; port holds the standing exactly (baseline 94 comparable, 0 failures, blocks 7/7); entry symbol fn_0828f208; source is the Rust port of the NC2C readability rewrite"
+ },
+ "0x0828f258": {
+  "census_row": true,
+  "source": "src/rust/fn_0828f258.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 1/1, C candidate .text 88 B -> Rust candidate .text 66 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 1/1); entry symbol fn_0828f258; source is the Rust port of the NC2C readability rewrite"
+ },
+ "0x0828f28c": {
+  "census_row": true,
+  "source": "src/rust/fn_0828f28c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 104 comparable, 0 failures, blocks 4/4, C candidate .text 120 B -> Rust candidate .text 84 B; port holds the standing exactly (baseline 104 comparable, 0 failures, blocks 4/4); entry symbol fn_0828f28c; source is the Rust port of the NC2C readability rewrite"
+ },
+ "0x0828f2d0": {
+  "census_row": true,
+  "source": "src/rust/fn_0828f2d0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 80 comparable, 0 failures, blocks 4/4, C candidate .text 104 B -> Rust candidate .text 58 B; port holds the standing exactly (baseline 80 comparable, 0 failures, blocks 4/4); entry symbol fn_0828f2d0; source is the Rust port of the NC2C readability rewrite"
+ },
+ "0x0828f584": {
+  "census_row": true,
+  "source": "src/rust/fn_0828f584.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 72 B -> Rust candidate .text 42 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol fn_0828f584; source is the Rust port of the NC2C readability rewrite"
+ },
+ "0x0828f5a4": {
+  "census_row": true,
+  "source": "src/rust/fn_0828f5a4.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 52 B -> Rust candidate .text 22 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol fn_0828f5a4; source is the Rust port of the NC2C readability rewrite"
+ },
+ "0x0828f5bc": {
+  "census_row": true,
+  "source": "src/rust/fn_0828f5bc.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 95 comparable, 0 failures, blocks 12/12, C candidate .text 196 B -> Rust candidate .text 162 B; port holds the standing exactly (baseline 95 comparable, 0 failures, blocks 12/12); entry symbol fn_0828f5bc; source is the Rust port of the NC2C readability rewrite"
+ },
+ "0x0828f63c": {
+  "census_row": true,
+  "source": "src/rust/fn_0828f63c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 74 B -> Rust candidate .text 42 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol fn_0828f63c; source is the Rust port of the NC2C readability rewrite"
+ },
+ "0x0828f65c": {
+  "census_row": true,
+  "source": "src/rust/fn_0828f65c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 72 B -> Rust candidate .text 40 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol fn_0828f65c; source is the Rust port of the NC2C readability rewrite"
+ },
+ "0x082adf1c": {
+  "census_row": true,
+  "source": "src/rust/fn_082adf1c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 113 comparable, 0 failures, blocks 3/3, C candidate .text 172 B -> Rust candidate .text 148 B; port holds the standing exactly (baseline 113 comparable, 0 failures, blocks 3/3); entry symbol fn_082adf1c; source is the Rust port of the NC2C readability rewrite"
+ },
+ "0x082d1942": {
+  "census_row": true,
+  "source": "src/rust/fn_082d1942.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 29 comparable, 0 failures, blocks 5/5, C candidate .text 156 B -> Rust candidate .text 112 B; port holds the standing exactly (baseline 29 comparable, 0 failures, blocks 5/5); entry symbol fn_082d1942; source is the Rust port of the NC2C readability rewrite"
+ },
+ "0x082d5528": {
+  "census_row": true,
+  "source": "src/rust/default_bt_a2dp_sink_vendor_frame_size_parser__082d5528.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, C candidate .text 76 B -> Rust candidate .text 48 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1); entry symbol default_bt_a2dp_sink_vendor_frame_size_parser__082d5528; source is the Rust port of the NC2C readability rewrite"
+ },
+ "0x082f7db4": {
+  "census_row": true,
+  "source": "src/rust/fn_082f7db4.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 36 comparable, 0 failures, blocks 8/8, C candidate .text 156 B -> Rust candidate .text 142 B; port holds the standing exactly (baseline 36 comparable, 0 failures, blocks 8/8); entry symbol fn_082f7db4; source is the Rust port of the NC2C readability rewrite"
+ },
+ "0x082fbd28": {
+  "census_row": true,
+  "source": "src/rust/fn_082fbd28.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 29 comparable, 0 failures, blocks 7/7, C candidate .text 204 B -> Rust candidate .text 136 B; port holds the standing exactly (baseline 29 comparable, 0 failures, blocks 7/7); entry symbol fn_082fbd28; source is the Rust port of the NC2C readability rewrite"
+ },
+ "0x08309870": {
+  "census_row": true,
+  "source": "src/rust/fn_08309870.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 34 B -> Rust candidate .text 6 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_08309870; source is the Rust port of the NC2C readability rewrite"
+ },
+ "0x083638dc": {
+  "census_row": true,
+  "source": "src/rust/fn_083638dc.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 248 B -> Rust candidate .text 232 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol fn_083638dc; source is the Rust port of the NC2C readability rewrite"
+ },
+ "0x083639ac": {
+  "census_row": true,
+  "source": "src/rust/fn_083639ac.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NC2-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 83 comparable, 0 failures, blocks 3/3, C candidate .text 464 B -> Rust candidate .text 392 B; port holds the standing exactly (baseline 83 comparable, 0 failures, blocks 3/3); entry symbol fn_083639ac; source is the Rust port of the NC2C readability rewrite"
+ }
+}

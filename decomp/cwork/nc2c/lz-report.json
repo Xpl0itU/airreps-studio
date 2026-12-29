@@ -1,0 +1,738 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x0828e3dc",
+   "corpora": {
+    "a": {
+     "cases": 79,
+     "comparable": 79,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 136,
+     "comparable": 136,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 64,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0828/app_fn_0828e3dc.c",
+    "rs_src": "src/rust/fn_0828e3dc.rs",
+    "rs_symbol": "fn_0828e3dc"
+   },
+   "comparable_total": 215,
+   "verdict": "IDENTICAL",
+   "secs": 654.0
+  },
+  {
+   "address": "0x0828e428",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 46,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0828/app_fn_0828e428.c",
+    "rs_src": "src/rust/fn_0828e428.rs",
+    "rs_symbol": "fn_0828e428"
+   },
+   "comparable_total": 233,
+   "verdict": "IDENTICAL",
+   "secs": 287.5
+  },
+  {
+   "address": "0x0828e460",
+   "corpora": {
+    "a": {
+     "cases": 109,
+     "comparable": 109,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 86,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0828/app_fn_0828e460.c",
+    "rs_src": "src/rust/fn_0828e460.rs",
+    "rs_symbol": "fn_0828e460"
+   },
+   "comparable_total": 239,
+   "verdict": "IDENTICAL",
+   "secs": 88.9
+  },
+  {
+   "address": "0x0828e4c8",
+   "corpora": {
+    "a": {
+     "cases": 104,
+     "comparable": 104,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 40,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0828/app_fn_0828e4c8.c",
+    "rs_src": "src/rust/fn_0828e4c8.rs",
+    "rs_symbol": "fn_0828e4c8"
+   },
+   "comparable_total": 234,
+   "verdict": "IDENTICAL",
+   "secs": 58.9
+  },
+  {
+   "address": "0x0828e4fc",
+   "corpora": {
+    "a": {
+     "cases": 80,
+     "comparable": 80,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 172,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0828/app_fn_0828e4fc.c",
+    "rs_src": "src/rust/fn_0828e4fc.rs",
+    "rs_symbol": "fn_0828e4fc"
+   },
+   "comparable_total": 210,
+   "verdict": "IDENTICAL",
+   "secs": 58.8
+  },
+  {
+   "address": "0x0828f154",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 20,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0828/app_fn_0828f154.c",
+    "rs_src": "src/rust/fn_0828f154.rs",
+    "rs_symbol": "fn_0828f154"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 25.0
+  },
+  {
+   "address": "0x0828f16c",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 6,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0828/app_fn_0828f16c.c",
+    "rs_src": "src/rust/fn_0828f16c.rs",
+    "rs_symbol": "fn_0828f16c"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 19.6
+  },
+  {
+   "address": "0x0828f1a8",
+   "corpora": {},
+   "record": {
+    "size": 80,
+    "build": "gcc13@-Os",
+    "c_src": null,
+    "rs_src": "src/rust/fn_0828f1a8.rs",
+    "rs_symbol": "fn_0828f1a8"
+   },
+   "verdict": "UNTESTABLE",
+   "reason": "no C counterpart in the tree or in git history"
+  },
+  {
+   "address": "0x0828f208",
+   "corpora": {
+    "a": {
+     "cases": 94,
+     "comparable": 94,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 142,
+     "comparable": 142,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 62,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0828/app_fn_0828f208.c",
+    "rs_src": "src/rust/fn_0828f208.rs",
+    "rs_symbol": "fn_0828f208"
+   },
+   "comparable_total": 236,
+   "verdict": "IDENTICAL",
+   "secs": 65.5
+  },
+  {
+   "address": "0x0828f258",
+   "corpora": {
+    "a": {
+     "cases": 79,
+     "comparable": 79,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 38,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0828/app_fn_0828f258.c",
+    "rs_src": "src/rust/fn_0828f258.rs",
+    "rs_symbol": "fn_0828f258"
+   },
+   "comparable_total": 209,
+   "verdict": "IDENTICAL",
+   "secs": 64.0
+  },
+  {
+   "address": "0x0828f28c",
+   "corpora": {
+    "a": {
+     "cases": 104,
+     "comparable": 104,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 60,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0828/app_fn_0828f28c.c",
+    "rs_src": "src/rust/fn_0828f28c.rs",
+    "rs_symbol": "fn_0828f28c"
+   },
+   "comparable_total": 234,
+   "verdict": "IDENTICAL",
+   "secs": 53.0
+  },
+  {
+   "address": "0x0828f2d0",
+   "corpora": {
+    "a": {
+     "cases": 80,
+     "comparable": 80,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 52,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0828/app_fn_0828f2d0.c",
+    "rs_src": "src/rust/fn_0828f2d0.rs",
+    "rs_symbol": "fn_0828f2d0"
+   },
+   "comparable_total": 210,
+   "verdict": "IDENTICAL",
+   "secs": 41.4
+  },
+  {
+   "address": "0x0828f584",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 32,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0828/app_fn_0828f584.c",
+    "rs_src": "src/rust/fn_0828f584.rs",
+    "rs_symbol": "fn_0828f584"
+   },
+   "comparable_total": 90,
+   "verdict": "IDENTICAL",
+   "secs": 37.2
+  },
+  {
+   "address": "0x0828f5a4",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 22,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0828/app_fn_0828f5a4.c",
+    "rs_src": "src/rust/fn_0828f5a4.rs",
+    "rs_symbol": "fn_0828f5a4"
+   },
+   "comparable_total": 90,
+   "verdict": "IDENTICAL",
+   "secs": 8.7
+  },
+  {
+   "address": "0x0828f5bc",
+   "corpora": {
+    "a": {
+     "cases": 95,
+     "comparable": 95,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 142,
+     "comparable": 142,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 116,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0828/app_fn_0828f5bc.c",
+    "rs_src": "src/rust/fn_0828f5bc.rs",
+    "rs_symbol": "fn_0828f5bc"
+   },
+   "comparable_total": 237,
+   "verdict": "IDENTICAL",
+   "secs": 64.4
+  },
+  {
+   "address": "0x0828f63c",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 32,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0828/app_fn_0828f63c.c",
+    "rs_src": "src/rust/fn_0828f63c.rs",
+    "rs_symbol": "fn_0828f63c"
+   },
+   "comparable_total": 90,
+   "verdict": "IDENTICAL",
+   "secs": 29.0
+  },
+  {
+   "address": "0x0828f65c",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 30,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0828/app_fn_0828f65c.c",
+    "rs_src": "src/rust/fn_0828f65c.rs",
+    "rs_symbol": "fn_0828f65c"
+   },
+   "comparable_total": 90,
+   "verdict": "IDENTICAL",
+   "secs": 7.8
+  },
+  {
+   "address": "0x082adf1c",
+   "corpora": {
+    "a": {
+     "cases": 113,
+     "comparable": 113,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 70,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/082a/app_fn_082adf1c.c",
+    "rs_src": "src/rust/fn_082adf1c.rs",
+    "rs_symbol": "fn_082adf1c"
+   },
+   "comparable_total": 243,
+   "verdict": "IDENTICAL",
+   "secs": 53.7
+  },
+  {
+   "address": "0x082d1942",
+   "corpora": {
+    "a": {
+     "cases": 29,
+     "comparable": 29,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 69,
+     "comparable": 68,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 72,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/082d/app_fn_082d1942.c",
+    "rs_src": "src/rust/fn_082d1942.rs",
+    "rs_symbol": "fn_082d1942"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 25.5
+  },
+  {
+   "address": "0x082d5528",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 26,
+    "build": "gcc13@-Os",
+    "c_src": "src/bt/lc/default_bt_a2dp_sink_vendor_frame_size_parser__082d5528.c",
+    "rs_src": "src/rust/default_bt_a2dp_sink_vendor_frame_size_parser__082d5528.rs",
+    "rs_symbol": "default_bt_a2dp_sink_vendor_frame_size_parser__082d5528"
+   },
+   "comparable_total": 233,
+   "verdict": "IDENTICAL",
+   "secs": 58.6
+  },
+  {
+   "address": "0x082f7db4",
+   "corpora": {
+    "a": {
+     "cases": 36,
+     "comparable": 36,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 104,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/082f/app_fn_082f7db4.c",
+    "rs_src": "src/rust/fn_082f7db4.rs",
+    "rs_symbol": "fn_082f7db4"
+   },
+   "comparable_total": 98,
+   "verdict": "IDENTICAL",
+   "secs": 22.0
+  },
+  {
+   "address": "0x082fbd28",
+   "corpora": {
+    "a": {
+     "cases": 29,
+     "comparable": 29,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 136,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/082f/app_fn_082fbd28.c",
+    "rs_src": "src/rust/fn_082fbd28.rs",
+    "rs_symbol": "fn_082fbd28"
+   },
+   "comparable_total": 90,
+   "verdict": "IDENTICAL",
+   "secs": 6.0
+  },
+  {
+   "address": "0x08309870",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 10,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0830/app_fn_08309870.c",
+    "rs_src": "src/rust/fn_08309870.rs",
+    "rs_symbol": "fn_08309870"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 6.1
+  },
+  {
+   "address": "0x083638dc",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 202,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0836/app_fn_083638dc.c",
+    "rs_src": "src/rust/fn_083638dc.rs",
+    "rs_symbol": "fn_083638dc"
+   },
+   "comparable_total": 90,
+   "verdict": "IDENTICAL",
+   "secs": 6.0
+  },
+  {
+   "address": "0x083639ac",
+   "corpora": {
+    "a": {
+     "cases": 83,
+     "comparable": 83,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 132,
+     "comparable": 132,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 298,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0836/app_fn_083639ac.c",
+    "rs_src": "src/rust/fn_083639ac.rs",
+    "rs_symbol": "fn_083639ac"
+   },
+   "comparable_total": 215,
+   "verdict": "IDENTICAL",
+   "secs": 42.2
+  }
+ ]
+}
