@@ -131,10 +131,17 @@ describe("what stands between the page and the Bridge", () => {
       [{ bluetoothState: "off" }, "off", "bridge-no-bluetooth"],
       [{ bluetoothState: "unauthorized" }, "unauthorized", "bridge-no-bluetooth"],
       [{ bluetoothState: "something new" }, "unknown", "bridge-no-devices"],
+      [{ bluetoothState: "on", away: 0, noEntry: 0 }, "on", "bridge-no-devices"],
+      [{ bluetoothState: "on", away: 1, noEntry: 0 }, "on", "earbuds-away"],
+      // A speaker plays, and the earbuds are with the iPhone.
+      [{ bluetoothState: "on", away: 1, noEntry: 1 }, "on", "earbuds-away"],
+      [{ bluetoothState: "on", away: 0, noEntry: 1 }, "on", "bridge-no-entry"],
+      [{ bluetoothState: "unauthorized", away: 1, noEntry: 1 }, "unauthorized", "bridge-no-bluetooth"],
+      [{ bluetoothState: "on", away: "x", noEntry: null }, "on", "bridge-no-devices"],
     ] as const) {
       const probe = await probeLocalBridge({ wsFactory: answering(extra) });
       expect(probe.bluetooth).toBe(state);
-      expect(noBridgeDevices(probe.bluetooth).reason).toBe(reason);
+      expect(noBridgeDevices(probe).reason).toBe(reason);
     }
   });
 });

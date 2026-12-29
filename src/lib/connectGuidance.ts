@@ -193,6 +193,8 @@ export type ConnectFailureReason =
   | "bridge-no-bluetooth"
   /** The macOS Bridge is running but sees no connected earbuds. */
   | "bridge-no-devices"
+  /** The Bridge sees an audio device that is connected, and has no entry Studio knows. */
+  | "bridge-no-entry"
   /** The browser has no usable API for this transport. */
   | "unsupported"
   | "unknown";
@@ -495,6 +497,14 @@ function bridgeGuidance(i: ConnectGuidanceInput): ConnectGuidance {
         summary: "connect2.bridgeNoBtSummary",
         steps: ["guide.btOn", "connect2.macBtTerminal", "guide.bridgeRestartStep"],
         together: true,
+        actions: ["bridge"],
+      };
+    case "bridge-no-entry":
+      return {
+        ...base,
+        title: "connect.couldntConnect",
+        summary: "connect2.bridgeNoEntry",
+        steps: ["guide.bridgeNoDevicesStep", "connect2.macRepair", "guide.bridgeOtherChipStep"],
         actions: ["bridge"],
       };
     case "bridge-no-devices":
@@ -973,7 +983,8 @@ function pickGuidance(i: ConnectGuidanceInput): ConnectGuidance {
   if (i.reason === "ble-disabled") return bluetoothDisabledGuidance(i);
   if (i.reason === "link-dropped") return droppedGuidance(i);
   // A Mac whose browser never connected is better off with the Bridge, wherever the earbuds are.
-  if (i.reason === "earbuds-away" && (i.os !== "macos" || i.knownEntry)) return awayGuidance(i);
+  // The Bridge itself knows that they are paired and somewhere else.
+  if (i.reason === "earbuds-away" && (i.os !== "macos" || i.knownEntry || i.transport === "bridge")) return awayGuidance(i);
   if (i.os === "macos") return macGuidance(i);
   if (i.reason === "picker-not-shown") return noListGuidance(i);
   if (i.transport === "webbluetooth") return bleGuidance(i);

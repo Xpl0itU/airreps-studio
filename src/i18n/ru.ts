@@ -2984,6 +2984,8 @@ export const RU: Dictionary = {
     "Bridge запущен, но Bluetooth выключен или macOS не разрешает приложению «Терминал» его использовать.",
   "connect2.macBtTerminal":
     "Откройте Системные настройки → Конфиденциальность и безопасность → Bluetooth. Включите там переключатель рядом с приложением «Терминал».",
+  "connect2.macRepair":
+    "Откройте Системные настройки → Bluetooth, удалите наушники и заново создайте пару. Тогда Mac снова запросит у них список возможностей.",
   "connect2.bridgeOtherChannel":
     "У ваших наушников несколько каналов Bluetooth. Этот не подошёл, поэтому пусть Studio попробует следующий.",
   "connect2.errNotSecure":
@@ -3001,6 +3003,8 @@ export const RU: Dictionary = {
     "Браузер заблокировал соединение с Bridge на этом Mac (127.0.0.1:47321).",
   "connect2.errBridgeSilent": "Bridge не ответил вовремя.",
   "connect2.errBridgeNoDevices": "macOS Bridge запущен, но не нашёл подключённых реплик AirPods.",
+  "connect2.bridgeNoEntry":
+    "К этому Mac подключено аудиоустройство Bluetooth, но Bridge не может с ним связаться.",
   "connect2.errBridgeOther":
     "macOS Bridge нашёл другие наушники, но не те, которые были подключены раньше.",
   "connect2.errCancelled": "Подключение отменено.",

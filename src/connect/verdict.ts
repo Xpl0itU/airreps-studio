@@ -60,7 +60,9 @@ const SIGNS: ReadonlyArray<{ key: MessageKey; notOnMac?: true; seen(j: Journal):
   },
   {
     key: "connect2.signBridgeEmpty",
-    seen: (j) => j.attempts.some((a) => a.reason === "bridge-no-devices") && did(j, ["guide.bridgeNoDevicesStep"]),
+    seen: (j) =>
+      j.attempts.some((a) => a.reason === "bridge-no-devices" || a.reason === "bridge-no-entry") &&
+      did(j, ["guide.bridgeNoDevicesStep"]),
   },
   {
     key: "connect2.signNoService",

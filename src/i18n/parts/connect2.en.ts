@@ -178,6 +178,8 @@ export const CONNECT2_EN = {
     "The Bridge is running, but Bluetooth is turned off or macOS does not let Terminal use it.",
   "connect2.macBtTerminal":
     "Open System Settings → Privacy & Security → Bluetooth and turn Terminal on.",
+  "connect2.macRepair":
+    "Open System Settings → Bluetooth, forget the earbuds and pair them again. Then the Mac asks them again what they can do.",
   "connect2.bridgeOtherChannel":
     "Your earbuds have more than one Bluetooth channel. This one did not work, so let Studio try the next one.",
 
@@ -193,6 +195,8 @@ export const CONNECT2_EN = {
   "connect2.errBridgeBlocked": "The browser blocked the connection to the Bridge on this Mac (127.0.0.1:47321).",
   "connect2.errBridgeSilent": "The Bridge did not answer in time.",
   "connect2.errBridgeNoDevices": "The macOS Bridge is running, but no connected AirPods replicas were found.",
+  "connect2.bridgeNoEntry":
+    "A Bluetooth audio device is connected to this Mac, but the Bridge can’t talk to it.",
   "connect2.errBridgeOther": "The macOS Bridge found other earbuds, but not the ones that were connected before.",
   "connect2.errCancelled": "The connection was cancelled.",
   "connect2.errBleDropped": "The Bluetooth LE connection was lost while it was being set up.",

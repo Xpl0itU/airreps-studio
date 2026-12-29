@@ -168,7 +168,8 @@ export const KNOWN_PROBLEMS: readonly KnownProblem[] = [
     body: "reports2.known.bridgeEmpty.body",
     steps: ["guide.bridgeNoDevicesStep", "reports2.known.otherChip"],
     goTo: TO_CONNECT,
-    matches: (f) => cannotConnect(f) && lastTryWas(f, ["bridge-no-devices"], "bridge"),
+    issue: 128,
+    matches: (f) => cannotConnect(f) && lastTryWas(f, ["bridge-no-devices", "bridge-no-entry", "earbuds-away"], "bridge"),
   },
   {
     id: "bridge-silent",

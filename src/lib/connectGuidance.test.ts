@@ -310,6 +310,14 @@ describe("connectGuidance on macOS", () => {
     expect(none.actions).toEqual(["bridge"]);
     expect(none.bridge).toBe("hidden");
 
+    // It knows better: they are paired with this Mac, and connected to something else.
+    const away = guide({ os: "macos", transport: "bridge", reason: "earbuds-away" });
+    expect(away.title).toBe("connect2.awayTitle");
+    expect(away.steps.slice(0, 2)).toEqual(["guide.bridgeNoDevicesStep", "connect2.droppedOtherDevice"]);
+    expect(away.actions).toEqual(["bridge"]);
+    const noEntry = guide({ os: "macos", transport: "bridge", reason: "bridge-no-entry" });
+    expect(noEntry.steps).toEqual(["guide.bridgeNoDevicesStep", "connect2.macRepair", "guide.bridgeOtherChipStep"]);
+
     const failed = guide({ os: "macos", transport: "bridge", reason: "handshake" });
     expect(failed.summary).toBe("guide.bridgeFailedSummary");
     expect(failed.steps).toContain("guide.bridgeRestartStep");
@@ -816,6 +824,7 @@ describe("connectGuidance coverage", () => {
     "bridge-blocked",
     "bridge-no-bluetooth",
     "bridge-no-devices",
+    "bridge-no-entry",
     "unsupported",
     "unknown",
   ];

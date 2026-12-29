@@ -146,6 +146,8 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.bridgeNoBtTitle": "Bridge 无法使用蓝牙",
   "connect2.bridgeNoBtSummary": "Bridge 正在运行，但蓝牙已关闭，或 macOS 不允许“终端”使用蓝牙。",
   "connect2.macBtTerminal": "打开“系统设置 → 隐私与安全性 → 蓝牙”，为“终端”打开开关。",
+  "connect2.macRepair":
+    "打开“系统设置 → 蓝牙”，忽略耳机，然后重新配对。这样 Mac 会重新读取耳机支持的功能。",
   "connect2.bridgeOtherChannel": "你的耳机有多个蓝牙通道。这一个没有成功，请让 Studio 尝试下一个。",
 
   "connect2.errNotSecure": "Studio 只能在安全页面上连接。请使用以 https 开头的地址打开。",
@@ -158,6 +160,8 @@ export const CONNECT2_ZH: Record<keyof typeof CONNECT2_EN, string> = {
   "connect2.errBridgeBlocked": "浏览器阻止了与这台 Mac 上 Bridge (127.0.0.1:47321) 的连接。",
   "connect2.errBridgeSilent": "Bridge 没有及时回应。",
   "connect2.errBridgeNoDevices": "macOS Bridge 正在运行，但没有找到已连接的 AirPods 复刻耳机。",
+  "connect2.bridgeNoEntry":
+    "有一台蓝牙音频设备已连接到这台 Mac，但 Bridge 无法与它通信。",
   "connect2.errBridgeOther": "macOS Bridge 找到了其他耳机，但没有找到之前连接的那一副。",
   "connect2.errCancelled": "连接已取消。",
   "connect2.errBleDropped": "低功耗蓝牙连接在建立过程中断开了。",

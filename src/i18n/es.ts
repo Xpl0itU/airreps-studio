@@ -3022,6 +3022,8 @@ export const ES: Dictionary = {
     "El Bridge se está ejecutando, pero el Bluetooth está desactivado o macOS no deja que Terminal lo use.",
   "connect2.macBtTerminal":
     "Abre Ajustes (o Configuración) del Sistema → Privacidad y seguridad → Bluetooth, y activa Terminal.",
+  "connect2.macRepair":
+    "Abre Ajustes (o Configuración) del Sistema → Bluetooth, olvida los auriculares y vuelve a emparejarlos. Así tu Mac les pregunta de nuevo qué pueden hacer.",
   "connect2.bridgeOtherChannel":
     "Tus auriculares tienen más de un canal Bluetooth. Este no funcionó, así que deja que Studio pruebe el siguiente.",
   "connect2.errNotSecure":
@@ -3040,6 +3042,8 @@ export const ES: Dictionary = {
   "connect2.errBridgeSilent": "El Bridge no respondió a tiempo.",
   "connect2.errBridgeNoDevices":
     "El macOS Bridge se está ejecutando, pero no se encontraron réplicas de AirPods conectadas.",
+  "connect2.bridgeNoEntry":
+    "Hay un dispositivo de audio Bluetooth conectado a tu Mac, pero el Bridge no puede comunicarse con él.",
   "connect2.errBridgeOther":
     "El macOS Bridge encontró otros auriculares, pero no los que estaban conectados antes.",
   "connect2.errCancelled": "Se canceló la conexión.",

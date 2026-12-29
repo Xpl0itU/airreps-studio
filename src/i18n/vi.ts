@@ -2939,6 +2939,8 @@ export const VI: Dictionary = {
     "Bridge đang chạy, nhưng Bluetooth đang tắt hoặc macOS không cho Terminal dùng Bluetooth.",
   "connect2.macBtTerminal":
     "Mở Cài đặt hệ thống → Quyền riêng tư & Bảo mật → Bluetooth và bật quyền cho Terminal.",
+  "connect2.macRepair":
+    "Mở Cài đặt hệ thống → Bluetooth, xóa tai nghe rồi ghép đôi lại. Khi đó máy Mac sẽ hỏi lại tai nghe xem có những chức năng nào.",
   "connect2.bridgeOtherChannel":
     "Tai nghe của bạn có nhiều kênh Bluetooth. Kênh vừa rồi không dùng được, nên hãy để Studio thử kênh tiếp theo.",
   "connect2.errNotSecure":
@@ -2956,6 +2958,8 @@ export const VI: Dictionary = {
   "connect2.errBridgeSilent": "Bridge không phản hồi kịp thời.",
   "connect2.errBridgeNoDevices":
     "macOS Bridge đang chạy, nhưng không tìm thấy AirPods rep nào đang kết nối.",
+  "connect2.bridgeNoEntry":
+    "Có một thiết bị âm thanh Bluetooth đang kết nối với máy Mac này, nhưng Bridge không giao tiếp được với thiết bị đó.",
   "connect2.errBridgeOther":
     "macOS Bridge tìm thấy tai nghe khác, nhưng không tìm thấy tai nghe đã kết nối trước đó.",
   "connect2.errCancelled": "Đã hủy kết nối.",

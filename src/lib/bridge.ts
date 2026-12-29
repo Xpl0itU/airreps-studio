@@ -53,6 +53,10 @@ export interface BridgeProbeResult {
   version: string;
   devices: BridgeDeviceInfo[];
   bluetooth: BridgeBluetoothState;
+  /** Earbuds paired with this Mac, with an entry Studio knows, that are not connected to it now. */
+  away: number;
+  /** Audio devices connected to this Mac that have no such entry. */
+  noEntry: number;
 }
 
 export interface WebSocketLike {
@@ -86,10 +90,17 @@ export class BridgeUnavailableError extends ConnectError {
 }
 
 /** The Bridge answered, and there is nothing to connect to. */
-export function noBridgeDevices(bluetooth: BridgeBluetoothState = "unknown"): ConnectError {
-  return bluetooth === "off" || bluetooth === "unauthorized"
-    ? new ConnectError("bridge-no-bluetooth", "connect2.bridgeNoBtSummary", {}, `macOS Bridge: Bluetooth is ${bluetooth}.`)
-    : new ConnectError("bridge-no-devices", "connect2.errBridgeNoDevices");
+export function noBridgeDevices(probe?: Pick<BridgeProbeResult, "bluetooth" | "away" | "noEntry">): ConnectError {
+  const { bluetooth = "unknown", away = 0, noEntry = 0 } = probe ?? {};
+  if (bluetooth === "off" || bluetooth === "unauthorized") {
+    return new ConnectError("bridge-no-bluetooth", "connect2.bridgeNoBtSummary", {}, `macOS Bridge: Bluetooth is ${bluetooth}.`);
+  }
+  // Before the next one: what is connected instead can be a speaker.
+  if (away > 0) {
+    return new ConnectError("earbuds-away", "connect2.awayTitle", {}, "macOS Bridge: the earbuds are paired, but not connected to this Mac.");
+  }
+  if (noEntry > 0) return new ConnectError("bridge-no-entry", "connect2.bridgeNoEntry");
+  return new ConnectError("bridge-no-devices", "connect2.errBridgeNoDevices");
 }
 
 export type LocalAccess = "granted" | "denied" | "prompt" | "unsupported";
@@ -267,7 +278,8 @@ const BRIDGE_RETRY_WAIT_MS = 1_000;
  * IOBluetooth RFCOMM.
  */
 export async function probeLocalBridge(
-  opts: Omit<BridgeConnectOptions, "deviceId"> = {},
+  /** `ask`: the Bridge may ask connected earbuds for their services first, which takes a few seconds. */
+  opts: Omit<BridgeConnectOptions, "deviceId"> & { ask?: boolean } = {},
 ): Promise<BridgeProbeResult> {
   const url = opts.url ?? LOCAL_BRIDGE_URL;
   const factory = opts.wsFactory ?? defaultWsFactory;
@@ -276,10 +288,10 @@ export async function probeLocalBridge(
     const replyPromise = waitForControlMessage(
       ws,
       (m) => m.type === "devices",
-      opts.openTimeoutMs ?? 5000,
+      opts.openTimeoutMs ?? (opts.ask ? 8000 : 5000),
       "Timed out waiting for device list from macOS Bridge.",
     );
-    ws.send(JSON.stringify({ type: "list" }));
+    ws.send(JSON.stringify({ type: "list", ask: opts.ask }));
     const reply = await replyPromise;
     const devices = Array.isArray(reply.devices)
       ? (reply.devices as BridgeDeviceInfo[])
@@ -289,6 +301,8 @@ export async function probeLocalBridge(
       version: String(reply.version ?? "unknown"),
       devices,
       bluetooth: state === "on" || state === "off" || state === "unauthorized" ? state : "unknown",
+      away: Number(reply.away) || 0,
+      noEntry: Number(reply.noEntry) || 0,
     };
   } finally {
     closeQuietly(ws);

@@ -4,7 +4,7 @@
  * only, never the device name, address or id.
  */
 
-import type { BridgeDeviceInfo } from "./bridge";
+import type { BridgeDeviceInfo, BridgeProbeResult } from "./bridge";
 
 type BridgeEndpoint = Pick<BridgeDeviceInfo, "mode" | "protocol" | "channel">;
 
@@ -12,9 +12,13 @@ export function describeBridgeEndpoint(d: BridgeEndpoint): string {
   return `${d.mode} ${d.protocol}${d.channel === null || d.channel === undefined ? "" : ` ch ${d.channel}`}`;
 }
 
-export function describeBridgeProbe(version: string, devices: readonly BridgeEndpoint[]): string {
+export function describeBridgeProbe(
+  { version, devices, bluetooth, away, noEntry }: Omit<BridgeProbeResult, "devices"> & { devices: readonly BridgeEndpoint[] },
+): string {
   const list = devices.map(describeBridgeEndpoint).join("; ") || "none";
-  return `v${version}, entries: ${list}`;
+  // Bridges up to 1.14.1 say no more than that.
+  const why = bluetooth === "unknown" ? "" : `, Bluetooth ${bluetooth}, ${away} paired elsewhere, ${noEntry} connected without an entry`;
+  return `v${version}, entries: ${list}${why}`;
 }
 
 /** Enough to tell an echo from an answer; a handshake sends far less. */
