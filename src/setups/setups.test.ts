@@ -131,6 +131,13 @@ describe("what a setup may change", () => {
     expect(chosen(changes, new Set<SettingId>(["headGestures"])).map((c) => c.id)).toEqual(["inEar", "press.2"]);
   });
 
+  it("switches Hey Siri last, because some earbuds drop the link for it", async () => {
+    const { session } = await tigerBuilderDemo();
+    session.settings = { ...session.settings, inEarDetection: false, heySiri: false, gameMode: false };
+    const { changes } = await connected(session).plan({ siri: [true], inEar: [true], game: [true] });
+    expect(changes.map((c) => c.id)).toEqual(["game", "inEar", "siri"]);
+  });
+
   it("does not include what needs a switch that stays as it is", async () => {
     const { session } = await tigerBuilderDemo();
     session.settings = { ...session.settings, headGestures: false, adaptiveAnc: true, adaptiveAncSupported: true };
@@ -308,13 +315,13 @@ describe("applying a setup", () => {
     closeSetup();
     await writing;
     expect(run.get()!.state).toBe("stopped");
-    expect(steps()).toEqual([["siri", "done"], ["game", "waiting"]]);
-    expect(undos.get()[0].values.map((v) => v.id)).toEqual(["siri"]);
+    expect(steps()).toEqual([["game", "done"], ["siri", "waiting"]]);
+    expect(undos.get()[0].values.map((v) => v.id)).toEqual(["game"]);
 
     await resume(earbuds, "on");
     expect(run.get()!.state).toBe("done");
-    expect(steps()).toEqual([["siri", "done"], ["game", "done"]]);
-    expect(undos.get()).toMatchObject([{ extent: "whole", values: [{ id: "siri" }, { id: "game" }] }]);
+    expect(steps()).toEqual([["game", "done"], ["siri", "done"]]);
+    expect(undos.get()).toMatchObject([{ extent: "whole", values: [{ id: "game" }, { id: "siri" }] }]);
   });
 
   it("says outside the sheet what a closed sheet can't", async () => {
@@ -351,13 +358,13 @@ describe("applying a setup", () => {
     const { changes } = await plan({ siri: [true], game: [true] });
     const { act } = studio;
     studio.act = async (key, fn, opts) => {
-      if (key !== "hlGame") return act(key, fn, opts);
+      if (key !== "hlVoice") return act(key, fn, opts);
       studio.session = null as never;
       return undefined;
     };
     await apply(earbuds, "Test", changes);
     expect(run.get()!.state).toBe("lost");
-    expect(steps()).toEqual([["siri", "done"], ["game", "unsure"]]);
+    expect(steps()).toEqual([["game", "done"], ["siri", "unsure"]]);
     await expect(earbuds.read()).resolves.toBeNull();
   });
 });
@@ -420,8 +427,8 @@ describe("a change whose answer got lost", () => {
 
   it("is called unknown while they stay silent, and can still be undone", async () => {
     const pair = await forgetful(Infinity);
-    await apply(pair.earbuds, "Test", await toggled(pair, "siri", "game", "caseSound"));
-    expect(steps()).toEqual([["siri", "done"], ["game", "failed"], ["caseSound", "waiting"]]);
+    await apply(pair.earbuds, "Test", await toggled(pair, "touchWorn", "game", "caseSound"));
+    expect(steps()).toEqual([["touchWorn", "done"], ["game", "failed"], ["caseSound", "waiting"]]);
     expect(run.get()!.steps[1]).toMatchObject({ holds: null, says: t("setups.unknown") });
     // No count, and no word about the others being as they were.
     expect(outcomeOf(t, run.get()!).body).toBe(t("setups.progressMixed"));
@@ -431,7 +438,7 @@ describe("a change whose answer got lost", () => {
     pair.lost.answers = 1;
     const last = async () => undoable(undos.get(), pair.earbuds.session, await pair.read())!;
     await undo(pair.earbuds, await last());
-    expect(steps()).toEqual([["siri", "done"]]);
+    expect(steps()).toEqual([["touchWorn", "done"]]);
     expect(run.get()!.stays).toEqual([{ id: "game", title: t("controls.gameMode"), why: "silent" }]);
     expect(outcomeOf(t, run.get()!)).toEqual({ tone: "warn", title: t("setups.undoneNotAll") });
     expect(await last()).toMatchObject({ extent: "halfUndone", values: [{ id: "game", before: [pair.before] }] });
@@ -542,7 +549,7 @@ describe("undo", () => {
       expect(run.get()!.state).toBe("stopped");
     };
     await stopped();
-    expect(undos.get()).toMatchObject([{ extent: "whole", values: [{ id: "siri" }, { id: "game" }] }]);
+    expect(undos.get()).toMatchObject([{ extent: "whole", values: [{ id: "game" }, { id: "siri" }] }]);
 
     const { earbuds } = pair;
     const write = earbuds.write.bind(earbuds);

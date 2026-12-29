@@ -989,7 +989,7 @@ export const EN = {
   "firmware.advisoryTesterMaxFew":
     "Experimental: only two real headsets run this version so far. Both pair with iOS 27 again, but neither switches automatically between an iPhone and a Mac. If an update fails, a Max can’t be recovered. Only test it if you can accept that.",
   "firmware.advisoryTesterRough":
-    "Experimental: only four real pairs, from three owners, run this version so far. For one owner everything worked at once. The other two had problems right after the update: the earbuds played out of sync, the noise modes were mixed up, or Studio could not connect. A reset fixed it.",
+    "Experimental: only five real pairs, from four owners, run this version so far. It works on all of them. But for three owners something was wrong right after the update: the earbuds played out of sync, the noise modes were mixed up, Studio could not connect, or the iPhone showed no popup. A reset fixed it.",
   "firmware.advisoryAppleTv":
     "With an Apple TV, playback can start with a short moment at full volume. Start playing before you put the earbuds in.",
   "firmware.advisoryErasesChimes":
@@ -1021,7 +1021,7 @@ export const EN = {
     "Your headset runs {from}. After the update it shows {to} and uses the default noise cancelling tuning of that version. There is no file from the maker to go back to {from}. So save a copy of your own tuning first.",
   "firmware.testerVersionChangeLink": "How to save it",
   "firmware.testerAckRough":
-    "I understand that this is an experimental version, that only four real pairs run it so far, and that my earbuds may need a reset or two after the update. I want to test it.",
+    "I understand that this is an experimental version, that only five real pairs run it so far, and that my earbuds may need a reset or two after the update. I want to test it.",
   "firmware.testerSendResult": "Send your result",
   "appleModeHint.title": "Your iPhone may be hiding features",
   "appleModeHint.body":

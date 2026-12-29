@@ -156,6 +156,21 @@ describe("the earbuds on screen", () => {
     expect(unread).toContain(translate("en", "home.mode.unread"));
     expect(unread.split("battery-row")[0]).not.toContain('aria-checked="true"');
   });
+
+  it("doesn't say that Adaptive follows the noise where it is a second Transparency", async () => {
+    const { session } = await tigerBuilderDemo();
+    session.settings = { ...session.settings, ancMode: "adaptive" };
+    const shown = (firmwareVersion: string) => {
+      session.info = { ...session.info, firmwareVersion };
+      return html(session, yfyItems(fakeStudio(session).api, session));
+    };
+    const follows = translate("en", "home.mode.adaptiveBody");
+    const fixed = translate("en", "home.mode.adaptiveFixed");
+    expect(shown("31.6.505.190")).toContain(fixed);
+    expect(shown("31.6.505.190")).not.toContain(follows);
+    // The other board of the same model wasn't read, and neither were the rest.
+    for (const other of ["130.6.52.128", "310.1.705.59"]) expect(shown(other), other).toContain(follows);
+  });
 });
 
 describe("the tiles", () => {

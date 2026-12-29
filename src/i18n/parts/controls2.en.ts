@@ -47,6 +47,8 @@ export const CONTROLS2_EN = {
   "controls2.hrAncStrengthHelp": "Works while ANC is on.",
   "controls2.hrTransStrengthHelp": "Works while Transparency is on.",
   "controls2.popup.help": "Shows the popup when you open the case near an iPhone.",
+  "controls2.siri.drops":
+    "The earbuds listen for “Hey Siri”. After you switch it, the connection can drop for a few seconds.",
   "controls2.popup.look": "See what it looks like",
   "controls2.popup.previewOn": "This is what a nearby iPhone shows when you open the case.",
   "controls2.popup.previewOff": "Nothing appears on a nearby iPhone when you open the case.",
