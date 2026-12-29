@@ -1,0 +1,933 @@
+{
+ "0x0822600c": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0822f0e0",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "size": 476,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x08226314": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0822f0e0",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 34,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x08226340": {
+  "caller_count": 1,
+  "evidence": [
+   "caller of T1 0x081d9428",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "size": 62,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x08228ea0": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0822f0e0",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "size": 102,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x08228f20": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0822f0e0",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 14,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x08228f34": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0822f0e0",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "size": 20,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0822a578": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0822f0e0",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 6,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0822bdd8": {
+  "caller_count": 0,
+  "evidence": [
+   "literal pool -> audio string \"IoT_SDK_for_BT_Audio_V3.10.0.c43sp_YFY_1\" @ 0x830f113"
+  ],
+  "size": 128,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0822d3ec": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0822d444",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 84,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0822d444": {
+  "caller_count": 0,
+  "evidence": [
+   "literal pool -> audio string \"AT+EPMUREG=MICBIASON,\" @ 0x8312a2c"
+  ],
+  "size": 1746,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0822dbb8": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0822dc44",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 84,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0822dc10": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0822dc44",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 44,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0822dc44": {
+  "caller_count": 0,
+  "evidence": [
+   "literal pool -> audio string \"AT+SM=DSP_PERFMON\" @ 0x8312dc8"
+  ],
+  "size": 1358,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0822f08c": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0822f0e0",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 76,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0822f0e0": {
+  "caller_count": 0,
+  "evidence": [
+   "literal pool -> audio string \"+EAUDIO =<op>[,<param>]\" @ 0x8313cd0"
+  ],
+  "size": 6734,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x08232590": {
+  "caller_count": 1,
+  "evidence": [
+   "caller of T1 0x081cb184",
+   "T2-pruned: 2/3 callers are T1"
+  ],
+  "size": 44,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x082325c0": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x082327bc",
+   "T2-pruned: 2/2 callers are T1"
+  ],
+  "size": 48,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x082327bc": {
+  "caller_count": 0,
+  "evidence": [
+   "literal pool -> audio string \"dsp_period\" @ 0x831466d",
+   "direct ccni_send call site host (boundary doc)"
+  ],
+  "size": 1974,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a",
+   "T1d"
+  ]
+ },
+ "0x08232fb0": {
+  "caller_count": 0,
+  "evidence": [
+   "literal pool -> audio string \"+DSPPERFMON:\" @ 0x8314ac2",
+   "direct ccni_send call site host (boundary doc)"
+  ],
+  "size": 254,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a",
+   "T1d"
+  ]
+ },
+ "0x082337e4": {
+  "caller_count": 0,
+  "evidence": [
+   "literal pool -> audio string \"AT Ehanced\" @ 0x8314b68"
+  ],
+  "size": 304,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x082350c4": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x082350fc",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 50,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x082350fc": {
+  "caller_count": 0,
+  "evidence": [
+   "literal pool -> audio string \"(<op>=[enable|disable|decouple_test_mcu|decouple_test_dsp|stop_sync_test_mcu|stop_sync_test_mcu])\" @ 0x8315467",
+   "direct ccni_send call site host (boundary doc)"
+  ],
+  "size": 696,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a",
+   "T1d"
+  ]
+ },
+ "0x08236f38": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0822f0e0",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 146,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x08236fe4": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x08260c08",
+   "T2-pruned: 2/2 callers are T1"
+  ],
+  "size": 262,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0823710c": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0822f0e0",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "size": 104,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x08237188": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0822f0e0",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "size": 168,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x08237b98": {
+  "caller_count": 1,
+  "evidence": [
+   "caller of T1 0x08267e20",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "size": 398,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x08237e78": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x08260c08",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 36,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x08237ea0": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x08260c08",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 162,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x08238024": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x08260c08",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 92,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x08239030": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"audio_codec_task\" @ 0x83157bc"
+  ],
+  "size": 104,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x08239744": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x08239884",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "size": 28,
+  "srcname": "fn_08239744__08239744.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x08239764": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x08239884",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "size": 26,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x08239884": {
+  "caller_count": 0,
+  "evidence": [
+   "literal pool -> audio string \"audio_timer\" @ 0x83157d5"
+  ],
+  "size": 360,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0823b16e": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x082ff52c",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 70,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0823c758": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 6,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0823d3f8": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 28,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x082512ac": {
+  "caller_count": 0,
+  "evidence": [
+   "names.json: src/unassigned/cluster_08250000.S :: Sink-service status dispatcher: TBB dispatch over 15 status cases (arg1 <= 0xE) including the 'Sink "
+  ],
+  "size": 228,
+  "srcname": "sink_status_dispatch__082512ac.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1c"
+  ]
+ },
+ "0x0825d514": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0825e02c",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 16,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0825dc38": {
+  "caller_count": 0,
+  "evidence": [
+   "callee of T1 0x0825e02c",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 30,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0825e02c": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"SpatialAudioAngle\" @ 0x83179e7"
+  ],
+  "size": 36,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x08260c08": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"GVOICE_RECORDER\" @ 0x8318194"
+  ],
+  "size": 394,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x08261b58": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"IoT_SDK_for_BT_Audio_V3.10.0.c43sp_YFY_1\" @ 0x830f113"
+  ],
+  "size": 494,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x08262624": {
+  "caller_count": 1,
+  "evidence": [
+   "caller of T1 0x083062e0",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 312,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x082647b4": {
+  "caller_count": 0,
+  "evidence": [
+   "literal pool -> audio string \"codec mask: 0x%x\" @ 0x832951b"
+  ],
+  "size": 152,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x08264e64": {
+  "caller_count": 0,
+  "evidence": [
+   "literal pool -> audio string \"CANCEL\" @ 0x8329557"
+  ],
+  "size": 86,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x08265370": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x082647b4",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 6,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0826537c": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x082647b4",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 6,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x08266258": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 12,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x08267818": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0826aa5c",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "size": 68,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0826785c": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 66,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x082678b0": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 236,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x082679c0": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 158,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x082693b0": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0826aa5c",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "size": 130,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x082694a4": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"[Warning]:dsp reg context is NULL!!!\" @ 0x832aab8"
+  ],
+  "size": 4894,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0826aa5c": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"DSP%d assert failed: %s, file: %s, line: %d\" @ 0x832b9f8"
+  ],
+  "size": 286,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0826b8ac": {
+  "caller_count": 0,
+  "evidence": [
+   "literal pool -> audio string \"IoT_SDK_for_BT_Audio_V3.10.0.c43sp_YFY_1\" @ 0x830f113"
+  ],
+  "size": 150,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x082750e0": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"bt_gap_cancel_pending_operation\" @ 0x832c5d9"
+  ],
+  "size": 58,
+  "srcname": "gap_le_current_conn_clear__082750e0.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0827801c": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"bt_gap_cancel_auth\" @ 0x832c721"
+  ],
+  "size": 226,
+  "srcname": "gap_auth_complete_proc__0827801c.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0827818c": {
+  "caller_count": 0,
+  "evidence": [
+   "caller of T1 0x0827801c",
+   "T2-pruned: 1/1 callees are T1"
+  ],
+  "size": 12,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0827a87c": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0827a8a0",
+   "T2-pruned: 1/2 callees are T1"
+  ],
+  "size": 30,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0827cdac": {
+  "caller_count": 0,
+  "evidence": [
+   "source name bt_l2cap_rho_get_data__0827cdac.c"
+  ],
+  "size": 146,
+  "srcname": "bt_l2cap_rho_get_data__0827cdac.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1b"
+  ]
+ },
+ "0x0827cfdc": {
+  "caller_count": 1,
+  "evidence": [
+   "caller of T1 0x08282b50",
+   "T2-pruned: 1/1 callees are T1"
+  ],
+  "size": 12,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0827d050": {
+  "caller_count": 1,
+  "evidence": [
+   "caller of T1 0x08282b50",
+   "T2-pruned: 1/1 callees are T1"
+  ],
+  "size": 12,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x08282b50": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"bt_timer_cancel\" @ 0x832d0ed"
+  ],
+  "size": 76,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x08283d60": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x08288a30",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "size": 38,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x08286674": {
+  "caller_count": 1,
+  "evidence": [
+   "caller of T1 0x08282b50",
+   "T2-pruned: 1/2 callees are T1"
+  ],
+  "size": 42,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x08288a30": {
+  "caller_count": 0,
+  "evidence": [
+   "names.json: src/unassigned/cluster_08288000.S :: Non-leaf function promoted asm-exact; identity not yet established. Calls/branches to 0x081FC2E4, 0x"
+  ],
+  "size": 204,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1c"
+  ]
+ },
+ "0x08288c94": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"[I][HFP]\" @ 0x832d44c",
+   "names.json: src/unassigned/cluster_08288000.S :: Non-leaf function promoted asm-exact; identity not yet established. Calls/branches to 0x081FC270, 0x"
+  ],
+  "size": 158,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a",
+   "T1c"
+  ]
+ },
+ "0x08288e00": {
+  "caller_count": 1,
+  "evidence": [
+   "caller of T1 0x08283798",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 64,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x08288ee0": {
+  "caller_count": 1,
+  "evidence": [
+   "caller of T1 0x08283798",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 52,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x08288f1c": {
+  "caller_count": 0,
+  "evidence": [
+   "literal pool -> audio string \"[I][HFP]\" @ 0x832d44c"
+  ],
+  "size": 70,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0828920c": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x08289248",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 60,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ }
+}

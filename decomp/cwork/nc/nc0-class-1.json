@@ -1,0 +1,367 @@
+{
+ "0x081cc3c4": {
+  "class": null,
+  "note": "Interrupt priority init: walks table 0x0830C25C writing priority bytes (value<<4) into SCB/NVIC priority registers derived from 0xE000ED14; its only 'caller of T1' tie is to the log fn 0x08267E20.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081cc494": {
+  "class": null,
+  "note": "NVIC helper: tests bit (irq&0x1F) in ISER bank at 0xE000E100+((irq>>5)+0x40)*4, returns 0xFF for irq>0x24; generic interrupt-controller code, T2 tie via AT dispatcher coincidental.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081cc4c0": {
+  "class": null,
+  "note": "NVIC helper: same ISER/ICER bank arithmetic at 0xE000E100 as 0x081CC494 (enable-state read); generic interrupt-controller code.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081ce384": {
+  "class": null,
+  "note": "Sets 5 flag bytes at 0x1420949C and copies a 0x6C-byte buffer via 0x08309DE0/0x081CE0E0 during main init; target struct identity not established, T2 tie is main-init call only.",
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081ce548": {
+  "class": null,
+  "note": "Clock/DCXO config: programs field-packed values into 0xA00D0000 and 0xA2060000 (dcxo area) register blocks during main init; no audio semantics.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081cfc1c": {
+  "class": null,
+  "note": "Init sequence calling IRQ enable/disable helpers (IRQ 16) and three sibling init fns with arg 1; which peripheral it initialises is not settled by own code or its T1 parent 0x082350FC alone.",
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081cffcc": {
+  "class": "DSP-IPC",
+  "note": "CCNI init: registers IRQ19 handler 0x081D0075 via NVIC helpers, touches ccni_cm4 block 0xA2200000/0xA2210000, guarded by state byte 0x14206D60 (boundary doc s3).",
+  "verdict": "AUDIO"
+ },
+ "0x081d0004": {
+  "class": "DSP-IPC",
+  "note": "Sets channel bit in ccni_dsp0+0x08 (0xA2210008) under critical section 0x08309FB0/0x0830A390; channel<32 validated (boundary doc s3).",
+  "verdict": "AUDIO"
+ },
+ "0x081d003c": {
+  "class": "DSP-IPC",
+  "note": "Sets channel bit in ccni_dsp0+0x00 (0xA2210000) under critical section; the ISR in-service-bit helper (boundary doc s3).",
+  "verdict": "AUDIO"
+ },
+ "0x081d0074": {
+  "class": "DSP-IPC",
+  "note": "CCNI RX ISR/dispatcher: reads ccni_dsp0+0x0C pending, special-cases ch8, dispatches callback table 0x0830C850 with RX payloads from 0x0428FC9C (boundary doc s3).",
+  "verdict": "AUDIO"
+ },
+ "0x081d00fc": {
+  "class": "DSP-IPC",
+  "note": "Clears channel bit in ccni_dsp0+0x00 (0xA2210000) under critical section; handler-exit helper (boundary doc s3).",
+  "verdict": "AUDIO"
+ },
+ "0x081d0134": {
+  "class": "DSP-IPC",
+  "note": "CCNI default callback: only calls the ccni_dsp0 bit helpers 0x081D003C/0x081D0004 (ack/no-op default, boundary doc).",
+  "verdict": "AUDIO"
+ },
+ "0x081d014c": {
+  "class": "DSP-IPC",
+  "note": "CCNI channel-8 callback: sets flag byte 0x14209798 and logs via 0x08267E20 (DSP-alive edge, boundary doc s2).",
+  "verdict": "AUDIO"
+ },
+ "0x081d0168": {
+  "class": null,
+  "note": "Cache-controller region op: validates region<=15 and programs window registers at 0xE0180000+0x4000 (cache bases per s865-app-map step 3); not CCNI/audio.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d01a4": {
+  "class": null,
+  "note": "Cache-controller region enable: same 0xE0180000 window family, writes descriptor mirrors 0x04024554/0x04024558; flash-cache management.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d01e0": {
+  "class": null,
+  "note": "Cache-controller region mask clear: clears bits 0x300 in the 0xE0180000 window register, mirror 0x04024550; flash-cache management.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d0214": {
+  "class": null,
+  "note": "Cache region registration: validates descriptor pair alignment (low 12 bits zero), writes base/end into 0xE0190000 table and mirror 0x04024558, sets enable bit 0x100 (s865-app-map cache cluster).",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d029c": {
+  "class": null,
+  "note": "Cache-controller reset: clears 0xE0180000 block, mirrors 0x04024550/54 and all 16 region slots at 0xE0190000 under flag 0x14209799.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d0368": {
+  "class": null,
+  "note": "Cache region attribute set: touches 0xE000ED90-area control word and descriptor RAM 0x040245D8/DC/E0; flash-cache management, not audio.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d03fc": {
+  "class": null,
+  "note": "Cache control bit set: ORs bit 0 into the 0xE000ED90-area word mirrored at 0x040245D8; flash-cache management.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d0418": {
+  "class": null,
+  "note": "Cache region enable bit: sets bit (region) in control word mirrored at 0x040245DC/E0; flash-cache management.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d0458": {
+  "class": null,
+  "note": "Cache region disable bit: clears bit (region) in the same control word family as 0x081D0418; flash-cache management.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d053c": {
+  "class": "DSP-IPC",
+  "note": "CCNI per-channel registration: writes registration word table 0x0428FCDC, pulses 0xA2090000+0x64 and 0xA2230000 block for channel 1 (boundary doc s2/s3).",
+  "verdict": "AUDIO"
+ },
+ "0x081d0f06": {
+  "class": null,
+  "note": "Empty 4-byte stub returning its argument unchanged; no behaviour to classify as audio.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d0f12": {
+  "class": null,
+  "note": "Empty 4-byte stub returning its argument unchanged; no behaviour to classify as audio.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d0f46": {
+  "class": null,
+  "note": "Empty 4-byte stub returning its argument unchanged; no behaviour to classify as audio.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d0f4a": {
+  "class": null,
+  "note": "Empty 4-byte stub returning its argument unchanged; no behaviour to classify as audio.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d1c48": {
+  "class": null,
+  "note": "PMU register field-set helper in the AT+EPMUREG cluster (parent 0x0822D444): sets fields 9/11/8/10 of reg 0x600 via 0x081D1588 with logging; power-unit registers, no mic/audio path in own code.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d1d04": {
+  "class": null,
+  "note": "Log-only wrapper in AT+EPMUREG cluster: emits one log via 0x08309260 and returns a constant-packed result; no register or audio action.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d2e68": {
+  "class": null,
+  "note": "PMU register access helper in AT+EPMUREG cluster: calls 0x081D11EC with register ids 0x19C/0x106/0x116 and mode args; power-unit register r/w, not audio.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d3aac": {
+  "class": null,
+  "note": "6-byte getter returning the byte at 0x14209B0A; T1b 'evidence' is a generic auto-generated filename with no semantic content, and the byte's role is unknown.",
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081d6c68": {
+  "class": null,
+  "note": "Main-init callee that loops over a 16-entry table at 0x0830C91C calling 0x081D6B70 and reads struct 0x040243D4; the table's subsystem is not identified from own code.",
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081d75c4": {
+  "class": null,
+  "note": "Calls 0x081D9428 with command 0x12 and values indexed from state struct 0x14209F80; 0x081D9428's identity is unestablished in the census, so the audio tie rests on neighbourhood only.",
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081d895c": {
+  "class": "CONTROL",
+  "note": "Refcount acquire/release for the two +EAUDIO path types (counters 0x14209F76/0x14209F78), firing events 0x4A/0x4B on last release; sole caller is the +EAUDIO AT handler 0x0822F0E0.",
+  "verdict": "AUDIO"
+ },
+ "0x081d8a6c": {
+  "class": null,
+  "note": "Log-only helper printing the two counter bytes at 0x14209F76/0x14209F78 for its +EAUDIO caller; own code performs no audio action, so the class would rest solely on the caller.",
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081d8d58": {
+  "class": null,
+  "note": "Log dump of 4 records (6-byte stride) from table 0x1420A14E via log fn 0x08309260; diagnostic printer only, audio tie rests solely on its +EAUDIO caller.",
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081d9198": {
+  "class": null,
+  "note": "Logs state at 0x1420A14C and calls 0x081D9428(0x807,...) and 0x082263F0(0x11,...); both callees' identities unestablished, evidence does not settle a class.",
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081d92f8": {
+  "class": "DSP-IPC",
+  "note": "Audio-init/DSP handshake: registers CCNI via 0x081D053C, then loops sending message 0x1020000 via 0x08309870 and polling 0x081E0CC4 with timeout logging.",
+  "verdict": "AUDIO"
+ },
+ "0x081da06c": {
+  "class": "DSP-IPC",
+  "note": "CCNI channel-0 callback (audio/DSP message handler, boundary doc): calls CCNI helpers 0x081D003C/0004/00FC, dispatches on message-id ranges 0x8000/0x8700/0x8A00 in the event word.",
+  "verdict": "AUDIO"
+ },
+ "0x081dac94": {
+  "class": null,
+  "note": "Single MMIO bit operation (mask 0x8000) at 0xA0010100 returning 16; block identity at 0xA0010100 not established and T1b evidence is a generic filename, so no class can be assigned.",
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081df5cc": {
+  "class": null,
+  "note": "2-byte identity function returning its first argument; generic trampoline/stub.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081e0f5c": {
+  "class": null,
+  "note": "64-bit mask walk/report in AT+SM cluster: iterates set bits of two words at 0x1420AD70, logs each and calls 0x081E100C per bit; status-bitmap dump, no audio path.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081e1100": {
+  "class": null,
+  "note": "Empty 4-byte stub returning its argument unchanged.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081e1108": {
+  "class": null,
+  "note": "AT-cluster callee doing table lookups (0x0830CAC0/0x0830CAC4, ids 0xE0/0xE1) and calls to CCNI-adjacent 0x081D0528; the mix of lookup and registration calls does not settle whether it arms an audio test or a generic service.",
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081e1160": {
+  "class": null,
+  "note": "Power/clock state handler: reads cksys 0xA2030C50 and SPM 0xA2110808, logs and dumps state struct 0x0830CAC8 via 0x08308DB0; AT+SM power cluster, no audio path.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081e172c": {
+  "class": null,
+  "note": "AT+SM power sub-handler: repeatedly invokes power handler 0x081E1200 (the AT+SM=PWR cluster per boundary doc s2) with parsed on/off args and logs result; power control, not audio.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081e1bcc": {
+  "class": null,
+  "note": "AT+SM power/clock sub-handler: pokes SPM-area regs 0xA21103D0/D4 and 0xA2240008 under critical section with logging; power management, no audio path.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081e1c54": {
+  "class": null,
+  "note": "AT-command sub-handler: table-driven write to MMIO 0xA20C0004 indexed by (arg>>3,arg&7) plus logging; clock/power-class register, no audio path in own code.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081e1dd0": {
+  "class": null,
+  "note": "Sequencer calling seven sibling functions 0x081E1CE4/1D04/1D18/1D30/1D44/1D58/1D68 in fixed order; the siblings' subsystem is not identified from own code and the T2 tie is via the AT dispatcher 0x0822DC44 only.",
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081e4fa0": {
+  "class": "DSP-IPC",
+  "note": "ccni_send exception wrapper: raises/logs with string '[exception]:mcu send ccni to dsp fail' @0x0830E56A via 0x08309870.",
+  "verdict": "AUDIO"
+ },
+ "0x081e4fc8": {
+  "class": null,
+  "note": "Reads shared struct 0x04024404 (ccni_send payload area per boundary doc s3), calls 0x081E63E0 with id 0xF080 and logs flag bits 0-8 one by one; whether it reports DSP-message status or generic flags is not settled by own code.",
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081e5518": {
+  "class": null,
+  "note": "Setter that logs a value and stores it to global 0x04024650 in the module-registry/boot cluster; the global's role is unidentified and the T2 tie is the log fn 0x08267E20 only.",
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081e5678": {
+  "class": null,
+  "note": "Boot-reason init: string 'bootreason_init' @0x0830E882; reads reset-cause regs 0xE0101000/0xE0101004 and 0xA2240214, logs them and stores reason byte 0x14206EB0.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081e5ac8": {
+  "class": null,
+  "note": "Module registry builder: scans table at 0x08000FF0 for 'DUMMY'/'YEND' magic markers (0x4D4D5544/0x444E4559), builds sorted entry list at 0x04024694; generic init, T2 tie is to log fn only.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081e5c70": {
+  "class": null,
+  "note": "Registry lookup in the same module table at 0x04024694 built by 0x081E5AC8: string-compare walk over entries; generic, not audio.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081e5f10": {
+  "class": null,
+  "note": "Log-only wrapper: single formatted log call via 0x08267AF0 with string @0x0830E9FE; the NBW-cluster message printer, no audio action.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081e6dc4": {
+  "class": null,
+  "note": "Flash/NVDM write-user registry cancel: walks {name,name} user list at 0x14230368; strings 'NBW of {%s,%s} cannot be cancelled because it is being written.' and 'The User of {%s,%s} uses both BW & NBW.' \u2014 BW/NBW are blocking/non-blocking write modes; T1a string is a substring false positive, not ANC/audio.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081f1870": {
+  "class": null,
+  "note": "Builds a 0x5C-byte message struct and sends via 0x082272A0/0x08226B20 with callback 0x081F180D after a 0x081FDB00 check; message subsystem not identified from own code, no readable strings.",
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081f1954": {
+  "class": null,
+  "note": "Sibling of 0x081F1870: allocates a 12-byte record, sends 10 bytes via 0x082272A0 and registers the same 0x081F180D callback via 0x08226B20; subsystem not identified, T2 tie is the log fn only.",
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081f52a4": {
+  "class": null,
+  "note": "RACE command handler for cmd 0x301: on subtype 0x5A/0x5C copies the version string 'IoT_SDK_for_BT_Audio_V3.10.0.c43sp_YFY_1' into the response buffer; version query response, no audio path \u2014 T1a string is version metadata.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081f915c": {
+  "class": "CONTROL",
+  "note": "RACE audio loopback test handler (entry slice): dispatches RACE cmd ids 0x1000/0x1001 and mode byte, registers 'race_audio_loopback_test_test/check' callbacks, invokes loopback engine 0x081F901C with channel/mode pairs (1,1)(1,2)(2,2)(2,4)(4,4).",
+  "verdict": "AUDIO"
+ },
+ "0x081f9176": {
+  "class": "CONTROL",
+  "note": "Mid-function slice of the same RACE audio loopback test handler at 0x081F915C: registers 'race_audio_loopback_test_test' @0x0830F520 and 'race_audio_loopback_test_check' via 0x08309920, runs loopback via 0x081F901C.",
+  "verdict": "AUDIO"
+ },
+ "0x081f91ec": {
+  "class": "CONTROL",
+  "note": "Jump-table case slice of the same RACE loopback handler: calls 0x081F901C(1,1), registers the loopback test/check callback pair and compares results via 0x08309850.",
+  "verdict": "AUDIO"
+ },
+ "0x081fc270": {
+  "class": null,
+  "note": "Log-level parser: switches on severity chars 'I'(0x49)/'W'(0x57)/'E'(0x45) in arg, calls 0x081FC234 and the log fn 0x08267AF0; its HFP T1 tie is via the AT-string parser's logging, not audio.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081fd824": {
+  "class": null,
+  "note": "Generic indirect-call trampoline: loads context 0x14231E0C, calls 0x081FD598(0xC) and tail-calls the function pointer at +0x5C when a flag byte is set; no audio semantics in own code.",
+  "verdict": "NOT-AUDIO"
+ },
+ "0x0820e544": {
+  "class": "MIC-IN",
+  "note": "Builds mic-user descriptor embedding name string 'mic_user_hfp' @0x08310904 with type/flag fields (0x20/3/1/2) for the HFP mic user.",
+  "verdict": "AUDIO"
+ },
+ "0x08210424": {
+  "class": "MIC-IN",
+  "note": "Creates the HFP mic user: registers name 'mic_user_hfp' via 0x082221B4, sets type byte 6 and callback 0x0820FCFD, queries peer state via vtable calls, finishes via 0x08222334.",
+  "verdict": "AUDIO"
+ },
+ "0x082111b0": {
+  "class": "CONTROL",
+  "note": "bt_sink_srv HFP call-state change handler (names.json): logs handle/prev state and tail-calls 0x08211158 with state 1; HFP voice-call control plane.",
+  "verdict": "AUDIO"
+ },
+ "0x082115cc": {
+  "class": "CONTROL",
+  "note": "Sink-service HFP event dispatcher (names.json): switch over HFP event ids 0x30000002-0x3000001D routing to HF sub-handlers.",
+  "verdict": "AUDIO"
+ },
+ "0x0821e0c0": {
+  "class": null,
+  "note": "Writes one byte into field +5 of six 20-byte-strided entries at 0x142339C8; its T1b name 'broadcast_byte_six_strided_fields' is mechanical, and the struct's identity (audio or otherwise) is not established.",
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x082221b4": {
+  "class": "MIC-IN",
+  "note": "Named-user allocator used to create mic users: registers name string in 6-slot table 0x14234DF8 (0x78-byte entries); called with 'mic_user_hfp' by 0x08210424 and by the GVOICE_RECORDER user creation.",
+  "verdict": "AUDIO"
+ },
+ "0x08222334": {
+  "class": null,
+  "note": "Tail of HFP mic-user creation (called by 0x08210424): one call to 0x08305298 with table 0x08334BB0 and a flag byte at 0x14207341; what it registers is not determinable from own code.",
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x08225fa0": {
+  "class": "CONTROL",
+  "note": "Packs a mode byte from two enum args (bit patterns 0x20/0x30/0x10) and sends it via message fn 0x081E640C with id 0xE0F1; sole caller is the +EAUDIO handler 0x0822F0E0.",
+  "verdict": "AUDIO"
+ }
+}

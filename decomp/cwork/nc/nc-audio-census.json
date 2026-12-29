@@ -1,0 +1,4382 @@
+{
+ "0x081cc3c4": {
+  "class": null,
+  "derivation": [
+   "caller of T1 0x08267e20",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Interrupt priority init: walks table 0x0830C25C writing priority bytes (value<<4) into SCB/NVIC priority registers derived from 0xE000ED14; its only 'caller of T1' tie is to the log fn 0x08267E20.",
+  "size": 104,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081cc494": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x0822dc44",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "NVIC helper: tests bit (irq&0x1F) in ISER bank at 0xE000E100+((irq>>5)+0x40)*4, returns 0xFF for irq>0x24; generic interrupt-controller code, T2 tie via AT dispatcher coincidental.",
+  "size": 40,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081cc4c0": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x0822dc44",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "NVIC helper: same ISER/ICER bank arithmetic at 0xE000E100 as 0x081CC494 (enable-state read); generic interrupt-controller code.",
+  "size": 36,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081ce384": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Sets 5 flag bytes at 0x1420949C and copies a 0x6C-byte buffer via 0x08309DE0/0x081CE0E0 during main init; target struct identity not established, T2 tie is main-init call only.",
+  "size": 68,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081ce548": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Clock/DCXO config: programs field-packed values into 0xA00D0000 and 0xA2060000 (dcxo area) register blocks during main init; no audio semantics.",
+  "size": 124,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081cfc1c": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x082350fc",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "Init sequence calling IRQ enable/disable helpers (IRQ 16) and three sibling init fns with arg 1; which peripheral it initialises is not settled by own code or its T1 parent 0x082350FC alone.",
+  "size": 82,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081cfc74": {
+  "class": null,
+  "derivation": [
+   "verified-seed graph: 1/1 callers verified-AUDIO"
+  ],
+  "note": "Sole tie is one verified caller (0x082350c4, ccni_send call-site host); body only calls two 0x081CFxxx targets whose identity is not established. Not forced.",
+  "size": 32,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T3"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081cffcc": {
+  "class": "DSP-IPC",
+  "derivation": [
+   "CCNI init, registers IRQ19 handler (boundary doc)"
+  ],
+  "note": "CCNI init: registers IRQ19 handler 0x081D0075 via NVIC helpers, touches ccni_cm4 block 0xA2200000/0xA2210000, guarded by state byte 0x14206D60 (boundary doc s3).",
+  "size": 42,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1d"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x081d0004": {
+  "class": "DSP-IPC",
+  "derivation": [
+   "callee of T1 0x081d0134",
+   "T2-pruned: 2/2 callers are T1"
+  ],
+  "note": "Sets channel bit in ccni_dsp0+0x08 (0xA2210008) under critical section 0x08309FB0/0x0830A390; channel<32 validated (boundary doc s3).",
+  "size": 50,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x081d003c": {
+  "class": "DSP-IPC",
+  "derivation": [
+   "callee of T1 0x081d0074",
+   "T2-pruned: 3/3 callers are T1"
+  ],
+  "note": "Sets channel bit in ccni_dsp0+0x00 (0xA2210000) under critical section; the ISR in-service-bit helper (boundary doc s3).",
+  "size": 50,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x081d0074": {
+  "class": "DSP-IPC",
+  "derivation": [
+   "CCNI ISR/dispatcher over callback table 0x0830C850 (boundary doc)"
+  ],
+  "note": "CCNI RX ISR/dispatcher: reads ccni_dsp0+0x0C pending, special-cases ch8, dispatches callback table 0x0830C850 with RX payloads from 0x0428FC9C (boundary doc s3).",
+  "size": 116,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1d"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x081d00fc": {
+  "class": "DSP-IPC",
+  "derivation": [
+   "callee of T1 0x081d0134",
+   "T2-pruned: 2/2 callers are T1"
+  ],
+  "note": "Clears channel bit in ccni_dsp0+0x00 (0xA2210000) under critical section; handler-exit helper (boundary doc s3).",
+  "size": 52,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x081d0134": {
+  "class": "DSP-IPC",
+  "derivation": [
+   "CCNI default callback (ack/no-op) (boundary doc)"
+  ],
+  "note": "CCNI default callback: only calls the ccni_dsp0 bit helpers 0x081D003C/0x081D0004 (ack/no-op default, boundary doc).",
+  "size": 24,
+  "srcname": "fn_081d0134__081d0134.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1d"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x081d014c": {
+  "class": "DSP-IPC",
+  "derivation": [
+   "CCNI channel-8 callback: flag set + log (boundary doc)"
+  ],
+  "note": "CCNI channel-8 callback: sets flag byte 0x14209798 and logs via 0x08267E20 (DSP-alive edge, boundary doc s2).",
+  "size": 18,
+  "srcname": "fn_081d014c__081d014c.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1d"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x081d0168": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Cache-controller region op: validates region<=15 and programs window registers at 0xE0180000+0x4000 (cache bases per s865-app-map step 3); not CCNI/audio.",
+  "size": 52,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d01a4": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Cache-controller region enable: same 0xE0180000 window family, writes descriptor mirrors 0x04024554/0x04024558; flash-cache management.",
+  "size": 48,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d01e0": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Cache-controller region mask clear: clears bits 0x300 in the 0xE0180000 window register, mirror 0x04024550; flash-cache management.",
+  "size": 42,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d0214": {
+  "class": null,
+  "derivation": [
+   "caller of T1 0x08267e20",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Cache region registration: validates descriptor pair alignment (low 12 bits zero), writes base/end into 0xE0190000 table and mirror 0x04024558, sets enable bit 0x100 (s865-app-map cache cluster).",
+  "size": 122,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d029c": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Cache-controller reset: clears 0xE0180000 block, mirrors 0x04024550/54 and all 16 region slots at 0xE0190000 under flag 0x14209799.",
+  "size": 98,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d0368": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Cache region attribute set: touches 0xE000ED90-area control word and descriptor RAM 0x040245D8/DC/E0; flash-cache management, not audio.",
+  "size": 128,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d03fc": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Cache control bit set: ORs bit 0 into the 0xE000ED90-area word mirrored at 0x040245D8; flash-cache management.",
+  "size": 20,
+  "srcname": "fn_081d03fc__081d03fc.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d0418": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Cache region enable bit: sets bit (region) in control word mirrored at 0x040245DC/E0; flash-cache management.",
+  "size": 50,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d0458": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Cache region disable bit: clears bit (region) in the same control word family as 0x081D0418; flash-cache management.",
+  "size": 52,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d053c": {
+  "class": "DSP-IPC",
+  "derivation": [
+   "CCNI per-channel registration, called from audio-init 0x081D92F8 (boundary doc)"
+  ],
+  "note": "CCNI per-channel registration: writes registration word table 0x0428FCDC, pulses 0xA2090000+0x64 and 0xA2230000 block for channel 1 (boundary doc s2/s3).",
+  "size": 38,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1d"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x081d0f06": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x0822d444",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "Empty 4-byte stub returning its argument unchanged; no behaviour to classify as audio.",
+  "size": 4,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d0f12": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x0822d444",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Empty 4-byte stub returning its argument unchanged; no behaviour to classify as audio.",
+  "size": 4,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d0f46": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x0822d444",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Empty 4-byte stub returning its argument unchanged; no behaviour to classify as audio.",
+  "size": 4,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d0f4a": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x0822d444",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Empty 4-byte stub returning its argument unchanged; no behaviour to classify as audio.",
+  "size": 4,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d1c48": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x0822d444",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "PMU register field-set helper in the AT+EPMUREG cluster (parent 0x0822D444): sets fields 9/11/8/10 of reg 0x600 via 0x081D1588 with logging; power-unit registers, no mic/audio path in own code.",
+  "size": 114,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d1d04": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x0822d444",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Log-only wrapper in AT+EPMUREG cluster: emits one log via 0x08309260 and returns a constant-packed result; no register or audio action.",
+  "size": 34,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d2e68": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x0822d444",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "PMU register access helper in AT+EPMUREG cluster: calls 0x081D11EC with register ids 0x19C/0x106/0x116 and mode args; power-unit register r/w, not audio.",
+  "size": 86,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081d3aac": {
+  "class": null,
+  "derivation": [
+   "source name fn_081d3aac__081d3aac.c"
+  ],
+  "note": "6-byte getter returning the byte at 0x14209B0A; T1b 'evidence' is a generic auto-generated filename with no semantic content, and the byte's role is unknown.",
+  "size": 6,
+  "srcname": "fn_081d3aac__081d3aac.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1b"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081d6c68": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Main-init callee that loops over a 16-entry table at 0x0830C91C calling 0x081D6B70 and reads struct 0x040243D4; the table's subsystem is not identified from own code.",
+  "size": 86,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081d75c4": {
+  "class": null,
+  "derivation": [
+   "caller of T1 0x081d9428",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "Calls 0x081D9428 with command 0x12 and values indexed from state struct 0x14209F80; 0x081D9428's identity is unestablished in the census, so the audio tie rests on neighbourhood only.",
+  "size": 68,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081d895c": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x0822f0e0",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Refcount acquire/release for the two +EAUDIO path types (counters 0x14209F76/0x14209F78), firing events 0x4A/0x4B on last release; sole caller is the +EAUDIO AT handler 0x0822F0E0.",
+  "size": 228,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x081d8a6c": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x0822f0e0",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Log-only helper printing the two counter bytes at 0x14209F76/0x14209F78 for its +EAUDIO caller; own code performs no audio action, so the class would rest solely on the caller.",
+  "size": 44,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081d8d58": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x0822f0e0",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Log dump of 4 records (6-byte stride) from table 0x1420A14E via log fn 0x08309260; diagnostic printer only, audio tie rests solely on its +EAUDIO caller.",
+  "size": 108,
+  "srcname": "log_dump_four_records__081d8d58.rs",
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081d8dd8": {
+  "class": null,
+  "derivation": [
+   "verified-seed graph: 1/1 callers verified-AUDIO"
+  ],
+  "note": "Sole tie is one verified caller (0x082fcbe4, ANC-cluster region); no strings, callees generic/log. Not forced.",
+  "size": 166,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T3"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081d8f20": {
+  "class": null,
+  "derivation": [
+   "verified-seed graph: 1/1 callers verified-AUDIO"
+  ],
+  "note": "Sole caller is the +EAUDIO dispatcher 0x0822f0e0, but the 592 B body routes into the unestablished 0x081D9428 cluster and shows no audio operation itself. First follow-up candidate. Not forced.",
+  "size": 592,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T3"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081d9198": {
+  "class": null,
+  "derivation": [
+   "caller of T1 0x081d9428",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Logs state at 0x1420A14C and calls 0x081D9428(0x807,...) and 0x082263F0(0x11,...); both callees' identities unestablished, evidence does not settle a class.",
+  "size": 70,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081d92f8": {
+  "class": "DSP-IPC",
+  "derivation": [
+   "big audio-init fn (boundary doc: calls CCNI registration 0x081D053C)"
+  ],
+  "note": "Audio-init/DSP handshake: registers CCNI via 0x081D053C, then loops sending message 0x1020000 via 0x08309870 and polling 0x081E0CC4 with timeout logging.",
+  "size": 266,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1d"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x081da06c": {
+  "class": "DSP-IPC",
+  "derivation": [
+   "CCNI channel-0 callback: the audio/DSP message handler (boundary doc)"
+  ],
+  "note": "CCNI channel-0 callback (audio/DSP message handler, boundary doc): calls CCNI helpers 0x081D003C/0004/00FC, dispatches on message-id ranges 0x8000/0x8700/0x8A00 in the event word.",
+  "size": 1478,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1d"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x081dac94": {
+  "class": null,
+  "derivation": [
+   "source name fn_081dac94__081dac94.c"
+  ],
+  "note": "Single MMIO bit operation (mask 0x8000) at 0xA0010100 returning 16; block identity at 0xA0010100 not established and T1b evidence is a generic filename, so no class can be assigned.",
+  "size": 18,
+  "srcname": "fn_081dac94__081dac94.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1b"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081df5cc": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x082327bc",
+   "T2-pruned: 2/4 callers are T1"
+  ],
+  "note": "2-byte identity function returning its first argument; generic trampoline/stub.",
+  "size": 2,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081e0f5c": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x0822dc44",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "64-bit mask walk/report in AT+SM cluster: iterates set bits of two words at 0x1420AD70, logs each and calls 0x081E100C per bit; status-bitmap dump, no audio path.",
+  "size": 146,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081e1100": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x0822dc44",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Empty 4-byte stub returning its argument unchanged.",
+  "size": 4,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081e1108": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x0822dc44",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "AT-cluster callee doing table lookups (0x0830CAC0/0x0830CAC4, ids 0xE0/0xE1) and calls to CCNI-adjacent 0x081D0528; the mix of lookup and registration calls does not settle whether it arms an audio test or a generic service.",
+  "size": 80,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081e1160": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Power/clock state handler: reads cksys 0xA2030C50 and SPM 0xA2110808, logs and dumps state struct 0x0830CAC8 via 0x08308DB0; AT+SM power cluster, no audio path.",
+  "size": 88,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081e172c": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x0822dc44",
+   "T2-pruned: 2/3 callers are T1"
+  ],
+  "note": "AT+SM power sub-handler: repeatedly invokes power handler 0x081E1200 (the AT+SM=PWR cluster per boundary doc s2) with parsed on/off args and logs result; power control, not audio.",
+  "size": 206,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081e1bcc": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x0822dc44",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "AT+SM power/clock sub-handler: pokes SPM-area regs 0xA21103D0/D4 and 0xA2240008 under critical section with logging; power management, no audio path.",
+  "size": 110,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081e1c54": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x0822dc44",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "AT-command sub-handler: table-driven write to MMIO 0xA20C0004 indexed by (arg>>3,arg&7) plus logging; clock/power-class register, no audio path in own code.",
+  "size": 114,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081e1dd0": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Sequencer calling seven sibling functions 0x081E1CE4/1D04/1D18/1D30/1D44/1D58/1D68 in fixed order; the siblings' subsystem is not identified from own code and the T2 tie is via the AT dispatcher 0x0822DC44 only.",
+  "size": 38,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081e4fa0": {
+  "class": "DSP-IPC",
+  "derivation": [
+   "literal pool -> audio string \"[exception]:mcu send ccni to dsp fail\" @ 0x830e56a",
+   "ccni_send exception wrapper: [exception]:mcu send ccni to dsp fail (boundary doc)"
+  ],
+  "note": "ccni_send exception wrapper: raises/logs with string '[exception]:mcu send ccni to dsp fail' @0x0830E56A via 0x08309870.",
+  "size": 26,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a",
+   "T1d"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x081e4fc8": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Reads shared struct 0x04024404 (ccni_send payload area per boundary doc s3), calls 0x081E63E0 with id 0xF080 and logs flag bits 0-8 one by one; whether it reports DSP-message status or generic flags is not settled by own code.",
+  "size": 202,
+  "srcname": "report_status_bits__081e4fc8.rs",
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081e5518": {
+  "class": null,
+  "derivation": [
+   "caller of T1 0x08267e20",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Setter that logs a value and stores it to global 0x04024650 in the module-registry/boot cluster; the global's role is unidentified and the T2 tie is the log fn 0x08267E20 only.",
+  "size": 56,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081e5678": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Boot-reason init: string 'bootreason_init' @0x0830E882; reads reset-cause regs 0xE0101000/0xE0101004 and 0xA2240214, logs them and stores reason byte 0x14206EB0.",
+  "size": 270,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081e5ac8": {
+  "class": null,
+  "derivation": [
+   "caller of T1 0x08267e20",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Module registry builder: scans table at 0x08000FF0 for 'DUMMY'/'YEND' magic markers (0x4D4D5544/0x444E4559), builds sorted entry list at 0x04024694; generic init, T2 tie is to log fn only.",
+  "size": 264,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081e5c70": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Registry lookup in the same module table at 0x04024694 built by 0x081E5AC8: string-compare walk over entries; generic, not audio.",
+  "size": 98,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081e5f10": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x081e6ec0",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "Log-only wrapper: single formatted log call via 0x08267AF0 with string @0x0830E9FE; the NBW-cluster message printer, no audio action.",
+  "size": 40,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081e6dc4": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"NBW of {%s, %s} cannot be cancelled because it is being written.\" @ 0x830ea57"
+  ],
+  "note": "Flash/NVDM write-user registry cancel: walks {name,name} user list at 0x14230368; strings 'NBW of {%s,%s} cannot be cancelled because it is being written.' and 'The User of {%s,%s} uses both BW & NBW.' \u2014 BW/NBW are blocking/non-blocking write modes; T1a string is a substring false positive, not ANC/audio.",
+  "size": 232,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081f1870": {
+  "class": null,
+  "derivation": [
+   "caller of T1 0x08267e20",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Builds a 0x5C-byte message struct and sends via 0x082272A0/0x08226B20 with callback 0x081F180D after a 0x081FDB00 check; message subsystem not identified from own code, no readable strings.",
+  "size": 208,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081f1954": {
+  "class": null,
+  "derivation": [
+   "caller of T1 0x08267e20",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "Sibling of 0x081F1870: allocates a 12-byte record, sends 10 bytes via 0x082272A0 and registers the same 0x081F180D callback via 0x08226B20; subsystem not identified, T2 tie is the log fn only.",
+  "size": 174,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x081f52a4": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"IoT_SDK_for_BT_Audio_V3.10.0.c43sp_YFY_1\" @ 0x830f113"
+  ],
+  "note": "RACE command handler for cmd 0x301: on subtype 0x5A/0x5C copies the version string 'IoT_SDK_for_BT_Audio_V3.10.0.c43sp_YFY_1' into the response buffer; version query response, no audio path \u2014 T1a string is version metadata.",
+  "size": 124,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081f915c": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"race_audio_loopback_test_test\" @ 0x830f520"
+  ],
+  "note": "RACE audio loopback test handler (entry slice): dispatches RACE cmd ids 0x1000/0x1001 and mode byte, registers 'race_audio_loopback_test_test/check' callbacks, invokes loopback engine 0x081F901C with channel/mode pairs (1,1)(1,2)(2,2)(2,4)(4,4).",
+  "size": 106,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x081f9176": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"race_audio_loopback_test_test\" @ 0x830f520"
+  ],
+  "note": "Mid-function slice of the same RACE audio loopback test handler at 0x081F915C: registers 'race_audio_loopback_test_test' @0x0830F520 and 'race_audio_loopback_test_check' via 0x08309920, runs loopback via 0x081F901C.",
+  "size": 348,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x081f91ec": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"race_audio_loopback_test_test\" @ 0x830f520"
+  ],
+  "note": "Jump-table case slice of the same RACE loopback handler: calls 0x081F901C(1,1), registers the loopback test/check callback pair and compares results via 0x08309850.",
+  "size": 146,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x081fc270": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08289a68",
+   "T2-pruned: 4/6 callers are T1"
+  ],
+  "note": "Log-level parser: switches on severity chars 'I'(0x49)/'W'(0x57)/'E'(0x45) in arg, calls 0x081FC234 and the log fn 0x08267AF0; its HFP T1 tie is via the AT-string parser's logging, not audio.",
+  "size": 68,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x081fd824": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08288a30",
+   "T2-pruned: 2/3 callers are T1"
+  ],
+  "note": "Generic indirect-call trampoline: loads context 0x14231E0C, calls 0x081FD598(0xC) and tail-calls the function pointer at +0x5C when a flag byte is set; no audio semantics in own code.",
+  "size": 34,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x0820e544": {
+  "class": "MIC-IN",
+  "derivation": [
+   "literal pool -> audio string \"mic_user_hfp\" @ 0x8310904"
+  ],
+  "note": "Builds mic-user descriptor embedding name string 'mic_user_hfp' @0x08310904 with type/flag fields (0x20/3/1/2) for the HFP mic user.",
+  "size": 56,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08210424": {
+  "class": "MIC-IN",
+  "derivation": [
+   "literal pool -> audio string \"mic_user_hfp\" @ 0x8310904"
+  ],
+  "note": "Creates the HFP mic user: registers name 'mic_user_hfp' via 0x082221B4, sets type byte 6 and callback 0x0820FCFD, queries peer state via vtable calls, finishes via 0x08222334.",
+  "size": 372,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x082111b0": {
+  "class": "CONTROL",
+  "derivation": [
+   "names.json: src/unassigned/cluster_08210000.S :: Sink-service HFP call-state change handler: logs '[CALL][HF]Call state change, handle:0x%x, prev:%s,"
+  ],
+  "note": "bt_sink_srv HFP call-state change handler (names.json): logs handle/prev state and tail-calls 0x08211158 with state 1; HFP voice-call control plane.",
+  "size": 22,
+  "srcname": "bt_sink_srv_hf_call_state_change__082111b0.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1c"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x082115cc": {
+  "class": "CONTROL",
+  "derivation": [
+   "names.json: src/unassigned/cluster_08210000.S :: Sink-service HFP event dispatcher (2428 B): switches on event ids 0x30000002-0x3000001D through a 28"
+  ],
+  "note": "Sink-service HFP event dispatcher (names.json): switch over HFP event ids 0x30000002-0x3000001D routing to HF sub-handlers.",
+  "size": 160,
+  "srcname": "hf_event_dispatch__082115cc.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1c"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0821e0c0": {
+  "class": null,
+  "derivation": [
+   "source name broadcast_byte_six_strided_fields__0821e0c0.rs"
+  ],
+  "note": "Writes one byte into field +5 of six 20-byte-strided entries at 0x142339C8; its T1b name 'broadcast_byte_six_strided_fields' is mechanical, and the struct's identity (audio or otherwise) is not established.",
+  "size": 40,
+  "srcname": "broadcast_byte_six_strided_fields__0821e0c0.rs",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1b"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x082221b4": {
+  "class": "MIC-IN",
+  "derivation": [
+   "callee of T1 0x08260c08",
+   "T2-pruned: 2/2 callers are T1"
+  ],
+  "note": "Named-user allocator used to create mic users: registers name string in 6-slot table 0x14234DF8 (0x78-byte entries); called with 'mic_user_hfp' by 0x08210424 and by the GVOICE_RECORDER user creation.",
+  "size": 96,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08222334": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08210424",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Tail of HFP mic-user creation (called by 0x08210424): one call to 0x08305298 with table 0x08334BB0 and a flag byte at 0x14207341; what it registers is not determinable from own code.",
+  "size": 186,
+  "srcname": "fn_08222334__08222334.c",
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x08225fa0": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x0822f0e0",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Packs a mode byte from two enum args (bit patterns 0x20/0x30/0x10) and sends it via message fn 0x081E640C with id 0xE0F1; sole caller is the +EAUDIO handler 0x0822F0E0.",
+  "size": 96,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0822600c": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x0822f0e0",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "+EAUDIO sub-op handler: masks op with 0x3300, cases 0x100/0x200/0x300/0x1000, TBB over 8 subcases, writes mode bytes into the EAUDIO context struct (+0x64/+0x66); sole caller is the +EAUDIO dispatcher",
+  "size": 476,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08226314": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x0822f0e0",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Generic NVDM read wrapper: reads data item 0xe091 (len 6) via 0x82357e8 and logs on failure; storage-read semantics only, audio tie is solely its caller",
+  "size": 34,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x08226340": {
+  "class": "CONTROL",
+  "derivation": [
+   "caller of T1 0x081d9428",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "Loads NVDM item 0xe091 then calls T1 audio function 0x081d9428 with mode 0x24 and the loaded values, applying stored audio configuration",
+  "size": 62,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08228ea0": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x0822f0e0",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "Resets the +EAUDIO module state struct (0x142352c0 region): zeroes a 0xc0 buffer, calls stop function 0x822644c with mode 0x15, clears state flags",
+  "size": 102,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08228f20": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x0822f0e0",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Setter on the +EAUDIO context struct at 0x142352d4: stores argument at +4 and sets flag bytes +0/+8",
+  "size": 14,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08228f34": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x0822f0e0",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "Clear/test accessor on the same +EAUDIO context struct 0x142352d4: clears flag bytes +0/+8, returns -1 when inactive",
+  "size": 20,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0822a578": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x0822f0e0",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Single-field setter on the +EAUDIO context struct (base 0x142352f0, stores argument at +4)",
+  "size": 6,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0822bdd8": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"IoT_SDK_for_BT_Audio_V3.10.0.c43sp_YFY_1\" @ 0x830f113"
+  ],
+  "note": "AT response handler that copies the firmware version string 'IoT_SDK_for_BT_Audio_V3.10.0.c43sp_YFY_1' into the reply buffer (version query); the string is version text, not an audio function",
+  "size": 128,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x0822d3ec": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x0822d444",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Generic hexadecimal string parser: ctype-table driven base-16 accumulation over the input string; utility used by the EPMUREG handler",
+  "size": 84,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x0822d444": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"AT+EPMUREG=MICBIASON,\" @ 0x8312a2c"
+  ],
+  "note": "AT+EPMUREG handler: PMU register read/write AT command whose ~25 subcommands span VBUS, RTC, LPSD, PDM and power rails; MICBIASON/MICBIASOFF are single PMU registers among them, primary identity is PMU register debug",
+  "size": 1746,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x0822dbb8": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x0822dc44",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Duplicate of the generic hexadecimal string parser (ctype table, base-16 accumulation); utility used by the AT+SM handler",
+  "size": 84,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x0822dc10": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x0822dc44",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Callee of the AT+SM handler calling unidentified 0x81dd908/0x81dda5c/0x81dd85c/0x81dda7c plus a log call; cannot settle whether it is a DSP power subcommand helper or another system-management helper",
+  "size": 44,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x0822dc44": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"AT+SM=DSP_PERFMON\" @ 0x8312dc8"
+  ],
+  "note": "AT+SM system-management AT dispatcher: subcommands LOCK, HANDLE_LOCK/UNLOCK, SET_GPIO, RTC, STATUS, PWR span GPIO/lock/RTC/power; DSP_PERFMON and PWR,AUDIO are minor subcases of a general system command",
+  "size": 1358,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x0822f08c": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x0822f0e0",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Repeated get/lookup sequences (0x82276f8, 0x8227754, 0x82277a0) with code-pointer keys on behalf of the +EAUDIO handler; the registry and target semantics are unidentified, so the function itself is not settled",
+  "size": 76,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x0822f0e0": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"+EAUDIO =<op>[,<param>]\" @ 0x8313cd0"
+  ],
+  "note": "AT+EAUDIO dispatcher: subcommands RECORD, REC_SET_SR (16K/32K/48K), MULTIMIC_SEL, MULTIMIC_RESET, ADAPTIVE_ANC_STREAM, AUD_SET_MIC_CHANNEL, AUD_SET_OUTPUT_DEVICE, CHANGE_HWIO_MIC_TYPE_SELECT",
+  "size": 6734,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08232590": {
+  "class": null,
+  "derivation": [
+   "caller of T1 0x081cb184",
+   "T2-pruned: 2/3 callers are T1"
+  ],
+  "note": "In-place string uppercase conversion via the ctype table at 0x8338561 (strupr-style utility) used by the DSP perfmon handlers",
+  "size": 44,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082325c0": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x082327bc",
+   "T2-pruned: 2/2 callers are T1"
+  ],
+  "note": "Generic string-append helper built on memcpy (0x83062e0), used to assemble the DSP perfmon reply text",
+  "size": 48,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082327bc": {
+  "class": "DSP-IPC",
+  "derivation": [
+   "literal pool -> audio string \"dsp_period\" @ 0x831466d",
+   "direct ccni_send call site host (boundary doc)"
+  ],
+  "note": "DSP perfmon AT handler: parses mcu_period/dsp_period/task_select/enable/disable and is a boundary-doc-proven direct ccni_send host, sending perfmon configuration to the DSP",
+  "size": 1974,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a",
+   "T1d"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08232fb0": {
+  "class": "DSP-IPC",
+  "derivation": [
+   "literal pool -> audio string \"+DSPPERFMON:\" @ 0x8314ac2",
+   "direct ccni_send call site host (boundary doc)"
+  ],
+  "note": "+DSPPERFMON handler (enable/disable parsing, same perfmon cluster and callees as 0x82327bc); boundary-doc-proven direct ccni_send host to the DSP",
+  "size": 254,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a",
+   "T1d"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x082337e4": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"AT Ehanced\" @ 0x8314b68"
+  ],
+  "note": "AT+EBTPW handler: own log tag 'atci_cmd_hdlr_bt_power', matches AT+EBTPW=0/1 and toggles BT radio power; the 'AT Ehanced' evidence string is a substring false positive",
+  "size": 304,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082350c4": {
+  "class": "DSP-IPC",
+  "derivation": [
+   "callee of T1 0x082350fc",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Builds a CCNI message for the decouple-test command: calls CCNI functions 0x81cfc1c/0x81cfc74 with the 0xcafebabe message magic",
+  "size": 50,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x082350fc": {
+  "class": "DSP-IPC",
+  "derivation": [
+   "literal pool -> audio string \"(<op>=[enable|disable|decouple_test_mcu|decouple_test_dsp|stop_sync_test_mcu|stop_sync_test_mcu])\" @ 0x8315467",
+   "direct ccni_send call site host (boundary doc)"
+  ],
+  "note": "Decouple-test AT handler (enable/disable/decouple_test_mcu/decouple_test_dsp/stop_sync_test_*), boundary-doc-proven direct ccni_send host, calls CCNI functions 0x81cfc1c/0x81cfc74",
+  "size": 696,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a",
+   "T1d"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08236e94": {
+  "class": null,
+  "derivation": [
+   "verified-seed graph: 3/3 callers verified-AUDIO"
+  ],
+  "note": "All 3 callers verified AUDIO (ccni payload-struct cluster) but body semantics not settled by available evidence. Not forced.",
+  "size": 86,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T3"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x08236f04": {
+  "class": null,
+  "derivation": [
+   "verified-seed graph: 3/3 callers verified-AUDIO"
+  ],
+  "note": "Same cluster tie as 0x08236e94; single veneer call in body. Not forced.",
+  "size": 36,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T3"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x08236f38": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x0822f0e0",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Registers an entry in the shared 7-entry x 0x24-byte audio stream registry (same table and lock helpers 0x8236e94/0x8236f04 as the GVOICE stream registration), called from the +EAUDIO handler",
+  "size": 146,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08236fe4": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x08260c08",
+   "T2-pruned: 2/2 callers are T1"
+  ],
+  "note": "Validates a stream config (type 0x100-0x108, buffer sizes 0x10/0x20/0x40) and registers it in the shared 7-entry audio stream registry; called by GVOICE_RECORDER creation",
+  "size": 262,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0823710c": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x0822f0e0",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "Looks up an entry by id in the same 7-entry x 0x24-byte stream registry and invokes its handler via 0x8226870",
+  "size": 104,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08237188": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x0822f0e0",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "Builds a 0x40-byte descriptor (header byte 6) copying fields from a stream-registry entry and submits it via 0x8226da8",
+  "size": 168,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08237b98": {
+  "class": null,
+  "derivation": [
+   "caller of T1 0x08267e20",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "State function in the recorder cluster (RAM structs at 0x1423572x, writes a 0xe300 config word, 6-argument log) calling unidentified 0x8267e20/0x8238bac/0x8237d64; its exact role in the recorder path is not settled",
+  "size": 398,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x08237e78": {
+  "class": "MIC-IN",
+  "derivation": [
+   "callee of T1 0x08260c08",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "GVOICE_RECORDER helper: fetches device timing fields (+0x64/+0x68) from an entry of the 0x6c-stride recorder device table at 0x14235738",
+  "size": 36,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08237ea0": {
+  "class": "MIC-IN",
+  "derivation": [
+   "callee of T1 0x08260c08",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "GVOICE_RECORDER helper: opens/registers a recorder device entry, invoking its callback from the device table (callback array at 0x83155f4) under a lock",
+  "size": 162,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08238024": {
+  "class": "MIC-IN",
+  "derivation": [
+   "callee of T1 0x08260c08",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "GVOICE_RECORDER helper: invokes the device start callback (blx via entry +0x64) and copies the 0x48-byte capture configuration into the device entry",
+  "size": 92,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08239030": {
+  "class": "CODEC",
+  "derivation": [
+   "literal pool -> audio string \"audio_codec_task\" @ 0x83157bc"
+  ],
+  "note": "Creates the 'audio_codec_task' RTOS task (stack 0x280, entry 0x82391b1) via the task-create call and registers codec callbacks into a 3-slot struct",
+  "size": 104,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08239744": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08239884",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "Generic queue/semaphore pend wrapper (handle at 0x142361ec, infinite timeout via 0x8302388, converted C fn_08239744); audio tie is only its caller 0x8239884",
+  "size": 28,
+  "srcname": "fn_08239744__08239744.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x08239764": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08239884",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "Same generic pend-wrapper pattern on the handle at 0x14235e5c via 0x8308e10; audio tie is only its caller 0x8239884",
+  "size": 26,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x08239884": {
+  "class": "CODEC",
+  "derivation": [
+   "literal pool -> audio string \"audio_timer\" @ 0x83157d5"
+  ],
+  "note": "Audio codec task/timer setup: creates the 'audio_timer', registers the codec task via 0x8239030, and manages per-channel codec context slots of 0x78-byte stride",
+  "size": 360,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0823b16e": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x082ff52c",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "BT link-controller helper: parent 0x82ff52c is in module bt/lc; runs an init/parse chain (0x823af8c/0x823afb0/0x823affc/0x823b020) over a 0x90-byte LC context with no audio semantics",
+  "size": 70,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x0823c758": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Six-byte indirect jump through a stored function pointer at 0x14207654; the target is data-dependent and its identity is not settled",
+  "size": 6,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x0823d3f8": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Init step called from system_init: log call plus unidentified 0x81d0ecc/0x823d398/0x823d354; the subsystem it initialises cannot be settled from the code seen",
+  "size": 28,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x082512ac": {
+  "class": "OUTPUT",
+  "derivation": [
+   "names.json: src/unassigned/cluster_08250000.S :: Sink-service status dispatcher: TBB dispatch over 15 status cases (arg1 <= 0xE) including the 'Sink "
+  ],
+  "note": "A2DP sink-service status dispatcher (converted C sink_status_dispatch): 15-case TBB dispatch over status codes that mutates sink-service object fields and logs per case",
+  "size": 228,
+  "srcname": "sink_status_dispatch__082512ac.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1c"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0825d514": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x0825e02c",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Spatial-audio config helper: sets the config flag word at 0x1423b380 and logs; called by the SpatialAudioAngle loader 0x825e02c",
+  "size": 16,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0825dc38": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x0825e02c",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Computes a float spatial-audio parameter from float constants and a callee result and stores it to the spatial config global; tail of the SpatialAudioAngle chain",
+  "size": 30,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0825e02c": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"SpatialAudioAngle\" @ 0x83179e7"
+  ],
+  "note": "Loads the 'SpatialAudioAngle' configuration value (key lookup, default 0x64) into the spatial-audio config struct at +0x40 and triggers the parameter update chain",
+  "size": 36,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08260c08": {
+  "class": "MIC-IN",
+  "derivation": [
+   "literal pool -> audio string \"GVOICE_RECORDER\" @ 0x8318194"
+  ],
+  "note": "GVOICE_RECORDER creation: registers the GVOICE_RECORDER/GVOICE_VAD capture stream (0x9c00 buffer, stream config via the audio stream registry), the voice-recorder capture path",
+  "size": 394,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08261b58": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"IoT_SDK_for_BT_Audio_V3.10.0.c43sp_YFY_1\" @ 0x830f113"
+  ],
+  "note": "system_init: logs '[MCU]sysinit done' and 'FirmWare Version: %s' with the BT Audio SDK version string while running the general kernel/BT/CCNI init sequence; the version string is incidental",
+  "size": 494,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x08262624": {
+  "class": null,
+  "derivation": [
+   "caller of T1 0x083062e0",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "NVDM factory-reset checker: own log string 'factory_rst_reserved_nvdm_item_list_check', walks the reserved NVDM item list; no audio semantics",
+  "size": 312,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082647b4": {
+  "class": "CODEC",
+  "derivation": [
+   "literal pool -> audio string \"codec mask: 0x%x\" @ 0x832951b"
+  ],
+  "note": "HFP codec-mask AT handler: parses codec names CVSD/MSBC, sets the mode via 0x8265370 and reports 'codec mask: 0x%x'",
+  "size": 152,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08264e64": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"CANCEL\" @ 0x8329557"
+  ],
+  "note": "AT response handler whose only audio lead is the string 'CANCEL' (an 'anc' substring match); its callees 0x83056a8/0x81f174c are unidentified and the command it serves cannot be settled",
+  "size": 86,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x08265370": {
+  "class": "CODEC",
+  "derivation": [
+   "callee of T1 0x082647b4",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Setter for the HFP codec state byte at 0x14208504, called by the codec-mask handler 0x82647b4 with values 1/2 (CVSD/mSBC selection)",
+  "size": 6,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0826537c": {
+  "class": "CODEC",
+  "derivation": [
+   "callee of T1 0x082647b4",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Getter for the same HFP codec state byte at 0x14208504 used by the codec-mask handler",
+  "size": 6,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08266258": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Stores the return value of unidentified 0x830a000 into a global during system_init; no audio semantics visible in the function itself",
+  "size": 12,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x08267818": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x0826aa5c",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "Variadic argument marshaller: copies up to 0x14 stack arguments into an array for callee 0x8266b10, a generic printf-style helper used by the DSP assert path",
+  "size": 68,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x0826785c": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Kernel syslog one-time init: once-guard, zeroed 0x168-byte context, shares the syslog globals at 0x14240548 with filter_config_load",
+  "size": 66,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082678b0": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "syslog filter_config_load: own strings 'syslog_filter_buf != NULL', 'filter_config_load' and source path kernel/service_protected/syslog/src/syslog_version_2_variant.c",
+  "size": 236,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082679c0": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "log_set_filter: own string 'log_set_filter' and the syslog_version_2_variant.c source path; kernel logging configuration",
+  "size": 158,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082693b0": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x0826aa5c",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "Validates a DSP crash-context struct (magic check plus XOR checksum over the register block) for the DSP assert/dump path; DSP debug diagnostics for which no audio class (not IPC, not stream control) fits",
+  "size": 130,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x082694a4": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"[Warning]:dsp reg context is NULL!!!\" @ 0x832aab8"
+  ],
+  "note": "Formats a DSP (Xtensa) register dump from crash context: strings ar%d, epc%d, windowbase, lbeg/lend/lcount, exccause; the 'dsp reg context is NULL' evidence is a warning in a crash-dump printer, not an audio path",
+  "size": 4894,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x0826aa5c": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"DSP%d assert failed: %s, file: %s, line: %d\" @ 0x832b9f8"
+  ],
+  "note": "DSP assert handler: validates the crash context via 0x82693b0 and prints 'DSP%d assert failed: %s, file: %s, line: %d'; crash diagnostics, neither an audio data/control path nor CCNI IPC",
+  "size": 286,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x0826b8ac": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"IoT_SDK_for_BT_Audio_V3.10.0.c43sp_YFY_1\" @ 0x830f113"
+  ],
+  "note": "SWLA (kernel software logic analyser) descriptor init: own source string kernel/service_protected/swla/src/swla.c; the BT Audio SDK version string is used only as version text",
+  "size": 150,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082750e0": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"bt_gap_cancel_pending_operation\" @ 0x832c5d9"
+  ],
+  "note": "GAP LE current-connection clear (converted C gap_le_current_conn_clear): clears the LE connection object and its timer; 'bt_gap_cancel_pending_operation' is only a log-string argument",
+  "size": 58,
+  "srcname": "gap_le_current_conn_clear__082750e0.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x0827801c": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"bt_gap_cancel_auth\" @ 0x832c721"
+  ],
+  "note": "GAP authentication-complete processor (converted C gap_auth_complete_proc) over the GAP current-connection state machine; 'bt_gap_cancel_auth' is only a log-string argument",
+  "size": 226,
+  "srcname": "gap_auth_complete_proc__0827801c.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x0827818c": {
+  "class": null,
+  "derivation": [
+   "caller of T1 0x0827801c",
+   "T2-pruned: 1/1 callees are T1"
+  ],
+  "note": "Thin wrapper that forwards its second argument to gap_auth_complete_proc 0x827801c and returns 0",
+  "size": 12,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x0827a87c": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x0827a8a0",
+   "T2-pruned: 1/2 callees are T1"
+  ],
+  "note": "BT timer list walker: iterates timer entries (field +0x16) and cancels each via 0x8282b50 (bt_timer_cancel)",
+  "size": 30,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x0827cdac": {
+  "class": null,
+  "derivation": [
+   "source name bt_l2cap_rho_get_data__0827cdac.c"
+  ],
+  "note": "bt_l2cap_rho_get_data (converted C): packs L2CAP role-switch (RHO) data fields from connection structs; L2CAP signalling, not an audio path",
+  "size": 146,
+  "srcname": "bt_l2cap_rho_get_data__0827cdac.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1b"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x0827cfdc": {
+  "class": null,
+  "derivation": [
+   "caller of T1 0x08282b50",
+   "T2-pruned: 1/1 callees are T1"
+  ],
+  "note": "Packs a tagged timer identifier (0x5c000000 tag bits) and tail-calls bt_timer_cancel 0x8282b50",
+  "size": 12,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x0827d050": {
+  "class": null,
+  "derivation": [
+   "caller of T1 0x08282b50",
+   "T2-pruned: 1/1 callees are T1"
+  ],
+  "note": "Packs a tagged timer identifier (0x5c800000 tag bits) and tail-calls bt_timer_cancel 0x8282b50",
+  "size": 12,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x08282b50": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"bt_timer_cancel\" @ 0x832d0ed"
+  ],
+  "note": "bt_timer_cancel implementation for the BT stack timer service (its own log tag 'bt_timer_cancel', matched only via the 'anc' substring in 'cancel'); removes a timer from the active list and frees it",
+  "size": 76,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x08283d60": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08288a30",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "Linked-list search-and-clear over a connection struct obtained via 0x82752bc, called by the HFP channel allocator 0x8288a30; a generic list helper whose own semantics are not audio-specific",
+  "size": 38,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x08286674": {
+  "class": null,
+  "derivation": [
+   "caller of T1 0x08282b50",
+   "T2-pruned: 1/2 callees are T1"
+  ],
+  "note": "RFCOMM wrapper: logs under the '[RFCOMM]' tag, builds a tagged timer identifier (0x2c000000) and tail-calls bt_timer_cancel 0x8282b50",
+  "size": 42,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x08288a30": {
+  "class": "CONTROL",
+  "derivation": [
+   "names.json: src/unassigned/cluster_08288000.S :: Non-leaf function promoted asm-exact; identity not yet established. Calls/branches to 0x081FC2E4, 0x"
+  ],
+  "note": "HFP channel allocation: calls bt_hfp_util_alloc_channel/bt_hfp_util_free_channel and logs under '[HFP]'; HFP control plane (the names.json entry itself left identity unestablished, the callees settle it)",
+  "size": 204,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1c"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08288c94": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"[I][HFP]\" @ 0x832d44c",
+   "names.json: src/unassigned/cluster_08288000.S :: Non-leaf function promoted asm-exact; identity not yet established. Calls/branches to 0x081FC270, 0x"
+  ],
+  "note": "HFP AT-command send: own log 'at_cmd_send, channel:%x, cmd_len:%d, cmd:%s' under '[I][HFP]', builds and queues the command on the HFP channel",
+  "size": 158,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a",
+   "T1c"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08288e00": {
+  "class": "CONTROL",
+  "derivation": [
+   "caller of T1 0x08283798",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "HFP AT-command queue dequeue helper: logs under '[HFP]', calls queue function 0x8283798 and decrements the queue count",
+  "size": 64,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08288ee0": {
+  "class": "CONTROL",
+  "derivation": [
+   "caller of T1 0x08283798",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "HFP AT-command queue enqueue helper: logs under '[HFP]', calls queue function 0x8283798 and increments the queue count",
+  "size": 52,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08288f1c": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"[I][HFP]\" @ 0x832d44c"
+  ],
+  "note": "HFP AT-command parser: own log '[HFP] parse at command, value: (%d, %c)', extracts the numeric/character value from an HFP AT response into the output struct",
+  "size": 70,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828920c": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08289248",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Pure bitfield encoder: builds base value 0x219/0x21b plus flag bits derived from input bits; parent 0x8289248 is unidentified and no context settles a class",
+  "size": 60,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x08289248": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"bt_hfp_gen_at_cmd\" @ 0x832d567"
+  ],
+  "note": "bt_hfp_gen_at_cmd: own literals 'bt_hfp_gen_at_cmd' + bt_hfp_at_parser.c path; builds HFP AT commands, calls digit/itoa helpers 0x828bd9c/0x828bd68",
+  "size": 244,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08289596": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x08289610",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "AT-response tokeniser called by HFP fn 0x08289610: scans quoted/comma fields (0x22/0x2c) into 0x3c buffer, memset via 0x82665c0",
+  "size": 120,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08289610": {
+  "class": "CONTROL",
+  "derivation": [
+   "names.json: src/unassigned/cluster_08288000.S :: Non-leaf function promoted asm-exact; identity not yet established. Calls/branches to 0x081CB184, 0x"
+  ],
+  "note": "[HFP]-logging HFP handler calling AT tokeniser 0x8289596 and HFP helpers 0x828bd74/0x828bdd8 repeatedly",
+  "size": 1106,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1c"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08289b0c": {
+  "class": "CONTROL",
+  "derivation": [
+   "names.json: src/unassigned/cluster_08288000.S :: Non-leaf function promoted asm-exact; identity not yet established. Calls/branches to 0x081CB184, 0x"
+  ],
+  "note": "[HFP]-logging HFP function; calls HFP channel helpers 0x8283808/0x828380c and memset 0x82665c0",
+  "size": 614,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1c"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828b074": {
+  "class": "CONTROL",
+  "derivation": [
+   "names.json: src/unassigned/cluster_08288000.S :: Non-leaf function promoted asm-exact; identity not yet established. Calls/branches to 0x081FC2E4, 0x"
+  ],
+  "note": "HFP state setter: compares/stores global state byte, logs '[HFP]' via 0x81fc2e4, tail-calls 0x8284dc0",
+  "size": 36,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1c"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828b0ec": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x08288a30",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "HFP channel dispatch: reads channel state field +0x58, logs '[HFP]', branches to handlers 0x828b118/0x8285acc/0x8285cd8",
+  "size": 58,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828b130": {
+  "class": null,
+  "derivation": [
+   "caller of T1 0x08283798",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Generic 0x18-byte message-struct builder (types 6/7) sent via 0x8283798/0x8283fe4; only tie is calling T1 0x08283798, target semantics not visible",
+  "size": 54,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x0828b2f8": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"[I][HFP]\" @ 0x832d44c"
+  ],
+  "note": "4-byte branch thunk to 0x828ca08 only; no body, strings or fields to classify",
+  "size": 4,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x0828b2fc": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"[I][HFP]\" @ 0x832d44c"
+  ],
+  "note": "5912-byte HFP AT-command handler: '[I][HFP]' and 'init_at_cmd, channel:%x, cmd_len:%d, cmd:%s' literals, calls gen_at_cmd 0x8289248",
+  "size": 5912,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828b590": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"[I][HFP]\" @ 0x832d44c"
+  ],
+  "note": "HFP AT init helper: same 'init_at_cmd...'/'[I][HFP]' literals, calls 0x8289248 (gen_at_cmd) and log 0x81fc2e4",
+  "size": 96,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828bc24": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"bt_hfp_util_free_channel\" @ 0x832daca",
+   "source name bt_hfp_util_free_channel__0828bc24.c",
+   "names.json: src/unassigned/cluster_08288000.S :: Frees an HFP channel block back to the HFP channel pool (0x0828380C clear + 0x0828298C free)."
+  ],
+  "note": "bt_hfp_util_free_channel: clears channel via 0x828380c and frees via 0x828298c; HFP channel pool management",
+  "size": 34,
+  "srcname": "bt_hfp_util_free_channel__0828bc24.c",
+  "standing": "C-byte",
+  "tiers": [
+   "T1a",
+   "T1b",
+   "T1c"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828bc5c": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x0828bc80",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "HFP channel-block initialiser called by alloc_channel: zeroes fields +0x38/+0x56/+0x58/+0x64, sets +0x52/+0x5a flags",
+  "size": 32,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828bc80": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"bt_hfp_util_alloc_channel\" @ 0x832dab0",
+   "source name bt_hfp_util_alloc_channel__0828bc80.c",
+   "names.json: src/unassigned/cluster_08288000.S :: Allocates an HFP channel block from the HFP channel pool (0x082828F4) and initialises it; logs throu"
+  ],
+  "note": "bt_hfp_util_alloc_channel: allocates from HFP pool 0x82828f4, initialises via 0x828bc5c, logs '[HFP]'",
+  "size": 48,
+  "srcname": "bt_hfp_util_alloc_channel__0828bc80.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a",
+   "T1b",
+   "T1c"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828bd68": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08289248",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "Generic single-digit ASCII converter (cmp #9, add #0x30, else 0); no audio semantics, only used by HFP AT formatting",
+  "size": 12,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x0828bd9c": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08289248",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Generic integer-to-decimal-string formatter (udiv/mls by 10, reverse copy); general utility used by AT command code",
+  "size": 60,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x0828be3c": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"bt_hfp_alloc_connection\" @ 0x832dae3",
+   "source name hfp_channel_register__0828be3c.c",
+   "names.json: src/unassigned/cluster_08288000.S :: HFP channel registration helper: allocates a channel block (pool 8, 0x126 B via 0x082828F4), zeroes "
+  ],
+  "note": "hfp_channel_register / bt_hfp_alloc_connection: pool-allocates HFP channel (0x82828f4), zeroes it, logs '[HFP]'",
+  "size": 68,
+  "srcname": "hfp_channel_register__0828be3c.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a",
+   "T1b",
+   "T1c"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828be94": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"bt_hfp_free_connection\" @ 0x832dafb",
+   "source name hfp_channel_clear__0828be94.c",
+   "names.json: src/unassigned/cluster_08288000.S :: HFP channel clear helper: zeroes a 0x68-byte channel block (0x0828380C) and unlinks it through the H"
+  ],
+  "note": "hfp_channel_clear / bt_hfp_free_connection: zeroes HFP channel block via 0x828380c, logs '[HFP]'",
+  "size": 48,
+  "srcname": "hfp_channel_clear__0828be94.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a",
+   "T1b",
+   "T1c"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828c0f8": {
+  "class": "CONTROL",
+  "derivation": [
+   "names.json: src/unassigned/cluster_08288000.S :: Non-leaf function promoted asm-exact; identity not yet established. Calls/branches to 0x081FC2E4, 0x"
+  ],
+  "note": "HFP connection setup: repeated '[HFP]' logging, calls bt_hfp_util_alloc_channel 0x828bc80 and HFP helpers",
+  "size": 324,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1c"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828d694": {
+  "class": "CONTROL",
+  "derivation": [
+   "caller of T1 0x0828e2e8",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "A2DP helper: calls 0x828f1a8 then A2DP state/log fn 0x828e2e8 with 0xff; A2DP stream control path",
+  "size": 26,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828d6b4": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "note": "A2DP handler: '[A2DP]' logging via 0x81fc310, checks stream field +9==0x10, builds event via A2DP msg builder 0x828e3dc",
+  "size": 82,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828d71c": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"bt_a2dp_allocate_memory\" @ 0x832ddd8"
+  ],
+  "note": "4-byte branch thunk to 0x8291498 only; no body or strings to classify",
+  "size": 4,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x0828d720": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"bt_a2dp_allocate_memory\" @ 0x832ddd8"
+  ],
+  "note": "A2DP module core (15.7 KB extent): 'bt_a2dp_allocate_memory'/'[A2DP]' literals, calls alloc 0x828d724, remove-node 0x828d7dc and A2DP helpers throughout",
+  "size": 15748,
+  "srcname": "fn_0828d720__0828d720.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828d724": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"bt_a2dp_allocate_memory\" @ 0x832ddd8",
+   "names.json: src/unassigned/cluster_08288000.S :: Allocates A2DP stream memory from the A2DP pool and initialises the stream block; logs through the '"
+  ],
+  "note": "bt_a2dp_allocate_memory: pool-allocates A2DP stream block (0x82828f4), '[A2DP]' logging via 0x81fc310",
+  "size": 72,
+  "srcname": "fn_0828d724__0828d724.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a",
+   "T1c"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828d77c": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "note": "A2DP stream alloc wrapper: calls bt_a2dp_allocate_memory 0x828d724 plus field helpers 0x828f154/0x828f16c/0x828e328",
+  "size": 94,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828d7dc": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce",
+   "source name bt_a2dp_remove_a2dp_node__0828d7dc.c",
+   "names.json: src/unassigned/cluster_08288000.S :: Removes an A2DP stream node from the A2DP list and releases its resources (helper 0x0828298C)."
+  ],
+  "note": "bt_a2dp_remove_a2dp_node: '[A2DP]' logging, removes/releases A2DP stream node",
+  "size": 36,
+  "srcname": "bt_a2dp_remove_a2dp_node__0828d7dc.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a",
+   "T1b",
+   "T1c"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828d85c": {
+  "class": null,
+  "derivation": [
+   "verified-seed graph: 3/6 callees verified-AUDIO"
+  ],
+  "note": "4-byte branch thunk; graph tie only, no body to classify.",
+  "size": 4,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T3"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x0828d860": {
+  "class": "CONTROL",
+  "derivation": [
+   "caller of T1 0x0828e3a0",
+   "T2-pruned: 2/2 callees are T1"
+  ],
+  "note": "A2DP predicate: combines A2DP state helpers 0x828e364/0x828e3a0 into 0/1/0xff result for A2DP callers",
+  "size": 26,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828d87c": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "note": "A2DP signalling handler: '[A2DP]' logging, A2DP field accessors 0x82832d0/0x82832ec, calls alloc path 0x828d77c",
+  "size": 60,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828d8c8": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "note": "A2DP signalling handler: '[A2DP]' logging, field accessors, calls A2DP helpers 0x828f14e/0x828f5a4",
+  "size": 110,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828dad4": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce",
+   "names.json: src/unassigned/cluster_08288000.S :: Non-leaf function promoted asm-exact; identity not yet established. Calls/branches to 0x081FC310, 0x"
+  ],
+  "note": "A2DP/AVDTP handler: '[A2DP]' logging via 0x81fc310, calls AVDTP helpers 0x828f2d0/0x828f584/0x828f258",
+  "size": 94,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a",
+   "T1c"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828db40": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce",
+   "names.json: src/unassigned/cluster_08288000.S :: Non-leaf function promoted asm-exact; identity not yet established. Calls/branches to 0x081FC310, 0x"
+  ],
+  "note": "A2DP/AVDTP handler: '[A2DP]' logging, calls 0x828d8c8 and AVDTP helpers 0x828f2d0/0x828f63c",
+  "size": 150,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a",
+   "T1c"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828dbe8": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce",
+   "names.json: src/unassigned/cluster_08288000.S :: Non-leaf function promoted asm-exact; identity not yet established. Calls/branches to 0x081FC310, 0x"
+  ],
+  "note": "A2DP/AVDTP handler: '[A2DP]' logging, field accessors, calls AVDTP helper 0x828f65c",
+  "size": 78,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a",
+   "T1c"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828dc48": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "note": "A2DP/AVDTP handler: '[A2DP]' logging, field accessors, calls helper 0x828f67c",
+  "size": 84,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828dce0": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "note": "A2DP/AVDTP handler: '[A2DP]' logging, calls AVDTP helpers 0x828f146/0x828f2d0/0x828f75c",
+  "size": 118,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828dd64": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "note": "A2DP/AVDTP handler: '[A2DP]' logging, calls AVDTP helpers 0x828f146/0x828f75c",
+  "size": 110,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828de10": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "note": "A2DP handler (766 B): '[A2DP]' logging, dispatches to A2DP handlers incl. 0x828db40, helper 0x828f75c",
+  "size": 766,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828e124": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "note": "A2DP handler: repeated '[A2DP]' logging, calls A2DP msg builder 0x828e428 and helper 0x828f208",
+  "size": 334,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828e2a0": {
+  "class": "CONTROL",
+  "derivation": [
+   "caller of T1 0x0828d724",
+   "T2-pruned: 2/2 callees are T1"
+  ],
+  "note": "A2DP alloc/remove dispatcher: mode 1 calls bt_a2dp_allocate_memory 0x828d724, mode 2 calls bt_a2dp_remove_a2dp_node 0x828d7dc",
+  "size": 56,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828e2e8": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "note": "A2DP state/log helper in '[A2DP]' cluster, called by A2DP fns 0x828d77c/0x828d694; logs via 0x81fc2e4",
+  "size": 48,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828e328": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "note": "A2DP helper in '[A2DP]' cluster called by alloc path 0x828d77c; logs via 0x81fc2e4",
+  "size": 30,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828e358": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x0828d87c",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "A2DP global-flag byte getter (ldr literal -> ldrb), called only by A2DP fns 0x828d87c/0x828d694 chain",
+  "size": 6,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828e364": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "note": "A2DP state helper ('[A2DP]' literal, log 0x81fc2e4), combined by A2DP predicate 0x828d860",
+  "size": 38,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828e3a0": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "note": "A2DP state helper ('[A2DP]' literal, log 0x81fc2e4), combined by A2DP predicate 0x828d860",
+  "size": 38,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828e3dc": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x0828d6b4",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "A2DP event-message builder: 0x1c-byte struct, type selected by stream field +0x9e, sent via 0x8309de0/0x8283fe4; called by A2DP 0x828d6b4",
+  "size": 64,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828e428": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x0828e124",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "A2DP event-message builder: builds 0x24-byte struct and sends via 0x8309de0/0x8284044; called by A2DP 0x828e124",
+  "size": 46,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828e460": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "note": "A2DP lookup/state fn: '[A2DP]' logging via 0x81fc33c, list search 0x827a440, AVDTP helper 0x828f28c, reads stream fields +0x28/+0x29/+0x89",
+  "size": 86,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828e4c8": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "note": "A2DP lookup helper: '[A2DP]' logging via 0x81fc33c, list search 0x827a440 with key 0x19",
+  "size": 40,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828e4fc": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "note": "A2DP handler: '[A2DP]' logging via 0x81fc33c, list search 0x827a440, sends event via 0x827c944/0x8309de0",
+  "size": 172,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828f146": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x0828dce0",
+   "T2-pruned: 2/2 callers are T1"
+  ],
+  "note": "A2DP/AVDTP stream-field getter: returns field +0x2c >> 4 of stream struct; called by AVDTP handlers 0x828dce0/0x828dd64",
+  "size": 8,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828f14e": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x0828d8c8",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "A2DP/AVDTP stream-field getter: returns byte +0x29 of stream struct; called by A2DP 0x828d8c8",
+  "size": 6,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828f154": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x0828d77c",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "A2DP state init: memsets 0x10-byte A2DP global via 0x82665c0 and stores value at +4; called by alloc path 0x828d77c",
+  "size": 20,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828f16c": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x0828d77c",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "A2DP global setter: stores halfword at A2DP global +8; called by alloc path 0x828d77c",
+  "size": 6,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828f1a8": {
+  "class": "CONTROL",
+  "derivation": [
+   "verified-seed graph: 1/1 callers verified-AUDIO"
+  ],
+  "note": "Own literal strings \"[AVDTP]\" and \"bt_avdtp_deregister_sep\"; AVDTP stream-endpoint deregistration, called by verified A2DP record 0x0828d694. Coordinator-verified (capstone + string resolution).",
+  "size": 80,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T3"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828f208": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x0828e124",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "AVDTP signalling helper: '[AVDTP]' literal, log via 0x81fc310; called by A2DP 0x828e124",
+  "size": 62,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828f258": {
+  "class": "CONTROL",
+  "derivation": [
+   "caller of T1 0x081fc310",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "AVDTP signalling helper: '[AVDTP]' literal, log via 0x81fc310, calls 0x8279f7c; called by A2DP 0x828dad4",
+  "size": 38,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828f28c": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x0828e460",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "AVDTP helper: '[AVDTP]' literal, calls 0x8282c98 twice, log via 0x81fc310; called by A2DP 0x828e460",
+  "size": 60,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828f2d0": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x0828dce0",
+   "T2-pruned: 3/4 callers are T1"
+  ],
+  "note": "AVDTP log/state wrapper ('[AVDTP]' literal, 0x81fc310) called by AVDTP handlers 0x828dad4/0x828db40/0x828dce0",
+  "size": 52,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828f584": {
+  "class": "CONTROL",
+  "derivation": [
+   "caller of T1 0x0828e7c0",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "A2DP helper wrapper: calls T1 A2DP fn 0x828e7c0 and shared helper 0x828f420; called by AVDTP handler 0x828dad4",
+  "size": 32,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828f5a4": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x0828d8c8",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "A2DP stream-struct field initialiser: sets +0x24 self-ptr, +0x29=1, +0x2a=3, +0x2d, tail-calls 0x828f420; called by A2DP 0x828d8c8",
+  "size": 22,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828f5bc": {
+  "class": "CONTROL",
+  "derivation": [
+   "verified-seed graph: 2/4 callees verified-AUDIO"
+  ],
+  "note": "Own literal string \"[AVDTP]\"; calls AVDTP cluster bodies (0x0828f5a4 et al.). Coordinator-verified.",
+  "size": 116,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T3"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828f63c": {
+  "class": "CONTROL",
+  "derivation": [
+   "caller of T1 0x0828e7c0",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "A2DP helper wrapper: calls T1 A2DP fn 0x828e7c0 and 0x828f420; called by AVDTP handler 0x828db40",
+  "size": 32,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0828f65c": {
+  "class": "CONTROL",
+  "derivation": [
+   "caller of T1 0x0828e7c0",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "A2DP helper wrapper: calls T1 A2DP fn 0x828e7c0 and 0x828f420; called by AVDTP handler 0x828dbe8",
+  "size": 30,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x082972f6": {
+  "class": null,
+  "derivation": [
+   "caller of T1 0x081cb184",
+   "T2-pruned: 1/2 callees are T1"
+  ],
+  "note": "Opaque accessor: calls 0x82e67e8 twice around 0x81cb184 and stores a byte via arg pointer; only tie is T2 via generic callee 0x81cb184, callee identity unknown",
+  "size": 22,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x0829730c": {
+  "class": null,
+  "derivation": [
+   "caller of T1 0x081cb184",
+   "T2-pruned: 1/2 callees are T1"
+  ],
+  "note": "Opaque accessor: same pattern as 0x82972f6 with callee 0x82e67f0; no strings/fields settle an audio role",
+  "size": 22,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x0829735c": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x082337e4",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "BTIF-tagged register/init fn: stores pointer to global 0x142419FC, sets flag 0x14241A00, zeroes a global struct, sends msg 0x24000015; no audio-specific semantics visible",
+  "size": 86,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x082973d0": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x082337e4",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Companion clear fn for 0x829735c: clears globals 0x14241A00/0x142419FC, calls 0x82967a4/0x82969e8, returns 0x24000010; audio role not settled",
+  "size": 36,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x082ade88": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x082adf1c",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "clear_table_bytes: generic table zeroing via memset 0x82665c0 loops; audio tie is only its caller 0x82adf1c",
+  "size": 124,
+  "srcname": "clear_table_bytes__082ade88.rs",
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082adf1c": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"src/DM2L/HCI_VCMD_VEVT/DM2L_HciAudioVCmd.c\" @ 0x832f97a"
+  ],
+  "note": "HCI audio vendor-command handler: own literal 'src/DM2L/HCI_VCMD_VEVT/DM2L_HciAudioVCmd.c', clears audio-vcmd state/table, tail-calls 0x8309ab0, conditional MMIO-byte copy 0x4025B98",
+  "size": 70,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x082afe70": {
+  "class": null,
+  "derivation": [
+   "source name shift_words_left__082afe70.rs"
+  ],
+  "note": "shift_words_left: generic in-place word-array bit-shift (lsl/lsr/orr by r2 over r1 bytes); name and body are data-agnostic, no audio semantics",
+  "size": 86,
+  "srcname": "shift_words_left__082afe70.rs",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1b"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082b2a7c": {
+  "class": null,
+  "derivation": [
+   "caller of T1 0x082d1942",
+   "T2-pruned: 1/1 callees are T1"
+  ],
+  "note": "6-byte getter returning constant global address 0x14242BF4; no fields/strings, only T2 tie as caller of SCO fn 0x82d1942",
+  "size": 6,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x082d193c": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x082d1942",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Generic single-word dereference helper (return *(uint32_t*)ptr); no offset, string or audio semantics, only called by 0x82d1942",
+  "size": 6,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082d1942": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"[SCO] Ignore DM2L recv IF_SCO_REMOVE due to eSCO already remove\" @ 0x8330dd4"
+  ],
+  "note": "SCO/eSCO remove handler: matches link fields +4/+8, clears them, calls 0x82d193c field load and 0x8309d20; '[SCO] Ignore DM2L recv IF_SCO_REMOVE...' semantics",
+  "size": 72,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x082d447c": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"[SCO] Ignore DM2L recv IF_SCO_REMOVE due to eSCO already remove\" @ 0x8330dd4"
+  ],
+  "note": "General DM2L AWS peer-link message dispatcher (src/DM2L/DM2L_Aws.c, ~44 message-type cases via TBH switch); the '[SCO]...' string is one log line in one branch, not the function's identity",
+  "size": 1018,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082d50d8": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"$$[A2DP] default_bt_a2dp_sink_vendor_frame_size_parser, left empty\" @ 0x8330eba"
+  ],
+  "note": "Generic 0x14-byte message-struct builder from per-index table at 0x4025B98 (idx*0x1B4+1403); A2DP frame-parser string is a shared literal-pool lead only, body shows no codec/frame work",
+  "size": 64,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x082d5528": {
+  "class": "CODEC",
+  "derivation": [
+   "literal pool -> audio string \"$$[A2DP] default_bt_a2dp_sink_vendor_frame_size_parser, left empty\" @ 0x8330eba",
+   "source name default_bt_a2dp_sink_vendor_frame_size_parser__082d5528.c",
+   "names.json: src/bt/lc/lc_082d.S :: Default (empty) A2DP sink vendor frame-size parser: logs '$$[A2DP] default_bt_a2dp_sink_vendor_frame"
+  ],
+  "note": "default_bt_a2dp_sink_vendor_frame_size_parser: named empty A2DP sink vendor frame-size parser, logs '$$[A2DP] default_bt_a2dp_sink_vendor_frame_size_parser, left empty'",
+  "size": 26,
+  "srcname": "default_bt_a2dp_sink_vendor_frame_size_parser__082d5528.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a",
+   "T1b",
+   "T1c"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x082d5550": {
+  "class": "CODEC",
+  "derivation": [
+   "literal pool -> audio string \"$$[A2DP] default_bt_a2dp_sink_vendor_audio_payload_parser, left empty\" @ 0x8330f1a",
+   "names.json: src/bt/lc/lc_082d.S :: Default (empty) A2DP sink vendor audio-payload parser: logs '$$[A2DP] default_bt_a2dp_sink_vendor_au"
+  ],
+  "note": "Default empty A2DP sink vendor audio-payload parser: logs '$$[A2DP] default_bt_a2dp_sink_vendor_audio_payload_parser, left empty'; A2DP sink payload/frame parsing stub",
+  "size": 26,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a",
+   "T1c"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x082e1a98": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x082e4274",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "LC link-state helper on global 0x142464E0: byte compares and a 5-byte memcpy via veneer 0x08309de0; called by LC dispatcher 0x082e4274, no audio data or audio config touched.",
+  "size": 152,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082e1b38": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x082e4274",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "Iterates LC link structs (stride 0x78 at 0x40280EA), matches state-6 entries and builds 5-byte payloads with memcpy/memcmp veneers; LC link control, not audio.",
+  "size": 214,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082e241c": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"[Debug] pCmd->TxHDTMode:%d TxAdvanceMode:%d\" @ 0x83315e8"
+  ],
+  "note": "Own assert string is src/LC/LC_LE_ReqCmd.c; allocs/frees LE link entries in the 0x4026C30 stride-0x78 table. The TxHDTMode string is a literal-pool neighbour, not referenced by this body.",
+  "size": 212,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082e2fc8": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"[Debug] pCmd->TxHDTMode:%d TxAdvanceMode:%d\" @ 0x83315e8"
+  ],
+  "note": "4-byte no-op stub: returns r0 unchanged.",
+  "size": 4,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082e3fd8": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"[Debug] pCmd->TxHDTMode:%d TxAdvanceMode:%d\" @ 0x83315e8"
+  ],
+  "note": "LC link-entry alloc/free in the stride-0x78 table at 0x4026C30 via veneers 0x08309cf0/0x08309fd0; link control only.",
+  "size": 122,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082e405c": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"[Debug] pCmd->TxHDTMode:%d TxAdvanceMode:%d\" @ 0x83315e8"
+  ],
+  "note": "Invalid census record: recorded size 153646 spans unrelated code; no coherent function exists at this entry.",
+  "size": 153646,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082e41b4": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"[Debug] pCmd->TxHDTMode:%d TxAdvanceMode:%d\" @ 0x83315e8"
+  ],
+  "note": "LC per-link timing-field computation on the 0x4026C30 table (stride 0x170): reads/writes link-struct halfwords only.",
+  "size": 50,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082e420c": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"[Debug] pCmd->TxHDTMode:%d TxAdvanceMode:%d\" @ 0x83315e8"
+  ],
+  "note": "LC per-link ratio computation over link-struct fields (table 0x4026C30, stride 0x24C) plus a trace-log call to 0x081fd344; no audio op.",
+  "size": 92,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082e4274": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"[Debug] pCmd->TxHDTMode:%d TxAdvanceMode:%d\" @ 0x83315e8"
+  ],
+  "note": "LC link dispatcher: clears link fields +24/+25 and calls LC helpers 0x082e1a98/0x082e1b38 and a log veneer; the TxHDTMode string is not used by this body.",
+  "size": 62,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082e42bc": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"[Debug] pCmd->TxHDTMode:%d TxAdvanceMode:%d\" @ 0x83315e8"
+  ],
+  "note": "4-byte no-op stub: returns r0 unchanged.",
+  "size": 4,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082e4570": {
+  "class": null,
+  "derivation": [
+   "caller of T1 0x081fd344",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "LC link-parameter/timing computation: 0x4E2-scaled interval math and struct field copies between link descriptors, with trace logs 0x060D2171/0x060D21D0 via 0x081fd344; its T2 tie is only that shared trace-log callee, and no audio data or audio config is touched.",
+  "size": 322,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082e4a40": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"[Debug] pCmd->TxHDTMode:%d TxAdvanceMode:%d\" @ 0x83315e8"
+  ],
+  "note": "10-byte LC link-struct pointer accessor (self-offset halfword load); no audio op.",
+  "size": 10,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082e4da4": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"[Debug] pCmd->TxHDTMode:%d TxAdvanceMode:%d\" @ 0x83315e8"
+  ],
+  "note": "6-byte memcpy helper copying an LC link-struct field via veneer 0x08309de0; link data only.",
+  "size": 38,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082e52f0": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"[Debug] pCmd->TxHDTMode:%d TxAdvanceMode:%d\" @ 0x83315e8"
+  ],
+  "note": "Tiny LC accessor deriving constants 13/7 from a link-struct halfword; no audio op.",
+  "size": 12,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082e5930": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"[Debug] pCmd->TxHDTMode:%d TxAdvanceMode:%d\" @ 0x83315e8"
+  ],
+  "note": "LC packet command handler: its debug prints are '[Debug] PacketType:%x', 'PacketDataRate:%d' and the TxHDTMode line, and it programs baseband link registers (0xB0010000+1668/1802/1803) from command fields; link-mode control, no voice/audio data or config.",
+  "size": 426,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082e5fe8": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"[pikachu_lib_vern][Build/leaudio_emp]2026/06/11 11:51:26\" @ 0x83316cf"
+  ],
+  "note": "Pikachu LC library housekeeping: state check plus trace log 0x060D2B06 via 0x081fd344; its only string is the leaudio_emp build banner, log-only.",
+  "size": 80,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082e67e8": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"[pikachu_lib_vern][Build/leaudio_emp]2026/06/11 11:51:26\" @ 0x83316cf"
+  ],
+  "note": "Returns a pointer to the pikachu_lib version banner string (leaudio_emp build date); version-string getter, not audio processing.",
+  "size": 4,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082e67f0": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"[pikachu_lib_vern]commit aac184d7ac3169fe727d56ca7ba868a19e90dc95\" @ 0x8331708"
+  ],
+  "note": "Returns a pointer to the pikachu_lib commit string; version-string getter.",
+  "size": 4,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x082f7d78": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x082ff52c",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "NVDM audio-config item 0xE1E5 read/validate helper (9-byte buffer, checksum via 0x082357e8) used by audio config loader 0x082ff52c.",
+  "size": 54,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x082f7db4": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x082ff52c",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "Reads NVDM item 0xE1E5 via 0x082357ec/0x082357e4, validates fields and logs status via 0x08235958; part of the audio-config load path of 0x082ff52c.",
+  "size": 104,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x082f7e20": {
+  "class": null,
+  "derivation": [
+   "verified-seed graph: 1/1 callers verified-AUDIO"
+  ],
+  "note": "Sole tie is one verified caller (0x082fcbe4); no strings, callees unestablished. Not forced.",
+  "size": 152,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T3"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x082f85f8": {
+  "class": "OUTPUT",
+  "derivation": [
+   "callee of T1 0x082f87ec",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Vivid passthrough sub-handler: switch dispatcher (tbb) invoked by audio_hw_vivid_PT_handler 0x082f87ec, builds a 0x1E0-byte frame for the passthrough path.",
+  "size": 86,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x082f87ec": {
+  "class": "OUTPUT",
+  "derivation": [
+   "literal pool -> audio string \"[HW Vivid Passthru] audio_hw_vivid_PT_handler(%d)(%d)\" @ 0x83373dc"
+  ],
+  "note": "Logs '[HW Vivid Passthru] audio_hw_vivid_PT_handler(%d)(%d)' and issues DSP commands via 0x081d9428 (opcodes 0xE00/0x2E02/0x2E03/0xE01), calling sub-handler 0x082f85f8; HW vivid playback passthrough.",
+  "size": 200,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x082f91cc": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x082ff52c",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "28-byte helper whose only observable operations are a call to veneer 0x08309760 with arg 1 and log-argument setup; role in caller 0x082ff52c not settled by its body.",
+  "size": 28,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x082f9308": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x082ff52c",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Reads shared state word at 0x14247318, calls veneer 0x08309760(1) and logs ID 0x06095297; semantics not settled by its body.",
+  "size": 44,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x082f933c": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x082ff52c",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "18-byte getter returning *(0x14247318); no audio-specific operation visible.",
+  "size": 18,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x082fbd28": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x082ff52c",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Reads audio-subsystem register block 0xA2000000/0xA2010000 status bits, logs via audio-module IDs 0x06095841/0x06097A99 and returns HW state flags that config loader 0x082ff52c stores at +0xA4.",
+  "size": 136,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x082fbf0c": {
+  "class": "DSP-IPC",
+  "derivation": [
+   "caller of T1 0x081d9428",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Loads NVDM config item 0xE1E8 (0x1E0-byte buffer via 0x081d96b0) and forwards it to the DSP with command 0xD33 via 0x081d9428.",
+  "size": 154,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x082fbfb0": {
+  "class": "ANC-MIC",
+  "derivation": [
+   "caller of T1 0x081d9428",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Validates the four ANC parameter sets in RAM table 0x142472DE (filled by 0x082fc8c0), computes per-channel gains via 0x082f83e0 and dispatches them to the DSP (log 0x08235900 + command 0xD33 via 0x081d9428).",
+  "size": 458,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x082fc6d0": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"audio_anc_control_set_ramp_capability_into_flash\" @ 0x833813f"
+  ],
+  "note": "audio_anc_control_set_ramp_capability_into_flash: packs four ANC ramp parameter sets (gain halfword + 3 bytes each, bitmask-selected) into NVDM item 0xE1E1 via 0x082357e8.",
+  "size": 486,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x082fc8c0": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"audio_anc_control_get_ramp_capability_from_flash\" @ 0x8338170"
+  ],
+  "note": "audio_anc_control_get_ramp_capability_from_flash: reads NVDM item 0xE1E1 via 0x082357e4 and unpacks the four ANC ramp sets into RAM table 0x142472DE with per-set log lines via 0x08235900.",
+  "size": 392,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x082fcbe4": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x082ff52c",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "Audio-config query helper for 0x082ff52c: calls config getter 0x082f7e20 with modes 1 and 9 and fills shared output block 0x142470A4+396..420.",
+  "size": 78,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x082fdc7c": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"SIDETONE_ON\" @ 0x833762a"
+  ],
+  "note": "Text command dispatcher (sscanf '%*[^,],%hu,%hu,%lu', tokens 'TYPE_ENABLE,' and 'SIDETONE_ON') dispatching to audio handlers incl. vivid passthrough 0x082f87ec and ANC ramp set 0x082fc6d0; audio feature control plane incl. sidetone.",
+  "size": 6320,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x082ff52c": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"!AB1562ab1565Ab1568WidebandANC!.\" @ 0x83381c1",
+   "names.json: src/bt/lc/lc_082f.S :: Non-leaf function promoted asm-exact; identity not yet established. Calls/branches to 0x081D9428, 0x"
+  ],
+  "note": "Audio config loader/dump: NVDM reads/writes, calls ANC ramp get-from-flash 0x082fc8c0, E1E5 helpers 0x082f7d78/0x082f7db4 and 0x082fcbe4, and logs the full ANC parameter sets; literal pool holds the WidebandANC marker string.",
+  "size": 1576,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a",
+   "T1c"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08308e00": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x0826b8ac",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "10-byte long-branch veneer loading target 0x040031E7 into r12; target identity not established, T2 caller tie alone does not settle it.",
+  "size": 10,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x08308e20": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x082327bc",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "10-byte long-branch veneer to 0x142031D5; target identity not established.",
+  "size": 10,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x08308e60": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x082337e4",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "10-byte long-branch veneer to 0x14204F85; target identity not established.",
+  "size": 10,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x08308f80": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "10-byte long-branch veneer to 0x14200C89; target identity not established.",
+  "size": 10,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x08309870": {
+  "class": "DSP-IPC",
+  "derivation": [
+   "ccni_send flash veneer (boundary doc)"
+  ],
+  "note": "ccni_send flash veneer, proven in dsp-emu/docs/cm4-dsp-boundary-cm4side.md (T1d); CM4-to-DSP mailbox send entry.",
+  "size": 10,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1d"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08309ab0": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x082adf1c",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "10-byte long-branch veneer to 0x04005589; target identity not established.",
+  "size": 10,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x08309b00": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08239884",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "10-byte long-branch veneer to 0x1420539D; target identity not established.",
+  "size": 10,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x08309c60": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x082e405c",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "10-byte long-branch veneer to 0x0401E8D5; target identity not established (its recorded caller 0x082e405c is itself an invalid span).",
+  "size": 10,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x08309d20": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x082d1942",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "10-byte long-branch veneer to 0x040033C9; target identity not established.",
+  "size": 10,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x08309dc0": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "10-byte long-branch veneer to 0x14201E9D; target identity not established.",
+  "size": 10,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x08309f90": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x082337e4",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "10-byte long-branch veneer to 0x1420309D; target identity not established.",
+  "size": 10,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x08309fd0": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x082e241c",
+   "T2-pruned: 2/3 callers are T1"
+  ],
+  "note": "10-byte long-branch veneer to 0x0401EE01, shared by LC link code; target identity not established.",
+  "size": 10,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x0830a370": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x082e5fe8",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "10-byte long-branch veneer to 0x040225F9 returning a struct pointer for LC caller 0x082e5fe8; target identity not established.",
+  "size": 10,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x0830f7b0": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "note": "Not a function: address lies inside the A2DP/HFP string-name table region; the bytes decode as string data (converted body shows uninitialised-register garbage), and '[A2DP]' at 0x830F7CE is data, not a literal-pool reference.",
+  "size": 14,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x0830f7be": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "note": "Not a function: same string-table region as 0x0830f7b0; disassembly is string bytes, no prologue or coherent control flow.",
+  "size": 30,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x0830f7d4": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "note": "Not a function: same A2DP string-table region; bytes are table data.",
+  "size": 62,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x0830f7dc": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "note": "Not a function: same A2DP string-table region; bytes are table data.",
+  "size": 14,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x0830f7e2": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "note": "Not a function: same A2DP string-table region; bytes are table data.",
+  "size": 48,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x0830f7ea": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "note": "Not a function: same A2DP string-table region; bytes are table data.",
+  "size": 30,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x08310bae": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"BT_HFP_BRSF_FEATURES_IND\" @ 0x8310acf"
+  ],
+  "note": "Not a function: address lies inside the HFP indication-name string table (BT_HFP_* names around 0x83109FA-0x8310CEC); disassembly is string bytes.",
+  "size": 40,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x08310bbe": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"BT_HFP_BRSF_FEATURES_IND\" @ 0x8310acf"
+  ],
+  "note": "Not a function: same HFP name-table region; disassembly is string bytes (INCOMING, HELD_ACTIVE, BT_HFP_AUDIO_CONNECT_IND etc. are data).",
+  "size": 278,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x08310bd6": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"BT_HFP_BRSF_FEATURES_IND\" @ 0x8310acf"
+  ],
+  "note": "Not a function: same HFP name-table region; disassembly is string bytes.",
+  "size": 220,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x08310c04": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"BT_HFP_BRSF_FEATURES_IND\" @ 0x8310acf"
+  ],
+  "note": "Not a function: address is mid-string-table in the HFP name region; bytes are table data.",
+  "size": 346,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x08310cb2": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"BT_HFP_HF_INDICATORS_ENABLE_IND\" @ 0x8310cec"
+  ],
+  "note": "Not a function: same HFP name-table region (BT_HFP_HF_INDICATORS_ENABLE_IND is data at 0x8310CEC); bytes are table data.",
+  "size": 172,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x0834460e": {
+  "class": null,
+  "derivation": [
+   "source name ring_buffer_advance_count__0834460e.rs"
+  ],
+  "note": "Generic ring-buffer advance/pop helper (source name ring_buffer_advance_count): byte-indexed circular queue with 32 slots, copies one word out; no audio-specific data or configuration.",
+  "size": 58,
+  "srcname": "ring_buffer_advance_count__0834460e.rs",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1b"
+  ],
+  "verdict": "NOT-AUDIO"
+ },
+ "0x08353340": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"src/LC/tsvr/frame/LC_Esco.c\" @ 0x8330fdf"
+  ],
+  "note": "Generic two-pointer struct manipulation in the LC tsvr frame layer (calls 0x0836240c and 0x0834714c on fields +80/+84); the LC_Esco.c string is a file-level lead only and the body shows no audio-specific operation.",
+  "size": 54,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x083557c0": {
+  "class": null,
+  "derivation": [
+   "literal pool -> audio string \"src/LC/tsvr/frame/LC_Esco.c\" @ 0x8330fdf"
+  ],
+  "note": "LC_Esco.c frame-descriptor helper: increments halfword counters in a link descriptor and asserts via the LC_Esco.c string; no voice data or audio configuration operation is visible in its body.",
+  "size": 94,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x08355acc": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08355af0",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "36-byte predicate reading eSCO link-descriptor bytes (offsets +10, +4, +12) and returning 0x60 or 0 for caller 0x08355af0; too small and generic to settle a class on its own.",
+  "size": 36,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x08355af0": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"src/LC/tsvr/frame/LC_Esco.c\" @ 0x8330fdf"
+  ],
+  "note": "LC_Esco.c eSCO link setup: programs baseband registers 0xB0010000+0x184/0x1A0, drives frame helpers 0x08363344/0x0835e14c and selects the voice-link frame interval via 0x08355acc/0x083557c0; configuration of the eSCO voice link.",
+  "size": 188,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x08355bcc": {
+  "class": null,
+  "derivation": [
+   "callee of T1 0x08355bf4",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "Memset-style clear of a 0x34-byte static buffer at 0x402447C via 0x08366578 plus field reads; no audio-specific operation in its own body.",
+  "size": 36,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "UNCLASSIFIED"
+ },
+ "0x08355bf4": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"src/LC/tsvr/frame/LC_Esco.c\" @ 0x8330fdf"
+  ],
+  "note": "LC_Esco.c eSCO setup: programs baseband registers via 0x0835e598/0x0835e884 from the link descriptor (+0x48) and dispatches via 0x08366168; eSCO voice-link configuration.",
+  "size": 152,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0835df20": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"src/LC/tsvr/frame/LC_AwsEsco.c\" @ 0x833115c"
+  ],
+  "note": "LC_AwsEsco.c AWS eSCO setup: same baseband-programming pattern via 0x0835e598/0x0835e52c from the link descriptor; eSCO voice-link configuration for the AWS relay link.",
+  "size": 184,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x083637c4": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x083639ac",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "LC_AudioCtl helper: computes an audio-interface timing value from baseband register 0xB0010000+1324 and link field +16 for caller 0x083639ac.",
+  "size": 46,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x083637f8": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x083639ac",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "note": "LC_AudioCtl helper: computes an audio-interface timing value from baseband register 0xB0010000+1356 and link field +16 for caller 0x083639ac.",
+  "size": 46,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x0836382c": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x083639ac",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "LC_AudioCtl: programs audio-interface period registers 1328/1332 ((field22-1)*0x4E2, +0xC8) at 0xB0010000 and pulses control registers 1368/1372/1416.",
+  "size": 170,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x083638dc": {
+  "class": "CONTROL",
+  "derivation": [
+   "callee of T1 0x083639ac",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "note": "LC_AudioCtl: pulses control registers 1416/1392 at 0xB0010000 and programs period registers 1360/1364 with (field22-1)*0x4E2-0x270.",
+  "size": 202,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ],
+  "verdict": "AUDIO"
+ },
+ "0x083639ac": {
+  "class": "CONTROL",
+  "derivation": [
+   "literal pool -> audio string \"src/LC/LC_AudioCtl.c\" @ 0x8331676"
+  ],
+  "note": "src/LC/LC_AudioCtl.c: programs the BT audio-interface registers 0xB0010000+1304..1416 (timing and control fields taken from link struct +4/+16/+22/+28) and calls the 0x083637/0x083638 helpers; audio control plane.",
+  "size": 298,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ],
+  "verdict": "AUDIO"
+ }
+}
