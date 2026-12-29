@@ -1,0 +1,162 @@
+{
+ "0x08258c5c": {
+  "census_row": true,
+  "source": "src/rust/fn_08258c5c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 104 comparable, 0 failures, blocks 3/3, C candidate .text 68 B -> Rust candidate .text 80 B; port holds the standing exactly (baseline 104 comparable, 0 failures, blocks 3/3); entry symbol fn_08258c5c; source is the Rust port of the IJ2 readability rewrite"
+ },
+ "0x0825ef5c": {
+  "census_row": true,
+  "source": "src/rust/update_cached_byte_if_changed__0825ef5c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 113 comparable, 0 failures, blocks 4/4, C candidate .text 48 B -> Rust candidate .text 52 B; port holds the standing exactly (baseline 113 comparable, 0 failures, blocks 4/4); entry symbol update_cached_byte_if_changed__0825ef5c; source is the Rust port of the IJ4 readability rewrite"
+ },
+ "0x08262a68": {
+  "census_row": true,
+  "source": "src/rust/fn_08262a68.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 80 comparable, 0 failures, blocks 4/4, C candidate .text 68 B -> Rust candidate .text 60 B; port holds the standing exactly (baseline 80 comparable, 0 failures, blocks 4/4); entry symbol fn_08262a68; source is the Rust port of the IJ4 readability rewrite"
+ },
+ "0x08262d04": {
+  "census_row": true,
+  "source": "src/rust/fn_08262d04.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 8 comparable, 0 failures, blocks 12/12, C candidate .text 192 B -> Rust candidate .text 244 B; port holds the standing exactly (baseline 8 comparable, 0 failures, blocks 12/12); entry symbol fn_08262d04; source is the Rust port of the IJ2 readability rewrite"
+ },
+ "0x0826ef6c": {
+  "census_row": true,
+  "source": "src/rust/fn_0826ef6c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 45 comparable, 0 failures, blocks 7/7, C candidate .text 160 B -> Rust candidate .text 216 B; port holds the standing exactly (baseline 45 comparable, 0 failures, blocks 7/7); entry symbol fn_0826ef6c; source is the Rust port of the IJ2 readability rewrite"
+ },
+ "0x0826f5b0": {
+  "census_row": true,
+  "source": "src/rust/fn_0826f5b0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 56 B -> Rust candidate .text 88 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol fn_0826f5b0; source is the Rust port of the IJ2 readability rewrite"
+ },
+ "0x08277cc4": {
+  "census_row": true,
+  "source": "src/rust/fn_08277cc4.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, C candidate .text 96 B -> Rust candidate .text 100 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1); entry symbol fn_08277cc4; source is the Rust port of the IJ3 readability rewrite"
+ },
+ "0x0827acc0": {
+  "census_row": true,
+  "source": "src/rust/fn_0827acc0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 58 comparable, 0 failures, blocks 8/8, C candidate .text 208 B -> Rust candidate .text 246 B; port holds the standing exactly (baseline 58 comparable, 0 failures, blocks 8/8); entry symbol fn_0827acc0; source is the Rust port of the IJ2 readability rewrite"
+ },
+ "0x0827eeb0": {
+  "census_row": true,
+  "source": "src/rust/fn_0827eeb0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, C candidate .text 176 B -> Rust candidate .text 202 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1); entry symbol fn_0827eeb0; source is the Rust port of the IJ2 readability rewrite"
+ },
+ "0x0828662c": {
+  "census_row": true,
+  "source": "src/rust/pack_two_fields_word__0828662c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, C candidate .text 44 B -> Rust candidate .text 50 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1); entry symbol pack_two_fields_word__0828662c; source is the Rust port of the IJ4 readability rewrite"
+ },
+ "0x08294bc0": {
+  "census_row": true,
+  "source": "src/rust/build_frame_record_dispatch__08294bc0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 1/1, C candidate .text 104 B -> Rust candidate .text 114 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 1/1); entry symbol build_frame_record_dispatch__08294bc0; source is the Rust port of the IJ4 readability rewrite"
+ },
+ "0x082969e8": {
+  "census_row": true,
+  "source": "src/rust/fn_082969e8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 5/5, C candidate .text 192 B -> Rust candidate .text 170 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 5/5); entry symbol fn_082969e8; source is the Rust port of the IJ2 readability rewrite"
+ },
+ "0x0829ed10": {
+  "census_row": true,
+  "source": "src/rust/fn_0829ed10.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 82 comparable, 0 failures, blocks 6/6, C candidate .text 108 B -> Rust candidate .text 128 B; port holds the standing exactly (baseline 82 comparable, 0 failures, blocks 6/6); entry symbol fn_0829ed10; source is the Rust port of the IJ4 readability rewrite"
+ },
+ "0x082a32d0": {
+  "census_row": true,
+  "source": "src/rust/fn_082a32d0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 3/3, C candidate .text 72 B -> Rust candidate .text 86 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 3/3); entry symbol fn_082a32d0; source is the Rust port of the IJ3 readability rewrite"
+ },
+ "0x082a5498": {
+  "census_row": true,
+  "source": "src/rust/fn_082a5498.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 105 comparable, 0 failures, blocks 8/8, C candidate .text 204 B -> Rust candidate .text 222 B; port holds the standing exactly (baseline 105 comparable, 0 failures, blocks 8/8); entry symbol fn_082a5498; source is the Rust port of the IJ3 readability rewrite"
+ },
+ "0x082a6a94": {
+  "census_row": true,
+  "source": "src/rust/fn_082a6a94.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 104 comparable, 0 failures, blocks 4/4, C candidate .text 104 B -> Rust candidate .text 98 B; port holds the standing exactly (baseline 104 comparable, 0 failures, blocks 4/4); entry symbol fn_082a6a94; source is the Rust port of the IJ4 readability rewrite"
+ },
+ "0x082a6ea4": {
+  "census_row": true,
+  "source": "src/rust/fn_082a6ea4.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 29 comparable, 0 failures, blocks 4/4, C candidate .text 84 B -> Rust candidate .text 90 B; port holds the standing exactly (baseline 29 comparable, 0 failures, blocks 4/4); entry symbol fn_082a6ea4; source is the Rust port of the IJ readability rewrite"
+ },
+ "0x082aeb40": {
+  "census_row": true,
+  "source": "src/rust/index_code_table_write.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 80 comparable, 0 failures, blocks 9/9, C candidate .text 28 B -> Rust candidate .text 36 B; port holds the standing exactly (baseline 80 comparable, 0 failures, blocks 9/9); entry symbol index_code_table_write; source is the Rust port of the IJ4 readability rewrite"
+ },
+ "0x082b5eee": {
+  "census_row": true,
+  "source": "src/rust/distribute_offsets_four_records.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 29 comparable, 0 failures, blocks 9/9, C candidate .text 74 B -> Rust candidate .text 72 B; port holds the standing exactly (baseline 29 comparable, 0 failures, blocks 9/9); entry symbol distribute_offsets_four_records; source is the Rust port of the IJ2 readability rewrite"
+ },
+ "0x082b8f64": {
+  "census_row": true,
+  "source": "src/rust/fn_082b8f64.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 21 comparable, 0 failures, blocks 1/1, C candidate .text 84 B -> Rust candidate .text 72 B; port holds the standing exactly (baseline 21 comparable, 0 failures, blocks 1/1); entry symbol fn_082b8f64; source is the Rust port of the IJ4 readability rewrite"
+ },
+ "0x082ce82c": {
+  "census_row": true,
+  "source": "src/rust/fn_082ce82c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 13/13, C candidate .text 280 B -> Rust candidate .text 288 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 13/13); entry symbol fn_082ce82c; source is the Rust port of the IJ readability rewrite"
+ },
+ "0x082d2250": {
+  "census_row": true,
+  "source": "src/rust/fn_082d2250.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 41 comparable, 0 failures, blocks 9/9, C candidate .text 132 B -> Rust candidate .text 150 B; port holds the standing exactly (baseline 41 comparable, 0 failures, blocks 9/9); entry symbol fn_082d2250; source is the Rust port of the IJ2 readability rewrite"
+ },
+ "0x082d4b00": {
+  "census_row": true,
+  "source": "src/rust/get_buffer_write_header__082d4b00.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 31 comparable, 0 failures, blocks 3/3, C candidate .text 34 B -> Rust candidate .text 34 B; port holds the standing exactly (baseline 31 comparable, 0 failures, blocks 3/3); entry symbol get_buffer_write_header__082d4b00; source is the Rust port of the IJ3 readability rewrite"
+ },
+ "0x082e4570": {
+  "census_row": true,
+  "source": "src/rust/fn_082e4570.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 8 comparable, 0 failures, blocks 6/6, C candidate .text 424 B -> Rust candidate .text 428 B; port holds the standing exactly (baseline 8 comparable, 0 failures, blocks 6/6); entry symbol fn_082e4570; source is the Rust port of the IJ readability rewrite"
+ },
+ "0x082e5e74": {
+  "census_row": true,
+  "source": "src/rust/fn_082e5e74.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 128 B -> Rust candidate .text 136 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_082e5e74; source is the Rust port of the IJ3 readability rewrite"
+ },
+ "0x082e6690": {
+  "census_row": true,
+  "source": "src/rust/copy_split_for_short_lengths__082e6690.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 29 comparable, 0 failures, blocks 4/4, C candidate .text 104 B -> Rust candidate .text 112 B; port holds the standing exactly (baseline 29 comparable, 0 failures, blocks 4/4); entry symbol copy_split_for_short_lengths__082e6690; source is the Rust port of the IJ readability rewrite"
+ },
+ "0x082fcedc": {
+  "census_row": true,
+  "source": "src/rust/alloc_five_word_table_slot__082fcedc.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 45 comparable, 0 failures, blocks 7/7, C candidate .text 80 B -> Rust candidate .text 96 B; port holds the standing exactly (baseline 45 comparable, 0 failures, blocks 7/7); entry symbol alloc_five_word_table_slot__082fcedc; source is the Rust port of the IJ readability rewrite"
+ },
+ "0x0833b188": {
+  "census_row": true,
+  "source": "src/rust/fn_0833b188.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 36 B -> Rust candidate .text 42 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_0833b188; source is the Rust port of the IJ2 readability rewrite"
+ },
+ "0x0835b94c": {
+  "census_row": true,
+  "source": "src/rust/register_value_two_slot_table__0835b94c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 47 comparable, 0 failures, blocks 9/9, C candidate .text 68 B -> Rust candidate .text 76 B; port holds the standing exactly (baseline 47 comparable, 0 failures, blocks 9/9); entry symbol register_value_two_slot_table__0835b94c; source is the Rust port of the IJ2 readability rewrite"
+ },
+ "0x0835f558": {
+  "census_row": true,
+  "source": "src/rust/fn_0835f558.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 29 comparable, 0 failures, blocks 4/4, C candidate .text 152 B -> Rust candidate .text 160 B; port holds the standing exactly (baseline 29 comparable, 0 failures, blocks 4/4); entry symbol fn_0835f558; source is the Rust port of the IJ3 readability rewrite"
+ },
+ "0x0836258c": {
+  "census_row": true,
+  "source": "src/rust/fn_0836258c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 3/3, C candidate .text 84 B -> Rust candidate .text 92 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 3/3); entry symbol fn_0836258c; source is the Rust port of the IJ4 readability rewrite"
+ },
+ "0x08365c28": {
+  "census_row": true,
+  "source": "src/rust/fn_08365c28.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 73 comparable, 0 failures, blocks 16/16, C candidate .text 228 B -> Rust candidate .text 210 B; port holds the standing exactly (baseline 73 comparable, 0 failures, blocks 16/16); entry symbol fn_08365c28; source is the Rust port of the IJ2 readability rewrite"
+ }
+}
