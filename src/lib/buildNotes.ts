@@ -211,7 +211,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
       {
         title: "From v1.8.0, and confirmed on real earbuds with it",
         items: [
-          "On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality. Dictation with the keyboard works in short pieces: after about 12 seconds it stops writing (#135).",
+          "On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality. Dictation with the keyboard works in short pieces: after about 12 seconds it stops writing, and Siri stops listening in the same way (#135).",
           "The volume of an Apple TV follows its remote and your swipes, and stays.",
         ],
       },
@@ -266,7 +266,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
       {
         title: "From v1.8.0, and confirmed on real earbuds with it",
         items: [
-          "On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality. Dictation with the keyboard works in short pieces: after about 12 seconds it stops writing (#135).",
+          "On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality. Dictation with the keyboard works in short pieces: after about 12 seconds it stops writing, and Siri stops listening in the same way (#135).",
           "The volume of an Apple TV follows its remote and your swipes, and stays.",
         ],
       },
@@ -318,7 +318,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
       {
         title: "From v1.8.0, and confirmed on real earbuds with it",
         items: [
-          "On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality. Dictation with the keyboard works in short pieces: after about 12 seconds it stops writing (#135).",
+          "On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality. Dictation with the keyboard works in short pieces: after about 12 seconds it stops writing, and Siri stops listening in the same way (#135).",
           "The volume of an Apple TV follows its remote and your swipes, and stays.",
         ],
       },
@@ -411,7 +411,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
         title: "New since v1.7.0, and confirmed on real earbuds",
         items: [
           "Recording on the iPhone: Messages, Voice Memos and Notes record from the first second, in call quality. With v1.7.0, Voice Memos recorded nothing and Messages only started after 5 seconds.",
-          "Dictation with the iPhone's keyboard works, for two owners after they had forgotten the earbuds on the iPhone and paired them again. With v1.7.0, no text appeared. It only works in short pieces, though: after about 12 seconds it stops writing, for both of them. For longer texts, put both earbuds in the case and use the iPhone's own microphone (#135).",
+          "Dictation with the iPhone's keyboard works, for two owners after they had forgotten the earbuds on the iPhone and paired them again. With v1.7.0, no text appeared. It only works in short pieces, though: after about 12 seconds it stops writing, for both of them, and Siri stops listening in the same way. The next try fails, the one after that works again. For longer texts, put both earbuds in the case and use the iPhone's own microphone (#135).",
           "Recording on a Mac: Voice Memos and Notes can record. For the one owner who tried it, that only worked every time after forgetting the earbuds on the Mac and pairing them again. Messages on a Mac still doesn't record.",
           "Apple TV: the volume follows the remote and your swipes, and it stays. With v1.7.0 an Apple TV always played at full volume. If you put one earbud in the case, the other one plays on, just as loud.",
           "Conversation Awareness: if you change it on the iPhone, Studio shows it.",
@@ -1654,7 +1654,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
   },
   "s505-505.190-icloud-tester": {
     notes:
-      "Test build with Apple iCloud Connect, ten 48 kHz chimes and the \"AirPods Pro\" name. It was withdrawn in v1.10.1 and is back to find more testers. It runs on five real pairs. The newest result, from an iPhone 15 and a MacBook (#65): both stay connected at the same time, and the sound moves to the one where you press play. The iPhone may say \"Unknown\" for the model and serial number. Head Gestures are the same as with the official firmware: the earbuds still send your head movement to the iPhone, but one owner says nodding stopped working with iOS 26. If the buds glitch after the update: forget them on every device, put both in the case with the lid open, hold the button until the light turns amber and then white, and pair again. If the iPhone popup stays away, turn on iOS Connect Popup under Controls and do the same reset. If a Mac doesn't find the earbuds, open Find My on the iPhone: that helped one owner. To go back, flash the Chimes + Name pack above: its firmware code is the official one.",
+      "Test build with Apple iCloud Connect, ten 48 kHz chimes and the \"AirPods Pro\" name. It was withdrawn in v1.10.1 and is back to find more testers. It runs on five real pairs. The newest result, from an iPhone 15 and a MacBook (#65): both stay connected at the same time, and the sound moves to the one where you press play. A second iPhone on another Apple Account of the same family works as well. The iPhone may say \"Unknown\" for the model and serial number. Head Gestures are the same as with the official firmware: the earbuds still send your head movement to the iPhone, but one owner says nodding stopped working with iOS 26. If the buds glitch after the update: forget them on every device, put both in the case with the lid open, hold the button until the light turns amber and then white, and pair again. If the iPhone popup stays away, turn on iOS Connect Popup under Controls and do the same reset. If a Mac doesn't find the earbuds, open Find My on the iPhone: that helped one owner. To go back, flash the Chimes + Name pack above: its firmware code is the official one.",
     features: [
       "Pro 2 V5.2 TB (S505) dual L+R",
       "Apple iCloud Connect (beta)",
