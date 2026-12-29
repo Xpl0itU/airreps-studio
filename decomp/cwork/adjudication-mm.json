@@ -1,0 +1,998 @@
+{
+ "0x081ca1ac": {
+  "census_row": true,
+  "source": "src/startup/startup_fn_081ca1ac.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 35 comparable, 0 failures, blocks 14/41 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x081ca424": {
+  "census_row": true,
+  "source": "src/startup/leaf_teq_itt_mov_bx__081ca424.c",
+  "form": "asm",
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task MM recipe-sensitivity re-certification): the standing candidate FAILS re-adjudication on the current standard route (fw_opt_driver, daemon chain, gcc13@-Os): FAIL, 1 comparable, 34 failures, blocks 1/1; first failure: case all-zero: r0 differs. The failure count reproduces the source tranche's own baseline measurement where one exists (see RESULTS-MM \u00a73). The standing does not reproduce under the current recipe and no second recipe supports it."
+ },
+ "0x081ca444": {
+  "census_row": true,
+  "source": "src/startup/leaf_teq_itt_mov_bx__081ca444.c",
+  "form": "asm",
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task MM recipe-sensitivity re-certification): the standing candidate FAILS re-adjudication on the current standard route (fw_opt_driver, daemon chain, gcc13@-Os): FAIL, 1 comparable, 34 failures, blocks 1/1; first failure: case all-zero: r0 differs. The failure count reproduces the source tranche's own baseline measurement where one exists (see RESULTS-MM \u00a73). The standing does not reproduce under the current recipe and no second recipe supports it."
+ },
+ "0x081ca468": {
+  "census_row": true,
+  "source": "src/startup/leaf_lsls_asr_rrx_lsl__081ca468.c",
+  "form": "asm",
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task MM recipe-sensitivity re-certification): the standing candidate FAILS re-adjudication on the current standard route (fw_opt_driver, daemon chain, gcc13@-Os): FAIL, 31 comparable, 4 failures, blocks 1/1; first failure: case arg0=0x1: r0 differs. The failure count reproduces the source tranche's own baseline measurement where one exists (see RESULTS-MM \u00a73). The standing does not reproduce under the current recipe and no second recipe supports it."
+ },
+ "0x081cc1ca": {
+  "census_row": true,
+  "source": "src/app/081c/word_copy_loop__081cc1ca.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH RECIPE BINDING (Task MM): on the current standard route (fw_opt_driver, gcc13@-Os) the record yields no comparable cases at all (no-comparable, 0 comparable, 0 failures, blocks 0/2) \u2014 the route's case generation produces nothing measurable for this entry, so the standing is neither confirmed nor contradicted by the current recipe; it rests on its era recipe alone and must be read as recipe-bound. Form unchanged."
+ },
+ "0x081cc814": {
+  "census_row": true,
+  "source": "src/app/081c/app_fn_081cc814.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 114 comparable, 0 failures, blocks 6/8 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x081ccde0": {
+  "census_row": true,
+  "source": "src/app/081c/app_fn_081ccde0.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 103 comparable, 0 failures, blocks 4/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x081cd780": {
+  "census_row": true,
+  "source": "src/app/081c/app_fn_081cd780.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 35 comparable, 0 failures, blocks 5/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x081ce8d0": {
+  "census_row": true,
+  "source": "src/app/081c/app_fn_081ce8d0.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 88 comparable, 0 failures, blocks 4/5 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x081cebe8": {
+  "census_row": true,
+  "source": "src/app/081c/app_fn_081cebe8.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 89 comparable, 0 failures, blocks 6/7 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x081cf5a8": {
+  "census_row": true,
+  "source": "src/app/081c/app_fn_081cf5a8.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 38 comparable, 0 failures, blocks 3/11 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x081d1f6c": {
+  "census_row": true,
+  "source": "src/app/081d/app_fn_081d1f6c.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 113 comparable, 0 failures, blocks 4/5 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x081d9a04": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 28 comparable, 0 failures, blocks 4/4. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 0ff834223a4f63ed7a15ac7bbcfd4a51dd714c8ffcf915389b109b61ed2244f7); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x081dad28": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 37 comparable, 0 failures, blocks 7/7. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 d5485bc55ad6ab2ad86944e9684638fd5373e3a0347501aa7a999c8e03e8f690); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x081ddb54": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 36 comparable, 0 failures, blocks 6/6. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 463b36f7a27389789cdde3442de7f53e603345bed1acb955d9192af3c1a5e577); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x081ddb8c": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 36 comparable, 0 failures, blocks 6/6. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 1c89cd206b50e1976513ae8fd529d51a4d7993c710efd79fba9b330f4734ebac); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x081df7a8": {
+  "census_row": true,
+  "source": "src/app/081d/app_fn_081df7a8.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 80 comparable, 0 failures, blocks 11/13 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x081e30bc": {
+  "census_row": true,
+  "source": "src/app/081e/scan_loop__081e30bc.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 35 comparable, 0 failures, blocks 3/4 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x081e3ea0": {
+  "census_row": true,
+  "source": "src/app/081e/app_fn_081e3ea0.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 81 comparable, 0 failures, blocks 17/20 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x081e4824": {
+  "census_row": true,
+  "source": "src/app/081e/app_fn_081e4824.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 106 comparable, 0 failures, blocks 10/11 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x081e4880": {
+  "census_row": true,
+  "source": "src/app/081e/app_fn_081e4880.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 104 comparable, 0 failures, blocks 8/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x081e57f8": {
+  "census_row": true,
+  "source": "src/app/081e/app_fn_081e57f8.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 79 comparable, 0 failures, blocks 6/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x081e8b04": {
+  "census_row": true,
+  "source": "src/app/081e/app_fn_081e8b04.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 79 comparable, 0 failures, blocks 4/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x081eb5fc": {
+  "census_row": true,
+  "source": "src/app/081e/app_fn_081eb5fc.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 111 comparable, 0 failures, blocks 7/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x081ed3dc": {
+  "census_row": true,
+  "source": "src/app/081e/app_fn_081ed3dc.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 88 comparable, 0 failures, blocks 5/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x081ed47c": {
+  "census_row": true,
+  "source": "src/app/081e/app_fn_081ed47c.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 103 comparable, 0 failures, blocks 11/13 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x081ed854": {
+  "census_row": true,
+  "source": "src/app/081e/app_fn_081ed854.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 112 comparable, 0 failures, blocks 6/8 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x081f0efc": {
+  "census_row": true,
+  "source": "src/app/081f/app_fn_081f0efc.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 45 comparable, 0 failures, blocks 9/10 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x081f3004": {
+  "census_row": true,
+  "source": "src/app/081f/app_fn_081f3004.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 35 comparable, 0 failures, blocks 3/4 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x081f4bec": {
+  "census_row": true,
+  "source": "src/app/081f/app_fn_081f4bec.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 113 comparable, 0 failures, blocks 4/5 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x081f6ba6": {
+  "census_row": true,
+  "source": "src/app/081f/app_fn_081f6ba6.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 37 comparable, 0 failures, blocks 6/7 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x081fd5b8": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 2 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 832acd96307c3917f2f25bc48ae105d9f80cc456d58e5dc1cf448d70256249b9); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x081fd5e8": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 3 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 6d770c5ed4578caa9e6706d09d3f0a7684815216cd0da291fadc8b3039e5ff8f); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x081fd60c": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 3 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 e979ca83275c3f39b6b55f12376a2a83dcce03dd19da89f12297373d43b92621); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x081fd630": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 3 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 1176b620d60ba9b3b4fd3cb7abcef8fbe1e73f2e85dd15209ef6b78cad625b53); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x081fd660": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 3 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 9379924dd6b7a2567e45595475fcca7795afa7c095f4f6ff995e3907e3fa4842); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x081fd680": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 3 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 1e083c21eef239a0fed53a84c56f3211c39a9278a326648760378934b5925c28); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x081fd6b0": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 3 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 c75154b2a39585fdfffd66306b7d989896d8dfc75a328b77ed7243e6ff28963d); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x081fd730": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 3 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 fcb210c502a0e83a39bcd12ba10f5b5511cba37d4366516ba9a7ae33a3f66b7a); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x081fd798": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 3 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 da60d06a59a285f2f63d1064d176b99f64e3679e69c0377d56b71d1c88bb6e5f); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x081fd7cc": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 3 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 8a8cc8edb3655e0c75dc9ef96129b17aee547bde6d99bd582380d2addd157db5); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x081fd7f8": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 3 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 a3824c25c167830dbc4bf63b31a35a546ccd727de063c5a5fe5bf54a7432a844); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x081fd824": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 3 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 ca7088d2289c64addeaeb7cc7733bc660657d8fd0ee541ceb7b329ce94448f06); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x081fd850": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 3 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 8357e20c9e124272e5e5476c5235724fbd77d6c31c1298b8b73001b432828428); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x081ff1f4": {
+  "census_row": true,
+  "source": "src/app/081f/app_fn_081ff1f4.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 104 comparable, 0 failures, blocks 6/7 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x081ff7fc": {
+  "census_row": true,
+  "source": "src/app/081f/app_fn_081ff7fc.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 35 comparable, 0 failures, blocks 5/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082034c8": {
+  "census_row": true,
+  "source": "src/app/0820/app_fn_082034c8.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 85 comparable, 0 failures, blocks 5/8 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082087c4": {
+  "census_row": true,
+  "source": "src/app/0820/app_fn_082087c4.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 107 comparable, 0 failures, blocks 9/10 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082094f0": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 133 comparable, 0 failures, blocks 14/14. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 e3ceaf3f1c20b7a83af8b583ccecac8134892e4796a8c9eb96a12bce3564e6c8); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x0820a930": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 79 comparable, 0 failures, blocks 8/8. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 92520022a92f1ec9b1c306565c6edc17c83fedcbab63282a66f9983c3a964aa7); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x0820ed80": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 29 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 8ea85360d5711abb66212032b670a4d5914a37cf68100aec7cd840b2912fe80f); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x08211fb4": {
+  "census_row": true,
+  "source": "src/app/0821/app_fn_08211fb4.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 30 comparable, 0 failures, blocks 7/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0821265c": {
+  "census_row": true,
+  "source": "src/app/0821/app_fn_0821265c.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 104 comparable, 0 failures, blocks 7/10 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082172a4": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 103 comparable, 0 failures, blocks 1/1. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 7671f08e3c7979dc7321a8b093b328ec6f28c0279294514ba0d3518c53e092e0); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x0821736c": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 103 comparable, 0 failures, blocks 1/1. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 7b7aa499855335266f21fa879539507065e97c21af94751ddf3099bd78f30a31); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x082197b8": {
+  "census_row": true,
+  "source": "src/app/0821/app_fn_082197b8.c",
+  "form": "asm",
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task MM recipe-sensitivity re-certification): the standing candidate FAILS re-adjudication on the current standard route (fw_opt_driver, daemon chain, gcc13@-Os): FAIL, 6 comparable, 1 failures, blocks 9/12; first failure: case arg2=0x0: r0 differs. The failure count reproduces the source tranche's own baseline measurement where one exists (see RESULTS-MM \u00a73). The standing does not reproduce under the current recipe and no second recipe supports it."
+ },
+ "0x08219c40": {
+  "census_row": true,
+  "source": "src/app/0821/app_fn_08219c40.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 35 comparable, 0 failures, blocks 5/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0821a79c": {
+  "census_row": true,
+  "source": "src/app/0821/app_fn_0821a79c.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 33 comparable, 0 failures, blocks 5/7 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0821de9c": {
+  "census_row": true,
+  "source": "src/app/0821/app_fn_0821de9c.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 79 comparable, 0 failures, blocks 15/18 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0821e264": {
+  "census_row": true,
+  "source": "src/app/0821/app_fn_0821e264.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 87 comparable, 0 failures, blocks 8/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x08225e0c": {
+  "census_row": true,
+  "source": "src/app/0822/app_fn_08225e0c.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH RECIPE BINDING (Task MM): on the current standard route (fw_opt_driver, gcc13@-Os) the record yields no comparable cases at all (no-comparable, 0 comparable, 0 failures, blocks 0/5) \u2014 the route's case generation produces nothing measurable for this entry, so the standing is neither confirmed nor contradicted by the current recipe; it rests on its era recipe alone and must be read as recipe-bound. Form unchanged."
+ },
+ "0x082262b8": {
+  "census_row": true,
+  "source": "src/app/0822/app_fn_082262b8.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 104 comparable, 0 failures, blocks 5/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x08226990": {
+  "census_row": true,
+  "source": "src/app/0822/app_fn_08226990.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 113 comparable, 0 failures, blocks 12/13 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x08229e0c": {
+  "census_row": true,
+  "source": "src/app/0822/app_fn_08229e0c.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 39 comparable, 0 failures, blocks 2/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0822c2b4": {
+  "census_row": true,
+  "source": "src/app/0822/app_fn_0822c2b4.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 63 comparable, 0 failures, blocks 4/14 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x08230c5e": {
+  "census_row": true,
+  "source": "src/app/0823/app_fn_08230c5e.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 37 comparable, 0 failures, blocks 11/15 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0823197c": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 103 comparable, 0 failures, blocks 4/4. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 00c9b0dc8923590fe506eb99f05db1038811abebdddb4438cded2b4aad89b929); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x08232fb0": {
+  "census_row": true,
+  "source": "src/app/0823/app_fn_08232fb0.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 90 comparable, 0 failures, blocks 18/19 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082337e4": {
+  "census_row": true,
+  "source": "src/app/0823/app_fn_082337e4.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 115 comparable, 0 failures, blocks 17/22 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x08235f54": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 2 comparable, 0 failures, blocks 5/5. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 1860d257636da4101fc7619afa28e625ae4909cbe8e658d932534ecdc53705d7); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x082375c4": {
+  "census_row": true,
+  "source": "src/app/0823/app_fn_082375c4.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 44 comparable, 0 failures, blocks 6/8 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x08238184": {
+  "census_row": true,
+  "source": "src/app/0823/field_shuffle__08238184.c",
+  "form": "C-byte",
+  "verdict": "RESTATE C-byte WITH RECIPE BINDING (Task MM): this standing is valid only under its recorded configs (byte-identical: clang-sys@-Os/-O2/-O1, llvm-et@-Os/-O2/-O1, per the standing proof). Re-certification on the current route: the recorded build llvm-et@-Os cannot be built through the route (its clang rejects the chain's GCC-only flag '-fno-isolate-erroneous-paths-dereference' at the baseline compile \u2014 reproduces Task MF's recorded error exactly), and under the standard build gcc13@-Os the candidate measures FAIL (1 comparable, 27 failures, blocks 1/1). The C-byte claim under its named configs is unrefuted \u2014 no current route can execute those configs through the formed chain \u2014 but no re-certification under any other recipe exists or should be inferred. Form unchanged."
+ },
+ "0x08245498": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 28 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 fb56f09c27c04cac1726105c473d4a20dc3a751872dfe39ee938a9f96018622b); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x08249ea0": {
+  "census_row": true,
+  "source": "src/app/0824/app_fn_08249ea0.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 122 comparable, 0 failures, blocks 5/7 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x08251738": {
+  "census_row": true,
+  "source": "src/app/0825/app_fn_08251738.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 37 comparable, 0 failures, blocks 17/19 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x08259e30": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 131 comparable, 0 failures, blocks 7/7. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 c1bd7e792ae356a6c004b976ced6da5bd6a96e033f66ead70467d8169c46eb70); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x08259e98": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 132 comparable, 0 failures, blocks 7/7. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 9d33017c52be7b68b2a659c39019da408f017b3754564b64ad99535fde62f94c); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x0825a42c": {
+  "census_row": true,
+  "source": "src/app/0825/app_fn_0825a42c.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 104 comparable, 0 failures, blocks 2/3 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0825bf00": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 104 comparable, 0 failures, blocks 13/13. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 d065fa3ad1237dd76e03fc6bd8a150332bb33f317cfda2d6f643fdd2821aa8fb); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x0825c4bc": {
+  "census_row": true,
+  "source": "src/app/0825/leaf_orrs_b_cbz_clz__0825c4bc.c",
+  "form": "asm",
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task MM recipe-sensitivity re-certification): the standing candidate FAILS re-adjudication on the current standard route (fw_opt_driver, daemon chain, gcc13@-Os): FAIL, 34 comparable, 1 failures, blocks 4/5; first failure: case arg1=0x0: r0 differs. The failure count reproduces the source tranche's own baseline measurement where one exists (see RESULTS-MM \u00a73). The standing does not reproduce under the current recipe and no second recipe supports it."
+ },
+ "0x0825c6e8": {
+  "census_row": true,
+  "source": "src/app/0825/app_fn_0825c6e8.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 104 comparable, 0 failures, blocks 5/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0825c84c": {
+  "census_row": true,
+  "source": "src/app/0825/app_fn_0825c84c.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 109 comparable, 0 failures, blocks 6/15 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0825e3fc": {
+  "census_row": true,
+  "source": "src/app/0825/app_fn_0825e3fc.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 115 comparable, 0 failures, blocks 23/26 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0825fa8c": {
+  "census_row": true,
+  "source": "src/app/0825/app_fn_0825fa8c.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 126 comparable, 0 failures, blocks 5/10 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0825fb04": {
+  "census_row": true,
+  "source": "src/app/0825/app_fn_0825fb04.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 139 comparable, 0 failures, blocks 5/14 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0825fccc": {
+  "census_row": true,
+  "source": "src/app/0825/app_fn_0825fccc.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 126 comparable, 0 failures, blocks 4/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0825fd34": {
+  "census_row": true,
+  "source": "src/app/0825/app_fn_0825fd34.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 126 comparable, 0 failures, blocks 4/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x08264730": {
+  "census_row": true,
+  "source": "src/app/0826/app_fn_08264730.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 88 comparable, 0 failures, blocks 8/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082647b4": {
+  "census_row": true,
+  "source": "src/app/0826/app_fn_082647b4.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 80 comparable, 0 failures, blocks 6/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x08264aa8": {
+  "census_row": true,
+  "source": "src/app/0826/app_fn_08264aa8.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 89 comparable, 0 failures, blocks 11/14 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082659d4": {
+  "census_row": true,
+  "source": "src/app/0826/app_fn_082659d4.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 107 comparable, 0 failures, blocks 12/15 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x08266178": {
+  "census_row": true,
+  "source": "src/app/0826/app_fn_08266178.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 92 comparable, 0 failures, blocks 3/16 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x08267818": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 35 comparable, 0 failures, blocks 6/6. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 bf1d4c7bb831ab757d90d640b3618df1252338aad72dcd5ada552ee6e10df1ba); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x0826be34": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 28 comparable, 0 failures, blocks 4/4. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 672162a7c09e3235e6b4277dd9689034492bc4fc2db093a529b5d4dfe9ec531b); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x08274ef8": {
+  "census_row": true,
+  "source": "src/app/0827/app_fn_08274ef8.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 53 comparable, 0 failures, blocks 2/3 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x08279d94": {
+  "census_row": true,
+  "source": "src/app/0827/app_fn_08279d94.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 31 comparable, 0 failures, blocks 8/13 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0827d2b4": {
+  "census_row": true,
+  "source": "src/app/0827/app_fn_0827d2b4.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 37 comparable, 0 failures, blocks 11/16 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0827db50": {
+  "census_row": true,
+  "source": "src/app/0827/app_fn_0827db50.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 37 comparable, 0 failures, blocks 7/11 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0827dd3e": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 29 comparable, 0 failures, blocks 5/5. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 4600b72c32e6d1d42b7ce13f93ba5a0ce5e5e6d0a49c2184acb22079b11debd4); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x08281c98": {
+  "census_row": true,
+  "source": "src/app/0828/app_fn_08281c98.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 38 comparable, 0 failures, blocks 7/8 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x08281cfc": {
+  "census_row": true,
+  "source": "src/app/0828/app_fn_08281cfc.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 39 comparable, 0 failures, blocks 7/10 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x08288188": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 28 comparable, 0 failures, blocks 5/5. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 c6fc5fc9ab3acca3a275a3759ea679ceb06d2ba9448ba0c32e26bda7865c892c); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x0828b074": {
+  "census_row": true,
+  "source": "src/app/0828/app_fn_0828b074.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 112 comparable, 0 failures, blocks 2/3 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0828bdfc": {
+  "census_row": true,
+  "source": "src/app/0828/app_fn_0828bdfc.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 2 comparable, 0 failures, blocks 3/5 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0828cc18": {
+  "census_row": true,
+  "source": "src/app/0828/app_fn_0828cc18.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 89 comparable, 0 failures, blocks 14/16 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0828f1a8": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 4 comparable, 0 failures, blocks 6/6. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 f1860001834280dce85b9542058632097ebfdf5628e8efd0a551fd4d4d888680); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x08294370": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 2 comparable, 0 failures, blocks 6/6. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 71ce2507de76eae8ccf28f4ae59c2a56c3def437c87e394f66299913b7a8b0c1); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x0829bbf4": {
+  "census_row": true,
+  "source": "src/app/0829/app_fn_0829bbf4.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 73 comparable, 0 failures, blocks 7/19 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082a0080": {
+  "census_row": true,
+  "source": "src/app/082a/app_fn_082a0080.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 89 comparable, 0 failures, blocks 9/10 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082a00dc": {
+  "census_row": true,
+  "source": "src/app/082a/app_fn_082a00dc.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 89 comparable, 0 failures, blocks 7/8 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082a0158": {
+  "census_row": true,
+  "source": "src/app/082a/app_fn_082a0158.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 88 comparable, 0 failures, blocks 8/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082a12b4": {
+  "census_row": true,
+  "source": "src/app/082a/app_fn_082a12b4.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 31 comparable, 0 failures, blocks 14/15 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082a31c0": {
+  "census_row": true,
+  "source": "src/app/082a/app_fn_082a31c0.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 116 comparable, 0 failures, blocks 24/26 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082a8d18": {
+  "census_row": true,
+  "source": "src/app/082a/app_fn_082a8d18.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 44 comparable, 0 failures, blocks 9/10 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082ae4fc": {
+  "census_row": true,
+  "source": "src/app/082a/app_fn_082ae4fc.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 86 comparable, 0 failures, blocks 8/15 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082b2a1c": {
+  "census_row": true,
+  "source": "src/app/082b/app_fn_082b2a1c.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 36 comparable, 0 failures, blocks 6/7 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082b2cc0": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 35 comparable, 0 failures, blocks 8/8. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 3cd43c21d3812e0442adb5a47b539b328744ef8b064b0033bfe485762086790f); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x082b7a00": {
+  "census_row": true,
+  "source": "src/app/082b/app_fn_082b7a00.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 53 comparable, 0 failures, blocks 6/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082ba358": {
+  "census_row": true,
+  "source": "src/app/082b/app_fn_082ba358.c",
+  "form": "asm",
+  "verdict": "CORRECTION \u2014 DEMOTE to asm (Task MM recipe-sensitivity re-certification): the standing candidate FAILS re-adjudication on the current standard route (fw_opt_driver, daemon chain, gcc13@-Os): FAIL, 3 comparable, 74 failures, blocks 13/28; first failure: case count2: r0 differs. The failure count reproduces the source tranche's own baseline measurement where one exists (see RESULTS-MM \u00a73). The standing does not reproduce under the current recipe and no second recipe supports it."
+ },
+ "0x082bbfec": {
+  "census_row": true,
+  "source": "src/app/082b/app_fn_082bbfec.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 39 comparable, 0 failures, blocks 4/5 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082c2dd0": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 47 comparable, 0 failures, blocks 6/6. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 40ed9a467bfd358e8989b49edb955756d3b733c84bd8bca5577bbb89aa39701e); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x082c2f50": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 47 comparable, 0 failures, blocks 6/6. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 9300069da225f8e88194ff85e1f997bc97230cc01510476ba34d5ff2cac5f36b); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x082c52ec": {
+  "census_row": true,
+  "source": "src/app/082c/app_fn_082c52ec.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 97 comparable, 0 failures, blocks 16/17 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082c5460": {
+  "census_row": true,
+  "source": "src/app/082c/app_fn_082c5460.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 88 comparable, 0 failures, blocks 12/13 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082cc0ba": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 38 comparable, 0 failures, blocks 6/6. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 db0f5e2091aaefe6e439a2ff74ff4a1a606509e71735f031efd49a07d636b92c); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x082ce68c": {
+  "census_row": true,
+  "source": "src/app/082c/app_fn_082ce68c.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 48 comparable, 0 failures, blocks 20/21 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082d259e": {
+  "census_row": true,
+  "source": "src/bt/dm2l/dm2l_core/leaf_ldrh_add_ldrb_cbnz__082d259e.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 31 comparable, 0 failures, blocks 2/3 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082d2e18": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 79 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 084299587fb8e0f0641da05a8321b0b7a111a2eb25b07f442c9e47b8b2b766f5); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x082d2e3c": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 79 comparable, 0 failures, blocks 3/3. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 119c1e8a58291275521bd41fbe77d0a81a5875ff49569be4f022cff8bfe0d531); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x082d2f44": {
+  "census_row": true,
+  "source": "src/app/082d/app_fn_082d2f44.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 58 comparable, 0 failures, blocks 2/3 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082d2f80": {
+  "census_row": true,
+  "source": "src/bt/dm2l/dm2l_core/scan_loop__082d2f80.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 1 comparable, 0 failures, blocks 4/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082d32a0": {
+  "census_row": true,
+  "source": "src/bt/dm2l/dm2l_core/scan_loop__082d32a0.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 1 comparable, 0 failures, blocks 4/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082d6580": {
+  "census_row": true,
+  "source": "src/app/082d/app_fn_082d6580.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 36 comparable, 0 failures, blocks 5/7 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082d93dc": {
+  "census_row": true,
+  "source": "src/app/082d/app_fn_082d93dc.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 132 comparable, 0 failures, blocks 8/10 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082de080": {
+  "census_row": true,
+  "source": "src/app/082d/app_fn_082de080.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 89 comparable, 0 failures, blocks 3/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082e4274": {
+  "census_row": true,
+  "source": "src/app/082e/app_fn_082e4274.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 43 comparable, 0 failures, blocks 4/5 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082e87dc": {
+  "census_row": true,
+  "source": "src/bt/lc/lc_fn_082e87dc.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 57 comparable, 0 failures, blocks 4/17 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082f1c7c": {
+  "census_row": true,
+  "source": "src/bt/lc/lc_fn_082f1c7c.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 58 comparable, 0 failures, blocks 6/49 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082f50a0": {
+  "census_row": true,
+  "source": "src/bt/lc/lc_fn_082f50a0.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH RECIPE BINDING (Task MM): on the current standard route (fw_opt_driver, gcc13@-Os) the record yields no comparable cases at all (no-comparable, 0 comparable, 0 failures, blocks 0/47) \u2014 the route's case generation produces nothing measurable for this entry, so the standing is neither confirmed nor contradicted by the current recipe; it rests on its era recipe alone and must be read as recipe-bound. Form unchanged."
+ },
+ "0x082f91f0": {
+  "census_row": true,
+  "source": "src/app/082f/app_fn_082f91f0.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 42 comparable, 0 failures, blocks 2/4 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x082fd8c8": {
+  "census_row": true,
+  "source": "src/app/082f/app_fn_082fd8c8.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH RECIPE BINDING (Task MM): on the current standard route (fw_opt_driver, gcc13@-Os) the record yields no comparable cases at all (no-comparable, 0 comparable, 0 failures, blocks 0/7) \u2014 the route's case generation produces nothing measurable for this entry, so the standing is neither confirmed nor contradicted by the current recipe; it rests on its era recipe alone and must be read as recipe-bound. Form unchanged."
+ },
+ "0x083056c4": {
+  "census_row": true,
+  "source": "src/app/0830/app_fn_083056c4.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 7 comparable, 0 failures, blocks 6/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0830816a": {
+  "census_row": true,
+  "source": "src/app/0830/app_fn_0830816a.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 45 comparable, 0 failures, blocks 11/13 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0833a39c": {
+  "census_row": true,
+  "source": "src/app/0833/app_fn_0833a39c.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 8 comparable, 0 failures, blocks 13/16 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0833a4c8": {
+  "census_row": true,
+  "source": "src/app/0833/app_fn_0833a4c8.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 35 comparable, 0 failures, blocks 5/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0833ca10": {
+  "census_row": true,
+  "source": "src/app/0833/app_fn_0833ca10.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 56 comparable, 0 failures, blocks 15/16 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x083430a4": {
+  "census_row": true,
+  "source": "src/app/0834/app_fn_083430a4.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 44 comparable, 0 failures, blocks 7/8 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x08343218": {
+  "census_row": true,
+  "source": null,
+  "form": "C-semantic",
+  "verdict": "PROMOTE C-semantic (Task MM recipe-sensitivity re-certification): the era candidate passes on both recipes \u2014 HG's era-config sweep measured C-semantic in both toggle arms, and the current standard route (fw_opt_driver, gcc13@-Os) measures C-semantic, 35 comparable, 0 failures, blocks 1/1. The asm stay rested on era-chain verdicts that neither recipe reproduces. Candidate source None (sha256 8ca55bc735027c09078c6d07329e6b643ea31266902fcccf4b952f56e8966bab); the file currently exists only in the shared tree's uncommitted stratum and must be staged by the integrating task."
+ },
+ "0x0834328e": {
+  "census_row": true,
+  "source": "src/bt/lc/scan_loop__0834328e.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH RECIPE BINDING (Task MM): on the current standard route (fw_opt_driver, gcc13@-Os) the record yields no comparable cases at all (no-comparable, 0 comparable, 0 failures, blocks 0/4) \u2014 the route's case generation produces nothing measurable for this entry, so the standing is neither confirmed nor contradicted by the current recipe; it rests on its era recipe alone and must be read as recipe-bound. Form unchanged."
+ },
+ "0x08346e74": {
+  "census_row": true,
+  "source": "src/app/0834/app_fn_08346e74.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 38 comparable, 0 failures, blocks 8/9 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0834b914": {
+  "census_row": true,
+  "source": "src/app/0834/app_fn_0834b914.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 37 comparable, 0 failures, blocks 5/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0834ec1c": {
+  "census_row": true,
+  "source": "src/app/0834/app_fn_0834ec1c.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 47 comparable, 0 failures, blocks 3/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0834f110": {
+  "census_row": true,
+  "source": "src/app/0834/app_fn_0834f110.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 7 comparable, 0 failures, blocks 6/10 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0834fa9a": {
+  "census_row": true,
+  "source": "src/app/0834/app_fn_0834fa9a.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 30 comparable, 0 failures, blocks 3/5 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x08355290": {
+  "census_row": true,
+  "source": "src/app/0835/app_fn_08355290.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 114 comparable, 0 failures, blocks 5/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x08355330": {
+  "census_row": true,
+  "source": "src/app/0835/app_fn_08355330.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 114 comparable, 0 failures, blocks 5/6 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x083570dc": {
+  "census_row": true,
+  "source": "src/app/0835/app_fn_083570dc.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 55 comparable, 0 failures, blocks 16/18 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x083599e0": {
+  "census_row": true,
+  "source": "src/app/0835/app_fn_083599e0.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 38 comparable, 0 failures, blocks 11/12 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0835b230": {
+  "census_row": true,
+  "source": "src/app/0835/app_fn_0835b230.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 37 comparable, 0 failures, blocks 6/10 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0835b754": {
+  "census_row": true,
+  "source": "src/app/0835/app_fn_0835b754.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 72 comparable, 0 failures, blocks 13/15 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0835f188": {
+  "census_row": true,
+  "source": "src/app/0835/app_fn_0835f188.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 43 comparable, 0 failures, blocks 6/7 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x083602b0": {
+  "census_row": true,
+  "source": "src/app/0836/app_fn_083602b0.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 58 comparable, 0 failures, blocks 3/5 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x08360b04": {
+  "census_row": true,
+  "source": "src/app/0836/app_fn_08360b04.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 20 comparable, 0 failures, blocks 16/17 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x08362654": {
+  "census_row": true,
+  "source": "src/app/0836/app_fn_08362654.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 36 comparable, 0 failures, blocks 4/5 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x083633b4": {
+  "census_row": true,
+  "source": "src/app/0836/app_fn_083633b4.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 28 comparable, 0 failures, blocks 9/11 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ },
+ "0x0836457c": {
+  "census_row": true,
+  "source": "src/app/0836/app_fn_0836457c.c",
+  "form": "C-semantic",
+  "verdict": "RESTATE C-semantic WITH COVERAGE-PARTIAL CAVEAT (Task MM recipe-sensitivity re-certification): the standing candidate passes every comparable case on the current standard route (fw_opt_driver, gcc13@-Os) \u2014 coverage-partial, 98 comparable, 0 failures, blocks 13/24 \u2014 but the current case set does not exercise all blocks, so the era full-coverage claim is not re-certified. The shortfall is coverage only (0 failures); the code is not impugned. Form unchanged."
+ }
+}
