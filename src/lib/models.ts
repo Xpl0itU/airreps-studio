@@ -398,8 +398,8 @@ export interface ActivePartitionMap {
  *   - `testerBuildOne`: one or two owners run this tester build on real earbuds. The release notes say
  *     what they found.
  *   - `testerBuildMaxFew`: a Max tester build that only a few real headsets run, and that does what it is for.
- *   - `testerRoughStart`: a tester build that four real pairs run, and that misbehaved right after
- *     the update for two of the three owners, until the buds had been reset.
+ *   - `testerRoughStart`: a tester build that five real pairs run, and that misbehaved right after
+ *     the update for three of the four owners, until the buds had been reset.
  *   - `appleTvFullVolume`: loud enough to matter before the first song, so it is not left to the notes.
  *   - `erasesChimes`: installing it erases the sounds, and its guided page puts them back.
  */

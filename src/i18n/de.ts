@@ -918,7 +918,7 @@ export const DE: Dictionary = {
   "firmware.advisoryTesterMaxFew":
     "Experimentell: Bisher läuft diese Version nur auf zwei echten Kopfhörern. Beide lassen sich wieder mit iOS 27 koppeln, aber keiner wechselt von selbst zwischen iPhone und Mac. Geht ein Update schief, ist ein Max nicht mehr zu retten. Teste sie nur, wenn du damit leben kannst.",
   "firmware.advisoryTesterRough":
-    "Experimentell: Bisher läuft diese Version nur auf vier echten Paaren von drei Besitzern. Bei einem hat alles sofort geklappt. Die anderen beiden hatten direkt nach dem Update Probleme: Die Kopfhörer liefen nicht synchron, die Geräuschmodi waren vertauscht oder Studio kam nicht ran. Zurücksetzen hat’s behoben.",
+    "Experimentell: Bisher läuft diese Version nur auf fünf echten Paaren von vier Besitzern. Bei allen funktioniert sie. Drei hatten aber direkt nach dem Update Probleme: Die Kopfhörer liefen nicht synchron, die Geräuschmodi waren vertauscht, Studio kam nicht ran oder das iPhone zeigte kein Pop-up. Zurücksetzen hat’s behoben.",
   "firmware.advisoryAppleTv":
     "Mit einem Apple TV kann die Wiedergabe kurz mit voller Lautstärke loslegen. Starte sie, bevor du die Kopfhörer einsetzt.",
   "firmware.advisoryErasesChimes":
@@ -950,7 +950,7 @@ export const DE: Dictionary = {
     "Auf deinem Kopfhörer läuft {from}. Nach dem Update zeigt er {to} an und nutzt die Standardabstimmung der Geräuschunterdrückung dieser Version. Vom Hersteller gibt’s keine Datei, mit der du zu {from} zurückkommst. Sichere also erst eine Kopie deiner eigenen Abstimmung.",
   "firmware.testerVersionChangeLink": "So sicherst du sie",
   "firmware.testerAckRough":
-    "Mir ist klar, dass das eine experimentelle Version ist, die bisher nur auf vier echten Paaren läuft, und dass ich meine Kopfhörer nach dem Update vielleicht ein- oder zweimal zurücksetzen muss. Ich will sie testen.",
+    "Mir ist klar, dass das eine experimentelle Version ist, die bisher nur auf fünf echten Paaren läuft, und dass ich meine Kopfhörer nach dem Update vielleicht ein- oder zweimal zurücksetzen muss. Ich will sie testen.",
   "firmware.testerSendResult": "Ergebnis senden",
   "appleModeHint.title": "Dein iPhone blendet vielleicht Funktionen aus",
   "appleModeHint.body":

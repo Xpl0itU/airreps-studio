@@ -925,7 +925,7 @@ export const IT: Dictionary = {
   "firmware.advisoryTesterMaxFew":
     "Sperimentale: finora solo due paia di cuffie reali usano questa versione. Entrambe le paia si abbinano di nuovo con iOS 27, ma non passano automaticamente dall’iPhone al Mac e viceversa. Se un aggiornamento non riesce, le AirPods Max non si possono recuperare. Provala solo se puoi accettarlo.",
   "firmware.advisoryTesterRough":
-    "Sperimentale: finora solo quattro paia reali, di tre persone, usano questa versione. A una persona ha funzionato tutto subito. Le altre due hanno avuto problemi subito dopo l’aggiornamento: gli auricolari non suonavano in sincronia, le modalità di ascolto erano scambiate tra loro o Studio non riusciva a connettersi. Dopo aver reimpostato gli auricolari il problema è sparito.",
+    "Sperimentale: finora solo cinque paia reali, di quattro persone, usano questa versione. Funziona su tutte. Tre persone però hanno avuto problemi subito dopo l’aggiornamento: gli auricolari non suonavano in sincronia, le modalità di ascolto erano scambiate tra loro, Studio non riusciva a connettersi o l’iPhone non mostrava il popup. Dopo aver reimpostato gli auricolari il problema è sparito.",
   "firmware.advisoryAppleTv":
     "Con un’Apple TV, all’inizio della riproduzione il volume può essere al massimo per un attimo. Avvia la riproduzione prima di indossare gli auricolari.",
   "firmware.advisoryErasesChimes":
@@ -957,7 +957,7 @@ export const IT: Dictionary = {
     "Le tue cuffie hanno la versione {from}. Dopo l’aggiornamento mostrano {to} e per la cancellazione del rumore usano la calibrazione predefinita di quella versione. Non esiste un file del produttore per tornare a {from}. Quindi salva prima una copia della tua calibrazione.",
   "firmware.testerVersionChangeLink": "Come salvarla",
   "firmware.testerAckRough":
-    "Ho capito che questa è una versione sperimentale, che finora solo quattro paia reali la usano e che dopo l’aggiornamento potrei dover reimpostare i miei auricolari una o due volte. Voglio provarla.",
+    "Ho capito che questa è una versione sperimentale, che finora solo cinque paia reali la usano e che dopo l’aggiornamento potrei dover reimpostare i miei auricolari una o due volte. Voglio provarla.",
   "firmware.testerSendResult": "Invia il tuo risultato",
   "appleModeHint.title": "Il tuo iPhone potrebbe nascondere alcune funzioni",
   "appleModeHint.body":
