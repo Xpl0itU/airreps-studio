@@ -1,0 +1,9 @@
+{
+ "stop": "budget",
+ "cycles": 50000001,
+ "instructions": 24002595,
+ "snapshots": {
+  "0x81e672c": [],
+  "0x81e7e66": []
+ }
+}

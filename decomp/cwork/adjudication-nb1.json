@@ -1,0 +1,252 @@
+{
+ "0x081e672c": {
+  "task": "NB1",
+  "band": 5,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_081e672c__081e672c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "census_row": true,
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 23,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x081e672c",
+    "0x081e674c",
+    "0x081e6750",
+    "0x081e6756",
+    "0x081e675c",
+    "0x081e6770",
+    "0x081e6774",
+    "0x081e6776",
+    "0x081e6778",
+    "0x081e6782",
+    "0x081e678e",
+    "0x081e6796",
+    "0x081e679c",
+    "0x081e67a2",
+    "0x081e67b2",
+    "0x081e67b8",
+    "0x081e67c0",
+    "0x081e67c6",
+    "0x081e67da",
+    "0x081e67de",
+    "0x081e67e6",
+    "0x081e681a",
+    "0x081e6846"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "gj_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48
+   },
+   "gj_formed_via": "gi_formed.adjudicate_sized",
+   "nb1_rerun": "re-derived in NB1 on the v2 daemon: comparable 0, coverage 0/23 -- the GJ row reproduces exactly"
+  },
+  "nb_trace": {
+   "route": "harvested entry states (LZ corpus-(c) shape) via tools/nb1_run.py; pair runs ft_formed.run_case / fdt.run_pair on the daemon; cap 40000 with cap-300000 retry",
+   "harvest": "genuine-SoC stock boot (trace-prof cm4-boot-hist configuration); phase-1 entry hits and span instructions reproduce decomp/cwork/trace-prof-cm4-ranking.json exactly; snapshots accepted only on exact register-file replay match; artefact cwork/nb1/harvest-soc3.json",
+   "comparable": 9,
+   "failures": 0,
+   "nonreturn": 0,
+   "skipped": 0,
+   "blocks_total": 23,
+   "blocks_covered": 23,
+   "blocks_uncovered": [],
+   "cases": [
+    {
+     "case": "c-trace-0-cycle34280006",
+     "status": "pass",
+     "model": null
+    },
+    {
+     "case": "c-trace-1-cycle34293037",
+     "status": "pass",
+     "model": null
+    },
+    {
+     "case": "c-trace-2-cycle34304068",
+     "status": "pass",
+     "model": null
+    },
+    {
+     "case": "c-trace-0-alloc-fail",
+     "status": "pass",
+     "model": "alloc-fail"
+    },
+    {
+     "case": "c-trace-1-alloc-fail",
+     "status": "pass",
+     "model": "alloc-fail"
+    },
+    {
+     "case": "c-trace-2-alloc-fail",
+     "status": "pass",
+     "model": "alloc-fail"
+    },
+    {
+     "case": "c-trace-0-strcmp-eq",
+     "status": "pass",
+     "model": "strcmp-eq"
+    },
+    {
+     "case": "c-trace-1-strcmp-eq",
+     "status": "pass",
+     "model": "strcmp-eq"
+    },
+    {
+     "case": "c-trace-2-strcmp-eq",
+     "status": "pass",
+     "model": "strcmp-eq"
+    }
+   ],
+   "nb_config": {
+    "runner": "ae2run daemon, in-worktree target-v2 build (md5 51ad2e046334ba7131a94dbae42a9a86); cross-validated fn_diff_test 0x0834615c IDENTICAL [a:35] (RESULTS-LZ section 3.1); no Python adjudication (maintainer directive 2026-12-25)",
+    "candidate_build": "gcc13@-Os",
+    "stack_rebase": "harvested stack window re-based onto the pair model entry SP",
+    "deref_closure": "2-round pointer closure over captured windows (data-RAM ranges only)"
+   },
+   "phase1_hits": 84,
+   "phase1_span_insns": 457602,
+   "snapshots": 3,
+   "real_return_insns": 7590,
+   "call_models": {
+    "alloc-fail": {
+     "0x081e6234": [
+      [
+       "r",
+       0
+      ]
+     ]
+    },
+    "strcmp-eq": {
+     "0x081cb170": [
+      [
+       "r",
+       0
+      ]
+     ]
+    }
+   },
+   "staged_source": "src/app/081e/app_fn_081e672c.c"
+  },
+  "verdict": "PROMOTE C-semantic: confirmed C-semantic (harvested-entry-state adjudication, Task NB1) -- formed chain still yields no comparable case (GJ ceiling stands), but on real entry states harvested from a genuine-SoC stock boot the candidate is comparable on 9 cases (3 harvested snapshots + 6 modelled-callee variants), zero failures, coverage 23/23 (full); candidate gcc13@-Os, source staged at src/app/081e/app_fn_081e672c.c"
+ },
+ "0x081e7e66": {
+  "task": "NB1",
+  "band": 6,
+  "probe_tier": "asm",
+  "probe_source": "cwork/fp-band1/sim/fn_081e7e66__081e7e66.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "census_row": true,
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 21,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x081e7e66",
+    "0x081e7e80",
+    "0x081e7e90",
+    "0x081e7eba",
+    "0x081e7ec2",
+    "0x081e7eca",
+    "0x081e7f02",
+    "0x081e7f6c",
+    "0x081e7f72",
+    "0x081e7f84",
+    "0x081e7f98",
+    "0x081e7fa8",
+    "0x081e7fb8",
+    "0x081e7fd0",
+    "0x081e7fdc",
+    "0x081e7fe0",
+    "0x081e8004",
+    "0x081e8070",
+    "0x081e8086",
+    "0x081e80e0",
+    "0x081e80e4"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "gt_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48
+   },
+   "gt_formed_via": "gi_formed.adjudicate_sized",
+   "nb1_rerun": "re-derived in NB1 on the v2 daemon: comparable 0, coverage 0/21 -- the GT row reproduces exactly"
+  },
+  "nb_trace": {
+   "route": "harvested entry states (LZ corpus-(c) shape) via tools/nb1_run.py; pair runs ft_formed.run_case / fdt.run_pair on the daemon; cap 40000 with cap-300000 retry",
+   "harvest": "genuine-SoC stock boot (trace-prof cm4-boot-hist configuration); phase-1 entry hits and span instructions reproduce decomp/cwork/trace-prof-cm4-ranking.json exactly; snapshots accepted only on exact register-file replay match; artefact cwork/nb1/harvest-soc3.json",
+   "comparable": 0,
+   "failures": 0,
+   "nonreturn": 0,
+   "skipped": 3,
+   "blocks_total": 21,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x081e7e66",
+    "0x081e7e80",
+    "0x081e7e90",
+    "0x081e7eba",
+    "0x081e7ec2",
+    "0x081e7eca",
+    "0x081e7f02",
+    "0x081e7f6c",
+    "0x081e7f72",
+    "0x081e7f84",
+    "0x081e7f98",
+    "0x081e7fa8",
+    "0x081e7fb8",
+    "0x081e7fd0",
+    "0x081e7fdc",
+    "0x081e7fe0",
+    "0x081e8004",
+    "0x081e8070",
+    "0x081e8086",
+    "0x081e80e0",
+    "0x081e80e4"
+   ],
+   "cases": [
+    {
+     "case": "c-trace-0-cycle26518880",
+     "status": "skip",
+     "model": null
+    },
+    {
+     "case": "c-trace-1-cycle26520889",
+     "status": "skip",
+     "model": null
+    },
+    {
+     "case": "c-trace-2-cycle26523041",
+     "status": "skip",
+     "model": null
+    }
+   ],
+   "nb_config": {
+    "runner": "ae2run daemon, in-worktree target-v2 build (md5 51ad2e046334ba7131a94dbae42a9a86); cross-validated fn_diff_test 0x0834615c IDENTICAL [a:35] (RESULTS-LZ section 3.1); no Python adjudication (maintainer directive 2026-12-25)",
+    "candidate_build": "gcc13@-Os",
+    "stack_rebase": "harvested stack window re-based onto the pair model entry SP",
+    "deref_closure": "2-round pointer closure over captured windows (data-RAM ranges only)"
+   },
+   "phase1_hits": 454,
+   "phase1_span_insns": 29058,
+   "snapshots": 3,
+   "real_return_insns": 109,
+   "ceiling": "fragment of a larger containing function (GT triage: ghidra 'inside', fragment_suspect). On the harvested trajectory the span is exited permanently through the call at 0x081e7ea2 to 0x81e85e0 after 109 instructions and never returns to the span (measured on the real emulator, path recorded in RESULTS-NB1); that callee chain is the containing function's own continuation, not an environment callee with a return contract, and the span's other 'callee' 0x81e6658 is itself a fragment of the same containing function. The pair model's callee abstraction (return to LR) therefore cannot run the original to a span exit: all 3 harvested cases spin in the fragment's retry loop (0x081e7ec2 <-> 0x081e7f82) and hit the 300000-instruction cap. No principled call model exists for either callee. Adjudication of this record requires the containing function as the unit, which is outside the NB1 record scope; the harvested corpus is preserved at cwork/nb1/harvest-soc3.json for that future unit-level attempt."
+  },
+  "verdict": "STAY asm: no-comparable-cases (formed chain) -- NB1 harvested 3 verified real entry states (boot hits 454, span insns 29,058, both exactly the trace ranking) but the record is a fragment whose control flow leaves the span permanently through a containing-function continuation callee (0x81e85e0, measured 109-insn real exit, never returns to the span); the pair model cannot complete the original on any harvested state (3/3 non-return at cap 300000). First harvested corpus preserved; ceiling proven, not seeder-shape (supersedes the GT ceiling for this record)"
+ }
+}

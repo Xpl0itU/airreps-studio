@@ -1,0 +1,3 @@
+daemon pid 27923
+EXC RuntimeError ae2run daemon died mid-job and recovery failed: EOFError('ae2run daemon closed the job channel'). No verdict was taken from the killed run; Python adjudication is banned (Task GV).
+daemon poll None

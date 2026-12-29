@@ -1,0 +1,24 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x0834615c",
+   "corpora": {
+    "a": {
+     "status": "error: RuntimeError: ae2run daemon died mid-job and recovery failed: EOFError('ae2run daemon closed the job channel'). No verdict was taken from the killed run; Python adjudication is banned (Task GV)"
+    }
+   },
+   "record": {
+    "size": 58,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0834615c.c",
+    "rs_src": "src/rust/stage_frame_copy__0834615c.rs",
+    "rs_symbol": "stage_frame_copy__0834615c"
+   },
+   "comparable_total": 0,
+   "verdict": "UNTESTABLE",
+   "reason": "no comparable case in any corpus",
+   "secs": 5.3
+  }
+ ]
+}

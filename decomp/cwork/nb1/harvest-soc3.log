@@ -1,0 +1,8 @@
+phase1: stop=budget cycles=65043092 insns=30744584 0x81e672c:hits=84,span=457602 0x81e7e66:hits=454,span=29058
+phase2: 0x81e672c captured cycle=34280006 windows=64
+phase2: 0x81e672c captured cycle=34293037 windows=64
+phase2: 0x81e672c captured cycle=34304068 windows=64
+phase2: 0x81e7e66 captured cycle=26518880 windows=59
+phase2: 0x81e7e66 captured cycle=26520889 windows=57
+phase2: 0x81e7e66 captured cycle=26523041 windows=57
+done: 0x81e672c:3 0x81e7e66:3

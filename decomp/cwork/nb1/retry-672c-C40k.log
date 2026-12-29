@@ -1,0 +1,10 @@
+attempt 1:     raise RuntimeError(
+RuntimeError: ae2run daemon died mid-job and recovery failed: EOFError('ae2run daemon closed the job channel'). No verdict was taken from the killed run; Python adjudication is banned (Task GV).
+attempt 2:     raise RuntimeError(
+RuntimeError: ae2run daemon died mid-job and recovery failed: EOFError('ae2run daemon closed the job channel'). No verdict was taken from the killed run; Python adjudication is banned (Task GV).
+attempt 3:     raise RuntimeError(
+RuntimeError: ae2run daemon died mid-job and recovery failed: EOFError('ae2run daemon closed the job channel'). No verdict was taken from the killed run; Python adjudication is banned (Task GV).
+attempt 4:     raise RuntimeError(
+RuntimeError: ae2run daemon died mid-job and recovery failed: EOFError('ae2run daemon closed the job channel'). No verdict was taken from the killed run; Python adjudication is banned (Task GV).
+attempt 5:     raise RuntimeError(
+RuntimeError: ae2run daemon died mid-job and recovery failed: EOFError('ae2run daemon closed the job channel'). No verdict was taken from the killed run; Python adjudication is banned (Task GV).
