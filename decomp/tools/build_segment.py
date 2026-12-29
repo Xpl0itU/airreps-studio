@@ -835,8 +835,13 @@ def truncate_proof(obj, entry, addr, G, work):
                      "(G,S); no relocation site >= G"}
 
 
-def rust_port_entries(work):
+def rust_port_entries(work, subset=None):
     """(entries, placed, refused) for ledger Rust-sourced records.
+
+    Task MS-D (additive, LO precedent): when subset is not None,
+    only the named addresses are attempted; every other
+    Rust-sourced record is refused BY NAME with the subset
+    reason, before any compile. Default (None) is unchanged.
 
     Audit, per candidate object: exactly one defined text symbol;
     every undefined symbol in an address-binding shape the segment
@@ -859,6 +864,11 @@ def rust_port_entries(work):
         if not rel.endswith(".rs"):
             continue
         addr = int(key, 16)
+        if subset is not None and addr not in subset:
+            refused.append({"addr": key, "reason":
+                            "excluded by --rust-subset selection "
+                            "(Task MS-D bisection)"})
+            continue
         src = DECOMP / rel
         if not src.exists():
             refused.append({"addr": key,
@@ -975,6 +985,10 @@ def main():
     ap.add_argument("--rust-ports", action="store_true",
                     help="S865/custom only: place ledger Rust-sourced "
                          "records from their .rs sources (Task JC2)")
+    ap.add_argument("--rust-subset", default=None,
+                    help="Task MS-D: JSON file listing hex addresses; "
+                         "with --rust-ports, attempt only these "
+                         "Rust-sourced records (bisection subsets)")
     ap.add_argument("--did-apple-vendor", action="store_true",
                     help="ultra150/custom only: place the DID legacy "
                          "vendor byte from "
@@ -1064,7 +1078,11 @@ def main():
     # exists today — see the JC2 census) is built from its .rs.
     rust_report = None
     if args.rust_ports:
-        rentries, rplaced, rrefused = rust_port_entries(work)
+        subset = None
+        if args.rust_subset:
+            subset = {int(a, 16) for a in
+                      json.loads(Path(args.rust_subset).read_text())}
+        rentries, rplaced, rrefused = rust_port_entries(work, subset)
         by_addr = {p["addr"]: p for p in promoted}
         for e in rentries:
             if e["addr"] in by_addr:
