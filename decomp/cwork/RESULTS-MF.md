@@ -180,3 +180,18 @@ caller properties and do not block the batch.
   `~/workspace/.scrub-name`, read, never printed). The
   maintainer's personal name appears nowhere in this
   batch.
+
+## Landing note (appended at push time)
+
+The §6 recount (7,223) was taken on the integration base
+(origin/main 86b72049b). Before this batch pushed,
+origin/main advanced through Task LN/MI integrations that
+promoted 72 further records; the batch rebased cleanly
+onto 781dd37c6 and was re-verified there: all 148 payload
+rows carry the MF restatements exactly, the headline on
+the landed tree is **7,295 in C of 11,228** (7,278
+C-semantic + 17 C-byte — MF's restatements move it by
+zero, as required), and confinement re-ran PASS with the
+built segment sha
+`3996c307f25244d30b1203a457f44abb0a5c29f3b6bf5d3087e59e3e681a2148`
+unmoved.
