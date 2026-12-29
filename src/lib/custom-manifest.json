@@ -318,9 +318,9 @@
      "AB15\u0000F203\u0000",
      "AB15\u0000FC06\u0000"
     ],
-    "rofsFiles": 35,
-    "rofsOurFiles": 3,
-    "rofsAdoptedFiles": 28,
+    "rofsFiles": 34,
+    "rofsOurFiles": 1,
+    "rofsAdoptedFiles": 26,
     "rofsAdoptionSource": "V310.1.865.10_ultra_v170_fota.bin",
     "mpHarnessChecks": 93,
     "mpHarnessPass": true,
