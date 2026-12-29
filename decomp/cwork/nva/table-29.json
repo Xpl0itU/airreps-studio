@@ -1,0 +1,32 @@
+{
+ "tool": "ir_run",
+ "rows": [
+  {
+   "address": "0x081cc1ca",
+   "symbol": "word_copy_loop__081cc1ca",
+   "rs_symbol": "word_copy_loop_app__081cc1ca",
+   "size": 10,
+   "build": "gcc13@-Os",
+   "standing": "C-semantic",
+   "tranche": null,
+   "baseline_secs": 10.6,
+   "baseline": {
+    "address": "0x081cc1ca",
+    "verdict": "no-comparable",
+    "formed_verdict": "no-comparable",
+    "byte_identical": false,
+    "comparable": 0,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 2,
+    "blocks_covered": 0,
+    "cand_text_bytes": 12,
+    "orig_bytes": 10,
+    "secs": 8.8,
+    "secs_adjudicate": 8.6
+   },
+   "decision": "baseline-exclusion"
+  }
+ ],
+ "wall_secs": 10.6
+}
