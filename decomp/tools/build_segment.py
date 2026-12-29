@@ -748,6 +748,93 @@ def contained_entry_violations(entries, census, ledger, seg, base):
     return out
 
 
+def truncate_proof(obj, entry, addr, G, work):
+    """Task MS-A TRUNCATE proof for a contained-entry-refused port.
+
+    Placing only [entry, entry+G) and leaving stock bytes from G on
+    is sound only if the port's tail past G is provably dead: G is
+    an instruction boundary, no fallthrough reaches G, no branch
+    from the head targets [G, S), no head literal-load targets
+    >= G, no head literal word holds an address inside (G, S),
+    and no relocation site sits at >= G. Fail-closed: any doubt
+    returns None. On success returns the proof dict recorded in
+    the build report."""
+    objdump = str(P.TC_BIN / "arm-none-eabi-objdump")
+    objcopy = str(P.TC_BIN / "arm-none-eabi-objcopy")
+    tmp = Path(work) / f"trunc_{addr:08x}.bin"
+    r = subprocess.run([objcopy, f"--dump-section=.text.{entry}={tmp}",
+                        str(obj)], capture_output=True, text=True)
+    if r.returncode != 0 or not tmp.exists():
+        return None
+    data = tmp.read_bytes()
+    S = len(data)
+    if not 0 < G < S:
+        return None
+    d = run([objdump, "-d", str(obj)])
+    insns = []
+    for line in d.splitlines():
+        m = re.match(r"\s*([0-9a-f]+):\t((?:[0-9a-f]{4,8} )+)\t"
+                     r"(\S+)\s*(.*?)\s*$", line)
+        if not m:
+            continue
+        off = int(m.group(1), 16)
+        size = len(m.group(2).replace(" ", "")) // 2
+        mn, ops = m.group(3).lower(), m.group(4)
+        tgt = None
+        tm = re.match(r"([0-9a-f]+)\s*<", ops)
+        if tm and mn[0] in "bc" and not ops.startswith("0 <"):
+            tgt = int(tm.group(1), 16)
+        lit = None
+        if "[pc," in ops:
+            cm = re.search(r";\s*\(?([0-9a-f]+)", line)
+            if cm:
+                lit = int(cm.group(1), 16)
+            else:
+                im = re.search(r"\[pc, #(-?\d+)\]", ops)
+                if im:
+                    lit = ((off + 4) & ~3) + int(im.group(1))
+        insns.append((off, size, mn, ops, tgt, lit))
+
+    def uncond(mn, ops):
+        return (mn in ("b", "b.w", "bx", "tbb", "tbh")
+                or (mn == "pop" and "pc" in ops)
+                or (mn.startswith("ldmia") and "pc" in ops)
+                or (mn == "mov" and ops.strip().startswith("pc"))
+                or (mn == "ldr" and ops.strip().startswith("pc")))
+
+    boundary = any(o == G for o, *_ in insns)
+    if not boundary:
+        return None
+    for o, s, mn, ops, tgt, lit in insns:
+        if o + s == G and not uncond(mn, ops):
+            return None  # fallthrough into G: tail is live head code
+        if o < G and tgt is not None and G <= tgt < S:
+            return None
+        if o < G and lit is not None and lit >= G:
+            return None
+    for off in range(0, G - 3, 2):
+        v = int.from_bytes(data[off:off + 4], "little")
+        if addr + G < v < addr + S:
+            return None
+    rel = run([objdump, "-r", str(obj)])
+    cur = None
+    for line in rel.splitlines():
+        mm = re.match(r"RELOCATION RECORDS FOR \[(.+)\]:", line)
+        if mm:
+            cur = mm.group(1)
+            continue
+        mm = re.match(r"([0-9a-f]{8}) ", line)
+        if mm and cur == f".text.{entry}" and int(mm.group(1), 16) >= G:
+            return None
+    return {"addr": hex(addr), "audited_span": S, "placed_span": G,
+            "victim": hex(addr + G),
+            "proof": "objdump-verified: G is an instruction "
+                     "boundary; no fallthrough into G; no head "
+                     "branch target in [G,S); no head literal-load "
+                     "target >= G; no head literal word into "
+                     "(G,S); no relocation site >= G"}
+
+
 def rust_port_entries(work):
     """(entries, placed, refused) for ledger Rust-sourced records.
 
@@ -1063,6 +1150,56 @@ def main():
                 if not vios:
                     kept.append(e)
                     continue
+                # Task MS-A TRUNCATE recovery: if the port's tail
+                # past the first contained victim is provably dead
+                # (truncate_proof, fail-closed), place only
+                # [entry, entry+G) and leave stock bytes from G
+                # on. The guard's criteria are unchanged — the
+                # record's effective placed span changes, and the
+                # guard as-is then admits it (no victim strictly
+                # inside the truncated span).
+                espan0 = e.get("audited_span") or e["span"]
+                all_victims = [
+                    v for v in sorted(cg_census)
+                    if e["addr"] < v < e["addr"] + espan0
+                    and (cg_ledger.get(f"{v:#010x}") or {}).get(
+                        "c_conversion")
+                    and not str(((cg_ledger.get(f"{v:#010x}") or {})
+                                 .get("c_conversion") or {})
+                                .get("source") or "").endswith(".rs")
+                    and str(((cg_ledger.get(f"{v:#010x}") or {})
+                             .get("c_conversion") or {})
+                            .get("form") or "").startswith("C-")]
+                proof = None
+                if all_victims:
+                    G = all_victims[0] - e["addr"]
+                    proof = truncate_proof(e["obj"], e["entry"],
+                                           e["addr"], G, work)
+                if proof is not None:
+                    objcopy = str(P.TC_BIN / "arm-none-eabi-objcopy")
+                    objdump = str(P.TC_BIN / "arm-none-eabi-objdump")
+                    full = (work / f"trunc_{e['addr']:08x}.bin")
+                    head = (work / f"trunc_{e['addr']:08x}_head.bin")
+                    head.write_bytes(full.read_bytes()[:G])
+                    run([objcopy,
+                         f"--update-section=.text.{e['entry']}="
+                         f"{head}", e["obj"]])
+                    run([objcopy, "--set-section-alignment",
+                         f".text.{e['entry']}=2", e["obj"]])
+                    newsize = None
+                    for line in run([objdump, "-h",
+                                     e["obj"]]).splitlines():
+                        p = line.split()
+                        if len(p) >= 3 and \
+                                p[1] == f".text.{e['entry']}":
+                            newsize = int(p[2], 16)
+                    if newsize == G:
+                        e["audited_span"] = G
+                        rust_report.setdefault(
+                            "truncated_placements", []).append(proof)
+                        kept.append(e)
+                        continue
+                    proof = None  # truncation did not take; refuse
                 parts = []
                 for vio in vios:
                     if not vio["sites"]:
