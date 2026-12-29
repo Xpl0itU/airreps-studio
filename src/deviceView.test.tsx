@@ -164,6 +164,31 @@ describe("Huilian model resolution", () => {
     }
   });
 
+  it("names H3sProMax. (377H3, type 03) a Pro 2, although its chip is otherwise a Pro 3", () => {
+    const seen = { productModel: "H3sProMax.", productType: "03", chipModel: "377H3" };
+    expect(resolveHuilianModel(seen)?.id).toBe("pro2-v54-huilian");
+    // Only the exact combination the report shows: anything else keeps the chip rule.
+    expect(resolveHuilianModel({ ...seen, productType: "04" })?.id).toBe("pro3-v7-huilian");
+    expect(resolveHuilianModel({ ...seen, productModel: "H3sProMax" })?.id).toBe("pro3-v7-huilian");
+    expect(HUILIAN_PRODUCT_MODE_MODELS.has("h3spromax.")).toBe(false);
+    // The Pro 2 builds are for the SL6801 pairs and must not follow the new name to this one.
+    for (const entry of huilianCatalog) {
+      expect(
+        isCatalogEntryCompatible({
+          sessionChipset: "huilian",
+          connectedProject: null,
+          connectedHrDeviceType: null,
+          connectedHuilianProductMode: "H3sProMax.",
+          entryChipset: "huilian",
+          entryProject: undefined,
+          entryHrDeviceType: undefined,
+          entryHuilianProductMode: entry.huilianProductMode,
+        }),
+        entry.id,
+      ).toBe(false);
+    }
+  });
+
   it.each(["247B", "247"])("names H3slimC (%s, type 03) for display only, and still offers it no firmware", (chipModel) => {
     const seen = { productModel: "H3slimC", productType: "03", chipModel };
     expect(resolveHuilianModel(seen)?.id).toBe("pro3-v7-huilian");
