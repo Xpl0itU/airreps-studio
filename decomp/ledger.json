@@ -743,13 +743,13 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CX",
+   "by": "Task LV",
    "coverage": "basic-block coverage 2/2 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
-   "date": "2026-12-14",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__081cb170 renamed to scan_loop_app; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
    "results": "decomp/cwork/results-residue2-full.json",
-   "source": "src/app/081c/scan_loop__081cb170.c",
+   "source": "src/app/081c/scan_loop_app.c",
    "symbol": "scan_loop__081cb170"
   },
   "caller_count": 2,
@@ -772,11 +772,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IJ5",
+   "by": "Task LV",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 3/3 (baseline 3/3), build gcc13@-Os; variant .text 14 B vs stock span 16 B (delta -2 B).",
-   "source": "src/app/081c/scan_loop__081cb184.c"
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__081cb184 renamed to scan_loop_app_2; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
+   "source": "src/app/081c/scan_loop_app_2.c"
   },
   "caller_count": 2,
   "calls": [],
@@ -1477,11 +1477,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IJ7",
+   "by": "Task LV",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (Task IJ7 readability rewrite, batch 2 under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc15@-Os; variant .text 12 B vs stock span 12 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ7 direction.",
-   "source": "src/app/081c/struct_init_fields__081cc0c6.c"
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol struct_init_fields__081cc0c6 renamed to struct_init_fields_app; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
+   "source": "src/app/081c/struct_init_fields_app.c"
   },
   "caller_count": 1,
   "calls": [],
@@ -1569,11 +1569,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IJ7",
+   "by": "Task LV",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (Task IJ7 readability rewrite, batch 2 under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc15@-Os; variant .text 18 B vs stock span 18 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ7 direction.",
-   "source": "src/app/081c/struct_init_fields__081cc1d4.c"
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol struct_init_fields__081cc1d4 renamed to struct_init_fields_app_2; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
+   "source": "src/app/081c/struct_init_fields_app_2.c"
   },
   "caller_count": 1,
   "calls": [],
@@ -3698,11 +3698,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IJ8",
+   "by": "Task LV",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (Task IJ8 readability rewrite, final C-byte batch under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ8 direction.",
-   "source": "src/app/081c/ret_const_0__081ce834.c"
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_0__081ce834 renamed to ret_const_0_app; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
+   "source": "src/app/081c/ret_const_0_app.c"
   },
   "caller_count": 2,
   "calls": [],
@@ -4204,13 +4204,13 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CX",
+   "by": "Task LV",
    "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (84 completed runs); extended differential: 75 seeded input cases (53 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
-   "date": "2026-12-14",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 75 seeded input cases (53 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__081cee8c renamed to scan_loop_app_3; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
    "results": "decomp/cwork/results-residue2-full.json",
-   "source": "src/app/081c/scan_loop__081cee8c.c",
+   "source": "src/app/081c/scan_loop_app_3.c",
    "symbol": "scan_loop__081cee8c"
   },
   "caller_count": 1,
@@ -17683,11 +17683,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IJ5",
+   "by": "Task LV",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
-   "source": "src/app/081d/ret_const_0__081df340.c"
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_0__081df340 renamed to ret_const_0_app_2; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
+   "source": "src/app/081d/ret_const_0_app_2.c"
   },
   "caller_count": 1,
   "calls": [],
@@ -19937,13 +19937,13 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CX",
+   "by": "Task LV",
    "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
-   "date": "2026-12-14",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__081e309c renamed to scan_loop_app_4; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
    "results": "decomp/cwork/results-residue2-full.json",
-   "source": "src/app/081e/scan_loop__081e309c.c",
+   "source": "src/app/081e/scan_loop_app_4.c",
    "symbol": "scan_loop__081e309c"
   },
   "caller_count": 0,
@@ -19964,13 +19964,13 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CX",
+   "by": "Task LV",
    "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
-   "date": "2026-12-14",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__081e30ac renamed to scan_loop_app_5; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
    "results": "decomp/cwork/results-residue2-full.json",
-   "source": "src/app/081e/scan_loop__081e30ac.c",
+   "source": "src/app/081e/scan_loop_app_5.c",
    "symbol": "scan_loop__081e30ac"
   },
   "caller_count": 0,
@@ -20369,11 +20369,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IJ7",
+   "by": "Task LV",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (Task IJ7 readability rewrite, batch 2 under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ7 direction.",
-   "source": "src/app/081e/ret_const_0__081e3964.c"
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_0__081e3964 renamed to ret_const_0_app_3; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
+   "source": "src/app/081e/ret_const_0_app_3.c"
   },
   "caller_count": 0,
   "calls": [],
@@ -20864,11 +20864,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IJ5",
+   "by": "Task LV",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
-   "source": "src/app/081e/ret_const_0__081e448c.c"
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_0__081e448c renamed to ret_const_0_app_4; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
+   "source": "src/app/081e/ret_const_0_app_4.c"
   },
   "caller_count": 0,
   "calls": [],
@@ -20910,11 +20910,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IJ5",
+   "by": "Task LV",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
-   "source": "src/app/081e/ret_const_0__081e44b0.c"
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_0__081e44b0 renamed to ret_const_0_app_5; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
+   "source": "src/app/081e/ret_const_0_app_5.c"
   },
   "caller_count": 0,
   "calls": [],
@@ -20934,11 +20934,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IJ5",
+   "by": "Task LV",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
-   "source": "src/app/081e/ret_const_0__081e44b4.c"
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_0__081e44b4 renamed to ret_const_0_app_6; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
+   "source": "src/app/081e/ret_const_0_app_6.c"
   },
   "caller_count": 0,
   "calls": [],
@@ -20978,11 +20978,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IJ5",
+   "by": "Task LV",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
-   "source": "src/app/081e/ret_const_0__081e4570.c"
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_0__081e4570 renamed to ret_const_0_app_7; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
+   "source": "src/app/081e/ret_const_0_app_7.c"
   },
   "caller_count": 0,
   "calls": [],
@@ -21062,11 +21062,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IJ5",
+   "by": "Task LV",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
-   "source": "src/app/081e/ret_const_0__081e4588.c"
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_0__081e4588 renamed to ret_const_0_app_8; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
+   "source": "src/app/081e/ret_const_0_app_8.c"
   },
   "caller_count": 0,
   "calls": [],
@@ -21086,11 +21086,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IJ8",
+   "by": "Task LV",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (Task IJ8 readability rewrite, final C-byte batch under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ8 direction.",
-   "source": "src/app/081e/ret_const_0__081e458c.c"
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_0__081e458c renamed to ret_const_0_app_9; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
+   "source": "src/app/081e/ret_const_0_app_9.c"
   },
   "caller_count": 0,
   "calls": [],
@@ -21589,11 +21589,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IJ5",
+   "by": "Task LV",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
-   "source": "src/app/081e/ret_const_1__081e4960.c"
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_1__081e4960 renamed to ret_const_1_app; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
+   "source": "src/app/081e/ret_const_1_app.c"
   },
   "caller_count": 1,
   "calls": [],
@@ -21707,11 +21707,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IJ5",
+   "by": "Task LV",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (Task IJ5 readability rewrite under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 6 B vs stock span 6 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ5 direction.",
-   "source": "src/app/081e/ret_const_neg1__081e4ab8.c"
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_neg1__081e4ab8 renamed to ret_const_neg1_app; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
+   "source": "src/app/081e/ret_const_neg1_app.c"
   },
   "caller_count": 0,
   "calls": [],
@@ -159717,13 +159717,13 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task DM",
+   "by": "Task LV",
    "coverage": "basic-block coverage 4/4 blocks (128 completed coverage runs, directed cases included)",
-   "date": "2026-12-15",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol word_copy_loop__082a35e4 renamed to word_copy_loop_bt; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
    "results": "decomp/cwork/adjudication-dm-batch.json",
-   "source": "src/bt/dm2l/dm2l_event/word_copy_loop__082a35e4.c",
+   "source": "src/bt/dm2l/dm2l_event/word_copy_loop_bt.c",
    "symbol": "word_copy_loop__082a35e4"
   },
   "caller_count": 1,
@@ -159777,11 +159777,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IJ7",
+   "by": "Task LV",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (Task IJ7 readability rewrite, batch 2 under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ7 direction.",
-   "source": "src/bt/dm2l/dm2l_event/ret_const_0__082a3794.c"
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_0__082a3794 renamed to ret_const_0_bt; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
+   "source": "src/bt/dm2l/dm2l_event/ret_const_0_bt.c"
   },
   "caller_count": 0,
   "calls": [],
@@ -167158,11 +167158,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IJ7",
+   "by": "Task LV",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (Task IJ7 readability rewrite, batch 2 under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ7 direction.",
-   "source": "src/bt/dm2l/hci_cmd_evt/ret_const_1__082ac82c.c"
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_1__082ac82c renamed to ret_const_1_bt; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
+   "source": "src/bt/dm2l/hci_cmd_evt/ret_const_1_bt.c"
   },
   "caller_count": 1,
   "calls": [],
@@ -168085,11 +168085,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IJ7",
+   "by": "Task LV",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (Task IJ7 readability rewrite, batch 2 under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 24 == 24, failures 0, blocks 3/3 (baseline 3/3), build gcc13@-Os; variant .text 26 B vs stock span 26 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ7 direction.",
-   "source": "src/bt/dm2l/hci_vcmd_vevt/scan_loop__082aeac8.c"
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__082aeac8 renamed to scan_loop_bt; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
+   "source": "src/bt/dm2l/hci_vcmd_vevt/scan_loop_bt.c"
   },
   "caller_count": 0,
   "calls": [],
@@ -169418,13 +169418,13 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CX",
+   "by": "Task LV",
    "coverage": "basic-block coverage 5/5 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
-   "date": "2026-12-14",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__082b02d4 renamed to scan_loop_bt_2; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
    "results": "decomp/cwork/results-residue2-full.json",
-   "source": "src/bt/dm2l/ll/scan_loop__082b02d4.c",
+   "source": "src/bt/dm2l/ll/scan_loop_bt_2.c",
    "symbol": "scan_loop__082b02d4"
   },
   "caller_count": 1,
@@ -172599,13 +172599,13 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CX",
+   "by": "Task LV",
    "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (39 completed runs); extended differential: 48 seeded input cases (80 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 48 case(s) (not gated, see model note)",
-   "date": "2026-12-14",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 48 seeded input cases (80 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 48 case(s) (not gated, see model note)",
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol word_copy_loop__082b4748 renamed to word_copy_loop_bt_2; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
    "results": "decomp/cwork/results-residue2-full.json",
-   "source": "src/bt/dm2l/ll/word_copy_loop__082b4748.c",
+   "source": "src/bt/dm2l/ll/word_copy_loop_bt_2.c",
    "symbol": "word_copy_loop__082b4748"
   },
   "caller_count": 1,
@@ -173833,13 +173833,13 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CX",
+   "by": "Task LV",
    "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
-   "date": "2026-12-14",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__082b5f34 renamed to scan_loop_bt_3; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
    "results": "decomp/cwork/results-residue2-full.json",
-   "source": "src/bt/dm2l/ll/scan_loop__082b5f34.c",
+   "source": "src/bt/dm2l/ll/scan_loop_bt_3.c",
    "symbol": "scan_loop__082b5f34"
   },
   "caller_count": 1,
@@ -181548,13 +181548,13 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CX",
+   "by": "Task LV",
    "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (42 completed runs); extended differential: 57 seeded input cases (71 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 57 case(s) (not gated, see model note)",
-   "date": "2026-12-14",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 57 seeded input cases (71 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 57 case(s) (not gated, see model note)",
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol word_copy_loop__082c376c renamed to word_copy_loop_bt_3; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
    "results": "decomp/cwork/results-residue2-full.json",
-   "source": "src/bt/dm2l/lm/word_copy_loop__082c376c.c",
+   "source": "src/bt/dm2l/lm/word_copy_loop_bt_3.c",
    "symbol": "word_copy_loop__082c376c"
   },
   "caller_count": 1,
@@ -184798,13 +184798,13 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CX",
+   "by": "Task LV",
    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
-   "date": "2026-12-14",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol leaf_ldr_cbz_ldr_subs__082cc06c renamed to leaf_ldr_cbz_ldr_subs_bt; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
    "results": "decomp/cwork/results-residue2-full.json",
-   "source": "src/bt/dm2l/lm/leaf_ldr_cbz_ldr_subs__082cc06c.c",
+   "source": "src/bt/dm2l/lm/leaf_ldr_cbz_ldr_subs_bt.c",
    "symbol": "leaf_ldr_cbz_ldr_subs__082cc06c"
   },
   "caller_count": 1,
@@ -188964,13 +188964,13 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task DM",
+   "by": "Task LV",
    "coverage": "basic-block coverage 3/3 blocks (150 completed coverage runs, directed cases included)",
-   "date": "2026-12-15",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 127 seeded input cases (1 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical; directed re-run: 23 directed cases: registers + non-stack memory writes identical",
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__082d2604 renamed to scan_loop_bt_4; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
    "results": "decomp/cwork/adjudication-dm-directed.json",
-   "source": "src/bt/dm2l/dm2l_core/scan_loop__082d2604.c",
+   "source": "src/bt/dm2l/dm2l_core/scan_loop_bt_4.c",
    "symbol": "scan_loop__082d2604"
   },
   "caller_count": 1,
@@ -189529,11 +189529,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IJ7",
+   "by": "Task LV",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (Task IJ7 readability rewrite, batch 2 under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc15@-Os; variant .text 10 B vs stock span 10 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ7 direction.",
-   "source": "src/bt/dm2l/dm2l_core/struct_init_fields__082d2e0c.c"
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol struct_init_fields__082d2e0c renamed to struct_init_fields_bt; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
+   "source": "src/bt/dm2l/dm2l_core/struct_init_fields_bt.c"
   },
   "caller_count": 1,
   "calls": [],
@@ -189853,11 +189853,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IJ7",
+   "by": "Task LV",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (Task IJ7 readability rewrite, batch 2 under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc15@-Os; variant .text 14 B vs stock span 14 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ7 direction.",
-   "source": "src/bt/dm2l/dm2l_core/struct_init_fields__082d3134.c"
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol struct_init_fields__082d3134 renamed to struct_init_fields_bt_2; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
+   "source": "src/bt/dm2l/dm2l_core/struct_init_fields_bt_2.c"
   },
   "caller_count": 1,
   "calls": [],
@@ -190346,11 +190346,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IJ7",
+   "by": "Task LV",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (Task IJ7 readability rewrite, batch 2 under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ7 direction.",
-   "source": "src/bt/dm2l/dm2l_core/ret_const_0__082d3a9c.c"
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_0__082d3a9c renamed to ret_const_0_bt_2; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
+   "source": "src/bt/dm2l/dm2l_core/ret_const_0_bt_2.c"
   },
   "caller_count": 0,
   "calls": [],
@@ -190370,11 +190370,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IJ7",
+   "by": "Task LV",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (Task IJ7 readability rewrite, batch 2 under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ7 direction.",
-   "source": "src/bt/dm2l/dm2l_core/ret_const_0__082d3aa0.c"
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_0__082d3aa0 renamed to ret_const_0_bt_3; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
+   "source": "src/bt/dm2l/dm2l_core/ret_const_0_bt_3.c"
   },
   "caller_count": 0,
   "calls": [],
@@ -190394,13 +190394,13 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CX",
+   "by": "Task LV",
    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
-   "date": "2026-12-14",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol field8_store_off4__082d3aa4 renamed to field8_store_off4_bt; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
    "results": "decomp/cwork/results-residue2-full.json",
-   "source": "src/bt/dm2l/dm2l_core/field8_store_off4__082d3aa4.c",
+   "source": "src/bt/dm2l/dm2l_core/field8_store_off4_bt.c",
    "symbol": "field8_store_off4__082d3aa4"
   },
   "caller_count": 0,
@@ -190491,11 +190491,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IJ7",
+   "by": "Task LV",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (Task IJ7 readability rewrite, batch 2 under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 31 == 31, failures 0, blocks 5/5 (baseline 5/5), build gcc13@-Os; variant .text 30 B vs stock span 30 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ7 direction.",
-   "source": "src/bt/dm2l/dm2l_core/scan_loop__082d3df0.c"
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__082d3df0 renamed to scan_loop_bt_7; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
+   "source": "src/bt/dm2l/dm2l_core/scan_loop_bt_7.c"
   },
   "caller_count": 1,
   "calls": [],
@@ -191793,11 +191793,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IJ7",
+   "by": "Task LV",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (Task IJ7 readability rewrite, batch 2 under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 4 B vs stock span 4 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ7 direction.",
-   "source": "src/bt/lc/ret_const_0__082d5124.c"
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_0__082d5124 renamed to ret_const_0_bt_4; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
+   "source": "src/bt/lc/ret_const_0_bt_4.c"
   },
   "caller_count": 0,
   "calls": [],
@@ -193870,13 +193870,13 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task AR",
+   "by": "Task LV",
    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
-   "date": "2026-12-13",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol lc_fn_082da360 renamed to lc_fn_3; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
    "results": "decomp/cwork/results-band2.json",
-   "source": "src/bt/lc/lc_fn_082da360.c",
+   "source": "src/bt/lc/lc_fn_3.c",
    "symbol": "lc_fn_082da360"
   },
   "caller_count": 1,
@@ -198171,13 +198171,13 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CX",
+   "by": "Task LV",
    "coverage": "basic-block coverage 6/6 blocks over the verify_band coverage case set (18 completed runs); extended differential: 34 seeded input cases (94 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
-   "date": "2026-12-14",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 34 seeded input cases (94 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__082e4706 renamed to scan_loop_bt_8; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
    "results": "decomp/cwork/results-residue2-full.json",
-   "source": "src/bt/lc/scan_loop__082e4706.c",
+   "source": "src/bt/lc/scan_loop_bt_8.c",
    "symbol": "scan_loop__082e4706"
   },
   "caller_count": 0,
@@ -199286,13 +199286,13 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CV",
+   "by": "Task LV",
    "coverage": "basic-block coverage 3/3 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
-   "date": "2026-12-14",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__082e660c renamed to scan_loop_bt_9; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
    "results": "decomp/cwork/results-residue-full.json",
-   "source": "src/bt/lc/scan_loop__082e660c.c",
+   "source": "src/bt/lc/scan_loop_bt_9.c",
    "symbol": "scan_loop__082e660c"
   },
   "caller_count": 1,
@@ -200005,13 +200005,13 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CX",
+   "by": "Task LV",
    "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (50 completed runs); extended differential: 55 seeded input cases (73 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
-   "date": "2026-12-14",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 55 seeded input cases (73 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol word_copy_loop__082e8ab2 renamed to word_copy_loop_bt_4; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
    "results": "decomp/cwork/results-residue2-full.json",
-   "source": "src/bt/lc/word_copy_loop__082e8ab2.c",
+   "source": "src/bt/lc/word_copy_loop_bt_4.c",
    "symbol": "word_copy_loop__082e8ab2"
   },
   "caller_count": 1,
@@ -200032,13 +200032,13 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CX",
+   "by": "Task LV",
    "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (45 completed runs); extended differential: 61 seeded input cases (67 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
-   "date": "2026-12-14",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 61 seeded input cases (67 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol word_copy_loop__082e8ac8 renamed to word_copy_loop_bt_5; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
    "results": "decomp/cwork/results-residue2-full.json",
-   "source": "src/bt/lc/word_copy_loop__082e8ac8.c",
+   "source": "src/bt/lc/word_copy_loop_bt_5.c",
    "symbol": "word_copy_loop__082e8ac8"
   },
   "caller_count": 1,
@@ -200143,11 +200143,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IJ7",
+   "by": "Task LV",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (Task IJ7 readability rewrite, batch 2 under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 6 B vs stock span 6 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ7 direction.",
-   "source": "src/bt/lc/leaf_movw_bx__082e8bb0.c"
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol leaf_movw_bx__082e8bb0 renamed to leaf_movw_bx_bt; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
+   "source": "src/bt/lc/leaf_movw_bx_bt.c"
   },
   "caller_count": 1,
   "calls": [],
@@ -200969,13 +200969,13 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CX",
+   "by": "Task LV",
    "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (43 completed runs); extended differential: 55 seeded input cases (73 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
-   "date": "2026-12-14",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 55 seeded input cases (73 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol word_copy_loop__082ec7dc renamed to word_copy_loop_bt_6; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
    "results": "decomp/cwork/results-residue2-full.json",
-   "source": "src/bt/lc/word_copy_loop__082ec7dc.c",
+   "source": "src/bt/lc/word_copy_loop_bt_6.c",
    "symbol": "word_copy_loop__082ec7dc"
   },
   "caller_count": 1,
@@ -201164,13 +201164,13 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CX",
+   "by": "Task LV",
    "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (41 completed runs); extended differential: 60 seeded input cases (68 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
-   "date": "2026-12-14",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 60 seeded input cases (68 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__082ed6ae renamed to scan_loop_bt_10; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
    "results": "decomp/cwork/results-residue2-full.json",
-   "source": "src/bt/lc/scan_loop__082ed6ae.c",
+   "source": "src/bt/lc/scan_loop_bt_10.c",
    "symbol": "scan_loop__082ed6ae"
   },
   "caller_count": 1,
@@ -202410,11 +202410,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IJ7",
+   "by": "Task LV",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (Task IJ7 readability rewrite, batch 2 under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 35 == 35, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 6 B vs stock span 6 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ7 direction.",
-   "source": "src/bt/lc/ret_const_neg1__082f7846.c"
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol ret_const_neg1__082f7846 renamed to ret_const_neg1_bt; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
+   "source": "src/bt/lc/ret_const_neg1_bt.c"
   },
   "caller_count": 0,
   "calls": [],
@@ -205230,13 +205230,13 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CX",
+   "by": "Task LV",
    "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (46 completed runs); extended differential: 56 seeded input cases (72 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
-   "date": "2026-12-14",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 56 seeded input cases (72 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol fill_loop__08302b78 renamed to fill_loop_bt; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
    "results": "decomp/cwork/results-residue2-full.json",
-   "source": "src/bt/lc/fill_loop__08302b78.c",
+   "source": "src/bt/lc/fill_loop_bt.c",
    "symbol": "fill_loop__08302b78"
   },
   "caller_count": 1,
@@ -206154,13 +206154,13 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CX",
+   "by": "Task LV",
    "coverage": "basic-block coverage 6/6 blocks over the verify_band coverage case set (120 completed runs); extended differential: 113 seeded input cases (15 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
-   "date": "2026-12-14",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 113 seeded input cases (15 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__083056a8 renamed to scan_loop_bt_11; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
    "results": "decomp/cwork/results-residue2-full.json",
-   "source": "src/bt/lc/scan_loop__083056a8.c",
+   "source": "src/bt/lc/scan_loop_bt_11.c",
    "symbol": "scan_loop__083056a8"
   },
   "caller_count": 2,
@@ -206669,13 +206669,13 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CX",
+   "by": "Task LV",
    "coverage": "basic-block coverage 5/5 blocks over the verify_band coverage case set (127 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
-   "date": "2026-12-14",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__083063e4 renamed to scan_loop_bt_12; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
    "results": "decomp/cwork/results-residue2-full.json",
-   "source": "src/bt/lc/scan_loop__083063e4.c",
+   "source": "src/bt/lc/scan_loop_bt_12.c",
    "symbol": "scan_loop__083063e4"
   },
   "caller_count": 1,
@@ -206768,13 +206768,13 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task AR",
+   "by": "Task LV",
    "coverage": "basic-block coverage 7/7 blocks over the verify_band coverage case set (41 completed runs); extended differential: 57 seeded input cases (71 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
-   "date": "2026-12-13",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 57 seeded input cases (71 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol lc_fn_08306458 renamed to lc_fn_25; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
    "results": "decomp/cwork/results-band2.json",
-   "source": "src/bt/lc/lc_fn_08306458.c",
+   "source": "src/bt/lc/lc_fn_25.c",
    "symbol": "lc_fn_08306458"
   },
   "caller_count": 2,
@@ -229902,13 +229902,13 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CX",
+   "by": "Task LV",
    "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
-   "date": "2026-12-14",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol leaf_push_lsls_cmp_ldrh__0831bbaa renamed to leaf_push_lsls_cmp_ldrh; source file renamed; Migrated jointly with its unit sibling 0x0831bc3e (shared symbol; the pair migrates together or not at all). callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
    "results": "decomp/cwork/results-residue2-full.json",
-   "source": "src/bt/lc/leaf_push_lsls_cmp_ldrh__0831bbaa.c",
+   "source": "src/bt/lc/leaf_push_lsls_cmp_ldrh.c",
    "symbol": "leaf_push_lsls_cmp_ldrh__0831bbaa"
   },
   "caller_count": 0,
@@ -229929,11 +229929,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task DQ (C-conversion tranche 5)",
-   "date": "2026-12-15",
+   "by": "Task LV",
+   "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "Deferred fragment converted as part of its enclosing prologue-scan unit 0x0831bbaa (span 152); the fragment's blocks are inside the unit span and covered by the unit proof in the source header.",
-   "source": "src/bt/lc/leaf_push_lsls_cmp_ldrh__0831bbaa_alt.c",
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol leaf_push_lsls_cmp_ldrh__0831bbaa renamed to leaf_push_lsls_cmp_ldrh; source file renamed; Unit sibling of 0x0831bbaa, migrated jointly with it (shared symbol). Its gate ran at the unit address/span (0x0831bbaa, 152) over this source \u2014 Task DQ's unit proof shape. Source file renamed keeping the _alt distinguisher. callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
+   "source": "src/bt/lc/leaf_push_lsls_cmp_ldrh_alt.c",
    "symbol": "leaf_push_lsls_cmp_ldrh__0831bbaa"
   },
   "caller_count": 0,
@@ -258806,11 +258806,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IJ7",
+   "by": "Task LV",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic (Task IJ7 readability rewrite, batch 2 under the maintainer's 2026-12-28 direction to rewrite the C-byte population too: shipped C-byte source rewritten for readability with proper role naming; byte identity relinquished. fw-opt formed adjudication at the C-semantic tier holds the baseline's figures exactly: comparable 28 == 28, failures 0, blocks 1/1 (baseline 1/1), build gcc13@-Os; variant .text 6 B vs stock span 6 B (delta +0 B). The variant in fact still compiles byte-identical; the form is restated C-semantic per the IJ7 direction.",
-   "source": "src/bt/lc/field32_load_off8__0834fa94.c"
+   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol field32_load_off8__0834fa94 renamed to field32_load_off8_bt; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
+   "source": "src/bt/lc/field32_load_off8_bt.c"
   },
   "caller_count": 1,
   "calls": [],
