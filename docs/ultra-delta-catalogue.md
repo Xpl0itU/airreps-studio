@@ -1924,3 +1924,33 @@ No S865 or S605 firmware deltas in this batch, and no .CUSTOM change:
 .CUSTOM stays v3/v3/v2. No PORTs: every firmware delta is a closed ULTRA
 package with no source delta, so the source-only rule leaves them
 catalogued, not adopted.
+
+## 20. Addendum (2026-12-29): ULTRA v1.8.0 Test 12 (S705) — Studio v2.4.4–v2.5.1
+
+Upstream 14fc7776 (49 commits, 3b157267..14fc7776). One new package,
+byte-verified against the `fileSha256` declared in `src/lib/models.ts`
+(SHA-256 of the bundled file itself, recomputed locally):
+
+- S705 ULTRA v1.8.0 Test 12 `V310.1.705.59_ultra_v1.8T12_TEST12_fota.bin` —
+  7ef28771…018b, 1,596,416 bytes. CATALOGUE-ONLY: takes Test 11's place.
+  Repair B (the silent-earbud retry) is removed — it never had anything to
+  do — and its letter is not reused; repair A is kept; two new repairs,
+  C (play pressed on a device that still has its stream open) and D (a
+  paused video that starts at a notification sound), both off until Studio
+  switches them on (`src/lib/twoDevices.ts`, the `0D 44` line now carries
+  repair letters A/C/D). An Apple TV behaves as with Test 11. It will not
+  become a release as it is. First-owner result (iPhone + Windows PC,
+  2026-12-29): repairs C and D work on one real pair; a Mac is still open.
+  NOTED for the double-connection track: repair C aims at the same
+  paused-device stream-open window as the Test 11 (#84) finding, from the
+  firmware side this time; it stays distinct from the bud-to-bud link/role
+  bug we track, and the repairs live in the closed ULTRA build, so there
+  is no source delta to port.
+
+No S865 or S605 firmware deltas in this batch, and no .CUSTOM change from
+it (S865 v4 stands as built 2026-12-28; S705 v3 / S605 v2). No PORTs: the
+one firmware delta is a closed ULTRA package with no source delta, so the
+source-only rule leaves it catalogued, not adopted. The rest of the batch
+is host/UI work merged normally (German i18n, Mac Bridge 1.15.0 texts and
+offers, connect fixes); the reuse review for this batch is recorded with
+the sync state (reuse-review-2026-12-29-v251.md).
