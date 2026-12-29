@@ -1,0 +1,7 @@
+{
+ "0x082954dc": {
+  "census_row": true,
+  "source": "src/rust/aws_mce_partner_state_update__082954dc.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task NE-T3 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 104 comparable, 0 failures, blocks 4/4, C candidate .text 104 B -> Rust candidate .text 114 B; port holds the standing exactly (baseline 104 comparable, 0 failures, blocks 4/4); entry symbol aws_mce_partner_state_update__082954dc; source is the Rust port of the NE-T1 handover cluster record"
+ }
+}
