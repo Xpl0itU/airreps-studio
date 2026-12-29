@@ -147929,14 +147929,11 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CA",
-   "coverage": "basic-block coverage 10/10 blocks over the AR 328-case set + 27 steered coverage runs (Task CA)",
-   "date": "2026-12-14",
+   "by": "Task NE-T3",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "semantic PASS under callee-return steering (Task CA, 2026-12-14): full basic-block coverage (10/10 blocks: the Task AR 328-case set plus steered runs) and steered differential agreement \u2014 17 compared cases (coverage-contributing steered cases, identity-plan and per-target random-plan sets), original vs candidate identical on r0/r4-r11/SP/non-stack memory under identical steering plans; on top of the Task AR 128-case unsteered PASS. Steering model: r0 at a call exit is a function of the callee target and its occurrence count only; runner carries the Task CA top-page guard (0xFFFFF000 demand-map refusal).",
-   "results": "decomp/cwork/adjudication-recovery-ca.json",
-   "source": "src/app/0829/aws_mce_partner_state_query__08295d64.c",
-   "symbol": "aws_mce_partner_state_query__08295d64"
+   "proof": "PROMOTE C-semantic: standing restated under Task NE-T3 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 102 comparable, 0 failures, blocks 10/10, C candidate .text 192 B -> Rust candidate .text 210 B; port holds the standing exactly (baseline 102 comparable, 0 failures, blocks 10/10); entry symbol aws_mce_partner_state_query__08295d64; source is the Rust port of the NE-T1 handover cluster record",
+   "source": "src/rust/aws_mce_partner_state_query__08295d64.rs"
   },
   "caller_count": 1,
   "calls": [
