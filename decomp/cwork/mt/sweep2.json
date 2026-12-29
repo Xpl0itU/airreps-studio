@@ -1,0 +1,640 @@
+{
+ "lever": "-C llvm-args=-enable-machine-outliner=never",
+ "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+ "outliner32": [
+  {
+   "addr": "0x81d8d58",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/log_dump_four_records__081d8d58.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 112,
+   "G_prime": 128,
+   "defined_text_symbols": [
+    "log_dump_four_records__081d8d58"
+   ],
+   "S_z2": 124,
+   "extra_sections_z2": [],
+   "fits_z2": true
+  },
+  {
+   "addr": "0x836382c",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/fn_0836382c.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 168,
+   "G_prime": 176,
+   "defined_text_symbols": [
+    "fn_0836382c"
+   ],
+   "S_z2": 180,
+   "extra_sections_z2": [],
+   "fits_z2": false
+  },
+  {
+   "addr": "0x825d288",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/apply_mode_change__0825d288.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 80,
+   "G_prime": 80,
+   "defined_text_symbols": [
+    "apply_mode_change__0825d288"
+   ],
+   "S_z2": 92,
+   "extra_sections_z2": [],
+   "fits_z2": false
+  },
+  {
+   "addr": "0x8264bd4",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/alloc_buffer_0x408_init__08264bd4.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 90,
+   "G_prime": 64,
+   "defined_text_symbols": [
+    "alloc_buffer_0x408_init__08264bd4"
+   ],
+   "S_z2": 102,
+   "extra_sections_z2": [],
+   "fits_z2": false
+  },
+  {
+   "addr": "0x8214188",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/dual_lookup_hit_code__08214188.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 100,
+   "G_prime": 76,
+   "defined_text_symbols": [
+    "dual_lookup_hit_code__08214188"
+   ],
+   "S_z2": 112,
+   "extra_sections_z2": [],
+   "fits_z2": false
+  },
+  {
+   "addr": "0x82a0d20",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/fn_082a0d20.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 184,
+   "G_prime": 156,
+   "defined_text_symbols": [
+    "fn_082a0d20"
+   ],
+   "S_z2": 200,
+   "extra_sections_z2": [],
+   "fits_z2": false
+  },
+  {
+   "addr": "0x81d7460",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/fn_081d7460.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 48,
+   "G_prime": 2,
+   "defined_text_symbols": [
+    "fn_081d7460"
+   ],
+   "S_z2": 60,
+   "extra_sections_z2": [],
+   "fits_z2": false
+  },
+  {
+   "addr": "0x82a5498",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/fn_082a5498.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 204,
+   "G_prime": 164,
+   "defined_text_symbols": [
+    "fn_082a5498"
+   ],
+   "S_z2": 216,
+   "extra_sections_z2": [],
+   "fits_z2": false
+  },
+  {
+   "addr": "0x835e2b0",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/init_chain__0835e2b0.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 96,
+   "G_prime": 56,
+   "defined_text_symbols": [
+    "init_chain__0835e2b0"
+   ],
+   "S_z2": 112,
+   "extra_sections_z2": [],
+   "fits_z2": false
+  },
+  {
+   "addr": "0x81e4fc8",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/report_status_bits__081e4fc8.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 240,
+   "G_prime": 216,
+   "defined_text_symbols": [
+    "report_status_bits__081e4fc8"
+   ],
+   "S_z2": 252,
+   "extra_sections_z2": [],
+   "fits_z2": false
+  },
+  {
+   "addr": "0x82d2250",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/fn_082d2250.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 132,
+   "G_prime": 88,
+   "defined_text_symbols": [
+    "fn_082d2250"
+   ],
+   "S_z2": 148,
+   "extra_sections_z2": [],
+   "fits_z2": false
+  },
+  {
+   "addr": "0x81d4440",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/fn_081d4440.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 180,
+   "G_prime": 148,
+   "defined_text_symbols": [
+    "fn_081d4440"
+   ],
+   "S_z2": 192,
+   "extra_sections_z2": [],
+   "fits_z2": false
+  },
+  {
+   "addr": "0x8204fc4",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/fn_08204fc4.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 236,
+   "G_prime": 196,
+   "defined_text_symbols": [
+    "fn_08204fc4"
+   ],
+   "S_z2": 252,
+   "extra_sections_z2": [],
+   "fits_z2": false
+  },
+  {
+   "addr": "0x821e90c",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/fn_0821e90c.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 152,
+   "G_prime": 100,
+   "defined_text_symbols": [
+    "fn_0821e90c"
+   ],
+   "S_z2": 160,
+   "extra_sections_z2": [],
+   "fits_z2": false
+  },
+  {
+   "addr": "0x82b0c40",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/fn_082b0c40.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 196,
+   "G_prime": 144,
+   "defined_text_symbols": [
+    "fn_082b0c40"
+   ],
+   "S_z2": 204,
+   "extra_sections_z2": [],
+   "fits_z2": false
+  },
+  {
+   "addr": "0x82156e4",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/fn_082156e4.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 260,
+   "G_prime": 188,
+   "defined_text_symbols": [
+    "fn_082156e4"
+   ],
+   "S_z2": 272,
+   "extra_sections_z2": [],
+   "fits_z2": false
+  },
+  {
+   "addr": "0x825c210",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/build_and_send_two_messages__0825c210.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 352,
+   "G_prime": 280,
+   "defined_text_symbols": [
+    "build_and_send_two_messages__0825c210"
+   ],
+   "S_z2": 364,
+   "extra_sections_z2": [],
+   "fits_z2": false
+  },
+  {
+   "addr": "0x8262d04",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/fn_08262d04.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 188,
+   "G_prime": 152,
+   "defined_text_symbols": [
+    "fn_08262d04"
+   ],
+   "S_z2": 200,
+   "extra_sections_z2": [],
+   "fits_z2": false
+  },
+  {
+   "addr": "0x8294a64",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/fn_08294a64.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 232,
+   "G_prime": 180,
+   "defined_text_symbols": [
+    "fn_08294a64"
+   ],
+   "S_z2": 244,
+   "extra_sections_z2": [],
+   "fits_z2": false
+  },
+  {
+   "addr": "0x8209fbc",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/fn_08209fbc.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 280,
+   "G_prime": 212,
+   "defined_text_symbols": [
+    "fn_08209fbc"
+   ],
+   "S_z2": 308,
+   "extra_sections_z2": [],
+   "fits_z2": false
+  },
+  {
+   "addr": "0x81fb48a",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/fn_081fb48a.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 428,
+   "G_prime": 338,
+   "defined_text_symbols": [
+    "fn_081fb48a"
+   ],
+   "S_z2": 444,
+   "extra_sections_z2": [],
+   "fits_z2": false
+  },
+  {
+   "addr": "0x81f3aa4",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/fn_081f3aa4.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 344,
+   "G_prime": 272,
+   "defined_text_symbols": [
+    "fn_081f3aa4"
+   ],
+   "S_z2": 356,
+   "extra_sections_z2": [],
+   "fits_z2": false
+  },
+  {
+   "addr": "0x81d26bc",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/fn_081d26bc.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 568,
+   "G_prime": 516,
+   "defined_text_symbols": [
+    "fn_081d26bc"
+   ],
+   "S_z2": 596,
+   "extra_sections_z2": [],
+   "fits_z2": false
+  },
+  {
+   "addr": "0x81dd85c",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/fn_081dd85c.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 252,
+   "G_prime": 172,
+   "defined_text_symbols": [
+    "fn_081dd85c"
+   ],
+   "S_z2": 288,
+   "extra_sections_z2": [],
+   "fits_z2": false
+  },
+  {
+   "addr": "0x81fdbc8",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/fn_081fdbc8.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 260,
+   "G_prime": 144,
+   "defined_text_symbols": [
+    "fn_081fdbc8"
+   ],
+   "S_z2": 272,
+   "extra_sections_z2": [],
+   "fits_z2": false
+  },
+  {
+   "addr": "0x81d6a90",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/fn_081d6a90.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 234,
+   "G_prime": 120,
+   "defined_text_symbols": [
+    "fn_081d6a90"
+   ],
+   "S_z2": 286,
+   "extra_sections_z2": [],
+   "fits_z2": false
+  },
+  {
+   "addr": "0x827d4c0",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/fn_0827d4c0.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 512,
+   "G_prime": 364,
+   "defined_text_symbols": [
+    "fn_0827d4c0"
+   ],
+   "S_z2": 524,
+   "extra_sections_z2": [],
+   "fits_z2": false
+  },
+  {
+   "addr": "0x822d1fc",
+   "refusal_class": "contained-entry",
+   "source": "src/rust/fn_0822d1fc.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 764,
+   "G_prime": 496,
+   "defined_text_symbols": [
+    "fn_0822d1fc"
+   ],
+   "S_z2": 824,
+   "extra_sections_z2": [],
+   "fits_z2": false
+  },
+  {
+   "addr": "0x82006a4",
+   "refusal_class": "guard-A displacement",
+   "source": "src/rust/fn_082006a4.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 628,
+   "G_prime": null,
+   "defined_text_symbols": [
+    "fn_082006a4"
+   ],
+   "S_z2": 644,
+   "extra_sections_z2": [],
+   "fits_z2": null
+  },
+  {
+   "addr": "0x8254a44",
+   "refusal_class": "guard-A displacement",
+   "source": "src/rust/fn_08254a44.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 76,
+   "G_prime": null,
+   "defined_text_symbols": [
+    "fn_08254a44"
+   ],
+   "S_z2": 88,
+   "extra_sections_z2": [],
+   "fits_z2": null
+  },
+  {
+   "addr": "0x8299468",
+   "refusal_class": "guard-A displacement",
+   "source": "src/rust/fn_08299468.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 336,
+   "G_prime": null,
+   "defined_text_symbols": [
+    "fn_08299468"
+   ],
+   "S_z2": 436,
+   "extra_sections_z2": [],
+   "fits_z2": null
+  },
+  {
+   "addr": "0x82edba0",
+   "refusal_class": "guard-A displacement",
+   "source": "src/rust/fn_082edba0.rs",
+   "S_z_mt_a": null,
+   "z_entry_text_bytes_diag_mt_a": 256,
+   "G_prime": null,
+   "defined_text_symbols": [
+    "fn_082edba0"
+   ],
+   "S_z2": 312,
+   "extra_sections_z2": [],
+   "fits_z2": null
+  }
+ ],
+ "fits20_byte_identity": [
+  {
+   "addr": "0x81d7228",
+   "source": "src/rust/set_register_field_from_arg__081d7228.rs",
+   "S_z_plain": 44,
+   "S_z_lever": 44,
+   "entry_bytes_identical": true
+  },
+  {
+   "addr": "0x81e61a8",
+   "source": "src/rust/fn_081e61a8.rs",
+   "S_z_plain": 68,
+   "S_z_lever": 68,
+   "entry_bytes_identical": true
+  },
+  {
+   "addr": "0x81f2210",
+   "source": "src/rust/fn_081f2210.rs",
+   "S_z_plain": 76,
+   "S_z_lever": 76,
+   "entry_bytes_identical": true
+  },
+  {
+   "addr": "0x82596a4",
+   "source": "src/rust/fn_082596a4.rs",
+   "S_z_plain": 88,
+   "S_z_lever": 88,
+   "entry_bytes_identical": true
+  },
+  {
+   "addr": "0x82a32d0",
+   "source": "src/rust/fn_082a32d0.rs",
+   "S_z_plain": 84,
+   "S_z_lever": 84,
+   "entry_bytes_identical": true
+  },
+  {
+   "addr": "0x82b17f0",
+   "source": "src/rust/set_global_byte_low_bits__082b17f0.rs",
+   "S_z_plain": 48,
+   "S_z_lever": 48,
+   "entry_bytes_identical": true
+  },
+  {
+   "addr": "0x82cacec",
+   "source": "src/rust/state_byte_transition__082cacec.rs",
+   "S_z_plain": 88,
+   "S_z_lever": 88,
+   "entry_bytes_identical": true
+  },
+  {
+   "addr": "0x82d591c",
+   "source": "src/rust/clamp_value__082d591c.rs",
+   "S_z_plain": 68,
+   "S_z_lever": 68,
+   "entry_bytes_identical": true
+  },
+  {
+   "addr": "0x833fa28",
+   "source": "src/rust/fn_0833fa28.rs",
+   "S_z_plain": 52,
+   "S_z_lever": 52,
+   "entry_bytes_identical": true
+  },
+  {
+   "addr": "0x835ead4",
+   "source": "src/rust/hw_field_table_select__0835ead4.rs",
+   "S_z_plain": 68,
+   "S_z_lever": 68,
+   "entry_bytes_identical": true
+  },
+  {
+   "addr": "0x820fc80",
+   "source": "src/rust/fn_0820fc80.rs",
+   "S_z_plain": 80,
+   "S_z_lever": 80,
+   "entry_bytes_identical": true
+  },
+  {
+   "addr": "0x82b109c",
+   "source": "src/rust/state_byte_transition__082b109c.rs",
+   "S_z_plain": 96,
+   "S_z_lever": 96,
+   "entry_bytes_identical": true
+  },
+  {
+   "addr": "0x8248088",
+   "source": "src/rust/fn_08248088.rs",
+   "S_z_plain": 80,
+   "S_z_lever": 80,
+   "entry_bytes_identical": true
+  },
+  {
+   "addr": "0x8294ecc",
+   "source": "src/rust/fn_08294ecc.rs",
+   "S_z_plain": 56,
+   "S_z_lever": 56,
+   "entry_bytes_identical": true
+  },
+  {
+   "addr": "0x81cf78c",
+   "source": "src/rust/init_struct_fields.rs",
+   "S_z_plain": 84,
+   "S_z_lever": 84,
+   "entry_bytes_identical": true
+  },
+  {
+   "addr": "0x8210a60",
+   "source": "src/rust/find_table_entry__08210a60.rs",
+   "S_z_plain": 88,
+   "S_z_lever": 88,
+   "entry_bytes_identical": true
+  },
+  {
+   "addr": "0x823cce8",
+   "source": "src/rust/fn_0823cce8.rs",
+   "S_z_plain": 152,
+   "S_z_lever": 152,
+   "entry_bytes_identical": true
+  },
+  {
+   "addr": "0x82d17e0",
+   "source": "src/rust/claim_object_init_fields__082d17e0.rs",
+   "S_z_plain": 132,
+   "S_z_lever": 132,
+   "entry_bytes_identical": true
+  },
+  {
+   "addr": "0x83484c0",
+   "source": "src/rust/fn_083484c0.rs",
+   "S_z_plain": 116,
+   "S_z_lever": 116,
+   "entry_bytes_identical": true
+  },
+  {
+   "addr": "0x82c2154",
+   "source": "src/rust/state_transition__082c2154.rs",
+   "S_z_plain": 204,
+   "S_z_lever": 204,
+   "entry_bytes_identical": true
+  }
+ ],
+ "nonfits5_byte_identity": [
+  {
+   "addr": "0x81ce5f4",
+   "source": "src/rust/fn_081ce5f4.rs",
+   "S_z_plain": 116,
+   "S_z_lever": 116,
+   "entry_bytes_identical": true
+  },
+  {
+   "addr": "0x81ceac8",
+   "source": "src/rust/table_bit_mask_apply.rs",
+   "S_z_plain": 64,
+   "S_z_lever": 64,
+   "entry_bytes_identical": true
+  },
+  {
+   "addr": "0x81d1138",
+   "source": "src/rust/poll_status_until_clear__081d1138.rs",
+   "S_z_plain": 92,
+   "S_z_lever": 92,
+   "entry_bytes_identical": true
+  },
+  {
+   "addr": "0x81d11ec",
+   "source": "src/rust/fn_081d11ec.rs",
+   "S_z_plain": 106,
+   "S_z_lever": 106,
+   "entry_bytes_identical": true
+  },
+  {
+   "addr": "0x81d4768",
+   "source": "src/rust/fn_081d4768.rs",
+   "S_z_plain": 108,
+   "S_z_lever": 108,
+   "entry_bytes_identical": true
+  }
+ ],
+ "summary": {
+  "outliner_records": 32,
+  "outliner_single_symbol": 32,
+  "outliner_contained_fits_z2": 1,
+  "fits20_identical": 20,
+  "nonfits5_identical": 5
+ }
+}

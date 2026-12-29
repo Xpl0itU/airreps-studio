@@ -105,6 +105,8 @@ GCC13_BIN = Path.home() / "workspace/airreps/decomp-tools" / \
 AS = str(GCC13_BIN / "arm-none-eabi-as")
 
 OPT_MAP = {"-Os": "s", "-O2": "2", "-O1": "1", "-O0": "0", "-Oz": "z"}
+# z only: LLVM's machine outliner emits OUTLINED_FUNCTION_* symbols the build audit refuses; inert where nothing was outlined (MT-C byte-identity proof, RESULTS-MT2).
+Z_NO_OUTLINER = ["-C", "llvm-args=-enable-machine-outliner=never"]
 
 
 def _uses_float(src: Path) -> bool:
@@ -126,8 +128,10 @@ def rust_compile(cfg, src: Path, opt: str, tag: str) -> Path:
            "-C", f"opt-level={OPT_MAP[opt]}",
            "-C", "codegen-units=1", "-C", "panic=abort",
            "-C", "overflow-checks=off", "-C", "debuginfo=0",
-           "-C", "target-cpu=cortex-m4",
-           str(src), "-o", str(obj)]
+           "-C", "target-cpu=cortex-m4"]
+    if OPT_MAP[opt] == "z":
+        cmd += Z_NO_OUTLINER
+    cmd += [str(src), "-o", str(obj)]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode != 0:
         raise RuntimeError(

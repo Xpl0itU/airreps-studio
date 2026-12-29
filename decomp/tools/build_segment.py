@@ -613,6 +613,8 @@ def build_fp_module(model, tcfg, link_order, module_len, fpwork):
 # before placement; nothing here runs unless --rust-ports is passed.
 RUSTC = str(Path.home() / ".cargo" / "bin" / "rustc")
 RUST_OPT_MAP = {"-Os": "s", "-O2": "2", "-O1": "1", "-O0": "0", "-Oz": "z"}
+# z only: LLVM's machine outliner emits OUTLINED_FUNCTION_* symbols the build audit refuses; inert where nothing was outlined (MT-C byte-identity proof, RESULTS-MT2).
+RUST_Z_NO_OUTLINER = ["-C", "llvm-args=-enable-machine-outliner=never"]
 
 
 # ---- contained-entry guard helpers (Task LW) ------------------------
@@ -919,14 +921,15 @@ def rust_port_entries(work, subset=None):
         cfg = cc.get("probe_semantic_build") or "gcc13@-Os"
         opt = RUST_OPT_MAP[cfg.split("@")[-1]] if "@" in cfg else "s"
         obj = work / "obj" / (re.sub(r"[^A-Za-z0-9]+", "_", rel) + ".o")
-        r = subprocess.run(
-            [RUSTC, "--edition", "2021", "--crate-type", "lib",
-             "--emit", "obj", "--target", target,
-             "-C", f"opt-level={opt}", "-C", "codegen-units=1",
-             "-C", "panic=abort", "-C", "overflow-checks=off",
-             "-C", "debuginfo=0", "-C", "target-cpu=cortex-m4",
-             str(src), "-o", str(obj)],
-            capture_output=True, text=True)
+        cmd = [RUSTC, "--edition", "2021", "--crate-type", "lib",
+               "--emit", "obj", "--target", target,
+               "-C", f"opt-level={opt}", "-C", "codegen-units=1",
+               "-C", "panic=abort", "-C", "overflow-checks=off",
+               "-C", "debuginfo=0", "-C", "target-cpu=cortex-m4"]
+        if opt == "z":
+            cmd += RUST_Z_NO_OUTLINER
+        cmd += [str(src), "-o", str(obj)]
+        r = subprocess.run(cmd, capture_output=True, text=True)
         if r.returncode != 0:
             refused.append({"addr": key, "reason": "rustc failed: " +
                             (r.stderr.strip().splitlines() or [""])[-1][:160]})
