@@ -10217,10 +10217,10 @@
  "0x081d6a90": {
   "address": 136145552,
   "c_conversion": {
-   "by": "Task IR6",
-   "date": "2026-12-28",
+   "by": "Task MS-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 276 B -> Rust candidate .text 286 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081d6a90; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "RESTATE C-semantic \u2014 Task MS-D boot-fault conviction: PLACEMENT REVOKED at package level. Cause class: placement-mechanics defect (succeeding overlap into unconverted stock census entries, invisible to the contained-entry guard whose victim set is converted entries only). The port's audited section span is 286 B against a census span of 118 B (report span_adjustments [118, 286]); the placed bytes overwrite the independent stock functions 0x081d6b08 (86 B) and 0x081d6b70 (118 B), both unconverted (asm/residue) census entries. Boot trajectory (lx_break, batched): in the clean remainder build, 0x081d6b70 is entered at cycle 4,126,247 from LR 0x081d6cab and calls 0x081d6b08 at 4,126,499; in the singleton build 0x081d6b70 is entered at 4,126,242 from the same LR but executes the port's tail bytes, never reaches the 0x081d6b08 call, and the fatal handler 0x08267e20 is entered at 4,127,838. Singleton placement reproduces the divergent boot exactly (first fault cycle 4,132,625, unaligned write 0xfffffff1 at PC 0x08267e62, 24,271,639 instructions, end PC 0x8308e86). The port's per-record exact-hold standing (C-semantic, 35 comparable, 0 failures, blocks 1/1) is unchanged as a gate fact and is not impugned; the port's own entry is never flash-entered during boot in either build (0 hits in 5M cycles) \u2014 the damage is its placed bytes, not its executed logic. The conviction is a package/placement-level fact only. The port returns to unplaced status pending a fix (restate to fit the 118 B census span, or extend the guard so any census entry of any form inside an audited span is a victim).",
    "source": "src/rust/fn_081d6a90.rs"
   },
   "caller_count": 1,
@@ -10263,7 +10263,16 @@
   "leaf": false,
   "name": null,
   "size": 118,
-  "tier": "identified/bounded"
+  "tier": "identified/bounded",
+  "placement": {
+   "by": "Task MS-D",
+   "cause_class": "placement-mechanics defect (audited span 286 B > census span 118 B; overwrites unconverted stock census entries 0x081d6b08 and 0x081d6b70; contained-entry guard victim set covers converted entries only)",
+   "date": "2026-12-29",
+   "package_sha256": "b0c46985d23fa91f8058af0b814ebbf4f8c4c35bd9467a757350167b9dfd1e33",
+   "segment_sha256": "e4bdc501c3619b7c321669621479a819fd5e2d367a33d09f1dfdbd546a3df0e0",
+   "singleton_step": "s-081d6a90",
+   "status": "refused"
+  }
  },
  "0x081d6b08": {
   "address": 136145672,
@@ -243152,10 +243161,10 @@
  "0x08339684": {
   "address": 137598596,
   "c_conversion": {
-   "by": "Task LO",
-   "date": "2026-12-28",
+   "by": "Task MS-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV Rust quality refactor (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic, 45 comparable, 0 failures, blocks 33/33, 370 B; variant C-semantic, 45 comparable, 0 failures, blocks 33/33, 370 B); unsafe blocks 2 -> 2 (finer scoping; lines inside unsafe fall \u2014 see RESULTS-IV); source is the Task IV refactor of the IR Rust port\nRESTATE C-semantic \u2014 Task LO boot-fault conviction: PLACEMENT REVOKED at package level. Cause class: placement-mechanics defect (contained census entry inside span; TBB dispatch span). The port's census span [0x08339684, 0x083397f6) contains the independent census function 0x0833979c (own ledger row, C-semantic via src/app/0833/app_fn_0833979c.c, Task GE). The stock head is a TBB jump-table dispatcher (indices 0..21); the port's head visibly re-implements the dispatch (including an added range path for indices 22..31). Which of the two span-level facts (contained-entry overwrite, dispatch re-implementation) carries the corruption was not separated; both are placement-level facts about this span, and singleton placement reproduces the divergent boot (wild read of 0xfffffb22 from RAM-resident code at 0x14202af0) exactly as in the 7-record RAM-resident group. Singleton boot evidence (s19-0x08339684): segment sha256 0f44b86c168a3038ecc810862df29dccb33582fbb8c313aad8f564cf8b7b9530, package sha256 ebc62417daebbf2954ff97ba831dabdd73ec13e04b3d226b4d79606d469f02fa, boot budget at 23442215 instructions, first fault {\"cycle\": 4392623, \"exc\": 5, \"addr\": 4294966050, \"info\": \"Read from unmapped address 0xfffffb22\", \"pc\": 337652464}. The port's per-record exact-hold standing (C-semantic) is unchanged as a gate fact: its adjudication corpus passed and is not impugned. The conviction is a package/placement-level fact only. The port returns to unplaced status pending a fix; the record joins the placement refusal set by name with this evidence.",
+   "proof": "EXTENDS the Task LO placement refusal already on this row (adjudication-lo.json, ledger RESTATE note) \u2014 Task MS-D: the MS-A TRUNCATE recovery re-placed this already-convicted record (truncated at G=280 of its 370 B audited span, victim 0x0833979c inside its own census span) without consulting the LO refusal set. The truncated placement is convicted again by singleton: segment sha256 32c10ca8be3dbec35c9ffda44a475cbf146ba0d7d79b6a7e9848ba96eaa0e91b, package sha256 60546bf9dc484f790296c36643e4facb0c734dc4e1b7b5309b62cb8724a2e6f9, first fault cycle 4,164,222 (undefined instruction fetch at PC 0x4, 26,357,504 instructions, end PC 0x81cbc84). Mechanism: the span is consumed via RAM copy, not flash entry (lx_break: 0 flash entries into the entry, the victim, or the fatal handler in 5M cycles; lx_watch: the boot copy loop at 0x81ca184 reads all 280 placed bytes at cycle 939,011) and the corrupted execution is RAM-resident, the same channel as LO's original conviction of this span (TBB dispatch span, contained entry 0x0833979c). Truncation at G does not cure a contained-entry/TBB span: the tail past G is reachable by computed dispatch, which the truncate proof's branch/literal/reloc enumeration cannot see. The record stays refused under both its full and truncated placements; any future recovery route must exclude records carrying a standing placement refusal. Per-record gate standing unchanged, not impugned.",
    "source": "src/rust/read_field_by_index__08339684.rs"
   },
   "caller_count": 0,
@@ -243169,13 +243178,13 @@
   "size": 266,
   "tier": "identified/bounded",
   "placement": {
-   "status": "refused",
-   "by": "Task LO",
-   "date": "2026-12-28",
-   "cause_class": "placement-mechanics defect (contained census entry inside span; TBB dispatch span)",
-   "singleton_step": "s19-0x08339684",
-   "segment_sha256": "0f44b86c168a3038ecc810862df29dccb33582fbb8c313aad8f564cf8b7b9530",
-   "package_sha256": "ebc62417daebbf2954ff97ba831dabdd73ec13e04b3d226b4d79606d469f02fa"
+   "by": "Task MS-D (extends Task LO)",
+   "cause_class": "placement-mechanics defect (contained census entry inside span; TBB dispatch span; TRUNCATE re-placement of an LO-convicted record also convicted)",
+   "date": "2026-12-29",
+   "package_sha256": "60546bf9dc484f790296c36643e4facb0c734dc4e1b7b5309b62cb8724a2e6f9",
+   "segment_sha256": "32c10ca8be3dbec35c9ffda44a475cbf146ba0d7d79b6a7e9848ba96eaa0e91b",
+   "singleton_step": "st-8339684",
+   "status": "refused"
   }
  },
  "0x0833979c": {
