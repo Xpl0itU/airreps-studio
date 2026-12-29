@@ -100,19 +100,21 @@ pub extern "C" fn fn_082de19c(buffer: u32, fwd1: u32, fwd2: u32, fwd3: u32) -> u
     // The C's byte-by-byte fills, in its order: six
     // bytes from BLK1 into record + 6.., then five from
     // BLK2 into record + 0.., with record + 5 the
-    // constant 1.
-    for i in 0..6u32 {
-        write_u8(
-            record.wrapping_add(6).wrapping_add(i),
-            read_u8(BLK1.wrapping_add(i)) as u8,
-        );
-    }
-    for i in 0..5u32 {
-        write_u8(
-            record.wrapping_add(i),
-            read_u8(BLK2.wrapping_add(i)) as u8,
-        );
-    }
+    // constant 1. Task NV (2026-12-30): unrolled to the
+    // C's own straight-line shape — the loop form
+    // re-derived both addresses per byte (snapshot 4:
+    // 1.6576x the C leg).
+    write_u8(record.wrapping_add(6), read_u8(BLK1) as u8);
+    write_u8(record.wrapping_add(7), read_u8(BLK1.wrapping_add(1)) as u8);
+    write_u8(record.wrapping_add(8), read_u8(BLK1.wrapping_add(2)) as u8);
+    write_u8(record.wrapping_add(9), read_u8(BLK1.wrapping_add(3)) as u8);
+    write_u8(record.wrapping_add(10), read_u8(BLK1.wrapping_add(4)) as u8);
+    write_u8(record.wrapping_add(11), read_u8(BLK1.wrapping_add(5)) as u8);
+    write_u8(record, read_u8(BLK2) as u8);
+    write_u8(record.wrapping_add(1), read_u8(BLK2.wrapping_add(1)) as u8);
+    write_u8(record.wrapping_add(2), read_u8(BLK2.wrapping_add(2)) as u8);
+    write_u8(record.wrapping_add(3), read_u8(BLK2.wrapping_add(3)) as u8);
+    write_u8(record.wrapping_add(4), read_u8(BLK2.wrapping_add(4)) as u8);
     write_u8(record.wrapping_add(5), 1);
     write_u32(BASE.wrapping_add(WORD_OFF_228), obtained);
     write_u32(BASE.wrapping_add(WORD_OFF_236), read_u32(end.wrapping_add(4)));

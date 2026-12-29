@@ -1,0 +1,74 @@
+{
+ "0x081d4768": {
+  "c_sym": "fn_081d4768",
+  "rs_sym": "fn_081d4768",
+  "rs_src": "src/rust/fn_081d4768.rs",
+  "size": 88
+ },
+ "0x081d7d6e": {
+  "c_sym": "return_first_arg_2",
+  "rs_sym": "return_first_arg_2__081d7d6e",
+  "rs_src": "src/rust/return_first_arg_2__081d7d6e.rs",
+  "size": 1402
+ },
+ "0x081e9ff8": {
+  "c_sym": "fn_081e9ff8",
+  "rs_sym": "fn_081e9ff8",
+  "rs_src": "src/rust/fn_081e9ff8.rs",
+  "size": 66
+ },
+ "0x08204fc4": {
+  "c_sym": "fn_08204fc4",
+  "rs_sym": "fn_08204fc4",
+  "rs_src": "src/rust/fn_08204fc4.rs",
+  "size": 144
+ },
+ "0x0821480c": {
+  "c_sym": "fn_0821480c",
+  "rs_sym": "find_free_slot__0821480c",
+  "rs_src": "src/rust/find_free_slot__0821480c.rs",
+  "size": 50
+ },
+ "0x0821fd24": {
+  "c_sym": "fn_0821fd24",
+  "rs_sym": "call_table_handlers__0821fd24",
+  "rs_src": "src/rust/call_table_handlers__0821fd24.rs",
+  "size": 68
+ },
+ "0x08233944": {
+  "c_sym": "fn_08233944",
+  "rs_sym": "fn_08233944",
+  "rs_src": "src/rust/fn_08233944.rs",
+  "size": 110
+ },
+ "0x0824b828": {
+  "c_sym": "nvkey_f082_write_0x55__0824b828",
+  "rs_sym": "nvkey_f082_write_0x55__0824b828",
+  "rs_src": "src/rust/nvkey_f082_write_0x55__0824b828.rs",
+  "size": 44
+ },
+ "0x08266534": {
+  "c_sym": "fn_08266534",
+  "rs_sym": "fn_08266534",
+  "rs_src": "src/rust/fn_08266534.rs",
+  "size": 118
+ },
+ "0x082c7ce8": {
+  "c_sym": "fn_082c7ce8",
+  "rs_sym": "fn_082c7ce8",
+  "rs_src": "src/rust/fn_082c7ce8.rs",
+  "size": 160
+ },
+ "0x082de19c": {
+  "c_sym": "fn_082de19c",
+  "rs_sym": "fn_082de19c",
+  "rs_src": "src/rust/fn_082de19c.rs",
+  "size": 146
+ },
+ "0x0833e464": {
+  "c_sym": "fn_0833e464",
+  "rs_sym": "fn_0833e464",
+  "rs_src": "src/rust/fn_0833e464.rs",
+  "size": 44
+ }
+}

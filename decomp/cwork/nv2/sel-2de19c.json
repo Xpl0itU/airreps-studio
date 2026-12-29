@@ -1,0 +1,13 @@
+[
+ {
+  "address": "0x082de19c",
+  "size": 146,
+  "source": "cwork/nv2/recovered/0x082de19c.c",
+  "symbol": "fn_082de19c",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "src_sha256": "ce184109289d9aca722568d445d53b5b2c2f61205e3eaa14603ac157a0477c5d",
+  "variant_source": "src/rust/fn_082de19c.rs",
+  "rs_symbol": "fn_082de19c"
+ }
+]
