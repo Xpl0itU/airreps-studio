@@ -153,6 +153,11 @@ export function resolveHuilianModel(
   const p = raw.toLowerCase();
   const c = (info.chipModel ?? "").toLowerCase();
   const byId = (id: string) => SUPPORTED_MODELS.find((m) => m.id === id) ?? null;
+  // A Pro 2 V5.4 with the 377H3 chip, spelled with a dot at the end (one real pair). It has to
+  // come before the chip rule below, which would call it a Pro 3.
+  if (normalizeHuilianProductMode(raw) === "h3spromax." && info.productType === "03" && /^377\s*h3$/.test(c)) {
+    return byId("pro2-v54-huilian");
+  }
   // AirPods Pro 3 V7/V6 Huilian uses the H3Pro / 377H3 chip, even when firmware still reports
   // generic productType "03" ("AirPods Pro") or productModel "AirPods Pro" without "3".
   if (
