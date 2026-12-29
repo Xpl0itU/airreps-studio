@@ -1,0 +1,596 @@
+{
+ "S705": {
+  "versionTag": "V310.1.705.59.CUSTOM.v3",
+  "packageSha256": "b63d2eb8438a07993020d9ae7c00b0379d8ce7de26c65e9c0ce0d59165c9038f",
+  "rofsSegmentSha256": "f4cca883c08e1e9a98e8a4f4a2039652d93a1a2c03e9d36257988a601cf596e7",
+  "stockPackage": "V310.1.705.59_fota.bin",
+  "stockRofsEntries": 34,
+  "entryRecords": 35,
+  "total": 34,
+  "adopted": 26,
+  "stockIdentical": 7,
+  "ours": 1,
+  "entryLevel": {
+   "adopted": 26,
+   "stockIdentical": 8,
+   "ours": 1
+  },
+  "manifestBefore": {
+   "rofsFiles": 35,
+   "rofsOurFiles": 3,
+   "rofsAdoptedFiles": 28
+  },
+  "droppedFromStock": [],
+  "files": {
+   "YFY_Gyro_Action_Accept.mp3": {
+    "rid": 240,
+    "size": 4506,
+    "sha256": "e8e659203bb53ab363e09808d61ed501463aa18128ae9e913e5f70d6bdcfaccd",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "7ca58b06a7e0e96c96d8fbb54d7bfaf7c30d75d39c0fd0ef4f1a6128adffa239",
+    "ultra_sha256": "e8e659203bb53ab363e09808d61ed501463aa18128ae9e913e5f70d6bdcfaccd"
+   },
+   "YFY_Gyro_Action_Reject.mp3": {
+    "rid": 241,
+    "size": 3470,
+    "sha256": "fea0fff7bcdaa2f8ea78a581767a837fcb52997fa5bc094e481d7666b34e5f13",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "67216bf744b14da0cdfb0f16387481bccb173e81e4738b7a8df8a862838dc056",
+    "ultra_sha256": "fea0fff7bcdaa2f8ea78a581767a837fcb52997fa5bc094e481d7666b34e5f13"
+   },
+   "YFY_NT_Connect_or_InEar.mp3": {
+    "rid": 242,
+    "size": 10248,
+    "sha256": "174c533c171d39712fb09b4d89630c38cb40c6ab643bf5c4b1019b90594ccecb",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "d3c99dc5ebb69281ed955057dcaf3a850b9c0b37acd40a8bb47381cd13c9ef5d",
+    "ultra_sha256": "174c533c171d39712fb09b4d89630c38cb40c6ab643bf5c4b1019b90594ccecb"
+   },
+   "YFY_NT_Disconnected.mp3": {
+    "rid": 243,
+    "size": 9912,
+    "sha256": "3c21ad1513b04ff5a36bbad81155e969235cabab06b4f78ed4a990e466591000",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "8b205a0d9a8e910851e2e9582f664846ec0e8e6afbd863f775dfd26dba09eb9b",
+    "ultra_sha256": "3c21ad1513b04ff5a36bbad81155e969235cabab06b4f78ed4a990e466591000"
+   },
+   "Doorbell.mp3": {
+    "rid": 244,
+    "size": 11328,
+    "sha256": "af65725705e07e44810b9b94e97d34fa43ab2db3f30ad5d01751f718a0c13a3a",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "1714af492e5039ad7973c31d2b3170e406f363c6917c726a7fca06e7c53e57c5",
+    "ultra_sha256": "af65725705e07e44810b9b94e97d34fa43ab2db3f30ad5d01751f718a0c13a3a"
+   },
+   "Double.mp3": {
+    "rid": 245,
+    "size": 1619,
+    "sha256": "944a0991de0c44f2f0eb1afeeba44d65478b06ff2c6984be24b6b011692088ba",
+    "class": "content identical to stock",
+    "stock_sha256": "944a0991de0c44f2f0eb1afeeba44d65478b06ff2c6984be24b6b011692088ba",
+    "ultra_sha256": "944a0991de0c44f2f0eb1afeeba44d65478b06ff2c6984be24b6b011692088ba"
+   },
+   "Failed.mp3": {
+    "rid": 246,
+    "size": 4992,
+    "sha256": "7ae0a8e25000c2f73fb21f48cee8aaee83d9af7c4e5a811d3c4d96fae9a7b8d3",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "b10eeffb50c622705e7d86b06f2a1d45d688eb09d0c7ceb4a13720f5cdd63ff2",
+    "ultra_sha256": "7ae0a8e25000c2f73fb21f48cee8aaee83d9af7c4e5a811d3c4d96fae9a7b8d3"
+   },
+   "leakage-detection.mp3": {
+    "rid": 247,
+    "size": 28320,
+    "sha256": "efbd0785870f5ddc1e6e8e8960b7cd2ca538a119057bafc3be2f00656e22a8a6",
+    "class": "content identical to stock",
+    "stock_sha256": "efbd0785870f5ddc1e6e8e8960b7cd2ca538a119057bafc3be2f00656e22a8a6",
+    "ultra_sha256": "efbd0785870f5ddc1e6e8e8960b7cd2ca538a119057bafc3be2f00656e22a8a6"
+   },
+   "mic-close-16kHz-16bit.mp3": {
+    "rid": 248,
+    "size": 3648,
+    "sha256": "2a133558222deb4fce29107a927e875348eca068b45c51f833049704e0bc8d44",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "3e07faf2c3aefad4a6526d0e3d365256d9374af895aefefaee4ff0737e9bc431",
+    "ultra_sha256": "2a133558222deb4fce29107a927e875348eca068b45c51f833049704e0bc8d44"
+   },
+   "mic-open-16kHz-16bit.mp3": {
+    "rid": 249,
+    "size": 1920,
+    "sha256": "ce426ed5b65d4ee89e062ccc5d710b5c78f9cd4621fbc22fac4a6780982da3f1",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "74031f8d32901ca8cb237ac2ca947f685dcd656aca77e81c82054213992a66c5",
+    "ultra_sha256": "ce426ed5b65d4ee89e062ccc5d710b5c78f9cd4621fbc22fac4a6780982da3f1"
+   },
+   "not-connected-16k-16bit.mp3": {
+    "rid": 250,
+    "size": 7488,
+    "sha256": "d7babee67e6f7f6c0e9a9974b6a6375de2ce63e04fda4e3c0792bed14a620123",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "5d5c9696c135f1441ec4d694ccd4197777d88f58e2312af4be7480b9900bfabb",
+    "ultra_sha256": "d7babee67e6f7f6c0e9a9974b6a6375de2ce63e04fda4e3c0792bed14a620123"
+   },
+   "Pressed.mp3": {
+    "rid": 251,
+    "size": 851,
+    "sha256": "8b0ef91b97d4fe6fd0cfc77c203082870ab3c3ec6bc82b733874c72f8edb5f38",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "34c5e7939576273f08d536676aecc2962f11b5f91af6ef1648ea7b6b1ccc9899",
+    "ultra_sha256": "8b0ef91b97d4fe6fd0cfc77c203082870ab3c3ec6bc82b733874c72f8edb5f38"
+   },
+   "Successed.mp3": {
+    "rid": 252,
+    "size": 2003,
+    "sha256": "21d644a1bce9a843af9b9c9f689f24392ee8fe9e9511c9b6df6a08b7c198482b",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "719486fe4e896cf309f948cbec22508eab41b34931061f89ebc6b6467fb39ab1",
+    "ultra_sha256": "21d644a1bce9a843af9b9c9f689f24392ee8fe9e9511c9b6df6a08b7c198482b"
+   },
+   "Twc_Incoming_Call.mp3": {
+    "rid": 253,
+    "size": 1713,
+    "sha256": "9ab98febc97c7c69c0f2490b7e794d7e06d7317f5265275fc46eadefcd2eed8c",
+    "class": "content identical to stock",
+    "stock_sha256": "9ab98febc97c7c69c0f2490b7e794d7e06d7317f5265275fc46eadefcd2eed8c",
+    "ultra_sha256": "9ab98febc97c7c69c0f2490b7e794d7e06d7317f5265275fc46eadefcd2eed8c"
+   },
+   "ui.lz4": {
+    "rid": 254,
+    "size": 3526,
+    "sha256": "354cc7e061dd17a591ba1ea20993a3d0defb7b228eae25c37814728d2a77b422",
+    "class": "content identical to stock",
+    "stock_sha256": "354cc7e061dd17a591ba1ea20993a3d0defb7b228eae25c37814728d2a77b422",
+    "ultra_sha256": "354cc7e061dd17a591ba1ea20993a3d0defb7b228eae25c37814728d2a77b422"
+   },
+   "YFY_NT_Game_Off.mp3": {
+    "rid": 255,
+    "size": 4057,
+    "sha256": "53eff5a7534374e1ae8781dafecf69cd597b6d0fefc00e482710a7376333e131",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "8247ea07f8e7e5b6b0ed8d966bea177341a15158b88d656a3bbbc5146ec290bf",
+    "ultra_sha256": "53eff5a7534374e1ae8781dafecf69cd597b6d0fefc00e482710a7376333e131"
+   },
+   "YFY_NT_Game_On.mp3": {
+    "rid": 256,
+    "size": 3577,
+    "sha256": "f09587e8c91d80b129ba1a6bc4bbef4aa5f25d87290d97ab7706788120689d5d",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "d879c9a1dd363c5b8fbec5d062eccb92e8a10cfe5f990bf268bb6f6e4d1b060d",
+    "ultra_sha256": "f09587e8c91d80b129ba1a6bc4bbef4aa5f25d87290d97ab7706788120689d5d"
+   },
+   "YFY_NT_Incoming_Call.mp3": {
+    "rid": 257,
+    "size": 6265,
+    "sha256": "f246c4f8dfe9f064825227839cce14553602293a9132b3d3db3260dd50c474e4",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "9ec201a013d68e5f997dc56a18648383a5f9fb76cb8bfbe133d264db7c7c5efc",
+    "ultra_sha256": "f246c4f8dfe9f064825227839cce14553602293a9132b3d3db3260dd50c474e4"
+   },
+   "YFY_NT_Low_Bat.mp3": {
+    "rid": 258,
+    "size": 9216,
+    "sha256": "3edd21eee0534c3093876982c77b22abc893399998ffee692629a12000aa6341",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "da8548a0b7c517d9430f8d5ccb5c02b9d2a2eac677a85a8008609d030819a107",
+    "ultra_sha256": "3edd21eee0534c3093876982c77b22abc893399998ffee692629a12000aa6341"
+   },
+   "YFY_NT_Noise_Adaptive.mp3": {
+    "rid": 259,
+    "size": 10752,
+    "sha256": "fbd1c3eb7ad49f44c35211f09ec5bc5e637e30cd4ee549b4bbdff2cf2d6e84ce",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "7837df5baa1a7f066aeb8b53270f0ec5712c8b8fd61e05112aaf1c0ae2d61788",
+    "ultra_sha256": "fbd1c3eb7ad49f44c35211f09ec5bc5e637e30cd4ee549b4bbdff2cf2d6e84ce"
+   },
+   "YFY_NT_Noise_Anc_Off.mp3": {
+    "rid": 260,
+    "size": 8256,
+    "sha256": "86d86cbe3de07393c3422eff58a72fad192b21316fd1c0933aac1c1d92576f20",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "f229bb8541d656099bda87a95c44d346f1cd094d4ce447a15414a353f8f8d70a",
+    "ultra_sha256": "86d86cbe3de07393c3422eff58a72fad192b21316fd1c0933aac1c1d92576f20"
+   },
+   "YFY_NT_Noise_Anc_On.mp3": {
+    "rid": 261,
+    "size": 8448,
+    "sha256": "f6bc05d4e3421268677cabbe2589871e9e2d75a7cfea0014cbd0f3c4a03fcd48",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "b461fd5cc3ed57ccce4ea35cbd58d76797dbd3c0227b4887b7d4a450e367f158",
+    "ultra_sha256": "f6bc05d4e3421268677cabbe2589871e9e2d75a7cfea0014cbd0f3c4a03fcd48"
+   },
+   "YFY_NT_Noise_Trans.mp3": {
+    "rid": 262,
+    "size": 7344,
+    "sha256": "3320b4c71bb753b1309452d6283235be41f871f84d64e5e26fa94b7723a89166",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "0b9dfa82407ffb23bfd9e296b48ba3e4b395075c1ac3a2364e2555d8919998f0",
+    "ultra_sha256": "3320b4c71bb753b1309452d6283235be41f871f84d64e5e26fa94b7723a89166"
+   },
+   "YFY_NT_Slide_Max.mp3": {
+    "rid": 263,
+    "size": 2400,
+    "sha256": "660ed0e7c167eff22f361a97fa9cebaa0ab9fe3e18e9bdfafb315b58aab1521d",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "63c15bddb98a4e8bafc1b9a76d719bdcb401ba8041a8427600ddd5d4ccec6662",
+    "ultra_sha256": "660ed0e7c167eff22f361a97fa9cebaa0ab9fe3e18e9bdfafb315b58aab1521d"
+   },
+   "YFY_NT_Slide_Min.mp3": {
+    "rid": 264,
+    "size": 2400,
+    "sha256": "d930bbd4d380391f60574bf3e926b96e55319edfd1368cace0207d3f198ceaee",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "f8aadd52d5f9e695b13af93b5db5f2fb8c275fa66cb74914c7e048a7857355fa",
+    "ultra_sha256": "d930bbd4d380391f60574bf3e926b96e55319edfd1368cace0207d3f198ceaee"
+   },
+   "YFY_NT_Slide_Normal.mp3": {
+    "rid": 265,
+    "size": 2400,
+    "sha256": "4972b89f16ae9a511093f28de551b5c048a871342f0f50a87d80e8a10140e4e9",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "f9ecb24c085d7f21ed73d0c236abe07ca774f6a8ba671b1492ce68662c6131ff",
+    "ultra_sha256": "4972b89f16ae9a511093f28de551b5c048a871342f0f50a87d80e8a10140e4e9"
+   },
+   "YFY_NT_Touch_Down.mp3": {
+    "rid": 266,
+    "size": 2304,
+    "sha256": "5cb91e35de616ac74b41858e6ef4e1cd6a0a0caea3a67ad0c1e43e22542952ff",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "c8abf9cebab3c0a393504cf24b0729e87666f23fe3c63526987b8d6aa0c5555a",
+    "ultra_sha256": "5cb91e35de616ac74b41858e6ef4e1cd6a0a0caea3a67ad0c1e43e22542952ff"
+   },
+   "YFY_NT_Touch_Down_And_Up.mp3": {
+    "rid": 267,
+    "size": 3481,
+    "sha256": "f00e6ee87a397c474c93e8ab531a37372cc9aa8d0256cbaaa0aeb3eab043f355",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "d79571d3a5cc60c4086714fb698778719497b6ca7c7c298ebff8a5b0e4a48660",
+    "ultra_sha256": "f00e6ee87a397c474c93e8ab531a37372cc9aa8d0256cbaaa0aeb3eab043f355"
+   },
+   "YFY_NT_Touch_Up.mp3": {
+    "rid": 268,
+    "size": 1536,
+    "sha256": "971ad94693a9df4f927866bb37a6b98bd0d6f4deea786f64e4efba5fe5d6cea0",
+    "class": "content identical to stock",
+    "stock_sha256": "971ad94693a9df4f927866bb37a6b98bd0d6f4deea786f64e4efba5fe5d6cea0",
+    "ultra_sha256": "971ad94693a9df4f927866bb37a6b98bd0d6f4deea786f64e4efba5fe5d6cea0"
+   },
+   "ui.nvr": {
+    "rid": 269,
+    "size": 27480,
+    "sha256": "b1cbae71b597e3dd8ec79cb37e550d7735a6b16192d561b58033d2817eec2165",
+    "class": "content identical to stock",
+    "stock_sha256": "b1cbae71b597e3dd8ec79cb37e550d7735a6b16192d561b58033d2817eec2165",
+    "ultra_sha256": "b1cbae71b597e3dd8ec79cb37e550d7735a6b16192d561b58033d2817eec2165"
+   },
+   "YFY_NT_Slide_Up.mp3": {
+    "rid": 270,
+    "size": 2640,
+    "sha256": "b484038989076ce7e6cadeb1053d924a5b080e6cf2f570dcebe14daec4b88132",
+    "class": "custom-only (ours)",
+    "stock_sha256": null,
+    "ultra_sha256": "1508f5da5d7ca957bc92dd930b1f3265ad29d82d3b071da2fd0bac5b5293a21c"
+   },
+   "vpConfig.bin": {
+    "rid": 28928,
+    "size": 9,
+    "sha256": "da3d02f7cbad09cf11845b3c51f52db334583f21aeb44fe3f85094222747001e",
+    "class": "content identical to stock",
+    "stock_sha256": "da3d02f7cbad09cf11845b3c51f52db334583f21aeb44fe3f85094222747001e",
+    "ultra_sha256": "da3d02f7cbad09cf11845b3c51f52db334583f21aeb44fe3f85094222747001e"
+   },
+   "zh-TW.bin": {
+    "rid": 28929,
+    "size": 115,
+    "sha256": "6ab4e05cbdb532289be44b8a36ddb75ca826fbca1a16566c004ba9c73ec29949",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "09170227fcc97e838a702bc018b4396d2146c2c183212dd34286d9b5809a5b4a",
+    "ultra_sha256": "6ab4e05cbdb532289be44b8a36ddb75ca826fbca1a16566c004ba9c73ec29949"
+   },
+   "en-US.bin": {
+    "rid": 28930,
+    "size": 159,
+    "sha256": "f9ff6547697dd5c50a61a75f4b17f8847b8d1eb1f3ce2782fa2b1ef63a6d24ca",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "abafa165dcf499c1c1a64d442cb8c066468ac2fa91c8a04f479169d9570ad03a",
+    "ultra_sha256": "f9ff6547697dd5c50a61a75f4b17f8847b8d1eb1f3ce2782fa2b1ef63a6d24ca"
+   }
+  }
+ },
+ "S605": {
+  "versionTag": "V310.1.605.27.CUSTOM.v2",
+  "packageSha256": "0f19df7b5b0efccae70d633336f81c73e2666f7438f656c4c135919ea2ab626e",
+  "rofsSegmentSha256": "f4cca883c08e1e9a98e8a4f4a2039652d93a1a2c03e9d36257988a601cf596e7",
+  "stockPackage": "V310.1.605.27_fota.bin",
+  "stockRofsEntries": 34,
+  "entryRecords": 35,
+  "total": 34,
+  "adopted": 26,
+  "stockIdentical": 7,
+  "ours": 1,
+  "entryLevel": {
+   "adopted": 26,
+   "stockIdentical": 8,
+   "ours": 1
+  },
+  "manifestBefore": {
+   "rofsFiles": 35,
+   "rofsOurFiles": 3,
+   "rofsAdoptedFiles": 28
+  },
+  "droppedFromStock": [],
+  "files": {
+   "YFY_Gyro_Action_Accept.mp3": {
+    "rid": 240,
+    "size": 4506,
+    "sha256": "e8e659203bb53ab363e09808d61ed501463aa18128ae9e913e5f70d6bdcfaccd",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "7ca58b06a7e0e96c96d8fbb54d7bfaf7c30d75d39c0fd0ef4f1a6128adffa239",
+    "ultra_sha256": "e8e659203bb53ab363e09808d61ed501463aa18128ae9e913e5f70d6bdcfaccd"
+   },
+   "YFY_Gyro_Action_Reject.mp3": {
+    "rid": 241,
+    "size": 3470,
+    "sha256": "fea0fff7bcdaa2f8ea78a581767a837fcb52997fa5bc094e481d7666b34e5f13",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "67216bf744b14da0cdfb0f16387481bccb173e81e4738b7a8df8a862838dc056",
+    "ultra_sha256": "fea0fff7bcdaa2f8ea78a581767a837fcb52997fa5bc094e481d7666b34e5f13"
+   },
+   "YFY_NT_Connect_or_InEar.mp3": {
+    "rid": 242,
+    "size": 10248,
+    "sha256": "174c533c171d39712fb09b4d89630c38cb40c6ab643bf5c4b1019b90594ccecb",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "d3c99dc5ebb69281ed955057dcaf3a850b9c0b37acd40a8bb47381cd13c9ef5d",
+    "ultra_sha256": "174c533c171d39712fb09b4d89630c38cb40c6ab643bf5c4b1019b90594ccecb"
+   },
+   "YFY_NT_Disconnected.mp3": {
+    "rid": 243,
+    "size": 9912,
+    "sha256": "3c21ad1513b04ff5a36bbad81155e969235cabab06b4f78ed4a990e466591000",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "8b205a0d9a8e910851e2e9582f664846ec0e8e6afbd863f775dfd26dba09eb9b",
+    "ultra_sha256": "3c21ad1513b04ff5a36bbad81155e969235cabab06b4f78ed4a990e466591000"
+   },
+   "Doorbell.mp3": {
+    "rid": 244,
+    "size": 11328,
+    "sha256": "af65725705e07e44810b9b94e97d34fa43ab2db3f30ad5d01751f718a0c13a3a",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "1714af492e5039ad7973c31d2b3170e406f363c6917c726a7fca06e7c53e57c5",
+    "ultra_sha256": "af65725705e07e44810b9b94e97d34fa43ab2db3f30ad5d01751f718a0c13a3a"
+   },
+   "Double.mp3": {
+    "rid": 245,
+    "size": 1619,
+    "sha256": "944a0991de0c44f2f0eb1afeeba44d65478b06ff2c6984be24b6b011692088ba",
+    "class": "content identical to stock",
+    "stock_sha256": "944a0991de0c44f2f0eb1afeeba44d65478b06ff2c6984be24b6b011692088ba",
+    "ultra_sha256": "944a0991de0c44f2f0eb1afeeba44d65478b06ff2c6984be24b6b011692088ba"
+   },
+   "Failed.mp3": {
+    "rid": 246,
+    "size": 4992,
+    "sha256": "7ae0a8e25000c2f73fb21f48cee8aaee83d9af7c4e5a811d3c4d96fae9a7b8d3",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "b10eeffb50c622705e7d86b06f2a1d45d688eb09d0c7ceb4a13720f5cdd63ff2",
+    "ultra_sha256": "7ae0a8e25000c2f73fb21f48cee8aaee83d9af7c4e5a811d3c4d96fae9a7b8d3"
+   },
+   "leakage-detection.mp3": {
+    "rid": 247,
+    "size": 28320,
+    "sha256": "efbd0785870f5ddc1e6e8e8960b7cd2ca538a119057bafc3be2f00656e22a8a6",
+    "class": "content identical to stock",
+    "stock_sha256": "efbd0785870f5ddc1e6e8e8960b7cd2ca538a119057bafc3be2f00656e22a8a6",
+    "ultra_sha256": "efbd0785870f5ddc1e6e8e8960b7cd2ca538a119057bafc3be2f00656e22a8a6"
+   },
+   "mic-close-16kHz-16bit.mp3": {
+    "rid": 248,
+    "size": 3648,
+    "sha256": "2a133558222deb4fce29107a927e875348eca068b45c51f833049704e0bc8d44",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "3e07faf2c3aefad4a6526d0e3d365256d9374af895aefefaee4ff0737e9bc431",
+    "ultra_sha256": "2a133558222deb4fce29107a927e875348eca068b45c51f833049704e0bc8d44"
+   },
+   "mic-open-16kHz-16bit.mp3": {
+    "rid": 249,
+    "size": 1920,
+    "sha256": "ce426ed5b65d4ee89e062ccc5d710b5c78f9cd4621fbc22fac4a6780982da3f1",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "74031f8d32901ca8cb237ac2ca947f685dcd656aca77e81c82054213992a66c5",
+    "ultra_sha256": "ce426ed5b65d4ee89e062ccc5d710b5c78f9cd4621fbc22fac4a6780982da3f1"
+   },
+   "not-connected-16k-16bit.mp3": {
+    "rid": 250,
+    "size": 7488,
+    "sha256": "d7babee67e6f7f6c0e9a9974b6a6375de2ce63e04fda4e3c0792bed14a620123",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "5d5c9696c135f1441ec4d694ccd4197777d88f58e2312af4be7480b9900bfabb",
+    "ultra_sha256": "d7babee67e6f7f6c0e9a9974b6a6375de2ce63e04fda4e3c0792bed14a620123"
+   },
+   "Pressed.mp3": {
+    "rid": 251,
+    "size": 851,
+    "sha256": "8b0ef91b97d4fe6fd0cfc77c203082870ab3c3ec6bc82b733874c72f8edb5f38",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "34c5e7939576273f08d536676aecc2962f11b5f91af6ef1648ea7b6b1ccc9899",
+    "ultra_sha256": "8b0ef91b97d4fe6fd0cfc77c203082870ab3c3ec6bc82b733874c72f8edb5f38"
+   },
+   "Successed.mp3": {
+    "rid": 252,
+    "size": 2003,
+    "sha256": "21d644a1bce9a843af9b9c9f689f24392ee8fe9e9511c9b6df6a08b7c198482b",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "719486fe4e896cf309f948cbec22508eab41b34931061f89ebc6b6467fb39ab1",
+    "ultra_sha256": "21d644a1bce9a843af9b9c9f689f24392ee8fe9e9511c9b6df6a08b7c198482b"
+   },
+   "Twc_Incoming_Call.mp3": {
+    "rid": 253,
+    "size": 1713,
+    "sha256": "9ab98febc97c7c69c0f2490b7e794d7e06d7317f5265275fc46eadefcd2eed8c",
+    "class": "content identical to stock",
+    "stock_sha256": "9ab98febc97c7c69c0f2490b7e794d7e06d7317f5265275fc46eadefcd2eed8c",
+    "ultra_sha256": "9ab98febc97c7c69c0f2490b7e794d7e06d7317f5265275fc46eadefcd2eed8c"
+   },
+   "ui.lz4": {
+    "rid": 254,
+    "size": 3526,
+    "sha256": "354cc7e061dd17a591ba1ea20993a3d0defb7b228eae25c37814728d2a77b422",
+    "class": "content identical to stock",
+    "stock_sha256": "354cc7e061dd17a591ba1ea20993a3d0defb7b228eae25c37814728d2a77b422",
+    "ultra_sha256": "354cc7e061dd17a591ba1ea20993a3d0defb7b228eae25c37814728d2a77b422"
+   },
+   "YFY_NT_Game_Off.mp3": {
+    "rid": 255,
+    "size": 4057,
+    "sha256": "53eff5a7534374e1ae8781dafecf69cd597b6d0fefc00e482710a7376333e131",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "8247ea07f8e7e5b6b0ed8d966bea177341a15158b88d656a3bbbc5146ec290bf",
+    "ultra_sha256": "53eff5a7534374e1ae8781dafecf69cd597b6d0fefc00e482710a7376333e131"
+   },
+   "YFY_NT_Game_On.mp3": {
+    "rid": 256,
+    "size": 3577,
+    "sha256": "f09587e8c91d80b129ba1a6bc4bbef4aa5f25d87290d97ab7706788120689d5d",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "d879c9a1dd363c5b8fbec5d062eccb92e8a10cfe5f990bf268bb6f6e4d1b060d",
+    "ultra_sha256": "f09587e8c91d80b129ba1a6bc4bbef4aa5f25d87290d97ab7706788120689d5d"
+   },
+   "YFY_NT_Incoming_Call.mp3": {
+    "rid": 257,
+    "size": 6265,
+    "sha256": "f246c4f8dfe9f064825227839cce14553602293a9132b3d3db3260dd50c474e4",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "9ec201a013d68e5f997dc56a18648383a5f9fb76cb8bfbe133d264db7c7c5efc",
+    "ultra_sha256": "f246c4f8dfe9f064825227839cce14553602293a9132b3d3db3260dd50c474e4"
+   },
+   "YFY_NT_Low_Bat.mp3": {
+    "rid": 258,
+    "size": 9216,
+    "sha256": "3edd21eee0534c3093876982c77b22abc893399998ffee692629a12000aa6341",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "da8548a0b7c517d9430f8d5ccb5c02b9d2a2eac677a85a8008609d030819a107",
+    "ultra_sha256": "3edd21eee0534c3093876982c77b22abc893399998ffee692629a12000aa6341"
+   },
+   "YFY_NT_Noise_Adaptive.mp3": {
+    "rid": 259,
+    "size": 10752,
+    "sha256": "fbd1c3eb7ad49f44c35211f09ec5bc5e637e30cd4ee549b4bbdff2cf2d6e84ce",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "7837df5baa1a7f066aeb8b53270f0ec5712c8b8fd61e05112aaf1c0ae2d61788",
+    "ultra_sha256": "fbd1c3eb7ad49f44c35211f09ec5bc5e637e30cd4ee549b4bbdff2cf2d6e84ce"
+   },
+   "YFY_NT_Noise_Anc_Off.mp3": {
+    "rid": 260,
+    "size": 8256,
+    "sha256": "86d86cbe3de07393c3422eff58a72fad192b21316fd1c0933aac1c1d92576f20",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "f229bb8541d656099bda87a95c44d346f1cd094d4ce447a15414a353f8f8d70a",
+    "ultra_sha256": "86d86cbe3de07393c3422eff58a72fad192b21316fd1c0933aac1c1d92576f20"
+   },
+   "YFY_NT_Noise_Anc_On.mp3": {
+    "rid": 261,
+    "size": 8448,
+    "sha256": "f6bc05d4e3421268677cabbe2589871e9e2d75a7cfea0014cbd0f3c4a03fcd48",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "b461fd5cc3ed57ccce4ea35cbd58d76797dbd3c0227b4887b7d4a450e367f158",
+    "ultra_sha256": "f6bc05d4e3421268677cabbe2589871e9e2d75a7cfea0014cbd0f3c4a03fcd48"
+   },
+   "YFY_NT_Noise_Trans.mp3": {
+    "rid": 262,
+    "size": 7344,
+    "sha256": "3320b4c71bb753b1309452d6283235be41f871f84d64e5e26fa94b7723a89166",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "0b9dfa82407ffb23bfd9e296b48ba3e4b395075c1ac3a2364e2555d8919998f0",
+    "ultra_sha256": "3320b4c71bb753b1309452d6283235be41f871f84d64e5e26fa94b7723a89166"
+   },
+   "YFY_NT_Slide_Max.mp3": {
+    "rid": 263,
+    "size": 2400,
+    "sha256": "660ed0e7c167eff22f361a97fa9cebaa0ab9fe3e18e9bdfafb315b58aab1521d",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "63c15bddb98a4e8bafc1b9a76d719bdcb401ba8041a8427600ddd5d4ccec6662",
+    "ultra_sha256": "660ed0e7c167eff22f361a97fa9cebaa0ab9fe3e18e9bdfafb315b58aab1521d"
+   },
+   "YFY_NT_Slide_Min.mp3": {
+    "rid": 264,
+    "size": 2400,
+    "sha256": "d930bbd4d380391f60574bf3e926b96e55319edfd1368cace0207d3f198ceaee",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "f8aadd52d5f9e695b13af93b5db5f2fb8c275fa66cb74914c7e048a7857355fa",
+    "ultra_sha256": "d930bbd4d380391f60574bf3e926b96e55319edfd1368cace0207d3f198ceaee"
+   },
+   "YFY_NT_Slide_Normal.mp3": {
+    "rid": 265,
+    "size": 2400,
+    "sha256": "4972b89f16ae9a511093f28de551b5c048a871342f0f50a87d80e8a10140e4e9",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "f9ecb24c085d7f21ed73d0c236abe07ca774f6a8ba671b1492ce68662c6131ff",
+    "ultra_sha256": "4972b89f16ae9a511093f28de551b5c048a871342f0f50a87d80e8a10140e4e9"
+   },
+   "YFY_NT_Touch_Down.mp3": {
+    "rid": 266,
+    "size": 2304,
+    "sha256": "5cb91e35de616ac74b41858e6ef4e1cd6a0a0caea3a67ad0c1e43e22542952ff",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "c8abf9cebab3c0a393504cf24b0729e87666f23fe3c63526987b8d6aa0c5555a",
+    "ultra_sha256": "5cb91e35de616ac74b41858e6ef4e1cd6a0a0caea3a67ad0c1e43e22542952ff"
+   },
+   "YFY_NT_Touch_Down_And_Up.mp3": {
+    "rid": 267,
+    "size": 3481,
+    "sha256": "f00e6ee87a397c474c93e8ab531a37372cc9aa8d0256cbaaa0aeb3eab043f355",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "d79571d3a5cc60c4086714fb698778719497b6ca7c7c298ebff8a5b0e4a48660",
+    "ultra_sha256": "f00e6ee87a397c474c93e8ab531a37372cc9aa8d0256cbaaa0aeb3eab043f355"
+   },
+   "YFY_NT_Touch_Up.mp3": {
+    "rid": 268,
+    "size": 1536,
+    "sha256": "971ad94693a9df4f927866bb37a6b98bd0d6f4deea786f64e4efba5fe5d6cea0",
+    "class": "content identical to stock",
+    "stock_sha256": "971ad94693a9df4f927866bb37a6b98bd0d6f4deea786f64e4efba5fe5d6cea0",
+    "ultra_sha256": "971ad94693a9df4f927866bb37a6b98bd0d6f4deea786f64e4efba5fe5d6cea0"
+   },
+   "ui.nvr": {
+    "rid": 269,
+    "size": 27480,
+    "sha256": "b1cbae71b597e3dd8ec79cb37e550d7735a6b16192d561b58033d2817eec2165",
+    "class": "content identical to stock",
+    "stock_sha256": "b1cbae71b597e3dd8ec79cb37e550d7735a6b16192d561b58033d2817eec2165",
+    "ultra_sha256": "b1cbae71b597e3dd8ec79cb37e550d7735a6b16192d561b58033d2817eec2165"
+   },
+   "YFY_NT_Slide_Up.mp3": {
+    "rid": 270,
+    "size": 2640,
+    "sha256": "b484038989076ce7e6cadeb1053d924a5b080e6cf2f570dcebe14daec4b88132",
+    "class": "custom-only (ours)",
+    "stock_sha256": null,
+    "ultra_sha256": "1508f5da5d7ca957bc92dd930b1f3265ad29d82d3b071da2fd0bac5b5293a21c"
+   },
+   "vpConfig.bin": {
+    "rid": 28928,
+    "size": 9,
+    "sha256": "da3d02f7cbad09cf11845b3c51f52db334583f21aeb44fe3f85094222747001e",
+    "class": "content identical to stock",
+    "stock_sha256": "da3d02f7cbad09cf11845b3c51f52db334583f21aeb44fe3f85094222747001e",
+    "ultra_sha256": "da3d02f7cbad09cf11845b3c51f52db334583f21aeb44fe3f85094222747001e"
+   },
+   "zh-TW.bin": {
+    "rid": 28929,
+    "size": 115,
+    "sha256": "6ab4e05cbdb532289be44b8a36ddb75ca826fbca1a16566c004ba9c73ec29949",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "09170227fcc97e838a702bc018b4396d2146c2c183212dd34286d9b5809a5b4a",
+    "ultra_sha256": "6ab4e05cbdb532289be44b8a36ddb75ca826fbca1a16566c004ba9c73ec29949"
+   },
+   "en-US.bin": {
+    "rid": 28930,
+    "size": 159,
+    "sha256": "f9ff6547697dd5c50a61a75f4b17f8847b8d1eb1f3ce2782fa2b1ef63a6d24ca",
+    "class": "content == ULTRA (adopted)",
+    "stock_sha256": "abafa165dcf499c1c1a64d442cb8c066468ac2fa91c8a04f479169d9570ad03a",
+    "ultra_sha256": "f9ff6547697dd5c50a61a75f4b17f8847b8d1eb1f3ce2782fa2b1ef63a6d24ca"
+   }
+  }
+ }
+}
