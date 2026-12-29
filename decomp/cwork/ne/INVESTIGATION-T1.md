@@ -764,3 +764,318 @@ producer stay invisible; item 2 can bound the unit but cannot
 name it. Btsnoop timestamps are the phone controller's and are
 good to the millisecond class, which is sufficient for every
 item above.
+
+## 7. Addendum, 2026-12-29 (late evening): the two caller bodies, the gate verdict, and the wear-trigger correction
+
+Investigation record only; no firmware behaviour changed.
+Method: fresh Capstone disassembly of the stock .10 CM4
+segment (same image and mapping as §1), pool-resolved, this
+run. C views were read where they exist and are labelled as
+views; bytes win on any disagreement, and the load-bearing
+tests below were verified against bytes (the §1.1 lesson).
+§6.2 named the decisive open question: can the query gate
+(§2.2) pass at all with no partner present? That hinges on
+the two unread caller bodies of
+`aws_mce_partner_state_update` (0x082954DC): 0x081FE148 and
+0x08295C10. Both are now read, plus one level deeper where
+the bodies pointed (the update's and the query's lookup
+helpers, the latch writers, the registration tables).
+
+### 7.1 Corrections to §2's vocabulary (bytes over views)
+
+- The update's "channel lookup" 0x082950F2 is not a channel
+  lookup. It is a pure arithmetic classifier of the update's
+  own argument — no memory access, no state: it returns
+  nonzero iff arg ∈ {0x10, 0x30, 0x34, 0x38, 0x40} (bit test
+  on (arg − 0x34) against mask 0x1011, plus the
+  (arg & 0xDF) == 0x10 case). So `update(x)` stores `x` to
+  the link byte (+8) iff x is in that set, else stores 0 —
+  deterministically, in every machine state. **Proven.**
+- The query's "channel lookup" 0x08282898(id, ptr) is a
+  sentinel compare: it returns 1 iff [ptr+4] ==
+  0xFFEEDD00 | id (for the query, id 0xD → 0xFFEEDD0D), else
+  0 (rsbs/adcs equality idiom, byte-verified). The gate's
+  first leg therefore fails only when the peer record's +4
+  word holds exactly that sentinel. **Proven** as bytes;
+  what [peer+4] holds when the partner is absent is
+  **unknown** (see 7.3).
+
+### 7.2 The two caller bodies
+
+**0x081FE148 — a local app-module event handler; can never
+set link = 0x40.**
+
+- Shape: arg0 is an event id 1–4 (TBB dispatch; out-of-range
+  returns 0x03FFFFF1). arg1 is an event message pointer.
+  Registration: a single pointer at 0x081FEA60 in a module
+  descriptor record alongside the module's own state byte
+  (0x14231EE8) and its log string table (0x08338C50); no BL
+  callers (BL scan re-run this pass: none). **Proven.**
+- Case 0 (id 1) is the only case that calls update. It reads
+  r4 = the byte at [0x14234842 + 0x1C] via getter 0x08221B84
+  — a byte of the locally held **partner-info record**: the
+  0x08221xxx cluster mirrors the local bud-info record
+  (0x14234812) into it (0x08221DF8 seeds +0x1C/+0x1D from the
+  local record's +0/+0x27 bytes; setter 0x08221B50 writes
+  +0x1C from seven app-space call sites). Nothing in any of
+  the four cases reads the AWS link, the AWS global, or any
+  partner-arrival state; the callees are local getters, list
+  walks over the event message, struct copies from local
+  records, and log calls. The handler **can execute with the
+  partner absent** — that is a code property, **proven**. Who
+  posts event ids 1–4 to it is **unknown**.
+- Its two update sites: 0x081FE1AC passes arg = 0 always
+  (the r4 == 0 branch) — it can only clear the link byte.
+  0x081FE216 passes 0x30 if r4 == 0x20, else r4 itself, and
+  is reached only when r4 ≠ 0 **and** (r4 & 0x30) ≠ 0.
+  r4 == 0x40 fails that mask test (0x40 & 0x30 == 0) and is
+  diverted to the plain return before the call. So this
+  function can store link ∈ {0, 0x10, 0x30, 0x34, 0x38}
+  (whichever its byte takes) but **can never store 0x40** —
+  **proven** from bytes, independent of the byte's runtime
+  values. Cases 1–3 (0x081FE280 / 0x081FE2A0 / 0x081FE2FC)
+  contain no update call (consistent with §2.1's
+  segment-wide BL scan) and only manipulate local module
+  state. **Proven.**
+
+**0x08295C10 (`aws_mce_sync_proc`) — the AWS sync-state
+processor; holds the only update(0x40) call site in the
+image.**
+
+- The C view (Task DQ) **agrees** with the bytes on every
+  load-bearing point checked this run: the entry bail set,
+  the bit-5 branch, both update call arguments, the latch
+  clear. Labelled a view; the statements below are from
+  bytes.
+- Registration: a single pointer at 0x0832C9F8 in a dispatch
+  record at 0x0832C9E8 — {9, 8, 0x08295A79, 0x08296039,
+  0x08295C11, 9, 0x08295A79, 0, 0} — grouping it with
+  0x08295A78 and 0x08296038. No BL callers (**proven**).
+  Pool references to the record base come from L2CAP-layer
+  functions 0x0827B7FC / 0x0827B830 (and to the neighbouring
+  field from 0x0827A800 / 0x0827A830 / 0x0827B6B0): the
+  record is consumed by the L2CAP/RHO layer, i.e. this is a
+  channel-registration record, not an app-task subscription.
+  **Proven** as references; the dispatcher's exact call
+  conditions are **unknown** (see 7.3).
+- Entry behaviour: reads the current link (+8) and latch
+  (+9). Returns immediately if link ∈ {0, 0x34, 0x38}. Its
+  arg0 is a message struct (payload at +0x23, type byte at
+  +0x18, halfword at +0x14); arg1 selects a sub-path.
+- update(0x40) at 0x08295CA0 — the **only** call site in
+  the image that passes 0x40 to update (the other three
+  sites are accounted for above and in §2.1). Its path
+  conditions, all read at entry: link has bit 5 set — and
+  since update can only have stored {0, 0x10, 0x30, 0x34,
+  0x38, 0x40}, bit-5-set at entry means **link == 0x30** —
+  latch ≠ 0, and arg1 == 0. Before the call it forwards the
+  message payload through 0x08296418 / 0x08296578 and
+  dereferences the record pointer at [global +4]. After
+  the call, on the latch == 2 branch, it runs the block at
+  0x08295D16 which sets latch := 0 (see 7.3). **Proven.**
+- Its second site, update(0x30) at 0x08295CFC, requires
+  link == 0x40 already and latch == 2: a downgrade step
+  inside the established-0x40 state. It cannot bootstrap
+  link = 0x40. **Proven.**
+
+### 7.3 The gate, leg by leg, with the partner absent
+
+Writer census (this run): a pool-reference scan for the
+AWS global base 0x1424193C finds 27 references in 24
+functions. Among them, **update is the sole writer of +8**
+(every other function only loads it), and the complete set
+of +9 (latch) writers is: the query itself (:= 1 on its
+pass path; := 0 restored on its direct-release path),
+0x08295C10 (:= 0), 0x08296038 (:= 0), 0x08295158 (:= 0,
+twice), and 0x08296238 (:= 2 — the only nonzero writer
+besides the query). **Proven** within the pool-reference
+evidence class (a writer computing the base arithmetically
+without a literal would escape the scan; none is known).
+
+- **Leg 1 — sentinel compare on the peer record.**
+  Passes for every value of [peer+4] except 0xFFEEDD0D.
+  What an absent partner leaves in that word (zero, a stale
+  record pointer, or the sentinel) was not established by
+  anything read in this pass: **unknown**. This leg is not
+  proven to block a partner-free pass, and not proven to
+  allow one.
+- **Leg 2 — link == 0x40.** Equivalent to "the most recent
+  update call had arg 0x40", which happens at exactly one
+  site, behind this conjunction: (a) link == 0x30 already —
+  settable partner-free by 0x081FE148 (r4 ∈ {0x20, 0x30}),
+  a local code path (**proven** possible; whether the byte
+  takes those values in single-bud use is a runtime fact,
+  **unknown**), the only other source being sync_proc's own
+  downgrade, which presupposes 0x40; (b) latch ≠ 0 at
+  sync_proc entry — for latch == 2 the sole source is
+  0x08296238, called from exactly one site (0x08295B0A in
+  0x08295A78) on a record-stream parse path (record type
+  0x87, a byte == 0x11 inside), which also stores the
+  record pointer sync_proc dereferences; (c) sync_proc
+  itself invoked with arg1 == 0 in that state. On the
+  latch == 2 route, sync_proc's own flow then clears the
+  latch to 0 immediately after setting link = 0x40,
+  leaving exactly the gate's required state (link 0x40,
+  latch 0) — a coherent designed sequence: 0x08295A78 /
+  0x08296238 prepare (latch 2, record stored), sync_proc
+  converts (0x30 → 0x40, latch → 0), the query may pass.
+  **Proven** as code; the sequence's coherence is
+  **inferred**.
+- **Leg 3 — latch == 0.** The resting state; no writer is
+  needed to satisfy it, and the nonzero writers are
+  accounted for above. It blocks only a query that arrives
+  while a previous pass left the latch at 1 (the §2.2 copy
+  path) or a 0x08296238-set 2 has not yet been consumed.
+  **Proven.**
+
+**Verdict: conditional.** The gate is **not** structurally
+partner-locked: leg 2's precondition (link = 0x30) has a
+purely local writer, leg 3 is the resting state, and leg 1
+blocks only on one sentinel value. But a complete
+partner-free pass routes through the AWS sync cluster —
+0x08295A78's record stream (for latch = 2 and the stored
+record) and sync_proc's invocation — and the provenance of
+that cluster's input is where this pass's evidence runs
+out. The cluster's registration record is consumed by
+L2CAP-layer code (7.2), which points to channel-driven
+invocation (**inferred**: partner AWS traffic); no local
+generator of the 0x87/0x11 record stream was found in the
+functions read, but the cluster's send side
+(0x08296418 / 0x08296578) shares the same channel
+abstraction, so a locally originated stream entering the
+same handlers is not excluded (**unknown**). Decisive
+next evidence, either of: (i) one more paper level — read
+how 0x0827B7FC / 0x0827B830 consume the record (receive
+only, or also local channel events such as channel-open);
+(ii) a UART/debug capture showing whether sync_proc's log
+id 0x06031200 fires in single-bud use before a drop. If
+the cluster is partner-traffic-only, the gate never passes
+in single-bud use and H1/H2 (in any form that runs through
+the query) are dead there; if any leg of it is locally
+drivable, the gate passes partner-free and they live.
+
+### 7.4 The wear-trigger correction (field evidence, 2026-12-29 21:09)
+
+The maintainer corrected NN's timeline the same evening:
+"The disconnect and connect happened right after I put the
+earbud in my ear, and I did put the bud back in the case
+before stopping." Re-reading NN's capture
+(`docs/hci-capture-single-bud-2026-12-29.md`) with that:
+connect at t≈3.4 s with the bud out of the case **in his
+hand**; ~26 s of stable link while held; the bud-initiated
+orderly teardown at t≈33.7–34.0 (reason 0x13, no host
+Disconnect command) fired **right after in-ear insertion**.
+The measured 30.609 s is therefore **not** the bug's
+latency — it is hand-time plus insertion. The effective
+latency is insertion → drop: not precisely measured
+(the insertion instant is not in the log), "right after"
+per his report, consistent with the ~1 s of the original
+description — in normal use, out-of-case and in-ear are
+seconds apart, which is why it read as connect-then-drop.
+NN's §6.4-item-2 scoring (the 30.609 s point matching
+neither predicted band) is superseded by this reading.
+**Field evidence + NN's measurements; the insertion
+instant's placement is inferred from his report.**
+
+Wear reachability of the chain, as far as this pass read:
+
+- Neither caller body is an ear-state writer or reader:
+  0x081FE148's input byte is the partner-info record byte
+  (7.2), and 0x08295C10's body contains no sensor or wear
+  reference. No function read for this section (the query,
+  role scan, release, rollback, RHOS check/schedule, the
+  sync cluster, the 0x08221xxx cluster) references any
+  ear/wear state, and the corpus names table contains no
+  wear/ear entry at all. The two raw "IN_EAR" byte hits in
+  the full image (0x08399874, 0x083AD82C) sit in identical
+  binary, non-CM4 data — coincidences, not strings.
+  **Proven** for the bodies read; a negative over the whole
+  image is not claimed.
+- The plumbing for a wear trigger exists but its poster is
+  unidentified: if an ear-detection transition is among the
+  events that invoke 0x081FE148 (ids 1–4, poster
+  **unknown**) or among the seven callers of the
+  partner-info setter 0x08221B50 (none identifiable as
+  ear-detection from the evidence read), a wear transition
+  flows straight into update() and can set leg 2's
+  precondition at insertion time. Likewise, a wear-driven
+  RHOS event would start the retry/query machinery — the
+  RHOS event ids' poster census is incomplete (0x50000001 /
+  0x50000002 are posted by 0x08296038, 0x50000007 by
+  0x08295158, both AWS cluster; the rest **unknown**).
+
+Re-scored under the wear-triggered reading (mechanisms
+unchanged from §4/§6.3; this is the trigger delta):
+
+- **H1 — trigger re-based, standing kept.** The
+  first-connect form is dead: 26 s of post-connect
+  stability with no drop is not a first-connect resolution.
+  The wear-triggered form — insertion starts the
+  resolution machinery, whose release/rollback tears the
+  link ~1 s later — keeps every proven link of §2.1–2.3,
+  but it inherits §7.3 whole: if the drop runs through the
+  query gate, the conjunction must be satisfiable at
+  insertion time, and its sync-cluster legs are the open
+  question. A wear event supplies candidate local drives
+  for the FE148/RHOS legs; it supplies none, on evidence
+  read, for the sync-cluster legs.
+- **H2 — strengthened back to its §4 standing.** NN's
+  timing objection (30.609 s) dissolves under the
+  corrected timeline: the loop would start at insertion,
+  not at connect, and insertion → drop ≈ one retry period
+  at the 10 ms-unit reading (101 units ≈ 1.01 s). The
+  timer unit and the 0x03FFFFFA producer remain
+  **unknown**, and H2 inherits the same §7.3 conjunction
+  as H1 (its retries run the same query).
+- **H6 — strengthened most; rises to joint contention
+  with H1.** In-ear insertion is precisely when a lone bud
+  would finalise a pending role: carried/idle state ends,
+  in-use state begins. The promotion itself is an AWS-side
+  act (the inter-bud role state, RHOS ctx +6's "role
+  held"), which has no HCI shadow — matching NN's capture
+  exactly: no phone-link Role Change (0x12) anywhere
+  before the drop, and a deliberate bud-initiated orderly
+  teardown (0x13), which is what a bud rebuilding its link
+  under a resolved role looks like from the phone. The
+  corrected timeline also removes H6's only awkwardness
+  (why ~30 s after connect: it wasn't — it was right after
+  insertion). Crucially, H6 does **not** need the §7.3
+  conjunction: its teardown step is the promotion's own
+  link rebuild, not the query's release/rollback — so if
+  the sync cluster proves partner-only and the gate dies
+  in single-bud use, H6 is the surviving shape, and if the
+  gate proves passable, H1 and H6 differ only in what runs
+  before the teardown (rollback of an established role vs
+  completion of a pending one) and are not separable on
+  current evidence. Its fixed-role form still predicts the
+  bug follows one physical bud; §6.4 item 5 (the left-bud
+  block) remains the test, still owed.
+- **H3 — unchanged, still weakened.** The timeline
+  correction gives it nothing; its fuel (partner-state
+  churn) is still absent in single-bud use, and a
+  wear-driven local-write interleave is possible via the
+  plumbing above but unevidenced.
+- **H4 / H5 — no bearing**, as in §6.2.
+
+Updated standing: **H1 ≈ H6 (joint lead, trigger:
+in-ear insertion) > H2 > H3 > H4 > H5.** The fork between
+them is now §7.3's question, not a capture observable:
+whether the AWS sync cluster can be driven without a
+partner decides if the query gate is in the mechanism at
+all. What would decide the rest: the §7.3 paper level or
+UART leg; the left-bud capture block (§6.4 item 5) for
+H6's fixed-role form; and, for any future capture, an
+insertion timestamp (e.g. repros where the bud is held in
+hand for a fixed long interval before insertion, which
+would separate hand-time from insertion latency directly).
+
+§5's item "who calls update with arg 0x40, and the bodies
+of 0x081FE148 / 0x08295C10" is **closed** by this section.
+Still open from §5: the timer unit, the 0x03FFFFFA
+producer, the non-AWS release callers' argument patterns
+(partially advanced: 0x08295158 calls release with handle
+0x40 and a status-valued stack arg, and clears the latch —
+its full argument semantics were not read), who clears +9
+after the query's copy path (advanced: the +9 writer
+census in 7.3 bounds it to the listed functions), and the
+[0x142418C4] bit-1 consumer.
