@@ -293,12 +293,11 @@
  "0x081ca518": {
   "address": 136095000,
   "c_conversion": {
-   "by": "Task HT",
-   "date": "2026-12-27",
+   "by": "Task NV-A",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task HT)",
-   "size_correction": "census span 586 -> adjudicated 596 (Task HT)",
-   "source": "src/app/081c/app_fn_081ca518.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 46 comparable, 0 failures, blocks 15/15, C candidate .text 684 B -> Rust candidate .text 1750 B; port holds the standing exactly (baseline 46 comparable, 0 failures, blocks 15/15); entry symbol fn_081ca518; LZ differential IDENTICAL; C insns 289803, RS insns 208468",
+   "source": "src/rust/fn_081ca518.rs"
   },
   "caller_count": 3,
   "calls": [
@@ -336,12 +335,11 @@
  "0x081ca76c": {
   "address": 136095596,
   "c_conversion": {
-   "by": "Task HY",
-   "date": "2026-12-27",
+   "by": "Task NV-A",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task HY) \u2014 46 comparable, 0 failures, blocks 13/13 (full). Cross-row fold (Route A) of the sibling row 0x081ca518's pack tail: candidate descent floor and original span floor both at the tail head 0x081ca5f6; the three Task HX underflow cases (hx-uf-min / hx-uf-edge / hx-uf-deep) become comparable and pass, closing the last block 0x081ca8c8. Comparable rises 43 -> 46 over the Task HX standing; the sibling row's standing is untouched. Size correction: census span 348 -> adjudicated 464 (Task HT's unit span, the span of record since HT).",
-   "size_correction": "census span 348 -> adjudicated 464 (Task HY)",
-   "source": "src/app/081c/app_fn_081ca76c.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 46 comparable, 0 failures, blocks 13/13, C candidate .text 936 B -> Rust candidate .text 2372 B; port holds the standing exactly (baseline 46 comparable, 0 failures, blocks 13/13); entry symbol fn_081ca76c; LZ differential IDENTICAL; C insns 319492, RS insns 255865",
+   "source": "src/rust/fn_081ca76c.rs"
   },
   "caller_count": 2,
   "calls": [
@@ -399,11 +397,11 @@
  "0x081ca9c8": {
   "address": 136096200,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task NV-A",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ca9c8.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 2/2, C candidate .text 52 B -> Rust candidate .text 72 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 2/2); entry symbol fn_081ca9c8; LZ differential IDENTICAL; C insns 215705, RS insns 144620",
+   "source": "src/rust/fn_081ca9c8.rs"
   },
   "caller_count": 2,
   "calls": [
@@ -421,11 +419,11 @@
  "0x081ca9d8": {
   "address": 136096216,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task NV-A",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ca9d8.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 44 B -> Rust candidate .text 46 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081ca9d8; LZ differential IDENTICAL; C insns 215565, RS insns 143815",
+   "source": "src/rust/fn_081ca9d8.rs"
   },
   "caller_count": 3,
   "calls": [
@@ -443,11 +441,11 @@
  "0x081ca9e8": {
   "address": 136096232,
   "c_conversion": {
-   "by": "Task FY",
-   "date": "2026-12-22",
+   "by": "Task NV-A",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ca9e8.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 42 B -> Rust candidate .text 44 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081ca9e8; LZ differential IDENTICAL; C insns 215530, RS insns 143780",
+   "source": "src/rust/fn_081ca9e8.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -466,11 +464,11 @@
  "0x081ca9fc": {
   "address": 136096252,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task NV-A",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ca9fc.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 42 B -> Rust candidate .text 44 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081ca9fc; LZ differential IDENTICAL; C insns 215530, RS insns 143780",
+   "source": "src/rust/fn_081ca9fc.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -489,11 +487,11 @@
  "0x081caa10": {
   "address": 136096272,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task NV-A",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081caa10.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 42 B -> Rust candidate .text 44 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081caa10; LZ differential IDENTICAL; C insns 215530, RS insns 143780",
+   "source": "src/rust/fn_081caa10.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -511,11 +509,11 @@
  "0x081caa24": {
   "address": 136096292,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task NV-A",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081caa24.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 42 B -> Rust candidate .text 44 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081caa24; LZ differential IDENTICAL; C insns 215530, RS insns 143780",
+   "source": "src/rust/fn_081caa24.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -534,11 +532,11 @@
  "0x081caa38": {
   "address": 136096312,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task NV-A",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081caa38.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 42 B -> Rust candidate .text 44 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081caa38; LZ differential IDENTICAL; C insns 215530, RS insns 143780",
+   "source": "src/rust/fn_081caa38.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -685,11 +683,11 @@
  "0x081cae68": {
   "address": 136097384,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task NV-A",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cae68.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 120 B -> Rust candidate .text 136 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081cae68; LZ differential IDENTICAL; C insns 216475, RS insns 145110",
+   "source": "src/rust/fn_081cae68.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -737,14 +735,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task LV",
-   "coverage": "basic-block coverage 2/2 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
-   "date": "2026-12-28",
+   "by": "Task NV-A",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__081cb170 renamed to scan_loop_app; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
-   "results": "decomp/cwork/results-residue2-full.json",
-   "source": "src/app/081c/scan_loop_app.c",
-   "symbol": "scan_loop__081cb170"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 21 comparable, 0 failures, blocks 2/2, C candidate .text 18 B -> Rust candidate .text 22 B; port holds the standing exactly (baseline 21 comparable, 0 failures, blocks 2/2); entry symbol scan_loop_app__081cb170; LZ differential IDENTICAL; C insns 166, RS insns 187",
+   "source": "src/rust/scan_loop_app__081cb170.rs"
   },
   "caller_count": 2,
   "calls": [],
@@ -766,11 +761,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task LV",
-   "date": "2026-12-28",
+   "by": "Task NV-A",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__081cb184 renamed to scan_loop_app_2; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
-   "source": "src/app/081c/scan_loop_app_2.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 3/3, C candidate .text 14 B -> Rust candidate .text 24 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 3/3); entry symbol scan_loop_app_2__081cb184; LZ differential IDENTICAL; C insns 248, RS insns 443",
+   "source": "src/rust/scan_loop_app_2__081cb184.rs"
   },
   "caller_count": 2,
   "calls": [],
@@ -877,11 +872,11 @@
  "0x081cb500": {
   "address": 136099072,
   "c_conversion": {
-   "by": "Task GE",
-   "date": "2026-12-23",
+   "by": "Task NV-A",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cb500.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 3/3, C candidate .text 38 B -> Rust candidate .text 36 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 3/3); entry symbol fn_081cb500; LZ differential IDENTICAL; C insns 172396, RS insns 114996",
+   "source": "src/rust/fn_081cb500.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -1276,11 +1271,11 @@
  "0x081cbe10": {
   "address": 136101392,
   "c_conversion": {
-   "by": "Task FS",
-   "date": "2026-12-20",
+   "by": "Task NV-A",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cbe10.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 4/4, C candidate .text 268 B -> Rust candidate .text 270 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 4/4); entry symbol fn_081cbe10; LZ differential IDENTICAL; C insns 635578, RS insns 428866",
+   "source": "src/rust/fn_081cbe10.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -1296,11 +1291,11 @@
  "0x081cbec0": {
   "address": 136101568,
   "c_conversion": {
-   "by": "Task GE",
-   "date": "2026-12-23",
+   "by": "Task NV-A",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cbec0.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, C candidate .text 64 B -> Rust candidate .text 72 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1); entry symbol fn_081cbec0; LZ differential IDENTICAL; C insns 634892, RS insns 424154",
+   "source": "src/rust/fn_081cbec0.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -1318,11 +1313,11 @@
  "0x081cbee4": {
   "address": 136101604,
   "c_conversion": {
-   "by": "Task GE",
-   "date": "2026-12-23",
+   "by": "Task NV-A",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cbee4.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 56 comparable, 0 failures, blocks 4/4, C candidate .text 108 B -> Rust candidate .text 178 B; port holds the standing exactly (baseline 56 comparable, 0 failures, blocks 4/4); entry symbol fn_081cbee4; LZ differential IDENTICAL; C insns 345852, RS insns 233008",
+   "source": "src/rust/fn_081cbee4.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -1366,11 +1361,11 @@
  "0x081cbf6c": {
   "address": 136101740,
   "c_conversion": {
-   "by": "Task GE",
-   "date": "2026-12-23",
+   "by": "Task NV-A",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cbf6c.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 76 B -> Rust candidate .text 80 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081cbf6c; LZ differential IDENTICAL; C insns 216020, RS insns 144375",
+   "source": "src/rust/fn_081cbf6c.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -1407,11 +1402,11 @@
  "0x081cc058": {
   "address": 136101976,
   "c_conversion": {
-   "by": "Task FQ",
-   "date": "2026-12-20",
+   "by": "Task NV-A",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cc058.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 52 B -> Rust candidate .text 60 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol fn_081cc058; LZ differential IDENTICAL; C insns 172430, RS insns 115170",
+   "source": "src/rust/fn_081cc058.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -1427,11 +1422,11 @@
  "0x081cc06c": {
   "address": 136101996,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
+   "by": "Task NV-A",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cc06c.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 4/4, C candidate .text 72 B -> Rust candidate .text 122 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 4/4); entry symbol fn_081cc06c; LZ differential IDENTICAL; C insns 634495, RS insns 426441",
+   "source": "src/rust/fn_081cc06c.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -1471,11 +1466,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task LV",
-   "date": "2026-12-28",
+   "by": "Task NV-A",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol struct_init_fields__081cc0c6 renamed to struct_init_fields_app; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
-   "source": "src/app/081c/struct_init_fields_app.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 12 B -> Rust candidate .text 16 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol struct_init_fields_app__081cc0c6; LZ differential IDENTICAL; C insns 112, RS insns 168",
+   "source": "src/rust/struct_init_fields_app__081cc0c6.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -1514,11 +1509,11 @@
  "0x081cc1a4": {
   "address": 136102308,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task NV-A",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cc1a4.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 5/5, C candidate .text 70 B -> Rust candidate .text 118 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 5/5); entry symbol fn_081cc1a4; LZ differential IDENTICAL; C insns 172698, RS insns 115990",
+   "source": "src/rust/fn_081cc1a4.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -1563,11 +1558,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task LV",
-   "date": "2026-12-28",
+   "by": "Task NV-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol struct_init_fields__081cc1d4 renamed to struct_init_fields_app_2; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
-   "source": "src/app/081c/struct_init_fields_app_2.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 18 B -> Rust candidate .text 22 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol struct_init_fields__081cc1d4; LZ differential IDENTICAL; C insns 224, RS insns 280",
+   "source": "src/rust/struct_init_fields__081cc1d4.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -1587,14 +1582,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IT2",
-   "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
-   "date": "2026-12-28",
+   "by": "Task NV-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol leaf_orr_orr_str_str__081cc1e6 renamed to leaf_orr_orr_str_str; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged.",
-   "results": "decomp/cwork/results-residue2-full.json",
-   "source": "src/app/081c/leaf_orr_orr_str_str.c",
-   "symbol": "leaf_orr_orr_str_str__081cc1e6"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 28 B -> Rust candidate .text 30 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol leaf_orr_orr_str_str__081cc1e6; LZ differential IDENTICAL; C insns 308, RS insns 336",
+   "source": "src/rust/leaf_orr_orr_str_str__081cc1e6.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -1614,14 +1606,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IT2",
-   "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
-   "date": "2026-12-28",
+   "by": "Task NV-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol leaf_movs_str_str_strb__081cc200 renamed to leaf_movs_str_str_strb; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged.",
-   "results": "decomp/cwork/results-residue-full.json",
-   "source": "src/app/081c/leaf_movs_str_str_strb.c",
-   "symbol": "leaf_movs_str_str_strb__081cc200"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 26 B -> Rust candidate .text 30 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol leaf_movs_str_str_strb__081cc200; LZ differential IDENTICAL; C insns 308, RS insns 364",
+   "source": "src/rust/leaf_movs_str_str_strb__081cc200.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -1639,11 +1628,11 @@
  "0x081cc21c": {
   "address": 136102428,
   "c_conversion": {
-   "by": "Task FP",
-   "date": "2026-12-19",
+   "by": "Task NV-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cc21c.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 44 B -> Rust candidate .text 16 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol fn_081cc21c; LZ differential IDENTICAL; C insns 172396, RS insns 168",
+   "source": "src/rust/fn_081cc21c.rs"
   },
   "caller_count": 2,
   "calls": [],
@@ -1708,11 +1697,11 @@
  "0x081cc23c": {
   "address": 136102460,
   "c_conversion": {
-   "by": "Task FP",
-   "date": "2026-12-19",
+   "by": "Task NV-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cc23c.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 56 B -> Rust candidate .text 24 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol fn_081cc23c; LZ differential IDENTICAL; C insns 172481, RS insns 225",
+   "source": "src/rust/fn_081cc23c.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -1728,11 +1717,11 @@
  "0x081cc254": {
   "address": 136102484,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task NV-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cc254.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 36 comparable, 0 failures, blocks 14/14, C candidate .text 132 B -> Rust candidate .text 94 B; port holds the standing exactly (baseline 36 comparable, 0 failures, blocks 14/14); entry symbol fn_081cc254; LZ differential IDENTICAL; C insns 222087, RS insns 565",
+   "source": "src/rust/fn_081cc254.rs"
   },
   "caller_count": 2,
   "calls": [],
@@ -1748,12 +1737,11 @@
  "0x081cc2ac": {
   "address": 136102572,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task NV-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain)",
-   "size_correction": "census span 142 -> adjudicated 144 (Task GJ extent adjudication)",
-   "source": "src/app/081c/app_fn_081cc2ac.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 112 comparable, 0 failures, blocks 14/14, C candidate .text 120 B -> Rust candidate .text 94 B; port holds the standing exactly (baseline 112 comparable, 0 failures, blocks 14/14); entry symbol fn_081cc2ac; LZ differential IDENTICAL; C insns 691277, RS insns 2493",
+   "source": "src/rust/fn_081cc2ac.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -1798,14 +1786,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IT2",
-   "coverage": "basic-block coverage 1/1 blocks (128 completed coverage runs, directed cases included)",
-   "date": "2026-12-28",
+   "by": "Task NV-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol field32_load_off0x50__081cc354 renamed to field32_load_off0x50; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged.",
-   "results": "decomp/cwork/adjudication-dm-batch.json",
-   "source": "src/app/081c/field32_load_off0x50.c",
-   "symbol": "field32_load_off0x50__081cc354"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 12 B -> Rust candidate .text 8 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol field32_load_off0x50__081cc354; LZ differential IDENTICAL; C insns 168, RS insns 112",
+   "source": "src/rust/field32_load_off0x50__081cc354.rs"
   },
   "caller_count": 0,
   "calls": [],
@@ -1823,11 +1808,11 @@
  "0x081cc358": {
   "address": 136102744,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task NV-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cc358.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 74 B -> Rust candidate .text 48 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol fn_081cc358; LZ differential IDENTICAL; C insns 172900, RS insns 672",
+   "source": "src/rust/fn_081cc358.rs"
   },
   "caller_count": 2,
   "calls": [],
@@ -1866,11 +1851,11 @@
  "0x081cc444": {
   "address": 136102980,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task NV-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cc444.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 70 B -> Rust candidate .text 44 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol fn_081cc444; LZ differential IDENTICAL; C insns 172676, RS insns 392",
+   "source": "src/rust/fn_081cc444.rs"
   },
   "caller_count": 5,
   "calls": [],
@@ -1887,11 +1872,11 @@
  "0x081cc46c": {
   "address": 136103020,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task NV-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cc46c.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 36 comparable, 0 failures, blocks 3/3, C candidate .text 68 B -> Rust candidate .text 44 B; port holds the standing exactly (baseline 36 comparable, 0 failures, blocks 3/3); entry symbol fn_081cc46c; LZ differential IDENTICAL; C insns 221970, RS insns 495",
+   "source": "src/rust/fn_081cc46c.rs"
   },
   "caller_count": 4,
   "calls": [],
@@ -1908,11 +1893,11 @@
  "0x081cc494": {
   "address": 136103060,
   "c_conversion": {
-   "by": "Task JD",
-   "date": "2026-12-28",
+   "by": "Task NV-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the file's private sh_* helper block (the _shc cell + sh_lsl/sh_lsr/sh_asr/sh_rrx/sh_ror, byte-identical in every copy) replaced by an include of src/include/sh_helpers.h. fw_opt_driver formed adjudication holds the fresh baseline exactly: comparable 36 == 36, failures 0, blocks 3/3 (baseline 3/3), build gcc13@-Os; variant .text 74 B vs baseline 74 B (delta +0 B).",
-   "source": "src/app/081c/app_fn_081cc494.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 36 comparable, 0 failures, blocks 3/3, C candidate .text 74 B -> Rust candidate .text 42 B; port holds the standing exactly (baseline 36 comparable, 0 failures, blocks 3/3); entry symbol fn_081cc494; LZ differential IDENTICAL; C insns 222075, RS insns 460",
+   "source": "src/rust/fn_081cc494.rs"
   },
   "caller_count": 2,
   "calls": [],
@@ -1928,11 +1913,11 @@
  "0x081cc4c0": {
   "address": 136103104,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task NV-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cc4c0.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 36 comparable, 0 failures, blocks 3/3, C candidate .text 68 B -> Rust candidate .text 44 B; port holds the standing exactly (baseline 36 comparable, 0 failures, blocks 3/3); entry symbol fn_081cc4c0; LZ differential IDENTICAL; C insns 221970, RS insns 495",
+   "source": "src/rust/fn_081cc4c0.rs"
   },
   "caller_count": 2,
   "calls": [],
@@ -1949,11 +1934,11 @@
  "0x081cc4e8": {
   "address": 136103144,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task NV-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cc4e8.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 5/5, C candidate .text 120 B -> Rust candidate .text 130 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 5/5); entry symbol fn_081cc4e8; LZ differential IDENTICAL; C insns 216320, RS insns 144847",
+   "source": "src/rust/fn_081cc4e8.rs"
   },
   "caller_count": 5,
   "calls": [
@@ -1996,11 +1981,11 @@
  "0x081cc568": {
   "address": 136103272,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task NV-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
-   "source": "src/app/081c/app_fn_081cc568.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 40 comparable, 0 failures, blocks 15/15, C candidate .text 160 B -> Rust candidate .text 106 B; port holds the standing exactly (baseline 40 comparable, 0 failures, blocks 15/15); entry symbol fn_081cc568; LZ differential IDENTICAL; C insns 246549, RS insns 292",
+   "source": "src/rust/fn_081cc568.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -2018,11 +2003,11 @@
  "0x081cc5f4": {
   "address": 136103412,
   "c_conversion": {
-   "by": "Task FZ",
-   "date": "2026-12-22",
+   "by": "Task NV-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cc5f4.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 36 comparable, 0 failures, blocks 7/7, C candidate .text 152 B -> Rust candidate .text 116 B; port holds the standing exactly (baseline 36 comparable, 0 failures, blocks 7/7); entry symbol fn_081cc5f4; LZ differential IDENTICAL; C insns 222134, RS insns 379",
+   "source": "src/rust/fn_081cc5f4.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -2041,11 +2026,11 @@
  "0x081cc65c": {
   "address": 136103516,
   "c_conversion": {
-   "by": "Task FZ",
-   "date": "2026-12-22",
+   "by": "Task NV-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cc65c.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 38 comparable, 0 failures, blocks 7/7, C candidate .text 232 B -> Rust candidate .text 214 B; port holds the standing exactly (baseline 38 comparable, 0 failures, blocks 7/7); entry symbol fn_081cc65c; LZ differential IDENTICAL; C insns 234842, RS insns 156979",
+   "source": "src/rust/fn_081cc65c.rs"
   },
   "caller_count": 3,
   "calls": [
@@ -2113,11 +2098,11 @@
  "0x081cc7f0": {
   "address": 136103920,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task NV-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cc7f0.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, C candidate .text 68 B -> Rust candidate .text 42 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1); entry symbol fn_081cc7f0; LZ differential IDENTICAL; C insns 635201, RS insns 1751",
+   "source": "src/rust/fn_081cc7f0.rs"
   },
   "caller_count": 2,
   "calls": [],
@@ -2153,11 +2138,11 @@
  "0x081cc874": {
   "address": 136104052,
   "c_conversion": {
-   "by": "Task GT",
-   "date": "2026-12-25",
+   "by": "Task NV-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
-   "source": "src/app/081c/app_fn_081cc874.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 8/8, C candidate .text 164 B -> Rust candidate .text 122 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 8/8); entry symbol fn_081cc874; LZ differential IDENTICAL; C insns 638551, RS insns 5500",
+   "source": "src/rust/fn_081cc874.rs"
   },
   "caller_count": 0,
   "calls": [],
@@ -2194,11 +2179,11 @@
  "0x081cc95c": {
   "address": 136104284,
   "c_conversion": {
-   "by": "Task FP",
-   "date": "2026-12-19",
+   "by": "Task NV-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cc95c.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 84 B -> Rust candidate .text 60 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol fn_081cc95c; LZ differential IDENTICAL; C insns 172704, RS insns 420",
+   "source": "src/rust/fn_081cc95c.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -2214,11 +2199,11 @@
  "0x081cc984": {
   "address": 136104324,
   "c_conversion": {
-   "by": "Task FP",
-   "date": "2026-12-19",
+   "by": "Task NV-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cc984.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 84 B -> Rust candidate .text 60 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol fn_081cc984; LZ differential IDENTICAL; C insns 172704, RS insns 420",
+   "source": "src/rust/fn_081cc984.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -2234,11 +2219,11 @@
  "0x081cc9ac": {
   "address": 136104364,
   "c_conversion": {
-   "by": "Task FP",
-   "date": "2026-12-19",
+   "by": "Task NV-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cc9ac.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 84 B -> Rust candidate .text 60 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol fn_081cc9ac; LZ differential IDENTICAL; C insns 172704, RS insns 420",
+   "source": "src/rust/fn_081cc9ac.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -2254,11 +2239,11 @@
  "0x081cc9d4": {
   "address": 136104404,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task NV-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cc9d4.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 11/11, C candidate .text 140 B -> Rust candidate .text 152 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 11/11); entry symbol fn_081cc9d4; LZ differential IDENTICAL; C insns 216219, RS insns 905",
+   "source": "src/rust/fn_081cc9d4.rs"
   },
   "caller_count": 2,
   "calls": [],
@@ -2295,11 +2280,11 @@
  "0x081ccab8": {
   "address": 136104632,
   "c_conversion": {
-   "by": "Task KZ",
-   "date": "2026-12-28",
+   "by": "Task NV-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task KZ \u2014 1-2-block tail pilot)",
-   "source": "src/app/081c/app_fn_081ccab8.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 132 comparable, 0 failures, blocks 10/10, C candidate .text 208 B -> Rust candidate .text 234 B; port holds the standing exactly (baseline 132 comparable, 0 failures, blocks 10/10); entry symbol fn_081ccab8; LZ differential IDENTICAL; C insns 815525, RS insns 545216",
+   "source": "src/rust/fn_081ccab8.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -2370,11 +2355,11 @@
  "0x081ccc48": {
   "address": 136105032,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task NV-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ccc48.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 4/4, C candidate .text 80 B -> Rust candidate .text 48 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 4/4); entry symbol fn_081ccc48; LZ differential IDENTICAL; C insns 634631, RS insns 508",
+   "source": "src/rust/fn_081ccc48.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -2392,11 +2377,11 @@
  "0x081ccc78": {
   "address": 136105080,
   "c_conversion": {
-   "by": "Task FQ",
-   "date": "2026-12-20",
+   "by": "Task NV-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ccc78.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 3/3, C candidate .text 80 B -> Rust candidate .text 56 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 3/3); entry symbol fn_081ccc78; LZ differential IDENTICAL; C insns 634465, RS insns 525",
+   "source": "src/rust/fn_081ccc78.rs"
   },
   "caller_count": 2,
   "calls": [],
@@ -2434,11 +2419,11 @@
  "0x081ccce0": {
   "address": 136105184,
   "c_conversion": {
-   "by": "Task FQ",
-   "date": "2026-12-20",
+   "by": "Task NV-B",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ccce0.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 60 B -> Rust candidate .text 34 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol fn_081ccce0; LZ differential IDENTICAL; C insns 172480, RS insns 161",
+   "source": "src/rust/fn_081ccce0.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -2454,11 +2439,11 @@
  "0x081cccfc": {
   "address": 136105212,
   "c_conversion": {
-   "by": "Task FQ",
-   "date": "2026-12-20",
+   "by": "Task NV-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cccfc.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 60 B -> Rust candidate .text 74 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol fn_081cccfc; LZ differential IDENTICAL; C insns 172473, RS insns 115234",
+   "source": "src/rust/fn_081cccfc.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -2474,11 +2459,11 @@
  "0x081ccd18": {
   "address": 136105240,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task NV-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ccd18.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 80 comparable, 0 failures, blocks 5/5, C candidate .text 72 B -> Rust candidate .text 74 B; port holds the standing exactly (baseline 80 comparable, 0 failures, blocks 5/5); entry symbol fn_081ccd18; LZ differential IDENTICAL; C insns 492761, RS insns 328696",
+   "source": "src/rust/fn_081ccd18.rs"
   },
   "caller_count": 0,
   "calls": [],
@@ -2494,11 +2479,11 @@
  "0x081ccd40": {
   "address": 136105280,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task NV-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ccd40.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 5/5, C candidate .text 88 B -> Rust candidate .text 86 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 5/5); entry symbol fn_081ccd40; LZ differential IDENTICAL; C insns 634450, RS insns 423191",
+   "source": "src/rust/fn_081ccd40.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -2514,11 +2499,11 @@
  "0x081ccd6c": {
   "address": 136105324,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task NV-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ccd6c.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 5/5, C candidate .text 88 B -> Rust candidate .text 82 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 5/5); entry symbol fn_081ccd6c; LZ differential IDENTICAL; C insns 634445, RS insns 423190",
+   "source": "src/rust/fn_081ccd6c.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -2534,11 +2519,11 @@
  "0x081ccd94": {
   "address": 136105364,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task NV-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ccd94.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 80 comparable, 0 failures, blocks 5/5, C candidate .text 84 B -> Rust candidate .text 92 B; port holds the standing exactly (baseline 80 comparable, 0 failures, blocks 5/5); entry symbol fn_081ccd94; LZ differential IDENTICAL; C insns 492801, RS insns 328737",
+   "source": "src/rust/fn_081ccd94.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -2555,11 +2540,11 @@
  "0x081ccdbc": {
   "address": 136105404,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task NV-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ccdbc.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 80 comparable, 0 failures, blocks 5/5, C candidate .text 68 B -> Rust candidate .text 70 B; port holds the standing exactly (baseline 80 comparable, 0 failures, blocks 5/5); entry symbol fn_081ccdbc; LZ differential IDENTICAL; C insns 492753, RS insns 328688",
+   "source": "src/rust/fn_081ccdbc.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -2617,11 +2602,11 @@
  "0x081cce6c": {
   "address": 136105580,
   "c_conversion": {
-   "by": "Task FZ",
-   "date": "2026-12-22",
+   "by": "Task NV-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cce6c.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 104 comparable, 0 failures, blocks 9/9, C candidate .text 152 B -> Rust candidate .text 144 B; port holds the standing exactly (baseline 104 comparable, 0 failures, blocks 9/9); entry symbol fn_081cce6c; LZ differential IDENTICAL; C insns 641003, RS insns 428311",
+   "source": "src/rust/fn_081cce6c.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -2768,11 +2753,11 @@
  "0x081cd0ec": {
   "address": 136106220,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task NV-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
-   "source": "src/app/081c/app_fn_081cd0ec.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 34 comparable, 0 failures, blocks 12/12, C candidate .text 312 B -> Rust candidate .text 324 B; port holds the standing exactly (baseline 34 comparable, 0 failures, blocks 12/12); entry symbol fn_081cd0ec; LZ differential IDENTICAL; C insns 245133, RS insns 141035",
+   "source": "src/rust/fn_081cd0ec.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -2870,11 +2855,11 @@
  "0x081cd35c": {
   "address": 136106844,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task NV-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cd35c.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 40 B -> Rust candidate .text 52 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081cd35c; LZ differential IDENTICAL; C insns 215495, RS insns 143920",
+   "source": "src/rust/fn_081cd35c.rs"
   },
   "caller_count": 2,
   "calls": [
@@ -2894,12 +2879,11 @@
  "0x081cd36a": {
   "address": 136106858,
   "c_conversion": {
-   "by": "Task GT",
-   "date": "2026-12-25",
+   "by": "Task NV-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
-   "size_correction": "census span 956 -> adjudicated 6 (Task GT extent adjudication)",
-   "source": "src/app/081c/app_fn_081cd36a.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 34 B -> Rust candidate .text 32 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081cd36a; LZ differential IDENTICAL; C insns 215425, RS insns 143675",
+   "source": "src/rust/fn_081cd36a.rs"
   },
   "caller_count": 2,
   "calls": [
@@ -2923,11 +2907,11 @@
  "0x081cd370": {
   "address": 136106864,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task NV-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cd370.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 42 B -> Rust candidate .text 54 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081cd370; LZ differential IDENTICAL; C insns 215530, RS insns 143955",
+   "source": "src/rust/fn_081cd370.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -2947,14 +2931,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IT2",
-   "coverage": "basic-block coverage 7/7 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
-   "date": "2026-12-28",
+   "by": "Task NV-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol leaf_cbz_cmp_b_cmp__081cd37e renamed to leaf_cbz_cmp_b_cmp; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged.",
-   "results": "decomp/cwork/results-residue2-full.json",
-   "source": "src/app/081c/leaf_cbz_cmp_b_cmp.c",
-   "symbol": "leaf_cbz_cmp_b_cmp__081cd37e"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 7/7, C candidate .text 16 B -> Rust candidate .text 22 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 7/7); entry symbol leaf_cbz_cmp_b_cmp__081cd37e; LZ differential IDENTICAL; C insns 145, RS insns 220",
+   "source": "src/rust/leaf_cbz_cmp_b_cmp__081cd37e.rs"
   },
   "caller_count": 8,
   "calls": [],
@@ -2997,14 +2978,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task IT2",
-   "coverage": "basic-block coverage 1/1 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 94 case(s) (not gated, see model note)",
-   "date": "2026-12-28",
+   "by": "Task NV-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE (restated) \u2014 Task IT2 clean-name migration (B1): entry symbol leaf_sub_ldr_str_ldr__081cd3d0 renamed to leaf_sub_ldr_str_ldr; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/it2/it2-rows.jsonl). Form unchanged.",
-   "results": "decomp/cwork/results-residue2-full.json",
-   "source": "src/app/081c/leaf_sub_ldr_str_ldr.c",
-   "symbol": "leaf_sub_ldr_str_ldr__081cd3d0"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 12 B -> Rust candidate .text 18 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol leaf_sub_ldr_str_ldr__081cd3d0; LZ differential IDENTICAL; C insns 140, RS insns 224",
+   "source": "src/rust/leaf_sub_ldr_str_ldr__081cd3d0.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -3022,11 +3000,11 @@
  "0x081cd3e4": {
   "address": 136106980,
   "c_conversion": {
-   "by": "Task GC",
-   "date": "2026-12-22",
+   "by": "Task NV-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cd3e4.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 12 comparable, 0 failures, blocks 10/10, C candidate .text 196 B -> Rust candidate .text 194 B; port holds the standing exactly (baseline 12 comparable, 0 failures, blocks 10/10); entry symbol fn_081cd3e4; LZ differential IDENTICAL; C insns 76187, RS insns 51822",
+   "source": "src/rust/fn_081cd3e4.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -3045,11 +3023,11 @@
  "0x081cd444": {
   "address": 136107076,
   "c_conversion": {
-   "by": "Task FZ",
-   "date": "2026-12-22",
+   "by": "Task NV-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cd444.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 113 comparable, 0 failures, blocks 3/3, C candidate .text 100 B -> Rust candidate .text 106 B; port holds the standing exactly (baseline 113 comparable, 0 failures, blocks 3/3); entry symbol fn_081cd444; LZ differential IDENTICAL; C insns 696241, RS insns 465049",
+   "source": "src/rust/fn_081cd444.rs"
   },
   "caller_count": 2,
   "calls": [
@@ -3166,12 +3144,11 @@
  "0x081cd7ec": {
   "address": 136108012,
   "c_conversion": {
-   "by": "Task GT",
-   "date": "2026-12-25",
+   "by": "Task NV-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
-   "size_correction": "census span 98940 -> adjudicated 4 (Task GT extent adjudication)",
-   "source": "src/app/081c/app_fn_081cd7ec.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 34 B -> Rust candidate .text 32 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081cd7ec; LZ differential IDENTICAL; C insns 215425, RS insns 143675",
+   "source": "src/rust/fn_081cd7ec.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -3189,11 +3166,11 @@
  "0x081cd7f0": {
   "address": 136108016,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
+   "by": "Task NV-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
-   "source": "src/app/081c/app_fn_081cd7f0.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, C candidate .text 232 B -> Rust candidate .text 214 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1); entry symbol fn_081cd7f0; LZ differential IDENTICAL; C insns 639218, RS insns 429613",
+   "source": "src/rust/fn_081cd7f0.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -3212,11 +3189,11 @@
  "0x081cd8ac": {
   "address": 136108204,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task NV-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cd8ac.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 6/6, C candidate .text 108 B -> Rust candidate .text 120 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 6/6); entry symbol fn_081cd8ac; LZ differential IDENTICAL; C insns 216203, RS insns 144608",
+   "source": "src/rust/fn_081cd8ac.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -3237,14 +3214,11 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task CQ",
-   "coverage": "basic-block coverage 2/2 blocks over the verify_band coverage case set (128 completed runs); extended differential: 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
-   "date": "2026-12-14",
+   "by": "Task NV-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "semantic PASS (gcc13@-Os): 128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)",
-   "results": "decomp/cwork/results-band4.json",
-   "source": "src/app/081c/app_fn_081cd8ec.c",
-   "symbol": "app_fn_081cd8ec"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 2/2, C candidate .text 2788 B -> Rust candidate .text 2784 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 2/2); entry symbol fn_081cd8ec; LZ differential IDENTICAL; C insns 1366398, RS insns 952338",
+   "source": "src/rust/fn_081cd8ec.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -3304,11 +3278,11 @@
  "0x081ce384": {
   "address": 136110980,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task NV-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ce384.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 4/4, C candidate .text 136 B -> Rust candidate .text 142 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 4/4); entry symbol fn_081ce384; LZ differential IDENTICAL; C insns 797323, RS insns 486984",
+   "source": "src/rust/fn_081ce384.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -3328,11 +3302,11 @@
  "0x081ce3d0": {
   "address": 136111056,
   "c_conversion": {
-   "by": "Task FQ",
-   "date": "2026-12-20",
+   "by": "Task NV-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ce3d0.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 40 B -> Rust candidate .text 40 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081ce3d0; LZ differential IDENTICAL; C insns 215425, RS insns 143745",
+   "source": "src/rust/fn_081ce3d0.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -3348,11 +3322,11 @@
  "0x081ce3d8": {
   "address": 136111064,
   "c_conversion": {
-   "by": "Task IJ6",
-   "date": "2026-12-28",
+   "by": "Task NV-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IJ6 readability rewrite (fw-opt route, gcc13@-Os): verdict C-semantic, 103 comparable, 0 failures, blocks 3/3, candidate .text 128 -> 96 B; rewrite holds the standing exactly (baseline 103 comparable, 0 failures, blocks 3/3)",
-   "source": "src/app/081c/app_fn_081ce3d8.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 3/3, C candidate .text 96 B -> Rust candidate .text 88 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 3/3); entry symbol fn_081ce3d8; LZ differential IDENTICAL; C insns 2562, RS insns 2973",
+   "source": "src/rust/fn_081ce3d8.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -3370,11 +3344,11 @@
  "0x081ce434": {
   "address": 136111156,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
+   "by": "Task NV-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ce434.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 3/3, C candidate .text 34 B -> Rust candidate .text 32 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 3/3); entry symbol fn_081ce434; LZ differential IDENTICAL; C insns 215425, RS insns 143675",
+   "source": "src/rust/fn_081ce434.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -3418,11 +3392,11 @@
  "0x081ce4a0": {
   "address": 136111264,
   "c_conversion": {
-   "by": "Task FP",
-   "date": "2026-12-19",
+   "by": "Task NV-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ce4a0.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 3/3, C candidate .text 68 B -> Rust candidate .text 66 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 3/3); entry symbol fn_081ce4a0; LZ differential IDENTICAL; C insns 215768, RS insns 144087",
+   "source": "src/rust/fn_081ce4a0.rs"
   },
   "caller_count": 2,
   "calls": [],
@@ -3439,11 +3413,11 @@
  "0x081ce4c4": {
   "address": 136111300,
   "c_conversion": {
-   "by": "Task FP",
-   "date": "2026-12-19",
+   "by": "Task NV-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ce4c4.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 44 B -> Rust candidate .text 42 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081ce4c4; LZ differential IDENTICAL; C insns 215460, RS insns 143780",
+   "source": "src/rust/fn_081ce4c4.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -3459,12 +3433,11 @@
  "0x081ce4d0": {
   "address": 136111312,
   "c_conversion": {
-   "by": "Task GT",
-   "date": "2026-12-25",
+   "by": "Task NV-C",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
-   "size_correction": "census span 1292554 -> adjudicated 14 (Task GT extent adjudication)",
-   "source": "src/app/081c/app_fn_081ce4d0.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 52 B -> Rust candidate .text 48 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081ce4d0; LZ differential IDENTICAL; C insns 215530, RS insns 143850",
+   "source": "src/rust/fn_081ce4d0.rs"
   },
   "caller_count": 0,
   "calls": [],
@@ -3480,11 +3453,11 @@
  "0x081ce4e4": {
   "address": 136111332,
   "c_conversion": {
-   "by": "Task FP",
-   "date": "2026-12-19",
+   "by": "Task NV-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ce4e4.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 48 B -> Rust candidate .text 46 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081ce4e4; LZ differential IDENTICAL; C insns 215565, RS insns 143850",
+   "source": "src/rust/fn_081ce4e4.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -3500,11 +3473,11 @@
  "0x081ce4f4": {
   "address": 136111348,
   "c_conversion": {
-   "by": "Task FP",
-   "date": "2026-12-19",
+   "by": "Task NV-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ce4f4.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 52 B -> Rust candidate .text 52 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081ce4f4; LZ differential IDENTICAL; C insns 215570, RS insns 143905",
+   "source": "src/rust/fn_081ce4f4.rs"
   },
   "caller_count": 2,
   "calls": [],
@@ -3521,11 +3494,11 @@
  "0x081ce50c": {
   "address": 136111372,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task NV-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ce50c.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 92 B -> Rust candidate .text 98 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081ce50c; LZ differential IDENTICAL; C insns 216020, RS insns 144445",
+   "source": "src/rust/fn_081ce50c.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -3544,12 +3517,11 @@
  "0x081ce548": {
   "address": 136111432,
   "c_conversion": {
-   "by": "Task GT",
-   "date": "2026-12-25",
+   "by": "Task NV-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic",
-   "size_correction": "census span 1291746 -> adjudicated 124 (Task GT extent adjudication)",
-   "source": "src/app/081c/app_fn_081ce548.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 200 B -> Rust candidate .text 190 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081ce548; LZ differential IDENTICAL; C insns 217385, RS insns 145740",
+   "source": "src/rust/fn_081ce548.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -3569,11 +3541,11 @@
  "0x081ce5cc": {
   "address": 136111564,
   "c_conversion": {
-   "by": "Task FP",
-   "date": "2026-12-19",
+   "by": "Task NV-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ce5cc.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 56 B -> Rust candidate .text 54 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081ce5cc; LZ differential IDENTICAL; C insns 215670, RS insns 143955",
+   "source": "src/rust/fn_081ce5cc.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -3589,11 +3561,11 @@
  "0x081ce5e4": {
   "address": 136111588,
   "c_conversion": {
-   "by": "Task FP",
-   "date": "2026-12-19",
+   "by": "Task NV-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ce5e4.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 44 B -> Rust candidate .text 44 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081ce5e4; LZ differential IDENTICAL; C insns 215495, RS insns 143815",
+   "source": "src/rust/fn_081ce5e4.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -3633,11 +3605,11 @@
  "0x081ce640": {
   "address": 136111680,
   "c_conversion": {
-   "by": "Task GE",
-   "date": "2026-12-23",
+   "by": "Task NV-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ce640.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 104 comparable, 0 failures, blocks 4/4, C candidate .text 92 B -> Rust candidate .text 110 B; port holds the standing exactly (baseline 104 comparable, 0 failures, blocks 4/4); entry symbol fn_081ce640; LZ differential IDENTICAL; C insns 641781, RS insns 429616",
+   "source": "src/rust/fn_081ce640.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -3716,11 +3688,11 @@
  "0x081ce838": {
   "address": 136112184,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task NV-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ce838.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 36 comparable, 0 failures, blocks 7/7, C candidate .text 80 B -> Rust candidate .text 80 B; port holds the standing exactly (baseline 36 comparable, 0 failures, blocks 7/7); entry symbol fn_081ce838; LZ differential IDENTICAL; C insns 221824, RS insns 148061",
+   "source": "src/rust/fn_081ce838.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -3738,11 +3710,11 @@
  "0x081ce868": {
   "address": 136112232,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task NV-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ce868.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 29 comparable, 0 failures, blocks 5/5, C candidate .text 84 B -> Rust candidate .text 76 B; port holds the standing exactly (baseline 29 comparable, 0 failures, blocks 5/5); entry symbol fn_081ce868; LZ differential IDENTICAL; C insns 178675, RS insns 119188",
+   "source": "src/rust/fn_081ce868.rs"
   },
   "caller_count": 2,
   "calls": [],
@@ -3759,11 +3731,11 @@
  "0x081ce8a0": {
   "address": 136112288,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task NV-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ce8a0.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 36 comparable, 0 failures, blocks 7/7, C candidate .text 80 B -> Rust candidate .text 80 B; port holds the standing exactly (baseline 36 comparable, 0 failures, blocks 7/7); entry symbol fn_081ce8a0; LZ differential IDENTICAL; C insns 221824, RS insns 148061",
+   "source": "src/rust/fn_081ce8a0.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -3800,11 +3772,11 @@
  "0x081ce970": {
   "address": 136112496,
   "c_conversion": {
-   "by": "Task GX",
-   "date": "2026-12-26",
+   "by": "Task NV-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (formed chain, Task GX) \u2014 standing divergence refuted under the formed model",
-   "source": "src/app/081c/app_fn_081ce970.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 80 comparable, 0 failures, blocks 7/7, C candidate .text 152 B -> Rust candidate .text 138 B; port holds the standing exactly (baseline 80 comparable, 0 failures, blocks 7/7); entry symbol fn_081ce970; LZ differential IDENTICAL; C insns 493045, RS insns 329350",
+   "source": "src/rust/fn_081ce970.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -3822,11 +3794,11 @@
  "0x081ce9c4": {
   "address": 136112580,
   "c_conversion": {
-   "by": "Task GH",
-   "date": "2026-12-23",
+   "by": "Task NV-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ce9c4.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 80 comparable, 0 failures, blocks 7/7, C candidate .text 152 B -> Rust candidate .text 138 B; port holds the standing exactly (baseline 80 comparable, 0 failures, blocks 7/7); entry symbol fn_081ce9c4; LZ differential IDENTICAL; C insns 493045, RS insns 329350",
+   "source": "src/rust/fn_081ce9c4.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -3844,11 +3816,11 @@
  "0x081cea18": {
   "address": 136112664,
   "c_conversion": {
-   "by": "Task FV",
-   "date": "2026-12-21",
+   "by": "Task NV-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cea18.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 80 comparable, 0 failures, blocks 7/7, C candidate .text 148 B -> Rust candidate .text 136 B; port holds the standing exactly (baseline 80 comparable, 0 failures, blocks 7/7); entry symbol fn_081cea18; LZ differential IDENTICAL; C insns 493119, RS insns 329424",
+   "source": "src/rust/fn_081cea18.rs"
   },
   "caller_count": 2,
   "calls": [
@@ -3867,11 +3839,11 @@
  "0x081cea64": {
   "address": 136112740,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task NV-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cea64.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 9/9, C candidate .text 84 B -> Rust candidate .text 74 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 9/9); entry symbol fn_081cea64; LZ differential IDENTICAL; C insns 215650, RS insns 143797",
+   "source": "src/rust/fn_081cea64.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -3887,11 +3859,11 @@
  "0x081cea98": {
   "address": 136112792,
   "c_conversion": {
-   "by": "Task JD",
-   "date": "2026-12-28",
+   "by": "Task NV-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the file's private sh_* helper block (the _shc cell + sh_lsl/sh_lsr/sh_asr/sh_rrx/sh_ror, byte-identical in every copy) replaced by an include of src/include/sh_helpers.h. fw_opt_driver formed adjudication holds the fresh baseline exactly: comparable 91 == 91, failures 0, blocks 5/5 (baseline 5/5), build gcc13@-Os; variant .text 104 B vs baseline 104 B (delta +0 B).",
-   "source": "src/app/081c/app_fn_081cea98.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 91 comparable, 0 failures, blocks 5/5, C candidate .text 104 B -> Rust candidate .text 94 B; port holds the standing exactly (baseline 91 comparable, 0 failures, blocks 5/5); entry symbol fn_081cea98; LZ differential IDENTICAL; C insns 560514, RS insns 374058",
+   "source": "src/rust/fn_081cea98.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -3967,11 +3939,11 @@
  "0x081ceb68": {
   "address": 136113000,
   "c_conversion": {
-   "by": "Task GH",
-   "date": "2026-12-23",
+   "by": "Task NV-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ceb68.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 4/4, C candidate .text 148 B -> Rust candidate .text 148 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 4/4); entry symbol fn_081ceb68; LZ differential IDENTICAL; C insns 635064, RS insns 424647",
+   "source": "src/rust/fn_081ceb68.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -3990,11 +3962,11 @@
  "0x081cebb4": {
   "address": 136113076,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task NV-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cebb4.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 4/4, C candidate .text 96 B -> Rust candidate .text 104 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 4/4); entry symbol fn_081cebb4; LZ differential IDENTICAL; C insns 486660, RS insns 324962",
+   "source": "src/rust/fn_081cebb4.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -4032,11 +4004,11 @@
  "0x081ceca8": {
   "address": 136113320,
   "c_conversion": {
-   "by": "Task FR",
-   "date": "2026-12-20",
+   "by": "Task NV-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081ceca8.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 3/3, C candidate .text 92 B -> Rust candidate .text 88 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 3/3); entry symbol fn_081ceca8; LZ differential IDENTICAL; C insns 215765, RS insns 144090",
+   "source": "src/rust/fn_081ceca8.rs"
   },
   "caller_count": 0,
   "calls": [],
@@ -4091,11 +4063,11 @@
  "0x081cedb0": {
   "address": 136113584,
   "c_conversion": {
-   "by": "Task FX",
-   "date": "2026-12-21",
+   "by": "Task NV-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cedb0.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 54 B -> Rust candidate .text 58 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081cedb0; LZ differential IDENTICAL; C insns 215635, RS insns 143955",
+   "source": "src/rust/fn_081cedb0.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -4134,11 +4106,11 @@
  "0x081cee40": {
   "address": 136113728,
   "c_conversion": {
-   "by": "Task FQ",
-   "date": "2026-12-20",
+   "by": "Task NV-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cee40.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, C candidate .text 48 B -> Rust candidate .text 48 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1); entry symbol fn_081cee40; LZ differential IDENTICAL; C insns 634274, RS insns 423227",
+   "source": "src/rust/fn_081cee40.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -4174,11 +4146,11 @@
  "0x081cee80": {
   "address": 136113792,
   "c_conversion": {
-   "by": "Task GE",
-   "date": "2026-12-23",
+   "by": "Task NV-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cee80.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 44 B -> Rust candidate .text 42 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081cee80; LZ differential IDENTICAL; C insns 215495, RS insns 143780",
+   "source": "src/rust/fn_081cee80.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -4198,14 +4170,11 @@
   "attempts": 9,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task LV",
-   "coverage": "basic-block coverage 4/4 blocks over the verify_band coverage case set (84 completed runs); extended differential: 75 seeded input cases (53 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical",
-   "date": "2026-12-28",
+   "by": "Task NV-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE (restated) \u2014 Task LV clean-name migration (LK-unblocked B1 stability set): entry symbol scan_loop__081cee8c renamed to scan_loop_app_3; source file renamed; callee bindings migrated to registry clean names where present. Exact-hold re-gate through the registry route: baseline == variant on verdict, comparable, failures, block coverage and candidate .text bytes (decomp/cwork/lv/lv-rows.jsonl). Form unchanged.",
-   "results": "decomp/cwork/results-residue2-full.json",
-   "source": "src/app/081c/scan_loop_app_3.c",
-   "symbol": "scan_loop__081cee8c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 4/4, C candidate .text 22 B -> Rust candidate .text 32 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 4/4); entry symbol fn_081cee8c; LZ differential IDENTICAL; C insns 275, RS insns 357",
+   "source": "src/rust/fn_081cee8c.rs"
   },
   "caller_count": 1,
   "calls": [],
@@ -4223,11 +4192,11 @@
  "0x081cef04": {
   "address": 136113924,
   "c_conversion": {
-   "by": "Task GE",
-   "date": "2026-12-23",
+   "by": "Task NV-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cef04.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 68 B -> Rust candidate .text 64 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081cef04; LZ differential IDENTICAL; C insns 215775, RS insns 144130",
+   "source": "src/rust/fn_081cef04.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -4246,11 +4215,11 @@
  "0x081cef2c": {
   "address": 136113964,
   "c_conversion": {
-   "by": "Task GE",
-   "date": "2026-12-23",
+   "by": "Task NV-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cef2c.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 92 comparable, 0 failures, blocks 6/6, C candidate .text 100 B -> Rust candidate .text 104 B; port holds the standing exactly (baseline 92 comparable, 0 failures, blocks 6/6); entry symbol fn_081cef2c; LZ differential IDENTICAL; C insns 567103, RS insns 378965",
+   "source": "src/rust/fn_081cef2c.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -4269,11 +4238,11 @@
  "0x081cf04c": {
   "address": 136114252,
   "c_conversion": {
-   "by": "Task GE",
-   "date": "2026-12-23",
+   "by": "Task NV-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cf04c.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 36 comparable, 0 failures, blocks 4/4, C candidate .text 56 B -> Rust candidate .text 60 B; port holds the standing exactly (baseline 36 comparable, 0 failures, blocks 4/4); entry symbol fn_081cf04c; LZ differential IDENTICAL; C insns 221867, RS insns 148105",
+   "source": "src/rust/fn_081cf04c.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -4312,11 +4281,11 @@
  "0x081cf064": {
   "address": 136114276,
   "c_conversion": {
-   "by": "Task GE",
-   "date": "2026-12-23",
+   "by": "Task NV-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "emulator differential (verify_ej.py): see source header",
-   "source": "src/app/081c/app_fn_081cf064.c"
+   "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 34 B -> Rust candidate .text 32 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081cf064; LZ differential IDENTICAL; C insns 215425, RS insns 143675",
+   "source": "src/rust/fn_081cf064.rs"
   },
   "caller_count": 1,
   "calls": [
