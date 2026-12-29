@@ -82,6 +82,16 @@ describe("shell", () => {
     await close();
   });
 
+  it("gives the languages in the list a dark ground, which Windows would draw white", async () => {
+    const { page, close } = await openStudio();
+    await page.locator("header [aria-haspopup]").last().click();
+    const looks = await page
+      .locator(".menu select option")
+      .evaluateAll((all) => [...new Set(all.map((el) => `${getComputedStyle(el).backgroundColor} ${getComputedStyle(el).color}`))]);
+    expect(looks).toEqual(["rgb(28, 28, 28) rgb(243, 242, 239)"]);
+    await close();
+  });
+
   it("closes an open dialog with Back instead of changing the section", async () => {
     const { page, close } = await openStudio({ demo: "tb", tab: "eq" });
     await page.getByRole("button", { name: /Share or load a sound/ }).click();
