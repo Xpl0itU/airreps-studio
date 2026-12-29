@@ -7,6 +7,7 @@ import type { Session } from "../session";
 import { findInstall, installedOn, rememberFound, rememberInstall } from "./installs";
 import { forgetTuning, keepTuning, keptTuning, spareTuning } from "./earbudTuning";
 import {
+  anyAsked,
   askedEarbud,
   findNote,
   forgetAsked,
@@ -324,8 +325,14 @@ describe("an earbud that was only told to wait for an update", () => {
     // Its battery does not last that long, and then it was in the case.
     expect(askedEarbud(pair, Date.now() + 5 * HOUR)).toBe("left");
     expect(askedEarbud(pair, Date.now() + 7 * HOUR)).toBeNull();
+    // The steps for connecting again then leave the case out, whichever earbud it is.
+    expect([anyAsked(), anyAsked(Date.now() + 7 * HOUR)]).toEqual([true, false]);
     forgetAsked(pair, "left");
     expect(askedEarbud(pair)).toBeNull();
+    expect(anyAsked()).toBe(false);
+    rememberAsked({ key: "demo-huilian", product: "H2S Ultra" }, "left");
+    expect(anyAsked()).toBe(false);
+    store.clear();
     for (const broken of ["{", "{}", "3", '[null,{"which":"left"}]']) {
       store.set("airreps.huilianAsked", broken);
       expect(askedEarbud(pair), broken).toBeNull();

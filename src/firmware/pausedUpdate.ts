@@ -1,7 +1,7 @@
 import type { MessageKey } from "../i18n";
 import { useSession } from "../session";
 import { useFlashRun, type FlashRun, type NextEarbud, type WhichEarbud } from "./run";
-import { nextEarbud, notesFor, useNotes, type HalfDone } from "./secondEarbud";
+import { anyAsked, nextEarbud, notesFor, useNotes, type HalfDone } from "./secondEarbud";
 
 /** An earbud that is half-written, and what it means for its owner. */
 export const CUT_OFF: Record<WhichEarbud, MessageKey> = {
@@ -38,7 +38,10 @@ export function useHalfWritten(): WhichEarbud | null {
   return run?.failure?.halfWritten ?? notes.find((note) => note.cutOff)?.cutOff ?? null;
 }
 
-export const useKeepOutOfCase = (): boolean => useHalfWritten() !== null;
+export function useKeepOutOfCase(): boolean {
+  const half = useHalfWritten();
+  return half !== null || anyAsked();
+}
 
 /** What to say about an update that was put aside. Also on the first page of Studio. */
 export function pausedUpdateText({ phase, failure }: Pick<FlashRun, "phase" | "failure">): {

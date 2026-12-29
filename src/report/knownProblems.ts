@@ -169,7 +169,16 @@ export const KNOWN_PROBLEMS: readonly KnownProblem[] = [
     steps: ["guide.bridgeNoDevicesStep", "reports2.known.otherChip"],
     goTo: TO_CONNECT,
     issue: 128,
-    matches: (f) => cannotConnect(f) && lastTryWas(f, ["bridge-no-devices", "bridge-no-entry", "earbuds-away"], "bridge"),
+    matches: (f) => cannotConnect(f) && lastTryWas(f, ["bridge-no-devices", "bridge-no-entry"], "bridge"),
+  },
+  {
+    // The Bridge may list other earbuds at the same time.
+    id: "bridge-earbuds-away",
+    title: "connect2.awayTitle",
+    body: "connect2.awaySummary",
+    steps: ["guide.bridgeNoDevicesStep", "connect2.droppedOtherDevice"],
+    goTo: TO_CONNECT,
+    matches: (f) => cannotConnect(f) && lastTryWas(f, ["earbuds-away"], "bridge"),
   },
   {
     id: "bridge-silent",

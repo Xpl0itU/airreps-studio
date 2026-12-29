@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { COMMUNITY_FIRMWARES, SUPPORTED_MODELS } from "../lib/models";
+import { describeSession } from "../deviceView";
 import type { Session } from "../session";
 import { buildsFor, dependsOnVersion, heldBackFor } from "./builds";
 import { iosVerdict } from "./iosPairing";
 import { lineFor } from "./news";
+import { abilities } from "./WhichPage";
 import {
   decodeFirmwareText,
   numberOf,
@@ -159,6 +161,18 @@ describe("subjectOfSession", () => {
       expect([buildsFor(s), heldBackFor(s)], firmwareVersion).toEqual([[], []]);
       expect(iosVerdict(s)).toEqual({ kind: "none" });
       expect(lineFor(s, firmwareVersion, [])).toBeNull();
+    }
+  });
+
+  it("promises a headset with a borrowed number no popup and no Find Me", () => {
+    const info = { firmwareVersion: "152.6.23.41", fotaCompany: "Airoha_L", fotaModule: "AB1562A_L", buildInfo: [] };
+    const session = { chipset: "yfy", info, settings: { isAirPodsMax: true } } as unknown as Session;
+    const s = subjectOfSession(session);
+    expect(s).toMatchObject({ models: [], borrowed: true });
+    const [max, unknown] = [describeSession(session).model, null].map((model) => abilities(s, model));
+    for (const key of ["help.can.popup", "help.can.findMe"] as const) {
+      expect(max, key).not.toContain(key);
+      expect(unknown, key).toContain(key);
     }
   });
 });
