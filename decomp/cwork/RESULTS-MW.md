@@ -138,7 +138,75 @@ flight); otherwise the patch stays in the mw branch for the parent.
   rows sampled: 681, mismatches: 0, ambiguous-prose excluded: 1, match rate: 1.0000 (bar: 0.95)
   ```
 
-### SPIKE 1 — symbolic solving: _(pending)_
+### SPIKE 1 — symbolic solving: **ADOPTED** (rule met, measured)
+
+Artefacts: mw1-wt branch `mw-spike1`, commits 77764c945 +
+1493ee8ec (`decomp/cwork/mw1/`: RESULTS-MW1.md, mw1_solve.py,
+results.json / results2.json / results-merged.json, run.log /
+run2.log, gvadmit*.log, daemon stamps).
+
+Rule (pre-registered): ≤20 CPU-min/record, ≤7 CPU-hours arm;
+a record scores on ≥1 named uncovered block exercised by a
+produced seed replaying GREEN through the daemon;
+**ADOPT if ≥10/20 score.**
+
+Measured, as printed (run.log / run2.log):
+
+```
+0x0822ec34 scored=True new=['0x0822ecca', '0x0822ece2'] wall=0.17min err=None
+0x0827f430 scored=True new=['0x0827f49e'] wall=0.07min err=None
+0x0821c144 scored=True new=['0x0821c1bc'] wall=0.06min err=None
+0x081fce0c scored=True new=['0x081fce58', '0x081fce66'] wall=0.09min err=None
+0x081dea30 scored=True new=['0x081deaa8'] wall=0.03min err=None
+0x082fd7cc scored=True new=['0x082fd858', '0x082fd85c'] wall=0.1min err=None
+0x08214604 scored=True new=['0x0821463c'] wall=0.04min err=None
+0x081ea4a8 scored=True new=['0x081ea4d6'] wall=0.03min err=None
+0x08282bac scored=True new=['0x08282bd4'] wall=0.05min err=None
+0x08348960 scored=True new=['0x083489c0'] wall=0.07min err=None
+0x083531d0 scored=True new=['0x083531e0', '0x08353248'] wall=0.06min err=None
+0x0829bd40 scored=True new=['0x0829bd62', '0x0829bd6c'] wall=0.06min err=None
+```
+
+Run 2 (after solver-bug fixes) added 0x0821c144's second block,
+0x0821c55c and 0x0827b7fc. Every scored attempt carries the
+daemon's own verdict fields in results.json (`replay: pass`,
+`target_hit: true`, via ft_formed.run_case; coverage via
+verify_band._run_cov). **Totals: 14/20 scored (bar ≥10),
+20 newly-exercised blocks, arm cost ≈1.1 CPU-h of the 7 CPU-h
+budget; worst record 0.42 wall-min against the 20 CPU-min cap.**
+
+Daemon admission, as printed (gvadmit6.log):
+
+```
+fail probe ok: 36 comparisons, 0 mismatches
+gv_admit: ADMITTED /home/hatch/workspace/airreps/mw1-wt/decomp/tools/ae2run/target/release/ae2run
+```
+
+(Two intermediate gv_admit runs were rejected under sibling
+memory pressure and no verdict was taken from them; the
+adjudicating binary is the chain recovery's rebuild, admitted
+fresh under the current hostsig. AE2RUN_HOST_OFF never used;
+no Python adjudication.)
+
+Non-scores, honestly classed: 0x082eb220 — seed produced and
+hit its target block, but the candidate DIVERGES on the newly
+covered path (replay fail): the seed exposed a real candidate
+defect, the record correctly does not score — a finding for
+the conversion line, not a spike failure. 3 records: seed
+passes but does not hit (path model incomplete, incl. the
+1,974 B 0x082e1c4c). 2 records: no seed (0x08347db0's table
+base literal 0x04025b98 lies outside the gate segment image;
+0x081e39c4's modelled loop equality has no witness in the
+flash tables as read).
+
+**Verdict: ADOPT.** The Jetset pattern works on this chain at
+~1/14 of its pre-registered budget. The hand-modelled Z3 route
+(mw1_solve.py) is the spike form; the production form for MU
+is the same per-record solve against the record's guard
+condition, seeds entering the corpus as ordinary cases (see
+the closing section's MU integration note). Head-to-head vs
+Spike 2 and the role split are recorded there once Spike 2
+reports.
 
 ### SPIKE 2 — harness fuzzing: _(pending)_
 
