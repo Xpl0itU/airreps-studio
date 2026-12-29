@@ -1,0 +1,132 @@
+{
+ "0x081cccfc": {
+  "c_insns": 172473,
+  "rs_insns": 115234,
+  "keys": 28
+ },
+ "0x081ccd18": {
+  "c_insns": 492761,
+  "rs_insns": 328696,
+  "keys": 80
+ },
+ "0x081ccd40": {
+  "c_insns": 634450,
+  "rs_insns": 423191,
+  "keys": 103
+ },
+ "0x081ccd6c": {
+  "c_insns": 634445,
+  "rs_insns": 423190,
+  "keys": 103
+ },
+ "0x081ccd94": {
+  "c_insns": 492801,
+  "rs_insns": 328737,
+  "keys": 80
+ },
+ "0x081ccdbc": {
+  "c_insns": 492753,
+  "rs_insns": 328688,
+  "keys": 80
+ },
+ "0x081cce6c": {
+  "c_insns": 641003,
+  "rs_insns": 428311,
+  "keys": 104
+ },
+ "0x081cd0ec": {
+  "c_insns": 245133,
+  "rs_insns": 141035,
+  "keys": 34
+ },
+ "0x081cd35c": {
+  "c_insns": 215495,
+  "rs_insns": 143920,
+  "keys": 35
+ },
+ "0x081cd36a": {
+  "c_insns": 215425,
+  "rs_insns": 143675,
+  "keys": 35
+ },
+ "0x081cd370": {
+  "c_insns": 215530,
+  "rs_insns": 143955,
+  "keys": 35
+ },
+ "0x081cd37e": {
+  "c_insns": 145,
+  "rs_insns": 220,
+  "keys": 35
+ },
+ "0x081cd3d0": {
+  "c_insns": 140,
+  "rs_insns": 224,
+  "keys": 28
+ },
+ "0x081cd3e4": {
+  "c_insns": 76187,
+  "rs_insns": 51822,
+  "keys": 12
+ },
+ "0x081cd444": {
+  "c_insns": 696241,
+  "rs_insns": 465049,
+  "keys": 113
+ },
+ "0x081cd7ec": {
+  "c_insns": 215425,
+  "rs_insns": 143675,
+  "keys": 35
+ },
+ "0x081cd7f0": {
+  "c_insns": 639218,
+  "rs_insns": 429613,
+  "keys": 103
+ },
+ "0x081cd8ac": {
+  "c_insns": 216203,
+  "rs_insns": 144608,
+  "keys": 35
+ },
+ "0x081cd8ec": {
+  "c_insns": 1366398,
+  "rs_insns": 952338,
+  "keys": 103
+ },
+ "0x081ce384": {
+  "c_insns": 797323,
+  "rs_insns": 486984,
+  "keys": 103
+ },
+ "0x081ce3d0": {
+  "c_insns": 215425,
+  "rs_insns": 143745,
+  "keys": 35
+ },
+ "0x081ce3d8": {
+  "c_insns": 2562,
+  "rs_insns": 2973,
+  "keys": 103
+ },
+ "0x081ce434": {
+  "c_insns": 215425,
+  "rs_insns": 143675,
+  "keys": 35
+ },
+ "0x081ce4a0": {
+  "c_insns": 215768,
+  "rs_insns": 144087,
+  "keys": 35
+ },
+ "0x081ce4c4": {
+  "c_insns": 215460,
+  "rs_insns": 143780,
+  "keys": 35
+ },
+ "0x081ce4d0": {
+  "c_insns": 215530,
+  "rs_insns": 143850,
+  "keys": 35
+ }
+}

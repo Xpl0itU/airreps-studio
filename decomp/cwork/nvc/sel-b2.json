@@ -1,0 +1,82 @@
+[
+ {
+  "address": "0x081cccfc",
+  "size": 22,
+  "source": "src/app/081c/app_fn_081cccfc.c",
+  "symbol": "fn_081cccfc",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "src_sha256": "50b56c7f786a1ee89b8df5ecb4e639d74580719b105b73500c00df7b03dd3577",
+  "rs_symbol": "fn_081cccfc"
+ },
+ {
+  "address": "0x081ccd18",
+  "size": 36,
+  "source": "src/app/081c/app_fn_081ccd18.c",
+  "symbol": "fn_081ccd18",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "src_sha256": "4b16a4445e611270c531b3d141d93b67e8db3859be3e08e43ba5fbf00710017b",
+  "rs_symbol": "fn_081ccd18"
+ },
+ {
+  "address": "0x081ccd40",
+  "size": 38,
+  "source": "src/app/081c/app_fn_081ccd40.c",
+  "symbol": "fn_081ccd40",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "src_sha256": "fb519bc62ce23f3348639ca0b66973ebcdd221fb9b7d4201129263e8ce11bee2",
+  "rs_symbol": "fn_081ccd40"
+ },
+ {
+  "address": "0x081ccd6c",
+  "size": 36,
+  "source": "src/app/081c/app_fn_081ccd6c.c",
+  "symbol": "fn_081ccd6c",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "src_sha256": "e353668fa76c6f73fb77f0041c93bda58b1d1607375c2e2d365a7c71d7d638bb",
+  "rs_symbol": "fn_081ccd6c"
+ },
+ {
+  "address": "0x081ccd94",
+  "size": 36,
+  "source": "src/app/081c/app_fn_081ccd94.c",
+  "symbol": "fn_081ccd94",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "src_sha256": "3f056fd686840fd5af5f2430c14eb240497c44b4c1b2bdd5aa84a284ee6ad8e2",
+  "rs_symbol": "fn_081ccd94"
+ },
+ {
+  "address": "0x081ccdbc",
+  "size": 32,
+  "source": "src/app/081c/app_fn_081ccdbc.c",
+  "symbol": "fn_081ccdbc",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "src_sha256": "e73c11bf1e973c8e031bec5df13c84e461d1415f00ccbd03e8e6d4823c9ec837",
+  "rs_symbol": "fn_081ccdbc"
+ },
+ {
+  "address": "0x081cd444",
+  "size": 34,
+  "source": "src/app/081c/app_fn_081cd444.c",
+  "symbol": "fn_081cd444",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "src_sha256": "f7cfec1e9336707d5fd21f9580f0432e5cb4f375861c042d85f06b60b47bc163",
+  "rs_symbol": "fn_081cd444"
+ },
+ {
+  "address": "0x081ce384",
+  "size": 68,
+  "source": "src/app/081c/app_fn_081ce384.c",
+  "symbol": "fn_081ce384",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "src_sha256": "c40d1a0a0756e59d1313e31219d3cb64024dfe77ca551b5a35f8699ac26b32d7",
+  "rs_symbol": "fn_081ce384"
+ }
+]
