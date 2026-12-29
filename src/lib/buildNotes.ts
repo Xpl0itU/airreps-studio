@@ -517,11 +517,11 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
   },
   "s705-705.59-ultra-v180t12-tester": {
     notes:
-      "Test build only for people who use two devices and want to help us test (#84). Nobody has run it on real earbuds yet. Test 11 showed why switching between two devices fails: play does nothing on a device that was paused a few seconds ago. This build tries to repair that, and it also tries to keep a paused video from starting at a notification sound. All repairs are off until you choose a round in Studio, and until then it handles two devices just like v1.8.0. It takes the place of Test 11, and the page in Studio works with this one only. If you don't want to test, take v1.8.0 instead. With an Apple TV the volume can jump to about 85 %, so don't use it with one. It will not become the next release as it is. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.8.0, v1.7.0 or the official firmware.",
+      "Test build only for people who use two devices and want to help us test (#84). It runs on one real pair, with an iPhone and a Windows PC: every press on play moved the sound, and no paused video started at a notification sound. Nobody has tried it with a Mac yet. Test 11 showed why switching between two devices fails: play does nothing on a device that was paused a few seconds ago. This build repairs that, and it keeps a paused video from starting at a notification sound. All repairs are off until you choose a round in Studio, and until then it handles two devices just like v1.8.0. It takes the place of Test 11, and the page in Studio works with this one only. If you don't want to test, take v1.8.0 instead. With an Apple TV the volume can jump to about 85 %, so don't use it with one. It will not become the next release as it is. Sounds and noise cancelling are the same. Flashing resets the earbuds' name and settings to defaults; pairing stays. To go back, flash ULTRA v1.8.0, v1.7.0 or the official firmware.",
     features: [
       "Everything in ULTRA v1.8.0, except that it doesn't remember the volume of an Apple TV",
       "Records how two devices take turns, to find a fault",
-      "Three repairs for that, which you switch on in Studio (only tested on a computer)",
+      "Three repairs for that, which you switch on in Studio (C and D work on one real pair)",
     ],
     releaseNotes: [
       {
@@ -536,11 +536,26 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
         ],
       },
       {
+        title: "On one real pair, with an iPhone and a Windows PC",
+        items: [
+          "Repair C: play was pressed 41 times while the other device played. The sound moved every time, about half a second after the device said that it plays, and never without a press.",
+          "Repair D: without it, every notification sound of the PC started the paused video again. With it, that didn't happen any more.",
+          "C also works without repair A there. A Mac may still need A.",
+        ],
+      },
+      {
+        title: "What stays as it is",
+        items: [
+          "A device you have paused keeps its sound open for about 10 seconds. A notification sound in that time often can't be heard, because the device doesn't tell the earbuds about it.",
+          "When those 10 seconds are over, music that the earbuds had paused on the other device goes on by itself. v1.8.0 does that too.",
+        ],
+      },
+      {
         title: "What was tested on a computer",
         items: [
           "The records of Test 11 were played back to it: 11 times play did nothing, and with repair C all 11 work, a quarter to half a second after the press.",
           "In 400 made-up courses with two devices the sound never moved because of repair C unless play was pressed.",
-          "How an iPhone, a Mac and a Windows PC really answer is only known from those records.",
+          "How a Mac really answers is only known from those records.",
         ],
       },
       {

@@ -907,8 +907,8 @@ export const S705_ULTRA_V180_TEST11_BUILD = {
  * measured (#84): the same with repair B taken out and two new ones, for play pressed on a device that
  * still has its stream open and for a paused video that starts at a notification sound. All of them are off
  * until Studio switches them on (`src/lib/twoDevices.ts`). An Apple TV behaves as with Test 11. It will
- * not become a release as it is. The earbuds report `V310.1.705.59.ULTRA.v1.8T12`. Never run on real
- * earbuds when it was added.
+ * not become a release as it is. The earbuds report `V310.1.705.59.ULTRA.v1.8T12`. Repairs C and D work
+ * on one real pair with an iPhone and a Windows PC since 2026-12-29, a Mac is still open.
  */
 export const S705_ULTRA_V180_TEST12_BUILD = {
   file: "V310.1.705.59_ultra_v1.8T12_TEST12_fota.bin",
@@ -1177,7 +1177,7 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     channel: "community-mod",
     experimental: true,
     tester: { fromVersions: ["310.1.705.59"] },
-    advisories: ["testerBuild", "appleTvFullVolume"],
+    advisories: ["testerBuildOne", "appleTvFullVolume"],
     sha256: S705_ULTRA_V180_TEST12_BUILD.headerSha256,
     activePartitions: {
       cm4: {

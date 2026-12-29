@@ -343,10 +343,10 @@ describe("firmware catalog honesty", () => {
       expect(count("firmware.advisoryChimesOnly"), locale).toBe(7);
       expect(count("firmware.advisoryNameFixOnly"), locale).toBe(3);
       const lines = (key: keyof typeof MESSAGES.en) => html.split(MESSAGES[locale][key].slice(0, 50)).length - 1;
-      // ULTRA v1.8.0 on S865 (two) and its Test 12 on S705, five sound packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
-      expect(lines("firmware.advisoryTester"), locale).toBe(8);
-      // ULTRA v1.8.0 Test 6 and v1.9.0 on S705, and the S52 build for iOS 27.
-      expect(lines("firmware.advisoryTesterOne"), locale).toBe(3);
+      // ULTRA v1.8.0 on S865 (two), five sound packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
+      expect(lines("firmware.advisoryTester"), locale).toBe(7);
+      // ULTRA v1.8.0 Test 6 and Test 12 and v1.9.0 on S705, and the S52 build for iOS 27.
+      expect(lines("firmware.advisoryTesterOne"), locale).toBe(4);
       expect(lines("firmware.advisoryErasesChimes"), locale).toBe(1);
       expect(lines("firmware.advisoryTesterMax"), locale).toBe(2);
       expect(lines("firmware.advisoryTesterMaxFew"), locale).toBe(1);
@@ -368,7 +368,7 @@ describe("tester builds", () => {
   // Test 6: two owners run it, its change needs two devices (#80, #84).
   // S52: one owner went all the way with it, from .128 (#78).
   const S52 = "s52-52.128-ios27-tester";
-  const ONE_REAL = ["s705-705.59-ultra-v180t6-tester", FINISHED, S52];
+  const ONE_REAL = ["s705-705.59-ultra-v180t6-tester", "s705-705.59-ultra-v180t12-tester", FINISHED, S52];
   const testers = OFFERED_FIRMWARES.filter((f) => f.tester && f.id !== ROUGH);
 
   it("lists exactly the fourteen builds for testers, each marked with what is known", () => {
@@ -1441,18 +1441,19 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
       "s705-705.59-ultra-v180t11-tester",
       "s705-705.59-ultra-v180t10-tester",
     ]);
-    // Nobody has run it, and it has the volume of Test 4 for an Apple TV.
-    expect(item.advisories).toEqual(["testerBuild", "appleTvFullVolume"]);
+    // It runs on one real pair (#84), and it has the volume of Test 4 for an Apple TV.
+    expect(item.advisories).toEqual(["testerBuildOne", "appleTvFullVolume"]);
     expect(item.recommended).toBeFalsy();
     const text = catalogText(id);
     expect(text).toMatch(/only for people who use two devices and want to help us test \(#84\)/);
-    expect(text).toMatch(/Nobody has run it on real earbuds yet/);
+    expect(text).toMatch(/It runs on one real pair, with an iPhone and a Windows PC/);
     expect(text).toMatch(/play does nothing on a device that was paused a few seconds ago/);
     expect(text).toMatch(/Then the music no longer goes on by itself\. Press play/);
     expect(text).toMatch(/until then it handles two devices just like v1\.8\.0/);
     expect(text).toMatch(/take v1\.8\.0 instead/);
     expect(text).toMatch(/volume can jump to about 85 %/);
-    expect(text).toMatch(/only tested on a computer/);
+    expect(text).toMatch(/C and D work on one real pair/);
+    expect(text).toMatch(/Nobody has tried it with a Mac yet/);
     expect(text).toMatch(/no name and no address in these lines/);
     expect(text).toMatch(/If only one earbud plays, press that button at once/);
     expect(text).toMatch(/choose round 1\. That switches all repairs off/);
