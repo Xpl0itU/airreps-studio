@@ -1,0 +1,6069 @@
+{
+ "task": "MM",
+ "rule": "union of the recipe-sensitivity sets cited in the MM brief, deduplicated by address; HG set = the 119 toggle-control records minus the 2 HG resolved itself (0x081cad98, 0x081d719c) = 117",
+ "hg_excluded": {
+  "0x081cad98": "re-classed FAIL by HG itself (chain-fix effect, ext-target half of HE's fix)",
+  "0x081d719c": "genuine callees effect, promoted by HG itself"
+ },
+ "count": 207,
+ "records": [
+  {
+   "address": "0x081ca1ac",
+   "sources": [
+    "IT2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IT2",
+     "mechanism": "baseline-leg refusal in clean-name migration gate: baseline verdict coverage-partial weaker than standing C-semantic; baseline partial block coverage (driver route, before any rename question)",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 35,
+      "failures": 0,
+      "blocks": "14/41",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task DY (C-conversion tranche 8)",
+   "source": "src/startup/startup_fn_081ca1ac.c",
+   "size": 630,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081ca424",
+   "sources": [
+    "IT2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IT2",
+     "mechanism": "baseline-leg refusal in clean-name migration gate: baseline verdict FAIL weaker than standing C-semantic; baseline failures 34 (driver route, before any rename question)",
+     "recorded": {
+      "measured_verdict": "FAIL",
+      "comparable": 1,
+      "failures": 34,
+      "blocks": "1/1",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task DW (C-conversion tranche 7)",
+   "source": "src/startup/leaf_teq_itt_mov_bx__081ca424.c",
+   "size": 10,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081ca444",
+   "sources": [
+    "IT2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IT2",
+     "mechanism": "baseline-leg refusal in clean-name migration gate: baseline verdict FAIL weaker than standing C-semantic; baseline failures 34 (driver route, before any rename question)",
+     "recorded": {
+      "measured_verdict": "FAIL",
+      "comparable": 1,
+      "failures": 34,
+      "blocks": "1/1",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task DW (C-conversion tranche 7)",
+   "source": "src/startup/leaf_teq_itt_mov_bx__081ca444.c",
+   "size": 10,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081ca468",
+   "sources": [
+    "IT2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IT2",
+     "mechanism": "baseline-leg refusal in clean-name migration gate: baseline verdict FAIL weaker than standing C-semantic; baseline failures 4 (driver route, before any rename question)",
+     "recorded": {
+      "measured_verdict": "FAIL",
+      "comparable": 31,
+      "failures": 4,
+      "blocks": "1/1",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task DY (C-conversion tranche 8)",
+   "source": "src/startup/leaf_lsls_asr_rrx_lsl__081ca468.c",
+   "size": 30,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081cc1ca",
+   "sources": [
+    "IT2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IT2",
+     "mechanism": "baseline-leg refusal in clean-name migration gate: baseline verdict no-comparable weaker than standing C-semantic; baseline partial block coverage (driver route, before any rename question)",
+     "recorded": {
+      "measured_verdict": "no-comparable",
+      "comparable": 0,
+      "failures": 0,
+      "blocks": "0/2",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task CX",
+   "source": "src/app/081c/word_copy_loop__081cc1ca.c",
+   "size": 10,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081cc254",
+   "sources": [
+    "IJ3"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ3",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 35,
+      "failures": 0,
+      "blocks": "13/14",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FR",
+   "source": "src/app/081c/app_fn_081cc254.c",
+   "size": 86,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081cc814",
+   "sources": [
+    "IJ3"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ3",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 114,
+      "failures": 0,
+      "blocks": "6/8",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GT",
+   "source": "src/app/081c/app_fn_081cc814.c",
+   "size": 78,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081ccde0",
+   "sources": [
+    "IJ4"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ4",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 103,
+      "failures": 0,
+      "blocks": "4/6",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FR",
+   "source": "src/app/081c/app_fn_081ccde0.c",
+   "size": 42,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081cd780",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 35,
+      "failures": 0,
+      "blocks": "5/6",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FR",
+   "source": "src/app/081c/app_fn_081cd780.c",
+   "size": 94,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081ce8d0",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 88,
+      "failures": 0,
+      "blocks": "4/5",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FS",
+   "source": "src/app/081c/app_fn_081ce8d0.c",
+   "size": 156,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081cebe8",
+   "sources": [
+    "IJ3"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ3",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 89,
+      "failures": 0,
+      "blocks": "6/7",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GJ",
+   "source": "src/app/081c/app_fn_081cebe8.c",
+   "size": 182,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081cf5a8",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_081cf5a8__081cf5a8.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 38,
+      "sweep_blocks": "3/11",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FV",
+   "source": "src/app/081c/app_fn_081cf5a8.c",
+   "size": 104,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081d1f6c",
+   "sources": [
+    "IJ2",
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 113,
+      "failures": 0,
+      "blocks": "4/5",
+      "build": "gcc13@-Os"
+     }
+    },
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_081d1f6c__081d1f6c.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 113,
+      "sweep_blocks": "4/5",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/081d/app_fn_081d1f6c.c",
+   "size": 96,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081d9a04",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/ghidra/fn_081d9a04__081d9a04.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 28,
+      "sweep_blocks": "4/4",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FV",
+   "source": null,
+   "size": 22,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081dad28",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_081dad28__081dad28.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 37,
+      "sweep_blocks": "7/7",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FV",
+   "source": null,
+   "size": 46,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081ddb54",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/ghidra/fn_081ddb54__081ddb54.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 36,
+      "sweep_blocks": "6/6",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FV",
+   "source": null,
+   "size": 56,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081ddb8c",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/ghidra/fn_081ddb8c__081ddb8c.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 36,
+      "sweep_blocks": "6/6",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FV",
+   "source": null,
+   "size": 56,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081df7a8",
+   "sources": [
+    "IJ3"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ3",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 80,
+      "failures": 0,
+      "blocks": "11/13",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GJ",
+   "source": "src/app/081d/app_fn_081df7a8.c",
+   "size": 140,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081e30bc",
+   "sources": [
+    "IT2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IT2",
+     "mechanism": "baseline-leg refusal in clean-name migration gate: baseline verdict coverage-partial weaker than standing C-semantic; baseline partial block coverage (driver route, before any rename question)",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 35,
+      "failures": 0,
+      "blocks": "3/4",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task CX",
+   "source": "src/app/081e/scan_loop__081e30bc.c",
+   "size": 24,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081e3ea0",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_081e3ea0__081e3ea0.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 82,
+      "sweep_blocks": "19/20",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GW",
+   "source": "src/app/081e/app_fn_081e3ea0.c",
+   "size": 326,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081e4824",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_081e4824__081e4824.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 105,
+      "sweep_blocks": "10/11",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GW",
+   "source": "src/app/081e/app_fn_081e4824.c",
+   "size": 82,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081e4880",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_081e4880__081e4880.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 104,
+      "sweep_blocks": "8/9",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GW",
+   "source": "src/app/081e/app_fn_081e4880.c",
+   "size": 72,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081e57f8",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_081e57f8__081e57f8.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 79,
+      "sweep_blocks": "6/9",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GC",
+   "source": "src/app/081e/app_fn_081e57f8.c",
+   "size": 106,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081e8b04",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_081e8b04__081e8b04.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 80,
+      "sweep_blocks": "4/6",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GW",
+   "source": "src/app/081e/app_fn_081e8b04.c",
+   "size": 120,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081eb5fc",
+   "sources": [
+    "IJ3"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ3",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 111,
+      "failures": 0,
+      "blocks": "7/9",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GJ",
+   "source": "src/app/081e/app_fn_081eb5fc.c",
+   "size": 144,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081ed3dc",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 88,
+      "failures": 0,
+      "blocks": "5/9",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GJ",
+   "source": "src/app/081e/app_fn_081ed3dc.c",
+   "size": 138,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081ed47c",
+   "sources": [
+    "IJ3"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ3",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 103,
+      "failures": 0,
+      "blocks": "11/13",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GT",
+   "source": "src/app/081e/app_fn_081ed47c.c",
+   "size": 110,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081ed854",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_081ed854__081ed854.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 112,
+      "sweep_blocks": "6/8",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FV",
+   "source": "src/app/081e/app_fn_081ed854.c",
+   "size": 74,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081edf74",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_081edf74__081edf74.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 139,
+      "sweep_blocks": "11/12",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/081e/app_fn_081edf74.c",
+   "size": 64,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081f0efc",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_081f0efc__081f0efc.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 54,
+      "sweep_blocks": "9/10",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FV",
+   "source": "src/app/081f/app_fn_081f0efc.c",
+   "size": 56,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081f3004",
+   "sources": [
+    "IJ4"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ4",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 35,
+      "failures": 0,
+      "blocks": "3/4",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GC",
+   "source": "src/app/081f/app_fn_081f3004.c",
+   "size": 56,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081f4bec",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 113,
+      "failures": 0,
+      "blocks": "4/5",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GC",
+   "source": "src/app/081f/app_fn_081f4bec.c",
+   "size": 46,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081f6ba6",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 37,
+      "failures": 0,
+      "blocks": "6/7",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/081f/app_fn_081f6ba6.c",
+   "size": 54,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081f98dc",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_081f98dc__081f98dc.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 35,
+      "sweep_blocks": "7/8",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/081f/app_fn_081f98dc.c",
+   "size": 62,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081fa320",
+   "sources": [
+    "JR"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "JR",
+     "mechanism": "coverage drift: semantic PASS in both engines, but the current coverage case set leaves one block unexercised (block 0x081fa378 unexercised) where the band2-era standing recorded full coverage; the Python ground-truth reference reproduces the new result identically, so the drift is engine-independent (standing-vs-current-tooling)",
+     "recorded": {
+      "measured_verdict": "C-semantic (coverage-partial)",
+      "ground_truth_reproduced": true
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task AR",
+   "source": "src/app/081f/app_fn_081fa320.c",
+   "size": 92,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "chain-default"
+  },
+  {
+   "address": "0x081fb38c",
+   "sources": [
+    "JD"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "JD",
+     "mechanism": "baseline exclusion in shared-helpers batch 1: baseline measured coverage-partial under the chain recipe, standing not reproduced; variant never run",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 44,
+      "failures": 0,
+      "blocks": "7/8",
+      "build": null
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FR",
+   "source": "src/app/081f/app_fn_081fb38c.c",
+   "size": 42,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "chain-default"
+  },
+  {
+   "address": "0x081fc368",
+   "sources": [
+    "IJ4",
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ4",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 38,
+      "failures": 0,
+      "blocks": "10/12",
+      "build": "gcc13@-Os"
+     }
+    },
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_081fc368__081fc368.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 36,
+      "sweep_blocks": "10/12",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/081f/app_fn_081fc368.c",
+   "size": 72,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081fcf2c",
+   "sources": [
+    "IV4"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IV4",
+     "mechanism": "keep-rule comparability case (not a standing defect): the v2 restatement variant measured strictly stronger evidence (89 comparable, 0 failures, blocks 12/12) than its baseline (80 comparable, 0 failures, blocks 12/12) but was discarded because the exact-hold keep rule requires comparable EQUAL; standing port unchanged",
+     "recorded": {
+      "baseline": {
+       "comparable": 80,
+       "failures": 0,
+       "blocks": "12/12"
+      },
+      "variant": {
+       "comparable": 89,
+       "failures": 0,
+       "blocks": "12/12"
+      }
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task IR4",
+   "source": "src/rust/copy_adjust_table__081fcf2c.rs",
+   "size": 110,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "chain-default"
+  },
+  {
+   "address": "0x081fd5b8",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_081fd5b8__081fd5b8.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 2,
+      "sweep_blocks": "3/3",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FX",
+   "source": null,
+   "size": 40,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081fd5e8",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_081fd5e8__081fd5e8.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 3,
+      "sweep_blocks": "3/3",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FX",
+   "source": null,
+   "size": 30,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081fd60c",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_081fd60c__081fd60c.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 3,
+      "sweep_blocks": "3/3",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FX",
+   "source": null,
+   "size": 28,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081fd630",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_081fd630__081fd630.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 3,
+      "sweep_blocks": "3/3",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FX",
+   "source": null,
+   "size": 40,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081fd660",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_081fd660__081fd660.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 3,
+      "sweep_blocks": "3/3",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FX",
+   "source": null,
+   "size": 28,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081fd680",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_081fd680__081fd680.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 3,
+      "sweep_blocks": "3/3",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FX",
+   "source": null,
+   "size": 42,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081fd6b0",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_081fd6b0__081fd6b0.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 3,
+      "sweep_blocks": "3/3",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FX",
+   "source": null,
+   "size": 48,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081fd730",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_081fd730__081fd730.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 3,
+      "sweep_blocks": "3/3",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FX",
+   "source": null,
+   "size": 28,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081fd798",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_081fd798__081fd798.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 3,
+      "sweep_blocks": "3/3",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FX",
+   "source": null,
+   "size": 44,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081fd7cc",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_081fd7cc__081fd7cc.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 3,
+      "sweep_blocks": "3/3",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FX",
+   "source": null,
+   "size": 34,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081fd7f8",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_081fd7f8__081fd7f8.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 3,
+      "sweep_blocks": "3/3",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FX",
+   "source": null,
+   "size": 34,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081fd824",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_081fd824__081fd824.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 3,
+      "sweep_blocks": "3/3",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FX",
+   "source": null,
+   "size": 34,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081fd850",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_081fd850__081fd850.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 3,
+      "sweep_blocks": "3/3",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FX",
+   "source": null,
+   "size": 34,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081ff1f4",
+   "sources": [
+    "IJ3"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ3",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 104,
+      "failures": 0,
+      "blocks": "6/7",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/081f/app_fn_081ff1f4.c",
+   "size": 102,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x081ff7fc",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 35,
+      "failures": 0,
+      "blocks": "5/6",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GT",
+   "source": "src/app/081f/app_fn_081ff7fc.c",
+   "size": 46,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082034c8",
+   "sources": [
+    "IJ4"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ4",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 85,
+      "failures": 0,
+      "blocks": "5/8",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GI",
+   "source": "src/app/0820/app_fn_082034c8.c",
+   "size": 86,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08206ab8",
+   "sources": [
+    "IJ2",
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 103,
+      "failures": 0,
+      "blocks": "9/10",
+      "build": "gcc13@-Os"
+     }
+    },
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_08206ab8__08206ab8.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 103,
+      "sweep_blocks": "9/10",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GC",
+   "source": "src/app/0820/app_fn_08206ab8.c",
+   "size": 78,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08208604",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_08208604__08208604.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 113,
+      "sweep_blocks": "10/11",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/0820/app_fn_08208604.c",
+   "size": 82,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082087c4",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_082087c4__082087c4.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 107,
+      "sweep_blocks": "9/10",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GW",
+   "source": "src/app/0820/app_fn_082087c4.c",
+   "size": 186,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082094f0",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_082094f0__082094f0.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 142,
+      "sweep_blocks": "14/14",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FX",
+   "source": null,
+   "size": 92,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08209d50",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_08209d50__08209d50.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 54,
+      "sweep_blocks": "9/10",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GC",
+   "source": "src/app/0820/app_fn_08209d50.c",
+   "size": 58,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0820a090",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_0820a090__0820a090.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 113,
+      "sweep_blocks": "11/12",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GC",
+   "source": "src/app/0820/app_fn_0820a090.c",
+   "size": 84,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0820a930",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_0820a930__0820a930.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 79,
+      "sweep_blocks": "8/8",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FX",
+   "source": null,
+   "size": 108,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0820e9e4",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_0820e9e4__0820e9e4.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 121,
+      "sweep_blocks": "7/8",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/0820/app_fn_0820e9e4.c",
+   "size": 84,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0820ed80",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_0820ed80__0820ed80.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 29,
+      "sweep_blocks": "3/3",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FV",
+   "source": null,
+   "size": 24,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08210e70",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_08210e70__08210e70.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 35,
+      "sweep_blocks": "5/6",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/0821/app_fn_08210e70.c",
+   "size": 58,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08211fb4",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 30,
+      "failures": 0,
+      "blocks": "7/9",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/0821/app_fn_08211fb4.c",
+   "size": 60,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0821265c",
+   "sources": [
+    "IJ2",
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 104,
+      "failures": 0,
+      "blocks": "7/10",
+      "build": "gcc13@-Os"
+     }
+    },
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_0821265c__0821265c.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 104,
+      "sweep_blocks": "7/10",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GW",
+   "source": "src/app/0821/app_fn_0821265c.c",
+   "size": 110,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082172a4",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_082172a4__082172a4.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 103,
+      "sweep_blocks": "1/1",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FX",
+   "source": null,
+   "size": 78,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0821736c",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_0821736c__0821736c.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 103,
+      "sweep_blocks": "1/1",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FX",
+   "source": null,
+   "size": 78,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08218f68",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_08218f68__08218f68.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 35,
+      "sweep_blocks": "7/8",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task IR8",
+   "source": "src/rust/fn_08218f68.rs",
+   "size": 76,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082197b8",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/ghidra/fn_082197b8__082197b8.c",
+      "sweep_verdict": null,
+      "sweep_comparable": null,
+      "sweep_blocks": null,
+      "toggle_suppressed_verdict": null
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task IG",
+   "source": "src/app/0821/app_fn_082197b8.c",
+   "size": 106,
+   "ledger_probe_semantic_build": "gcc13@-Os",
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08219c40",
+   "sources": [
+    "JD"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "JD",
+     "mechanism": "baseline exclusion in shared-helpers batch 1: baseline measured coverage-partial under the chain recipe, standing not reproduced; variant never run",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 35,
+      "failures": 0,
+      "blocks": "5/6",
+      "build": null
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FR",
+   "source": "src/app/0821/app_fn_08219c40.c",
+   "size": 42,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "chain-default"
+  },
+  {
+   "address": "0x0821a79c",
+   "sources": [
+    "JD"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "JD",
+     "mechanism": "baseline exclusion in shared-helpers batch 1: baseline measured coverage-partial under the chain recipe, standing not reproduced; variant never run",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 33,
+      "failures": 0,
+      "blocks": "5/7",
+      "build": null
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GC",
+   "source": "src/app/0821/app_fn_0821a79c.c",
+   "size": 42,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "chain-default"
+  },
+  {
+   "address": "0x0821be18",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_0821be18__0821be18.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 90,
+      "sweep_blocks": "7/9",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/0821/app_fn_0821be18.c",
+   "size": 84,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0821bfc4",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_0821bfc4__0821bfc4.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 82,
+      "sweep_blocks": "5/7",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/0821/app_fn_0821bfc4.c",
+   "size": 90,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0821de9c",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_0821de9c__0821de9c.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 80,
+      "sweep_blocks": "16/18",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GW",
+   "source": "src/app/0821/app_fn_0821de9c.c",
+   "size": 310,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0821e264",
+   "sources": [
+    "JR"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "JR",
+     "mechanism": "coverage drift: semantic PASS in both engines, but the current coverage case set leaves one block unexercised (1/9 blocks unexercised) where the band2-era standing recorded full coverage; recorded by JR as the same drift class",
+     "recorded": {
+      "measured_verdict": "C-semantic (coverage-partial)",
+      "ground_truth_reproduced": false
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task AR",
+   "source": "src/app/0821/app_fn_0821e264.c",
+   "size": 94,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "chain-default"
+  },
+  {
+   "address": "0x08225e0c",
+   "sources": [
+    "JD"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "JD",
+     "mechanism": "baseline exclusion in shared-helpers batch 1: baseline measured no-comparable under the chain recipe, standing not reproduced; variant never run",
+     "recorded": {
+      "measured_verdict": "no-comparable",
+      "comparable": 0,
+      "failures": 0,
+      "blocks": "0/5",
+      "build": null
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FR",
+   "source": "src/app/0822/app_fn_08225e0c.c",
+   "size": 40,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "chain-default"
+  },
+  {
+   "address": "0x082262b8",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_082262b8__082262b8.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 104,
+      "sweep_blocks": "5/9",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/0822/app_fn_082262b8.c",
+   "size": 78,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08226990",
+   "sources": [
+    "IJ4"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ4",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 113,
+      "failures": 0,
+      "blocks": "12/13",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GJ",
+   "source": "src/app/0822/app_fn_08226990.c",
+   "size": 148,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08229e0c",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 39,
+      "failures": 0,
+      "blocks": "2/6",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/0822/app_fn_08229e0c.c",
+   "size": 52,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0822a28c",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_0822a28c__0822a28c.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 113,
+      "sweep_blocks": "11/14",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/0822/app_fn_0822a28c.c",
+   "size": 72,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0822c2b4",
+   "sources": [
+    "IJ4"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ4",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 63,
+      "failures": 0,
+      "blocks": "4/14",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GJ",
+   "source": "src/app/0822/app_fn_0822c2b4.c",
+   "size": 196,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08230c5e",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_08230c5e__08230c5e.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 37,
+      "sweep_blocks": "11/15",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FV",
+   "source": "src/app/0823/app_fn_08230c5e.c",
+   "size": 82,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0823197c",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/ghidra/fn_0823197c__0823197c.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 103,
+      "sweep_blocks": "4/4",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FV",
+   "source": null,
+   "size": 62,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08232fb0",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_08232fb0__08232fb0.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 90,
+      "sweep_blocks": "18/19",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GW",
+   "source": "src/app/0823/app_fn_08232fb0.c",
+   "size": 254,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082337e4",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_082337e4__082337e4.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 115,
+      "sweep_blocks": "17/22",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GW",
+   "source": "src/app/0823/app_fn_082337e4.c",
+   "size": 304,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08235f54",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_08235f54__08235f54.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 2,
+      "sweep_blocks": "5/5",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task GJ",
+   "source": null,
+   "size": 140,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082375c4",
+   "sources": [
+    "JD"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "JD",
+     "mechanism": "baseline exclusion in shared-helpers batch 1: baseline measured coverage-partial under the chain recipe, standing not reproduced; variant never run",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 44,
+      "failures": 0,
+      "blocks": "6/8",
+      "build": null
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FR",
+   "source": "src/app/0823/app_fn_082375c4.c",
+   "size": 42,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "chain-default"
+  },
+  {
+   "address": "0x08238184",
+   "sources": [
+    "MF"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "MF",
+     "mechanism": "recorded build llvm-et@-Os (pool-harvest) is unbuildable through the driver route: the route's clang rejects the GCC-only flag '-fno-isolate-erroneous-paths-dereference' at the baseline leg's compile; deterministic error across two runs; no verdict exists to hold against",
+     "recorded": {
+      "measured_verdict": null,
+      "build": "llvm-et@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-byte",
+   "standing_by": "Task AE2",
+   "source": "src/app/0823/field_shuffle__08238184.c",
+   "size": 6,
+   "recorded_build": "llvm-et@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08244d64",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_08244d64__08244d64.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 35,
+      "sweep_blocks": "7/8",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/0824/app_fn_08244d64.c",
+   "size": 80,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08245498",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/ghidra/fn_08245498__08245498.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 28,
+      "sweep_blocks": "3/3",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FV",
+   "source": null,
+   "size": 42,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08249ea0",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_08249ea0__08249ea0.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 121,
+      "sweep_blocks": "5/7",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/0824/app_fn_08249ea0.c",
+   "size": 96,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0824a4cc",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_0824a4cc__0824a4cc.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 44,
+      "sweep_blocks": "7/8",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/0824/app_fn_0824a4cc.c",
+   "size": 86,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08251738",
+   "sources": [
+    "IJ3",
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ3",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 39,
+      "failures": 0,
+      "blocks": "17/19",
+      "build": "gcc13@-Os"
+     }
+    },
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_08251738__08251738.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 39,
+      "sweep_blocks": "17/19",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GW",
+   "source": "src/app/0825/app_fn_08251738.c",
+   "size": 132,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082575e8",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 106,
+      "failures": 0,
+      "blocks": "6/7",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GE",
+   "source": "src/app/0825/app_fn_082575e8.c",
+   "size": 50,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08259e30",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_08259e30__08259e30.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 131,
+      "sweep_blocks": "7/7",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FV",
+   "source": null,
+   "size": 92,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08259e98",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_08259e98__08259e98.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 132,
+      "sweep_blocks": "7/7",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FV",
+   "source": null,
+   "size": 80,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0825a42c",
+   "sources": [
+    "IJ4"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ4",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 104,
+      "failures": 0,
+      "blocks": "2/3",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/0825/app_fn_0825a42c.c",
+   "size": 74,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0825b2c4",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_0825b2c4__0825b2c4.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 41,
+      "sweep_blocks": "11/13",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/0825/app_fn_0825b2c4.c",
+   "size": 122,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0825bf00",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_0825bf00__0825bf00.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 104,
+      "sweep_blocks": "13/13",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task GX",
+   "source": null,
+   "size": 226,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0825c4bc",
+   "sources": [
+    "MF"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "MF",
+     "mechanism": "baseline-leg refusal in clean-name migration gate: baseline verdict FAIL (34 comparable, 1 failure, blocks 4/5) against a C-semantic standing under the recorded build; baseline == variant on every field (rename neutral) \u2014 the IT2 recipe-sensitivity shape",
+     "recorded": {
+      "measured_verdict": "FAIL",
+      "comparable": 34,
+      "failures": 1,
+      "blocks": "4/5",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task CX",
+   "source": "src/app/0825/leaf_orrs_b_cbz_clz__0825c4bc.c",
+   "size": 24,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0825c6e8",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 104,
+      "failures": 0,
+      "blocks": "5/6",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/0825/app_fn_0825c6e8.c",
+   "size": 86,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0825c84c",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_0825c84c__0825c84c.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 110,
+      "sweep_blocks": "11/15",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GW",
+   "source": "src/app/0825/app_fn_0825c84c.c",
+   "size": 212,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0825e3fc",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_0825e3fc__0825e3fc.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 115,
+      "sweep_blocks": "23/26",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GW",
+   "source": "src/app/0825/app_fn_0825e3fc.c",
+   "size": 220,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0825fa8c",
+   "sources": [
+    "IJ4"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ4",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 126,
+      "failures": 0,
+      "blocks": "5/10",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/0825/app_fn_0825fa8c.c",
+   "size": 94,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0825fb04",
+   "sources": [
+    "IJ4"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ4",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 139,
+      "failures": 0,
+      "blocks": "5/14",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/0825/app_fn_0825fb04.c",
+   "size": 102,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0825fccc",
+   "sources": [
+    "IJ3"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ3",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 126,
+      "failures": 0,
+      "blocks": "4/9",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/0825/app_fn_0825fccc.c",
+   "size": 88,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0825fd34",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 126,
+      "failures": 0,
+      "blocks": "4/9",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/0825/app_fn_0825fd34.c",
+   "size": 88,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08264730",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_08264730__08264730.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 88,
+      "sweep_blocks": "8/9",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GW",
+   "source": "src/app/0826/app_fn_08264730.c",
+   "size": 120,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082647b4",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_082647b4__082647b4.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 80,
+      "sweep_blocks": "6/9",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GW",
+   "source": "src/app/0826/app_fn_082647b4.c",
+   "size": 152,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08264aa8",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_08264aa8__08264aa8.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 89,
+      "sweep_blocks": "11/14",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GW",
+   "source": "src/app/0826/app_fn_08264aa8.c",
+   "size": 178,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082659d4",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 107,
+      "failures": 0,
+      "blocks": "12/15",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GJ",
+   "source": "src/app/0826/app_fn_082659d4.c",
+   "size": 130,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08266178",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 94,
+      "failures": 0,
+      "blocks": "3/16",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GJ",
+   "source": "src/app/0826/app_fn_08266178.c",
+   "size": 146,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0826685c",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 35,
+      "failures": 0,
+      "blocks": "13/14",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GJ",
+   "source": "src/app/0826/app_fn_0826685c.c",
+   "size": 174,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08267818",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_08267818__08267818.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 35,
+      "sweep_blocks": "6/6",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FV",
+   "source": null,
+   "size": 68,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0826be34",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/ghidra/fn_0826be34__0826be34.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 28,
+      "sweep_blocks": "4/4",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FV",
+   "source": null,
+   "size": 34,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0827220c",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_0827220c__0827220c.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 103,
+      "sweep_blocks": "7/10",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GC",
+   "source": "src/app/0827/app_fn_0827220c.c",
+   "size": 122,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08274ef8",
+   "sources": [
+    "JR"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "JR",
+     "mechanism": "coverage drift: semantic PASS in both engines, but the current coverage case set leaves one block unexercised (block 0x08274f14 unexercised) where the band2-era standing recorded full coverage; the Python ground-truth reference reproduces the new result identically, so the drift is engine-independent (standing-vs-current-tooling)",
+     "recorded": {
+      "measured_verdict": "C-semantic (coverage-partial)",
+      "ground_truth_reproduced": true
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task AR",
+   "source": "src/app/0827/app_fn_08274ef8.c",
+   "size": 34,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "chain-default"
+  },
+  {
+   "address": "0x08279d94",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 31,
+      "failures": 0,
+      "blocks": "8/13",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GC",
+   "source": "src/app/0827/app_fn_08279d94.c",
+   "size": 124,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0827a028",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_0827a028__0827a028.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 37,
+      "sweep_blocks": "7/8",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FV",
+   "source": "src/app/0827/app_fn_0827a028.c",
+   "size": 46,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0827a060",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_0827a060__0827a060.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 31,
+      "sweep_blocks": "5/6",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FV",
+   "source": "src/app/0827/app_fn_0827a060.c",
+   "size": 44,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0827a094",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_0827a094__0827a094.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 30,
+      "sweep_blocks": "5/6",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FV",
+   "source": "src/app/0827/app_fn_0827a094.c",
+   "size": 42,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0827a10c",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_0827a10c__0827a10c.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 29,
+      "sweep_blocks": "5/6",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FV",
+   "source": "src/app/0827/app_fn_0827a10c.c",
+   "size": 42,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0827c8c4",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_0827c8c4__0827c8c4.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 112,
+      "sweep_blocks": "8/10",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/0827/app_fn_0827c8c4.c",
+   "size": 52,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0827d2b4",
+   "sources": [
+    "IJ4"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ4",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 37,
+      "failures": 0,
+      "blocks": "11/16",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GJ",
+   "source": "src/app/0827/app_fn_0827d2b4.c",
+   "size": 132,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0827d38c",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_0827d38c__0827d38c.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 44,
+      "sweep_blocks": "9/10",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/0827/app_fn_0827d38c.c",
+   "size": 114,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0827db50",
+   "sources": [
+    "IJ4"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ4",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 37,
+      "failures": 0,
+      "blocks": "7/11",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FR",
+   "source": "src/app/0827/app_fn_0827db50.c",
+   "size": 68,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0827dd3e",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_0827dd3e__0827dd3e.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 29,
+      "sweep_blocks": "5/5",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FV",
+   "source": null,
+   "size": 58,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08281c98",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 38,
+      "failures": 0,
+      "blocks": "7/8",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FR",
+   "source": "src/app/0828/app_fn_08281c98.c",
+   "size": 46,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08281cfc",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_08281cfc__08281cfc.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 62,
+      "sweep_blocks": "7/10",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GW",
+   "source": "src/app/0828/app_fn_08281cfc.c",
+   "size": 158,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08282f68",
+   "sources": [
+    "IJ4",
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ4",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 55,
+      "failures": 0,
+      "blocks": "7/8",
+      "build": "gcc13@-Os"
+     }
+    },
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_08282f68__08282f68.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 55,
+      "sweep_blocks": "7/8",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/0828/app_fn_08282f68.c",
+   "size": 64,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08287b80",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_08287b80__08287b80.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 62,
+      "sweep_blocks": "6/10",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/0828/app_fn_08287b80.c",
+   "size": 58,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08288188",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/ghidra/fn_08288188__08288188.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 28,
+      "sweep_blocks": "5/5",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FV",
+   "source": null,
+   "size": 34,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0828b074",
+   "sources": [
+    "JR"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "JR",
+     "mechanism": "coverage drift: semantic PASS in both engines, but the current coverage case set leaves one block unexercised (1/3 blocks unexercised) where the band2-era standing recorded full coverage; recorded by JR as the same drift class",
+     "recorded": {
+      "measured_verdict": "C-semantic (coverage-partial)",
+      "ground_truth_reproduced": false
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task AR",
+   "source": "src/app/0828/app_fn_0828b074.c",
+   "size": 36,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "chain-default"
+  },
+  {
+   "address": "0x0828bdfc",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_0828bdfc__0828bdfc.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 2,
+      "sweep_blocks": "3/5",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FV",
+   "source": "src/app/0828/app_fn_0828bdfc.c",
+   "size": 56,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0828c26c",
+   "sources": [
+    "JD"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "JD",
+     "mechanism": "baseline exclusion in shared-helpers batch 1: baseline measured coverage-partial under the chain recipe, standing not reproduced; variant never run",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 103,
+      "failures": 0,
+      "blocks": "5/6",
+      "build": null
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GT",
+   "source": "src/app/0828/app_fn_0828c26c.c",
+   "size": 40,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "chain-default"
+  },
+  {
+   "address": "0x0828cc18",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_0828cc18__0828cc18.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 89,
+      "sweep_blocks": "14/16",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GW",
+   "source": "src/app/0828/app_fn_0828cc18.c",
+   "size": 214,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0828e9dc",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_0828e9dc__0828e9dc.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 93,
+      "sweep_blocks": "10/11",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/0828/app_fn_0828e9dc.c",
+   "size": 110,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0828f1a8",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_0828f1a8__0828f1a8.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 4,
+      "sweep_blocks": "6/6",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FX",
+   "source": null,
+   "size": 80,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08294370",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_08294370__08294370.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 2,
+      "sweep_blocks": "6/6",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FX",
+   "source": null,
+   "size": 104,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082949a4",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_082949a4__082949a4.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 103,
+      "sweep_blocks": "7/8",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/0829/app_fn_082949a4.c",
+   "size": 82,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0829bbf4",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 81,
+      "failures": 0,
+      "blocks": "5/19",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GJ",
+   "source": "src/app/0829/app_fn_0829bbf4.c",
+   "size": 152,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082a0080",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_082a0080__082a0080.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 89,
+      "sweep_blocks": "9/10",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GC",
+   "source": "src/app/082a/app_fn_082a0080.c",
+   "size": 84,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082a00dc",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_082a00dc__082a00dc.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 89,
+      "sweep_blocks": "7/8",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GC",
+   "source": "src/app/082a/app_fn_082a00dc.c",
+   "size": 58,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082a0158",
+   "sources": [
+    "IJ4",
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ4",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 88,
+      "failures": 0,
+      "blocks": "8/9",
+      "build": "gcc13@-Os"
+     }
+    },
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_082a0158__082a0158.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 88,
+      "sweep_blocks": "8/9",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GC",
+   "source": "src/app/082a/app_fn_082a0158.c",
+   "size": 92,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082a12b4",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_082a12b4__082a12b4.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 31,
+      "sweep_blocks": "14/15",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GW",
+   "source": "src/app/082a/app_fn_082a12b4.c",
+   "size": 214,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082a31c0",
+   "sources": [
+    "IJ3"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ3",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 111,
+      "failures": 0,
+      "blocks": "24/26",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GJ",
+   "source": "src/app/082a/app_fn_082a31c0.c",
+   "size": 250,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082a8d18",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 44,
+      "failures": 0,
+      "blocks": "9/10",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FR",
+   "source": "src/app/082a/app_fn_082a8d18.c",
+   "size": 58,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082ac0b4",
+   "sources": [
+    "IJ3"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ3",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 45,
+      "failures": 0,
+      "blocks": "7/9",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FR",
+   "source": "src/app/082a/app_fn_082ac0b4.c",
+   "size": 60,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082ae4fc",
+   "sources": [
+    "IJ3"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ3",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 86,
+      "failures": 0,
+      "blocks": "8/15",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GJ",
+   "source": "src/app/082a/app_fn_082ae4fc.c",
+   "size": 146,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082b07d4",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_082b07d4__082b07d4.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 40,
+      "sweep_blocks": "8/9",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GC",
+   "source": "src/app/082b/app_fn_082b07d4.c",
+   "size": 86,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082b2a1c",
+   "sources": [
+    "JD"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "JD",
+     "mechanism": "baseline exclusion in shared-helpers batch 1: baseline measured coverage-partial under the chain recipe, standing not reproduced; variant never run",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 36,
+      "failures": 0,
+      "blocks": "6/7",
+      "build": null
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FR",
+   "source": "src/app/082b/app_fn_082b2a1c.c",
+   "size": 40,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "chain-default"
+  },
+  {
+   "address": "0x082b2cc0",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_082b2cc0__082b2cc0.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 35,
+      "sweep_blocks": "8/8",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FV",
+   "source": null,
+   "size": 88,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082b7a00",
+   "sources": [
+    "IJ3"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ3",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 53,
+      "failures": 0,
+      "blocks": "6/9",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FR",
+   "source": "src/app/082b/app_fn_082b7a00.c",
+   "size": 56,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082ba358",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_082ba358__082ba358.c",
+      "sweep_verdict": "FAIL",
+      "sweep_comparable": 3,
+      "sweep_blocks": "13/28",
+      "toggle_suppressed_verdict": "FAIL"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GZ",
+   "source": "src/app/082b/app_fn_082ba358.c",
+   "size": 286,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082bbfec",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_082bbfec__082bbfec.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 39,
+      "sweep_blocks": "4/5",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GC",
+   "source": "src/app/082b/app_fn_082bbfec.c",
+   "size": 80,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082c2dd0",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_082c2dd0__082c2dd0.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 47,
+      "sweep_blocks": "6/6",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FV",
+   "source": null,
+   "size": 42,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082c2f50",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_082c2f50__082c2f50.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 47,
+      "sweep_blocks": "6/6",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FV",
+   "source": null,
+   "size": 42,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082c52ec",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_082c52ec__082c52ec.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 97,
+      "sweep_blocks": "16/17",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GW",
+   "source": "src/app/082c/app_fn_082c52ec.c",
+   "size": 206,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082c5460",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_082c5460__082c5460.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 88,
+      "sweep_blocks": "12/13",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GW",
+   "source": "src/app/082c/app_fn_082c5460.c",
+   "size": 174,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082cc0ba",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_082cc0ba__082cc0ba.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 38,
+      "sweep_blocks": "6/6",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FV",
+   "source": null,
+   "size": 32,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082ce68c",
+   "sources": [
+    "IJ3",
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ3",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 48,
+      "failures": 0,
+      "blocks": "20/21",
+      "build": "gcc13@-Os"
+     }
+    },
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_082ce68c__082ce68c.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 48,
+      "sweep_blocks": "20/21",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GW",
+   "source": "src/app/082c/app_fn_082ce68c.c",
+   "size": 296,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082d22a8",
+   "sources": [
+    "IJ2",
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 46,
+      "failures": 0,
+      "blocks": "7/9",
+      "build": "gcc13@-Os"
+     }
+    },
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_082d22a8__082d22a8.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 46,
+      "sweep_blocks": "7/9",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GC",
+   "source": "src/app/082d/app_fn_082d22a8.c",
+   "size": 104,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082d259e",
+   "sources": [
+    "IT2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IT2",
+     "mechanism": "baseline-leg refusal in clean-name migration gate: baseline verdict coverage-partial weaker than standing C-semantic; baseline partial block coverage (driver route, before any rename question)",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 31,
+      "failures": 0,
+      "blocks": "2/3",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task CX",
+   "source": "src/bt/dm2l/dm2l_core/leaf_ldrh_add_ldrb_cbnz__082d259e.c",
+   "size": 24,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082d2e18",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/ghidra/fn_082d2e18__082d2e18.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 79,
+      "sweep_blocks": "3/3",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FV",
+   "source": null,
+   "size": 28,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082d2e3c",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/ghidra/fn_082d2e3c__082d2e3c.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 79,
+      "sweep_blocks": "3/3",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FV",
+   "source": null,
+   "size": 28,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082d2f44",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_082d2f44__082d2f44.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 58,
+      "sweep_blocks": "2/3",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FV",
+   "source": "src/app/082d/app_fn_082d2f44.c",
+   "size": 50,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082d2f80",
+   "sources": [
+    "IT2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IT2",
+     "mechanism": "baseline-leg refusal in clean-name migration gate: baseline verdict coverage-partial weaker than standing C-semantic; baseline partial block coverage (driver route, before any rename question)",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 1,
+      "failures": 0,
+      "blocks": "4/6",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task DM",
+   "source": "src/bt/dm2l/dm2l_core/scan_loop__082d2f80.c",
+   "size": 26,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082d32a0",
+   "sources": [
+    "IT2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IT2",
+     "mechanism": "baseline-leg refusal in clean-name migration gate: baseline verdict coverage-partial weaker than standing C-semantic; baseline partial block coverage (driver route, before any rename question)",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 1,
+      "failures": 0,
+      "blocks": "4/6",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task DM",
+   "source": "src/bt/dm2l/dm2l_core/scan_loop__082d32a0.c",
+   "size": 26,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082d6580",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_082d6580__082d6580.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 36,
+      "sweep_blocks": "5/7",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GW",
+   "source": "src/app/082d/app_fn_082d6580.c",
+   "size": 94,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082d93dc",
+   "sources": [
+    "IJ4"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ4",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 132,
+      "failures": 0,
+      "blocks": "8/10",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GJ",
+   "source": "src/app/082d/app_fn_082d93dc.c",
+   "size": 314,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082de080",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 89,
+      "failures": 0,
+      "blocks": "3/6",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GJ",
+   "source": "src/app/082d/app_fn_082de080.c",
+   "size": 160,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082e4274",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 43,
+      "failures": 0,
+      "blocks": "4/5",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GT",
+   "source": "src/app/082e/app_fn_082e4274.c",
+   "size": 62,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082e87dc",
+   "sources": [
+    "IT2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IT2",
+     "mechanism": "baseline-leg refusal in clean-name migration gate: baseline verdict coverage-partial weaker than standing C-semantic; baseline partial block coverage (driver route, before any rename question)",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 103,
+      "failures": 0,
+      "blocks": "4/17",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task EI (C-conversion tranche 15)",
+   "source": "src/bt/lc/lc_fn_082e87dc.c",
+   "size": 650,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082f1c7c",
+   "sources": [
+    "IT2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IT2",
+     "mechanism": "baseline-leg refusal in clean-name migration gate: baseline verdict coverage-partial weaker than standing C-semantic; baseline partial block coverage (driver route, before any rename question)",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 50,
+      "failures": 0,
+      "blocks": "6/49",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FA",
+   "source": "src/bt/lc/lc_fn_082f1c7c.c",
+   "size": 1532,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082f50a0",
+   "sources": [
+    "IT2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IT2",
+     "mechanism": "baseline-leg refusal in clean-name migration gate: baseline verdict no-comparable weaker than standing C-semantic; baseline partial block coverage (driver route, before any rename question)",
+     "recorded": {
+      "measured_verdict": "no-comparable",
+      "comparable": 0,
+      "failures": 0,
+      "blocks": "0/47",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task EC (C-conversion tranche 11)",
+   "source": "src/bt/lc/lc_fn_082f50a0.c",
+   "size": 762,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082f91f0",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_082f91f0__082f91f0.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 42,
+      "sweep_blocks": "2/4",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FV",
+   "source": "src/app/082f/app_fn_082f91f0.c",
+   "size": 34,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x082fd8c8",
+   "sources": [
+    "IJ4"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ4",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "no-comparable",
+      "comparable": 0,
+      "failures": 0,
+      "blocks": "0/7",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GJ",
+   "source": "src/app/082f/app_fn_082fd8c8.c",
+   "size": 138,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x083056c4",
+   "sources": [
+    "IJ4"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ4",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 7,
+      "failures": 0,
+      "blocks": "5/9",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FR",
+   "source": "src/app/0830/app_fn_083056c4.c",
+   "size": 52,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0830816a",
+   "sources": [
+    "IJ4"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ4",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 45,
+      "failures": 0,
+      "blocks": "11/13",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GJ",
+   "source": "src/app/0830/app_fn_0830816a.c",
+   "size": 182,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0833a39c",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 10,
+      "failures": 0,
+      "blocks": "13/16",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FR",
+   "source": "src/app/0833/app_fn_0833a39c.c",
+   "size": 110,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0833a4c8",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 35,
+      "failures": 0,
+      "blocks": "5/9",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GT",
+   "source": "src/app/0833/app_fn_0833a4c8.c",
+   "size": 60,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0833ca10",
+   "sources": [
+    "IJ3"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ3",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 55,
+      "failures": 0,
+      "blocks": "15/16",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GJ",
+   "source": "src/app/0833/app_fn_0833ca10.c",
+   "size": 136,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x083430a4",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 44,
+      "failures": 0,
+      "blocks": "7/8",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GE",
+   "source": "src/app/0834/app_fn_083430a4.c",
+   "size": 74,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08343218",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "asm",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_08343218__08343218.c",
+      "sweep_verdict": "C-semantic",
+      "sweep_comparable": 35,
+      "sweep_blocks": "1/1",
+      "toggle_suppressed_verdict": "C-semantic"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "asm",
+   "standing_by": "Task FX",
+   "source": null,
+   "size": 66,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0834328e",
+   "sources": [
+    "IT2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IT2",
+     "mechanism": "baseline-leg refusal in clean-name migration gate: baseline verdict no-comparable weaker than standing C-semantic; baseline partial block coverage (driver route, before any rename question)",
+     "recorded": {
+      "measured_verdict": "no-comparable",
+      "comparable": 0,
+      "failures": 0,
+      "blocks": "0/4",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task DZ (C-conversion tranche 9)",
+   "source": "src/bt/lc/scan_loop__0834328e.c",
+   "size": 16,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08346e74",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_08346e74__08346e74.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 38,
+      "sweep_blocks": "8/9",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GW",
+   "source": "src/app/0834/app_fn_08346e74.c",
+   "size": 136,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0834b914",
+   "sources": [
+    "IJ3",
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ3",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 37,
+      "failures": 0,
+      "blocks": "5/6",
+      "build": "gcc13@-Os"
+     }
+    },
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_0834b914__0834b914.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 37,
+      "sweep_blocks": "5/6",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GC",
+   "source": "src/app/0834/app_fn_0834b914.c",
+   "size": 66,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0834ec1c",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 47,
+      "failures": 0,
+      "blocks": "3/6",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FR",
+   "source": "src/app/0834/app_fn_0834ec1c.c",
+   "size": 44,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0834f110",
+   "sources": [
+    "IS2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IS2",
+     "mechanism": "driver-route baseline never completed: the record stalled the IS daemon for 24 min and its IS2 run was still in flight at report time; no verdict ever taken via the driver route against its C-semantic standing (Task GJ)",
+     "recorded": {
+      "measured_verdict": null
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GJ",
+   "source": "src/app/0834/app_fn_0834f110.c",
+   "size": 270,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "chain-default"
+  },
+  {
+   "address": "0x0834f6e4",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_0834f6e4__0834f6e4.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 65,
+      "sweep_blocks": "10/12",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/0834/app_fn_0834f6e4.c",
+   "size": 84,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0834fa9a",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 30,
+      "failures": 0,
+      "blocks": "3/5",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FR",
+   "source": "src/app/0834/app_fn_0834fa9a.c",
+   "size": 84,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08355290",
+   "sources": [
+    "IJ3"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ3",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 113,
+      "failures": 0,
+      "blocks": "5/6",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GJ",
+   "source": "src/app/0835/app_fn_08355290.c",
+   "size": 130,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08355330",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 114,
+      "failures": 0,
+      "blocks": "5/6",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GJ",
+   "source": "src/app/0835/app_fn_08355330.c",
+   "size": 152,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x083570dc",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_083570dc__083570dc.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 55,
+      "sweep_blocks": "16/18",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GW",
+   "source": "src/app/0835/app_fn_083570dc.c",
+   "size": 382,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08357b2c",
+   "sources": [
+    "IJ2",
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 31,
+      "failures": 0,
+      "blocks": "5/6",
+      "build": "gcc13@-Os"
+     }
+    },
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_08357b2c__08357b2c.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 31,
+      "sweep_blocks": "5/6",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GC",
+   "source": "src/app/0835/app_fn_08357b2c.c",
+   "size": 68,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08358d40",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 57,
+      "failures": 0,
+      "blocks": "12/13",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GJ",
+   "source": "src/app/0835/app_fn_08358d40.c",
+   "size": 342,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x083599e0",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 38,
+      "failures": 0,
+      "blocks": "11/12",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GJ",
+   "source": "src/app/0835/app_fn_083599e0.c",
+   "size": 150,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0835b230",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 37,
+      "failures": 0,
+      "blocks": "6/10",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GJ",
+   "source": "src/app/0835/app_fn_0835b230.c",
+   "size": 274,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0835b754",
+   "sources": [
+    "IJ2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ2",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 72,
+      "failures": 0,
+      "blocks": "13/15",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GJ",
+   "source": "src/app/0835/app_fn_0835b754.c",
+   "size": 144,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0835c960",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_0835c960__0835c960.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 98,
+      "sweep_blocks": "6/10",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GC",
+   "source": "src/app/0835/app_fn_0835c960.c",
+   "size": 110,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0835f188",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fv/cand/sim/fn_0835f188__0835f188.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 42,
+      "sweep_blocks": "6/7",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FZ",
+   "source": "src/app/0835/app_fn_0835f188.c",
+   "size": 86,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x083602b0",
+   "sources": [
+    "IJ3"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ3",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 58,
+      "failures": 0,
+      "blocks": "3/5",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FR",
+   "source": "src/app/0836/app_fn_083602b0.c",
+   "size": 106,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08360b04",
+   "sources": [
+    "IJ3"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ3",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 20,
+      "failures": 0,
+      "blocks": "16/17",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GJ",
+   "source": "src/app/0836/app_fn_08360b04.c",
+   "size": 258,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x08362654",
+   "sources": [
+    "HG"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "HG",
+     "mechanism": "config-sensitive: verdict class changed between the era chain and HG's post-GI sweep configuration identically with the callees declaration declared and suppressed (toggle control), so the change is a sweep-config vs era-chain artefact, not a callees effect; HG took no standing action on sweep evidence alone",
+     "recorded": {
+      "era_config": "gx",
+      "era_form": "C-semantic",
+      "prior_build": "gcc13@-Os",
+      "prior_source": "cwork/fp-band1/sim/fn_08362654__08362654.c",
+      "sweep_verdict": "coverage-partial",
+      "sweep_comparable": 36,
+      "sweep_blocks": "4/5",
+      "toggle_suppressed_verdict": "coverage-partial"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GW",
+   "source": "src/app/0836/app_fn_08362654.c",
+   "size": 84,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x083633b4",
+   "sources": [
+    "IJ4"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IJ4",
+     "mechanism": "baseline measured coverage-partial under the standing fw-opt recipe (IJ baseline exclusion); ledger standing not reproduced, coverage shortfall only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 28,
+      "failures": 0,
+      "blocks": "9/11",
+      "build": "gcc13@-Os"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task FR",
+   "source": "src/app/0836/app_fn_083633b4.c",
+   "size": 94,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "tranche-artefact"
+  },
+  {
+   "address": "0x0836457c",
+   "sources": [
+    "IS2"
+   ],
+   "mechanisms": [
+    {
+     "tranche": "IS2",
+     "mechanism": "caller baseline via the IS driver route measured coverage-partial (98 comparable, 0 failures, blocks 13/24) against a C-semantic standing (Task GJ); shortfall is coverage only",
+     "recorded": {
+      "measured_verdict": "coverage-partial",
+      "comparable": 98,
+      "failures": 0,
+      "blocks": "13/24"
+     }
+    }
+   ],
+   "recorded": {},
+   "ledger_row": true,
+   "standing": "C-semantic",
+   "standing_by": "Task GJ",
+   "source": "src/app/0836/app_fn_0836457c.c",
+   "size": 304,
+   "recorded_build": "gcc13@-Os",
+   "recorded_build_src": "chain-default"
+  }
+ ]
+}
