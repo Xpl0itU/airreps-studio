@@ -18,7 +18,7 @@
  * else can reach the screen, a log or a problem report from here.
  */
 
-import { iphoneIdentityCheckApplies, isS705RepairableUltra, repairFirmwareOk } from "./appleModeBuilds";
+import { iphoneIdentityCheckApplies, isS705RepairableFirmware, repairFirmwareOk } from "./appleModeBuilds";
 import {
   PartnerRelayRejectedError,
   RACE_CMD,
@@ -120,6 +120,10 @@ export function identityRules(
       extra: 2,
     },
     fullLength: { serial: 10, serialLeft: side, serialRight: side, model: 5, maker: 10 },
+    // The fork's .CUSTOM builds are not in this pattern on purpose: they load the
+    // records with the stock code (ULTRA v1.7.0's identity-init replacement is
+    // catalogue-only in our tree), so a missing record there drops the whole set,
+    // exactly as on official firmware.
     fillsGaps: /^V?310\.1\.(865\.10|705\.59)\.ULTRA\.v1\.[7-9]/i.test((firmwareVersion ?? "").trim()),
   };
 }
@@ -201,7 +205,7 @@ export interface IdentityReader {
   ): Promise<Uint8Array | null>;
 }
 
-/** Reader + guarded write interface for enabling Apple Mode (`0xFB00 = 0x01`) on ULTRA. */
+/** Reader + guarded write interface for enabling Apple Mode (`0xFB00 = 0x01`) on ULTRA or .CUSTOM. */
 export interface IdentityWriter extends IdentityReader {
   writeNvkey(
     nvkey: number,
@@ -464,7 +468,8 @@ export function appleModeIsOnlyFault(result: IphoneIdentityResult, rules: Identi
 
 /**
  * Strict gate for the one-click "Enable Apple Mode (`0xFB00 = 0x01`)" repair:
- * - S865 on ULTRA (`v1.5.0` and later) or S705 on ULTRA `v1.7.0`, never official firmware.
+ * - S865 on ULTRA (`v1.5.0` and later) or the fork's .CUSTOM, S705 on ULTRA `v1.7.0` or
+ *   .CUSTOM, never official firmware.
  * - Both connected and partner buds must have been read (`partnerStatus === "checked"`).
  * - The switch must be the only fault (`appleModeIsOnlyFault`).
  */
@@ -558,7 +563,7 @@ async function writePartnerMode(io: IdentityWriter, value: 0 | 1, options: Ident
 }
 
 /**
- * Guarded one-click repair for ULTRA units whose `0xFB00` is `0x00` (stealth / non-Apple mode)
+ * Guarded one-click repair for ULTRA and .CUSTOM units whose `0xFB00` is `0x00` (stealth / non-Apple mode)
  * or not stored,
  * while the identity records the firmware needs are intact on both buds (`canEnableAppleMode`).
  *
@@ -596,12 +601,12 @@ export async function enableAppleMode(
     throw new StudioError(before.verdict === "ok" ? "identity.repair.alreadyOn" : "identity.repair.otherGaps");
   }
 
-  // On the S705 both buds must say that they run ULTRA v1.7 or later: official firmware takes the
-  // switch only halfway.
+  // On the S705 both buds must run a firmware the switch takes fully on — ULTRA v1.7 or
+  // later, or the fork's .CUSTOM: official firmware takes the switch only halfway.
   if (input.project === "S705") {
     stopIfAsked();
     const partner = await readPartnerFirmware(io, options);
-    if (!partner || !isS705RepairableUltra(input.firmwareVersion, partner)) {
+    if (!partner || !isS705RepairableFirmware(input.firmwareVersion, partner)) {
       throw new StudioError(partner ? "identity.repair.otherFirmware" : "identity.repair.noVersion");
     }
   }

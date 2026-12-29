@@ -1,6 +1,16 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { resolveModel } from "../util";
-import { canRepairAppleModeOn, iphoneIdentityCheckApplies, isS705RepairableUltra, isS865UltraFirmware } from "./appleModeBuilds";
+import {
+  canRepairAppleModeOn,
+  iphoneIdentityCheckApplies,
+  isS705CustomFirmware,
+  isS705RepairableFirmware,
+  isS705RepairableUltra,
+  isS865CustomFirmware,
+  isS865RepairableFirmware,
+  isS865UltraFirmware,
+  repairFirmwareOk,
+} from "./appleModeBuilds";
 import {
   IDENTITY_RECORDS,
   IdentityCheckStoppedError,
@@ -566,6 +576,82 @@ describe("S865 ULTRA guarded Apple Mode (0xFB00) repair", () => {
     expect(isS865UltraFirmware("V310.1.705.59.ULTRA.v1.7.0")).toBe(false);
   });
 
+  it("allows the fork's .CUSTOM builds the same repair, and still rejects stock", () => {
+    // .CUSTOM carries the same gate change as ULTRA (the gate function returns enabled
+    // unconditionally, as a native source form), so the switch takes fully there too.
+    for (const v of ["V310.1.865.10.CUSTOM.v4", "V310.1.865.10.CUSTOM.v3", "V310.1.865.10.CUSTOM.v1"]) {
+      expect(isS865CustomFirmware(v), v).toBe(true);
+      expect(canRepairAppleModeOn("S865", v), v).toBe(true);
+    }
+    expect(isS865CustomFirmware("V310.1.865.10.CUSTOM.v4", "V310.1.865.10.CUSTOM.v4")).toBe(true);
+    expect(isS865CustomFirmware("V310.1.865.10.CUSTOM.v4", "V310.1.865.10")).toBe(false);
+    expect(isS865CustomFirmware("V310.1.865.10")).toBe(false);
+    expect(isS865CustomFirmware("V310.1.705.59.CUSTOM.v3")).toBe(false);
+    // A pair may mix the two firmwares that carry the gate change.
+    expect(isS865RepairableFirmware("V310.1.865.10.CUSTOM.v4", "V310.1.865.10.ULTRA.v1.7.0")).toBe(true);
+    expect(isS865RepairableFirmware("V310.1.865.10.ULTRA.v1.7.0", "V310.1.865.10.CUSTOM.v4")).toBe(true);
+    expect(isS865RepairableFirmware("V310.1.865.10.CUSTOM.v4", "V310.1.865.10")).toBe(false);
+    expect(repairFirmwareOk({ project: "S865", firmwareVersion: "V310.1.865.10.CUSTOM.v4" })).toBe(true);
+    // .CUSTOM loads the identity records with the stock code: no defaults for missing ones.
+    expect(identityRules("S865", "V310.1.865.10.CUSTOM.v4").fillsGaps).toBe(false);
+  });
+
+  it("repairs a .CUSTOM pair end to end: only 0xFB00, verified by reading back", async () => {
+    const directStore = new Map<number, Uint8Array>([
+      [0xfb00, new Uint8Array([0])],
+      [0xfb01, ascii("SYN1234567")],
+      [0xfb17, ascii("SYNLEFT00000000001")],
+      [0xfb18, ascii("SYNRIGHT0000000002")],
+      [0xfb02, ascii("A3065")],
+      [0xfb07, ascii("Apple Inc.")],
+      [0xfb19, ascii("7B210000")],
+      [0xfb24, new Uint8Array([1, 2])],
+    ]);
+    const partnerStore = new Map<number, Uint8Array>(
+      [...directStore.entries()].map(([k, v]) => [k, v.slice()]),
+    );
+    const directWrites: Array<{ key: number; bytes: number[] }> = [];
+    const partnerWrites: Array<{ key: number; bytes: number[] }> = [];
+    const io: IdentityWriter = {
+      async readNvkey(key) {
+        return directStore.get(key)?.slice() ?? new Uint8Array(0);
+      },
+      async getPeerDestination() {
+        return { type: 5, id: 6 };
+      },
+      async readPeerNvkey(key) {
+        return partnerStore.get(key)?.slice() ?? new Uint8Array(0);
+      },
+      async writeNvkey(key, value) {
+        directWrites.push({ key, bytes: [...value] });
+        directStore.set(key, value.slice());
+        return true;
+      },
+      async relayFrame(inner) {
+        const key = inner[6] | (inner[7] << 8);
+        const val = inner.slice(8);
+        partnerWrites.push({ key, bytes: [...val] });
+        partnerStore.set(key, val.slice());
+        return null;
+      },
+    };
+
+    const input = {
+      project: "S865",
+      firmwareVersion: "V310.1.865.10.CUSTOM.v4",
+      partnerFirmwareVersion: "V310.1.865.10.CUSTOM.v4",
+    };
+    const pre = await runIphoneIdentityCheck(io, FAST);
+    expect(canEnableAppleMode({ ...input, result: pre })).toEqual({ ok: true });
+
+    const res = await enableAppleMode(io, input, FAST);
+    expect([res.sentConnected, res.sentPartner]).toEqual([true, true]);
+    expect(res.verified).toBe(true);
+    expect(res.after.verdict).toBe("ok");
+    expect(directWrites).toEqual([{ key: 0xfb00, bytes: [1] }]);
+    expect(partnerWrites).toEqual([{ key: 0xfb00, bytes: [1] }]);
+  });
+
   it("writes ONLY 1-byte [0x01] to 0xFB00 on both buds and verifies via read-back", async () => {
     const directStore = new Map<number, Uint8Array>([
       [0xfb00, new Uint8Array([0])],
@@ -974,5 +1060,42 @@ describe("Pro 2 V5.3 TB (S705)", () => {
       });
       expect(writes).toEqual([]);
     }
+  });
+
+  it("offers the same repair on the fork's .CUSTOM builds, under the stock record rules", async () => {
+    const CUSTOM = "V310.1.705.59.CUSTOM.v3";
+    // The gate change is in .CUSTOM as a native source form, so the switch takes fully;
+    // a pair may also mix .CUSTOM with ULTRA v1.7.0 or later.
+    expect(isS705CustomFirmware(CUSTOM, CUSTOM)).toBe(true);
+    expect(isS705CustomFirmware(CUSTOM, "V310.1.705.59")).toBe(false);
+    expect(isS705RepairableFirmware(CUSTOM, CUSTOM)).toBe(true);
+    expect(isS705RepairableFirmware(CUSTOM, V170)).toBe(true);
+    expect(isS705RepairableFirmware(V170, CUSTOM)).toBe(true);
+    expect(isS705RepairableFirmware(CUSTOM, "V310.1.705.59")).toBe(false);
+    expect(isS705RepairableFirmware("V310.1.705.59", CUSTOM)).toBe(false);
+    expect(canRepairAppleModeOn("S705", CUSTOM)).toBe(true);
+    expect(repairFirmwareOk({ project: "S705", firmwareVersion: CUSTOM })).toBe(true);
+
+    // .CUSTOM loads the records with the stock code, so none of them is optional there:
+    // a missing build record is a fault on .CUSTOM where ULTRA v1.7.0 sends a default.
+    expect(identityRules("S705", CUSTOM).fillsGaps).toBe(false);
+    const missing = await run(CUSTOM, bud({ 0xfb19: new Uint8Array(0) }));
+    expect(missing.verdict).toBe("missing");
+    expect((await run(V170, bud({ 0xfb19: new Uint8Array(0) }))).verdict).toBe("ok");
+
+    // End to end on a .CUSTOM pair, and on a pair mixed with ULTRA v1.7.0.
+    for (const partnerVersion of [CUSTOM, V170]) {
+      const { io, writes } = pair(bud(OFF, CUSTOM), bud(OFF, partnerVersion));
+      const res = await enableAppleMode(io, { project: "S705", firmwareVersion: CUSTOM }, FAST);
+      expect(res.verified, partnerVersion).toBe(true);
+      expect(writes, partnerVersion).toEqual(["connected fb00=1", "partner fb00=1"]);
+    }
+
+    // A partner on official firmware still blocks the write, .CUSTOM or not.
+    const { io, writes } = pair(bud(OFF, CUSTOM), bud(OFF, "V310.1.705.59"));
+    await expect(enableAppleMode(io, { project: "S705", firmwareVersion: CUSTOM }, FAST)).rejects.toMatchObject({
+      text: { key: "identity.repair.otherFirmware" },
+    });
+    expect(writes).toEqual([]);
   });
 });
