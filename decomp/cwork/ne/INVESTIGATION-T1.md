@@ -1381,3 +1381,384 @@ this section. Still open from §5: the timer unit, the
 argument patterns (now the H6 fix-tranche's item 3),
 who posts the [0x142418C4] event bits, and H6's
 promotion path itself.
+
+## 9. Addendum, 2026-12-29 (night): the H6 promotion path, traced
+
+Investigation record only; no firmware behaviour changed.
+Method: fresh Capstone disassembly of the stock .10 CM4
+segment (same image and mapping as §1), pool-resolved,
+this run; censuses by BL-encoding scan, literal-pool
+scan, and ldr-literal load scan over the whole segment —
+the evidence classes of §7/§8, with their standing
+caveat. §8 left H6 standing alone with its promotion
+path untraced and named three scoping areas. All three
+are now read. Two corrections to earlier sections fall
+out along the way (9.3, 9.5).
+
+### 9.1 The RHOS pair's event inputs, and the flag consumer
+
+`rhos_event_handler` (0x081FAB14) is now decoded in
+full. Its TBH (table at 0x081FAB6E, index = id − 1)
+maps the nine RHOS event ids to cases:
+
+- **id 1** → peer-field update via 0x081FA2C4.
+- **id 2** → the resolution-complete check of §2.1
+  (ctx+7 == 1, [ctx+8] == [msg], ctx+6 == 0x40 →
+  0x081FA404; peer mismatch → clear [ctx+8] and
+  [ctx+0x14], call 0x082665C0).
+- **ids 3, 4, 5** → return 0 (no-ops in this handler).
+- **id 6** → gate-byte adoption: [ctx+0x14] :=
+  [msg+4]; on the transitions detailed in 9.2 it sets
+  the toggle flag ([ctx+0xC] bit 2) and posts the
+  notify 0x081FCA18(0).
+- **id 7** → the 0x08295DF8 transaction (9.3): on a
+  0x03FFFFFA return it decrements the retry counter
+  [ctx+0x2C] and re-arms the retry timer (slot
+  ctx+0x28, delay 100) while the counter lasts — the
+  event-side half of the §2.6 retry loop.
+- **id 8** → on arg1 == 0x03FFFFFA, the same retry
+  re-arm.
+- **id 9** → the role-byte refresh (9.2, writer 3).
+
+**Poster census — proven posters only** (a post is
+proven where the id is loaded into r0 for the post
+call 0x081FD558; every other pool reference to these
+ids found this run is a consumer-side compare or a
+dispatcher range check — the 0x5000000x family has
+several subscribers, at 0x08217xxx, 0x0821D094,
+0x0821A79C and 0x08227586 among them, and
+`rhos_event_handler` is one):
+
+- id 6 ← **0x08295124**, the record-byte-change
+  notifier: when a record's +0xC byte changes it
+  stores the new byte and posts id 6 with
+  msg = {record, new byte at +4}. Its only callers
+  are inside sync_proc (0x08295CAC, 0x08295CE4, and
+  the tail at 0x08295D44). **Proven.**
+- id 7 ← **0x08295158**, the AWS stack-message
+  handler (9.3). **Proven.**
+- ids 8 and 9 ← **0x08296578**, sync_proc's snapshot
+  poster: arg1 bit 5 set (the link == 0x30 route) →
+  it copies a field block from the record-table area
+  at 0x14241954 into a stack struct and posts id 9;
+  bit 5 clear (the link == 0x40 routes, incl. the
+  0x08296600 wrapper's tail) → id 8. **Proven.**
+- ids 1 and 2 ← 0x08296038 (§8.3). ids 3, 4, 5 ←
+  the parser 0x08295A78 (pool loads at 0x08295BA8 /
+  0x08295BE4 / the template word at 0x08295B4C);
+  immaterial here — the handler no-ops all three.
+
+**The flag consumer is 0x081FAE08.** It read-and-
+clears the RHOS flag word [ctx+0xC] under the
+critical-section pair and dispatches its bits:
+bit 0 → `rhos_retry_check`, with 0x081FA404 on a
+nonzero, non-0x03FFFFFA result; bit 1 →
+0x081FA404(0x03FFFFF3); **bit 2 → 0x081FA448(0)**,
+the role toggle (9.2). Its only BL caller is
+0x081FC99A, in the OS-trampoline region — the
+deferred-work consumer woken by the notify, the
+same pattern as §8.4's 0x082836E0 (**proven** as
+code; the notify→trampoline linkage is **inferred**
+from the shared idiom).
+
+**The posters of the app-module events into
+0x081FE148 remain unknown — and the gap is now
+exact.** This pass ran both reference scans over
+the whole segment: no literal word and no
+PC-relative add anywhere references its module
+descriptor (0x081FEA54); the handler pointer
+0x081FE149 occurs only in the descriptor itself.
+The dispatching framework therefore reaches the
+descriptor by a walk this evidence class cannot
+see (a runtime-built table, or a section walk whose
+base is computed, not stored). What the module does
+with the byte once invoked is known (§7.2); its
+sibling entry 0x081FE4C0 is one of the partner-info
+setter's callers (9.2). Who posts to either entry
+is the named missing link of this area.
+
+### 9.2 The role byte (ctx+6): complete writer census
+
+The ctx base 0x142318B0 occurs as a literal at 21
+pool sites, **all** inside the RHOS cluster
+(0x081FA0C8–0x081FB1D0); no literal for ctx+6
+(0x142318B6) exists. Stores to [ctx+6] occur in
+exactly three places — the complete census within
+this evidence class (a writer reaching ctx through
+a passed pointer would escape it; the functions
+that receive ctx as an argument were read and
+store nothing at +6):
+
+1. **The toggle, 0x081FA448.** With arg == 0 only:
+   if [ctx+6] == 0x40 it first calls 0x081FA404
+   (the session reset: clears the 64-bit peer field,
+   [ctx+7], [ctx+0xC], [ctx+0x2C]; calls 0x081FA298
+   on a nonzero argument), else 0x081FA1A8 (the
+   partial reset: frees the [ctx+0x30] and
+   [ctx+0xF8] objects, clears [ctx+7] and
+   [ctx+0xC]); then it writes [ctx+6] := 0x20 if
+   the old value was 0x40, else := 0x40. With
+   arg != 0 it performs the pre-call only and
+   never writes. Callers: the flag consumer above
+   (arg 0 — the toggle runs), the id-6 case at
+   0x081FAC8C (arg = the event's arg1, nonzero
+   there — no toggle), and the handler entry's
+   [ctx+0xC]-bit-2 pre-check at 0x081FAB60
+   (arg 0 — the toggle runs). **Proven.**
+2. **The refresh, 0x081FA540.** Under the cluster
+   lock it writes [ctx+6] := the partner-info byte
+   (via the thunk 0x081FDB00 → getter 0x08221B84,
+   [0x14234842+0x1C]). If the adopted value is
+   0x40 it sets [ctx+7] := 1, seeds the retry
+   budget [ctx+0x2C] := 10, computes the peer
+   payload pointer via 0x08295E70([ctx+8]) and
+   hands it to the OS stub 0x08309DE0(ctx, ptr, 6)
+   (the stub's semantics are outside the image:
+   **unknown**); a non-0x40 adoption returns a
+   status (0xF8300000-class) after a 0x081FAF9C
+   call. Its three BL callers are all in stack
+   regions: 0x0824B7C6 (runs only when the byte
+   already reads 0x40 and [ctx+7] == 0),
+   0x08264D94 (a state dispatcher's state-1 arm),
+   0x08265AC0 (a TBB state machine's arm, gated on
+   the byte == 0x40). **Proven** as code; the
+   callers' own triggers were not traced to any
+   wear or connection event (**unknown**).
+3. **The id-9 case itself** (0x081FAD48): writes
+   [ctx+6] := the partner-info byte directly, and
+   on arg1 == 0 runs the same adoption sequence
+   as the refresh ([ctx+7] := 1, 0x08295E70,
+   0x08309DE0(ctx, ptr, 6), the common tail
+   0x081FA0C8), then processes the message's
+   +0x24/+0x28 fields into [ctx+0x30]/[ctx+0x34].
+   **Proven.**
+
+**The byte's source is entirely local.** The
+partner-info record (0x14234842) is a local
+record: the mirror 0x08221DF8 seeds its +0x1C
+byte from the local bud-info record's +0 byte
+(0x14234812), and the setter 0x08221B50 writes
++0x1C from seven call sites — 0x081FDBF8 and
+0x081FE466 (the app module's own region; the
+second is inside the sibling handler 0x081FE4C0,
+copying a byte from its local struct), four in
+the 0x0820xxxx app region (0x08201D02, 0x0820242A,
+0x08202762, 0x0820280A), and 0x08221D7C
+(cluster-internal). No partner input reaches the
+byte on any of these paths. **Proven.**
+
+**What runs immediately after an adoption to
+0x40:** [ctx+7] set, retry budget seeded (refresh
+path), the OS-stub hand-off above, and the common
+tail 0x081FA0C8, which fans out to a
+**runtime-registered subscriber table** at
+0x142313B0 (entries of 0x14 bytes; the callback
+at entry+0x10, when nonzero, is called with
+(ctx, [ctx+6], arg0, arg1); the loop bound is
+0x41 entries). The subscribers register at
+runtime; the static image does not name them.
+**Proven** as mechanism; membership **unknown**.
+
+**The L2CAP role republish is not on this
+chain.** All eleven BL sites of
+`bt_l2cap_rho_update_context_internal`
+(0x0827CBD8) pass a constant role argument
+(0x40 or 0x20, per site) from L2CAP-internal
+state machines; none loads the role from ctx+6
+or from the partner-info byte. Its appliers
+issue no disconnect: the 0x40 applier
+(0x0827CA40) validates the context object and
+calls 0x08279EA2; the 0x20 applier (0x0827CAA4)
+looks up/creates channel objects and copies a
+parameter block into one. **Proven** for the
+sites read (9 of 11 windows decoded cleanly;
+the remaining two are in the same two functions
+as their neighbours).
+
+So the promotion sequence, as far as the bytes
+trace it, **ends at RHOS role state plus a
+subscriber fan-out whose membership is not in
+the image**. No traced hop calls release, the
+rollback, or any L2CAP/ACL disconnect function.
+
+### 9.3 Release's non-query callers — the full argument census
+
+§5's open item, closed. Release (0x0826E2F8) has
+eight BL sites in the image; the two query-routed
+ones are §2.2's (the query itself at 0x08295DD8,
+and role scan at 0x082966F8 — both handle 0x40,
+r1 = peer+0x23, r2 = r3 = 0, stack = 0x03FFFFF1).
+The six non-query sites, all read this run:
+
+| Site | Caller | Handle | r1 | r2/r3 | Stack (5th) | Release path |
+|---|---|---|---|---|---|---|
+| 0x0829524C | 0x08295158, code 0x0C00FDBA | 0x40 | [rec+4]+0x23 | 0/0 | status r4 (≠ 0 guaranteed; 0x84/0x22 normalised to 0x03FFFFFA) | rollback |
+| 0x082952EE | 0x08295158, code 0x0C0100FC | 0x40 | obj+0x23 (obj = 0x08275274 of the message's u16) | 0/0 | status r4 | rollback if r4 ≠ 0; inline drain if r4 == 0 (reachable when the 0x0826E178 probe returns nonzero) |
+| 0x08295E48 | 0x08295DF8 | 0x40 (= link) | [arg0+4]+0x23 | 0/0 | 0x03FFFFF1 | rollback — but the caller returns the sentinel at entry unless link == 0x40 already |
+| 0x0829649C | 0x08296418, record walk, tag == 1 | **0x20** | 0 | rec+2 / next byte | 0 | non-0x40 path (remap walk or slot-free) |
+| 0x08296532 | 0x08296418, record loop, tag == 1 | 0x40 | rec+0x23 | 0/0 | 0 | inline drain |
+| 0x0829661E | wrapper 0x08296600 | 0x40 | caller's arg1 | 0/0 | caller's arg2 | caller's choice — see below |
+
+The callers, in brief:
+
+- **0x08295158** is a stack-message handler for
+  codes 0x0C01xxxx (handled: 0x0C0100FC,
+  0x0C0103FF, 0x0C00FDBA, 0x0C0100ED), registered
+  in the stack's id→handler table (slots at
+  0x0832BFE4/0x0832BFEC/0x0832BFFC) and also
+  passed as a callback by 0x08296578's sibling
+  region (pools at 0x08295F40, 0x08295FCC,
+  0x0829667C, 0x082966B4). It is invoked by the
+  stack message layer, not by partner frames.
+  Its two release sites are the **only non-query
+  callers in the image that pass handle 0x40 with
+  a (conditionally) nonzero stack argument** —
+  the rollback-capable pattern — and neither is
+  gated on link == 0x40. Both are gated on the
+  arrival of their message codes, whose posters
+  were not identified (the codes occur in no
+  pool but the handler's own compares; they are
+  materialised as immediates by their posters).
+  After each release the handler clears the
+  latch and posts RHOS id 7 (0x50000007) with the
+  status. **Proven** as code; code provenance
+  **unknown**.
+- **0x08295DF8** (§2.3's unread "fn after the
+  query") is the cluster's 0x87-record
+  transaction: gated on link == 0x40 at entry, it
+  sets latch := 2, builds a 0x87 record on the
+  stack ({0x87, arg2 halfword, arg1 word}), feeds
+  it to the record processor 0x0829597C, and on
+  a nonzero result runs 0x08296680 and the
+  sentinel-pattern release above, then clears
+  the latch. Its only BL caller is the
+  rhos_event_handler id-7 case (0x081FACEC),
+  with (arg0 = [ctx+8], arg1 = [ctx+0x30],
+  arg2 = 0x081FB03C's result). **Proven.**
+- **0x08296418** is the record walker sync_proc
+  forwards payloads through (its two release
+  sites are the 0x20 remap pattern and the
+  stack-0 inline drain — neither is a teardown
+  of the link). **Proven.**
+- **Wrapper 0x08296600** sequences 0x08282E60,
+  release, and a tail to 0x08296578, all with
+  (0x40, arg1, 0, 0, stack = arg2). Its only BL
+  caller is sync_proc at 0x08295D34, on the
+  arg1 != 0 + link == 0x40 + latch == 2 route,
+  passing stack = sync_proc's arg1 ≠ 0 — so this
+  site does take the rollback, inside the
+  established-0x40 designed sequence. **Proven.**
+
+**Verdict for this area:** every rollback-capable
+non-query release call is either gated on
+link == 0x40 (0x08295DF8, the wrapper — both
+inside the partner-fed designed sequence, so
+unreachable in single-bud use per §8), or gated
+on the 0x0C01xxxx stack messages reaching
+0x08295158, whose single-bud provenance is
+unknown. No non-query caller fits a
+promotion-driven teardown on current evidence —
+and the promotion sequence of 9.2 never calls
+release at all.
+
+### 9.4 The assembled chain, the trigger, and fix scoping
+
+The promotion sequence, hop by hop:
+
+1. The partner-info byte takes a new value —
+   written by the setter 0x08221B50 from a local
+   app caller, or re-seeded by the mirror
+   0x08221DF8 from the local bud-info record.
+   **Proven** (mechanism); which caller fires at
+   insertion: **unknown**.
+2. A refresh runs — 0x081FA540 from one of its
+   three stack callers, or the id-9 event posted
+   by 0x08296578 — and [ctx+6] adopts the byte.
+   **Proven** (mechanism); the firing at
+   insertion: **unknown** (no traced input reads
+   wear/in-ear state; §7.4's negative stands —
+   the names table has no wear/ear entry, and no
+   function read for §§7–9 references ear state).
+3. On adoption of 0x40: [ctx+7] := 1, the retry
+   budget is seeded at 10 (refresh path), the
+   peer payload is handed to the OS stub, and
+   the common tail fans the new role byte out
+   to the runtime subscriber table.
+   **Proven** as code.
+4. A subscriber (or the OS post's consumer)
+   rebuilds the phone link under the resolved
+   role — the bud-initiated orderly teardown,
+   reason 0x13, that NN's capture shows.
+   **Unknown**: this hop is not in the traced
+   chain. The exact missing link is the
+   membership of the 0x142313B0 subscriber table
+   (runtime-registered, not enumerable from the
+   static image) and the consumer of the
+   0x08309DE0 post. The alternative executor,
+   release's rollback, is excluded for the
+   promotion on the evidence of 9.3.
+
+The toggle path (event 6 → flag bit 2 →
+0x081FA448) is a second, complete role-flip
+mechanism, but its proven poster chain runs
+through sync_proc's notifier, whose firing
+states are the partner-fed ones of §8; it is
+the weaker single-bud candidate of the two.
+
+**Fix scoping** (scoping only; no fix is
+designed or written here, per the maintainer's
+rules — a behaviour-changing fix needs its
+demonstrated-bug case flagged to him as an
+exact list before any build includes it):
+the decision point the traced chain convicts
+is the **refresh path's unconditional adoption
+of the partner-info byte into [ctx+6]** —
+rhos_event_handler's id-9 case (0x081FAD48)
+and 0x081FA540. The byte they adopt is a local
+mirror with no partner behind it in single-bud
+use, yet adoption of 0x40 finalises role state
+on the spot ([ctx+7] set, retry budget seeded,
+subscribers notified) with **no partner-presence
+condition anywhere on the path** — where the
+query gate (§§7–8) at least required the sync
+sequence to have produced link == 0x40 first.
+A fix would change the decision at that
+adoption point: whether a refresh sourced from
+the local mirror may finalise role state while
+no AWS link exists. The case evidence assembled
+for that flagging is: NN's capture (a
+bud-initiated orderly 0x13 teardown ~1 s after
+in-ear insertion, no phone-link role change),
+§8's elimination of the query-routed
+mechanisms, and this section's trace. What the
+case still lacks, stated plainly: a dynamic
+observation tying insertion to the refresh —
+the trigger hop (step 2) is unproven, and §3's
+emulator gaps (no second bud, no AWS transport,
+no host-connection arrival) still block one.
+
+### 9.5 Corrections and closures recorded by this pass
+
+- §7.3's latch-writer census and §8.5's "exactly
+  one producer" phrasing: latch := 2 has a
+  **second writer**, 0x08295DF8 (strb at
+  0x08295E14). It is gated on link == 0x40 at
+  entry, so §8's verdict — the gate cannot pass
+  single-bud — is unaffected; the census line
+  is corrected, not the conclusion.
+- §2.3's "fn after the query (~0x08295DF8)" is
+  identified (9.3), and §5's "argument patterns
+  of the six non-AWS release callers" is
+  **closed** by 9.3.
+- §7.4's "RHOS event ids' poster census is
+  incomplete" is **closed** for proven posters
+  by 9.1 (ids 1/2: 0x08296038; 3/4/5: the
+  parser; 6: 0x08295124; 7: 0x08295158; 8/9:
+  0x08296578).
+- Still open: the timer unit; the 0x03FFFFFA
+  producer; who posts the [0x142418C4] event
+  bits; the posters of the 0x0C01xxxx codes and
+  of the 0x081FE148 module events; the
+  0x142313B0 subscriber membership; the left-bud
+  capture block (§6.4 item 5), which remains
+  the field test of H6's fixed-role form.
