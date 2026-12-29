@@ -41230,10 +41230,10 @@
  "0x081fcf2c": {
   "address": 136302380,
   "c_conversion": {
-   "by": "Task IR4",
-   "date": "2026-12-28",
+   "by": "Task MQ",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR4 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 80 comparable, 0 failures, blocks 12/12, C candidate .text 148 B -> Rust candidate .text 190 B; port holds the standing exactly (baseline 80 comparable, 0 failures, blocks 12/12); entry symbol copy_adjust_table__081fcf2c; source is the Rust port of the IJ2 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task MQ \u2014 Task IV4's v2 variant re-gated under the relaxed exact-hold keep rule (adopted 2026-12-29: comparable >= baseline, 0 failures, full block coverage, tier >= baseline, recorded explanation of any increase), the rule's first application. fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4; daemon built in-worktree (tools/ae2run/build.sh, md5 f62b722dba3ab5d5d9d03ad54ac30843), cross-validated on 0x0825c4bc digit-exact vs MF/MM. Baseline (standing Task IR4 port): C-semantic, 89 comparable, 0 failures, blocks 12/12, candidate .text 190 B. Variant: C-semantic, 89 comparable, 0 failures, blocks 12/12, candidate .text 190 B. Comparable is EQUAL on the current chain \u2014 no increase to explain: IV4's discard rested on its era baseline measurement of 80 comparable, an under-measurement the current chain does not reproduce for either leg (Task MM RESULTS \u00a74). Variant (cwork/iv4/variants/copy_adjust_table__081fcf2c.rs, sha256 77d36bb3865522ef63feafd3eb49d71aa3110f9c2432c2bf7114bf98ce8de515) now stands as the port; entry symbol copy_adjust_table__081fcf2c.",
    "source": "src/rust/copy_adjust_table__081fcf2c.rs"
   },
   "caller_count": 0,

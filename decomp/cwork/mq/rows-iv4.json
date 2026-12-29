@@ -1,0 +1,31 @@
+{
+ "address": "0x081fcf2c",
+ "legs": {
+  "baseline": {
+   "verdict": "C-semantic",
+   "tier": null,
+   "comparable": 89,
+   "failures": 0,
+   "blocks_covered": 12,
+   "blocks_total": 12,
+   "cand_text_bytes": 190,
+   "byte_identical": false,
+   "formed_verdict": "C-semantic",
+   "outcome": "verdict",
+   "secs": 5.6
+  },
+  "variant": {
+   "verdict": "C-semantic",
+   "tier": null,
+   "comparable": 89,
+   "failures": 0,
+   "blocks_covered": 12,
+   "blocks_total": 12,
+   "cand_text_bytes": 190,
+   "byte_identical": false,
+   "formed_verdict": "C-semantic",
+   "outcome": "verdict",
+   "secs": 4.9
+  }
+ }
+}

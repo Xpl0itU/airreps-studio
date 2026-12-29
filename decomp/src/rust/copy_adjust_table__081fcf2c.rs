@@ -3,7 +3,12 @@
 //! `src/app/081f/app_fn_081fcf2c.c`. Behaviour transcribed
 //! statement by statement; proof is the fw-opt adjudication
 //! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR4 / adjudication-ir4.json).
+//! RESULTS-IR4 / adjudication-ir4.json). Rewritten to
+//! idiom standard v2 under Task IV4 (scoped volatile
+//! helpers, FFI calls in their own scoped blocks, the
+//! table walk in safe code; the C's tracked register
+//! state is carried in named locals, as the shipped
+//! port tracked it).
 //!
 //! Understanding: full (mechanics) — when the first
 //! argument is zero, walks the 0xE0-byte table at the
@@ -15,8 +20,8 @@
 //! that value, floored at zero, and logs the entry.
 //! The register-file arguments the callees observe
 //! are threaded through the walk exactly as the C
-//! tracks them (r0v..r3v), and a closing call runs
-//! with the tracked state. Returns zero.
+//! tracks them, and a closing call runs with the
+//! tracked state. Returns zero.
 
 #![no_std]
 
@@ -29,55 +34,67 @@ extern "C" {
 
 /// Global table pointer cell.
 const G_CELL: u32 = 0x1420701C;
+/// The walk covers 0xE0 bytes in 16-byte entries.
+const TABLE_LEN: u32 = 0xE0;
+const ENTRY_LEN: u32 = 0x10;
+
+/// Volatile word read at a raw address (the source
+/// table and the global cell, read through the C's
+/// volatile discipline).
+#[inline(always)]
+fn read_u32(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
+
+/// Volatile word store at a raw address.
+#[inline(always)]
+fn write_u32(addr: u32, value: u32) {
+    unsafe { core::ptr::write_volatile(addr as *mut u32, value) }
+}
 
 #[no_mangle]
-pub extern "C" fn copy_adjust_table__081fcf2c(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
-    // FFI calls and volatile accesses over the table
-    // and the destination: the unsafe boundary (raw
-    // addresses of unprovable extent).
-    unsafe {
-        // The register-file arguments the callees
-        // observe; the C tracks them in r0v..r3v.
-        let (mut r0v, mut r1v, mut r2v, mut r3v) = (a0, a1, a2, a3);
-        if a0 == 0 {
-            if a1 == 0 {
-                r0v = ext_08267e20(0x06053C79 + 0x47, 0x06053C79, 0xE4, a3);
-                r1v = 0x06053C79;
-                r2v = 0xE4;
-            }
-            let g = core::ptr::read_volatile(G_CELL as *const u32);
-            r3v = G_CELL;
-            if g != 0 {
-                let src = g as *const u8;
-                let dst = a1 as *mut u8;
-                let mut off = 0usize;
-                while off != 0xE0 {
-                    let key = core::ptr::read_volatile(src.add(off) as *const u32);
-                    if key != 0 {
-                        let value = ext_081fcb74(r0v, r1v, r2v, key);
-                        let s = src.add(off);
-                        let d = dst.add(off);
-                        let w = core::ptr::read_volatile(s as *const u32);
-                        core::ptr::write_volatile(d as *mut u32, w);
-                        let field = core::ptr::read_volatile(s.add(8) as *const u32);
-                        let diff = (field as i32).wrapping_sub(value as i32);
-                        let adjusted = if diff < 0 { 0 } else { diff as u32 };
-                        core::ptr::write_volatile(d.add(8) as *mut u32, adjusted);
-                        let w4 = core::ptr::read_volatile(s.add(4) as *const u32);
-                        core::ptr::write_volatile(d.add(4) as *mut u32, w4);
-                        let w12 = core::ptr::read_volatile(s.add(12) as *const u32);
-                        core::ptr::write_volatile(d.add(12) as *mut u32, w12);
-                        let first = core::ptr::read_volatile(s as *const u32);
-                        r3v = first;
-                        r0v = ext_08309260(0x08338D68, 0x06053CC5, 2, first);
-                        r1v = 0x06053CC5;
-                        r2v = 2;
-                    }
-                    off += 0x10;
-                }
-            }
-            ext_081fcb78(r0v, r1v, r2v, r3v);
+pub extern "C" fn copy_adjust_table__081fcf2c(gate: u32, dest: u32, fwd2: u32, fwd3: u32) -> u32 {
+    // The register-file arguments the callees observe;
+    // the C tracks them across the walk, and they start
+    // as the entry arguments.
+    let (mut state_0, mut state_1, mut state_2, mut state_3) = (gate, dest, fwd2, fwd3);
+    if gate == 0 {
+        if dest == 0 {
+            // FFI call: the unsafe boundary.
+            state_0 = unsafe { ext_08267e20(0x06053C79 + 0x47, 0x06053C79, 0xE4, fwd3) };
+            state_1 = 0x06053C79;
+            state_2 = 0xE4;
         }
-        0
+        let table = read_u32(G_CELL);
+        state_3 = G_CELL;
+        if table != 0 {
+            let mut off = 0u32;
+            while off != TABLE_LEN {
+                let entry = table.wrapping_add(off);
+                let key = read_u32(entry);
+                if key != 0 {
+                    // FFI call: the unsafe boundary.
+                    let value = unsafe { ext_081fcb74(state_0, state_1, state_2, key) };
+                    let target = dest.wrapping_add(off);
+                    write_u32(target, read_u32(entry));
+                    let field = read_u32(entry.wrapping_add(8));
+                    let diff = (field as i32).wrapping_sub(value as i32);
+                    let adjusted = if diff < 0 { 0 } else { diff as u32 };
+                    write_u32(target.wrapping_add(8), adjusted);
+                    write_u32(target.wrapping_add(4), read_u32(entry.wrapping_add(4)));
+                    write_u32(target.wrapping_add(12), read_u32(entry.wrapping_add(12)));
+                    let first = read_u32(entry);
+                    state_3 = first;
+                    // FFI call: the unsafe boundary.
+                    state_0 = unsafe { ext_08309260(0x08338D68, 0x06053CC5, 2, first) };
+                    state_1 = 0x06053CC5;
+                    state_2 = 2;
+                }
+                off += ENTRY_LEN;
+            }
+        }
+        // FFI call: the unsafe boundary.
+        unsafe { ext_081fcb78(state_0, state_1, state_2, state_3) };
     }
+    0
 }
