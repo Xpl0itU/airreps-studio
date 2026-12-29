@@ -1,0 +1,6191 @@
+{
+ "population": {
+  "candidates": 480,
+  "placed": 180,
+  "refused_total": 300,
+  "contained_refused": 221,
+  "refused_by_class": {
+   "contained": 221,
+   "guardA_displacement": 62,
+   "audit_alloc_sections": 17
+  }
+ },
+ "segment_sha256": "fdcb6a647b068e681b0d02b090709fda91af5bf50fc8ea27f3f743efe812e43f",
+ "confinement_pass": true,
+ "records": [
+  {
+   "addr": "0x81ce5f4",
+   "source": "src/rust/fn_081ce5f4.rs",
+   "entry": "fn_081ce5f4",
+   "audited_span_S": 116,
+   "census_span": 66,
+   "gap_G": 76,
+   "overshoot": 40,
+   "victims": [
+    "0x81ce640"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [78, 102]",
+    "overshoot 40"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    78,
+    102
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81ceac8",
+   "source": "src/rust/table_bit_mask_apply.rs",
+   "entry": "table_bit_mask_apply",
+   "audited_span_S": 74,
+   "census_span": 40,
+   "gap_G": 48,
+   "overshoot": 26,
+   "victims": [
+    "0x81ceaf8"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (44, 'mov.w', 'lr, #1', False)",
+    "overshoot 26"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 0,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81cf78c",
+   "source": "src/rust/init_struct_fields.rs",
+   "entry": "init_struct_fields",
+   "audited_span_S": 92,
+   "census_span": 68,
+   "gap_G": 84,
+   "overshoot": 8,
+   "victims": [
+    "0x81cf7e0"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 8<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 0,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81d1138",
+   "source": "src/rust/poll_status_until_clear__081d1138.rs",
+   "entry": "poll_status_until_clear__081d1138",
+   "audited_span_S": 102,
+   "census_span": 56,
+   "gap_G": 68,
+   "overshoot": 34,
+   "victims": [
+    "0x81d117c"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (64, 'movw', 'r0, #37656\\t@ 0x9318', False)",
+    "relocs >=G [82, 92]",
+    "overshoot 34"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    82,
+    92
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81d11ec",
+   "source": "src/rust/fn_081d11ec.rs",
+   "entry": "fn_081d11ec",
+   "audited_span_S": 114,
+   "census_span": 54,
+   "gap_G": 54,
+   "overshoot": 60,
+   "victims": [
+    "0x81d1222",
+    "0x81d124a"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (50, 'bl', '0 <ext_081d117c>', False)",
+    "relocs >=G [74]",
+    "overshoot 60"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    74
+   ],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81d26bc",
+   "source": "src/rust/fn_081d26bc.rs",
+   "entry": "fn_081d26bc",
+   "audited_span_S": 634,
+   "census_span": 452,
+   "gap_G": 516,
+   "overshoot": 118,
+   "victims": [
+    "0x81d28c0"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "head branches into tail [(40, 624), (88, 542), (112, 624)]",
+    "relocs >=G [516, 530, 552, 568]",
+    "overshoot 118"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [
+    [
+     40,
+     624
+    ],
+    [
+     88,
+     542
+    ],
+    [
+     112,
+     624
+    ]
+   ],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    516,
+    530,
+    552,
+    568,
+    590,
+    606,
+    620
+   ],
+   "relocations_total": 25,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81d4440",
+   "source": "src/rust/fn_081d4440.rs",
+   "entry": "fn_081d4440",
+   "audited_span_S": 212,
+   "census_span": 38072,
+   "gap_G": 148,
+   "overshoot": 64,
+   "victims": [
+    "0x81d44d4"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [160, 202]",
+    "overshoot 64"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    160,
+    202
+   ],
+   "relocations_total": 8,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81d4768",
+   "source": "src/rust/fn_081d4768.rs",
+   "entry": "fn_081d4768",
+   "audited_span_S": 110,
+   "census_span": 88,
+   "gap_G": 100,
+   "overshoot": 10,
+   "victims": [
+    "0x81d47cc"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[106]); overshoot 10<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    106
+   ],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81d5808",
+   "source": "src/rust/fn_081d5808.rs",
+   "entry": "fn_081d5808",
+   "audited_span_S": 122,
+   "census_span": 90,
+   "gap_G": 96,
+   "overshoot": 26,
+   "victims": [
+    "0x81d5868"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (92, 'strb.w', 'r3, [sp, #1012]\\t@ 0x3f4', False)",
+    "relocs >=G [96, 112]",
+    "overshoot 26"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    96,
+    112
+   ],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81d5cf0",
+   "source": "src/rust/fn_081d5cf0.rs",
+   "entry": "fn_081d5cf0",
+   "audited_span_S": 184,
+   "census_span": 126,
+   "gap_G": 132,
+   "overshoot": 52,
+   "victims": [
+    "0x81d5d74"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [154, 170]",
+    "overshoot 52"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    154,
+    170
+   ],
+   "relocations_total": 5,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81d6d98",
+   "source": "src/rust/fn_081d6d98.rs",
+   "entry": "fn_081d6d98",
+   "audited_span_S": 256,
+   "census_span": 184,
+   "gap_G": 204,
+   "overshoot": 52,
+   "victims": [
+    "0x81d6e64",
+    "0x81d6e80"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [242]",
+    "overshoot 52"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    242
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81d7228",
+   "source": "src/rust/set_register_field_from_arg__081d7228.rs",
+   "entry": "set_register_field_from_arg__081d7228",
+   "audited_span_S": 46,
+   "census_span": 40,
+   "gap_G": 44,
+   "overshoot": 2,
+   "victims": [
+    "0x81d7254"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 2<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 0,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81d7460",
+   "source": "src/rust/fn_081d7460.rs",
+   "entry": "fn_081d7460",
+   "audited_span_S": 60,
+   "census_span": 54,
+   "gap_G": 56,
+   "overshoot": 4,
+   "victims": [
+    "0x81d7498"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=True, head->tail=[], lit=[], selfref=[], reloc_ge=[56]); overshoot 4<=24"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    56
+   ],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81d7d6e",
+   "source": "src/rust/return_first_arg_2__081d7d6e.rs",
+   "entry": "return_first_arg_2__081d7d6e",
+   "audited_span_S": 6,
+   "census_span": 1402,
+   "gap_G": 4,
+   "overshoot": 2,
+   "victims": [
+    "0x81d7d72"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 2<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 0,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81dab64",
+   "source": "src/rust/fn_081dab64.rs",
+   "entry": "fn_081dab64",
+   "audited_span_S": 90,
+   "census_span": 68,
+   "gap_G": 72,
+   "overshoot": 18,
+   "victims": [
+    "0x81dabac"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 18<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81dbf6c",
+   "source": "src/rust/fn_081dbf6c.rs",
+   "entry": "fn_081dbf6c",
+   "audited_span_S": 142,
+   "census_span": 86,
+   "gap_G": 112,
+   "overshoot": 30,
+   "victims": [
+    "0x81dbfdc",
+    "0x81dbff0"
+   ],
+   "class": "TRUNCATE",
+   "reasons": [],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 5,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81dc5ec",
+   "source": "src/rust/fn_081dc5ec.rs",
+   "entry": "fn_081dc5ec",
+   "audited_span_S": 120,
+   "census_span": 66,
+   "gap_G": 80,
+   "overshoot": 40,
+   "victims": [
+    "0x81dc63c"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [86]",
+    "overshoot 40"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    86
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81dd528",
+   "source": "src/rust/fn_081dd528.rs",
+   "entry": "fn_081dd528",
+   "audited_span_S": 368,
+   "census_span": 184,
+   "gap_G": 220,
+   "overshoot": 148,
+   "victims": [
+    "0x81dd604"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [232, 286, 296, 338]",
+    "overshoot 148"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    232,
+    286,
+    296,
+    338,
+    354
+   ],
+   "relocations_total": 9,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81dd85c",
+   "source": "src/rust/fn_081dd85c.rs",
+   "entry": "fn_081dd85c",
+   "audited_span_S": 292,
+   "census_span": 156,
+   "gap_G": 172,
+   "overshoot": 120,
+   "victims": [
+    "0x81dd908",
+    "0x81dd92c",
+    "0x81dd958"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (168, 'bl', '0 <ext_081dec90>', False)",
+    "relocs >=G [180, 192, 204, 216]",
+    "overshoot 120"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    180,
+    192,
+    204,
+    216,
+    230,
+    244,
+    256,
+    268,
+    280
+   ],
+   "relocations_total": 20,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81ddc9c",
+   "source": "src/rust/fn_081ddc9c.rs",
+   "entry": "fn_081ddc9c",
+   "audited_span_S": 68,
+   "census_span": 50,
+   "gap_G": 50,
+   "overshoot": 18,
+   "victims": [
+    "0x81ddcce"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[50]); overshoot 18<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    50
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81de474",
+   "source": "src/rust/fn_081de474.rs",
+   "entry": "fn_081de474",
+   "audited_span_S": 354,
+   "census_span": 194,
+   "gap_G": 320,
+   "overshoot": 34,
+   "victims": [
+    "0x81de5b4"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [350]",
+    "overshoot 34"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    350
+   ],
+   "relocations_total": 16,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81e4fc8",
+   "source": "src/rust/report_status_bits__081e4fc8.rs",
+   "entry": "report_status_bits__081e4fc8",
+   "audited_span_S": 276,
+   "census_span": 202,
+   "gap_G": 216,
+   "overshoot": 60,
+   "victims": [
+    "0x81e50a0",
+    "0x81e50ac"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [228, 246, 260]",
+    "overshoot 60"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    228,
+    246,
+    260
+   ],
+   "relocations_total": 11,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81e5678",
+   "source": "src/rust/fn_081e5678.rs",
+   "entry": "fn_081e5678",
+   "audited_span_S": 416,
+   "census_span": 270,
+   "gap_G": 352,
+   "overshoot": 64,
+   "victims": [
+    "0x81e57d8",
+    "0x81e57f8"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [364, 380, 402]",
+    "overshoot 64"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    364,
+    380,
+    402
+   ],
+   "relocations_total": 15,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81e6128",
+   "source": "src/rust/fn_081e6128.rs",
+   "entry": "fn_081e6128",
+   "audited_span_S": 78,
+   "census_span": 50,
+   "gap_G": 68,
+   "overshoot": 10,
+   "victims": [
+    "0x81e616c"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=True, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 10<=24"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81e61a8",
+   "source": "src/rust/fn_081e61a8.rs",
+   "entry": "fn_081e61a8",
+   "audited_span_S": 74,
+   "census_span": 54,
+   "gap_G": 72,
+   "overshoot": 2,
+   "victims": [
+    "0x81e61f0"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=True, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 2<=24"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81ec024",
+   "source": "src/rust/list_find_node_by_probe__081ec024.rs",
+   "entry": "list_find_node_by_probe__081ec024",
+   "audited_span_S": 64,
+   "census_span": 42,
+   "gap_G": 44,
+   "overshoot": 20,
+   "victims": [
+    "0x81ec050"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 20<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 1,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81ec070",
+   "source": "src/rust/fn_081ec070.rs",
+   "entry": "fn_081ec070",
+   "audited_span_S": 96,
+   "census_span": 58,
+   "gap_G": 60,
+   "overshoot": 36,
+   "victims": [
+    "0x81ec0ac"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [62]",
+    "overshoot 36"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    62
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81ecfe8",
+   "source": "src/rust/checked_decrement_word__081ecfe8.rs",
+   "entry": "checked_decrement_word__081ecfe8",
+   "audited_span_S": 62,
+   "census_span": 42,
+   "gap_G": 42,
+   "overshoot": 20,
+   "victims": [
+    "0x81ed012"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 20<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 1,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81ed7f0",
+   "source": "src/rust/copy_table_to_record__081ed7f0.rs",
+   "entry": "copy_table_to_record__081ed7f0",
+   "audited_span_S": 172,
+   "census_span": 74,
+   "gap_G": 100,
+   "overshoot": 72,
+   "victims": [
+    "0x81ed854"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (96, 'movt', 'r0, #2099\\t@ 0x833', False)",
+    "relocs >=G [106, 124, 134, 158]",
+    "overshoot 72"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    106,
+    124,
+    134,
+    158
+   ],
+   "relocations_total": 5,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81efe60",
+   "source": "src/rust/fn_081efe60.rs",
+   "entry": "fn_081efe60",
+   "audited_span_S": 110,
+   "census_span": 66,
+   "gap_G": 96,
+   "overshoot": 14,
+   "victims": [
+    "0x81efec0",
+    "0x81efecc"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[102]); overshoot 14<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    102
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81f2210",
+   "source": "src/rust/fn_081f2210.rs",
+   "entry": "fn_081f2210",
+   "audited_span_S": 78,
+   "census_span": 66,
+   "gap_G": 76,
+   "overshoot": 2,
+   "victims": [
+    "0x81f225c"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 2<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81f3aa4",
+   "source": "src/rust/fn_081f3aa4.rs",
+   "entry": "fn_081f3aa4",
+   "audited_span_S": 388,
+   "census_span": 268,
+   "gap_G": 272,
+   "overshoot": 116,
+   "victims": [
+    "0x81f3bb4"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "head branches into tail [(60, 372)]",
+    "relocs >=G [288, 310, 324, 348]",
+    "overshoot 116"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [
+    [
+     60,
+     372
+    ]
+   ],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    288,
+    310,
+    324,
+    348,
+    362
+   ],
+   "relocations_total": 7,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81f4618",
+   "source": "src/rust/get_buffer_write_two_byte_header__081f4618.rs",
+   "entry": "get_buffer_write_two_byte_header__081f4618",
+   "audited_span_S": 76,
+   "census_span": 46,
+   "gap_G": 46,
+   "overshoot": 30,
+   "victims": [
+    "0x81f4646"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [56]",
+    "overshoot 30"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    56
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81f470c",
+   "source": "src/rust/get_buffer_write_two_byte_header__081f470c.rs",
+   "entry": "get_buffer_write_two_byte_header__081f470c",
+   "audited_span_S": 94,
+   "census_span": 66,
+   "gap_G": 76,
+   "overshoot": 18,
+   "victims": [
+    "0x81f4758"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 18<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81f4838",
+   "source": "src/rust/init_record_ffff_fields__081f4838.rs",
+   "entry": "init_record_ffff_fields__081f4838",
+   "audited_span_S": 98,
+   "census_span": 56,
+   "gap_G": 76,
+   "overshoot": 22,
+   "victims": [
+    "0x81f4884"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 22<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81f7560",
+   "source": "src/rust/pack_frame_record__081f7560.rs",
+   "entry": "pack_frame_record__081f7560",
+   "audited_span_S": 78,
+   "census_span": 50,
+   "gap_G": 50,
+   "overshoot": 28,
+   "victims": [
+    "0x81f7592"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [74]",
+    "overshoot 28"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    74
+   ],
+   "relocations_total": 1,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81f9894",
+   "source": "src/rust/fn_081f9894.rs",
+   "entry": "fn_081f9894",
+   "audited_span_S": 110,
+   "census_span": 68,
+   "gap_G": 72,
+   "overshoot": 38,
+   "victims": [
+    "0x81f98dc"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [94]",
+    "overshoot 38"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    94
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81fb48a",
+   "source": "src/rust/fn_081fb48a.rs",
+   "entry": "fn_081fb48a",
+   "audited_span_S": 452,
+   "census_span": 338,
+   "gap_G": 338,
+   "overshoot": 114,
+   "victims": [
+    "0x81fb5dc"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "head branches into tail [(58, 442)]",
+    "relocs >=G [338, 354, 370, 382]",
+    "overshoot 114"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [
+    [
+     58,
+     442
+    ]
+   ],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    338,
+    354,
+    370,
+    382,
+    400,
+    412,
+    426,
+    438
+   ],
+   "relocations_total": 24,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81fc234",
+   "source": "src/rust/parallel_table_first_mismatch__081fc234.rs",
+   "entry": "parallel_table_first_mismatch__081fc234",
+   "audited_span_S": 86,
+   "census_span": 50,
+   "gap_G": 60,
+   "overshoot": 26,
+   "victims": [
+    "0x81fc270"
+   ],
+   "class": "TRUNCATE",
+   "reasons": [],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81fcb3c",
+   "source": "src/rust/find_nearest_entry_above__081fcb3c.rs",
+   "entry": "find_nearest_entry_above__081fcb3c",
+   "audited_span_S": 76,
+   "census_span": 52,
+   "gap_G": 56,
+   "overshoot": 20,
+   "victims": [
+    "0x81fcb74",
+    "0x81fcb78"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 20<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 0,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81fd3f4",
+   "source": "src/rust/fn_081fd3f4.rs",
+   "entry": "fn_081fd3f4",
+   "audited_span_S": 82,
+   "census_span": 48,
+   "gap_G": 56,
+   "overshoot": 26,
+   "victims": [
+    "0x81fd42c"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (52, 'movt', 'r1, #1026\\t@ 0x402', False)",
+    "relocs >=G [72]",
+    "overshoot 26"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    72
+   ],
+   "relocations_total": 1,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81fdbc8",
+   "source": "src/rust/fn_081fdbc8.rs",
+   "entry": "fn_081fdbc8",
+   "audited_span_S": 274,
+   "census_span": 132,
+   "gap_G": 144,
+   "overshoot": 130,
+   "victims": [
+    "0x81fdc58"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [150, 172, 186, 196]",
+    "overshoot 130"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    150,
+    172,
+    186,
+    196,
+    210,
+    222,
+    236,
+    248,
+    258
+   ],
+   "relocations_total": 14,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x81ff6d4",
+   "source": "src/rust/fn_081ff6d4.rs",
+   "entry": "fn_081ff6d4",
+   "audited_span_S": 158,
+   "census_span": 92,
+   "gap_G": 108,
+   "overshoot": 50,
+   "victims": [
+    "0x81ff740"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [112, 128, 142]",
+    "overshoot 50"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    112,
+    128,
+    142
+   ],
+   "relocations_total": 5,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8202eb8",
+   "source": "src/rust/fn_08202eb8.rs",
+   "entry": "fn_08202eb8",
+   "audited_span_S": 98,
+   "census_span": 56,
+   "gap_G": 72,
+   "overshoot": 26,
+   "victims": [
+    "0x8202f00"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [74]",
+    "overshoot 26"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    74
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82045e0",
+   "source": "src/rust/claim_byte_slot__082045e0.rs",
+   "entry": "claim_byte_slot__082045e0",
+   "audited_span_S": 140,
+   "census_span": 88,
+   "gap_G": 116,
+   "overshoot": 24,
+   "victims": [
+    "0x8204654"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[116]); overshoot 24<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    116
+   ],
+   "relocations_total": 5,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8204fc4",
+   "source": "src/rust/fn_08204fc4.rs",
+   "entry": "fn_08204fc4",
+   "audited_span_S": 262,
+   "census_span": 144,
+   "gap_G": 196,
+   "overshoot": 66,
+   "victims": [
+    "0x8205088",
+    "0x82050a8"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [198, 214, 236, 248]",
+    "overshoot 66"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    198,
+    214,
+    236,
+    248
+   ],
+   "relocations_total": 13,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82075e8",
+   "source": "src/rust/process_table_entry__082075e8.rs",
+   "entry": "process_table_entry__082075e8",
+   "audited_span_S": 132,
+   "census_span": 72,
+   "gap_G": 84,
+   "overshoot": 48,
+   "victims": [
+    "0x820763c"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [86, 98, 126]",
+    "overshoot 48"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    86,
+    98,
+    126
+   ],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82091d8",
+   "source": "src/rust/fn_082091d8.rs",
+   "entry": "fn_082091d8",
+   "audited_span_S": 72,
+   "census_span": 40,
+   "gap_G": 48,
+   "overshoot": 24,
+   "victims": [
+    "0x8209208"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[60]); overshoot 24<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    60
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8209fbc",
+   "source": "src/rust/fn_08209fbc.rs",
+   "entry": "fn_08209fbc",
+   "audited_span_S": 312,
+   "census_span": 176,
+   "gap_G": 212,
+   "overshoot": 100,
+   "victims": [
+    "0x820a090"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (208, 'bl', '0 <ext_08309260>', False)",
+    "relocs >=G [218, 238, 248, 280]",
+    "overshoot 100"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    218,
+    238,
+    248,
+    280,
+    290,
+    306
+   ],
+   "relocations_total": 15,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x820c358",
+   "source": "src/rust/build_and_send_message__0820c358.rs",
+   "entry": "build_and_send_message__0820c358",
+   "audited_span_S": 182,
+   "census_span": 110,
+   "gap_G": 128,
+   "overshoot": 54,
+   "victims": [
+    "0x820c3d8"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [146, 160]",
+    "overshoot 54"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    146,
+    160
+   ],
+   "relocations_total": 5,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x820c6c8",
+   "source": "src/rust/fn_0820c6c8.rs",
+   "entry": "fn_0820c6c8",
+   "audited_span_S": 176,
+   "census_span": 104,
+   "gap_G": 116,
+   "overshoot": 60,
+   "victims": [
+    "0x820c73c",
+    "0x820c770"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [142, 156]",
+    "overshoot 60"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    142,
+    156
+   ],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x820e3c4",
+   "source": "src/rust/fn_0820e3c4.rs",
+   "entry": "fn_0820e3c4",
+   "audited_span_S": 120,
+   "census_span": 84,
+   "gap_G": 104,
+   "overshoot": 16,
+   "victims": [
+    "0x820e42c"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[106]); overshoot 16<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    106
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x820ebcc",
+   "source": "src/rust/update_cached_byte_if_changed__0820ebcc.rs",
+   "entry": "update_cached_byte_if_changed__0820ebcc",
+   "audited_span_S": 68,
+   "census_span": 42,
+   "gap_G": 56,
+   "overshoot": 12,
+   "victims": [
+    "0x820ec04"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=True, head->tail=[], lit=[], selfref=[], reloc_ge=[60]); overshoot 12<=24"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    60
+   ],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x820ecd4",
+   "source": "src/rust/fn_0820ecd4.rs",
+   "entry": "fn_0820ecd4",
+   "audited_span_S": 64,
+   "census_span": 42,
+   "gap_G": 56,
+   "overshoot": 8,
+   "victims": [
+    "0x820ed0c"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=True, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 8<=24"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x820f2dc",
+   "source": "src/rust/alloc_and_init_object__0820f2dc.rs",
+   "entry": "alloc_and_init_object__0820f2dc",
+   "audited_span_S": 154,
+   "census_span": 78,
+   "gap_G": 108,
+   "overshoot": 46,
+   "victims": [
+    "0x820f348"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (104, 'movt', 'r1, #2080\\t@ 0x820', False)",
+    "overshoot 46"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x820fc80",
+   "source": "src/rust/fn_0820fc80.rs",
+   "entry": "fn_0820fc80",
+   "audited_span_S": 84,
+   "census_span": 66,
+   "gap_G": 80,
+   "overshoot": 4,
+   "victims": [
+    "0x820fcd0"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 4<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8210a60",
+   "source": "src/rust/find_table_entry__08210a60.rs",
+   "entry": "find_table_entry__08210a60",
+   "audited_span_S": 98,
+   "census_span": 74,
+   "gap_G": 88,
+   "overshoot": 10,
+   "victims": [
+    "0x8210ab8"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=True, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 10<=24"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82114b8",
+   "source": "src/rust/table_lookup_by_key__082114b8.rs",
+   "entry": "table_lookup_by_key__082114b8",
+   "audited_span_S": 94,
+   "census_span": 72,
+   "gap_G": 84,
+   "overshoot": 10,
+   "victims": [
+    "0x821150c"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 10<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x821283c",
+   "source": "src/rust/fn_0821283c.rs",
+   "entry": "fn_0821283c",
+   "audited_span_S": 58,
+   "census_span": 48,
+   "gap_G": 52,
+   "overshoot": 6,
+   "victims": [
+    "0x8212870"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 6<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82128a4",
+   "source": "src/rust/fn_082128a4.rs",
+   "entry": "fn_082128a4",
+   "audited_span_S": 230,
+   "census_span": 104,
+   "gap_G": 116,
+   "overshoot": 114,
+   "victims": [
+    "0x8212918"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [138, 154, 168, 180]",
+    "overshoot 114"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    138,
+    154,
+    168,
+    180,
+    194,
+    224
+   ],
+   "relocations_total": 9,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8212e28",
+   "source": "src/rust/fn_08212e28.rs",
+   "entry": "fn_08212e28",
+   "audited_span_S": 78,
+   "census_span": 54,
+   "gap_G": 68,
+   "overshoot": 10,
+   "victims": [
+    "0x8212e6c"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 10<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x821480c",
+   "source": "src/rust/find_free_slot__0821480c.rs",
+   "entry": "find_free_slot__0821480c",
+   "audited_span_S": 80,
+   "census_span": 50,
+   "gap_G": 64,
+   "overshoot": 16,
+   "victims": [
+    "0x821484c"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 16<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 1,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8217338",
+   "source": "src/rust/scan_range_first_match__08217338.rs",
+   "entry": "scan_range_first_match__08217338",
+   "audited_span_S": 74,
+   "census_span": 42,
+   "gap_G": 52,
+   "overshoot": 22,
+   "victims": [
+    "0x821736c"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[62]); overshoot 22<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    62
+   ],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8218d80",
+   "source": "src/rust/fn_08218d80.rs",
+   "entry": "fn_08218d80",
+   "audited_span_S": 138,
+   "census_span": 102,
+   "gap_G": 112,
+   "overshoot": 26,
+   "victims": [
+    "0x8218df0"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "overshoot 26"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 1,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8218f68",
+   "source": "src/rust/fn_08218f68.rs",
+   "entry": "fn_08218f68",
+   "audited_span_S": 152,
+   "census_span": 76,
+   "gap_G": 80,
+   "overshoot": 72,
+   "victims": [
+    "0x8218fb8"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (76, 'movw', 'r2, #986\\t@ 0x3da', False)",
+    "relocs >=G [86, 124, 144]",
+    "overshoot 72"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    86,
+    124,
+    144
+   ],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x821a27a",
+   "source": "src/rust/table_search_three_word_keys__0821a27a.rs",
+   "entry": "table_search_three_word_keys__0821a27a",
+   "audited_span_S": 52,
+   "census_span": 48,
+   "gap_G": 48,
+   "overshoot": 4,
+   "victims": [
+    "0x821a2aa"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 4<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 0,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x821d744",
+   "source": "src/rust/fn_0821d744.rs",
+   "entry": "fn_0821d744",
+   "audited_span_S": 84,
+   "census_span": 52,
+   "gap_G": 60,
+   "overshoot": 24,
+   "victims": [
+    "0x821d780"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=True, head->tail=[], lit=[], selfref=[], reloc_ge=[68]); overshoot 24<=24"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    68
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x821e90c",
+   "source": "src/rust/fn_0821e90c.rs",
+   "entry": "fn_0821e90c",
+   "audited_span_S": 166,
+   "census_span": 88,
+   "gap_G": 100,
+   "overshoot": 66,
+   "victims": [
+    "0x821e970",
+    "0x821e998",
+    "0x821e99c",
+    "0x821e9b0"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (96, 'bl', '0 <ext_0821ec48>', False)",
+    "relocs >=G [108, 120, 132, 142]",
+    "overshoot 66"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    108,
+    120,
+    132,
+    142,
+    162
+   ],
+   "relocations_total": 11,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x821fd24",
+   "source": "src/rust/call_table_handlers__0821fd24.rs",
+   "entry": "call_table_handlers__0821fd24",
+   "audited_span_S": 92,
+   "census_span": 68,
+   "gap_G": 80,
+   "overshoot": 12,
+   "victims": [
+    "0x821fd74"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 12<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 1,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82201ac",
+   "source": "src/rust/fn_082201ac.rs",
+   "entry": "fn_082201ac",
+   "audited_span_S": 270,
+   "census_span": 168,
+   "gap_G": 180,
+   "overshoot": 90,
+   "victims": [
+    "0x8220260"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [204, 256]",
+    "overshoot 90"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    204,
+    256
+   ],
+   "relocations_total": 7,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82263f0",
+   "source": "src/rust/ensure_global_initialised__082263f0.rs",
+   "entry": "ensure_global_initialised__082263f0",
+   "audited_span_S": 80,
+   "census_span": 44,
+   "gap_G": 48,
+   "overshoot": 32,
+   "victims": [
+    "0x8226420"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (44, 'str.w', 'r0, [r9]', False)",
+    "relocs >=G [56, 76]",
+    "overshoot 32"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    56,
+    76
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8228ea0",
+   "source": "src/rust/fn_08228ea0.rs",
+   "entry": "fn_08228ea0",
+   "audited_span_S": 156,
+   "census_span": 102,
+   "gap_G": 128,
+   "overshoot": 28,
+   "victims": [
+    "0x8228f20",
+    "0x8228f34"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [140]",
+    "overshoot 28"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    140
+   ],
+   "relocations_total": 5,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x822ba44",
+   "source": "src/rust/fn_0822ba44.rs",
+   "entry": "fn_0822ba44",
+   "audited_span_S": 120,
+   "census_span": 82,
+   "gap_G": 96,
+   "overshoot": 24,
+   "victims": [
+    "0x822baa4",
+    "0x822baa8"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[108]); overshoot 24<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    108
+   ],
+   "relocations_total": 5,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x822d1fc",
+   "source": "src/rust/fn_0822d1fc.rs",
+   "entry": "fn_0822d1fc",
+   "audited_span_S": 858,
+   "census_span": 454,
+   "gap_G": 496,
+   "overshoot": 362,
+   "victims": [
+    "0x822d3ec"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [512, 526, 550, 564]",
+    "overshoot 362"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    512,
+    526,
+    550,
+    564,
+    598,
+    612,
+    626,
+    640,
+    656,
+    672,
+    684,
+    696,
+    710,
+    724,
+    738,
+    768,
+    820,
+    834
+   ],
+   "relocations_total": 41,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x822f010",
+   "source": "src/rust/fn_0822f010.rs",
+   "entry": "fn_0822f010",
+   "audited_span_S": 194,
+   "census_span": 90,
+   "gap_G": 124,
+   "overshoot": 70,
+   "victims": [
+    "0x822f08c"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [132, 152, 166]",
+    "overshoot 70"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    132,
+    152,
+    166
+   ],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8230c26",
+   "source": "src/rust/bytes_to_hex_ascii__08230c26.rs",
+   "entry": "bytes_to_hex_ascii__08230c26",
+   "audited_span_S": 70,
+   "census_span": 54,
+   "gap_G": 54,
+   "overshoot": 16,
+   "victims": [
+    "0x8230c5c",
+    "0x8230c5e"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 16<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 0,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8233944",
+   "source": "src/rust/fn_08233944.rs",
+   "entry": "fn_08233944",
+   "audited_span_S": 160,
+   "census_span": 110,
+   "gap_G": 128,
+   "overshoot": 32,
+   "victims": [
+    "0x82339c4"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [138]",
+    "overshoot 32"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    138
+   ],
+   "relocations_total": 6,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8236162",
+   "source": "src/rust/fn_08236162.rs",
+   "entry": "fn_08236162",
+   "audited_span_S": 128,
+   "census_span": 92,
+   "gap_G": 94,
+   "overshoot": 34,
+   "victims": [
+    "0x82361c0"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [104, 124]",
+    "overshoot 34"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    104,
+    124
+   ],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8236a6c",
+   "source": "src/rust/fn_08236a6c.rs",
+   "entry": "fn_08236a6c",
+   "audited_span_S": 184,
+   "census_span": 110,
+   "gap_G": 124,
+   "overshoot": 60,
+   "victims": [
+    "0x8236ae8"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (120, 'strh.w', 'r0, [sp, #1000]\\t@ 0x3e8', False)",
+    "relocs >=G [144, 156, 170]",
+    "overshoot 60"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    144,
+    156,
+    170
+   ],
+   "relocations_total": 5,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x823ba54",
+   "source": "src/rust/fn_0823ba54.rs",
+   "entry": "fn_0823ba54",
+   "audited_span_S": 152,
+   "census_span": 88,
+   "gap_G": 92,
+   "overshoot": 60,
+   "victims": [
+    "0x823bab0",
+    "0x823bac8",
+    "0x823bad0"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [104, 120, 136]",
+    "overshoot 60"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    104,
+    120,
+    136
+   ],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x823c6e2",
+   "source": "src/rust/fn_0823c6e2.rs",
+   "entry": "fn_0823c6e2",
+   "audited_span_S": 142,
+   "census_span": 66,
+   "gap_G": 66,
+   "overshoot": 76,
+   "victims": [
+    "0x823c724",
+    "0x823c74c"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [70, 88, 108, 126]",
+    "overshoot 76"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    70,
+    88,
+    108,
+    126
+   ],
+   "relocations_total": 5,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x823cce8",
+   "source": "src/rust/fn_0823cce8.rs",
+   "entry": "fn_0823cce8",
+   "audited_span_S": 168,
+   "census_span": 132,
+   "gap_G": 156,
+   "overshoot": 12,
+   "victims": [
+    "0x823cd84"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[164]); overshoot 12<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    164
+   ],
+   "relocations_total": 7,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x823ee18",
+   "source": "src/rust/fn_0823ee18.rs",
+   "entry": "fn_0823ee18",
+   "audited_span_S": 126,
+   "census_span": 74,
+   "gap_G": 84,
+   "overshoot": 42,
+   "victims": [
+    "0x823ee6c",
+    "0x823ee88"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [86, 114]",
+    "overshoot 42"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    86,
+    114
+   ],
+   "relocations_total": 5,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x823ff24",
+   "source": "src/rust/fn_0823ff24.rs",
+   "entry": "fn_0823ff24",
+   "audited_span_S": 140,
+   "census_span": 58,
+   "gap_G": 60,
+   "overshoot": 80,
+   "victims": [
+    "0x823ff60"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [72, 90, 124]",
+    "overshoot 80"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    72,
+    90,
+    124
+   ],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8240064",
+   "source": "src/rust/alloc_struct_install_handlers__08240064.rs",
+   "entry": "alloc_struct_install_handlers__08240064",
+   "audited_span_S": 66,
+   "census_span": 42,
+   "gap_G": 56,
+   "overshoot": 10,
+   "victims": [
+    "0x824009c"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 10<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8243124",
+   "source": "src/rust/indexed_byte_low_nibble_update__08243124.rs",
+   "entry": "indexed_byte_low_nibble_update__08243124",
+   "audited_span_S": 74,
+   "census_span": 46,
+   "gap_G": 46,
+   "overshoot": 28,
+   "victims": [
+    "0x8243152"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [62]",
+    "overshoot 28"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    62
+   ],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82431ae",
+   "source": "src/rust/fn_082431ae.rs",
+   "entry": "fn_082431ae",
+   "audited_span_S": 74,
+   "census_span": 46,
+   "gap_G": 46,
+   "overshoot": 28,
+   "victims": [
+    "0x82431dc"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [62]",
+    "overshoot 28"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    62
+   ],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82433ca",
+   "source": "src/rust/fn_082433ca.rs",
+   "entry": "fn_082433ca",
+   "audited_span_S": 180,
+   "census_span": 108,
+   "gap_G": 108,
+   "overshoot": 72,
+   "victims": [
+    "0x8243436",
+    "0x824345c"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [118, 152, 166]",
+    "overshoot 72"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    118,
+    152,
+    166
+   ],
+   "relocations_total": 6,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82434b8",
+   "source": "src/rust/fn_082434b8.rs",
+   "entry": "fn_082434b8",
+   "audited_span_S": 98,
+   "census_span": 46,
+   "gap_G": 46,
+   "overshoot": 52,
+   "victims": [
+    "0x82434e6"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [52, 84]",
+    "overshoot 52"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    52,
+    84
+   ],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8245044",
+   "source": "src/rust/fn_08245044.rs",
+   "entry": "fn_08245044",
+   "audited_span_S": 96,
+   "census_span": 62,
+   "gap_G": 62,
+   "overshoot": 34,
+   "victims": [
+    "0x8245082"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [80]",
+    "overshoot 34"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    80
+   ],
+   "relocations_total": 1,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82454dc",
+   "source": "src/rust/stride_record_fields_fill__082454dc.rs",
+   "entry": "stride_record_fields_fill__082454dc",
+   "audited_span_S": 180,
+   "census_span": 108,
+   "gap_G": 112,
+   "overshoot": 68,
+   "victims": [
+    "0x824554c"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [142, 166]",
+    "overshoot 68"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    142,
+    166
+   ],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8245b18",
+   "source": "src/rust/fn_08245b18.rs",
+   "entry": "fn_08245b18",
+   "audited_span_S": 158,
+   "census_span": 114,
+   "gap_G": 124,
+   "overshoot": 34,
+   "victims": [
+    "0x8245b94"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [126, 146]",
+    "overshoot 34"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    126,
+    146
+   ],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8246fb4",
+   "source": "src/rust/fn_08246fb4.rs",
+   "entry": "fn_08246fb4",
+   "audited_span_S": 100,
+   "census_span": 56,
+   "gap_G": 64,
+   "overshoot": 36,
+   "victims": [
+    "0x8246ff4"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "overshoot 36"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 1,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8248088",
+   "source": "src/rust/fn_08248088.rs",
+   "entry": "fn_08248088",
+   "audited_span_S": 86,
+   "census_span": 66,
+   "gap_G": 80,
+   "overshoot": 6,
+   "victims": [
+    "0x82480d8"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 6<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8249c34",
+   "source": "src/rust/fn_08249c34.rs",
+   "entry": "fn_08249c34",
+   "audited_span_S": 142,
+   "census_span": 96,
+   "gap_G": 112,
+   "overshoot": 30,
+   "victims": [
+    "0x8249ca4"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [124]",
+    "overshoot 30"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    124
+   ],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x824b828",
+   "source": "src/rust/nvkey_f082_write_0x55__0824b828.rs",
+   "entry": "nvkey_f082_write_0x55__0824b828",
+   "audited_span_S": 80,
+   "census_span": 44,
+   "gap_G": 52,
+   "overshoot": 28,
+   "victims": [
+    "0x824b85c"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [68]",
+    "overshoot 28"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    68
+   ],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8251c2c",
+   "source": "src/rust/fn_08251c2c.rs",
+   "entry": "fn_08251c2c",
+   "audited_span_S": 174,
+   "census_span": 104,
+   "gap_G": 116,
+   "overshoot": 58,
+   "victims": [
+    "0x8251ca0",
+    "0x8251ccc"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [122, 142, 158]",
+    "overshoot 58"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    122,
+    142,
+    158
+   ],
+   "relocations_total": 7,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x825319c",
+   "source": "src/rust/update_cached_byte_and_key__0825319c.rs",
+   "entry": "update_cached_byte_and_key__0825319c",
+   "audited_span_S": 102,
+   "census_span": 58,
+   "gap_G": 72,
+   "overshoot": 30,
+   "victims": [
+    "0x82531e4"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [74, 90]",
+    "overshoot 30"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    74,
+    90
+   ],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8255668",
+   "source": "src/rust/fn_08255668.rs",
+   "entry": "fn_08255668",
+   "audited_span_S": 238,
+   "census_span": 134,
+   "gap_G": 148,
+   "overshoot": 90,
+   "victims": [
+    "0x82556fc"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [162, 200, 212]",
+    "overshoot 90"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    162,
+    200,
+    212
+   ],
+   "relocations_total": 7,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8255fd8",
+   "source": "src/rust/state_byte_clamp_transition__08255fd8.rs",
+   "entry": "state_byte_clamp_transition__08255fd8",
+   "audited_span_S": 106,
+   "census_span": 78,
+   "gap_G": 88,
+   "overshoot": 18,
+   "victims": [
+    "0x8256030"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[92]); overshoot 18<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    92
+   ],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x825644c",
+   "source": "src/rust/fn_0825644c.rs",
+   "entry": "fn_0825644c",
+   "audited_span_S": 80,
+   "census_span": 52,
+   "gap_G": 60,
+   "overshoot": 20,
+   "victims": [
+    "0x8256488"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[60, 72]); overshoot 20<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    60,
+    72
+   ],
+   "relocations_total": 5,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8256e44",
+   "source": "src/rust/copy_record_to_slot__08256e44.rs",
+   "entry": "copy_record_to_slot__08256e44",
+   "audited_span_S": 70,
+   "census_span": 40,
+   "gap_G": 44,
+   "overshoot": 26,
+   "victims": [
+    "0x8256e70"
+   ],
+   "class": "TRUNCATE",
+   "reasons": [],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 0,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8257594",
+   "source": "src/rust/fn_08257594.rs",
+   "entry": "fn_08257594",
+   "audited_span_S": 88,
+   "census_span": 70,
+   "gap_G": 84,
+   "overshoot": 4,
+   "victims": [
+    "0x82575e8"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 4<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8257b20",
+   "source": "src/rust/fn_08257b20.rs",
+   "entry": "fn_08257b20",
+   "audited_span_S": 280,
+   "census_span": 180,
+   "gap_G": 204,
+   "overshoot": 76,
+   "victims": [
+    "0x8257bec"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (200, 'bl', '0 <ext_0830a300>', False)",
+    "relocs >=G [222, 240, 262]",
+    "overshoot 76"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    222,
+    240,
+    262
+   ],
+   "relocations_total": 9,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8258c5c",
+   "source": "src/rust/fn_08258c5c.rs",
+   "entry": "fn_08258c5c",
+   "audited_span_S": 80,
+   "census_span": 48,
+   "gap_G": 60,
+   "overshoot": 20,
+   "victims": [
+    "0x8258c98"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[72]); overshoot 20<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    72
+   ],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82596a4",
+   "source": "src/rust/fn_082596a4.rs",
+   "entry": "fn_082596a4",
+   "audited_span_S": 94,
+   "census_span": 70,
+   "gap_G": 92,
+   "overshoot": 2,
+   "victims": [
+    "0x8259700"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=True, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 2<=24"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x825a4d0",
+   "source": "src/rust/fn_0825a4d0.rs",
+   "entry": "fn_0825a4d0",
+   "audited_span_S": 90,
+   "census_span": 44,
+   "gap_G": 56,
+   "overshoot": 34,
+   "victims": [
+    "0x825a508"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (52, 'movw', 'r1, #26480\\t@ 0x6770', False)",
+    "relocs >=G [68, 80]",
+    "overshoot 34"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    68,
+    80
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x825c210",
+   "source": "src/rust/build_and_send_two_messages__0825c210.rs",
+   "entry": "build_and_send_two_messages__0825c210",
+   "audited_span_S": 366,
+   "census_span": 272,
+   "gap_G": 280,
+   "overshoot": 86,
+   "victims": [
+    "0x825c328",
+    "0x825c336",
+    "0x825c368"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (276, 'strh.w', 'r0, [r4, #7]', False)",
+    "head branches into tail [(20, 332)]",
+    "relocs >=G [292, 304, 316, 362]",
+    "overshoot 86"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [
+    [
+     20,
+     332
+    ]
+   ],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    292,
+    304,
+    316,
+    362
+   ],
+   "relocations_total": 15,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x825f67c",
+   "source": "src/rust/fn_0825f67c.rs",
+   "entry": "fn_0825f67c",
+   "audited_span_S": 192,
+   "census_span": 120,
+   "gap_G": 128,
+   "overshoot": 64,
+   "victims": [
+    "0x825f6fc",
+    "0x825f71a",
+    "0x825f724"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [166, 178]",
+    "overshoot 64"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    166,
+    178
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x825fa00",
+   "source": "src/rust/fn_0825fa00.rs",
+   "entry": "fn_0825fa00",
+   "audited_span_S": 154,
+   "census_span": 92,
+   "gap_G": 104,
+   "overshoot": 50,
+   "victims": [
+    "0x825fa68",
+    "0x825fa8c"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (100, 'bl', '0 <ext_0825f71a>', False)",
+    "relocs >=G [112, 130]",
+    "overshoot 50"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    112,
+    130
+   ],
+   "relocations_total": 6,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8262d04",
+   "source": "src/rust/fn_08262d04.rs",
+   "entry": "fn_08262d04",
+   "audited_span_S": 244,
+   "census_span": 136,
+   "gap_G": 152,
+   "overshoot": 92,
+   "victims": [
+    "0x8262d9c"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [156, 180, 232]",
+    "overshoot 92"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    156,
+    180,
+    232
+   ],
+   "relocations_total": 7,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8263814",
+   "source": "src/rust/fn_08263814.rs",
+   "entry": "fn_08263814",
+   "audited_span_S": 264,
+   "census_span": 200,
+   "gap_G": 216,
+   "overshoot": 48,
+   "victims": [
+    "0x82638ec",
+    "0x8263900"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (212, 'add.w', 'r3, ip, #912\\t@ 0x390', False)",
+    "relocs >=G [250]",
+    "overshoot 48"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    250
+   ],
+   "relocations_total": 1,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8264bd4",
+   "source": "src/rust/alloc_buffer_0x408_init__08264bd4.rs",
+   "entry": "alloc_buffer_0x408_init__08264bd4",
+   "audited_span_S": 94,
+   "census_span": 62,
+   "gap_G": 64,
+   "overshoot": 30,
+   "victims": [
+    "0x8264c14"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (60, 'mov.w', 'r2, #1032\\t@ 0x408', False)",
+    "relocs >=G [66, 80]",
+    "overshoot 30"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    66,
+    80
+   ],
+   "relocations_total": 5,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8265674",
+   "source": "src/rust/fn_08265674.rs",
+   "entry": "fn_08265674",
+   "audited_span_S": 98,
+   "census_span": 56,
+   "gap_G": 68,
+   "overshoot": 30,
+   "victims": [
+    "0x82656b8"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [88]",
+    "overshoot 30"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    88
+   ],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8266534",
+   "source": "src/rust/fn_08266534.rs",
+   "entry": "fn_08266534",
+   "audited_span_S": 180,
+   "census_span": 118,
+   "gap_G": 140,
+   "overshoot": 40,
+   "victims": [
+    "0x82665c0"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (136, 'bl', '0 <ext_08309260>', False)",
+    "relocs >=G [176]",
+    "overshoot 40"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    176
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x826eba0",
+   "source": "src/rust/fn_0826eba0.rs",
+   "entry": "fn_0826eba0",
+   "audited_span_S": 212,
+   "census_span": 114,
+   "gap_G": 128,
+   "overshoot": 84,
+   "victims": [
+    "0x826ec20"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [130, 172, 186, 196]",
+    "overshoot 84"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    130,
+    172,
+    186,
+    196
+   ],
+   "relocations_total": 9,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x826f5b0",
+   "source": "src/rust/fn_0826f5b0.rs",
+   "entry": "fn_0826f5b0",
+   "audited_span_S": 88,
+   "census_span": 40,
+   "gap_G": 40,
+   "overshoot": 48,
+   "victims": [
+    "0x826f5d8",
+    "0x826f5fc"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [80]",
+    "overshoot 48"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    80
+   ],
+   "relocations_total": 1,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82704d0",
+   "source": "src/rust/fn_082704d0.rs",
+   "entry": "fn_082704d0",
+   "audited_span_S": 118,
+   "census_span": 50,
+   "gap_G": 64,
+   "overshoot": 54,
+   "victims": [
+    "0x8270510"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (60, 'movteq', 'r3, #2098\\t@ 0x832', False)",
+    "relocs >=G [92, 104]",
+    "overshoot 54"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    92,
+    104
+   ],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8274d3c",
+   "source": "src/rust/fn_08274d3c.rs",
+   "entry": "fn_08274d3c",
+   "audited_span_S": 250,
+   "census_span": 162,
+   "gap_G": 192,
+   "overshoot": 58,
+   "victims": [
+    "0x8274dfc"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [200, 222, 234]",
+    "overshoot 58"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    200,
+    222,
+    234
+   ],
+   "relocations_total": 5,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82777dc",
+   "source": "src/rust/fn_082777dc.rs",
+   "entry": "fn_082777dc",
+   "audited_span_S": 146,
+   "census_span": 76,
+   "gap_G": 88,
+   "overshoot": 58,
+   "victims": [
+    "0x8277834"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (84, 'movt', 'r0, #2096\\t@ 0x830', False)",
+    "relocs >=G [98, 118, 130]",
+    "overshoot 58"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    98,
+    118,
+    130
+   ],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8279960",
+   "source": "src/rust/bt_packet_fill_and_timer_arm__08279960.rs",
+   "entry": "bt_packet_fill_and_timer_arm__08279960",
+   "audited_span_S": 286,
+   "census_span": 194,
+   "gap_G": 216,
+   "overshoot": 70,
+   "victims": [
+    "0x8279a38"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [236, 270]",
+    "overshoot 70"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    236,
+    270
+   ],
+   "relocations_total": 10,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x827abbc",
+   "source": "src/rust/fn_0827abbc.rs",
+   "entry": "fn_0827abbc",
+   "audited_span_S": 118,
+   "census_span": 66,
+   "gap_G": 76,
+   "overshoot": 42,
+   "victims": [
+    "0x827ac08"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [104]",
+    "overshoot 42"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    104
+   ],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x827b290",
+   "source": "src/rust/build_and_send_record__0827b290.rs",
+   "entry": "build_and_send_record__0827b290",
+   "audited_span_S": 104,
+   "census_span": 56,
+   "gap_G": 60,
+   "overshoot": 44,
+   "victims": [
+    "0x827b2cc"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [90]",
+    "overshoot 44"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    90
+   ],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8281f64",
+   "source": "src/rust/init_two_fixed_buffers__08281f64.rs",
+   "entry": "init_two_fixed_buffers__08281f64",
+   "audited_span_S": 70,
+   "census_span": 44,
+   "gap_G": 52,
+   "overshoot": 18,
+   "victims": [
+    "0x8281f98",
+    "0x8281fa0"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 18<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8283940",
+   "source": "src/rust/fn_08283940.rs",
+   "entry": "fn_08283940",
+   "audited_span_S": 188,
+   "census_span": 114,
+   "gap_G": 148,
+   "overshoot": 40,
+   "victims": [
+    "0x82839d4"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [152, 176]",
+    "overshoot 40"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    152,
+    176
+   ],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82840a4",
+   "source": "src/rust/fn_082840a4.rs",
+   "entry": "fn_082840a4",
+   "audited_span_S": 124,
+   "census_span": 64,
+   "gap_G": 72,
+   "overshoot": 52,
+   "victims": [
+    "0x82840ec"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [72, 84, 108]",
+    "overshoot 52"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    72,
+    84,
+    108
+   ],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82864c4",
+   "source": "src/rust/fn_082864c4.rs",
+   "entry": "fn_082864c4",
+   "audited_span_S": 68,
+   "census_span": 54,
+   "gap_G": 56,
+   "overshoot": 12,
+   "victims": [
+    "0x82864fc"
+   ],
+   "class": "TRUNCATE",
+   "reasons": [],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 0,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82883bc",
+   "source": "src/rust/build_descriptor__082883bc.rs",
+   "entry": "build_descriptor__082883bc",
+   "audited_span_S": 102,
+   "census_span": 54,
+   "gap_G": 60,
+   "overshoot": 42,
+   "victims": [
+    "0x82883f8"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (56, 'bl', '0 <ext_081fc7fc>', False)",
+    "relocs >=G [88]",
+    "overshoot 42"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    88
+   ],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x828b230",
+   "source": "src/rust/fn_0828b230.rs",
+   "entry": "fn_0828b230",
+   "audited_span_S": 140,
+   "census_span": 72,
+   "gap_G": 84,
+   "overshoot": 56,
+   "victims": [
+    "0x828b284"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [94, 126]",
+    "overshoot 56"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    94,
+    126
+   ],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x828f704",
+   "source": "src/rust/fn_0828f704.rs",
+   "entry": "fn_0828f704",
+   "audited_span_S": 126,
+   "census_span": 72,
+   "gap_G": 88,
+   "overshoot": 38,
+   "victims": [
+    "0x828f75c"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [116]",
+    "overshoot 38"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    116
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8294340",
+   "source": "src/rust/fn_08294340.rs",
+   "entry": "fn_08294340",
+   "audited_span_S": 68,
+   "census_span": 40,
+   "gap_G": 48,
+   "overshoot": 20,
+   "victims": [
+    "0x8294370"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=True, head->tail=[], lit=[], selfref=[], reloc_ge=[64]); overshoot 20<=24"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    64
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8294a64",
+   "source": "src/rust/fn_08294a64.rs",
+   "entry": "fn_08294a64",
+   "audited_span_S": 272,
+   "census_span": 158,
+   "gap_G": 180,
+   "overshoot": 92,
+   "victims": [
+    "0x8294b18",
+    "0x8294b30"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [192, 224, 256]",
+    "overshoot 92"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    192,
+    224,
+    256
+   ],
+   "relocations_total": 8,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8294d14",
+   "source": "src/rust/fn_08294d14.rs",
+   "entry": "fn_08294d14",
+   "audited_span_S": 14,
+   "census_span": 976,
+   "gap_G": 4,
+   "overshoot": 10,
+   "victims": [
+    "0x8294d18"
+   ],
+   "class": "TRUNCATE",
+   "reasons": [],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 0,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8297efc",
+   "source": "src/rust/fn_08297efc.rs",
+   "entry": "fn_08297efc",
+   "audited_span_S": 116,
+   "census_span": 60,
+   "gap_G": 64,
+   "overshoot": 52,
+   "victims": [
+    "0x8297f3c"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (60, 'str.w', 'r4, [sp, #1011]\\t@ 0x3f3', False)",
+    "relocs >=G [68, 88, 100]",
+    "overshoot 52"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    68,
+    88,
+    100
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8298d18",
+   "source": "src/rust/hw_block_init_wait_ready__08298d18.rs",
+   "entry": "hw_block_init_wait_ready__08298d18",
+   "audited_span_S": 64,
+   "census_span": 44,
+   "gap_G": 52,
+   "overshoot": 12,
+   "victims": [
+    "0x8298d4c"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 12<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 0,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x829b89c",
+   "source": "src/rust/build_and_send_message__0829b89c.rs",
+   "entry": "build_and_send_message__0829b89c",
+   "audited_span_S": 60,
+   "census_span": 46,
+   "gap_G": 46,
+   "overshoot": 14,
+   "victims": [
+    "0x829b8ca"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[46]); overshoot 14<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    46
+   ],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x829bda2",
+   "source": "src/rust/append_byte_fill_tail_fields__0829bda2.rs",
+   "entry": "append_byte_fill_tail_fields__0829bda2",
+   "audited_span_S": 68,
+   "census_span": 64,
+   "gap_G": 64,
+   "overshoot": 4,
+   "victims": [
+    "0x829bde2"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 4<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x829cc48",
+   "source": "src/rust/fn_0829cc48.rs",
+   "entry": "fn_0829cc48",
+   "audited_span_S": 124,
+   "census_span": 72,
+   "gap_G": 80,
+   "overshoot": 44,
+   "victims": [
+    "0x829cc98"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [106]",
+    "overshoot 44"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    106
+   ],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x829cfa8",
+   "source": "src/rust/buffer_append_trailer_fields__0829cfa8.rs",
+   "entry": "buffer_append_trailer_fields__0829cfa8",
+   "audited_span_S": 82,
+   "census_span": 64,
+   "gap_G": 64,
+   "overshoot": 18,
+   "victims": [
+    "0x829cfe8"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[66]); overshoot 18<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    66
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x829d42c",
+   "source": "src/rust/fn_0829d42c.rs",
+   "entry": "fn_0829d42c",
+   "audited_span_S": 122,
+   "census_span": 108,
+   "gap_G": 116,
+   "overshoot": 6,
+   "victims": [
+    "0x829d4a0"
+   ],
+   "class": "TRUNCATE",
+   "reasons": [],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x829fe1c",
+   "source": "src/rust/fn_0829fe1c.rs",
+   "entry": "fn_0829fe1c",
+   "audited_span_S": 112,
+   "census_span": 64,
+   "gap_G": 76,
+   "overshoot": 36,
+   "victims": [
+    "0x829fe68"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [88, 100]",
+    "overshoot 36"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    88,
+    100
+   ],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82a026c",
+   "source": "src/rust/fn_082a026c.rs",
+   "entry": "fn_082a026c",
+   "audited_span_S": 140,
+   "census_span": 92,
+   "gap_G": 96,
+   "overshoot": 44,
+   "victims": [
+    "0x82a02cc"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [98, 110, 122]",
+    "overshoot 44"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    98,
+    110,
+    122
+   ],
+   "relocations_total": 6,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82a0c48",
+   "source": "src/rust/fn_082a0c48.rs",
+   "entry": "fn_082a0c48",
+   "audited_span_S": 64,
+   "census_span": 50,
+   "gap_G": 50,
+   "overshoot": 14,
+   "victims": [
+    "0x82a0c7a"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 14<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82a0d20",
+   "source": "src/rust/fn_082a0d20.rs",
+   "entry": "fn_082a0d20",
+   "audited_span_S": 204,
+   "census_span": 142,
+   "gap_G": 156,
+   "overshoot": 48,
+   "victims": [
+    "0x82a0dbc",
+    "0x82a0de4"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (152, 'add.w', 'r6, r1, #105\\t@ 0x69', False)",
+    "relocs >=G [170, 182, 194]",
+    "overshoot 48"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    170,
+    182,
+    194
+   ],
+   "relocations_total": 10,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82a0fe0",
+   "source": "src/rust/fn_082a0fe0.rs",
+   "entry": "fn_082a0fe0",
+   "audited_span_S": 114,
+   "census_span": 80,
+   "gap_G": 80,
+   "overshoot": 34,
+   "victims": [
+    "0x82a1030"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (76, 'and.w', 'r3, r0, #1', False)",
+    "relocs >=G [90, 108]",
+    "overshoot 34"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    90,
+    108
+   ],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82a2608",
+   "source": "src/rust/copy_header_and_forward__082a2608.rs",
+   "entry": "copy_header_and_forward__082a2608",
+   "audited_span_S": 82,
+   "census_span": 54,
+   "gap_G": 64,
+   "overshoot": 18,
+   "victims": [
+    "0x82a2648"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=True, head->tail=[], lit=[], selfref=[], reloc_ge=[70]); overshoot 18<=24"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    70
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82a32d0",
+   "source": "src/rust/fn_082a32d0.rs",
+   "entry": "fn_082a32d0",
+   "audited_span_S": 86,
+   "census_span": 80,
+   "gap_G": 84,
+   "overshoot": 2,
+   "victims": [
+    "0x82a3324"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 2<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 0,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82a56b0",
+   "source": "src/rust/fn_082a56b0.rs",
+   "entry": "fn_082a56b0",
+   "audited_span_S": 76,
+   "census_span": 48,
+   "gap_G": 52,
+   "overshoot": 24,
+   "victims": [
+    "0x82a56e4"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=True, head->tail=[], lit=[], selfref=[], reloc_ge=[60]); overshoot 24<=24"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    60
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82a5ab0",
+   "source": "src/rust/fn_082a5ab0.rs",
+   "entry": "fn_082a5ab0",
+   "audited_span_S": 92,
+   "census_span": 64,
+   "gap_G": 68,
+   "overshoot": 24,
+   "victims": [
+    "0x82a5af4"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[78]); overshoot 24<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    78
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82a5d48",
+   "source": "src/rust/fn_082a5d48.rs",
+   "entry": "fn_082a5d48",
+   "audited_span_S": 134,
+   "census_span": 96,
+   "gap_G": 100,
+   "overshoot": 34,
+   "victims": [
+    "0x82a5dac"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [104]",
+    "overshoot 34"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    104
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82a60ea",
+   "source": "src/rust/fn_082a60ea.rs",
+   "entry": "fn_082a60ea",
+   "audited_span_S": 72,
+   "census_span": 46,
+   "gap_G": 46,
+   "overshoot": 26,
+   "victims": [
+    "0x82a6118"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [56]",
+    "overshoot 26"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    56
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82a6a00",
+   "source": "src/rust/fn_082a6a00.rs",
+   "entry": "fn_082a6a00",
+   "audited_span_S": 86,
+   "census_span": 52,
+   "gap_G": 56,
+   "overshoot": 30,
+   "victims": [
+    "0x82a6a38"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [58, 70]",
+    "overshoot 30"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    58,
+    70
+   ],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82a6a94",
+   "source": "src/rust/fn_082a6a94.rs",
+   "entry": "fn_082a6a94",
+   "audited_span_S": 98,
+   "census_span": 70,
+   "gap_G": 76,
+   "overshoot": 22,
+   "victims": [
+    "0x82a6ae0"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[82]); overshoot 22<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    82
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82a6ea4",
+   "source": "src/rust/fn_082a6ea4.rs",
+   "entry": "fn_082a6ea4",
+   "audited_span_S": 90,
+   "census_span": 52,
+   "gap_G": 56,
+   "overshoot": 34,
+   "victims": [
+    "0x82a6edc"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (52, 'bl', '0 <ext_08309de0>', False)",
+    "relocs >=G [64, 76]",
+    "overshoot 34"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    64,
+    76
+   ],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82abf16",
+   "source": "src/rust/fn_082abf16.rs",
+   "entry": "fn_082abf16",
+   "audited_span_S": 66,
+   "census_span": 54,
+   "gap_G": 54,
+   "overshoot": 12,
+   "victims": [
+    "0x82abf4c"
+   ],
+   "class": "TRUNCATE",
+   "reasons": [],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82afc58",
+   "source": "src/rust/fn_082afc58.rs",
+   "entry": "fn_082afc58",
+   "audited_span_S": 182,
+   "census_span": 112,
+   "gap_G": 152,
+   "overshoot": 30,
+   "victims": [
+    "0x82afcf0"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "overshoot 30"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 6,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82b0c40",
+   "source": "src/rust/fn_082b0c40.rs",
+   "entry": "fn_082b0c40",
+   "audited_span_S": 226,
+   "census_span": 138,
+   "gap_G": 144,
+   "overshoot": 82,
+   "victims": [
+    "0x82b0cd0"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [144, 170, 184, 196]",
+    "overshoot 82"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    144,
+    170,
+    184,
+    196
+   ],
+   "relocations_total": 9,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82b109c",
+   "source": "src/rust/state_byte_transition__082b109c.rs",
+   "entry": "state_byte_transition__082b109c",
+   "audited_span_S": 104,
+   "census_span": 86,
+   "gap_G": 100,
+   "overshoot": 4,
+   "victims": [
+    "0x82b1100"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 4<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82b17f0",
+   "source": "src/rust/set_global_byte_low_bits__082b17f0.rs",
+   "entry": "set_global_byte_low_bits__082b17f0",
+   "audited_span_S": 50,
+   "census_span": 40,
+   "gap_G": 48,
+   "overshoot": 2,
+   "victims": [
+    "0x82b1820"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 2<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 1,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82b2024",
+   "source": "src/rust/build_and_send_message__082b2024.rs",
+   "entry": "build_and_send_message__082b2024",
+   "audited_span_S": 122,
+   "census_span": 84,
+   "gap_G": 88,
+   "overshoot": 34,
+   "victims": [
+    "0x82b207c"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [94, 106]",
+    "overshoot 34"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    94,
+    106
+   ],
+   "relocations_total": 5,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82b4a98",
+   "source": "src/rust/get_buffer_fill_tail_fields__082b4a98.rs",
+   "entry": "get_buffer_fill_tail_fields__082b4a98",
+   "audited_span_S": 60,
+   "census_span": 56,
+   "gap_G": 56,
+   "overshoot": 4,
+   "victims": [
+    "0x82b4ad0"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 4<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82b7c4c",
+   "source": "src/rust/record_field_product_sum__082b7c4c.rs",
+   "entry": "record_field_product_sum__082b7c4c",
+   "audited_span_S": 52,
+   "census_span": 42,
+   "gap_G": 42,
+   "overshoot": 10,
+   "victims": [
+    "0x82b7c76"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 10<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 0,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82b8adc",
+   "source": "src/rust/fn_082b8adc.rs",
+   "entry": "fn_082b8adc",
+   "audited_span_S": 304,
+   "census_span": 216,
+   "gap_G": 228,
+   "overshoot": 76,
+   "victims": [
+    "0x82b8bc0"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [258, 288]",
+    "overshoot 76"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    258,
+    288
+   ],
+   "relocations_total": 9,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82b99c8",
+   "source": "src/rust/fn_082b99c8.rs",
+   "entry": "fn_082b99c8",
+   "audited_span_S": 198,
+   "census_span": 178,
+   "gap_G": 192,
+   "overshoot": 6,
+   "victims": [
+    "0x82b9a88"
+   ],
+   "class": "TRUNCATE",
+   "reasons": [],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82ba988",
+   "source": "src/rust/fn_082ba988.rs",
+   "entry": "fn_082ba988",
+   "audited_span_S": 88,
+   "census_span": 78,
+   "gap_G": 84,
+   "overshoot": 4,
+   "victims": [
+    "0x82ba9dc"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 4<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 0,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82c0948",
+   "source": "src/rust/apply_base_record_bitmask__082c0948.rs",
+   "entry": "apply_base_record_bitmask__082c0948",
+   "audited_span_S": 208,
+   "census_span": 184,
+   "gap_G": 188,
+   "overshoot": 20,
+   "victims": [
+    "0x82c0a04"
+   ],
+   "class": "TRUNCATE",
+   "reasons": [],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 0,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82c2154",
+   "source": "src/rust/state_transition__082c2154.rs",
+   "entry": "state_transition__082c2154",
+   "audited_span_S": 224,
+   "census_span": 188,
+   "gap_G": 204,
+   "overshoot": 20,
+   "victims": [
+    "0x82c2220"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=True, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 20<=24"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 7,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82c3820",
+   "source": "src/rust/fn_082c3820.rs",
+   "entry": "fn_082c3820",
+   "audited_span_S": 106,
+   "census_span": 60,
+   "gap_G": 64,
+   "overshoot": 42,
+   "victims": [
+    "0x82c3860"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (60, 'bl', '0 <ext_082c376c>', False)",
+    "relocs >=G [80, 94]",
+    "overshoot 42"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    80,
+    94
+   ],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82cacec",
+   "source": "src/rust/state_byte_transition__082cacec.rs",
+   "entry": "state_byte_transition__082cacec",
+   "audited_span_S": 94,
+   "census_span": 78,
+   "gap_G": 92,
+   "overshoot": 2,
+   "victims": [
+    "0x82cad48"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 2<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82cc010",
+   "source": "src/rust/fn_082cc010.rs",
+   "entry": "fn_082cc010",
+   "audited_span_S": 50,
+   "census_span": 40,
+   "gap_G": 40,
+   "overshoot": 10,
+   "victims": [
+    "0x82cc038"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 10<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 0,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82ce82c",
+   "source": "src/rust/fn_082ce82c.rs",
+   "entry": "fn_082ce82c",
+   "audited_span_S": 288,
+   "census_span": 202,
+   "gap_G": 220,
+   "overshoot": 68,
+   "victims": [
+    "0x82ce908"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [226, 242, 274]",
+    "overshoot 68"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    226,
+    242,
+    274
+   ],
+   "relocations_total": 12,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82cf578",
+   "source": "src/rust/build_record__082cf578.rs",
+   "entry": "build_record__082cf578",
+   "audited_span_S": 88,
+   "census_span": 68,
+   "gap_G": 68,
+   "overshoot": 20,
+   "victims": [
+    "0x82cf5bc"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=True, head->tail=[], lit=[], selfref=[], reloc_ge=[70]); overshoot 20<=24"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    70
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82d09dc",
+   "source": "src/rust/fn_082d09dc.rs",
+   "entry": "fn_082d09dc",
+   "audited_span_S": 170,
+   "census_span": 100,
+   "gap_G": 116,
+   "overshoot": 54,
+   "victims": [
+    "0x82d0a50"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [128, 140, 166]",
+    "overshoot 54"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    128,
+    140,
+    166
+   ],
+   "relocations_total": 6,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82d0d90",
+   "source": "src/rust/fn_082d0d90.rs",
+   "entry": "fn_082d0d90",
+   "audited_span_S": 198,
+   "census_span": 138,
+   "gap_G": 152,
+   "overshoot": 46,
+   "victims": [
+    "0x82d0e28",
+    "0x82d0e36"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [172, 186]",
+    "overshoot 46"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    172,
+    186
+   ],
+   "relocations_total": 5,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82d17e0",
+   "source": "src/rust/claim_object_init_fields__082d17e0.rs",
+   "entry": "claim_object_init_fields__082d17e0",
+   "audited_span_S": 150,
+   "census_span": 82,
+   "gap_G": 136,
+   "overshoot": 14,
+   "victims": [
+    "0x82d1868",
+    "0x82d1874"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 14<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 5,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82d1e44",
+   "source": "src/rust/fn_082d1e44.rs",
+   "entry": "fn_082d1e44",
+   "audited_span_S": 152,
+   "census_span": 132,
+   "gap_G": 136,
+   "overshoot": 16,
+   "victims": [
+    "0x82d1ecc"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[142]); overshoot 16<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    142
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82d2250",
+   "source": "src/rust/fn_082d2250.rs",
+   "entry": "fn_082d2250",
+   "audited_span_S": 150,
+   "census_span": 78,
+   "gap_G": 88,
+   "overshoot": 62,
+   "victims": [
+    "0x82d22a8"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [94, 114, 126, 138]",
+    "overshoot 62"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    94,
+    114,
+    126,
+    138
+   ],
+   "relocations_total": 8,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82d4a34",
+   "source": "src/rust/fn_082d4a34.rs",
+   "entry": "fn_082d4a34",
+   "audited_span_S": 98,
+   "census_span": 86,
+   "gap_G": 88,
+   "overshoot": 10,
+   "victims": [
+    "0x82d4a8c"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 10<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82d52e8",
+   "source": "src/rust/fn_082d52e8.rs",
+   "entry": "fn_082d52e8",
+   "audited_span_S": 78,
+   "census_span": 46,
+   "gap_G": 60,
+   "overshoot": 18,
+   "victims": [
+    "0x82d5324"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 18<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 1,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82d591c",
+   "source": "src/rust/clamp_value__082d591c.rs",
+   "entry": "clamp_value__082d591c",
+   "audited_span_S": 70,
+   "census_span": 60,
+   "gap_G": 68,
+   "overshoot": 2,
+   "victims": [
+    "0x82d5960"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=True, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 2<=24"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 1,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82d5f30",
+   "source": "src/rust/fn_082d5f30.rs",
+   "entry": "fn_082d5f30",
+   "audited_span_S": 142,
+   "census_span": 88,
+   "gap_G": 96,
+   "overshoot": 46,
+   "victims": [
+    "0x82d5f90"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [104, 118, 130]",
+    "overshoot 46"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    104,
+    118,
+    130
+   ],
+   "relocations_total": 5,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82ddb98",
+   "source": "src/rust/enable_six_hw_channels__082ddb98.rs",
+   "entry": "enable_six_hw_channels__082ddb98",
+   "audited_span_S": 62,
+   "census_span": 40,
+   "gap_G": 44,
+   "overshoot": 18,
+   "victims": [
+    "0x82ddbc4"
+   ],
+   "class": "TRUNCATE",
+   "reasons": [],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82de130",
+   "source": "src/rust/fn_082de130.rs",
+   "entry": "fn_082de130",
+   "audited_span_S": 66,
+   "census_span": 52,
+   "gap_G": 60,
+   "overshoot": 6,
+   "victims": [
+    "0x82de16c"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=True, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 6<=24"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 0,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82de568",
+   "source": "src/rust/fn_082de568.rs",
+   "entry": "fn_082de568",
+   "audited_span_S": 150,
+   "census_span": 114,
+   "gap_G": 128,
+   "overshoot": 22,
+   "victims": [
+    "0x82de5e8"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 22<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 1,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82de898",
+   "source": "src/rust/fn_082de898.rs",
+   "entry": "fn_082de898",
+   "audited_span_S": 426,
+   "census_span": 314,
+   "gap_G": 332,
+   "overshoot": 94,
+   "victims": [
+    "0x82de9e4"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [388, 406]",
+    "overshoot 94"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    388,
+    406
+   ],
+   "relocations_total": 6,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82e5cb0",
+   "source": "src/rust/fn_082e5cb0.rs",
+   "entry": "fn_082e5cb0",
+   "audited_span_S": 354,
+   "census_span": 268,
+   "gap_G": 280,
+   "overshoot": 74,
+   "victims": [
+    "0x82e5dc8"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (276, 'movt', 'r0, #45057\\t@ 0xb001', False)",
+    "relocs >=G [298]",
+    "overshoot 74"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    298
+   ],
+   "relocations_total": 9,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82e5e74",
+   "source": "src/rust/fn_082e5e74.rs",
+   "entry": "fn_082e5e74",
+   "audited_span_S": 136,
+   "census_span": 120,
+   "gap_G": 124,
+   "overshoot": 12,
+   "victims": [
+    "0x82e5ef0"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 12<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 0,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82e6840",
+   "source": "src/rust/fn_082e6840.rs",
+   "entry": "fn_082e6840",
+   "audited_span_S": 78,
+   "census_span": 54,
+   "gap_G": 54,
+   "overshoot": 24,
+   "victims": [
+    "0x82e6876"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 24<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 0,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82f7d78",
+   "source": "src/rust/fn_082f7d78.rs",
+   "entry": "fn_082f7d78",
+   "audited_span_S": 112,
+   "census_span": 54,
+   "gap_G": 60,
+   "overshoot": 52,
+   "victims": [
+    "0x82f7db4"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [60, 74, 94]",
+    "overshoot 52"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    60,
+    74,
+    94
+   ],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82f7fec",
+   "source": "src/rust/fn_082f7fec.rs",
+   "entry": "fn_082f7fec",
+   "audited_span_S": 220,
+   "census_span": 152,
+   "gap_G": 160,
+   "overshoot": 60,
+   "victims": [
+    "0x82f808c",
+    "0x82f80b8"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [162]",
+    "overshoot 60"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    162
+   ],
+   "relocations_total": 6,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x82fcedc",
+   "source": "src/rust/alloc_five_word_table_slot__082fcedc.rs",
+   "entry": "alloc_five_word_table_slot__082fcedc",
+   "audited_span_S": 96,
+   "census_span": 70,
+   "gap_G": 76,
+   "overshoot": 20,
+   "victims": [
+    "0x82fcf28"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[84]); overshoot 20<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    84
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8339684",
+   "source": "src/rust/read_field_by_index__08339684.rs",
+   "entry": "read_field_by_index__08339684",
+   "audited_span_S": 370,
+   "census_span": 266,
+   "gap_G": 280,
+   "overshoot": 90,
+   "victims": [
+    "0x833979c"
+   ],
+   "class": "TRUNCATE",
+   "reasons": [],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 0,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x833a06c",
+   "source": "src/rust/fn_0833a06c.rs",
+   "entry": "fn_0833a06c",
+   "audited_span_S": 248,
+   "census_span": 156,
+   "gap_G": 176,
+   "overshoot": 72,
+   "victims": [
+    "0x833a11c"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [176, 204, 234]",
+    "overshoot 72"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    176,
+    204,
+    234
+   ],
+   "relocations_total": 6,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x833cfc4",
+   "source": "src/rust/fn_0833cfc4.rs",
+   "entry": "fn_0833cfc4",
+   "audited_span_S": 120,
+   "census_span": 92,
+   "gap_G": 92,
+   "overshoot": 28,
+   "victims": [
+    "0x833d020"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [92]",
+    "overshoot 28"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    92
+   ],
+   "relocations_total": 1,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x833d9ee",
+   "source": "src/rust/fn_0833d9ee.rs",
+   "entry": "fn_0833d9ee",
+   "audited_span_S": 64,
+   "census_span": 46,
+   "gap_G": 46,
+   "overshoot": 18,
+   "victims": [
+    "0x833da1c"
+   ],
+   "class": "TRUNCATE",
+   "reasons": [],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 0,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x833e464",
+   "source": "src/rust/fn_0833e464.rs",
+   "entry": "fn_0833e464",
+   "audited_span_S": 66,
+   "census_span": 44,
+   "gap_G": 48,
+   "overshoot": 18,
+   "victims": [
+    "0x833e494"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[52]); overshoot 18<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    52
+   ],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x833fa28",
+   "source": "src/rust/fn_0833fa28.rs",
+   "entry": "fn_0833fa28",
+   "audited_span_S": 58,
+   "census_span": 44,
+   "gap_G": 56,
+   "overshoot": 2,
+   "victims": [
+    "0x833fa60"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 2<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 1,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x834615c",
+   "source": "src/rust/stage_frame_copy__0834615c.rs",
+   "entry": "stage_frame_copy__0834615c",
+   "audited_span_S": 84,
+   "census_span": 58,
+   "gap_G": 60,
+   "overshoot": 24,
+   "victims": [
+    "0x8346198"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[72]); overshoot 24<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    72
+   ],
+   "relocations_total": 1,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8346874",
+   "source": "src/rust/fn_08346874.rs",
+   "entry": "fn_08346874",
+   "audited_span_S": 214,
+   "census_span": 112,
+   "gap_G": 136,
+   "overshoot": 78,
+   "victims": [
+    "0x83468fc"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [152, 200]",
+    "overshoot 78"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    152,
+    200
+   ],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8346e0c",
+   "source": "src/rust/link_node_and_count__08346e0c.rs",
+   "entry": "link_node_and_count__08346e0c",
+   "audited_span_S": 124,
+   "census_span": 100,
+   "gap_G": 104,
+   "overshoot": 20,
+   "victims": [
+    "0x8346e74"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=True, head->tail=[], lit=[], selfref=[], reloc_ge=[104]); overshoot 20<=24"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    104
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x83484c0",
+   "source": "src/rust/fn_083484c0.rs",
+   "entry": "fn_083484c0",
+   "audited_span_S": 134,
+   "census_span": 100,
+   "gap_G": 116,
+   "overshoot": 18,
+   "victims": [
+    "0x8348534",
+    "0x8348542"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=True, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 18<=24"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x834ae68",
+   "source": "src/rust/fn_0834ae68.rs",
+   "entry": "fn_0834ae68",
+   "audited_span_S": 98,
+   "census_span": 54,
+   "gap_G": 60,
+   "overshoot": 38,
+   "victims": [
+    "0x834aea4"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (56, 'add.w', 'r1, r6, #1000\\t@ 0x3e8', False)",
+    "relocs >=G [64]",
+    "overshoot 38"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    64
+   ],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x834b6d0",
+   "source": "src/rust/fn_0834b6d0.rs",
+   "entry": "fn_0834b6d0",
+   "audited_span_S": 62,
+   "census_span": 42,
+   "gap_G": 44,
+   "overshoot": 18,
+   "victims": [
+    "0x834b6fc"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 18<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x83536a4",
+   "source": "src/rust/fn_083536a4.rs",
+   "entry": "fn_083536a4",
+   "audited_span_S": 378,
+   "census_span": 266,
+   "gap_G": 312,
+   "overshoot": 66,
+   "victims": [
+    "0x83537dc"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [350]",
+    "overshoot 66"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    350
+   ],
+   "relocations_total": 6,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8355214",
+   "source": "src/rust/fn_08355214.rs",
+   "entry": "fn_08355214",
+   "audited_span_S": 166,
+   "census_span": 106,
+   "gap_G": 124,
+   "overshoot": 42,
+   "victims": [
+    "0x8355290"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "overshoot 42"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x83555cc",
+   "source": "src/rust/fn_083555cc.rs",
+   "entry": "fn_083555cc",
+   "audited_span_S": 154,
+   "census_span": 96,
+   "gap_G": 116,
+   "overshoot": 38,
+   "victims": [
+    "0x8355640"
+   ],
+   "class": "TRUNCATE",
+   "reasons": [],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8358b58",
+   "source": "src/rust/fn_08358b58.rs",
+   "entry": "fn_08358b58",
+   "audited_span_S": 64,
+   "census_span": 42,
+   "gap_G": 62,
+   "overshoot": 2,
+   "victims": [
+    "0x8358b96"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=True, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 2<=24"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8359d14",
+   "source": "src/rust/fn_08359d14.rs",
+   "entry": "fn_08359d14",
+   "audited_span_S": 68,
+   "census_span": 40,
+   "gap_G": 48,
+   "overshoot": 20,
+   "victims": [
+    "0x8359d44"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[52]); overshoot 20<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    52
+   ],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x835c4fc",
+   "source": "src/rust/fn_0835c4fc.rs",
+   "entry": "fn_0835c4fc",
+   "audited_span_S": 92,
+   "census_span": 40,
+   "gap_G": 56,
+   "overshoot": 36,
+   "victims": [
+    "0x835c534"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (52, 'movt', 'r1, #1026\\t@ 0x402', False)",
+    "overshoot 36"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x835e2b0",
+   "source": "src/rust/init_chain__0835e2b0.rs",
+   "entry": "init_chain__0835e2b0",
+   "audited_span_S": 114,
+   "census_span": 50,
+   "gap_G": 56,
+   "overshoot": 58,
+   "victims": [
+    "0x835e2e8"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [64, 74, 84, 94]",
+    "overshoot 58"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    64,
+    74,
+    84,
+    94
+   ],
+   "relocations_total": 9,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x835e978",
+   "source": "src/rust/hw_timestamp_read_add__0835e978.rs",
+   "entry": "hw_timestamp_read_add__0835e978",
+   "audited_span_S": 74,
+   "census_span": 60,
+   "gap_G": 64,
+   "overshoot": 10,
+   "victims": [
+    "0x835e9b8"
+   ],
+   "class": "TRUNCATE",
+   "reasons": [],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 0,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x835ea44",
+   "source": "src/rust/timestamp_pair_difference__0835ea44.rs",
+   "entry": "timestamp_pair_difference__0835ea44",
+   "audited_span_S": 100,
+   "census_span": 60,
+   "gap_G": 64,
+   "overshoot": 36,
+   "victims": [
+    "0x835ea84",
+    "0x835ea9c"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "fallthrough into G from (60, 'add.w', 'r4, ip, r0', False)",
+    "overshoot 36"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 0,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x835ead4",
+   "source": "src/rust/hw_field_table_select__0835ead4.rs",
+   "entry": "hw_field_table_select__0835ead4",
+   "audited_span_S": 74,
+   "census_span": 56,
+   "gap_G": 72,
+   "overshoot": 2,
+   "victims": [
+    "0x835eb1c"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 2<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 1,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8361334",
+   "source": "src/rust/fn_08361334.rs",
+   "entry": "fn_08361334",
+   "audited_span_S": 196,
+   "census_span": 148,
+   "gap_G": 160,
+   "overshoot": 36,
+   "victims": [
+    "0x83613d4"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "overshoot 36"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 4,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8361ab4",
+   "source": "src/rust/fn_08361ab4.rs",
+   "entry": "fn_08361ab4",
+   "audited_span_S": 190,
+   "census_span": 152,
+   "gap_G": 156,
+   "overshoot": 34,
+   "victims": [
+    "0x8361b50"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [158]",
+    "overshoot 34"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    158
+   ],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x836258c",
+   "source": "src/rust/fn_0836258c.rs",
+   "entry": "fn_0836258c",
+   "audited_span_S": 92,
+   "census_span": 56,
+   "gap_G": 60,
+   "overshoot": 32,
+   "victims": [
+    "0x83625c8"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "overshoot 32"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 2,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8362708",
+   "source": "src/rust/fn_08362708.rs",
+   "entry": "fn_08362708",
+   "audited_span_S": 132,
+   "census_span": 66,
+   "gap_G": 72,
+   "overshoot": 60,
+   "victims": [
+    "0x8362750"
+   ],
+   "class": "RESIDUE",
+   "reasons": [
+    "relocs >=G [72, 88, 104, 118]",
+    "overshoot 60"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    72,
+    88,
+    104,
+    118
+   ],
+   "relocations_total": 5,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8363000",
+   "source": "src/rust/copy_record_fields__08363000.rs",
+   "entry": "copy_record_fields__08363000",
+   "audited_span_S": 258,
+   "census_span": 228,
+   "gap_G": 236,
+   "overshoot": 22,
+   "victims": [
+    "0x83630ec"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=True, head->tail=[], lit=[], selfref=[], reloc_ge=[254]); overshoot 22<=24"
+   ],
+   "fallthrough_into_G": true,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [
+    254
+   ],
+   "relocations_total": 6,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x836341c",
+   "source": "src/rust/fn_0836341c.rs",
+   "entry": "fn_0836341c",
+   "audited_span_S": 394,
+   "census_span": 370,
+   "gap_G": 388,
+   "overshoot": 6,
+   "victims": [
+    "0x83635a0"
+   ],
+   "class": "TRUNCATE",
+   "reasons": [],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": true,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 0,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x836382c",
+   "source": "src/rust/fn_0836382c.rs",
+   "entry": "fn_0836382c",
+   "audited_span_S": 186,
+   "census_span": 170,
+   "gap_G": 176,
+   "overshoot": 10,
+   "victims": [
+    "0x83638dc"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 10<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 0,
+   "branch_tail_internal_count": 0
+  },
+  {
+   "addr": "0x8364e20",
+   "source": "src/rust/get_record_init_fields__08364e20.rs",
+   "entry": "get_record_init_fields__08364e20",
+   "audited_span_S": 74,
+   "census_span": 56,
+   "gap_G": 56,
+   "overshoot": 18,
+   "victims": [
+    "0x8364e58"
+   ],
+   "class": "SHRINK",
+   "reasons": [
+    "not truncate-clean (fallthrough=False, head->tail=[], lit=[], selfref=[], reloc_ge=[]); overshoot 18<=24"
+   ],
+   "fallthrough_into_G": false,
+   "G_is_insn_boundary": false,
+   "branch_head_into_tail_open": [],
+   "branch_head_to_G": [],
+   "literal_loads_head_ge_G": [],
+   "selfref_literals_head": [],
+   "relocations_ge_G": [],
+   "relocations_total": 3,
+   "branch_tail_internal_count": 0
+  }
+ ]
+}
