@@ -211,7 +211,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
       {
         title: "From v1.8.0, and confirmed on real earbuds with it",
         items: [
-          "On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality, and dictation with the keyboard works.",
+          "On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality. Dictation with the keyboard works in short pieces: after about 12 seconds it stops writing (#135).",
           "The volume of an Apple TV follows its remote and your swipes, and stays.",
         ],
       },
@@ -266,7 +266,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
       {
         title: "From v1.8.0, and confirmed on real earbuds with it",
         items: [
-          "On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality, and dictation with the keyboard works.",
+          "On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality. Dictation with the keyboard works in short pieces: after about 12 seconds it stops writing (#135).",
           "The volume of an Apple TV follows its remote and your swipes, and stays.",
         ],
       },
@@ -318,7 +318,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
       {
         title: "From v1.8.0, and confirmed on real earbuds with it",
         items: [
-          "On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality, and dictation with the keyboard works.",
+          "On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality. Dictation with the keyboard works in short pieces: after about 12 seconds it stops writing (#135).",
           "The volume of an Apple TV follows its remote and your swipes, and stays.",
         ],
       },
@@ -402,7 +402,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
       "ULTRA v1.8.0 for Pro 2 V5.3 TB (S705): everything in v1.7.0, plus recording and dictation on the iPhone, and an Apple TV can control the volume. Three owners run this code, and two of them installed this very file. Sounds and noise cancelling are the same as in v1.7.0. Flashing resets the earbuds' name and settings to defaults; pairing stays. If recording or dictation doesn't work afterwards, forget the earbuds on the iPhone and pair them again. v1.7.0 stays in the catalog if you want to go back.",
     features: [
       "Voice Memos, Notes and Messages on the iPhone record from the first second",
-      "Dictation with the iPhone's keyboard works",
+      "Dictation with the iPhone's keyboard works, for about 12 seconds at a time",
       "The volume of an Apple TV follows its remote and your swipes, and stays",
       "Everything in ULTRA v1.7.0: iCloud Connect, popup, quieter chimes, volume ticks",
     ],
@@ -411,7 +411,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
         title: "New since v1.7.0, and confirmed on real earbuds",
         items: [
           "Recording on the iPhone: Messages, Voice Memos and Notes record from the first second, in call quality. With v1.7.0, Voice Memos recorded nothing and Messages only started after 5 seconds.",
-          "Dictation with the iPhone's keyboard works, for two owners after they had forgotten the earbuds on the iPhone and paired them again. With v1.7.0, no text appeared.",
+          "Dictation with the iPhone's keyboard works, for two owners after they had forgotten the earbuds on the iPhone and paired them again. With v1.7.0, no text appeared. It only works in short pieces, though: after about 12 seconds it stops writing, for both of them. For longer texts, put both earbuds in the case and use the iPhone's own microphone (#135).",
           "Recording on a Mac: Voice Memos and Notes can record. For the one owner who tried it, that only worked every time after forgetting the earbuds on the Mac and pairing them again. Messages on a Mac still doesn't record.",
           "Apple TV: the volume follows the remote and your swipes, and it stays. With v1.7.0 an Apple TV always played at full volume. If you put one earbud in the case, the other one plays on, just as loud.",
           "Conversation Awareness: if you change it on the iPhone, Studio shows it.",
@@ -428,6 +428,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
         title: "Good to know",
         items: [
           "If recording or dictation fails after the update, forget the earbuds on that device and pair them again.",
+          "Dictation and Siri on the iPhone can also stop while a second device is connected. If that happens, put both earbuds in the case for a few seconds (#118).",
           "An Apple TV starts at about half volume while the earbuds don't know its level yet, also after a night in the case.",
           "The earbuds hold three devices at the same time. When a fourth one connects, they disconnect another, often the Apple TV. It is the same with the official firmware.",
         ],
