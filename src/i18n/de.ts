@@ -1481,7 +1481,7 @@ export const DE: Dictionary = {
   "controls2.hrTransStrengthHelp": "Wirkt, solange Transparenz an ist.",
   "controls2.popup.help": "Zeigt das Pop-up, wenn du das Case nah am iPhone öffnest.",
   "controls2.siri.drops":
-    "Die Kopfhörer hören auf „Hey Siri“. Nach dem Umschalten kann die Verbindung für ein paar Sekunden abreißen.",
+    "Die Kopfhörer hören auf „Hey Siri“. Nach dem Umschalten kann die Verbindung kurz abreißen.",
   "controls2.popup.look": "Ansehen, wie es aussieht",
   "controls2.popup.previewOn": "Das zeigt ein iPhone in der Nähe, wenn du das Case öffnest.",
   "controls2.popup.previewOff":
