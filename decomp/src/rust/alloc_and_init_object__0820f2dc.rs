@@ -74,11 +74,17 @@ pub extern "C" fn alloc_and_init_object__0820f2dc(
         ret = unsafe { ext_08267e20(0x06073471 + 0x51, 0x06073471, 0xE3, fwd3) };
     }
     // The C re-reads the object pointer from the
-    // out-pointer before each field write.
+    // out-pointer before each field write, and stores
+    // the five table entries as sequential statements
+    // (Task NB-S3: the staged array + indexed loop form
+    // cost +39 insns/case against this shape — the
+    // array was built on the stack, then re-loaded per
+    // iteration under loop-counter arithmetic).
     write_u8(load_obj(out_ptr).wrapping_add(BYTE_OFF_18), 6);
-    let methods: [u32; 5] = [0x08210425, 0x08210379, 0x0820FC81, 0x0820FE65, 0x0820EED1];
-    for (i, m) in methods.iter().enumerate() {
-        write_u32(load_obj(out_ptr).wrapping_add(TABLE_OFF_32 + 4 * (i as u32)), *m);
-    }
+    write_u32(load_obj(out_ptr).wrapping_add(TABLE_OFF_32), 0x08210425);
+    write_u32(load_obj(out_ptr).wrapping_add(TABLE_OFF_32 + 4), 0x08210379);
+    write_u32(load_obj(out_ptr).wrapping_add(TABLE_OFF_32 + 8), 0x0820FC81);
+    write_u32(load_obj(out_ptr).wrapping_add(TABLE_OFF_32 + 12), 0x0820FE65);
+    write_u32(load_obj(out_ptr).wrapping_add(TABLE_OFF_32 + 16), 0x0820EED1);
     ret
 }

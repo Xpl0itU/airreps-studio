@@ -26,8 +26,7 @@ extern "C" {
 /// at entry + 164.
 const TABLE: u32 = 0x14232D58;
 const STRIDE: u32 = 0xAC;
-/// Entries scanned.
-const ENTRY_COUNT: u32 = 4;
+/// Entries scanned: four, unrolled in the body.
 /// The key word's offset within an entry; the flag
 /// byte is at +0, the reinitialised field at +4.
 const KEY_OFF_164: u32 = 164;
@@ -56,16 +55,34 @@ fn write_u32(addr: u32, value: u32) {
 #[no_mangle]
 pub extern "C" fn find_table_entry__08210a60(key: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
     unsafe { ext_08309260(0x08339484, 0x060752C2, 1, key) };
-    for i in 0..ENTRY_COUNT {
-        let off = STRIDE * i;
-        let entry = TABLE + off;
-        let found = read_u32(entry + KEY_OFF_164);
-        if found == key {
-            write_u8(entry, 0);
-            let result = unsafe { ext_0820e48e(entry + FIELD_OFF_4, 0, 0xA0, off + 4) };
-            write_u32(entry + KEY_OFF_164, 0);
-            return result;
-        }
+    // Task NB-S3: the four probes unrolled to the C's
+    // sequential-probe shape (the MO 0x082131d4 repair,
+    // same class). The loop form paid counter
+    // arithmetic plus loop overhead per probe, where
+    // GCC unrolls the C's fixed-trip scan outright.
+    if read_u32(TABLE + KEY_OFF_164) == key {
+        write_u8(TABLE, 0);
+        let result = unsafe { ext_0820e48e(TABLE + FIELD_OFF_4, 0, 0xA0, 4) };
+        write_u32(TABLE + KEY_OFF_164, 0);
+        return result;
+    }
+    if read_u32(TABLE + STRIDE + KEY_OFF_164) == key {
+        write_u8(TABLE + STRIDE, 0);
+        let result = unsafe { ext_0820e48e(TABLE + STRIDE + FIELD_OFF_4, 0, 0xA0, STRIDE + 4) };
+        write_u32(TABLE + STRIDE + KEY_OFF_164, 0);
+        return result;
+    }
+    if read_u32(TABLE + 2 * STRIDE + KEY_OFF_164) == key {
+        write_u8(TABLE + 2 * STRIDE, 0);
+        let result = unsafe { ext_0820e48e(TABLE + 2 * STRIDE + FIELD_OFF_4, 0, 0xA0, 2 * STRIDE + 4) };
+        write_u32(TABLE + 2 * STRIDE + KEY_OFF_164, 0);
+        return result;
+    }
+    if read_u32(TABLE + 3 * STRIDE + KEY_OFF_164) == key {
+        write_u8(TABLE + 3 * STRIDE, 0);
+        let result = unsafe { ext_0820e48e(TABLE + 3 * STRIDE + FIELD_OFF_4, 0, 0xA0, 3 * STRIDE + 4) };
+        write_u32(TABLE + 3 * STRIDE + KEY_OFF_164, 0);
+        return result;
     }
     TABLE
 }

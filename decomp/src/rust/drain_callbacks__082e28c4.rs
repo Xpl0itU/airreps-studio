@@ -42,20 +42,26 @@ fn write_u32(addr: u32, value: u32) {
 
 #[no_mangle]
 pub extern "C" fn drain_callbacks__082e28c4(obj: u32, fwd1: u32, fwd2: u32, fwd3: u32) -> u32 {
-    for i in 0..3u32 {
-        let slot = obj.wrapping_add(296 + 4 * i);
-        let handler = read_u32(slot);
-        if handler == 0 {
-            if i == 2 {
-                return 0;
-            }
-            continue;
-        }
-        let result = unsafe { ext_08309150(handler, fwd1, fwd2, if i == 0 { fwd3 } else { 0 }) };
-        write_u32(slot, 0);
-        if i == 2 {
-            return result;
-        }
+    // Task NB-S3: unrolled to the C's straight-line
+    // three-slot shape. The loop form recomputed the
+    // slot address per iteration and paid loop
+    // overhead plus a wide callee-saved prologue,
+    // where the C walks the three slots in line.
+    let handler = read_u32(obj.wrapping_add(296));
+    if handler != 0 {
+        unsafe { ext_08309150(handler, fwd1, fwd2, fwd3) };
+        write_u32(obj.wrapping_add(296), 0);
     }
-    0
+    let handler = read_u32(obj.wrapping_add(300));
+    if handler != 0 {
+        unsafe { ext_08309150(handler, fwd1, fwd2, 0) };
+        write_u32(obj.wrapping_add(300), 0);
+    }
+    let handler = read_u32(obj.wrapping_add(304));
+    if handler == 0 {
+        return 0;
+    }
+    let result = unsafe { ext_08309150(handler, fwd1, fwd2, 0) };
+    write_u32(obj.wrapping_add(304), 0);
+    result
 }
