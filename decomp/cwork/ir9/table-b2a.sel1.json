@@ -1,0 +1,26 @@
+[
+ {
+  "address": "0x082aeb40",
+  "size": 50,
+  "source": "src/app/082a/index_code_table_write.c",
+  "symbol": "index_code_table_write",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij4",
+  "fp_hard": false,
+  "src_sha256": "a8e1bda8e469514ec6e00905a715a16111e8bb2e19b8e59150f2930b3eeda741",
+  "rs_symbol": "index_code_table_write"
+ },
+ {
+  "address": "0x082b5eee",
+  "size": 70,
+  "source": "src/app/082b/distribute_offsets_four_records.c",
+  "symbol": "distribute_offsets_four_records",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij2",
+  "fp_hard": false,
+  "src_sha256": "5e1f7bca8d5c75aaa64bc08e95881061448f9c7ed2e0915d5311fb082d09e14f",
+  "rs_symbol": "distribute_offsets_four_records"
+ }
+]

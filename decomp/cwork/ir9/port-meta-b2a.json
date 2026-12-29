@@ -1,0 +1,32 @@
+{
+ "0x082a6a94": {
+  "file": "fn_082a6a94.rs",
+  "symbol": "fn_082a6a94",
+  "understanding": "partial",
+  "unsafe_blocks": 3
+ },
+ "0x082a6ea4": {
+  "file": "fn_082a6ea4.rs",
+  "symbol": "fn_082a6ea4",
+  "understanding": "partial",
+  "unsafe_blocks": 4
+ },
+ "0x082aeb40": {
+  "file": "index_code_table_write.rs",
+  "symbol": "index_code_table_write",
+  "understanding": "full",
+  "unsafe_blocks": 0
+ },
+ "0x082b5eee": {
+  "file": "distribute_offsets_four_records.rs",
+  "symbol": "distribute_offsets_four_records",
+  "understanding": "full",
+  "unsafe_blocks": 0
+ },
+ "0x082b8f64": {
+  "file": "fn_082b8f64.rs",
+  "symbol": "fn_082b8f64",
+  "understanding": "partial",
+  "unsafe_blocks": 1
+ }
+}
