@@ -1,45 +1,57 @@
-//! S865 stock function at 0x0834615c — Rust port (Task IR4)
-//! of the Task IJ2 readability rewrite in
-//! `src/app/0834/app_fn_0834615c.c`. Behaviour transcribed
-//! statement by statement; proof is the fw-opt adjudication
-//! of this source through fw_opt_driver_rs.py (see
-//! RESULTS-IR4 / adjudication-ir4.json). Rewritten to
-//! idiom standard v2 under Task IV3 (scoped frame helpers
-//! with named offsets, the frame zeroing as one scoped
-//! block).
+//! S865 stock function at 0x0834615c — Rust port (Task IR4,
+//! idiom standard v2 rewrite Task IV3), corrected under
+//! Task LX (2026-12-28).
 //!
-//! Understanding: full (mechanics) — stages a copy in
-//! the frame: when the count argument exceeds 0x14 the
-//! entry value is returned untouched. Otherwise that
-//! many words are copied from the pointer held in the
-//! frame's stack-argument slot (+1024) into the frame
-//! at +920, a descriptor is built at frame + 880 (self
-//! + 8, the data pointer at +904, the byte count at
-//! +908, zero at +912), and the consumer callee runs
-//! with operation 0x11.
+//! Defect found by Task LX: the earlier port materialised
+//! the chain's 2048-byte frame model as a real local array.
+//! In that model the copy source sits in a "stack-argument
+//! slot" at frame + 1024 and the descriptor at frame + 880;
+//! on a real AAPCS stack those offsets are the function's
+//! own frame, displaced 1,048 bytes from the positions the
+//! stock code means. The stock disassembly (fv sim header)
+//! shows the true ABI: the source pointer is the
+//! stack-passed fifth argument (`ldr r4, [sp, #0x90]` after
+//! push {r4-r7,lr} / sub sp, #0x7c, i.e. [entry_sp]), and
+//! the descriptor is a 7-word struct in the outgoing stack
+//! area whose base the consumer (0x083460a8) loads from
+//! [sp_at_call]; the consumer reads the data pointer at
+//! +0x10, the byte count at +0x14 and a zero field at
+//! +0x18, and writes +8/+0xc itself. Task LO's singleton
+//! boot convicted the placed port (read of 0xffffffff at
+//! cycle 7,069,236); Task LX breakpoint evidence shows the
+//! boot calling this function periodically (count 2, real
+//! fifth argument 0x02470246) while the port read its
+//! source word as 0 from its own frame.
+//!
+//! This port uses the real ABI: the source arrives as a
+//! fifth parameter (read from [entry_sp] by the calling
+//! convention, whatever the frame layout), the staged copy
+//! and the descriptor are ordinary locals whose addresses
+//! are passed by value, and the descriptor base leaves as
+//! the consumer's fifth (stack-passed) parameter.
+//! Descriptor words 0..3 are uninitialised stack in stock
+//! and only ever written, never read, by the consumer;
+//! they are zeroed here. The staged buffer is written for
+//! exactly `count` words and the consumer reads exactly
+//! count << 2 bytes of it (the descriptor byte count), so
+//! the unwritten tail is never observed.
 
 #![no_std]
 
 extern "C" {
-    fn ext_083460a8(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_083460a8(_: u32, _: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
-// Frame offsets: the descriptor at +880, the staged
-// copy at +920, the source pointer in the
-// stack-argument slot at +1024 (the chain's frame
-// model, so the names stay mechanical).
-const DESC_OFF_880: usize = 880;
-const DESC_SELF_OFF_888: u32 = 888;
-const DESC_DATA_OFF_904: usize = 904;
-const DESC_COUNT_OFF_908: usize = 908;
-const DESC_ZERO_OFF_912: usize = 912;
-const COPY_OFF_920: usize = 920;
-const SRC_SLOT_OFF_1024: usize = 1024;
 /// Counts above this are returned untouched.
 const MAX_COUNT: u32 = 0x14;
+/// Descriptor size in words (consumer field offsets
+/// +0x10/+0x14/+0x18 are words 4/5/6).
+const DESC_WORDS: usize = 7;
+const DESC_DATA_WORD: usize = 4;
+const DESC_COUNT_WORD: usize = 5;
 
-/// Volatile word read at a raw address (the frame or
-/// the caller-supplied source, both raw).
+/// Volatile word read at a raw address (the
+/// caller-supplied source is genuinely raw memory).
 #[inline(always)]
 fn read_u32(addr: *const u32) -> u32 {
     unsafe { core::ptr::read_volatile(addr) }
@@ -52,48 +64,44 @@ fn write_u32(addr: *mut u32, value: u32) {
 }
 
 #[no_mangle]
-pub extern "C" fn stage_frame_copy__0834615c(entry_value: u32, fwd1: u32, fwd2: u32, count: u32) -> u32 {
-    // The C's 2048-byte frame: descriptor at +880,
-    // staged copy at +920, source pointer in the
-    // stack-argument slot at +1024. The frame is part
-    // of the chain's frame model, so it stays a raw
-    // buffer; only the first 1024 bytes are zeroed,
-    // as in the C.
-    let mut frame = core::mem::MaybeUninit::<[u32; 512]>::uninit();
-    let bp = frame.as_mut_ptr() as *mut u8;
-    // Frame zeroing: one scoped block for the compound
-    // raw operation (the volatile loop is the chain-
-    // honest initialisation; see the v2 standard §2).
+pub extern "C" fn stage_frame_copy__0834615c(
+    entry_value: u32,
+    fwd1: u32,
+    fwd2: u32,
+    count: u32,
+    source: u32,
+) -> u32 {
+    if count > MAX_COUNT {
+        return entry_value;
+    }
+    // Staging buffer: written for exactly `count` words
+    // below; the consumer reads exactly count << 2 bytes
+    // through the descriptor, so the MaybeUninit tail is
+    // never observed (the initialisation obligation is
+    // discharged by the descriptor byte count).
+    let mut staged = core::mem::MaybeUninit::<[u32; 0x14]>::uninit();
+    let staged_ptr = staged.as_mut_ptr() as *mut u32;
+    // The copy extent is the caller's count (bounded by
+    // the check above, an unprovable source extent), so
+    // the copy walks raw pointers through the scoped
+    // helpers, as in the C.
+    let src = source as *const u32;
+    for i in 0..count as usize {
+        let v = read_u32(unsafe { src.add(i) });
+        write_u32(unsafe { staged_ptr.add(i) }, v);
+    }
+    // Descriptor: zeroed with the chain-honest volatile
+    // loop, then the three fields the consumer reads.
+    let mut desc = core::mem::MaybeUninit::<[u32; DESC_WORDS]>::uninit();
+    let desc_ptr = desc.as_mut_ptr() as *mut u32;
     unsafe {
-        let mut zp = bp;
-        while zp < bp.add(1024) {
+        let mut zp = desc_ptr;
+        while zp < desc_ptr.add(DESC_WORDS) {
             core::ptr::write_volatile(zp, 0);
             zp = zp.add(1);
         }
     }
-    let frame_addr = bp as u32;
-    if count > MAX_COUNT {
-        return entry_value;
-    }
-    // The copy extent is the caller's count (an
-    // unprovable extent), so the copy walks raw
-    // pointers through the scoped helpers, as in the C.
-    let src = read_u32(unsafe { bp.add(SRC_SLOT_OFF_1024) } as *const u32);
-    let sp = src as *const u32;
-    let dst = unsafe { bp.add(COPY_OFF_920) } as *mut u32;
-    for i in 0..count as usize {
-        let v = read_u32(unsafe { sp.add(i) });
-        write_u32(unsafe { dst.add(i) }, v);
-    }
-    write_u32(unsafe { bp.add(DESC_ZERO_OFF_912) } as *mut u32, 0);
-    write_u32(
-        unsafe { bp.add(DESC_OFF_880) } as *mut u32,
-        frame_addr.wrapping_add(DESC_SELF_OFF_888),
-    );
-    write_u32(
-        unsafe { bp.add(DESC_DATA_OFF_904) } as *mut u32,
-        frame_addr.wrapping_add(COPY_OFF_920 as u32),
-    );
-    write_u32(unsafe { bp.add(DESC_COUNT_OFF_908) } as *mut u32, count << 2);
-    unsafe { ext_083460a8(entry_value, fwd1, 0x11, fwd2) }
+    write_u32(unsafe { desc_ptr.add(DESC_DATA_WORD) }, staged_ptr as u32);
+    write_u32(unsafe { desc_ptr.add(DESC_COUNT_WORD) }, count << 2);
+    unsafe { ext_083460a8(entry_value, fwd1, 0x11, fwd2, desc_ptr as u32) }
 }

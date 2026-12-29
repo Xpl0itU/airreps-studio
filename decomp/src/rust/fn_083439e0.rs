@@ -17,6 +17,29 @@
 //! bit before returning the result register at
 //! +1036), but the peripheral program's purpose is
 //! not established, so the entry keeps its fn_ name.
+//!
+//! Task LX (2026-12-28): the port was convicted by
+//! Task LO's singleton boot as a port defect; LX
+//! proved the code faithful (instruction-level
+//! comparison against stock, and Task LZ's
+//! differential tester reports it IDENTICAL to its C
+//! counterpart on every expressible case). The boot
+//! divergence was placement mechanics: the 148-byte
+//! section's audited span reached 4 bytes into the
+//! next census function (0x08343a70, C-semantic),
+//! whose head the boot's flash-to-RAM copy carries
+//! into RAM, where that function is entered during
+//! boot. This restatement brings the section to
+//! 144 bytes — exactly the gap to 0x08343a70 — by
+//! leaving the cell uninitialised: the setup callee
+//! (0x08342dd8) stores to the cell before any read
+//! (its body writes the cell, then reloads it), so
+//! the previous explicit zeroing was dead. The only
+//! span bytes now overwritten past the stock
+//! function's 140 are its own literal word at
+//! +140..+144, read solely by the displaced stock
+//! function itself. Gate and singleton-boot evidence
+//! in RESULTS-LX.
 
 #![no_std]
 
@@ -52,10 +75,14 @@ fn write_reg(off: usize, value: u32) {
 #[no_mangle]
 pub extern "C" fn fn_083439e0(mode: u32, fwd1: u32, data_word: u32, fwd3: u32) -> u32 {
     // The cell is a plain local; only its address
-    // crosses the FFI boundary (the setup callee
-    // writes it, the second callee receives its value).
-    let mut cell: u32 = 0;
-    unsafe { ext_08342dd8(&mut cell as *mut u32 as u32, fwd1, data_word, fwd3) };
+    // crosses the FFI boundary. The setup callee
+    // stores to it before any read (its body writes
+    // the cell, then reloads it), so it starts
+    // uninitialised; the second callee receives the
+    // value the setup callee wrote.
+    let mut cell = core::mem::MaybeUninit::<u32>::uninit();
+    unsafe { ext_08342dd8(cell.as_mut_ptr() as u32, fwd1, data_word, fwd3) };
+    let cell = unsafe { cell.assume_init_read() };
     let word = read_reg(CTRL_OFF);
     write_reg(CTRL_OFF, word & !0x00010000);
     let word = read_reg(CTRL_OFF) | 0x01000000;
