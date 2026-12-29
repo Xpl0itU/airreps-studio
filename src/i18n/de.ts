@@ -2987,7 +2987,7 @@ export const DE: Dictionary = {
   "connect2.macBtTerminal":
     "Geh auf „Systemeinstellungen“ → „Datenschutz & Sicherheit“ → „Bluetooth“ und schalt Terminal ein.",
   "connect2.macRepair":
-    "Geh auf „Systemeinstellungen“ → „Bluetooth“, entkopple die Kopfhörer und kopple sie neu. Dann fragt der Mac sie noch mal, was sie können.",
+    "Geh auf „Systemeinstellungen“ → „Bluetooth“, wähl bei den Kopfhörern „Ignorieren“ und kopple sie neu. Dann fragt der Mac sie noch mal, was sie können.",
   "connect2.bridgeOtherChannel":
     "Deine Kopfhörer haben mehr als einen Bluetooth-Kanal. Der hier hat nicht geklappt, also lass Studio den nächsten probieren.",
   "connect2.errNotSecure":
@@ -3007,7 +3007,7 @@ export const DE: Dictionary = {
   "connect2.errBridgeNoDevices":
     "Die macOS Bridge läuft, hat aber keine verbundenen AirPods-Replicas gefunden.",
   "connect2.bridgeNoEntry":
-    "Mit diesem Mac ist ein Bluetooth-Audiogerät verbunden, aber die Bridge kann nicht mit ihm sprechen.",
+    "Mit diesem Mac ist ein Bluetooth-Audiogerät verbunden, aber die Bridge kommt nicht ran.",
   "connect2.errBridgeOther":
     "Die macOS Bridge hat andere Kopfhörer gefunden, aber nicht die, die vorher verbunden waren.",
   "connect2.errCancelled": "Die Verbindung wurde abgebrochen.",
