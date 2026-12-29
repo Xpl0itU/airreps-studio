@@ -1,0 +1,36 @@
+{
+ "tool": "mw1_solve",
+ "results": [
+  {
+   "address": "0x082eb220",
+   "size": 210,
+   "attempts": [
+    {
+     "target": "0x082eb234",
+     "note": "stackin ptr: *p>0 signed; [[r0]+8]>=*p",
+     "solver": "sat *stackptr=5, [Q+8]=1073741824",
+     "seed": {
+      "profile": "all-zero",
+      "regs": {},
+      "image_mods": {
+       "0x3000d000": "05000000",
+       "0x30000100": "00d10030",
+       "0x3000d108": "00000040"
+      },
+      "pokes": {
+       "0x20008004": "00d00030"
+      },
+      "call_model": null
+     },
+     "replay": "fail",
+     "replay_detail": "r0 differs",
+     "target_hit": true
+    }
+   ],
+   "scored": false,
+   "new_blocks": [],
+   "cpu_min": 0.0,
+   "wall_min": 0.04
+  }
+ ]
+}
