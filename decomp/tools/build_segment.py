@@ -218,6 +218,102 @@ def run(cmd):
     return r.stdout
 
 
+def build_mp_module_rust(model, tcfg, module_len, mpwork):
+    """Task NT: build the MagicPairing module from its Rust
+    port (src/rust/magicpairing.rs) instead of the C sources.
+    Selected with MP_RUST=1; the default C path in
+    build_mp_module is byte-identical when the variable is
+    unset. The port is behaviour-gated, not byte-gated: the
+    internal layout (section order) may differ from the C
+    module's, so this path links with a wildcard script (the
+    S605 cave script's shape) rather than targets.json's
+    link_order. Recorded config: opt-level=z with the
+    machine outliner disabled (the tree's RUST_Z_NO_OUTLINER
+    form) — at opt-level=s the port measures 7,644 B of text
+    and, with the 88 B trampoline, exceeds the S605 cave
+    (7,036 B); at z it measures 6,814 B and fits every slot.
+    The .ARM.exidx/.ARM.extab sections are stripped, as on
+    the census Rust path: the C contract of this build has
+    no unwind tables."""
+    gcc15 = (Path.home() / "workspace/airreps/mp-build/toolchains"
+             / "gcc15/bin/arm-none-eabi-gcc")
+    gcc = os.environ.get("MP_GCC") or (str(gcc15) if gcc15.exists()
+                                       else "arm-none-eabi-gcc")
+    objcopy = str(Path(gcc).parent / "arm-none-eabi-objcopy")
+    cargo_rustc = Path.home() / ".cargo" / "bin" / "rustc"
+    rustc = os.environ.get("MP_RUSTC") or (
+        str(cargo_rustc) if cargo_rustc.exists() else "rustc")
+    mp_src = SRC / "magicpairing"
+    obj = mpwork / "magicpairing_rust.o"
+    run([rustc, "--edition", "2021", "--crate-type", "lib",
+         "--emit", "obj", "--target", "thumbv7em-none-eabi",
+         "-C", "opt-level=z", "-C", "target-cpu=cortex-m4",
+         "-C", "codegen-units=1", "-C", "panic=abort",
+         "-C", "overflow-checks=off", "-C", "debuginfo=0",
+         "-C", "llvm-args=-enable-machine-outliner=never",
+         "--cfg", tcfg["define"],
+         str(SRC / "rust" / "magicpairing.rs"), "-o", str(obj)])
+    objdump = str(Path(gcc).parent / "arm-none-eabi-objdump")
+    for line in run([objdump, "-h", str(obj)]).splitlines():
+        parts = line.split()
+        if len(parts) >= 3 and (parts[1].startswith(".ARM.exidx")
+                                or parts[1].startswith(".ARM.extab")):
+            run([objcopy, f"--remove-section={parts[1]}", str(obj)])
+    elf = mpwork / "module.elf"
+    raw = mpwork / "module.raw"
+    if tcfg.get("ld_script"):
+        # S605 cave form: the tree's own slot script (it
+        # already wildcards .text*/.rodata* and discards
+        # the unwind sections), --gc-sections rooted at the
+        # hook/pointer site symbols, as in the C path.
+        roots = []
+        for _site, sym, _is_bl in tcfg["branches"]:
+            if sym not in roots:
+                roots.append(sym)
+        for _site, sym in tcfg["pointers"]:
+            if sym not in roots:
+                roots.append(sym)
+        cflags = ["-mcpu=cortex-m4", "-mthumb", "-Os", "-Wall",
+                  "-Wextra", "-Werror", "-ffreestanding",
+                  "-fno-builtin", "-fno-common", "-fdata-sections",
+                  "-ffunction-sections", f"-D{tcfg['define']}",
+                  f"-I{mp_src}"]
+        cmd = [gcc, *cflags, "-T", str(mp_src / tcfg["ld_script"]),
+               "-nostdlib", "-Wl,--gc-sections", "-Wl,--build-id=none"]
+        for sym in roots:
+            cmd.append(f"-Wl,-u,{sym}")
+        cmd += [str(obj), str(mp_src / "trampoline.S"),
+                "-o", str(elf)]
+        run(cmd)
+    else:
+        cflags = ["-mcpu=cortex-m4", "-mthumb", "-Os", "-fno-builtin",
+                  "-ffreestanding", "-ffunction-sections",
+                  "-fdata-sections", "-Wall", f"-D{tcfg['define']}",
+                  f"-I{mp_src}"]
+        tramp = mpwork / "trampoline_rust.o"
+        run([gcc, *cflags, "-c", str(mp_src / "trampoline.S"),
+             "-o", str(tramp)])
+        base = tcfg["module_base"]
+        script = (f"MEMORY {{ MP_FLASH (rx) : ORIGIN = {base:#x}, "
+                  f"LENGTH = {module_len:#x} }}\nSECTIONS {{\n"
+                  f"    .text {base:#x} : {{\n"
+                  "        *(.text*)\n"
+                  "        *(.rodata*)\n"
+                  "        . = ALIGN(4);\n"
+                  "    } > MP_FLASH\n"
+                  "    /DISCARD/ : { *(.ARM.exidx*) *(.ARM.extab*) "
+                  "*(.ARM.attributes*) *(.comment*) *(.note*) }\n}\n")
+        ldfile = mpwork / "module_rust.ld"
+        ldfile.write_text(script)
+        run([gcc, "-T", str(ldfile), str(obj), str(tramp),
+             "-nostdlib", "-Wl,--build-id=none", "-o", str(elf)])
+    run([objcopy, "-O", "binary", str(elf), str(raw)])
+    content = raw.read_bytes()
+    if len(content) > module_len:
+        raise SystemExit("MagicPairing Rust module exceeds its slot")
+    return content + b"\xff" * (module_len - len(content)), elf
+
+
 def build_mp_module(model, tcfg, link_order, module_len, mpwork):
     """Compile the MagicPairing module from its C sources
     (src/magicpairing/) and link it standalone at its slot.
@@ -226,7 +322,12 @@ def build_mp_module(model, tcfg, link_order, module_len, mpwork):
     src/magicpairing/targets.json — the layout the shipped module
     was recovered with; the shipped-form oracle
     (tools/verify_magicpairing_oracle.py) is the reference this
-    build is diffed against, never a build input."""
+    build is diffed against, never a build input. MP_RUST=1
+    swaps the module's implementation to the Task NT Rust
+    port (src/rust/magicpairing.rs); the C sources are not
+    compiled in that case (swap, don't mix)."""
+    if os.environ.get("MP_RUST"):
+        return build_mp_module_rust(model, tcfg, module_len, mpwork)
     gcc15 = (Path.home() / "workspace/airreps/mp-build/toolchains"
              / "gcc15/bin/arm-none-eabi-gcc")
     gcc = os.environ.get("MP_GCC") or (str(gcc15) if gcc15.exists()
