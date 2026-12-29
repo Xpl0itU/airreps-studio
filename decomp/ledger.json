@@ -2820,10 +2820,10 @@
  "0x081cd214": {
   "address": 136106516,
   "c_conversion": {
-   "by": "Task GX",
-   "date": "2026-12-26",
+   "by": "Task NB",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: divergence CONVICTED (Task GX) \u2014 undeclared-callee asymmetry (compare-environment): under the declared model (all out-of-span direct call targets abstracted identically on both sides, frame relativized; daemon semantic check) the record PASSes 128 cases; coverage 16/18 under the flat case set, so it stays as a coverage-partial under the declared model. In the formed run the original executed real in-image callee code while the candidate took the harness stub (the Task GU \u00a74 shape)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task NB re-run of the exactly-2-uncovered tail, MU population excluded) \u2014 86 comparable cases, zero failures, coverage 16/18 (uncovered ['0x081cd258', '0x081cd2b2']); joint steering drew 7 case(s)"
   },
   "caller_count": 2,
   "calls": [
@@ -14664,10 +14664,10 @@
  "0x081dbcdc": {
   "address": 136166620,
   "c_conversion": {
-   "by": "Task GX",
-   "date": "2026-12-26",
+   "by": "Task NB",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: divergence CONVICTED (Task GX) \u2014 undeclared-callee asymmetry (compare-environment): under the declared model (all out-of-span direct call targets abstracted identically on both sides, frame relativized; daemon semantic check) the record PASSes 128 cases; coverage 4/6 under the flat case set, so it stays as a coverage-partial under the declared model. In the formed run the original executed real in-image callee code while the candidate took the harness stub (the Task GU \u00a74 shape)"
+   "reason": "STAY asm: divergence CONVICTED (formed chain, Task NB) \u2014 joint steering joint@081dbd22:ret0x81e63e0=0x0: r0 differs; 103 comparable cases, coverage 4/6"
   },
   "caller_count": 1,
   "calls": [
@@ -14709,10 +14709,10 @@
  "0x081dbdc4": {
   "address": 136166852,
   "c_conversion": {
-   "by": "Task GX",
-   "date": "2026-12-26",
+   "by": "Task NB",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: divergence CONVICTED (Task GX) \u2014 undeclared-callee asymmetry (compare-environment): under the declared model (all out-of-span direct call targets abstracted identically on both sides, frame relativized; daemon semantic check) the record PASSes 128 cases; coverage 4/6 under the flat case set, so it stays as a coverage-partial under the declared model. In the formed run the original executed real in-image callee code while the candidate took the harness stub (the Task GU \u00a74 shape)"
+   "reason": "STAY asm: divergence CONVICTED (formed chain, Task NB) \u2014 joint steering joint@081dbe0a:ret0x81e63e0=0x0: r0 differs; 103 comparable cases, coverage 4/6"
   },
   "caller_count": 1,
   "calls": [
@@ -24028,10 +24028,11 @@
  "0x081e672c": {
   "address": 136210220,
   "c_conversion": {
-   "by": "Task GJ",
-   "date": "2026-12-25",
-   "form": "asm",
-   "reason": "STAY asm: no-comparable-cases (formed chain) \u2014 the formed seeder produced no case the original completes; the record's input structure is outside the seeder's derived shapes (named ceilings in RESULTS-GJ)"
+   "by": "Task NB1",
+   "date": "2026-12-29",
+   "form": "C-semantic",
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (harvested-entry-state adjudication, Task NB1) -- formed chain still yields no comparable case (GJ ceiling stands), but on real entry states harvested from a genuine-SoC stock boot the candidate is comparable on 9 cases (3 harvested snapshots + 6 modelled-callee variants), zero failures, coverage 23/23 (full); candidate gcc13@-Os, source staged at src/app/081e/app_fn_081e672c.c",
+   "source": "src/app/081e/app_fn_081e672c.c"
   },
   "caller_count": 1,
   "calls": [
@@ -24797,10 +24798,10 @@
  "0x081e7e66": {
   "address": 136216166,
   "c_conversion": {
-   "by": "Task GT",
-   "date": "2026-12-25",
+   "by": "Task NB1",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: no-comparable-cases (formed chain) \u2014 the formed seeder produced no case the original completes; the record's input structure is outside the seeder's derived shapes (named ceilings in RESULTS-GT)"
+   "reason": "STAY asm: no-comparable-cases (formed chain) -- NB1 harvested 3 verified real entry states (boot hits 454, span insns 29,058, both exactly the trace ranking) but the record is a fragment whose control flow leaves the span permanently through a containing-function continuation callee (0x81e85e0, measured 109-insn real exit, never returns to the span); the pair model cannot complete the original on any harvested state (3/3 non-return at cap 300000). First harvested corpus preserved; ceiling proven, not seeder-shape (supersedes the GT ceiling for this record)"
   },
   "caller_count": 0,
   "calls": [
@@ -27783,10 +27784,10 @@
  "0x081ebfe8": {
   "address": 136232936,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task NB",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 9/11"
+   "reason": "STAY asm: coverage-partial (formed chain, Task NB re-run of the exactly-2-uncovered tail, MU population excluded) \u2014 47 comparable cases, zero failures, coverage 9/11 (uncovered ['0x081ec006', '0x081ec00a']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [],
@@ -29540,10 +29541,10 @@
  "0x081ed7a8": {
   "address": 136239016,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task NB",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 6/8"
+   "reason": "STAY asm: coverage-partial (formed chain, Task NB re-run of the exactly-2-uncovered tail, MU population excluded) \u2014 112 comparable cases, zero failures, coverage 6/8 (uncovered ['0x081ed7c0', '0x081ed7e0']); joint steering drew 0 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -92927,10 +92928,10 @@
  "0x08249f2c": {
   "address": 136617772,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task NB",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 15/17"
+   "reason": "STAY asm: coverage-partial (formed chain, Task NB re-run of the exactly-2-uncovered tail, MU population excluded) \u2014 131 comparable cases, zero failures, coverage 15/17 (uncovered ['0x08249f3c', '0x08249fce']); joint steering drew 1 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -94720,10 +94721,10 @@
  "0x0824dd20": {
   "address": 136633632,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task NB",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 8/10"
+   "reason": "STAY asm: coverage-partial (formed chain, Task NB re-run of the exactly-2-uncovered tail, MU population excluded) \u2014 105 comparable cases, zero failures, coverage 8/10 (uncovered ['0x0824dd62', '0x0824dd64']); joint steering drew 2 case(s)"
   },
   "caller_count": 1,
   "calls": [
@@ -179556,11 +179557,10 @@
  "0x082beafc": {
   "address": 137095932,
   "c_conversion": {
-   "by": "Task HE",
-   "date": "2026-12-26",
+   "by": "Task NB",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 extent truncation (compare-environment): the adjudicated span 100 truncated the true 278-byte body (candidate-source header and GZ oracle agree); the original-side run was span-clipped while the candidate executed the whole function. Re-adjudicated at the corrected extent on the wired daemon: comparable 70, blocks 23/25, fail_detail None \u2014 coverage-partial at the corrected extent; the extent correction is carried in this payload.",
-   "size_correction": "census span 100 -> adjudicated 278 (Task HE extent correction)"
+   "reason": "STAY asm: coverage-partial (formed chain, Task NB re-run of the exactly-2-uncovered tail, MU population excluded) \u2014 71 comparable cases, zero failures, coverage 23/25 (uncovered ['0x082beb80', '0x082beb8a']); joint steering drew 9 case(s)"
   },
   "caller_count": 0,
   "calls": [],
@@ -195393,10 +195393,10 @@
  "0x082de2f8": {
   "address": 137224952,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task NB",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 9/11"
+   "reason": "STAY asm: coverage-partial (formed chain, Task NB re-run of the exactly-2-uncovered tail, MU population excluded) \u2014 83 comparable cases, zero failures, coverage 9/11 (uncovered ['0x082de33e', '0x082de44a']); joint steering drew 5 case(s)"
   },
   "caller_count": 0,
   "calls": [
@@ -247551,10 +247551,10 @@
  "0x0833efe4": {
   "address": 137621476,
   "c_conversion": {
-   "by": "Task HE",
-   "date": "2026-12-26",
+   "by": "Task NB",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: divergence CONVICTED (Task HE) \u2014 entry-LR consumption (original-side behaviour, Task FI model): the original saves its entry LR and stores it; the record was undeclared, so the render's lr_ was 0. Declared in ft_formed.ENTRY_LR_RECORDS and regenerated; re-adjudicated on the wired daemon: comparable 44, blocks 9/11, fail_detail None \u2014 coverage-partial, zero failures."
+   "reason": "STAY asm: divergence CONVICTED (formed chain, Task NB) \u2014 case all-zero: memory writes differ (['scratch']); 3 comparable cases, coverage 3/11"
   },
   "caller_count": 0,
   "calls": [
@@ -268425,10 +268425,10 @@
  "0x08361ba4": {
   "address": 137763748,
   "c_conversion": {
-   "by": "Task HB",
-   "date": "2026-12-26",
+   "by": "Task NB",
+   "date": "2026-12-29",
    "form": "asm",
-   "reason": "STAY asm: coverage-partial (formed chain, Task HB) \u2014 coverage 7/9"
+   "reason": "STAY asm: coverage-partial (formed chain, Task NB re-run of the exactly-2-uncovered tail, MU population excluded) \u2014 29 comparable cases, zero failures, coverage 7/9 (uncovered ['0x08361bbc', '0x08361be8']); joint steering drew 1 case(s)"
   },
   "caller_count": 0,
   "calls": [

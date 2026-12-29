@@ -1,0 +1,533 @@
+{
+ "0x081cd214": {
+  "task": "NB",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_081cd214__081cd214.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 86,
+   "blocks_total": 18,
+   "blocks_covered": 16,
+   "blocks_uncovered": [
+    "0x081cd258",
+    "0x081cd2b2"
+   ],
+   "steering_tries": 25,
+   "joint_tries": 7,
+   "joint_diag": {
+    "0x081cd258": "joint assignment drawn but the original does not complete on it (not completable under the full contract)",
+    "0x081cd2b2": "joint predicates on one location have no common value in the candidate set"
+   },
+   "nb_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)",
+    "daemon_md5": "28db555cf5830b5206031c602b34e7a5",
+    "daemon_xval": "0x081cc090 29 comparable 12/12 and 0x081cf478 36 comparable 3/3, both digit-exact vs ledger standings"
+   }
+  },
+  "nb_origin": "Task NB re-run (standing: Task GX)",
+  "nb_class": "refreshed",
+  "nb_old_formed": {
+   "comparable": null,
+   "blocks_total": 18,
+   "blocks_covered": 16,
+   "blocks_uncovered": null
+  },
+  "c_conversion": {
+   "by": "Task NB",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "STAY asm: coverage-partial (formed chain, Task NB re-run of the exactly-2-uncovered tail, MU population excluded) \u2014 86 comparable cases, zero failures, coverage 16/18 (uncovered ['0x081cd258', '0x081cd2b2']); joint steering drew 7 case(s)"
+  }
+ },
+ "0x081dbcdc": {
+  "task": "NB",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_081dbcdc__081dbcdc.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 103,
+   "blocks_total": 6,
+   "blocks_covered": 4,
+   "blocks_uncovered": [
+    "0x081dbd18",
+    "0x081dbd22"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 1,
+   "joint_diag": {
+    "0x081dbd18": "joint predicates on one location have no common value in the candidate set",
+    "0x081dbd22": "no joint case drawn"
+   },
+   "nb_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)",
+    "daemon_md5": "28db555cf5830b5206031c602b34e7a5",
+    "daemon_xval": "0x081cc090 29 comparable 12/12 and 0x081cf478 36 comparable 3/3, both digit-exact vs ledger standings"
+   }
+  },
+  "nb_origin": "Task NB re-run (standing: Task GX)",
+  "nb_class": "fail",
+  "nb_old_formed": {
+   "comparable": null,
+   "blocks_total": 6,
+   "blocks_covered": 4,
+   "blocks_uncovered": null
+  },
+  "c_conversion": {
+   "by": "Task NB",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "STAY asm: divergence CONVICTED (formed chain, Task NB) \u2014 joint steering joint@081dbd22:ret0x81e63e0=0x0: r0 differs; 103 comparable cases, coverage 4/6"
+  }
+ },
+ "0x081dbdc4": {
+  "task": "NB",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_081dbdc4__081dbdc4.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 103,
+   "blocks_total": 6,
+   "blocks_covered": 4,
+   "blocks_uncovered": [
+    "0x081dbe00",
+    "0x081dbe0a"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 1,
+   "joint_diag": {
+    "0x081dbe00": "joint predicates on one location have no common value in the candidate set",
+    "0x081dbe0a": "no joint case drawn"
+   },
+   "nb_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)",
+    "daemon_md5": "28db555cf5830b5206031c602b34e7a5",
+    "daemon_xval": "0x081cc090 29 comparable 12/12 and 0x081cf478 36 comparable 3/3, both digit-exact vs ledger standings"
+   }
+  },
+  "nb_origin": "Task NB re-run (standing: Task GX)",
+  "nb_class": "fail",
+  "nb_old_formed": {
+   "comparable": null,
+   "blocks_total": 6,
+   "blocks_covered": 4,
+   "blocks_uncovered": null
+  },
+  "c_conversion": {
+   "by": "Task NB",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "STAY asm: divergence CONVICTED (formed chain, Task NB) \u2014 joint steering joint@081dbe0a:ret0x81e63e0=0x0: r0 differs; 103 comparable cases, coverage 4/6"
+  }
+ },
+ "0x081ebfe8": {
+  "task": "NB",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_081ebfe8__081ebfe8.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 47,
+   "blocks_total": 11,
+   "blocks_covered": 9,
+   "blocks_uncovered": [
+    "0x081ec006",
+    "0x081ec00a"
+   ],
+   "steering_tries": 18,
+   "joint_tries": 1,
+   "joint_diag": {
+    "0x081ec006": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x081ec00a": "joint assignment already drawn"
+   },
+   "nb_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)",
+    "daemon_md5": "28db555cf5830b5206031c602b34e7a5",
+    "daemon_xval": "0x081cc090 29 comparable 12/12 and 0x081cf478 36 comparable 3/3, both digit-exact vs ledger standings"
+   }
+  },
+  "nb_origin": "Task NB re-run (standing: Task HB)",
+  "nb_class": "refreshed",
+  "nb_old_formed": {
+   "comparable": null,
+   "blocks_total": 11,
+   "blocks_covered": 9,
+   "blocks_uncovered": null
+  },
+  "c_conversion": {
+   "by": "Task NB",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "STAY asm: coverage-partial (formed chain, Task NB re-run of the exactly-2-uncovered tail, MU population excluded) \u2014 47 comparable cases, zero failures, coverage 9/11 (uncovered ['0x081ec006', '0x081ec00a']); joint steering drew 1 case(s)"
+  }
+ },
+ "0x081ed7a8": {
+  "task": "NB",
+  "census_row": true,
+  "probe_source": "cwork/fv/cand/sim/fn_081ed7a8__081ed7a8.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 112,
+   "blocks_total": 8,
+   "blocks_covered": 6,
+   "blocks_uncovered": [
+    "0x081ed7c0",
+    "0x081ed7e0"
+   ],
+   "steering_tries": 9,
+   "joint_tries": 0,
+   "joint_diag": {
+    "0x081ed7c0": "gate value provenance not steerable (no-operand)",
+    "0x081ed7e0": "gate value provenance not steerable (no-operand)"
+   },
+   "nb_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)",
+    "daemon_md5": "28db555cf5830b5206031c602b34e7a5",
+    "daemon_xval": "0x081cc090 29 comparable 12/12 and 0x081cf478 36 comparable 3/3, both digit-exact vs ledger standings"
+   }
+  },
+  "nb_origin": "Task NB re-run (standing: Task HB)",
+  "nb_class": "refreshed",
+  "nb_old_formed": {
+   "comparable": null,
+   "blocks_total": 8,
+   "blocks_covered": 6,
+   "blocks_uncovered": null
+  },
+  "c_conversion": {
+   "by": "Task NB",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "STAY asm: coverage-partial (formed chain, Task NB re-run of the exactly-2-uncovered tail, MU population excluded) \u2014 112 comparable cases, zero failures, coverage 6/8 (uncovered ['0x081ed7c0', '0x081ed7e0']); joint steering drew 0 case(s)"
+  }
+ },
+ "0x08249f2c": {
+  "task": "NB",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_08249f2c__08249f2c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 131,
+   "blocks_total": 17,
+   "blocks_covered": 15,
+   "blocks_uncovered": [
+    "0x08249f3c",
+    "0x08249fce"
+   ],
+   "steering_tries": 27,
+   "joint_tries": 1,
+   "joint_diag": {
+    "0x08249f3c": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x08249fce": "gate value provenance not steerable (no-operand)"
+   },
+   "nb_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)",
+    "daemon_md5": "28db555cf5830b5206031c602b34e7a5",
+    "daemon_xval": "0x081cc090 29 comparable 12/12 and 0x081cf478 36 comparable 3/3, both digit-exact vs ledger standings"
+   }
+  },
+  "nb_origin": "Task NB re-run (standing: Task HB)",
+  "nb_class": "refreshed",
+  "nb_old_formed": {
+   "comparable": null,
+   "blocks_total": 17,
+   "blocks_covered": 15,
+   "blocks_uncovered": null
+  },
+  "c_conversion": {
+   "by": "Task NB",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "STAY asm: coverage-partial (formed chain, Task NB re-run of the exactly-2-uncovered tail, MU population excluded) \u2014 131 comparable cases, zero failures, coverage 15/17 (uncovered ['0x08249f3c', '0x08249fce']); joint steering drew 1 case(s)"
+  }
+ },
+ "0x0824dd20": {
+  "task": "NB",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_0824dd20__0824dd20.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 105,
+   "blocks_total": 10,
+   "blocks_covered": 8,
+   "blocks_uncovered": [
+    "0x0824dd62",
+    "0x0824dd64"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 2,
+   "joint_diag": {
+    "0x0824dd62": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x0824dd64": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled"
+   },
+   "nb_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)",
+    "daemon_md5": "28db555cf5830b5206031c602b34e7a5",
+    "daemon_xval": "0x081cc090 29 comparable 12/12 and 0x081cf478 36 comparable 3/3, both digit-exact vs ledger standings"
+   }
+  },
+  "nb_origin": "Task NB re-run (standing: Task HB)",
+  "nb_class": "refreshed",
+  "nb_old_formed": {
+   "comparable": null,
+   "blocks_total": 10,
+   "blocks_covered": 8,
+   "blocks_uncovered": null
+  },
+  "c_conversion": {
+   "by": "Task NB",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "STAY asm: coverage-partial (formed chain, Task NB re-run of the exactly-2-uncovered tail, MU population excluded) \u2014 105 comparable cases, zero failures, coverage 8/10 (uncovered ['0x0824dd62', '0x0824dd64']); joint steering drew 2 case(s)"
+  }
+ },
+ "0x082beafc": {
+  "task": "NB",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_082beafc__082beafc.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 71,
+   "blocks_total": 25,
+   "blocks_covered": 23,
+   "blocks_uncovered": [
+    "0x082beb80",
+    "0x082beb8a"
+   ],
+   "steering_tries": 34,
+   "joint_tries": 9,
+   "joint_diag": {
+    "0x082beb80": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x082beb8a": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled"
+   },
+   "nb_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)",
+    "daemon_md5": "28db555cf5830b5206031c602b34e7a5",
+    "daemon_xval": "0x081cc090 29 comparable 12/12 and 0x081cf478 36 comparable 3/3, both digit-exact vs ledger standings"
+   }
+  },
+  "nb_origin": "Task NB re-run (standing: Task HE)",
+  "nb_class": "refreshed",
+  "nb_old_formed": {
+   "comparable": null,
+   "blocks_total": 25,
+   "blocks_covered": 23,
+   "blocks_uncovered": null
+  },
+  "c_conversion": {
+   "by": "Task NB",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "STAY asm: coverage-partial (formed chain, Task NB re-run of the exactly-2-uncovered tail, MU population excluded) \u2014 71 comparable cases, zero failures, coverage 23/25 (uncovered ['0x082beb80', '0x082beb8a']); joint steering drew 9 case(s)"
+  }
+ },
+ "0x082de2f8": {
+  "task": "NB",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_082de2f8__082de2f8.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 83,
+   "blocks_total": 11,
+   "blocks_covered": 9,
+   "blocks_uncovered": [
+    "0x082de33e",
+    "0x082de44a"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 5,
+   "joint_diag": {
+    "0x082de33e": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x082de44a": "gate value provenance not steerable (no-operand)"
+   },
+   "nb_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)",
+    "daemon_md5": "28db555cf5830b5206031c602b34e7a5",
+    "daemon_xval": "0x081cc090 29 comparable 12/12 and 0x081cf478 36 comparable 3/3, both digit-exact vs ledger standings"
+   }
+  },
+  "nb_origin": "Task NB re-run (standing: Task HB)",
+  "nb_class": "refreshed",
+  "nb_old_formed": {
+   "comparable": null,
+   "blocks_total": 11,
+   "blocks_covered": 9,
+   "blocks_uncovered": null
+  },
+  "c_conversion": {
+   "by": "Task NB",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "STAY asm: coverage-partial (formed chain, Task NB re-run of the exactly-2-uncovered tail, MU population excluded) \u2014 83 comparable cases, zero failures, coverage 9/11 (uncovered ['0x082de33e', '0x082de44a']); joint steering drew 5 case(s)"
+  }
+ },
+ "0x0833efe4": {
+  "task": "NB",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_0833efe4__0833efe4.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 3,
+   "blocks_total": 11,
+   "blocks_covered": 3,
+   "blocks_uncovered": [
+    "0x0833eff6",
+    "0x0833f00a",
+    "0x0833f01e",
+    "0x0833f02c",
+    "0x0833f042",
+    "0x0833f050",
+    "0x0833f05a",
+    "0x0833f068"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "nb_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)",
+    "daemon_md5": "28db555cf5830b5206031c602b34e7a5",
+    "daemon_xval": "0x081cc090 29 comparable 12/12 and 0x081cf478 36 comparable 3/3, both digit-exact vs ledger standings"
+   }
+  },
+  "nb_origin": "Task NB re-run (standing: Task HE)",
+  "nb_class": "fail",
+  "nb_old_formed": {
+   "comparable": null,
+   "blocks_total": 11,
+   "blocks_covered": 9,
+   "blocks_uncovered": null
+  },
+  "c_conversion": {
+   "by": "Task NB",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "STAY asm: divergence CONVICTED (formed chain, Task NB) \u2014 case all-zero: memory writes differ (['scratch']); 3 comparable cases, coverage 3/11"
+  }
+ },
+ "0x08361ba4": {
+  "task": "NB",
+  "census_row": true,
+  "probe_source": "cwork/fp-band1/sim/fn_08361ba4__08361ba4.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "formed": {
+   "comparable": 29,
+   "blocks_total": 9,
+   "blocks_covered": 7,
+   "blocks_uncovered": [
+    "0x08361bbc",
+    "0x08361be8"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 1,
+   "joint_diag": {
+    "0x08361bbc": "joint case satisfied its derived predicates and passed, but the target block was not entered \u2014 a further condition on the path is not modelled",
+    "0x08361be8": "gate value provenance not steerable (no-operand)"
+   },
+   "nb_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "runner": "ae2run daemon (wired chain, GS/GV); no Python adjudication (maintainer directive 2026-12-25)",
+    "daemon_md5": "28db555cf5830b5206031c602b34e7a5",
+    "daemon_xval": "0x081cc090 29 comparable 12/12 and 0x081cf478 36 comparable 3/3, both digit-exact vs ledger standings"
+   }
+  },
+  "nb_origin": "Task NB re-run (standing: Task HB)",
+  "nb_class": "refreshed",
+  "nb_old_formed": {
+   "comparable": null,
+   "blocks_total": 9,
+   "blocks_covered": 7,
+   "blocks_uncovered": null
+  },
+  "c_conversion": {
+   "by": "Task NB",
+   "date": "2026-12-29",
+   "form": "asm",
+   "reason": "STAY asm: coverage-partial (formed chain, Task NB re-run of the exactly-2-uncovered tail, MU population excluded) \u2014 29 comparable cases, zero failures, coverage 7/9 (uncovered ['0x08361bbc', '0x08361be8']); joint steering drew 1 case(s)"
+  }
+ }
+}

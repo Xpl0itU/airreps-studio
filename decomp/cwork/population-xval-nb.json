@@ -1,0 +1,33 @@
+{
+ "task": "NB-XVAL",
+ "kind": "daemon cross-validation",
+ "count": 2,
+ "functions": [
+  {
+   "address": "0x081cc090",
+   "size": 54,
+   "census_row": true,
+   "origin": "Task KQ",
+   "uncovered_n": 0,
+   "old_formed": {},
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081cc090__081cc090.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x081cf478",
+   "size": 28,
+   "census_row": true,
+   "origin": "Task IE",
+   "uncovered_n": 0,
+   "old_formed": {},
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081cf478__081cf478.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  }
+ ]
+}

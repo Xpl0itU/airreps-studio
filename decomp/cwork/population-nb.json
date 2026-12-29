@@ -1,0 +1,943 @@
+{
+ "task": "NB-B",
+ "kind": "coverage-partial exactly-2 population (MU excluded)",
+ "count": 52,
+ "functions": [
+  {
+   "address": "0x082d0d34",
+   "size": 48,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 113,
+    "blocks_total": 8,
+    "blocks_covered": 6,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_082d0d34__082d0d34.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x081f6d34",
+   "size": 50,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 103,
+    "blocks_total": 9,
+    "blocks_covered": 7,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081f6d34__081f6d34.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x081ebfe8",
+   "size": 56,
+   "census_row": true,
+   "origin": "Task HB",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": null,
+    "blocks_total": 11,
+    "blocks_covered": 9,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081ebfe8__081ebfe8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x081ed7a8",
+   "size": 60,
+   "census_row": true,
+   "origin": "Task HB",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": null,
+    "blocks_total": 8,
+    "blocks_covered": 6,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081ed7a8__081ed7a8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x08298adc",
+   "size": 66,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 35,
+    "blocks_total": 7,
+    "blocks_covered": 5,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08298adc__08298adc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x0833e3d4",
+   "size": 68,
+   "census_row": true,
+   "origin": "Task GU",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 54,
+    "blocks_total": 13,
+    "blocks_covered": 11,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0833e3d4__0833e3d4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x0825a148",
+   "size": 70,
+   "census_row": true,
+   "origin": "Task HM",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 112,
+    "blocks_total": 7,
+    "blocks_covered": 5,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0825a148__0825a148.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x081e9f6c",
+   "size": 72,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 121,
+    "blocks_total": 11,
+    "blocks_covered": 9,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081e9f6c__081e9f6c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x08361ba4",
+   "size": 74,
+   "census_row": true,
+   "origin": "Task HB",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": null,
+    "blocks_total": 9,
+    "blocks_covered": 7,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08361ba4__08361ba4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x082c3890",
+   "size": 76,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 59,
+    "blocks_total": 9,
+    "blocks_covered": 7,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_082c3890__082c3890.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x081dbcdc",
+   "size": 80,
+   "census_row": true,
+   "origin": "Task GX",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": null,
+    "blocks_total": 6,
+    "blocks_covered": 4,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081dbcdc__081dbcdc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x081dbdc4",
+   "size": 80,
+   "census_row": true,
+   "origin": "Task GX",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": null,
+    "blocks_total": 6,
+    "blocks_covered": 4,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081dbdc4__081dbdc4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x081fa474",
+   "size": 92,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 71,
+    "blocks_total": 10,
+    "blocks_covered": 8,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081fa474__081fa474.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x082b0714",
+   "size": 92,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 46,
+    "blocks_total": 10,
+    "blocks_covered": 8,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_082b0714__082b0714.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x082573a8",
+   "size": 104,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 113,
+    "blocks_total": 12,
+    "blocks_covered": 10,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_082573a8__082573a8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x08253eb0",
+   "size": 112,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 90,
+    "blocks_total": 13,
+    "blocks_covered": 11,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08253eb0__08253eb0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x082f784c",
+   "size": 120,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 37,
+    "blocks_total": 16,
+    "blocks_covered": 14,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_082f784c__082f784c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x08343b8c",
+   "size": 122,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 92,
+    "blocks_total": 15,
+    "blocks_covered": 13,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08343b8c__08343b8c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x08343cdc",
+   "size": 122,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 92,
+    "blocks_total": 15,
+    "blocks_covered": 13,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08343cdc__08343cdc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x08209ed8",
+   "size": 124,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 121,
+    "blocks_total": 12,
+    "blocks_covered": 10,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08209ed8__08209ed8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x08223398",
+   "size": 124,
+   "census_row": true,
+   "origin": "Task KZ",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 123,
+    "blocks_total": 12,
+    "blocks_covered": 10,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08223398__08223398.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x0820ba88",
+   "size": 142,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 134,
+    "blocks_total": 14,
+    "blocks_covered": 12,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0820ba88__0820ba88.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x081fd440",
+   "size": 144,
+   "census_row": true,
+   "origin": "Task KZ",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 131,
+    "blocks_total": 17,
+    "blocks_covered": 15,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081fd440__081fd440.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x0833efe4",
+   "size": 146,
+   "census_row": true,
+   "origin": "Task HE",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": null,
+    "blocks_total": 11,
+    "blocks_covered": 9,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0833efe4__0833efe4.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x082d9050",
+   "size": 154,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 66,
+    "blocks_total": 19,
+    "blocks_covered": 17,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082d9050__082d9050.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x082226fc",
+   "size": 160,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 104,
+    "blocks_total": 23,
+    "blocks_covered": 21,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082226fc__082226fc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x0820eac0",
+   "size": 162,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 114,
+    "blocks_total": 15,
+    "blocks_covered": 13,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0820eac0__0820eac0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x082b7930",
+   "size": 162,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 79,
+    "blocks_total": 19,
+    "blocks_covered": 17,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082b7930__082b7930.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x08249f2c",
+   "size": 166,
+   "census_row": true,
+   "origin": "Task HB",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": null,
+    "blocks_total": 17,
+    "blocks_covered": 15,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08249f2c__08249f2c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x0828c62c",
+   "size": 172,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 71,
+    "blocks_total": 28,
+    "blocks_covered": 26,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0828c62c__0828c62c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x082f4948",
+   "size": 198,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 60,
+    "blocks_total": 15,
+    "blocks_covered": 13,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082f4948__082f4948.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x082cc2c8",
+   "size": 204,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 52,
+    "blocks_total": 22,
+    "blocks_covered": 20,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082cc2c8__082cc2c8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x08365b34",
+   "size": 206,
+   "census_row": true,
+   "origin": "Task GU",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 88,
+    "blocks_total": 21,
+    "blocks_covered": 19,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08365b34__08365b34.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x08365d8c",
+   "size": 206,
+   "census_row": true,
+   "origin": "Task GU",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 88,
+    "blocks_total": 21,
+    "blocks_covered": 19,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08365d8c__08365d8c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x08365e80",
+   "size": 206,
+   "census_row": true,
+   "origin": "Task GU",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 88,
+    "blocks_total": 21,
+    "blocks_covered": 19,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08365e80__08365e80.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x0824dd20",
+   "size": 210,
+   "census_row": true,
+   "origin": "Task HB",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": null,
+    "blocks_total": 10,
+    "blocks_covered": 8,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0824dd20__0824dd20.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x081eb7dc",
+   "size": 212,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 81,
+    "blocks_total": 17,
+    "blocks_covered": 15,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081eb7dc__081eb7dc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x081cd214",
+   "size": 218,
+   "census_row": true,
+   "origin": "Task GX",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": null,
+    "blocks_total": 18,
+    "blocks_covered": 16,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081cd214__081cd214.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x0828adec",
+   "size": 218,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 70,
+    "blocks_total": 17,
+    "blocks_covered": 15,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0828adec__0828adec.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x082e66ec",
+   "size": 220,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 13,
+    "blocks_total": 22,
+    "blocks_covered": 20,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082e66ec__082e66ec.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x0826e820",
+   "size": 224,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 82,
+    "blocks_total": 28,
+    "blocks_covered": 26,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0826e820__0826e820.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x081ea6ec",
+   "size": 248,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 108,
+    "blocks_total": 16,
+    "blocks_covered": 14,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081ea6ec__081ea6ec.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x0822e338",
+   "size": 250,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 92,
+    "blocks_total": 19,
+    "blocks_covered": 17,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0822e338__0822e338.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x082c9d7c",
+   "size": 252,
+   "census_row": true,
+   "origin": "Task KZ",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 139,
+    "blocks_total": 23,
+    "blocks_covered": 21,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c9d7c__082c9d7c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x08283a08",
+   "size": 260,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 92,
+    "blocks_total": 24,
+    "blocks_covered": 22,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08283a08__08283a08.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x082beafc",
+   "size": 278,
+   "census_row": true,
+   "origin": "Task HE",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": null,
+    "blocks_total": 25,
+    "blocks_covered": 23,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082beafc__082beafc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x081d3c24",
+   "size": 302,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 117,
+    "blocks_total": 20,
+    "blocks_covered": 18,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081d3c24__081d3c24.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x082b289c",
+   "size": 306,
+   "census_row": true,
+   "origin": "Task GW",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 71,
+    "blocks_total": 27,
+    "blocks_covered": 25,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082b289c__082b289c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x082c92c8",
+   "size": 316,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 133,
+    "blocks_total": 31,
+    "blocks_covered": 29,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c92c8__082c92c8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x082a0690",
+   "size": 330,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 96,
+    "blocks_total": 32,
+    "blocks_covered": 30,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082a0690__082a0690.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x082de2f8",
+   "size": 360,
+   "census_row": true,
+   "origin": "Task HB",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": null,
+    "blocks_total": 11,
+    "blocks_covered": 9,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082de2f8__082de2f8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x082c600c",
+   "size": 418,
+   "census_row": true,
+   "origin": "Task LN",
+   "uncovered_n": 2,
+   "old_formed": {
+    "comparable": 112,
+    "blocks_total": 25,
+    "blocks_covered": 23,
+    "blocks_uncovered": null
+   },
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082c600c__082c600c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  }
+ ]
+}
