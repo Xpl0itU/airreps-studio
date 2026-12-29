@@ -1,0 +1,4508 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x081cb26c",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 82,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081cb26c.c",
+    "rs_src": "src/rust/fn_081cb26c.rs",
+    "rs_symbol": "fn_081cb26c"
+   },
+   "comparable_total": 233,
+   "verdict": "IDENTICAL",
+   "secs": 10.3
+  },
+  {
+   "address": "0x081cc090",
+   "corpora": {
+    "a": {
+     "cases": 29,
+     "comparable": 29,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 54,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081cc090.c",
+    "rs_src": "src/rust/store_value_split_bytes__081cc090.rs",
+    "rs_symbol": "store_value_split_bytes__081cc090"
+   },
+   "comparable_total": 91,
+   "verdict": "IDENTICAL",
+   "secs": 4.6
+  },
+  {
+   "address": "0x081cf78c",
+   "corpora": {
+    "a": {
+     "cases": 29,
+     "comparable": 29,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 64,
+     "comparable": 64,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 68,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_081cf78c.c",
+    "rs_src": "src/rust/init_struct_fields.rs",
+    "rs_symbol": "init_struct_fields"
+   },
+   "comparable_total": 93,
+   "verdict": "IDENTICAL",
+   "secs": 1.5
+  },
+  {
+   "address": "0x081d1738",
+   "corpora": {
+    "a": {
+     "cases": 38,
+     "comparable": 38,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 76,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081d1738.c",
+    "rs_src": "src/rust/return_first_arg__081d1738.rs",
+    "rs_symbol": "return_first_arg__081d1738"
+   },
+   "comparable_total": 100,
+   "verdict": "IDENTICAL",
+   "secs": 1.6
+  },
+  {
+   "address": "0x081d7228",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 40,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_081d7228.c",
+    "rs_src": "src/rust/set_register_field_from_arg__081d7228.rs",
+    "rs_symbol": "set_register_field_from_arg__081d7228"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 1.5
+  },
+  {
+   "address": "0x081d7508",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 54,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081d7508.c",
+    "rs_src": "src/rust/bitmask_gated_byte_stores.rs",
+    "rs_symbol": "bitmask_gated_byte_stores"
+   },
+   "comparable_total": 90,
+   "verdict": "IDENTICAL",
+   "secs": 1.6
+  },
+  {
+   "address": "0x081d9e5c",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 516,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081d9e5c.c",
+    "rs_src": "src/rust/map_arg_one_to_four_else_neg1__081d9e5c.rs",
+    "rs_symbol": "map_arg_one_to_four_else_neg1__081d9e5c"
+   },
+   "comparable_total": 233,
+   "verdict": "IDENTICAL",
+   "secs": 6.6
+  },
+  {
+   "address": "0x081dbc1c",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 74,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081dbc1c.c",
+    "rs_src": "src/rust/fn_081dbc1c.rs",
+    "rs_symbol": "fn_081dbc1c"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 3.4
+  },
+  {
+   "address": "0x081dbf6c",
+   "corpora": {
+    "a": {
+     "cases": 113,
+     "comparable": 113,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 86,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081dbf6c.c",
+    "rs_src": "src/rust/fn_081dbf6c.rs",
+    "rs_symbol": "fn_081dbf6c"
+   },
+   "comparable_total": 243,
+   "verdict": "IDENTICAL",
+   "secs": 7.4
+  },
+  {
+   "address": "0x081dec34",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 76,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081dec34.c",
+    "rs_src": "src/rust/fn_081dec34.rs",
+    "rs_symbol": "fn_081dec34"
+   },
+   "comparable_total": 233,
+   "verdict": "IDENTICAL",
+   "secs": 7.8
+  },
+  {
+   "address": "0x081df6e0",
+   "corpora": {
+    "a": {
+     "cases": 104,
+     "comparable": 104,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 54,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081df6e0.c",
+    "rs_src": "src/rust/range_check_or_report__081df6e0.rs",
+    "rs_symbol": "range_check_or_report__081df6e0"
+   },
+   "comparable_total": 234,
+   "verdict": "IDENTICAL",
+   "secs": 7.4
+  },
+  {
+   "address": "0x081e05d8",
+   "corpora": {
+    "a": {
+     "cases": 93,
+     "comparable": 93,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 136,
+     "comparable": 136,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 230,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081e05d8.c",
+    "rs_src": "src/rust/fn_081e05d8.rs",
+    "rs_symbol": "fn_081e05d8"
+   },
+   "comparable_total": 229,
+   "verdict": "IDENTICAL",
+   "secs": 8.1
+  },
+  {
+   "address": "0x081e3044",
+   "corpora": {
+    "a": {
+     "cases": 21,
+     "comparable": 21,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 68,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_081e3044.c",
+    "rs_src": "src/rust/fn_081e3044.rs",
+    "rs_symbol": "fn_081e3044"
+   },
+   "comparable_total": 82,
+   "verdict": "IDENTICAL",
+   "secs": 4.0
+  },
+  {
+   "address": "0x081e31bc",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 68,
+     "comparable": 68,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 48,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081e31bc.c",
+    "rs_src": "src/rust/advance_wrapping_cursor.rs",
+    "rs_symbol": "advance_wrapping_cursor"
+   },
+   "comparable_total": 96,
+   "verdict": "IDENTICAL",
+   "secs": 1.8
+  },
+  {
+   "address": "0x081e4da8",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 74,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081e4da8.c",
+    "rs_src": "src/rust/fn_081e4da8.rs",
+    "rs_symbol": "fn_081e4da8"
+   },
+   "comparable_total": 233,
+   "verdict": "IDENTICAL",
+   "secs": 6.4
+  },
+  {
+   "address": "0x081e61a8",
+   "corpora": {
+    "a": {
+     "cases": 104,
+     "comparable": 104,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 54,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_081e61a8.c",
+    "rs_src": "src/rust/fn_081e61a8.rs",
+    "rs_symbol": "fn_081e61a8"
+   },
+   "comparable_total": 234,
+   "verdict": "IDENTICAL",
+   "secs": 7.1
+  },
+  {
+   "address": "0x081ed070",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 42,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081ed070.c",
+    "rs_src": "src/rust/fn_081ed070.rs",
+    "rs_symbol": "fn_081ed070"
+   },
+   "comparable_total": 233,
+   "verdict": "IDENTICAL",
+   "secs": 6.8
+  },
+  {
+   "address": "0x081f2210",
+   "corpora": {
+    "a": {
+     "cases": 79,
+     "comparable": 79,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 136,
+     "comparable": 136,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 66,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_081f2210.c",
+    "rs_src": "src/rust/fn_081f2210.rs",
+    "rs_symbol": "fn_081f2210"
+   },
+   "comparable_total": 215,
+   "verdict": "IDENTICAL",
+   "secs": 6.4
+  },
+  {
+   "address": "0x081f2e9c",
+   "corpora": {
+    "a": {
+     "cases": 104,
+     "comparable": 104,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 96,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081f2e9c.c",
+    "rs_src": "src/rust/fn_081f2e9c.rs",
+    "rs_symbol": "fn_081f2e9c"
+   },
+   "comparable_total": 234,
+   "verdict": "IDENTICAL",
+   "secs": 7.0
+  },
+  {
+   "address": "0x081f41bc",
+   "corpora": {
+    "a": {
+     "cases": 97,
+     "comparable": 97,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 142,
+     "comparable": 142,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 80,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081f41bc.c",
+    "rs_src": "src/rust/record_type_accept_check__081f41bc.rs",
+    "rs_symbol": "record_type_accept_check__081f41bc"
+   },
+   "comparable_total": 239,
+   "verdict": "IDENTICAL",
+   "secs": 7.1
+  },
+  {
+   "address": "0x081f4838",
+   "corpora": {
+    "a": {
+     "cases": 104,
+     "comparable": 104,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 56,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081f4838.c",
+    "rs_src": "src/rust/init_record_ffff_fields__081f4838.rs",
+    "rs_symbol": "init_record_ffff_fields__081f4838"
+   },
+   "comparable_total": 234,
+   "verdict": "IDENTICAL",
+   "secs": 6.9
+  },
+  {
+   "address": "0x081f7074",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 54,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081f7074.c",
+    "rs_src": "src/rust/alloc_first_free_slot__081f7074.rs",
+    "rs_symbol": "alloc_first_free_slot__081f7074"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 3.3
+  },
+  {
+   "address": "0x081f8a20",
+   "corpora": {
+    "a": {
+     "cases": 37,
+     "comparable": 37,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 112,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081f8a20.c",
+    "rs_src": "src/rust/fn_081f8a20.rs",
+    "rs_symbol": "fn_081f8a20"
+   },
+   "comparable_total": 99,
+   "verdict": "IDENTICAL",
+   "secs": 1.6
+  },
+  {
+   "address": "0x081fc234",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 50,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081fc234.c",
+    "rs_src": "src/rust/parallel_table_first_mismatch__081fc234.rs",
+    "rs_symbol": "parallel_table_first_mismatch__081fc234"
+   },
+   "comparable_total": 233,
+   "verdict": "IDENTICAL",
+   "secs": 6.8
+  },
+  {
+   "address": "0x08206cd0",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 58,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_08206cd0.c",
+    "rs_src": "src/rust/find_active_entry__08206cd0.rs",
+    "rs_symbol": "find_active_entry__08206cd0"
+   },
+   "comparable_total": 233,
+   "verdict": "IDENTICAL",
+   "secs": 6.7
+  },
+  {
+   "address": "0x082097c8",
+   "corpora": {
+    "a": {
+     "cases": 79,
+     "comparable": 79,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 136,
+     "comparable": 136,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 48,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082097c8.c",
+    "rs_src": "src/rust/table_find_by_halfword__082097c8.rs",
+    "rs_symbol": "table_find_by_halfword__082097c8"
+   },
+   "comparable_total": 215,
+   "verdict": "IDENTICAL",
+   "secs": 6.2
+  },
+  {
+   "address": "0x0820fc80",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 12,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 31,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 66,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_0820fc80.c",
+    "rs_src": "src/rust/fn_0820fc80.rs",
+    "rs_symbol": "fn_0820fc80"
+   },
+   "comparable_total": 43,
+   "verdict": "IDENTICAL",
+   "secs": 7.6
+  },
+  {
+   "address": "0x08210a60",
+   "corpora": {
+    "a": {
+     "cases": 113,
+     "comparable": 113,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 74,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_08210a60.c",
+    "rs_src": "src/rust/find_table_entry__08210a60.rs",
+    "rs_symbol": "find_table_entry__08210a60"
+   },
+   "comparable_total": 243,
+   "verdict": "IDENTICAL",
+   "secs": 7.1
+  },
+  {
+   "address": "0x082110e0",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 114,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082110e0.c",
+    "rs_src": "src/rust/fn_082110e0.rs",
+    "rs_symbol": "fn_082110e0"
+   },
+   "comparable_total": 233,
+   "verdict": "IDENTICAL",
+   "secs": 7.3
+  },
+  {
+   "address": "0x082131d4",
+   "corpora": {
+    "a": {
+     "cases": 113,
+     "comparable": 113,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 62,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082131d4.c",
+    "rs_src": "src/rust/table_find_word_entry__082131d4.rs",
+    "rs_symbol": "table_find_word_entry__082131d4"
+   },
+   "comparable_total": 243,
+   "verdict": "IDENTICAL",
+   "secs": 7.1
+  },
+  {
+   "address": "0x08217578",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 62,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_08217578.c",
+    "rs_src": "src/rust/scan_entries_any_flagged_active__08217578.rs",
+    "rs_symbol": "scan_entries_any_flagged_active__08217578"
+   },
+   "comparable_total": 233,
+   "verdict": "IDENTICAL",
+   "secs": 7.2
+  },
+  {
+   "address": "0x08218c38",
+   "corpora": {
+    "a": {
+     "cases": 55,
+     "comparable": 55,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 129,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 94,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_08218c38.c",
+    "rs_src": "src/rust/fn_08218c38.rs",
+    "rs_symbol": "fn_08218c38"
+   },
+   "comparable_total": 184,
+   "verdict": "IDENTICAL",
+   "secs": 5.6
+  },
+  {
+   "address": "0x08219bf4",
+   "corpora": {
+    "a": {
+     "cases": 104,
+     "comparable": 104,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 62,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_08219bf4.c",
+    "rs_src": "src/rust/fn_08219bf4.rs",
+    "rs_symbol": "fn_08219bf4"
+   },
+   "comparable_total": 234,
+   "verdict": "IDENTICAL",
+   "secs": 6.9
+  },
+  {
+   "address": "0x08220c20",
+   "corpora": {
+    "a": {
+     "cases": 79,
+     "comparable": 79,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 50,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_08220c20.c",
+    "rs_src": "src/rust/fn_08220c20.rs",
+    "rs_symbol": "fn_08220c20"
+   },
+   "comparable_total": 209,
+   "verdict": "IDENTICAL",
+   "secs": 6.5
+  },
+  {
+   "address": "0x08222f38",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 57,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 84,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_08222f38.c",
+    "rs_src": "src/rust/fn_08222f38.rs",
+    "rs_symbol": "fn_08222f38"
+   },
+   "comparable_total": 92,
+   "verdict": "IDENTICAL",
+   "secs": 16.9
+  },
+  {
+   "address": "0x08226c14",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 60,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_08226c14.c",
+    "rs_src": "src/rust/build_descriptor_submit__08226c14.rs",
+    "rs_symbol": "build_descriptor_submit__08226c14"
+   },
+   "comparable_total": 233,
+   "verdict": "IDENTICAL",
+   "secs": 6.8
+  },
+  {
+   "address": "0x08233574",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 50,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_08233574.c",
+    "rs_src": "src/rust/fn_08233574.rs",
+    "rs_symbol": "fn_08233574"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 3.3
+  },
+  {
+   "address": "0x082383c8",
+   "corpora": {
+    "a": {
+     "cases": 33,
+     "comparable": 33,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 74,
+     "comparable": 74,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 56,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082383c8.c",
+    "rs_src": "src/rust/header_check_map_byte_outputs__082383c8.rs",
+    "rs_symbol": "header_check_map_byte_outputs__082383c8"
+   },
+   "comparable_total": 107,
+   "verdict": "IDENTICAL",
+   "secs": 2.0
+  },
+  {
+   "address": "0x0823abf4",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 64,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0823abf4.c",
+    "rs_src": "src/rust/find_entry_by_key__0823abf4.rs",
+    "rs_symbol": "find_entry_by_key__0823abf4"
+   },
+   "comparable_total": 233,
+   "verdict": "IDENTICAL",
+   "secs": 6.7
+  },
+  {
+   "address": "0x0823ca1c",
+   "corpora": {
+    "a": {
+     "cases": 104,
+     "comparable": 104,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 74,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0823ca1c.c",
+    "rs_src": "src/rust/register_four_handlers__0823ca1c.rs",
+    "rs_symbol": "register_four_handlers__0823ca1c"
+   },
+   "comparable_total": 234,
+   "verdict": "IDENTICAL",
+   "secs": 6.9
+  },
+  {
+   "address": "0x0823cce8",
+   "corpora": {
+    "a": {
+     "cases": 114,
+     "comparable": 114,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 132,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_0823cce8.c",
+    "rs_src": "src/rust/fn_0823cce8.rs",
+    "rs_symbol": "fn_0823cce8"
+   },
+   "comparable_total": 244,
+   "verdict": "IDENTICAL",
+   "secs": 7.4
+  },
+  {
+   "address": "0x0823d668",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 66,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0823d668.c",
+    "rs_src": "src/rust/find_table_index__0823d668.rs",
+    "rs_symbol": "find_table_index__0823d668"
+   },
+   "comparable_total": 233,
+   "verdict": "IDENTICAL",
+   "secs": 7.3
+  },
+  {
+   "address": "0x08240a0c",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 52,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_08240a0c.c",
+    "rs_src": "src/rust/fn_08240a0c.rs",
+    "rs_symbol": "fn_08240a0c"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 3.1
+  },
+  {
+   "address": "0x08245604",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 74,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_08245604.c",
+    "rs_src": "src/rust/fn_08245604.rs",
+    "rs_symbol": "fn_08245604"
+   },
+   "comparable_total": 89,
+   "verdict": "IDENTICAL",
+   "secs": 1.3
+  },
+  {
+   "address": "0x082476bc",
+   "corpora": {
+    "a": {
+     "cases": 30,
+     "comparable": 30,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 74,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082476bc.c",
+    "rs_src": "src/rust/gather_copy_records__082476bc.rs",
+    "rs_symbol": "gather_copy_records__082476bc"
+   },
+   "comparable_total": 92,
+   "verdict": "IDENTICAL",
+   "secs": 1.4
+  },
+  {
+   "address": "0x08248088",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 66,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_08248088.c",
+    "rs_src": "src/rust/fn_08248088.rs",
+    "rs_symbol": "fn_08248088"
+   },
+   "comparable_total": 233,
+   "verdict": "IDENTICAL",
+   "secs": 6.3
+  },
+  {
+   "address": "0x0824b16c",
+   "corpora": {
+    "a": {
+     "cases": 113,
+     "comparable": 113,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 74,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0824b16c.c",
+    "rs_src": "src/rust/fn_0824b16c.rs",
+    "rs_symbol": "fn_0824b16c"
+   },
+   "comparable_total": 243,
+   "verdict": "IDENTICAL",
+   "secs": 7.5
+  },
+  {
+   "address": "0x082511b4",
+   "corpora": {
+    "a": {
+     "cases": 79,
+     "comparable": 79,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 129,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 74,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082511b4.c",
+    "rs_src": "src/rust/fn_082511b4.rs",
+    "rs_symbol": "fn_082511b4"
+   },
+   "comparable_total": 208,
+   "verdict": "IDENTICAL",
+   "secs": 6.4
+  },
+  {
+   "address": "0x08251f08",
+   "corpora": {
+    "a": {
+     "cases": 104,
+     "comparable": 104,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 88,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_08251f08.c",
+    "rs_src": "src/rust/fn_08251f08.rs",
+    "rs_symbol": "fn_08251f08"
+   },
+   "comparable_total": 234,
+   "verdict": "IDENTICAL",
+   "secs": 7.5
+  },
+  {
+   "address": "0x08254a7c",
+   "corpora": {
+    "a": {
+     "cases": 104,
+     "comparable": 104,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 72,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_08254a7c.c",
+    "rs_src": "src/rust/fn_08254a7c.rs",
+    "rs_symbol": "fn_08254a7c"
+   },
+   "comparable_total": 234,
+   "verdict": "IDENTICAL",
+   "secs": 6.6
+  },
+  {
+   "address": "0x082551bc",
+   "corpora": {
+    "a": {
+     "cases": 104,
+     "comparable": 104,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 54,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082551bc.c",
+    "rs_src": "src/rust/fn_082551bc.rs",
+    "rs_symbol": "fn_082551bc"
+   },
+   "comparable_total": 234,
+   "verdict": "IDENTICAL",
+   "secs": 6.7
+  },
+  {
+   "address": "0x08256e44",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 40,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_08256e44.c",
+    "rs_src": "src/rust/copy_record_to_slot__08256e44.rs",
+    "rs_symbol": "copy_record_to_slot__08256e44"
+   },
+   "comparable_total": 89,
+   "verdict": "IDENTICAL",
+   "secs": 3.1
+  },
+  {
+   "address": "0x082596a4",
+   "corpora": {
+    "a": {
+     "cases": 89,
+     "comparable": 89,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 137,
+     "comparable": 137,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 70,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_082596a4.c",
+    "rs_src": "src/rust/fn_082596a4.rs",
+    "rs_symbol": "fn_082596a4"
+   },
+   "comparable_total": 226,
+   "verdict": "IDENTICAL",
+   "secs": 6.2
+  },
+  {
+   "address": "0x0825b18a",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 44,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0825b18a.c",
+    "rs_src": "src/rust/fn_0825b18a.rs",
+    "rs_symbol": "fn_0825b18a"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 3.2
+  },
+  {
+   "address": "0x0825e0ec",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 90,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0825e0ec.c",
+    "rs_src": "src/rust/fn_0825e0ec.rs",
+    "rs_symbol": "fn_0825e0ec"
+   },
+   "comparable_total": 233,
+   "verdict": "IDENTICAL",
+   "secs": 6.5
+  },
+  {
+   "address": "0x0825e8fc",
+   "corpora": {
+    "a": {
+     "cases": 89,
+     "comparable": 89,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 129,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 64,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0825e8fc.c",
+    "rs_src": "src/rust/fn_0825e8fc.rs",
+    "rs_symbol": "fn_0825e8fc"
+   },
+   "comparable_total": 218,
+   "verdict": "IDENTICAL",
+   "secs": 6.4
+  },
+  {
+   "address": "0x08262a68",
+   "corpora": {
+    "a": {
+     "cases": 80,
+     "comparable": 80,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 129,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 62,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0826/app_fn_08262a68.c",
+    "rs_src": "src/rust/fn_08262a68.rs",
+    "rs_symbol": "fn_08262a68"
+   },
+   "comparable_total": 209,
+   "verdict": "IDENTICAL",
+   "secs": 5.9
+  },
+  {
+   "address": "0x0826369c",
+   "corpora": {
+    "a": {
+     "cases": 123,
+     "comparable": 123,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 76,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0826369c.c",
+    "rs_src": "src/rust/fn_0826369c.rs",
+    "rs_symbol": "fn_0826369c"
+   },
+   "comparable_total": 253,
+   "verdict": "IDENTICAL",
+   "secs": 7.5
+  },
+  {
+   "address": "0x0826378c",
+   "corpora": {
+    "a": {
+     "cases": 125,
+     "comparable": 125,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 114,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0826378c.c",
+    "rs_src": "src/rust/fn_0826378c.rs",
+    "rs_symbol": "fn_0826378c"
+   },
+   "comparable_total": 255,
+   "verdict": "IDENTICAL",
+   "secs": 7.9
+  },
+  {
+   "address": "0x08267e78",
+   "corpora": {
+    "a": {
+     "cases": 114,
+     "comparable": 114,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "cases": 1,
+     "comparable": 1,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "record": {
+    "size": 60,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_08267e78.c",
+    "rs_src": "src/rust/fn_08267e78.rs",
+    "rs_symbol": "fn_08267e78"
+   },
+   "comparable_total": 245,
+   "verdict": "IDENTICAL",
+   "secs": 7.3
+  },
+  {
+   "address": "0x08270490",
+   "corpora": {
+    "a": {
+     "cases": 115,
+     "comparable": 115,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 50,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_08270490.c",
+    "rs_src": "src/rust/fn_08270490.rs",
+    "rs_symbol": "fn_08270490"
+   },
+   "comparable_total": 245,
+   "verdict": "IDENTICAL",
+   "secs": 7.5
+  },
+  {
+   "address": "0x0827902c",
+   "corpora": {
+    "a": {
+     "cases": 56,
+     "comparable": 56,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 137,
+     "comparable": 137,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 178,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0827902c.c",
+    "rs_src": "src/rust/fn_0827902c.rs",
+    "rs_symbol": "fn_0827902c"
+   },
+   "comparable_total": 193,
+   "verdict": "IDENTICAL",
+   "secs": 5.8
+  },
+  {
+   "address": "0x0827de70",
+   "corpora": {
+    "a": {
+     "cases": 79,
+     "comparable": 79,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 148,
+     "comparable": 148,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 130,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0827de70.c",
+    "rs_src": "src/rust/fn_0827de70.rs",
+    "rs_symbol": "fn_0827de70"
+   },
+   "comparable_total": 227,
+   "verdict": "IDENTICAL",
+   "secs": 6.7
+  },
+  {
+   "address": "0x082821ec",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 88,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082821ec.c",
+    "rs_src": "src/rust/fn_082821ec.rs",
+    "rs_symbol": "fn_082821ec"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 3.3
+  },
+  {
+   "address": "0x082827a8",
+   "corpora": {
+    "a": {
+     "cases": 79,
+     "comparable": 79,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 136,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 90,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082827a8.c",
+    "rs_src": "src/rust/checked_end_pointer__082827a8.rs",
+    "rs_symbol": "checked_end_pointer__082827a8"
+   },
+   "comparable_total": 209,
+   "verdict": "IDENTICAL",
+   "secs": 4.8
+  },
+  {
+   "address": "0x082864c4",
+   "corpora": {
+    "a": {
+     "cases": 21,
+     "comparable": 21,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 60,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 54,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082864c4.c",
+    "rs_src": "src/rust/fn_082864c4.rs",
+    "rs_symbol": "fn_082864c4"
+   },
+   "comparable_total": 81,
+   "verdict": "IDENTICAL",
+   "secs": 2.9
+  },
+  {
+   "address": "0x0828662c",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 54,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0828662c.c",
+    "rs_src": "src/rust/pack_two_fields_word__0828662c.rs",
+    "rs_symbol": "pack_two_fields_word__0828662c"
+   },
+   "comparable_total": 233,
+   "verdict": "IDENTICAL",
+   "secs": 7.1
+  },
+  {
+   "address": "0x0828ca60",
+   "corpora": {
+    "a": {
+     "cases": 55,
+     "comparable": 55,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 3120,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0828ca60.c",
+    "rs_src": "src/rust/fn_0828ca60.rs",
+    "rs_symbol": "fn_0828ca60"
+   },
+   "comparable_total": 185,
+   "verdict": "IDENTICAL",
+   "secs": 5.5
+  },
+  {
+   "address": "0x08294d14",
+   "corpora": {
+    "a": {
+     "cases": 79,
+     "comparable": 79,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 976,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_08294d14.c",
+    "rs_src": "src/rust/fn_08294d14.rs",
+    "rs_symbol": "fn_08294d14"
+   },
+   "comparable_total": 209,
+   "verdict": "IDENTICAL",
+   "secs": 6.0
+  },
+  {
+   "address": "0x08294ecc",
+   "corpora": {
+    "a": {
+     "cases": 104,
+     "comparable": 104,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 42,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_08294ecc.c",
+    "rs_src": "src/rust/fn_08294ecc.rs",
+    "rs_symbol": "fn_08294ecc"
+   },
+   "comparable_total": 234,
+   "verdict": "IDENTICAL",
+   "secs": 7.1
+  },
+  {
+   "address": "0x0829afd0",
+   "corpora": {
+    "a": {
+     "cases": 38,
+     "comparable": 38,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 338,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0829afd0.c",
+    "rs_src": "src/rust/fn_0829afd0.rs",
+    "rs_symbol": "fn_0829afd0"
+   },
+   "comparable_total": 99,
+   "verdict": "IDENTICAL",
+   "secs": 4.1
+  },
+  {
+   "address": "0x0829d42c",
+   "corpora": {
+    "a": {
+     "cases": 45,
+     "comparable": 45,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 108,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0829d42c.c",
+    "rs_src": "src/rust/fn_0829d42c.rs",
+    "rs_symbol": "fn_0829d42c"
+   },
+   "comparable_total": 107,
+   "verdict": "IDENTICAL",
+   "secs": 1.9
+  },
+  {
+   "address": "0x082a32d0",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 80,
+    "build": "gcc13@-Oz",
+    "c_src": "src/app/082a/app_fn_082a32d0.c",
+    "rs_src": "src/rust/fn_082a32d0.rs",
+    "rs_symbol": "fn_082a32d0"
+   },
+   "comparable_total": 89,
+   "verdict": "IDENTICAL",
+   "secs": 1.2
+  },
+  {
+   "address": "0x082abea4",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 60,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 44,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082abea4.c",
+    "rs_src": "src/rust/get_buffer_write_header__082abea4.rs",
+    "rs_symbol": "get_buffer_write_header__082abea4"
+   },
+   "comparable_total": 95,
+   "verdict": "IDENTICAL",
+   "secs": 1.5
+  },
+  {
+   "address": "0x082abf16",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 54,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082abf16.c",
+    "rs_src": "src/rust/fn_082abf16.rs",
+    "rs_symbol": "fn_082abf16"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 1.6
+  },
+  {
+   "address": "0x082abfe4",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 40,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082abfe4.c",
+    "rs_src": "src/rust/get_buffer_write_header__082abfe4.rs",
+    "rs_symbol": "get_buffer_write_header__082abfe4"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 1.4
+  },
+  {
+   "address": "0x082ac034",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 42,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082ac034.c",
+    "rs_src": "src/rust/append_three_trailer_bytes__082ac034.rs",
+    "rs_symbol": "append_three_trailer_bytes__082ac034"
+   },
+   "comparable_total": 89,
+   "verdict": "IDENTICAL",
+   "secs": 1.3
+  },
+  {
+   "address": "0x082ade88",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 124,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082ade88.c",
+    "rs_src": "src/rust/clear_table_bytes__082ade88.rs",
+    "rs_symbol": "clear_table_bytes__082ade88"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 1.5
+  },
+  {
+   "address": "0x082aeae2",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 92,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082aeae2.c",
+    "rs_src": "src/rust/append_tag_and_submit__082aeae2.rs",
+    "rs_symbol": "append_tag_and_submit__082aeae2"
+   },
+   "comparable_total": 96,
+   "verdict": "IDENTICAL",
+   "secs": 2.1
+  },
+  {
+   "address": "0x082afe70",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 7,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 13,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 86,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082afe70.c",
+    "rs_src": "src/rust/shift_words_left__082afe70.rs",
+    "rs_symbol": "shift_words_left__082afe70"
+   },
+   "comparable_total": 20,
+   "verdict": "IDENTICAL",
+   "secs": 1.5
+  },
+  {
+   "address": "0x082b08f8",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 60,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082b08f8.c",
+    "rs_src": "src/rust/append_bytes_and_forward_block__082b08f8.rs",
+    "rs_symbol": "append_bytes_and_forward_block__082b08f8"
+   },
+   "comparable_total": 89,
+   "verdict": "IDENTICAL",
+   "secs": 1.4
+  },
+  {
+   "address": "0x082b09b8",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 44,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082b09b8.c",
+    "rs_src": "src/rust/append_byte_and_forward_block__082b09b8.rs",
+    "rs_symbol": "append_byte_and_forward_block__082b09b8"
+   },
+   "comparable_total": 89,
+   "verdict": "IDENTICAL",
+   "secs": 1.4
+  },
+  {
+   "address": "0x082b109c",
+   "corpora": {
+    "a": {
+     "cases": 79,
+     "comparable": 79,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 136,
+     "comparable": 135,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 86,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_082b109c.c",
+    "rs_src": "src/rust/state_byte_transition__082b109c.rs",
+    "rs_symbol": "state_byte_transition__082b109c"
+   },
+   "comparable_total": 214,
+   "verdict": "IDENTICAL",
+   "secs": 4.4
+  },
+  {
+   "address": "0x082b17f0",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 40,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_082b17f0.c",
+    "rs_src": "src/rust/set_global_byte_low_bits__082b17f0.rs",
+    "rs_symbol": "set_global_byte_low_bits__082b17f0"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 3.1
+  },
+  {
+   "address": "0x082b2c50",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 68,
+     "comparable": 67,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 102,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082b2c50.c",
+    "rs_src": "src/rust/fn_082b2c50.rs",
+    "rs_symbol": "fn_082b2c50"
+   },
+   "comparable_total": 95,
+   "verdict": "IDENTICAL",
+   "secs": 1.7
+  },
+  {
+   "address": "0x082b30e2",
+   "corpora": {
+    "a": {
+     "cases": 22,
+     "comparable": 22,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 63,
+     "comparable": 63,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 84,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082b30e2.c",
+    "rs_src": "src/rust/fn_082b30e2.rs",
+    "rs_symbol": "fn_082b30e2"
+   },
+   "comparable_total": 85,
+   "verdict": "IDENTICAL",
+   "secs": 1.5
+  },
+  {
+   "address": "0x082b54c4",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 78,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082b54c4.c",
+    "rs_src": "src/rust/fn_082b54c4.rs",
+    "rs_symbol": "fn_082b54c4"
+   },
+   "comparable_total": 89,
+   "verdict": "IDENTICAL",
+   "secs": 1.4
+  },
+  {
+   "address": "0x082b5b2c",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 60,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082b5b2c.c",
+    "rs_src": "src/rust/pick_table_slot__082b5b2c.rs",
+    "rs_symbol": "pick_table_slot__082b5b2c"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 1.5
+  },
+  {
+   "address": "0x082b5eee",
+   "corpora": {
+    "a": {
+     "cases": 29,
+     "comparable": 29,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 63,
+     "comparable": 63,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 70,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_082b5eee.c",
+    "rs_src": "src/rust/distribute_offsets_four_records.rs",
+    "rs_symbol": "distribute_offsets_four_records"
+   },
+   "comparable_total": 92,
+   "verdict": "IDENTICAL",
+   "secs": 1.5
+  },
+  {
+   "address": "0x082b8a94",
+   "corpora": {
+    "a": {
+     "cases": 79,
+     "comparable": 79,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 136,
+     "comparable": 135,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 60,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_082b8a94.c",
+    "rs_src": "src/rust/state_byte_transition__082b8a94.rs",
+    "rs_symbol": "state_byte_transition__082b8a94"
+   },
+   "comparable_total": 214,
+   "verdict": "IDENTICAL",
+   "secs": 4.5
+  },
+  {
+   "address": "0x082b8f64",
+   "corpora": {
+    "a": {
+     "cases": 21,
+     "comparable": 21,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 78,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/082b/app_fn_082b8f64.c",
+    "rs_src": "src/rust/fn_082b8f64.rs",
+    "rs_symbol": "fn_082b8f64"
+   },
+   "comparable_total": 82,
+   "verdict": "IDENTICAL",
+   "secs": 2.4
+  },
+  {
+   "address": "0x082b99c8",
+   "corpora": {
+    "a": {
+     "cases": 36,
+     "comparable": 36,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 74,
+     "comparable": 73,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 178,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082b99c8.c",
+    "rs_src": "src/rust/fn_082b99c8.rs",
+    "rs_symbol": "fn_082b99c8"
+   },
+   "comparable_total": 109,
+   "verdict": "IDENTICAL",
+   "secs": 2.4
+  },
+  {
+   "address": "0x082bb9d0",
+   "corpora": {
+    "a": {
+     "cases": 37,
+     "comparable": 37,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 80,
+     "comparable": 80,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 72,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082bb9d0.c",
+    "rs_src": "src/rust/fn_082bb9d0.rs",
+    "rs_symbol": "fn_082bb9d0"
+   },
+   "comparable_total": 117,
+   "verdict": "IDENTICAL",
+   "secs": 1.7
+  },
+  {
+   "address": "0x082bba18",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 42,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082bba18.c",
+    "rs_src": "src/rust/test_and_set_bit__082bba18.rs",
+    "rs_symbol": "test_and_set_bit__082bba18"
+   },
+   "comparable_total": 90,
+   "verdict": "IDENTICAL",
+   "secs": 1.3
+  },
+  {
+   "address": "0x082bd16c",
+   "corpora": {
+    "a": {
+     "cases": 38,
+     "comparable": 37,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 68,
+     "comparable": 68,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 124,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082bd16c.c",
+    "rs_src": "src/rust/fn_082bd16c.rs",
+    "rs_symbol": "fn_082bd16c"
+   },
+   "comparable_total": 105,
+   "verdict": "IDENTICAL",
+   "secs": 1.5
+  },
+  {
+   "address": "0x082bef30",
+   "corpora": {
+    "a": {
+     "cases": 87,
+     "comparable": 87,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 136,
+     "comparable": 135,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 152,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082bef30.c",
+    "rs_src": "src/rust/fn_082bef30.rs",
+    "rs_symbol": "fn_082bef30"
+   },
+   "comparable_total": 222,
+   "verdict": "IDENTICAL",
+   "secs": 6.1
+  },
+  {
+   "address": "0x082c0948",
+   "corpora": {
+    "a": {
+     "cases": 21,
+     "comparable": 21,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 74,
+     "comparable": 73,
+     "divergent": 0,
+     "joint_fail": 10
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 184,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082c0948.c",
+    "rs_src": "src/rust/apply_base_record_bitmask__082c0948.rs",
+    "rs_symbol": "apply_base_record_bitmask__082c0948"
+   },
+   "comparable_total": 94,
+   "verdict": "IDENTICAL",
+   "secs": 4.9
+  },
+  {
+   "address": "0x082c2154",
+   "corpora": {
+    "a": {
+     "cases": 98,
+     "comparable": 98,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 136,
+     "comparable": 135,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 188,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_082c2154.c",
+    "rs_src": "src/rust/state_transition__082c2154.rs",
+    "rs_symbol": "state_transition__082c2154"
+   },
+   "comparable_total": 233,
+   "verdict": "IDENTICAL",
+   "secs": 6.9
+  },
+  {
+   "address": "0x082c2ca4",
+   "corpora": {
+    "a": {
+     "cases": 33,
+     "comparable": 33,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 174,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082c2ca4.c",
+    "rs_src": "src/rust/fn_082c2ca4.rs",
+    "rs_symbol": "fn_082c2ca4"
+   },
+   "comparable_total": 95,
+   "verdict": "IDENTICAL",
+   "secs": 3.2
+  },
+  {
+   "address": "0x082c5d40",
+   "corpora": {
+    "a": {
+     "cases": 96,
+     "comparable": 96,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 136,
+     "comparable": 135,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 158,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082c5d40.c",
+    "rs_src": "src/rust/state_byte_step__082c5d40.rs",
+    "rs_symbol": "state_byte_step__082c5d40"
+   },
+   "comparable_total": 231,
+   "verdict": "IDENTICAL",
+   "secs": 7.0
+  },
+  {
+   "address": "0x082cab84",
+   "corpora": {
+    "a": {
+     "cases": 29,
+     "comparable": 29,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 63,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 42,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082cab84.c",
+    "rs_src": "src/rust/append_two_trailer_bytes__082cab84.rs",
+    "rs_symbol": "append_two_trailer_bytes__082cab84"
+   },
+   "comparable_total": 91,
+   "verdict": "IDENTICAL",
+   "secs": 3.2
+  },
+  {
+   "address": "0x082cacec",
+   "corpora": {
+    "a": {
+     "cases": 79,
+     "comparable": 79,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 136,
+     "comparable": 135,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 78,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_082cacec.c",
+    "rs_src": "src/rust/state_byte_transition__082cacec.rs",
+    "rs_symbol": "state_byte_transition__082cacec"
+   },
+   "comparable_total": 214,
+   "verdict": "IDENTICAL",
+   "secs": 5.8
+  },
+  {
+   "address": "0x082d17e0",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 82,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_082d17e0.c",
+    "rs_src": "src/rust/claim_object_init_fields__082d17e0.rs",
+    "rs_symbol": "claim_object_init_fields__082d17e0"
+   },
+   "comparable_total": 233,
+   "verdict": "IDENTICAL",
+   "secs": 9.7
+  },
+  {
+   "address": "0x082d4914",
+   "corpora": {
+    "a": {
+     "cases": 22,
+     "comparable": 22,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 63,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 124,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082d4914.c",
+    "rs_src": "src/rust/fn_082d4914.rs",
+    "rs_symbol": "fn_082d4914"
+   },
+   "comparable_total": 84,
+   "verdict": "IDENTICAL",
+   "secs": 4.3
+  },
+  {
+   "address": "0x082d4994",
+   "corpora": {
+    "a": {
+     "cases": 22,
+     "comparable": 22,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 63,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 94,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082d4994.c",
+    "rs_src": "src/rust/fn_082d4994.rs",
+    "rs_symbol": "fn_082d4994"
+   },
+   "comparable_total": 84,
+   "verdict": "IDENTICAL",
+   "secs": 1.4
+  },
+  {
+   "address": "0x082d4b00",
+   "corpora": {
+    "a": {
+     "cases": 31,
+     "comparable": 31,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 63,
+     "comparable": 63,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 44,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082d4b00.c",
+    "rs_src": "src/rust/get_buffer_write_header__082d4b00.rs",
+    "rs_symbol": "get_buffer_write_header__082d4b00"
+   },
+   "comparable_total": 94,
+   "verdict": "IDENTICAL",
+   "secs": 1.5
+  },
+  {
+   "address": "0x082d4d18",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 42,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082d4d18.c",
+    "rs_src": "src/rust/init_fixed_struct_links__082d4d18.rs",
+    "rs_symbol": "init_fixed_struct_links__082d4d18"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 1.7
+  },
+  {
+   "address": "0x082d4e24",
+   "corpora": {
+    "a": {
+     "cases": 36,
+     "comparable": 36,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 56,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082d4e24.c",
+    "rs_src": "src/rust/lookup_code__082d4e24.rs",
+    "rs_symbol": "lookup_code__082d4e24"
+   },
+   "comparable_total": 98,
+   "verdict": "IDENTICAL",
+   "secs": 1.4
+  },
+  {
+   "address": "0x082d5760",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 110,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082d5760.c",
+    "rs_src": "src/rust/fn_082d5760.rs",
+    "rs_symbol": "fn_082d5760"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 1.5
+  },
+  {
+   "address": "0x082d591c",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 60,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_082d591c.c",
+    "rs_src": "src/rust/clamp_value__082d591c.rs",
+    "rs_symbol": "clamp_value__082d591c"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 1.4
+  },
+  {
+   "address": "0x082d901c",
+   "corpora": {
+    "a": {
+     "cases": 29,
+     "comparable": 29,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 63,
+     "comparable": 63,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 44,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082d901c.c",
+    "rs_src": "src/rust/fn_082d901c.rs",
+    "rs_symbol": "fn_082d901c"
+   },
+   "comparable_total": 92,
+   "verdict": "IDENTICAL",
+   "secs": 1.3
+  },
+  {
+   "address": "0x082dc4ec",
+   "corpora": {
+    "a": {
+     "cases": 22,
+     "comparable": 22,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 83,
+     "comparable": 83,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 238,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082dc4ec.c",
+    "rs_src": "src/rust/fn_082dc4ec.rs",
+    "rs_symbol": "fn_082dc4ec"
+   },
+   "comparable_total": 105,
+   "verdict": "IDENTICAL",
+   "secs": 1.9
+  },
+  {
+   "address": "0x082dd6a0",
+   "corpora": {
+    "a": {
+     "cases": 72,
+     "comparable": 72,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 288,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082dd6a0.c",
+    "rs_src": "src/rust/fn_082dd6a0.rs",
+    "rs_symbol": "fn_082dd6a0"
+   },
+   "comparable_total": 134,
+   "verdict": "IDENTICAL",
+   "secs": 4.3
+  },
+  {
+   "address": "0x082ddb98",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 40,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082ddb98.c",
+    "rs_src": "src/rust/enable_six_hw_channels__082ddb98.rs",
+    "rs_symbol": "enable_six_hw_channels__082ddb98"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 1.4
+  },
+  {
+   "address": "0x082dde84",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 66,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082dde84.c",
+    "rs_src": "src/rust/init_hw_limit_registers__082dde84.rs",
+    "rs_symbol": "init_hw_limit_registers__082dde84"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 1.5
+  },
+  {
+   "address": "0x082ddf38",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 52,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082ddf38.c",
+    "rs_src": "src/rust/init_pointer_table_slots__082ddf38.rs",
+    "rs_symbol": "init_pointer_table_slots__082ddf38"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 1.4
+  },
+  {
+   "address": "0x082deafc",
+   "corpora": {
+    "a": {
+     "cases": 29,
+     "comparable": 29,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 63,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 42,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082deafc.c",
+    "rs_src": "src/rust/fn_082deafc.rs",
+    "rs_symbol": "fn_082deafc"
+   },
+   "comparable_total": 91,
+   "verdict": "IDENTICAL",
+   "secs": 1.3
+  },
+  {
+   "address": "0x082dec90",
+   "corpora": {
+    "a": {
+     "cases": 29,
+     "comparable": 29,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 63,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 40,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082dec90.c",
+    "rs_src": "src/rust/copy_halfwords_to_indexed_slot__082dec90.rs",
+    "rs_symbol": "copy_halfwords_to_indexed_slot__082dec90"
+   },
+   "comparable_total": 91,
+   "verdict": "IDENTICAL",
+   "secs": 1.3
+  },
+  {
+   "address": "0x082eb4f2",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 42,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082eb4f2.c",
+    "rs_src": "src/rust/fn_082eb4f2.rs",
+    "rs_symbol": "fn_082eb4f2"
+   },
+   "comparable_total": 90,
+   "verdict": "IDENTICAL",
+   "secs": 1.3
+  },
+  {
+   "address": "0x082eb60e",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 82,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082eb60e.c",
+    "rs_src": "src/rust/fn_082eb60e.rs",
+    "rs_symbol": "fn_082eb60e"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 1.5
+  },
+  {
+   "address": "0x082ec204",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 68,
+     "comparable": 46,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 138,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082ec204.c",
+    "rs_src": "src/rust/fn_082ec204.rs",
+    "rs_symbol": "fn_082ec204"
+   },
+   "comparable_total": 74,
+   "verdict": "IDENTICAL",
+   "secs": 1.5
+  },
+  {
+   "address": "0x082ee9f8",
+   "corpora": {
+    "a": {
+     "cases": 30,
+     "comparable": 30,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 64,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082ee9f8.c",
+    "rs_src": "src/rust/init_buffer_descriptor__082ee9f8.rs",
+    "rs_symbol": "init_buffer_descriptor__082ee9f8"
+   },
+   "comparable_total": 92,
+   "verdict": "IDENTICAL",
+   "secs": 1.3
+  },
+  {
+   "address": "0x082f3108",
+   "corpora": {
+    "a": {
+     "cases": 55,
+     "comparable": 55,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 128,
+     "divergent": 0,
+     "joint_fail": 41
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 384,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082f3108.c",
+    "rs_src": "src/rust/fixedpoint_transform3__082f3108.rs",
+    "rs_symbol": "fixedpoint_transform3__082f3108"
+   },
+   "comparable_total": 183,
+   "verdict": "IDENTICAL",
+   "secs": 10.2
+  },
+  {
+   "address": "0x08303694",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 80,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_08303694.c",
+    "rs_src": "src/rust/init_register_block__08303694.rs",
+    "rs_symbol": "init_register_block__08303694"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 3.2
+  },
+  {
+   "address": "0x08308ad0",
+   "corpora": {
+    "a": {
+     "cases": 37,
+     "comparable": 37,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 68,
+     "comparable": 67,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 116,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_08308ad0.c",
+    "rs_src": "src/rust/grow_buffer__08308ad0.rs",
+    "rs_symbol": "grow_buffer__08308ad0"
+   },
+   "comparable_total": 104,
+   "verdict": "IDENTICAL",
+   "secs": 1.8
+  },
+  {
+   "address": "0x0833b188",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 48,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0833/app_fn_0833b188.c",
+    "rs_src": "src/rust/fn_0833b188.rs",
+    "rs_symbol": "fn_0833b188"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 1.1
+  },
+  {
+   "address": "0x0833d9ee",
+   "corpora": {
+    "a": {
+     "cases": 32,
+     "comparable": 32,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 70,
+     "comparable": 66,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 46,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0833d9ee.c",
+    "rs_src": "src/rust/fn_0833d9ee.rs",
+    "rs_symbol": "fn_0833d9ee"
+   },
+   "comparable_total": 98,
+   "verdict": "IDENTICAL",
+   "secs": 5.0
+  },
+  {
+   "address": "0x0833f324",
+   "corpora": {
+    "a": {
+     "cases": 67,
+     "comparable": 67,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 122,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0833f324.c",
+    "rs_src": "src/rust/fn_0833f324.rs",
+    "rs_symbol": "fn_0833f324"
+   },
+   "comparable_total": 129,
+   "verdict": "IDENTICAL",
+   "secs": 2.3
+  },
+  {
+   "address": "0x0833fa28",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 44,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_0833fa28.c",
+    "rs_src": "src/rust/fn_0833fa28.rs",
+    "rs_symbol": "fn_0833fa28"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 1.4
+  },
+  {
+   "address": "0x083439e0",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 18,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 27,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: the trace never enters this record"
+    }
+   },
+   "record": {
+    "size": 140,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_083439e0.c",
+    "rs_src": "src/rust/fn_083439e0.rs",
+    "rs_symbol": "fn_083439e0"
+   },
+   "comparable_total": 45,
+   "verdict": "IDENTICAL",
+   "secs": 1.7
+  },
+  {
+   "address": "0x083445d8",
+   "corpora": {
+    "a": {
+     "cases": 36,
+     "comparable": 36,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 68,
+     "comparable": 67,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 54,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_083445d8.c",
+    "rs_src": "src/rust/ring_buffer_push_word__083445d8.rs",
+    "rs_symbol": "ring_buffer_push_word__083445d8"
+   },
+   "comparable_total": 103,
+   "verdict": "IDENTICAL",
+   "secs": 1.4
+  },
+  {
+   "address": "0x0834460e",
+   "corpora": {
+    "a": {
+     "cases": 36,
+     "comparable": 36,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 74,
+     "comparable": 73,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 58,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0834460e.c",
+    "rs_src": "src/rust/ring_buffer_advance_count__0834460e.rs",
+    "rs_symbol": "ring_buffer_advance_count__0834460e"
+   },
+   "comparable_total": 109,
+   "verdict": "IDENTICAL",
+   "secs": 1.6
+  },
+  {
+   "address": "0x08346da8",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 72,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_08346da8.c",
+    "rs_src": "src/rust/update_counter__08346da8.rs",
+    "rs_symbol": "update_counter__08346da8"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 1.5
+  },
+  {
+   "address": "0x083484c0",
+   "corpora": {
+    "a": {
+     "cases": 125,
+     "comparable": 125,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 100,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_083484c0.c",
+    "rs_src": "src/rust/fn_083484c0.rs",
+    "rs_symbol": "fn_083484c0"
+   },
+   "comparable_total": 255,
+   "verdict": "IDENTICAL",
+   "secs": 7.3
+  },
+  {
+   "address": "0x083555cc",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 96,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_083555cc.c",
+    "rs_src": "src/rust/fn_083555cc.rs",
+    "rs_symbol": "fn_083555cc"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 3.3
+  },
+  {
+   "address": "0x08357fac",
+   "corpora": {
+    "a": {
+     "cases": 22,
+     "comparable": 22,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 63,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 122,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_08357fac.c",
+    "rs_src": "src/rust/fn_08357fac.rs",
+    "rs_symbol": "fn_08357fac"
+   },
+   "comparable_total": 84,
+   "verdict": "IDENTICAL",
+   "secs": 1.4
+  },
+  {
+   "address": "0x0835b94c",
+   "corpora": {
+    "a": {
+     "cases": 47,
+     "comparable": 47,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 64,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_0835b94c.c",
+    "rs_src": "src/rust/register_value_two_slot_table__0835b94c.rs",
+    "rs_symbol": "register_value_two_slot_table__0835b94c"
+   },
+   "comparable_total": 108,
+   "verdict": "IDENTICAL",
+   "secs": 2.0
+  },
+  {
+   "address": "0x0835be7c",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 44,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0835be7c.c",
+    "rs_src": "src/rust/init_fixed_struct.rs",
+    "rs_symbol": "init_fixed_struct"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 1.4
+  },
+  {
+   "address": "0x0835e978",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 60,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0835e978.c",
+    "rs_src": "src/rust/hw_timestamp_read_add__0835e978.rs",
+    "rs_symbol": "hw_timestamp_read_add__0835e978"
+   },
+   "comparable_total": 89,
+   "verdict": "IDENTICAL",
+   "secs": 1.4
+  },
+  {
+   "address": "0x0835ead4",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 56,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_0835ead4.c",
+    "rs_src": "src/rust/hw_field_table_select__0835ead4.rs",
+    "rs_symbol": "hw_field_table_select__0835ead4"
+   },
+   "comparable_total": 233,
+   "verdict": "IDENTICAL",
+   "secs": 6.6
+  },
+  {
+   "address": "0x08361c0c",
+   "corpora": {
+    "a": {
+     "cases": 29,
+     "comparable": 29,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 63,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 76,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_08361c0c.c",
+    "rs_src": "src/rust/fn_08361c0c.rs",
+    "rs_symbol": "fn_08361c0c"
+   },
+   "comparable_total": 91,
+   "verdict": "IDENTICAL",
+   "secs": 3.1
+  },
+  {
+   "address": "0x08361df4",
+   "corpora": {
+    "a": {
+     "cases": 104,
+     "comparable": 104,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 52,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_08361df4.c",
+    "rs_src": "src/rust/append_byte_pair_at_offset__08361df4.rs",
+    "rs_symbol": "append_byte_pair_at_offset__08361df4"
+   },
+   "comparable_total": 234,
+   "verdict": "IDENTICAL",
+   "secs": 6.2
+  },
+  {
+   "address": "0x0836248c",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 40,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0836248c.c",
+    "rs_src": "src/rust/fn_0836248c.rs",
+    "rs_symbol": "fn_0836248c"
+   },
+   "comparable_total": 89,
+   "verdict": "IDENTICAL",
+   "secs": 3.4
+  },
+  {
+   "address": "0x0836341c",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 370,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0836341c.c",
+    "rs_src": "src/rust/fn_0836341c.rs",
+    "rs_symbol": "fn_0836341c"
+   },
+   "comparable_total": 90,
+   "verdict": "IDENTICAL",
+   "secs": 1.7
+  },
+  {
+   "address": "0x083635d8",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 60,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_083635d8.c",
+    "rs_src": "src/rust/round_robin_dispatch_40__083635d8.rs",
+    "rs_symbol": "round_robin_dispatch_40__083635d8"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 1.8
+  },
+  {
+   "address": "0x08364062",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 50,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_08364062.c",
+    "rs_src": "src/rust/first_set_bit.rs",
+    "rs_symbol": "first_set_bit"
+   },
+   "comparable_total": 96,
+   "verdict": "IDENTICAL",
+   "secs": 1.5
+  },
+  {
+   "address": "0x083644d0",
+   "corpora": {
+    "a": {
+     "cases": 29,
+     "comparable": 29,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 50,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_083644d0.c",
+    "rs_src": "src/rust/indexed_entry_flag_check__083644d0.rs",
+    "rs_symbol": "indexed_entry_flag_check__083644d0"
+   },
+   "comparable_total": 91,
+   "verdict": "IDENTICAL",
+   "secs": 1.3
+  },
+  {
+   "address": "0x083652c8",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 13
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 178,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_083652c8.c",
+    "rs_src": "src/rust/fn_083652c8.rs",
+    "rs_symbol": "fn_083652c8"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 3.7
+  },
+  {
+   "address": "0x08365c28",
+   "corpora": {
+    "a": {
+     "cases": 73,
+     "comparable": 73,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 166,
+    "build": "gcc13@-Oz",
+    "c_src": "src/app/0836/app_fn_08365c28.c",
+    "rs_src": "src/rust/fn_08365c28.rs",
+    "rs_symbol": "fn_08365c28"
+   },
+   "comparable_total": 135,
+   "verdict": "IDENTICAL",
+   "secs": 2.7
+  },
+  {
+   "address": "0x08365cf4",
+   "corpora": {
+    "a": {
+     "cases": 73,
+     "comparable": 73,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 120,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_08365cf4.c",
+    "rs_src": "src/rust/fn_08365cf4.rs",
+    "rs_symbol": "fn_08365cf4"
+   },
+   "comparable_total": 135,
+   "verdict": "IDENTICAL",
+   "secs": 2.2
+  }
+ ]
+}
