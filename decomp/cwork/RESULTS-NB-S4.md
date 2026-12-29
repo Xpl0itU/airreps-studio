@@ -109,7 +109,9 @@ absorb the improvement without a placed-config
 re-measurement, and none was invented: the snapshot-4
 CSV row for 0x08210a60 carries the NB-S3 count with
 its basis annotated ("nb-s3-keep (mj-route; replaces
-jv2-placed row)"), and this subset stays on the JV2
+jv2-placed row)", config restated to the MJ route's
+gcc13@-Os that the count was measured under), and
+this subset stays on the JV2
 basis throughout. The other two keeps are not placed
 records; their rows were MJ-basis in MZ and remain
 same-basis here.

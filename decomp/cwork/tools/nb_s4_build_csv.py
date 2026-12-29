@@ -15,10 +15,13 @@ CLK = 208_000_000
 SRC = "decomp/cwork/mz-benchmarks.csv"
 DST = "decomp/cwork/nb-benchmarks-snapshot4.csv"
 
-KEEPS = {  # address: (rs_after, basis_note)
-    "0x0820f2dc": (3167, "nb-s3-keep (mj-route)"),
-    "0x08210a60": (2944, "nb-s3-keep (mj-route; replaces jv2-placed row)"),
-    "0x082e28c4": (879, "nb-s3-keep (mj-route)"),
+KEEPS = {  # address: (rs_after, config or None to keep MZ's, basis_note)
+    "0x0820f2dc": (3167, None, "nb-s3-keep (mj-route)"),
+    # MZ row carried the JV2 placed count at gcc13@-Oz; the NB-S3
+    # after-count was measured on the MJ route (gcc13@-Os), so the
+    # config is restated with the count it now describes.
+    "0x08210a60": (2944, "gcc13@-Os", "nb-s3-keep (mj-route; replaces jv2-placed row)"),
+    "0x082e28c4": (879, None, "nb-s3-keep (mj-route)"),
 }
 NEW_ROW = ("0x081e672c", 112658, 84169, "gcc13@-Os", "nb-s2-harvested")
 
@@ -48,9 +51,11 @@ out = []
 for r in rows:
     r = dict(r)
     if r["address"] in KEEPS:
-        rs_after, note = KEEPS[r["address"]]
+        rs_after, cfg, note = KEEPS[r["address"]]
         print(f"keep {r['address']}: RS {r['rs_insns']} -> {rs_after} (CSV-row delta {rs_after - int(r['rs_insns'])})")
         r["rs_insns"] = str(rs_after)
+        if cfg is not None:
+            r["config"] = cfg
         r["ratio"] = fmt_ratio(int(r["c_insns"]), rs_after)
         r["rs_time_s_est"] = fmt_time(rs_after)
         r["basis"] = note
@@ -66,7 +71,7 @@ out.sort(key=lambda r: int(r["address"], 16))
 assert len(out) == 481
 
 with open(DST, "w", newline="") as f:
-    w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+    w = csv.DictWriter(f, fieldnames=list(rows[0].keys()), lineterminator="\n")
     w.writeheader()
     w.writerows(out)
 
