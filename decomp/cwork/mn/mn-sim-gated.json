@@ -1,0 +1,11 @@
+{
+ "greedy": {
+  "refused": {},
+  "stageable": {}
+ },
+ "single_shot": {
+  "duplicates": [],
+  "not_landing": [],
+  "renamed_others": []
+ }
+}

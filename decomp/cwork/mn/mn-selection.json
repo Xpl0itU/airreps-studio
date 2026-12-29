@@ -1,0 +1,20 @@
+{
+ "batch_n": 11,
+ "pool_25": 25,
+ "rejected_from_pool": {
+  "0x081ca424": "not-a-converted-ledger-row (form=asm)",
+  "0x081ca444": "not-a-converted-ledger-row (form=asm)",
+  "0x081ca468": "not-a-converted-ledger-row (form=asm)",
+  "0x081e4488": "derivation-diff (B4)",
+  "0x081fae8c": "derivation-diff (B4)",
+  "0x08235c6c": "derivation-diff (B4)",
+  "0x082423f8": "derivation-diff (B4)",
+  "0x0825c4bc": "not-a-converted-ledger-row (form=asm)",
+  "0x0826b9d4": "derivation-diff (B4)",
+  "0x0828329a": "derivation-diff (B4)",
+  "0x08291a60": "derivation-diff (B4)",
+  "0x082961d6": "derivation-diff (B4)",
+  "0x08303ab0": "derivation-diff (B4)",
+  "0x0833d9d2": "derivation-diff (B4)"
+ }
+}

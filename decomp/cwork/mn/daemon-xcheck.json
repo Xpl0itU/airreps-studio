@@ -1,0 +1,74 @@
+{
+ "0x081cb170": {
+  "got": {
+   "blocks_covered": 2,
+   "blocks_total": 2,
+   "byte_identical": false,
+   "cand_text_bytes": 18,
+   "comparable": 21,
+   "failures": 0,
+   "tier": null,
+   "verdict": "C-semantic"
+  },
+  "leg_secs": 2.9,
+  "match": true,
+  "want": {
+   "blocks_covered": 2,
+   "blocks_total": 2,
+   "byte_identical": false,
+   "cand_text_bytes": 18,
+   "comparable": 21,
+   "failures": 0,
+   "tier": null,
+   "verdict": "C-semantic"
+  }
+ },
+ "0x081cb184": {
+  "got": {
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "byte_identical": false,
+   "cand_text_bytes": 14,
+   "comparable": 28,
+   "failures": 0,
+   "tier": null,
+   "verdict": "C-semantic"
+  },
+  "leg_secs": 3.6,
+  "match": true,
+  "want": {
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "byte_identical": false,
+   "cand_text_bytes": 14,
+   "comparable": 28,
+   "failures": 0,
+   "tier": null,
+   "verdict": "C-semantic"
+  }
+ },
+ "0x081cc0c6": {
+  "got": {
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "byte_identical": true,
+   "cand_text_bytes": 12,
+   "comparable": 28,
+   "failures": 0,
+   "tier": null,
+   "verdict": "C-byte"
+  },
+  "leg_secs": 3.0,
+  "match": true,
+  "want": {
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "byte_identical": true,
+   "cand_text_bytes": 12,
+   "comparable": 28,
+   "failures": 0,
+   "tier": null,
+   "verdict": "C-byte"
+  }
+ }
+}

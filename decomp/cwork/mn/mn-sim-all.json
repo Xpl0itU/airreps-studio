@@ -1,0 +1,23 @@
+{
+ "greedy": {
+  "refused": {},
+  "stageable": {
+   "0x081ca1ac": "startup_fn",
+   "0x081cc1ca": "word_copy_loop_app",
+   "0x081e30bc": "scan_loop_app_6",
+   "0x08238184": "field_shuffle_2",
+   "0x082d259e": "leaf_ldrh_add_ldrb_cbnz",
+   "0x082d2f80": "scan_loop_bt_5",
+   "0x082d32a0": "scan_loop_bt_6",
+   "0x082e87dc": "lc_fn_10",
+   "0x082f1c7c": "lc_fn_14",
+   "0x082f50a0": "lc_fn_17",
+   "0x0834328e": "scan_loop_bt_13"
+  }
+ },
+ "single_shot": {
+  "duplicates": [],
+  "not_landing": [],
+  "renamed_others": []
+ }
+}
