@@ -28968,10 +28968,10 @@
  "0x081ed070": {
   "address": 136237168,
   "c_conversion": {
-   "by": "Task IV",
-   "date": "2026-12-28",
+   "by": "Task MS-G",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV Rust quality refactor (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic, 103 comparable, 0 failures, blocks 6/6, 60 B; variant C-semantic, 103 comparable, 0 failures, blocks 6/6, 60 B); unsafe blocks 1 -> 1 (finer scoping; lines inside unsafe fall \u2014 see RESULTS-IV); source is the Task IV refactor of the IR2 Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task MS-G (Programme MS Phase 1 follow-on: recovering the records the extended contained-entry guard newly refused) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): range restatement: the branch tree reads only value & 3 and returns 3/1/2/0 for low bits 3/1/2/0, so it is exactly value & 3 on every input; the tree is replaced by the single expression (60 -> 36 B, fits G'=52; PLACED in the MS-G verification ON build); the edited port holds the current port's freshly measured standing (baseline C-semantic 103/0 6/6; variant C-semantic 103/0 6/6); cand_text 60 -> 36 B; source is the Task MS-G edit of the standing Rust port",
    "source": "src/rust/fn_081ed070.rs"
   },
   "caller_count": 1,
@@ -57751,10 +57751,10 @@
  "0x082131d4": {
   "address": 136393172,
   "c_conversion": {
-   "by": "Task MO",
-   "date": "2026-12-28",
+   "by": "Task MS-G",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task MO optimisation fix (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): fix holds the standing exactly (C-semantic, 113 comparable, 0 failures, blocks 6/6), candidate .text 62 -> 84 B; EMULATOR executed instructions (MJ counting route, Unicorn/ae2run) over the 113-case intersection 3,919 -> 1,921, ratio vs the C leg 2.3094 -> 1.1320; change: the fixed four-entry scan loop unrolled to the C's sequential-probe shape (GCC unrolls the C's fixed-trip loop; the port's loop paid index/pointer bookkeeping per probe) \u2014 same volatile reads, same order, stops at the same match; no semantics moved (see RESULTS-MO)",
+   "proof": "PROMOTE C-semantic: standing restated under Task MS-G (Programme MS Phase 1 follow-on: recovering the records the extended contained-entry guard newly refused) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): range restatement: the four unrolled table probes are one loop over the four entries in the same order, with the same reporting call and result per entry (84 -> 62 B, fits G'=76; PLACED in the MS-G verification ON build); the edited port holds the current port's freshly measured standing (baseline C-semantic 113/0 6/6; variant C-semantic 113/0 6/6); cand_text 84 -> 62 B; source is the Task MS-G edit of the standing Rust port",
    "source": "src/rust/table_find_word_entry__082131d4.rs"
   },
   "caller_count": 1,
@@ -79257,10 +79257,10 @@
  "0x082383c8": {
   "address": 136545224,
   "c_conversion": {
-   "by": "Task IR6",
-   "date": "2026-12-28",
+   "by": "Task MS-G",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 33 comparable, 0 failures, blocks 10/10, C candidate .text 64 B -> Rust candidate .text 64 B; port holds the standing exactly (baseline 33 comparable, 0 failures, blocks 10/10); entry symbol header_check_map_byte_outputs__082383c8; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task MS-G (Programme MS Phase 1 follow-on: recovering the records the extended contained-entry guard newly refused) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): range restatement: the three accepted header bytes are the single bits 0x10/0x20/0x40 and each mapped output is (b << 1) | (b >> 1) (0x28/0x50/0xA0); the match is replaced by the membership test plus that expression, all other bytes failing as before (64 -> 60 B, fits G'=60; PLACED in the MS-G verification ON build); the edited port holds the current port's freshly measured standing (baseline C-semantic 33/0 10/10; variant C-semantic 33/0 10/10); cand_text 64 -> 60 B; source is the Task MS-G edit of the standing Rust port",
    "source": "src/rust/header_check_map_byte_outputs__082383c8.rs"
   },
   "caller_count": 0,
@@ -179679,10 +179679,10 @@
  "0x082bef30": {
   "address": 137097008,
   "c_conversion": {
-   "by": "Task IR7",
-   "date": "2026-12-28",
+   "by": "Task MS-G",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR7 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 87 comparable, 0 failures, blocks 9/9, C candidate .text 172 B -> Rust candidate .text 176 B; port holds the standing exactly (baseline 87 comparable, 0 failures, blocks 9/9); entry symbol fn_082bef30; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task MS-G (Programme MS Phase 1 follow-on: recovering the records the extended contained-entry guard newly refused) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): size restatement: the byte pair at dst+5/+6 is one halfword store of the halfword at glob+559, and the four word copies glob+564.. -> dst+7.. are one walking loop in the same order (176 -> 154 B, fits G'=164; PLACED in the MS-G verification ON build); the edited port holds the current port's freshly measured standing (baseline C-semantic 87/0 9/9; variant C-semantic 87/0 9/9); cand_text 176 -> 154 B; source is the Task MS-G edit of the standing Rust port",
    "source": "src/rust/fn_082bef30.rs"
   },
   "caller_count": 0,
@@ -195750,10 +195750,10 @@
  "0x082dec90": {
   "address": 137227408,
   "c_conversion": {
-   "by": "Task IV",
-   "date": "2026-12-28",
+   "by": "Task MS-G",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV Rust quality refactor (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic, 29 comparable, 0 failures, blocks 1/1, 46 B; variant C-semantic, 29 comparable, 0 failures, blocks 1/1, 46 B); unsafe blocks 1 -> 3 (finer scoping; lines inside unsafe fall \u2014 see RESULTS-IV); entry renamed fn_082dec90 -> copy_halfwords_to_indexed_slot__082dec90 per the IS/IS2 name decision; source is the Task IV refactor of the IR3 Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task MS-G (Programme MS Phase 1 follow-on: recovering the records the extended contained-entry guard newly refused) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): size restatement: the two halfwords at slot +1676/+1678 are one word store of (first | second << 16) -- every byte is this function's to write and the store address is 4-aligned by construction (slot = index*0x1B4 + 0x04025B98 + 1676, all terms 0 mod 4); the two halfword reads are unchanged (46 -> 38 B, fits G'=44 to the first contained census entry; PLACED in the MS-G verification ON build); the edited port holds the current port's freshly measured standing (baseline C-semantic 29/0 1/1; variant C-semantic 29/0 1/1); cand_text 46 -> 38 B; source is the Task MS-G edit of the standing Rust port",
    "source": "src/rust/copy_halfwords_to_indexed_slot__082dec90.rs"
   },
   "caller_count": 0,
@@ -270812,10 +270812,10 @@
  "0x08364062": {
   "address": 137773154,
   "c_conversion": {
-   "by": "Task MS-C",
+   "by": "Task MS-G",
    "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "RESTATE (census classification only, Task MS-C): this record is a landed Task IR2 Rust port, not an IR7 source-not-c non-port. IR2 gate: PROMOTE C-semantic, 35 comparable, 0 failures, blocks 9/9, C candidate .text 56 B -> Rust candidate .text 62 B (RESULTS-IR2 table; adjudication-ir2.json row stands unchanged). Task IT later renamed the entry symbol to the clean name first_set_bit and repointed the source to src/rust/first_set_bit.rs. Form and proof unchanged; the IR9 closing census double-counted the record (counted in the 480 landed ports and again in the 5 named non-ports).",
+   "proof": "PROMOTE C-semantic: standing restated under Task MS-G (Programme MS Phase 1 follow-on: recovering the records the extended contained-entry guard newly refused) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): range restatement: the inner per-byte bit scan returns the index of the lowest set bit, restated as trailing_zeros on the nonzero byte (62 -> 44 B, fits G'=50; PLACED in the MS-G verification ON build); the edited port holds the current port's freshly measured standing (baseline C-semantic 35/0 9/9; variant C-semantic 35/0 9/9); cand_text 62 -> 44 B; source is the Task MS-G edit of the standing Rust port",
    "source": "src/rust/first_set_bit.rs"
   },
   "caller_count": 0,
