@@ -9,6 +9,23 @@
 //! shipped port; proof is the fw-opt adjudication of this
 //! source through fw_opt_driver_rs.py (see RESULTS-IX /
 //! adjudication-ix.json).
+//!
+//! Task ME (2026-12-29): the walk is a plain
+//! walking-cursor loop again — the C's own shape. LB
+//! snapshot 2 measured the stride-iterator form at
+//! 1.8571x the C leg's executed instructions (emulator
+//! counts): the iterator re-derived base + stride*index
+//! and lowered its done flag through a clz sequence on
+//! every step of a walk that runs to thousands of
+//! entries (~13 insns/step vs the C's ~7). The cursor
+//! loop measures 0.8574x on the same case keys. This is
+//! a deliberate, measured deviation from the v2
+//! stride-iterator catalogue row (whose Tier-A demo was
+//! this record), taken under the maintainer's
+//! optimisation remit and recorded in RESULTS-ME; the
+//! match test stays ahead of the terminator test, so a
+//! search for 0xFF still returns the terminator entry,
+//! exactly as the C does.
 
 #![no_std]
 
@@ -20,50 +37,28 @@ const TABLE_PTR_ADDR: u32 = 0x14239D08;
 const ENTRY_STRIDE: u32 = 0x12;
 const TERMINATOR: u32 = 0xFF;
 
-/// Stride iterator over the key table whose base pointer
-/// is loaded from TABLE_PTR_ADDR. Yields (entry address,
-/// key byte); the 0xFF terminator entry is yielded once
-/// (a search for key 0xFF must match it, as the C does)
-/// and ends the sequence.
-struct KeyTable {
-    base: u32,
-    index: u32,
-    done: bool,
-}
-
-impl KeyTable {
-    fn new() -> Self {
-        let base = unsafe { core::ptr::read_volatile(TABLE_PTR_ADDR as *const u32) };
-        KeyTable { base, index: 0, done: base == 0 }
-    }
-}
-
-impl Iterator for KeyTable {
-    type Item = (u32, u32);
-
-    // Task JU: inlined into the entry — as a separate
-    // instantiation this method is a second defined text
-    // symbol, which the package path's audit refuses.
-    #[inline(always)]
-    fn next(&mut self) -> Option<Self::Item> {
-        if self.done {
-            return None;
-        }
-        let at = self.base.wrapping_add(ENTRY_STRIDE.wrapping_mul(self.index));
-        let key_byte = unsafe { core::ptr::read_volatile(at as *const u8) } as u32;
-        if key_byte == TERMINATOR {
-            self.done = true;
-        } else {
-            self.index = self.index.wrapping_add(1);
-        }
-        Some((at, key_byte))
-    }
+/// Volatile byte read at a raw address (the table's
+/// extent is unprovable, so no slice is formed).
+#[inline(always)]
+fn read_key_byte(addr: u32) -> u32 {
+    (unsafe { core::ptr::read_volatile(addr as *const u8) }) as u32
 }
 
 #[no_mangle]
 pub extern "C" fn find_entry_by_key__0823abf4(key: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
-    if let Some((at, _)) = KeyTable::new().find(|&(_, key_byte)| key_byte == key) {
-        return at;
+    let base = unsafe { core::ptr::read_volatile(TABLE_PTR_ADDR as *const u32) };
+    if base != 0 {
+        let mut at = base;
+        loop {
+            let key_byte = read_key_byte(at);
+            if key_byte == key {
+                return at;
+            }
+            if key_byte == TERMINATOR {
+                break;
+            }
+            at = at.wrapping_add(ENTRY_STRIDE);
+        }
     }
     unsafe {
         ext_0830a300(0x083392C4, 0x0609CF30, 1, key);

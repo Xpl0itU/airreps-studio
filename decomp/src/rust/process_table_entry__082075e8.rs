@@ -18,6 +18,15 @@
 //! over it, logging when the second reports nonzero.
 //! The tail callee always runs and its result is
 //! returned.
+//!
+//! Task ME (2026-12-29): the local buffer is built only
+//! on the gated branch (as the C builds it) and with the
+//! C's store shape — one volatile word store and two
+//! volatile halfword stores over the MaybeUninit frame —
+//! instead of on every call through an 8-step volatile
+//! byte loop. LB snapshot 2 measured the IV3 form at
+//! 1.9997x the C leg (emulator counts); measured after
+//! the fix: 1.2208x (RESULTS-ME).
 
 #![no_std]
 
@@ -61,32 +70,27 @@ fn read_u32(addr: u32) -> u32 {
 
 #[no_mangle]
 pub extern "C" fn process_table_entry__082075e8(obj: u32, value: u32, fwd2: u32, _a3: u32) -> u32 {
-    // The C's 8-byte local buffer: zero word, zero
-    // halfword, then the value's high halfword bytes.
-    let mut buf = core::mem::MaybeUninit::<[u8; 8]>::uninit();
-    let bp = buf.as_mut_ptr() as *mut u8;
-    // Volatile zeroing: one scoped block for the
-    // compound raw operation (the chain-honest
-    // initialisation; see the v2 standard §2).
-    unsafe {
-        let mut zp = bp;
-        while zp < bp.add(8) {
-            core::ptr::write_volatile(zp, 0);
-            zp = zp.add(1);
-        }
-    }
-    // The buffer is function-owned and fully zeroed
-    // above: the two byte writes are plain safe code
-    // (v2 §5, owned-memory rule); the view ends before
-    // the address crosses the FFI boundary.
-    {
-        let bytes = unsafe { buf.assume_init_mut() };
-        bytes[6] = (value >> 16) as u8;
-        bytes[7] = (value >> 24) as u8;
-    }
     let index = read_u8(obj.wrapping_add(OBJ_INDEX_BYTE_25)) as u32;
     let entry = read_u8(TABLE.wrapping_add(index * ENTRY_STRIDE + ENTRY_BYTE_20)) as u32;
     if entry != 0 && value != 0 {
+        // The C's 8-byte local buffer: zero word, zero
+        // halfword, then the value's high halfword. The
+        // C builds it only on this branch, with one word
+        // store and two halfword stores; Task ME follows
+        // that shape — the IV3 form built the buffer on
+        // every call with an 8-step volatile byte loop
+        // (~33 executed instructions on the dominant
+        // path, LB snapshot 2). The buffer stays a
+        // MaybeUninit frame (zero-init literals are
+        // chain-refused); the three volatile stores
+        // write every byte before the address is used.
+        let mut buf = core::mem::MaybeUninit::<[u8; 8]>::uninit();
+        let bp = buf.as_mut_ptr() as *mut u8;
+        unsafe {
+            core::ptr::write_volatile(bp as *mut u32, 0);
+            core::ptr::write_volatile(bp.add(4) as *mut u16, 0);
+            core::ptr::write_volatile(bp.add(6) as *mut u16, (value >> 16) as u16);
+        }
         let buf_addr = bp as u32;
         let head = read_u16(obj) as u32;
         unsafe { ext_0820756c(buf_addr, head, index, entry) };

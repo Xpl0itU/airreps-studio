@@ -49489,10 +49489,10 @@
  "0x082075e8": {
   "address": 136345064,
   "c_conversion": {
-   "by": "Task IV3",
+   "by": "Task ME",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV3 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 79 comparable, 0 failures, blocks 5/5, 130 B; variant C-semantic, 79 comparable, 0 failures, blocks 5/5, 140 B); unsafe blocks 1 -> 9, unsafe lines 17 -> 15; source is the Task IV3 v2 rewrite of the standing Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task ME optimisation fix (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): fix holds the standing exactly (C-semantic, 79 comparable, 0 failures, blocks 5/5), candidate .text 140 -> 132 B; EMULATOR executed instructions (LB counting route, Unicorn/ae2run) over the 79-case intersection 6,341 -> 3,871, ratio vs the C leg 1.9997 -> 1.2208; change: the 8-byte local buffer is built only on the gated branch (as the C builds it), with one volatile word store and two volatile halfword stores over the MaybeUninit frame, instead of unconditionally through an 8-step volatile byte loop; no semantics moved (see RESULTS-ME)",
    "source": "src/rust/process_table_entry__082075e8.rs"
   },
   "caller_count": 1,
@@ -58731,10 +58731,10 @@
  "0x0821480c": {
   "address": 136398860,
   "c_conversion": {
-   "by": "Task JU",
+   "by": "Task ME",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task JU (clearing the JC2 Rust-to-package refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): the FLAG_OFFSETS constant table (was materialised in .rodata) is computed arithmetically from the slot stride; the edited port holds the current port's freshly measured standing exactly (baseline C-semantic 131/0 8/8; variant C-semantic 131/0 8/8); cand_text 82 -> 70 B; source is the Task JU edit of the standing Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task ME optimisation fix (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): fix holds the standing exactly (C-semantic, 131 comparable, 0 failures, blocks 8/8), candidate .text 70 -> 80 B; EMULATOR executed instructions (LB counting route, Unicorn/ae2run) over the 131-case intersection 4,626 -> 3,086, ratio vs the C leg 2.3882 -> 1.5932; change: the Task IX loop over the three flag probes unrolled to the C's sequential-probe shape (same volatile reads, same order, third byte carried to the miss path); no semantics moved (see RESULTS-ME)",
    "source": "src/rust/find_free_slot__0821480c.rs"
   },
   "caller_count": 1,
@@ -81300,10 +81300,10 @@
  "0x0823abf4": {
   "address": 136555508,
   "c_conversion": {
-   "by": "Task JU",
+   "by": "Task ME",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task JU (clearing the JC2 Rust-to-package refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): the KeyTable Iterator::next is #[inline(always)] so the object carries exactly one defined text symbol (the package-path audit's rule); the edited port holds the current port's freshly measured standing exactly (baseline C-semantic 103/0 9/9; variant C-semantic 103/0 9/9); cand_text 98 -> 98 B; source is the Task JU edit of the standing Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task ME optimisation fix (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): fix holds the standing (C-semantic, 0 failures, blocks 9/9), candidate .text 98 -> 62 B; comparable is corpus-sensitive on this record (LB measured 103; the standing port re-run in ME's tree measured 95 after the Task KZ ft_formed branch-join change moved the formed corpus; the fix measured 103); EMULATOR executed instructions (LB counting route, Unicorn/ae2run) over the 95 case keys common to ME's C leg, the standing port and the fix: 3,264,296 -> 1,507,125, ratio vs the C leg 1.8571 -> 0.8574 (LB's snapshot-2 ratio for the standing port, reproduced exactly on ME's corpus); change: the stride-Iterator table walk replaced by a walking-cursor loop with the match test ahead of the terminator test, exactly as the C \u2014 a deliberate, measured deviation from the idiom-standard-v2 stride-iterator catalogue row, recorded in RESULTS-ME; no semantics moved",
    "source": "src/rust/find_entry_by_key__0823abf4.rs"
   },
   "caller_count": 1,
@@ -91177,10 +91177,10 @@
  "0x082476bc": {
   "address": 136607420,
   "c_conversion": {
-   "by": "Task IX",
+   "by": "Task ME",
    "date": "2026-12-28",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IX idiom standard v2 (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): v2 restatement holds the current port's freshly measured standing exactly (baseline C-semantic, 30 comparable, 0 failures, blocks 6/6, 110 B; variant C-semantic, 30 comparable, 0 failures, blocks 6/6, 158 B; delta +48 B); lines 44 -> 72, unsafe blocks 3 -> 3, lines inside unsafe 8 -> 3; source is the Task IX v2 restatement of the shipped Rust port (buffer copier)",
+   "proof": "PROMOTE C-semantic: standing restated under Task ME optimisation fix (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): fix holds the standing exactly (C-semantic, 30 comparable, 0 failures, blocks 6/6), candidate .text 158 -> 96 B; EMULATOR executed instructions (LB counting route, Unicorn/ae2run) over the 30-case intersection 2,834 -> 812, ratio vs the C leg 3.135 -> 0.8982; changes: the to_le_bytes byte-loop stores replaced by write_unaligned word/halfword stores (the C's genuine unaligned store shape, idiom standard v2 section 1) and the per-iteration signed remainder stepped down incrementally with wraparound at zero instead of recomputed; no semantics moved (see RESULTS-ME)",
    "source": "src/rust/gather_copy_records__082476bc.rs"
   },
   "caller_count": 1,
