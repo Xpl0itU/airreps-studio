@@ -746,6 +746,19 @@ export const DE: Dictionary = {
   "lab.dumpPartialHint":
     "Studio hat nach Seite {read} von {total} aufgehört. Das Gelesene kannst du trotzdem als Datei speichern.",
   "lab.dumpBtn": "{size} als Datei speichern",
+  "lab.bootRegionBtn": "Boot-Region auslesen (0x0–0x14000)",
+  "lab.bootRegionDesc":
+    "Die ersten 80 KB des Flash-Speichers (0x00000–0x13FFF) — der Bereich, den FOTA-Pakete nicht abdecken.",
+  "lab.evidenceBtn": "Emulator-Beweise auslesen (NVDM-Bereich + Sicherheitsregister)",
+  "lab.evidenceDesc":
+    "Ein .zip-Bündel: beide aktiven NVDM-Bereiche (0x408000–0x427FFF und 0x7F0000–0x7FFFFF) + ein Manifest mit der gemeldeten Firmware-Identität (Stock, ULTRA oder Custom) — die Eingaben, die der echte Start des Firmware-Emulators braucht. Die Sicherheitsregister des Flash-Speichers lassen sich über die Host-Verbindung mit Stock- oder ULTRA-Firmware nicht auslesen, also vermerkt das Manifest das anstelle von Bytes.",
+  "lab.harvestBtn": "Paritäts-Beweise erfassen (vollständige Erfassung)",
+  "lab.harvestDesc":
+    "Ein .zip-Bündel für die Paritätsarbeit an Emulator / Firmware: eine Momentaufnahme jeder lesbaren Einstellung und jedes Identitätsdatensatzes, beide NVDM-Bereiche + die Boot-Region, das Paketprotokoll der Sitzung und ein Durchlauf durch die ANC-Modi, EQ-Presets und Funktions-Schalter — danach wird jede Änderung auf die Momentaufnahme zurückgesetzt und durch erneutes Auslesen überprüft. Es wird nichts geflasht; ausgelesen wird nur, nicht geschrieben.",
+  "lab.harvestDone": "Paritäts-Beweise erfasst",
+  "lab.harvestPartial": "Paritäts-Beweise erfasst (teilweise — siehe Manifest)",
+  "lab.harvestFailed": "Paritäts-Erfassung fehlgeschlagen",
+  "lab.harvestRevert": "Zurücksetzen der Einstellungen überprüft: {revert}",
   "lab.readingRegion": "Wird gelesen: {label}",
   "lab.etaSec": "Noch {sec} s",
   "lab.etaMin": "Noch etwa {min} min",
