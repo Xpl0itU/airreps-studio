@@ -1,0 +1,5 @@
+S865: V310.1.865.10_custom_fota.bin  1,618,432 bytes  sha256 2bf34988bfe18fe7…  tag V310.1.865.10.CUSTOM.v5
+S705: V310.1.705.59_custom_fota.bin  1,594,368 bytes  sha256 b63d2eb8438a0799…  tag V310.1.705.59.CUSTOM.v3
+S605: V310.1.605.27_custom_fota.bin  1,670,656 bytes  sha256 0f19df7b5b0efcca…  tag V310.1.605.27.CUSTOM.v2
+manifest written (auditStatus: verified)
+exit=0 wall=83s
