@@ -19926,11 +19926,12 @@
  "0x081e3044": {
   "address": 136196164,
   "c_conversion": {
-   "by": "Task IR7",
-   "date": "2026-12-28",
+   "by": "Task MT-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR7 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 21 comparable, 0 failures, blocks 1/1, C candidate .text 68 B -> Rust candidate .text 90 B; port holds the standing exactly (baseline 21 comparable, 0 failures, blocks 1/1); entry symbol fn_081e3044; source is the Rust port of the IJ3 readability rewrite",
-   "source": "src/rust/fn_081e3044.rs"
+   "proof": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 21/0 blocks 1/1; candidate gcc13@-Oz C-semantic 21/0 blocks 1/1); cand_text 90 -> 70 B; source is the standing Rust port",
+   "source": "src/rust/fn_081e3044.rs",
+   "probe_semantic_build": "gcc13@-Oz"
   },
   "caller_count": 1,
   "calls": [],
@@ -120070,11 +120071,12 @@
  "0x08270490": {
   "address": 136774800,
   "c_conversion": {
-   "by": "Task IR8",
-   "date": "2026-12-28",
+   "by": "Task MT-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR8 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 115 comparable, 0 failures, blocks 6/6, C candidate .text 84 B -> Rust candidate .text 68 B; port holds the standing exactly (baseline 115 comparable, 0 failures, blocks 6/6); entry symbol fn_08270490; source is the Rust port of the IJ readability rewrite",
-   "source": "src/rust/fn_08270490.rs"
+   "proof": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 115/0 blocks 6/6; candidate gcc13@-Oz C-semantic 115/0 blocks 6/6); cand_text 68 -> 64 B; source is the standing Rust port",
+   "source": "src/rust/fn_08270490.rs",
+   "probe_semantic_build": "gcc13@-Oz"
   },
   "caller_count": 0,
   "calls": [
@@ -173914,11 +173916,12 @@
  "0x082b5eee": {
   "address": 137060078,
   "c_conversion": {
-   "by": "Task IR9",
+   "by": "Task MT-D",
    "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 29 comparable, 0 failures, blocks 9/9, C candidate .text 74 B -> Rust candidate .text 72 B; port holds the standing exactly (baseline 29 comparable, 0 failures, blocks 9/9); entry symbol distribute_offsets_four_records; source is the Rust port of the IJ2 readability rewrite",
-   "source": "src/rust/distribute_offsets_four_records.rs"
+   "proof": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 29/0 blocks 9/9; candidate gcc13@-Oz C-semantic 29/0 blocks 9/9); cand_text 72 -> 70 B; source is the standing Rust port",
+   "source": "src/rust/distribute_offsets_four_records.rs",
+   "probe_semantic_build": "gcc13@-Oz"
   },
   "caller_count": 1,
   "calls": [],
@@ -175503,11 +175506,12 @@
  "0x082b8a94": {
   "address": 137071252,
   "c_conversion": {
-   "by": "Task IV3",
-   "date": "2026-12-28",
+   "by": "Task MT-D",
+   "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV3 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 79 comparable, 0 failures, blocks 7/7, 74 B; variant C-semantic, 79 comparable, 0 failures, blocks 7/7, 74 B); unsafe blocks 5 -> 5, unsafe lines 5 -> 5; source is the Task IV3 v2 rewrite of the standing Rust port",
-   "source": "src/rust/state_byte_transition__082b8a94.rs"
+   "proof": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 79/0 blocks 7/7; candidate gcc13@-Oz C-semantic 79/0 blocks 7/7); cand_text 74 -> 68 B; source is the standing Rust port",
+   "source": "src/rust/state_byte_transition__082b8a94.rs",
+   "probe_semantic_build": "gcc13@-Oz"
   },
   "caller_count": 0,
   "calls": [
@@ -264486,11 +264490,12 @@
  "0x0835b94c": {
   "address": 137738572,
   "c_conversion": {
-   "by": "Task IR9",
+   "by": "Task MT-D",
    "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 47 comparable, 0 failures, blocks 9/9, C candidate .text 68 B -> Rust candidate .text 76 B; port holds the standing exactly (baseline 47 comparable, 0 failures, blocks 9/9); entry symbol register_value_two_slot_table__0835b94c; source is the Rust port of the IJ2 readability rewrite",
-   "source": "src/rust/register_value_two_slot_table__0835b94c.rs"
+   "proof": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 47/0 blocks 9/9; candidate gcc13@-Oz C-semantic 47/0 blocks 9/9); cand_text 76 -> 72 B; source is the standing Rust port",
+   "source": "src/rust/register_value_two_slot_table__0835b94c.rs",
+   "probe_semantic_build": "gcc13@-Oz"
   },
   "caller_count": 1,
   "calls": [
@@ -271807,11 +271812,12 @@
  "0x083652c8": {
   "address": 137777864,
   "c_conversion": {
-   "by": "Task MS2",
+   "by": "Task MT-D",
    "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task MS2 (Programme MS Phase 2: clearing the displacement size refusals) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): size restatement: the twelve header bytes at +18..+29 (two identical FF FF FF FF 00 00 groups) are stored as word+halfword pairs (198 -> 186 B); the edited port holds the current port's freshly measured standing (baseline C-semantic 35/0 5/5; variant C-semantic 35/0 5/5); cand_text 198 -> 186 B; source is the Task MS2 edit of the standing Rust port",
-   "source": "src/rust/fn_083652c8.rs"
+   "proof": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 35/0 blocks 5/5; candidate gcc13@-Oz C-semantic 35/0 blocks 5/5); cand_text 186 -> 184 B; source is the standing Rust port",
+   "source": "src/rust/fn_083652c8.rs",
+   "probe_semantic_build": "gcc13@-Oz"
   },
   "caller_count": 1,
   "calls": [
@@ -272108,11 +272114,12 @@
  "0x08365c28": {
   "address": 137780264,
   "c_conversion": {
-   "by": "Task IR9",
+   "by": "Task MT-D",
    "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 73 comparable, 0 failures, blocks 16/16, C candidate .text 228 B -> Rust candidate .text 210 B; port holds the standing exactly (baseline 73 comparable, 0 failures, blocks 16/16); entry symbol fn_08365c28; source is the Rust port of the IJ2 readability rewrite",
-   "source": "src/rust/fn_08365c28.rs"
+   "proof": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 73/0 blocks 16/16; candidate gcc13@-Oz C-semantic 73/0 blocks 16/16); cand_text 210 -> 204 B; source is the standing Rust port",
+   "source": "src/rust/fn_08365c28.rs",
+   "probe_semantic_build": "gcc13@-Oz"
   },
   "caller_count": 1,
   "calls": [],
