@@ -1,0 +1,32 @@
+{
+ "tool": "ir_run",
+ "rows": [
+  {
+   "address": "0x081cb240",
+   "symbol": "fn_081cb240",
+   "rs_symbol": "fn_081cb240",
+   "size": 44,
+   "build": "gcc13@-Os",
+   "standing": "C-semantic",
+   "tranche": null,
+   "baseline_secs": 12.0,
+   "baseline": {
+    "address": "0x081cb240",
+    "verdict": "coverage-partial",
+    "formed_verdict": "coverage-partial",
+    "byte_identical": false,
+    "comparable": 35,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 6,
+    "blocks_covered": 3,
+    "cand_text_bytes": 74,
+    "orig_bytes": 44,
+    "secs": 9.6,
+    "secs_adjudicate": 9.2
+   },
+   "decision": "baseline-exclusion"
+  }
+ ],
+ "wall_secs": 12.0
+}
