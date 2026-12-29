@@ -1,0 +1,24 @@
+id,kind,name,span_bytes,verdict,evidence
+0x824fe24,native-form,volume_swipe_prompts,92,divergence-with-coverage,"Shipped Capstone == native source decomp/src/ultra/865/native/volume_swipe_prompts__0824fe24.S: up-mid prompt 0x32->0x2E, max 0x34, down 0x32, min 0x33; request stack bytes identical to stock build (str/str vs strd/strh, same 16B request). Feature: builder CHANGES 'Directional volume swipe', catalogue 3.3."
+0x825cdb4,native-form,popup_is_enabled,116,divergence-with-coverage,"Shipped == native source popup_is_enabled__0825cdb4.S. Only diff vs stock: NVKEY 0xFB03-absent path caches 0 (ON) and returns 1 (stock: caches 1, returns 0). Feature: popup defaults ON."
+0x825ce28,native-form,popup_mode_is_conditional,88,divergence-with-coverage,Shipped == native source. Only diff vs stock: 0xFB03-absent path caches 0 instead of 1; return 0 on that call in both. Feature: popup defaults ON.
+0x8263b0c,native-form,apple_mode_gate,4,divergence-with-coverage,"Shipped bytes 01 20 70 47 (movs r0,#1; bx lr) == native source. Stock body remains as unreachable residue after the stub (bytes from +4 identical to stock, fresh diff). Feature: Apple-mode gate returns enabled unconditionally."
+0x822f300,module,"MagicPairing module (41 ELF functions, see ns-ws3.md)",8064,divergence-with-coverage,"Hand-written C decomp/src/magicpairing/{magicpairing.c,siv_crypto.c,trampoline.S} read in full this run; shipped module disasm (1766 lines, module_disasm.txt) spot-verified: NVKEY 0xFC20 x3, 'AMP1' magic, KDF strings bt_aessivauthent/bt_aessivencrypt present, no MPD1/no 0xFC21 (MP_DIAGNOSTICS absent). All behaviour = recorded feature set (iCloud Connect, F3, F5, P1-P6, D3 case sounds, (S) swipe memory)."
+0x8219038,hook,-> mp_swipe_read_trampoline (0x82306d2),4,divergence-with-coverage,Shipped BL 0x82306d2 inside module span; trampoline.S semantics match targets.json branches.
+0x8219246,hook,-> mp_swipe_getter_trampoline (0x82306dc),4,divergence-with-coverage,Shipped BL 0x82306dc inside module span.
+0x825aa72,hook,-> mp_aacp_hook_trampoline (0x823069c),4,divergence-with-coverage,Shipped B.W 0x823069c; trampoline resumes stock at 0x825aa77 on unclaimed opcode.
+0x825ae30,hook,-> mp_aacp_send_0031_hook (0x82302d8),4,divergence-with-coverage,Shipped BL 0x82302d8 == ELF symbol mp_aacp_send_0031_hook.
+0x825afc8,hook,-> mp_init_hook (0x82303c0),4,divergence-with-coverage,Shipped BL 0x82303c0 == ELF symbol mp_init_hook.
+0x825bae0,hook,-> mp_aws_rx_trampoline (0x82306bc),4,divergence-with-coverage,Shipped B.W 0x82306bc; trampoline replays displaced push/mov and resumes 0x825bae5 on unhandled events.
+0x825f67c,hook,-> mp_ble_adv_encrypt (0x8230628),4,divergence-with-coverage,Shipped B.W 0x8230628 == ELF symbol mp_ble_adv_encrypt.
+0x827b5f0,hook,-> mp_write_info_rsp_hi (0x82304c8),4,divergence-with-coverage,Shipped BL 0x82304c8 == ELF symbol; in-span variant inside bt_l2cap_signal_handle per on-report placed_ultra_sites.
+0x821e724,pointer,-> mp_gap_get_link_key (0x82304d5),4,divergence-with-coverage,Stock ptr 0x821e66d replaced by module fn|thumb; ELF mp_gap_get_link_key @0x82304d4.
+0x83118d0,pointer,-> mp_atci_stub (0x8230699),4,divergence-with-coverage,Stock ptr 0x8230d85 (superseded stock fn inside module slot) replaced by mp_atci_stub|thumb.
+0x8311950,pointer,-> mp_atci_stub (0x8230699),4,divergence-with-coverage,Stock ptr 0x8230b69 (superseded stock fn inside module slot) replaced by mp_atci_stub|thumb.
+0x831788c,data,bt default name rodata,12,divergence-with-coverage,"Shipped 'AirPods Pro\0' replaces stock 'cc ultimate\0' in place, 12B span. Feature: default name."
+NVDM:3901,nvdm,name record 3901 (AB15),11,divergence-with-coverage,Fresh parse: 'cc ultimate' -> 'AirPods Pro'. Source: decomp/src/data/nvdm-defaults.json bluetooth_name.
+NVDM:F202,nvdm,name record F202 (AB15),11,divergence-with-coverage,Fresh parse: 'cc ultimate' -> 'AirPods Pro'.
+NVDM:F203,nvdm,name record F203 (AB15),11,divergence-with-coverage,Fresh parse: 'cc ultimate' -> 'AirPods Pro'.
+NVDM:FC06,nvdm,version record FC06 (AB15),22,divergence-with-coverage,Fresh parse: 'V310.1.865.10' -> 'V310.1.865.10.CUSTOM.v5'; lockstep with header TLV 0x0013 (builder pack()).
+NR:0x081fa540,nr-check,refresh (NR target),110,clean,"Shipped bytes byte-identical to stock .10 over census span (fresh compare). NR role-adoption fix ABSENT from v5, as required."
+NR:0x081fab14,nr-check,rhos_event_handler (NR target),672,clean,Shipped bytes byte-identical to stock .10 over census span (fresh compare). NR fix ABSENT.

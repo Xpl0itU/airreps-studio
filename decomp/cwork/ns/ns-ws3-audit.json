@@ -1,0 +1,201 @@
+{
+ "population": {
+  "cm4_changeset_total": 166,
+  "rust_spans_sibling_shard": 149,
+  "non_rust_cm4_entries": 17,
+  "nvdm_records": 4,
+  "nr_check_records": 2,
+  "rows": 23
+ },
+ "verdicts": {
+  "clean": 2,
+  "divergence-with-coverage": 21,
+  "finding": 0
+ },
+ "rows": [
+  {
+   "id": "0x824fe24",
+   "kind": "native-form",
+   "name": "volume_swipe_prompts",
+   "span_bytes": 92,
+   "verdict": "divergence-with-coverage",
+   "evidence": "Shipped Capstone == native source decomp/src/ultra/865/native/volume_swipe_prompts__0824fe24.S: up-mid prompt 0x32->0x2E, max 0x34, down 0x32, min 0x33; request stack bytes identical to stock build (str/str vs strd/strh, same 16B request). Feature: builder CHANGES 'Directional volume swipe', catalogue 3.3."
+  },
+  {
+   "id": "0x825cdb4",
+   "kind": "native-form",
+   "name": "popup_is_enabled",
+   "span_bytes": 116,
+   "verdict": "divergence-with-coverage",
+   "evidence": "Shipped == native source popup_is_enabled__0825cdb4.S. Only diff vs stock: NVKEY 0xFB03-absent path caches 0 (ON) and returns 1 (stock: caches 1, returns 0). Feature: popup defaults ON."
+  },
+  {
+   "id": "0x825ce28",
+   "kind": "native-form",
+   "name": "popup_mode_is_conditional",
+   "span_bytes": 88,
+   "verdict": "divergence-with-coverage",
+   "evidence": "Shipped == native source. Only diff vs stock: 0xFB03-absent path caches 0 instead of 1; return 0 on that call in both. Feature: popup defaults ON."
+  },
+  {
+   "id": "0x8263b0c",
+   "kind": "native-form",
+   "name": "apple_mode_gate",
+   "span_bytes": 4,
+   "verdict": "divergence-with-coverage",
+   "evidence": "Shipped bytes 01 20 70 47 (movs r0,#1; bx lr) == native source. Stock body remains as unreachable residue after the stub (bytes from +4 identical to stock, fresh diff). Feature: Apple-mode gate returns enabled unconditionally."
+  },
+  {
+   "id": "0x822f300",
+   "kind": "module",
+   "name": "MagicPairing module (41 ELF functions, see ns-ws3.md)",
+   "span_bytes": 8064,
+   "verdict": "divergence-with-coverage",
+   "evidence": "Hand-written C decomp/src/magicpairing/{magicpairing.c,siv_crypto.c,trampoline.S} read in full this run; shipped module disasm (1766 lines, module_disasm.txt) spot-verified: NVKEY 0xFC20 x3, 'AMP1' magic, KDF strings bt_aessivauthent/bt_aessivencrypt present, no MPD1/no 0xFC21 (MP_DIAGNOSTICS absent). All behaviour = recorded feature set (iCloud Connect, F3, F5, P1-P6, D3 case sounds, (S) swipe memory)."
+  },
+  {
+   "id": "0x8219038",
+   "kind": "hook",
+   "name": "-> mp_swipe_read_trampoline (0x82306d2)",
+   "span_bytes": 4,
+   "verdict": "divergence-with-coverage",
+   "evidence": "Shipped BL 0x82306d2 inside module span; trampoline.S semantics match targets.json branches."
+  },
+  {
+   "id": "0x8219246",
+   "kind": "hook",
+   "name": "-> mp_swipe_getter_trampoline (0x82306dc)",
+   "span_bytes": 4,
+   "verdict": "divergence-with-coverage",
+   "evidence": "Shipped BL 0x82306dc inside module span."
+  },
+  {
+   "id": "0x825aa72",
+   "kind": "hook",
+   "name": "-> mp_aacp_hook_trampoline (0x823069c)",
+   "span_bytes": 4,
+   "verdict": "divergence-with-coverage",
+   "evidence": "Shipped B.W 0x823069c; trampoline resumes stock at 0x825aa77 on unclaimed opcode."
+  },
+  {
+   "id": "0x825ae30",
+   "kind": "hook",
+   "name": "-> mp_aacp_send_0031_hook (0x82302d8)",
+   "span_bytes": 4,
+   "verdict": "divergence-with-coverage",
+   "evidence": "Shipped BL 0x82302d8 == ELF symbol mp_aacp_send_0031_hook."
+  },
+  {
+   "id": "0x825afc8",
+   "kind": "hook",
+   "name": "-> mp_init_hook (0x82303c0)",
+   "span_bytes": 4,
+   "verdict": "divergence-with-coverage",
+   "evidence": "Shipped BL 0x82303c0 == ELF symbol mp_init_hook."
+  },
+  {
+   "id": "0x825bae0",
+   "kind": "hook",
+   "name": "-> mp_aws_rx_trampoline (0x82306bc)",
+   "span_bytes": 4,
+   "verdict": "divergence-with-coverage",
+   "evidence": "Shipped B.W 0x82306bc; trampoline replays displaced push/mov and resumes 0x825bae5 on unhandled events."
+  },
+  {
+   "id": "0x825f67c",
+   "kind": "hook",
+   "name": "-> mp_ble_adv_encrypt (0x8230628)",
+   "span_bytes": 4,
+   "verdict": "divergence-with-coverage",
+   "evidence": "Shipped B.W 0x8230628 == ELF symbol mp_ble_adv_encrypt."
+  },
+  {
+   "id": "0x827b5f0",
+   "kind": "hook",
+   "name": "-> mp_write_info_rsp_hi (0x82304c8)",
+   "span_bytes": 4,
+   "verdict": "divergence-with-coverage",
+   "evidence": "Shipped BL 0x82304c8 == ELF symbol; in-span variant inside bt_l2cap_signal_handle per on-report placed_ultra_sites."
+  },
+  {
+   "id": "0x821e724",
+   "kind": "pointer",
+   "name": "-> mp_gap_get_link_key (0x82304d5)",
+   "span_bytes": 4,
+   "verdict": "divergence-with-coverage",
+   "evidence": "Stock ptr 0x821e66d replaced by module fn|thumb; ELF mp_gap_get_link_key @0x82304d4."
+  },
+  {
+   "id": "0x83118d0",
+   "kind": "pointer",
+   "name": "-> mp_atci_stub (0x8230699)",
+   "span_bytes": 4,
+   "verdict": "divergence-with-coverage",
+   "evidence": "Stock ptr 0x8230d85 (superseded stock fn inside module slot) replaced by mp_atci_stub|thumb."
+  },
+  {
+   "id": "0x8311950",
+   "kind": "pointer",
+   "name": "-> mp_atci_stub (0x8230699)",
+   "span_bytes": 4,
+   "verdict": "divergence-with-coverage",
+   "evidence": "Stock ptr 0x8230b69 (superseded stock fn inside module slot) replaced by mp_atci_stub|thumb."
+  },
+  {
+   "id": "0x831788c",
+   "kind": "data",
+   "name": "bt default name rodata",
+   "span_bytes": 12,
+   "verdict": "divergence-with-coverage",
+   "evidence": "Shipped 'AirPods Pro\\0' replaces stock 'cc ultimate\\0' in place, 12B span. Feature: default name."
+  },
+  {
+   "id": "NVDM:3901",
+   "kind": "nvdm",
+   "name": "name record 3901 (AB15)",
+   "span_bytes": 11,
+   "verdict": "divergence-with-coverage",
+   "evidence": "Fresh parse: 'cc ultimate' -> 'AirPods Pro'. Source: decomp/src/data/nvdm-defaults.json bluetooth_name."
+  },
+  {
+   "id": "NVDM:F202",
+   "kind": "nvdm",
+   "name": "name record F202 (AB15)",
+   "span_bytes": 11,
+   "verdict": "divergence-with-coverage",
+   "evidence": "Fresh parse: 'cc ultimate' -> 'AirPods Pro'."
+  },
+  {
+   "id": "NVDM:F203",
+   "kind": "nvdm",
+   "name": "name record F203 (AB15)",
+   "span_bytes": 11,
+   "verdict": "divergence-with-coverage",
+   "evidence": "Fresh parse: 'cc ultimate' -> 'AirPods Pro'."
+  },
+  {
+   "id": "NVDM:FC06",
+   "kind": "nvdm",
+   "name": "version record FC06 (AB15)",
+   "span_bytes": 22,
+   "verdict": "divergence-with-coverage",
+   "evidence": "Fresh parse: 'V310.1.865.10' -> 'V310.1.865.10.CUSTOM.v5'; lockstep with header TLV 0x0013 (builder pack())."
+  },
+  {
+   "id": "NR:0x081fa540",
+   "kind": "nr-check",
+   "name": "refresh (NR target)",
+   "span_bytes": 110,
+   "verdict": "clean",
+   "evidence": "Shipped bytes byte-identical to stock .10 over census span (fresh compare). NR role-adoption fix ABSENT from v5, as required."
+  },
+  {
+   "id": "NR:0x081fab14",
+   "kind": "nr-check",
+   "name": "rhos_event_handler (NR target)",
+   "span_bytes": 672,
+   "verdict": "clean",
+   "evidence": "Shipped bytes byte-identical to stock .10 over census span (fresh compare). NR fix ABSENT."
+  }
+ ]
+}
