@@ -1,0 +1,23 @@
+{
+ "address": "0x083445d8",
+ "daemon": "target-iu counting build, IU_COUNT unset (production code path)",
+ "legs": {
+  "c": {
+   "prod_cases": 36,
+   "counted_cases": 36,
+   "status_mismatches": 0,
+   "mismatch_keys": [],
+   "aggregate_matches_counting_row": true,
+   "ok": true
+  },
+  "rs": {
+   "prod_cases": 36,
+   "counted_cases": 36,
+   "status_mismatches": 0,
+   "mismatch_keys": [],
+   "aggregate_matches_counting_row": true,
+   "ok": true
+  }
+ },
+ "ok": true
+}
