@@ -1,0 +1,68 @@
+[
+ {
+  "address": "0x0828bc80",
+  "size": 48,
+  "source": "src/app/0828/bt_hfp_util_alloc_channel__0828bc80.c",
+  "symbol": "bt_hfp_util_alloc_channel",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "fp_hard": false,
+  "src_sha256": "79d554ef027c0c5bedf33aae6d3efaf52bd8f8e0e3fe9f714b7927a1b4d6a7f5",
+  "rs_symbol": "bt_hfp_util_alloc_channel__0828bc80"
+ },
+ {
+  "address": "0x0828be3c",
+  "size": 68,
+  "source": "src/app/0828/hfp_channel_register__0828be3c.c",
+  "symbol": "hfp_channel_register__0828be3c",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "fp_hard": false,
+  "src_sha256": "f975df7ec43df84a5bcf92b6bdf6a8f9879787f556e87aaa2afe2d1daf255cd1",
+  "rs_symbol": "hfp_channel_register__0828be3c"
+ },
+ {
+  "address": "0x0828be94",
+  "size": 48,
+  "source": "src/app/0828/hfp_channel_clear__0828be94.c",
+  "symbol": "hfp_channel_clear__0828be94",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "fp_hard": false,
+  "src_sha256": "fa1bea146e57ce6341dcafcb5a89e7ba5f1ed9233a5e2e14efaca6848e374527",
+  "rs_symbol": "hfp_channel_clear__0828be94"
+ },
+ {
+  "address": "0x0828c0f8",
+  "size": 324,
+  "source": "src/app/0828/app_fn_0828c0f8.c",
+  "symbol": "app_fn_0828c0f8",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "fp_hard": false,
+  "src_sha256": "eec2acf8a324110843e60cc677662793db12a4fa367672aeb8fb94ed6e95ea30",
+  "rs_symbol": "fn_0828c0f8"
+ },
+ {
+  "address": "0x0828d694",
+  "size": 26,
+  "source": "src/app/0828/app_fn_0828d694.c",
+  "symbol": "fn_0828d694",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "fp_hard": false,
+  "src_sha256": "6c5ce608e7bb12f8cb9cfbdc298068b6b73dc0d1c370b9ce7afe716f9e981195",
+  "rs_symbol": "fn_0828d694"
+ },
+ {
+  "address": "0x0828d6b4",
+  "size": 82,
+  "source": "src/app/0828/app_fn_0828d6b4.c",
+  "symbol": "fn_0828d6b4",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "fp_hard": false,
+  "src_sha256": "9fdd5ad40a9d8648c6bfce124f965c314a6ee77d3ce04bda5ca50975a5bd02c6",
+  "rs_symbol": "fn_0828d6b4"
+ }
+]

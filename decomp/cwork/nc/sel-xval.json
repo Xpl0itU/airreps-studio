@@ -1,0 +1,14 @@
+[
+ {
+  "address": "0x0825ef5c",
+  "size": 40,
+  "source": "src/app/0825/update_cached_byte_if_changed__0825ef5c.c",
+  "symbol": "update_cached_byte_if_changed__0825ef5c",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "tranche": "ij4",
+  "fp_hard": false,
+  "src_sha256": "5c125b4bfc4b1af09352237dfdbc96211ebe6796ad8ddcc8b18608377eaaa26f",
+  "rs_symbol": "update_cached_byte_if_changed__0825ef5c"
+ }
+]
