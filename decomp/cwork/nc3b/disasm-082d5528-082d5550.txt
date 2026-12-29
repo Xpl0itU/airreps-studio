@@ -1,0 +1,40 @@
+
+seg_082d5528.bin:     file format binary
+
+
+Disassembly of section .data:
+
+082d5528 <.data>:
+ 82d5528:	b508      	push	{r3, lr}
+ 82d552a:	4906      	ldr	r1, [pc, #24]	@ (0x82d5544)
+ 82d552c:	2200      	movs	r2, #0
+ 82d552e:	2001      	movs	r0, #1
+ 82d5530:	f727 ff08 	bl	0x81fd344
+ 82d5534:	4904      	ldr	r1, [pc, #16]	@ (0x82d5548)
+ 82d5536:	4805      	ldr	r0, [pc, #20]	@ (0x82d554c)
+ 82d5538:	22a6      	movs	r2, #166	@ 0xa6
+ 82d553a:	f792 fc4b 	bl	0x8267dd4
+ 82d553e:	2000      	movs	r0, #0
+ 82d5540:	bd08      	pop	{r3, pc}
+ 82d5542:	bf00      	nop
+ 82d5544:	0eba      	lsrs	r2, r7, #26
+ 82d5546:	0833      	lsrs	r3, r6, #32
+ 82d5548:	0efd      	lsrs	r5, r7, #27
+ 82d554a:	0833      	lsrs	r3, r6, #32
+ 82d554c:	e881 0832 	stmia.w	r1, {r1, r4, r5, fp}
+ 82d5550:	b508      	push	{r3, lr}
+ 82d5552:	4906      	ldr	r1, [pc, #24]	@ (0x82d556c)
+ 82d5554:	2200      	movs	r2, #0
+ 82d5556:	2001      	movs	r0, #1
+ 82d5558:	f727 fef4 	bl	0x81fd344
+ 82d555c:	e8bd 4008 	ldmia.w	sp!, {r3, lr}
+ 82d5560:	4903      	ldr	r1, [pc, #12]	@ (0x82d5570)
+ 82d5562:	4804      	ldr	r0, [pc, #16]	@ (0x82d5574)
+ 82d5564:	22b6      	movs	r2, #182	@ 0xb6
+ 82d5566:	f792 bc35 	b.w	0x8267dd4
+ 82d556a:	bf00      	nop
+ 82d556c:	0f1a      	lsrs	r2, r3, #28
+ 82d556e:	0833      	lsrs	r3, r6, #32
+ 82d5570:	0efd      	lsrs	r5, r7, #27
+ 82d5572:	0833      	lsrs	r3, r6, #32
+ 82d5574:	e881 0832 	stmia.w	r1, {r1, r4, r5, fp}

@@ -1,0 +1,63 @@
+
+cs_82f8830.bin:     file format binary
+
+
+Disassembly of section .data:
+
+082f8830 <.data>:
+ 82f8830:	670c      	str	r4, [r1, #112]	@ 0x70
+ 82f8832:	f6e0 ff3d 	bl	0x81d96b0
+ 82f8836:	2301      	movs	r3, #1
+ 82f8838:	4602      	mov	r2, r0
+ 82f883a:	4629      	mov	r1, r5
+ 82f883c:	f44f 6060 	mov.w	r0, #3584	@ 0xe00
+ 82f8840:	f6e0 fdf2 	bl	0x81d9428
+ 82f8844:	2230      	movs	r2, #48	@ 0x30
+ 82f8846:	4629      	mov	r1, r5
+ 82f8848:	4668      	mov	r0, sp
+ 82f884a:	f76d feb9 	bl	0x82665c0
+ 82f884e:	491a      	ldr	r1, [pc, #104]	@ (0x82f88b8)
+ 82f8850:	9102      	str	r1, [sp, #8]
+ 82f8852:	462b      	mov	r3, r5
+ 82f8854:	462a      	mov	r2, r5
+ 82f8856:	2011      	movs	r0, #17
+ 82f8858:	e9cd 6700 	strd	r6, r7, [sp]
+ 82f885c:	f7ff fecc 	bl	0x82f85f8
+ 82f8860:	4632      	mov	r2, r6
+ 82f8862:	2130      	movs	r1, #48	@ 0x30
+ 82f8864:	4668      	mov	r0, sp
+ 82f8866:	f6e0 ff23 	bl	0x81d96b0
+ 82f886a:	2301      	movs	r3, #1
+ 82f886c:	4602      	mov	r2, r0
+ 82f886e:	4629      	mov	r1, r5
+ 82f8870:	f642 6002 	movw	r0, #11778	@ 0x2e02
+ 82f8874:	f6e0 fdd8 	bl	0x81d9428
+ 82f8878:	4b10      	ldr	r3, [pc, #64]	@ (0x82f88bc)
+ 82f887a:	2000      	movs	r0, #0
+ 82f887c:	701c      	strb	r4, [r3, #0]
+ 82f887e:	f50d 7d0b 	add.w	sp, sp, #556	@ 0x22c
+ 82f8882:	bdf0      	pop	{r4, r5, r6, r7, pc}
+ 82f8884:	f72d fdcc 	bl	0x8226420
+ 82f8888:	2800      	cmp	r0, #0
+ 82f888a:	d0f5      	beq.n	0x82f8878
+ 82f888c:	4622      	mov	r2, r4
+ 82f888e:	4621      	mov	r1, r4
+ 82f8890:	2301      	movs	r3, #1
+ 82f8892:	f642 6003 	movw	r0, #11779	@ 0x2e03
+ 82f8896:	f6e0 fdc7 	bl	0x81d9428
+ 82f889a:	4622      	mov	r2, r4
+ 82f889c:	4621      	mov	r1, r4
+ 82f889e:	2301      	movs	r3, #1
+ 82f88a0:	f640 6001 	movw	r0, #3585	@ 0xe01
+ 82f88a4:	f6e0 fdc0 	bl	0x81d9428
+ 82f88a8:	4622      	mov	r2, r4
+ 82f88aa:	4621      	mov	r1, r4
+ 82f88ac:	2068      	movs	r0, #104	@ 0x68
+ 82f88ae:	f72d fd9f 	bl	0x82263f0
+ 82f88b2:	e7e1      	b.n	0x82f8878
+ 82f88b4:	73dc      	strb	r4, [r3, #15]
+ 82f88b6:	0833      	lsrs	r3, r6, #32
+ 82f88b8:	bc40      	pop	{r6}
+ 82f88ba:	0425      	lsls	r5, r4, #16
+ 82f88bc:	66c0      	str	r0, [r0, #108]	@ 0x6c
+ 82f88be:	1424      	asrs	r4, r4, #16
