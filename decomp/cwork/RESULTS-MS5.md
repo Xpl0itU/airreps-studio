@@ -250,10 +250,23 @@ over = S − G, from decomp/cwork/ms/classification.json.
 - Phase start (RESULTS-MS1, guard + TRUNCATE landed):
   195 placed, 206 contained-entry refusals, 15 truncated
   placements.
-- MS-E end: **196 placed, 205 contained-entry
-  refusals, 15 truncated placements.** One record
-  (0x81f4838) moved from refused to placed by source
-  shrink alone; guard criteria untouched.
+- MS-E end, against the guard as landed at this task's
+  base: **196 placed, 205 contained-entry refusals, 15
+  truncated placements.** One record (0x81f4838) moved
+  from refused to placed by source shrink alone; guard
+  criteria untouched.
+- Coordinator note (MS-F landed on origin/main while
+  this task ran): MS-F generalised the guard's victim
+  set to all census entries of any form, restating the
+  build to 116 placed / 286 contained refusals / 17
+  truncated before this change. Re-verified after
+  landing on that tip: **117 placed, 285 contained
+  refusals, 17 truncated, confinement PASS, segment
+  sha256
+  6e4fe6df89045db7ea56091ff354dfe6f9fafb07479798becb44a4d89739cc3c**
+  — 0x081f4838 is still placed under the stricter
+  any-form victim set (its 68 B fits the generalised
+  gap as well).
 - The remaining 83 SHRINK records are not excluded by
   choice: each was restated or disassembly-audited
   against its gap and resists at the recipe floor
@@ -284,7 +297,12 @@ over = S − G, from decomp/cwork/ms/classification.json.
   contained refusals 205, truncated 15, confinement
   PASS, sha256
   a7eb5990e14e40594ff5b04b3eaf2f96f7e5a8a2ca39d5cea9f6f9a4691d341e
-  (cwork/ms5/on-build.log). OFF build: standing sha256
+  (cwork/ms5/on-build.log); re-verified on origin/main
+  after MS-F landed: 117 placed, 285 contained
+  refusals, 17 truncated, 0x081f4838 placed,
+  confinement PASS, sha256
+  6e4fe6df89045db7ea56091ff354dfe6f9fafb07479798becb44a4d89739cc3c.
+  OFF build: standing sha256
   3996c307f25244d30b1203a457f44abb0a5c29f3b6bf5d3087e59e3e681a2148
   reproduced, confinement PASS.
 - Local measurement fidelity: cwork/ms5/measure.py
