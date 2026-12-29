@@ -102,5 +102,44 @@ flight); otherwise the patch stays in the mw branch for the parent.
 
 ## Phase 2/3 — outcomes
 
-_(filled in as spikes report; every verdict states its measured
-numbers against the pre-registered rule above)_
+### SPIKE 4 — objdiff-pattern gate report: **ADOPTED** (rule met)
+
+- (a) New files only, no in-flight gate touched:
+  `decomp/cwork/tools/gate_report.py` (report schema + fail-closed
+  validation + canonical `measure_clause` rendered only from
+  measured fields), `decomp/cwork/tools/ledger_row.py` (payload
+  row rendered from a record + verdict template; an unknown
+  placeholder raises KeyError — a verdict cannot carry a number
+  the gate did not measure), `test_mw_gate_report.py` **5/5**.
+- (b) Historical validation (`mw_spike4_validate.py`): 682 ledger
+  proofs carry the standard measure patterns; 681 rebuild into
+  well-formed records and render back with **0 mismatched numbers
+  (match rate 1.0000 ≥ the 0.95 bar)**; 1 row's prose pair spans
+  two gate legs and is not a well-formed measurement — excluded
+  and counted, and itself an instance of the fragility this
+  removes.
+- Landing: held in the mw branch while MU/MT/MV are landing on
+  main; lands when the tree is quiet (see the closing section).
+- Evidence, as printed (maintainer's standing rule, 2026-12-29
+  12:09 — proof artefacts, not claims). Test run:
+
+  ```
+  PASS test_measure_clause_numbers_come_from_record
+  PASS test_missing_and_bad_fields_refuse
+  PASS test_render_payload_duplicate_refuses
+  PASS test_render_row_and_unknown_placeholder_refuses
+  PASS test_valid_record
+  5/5
+  ```
+
+  Historical validation run:
+
+  ```
+  rows sampled: 681, mismatches: 0, ambiguous-prose excluded: 1, match rate: 1.0000 (bar: 0.95)
+  ```
+
+### SPIKE 1 — symbolic solving: _(pending)_
+
+### SPIKE 2 — harness fuzzing: _(pending)_
+
+### SPIKE 3 — BSim propagation: _(pending)_
