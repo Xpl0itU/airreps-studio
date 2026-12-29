@@ -1,0 +1,577 @@
+{
+ "0x081d0004": {
+  "task": "NC1B",
+  "census_row": true,
+  "class": "DSP-IPC",
+  "size": 50,
+  "probe_source": "cwork/fv/cand/sim/fn_081d0004__081d0004.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "nc1b_standing": "STAY asm: extended-INCONCLUSIVE (Task FV); HG formed sweep FAIL 17 comparable 3/4, case count4 page_a2210000",
+  "formed": {
+   "comparable": 36,
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "blocks_uncovered": [],
+   "steering_tries": 0,
+   "joint_tries": 1,
+   "joint_diag": {},
+   "fail_detail": null,
+   "nc1b_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "prefix_mod4_2": true,
+    "vma_link": true,
+    "runner": "ae2run daemon (wired chain, GS/GV; binary built in this worktree, admitted via AE2RUN_BIN + AE2RUN_HOST_OFF per the sibling-tranche pattern); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "nc1b_class": "converted",
+  "verdict": "PROMOTE C-semantic (Task NC1B) \u2014 the FV extended divergence is a compare-environment artefact of the Ghidra candidate (self-referential pool deref overlaid by its own blob; see RESULTS-NC1B \u00a72); the gen_band sim candidate of record, which renders the MMIO address directly, passes the full formed gate: 36 comparable, 0 failures, blocks 4/4",
+  "nc1b_ghidra_candidate": {
+   "probe_source": "cwork/fv/ghidra/fn_081d0004__081d0004.c",
+   "formed": {
+    "comparable": 17,
+    "blocks_total": 4,
+    "blocks_covered": 3,
+    "blocks_uncovered": [
+     "0x081d0030"
+    ],
+    "steering_tries": 0,
+    "joint_tries": 0,
+    "joint_diag": {},
+    "fail_detail": "case count4: memory writes differ (['page_a2210000'])",
+    "nc1b_config": {
+     "frame_relativize": true,
+     "entry_apsr": 0,
+     "joint_steering": true,
+     "fw_build_fixes": true,
+     "gi_ext": true,
+     "joint_max_depth": 12,
+     "joint_budget": 48,
+     "prefix_mod4_2": true,
+     "vma_link": true,
+     "runner": "ae2run daemon (wired chain, GS/GV; binary built in this worktree, admitted via AE2RUN_BIN + AE2RUN_HOST_OFF per the sibling-tranche pattern); no Python adjudication (maintainer directive 2026-12-25)"
+    }
+   }
+  }
+ },
+ "0x081d003c": {
+  "task": "NC1B",
+  "census_row": true,
+  "class": "DSP-IPC",
+  "size": 50,
+  "probe_source": "cwork/fv/cand/sim/fn_081d003c__081d003c.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "nc1b_standing": "STAY asm: extended-INCONCLUSIVE (Task FV); HG formed sweep FAIL 18 comparable 3/4, case all-zero page_a2210000",
+  "formed": {
+   "comparable": 36,
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "blocks_uncovered": [],
+   "steering_tries": 0,
+   "joint_tries": 1,
+   "joint_diag": {},
+   "fail_detail": null,
+   "nc1b_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "prefix_mod4_2": true,
+    "vma_link": true,
+    "runner": "ae2run daemon (wired chain, GS/GV; binary built in this worktree, admitted via AE2RUN_BIN + AE2RUN_HOST_OFF per the sibling-tranche pattern); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "nc1b_class": "converted",
+  "verdict": "PROMOTE C-semantic (Task NC1B) \u2014 the FV extended divergence is a compare-environment artefact of the Ghidra candidate (self-referential pool deref overlaid by its own blob; see RESULTS-NC1B \u00a72); the gen_band sim candidate of record, which renders the MMIO address directly, passes the full formed gate: 36 comparable, 0 failures, blocks 4/4",
+  "nc1b_ghidra_candidate": {
+   "probe_source": "cwork/fv/ghidra/fn_081d003c__081d003c.c",
+   "formed": {
+    "comparable": 18,
+    "blocks_total": 4,
+    "blocks_covered": 3,
+    "blocks_uncovered": [
+     "0x081d0068"
+    ],
+    "steering_tries": 0,
+    "joint_tries": 0,
+    "joint_diag": {},
+    "fail_detail": "case all-zero: memory writes differ (['page_a2210000'])",
+    "nc1b_config": {
+     "frame_relativize": true,
+     "entry_apsr": 0,
+     "joint_steering": true,
+     "fw_build_fixes": true,
+     "gi_ext": true,
+     "joint_max_depth": 12,
+     "joint_budget": 48,
+     "prefix_mod4_2": true,
+     "vma_link": true,
+     "runner": "ae2run daemon (wired chain, GS/GV; binary built in this worktree, admitted via AE2RUN_BIN + AE2RUN_HOST_OFF per the sibling-tranche pattern); no Python adjudication (maintainer directive 2026-12-25)"
+    }
+   }
+  }
+ },
+ "0x081d00fc": {
+  "task": "NC1B",
+  "census_row": true,
+  "class": "DSP-IPC",
+  "size": 52,
+  "probe_source": "cwork/fv/cand/sim/fn_081d00fc__081d00fc.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "nc1b_standing": "STAY asm: extended-INCONCLUSIVE (Task FV); HG formed sweep FAIL 10 comparable 3/4, case all-one page_a2210000",
+  "formed": {
+   "comparable": 36,
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "blocks_uncovered": [],
+   "steering_tries": 0,
+   "joint_tries": 1,
+   "joint_diag": {},
+   "fail_detail": null,
+   "nc1b_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "prefix_mod4_2": true,
+    "vma_link": true,
+    "runner": "ae2run daemon (wired chain, GS/GV; binary built in this worktree, admitted via AE2RUN_BIN + AE2RUN_HOST_OFF per the sibling-tranche pattern); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "nc1b_class": "converted",
+  "verdict": "PROMOTE C-semantic (Task NC1B) \u2014 the FV extended divergence is a compare-environment artefact of the Ghidra candidate (self-referential pool deref overlaid by its own blob; see RESULTS-NC1B \u00a72); the gen_band sim candidate of record, which renders the MMIO address directly, passes the full formed gate: 36 comparable, 0 failures, blocks 4/4",
+  "nc1b_ghidra_candidate": {
+   "probe_source": "cwork/fv/ghidra/fn_081d00fc__081d00fc.c",
+   "formed": {
+    "comparable": 10,
+    "blocks_total": 4,
+    "blocks_covered": 3,
+    "blocks_uncovered": [
+     "0x081d012a"
+    ],
+    "steering_tries": 0,
+    "joint_tries": 0,
+    "joint_diag": {},
+    "fail_detail": "case all-one: memory writes differ (['page_a2210000'])",
+    "nc1b_config": {
+     "frame_relativize": true,
+     "entry_apsr": 0,
+     "joint_steering": true,
+     "fw_build_fixes": true,
+     "gi_ext": true,
+     "joint_max_depth": 12,
+     "joint_budget": 48,
+     "prefix_mod4_2": true,
+     "vma_link": true,
+     "runner": "ae2run daemon (wired chain, GS/GV; binary built in this worktree, admitted via AE2RUN_BIN + AE2RUN_HOST_OFF per the sibling-tranche pattern); no Python adjudication (maintainer directive 2026-12-25)"
+    }
+   }
+  }
+ },
+ "0x081d0074": {
+  "task": "NC1B",
+  "census_row": true,
+  "class": "DSP-IPC",
+  "size": 116,
+  "probe_source": "cwork/fp-band1/sim/fn_081d0074__081d0074.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "nc1b_standing": "STAY asm: divergence CONVICTED (Task HE) \u2014 indirect-call placement asymmetry (compare-environment)",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 12,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x081d0074",
+    "0x081d0082",
+    "0x081d0086",
+    "0x081d008c",
+    "0x081d0094",
+    "0x081d00a4",
+    "0x081d00ac",
+    "0x081d00b6",
+    "0x081d00cc",
+    "0x081d00d2",
+    "0x081d00e0",
+    "0x081d00e4"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "fail_detail": "candidate did not return at cap 300000 where the original completed (75 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+   "nc1b_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "prefix_mod4_2": true,
+    "vma_link": true,
+    "runner": "ae2run daemon (wired chain, GS/GV; binary built in this worktree, admitted via AE2RUN_BIN + AE2RUN_HOST_OFF per the sibling-tranche pattern); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "nc1b_class": "stay-divergence-convicted",
+  "verdict": "STAY asm: divergence CONVICTED restated (Task NC1B) \u2014 fresh formed run reproduces the HE conviction exactly (candidate did not return at cap 300000 where the original completed, 75 cases, first all-zero UC_ERR_INSN_INVALID; 0 comparable, blocks 0/12); the gate does not pass as-is, no promotion forced. Mechanism: RESULTS-NC1B \u00a73"
+ },
+ "0x081d92f8": {
+  "task": "NC1B",
+  "census_row": true,
+  "class": "DSP-IPC",
+  "size": 266,
+  "probe_source": "cwork/fp-band1/sim/fn_081d92f8__081d92f8.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "nc1b_standing": "STAY asm: no-comparable-cases (Task GJ, formed 0 comparable, blocks 0/16)",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 16,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x081d92f8",
+    "0x081d930e",
+    "0x081d9340",
+    "0x081d934a",
+    "0x081d9354",
+    "0x081d9366",
+    "0x081d9372",
+    "0x081d938a",
+    "0x081d9394",
+    "0x081d93a2",
+    "0x081d93b6",
+    "0x081d93c2",
+    "0x081d93ca",
+    "0x081d93d8",
+    "0x081d93ee",
+    "0x081d93fa"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "fail_detail": null,
+   "nc1b_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "prefix_mod4_2": true,
+    "vma_link": true,
+    "runner": "ae2run daemon (wired chain, GS/GV; binary built in this worktree, admitted via AE2RUN_BIN + AE2RUN_HOST_OFF per the sibling-tranche pattern); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "nc1b_class": "stay-no-comparable",
+  "verdict": "STAY asm: no-comparable restated (Task NC1B) \u2014 fresh formed run: 206/206 cases skip (original did not return at cap); mechanism nailed: the DSP-ready poll loop needs a stateful callee-return sequence from 0x08309770 (2 then 3) that the single-value-per-target call model cannot express; fn_diff_test corpus (b) lens: UNTESTABLE (no converted C counterpart in tree). RESULTS-NC1B \u00a74"
+ },
+ "0x081f915c": {
+  "task": "NC1B",
+  "census_row": true,
+  "class": "CONTROL",
+  "size": 106,
+  "probe_source": null,
+  "probe_semantic_build": null,
+  "size_correction": null,
+  "nc1b_standing": "STAY asm: no-candidate (Task GJ; unit head, adjudicated span 106 B)",
+  "formed": null,
+  "nc1b_class": "stay-no-candidate",
+  "nc1b_generation": {
+   "sim": "Unsupported: load into r15",
+   "nat": "Unsupported: back-edge in nat",
+   "note": "current generator re-run at census span 106 B (gen_band.Func ok: 10 blocks, ext 0x081f4214/0x08309260); the ldr pc jump-table dispatch is the refusing instruction"
+  },
+  "verdict": "STAY asm: no-candidate restated (Task NC1B) \u2014 current generator still refuses the span on both backends (sim: load into r15 \u2014 the jump-table ldr pc; nat: back-edge). RESULTS-NC1B \u00a75"
+ },
+ "0x081f9176": {
+  "task": "NC1B",
+  "census_row": true,
+  "class": "CONTROL",
+  "size": 348,
+  "probe_source": "cwork/hm-gen4/sim/fn_081f9176__081f9176.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "nc1b_standing": "STAY asm: no-comparable (Task HM, formed 0 comparable, blocks 0/5)",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 5,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x081f9176",
+    "0x081f9180",
+    "0x081f918e",
+    "0x081f9190",
+    "0x081f92ce"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "fail_detail": null,
+   "nc1b_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "prefix_mod4_2": true,
+    "vma_link": true,
+    "runner": "ae2run daemon (wired chain, GS/GV; binary built in this worktree, admitted via AE2RUN_BIN + AE2RUN_HOST_OFF per the sibling-tranche pattern); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "nc1b_class": "stay-no-comparable",
+  "nc1b_generation": {
+   "note": "candidate regenerated by the current generator is byte-identical to the HM candidate of record"
+  },
+  "verdict": "STAY asm: no-comparable restated (Task NC1B) \u2014 fresh formed run: 206/206 cases skip, original faults UC_ERR_INSN_INVALID on every formed entry state; mid-function slice entry state (registers/frame established by the 0x081f915c head) is outside the seeder's derived shapes. RESULTS-NC1B \u00a75"
+ },
+ "0x081f91ec": {
+  "task": "NC1B",
+  "census_row": true,
+  "class": "CONTROL",
+  "size": 146,
+  "probe_source": "cwork/fp-band1/sim/fn_081f91ec__081f91ec.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "nc1b_standing": "STAY asm: no-comparable-cases (Task GJ, formed 0 comparable, blocks 0/5)",
+  "formed": {
+   "comparable": 0,
+   "blocks_total": 5,
+   "blocks_covered": 0,
+   "blocks_uncovered": [
+    "0x081f91ec",
+    "0x081f91fa",
+    "0x081f922e",
+    "0x081f9232",
+    "0x081f925e"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "fail_detail": null,
+   "nc1b_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "prefix_mod4_2": true,
+    "vma_link": true,
+    "runner": "ae2run daemon (wired chain, GS/GV; binary built in this worktree, admitted via AE2RUN_BIN + AE2RUN_HOST_OFF per the sibling-tranche pattern); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "nc1b_class": "stay-no-comparable",
+  "nc1b_generation": {
+   "note": "candidate regenerated by the current generator is byte-identical to the standing candidate"
+  },
+  "verdict": "STAY asm: no-comparable restated (Task NC1B) \u2014 fresh formed run: 206/206 cases skip (original did not return at cap); jump-table case-slice entry state not derivable by the seeder. RESULTS-NC1B \u00a75"
+ },
+ "0x0825dc38": {
+  "task": "NC1B",
+  "census_row": true,
+  "class": "CONTROL",
+  "size": 30,
+  "probe_source": "cwork/fp-band1/sim/fn_0825dc38__0825dc38.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "nc1b_standing": "STAY asm: candidate-nontermination (Task GC, probe INCONCLUSIVE case 0)",
+  "formed": {
+   "comparable": 35,
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "blocks_uncovered": [],
+   "steering_tries": 0,
+   "joint_tries": 0,
+   "joint_diag": {},
+   "fail_detail": null,
+   "nc1b_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "prefix_mod4_2": true,
+    "vma_link": true,
+    "runner": "ae2run daemon (wired chain, GS/GV; binary built in this worktree, admitted via AE2RUN_BIN + AE2RUN_HOST_OFF per the sibling-tranche pattern); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "nc1b_class": "converted",
+  "verdict": "PROMOTE C-semantic (Task NC1B) \u2014 on the current chain the GC candidate-nontermination does not reproduce: 35 comparable, 0 failures, blocks 1/1, candidate returns on every comparable case. The GC-era non-return was a property of the pre-fix chain/environment, not of the candidate (no candidate change was needed or made). RESULTS-NC1B \u00a76"
+ },
+ "0x082f85f8": {
+  "task": "NC1B",
+  "census_row": true,
+  "class": "OUTPUT",
+  "size": 86,
+  "probe_source": "cwork/fp-band1/sim/fn_082f85f8__082f85f8.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": {
+   "census_span": 86,
+   "candidate_span": 482,
+   "note": "candidate source covers the full 482 B function; adjudication at the census span 86 B, as at FR"
+  },
+  "nc1b_standing": "STAY asm: candidate-nontermination (Task FR)",
+  "formed": {
+   "comparable": 21,
+   "blocks_total": 5,
+   "blocks_covered": 2,
+   "blocks_uncovered": [
+    "0x082f860e",
+    "0x082f8626",
+    "0x082f8632"
+   ],
+   "steering_tries": 0,
+   "joint_tries": 1,
+   "joint_diag": {
+    "0x082f860e": "no joint case drawn",
+    "0x082f8626": "no joint case drawn",
+    "0x082f8632": "no joint case drawn"
+   },
+   "fail_detail": "joint steering joint@082f860e:ptr(arg0)+0=0x0: r4 differs",
+   "nc1b_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "prefix_mod4_2": true,
+    "vma_link": true,
+    "runner": "ae2run daemon (wired chain, GS/GV; binary built in this worktree, admitted via AE2RUN_BIN + AE2RUN_HOST_OFF per the sibling-tranche pattern); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "nc1b_class": "stay-fail",
+  "verdict": "STAY asm: FAIL restated (Task NC1B) \u2014 FR candidate-nontermination does not reproduce (candidate returns; 21 cases pass), but the gate does not pass: 1 joint case FAILs (joint@082f860e:ptr(arg0)+0=0x0: r4 differs \u2014 sim-model zero-init of callee-saved r4 vs the original preserving the joint seed's entry r4 on the bhi exit path) and coverage is 2/5 (the tbb dispatch blocks 0x082f860e/0x082f8626/0x082f8632 are entered by no comparable case). RESULTS-NC1B \u00a76"
+ },
+ "0x082350fc": {
+  "task": "NC1B",
+  "census_row": true,
+  "class": "DSP-IPC",
+  "size": 696,
+  "probe_source": "cwork/fp-band1/sim/fn_082350fc__082350fc.c",
+  "probe_semantic_build": "gcc13@-Os",
+  "size_correction": null,
+  "nc1b_standing": "STAY asm: extended-inconclusive (Task GT; extended case 70 candidate non-return; GT verify blocks 10/35)",
+  "formed": {
+   "comparable": 3,
+   "blocks_total": 35,
+   "blocks_covered": 16,
+   "blocks_uncovered": [
+    "0x08235150",
+    "0x08235156",
+    "0x08235256",
+    "0x08235268",
+    "0x0823526e",
+    "0x08235272",
+    "0x08235286",
+    "0x0823529a",
+    "0x082352a0",
+    "0x082352b4",
+    "0x082352cc",
+    "0x082352da",
+    "0x082352ee",
+    "0x08235308",
+    "0x0823531c",
+    "0x08235336",
+    "0x0823534a",
+    "0x08235374",
+    "0x082353a6"
+   ],
+   "steering_tries": 8,
+   "joint_tries": 1,
+   "joint_diag": {
+    "0x08235150": "joint predicates on one location have no common value in the candidate set",
+    "0x08235156": "joint predicates on one location have no common value in the candidate set",
+    "0x08235256": "joint predicates on one location have no common value in the candidate set",
+    "0x08235268": "joint predicates on one location have no common value in the candidate set",
+    "0x0823526e": "joint predicates on one location have no common value in the candidate set",
+    "0x08235272": "joint predicates on one location have no common value in the candidate set",
+    "0x08235286": "joint predicates on one location have no common value in the candidate set",
+    "0x0823529a": "joint predicates on one location have no common value in the candidate set",
+    "0x082352a0": "joint predicates on one location have no common value in the candidate set",
+    "0x082352b4": "joint predicates on one location have no common value in the candidate set",
+    "0x082352cc": "joint predicates on one location have no common value in the candidate set",
+    "0x082352da": "joint predicates on one location have no common value in the candidate set",
+    "0x082352ee": "joint predicates on one location have no common value in the candidate set",
+    "0x08235308": "joint predicates on one location have no common value in the candidate set",
+    "0x0823531c": "joint predicates on one location have no common value in the candidate set",
+    "0x08235336": "joint predicates on one location have no common value in the candidate set",
+    "0x0823534a": "joint predicates on one location have no common value in the candidate set",
+    "0x08235374": "joint predicates on one location have no common value in the candidate set",
+    "0x082353a6": "joint predicates on one location have no common value in the candidate set"
+   },
+   "fail_detail": null,
+   "nc1b_config": {
+    "frame_relativize": true,
+    "entry_apsr": 0,
+    "joint_steering": true,
+    "fw_build_fixes": true,
+    "gi_ext": true,
+    "joint_max_depth": 12,
+    "joint_budget": 48,
+    "prefix_mod4_2": true,
+    "vma_link": true,
+    "runner": "ae2run daemon (wired chain, GS/GV; binary built in this worktree, admitted via AE2RUN_BIN + AE2RUN_HOST_OFF per the sibling-tranche pattern); no Python adjudication (maintainer directive 2026-12-25)"
+   }
+  },
+  "nc1b_class": "stay-coverage-partial",
+  "verdict": "STAY asm: coverage-partial restated (Task NC1B) \u2014 formed run: 3 comparable, 0 failures, blocks 16/35 (up from GT's 10/35 verify figure); 86/89 remaining cases skip original-side (did not return at cap \u2014 the AT parser's poll loops on formed inputs), and no comparable case shows the GT extended candidate-non-return. Joint steering blocked on 19 blocks: 'joint predicates on one location have no common value in the candidate set'. RESULTS-NC1B \u00a77"
+ },
+ "0x08289248": {
+  "task": "NC1B",
+  "census_row": true,
+  "class": "CONTROL",
+  "size": 244,
+  "probe_source": null,
+  "probe_semantic_build": null,
+  "size_correction": null,
+  "nc1b_standing": "STAY asm: no-candidate (Task GC)",
+  "formed": null,
+  "nc1b_class": "stay-no-candidate",
+  "nc1b_generation": {
+   "sim": "Unsupported: load into r15",
+   "nat": "Unsupported: back-edge in nat",
+   "note": "current generator re-run at census span 244 B (gen_band.Func ok: 17 blocks, 6 ext targets)"
+  },
+  "verdict": "STAY asm: no-candidate restated (Task NC1B) \u2014 current generator still refuses on both backends (sim: load into r15; nat: back-edge). RESULTS-NC1B \u00a78"
+ },
+ "0x082ff52c": {
+  "task": "NC1B",
+  "census_row": true,
+  "class": "CONTROL",
+  "size": 1576,
+  "probe_source": null,
+  "probe_semantic_build": null,
+  "size_correction": null,
+  "nc1b_standing": "STAY asm: generator-support (Task FH; third mov-sp site 0x082ff976 restores sp via an FP round-trip the core-register provenance tracker does not model)",
+  "formed": null,
+  "nc1b_class": "stay-generator-support",
+  "nc1b_generation": {
+   "sim": "Unsupported: mov into sp",
+   "nat": "Unsupported: IT block in nat (IT semantics are only modelled by the sim backend)",
+   "note": "current generator re-run at census span 1576 B (gen_band.Func ok: 77 blocks, 27 ext targets); the sim refusal is the same mov-sp class FH recorded"
+  },
+  "verdict": "STAY asm: generator-support restated (Task NC1B) \u2014 current generator still refuses: sim 'mov into sp' (the FH FP-round-trip site class), nat 'IT block'. No candidate exists to adjudicate. RESULTS-NC1B \u00a78"
+ }
+}
