@@ -235,20 +235,33 @@ export async function storedCurve(s: HuilianSession): Promise<SendableCurve | nu
   return eq?.saved ?? (await readHuilianSaved(s, eq?.caps)).saved;
 }
 
-/** Huilian earbuds have one place for a curve. False when they stored a different one. */
-export async function saveHuilian(s: HuilianSession, sound: NamedCurve): Promise<boolean> {
+/** What they hold after a save. An answer can get lost, so they are asked again before anything is made of it. */
+async function savedNow(s: HuilianSession, caps: HuilianEq["caps"]): Promise<HuilianEq["saved"]> {
+  for (let left = 3; ; ) {
+    const { saved } = await readHuilianSaved(s, caps);
+    if (saved || --left === 0) return saved;
+    await new Promise((r) => setTimeout(r, s.kind === "demo" ? 0 : 500));
+  }
+}
+
+/**
+ * Huilian earbuds have one place for a curve. False when they stored a different one, null when
+ * they said no and nothing could be read: some firmware says no to every curve it stores (#141).
+ */
+export async function saveHuilian(s: HuilianSession, sound: NamedCurve): Promise<boolean | null> {
   const curve = await placed(s, sound.curve);
   const before = beforeCurve(s);
   const { caps, layout, preGainDb: preGain } = huilianEq(s)!;
   const refusal = await s.hl.writeCustomEqFile(buildHuilianEq({ preGain, bands: curve.bands }, caps!, layout));
-  const { saved } = await readHuilianSaved(s, caps);
-  if (!saved && refusal) {
+  const saved = await savedNow(s, caps);
+  const unknown = !saved && refusal !== 0;
+  if (unknown && (await s.hl.readCustomEqFile().catch(() => null))) {
     patchHuilian(s, { saved });
     throw new DetailedError(`The earbuds answered ${refusal} to the saved curve.`, "sound.errSaveRefused");
   }
   await chooseHuilianPreset(s, HUILIAN_EQ_CUSTOM_ID);
   setEarbudState(s, {
-    live: { ...sound, curve, presetIndex: null, kept: true },
+    live: { ...sound, curve, presetIndex: null, kept: !unknown },
     follow: true,
     ...before,
     played: havingPlayed(s, curve),
@@ -256,7 +269,7 @@ export async function saveHuilian(s: HuilianSession, sound: NamedCurve): Promise
     original: false,
   });
   patchHuilian(s, { saved });
-  return !saved || saved.sig === curve.sig;
+  return unknown ? null : !saved || saved.sig === curve.sig;
 }
 
 /** The overall level of a curve on Huilian earbuds. It is stored with the next save. */

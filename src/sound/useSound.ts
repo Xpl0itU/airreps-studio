@@ -280,6 +280,7 @@ export function useSound() {
     });
     if (same === undefined) return;
     if (same) say("success", "sound.savedOne", "sound.savedStaysOne", { name: title });
+    else if (same === null) say("warning", "sound.savedOneUnchecked", "sound.savedOneUncheckedBody", { name: title });
     else say("warning", "sound.savedDifferent", "sound.savedDifferentBody", { name: title });
   };
 

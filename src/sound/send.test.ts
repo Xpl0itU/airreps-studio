@@ -551,6 +551,26 @@ describe("Huilian earbuds with fourteen fixed bands", () => {
     await expect(saveHuilian(session, named(session, vocal))).rejects.toThrow("The earbuds answered 1");
   });
 
+  it("are read again when they say no and the first answers get lost", async () => {
+    const { session, buds } = await start();
+    const read = session.hl.readCustomEqFile.bind(session.hl);
+    const sound = named(session, vocal);
+    // The firmware of the first pair that sent its result says no to every curve and keeps it (#141).
+    session.hl.writeCustomEqFile = async (file) => (buds.customEqFlash.set(file), 1);
+    let lost = 2;
+    session.hl.readCustomEqFile = async () => (lost-- > 0 ? null : read());
+    expect(await saveHuilian(session, sound)).toBe(true);
+    expect(pill(session, sound)).toBe("saved");
+
+    // With no answer at all nobody knows, and that is neither saved nor refused.
+    session.hl.readCustomEqFile = async () => null;
+    expect(await saveHuilian(session, named(session, deep))).toBeNull();
+    expect(pill(session, named(session, deep))).toBe("trying");
+    session.hl.readCustomEqFile = read;
+    await readHuilianEq(session, true);
+    expect(pill(session, named(session, deep))).toBe("saved");
+  });
+
   it("play their style again when they don't answer to a curve", async () => {
     const { session, buds } = await start();
     await chooseHuilianStyle(session, 2);

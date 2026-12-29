@@ -231,7 +231,7 @@ function Notices({ sound }: { sound: Sound }) {
       {reach === "one" && state.refused > 0 && (
         <div className="notice notice-warn flex-wrap items-center" role="status">
           <TriangleAlert size={17} className="flex-none" />
-          <span className="min-w-0 basis-52 grow">{t("sound.refusedHuilian")}</span>
+          <span className="min-w-0 basis-52 grow">{t("sound.refusedHuilian", { save: t("sound.save") })}</span>
           <Button icon={RefreshCw} className="!h-10" onClick={sound.checkAgain}>
             {t("common.checkAgain")}
           </Button>
