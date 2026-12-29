@@ -382,6 +382,23 @@ in §4.7 demands them).
     are one firmware, so there may be no HCI boundary to capture —
     and the settling observation is unchanged (a real-pair capture
     via the Bumble host route or the refined harvest).
+  - **E4 settling observation — made (2026-12-29, Task NF).** The
+    maintainer's phone-side HCI capture of the real first pairing of
+    his Pro 3 V7 TB pair (full note:
+    `docs/hci-capture-2026-12-29.md`): the buds declare IO capability
+    **NoInputNoOutput**; the association ran as User Confirmation
+    (event 0x33) and produced an **unauthenticated P-192**
+    combination key (Link Key Notification type 4 — Secure
+    Connections not used); event codes 0x34/0x35/0x3B and the
+    passkey reply commands are **entirely absent**. A real first
+    pairing is therefore passkey-free: no passkey value surfaces at
+    HCI for a Fast Pair implementation to consume, and with
+    NoInputNoOutput declared the Passkey Entry model is not
+    selectable for this peer. E4 is settled on the design question —
+    the FP Passkey characteristic flow follows the spec's
+    Just-Works conditions. The buds' internal `bt_gap_auth_param`
+    surface remains unobservable from outside (no HCI boundary
+    inside the buds) and is no longer load-bearing.
 - Pairing-mode state: the buds' Apple popup machinery is gated by
   stock state (the popup/NVKEY `0xFB03` behaviour and the popup
   feature functions in the custom build's change set,
