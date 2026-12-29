@@ -1,0 +1,35 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x081cb170",
+   "corpora": {
+    "a": {
+     "cases": 21,
+     "comparable": 21,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 68,
+     "comparable": 66,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 20,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/081c/scan_loop_app.c",
+    "rs_src": "src/rust/scan_loop_app__081cb170.rs",
+    "rs_symbol": "scan_loop_app__081cb170"
+   },
+   "comparable_total": 87,
+   "verdict": "IDENTICAL",
+   "secs": 17.4
+  }
+ ]
+}
