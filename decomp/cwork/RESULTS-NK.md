@@ -103,3 +103,19 @@ same way. Side effect, by design: concurrent ledger landings
 ## 6. CI read-back
 
 (appended after the push lands — see the follow-up commit)
+
+CI run 52611390423 (head 2fd83b302 — the first completed run whose
+tree contains this task's head f7d7d7e6f; the run for f7d7d7e6f
+itself, 52610840633, was cancelled by the workflow's concurrency
+group when the next programme landing pushed): run conclusion
+SUCCESS. Jobs: Verify source firmware build — success; Verify
+custom firmware packages (rebuild witness) — success, with the log
+line, verbatim: "check OK: rebuild matches the committed packages
++ manifest" (2026-12-29T20:56:24Z), followed by "Custom firmware
+rebuild matches the committed packages + manifest."; Build Studio
+site — success; Deploy to GitHub Pages — success. Browser shards
+3/4 and 4/4 failed; those jobs are witness-only by design (MY's
+wiring: continue-on-error, deploy gates on the build job), and the
+run still concluded success. v5's provenance is clean end-to-end
+again: the committed package is reproducible from its recorded
+generation in CI.
