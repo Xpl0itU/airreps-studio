@@ -1,0 +1,2 @@
+check OK: rebuild matches the committed packages + manifest
+exit=0 wall=795s

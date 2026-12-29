@@ -1,0 +1,352 @@
+{
+ "0x082e1a98": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "LC link-state helper on global 0x142464E0: byte compares and a 5-byte memcpy via veneer 0x08309de0; called by LC dispatcher 0x082e4274, no audio data or audio config touched."
+ },
+ "0x082e1b38": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Iterates LC link structs (stride 0x78 at 0x40280EA), matches state-6 entries and builds 5-byte payloads with memcpy/memcmp veneers; LC link control, not audio."
+ },
+ "0x082e241c": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Own assert string is src/LC/LC_LE_ReqCmd.c; allocs/frees LE link entries in the 0x4026C30 stride-0x78 table. The TxHDTMode string is a literal-pool neighbour, not referenced by this body."
+ },
+ "0x082e2fc8": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "4-byte no-op stub: returns r0 unchanged."
+ },
+ "0x082e3fd8": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "LC link-entry alloc/free in the stride-0x78 table at 0x4026C30 via veneers 0x08309cf0/0x08309fd0; link control only."
+ },
+ "0x082e405c": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Invalid census record: recorded size 153646 spans unrelated code; no coherent function exists at this entry."
+ },
+ "0x082e41b4": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "LC per-link timing-field computation on the 0x4026C30 table (stride 0x170): reads/writes link-struct halfwords only."
+ },
+ "0x082e420c": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "LC per-link ratio computation over link-struct fields (table 0x4026C30, stride 0x24C) plus a trace-log call to 0x081fd344; no audio op."
+ },
+ "0x082e4274": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "LC link dispatcher: clears link fields +24/+25 and calls LC helpers 0x082e1a98/0x082e1b38 and a log veneer; the TxHDTMode string is not used by this body."
+ },
+ "0x082e42bc": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "4-byte no-op stub: returns r0 unchanged."
+ },
+ "0x082e4570": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "LC link-parameter/timing computation: 0x4E2-scaled interval math and struct field copies between link descriptors, with trace logs 0x060D2171/0x060D21D0 via 0x081fd344; its T2 tie is only that shared trace-log callee, and no audio data or audio config is touched."
+ },
+ "0x082e4a40": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "10-byte LC link-struct pointer accessor (self-offset halfword load); no audio op."
+ },
+ "0x082e4da4": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "6-byte memcpy helper copying an LC link-struct field via veneer 0x08309de0; link data only."
+ },
+ "0x082e52f0": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Tiny LC accessor deriving constants 13/7 from a link-struct halfword; no audio op."
+ },
+ "0x082e5930": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "LC packet command handler: its debug prints are '[Debug] PacketType:%x', 'PacketDataRate:%d' and the TxHDTMode line, and it programs baseband link registers (0xB0010000+1668/1802/1803) from command fields; link-mode control, no voice/audio data or config."
+ },
+ "0x082e5fe8": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Pikachu LC library housekeeping: state check plus trace log 0x060D2B06 via 0x081fd344; its only string is the leaudio_emp build banner, log-only."
+ },
+ "0x082e67e8": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Returns a pointer to the pikachu_lib version banner string (leaudio_emp build date); version-string getter, not audio processing."
+ },
+ "0x082e67f0": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Returns a pointer to the pikachu_lib commit string; version-string getter."
+ },
+ "0x082f7d78": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "NVDM audio-config item 0xE1E5 read/validate helper (9-byte buffer, checksum via 0x082357e8) used by audio config loader 0x082ff52c."
+ },
+ "0x082f7db4": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "Reads NVDM item 0xE1E5 via 0x082357ec/0x082357e4, validates fields and logs status via 0x08235958; part of the audio-config load path of 0x082ff52c."
+ },
+ "0x082f85f8": {
+  "verdict": "AUDIO",
+  "class": "OUTPUT",
+  "note": "Vivid passthrough sub-handler: switch dispatcher (tbb) invoked by audio_hw_vivid_PT_handler 0x082f87ec, builds a 0x1E0-byte frame for the passthrough path."
+ },
+ "0x082f87ec": {
+  "verdict": "AUDIO",
+  "class": "OUTPUT",
+  "note": "Logs '[HW Vivid Passthru] audio_hw_vivid_PT_handler(%d)(%d)' and issues DSP commands via 0x081d9428 (opcodes 0xE00/0x2E02/0x2E03/0xE01), calling sub-handler 0x082f85f8; HW vivid playback passthrough."
+ },
+ "0x082f91cc": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "28-byte helper whose only observable operations are a call to veneer 0x08309760 with arg 1 and log-argument setup; role in caller 0x082ff52c not settled by its body."
+ },
+ "0x082f9308": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "Reads shared state word at 0x14247318, calls veneer 0x08309760(1) and logs ID 0x06095297; semantics not settled by its body."
+ },
+ "0x082f933c": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "18-byte getter returning *(0x14247318); no audio-specific operation visible."
+ },
+ "0x082fbd28": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "Reads audio-subsystem register block 0xA2000000/0xA2010000 status bits, logs via audio-module IDs 0x06095841/0x06097A99 and returns HW state flags that config loader 0x082ff52c stores at +0xA4."
+ },
+ "0x082fbf0c": {
+  "verdict": "AUDIO",
+  "class": "DSP-IPC",
+  "note": "Loads NVDM config item 0xE1E8 (0x1E0-byte buffer via 0x081d96b0) and forwards it to the DSP with command 0xD33 via 0x081d9428."
+ },
+ "0x082fbfb0": {
+  "verdict": "AUDIO",
+  "class": "ANC-MIC",
+  "note": "Validates the four ANC parameter sets in RAM table 0x142472DE (filled by 0x082fc8c0), computes per-channel gains via 0x082f83e0 and dispatches them to the DSP (log 0x08235900 + command 0xD33 via 0x081d9428)."
+ },
+ "0x082fc6d0": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "audio_anc_control_set_ramp_capability_into_flash: packs four ANC ramp parameter sets (gain halfword + 3 bytes each, bitmask-selected) into NVDM item 0xE1E1 via 0x082357e8."
+ },
+ "0x082fc8c0": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "audio_anc_control_get_ramp_capability_from_flash: reads NVDM item 0xE1E1 via 0x082357e4 and unpacks the four ANC ramp sets into RAM table 0x142472DE with per-set log lines via 0x08235900."
+ },
+ "0x082fcbe4": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "Audio-config query helper for 0x082ff52c: calls config getter 0x082f7e20 with modes 1 and 9 and fills shared output block 0x142470A4+396..420."
+ },
+ "0x082fdc7c": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "Text command dispatcher (sscanf '%*[^,],%hu,%hu,%lu', tokens 'TYPE_ENABLE,' and 'SIDETONE_ON') dispatching to audio handlers incl. vivid passthrough 0x082f87ec and ANC ramp set 0x082fc6d0; audio feature control plane incl. sidetone."
+ },
+ "0x082ff52c": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "Audio config loader/dump: NVDM reads/writes, calls ANC ramp get-from-flash 0x082fc8c0, E1E5 helpers 0x082f7d78/0x082f7db4 and 0x082fcbe4, and logs the full ANC parameter sets; literal pool holds the WidebandANC marker string."
+ },
+ "0x08308e00": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "10-byte long-branch veneer loading target 0x040031E7 into r12; target identity not established, T2 caller tie alone does not settle it."
+ },
+ "0x08308e20": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "10-byte long-branch veneer to 0x142031D5; target identity not established."
+ },
+ "0x08308e60": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "10-byte long-branch veneer to 0x14204F85; target identity not established."
+ },
+ "0x08308f80": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "10-byte long-branch veneer to 0x14200C89; target identity not established."
+ },
+ "0x08309870": {
+  "verdict": "AUDIO",
+  "class": "DSP-IPC",
+  "note": "ccni_send flash veneer, proven in dsp-emu/docs/cm4-dsp-boundary-cm4side.md (T1d); CM4-to-DSP mailbox send entry."
+ },
+ "0x08309ab0": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "10-byte long-branch veneer to 0x04005589; target identity not established."
+ },
+ "0x08309b00": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "10-byte long-branch veneer to 0x1420539D; target identity not established."
+ },
+ "0x08309c60": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "10-byte long-branch veneer to 0x0401E8D5; target identity not established (its recorded caller 0x082e405c is itself an invalid span)."
+ },
+ "0x08309d20": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "10-byte long-branch veneer to 0x040033C9; target identity not established."
+ },
+ "0x08309dc0": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "10-byte long-branch veneer to 0x14201E9D; target identity not established."
+ },
+ "0x08309f90": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "10-byte long-branch veneer to 0x1420309D; target identity not established."
+ },
+ "0x08309fd0": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "10-byte long-branch veneer to 0x0401EE01, shared by LC link code; target identity not established."
+ },
+ "0x0830a370": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "10-byte long-branch veneer to 0x040225F9 returning a struct pointer for LC caller 0x082e5fe8; target identity not established."
+ },
+ "0x0830f7b0": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Not a function: address lies inside the A2DP/HFP string-name table region; the bytes decode as string data (converted body shows uninitialised-register garbage), and '[A2DP]' at 0x830F7CE is data, not a literal-pool reference."
+ },
+ "0x0830f7be": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Not a function: same string-table region as 0x0830f7b0; disassembly is string bytes, no prologue or coherent control flow."
+ },
+ "0x0830f7d4": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Not a function: same A2DP string-table region; bytes are table data."
+ },
+ "0x0830f7dc": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Not a function: same A2DP string-table region; bytes are table data."
+ },
+ "0x0830f7e2": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Not a function: same A2DP string-table region; bytes are table data."
+ },
+ "0x0830f7ea": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Not a function: same A2DP string-table region; bytes are table data."
+ },
+ "0x08310bae": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Not a function: address lies inside the HFP indication-name string table (BT_HFP_* names around 0x83109FA-0x8310CEC); disassembly is string bytes."
+ },
+ "0x08310bbe": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Not a function: same HFP name-table region; disassembly is string bytes (INCOMING, HELD_ACTIVE, BT_HFP_AUDIO_CONNECT_IND etc. are data)."
+ },
+ "0x08310bd6": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Not a function: same HFP name-table region; disassembly is string bytes."
+ },
+ "0x08310c04": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Not a function: address is mid-string-table in the HFP name region; bytes are table data."
+ },
+ "0x08310cb2": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Not a function: same HFP name-table region (BT_HFP_HF_INDICATORS_ENABLE_IND is data at 0x8310CEC); bytes are table data."
+ },
+ "0x0834460e": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Generic ring-buffer advance/pop helper (source name ring_buffer_advance_count): byte-indexed circular queue with 32 slots, copies one word out; no audio-specific data or configuration."
+ },
+ "0x08353340": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "Generic two-pointer struct manipulation in the LC tsvr frame layer (calls 0x0836240c and 0x0834714c on fields +80/+84); the LC_Esco.c string is a file-level lead only and the body shows no audio-specific operation."
+ },
+ "0x083557c0": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "LC_Esco.c frame-descriptor helper: increments halfword counters in a link descriptor and asserts via the LC_Esco.c string; no voice data or audio configuration operation is visible in its body."
+ },
+ "0x08355acc": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "36-byte predicate reading eSCO link-descriptor bytes (offsets +10, +4, +12) and returning 0x60 or 0 for caller 0x08355af0; too small and generic to settle a class on its own."
+ },
+ "0x08355af0": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "LC_Esco.c eSCO link setup: programs baseband registers 0xB0010000+0x184/0x1A0, drives frame helpers 0x08363344/0x0835e14c and selects the voice-link frame interval via 0x08355acc/0x083557c0; configuration of the eSCO voice link."
+ },
+ "0x08355bcc": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "Memset-style clear of a 0x34-byte static buffer at 0x402447C via 0x08366578 plus field reads; no audio-specific operation in its own body."
+ },
+ "0x08355bf4": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "LC_Esco.c eSCO setup: programs baseband registers via 0x0835e598/0x0835e884 from the link descriptor (+0x48) and dispatches via 0x08366168; eSCO voice-link configuration."
+ },
+ "0x0835df20": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "LC_AwsEsco.c AWS eSCO setup: same baseband-programming pattern via 0x0835e598/0x0835e52c from the link descriptor; eSCO voice-link configuration for the AWS relay link."
+ },
+ "0x083637c4": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "LC_AudioCtl helper: computes an audio-interface timing value from baseband register 0xB0010000+1324 and link field +16 for caller 0x083639ac."
+ },
+ "0x083637f8": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "LC_AudioCtl helper: computes an audio-interface timing value from baseband register 0xB0010000+1356 and link field +16 for caller 0x083639ac."
+ },
+ "0x0836382c": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "LC_AudioCtl: programs audio-interface period registers 1328/1332 ((field22-1)*0x4E2, +0xC8) at 0xB0010000 and pulses control registers 1368/1372/1416."
+ },
+ "0x083638dc": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "LC_AudioCtl: pulses control registers 1416/1392 at 0xB0010000 and programs period registers 1360/1364 with (field22-1)*0x4E2-0x270."
+ },
+ "0x083639ac": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "src/LC/LC_AudioCtl.c: programs the BT audio-interface registers 0xB0010000+1304..1416 (timing and control fields taken from link struct +4/+16/+22/+28) and calls the 0x083637/0x083638 helpers; audio control plane."
+ }
+}

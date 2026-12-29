@@ -343,13 +343,21 @@ jobs:
   # (upstream commit 5f0b02a7). Adopted as a witness like the firmware
   # jobs: it is NOT in the deploy's needs — the deploy gates on the
   # build result only, so a browser-test flake cannot block the site.
+  # continue-on-error + fail-fast: false complete the witness wiring:
+  # without them a single shard failure failed the whole workflow run
+  # (making every successful deploy report as a failed run) and the
+  # matrix default cancelled the remaining shards, destroying the rest
+  # of the witness. Failures stay fully visible in the job logs and
+  # annotations; they just cannot fail the run or each other.
   browser:
     name: Browser tests (${{ matrix.part }} of 4)
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    continue-on-error: true
     permissions:
       contents: read
     strategy:
+      fail-fast: false
       matrix:
         part: [1, 2, 3, 4]
     steps:

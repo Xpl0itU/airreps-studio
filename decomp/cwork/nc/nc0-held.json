@@ -1,0 +1,168 @@
+{
+ "0x081cc8e0": {
+  "caller_count": 0,
+  "evidence": [
+   "caller of T1 0x081dac94",
+   "T2-pruned: 1/1 callees are T1"
+  ],
+  "excl": "MU",
+  "size": 100,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x081d0498": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x08261b58",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "excl": "MU",
+  "size": 136,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x081df580": {
+  "caller_count": 1,
+  "evidence": [
+   "caller of T1 0x08267e20",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "excl": "MU",
+  "size": 46,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x08238088": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x08260c08",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "excl": "MU",
+  "size": 122,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x08238ca4": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0822f0e0",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "excl": "MU",
+  "size": 72,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x08267ebc": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0826b8ac",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "excl": "MU",
+  "size": 60,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0826943c": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0826acd4",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "excl": "MU",
+  "size": 94,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0826a7f0": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0826acd4",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "excl": "MU",
+  "size": 74,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0826a83c": {
+  "caller_count": 1,
+  "evidence": [
+   "caller of T1 0x081cb184",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "excl": "MU",
+  "size": 386,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0826acd4": {
+  "caller_count": 0,
+  "evidence": [
+   "literal pool -> audio string \"DSP%d Regions Information:\" @ 0x832bb5e"
+  ],
+  "excl": "MU",
+  "size": 214,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x08289a68": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"[HFP] parse at string, %s\" @ 0x832d4dc"
+  ],
+  "excl": "MU",
+  "size": 154,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x082f97b0": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x082ff52c",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "excl": "MU",
+  "size": 102,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ]
+ }
+}

@@ -1,0 +1,943 @@
+{
+ "0x08289248": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"bt_hfp_gen_at_cmd\" @ 0x832d567"
+  ],
+  "size": 244,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x08289596": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x08289610",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 120,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x08289610": {
+  "caller_count": 1,
+  "evidence": [
+   "names.json: src/unassigned/cluster_08288000.S :: Non-leaf function promoted asm-exact; identity not yet established. Calls/branches to 0x081CB184, 0x"
+  ],
+  "size": 1106,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1c"
+  ]
+ },
+ "0x08289b0c": {
+  "caller_count": 1,
+  "evidence": [
+   "names.json: src/unassigned/cluster_08288000.S :: Non-leaf function promoted asm-exact; identity not yet established. Calls/branches to 0x081CB184, 0x"
+  ],
+  "size": 614,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1c"
+  ]
+ },
+ "0x0828b074": {
+  "caller_count": 1,
+  "evidence": [
+   "names.json: src/unassigned/cluster_08288000.S :: Non-leaf function promoted asm-exact; identity not yet established. Calls/branches to 0x081FC2E4, 0x"
+  ],
+  "size": 36,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1c"
+  ]
+ },
+ "0x0828b0ec": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x08288a30",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "size": 58,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0828b130": {
+  "caller_count": 1,
+  "evidence": [
+   "caller of T1 0x08283798",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 54,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0828b2f8": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"[I][HFP]\" @ 0x832d44c"
+  ],
+  "size": 4,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0828b2fc": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"[I][HFP]\" @ 0x832d44c"
+  ],
+  "size": 5912,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0828b590": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"[I][HFP]\" @ 0x832d44c"
+  ],
+  "size": 96,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0828bc24": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"bt_hfp_util_free_channel\" @ 0x832daca",
+   "source name bt_hfp_util_free_channel__0828bc24.c",
+   "names.json: src/unassigned/cluster_08288000.S :: Frees an HFP channel block back to the HFP channel pool (0x0828380C clear + 0x0828298C free)."
+  ],
+  "size": 34,
+  "srcname": "bt_hfp_util_free_channel__0828bc24.c",
+  "standing": "C-byte",
+  "tiers": [
+   "T1a",
+   "T1b",
+   "T1c"
+  ]
+ },
+ "0x0828bc5c": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0828bc80",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 32,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0828bc80": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"bt_hfp_util_alloc_channel\" @ 0x832dab0",
+   "source name bt_hfp_util_alloc_channel__0828bc80.c",
+   "names.json: src/unassigned/cluster_08288000.S :: Allocates an HFP channel block from the HFP channel pool (0x082828F4) and initialises it; logs throu"
+  ],
+  "size": 48,
+  "srcname": "bt_hfp_util_alloc_channel__0828bc80.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a",
+   "T1b",
+   "T1c"
+  ]
+ },
+ "0x0828bd68": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x08289248",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "size": 12,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0828bd9c": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x08289248",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 60,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0828be3c": {
+  "caller_count": 0,
+  "evidence": [
+   "literal pool -> audio string \"bt_hfp_alloc_connection\" @ 0x832dae3",
+   "source name hfp_channel_register__0828be3c.c",
+   "names.json: src/unassigned/cluster_08288000.S :: HFP channel registration helper: allocates a channel block (pool 8, 0x126 B via 0x082828F4), zeroes "
+  ],
+  "size": 68,
+  "srcname": "hfp_channel_register__0828be3c.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a",
+   "T1b",
+   "T1c"
+  ]
+ },
+ "0x0828be94": {
+  "caller_count": 0,
+  "evidence": [
+   "literal pool -> audio string \"bt_hfp_free_connection\" @ 0x832dafb",
+   "source name hfp_channel_clear__0828be94.c",
+   "names.json: src/unassigned/cluster_08288000.S :: HFP channel clear helper: zeroes a 0x68-byte channel block (0x0828380C) and unlinks it through the H"
+  ],
+  "size": 48,
+  "srcname": "hfp_channel_clear__0828be94.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a",
+   "T1b",
+   "T1c"
+  ]
+ },
+ "0x0828c0f8": {
+  "caller_count": 0,
+  "evidence": [
+   "names.json: src/unassigned/cluster_08288000.S :: Non-leaf function promoted asm-exact; identity not yet established. Calls/branches to 0x081FC2E4, 0x"
+  ],
+  "size": 324,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1c"
+  ]
+ },
+ "0x0828d694": {
+  "caller_count": 1,
+  "evidence": [
+   "caller of T1 0x0828e2e8",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "size": 26,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0828d6b4": {
+  "caller_count": 0,
+  "evidence": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "size": 82,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0828d71c": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"bt_a2dp_allocate_memory\" @ 0x832ddd8"
+  ],
+  "size": 4,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0828d720": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"bt_a2dp_allocate_memory\" @ 0x832ddd8"
+  ],
+  "size": 15748,
+  "srcname": "fn_0828d720__0828d720.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0828d724": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"bt_a2dp_allocate_memory\" @ 0x832ddd8",
+   "names.json: src/unassigned/cluster_08288000.S :: Allocates A2DP stream memory from the A2DP pool and initialises the stream block; logs through the '"
+  ],
+  "size": 72,
+  "srcname": "fn_0828d724__0828d724.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a",
+   "T1c"
+  ]
+ },
+ "0x0828d77c": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "size": 94,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0828d7dc": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce",
+   "source name bt_a2dp_remove_a2dp_node__0828d7dc.c",
+   "names.json: src/unassigned/cluster_08288000.S :: Removes an A2DP stream node from the A2DP list and releases its resources (helper 0x0828298C)."
+  ],
+  "size": 36,
+  "srcname": "bt_a2dp_remove_a2dp_node__0828d7dc.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a",
+   "T1b",
+   "T1c"
+  ]
+ },
+ "0x0828d860": {
+  "caller_count": 1,
+  "evidence": [
+   "caller of T1 0x0828e3a0",
+   "T2-pruned: 2/2 callees are T1"
+  ],
+  "size": 26,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0828d87c": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "size": 60,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0828d8c8": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "size": 110,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0828dad4": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce",
+   "names.json: src/unassigned/cluster_08288000.S :: Non-leaf function promoted asm-exact; identity not yet established. Calls/branches to 0x081FC310, 0x"
+  ],
+  "size": 94,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a",
+   "T1c"
+  ]
+ },
+ "0x0828db40": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce",
+   "names.json: src/unassigned/cluster_08288000.S :: Non-leaf function promoted asm-exact; identity not yet established. Calls/branches to 0x081FC310, 0x"
+  ],
+  "size": 150,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a",
+   "T1c"
+  ]
+ },
+ "0x0828dbe8": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce",
+   "names.json: src/unassigned/cluster_08288000.S :: Non-leaf function promoted asm-exact; identity not yet established. Calls/branches to 0x081FC310, 0x"
+  ],
+  "size": 78,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a",
+   "T1c"
+  ]
+ },
+ "0x0828dc48": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "size": 84,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0828dce0": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "size": 118,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0828dd64": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "size": 110,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0828de10": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "size": 766,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0828e124": {
+  "caller_count": 0,
+  "evidence": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "size": 334,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0828e2a0": {
+  "caller_count": 1,
+  "evidence": [
+   "caller of T1 0x0828d724",
+   "T2-pruned: 2/2 callees are T1"
+  ],
+  "size": 56,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0828e2e8": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "size": 48,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0828e328": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "size": 30,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0828e358": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0828d87c",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "size": 6,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0828e364": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "size": 38,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0828e3a0": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "size": 38,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0828e3dc": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0828d6b4",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 64,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0828e428": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0828e124",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 46,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0828e460": {
+  "caller_count": 0,
+  "evidence": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "size": 86,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0828e4c8": {
+  "caller_count": 0,
+  "evidence": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "size": 40,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0828e4fc": {
+  "caller_count": 0,
+  "evidence": [
+   "literal pool -> audio string \"[A2DP]\" @ 0x830f7ce"
+  ],
+  "size": 172,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x0828f146": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0828dce0",
+   "T2-pruned: 2/2 callers are T1"
+  ],
+  "size": 8,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0828f14e": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0828d8c8",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 6,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0828f154": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0828d77c",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 20,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0828f16c": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0828d77c",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 6,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0828f208": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0828e124",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 62,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0828f258": {
+  "caller_count": 1,
+  "evidence": [
+   "caller of T1 0x081fc310",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "size": 38,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0828f28c": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0828e460",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 60,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0828f2d0": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0828dce0",
+   "T2-pruned: 3/4 callers are T1"
+  ],
+  "size": 52,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0828f584": {
+  "caller_count": 1,
+  "evidence": [
+   "caller of T1 0x0828e7c0",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 32,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0828f5a4": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x0828d8c8",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "size": 22,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0828f63c": {
+  "caller_count": 1,
+  "evidence": [
+   "caller of T1 0x0828e7c0",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 32,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0828f65c": {
+  "caller_count": 1,
+  "evidence": [
+   "caller of T1 0x0828e7c0",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 30,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x082972f6": {
+  "caller_count": 1,
+  "evidence": [
+   "caller of T1 0x081cb184",
+   "T2-pruned: 1/2 callees are T1"
+  ],
+  "size": 22,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0829730c": {
+  "caller_count": 1,
+  "evidence": [
+   "caller of T1 0x081cb184",
+   "T2-pruned: 1/2 callees are T1"
+  ],
+  "size": 22,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x0829735c": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x082337e4",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 86,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x082973d0": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x082337e4",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 36,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x082ade88": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x082adf1c",
+   "T2-pruned: 1/2 callers are T1"
+  ],
+  "size": 124,
+  "srcname": "clear_table_bytes__082ade88.rs",
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x082adf1c": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"src/DM2L/HCI_VCMD_VEVT/DM2L_HciAudioVCmd.c\" @ 0x832f97a"
+  ],
+  "size": 70,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x082afe70": {
+  "caller_count": 1,
+  "evidence": [
+   "source name shift_words_left__082afe70.rs"
+  ],
+  "size": 86,
+  "srcname": "shift_words_left__082afe70.rs",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1b"
+  ]
+ },
+ "0x082b2a7c": {
+  "caller_count": 1,
+  "evidence": [
+   "caller of T1 0x082d1942",
+   "T2-pruned: 1/1 callees are T1"
+  ],
+  "size": 6,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x082d193c": {
+  "caller_count": 1,
+  "evidence": [
+   "callee of T1 0x082d1942",
+   "T2-pruned: 1/1 callers are T1"
+  ],
+  "size": 6,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T2"
+  ]
+ },
+ "0x082d1942": {
+  "caller_count": 1,
+  "evidence": [
+   "literal pool -> audio string \"[SCO] Ignore DM2L recv IF_SCO_REMOVE due to eSCO already remove\" @ 0x8330dd4"
+  ],
+  "size": 72,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x082d447c": {
+  "caller_count": 0,
+  "evidence": [
+   "literal pool -> audio string \"[SCO] Ignore DM2L recv IF_SCO_REMOVE due to eSCO already remove\" @ 0x8330dd4"
+  ],
+  "size": 1018,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x082d50d8": {
+  "caller_count": 0,
+  "evidence": [
+   "literal pool -> audio string \"$$[A2DP] default_bt_a2dp_sink_vendor_frame_size_parser, left empty\" @ 0x8330eba"
+  ],
+  "size": 64,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a"
+  ]
+ },
+ "0x082d5528": {
+  "caller_count": 0,
+  "evidence": [
+   "literal pool -> audio string \"$$[A2DP] default_bt_a2dp_sink_vendor_frame_size_parser, left empty\" @ 0x8330eba",
+   "source name default_bt_a2dp_sink_vendor_frame_size_parser__082d5528.c",
+   "names.json: src/bt/lc/lc_082d.S :: Default (empty) A2DP sink vendor frame-size parser: logs '$$[A2DP] default_bt_a2dp_sink_vendor_frame"
+  ],
+  "size": 26,
+  "srcname": "default_bt_a2dp_sink_vendor_frame_size_parser__082d5528.c",
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a",
+   "T1b",
+   "T1c"
+  ]
+ },
+ "0x082d5550": {
+  "caller_count": 0,
+  "evidence": [
+   "literal pool -> audio string \"$$[A2DP] default_bt_a2dp_sink_vendor_audio_payload_parser, left empty\" @ 0x8330f1a",
+   "names.json: src/bt/lc/lc_082d.S :: Default (empty) A2DP sink vendor audio-payload parser: logs '$$[A2DP] default_bt_a2dp_sink_vendor_au"
+  ],
+  "size": 26,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T1a",
+   "T1c"
+  ]
+ }
+}

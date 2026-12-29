@@ -1,0 +1,367 @@
+{
+ "0x0822600c": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "+EAUDIO sub-op handler: masks op with 0x3300, cases 0x100/0x200/0x300/0x1000, TBB over 8 subcases, writes mode bytes into the EAUDIO context struct (+0x64/+0x66); sole caller is the +EAUDIO dispatcher"
+ },
+ "0x08226314": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "Generic NVDM read wrapper: reads data item 0xe091 (len 6) via 0x82357e8 and logs on failure; storage-read semantics only, audio tie is solely its caller"
+ },
+ "0x08226340": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "Loads NVDM item 0xe091 then calls T1 audio function 0x081d9428 with mode 0x24 and the loaded values, applying stored audio configuration"
+ },
+ "0x08228ea0": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "Resets the +EAUDIO module state struct (0x142352c0 region): zeroes a 0xc0 buffer, calls stop function 0x822644c with mode 0x15, clears state flags"
+ },
+ "0x08228f20": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "Setter on the +EAUDIO context struct at 0x142352d4: stores argument at +4 and sets flag bytes +0/+8"
+ },
+ "0x08228f34": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "Clear/test accessor on the same +EAUDIO context struct 0x142352d4: clears flag bytes +0/+8, returns -1 when inactive"
+ },
+ "0x0822a578": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "Single-field setter on the +EAUDIO context struct (base 0x142352f0, stores argument at +4)"
+ },
+ "0x0822bdd8": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "AT response handler that copies the firmware version string 'IoT_SDK_for_BT_Audio_V3.10.0.c43sp_YFY_1' into the reply buffer (version query); the string is version text, not an audio function"
+ },
+ "0x0822d3ec": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Generic hexadecimal string parser: ctype-table driven base-16 accumulation over the input string; utility used by the EPMUREG handler"
+ },
+ "0x0822d444": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "AT+EPMUREG handler: PMU register read/write AT command whose ~25 subcommands span VBUS, RTC, LPSD, PDM and power rails; MICBIASON/MICBIASOFF are single PMU registers among them, primary identity is PMU register debug"
+ },
+ "0x0822dbb8": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Duplicate of the generic hexadecimal string parser (ctype table, base-16 accumulation); utility used by the AT+SM handler"
+ },
+ "0x0822dc10": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "Callee of the AT+SM handler calling unidentified 0x81dd908/0x81dda5c/0x81dd85c/0x81dda7c plus a log call; cannot settle whether it is a DSP power subcommand helper or another system-management helper"
+ },
+ "0x0822dc44": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "AT+SM system-management AT dispatcher: subcommands LOCK, HANDLE_LOCK/UNLOCK, SET_GPIO, RTC, STATUS, PWR span GPIO/lock/RTC/power; DSP_PERFMON and PWR,AUDIO are minor subcases of a general system command"
+ },
+ "0x0822f08c": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "Repeated get/lookup sequences (0x82276f8, 0x8227754, 0x82277a0) with code-pointer keys on behalf of the +EAUDIO handler; the registry and target semantics are unidentified, so the function itself is not settled"
+ },
+ "0x0822f0e0": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "AT+EAUDIO dispatcher: subcommands RECORD, REC_SET_SR (16K/32K/48K), MULTIMIC_SEL, MULTIMIC_RESET, ADAPTIVE_ANC_STREAM, AUD_SET_MIC_CHANNEL, AUD_SET_OUTPUT_DEVICE, CHANGE_HWIO_MIC_TYPE_SELECT"
+ },
+ "0x08232590": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "In-place string uppercase conversion via the ctype table at 0x8338561 (strupr-style utility) used by the DSP perfmon handlers"
+ },
+ "0x082325c0": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Generic string-append helper built on memcpy (0x83062e0), used to assemble the DSP perfmon reply text"
+ },
+ "0x082327bc": {
+  "verdict": "AUDIO",
+  "class": "DSP-IPC",
+  "note": "DSP perfmon AT handler: parses mcu_period/dsp_period/task_select/enable/disable and is a boundary-doc-proven direct ccni_send host, sending perfmon configuration to the DSP"
+ },
+ "0x08232fb0": {
+  "verdict": "AUDIO",
+  "class": "DSP-IPC",
+  "note": "+DSPPERFMON handler (enable/disable parsing, same perfmon cluster and callees as 0x82327bc); boundary-doc-proven direct ccni_send host to the DSP"
+ },
+ "0x082337e4": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "AT+EBTPW handler: own log tag 'atci_cmd_hdlr_bt_power', matches AT+EBTPW=0/1 and toggles BT radio power; the 'AT Ehanced' evidence string is a substring false positive"
+ },
+ "0x082350c4": {
+  "verdict": "AUDIO",
+  "class": "DSP-IPC",
+  "note": "Builds a CCNI message for the decouple-test command: calls CCNI functions 0x81cfc1c/0x81cfc74 with the 0xcafebabe message magic"
+ },
+ "0x082350fc": {
+  "verdict": "AUDIO",
+  "class": "DSP-IPC",
+  "note": "Decouple-test AT handler (enable/disable/decouple_test_mcu/decouple_test_dsp/stop_sync_test_*), boundary-doc-proven direct ccni_send host, calls CCNI functions 0x81cfc1c/0x81cfc74"
+ },
+ "0x08236f38": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "Registers an entry in the shared 7-entry x 0x24-byte audio stream registry (same table and lock helpers 0x8236e94/0x8236f04 as the GVOICE stream registration), called from the +EAUDIO handler"
+ },
+ "0x08236fe4": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "Validates a stream config (type 0x100-0x108, buffer sizes 0x10/0x20/0x40) and registers it in the shared 7-entry audio stream registry; called by GVOICE_RECORDER creation"
+ },
+ "0x0823710c": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "Looks up an entry by id in the same 7-entry x 0x24-byte stream registry and invokes its handler via 0x8226870"
+ },
+ "0x08237188": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "Builds a 0x40-byte descriptor (header byte 6) copying fields from a stream-registry entry and submits it via 0x8226da8"
+ },
+ "0x08237b98": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "State function in the recorder cluster (RAM structs at 0x1423572x, writes a 0xe300 config word, 6-argument log) calling unidentified 0x8267e20/0x8238bac/0x8237d64; its exact role in the recorder path is not settled"
+ },
+ "0x08237e78": {
+  "verdict": "AUDIO",
+  "class": "MIC-IN",
+  "note": "GVOICE_RECORDER helper: fetches device timing fields (+0x64/+0x68) from an entry of the 0x6c-stride recorder device table at 0x14235738"
+ },
+ "0x08237ea0": {
+  "verdict": "AUDIO",
+  "class": "MIC-IN",
+  "note": "GVOICE_RECORDER helper: opens/registers a recorder device entry, invoking its callback from the device table (callback array at 0x83155f4) under a lock"
+ },
+ "0x08238024": {
+  "verdict": "AUDIO",
+  "class": "MIC-IN",
+  "note": "GVOICE_RECORDER helper: invokes the device start callback (blx via entry +0x64) and copies the 0x48-byte capture configuration into the device entry"
+ },
+ "0x08239030": {
+  "verdict": "AUDIO",
+  "class": "CODEC",
+  "note": "Creates the 'audio_codec_task' RTOS task (stack 0x280, entry 0x82391b1) via the task-create call and registers codec callbacks into a 3-slot struct"
+ },
+ "0x08239744": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "Generic queue/semaphore pend wrapper (handle at 0x142361ec, infinite timeout via 0x8302388, converted C fn_08239744); audio tie is only its caller 0x8239884"
+ },
+ "0x08239764": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "Same generic pend-wrapper pattern on the handle at 0x14235e5c via 0x8308e10; audio tie is only its caller 0x8239884"
+ },
+ "0x08239884": {
+  "verdict": "AUDIO",
+  "class": "CODEC",
+  "note": "Audio codec task/timer setup: creates the 'audio_timer', registers the codec task via 0x8239030, and manages per-channel codec context slots of 0x78-byte stride"
+ },
+ "0x0823b16e": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "BT link-controller helper: parent 0x82ff52c is in module bt/lc; runs an init/parse chain (0x823af8c/0x823afb0/0x823affc/0x823b020) over a 0x90-byte LC context with no audio semantics"
+ },
+ "0x0823c758": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "Six-byte indirect jump through a stored function pointer at 0x14207654; the target is data-dependent and its identity is not settled"
+ },
+ "0x0823d3f8": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "Init step called from system_init: log call plus unidentified 0x81d0ecc/0x823d398/0x823d354; the subsystem it initialises cannot be settled from the code seen"
+ },
+ "0x082512ac": {
+  "verdict": "AUDIO",
+  "class": "OUTPUT",
+  "note": "A2DP sink-service status dispatcher (converted C sink_status_dispatch): 15-case TBB dispatch over status codes that mutates sink-service object fields and logs per case"
+ },
+ "0x0825d514": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "Spatial-audio config helper: sets the config flag word at 0x1423b380 and logs; called by the SpatialAudioAngle loader 0x825e02c"
+ },
+ "0x0825dc38": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "Computes a float spatial-audio parameter from float constants and a callee result and stores it to the spatial config global; tail of the SpatialAudioAngle chain"
+ },
+ "0x0825e02c": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "Loads the 'SpatialAudioAngle' configuration value (key lookup, default 0x64) into the spatial-audio config struct at +0x40 and triggers the parameter update chain"
+ },
+ "0x08260c08": {
+  "verdict": "AUDIO",
+  "class": "MIC-IN",
+  "note": "GVOICE_RECORDER creation: registers the GVOICE_RECORDER/GVOICE_VAD capture stream (0x9c00 buffer, stream config via the audio stream registry), the voice-recorder capture path"
+ },
+ "0x08261b58": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "system_init: logs '[MCU]sysinit done' and 'FirmWare Version: %s' with the BT Audio SDK version string while running the general kernel/BT/CCNI init sequence; the version string is incidental"
+ },
+ "0x08262624": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "NVDM factory-reset checker: own log string 'factory_rst_reserved_nvdm_item_list_check', walks the reserved NVDM item list; no audio semantics"
+ },
+ "0x082647b4": {
+  "verdict": "AUDIO",
+  "class": "CODEC",
+  "note": "HFP codec-mask AT handler: parses codec names CVSD/MSBC, sets the mode via 0x8265370 and reports 'codec mask: 0x%x'"
+ },
+ "0x08264e64": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "AT response handler whose only audio lead is the string 'CANCEL' (an 'anc' substring match); its callees 0x83056a8/0x81f174c are unidentified and the command it serves cannot be settled"
+ },
+ "0x08265370": {
+  "verdict": "AUDIO",
+  "class": "CODEC",
+  "note": "Setter for the HFP codec state byte at 0x14208504, called by the codec-mask handler 0x82647b4 with values 1/2 (CVSD/mSBC selection)"
+ },
+ "0x0826537c": {
+  "verdict": "AUDIO",
+  "class": "CODEC",
+  "note": "Getter for the same HFP codec state byte at 0x14208504 used by the codec-mask handler"
+ },
+ "0x08266258": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "Stores the return value of unidentified 0x830a000 into a global during system_init; no audio semantics visible in the function itself"
+ },
+ "0x08267818": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Variadic argument marshaller: copies up to 0x14 stack arguments into an array for callee 0x8266b10, a generic printf-style helper used by the DSP assert path"
+ },
+ "0x0826785c": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Kernel syslog one-time init: once-guard, zeroed 0x168-byte context, shares the syslog globals at 0x14240548 with filter_config_load"
+ },
+ "0x082678b0": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "syslog filter_config_load: own strings 'syslog_filter_buf != NULL', 'filter_config_load' and source path kernel/service_protected/syslog/src/syslog_version_2_variant.c"
+ },
+ "0x082679c0": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "log_set_filter: own string 'log_set_filter' and the syslog_version_2_variant.c source path; kernel logging configuration"
+ },
+ "0x082693b0": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "Validates a DSP crash-context struct (magic check plus XOR checksum over the register block) for the DSP assert/dump path; DSP debug diagnostics for which no audio class (not IPC, not stream control) fits"
+ },
+ "0x082694a4": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "Formats a DSP (Xtensa) register dump from crash context: strings ar%d, epc%d, windowbase, lbeg/lend/lcount, exccause; the 'dsp reg context is NULL' evidence is a warning in a crash-dump printer, not an audio path"
+ },
+ "0x0826aa5c": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "DSP assert handler: validates the crash context via 0x82693b0 and prints 'DSP%d assert failed: %s, file: %s, line: %d'; crash diagnostics, neither an audio data/control path nor CCNI IPC"
+ },
+ "0x0826b8ac": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "SWLA (kernel software logic analyser) descriptor init: own source string kernel/service_protected/swla/src/swla.c; the BT Audio SDK version string is used only as version text"
+ },
+ "0x082750e0": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "GAP LE current-connection clear (converted C gap_le_current_conn_clear): clears the LE connection object and its timer; 'bt_gap_cancel_pending_operation' is only a log-string argument"
+ },
+ "0x0827801c": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "GAP authentication-complete processor (converted C gap_auth_complete_proc) over the GAP current-connection state machine; 'bt_gap_cancel_auth' is only a log-string argument"
+ },
+ "0x0827818c": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Thin wrapper that forwards its second argument to gap_auth_complete_proc 0x827801c and returns 0"
+ },
+ "0x0827a87c": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "BT timer list walker: iterates timer entries (field +0x16) and cancels each via 0x8282b50 (bt_timer_cancel)"
+ },
+ "0x0827cdac": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "bt_l2cap_rho_get_data (converted C): packs L2CAP role-switch (RHO) data fields from connection structs; L2CAP signalling, not an audio path"
+ },
+ "0x0827cfdc": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Packs a tagged timer identifier (0x5c000000 tag bits) and tail-calls bt_timer_cancel 0x8282b50"
+ },
+ "0x0827d050": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Packs a tagged timer identifier (0x5c800000 tag bits) and tail-calls bt_timer_cancel 0x8282b50"
+ },
+ "0x08282b50": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "bt_timer_cancel implementation for the BT stack timer service (its own log tag 'bt_timer_cancel', matched only via the 'anc' substring in 'cancel'); removes a timer from the active list and frees it"
+ },
+ "0x08283d60": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "Linked-list search-and-clear over a connection struct obtained via 0x82752bc, called by the HFP channel allocator 0x8288a30; a generic list helper whose own semantics are not audio-specific"
+ },
+ "0x08286674": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "RFCOMM wrapper: logs under the '[RFCOMM]' tag, builds a tagged timer identifier (0x2c000000) and tail-calls bt_timer_cancel 0x8282b50"
+ },
+ "0x08288a30": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "HFP channel allocation: calls bt_hfp_util_alloc_channel/bt_hfp_util_free_channel and logs under '[HFP]'; HFP control plane (the names.json entry itself left identity unestablished, the callees settle it)"
+ },
+ "0x08288c94": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "HFP AT-command send: own log 'at_cmd_send, channel:%x, cmd_len:%d, cmd:%s' under '[I][HFP]', builds and queues the command on the HFP channel"
+ },
+ "0x08288e00": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "HFP AT-command queue dequeue helper: logs under '[HFP]', calls queue function 0x8283798 and decrements the queue count"
+ },
+ "0x08288ee0": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "HFP AT-command queue enqueue helper: logs under '[HFP]', calls queue function 0x8283798 and increments the queue count"
+ },
+ "0x08288f1c": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "HFP AT-command parser: own log '[HFP] parse at command, value: (%d, %c)', extracts the numeric/character value from an HFP AT response into the output struct"
+ },
+ "0x0828920c": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "Pure bitfield encoder: builds base value 0x219/0x21b plus flag bits derived from input bits; parent 0x8289248 is unidentified and no context settles a class"
+ }
+}

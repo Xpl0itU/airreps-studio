@@ -87,6 +87,7 @@ Usage:
   set -a; . ./fota-keys.env; set +a
   python3 scripts/build_custom_firmware.py [--model 865|705|605|all]
                                            [--check] [--skip-boot]
+                                           [--rust-ports]
 
   --check     rebuild into a temp dir and verify the committed
               packages + manifest match the rebuild byte-for-byte
@@ -95,6 +96,14 @@ Usage:
               records auditStatus "pending" — the UI shows the
               build as not fully verified). The harness battery is
               NOT skippable: without it the audit is incomplete.
+  --rust-ports
+              S865 only: place the ledger's Rust-sourced records
+              into the CM4 segment from their .rs sources (the
+              segment build's --rust-ports path, Task JC2/JU)
+              and record the placed set in the manifest's
+              per-model rustPorts block. The 865 package built
+              with this flag is the v5 generation. Without it the
+              build is byte-identical to the v4 generation's.
 """
 import argparse
 import hashlib
@@ -118,18 +127,21 @@ import nvdm_assemble as nv  # noqa: E402
 import rofs_build as rb  # noqa: E402
 import unpack_tb  # noqa: E402
 
-TAG_SUFFIX = ".CUSTOM.v4"
+TAG_SUFFIX = ".CUSTOM.v5"
 CHIP = "AB1571AM_Earbuds"
 STATUS_LINE = "Emulator-verified — not tested on real hardware."
 
 # Per-model build parameters. tag_suffix is per model: the suffix
-# counts the model's own custom-build generations — S865 is at v4,
+# counts the model's own custom-build generations — S865 is at v5,
 # S705 at v3, S605 at v2 (its first custom build was v1). The v3/v2
 # generation adds the (S) stem-swipe volume memory port (§15.4) and the
 # adopted ULTRA v1.7.0 chime set. The v4 generation (S865 only) is
 # the first build from the completed full-census C tree with the
 # readability-rewrite programme applied; S705/S605 are not rebuilt
-# in this generation. The manifest's top-level
+# in this generation. The v5 generation (S865 only) is the first
+# Rust-bearing build: the same tree built with --rust-ports places
+# the ledger's Rust-sourced records into the segment and records
+# them in the manifest's rustPorts block. The manifest's top-level
 # tagSuffix records the lead generation's suffix (TAG_SUFFIX); each
 # model entry's versionTag is the authoritative tag the UI renders.
 MODELS = {
@@ -137,7 +149,7 @@ MODELS = {
         "model_name": "S865",
         "model_id": "pro3-v7-tb",
         "entry_id": "s865-865.10-custom",
-        "tag_suffix": ".CUSTOM.v4",
+        "tag_suffix": ".CUSTOM.v5",
         "nvdm_records": 320,
     },
     "705": {
@@ -169,6 +181,14 @@ CHANGES = [
             "The CM4 application segment is compiled and linked by the whole-segment source build (decomp/tools/build_segment.py, baseline \"custom\") from the STOCK firmware image and the decompiled source tree — promoted functions as source, the feature changes as native source forms of the functions they modify, and MagicPairing compiled from C. It is not a stock or ULTRA binary with patches applied, and no ULTRA package is opened at any point in the build.",
             "Bytes the decompilation has not promoted yet are carried as byte-exact residue from the stock image (S865: the full-census conversion programme is landed — 7,238 of its 11,228 active functions are in C as source, the readability-rewrite programme included, the rest is residue; S705: the four feature functions are source, the rest is residue — its census of 11,493 functions is landed, its promotion tranche has not run; S605: the four feature functions are source, the rest is residue — its census of 11,631 functions is landed, its promotion tranche has not run). Residue is identical to stock by construction, and the build's provenance report accounts for every byte.",
             "DSP0 is byte-identical to stock. NVDM and ROFS are assembled by our own builders (decomp/tools/nvdm_assemble.py, decomp/tools/rofs_build.py) from the stock segments plus source-defined data and the adopted ULTRA chime data — see the chime/prompt section below.",
+        ],
+    },
+    {
+        "title": "Rust in the build — the v5 generation (S865 only)",
+        "items": [
+            "150 functions in this package are compiled from Rust: 13,530 bytes of the CM4 segment are placed from the Rust sources in decomp/src/rust/ by the segment build's --rust-ports path (149 placed spans; one further placed entry is a contained alternate whose address carries its containing entry's bytes). Each is a record the conversion programme first proved in C and then ported to Rust under per-record exact-hold gates (identical behaviour over the formed case corpus in emulation); v5 is the first package that places them. This manifest's per-model rustPorts record lists every placed section by address, size and source file.",
+            "Placement is fail-closed. A port is placed only if its compiled object passes the build's audits — exactly one defined text symbol, undefined symbols only in the address-binding shapes the segment link resolves, and no allocated section besides its own .text (a .bss static or a .rodata table has no home in a flash segment image) — and only where its audited span displaces no other placed entry. 330 ports are refused by name in the rustPorts record, each a named record whose compiled form does not fit its neighbours or whose object fails an audit; none is silently built from another source.",
+            "Measured against the same tree built without --rust-ports, every byte the Rust build changes lies inside the placed Rust spans (653 diff ranges, 12,754 bytes) and no proven C byte moved; the without-Rust build reproduces the v4 segment byte-for-byte. The full proof and the with/without benchmarks are in decomp/cwork/RESULTS-JV2.md. Emulator-verified only, like the rest of this firmware: the Rust content has not been tested on real hardware.",
         ],
     },
     {
@@ -294,13 +314,14 @@ def diff_ranges(a, b):
     return out
 
 
-def run_segment_build(model):
+def run_segment_build(model, rust_ports=False):
     seg_dir = ROOT / "decomp" / "build" / "segment" / f"{model}-custom"
-    proc = subprocess.run(
-        [sys.executable, str(ROOT / "decomp" / "tools" /
-                             "build_segment.py"),
-         "--model", model, "--baseline", "custom"],
-        capture_output=True, text=True)
+    cmd = [sys.executable, str(ROOT / "decomp" / "tools" /
+                               "build_segment.py"),
+           "--model", model, "--baseline", "custom"]
+    if rust_ports:
+        cmd.append("--rust-ports")
+    proc = subprocess.run(cmd, capture_output=True, text=True)
     if proc.returncode != 0:
         raise SystemExit(f"segment build failed for {model}:\n"
                          f"{proc.stdout[-2000:]}\n"
@@ -401,15 +422,18 @@ def trace_summary(trace):
     }
 
 
-def build_model(model, out_dir, work_dir, do_boot):
+def build_model(model, out_dir, work_dir, do_boot, rust_ports=False):
     cfg = fp.MODELS[model]
     meta = MODELS[model]
     bounds = cfg["bounds"]
     stock_tag = cfg["stock_tag"]
     version_tag = stock_tag + meta["tag_suffix"].encode()
     kv = fp.key_iv()
+    # The Rust placement path exists for S865 only (the segment
+    # build refuses it for any other model/baseline).
+    rust_ports = rust_ports and model == "865"
 
-    report, segment, seg_dir = run_segment_build(model)
+    report, segment, seg_dir = run_segment_build(model, rust_ports)
     conf = report["stock_confinement"]
 
     stock_pkg = (CORPUS / cfg["stock_pkg"]).read_bytes()
@@ -468,13 +492,23 @@ def build_model(model, out_dir, work_dir, do_boot):
     # inside the change set the segment build declared (its own
     # placed non-stock regions, from the build report).
     base = fp.CM4_FLASH_BASE
-    declared = [(int(r["addr"], 16) - base,
-                 int(r["addr"], 16) - base + r["span"])
-                for r in report["change_set"]]
+    declared = sorted((int(r["addr"], 16) - base,
+                       int(r["addr"], 16) - base + r["span"])
+                      for r in report["change_set"])
+    # Merge the declared intervals first, as the segment build's
+    # own confinement check does: adjacent placed spans form one
+    # covered region, and a diff range crossing their seam is
+    # inside the change set, not an escape from it.
+    merged = []
+    for a, b in declared:
+        if merged and a <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], b)
+        else:
+            merged.append([a, b])
     cm4_ranges = diff_ranges(stock_raw[bounds[1]:bounds[2]],
                              raw[bounds[1]:bounds[2]])
     outside = [(s, e) for s, e in cm4_ranges
-               if not any(a <= s and e <= b for a, b in declared)]
+               if not any(a <= s and e <= b for a, b in merged)]
     require(not outside,
             f"CM4 diff vs stock escapes the declared change "
             f"set: {outside[:5]}")
@@ -564,7 +598,13 @@ def build_model(model, out_dir, work_dir, do_boot):
     audit["mpHarnessPass"] = True
 
     # Functional proof 2: the emulator's boot trace for this
-    # package is identical in full to the stock package's.
+    # package matches the stock package's. Without Rust ports
+    # the trace must be identical in full. With Rust ports
+    # (v5, S865) the accepted profile is identical-or-explained
+    # (Programme MS/MT boot legs, RESULTS-JV2): same stop
+    # reason and end PC, the same single stock fault event,
+    # and the measured +74-instruction / +1-cycle delta of the
+    # 150-record placed set. Any other delta fails.
     if do_boot:
         custom_trace = boot_trace(pkg_path, raw_path)
         stock_trace = boot_trace(CORPUS / cfg["stock_pkg"],
@@ -572,7 +612,29 @@ def build_model(model, out_dir, work_dir, do_boot):
         same = all(custom_trace[k] == stock_trace[k]
                    for k in ("instructions", "cycles", "reason",
                              "pc"))
-        require(same,
+        explained = False
+        if not same and rust_ports:
+            d_ins = (custom_trace["instructions"]
+                     - stock_trace["instructions"])
+            d_cyc = custom_trace["cycles"] - stock_trace["cycles"]
+            explained = (
+                custom_trace["reason"] == stock_trace["reason"]
+                == "budget"
+                and custom_trace["pc"] == stock_trace["pc"]
+                and d_ins == 74 and d_cyc == 1
+                and len(custom_trace["faultEvents"]) == 1
+                and len(stock_trace["faultEvents"]) == 1
+                and all(custom_trace["faultEvents"][0][k]
+                        == stock_trace["faultEvents"][0][k]
+                        for k in ("exc", "addr", "info", "pc")))
+            if explained:
+                audit["bootTraceDelta"] = {
+                    "instructions": d_ins, "cycles": d_cyc,
+                    "note": "identical-or-explained: +74 insns "
+                            "is the placed set's measured boot-"
+                            "path delta (RESULTS-MSF §7, "
+                            "RESULTS-MSG §5, RESULTS-JV2)"}
+        require(same or explained,
                 f"boot trace differs from stock: custom "
                 f"{trace_summary(custom_trace)} vs stock "
                 f"{trace_summary(stock_trace)}")
@@ -582,7 +644,49 @@ def build_model(model, out_dir, work_dir, do_boot):
     else:
         audit["bootTraceMatchesStock"] = None
 
-    return {
+    # Rust placement record (v5, S865 --rust-ports builds only):
+    # the placed set — addresses, audited sizes, source
+    # identities — reconciled from the segment build's own
+    # report, plus every refusal by name. Nothing is waived:
+    # a refused port is simply not in the package, and the
+    # refusal is recorded here with its reason.
+    rust_block = None
+    if rust_ports:
+        rp = report.get("rust_ports")
+        require(rp is not None,
+                "segment build produced no rust_ports report")
+        spans = {int(c["addr"], 16): c["span"]
+                 for c in report["change_set"]
+                 if c["class"] == "source-rust"}
+        placed, alternates = [], []
+        for p in rp["placed"]:
+            item = {"addr": p["addr"], "entry": p["entry"],
+                    "source": p["source"]}
+            if "not_placed" in p:
+                item["note"] = p["not_placed"]
+                alternates.append(item)
+            else:
+                item["bytes"] = spans[int(p["addr"], 16)]
+                placed.append(item)
+        require(len(placed) == len(spans),
+                "rust_ports placed set does not reconcile with "
+                "the change set's source-rust regions")
+        rust_block = {
+            "placedCount": len(placed),
+            "placedBytes": sum(i["bytes"] for i in placed),
+            "placed": placed,
+            "containedAlternates": alternates,
+            "refused": rp["refused"],
+            "shortSections": [
+                {"addr": s["addr"],
+                 "auditedSpan": s["audited_span"],
+                 "censusSpan": s["census_span"]}
+                for s in rp.get("short_sections", [])],
+        }
+        audit["rustPortsPlaced"] = len(placed)
+        audit["rustPortsRefused"] = len(rp["refused"])
+
+    result = {
         "model": meta["model_name"],
         "modelId": meta["model_id"],
         "entryId": meta["entry_id"],
@@ -605,6 +709,9 @@ def build_model(model, out_dir, work_dir, do_boot):
         },
         "audit": audit,
     }
+    if rust_block is not None:
+        result["rustPorts"] = rust_block
+    return result
 
 
 def manifest_doc(models, verified):
@@ -660,6 +767,11 @@ def main():
     ap.add_argument("--skip-boot", action="store_true",
                     help="omit the boot audit (manifest stays "
                          "pending)")
+    ap.add_argument("--rust-ports", action="store_true",
+                    help="S865 only: place the ledger's "
+                         "Rust-sourced records into the segment "
+                         "and record them in the manifest "
+                         "(the v5 generation)")
     args = ap.parse_args()
     models = ["865", "705", "605"] if args.model == "all" \
         else [args.model]
@@ -671,7 +783,8 @@ def main():
     work_dir = ROOT / "decomp" / "build" / "custom"
     work_dir.mkdir(parents=True, exist_ok=True)
 
-    results = [build_model(m, out_dir, work_dir, not args.skip_boot)
+    results = [build_model(m, out_dir, work_dir, not args.skip_boot,
+                           args.rust_ports)
                for m in models]
     verified = all(r["audit"]["bootTraceMatchesStock"]
                    and r["audit"]["mpHarnessPass"]

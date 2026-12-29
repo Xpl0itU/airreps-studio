@@ -1,0 +1,50 @@
+{
+ "0x0828d85c": {
+  "caller_count": 1,
+  "evidence": [
+   "verified-seed graph: 3/6 callees verified-AUDIO"
+  ],
+  "size": 4,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T3"
+  ]
+ },
+ "0x0828f1a8": {
+  "caller_count": 1,
+  "evidence": [
+   "verified-seed graph: 1/1 callers verified-AUDIO"
+  ],
+  "size": 80,
+  "srcname": null,
+  "standing": "C-semantic",
+  "tiers": [
+   "T3"
+  ]
+ },
+ "0x0828f5bc": {
+  "caller_count": 0,
+  "evidence": [
+   "verified-seed graph: 2/4 callees verified-AUDIO"
+  ],
+  "size": 116,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T3"
+  ]
+ },
+ "0x082f7e20": {
+  "caller_count": 1,
+  "evidence": [
+   "verified-seed graph: 1/1 callers verified-AUDIO"
+  ],
+  "size": 152,
+  "srcname": null,
+  "standing": "asm",
+  "tiers": [
+   "T3"
+  ]
+ }
+}

@@ -1,0 +1,367 @@
+{
+ "0x08289248": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "bt_hfp_gen_at_cmd: own literals 'bt_hfp_gen_at_cmd' + bt_hfp_at_parser.c path; builds HFP AT commands, calls digit/itoa helpers 0x828bd9c/0x828bd68"
+ },
+ "0x08289596": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "AT-response tokeniser called by HFP fn 0x08289610: scans quoted/comma fields (0x22/0x2c) into 0x3c buffer, memset via 0x82665c0"
+ },
+ "0x08289610": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "[HFP]-logging HFP handler calling AT tokeniser 0x8289596 and HFP helpers 0x828bd74/0x828bdd8 repeatedly"
+ },
+ "0x08289b0c": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "[HFP]-logging HFP function; calls HFP channel helpers 0x8283808/0x828380c and memset 0x82665c0"
+ },
+ "0x0828b074": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "HFP state setter: compares/stores global state byte, logs '[HFP]' via 0x81fc2e4, tail-calls 0x8284dc0"
+ },
+ "0x0828b0ec": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "HFP channel dispatch: reads channel state field +0x58, logs '[HFP]', branches to handlers 0x828b118/0x8285acc/0x8285cd8"
+ },
+ "0x0828b130": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "Generic 0x18-byte message-struct builder (types 6/7) sent via 0x8283798/0x8283fe4; only tie is calling T1 0x08283798, target semantics not visible"
+ },
+ "0x0828b2f8": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "4-byte branch thunk to 0x828ca08 only; no body, strings or fields to classify"
+ },
+ "0x0828b2fc": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "5912-byte HFP AT-command handler: '[I][HFP]' and 'init_at_cmd, channel:%x, cmd_len:%d, cmd:%s' literals, calls gen_at_cmd 0x8289248"
+ },
+ "0x0828b590": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "HFP AT init helper: same 'init_at_cmd...'/'[I][HFP]' literals, calls 0x8289248 (gen_at_cmd) and log 0x81fc2e4"
+ },
+ "0x0828bc24": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "bt_hfp_util_free_channel: clears channel via 0x828380c and frees via 0x828298c; HFP channel pool management"
+ },
+ "0x0828bc5c": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "HFP channel-block initialiser called by alloc_channel: zeroes fields +0x38/+0x56/+0x58/+0x64, sets +0x52/+0x5a flags"
+ },
+ "0x0828bc80": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "bt_hfp_util_alloc_channel: allocates from HFP pool 0x82828f4, initialises via 0x828bc5c, logs '[HFP]'"
+ },
+ "0x0828bd68": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Generic single-digit ASCII converter (cmp #9, add #0x30, else 0); no audio semantics, only used by HFP AT formatting"
+ },
+ "0x0828bd9c": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Generic integer-to-decimal-string formatter (udiv/mls by 10, reverse copy); general utility used by AT command code"
+ },
+ "0x0828be3c": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "hfp_channel_register / bt_hfp_alloc_connection: pool-allocates HFP channel (0x82828f4), zeroes it, logs '[HFP]'"
+ },
+ "0x0828be94": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "hfp_channel_clear / bt_hfp_free_connection: zeroes HFP channel block via 0x828380c, logs '[HFP]'"
+ },
+ "0x0828c0f8": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "HFP connection setup: repeated '[HFP]' logging, calls bt_hfp_util_alloc_channel 0x828bc80 and HFP helpers"
+ },
+ "0x0828d694": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP helper: calls 0x828f1a8 then A2DP state/log fn 0x828e2e8 with 0xff; A2DP stream control path"
+ },
+ "0x0828d6b4": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP handler: '[A2DP]' logging via 0x81fc310, checks stream field +9==0x10, builds event via A2DP msg builder 0x828e3dc"
+ },
+ "0x0828d71c": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "4-byte branch thunk to 0x8291498 only; no body or strings to classify"
+ },
+ "0x0828d720": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP module core (15.7 KB extent): 'bt_a2dp_allocate_memory'/'[A2DP]' literals, calls alloc 0x828d724, remove-node 0x828d7dc and A2DP helpers throughout"
+ },
+ "0x0828d724": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "bt_a2dp_allocate_memory: pool-allocates A2DP stream block (0x82828f4), '[A2DP]' logging via 0x81fc310"
+ },
+ "0x0828d77c": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP stream alloc wrapper: calls bt_a2dp_allocate_memory 0x828d724 plus field helpers 0x828f154/0x828f16c/0x828e328"
+ },
+ "0x0828d7dc": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "bt_a2dp_remove_a2dp_node: '[A2DP]' logging, removes/releases A2DP stream node"
+ },
+ "0x0828d860": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP predicate: combines A2DP state helpers 0x828e364/0x828e3a0 into 0/1/0xff result for A2DP callers"
+ },
+ "0x0828d87c": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP signalling handler: '[A2DP]' logging, A2DP field accessors 0x82832d0/0x82832ec, calls alloc path 0x828d77c"
+ },
+ "0x0828d8c8": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP signalling handler: '[A2DP]' logging, field accessors, calls A2DP helpers 0x828f14e/0x828f5a4"
+ },
+ "0x0828dad4": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP/AVDTP handler: '[A2DP]' logging via 0x81fc310, calls AVDTP helpers 0x828f2d0/0x828f584/0x828f258"
+ },
+ "0x0828db40": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP/AVDTP handler: '[A2DP]' logging, calls 0x828d8c8 and AVDTP helpers 0x828f2d0/0x828f63c"
+ },
+ "0x0828dbe8": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP/AVDTP handler: '[A2DP]' logging, field accessors, calls AVDTP helper 0x828f65c"
+ },
+ "0x0828dc48": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP/AVDTP handler: '[A2DP]' logging, field accessors, calls helper 0x828f67c"
+ },
+ "0x0828dce0": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP/AVDTP handler: '[A2DP]' logging, calls AVDTP helpers 0x828f146/0x828f2d0/0x828f75c"
+ },
+ "0x0828dd64": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP/AVDTP handler: '[A2DP]' logging, calls AVDTP helpers 0x828f146/0x828f75c"
+ },
+ "0x0828de10": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP handler (766 B): '[A2DP]' logging, dispatches to A2DP handlers incl. 0x828db40, helper 0x828f75c"
+ },
+ "0x0828e124": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP handler: repeated '[A2DP]' logging, calls A2DP msg builder 0x828e428 and helper 0x828f208"
+ },
+ "0x0828e2a0": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP alloc/remove dispatcher: mode 1 calls bt_a2dp_allocate_memory 0x828d724, mode 2 calls bt_a2dp_remove_a2dp_node 0x828d7dc"
+ },
+ "0x0828e2e8": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP state/log helper in '[A2DP]' cluster, called by A2DP fns 0x828d77c/0x828d694; logs via 0x81fc2e4"
+ },
+ "0x0828e328": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP helper in '[A2DP]' cluster called by alloc path 0x828d77c; logs via 0x81fc2e4"
+ },
+ "0x0828e358": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP global-flag byte getter (ldr literal -> ldrb), called only by A2DP fns 0x828d87c/0x828d694 chain"
+ },
+ "0x0828e364": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP state helper ('[A2DP]' literal, log 0x81fc2e4), combined by A2DP predicate 0x828d860"
+ },
+ "0x0828e3a0": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP state helper ('[A2DP]' literal, log 0x81fc2e4), combined by A2DP predicate 0x828d860"
+ },
+ "0x0828e3dc": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP event-message builder: 0x1c-byte struct, type selected by stream field +0x9e, sent via 0x8309de0/0x8283fe4; called by A2DP 0x828d6b4"
+ },
+ "0x0828e428": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP event-message builder: builds 0x24-byte struct and sends via 0x8309de0/0x8284044; called by A2DP 0x828e124"
+ },
+ "0x0828e460": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP lookup/state fn: '[A2DP]' logging via 0x81fc33c, list search 0x827a440, AVDTP helper 0x828f28c, reads stream fields +0x28/+0x29/+0x89"
+ },
+ "0x0828e4c8": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP lookup helper: '[A2DP]' logging via 0x81fc33c, list search 0x827a440 with key 0x19"
+ },
+ "0x0828e4fc": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP handler: '[A2DP]' logging via 0x81fc33c, list search 0x827a440, sends event via 0x827c944/0x8309de0"
+ },
+ "0x0828f146": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP/AVDTP stream-field getter: returns field +0x2c >> 4 of stream struct; called by AVDTP handlers 0x828dce0/0x828dd64"
+ },
+ "0x0828f14e": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP/AVDTP stream-field getter: returns byte +0x29 of stream struct; called by A2DP 0x828d8c8"
+ },
+ "0x0828f154": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP state init: memsets 0x10-byte A2DP global via 0x82665c0 and stores value at +4; called by alloc path 0x828d77c"
+ },
+ "0x0828f16c": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP global setter: stores halfword at A2DP global +8; called by alloc path 0x828d77c"
+ },
+ "0x0828f208": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "AVDTP signalling helper: '[AVDTP]' literal, log via 0x81fc310; called by A2DP 0x828e124"
+ },
+ "0x0828f258": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "AVDTP signalling helper: '[AVDTP]' literal, log via 0x81fc310, calls 0x8279f7c; called by A2DP 0x828dad4"
+ },
+ "0x0828f28c": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "AVDTP helper: '[AVDTP]' literal, calls 0x8282c98 twice, log via 0x81fc310; called by A2DP 0x828e460"
+ },
+ "0x0828f2d0": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "AVDTP log/state wrapper ('[AVDTP]' literal, 0x81fc310) called by AVDTP handlers 0x828dad4/0x828db40/0x828dce0"
+ },
+ "0x0828f584": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP helper wrapper: calls T1 A2DP fn 0x828e7c0 and shared helper 0x828f420; called by AVDTP handler 0x828dad4"
+ },
+ "0x0828f5a4": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP stream-struct field initialiser: sets +0x24 self-ptr, +0x29=1, +0x2a=3, +0x2d, tail-calls 0x828f420; called by A2DP 0x828d8c8"
+ },
+ "0x0828f63c": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP helper wrapper: calls T1 A2DP fn 0x828e7c0 and 0x828f420; called by AVDTP handler 0x828db40"
+ },
+ "0x0828f65c": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "A2DP helper wrapper: calls T1 A2DP fn 0x828e7c0 and 0x828f420; called by AVDTP handler 0x828dbe8"
+ },
+ "0x082972f6": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "Opaque accessor: calls 0x82e67e8 twice around 0x81cb184 and stores a byte via arg pointer; only tie is T2 via generic callee 0x81cb184, callee identity unknown"
+ },
+ "0x0829730c": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "Opaque accessor: same pattern as 0x82972f6 with callee 0x82e67f0; no strings/fields settle an audio role"
+ },
+ "0x0829735c": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "BTIF-tagged register/init fn: stores pointer to global 0x142419FC, sets flag 0x14241A00, zeroes a global struct, sends msg 0x24000015; no audio-specific semantics visible"
+ },
+ "0x082973d0": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "Companion clear fn for 0x829735c: clears globals 0x14241A00/0x142419FC, calls 0x82967a4/0x82969e8, returns 0x24000010; audio role not settled"
+ },
+ "0x082ade88": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "clear_table_bytes: generic table zeroing via memset 0x82665c0 loops; audio tie is only its caller 0x82adf1c"
+ },
+ "0x082adf1c": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "HCI audio vendor-command handler: own literal 'src/DM2L/HCI_VCMD_VEVT/DM2L_HciAudioVCmd.c', clears audio-vcmd state/table, tail-calls 0x8309ab0, conditional MMIO-byte copy 0x4025B98"
+ },
+ "0x082afe70": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "shift_words_left: generic in-place word-array bit-shift (lsl/lsr/orr by r2 over r1 bytes); name and body are data-agnostic, no audio semantics"
+ },
+ "0x082b2a7c": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "6-byte getter returning constant global address 0x14242BF4; no fields/strings, only T2 tie as caller of SCO fn 0x82d1942"
+ },
+ "0x082d193c": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "Generic single-word dereference helper (return *(uint32_t*)ptr); no offset, string or audio semantics, only called by 0x82d1942"
+ },
+ "0x082d1942": {
+  "verdict": "AUDIO",
+  "class": "CONTROL",
+  "note": "SCO/eSCO remove handler: matches link fields +4/+8, clears them, calls 0x82d193c field load and 0x8309d20; '[SCO] Ignore DM2L recv IF_SCO_REMOVE...' semantics"
+ },
+ "0x082d447c": {
+  "verdict": "NOT-AUDIO",
+  "class": null,
+  "note": "General DM2L AWS peer-link message dispatcher (src/DM2L/DM2L_Aws.c, ~44 message-type cases via TBH switch); the '[SCO]...' string is one log line in one branch, not the function's identity"
+ },
+ "0x082d50d8": {
+  "verdict": "UNCLASSIFIED",
+  "class": null,
+  "note": "Generic 0x14-byte message-struct builder from per-index table at 0x4025B98 (idx*0x1B4+1403); A2DP frame-parser string is a shared literal-pool lead only, body shows no codec/frame work"
+ },
+ "0x082d5528": {
+  "verdict": "AUDIO",
+  "class": "CODEC",
+  "note": "default_bt_a2dp_sink_vendor_frame_size_parser: named empty A2DP sink vendor frame-size parser, logs '$$[A2DP] default_bt_a2dp_sink_vendor_frame_size_parser, left empty'"
+ },
+ "0x082d5550": {
+  "verdict": "AUDIO",
+  "class": "CODEC",
+  "note": "Default empty A2DP sink vendor audio-payload parser: logs '$$[A2DP] default_bt_a2dp_sink_vendor_audio_payload_parser, left empty'; A2DP sink payload/frame parsing stub"
+ }
+}
