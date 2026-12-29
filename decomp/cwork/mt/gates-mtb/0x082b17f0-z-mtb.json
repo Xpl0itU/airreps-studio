@@ -1,0 +1,18 @@
+{
+ "address": "0x082b17f0",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 35,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 1,
+ "blocks_covered": 1,
+ "cand_text_bytes": 48,
+ "orig_bytes": 40,
+ "secs": 1.7,
+ "secs_adjudicate": 1.7,
+ "mt_src": "src/rust/set_global_byte_low_bits__082b17f0.rs",
+ "mt_tag": "z-mtb",
+ "mt_build": "gcc13@-Oz"
+}

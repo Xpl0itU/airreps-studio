@@ -1,0 +1,18 @@
+{
+ "address": "0x082d17e0",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 103,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 7,
+ "blocks_covered": 7,
+ "cand_text_bytes": 132,
+ "orig_bytes": 82,
+ "secs": 6.8,
+ "secs_adjudicate": 6.7,
+ "mt_src": "src/rust/claim_object_init_fields__082d17e0.rs",
+ "mt_tag": "z-mtb",
+ "mt_build": "gcc13@-Oz"
+}

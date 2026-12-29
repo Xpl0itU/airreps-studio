@@ -1,0 +1,18 @@
+{
+ "address": "0x0835ead4",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 103,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 8,
+ "blocks_covered": 8,
+ "cand_text_bytes": 68,
+ "orig_bytes": 56,
+ "secs": 4.2,
+ "secs_adjudicate": 4.1,
+ "mt_src": "src/rust/hw_field_table_select__0835ead4.rs",
+ "mt_tag": "z-mtb",
+ "mt_build": "gcc13@-Oz"
+}

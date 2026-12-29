@@ -1,0 +1,18 @@
+{
+ "address": "0x081cf78c",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 29,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 1,
+ "blocks_covered": 1,
+ "cand_text_bytes": 92,
+ "orig_bytes": 68,
+ "secs": 1.9,
+ "secs_adjudicate": 1.8,
+ "mt_src": "src/rust/init_struct_fields.rs",
+ "mt_tag": "s-mtb",
+ "mt_build": "gcc13@-Os"
+}

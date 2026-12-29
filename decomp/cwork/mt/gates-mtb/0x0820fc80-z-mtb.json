@@ -1,0 +1,18 @@
+{
+ "address": "0x0820fc80",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 12,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 5,
+ "blocks_covered": 5,
+ "cand_text_bytes": 80,
+ "orig_bytes": 66,
+ "secs": 6.8,
+ "secs_adjudicate": 6.7,
+ "mt_src": "src/rust/fn_0820fc80.rs",
+ "mt_tag": "z-mtb",
+ "mt_build": "gcc13@-Oz"
+}

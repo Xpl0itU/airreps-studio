@@ -1,0 +1,18 @@
+{
+ "address": "0x082d591c",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 35,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 3,
+ "blocks_covered": 3,
+ "cand_text_bytes": 68,
+ "orig_bytes": 60,
+ "secs": 1.7,
+ "secs_adjudicate": 1.6,
+ "mt_src": "src/rust/clamp_value__082d591c.rs",
+ "mt_tag": "z-mtb",
+ "mt_build": "gcc13@-Oz"
+}

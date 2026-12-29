@@ -1,0 +1,18 @@
+{
+ "address": "0x08339684",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 45,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 33,
+ "blocks_covered": 33,
+ "cand_text_bytes": 370,
+ "orig_bytes": 266,
+ "secs": 3.4,
+ "secs_adjudicate": 3.3,
+ "mt_src": "src/rust/read_field_by_index__08339684.rs",
+ "mt_tag": "s-mtb",
+ "mt_build": "gcc13@-Os"
+}

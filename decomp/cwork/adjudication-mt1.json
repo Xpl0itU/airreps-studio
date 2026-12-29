@@ -1,0 +1,122 @@
+{
+ "0x081d7228": {
+  "census_row": true,
+  "source": "src/rust/set_register_field_from_arg__081d7228.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 35/0 3/3; candidate gate at gcc13@-Oz C-semantic 35/0 3/3); cand_text 46 -> 44 B, fits G'=44 to the first contained census entry 0x081d7254; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x081e61a8": {
+  "census_row": true,
+  "source": "src/rust/fn_081e61a8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 104/0 4/4; candidate gate at gcc13@-Oz C-semantic 104/0 4/4); cand_text 74 -> 68 B, fits G'=72 to the first contained census entry 0x081e61f0; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x081f2210": {
+  "census_row": true,
+  "source": "src/rust/fn_081f2210.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 79/0 7/7; candidate gate at gcc13@-Oz C-semantic 79/0 7/7); cand_text 78 -> 76 B, fits G'=76 to the first contained census entry 0x081f225c; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x082596a4": {
+  "census_row": true,
+  "source": "src/rust/fn_082596a4.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 89/0 6/6; candidate gate at gcc13@-Oz C-semantic 89/0 6/6); cand_text 94 -> 88 B, fits G'=92 to the first contained census entry 0x08259700; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x082a32d0": {
+  "census_row": true,
+  "source": "src/rust/fn_082a32d0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 28/0 3/3; candidate gate at gcc13@-Oz C-semantic 28/0 3/3); cand_text 86 -> 84 B, fits G'=84 to the first contained census entry 0x082a3324; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x082b17f0": {
+  "census_row": true,
+  "source": "src/rust/set_global_byte_low_bits__082b17f0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 35/0 1/1; candidate gate at gcc13@-Oz C-semantic 35/0 1/1); cand_text 50 -> 48 B, fits G'=48 to the first contained census entry 0x082b1820; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x082cacec": {
+  "census_row": true,
+  "source": "src/rust/state_byte_transition__082cacec.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 79/0 9/9; candidate gate at gcc13@-Oz C-semantic 79/0 9/9); cand_text 94 -> 88 B, fits G'=92 to the first contained census entry 0x082cad48; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x082d591c": {
+  "census_row": true,
+  "source": "src/rust/clamp_value__082d591c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 35/0 3/3; candidate gate at gcc13@-Oz C-semantic 35/0 3/3); cand_text 70 -> 68 B, fits G'=68 to the first contained census entry 0x082d5960; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x0833fa28": {
+  "census_row": true,
+  "source": "src/rust/fn_0833fa28.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 35/0 3/3; candidate gate at gcc13@-Oz C-semantic 35/0 3/3); cand_text 58 -> 52 B, fits G'=56 to the first contained census entry 0x0833fa60; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x0835ead4": {
+  "census_row": true,
+  "source": "src/rust/hw_field_table_select__0835ead4.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 103/0 8/8; candidate gate at gcc13@-Oz C-semantic 103/0 8/8); cand_text 74 -> 68 B, fits G'=72 to the first contained census entry 0x0835eb1c; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x0820fc80": {
+  "census_row": true,
+  "source": "src/rust/fn_0820fc80.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 12/0 5/5; candidate gate at gcc13@-Oz C-semantic 12/0 5/5); cand_text 84 -> 80 B, fits G'=80 to the first contained census entry 0x0820fcd0; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x082b109c": {
+  "census_row": true,
+  "source": "src/rust/state_byte_transition__082b109c.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 79/0 7/7; candidate gate at gcc13@-Oz C-semantic 79/0 7/7); cand_text 104 -> 96 B, fits G'=100 to the first contained census entry 0x082b1100; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x08248088": {
+  "census_row": true,
+  "source": "src/rust/fn_08248088.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 103/0 4/4; candidate gate at gcc13@-Oz C-semantic 103/0 4/4); cand_text 86 -> 80 B, fits G'=80 to the first contained census entry 0x082480d8; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x08294ecc": {
+  "census_row": true,
+  "source": "src/rust/fn_08294ecc.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 104/0 4/4; candidate gate at gcc13@-Oz C-semantic 104/0 4/4); cand_text 62 -> 56 B, fits G'=56 to the first contained census entry 0x08294f04; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x081cf78c": {
+  "census_row": true,
+  "source": "src/rust/init_struct_fields.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 29/0 1/1; candidate gate at gcc13@-Oz C-semantic 29/0 1/1); cand_text 92 -> 84 B, fits G'=84 to the first contained census entry 0x081cf7e0; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x08210a60": {
+  "census_row": true,
+  "source": "src/rust/find_table_entry__08210a60.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 113/0 6/6; candidate gate at gcc13@-Oz C-semantic 113/0 6/6); cand_text 98 -> 88 B, fits G'=88 to the first contained census entry 0x08210ab8; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x0823cce8": {
+  "census_row": true,
+  "source": "src/rust/fn_0823cce8.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 114/0 8/8; candidate gate at gcc13@-Oz C-semantic 114/0 8/8); cand_text 168 -> 152 B, fits G'=156 to the first contained census entry 0x0823cd84; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x082d17e0": {
+  "census_row": true,
+  "source": "src/rust/claim_object_init_fields__082d17e0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 103/0 7/7; candidate gate at gcc13@-Oz C-semantic 103/0 7/7); cand_text 150 -> 132 B, fits G'=136 to the first contained census entry 0x082d1868 (second contained entry 0x082d1874); PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x083484c0": {
+  "census_row": true,
+  "source": "src/rust/fn_083484c0.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 125/0 9/9; candidate gate at gcc13@-Oz C-semantic 125/0 9/9); cand_text 134 -> 116 B, fits G'=116 to the first contained census entry 0x08348534 (second contained entry 0x08348542); PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+  "probe_semantic_build": "gcc13@-Oz"
+ },
+ "0x082c2154": {
+  "census_row": true,
+  "source": "src/rust/state_transition__082c2154.rs",
+  "verdict": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 98/0 17/17; candidate gate at gcc13@-Oz C-semantic 98/0 17/17); cand_text 224 -> 204 B, fits G'=204 to the first contained census entry 0x082c2220; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
+  "probe_semantic_build": "gcc13@-Oz"
+ }
+}

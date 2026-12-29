@@ -1,0 +1,18 @@
+{
+ "address": "0x082b109c",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 79,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 7,
+ "blocks_covered": 7,
+ "cand_text_bytes": 104,
+ "orig_bytes": 86,
+ "secs": 4.8,
+ "secs_adjudicate": 4.7,
+ "mt_src": "src/rust/state_byte_transition__082b109c.rs",
+ "mt_tag": "s-mtb",
+ "mt_build": "gcc13@-Os"
+}

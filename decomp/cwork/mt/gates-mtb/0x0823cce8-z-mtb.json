@@ -1,0 +1,18 @@
+{
+ "address": "0x0823cce8",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 114,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 8,
+ "blocks_covered": 8,
+ "cand_text_bytes": 152,
+ "orig_bytes": 132,
+ "secs": 7.2,
+ "secs_adjudicate": 7.1,
+ "mt_src": "src/rust/fn_0823cce8.rs",
+ "mt_tag": "z-mtb",
+ "mt_build": "gcc13@-Oz"
+}

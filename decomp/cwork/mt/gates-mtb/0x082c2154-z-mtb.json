@@ -1,0 +1,18 @@
+{
+ "address": "0x082c2154",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 98,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 17,
+ "blocks_covered": 17,
+ "cand_text_bytes": 204,
+ "orig_bytes": 188,
+ "secs": 6.4,
+ "secs_adjudicate": 6.3,
+ "mt_src": "src/rust/state_transition__082c2154.rs",
+ "mt_tag": "z-mtb",
+ "mt_build": "gcc13@-Oz"
+}

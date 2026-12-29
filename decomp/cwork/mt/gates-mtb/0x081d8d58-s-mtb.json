@@ -1,0 +1,18 @@
+{
+ "address": "0x081d8d58",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 103,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 4,
+ "blocks_covered": 4,
+ "cand_text_bytes": 132,
+ "orig_bytes": 108,
+ "secs": 6.9,
+ "secs_adjudicate": 6.8,
+ "mt_src": "src/rust/log_dump_four_records__081d8d58.rs",
+ "mt_tag": "s-mtb",
+ "mt_build": "gcc13@-Os"
+}
