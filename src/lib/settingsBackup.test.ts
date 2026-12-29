@@ -81,6 +81,9 @@ describe("Pre-flash settings backup & post-flash restore", () => {
     // Round-trip serialize -> parse
     const parsed = parseSettingsBackup(serializeSettingsBackup(backup));
     expect(parsed).toEqual(backup);
+    expect(backup.device.namesDiffer).toBeUndefined();
+    const differ = { ...backup, device: { ...backup.device, namesDiffer: true as const } };
+    expect(parseSettingsBackup(serializeSettingsBackup(differ))).toEqual(differ);
     await srcRace.close();
 
     // Fresh "post-flash" earbuds with reset NVDM defaults

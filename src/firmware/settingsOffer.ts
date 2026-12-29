@@ -15,7 +15,7 @@ import {
   type SettingsBackupSettings,
   type SettingsBackupSnapshot,
 } from "../lib/settingsBackup";
-import type { YfySettings } from "../lib/yfy";
+import type { DeviceInfo, YfySettings } from "../lib/yfy";
 import { readStore, writeStore } from "../util";
 
 const KEY = "studio.settingsAfterUpdate";
@@ -48,6 +48,16 @@ function parseLook(raw: string | null): FirstLook | null {
     return null;
   }
 }
+
+/**
+ * The name the earbuds go by now. They keep it in several places, and an update can put back
+ * only some of them (S505, #65): the one Studio shows stays, a phone sees the other. Null then,
+ * unless it was like that before the update.
+ */
+export const nameAfterUpdate = (
+  before: SettingsBackupSnapshot,
+  info: Pick<DeviceInfo, "bluetoothName" | "nameMismatch">,
+): string | null => (info.nameMismatch && !before.device.namesDiffer ? null : info.bluetoothName);
 
 export interface SettingsOffer extends SettingsResetReport {
   /** Only the values this offer is about: nothing else is written back. */

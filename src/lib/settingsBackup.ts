@@ -118,6 +118,8 @@ export interface SettingsBackupSnapshot {
     sdkVersion: string | null;
     modelNumber: string | null;
     bluetoothName: string | null;
+    /** The name was not the same everywhere on the earbuds: they keep it in several places. */
+    namesDiffer?: true;
   };
   settings: SettingsBackupSettings;
   dsp?: SettingsBackupDsp;
@@ -364,6 +366,7 @@ export function backupDevice(info: DeviceInfo, chipFamily: PeqChipFamily): Setti
     modelNumber: info.modelNumber ?? null,
     bluetoothName:
       info.bluetoothName && !isFactoryName(info.bluetoothName) ? info.bluetoothName.trim() : null,
+    ...(info.nameMismatch ? { namesDiffer: true as const } : {}),
   };
 }
 
@@ -767,6 +770,7 @@ export function parseSettingsBackup(rawText: string): SettingsBackupSnapshot {
           ? parsed.device.modelNumber
           : null,
       bluetoothName,
+      ...(assertOptionalBool(parsed.device, "namesDiffer") ? { namesDiffer: true as const } : {}),
     },
     settings,
     ...(dsp ? { dsp } : {}),

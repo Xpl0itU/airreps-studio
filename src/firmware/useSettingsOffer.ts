@@ -19,7 +19,7 @@ import {
 } from "../lib/settingsBackup";
 import { asYfy, useSession, type Session } from "../session";
 import { currentRun, useFlashRun } from "./run";
-import { firstLook, settingsOffer, type SettingsOffer } from "./settingsOffer";
+import { firstLook, nameAfterUpdate, settingsOffer, type SettingsOffer } from "./settingsOffer";
 
 export const GROUP_LABEL: Record<ResetGroup, MessageKey> = {
   heySiri: "postFlashRestore.group.heySiri",
@@ -121,14 +121,10 @@ export function useSettingsOffer(): OpenSettingsOffer | null {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [yfy?.id, fotaLock, version, runPhase],
   );
+  const name = yfy && copy ? nameAfterUpdate(copy.before, yfy.info) : null;
   const offer =
     yfy && copy && !fotaLock
-      ? settingsOffer(
-          copy.before,
-          firstLook(copy.id, yfy.settings, yfy.info.bluetoothName),
-          yfy.settings,
-          yfy.info.bluetoothName,
-        )
+      ? settingsOffer(copy.before, firstLook(copy.id, yfy.settings, name), yfy.settings, name)
       : null;
   const resetNothing = copy !== null && offer !== null && !hasResetSettings(offer);
   // The earbuds are asked right after they are back which saved sounds are gone.

@@ -30,7 +30,7 @@ import {
 import { huilianWaits } from "../lib/huilianFota";
 import { pausedUpdateText } from "./pausedUpdate";
 import type { RunFailure, WhichEarbud } from "./run";
-import { firstLook, settingsOffer } from "./settingsOffer";
+import { firstLook, nameAfterUpdate, settingsOffer } from "./settingsOffer";
 import { updatesEraseSounds } from "./compatible";
 import { firmwareStatus, summaryOf } from "./summary";
 import { hrResetItems } from "./useHrRestore";
@@ -505,6 +505,22 @@ describe("the offer to put settings back", () => {
     const look = firstLook("c", own, "AirPods Pro 3");
     expect(settingsOffer(before(own), look, own, "AirPods Pro 3").name).toBe("My test buds");
     expect(settingsOffer(before(own), look, own, "Third name").name).toBeNull();
+  });
+
+  it("offers the name when the update put back only a part of it", () => {
+    // S505 (#65): the Bluetooth name stayed, the names that phones see were "AirPods Pro" again.
+    const half = { bluetoothName: "My test buds", nameMismatch: true };
+    const name = nameAfterUpdate(before(own), half);
+    const look = firstLook("d", own, name);
+    expect(settingsOffer(before(own), look, own, name).name).toBe("My test buds");
+    // Put back, by Studio or by hand.
+    const whole = nameAfterUpdate(before(own), { ...half, nameMismatch: false });
+    expect(settingsOffer(before(own), look, own, whole).name).toBeNull();
+    // It was like that before the update already.
+    const copy = before(own);
+    copy.device.namesDiffer = true;
+    const same = nameAfterUpdate(copy, half);
+    expect(settingsOffer(copy, firstLook("e", own, same), own, same).name).toBeNull();
   });
 });
 
