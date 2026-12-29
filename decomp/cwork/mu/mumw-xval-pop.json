@@ -1,0 +1,48 @@
+{
+ "task": "MU-MW xval",
+ "functions": [
+  {
+   "address": "0x081e4e34",
+   "symbol": "fn_081e4e34",
+   "size": 126,
+   "leaf": false,
+   "extent_class": "n/a",
+   "confidence": "probable",
+   "has_literal_pool": false,
+   "calls": [
+    136194820,
+    136734144,
+    136754468
+   ],
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081e4e34__081e4e34.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "census_row": true,
+   "origin": "Task LN control"
+  },
+  {
+   "address": "0x081d1260",
+   "size": 196,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081d1260__081d1260.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  },
+  {
+   "address": "0x081ea6ec",
+   "size": 248,
+   "census_row": true,
+   "origin": "Task GJ",
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081ea6ec__081ea6ec.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   }
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+{
+ "task": "MU-MW stage0 readjudicate",
+ "functions": [
+  {
+   "address": "0x081dea30",
+   "size": 134,
+   "uncovered": [
+    "0x081deaa8"
+   ],
+   "blocks_total": 13,
+   "blocks_covered": 12,
+   "comparable": 88,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_081dea30__081dea30.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "origin": "Task HM"
+  },
+  {
+   "address": "0x081ea4a8",
+   "size": 58,
+   "uncovered": [
+    "0x081ea4d6"
+   ],
+   "blocks_total": 10,
+   "blocks_covered": 9,
+   "comparable": 112,
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081ea4a8__081ea4a8.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "origin": "Task HM"
+  },
+  {
+   "address": "0x08214604",
+   "size": 58,
+   "uncovered": [
+    "0x0821463c"
+   ],
+   "blocks_total": 8,
+   "blocks_covered": 7,
+   "comparable": 112,
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08214604__08214604.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "origin": "Task HM"
+  },
+  {
+   "address": "0x0821c55c",
+   "size": 132,
+   "uncovered": [
+    "0x0821c5ce"
+   ],
+   "blocks_total": 7,
+   "blocks_covered": 6,
+   "comparable": 103,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0821c55c__0821c55c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "origin": "Task HM"
+  },
+  {
+   "address": "0x0827b7fc",
+   "size": 40,
+   "uncovered": [
+    "0x0827b81a"
+   ],
+   "blocks_total": 7,
+   "blocks_covered": 6,
+   "comparable": 112,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0827b7fc__0827b7fc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "origin": "Task HM"
+  },
+  {
+   "address": "0x08282bac",
+   "size": 58,
+   "uncovered": [
+    "0x08282bd4"
+   ],
+   "blocks_total": 5,
+   "blocks_covered": 4,
+   "comparable": 103,
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_08282bac__08282bac.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "origin": "Task HM"
+  },
+  {
+   "address": "0x08348960",
+   "size": 146,
+   "uncovered": [
+    "0x083489c0"
+   ],
+   "blocks_total": 15,
+   "blocks_covered": 14,
+   "comparable": 51,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_08348960__08348960.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "origin": "Task HM"
+  },
+  {
+   "address": "0x081fce0c",
+   "size": 106,
+   "uncovered": [
+    "0x081fce58",
+    "0x081fce66"
+   ],
+   "blocks_total": 7,
+   "blocks_covered": 5,
+   "comparable": 112,
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_081fce0c__081fce0c.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "origin": "Task HM"
+  },
+  {
+   "address": "0x0821c144",
+   "size": 140,
+   "uncovered": [
+    "0x0821c198",
+    "0x0821c1bc"
+   ],
+   "blocks_total": 6,
+   "blocks_covered": 4,
+   "comparable": 79,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_0821c144__0821c144.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "origin": "Task HM"
+  },
+  {
+   "address": "0x0829bd40",
+   "size": 68,
+   "uncovered": [
+    "0x0829bd62",
+    "0x0829bd6c"
+   ],
+   "blocks_total": 4,
+   "blocks_covered": 2,
+   "comparable": 28,
+   "prior": {
+    "probe_source": "cwork/fv/cand/sim/fn_0829bd40__0829bd40.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "origin": "Task HM"
+  },
+  {
+   "address": "0x082fd7cc",
+   "size": 148,
+   "uncovered": [
+    "0x082fd858",
+    "0x082fd85c"
+   ],
+   "blocks_total": 14,
+   "blocks_covered": 12,
+   "comparable": 71,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_082fd7cc__082fd7cc.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "origin": "Task HM"
+  },
+  {
+   "address": "0x083531d0",
+   "size": 124,
+   "uncovered": [
+    "0x083531e0",
+    "0x08353248"
+   ],
+   "blocks_total": 5,
+   "blocks_covered": 3,
+   "comparable": 53,
+   "prior": {
+    "probe_source": "cwork/fp-band1/sim/fn_083531d0__083531d0.c",
+    "probe_semantic_build": "gcc13@-Os",
+    "size_correction": null
+   },
+   "origin": "Task HM"
+  }
+ ]
+}
