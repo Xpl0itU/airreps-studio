@@ -65,23 +65,30 @@ pub extern "C" fn fn_08266534(mode: u32, word1: u32, value_word: u32, _unused3: 
     write_byte(BLOCK + 15, value as u8);
     let mut result = mode;
     let mut third_arg = value_word;
-    for i in 0..5u32 {
-        let slot = BLOCK.wrapping_add(3u32.wrapping_mul(i));
+    // Task NV (2026-12-30): the slot address steps by 3
+    // per iteration (the C compiler's own strength
+    // reduction of its `G + 3*i` form) — the standing
+    // port re-derived the multiply on every iteration
+    // (snapshot 4: 1.7162x the C leg). Same slots, same
+    // order, same reads and calls.
+    let mut i = 0u32;
+    let mut slot = BLOCK;
+    while i < 5 {
         let half = read_slot_halfword(slot);
         result = half;
-        if half == 0xFFFF {
-            continue;
+        if half != 0xFFFF {
+            let flag = read_byte(slot.wrapping_add(2));
+            if flag != 0 {
+                unsafe { ext_0820c358(half, value, third_arg, flag) };
+                // The C's reload of the slot halfword, kept: it is
+                // observable.
+                let _ = read_slot_halfword(slot);
+                result = unsafe { ext_08309260(0x08339008, 0x060C2997, 4, i) };
+                third_arg = 4;
+            }
         }
-        let flag = read_byte(slot.wrapping_add(2));
-        if flag == 0 {
-            continue;
-        }
-        unsafe { ext_0820c358(half, value, third_arg, flag) };
-        // The C's reload of the slot halfword, kept: it is
-        // observable.
-        let _ = read_slot_halfword(slot);
-        result = unsafe { ext_08309260(0x08339008, 0x060C2997, 4, i) };
-        third_arg = 4;
+        i = i.wrapping_add(1);
+        slot = slot.wrapping_add(3);
     }
     result
 }

@@ -5,7 +5,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -13,7 +13,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -21,7 +21,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -29,7 +29,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -37,7 +37,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -45,7 +45,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -53,7 +53,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -61,7 +61,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -69,7 +69,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -77,7 +77,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -85,7 +85,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -93,7 +93,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -101,7 +101,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -109,7 +109,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -117,7 +117,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -125,7 +125,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -133,7 +133,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -141,7 +141,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -149,7 +149,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -157,7 +157,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -165,7 +165,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -173,7 +173,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -181,7 +181,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -189,7 +189,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -197,7 +197,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -205,7 +205,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -213,7 +213,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -221,7 +221,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -229,7 +229,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -237,7 +237,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -245,7 +245,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -253,7 +253,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -261,7 +261,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -269,7 +269,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -277,7 +277,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -285,7 +285,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -293,7 +293,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -301,7 +301,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -309,7 +309,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -317,7 +317,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -325,7 +325,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -333,7 +333,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -341,7 +341,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -349,7 +349,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -357,7 +357,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -365,7 +365,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -373,7 +373,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -381,7 +381,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -389,7 +389,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -397,7 +397,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -405,7 +405,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -413,7 +413,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -421,7 +421,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -429,7 +429,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -437,7 +437,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -445,7 +445,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -453,7 +453,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -461,7 +461,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -469,7 +469,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -477,7 +477,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -485,7 +485,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -493,7 +493,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -501,7 +501,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -509,7 +509,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -517,7 +517,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -525,7 +525,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -533,7 +533,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -541,7 +541,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -549,7 +549,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -557,7 +557,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -565,7 +565,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -573,7 +573,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -581,7 +581,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -589,7 +589,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -597,7 +597,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -605,7 +605,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -613,7 +613,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -621,7 +621,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -629,7 +629,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -637,7 +637,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -645,7 +645,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -653,7 +653,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -661,7 +661,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -669,7 +669,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -677,7 +677,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -685,7 +685,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -693,7 +693,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -701,7 +701,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -709,7 +709,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -717,7 +717,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -725,7 +725,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -733,7 +733,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -741,7 +741,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -749,7 +749,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -757,7 +757,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -765,7 +765,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -773,7 +773,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -781,7 +781,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -789,7 +789,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -797,7 +797,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -805,7 +805,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -813,7 +813,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -821,7 +821,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -829,7 +829,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -837,7 +837,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -845,7 +845,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -853,7 +853,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -861,7 +861,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -869,7 +869,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -877,7 +877,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -885,7 +885,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -893,7 +893,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 6,
-  "c_insns": 10
+  "c_insns": 8
  },
  {
   "kind": "pair",
@@ -901,7 +901,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 7,
-  "c_insns": 11
+  "c_insns": 9
  },
  {
   "kind": "pair",
@@ -909,7 +909,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 132,
-  "c_insns": 132
+  "c_insns": 125
  },
  {
   "kind": "pair",
@@ -917,7 +917,7 @@
   "status": "pass",
   "detail": "",
   "o_insns": 132,
-  "c_insns": 132
+  "c_insns": 125
  },
  {
   "kind": "pair",

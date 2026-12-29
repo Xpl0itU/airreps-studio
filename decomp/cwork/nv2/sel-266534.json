@@ -1,0 +1,13 @@
+[
+ {
+  "address": "0x08266534",
+  "size": 118,
+  "source": "cwork/nv2/recovered/0x08266534.c",
+  "symbol": "fn_08266534",
+  "build": "gcc13@-Os",
+  "form": "C-semantic",
+  "src_sha256": "59091020c64ed04cc3ec6d14ba3cfff6855a2af01006076638060fd0ab7fc4bb",
+  "variant_source": "src/rust/fn_08266534.rs",
+  "rs_symbol": "fn_08266534"
+ }
+]
