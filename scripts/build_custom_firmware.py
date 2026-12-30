@@ -651,12 +651,18 @@ def build_model(model, out_dir, work_dir, do_boot, rust_ports=False,
     # 34 distinct files; the provenance-set count above reads 28
     # adopted / 3 ours because it cannot see the tables' ULTRA
     # equality or the stock-identical adopted files.)
+    # The adoption source is the S865 ULTRA package for every
+    # model (the same adopted set ships in all three ROFS
+    # images), so it is always unpacked and sliced with the
+    # 865 bounds, never the built model's.
+    ultra_bounds = fp.MODELS["865"]["bounds"]
     ultra_raw = fp.unpack(
         (CORPUS / prov["adopted_from"]["package"]).read_bytes(),
-        kv, bounds)
+        kv, ultra_bounds)
     ultra_contents = {name.decode(): content
                       for _entry, content in
-                      rb.rofs_entries(ultra_raw[bounds[3]:bounds[4]])
+                      rb.rofs_entries(
+                          ultra_raw[ultra_bounds[3]:ultra_bounds[4]])
                       for _rid, name in [rb.entry_key(_entry)]}
     cnt_stock = cnt_adopted = cnt_ours = 0
     for name, data in contents.items():
