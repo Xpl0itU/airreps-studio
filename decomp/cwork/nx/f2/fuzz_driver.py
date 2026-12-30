@@ -541,10 +541,9 @@ def main():
                     row["flaky"], row["findings"], row["secs"],
                     row["reason"]])
         fh.flush()
-        for f in findings:
+        for fi, f in enumerate(findings):
             p = outdir / "minimized" / (
-                f"{addr:08x}-{f['kind']}-{row['cases']}-"
-                f"{len(findings)}.json")
+                f"{addr:08x}-{f['kind']}-{fi}.json")
             p.write_text(json.dumps(f, indent=1))
         print(f"{row['address']} {row['verdict']} "
               f"cases={row['cases']} comp={row['comparable']} "

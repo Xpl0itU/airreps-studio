@@ -1,0 +1,17 @@
+{
+ "address": "0x0822f010",
+ "kind": "FINDING",
+ "seed": "b5-b-arg0-8",
+ "op": "M1",
+ "spec": {
+  "desc": "r1=0x00010000",
+  "reg_extra": {
+   "1": "0x00010000"
+  }
+ },
+ "minimisation": "mutation as generated",
+ "c_status": "pass",
+ "r_status": "nonreturn",
+ "c_detail": "",
+ "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+}
