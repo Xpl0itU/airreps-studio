@@ -25,3 +25,44 @@ flag path it is 0xCA from the log call setup). C/Rust pass c2 (a2, or 0xC5 on
 the null path). Settle by: emulator run of stock with the real claim target,
 read r2 at 0x082D1812. Its final call's strd r0,r4,[sp] stack stores are
 dead: callee 0x081FD344 reads only its own pushed copies (full body checked).
+
+## Systematic class: gen_band render dropped stock tail calls (b.w after epilogue)
+Each confirmed by disasm + C twin + Rust source; port returns a value directly.
+- F3 0x082d4914: tail 0x082D11A0(a1, 6, 0x17, inner_hw) omitted.
+- F4 0x082d4994: tail 0x082D11A0(a1, 6, <r2 leftover>, inner_hw) omitted.
+- F5 0x082d4b00: tail 0x082ABC2C(p, <r1 leftover>, hw, p+12) omitted (success path).
+- F6 0x082d901c: tail via thunk 0x08309650 -> RAM 0x0401C401 omitted; stock returns
+  the RAM fn's result, port returns ext_081fd344's result.
+- F7 0x082deafc: tail via thunk 0x08309200 -> RAM 0x0401F3D9(a0, 0, ..) omitted.
+- F8 0x082dec90: tail via thunk 0x08309200 -> RAM 0x0401F3D9(a0, 0, slot, half2) omitted.
+- F9 0x082eb60e: >8 path: after bl 0x082EB4F2, stock masks a1 and tail-calls
+  0x082EB59E(a0, a1 & ((1<<sh)-1), sh, ..); port returns the bl result.
+- F10 0x082ec204: ALL paths tail-call 0x082EB51C(a0, r4out, r4out+r2out, 15);
+  port returns a0 on every path.
+- F11 0x082eb4f2: tail 0x082EB490(a0, a1, new_word28, a3) omitted (both paths).
+- F12 0x08308ad0: grow path omits bl 0x08309DE0 -> thunk -> RAM 0x04000379
+  (new+size, new, size) copy call. (Not a tail call; a mid-body call.)
+- F13 0x0833b188: (a) incoming stack arg5 halfword not forwarded: callee
+  0x0833A40C reads ldrh [sp,#0x28] (= caller [sp]) at 0x0833A414 and stores it
+  to 0xA0070014; stock stores its own arg5 at [sp] (0x0833B1A4). (b) tail via
+  thunk 0x0833FEF0 -> RAM 0x040006D1(v1, ..) omitted.
+- F14 0x0833f324: two of three exits tail-call 0x0833BC24 (real fn, not in census);
+  port returns directly. Args path-dependent (see dump).
+- F15 0x0833fa28: (a) tail 0x0833BCE4 (BASEPRI lock + calls + possible PendSV)
+  omitted on both exits. (b) FP arg: stock sets s0 = float at 0x14206DA0 cell
+  before bl 0x0833F950; callee multiplies s0 (0x0833F992 vmul s0, s15, s0) and
+  stores result; port never sets s0.
+- F16 0x08357fac: sole exit tail-calls 0x08363D10(state, r5computed, ..) omitted.
+- F17 0x0835be7c: tail via thunk 0x08366578 -> 0x082665C0(base+0x1AD, 0, 0x28, hw)
+  omitted.
+- F18 0x08361c0c: tail 0x0835EE90(a0, 7, [a0+0xC], blockptr) omitted.
+- F19 0x08361df4: success tail 0x0835EE90(p, 7, len, ..) omitted; null path tail
+  via thunk 0x08366848 -> logger 0x08267DD4(0x0832E881, 0x0833158E, 0x86B, ..)
+  omitted (C/Rust return the logger's first arg 0x0832E881 as if it were the
+  return value).
+- F20 0x0836248c: tail 0x0835EE90(a0, 7, byte, endptr) omitted.
+Resolved negative: 0x082d4e24's b.w 0x08309900 is a thunk to RAM 0x040052A5 —
+CHECK PENDING: does the port call ext_08309900? (scanner said no BL flag
+because target is reached by b.w; C twin returns codes directly -> likely
+FINDING too, verify.) 0x083484c0 tail to thunk 0x08366848 IS modelled in C/Rust
+as return ext_08366848(...) = equivalent.
