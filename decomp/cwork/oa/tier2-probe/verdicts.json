@@ -1,0 +1,54 @@
+[
+ {
+  "entry": "0x082a13e4",
+  "cave": "0x8367000",
+  "baseline": {
+   "comparable": 30,
+   "failures": 0,
+   "blocks_covered": 8,
+   "blocks_total": 8,
+   "tier": "C-semantic"
+  },
+  "gate": {
+   "address": "0x082a13e4",
+   "cave": "0x8367000",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 30,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 8,
+   "blocks_covered": 8,
+   "cand_blob_bytes": 132,
+   "orig_bytes": 90,
+   "secs": 45.4,
+   "secs_adjudicate": 16.7
+  },
+  "gate_exact_hold": true,
+  "fndiff_verdict": "IDENTICAL",
+  "fndiff": {
+   "corpora": {
+    "a": {
+     "cases": 30,
+     "comparable": 30,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "comparable_total": 91,
+   "divergent_cases": null,
+   "reason": null
+  },
+  "rescued": true
+ }
+]

@@ -385,3 +385,168 @@ present in the stock boot itself; the pilot adds none.
   set) and the Tier 2 beyond-segment probe remain to run;
   any candidate from them reaches a future build only
   through Task NX's validation legs.
+
+## Phase 1, Tier 2 probe — beyond-segment extended segment (oa-tier2, 2026-12-30)
+
+Question: does a rescue block placed **past the end of the
+CM4 segment** — segment length extended, mover table
+rewritten — still gate, pack and boot? Probe record:
+0x082a13e4 (the pilot's largest, rodata-carrying record;
+ledger baseline 30/0, blocks 8/8, C-semantic; pilot fn_diff
+91 comparable IDENTICAL), relocated to cave **0x08367000**
+== APP_BASE + 0x19D000, the first byte past the standing
+segment end (even, per the Tier 1 alignment finding). Block
+size = the record's full layout size, 132 B (text 120 +
+rodata 12, contiguous), already a multiple of 4. Artefacts:
+`decomp/cwork/oa/tier2-probe/`.
+
+### Step 1 (FORMAT) — inherited, re-verified where used
+
+The blocked shard's format findings held on every point
+this run touched: TLV 0x0012 at file offset 0x12E is
+`{type u16, len u16 = 0x34, count u32 = 4}` then 4 x
+{srcOffset, length, dstAddress} — DSP0 {0x1000, 0xA8000,
+0x14000}, CM4 {0xA9000, 0x19D000, 0x1CA000}, NVDM
+{0x246000, 0x20000, 0x408000}, ROFS {0x266000, 0x32000,
+0x46F000} (parsed from the stock package header this run).
+fota_pack.pack() indeed never rewrites TLV 0x0012 and
+trusts its `bounds` argument. Nothing inherited proved
+wrong.
+
+### Step 2 (ASSEMBLE) — PASS
+
+Probe-local wrapper `tier2-probe/tier2_build.py` runs the
+standing build_segment.py main() with exactly one
+in-process change: MODELS["865"]["seg_len"] += 132. The
+record's layout covers the whole extension contiguously,
+so no residue chunk reads the stock image past the
+standing segment end (that slice would be the next raw
+segment's bytes; the layout covering the extension is
+what makes it unreachable, and the segment leg below
+verifies the extension byte by byte).
+
+- Flag-off build on this tree reproduces the standing
+  segment: sha256
+  3996c307f25244d30b1203a457f44abb0a5c29f3b6bf5d3087e59e3e681a2148
+  (`segment-off.bin`, exit 0).
+- Probe segment (`segment-probe.bin`): length 1,691,780 =
+  0x19D000 + 132 exactly; build exit 0, 1 placed /
+  0 refused; layout .text 120 @ 0x8367000, .rodata 12 @
+  0x8367078, cave_span 132 (`report-probe.json`).
+- Confinement, re-derived (`segment-leg.json`): probe vs
+  flag-off over the common length differs in exactly
+  **4 bytes, one range at 0x82a13e4 — the thunk span; 0
+  bytes outside {thunk span, block}**. The thunk bytes
+  c5f00cbe decode (the build's own thumb_branch_target)
+  to 0x8367000; the rest of the record's 90 B stock span
+  is stock-identical. The build's own stock-confinement
+  also passes (8,144 diff bytes vs stock, all inside the
+  declared change set — the standing custom build's
+  normal diff total).
+
+### Step 3 (GATE AT THE NEW ADDRESS) — PASS
+
+Daemon: in-worktree x86-64-v2 ae2run build
+(`decomp/tools/ae2run/target-v2/release/ae2run`), md5
+33bd44ee9f52ccd771f67f87f69d3bb1 — bit-identical to the
+pilot's daemon. Cross-validation before gating (pilot
+pattern, `xval-082aeb40.json`): the standing in-place
+gate on 0x082aeb40 reproduces its ledger baseline
+exactly (80/0, blocks 9/9, C-semantic).
+
+- Relocated gate (`gate-082a13e4.json`, CAND_ADDR =
+  0x08367000): comparable **30** (= baseline 30),
+  failures **0**, blocks **8/8**, tier **C-semantic**,
+  cand_blob_bytes 132 — **exact-hold**.
+- Relocated fn_diff (`fndiff-082a13e4.json`): corpora
+  (a) 30 comparable / 0 divergent, (b) 61 comparable /
+  0 divergent (62 cases, 1 non-comparable), (c)
+  untestable (record absent from the harvest, as in the
+  pilot) — comparable total **91, verdict IDENTICAL**.
+- `verdicts.json`: gate_hold true, fndiff IDENTICAL,
+  RESCUED true. This leg is execution evidence inside
+  the ae2run/Unicorn harness.
+
+### Step 4 (PACK + BOOT) — pack PASS; boot BLOCKED (environment)
+
+Pack (`boot_leg.py`, `pack-leg.json`): probe-local
+wrapper — extended bounds (0, 0xA8000, 0x245084,
+0x265084, 0x297084), raw image rebuilt by inserting the
+extended segment at the CM4 raw slot (raw length
+2,715,648 -> 2,715,780), TLV 0x0012 rewritten in the
+header copy: CM4 length 1,691,648 -> 1,691,780; NVDM
+srcOffset 2,383,872 -> 2,384,004; ROFS srcOffset
+2,514,944 -> 2,515,076; all dstAddresses unchanged.
+Round-trip: `unpack(pkg, extended bounds) == raw`
+asserted through fota_pack's own header/mover SHA
+checks — **pass**. Package `probe-fota.bin` (1,576,192 B)
+and `probe-raw.bin` are in the probe directory.
+
+Boot: **not completed — environment, not format.** The
+pilot-pattern emulator boot (vite-node, generation tree,
+50M-cycle budget; the pilot's stock summary is 24,002,595
+instructions / 50,000,001 cycles) was attempted three
+times on this box on 2026-12-30 evening:
+
+1. Killed by the kernel OOM killer while the ae2run
+   build competed for the shared 6 GB / 8 GB.
+2. Killed by a service/VM restart (SIGTERM) after
+   40 min / ~27 CPU-min, before either summary was
+   persisted (the pilot-pattern script writes only at
+   the end).
+3. Re-run split (`boot_one.py`, each summary persisted
+   immediately): the **stock boot alone** was still
+   unfinished after 45 min elapsed / ~27 CPU-min at
+   load average 23-27 (1.5 shared CPUs, other agents'
+   tranches running); the attempt was abandoned at the
+   landing of this section, still executing, no error
+   from the emulator itself.
+
+No boot error, divergence or fault was observed in any
+attempt — the leg produced no verdict either way. What
+unblocks it: one uninterrupted window at low contention
+(load < ~5) long enough for two 50M-cycle emulator boots
+at the observed throughput (order >25 CPU-min each), or
+a quieter host; then `boot_one.py stock`,
+`boot_one.py probe`, `boot_one.py compare` completes
+the leg from the already-landed artefacts. Even a passed
+boot would not by itself prove the block is entered
+during boot (the pilot's boots never entered any rescued
+record either); the gate leg above is the per-record
+behaviour evidence.
+
+### Verdict — (b) BLOCKED, at the boot leg only
+
+Every leg that could execute in this environment
+passes: extended segment assembles with exact
+confinement, the record exact-holds and fn_diff-matches
+**at the beyond-segment address 0x08367000**, and the
+extended package packs and round-trips under extended
+bounds with the mover table rewritten. The single
+missing leg is the stock-vs-probe boot comparison,
+blocked by box contention and service restarts, not by
+any property of the extended format. Until that leg
+runs, the Tier 2 verdict is NOT "viable in emulator" —
+it is "viable on every leg except boot, boot unrun".
+
+Tooling a full 278-record block build needs (from the
+legs that did run): (i) build_segment gains a seg_len
+extension (the probe's in-process +132, generalised to
+the block size, with the extension region sourced as
+placed layouts + 0xFF fill, never the next raw
+segment's bytes); (ii) one --oa-rescue JSON whose
+entries tile the block at even addresses with even
+sub-allocations (Tier 1 alignment rule), each entry's
+layout covering its slot contiguously or the fill rule
+in (i) made explicit in the linker script; (iii) the
+pack wrapper generalised (extended bounds + TLV 0x0012
+rewrite are already parameter-shaped: bounds in,
+CM4 length += block, later srcOffsets += block);
+(iv) gate/fn_diff unchanged — CAND_ADDR already takes
+any address in the 16 MB window.
+
+Residual unproven leg, stated once and plainly: the
+on-device FOTA mover's behaviour with a CM4 mover
+length above 0x19D000 is unproven by any artefact;
+emulator success is NOT device validity; any flash
+decision remains the maintainer's separate call.

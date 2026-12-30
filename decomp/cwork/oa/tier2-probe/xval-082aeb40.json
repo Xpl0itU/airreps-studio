@@ -1,0 +1,16 @@
+{
+ "address": "0x082aeb40",
+ "verdict": "C-semantic",
+ "formed_verdict": "C-semantic",
+ "byte_identical": false,
+ "comparable": 80,
+ "failures": 0,
+ "fail_detail": null,
+ "blocks_total": 9,
+ "blocks_covered": 9,
+ "cand_text_bytes": 36,
+ "orig_bytes": 50,
+ "secs": 52.8,
+ "secs_adjudicate": 23.4,
+ "note": "cross-validation of the OA-built ae2run daemon (target-v2, md5 33bd44ee9f52ccd771f67f87f69d3bb1) via the standing fw_opt_driver_rs.py in-place gate; published baseline (ledger, Task IR9): 80 comparable, 0 failures, blocks 9/9, C-semantic - exact match"
+}

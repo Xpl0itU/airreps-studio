@@ -1,0 +1,40 @@
+{
+ "segment_len_off": 1691648,
+ "segment_len_probe": 1691780,
+ "segment_len_expected": 1691780,
+ "diff_ranges_vs_flag_off_common": [
+  [
+   "0x82a13e4",
+   4
+  ]
+ ],
+ "diff_bytes_common": 4,
+ "ranges_outside_thunk_span": [],
+ "confinement_pass": true,
+ "build_report_confinement": {
+  "declared_regions": 20,
+  "diff_bytes_total": 8144,
+  "diff_bytes_inside_change_set": 8144,
+  "diff_ranges_outside_change_set": [],
+  "confinement_pass": true
+ },
+ "thunk_bytes": "c5f00cbe",
+ "thunk_decoded_target": "0x8367000",
+ "thunk_target_is_cave": true,
+ "span_rest_stock_identical": true,
+ "layout": [
+  [
+   ".text.lookup_with_fallbacks__082a13e4",
+   "0x8367000",
+   120
+  ],
+  [
+   ".rodata..Lanon.b7b75b2a18767ab24f0eae7c43598103.0",
+   "0x8367078",
+   12
+  ]
+ ],
+ "cave_span": 132,
+ "block_hex": "f0b503af2de9000f81b080460088924608eb000616f8030c334669f749fd47f2780b814600f52c740025c0f6360b00bf5bf805002146524633466bf7cfff38b904350c2df4d140462146524633460ce099f82e302bb148460021424669f798fe05e04046214652460023a2f771f8002001b0bde8000ff0bd210000001700000031000000",
+ "block_all_ff": false
+}
