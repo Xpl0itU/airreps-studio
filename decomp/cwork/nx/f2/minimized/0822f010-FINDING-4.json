@@ -1,0 +1,14 @@
+{
+ "address": "0x0822f010",
+ "kind": "FINDING",
+ "seed": "b56-b-arg1-2147483647",
+ "op": "M6",
+ "spec": {
+  "desc": ""
+ },
+ "minimisation": "seed alone diverges (unmutated)",
+ "c_status": "pass",
+ "r_status": "nonreturn",
+ "c_detail": "",
+ "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+}
