@@ -1,0 +1,32 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x0829d42c",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 35
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 62
+    }
+   },
+   "record": {
+    "size": 108,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0829d42c.c",
+    "rs_src": "src/rust/fn_0829d42c.rs",
+    "rs_symbol": "fn_0829d42c"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 20.5
+  }
+ ]
+}

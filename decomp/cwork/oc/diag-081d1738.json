@@ -1,0 +1,26 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x081d1738",
+   "corpora": {
+    "a": {
+     "cases": 43,
+     "comparable": 31,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "record": {
+    "size": 76,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081d1738.c",
+    "rs_src": "src/rust/return_first_arg__081d1738.rs",
+    "rs_symbol": "return_first_arg__081d1738"
+   },
+   "comparable_total": 31,
+   "verdict": "IDENTICAL",
+   "secs": 25.8
+  }
+ ]
+}

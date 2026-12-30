@@ -1,0 +1,5 @@
+--- leg C: {'pass': 112, 'fail': 1}
+  joint@081dbfb6:glob0x1420a39d=0x0,glob0x1420a7db=0x1f fail memory writes differ (['scratch'])
+--- leg R: {'pass': 112, 'fail': 1}
+  joint@081dbfb6:glob0x1420a39d=0x0,glob0x1420a7db=0x1f fail memory writes differ (['scratch'])
+{"C": {"pass": 112, "fail": 1}, "R": {"pass": 112, "fail": 1}}

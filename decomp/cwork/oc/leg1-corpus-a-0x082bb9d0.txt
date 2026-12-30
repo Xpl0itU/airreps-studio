@@ -1,0 +1,5 @@
+--- leg C: {'pass': 27, 'fail': 1}
+  all-one fail r0 differs
+--- leg R: {'pass': 27, 'fail': 1}
+  all-one fail r0 differs
+{"C": {"pass": 27, "fail": 1}, "R": {"pass": 27, "fail": 1}}

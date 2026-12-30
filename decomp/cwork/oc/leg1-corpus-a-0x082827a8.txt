@@ -1,0 +1,161 @@
+--- leg C: {'skip': 14, 'fail': 65}
+  all-zero skip fault: Invalid instruction (UC_ERR_INSN_INVALID)
+  all-one skip fault: Invalid instruction (UC_ERR_INSN_INVALID)
+  count2 skip fault: Invalid instruction (UC_ERR_INSN_INVALID)
+  count4 skip fault: Invalid instruction (UC_ERR_INSN_INVALID)
+  count8 skip fault: Invalid instruction (UC_ERR_INSN_INVALID)
+  field-index skip fault: Invalid instruction (UC_ERR_INSN_INVALID)
+  string skip fault: Invalid instruction (UC_ERR_INSN_INVALID)
+  arg1=0x0 skip fault: Invalid instruction (UC_ERR_INSN_INVALID)
+  arg1=0x1 skip fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED)
+  arg1=0x2 fail r0 differs
+  arg1=0x3 skip fault: Invalid instruction (UC_ERR_INSN_INVALID)
+  arg1=0x5 skip fault: Unhandled CPU exception (UC_ERR_EXCEPTION)
+  arg1=0x8 skip fault: Invalid instruction (UC_ERR_INSN_INVALID)
+  arg1=0x10 skip fault: Unhandled CPU exception (UC_ERR_EXCEPTION)
+  arg1=0x5d4543 skip fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED)
+  arg1=0x5d4554 fail r4 differs
+  arg1=0x5d4943 fail r4 differs
+  arg1=0x5d4d4d fail r4 differs
+  arg1=0x5d4d56 fail r4 differs
+  arg1=0x5d5041 fail r4 differs
+  arg1=0x5d5043 fail r4 differs
+  arg1=0x5d5044 fail r4 differs
+  arg1=0x5d5050 fail r4 differs
+  arg1=0x5d5054 fail r4 differs
+  arg1=0x5d5454 fail r4 differs
+  arg1=0x32415b00 fail r4 differs
+  arg1=0x324c5b00 fail r4 differs
+  arg1=0x4143324c fail r5 differs
+  arg1=0x41445055 fail r5 differs
+  arg1=0x41475b00 fail r5 differs
+  arg1=0x415b005d fail r5 differs
+  arg2=0x0 fail r4 differs
+  arg2=0x1 fail r4 differs
+  arg2=0x2 fail r4 differs
+  arg2=0x3 fail r4 differs
+  arg2=0x5 fail r4 differs
+  arg2=0x8 fail r4 differs
+  arg2=0x10 fail r4 differs
+  arg2=0x5d4543 fail r4 differs
+  arg2=0x5d4554 fail r4 differs
+  arg2=0x5d4943 fail r4 differs
+  arg2=0x5d4d4d fail r4 differs
+  arg2=0x5d4d56 fail r4 differs
+  arg2=0x5d5041 fail r4 differs
+  arg2=0x5d5043 fail r4 differs
+  arg2=0x5d5044 fail r4 differs
+  arg2=0x5d5050 fail r4 differs
+  arg2=0x5d5054 fail r4 differs
+  arg2=0x5d5454 fail r4 differs
+  arg2=0x32415b00 fail r4 differs
+  arg2=0x324c5b00 fail r4 differs
+  arg2=0x4143324c fail r4 differs
+  arg2=0x41445055 fail r4 differs
+  arg2=0x41475b00 fail r4 differs
+  arg2=0x415b005d fail r4 differs
+  arg3=0x0 fail r4 differs
+  arg3=0x1 fail r4 differs
+  arg3=0x2 fail r4 differs
+  arg3=0x3 fail r4 differs
+  arg3=0x5 fail r4 differs
+  arg3=0x8 fail r4 differs
+  arg3=0x10 fail r4 differs
+  arg3=0x5d4543 fail r4 differs
+  arg3=0x5d4554 fail r4 differs
+  arg3=0x5d4943 fail r4 differs
+  arg3=0x5d4d4d fail r4 differs
+  arg3=0x5d4d56 fail r4 differs
+  arg3=0x5d5041 fail r4 differs
+  arg3=0x5d5043 fail r4 differs
+  arg3=0x5d5044 fail r4 differs
+  arg3=0x5d5050 fail r4 differs
+  arg3=0x5d5054 fail r4 differs
+  arg3=0x5d5454 fail r4 differs
+  arg3=0x32415b00 fail r4 differs
+  arg3=0x324c5b00 fail r4 differs
+  arg3=0x4143324c fail r4 differs
+  arg3=0x41445055 fail r4 differs
+  arg3=0x41475b00 fail r4 differs
+  arg3=0x415b005d fail r4 differs
+--- leg R: {'fail': 79}
+  all-zero fail r4 differs
+  all-one fail r4 differs
+  count2 fail r4 differs
+  count4 fail r4 differs
+  count8 fail r4 differs
+  field-index fail r4 differs
+  string fail r4 differs
+  arg1=0x0 fail r4 differs
+  arg1=0x1 fail r4 differs
+  arg1=0x2 fail r0 differs
+  arg1=0x3 fail r4 differs
+  arg1=0x5 fail r4 differs
+  arg1=0x8 fail r4 differs
+  arg1=0x10 fail r4 differs
+  arg1=0x5d4543 fail r4 differs
+  arg1=0x5d4554 fail r4 differs
+  arg1=0x5d4943 fail r4 differs
+  arg1=0x5d4d4d fail r4 differs
+  arg1=0x5d4d56 fail r4 differs
+  arg1=0x5d5041 fail r4 differs
+  arg1=0x5d5043 fail r4 differs
+  arg1=0x5d5044 fail r4 differs
+  arg1=0x5d5050 fail r4 differs
+  arg1=0x5d5054 fail r4 differs
+  arg1=0x5d5454 fail r4 differs
+  arg1=0x32415b00 fail r4 differs
+  arg1=0x324c5b00 fail r4 differs
+  arg1=0x4143324c fail r5 differs
+  arg1=0x41445055 fail r5 differs
+  arg1=0x41475b00 fail r5 differs
+  arg1=0x415b005d fail r5 differs
+  arg2=0x0 fail r4 differs
+  arg2=0x1 fail r4 differs
+  arg2=0x2 fail r4 differs
+  arg2=0x3 fail r4 differs
+  arg2=0x5 fail r4 differs
+  arg2=0x8 fail r4 differs
+  arg2=0x10 fail r4 differs
+  arg2=0x5d4543 fail r4 differs
+  arg2=0x5d4554 fail r4 differs
+  arg2=0x5d4943 fail r4 differs
+  arg2=0x5d4d4d fail r4 differs
+  arg2=0x5d4d56 fail r4 differs
+  arg2=0x5d5041 fail r4 differs
+  arg2=0x5d5043 fail r4 differs
+  arg2=0x5d5044 fail r4 differs
+  arg2=0x5d5050 fail r4 differs
+  arg2=0x5d5054 fail r4 differs
+  arg2=0x5d5454 fail r4 differs
+  arg2=0x32415b00 fail r4 differs
+  arg2=0x324c5b00 fail r4 differs
+  arg2=0x4143324c fail r4 differs
+  arg2=0x41445055 fail r4 differs
+  arg2=0x41475b00 fail r4 differs
+  arg2=0x415b005d fail r4 differs
+  arg3=0x0 fail r4 differs
+  arg3=0x1 fail r4 differs
+  arg3=0x2 fail r4 differs
+  arg3=0x3 fail r4 differs
+  arg3=0x5 fail r4 differs
+  arg3=0x8 fail r4 differs
+  arg3=0x10 fail r4 differs
+  arg3=0x5d4543 fail r4 differs
+  arg3=0x5d4554 fail r4 differs
+  arg3=0x5d4943 fail r4 differs
+  arg3=0x5d4d4d fail r4 differs
+  arg3=0x5d4d56 fail r4 differs
+  arg3=0x5d5041 fail r4 differs
+  arg3=0x5d5043 fail r4 differs
+  arg3=0x5d5044 fail r4 differs
+  arg3=0x5d5050 fail r4 differs
+  arg3=0x5d5054 fail r4 differs
+  arg3=0x5d5454 fail r4 differs
+  arg3=0x32415b00 fail r4 differs
+  arg3=0x324c5b00 fail r4 differs
+  arg3=0x4143324c fail r4 differs
+  arg3=0x41445055 fail r4 differs
+  arg3=0x41475b00 fail r4 differs
+  arg3=0x415b005d fail r4 differs
+{"C": {"skip": 14, "fail": 65}, "R": {"fail": 79}}

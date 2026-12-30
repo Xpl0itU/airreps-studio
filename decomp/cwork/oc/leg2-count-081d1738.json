@@ -1,0 +1,370 @@
+{
+ "record": "0x081d1738",
+ "recorded_nu": {
+  "cases": 38,
+  "c_insns": 38,
+  "rs_insns": 114,
+  "orig_insns": 185
+ },
+ "shared_keys": 35,
+ "per_case_count_mismatches_on_passing": 0,
+ "skipped_under_patched": [
+  "1007",
+  "1008",
+  "1009",
+  "1010",
+  "1011"
+ ],
+ "rows": [
+  {
+   "case": "1000",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1001",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1002",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1003",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1004",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1005",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1006",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1007",
+   "nu_o": 7,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "skip",
+   "oc_o": null,
+   "oc_c": null,
+   "oc_rs": null
+  },
+  {
+   "case": "1008",
+   "nu_o": 8,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "skip",
+   "oc_o": null,
+   "oc_c": null,
+   "oc_rs": null
+  },
+  {
+   "case": "1009",
+   "nu_o": 9,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "skip",
+   "oc_o": null,
+   "oc_c": null,
+   "oc_rs": null
+  },
+  {
+   "case": "1010",
+   "nu_o": 8,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "skip",
+   "oc_o": null,
+   "oc_c": null,
+   "oc_rs": null
+  },
+  {
+   "case": "1011",
+   "nu_o": 8,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "skip",
+   "oc_o": null,
+   "oc_c": null,
+   "oc_rs": null
+  },
+  {
+   "case": "1012",
+   "nu_o": 5,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 5,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1013",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1014",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1015",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1016",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1017",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1018",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1019",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1020",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1021",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1022",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1023",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1024",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1025",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1026",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1027",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1028",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1029",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1030",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1031",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1032",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1033",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  },
+  {
+   "case": "1034",
+   "nu_o": 4,
+   "nu_c": 1,
+   "nu_rs": 3,
+   "oc_status": "pass",
+   "oc_o": 4,
+   "oc_c": 1,
+   "oc_rs": 3
+  }
+ ]
+}
