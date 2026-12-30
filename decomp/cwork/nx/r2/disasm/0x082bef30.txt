@@ -1,0 +1,59 @@
+# 0x082bef30 stock size 152 insns 57 decoded_end 0x82befc8 record_end 0x82befc8
+# blocks: 0x82bef30-0x82bef3c 0x82bef3c-0x82bef40 0x82bef40-0x82bef4c 0x82bef4c-0x82bef4e 0x82bef4e-0x82bef66 0x82bef66-0x82bef6a 0x82bef6a-0x82bef6e 0x82bef6e-0x82bef76 0x82bef76-0x82bef7a 0x82bef7a-0x82befbe 0x82befbe-0x82befc0 0x82befc0-0x82befc4 0x82befc4-0x82befc8
+0x082bef30: push     {r0, r1, r4, r5, r6, lr} ; BLOCK
+0x082bef32: ldr      r6, [pc, #0x94]
+0x082bef34: ldrb     r3, [r0]
+0x082bef36: ldr      r5, [r6]
+0x082bef38: mov      r4, r0
+0x082bef3a: cbz      r3, #0x82bef4e
+0x082bef3c: cmp      r3, #1 ; BLOCK
+0x082bef3e: beq      #0x82bef6e
+0x082bef40: ldr      r1, [pc, #0x88] ; BLOCK
+0x082bef42: ldr      r0, [pc, #0x8c]
+0x082bef44: movw     r2, #0x50d
+0x082bef48: bl       #0x8267dd4
+0x082bef4c: b        #0x82bef6a ; BLOCK
+0x082bef4e: ldrb     r3, [r5, #5] ; BLOCK
+0x082bef50: clz      r3, r3
+0x082bef54: lsrs     r3, r3, #5
+0x082bef56: str      r3, [sp]
+0x082bef58: mov      r1, r0
+0x082bef5a: movs     r3, #0x54
+0x082bef5c: movs     r2, #1
+0x082bef5e: add.w    r0, r5, #0x2e8
+0x082bef62: bl       #0x82d31c8
+0x082bef66: movs     r3, #1 ; BLOCK
+0x082bef68: strb     r3, [r4]
+0x082bef6a: movs     r0, #1 ; BLOCK
+0x082bef6c: b        #0x82befc0
+0x082bef6e: movs     r1, #0xd ; BLOCK
+0x082bef70: movs     r0, #0x15
+0x082bef72: bl       #0x82abd14
+0x082bef76: mov      r3, r0 ; BLOCK
+0x082bef78: cbz      r0, #0x82befc4
+0x082bef7a: ldrh     r2, [r0] ; BLOCK
+0x082bef7c: add      r3, r2
+0x082bef7e: movs     r4, #0
+0x082bef80: strb     r4, [r3, #2]
+0x082bef82: ldr      r2, [r6]
+0x082bef84: ldr.w    r2, [r2, #0x2a8]
+0x082bef88: ldrh     r2, [r2]
+0x082bef8a: strh.w   r2, [r3, #3]
+0x082bef8e: ldrb.w   r2, [r5, #0x22f]
+0x082bef92: strb     r2, [r3, #5]
+0x082bef94: ldrb.w   r2, [r5, #0x230]
+0x082bef98: strb     r2, [r3, #6]
+0x082bef9a: ldr.w    r2, [r5, #0x234]
+0x082bef9e: str.w    r2, [r3, #7]
+0x082befa2: ldr.w    r2, [r5, #0x238]
+0x082befa6: str.w    r2, [r3, #0xb]
+0x082befaa: ldr.w    r2, [r5, #0x23c]
+0x082befae: str.w    r2, [r3, #0xf]
+0x082befb2: ldr.w    r2, [r5, #0x240]
+0x082befb6: str.w    r2, [r3, #0x13]
+0x082befba: bl       #0x82abc2c
+0x082befbe: mov      r0, r4 ; BLOCK
+0x082befc0: add      sp, #8 ; BLOCK
+0x082befc2: pop      {r4, r5, r6, pc}
+0x082befc4: movs     r0, #2 ; BLOCK
+0x082befc6: b        #0x82befc0

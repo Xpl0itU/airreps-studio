@@ -1,0 +1,18 @@
+# 0x082b17f0 stock size 40 insns 16 decoded_end 0x82b1818 record_end 0x82b1818
+# blocks: 0x82b17f0-0x82b17fe 0x82b17fe-0x82b1818
+0x082b17f0: movs     r2, #0 ; BLOCK
+0x082b17f2: push     {r4, lr}
+0x082b17f4: ldr      r1, [pc, #0x20]
+0x082b17f6: mov      r4, r0
+0x082b17f8: mov      r0, r2
+0x082b17fa: bl       #0x81fd344
+0x082b17fe: ldr      r3, [pc, #0x1c] ; BLOCK
+0x082b1800: ldrb.w   r0, [r3, #0x34c]
+0x082b1804: cmp      r4, #0
+0x082b1806: ite      ne
+0x082b1808: movne    r4, #3
+0x082b180a: moveq    r4, #1
+0x082b180c: bic      r0, r0, #3
+0x082b1810: orrs     r4, r0
+0x082b1812: strb.w   r4, [r3, #0x34c]
+0x082b1816: pop      {r4, pc}

@@ -1,0 +1,22 @@
+# 0x08256e44 stock size 40 insns 20 decoded_end 0x8256e6c record_end 0x8256e6c
+# blocks: 0x8256e44-0x8256e6c
+0x08256e44: push     {r4, r5, r6, lr} ; BLOCK
+0x08256e46: movs     r4, #0x1c
+0x08256e48: muls     r0, r4, r0
+0x08256e4a: ldr      r5, [pc, #0x20]
+0x08256e4c: ldr      r6, [r2]
+0x08256e4e: str      r6, [r5, r0]
+0x08256e50: adds     r4, r5, r0
+0x08256e52: ldrh     r0, [r2, #4]
+0x08256e54: strh     r0, [r4, #6]
+0x08256e56: ldr      r0, [r2, #0xc]
+0x08256e58: str      r0, [r4, #0x14]
+0x08256e5a: ldrh     r0, [r2, #6]
+0x08256e5c: strh     r0, [r4, #8]
+0x08256e5e: ldr      r2, [r2, #8]
+0x08256e60: strb     r3, [r4, #0x10]
+0x08256e62: movs     r3, #0
+0x08256e64: str      r2, [r4, #0xc]
+0x08256e66: strb     r3, [r4, #0x18]
+0x08256e68: strh     r1, [r4, #4]
+0x08256e6a: pop      {r4, r5, r6, pc}

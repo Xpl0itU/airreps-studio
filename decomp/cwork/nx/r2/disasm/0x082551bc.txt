@@ -1,0 +1,25 @@
+# 0x082551bc stock size 54 insns 23 decoded_end 0x82551f2 record_end 0x82551f2
+# blocks: 0x82551bc-0x82551d6 0x82551d6-0x82551da 0x82551da-0x82551de 0x82551de-0x82551ee 0x82551ee-0x82551f2
+0x082551bc: push     {r0, r1, r4, r5, r6, lr} ; BLOCK
+0x082551be: mov      r4, r0
+0x082551c0: strd     r1, r2, [sp]
+0x082551c4: mov      r3, r0
+0x082551c6: mov      r6, r1
+0x082551c8: ldr      r0, [pc, #0x28]
+0x082551ca: ldr      r1, [pc, #0x2c]
+0x082551cc: mov      r5, r2
+0x082551ce: subs     r4, #2
+0x082551d0: movs     r2, #3
+0x082551d2: bl       #0x8309260
+0x082551d6: cmp      r4, #1 ; BLOCK
+0x082551d8: bhi      #0x82551ee
+0x082551da: cmp      r6, #0xb ; BLOCK
+0x082551dc: bne      #0x82551ee
+0x082551de: mov      r2, r5 ; BLOCK
+0x082551e0: movs     r1, #6
+0x082551e2: movs     r0, #0
+0x082551e4: add      sp, #8
+0x082551e6: pop.w    {r4, r5, r6, lr}
+0x082551ea: b.w      #0x8254b50
+0x082551ee: add      sp, #8 ; BLOCK
+0x082551f0: pop      {r4, r5, r6, pc}
