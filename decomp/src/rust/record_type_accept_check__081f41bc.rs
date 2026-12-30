@@ -25,6 +25,8 @@ use shared::{read_byte, read_halfword_wide};
 // The chain binds each ext_ name to the stock callee at
 // the address in its name.
 extern "C" {
+    fn ext_081f3ff8(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_081f4050(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
@@ -32,7 +34,7 @@ extern "C" {
 pub extern "C" fn record_type_accept_check__081f41bc(
     a0: u32,
     _a1: u32,
-    _a2: u32,
+    a2: u32,
     _a3: u32,
 ) -> u32 {
     let b = read_byte(a0 + 1);
@@ -41,8 +43,14 @@ pub extern "C" fn record_type_accept_check__081f41bc(
         return 0;
     }
     let h = read_halfword_wide(a0 + 4);
-    if h == 0x00000210 || h == 0x00000211 {
-        return a0;
+    // OC Phase 1 (NX R1 F13): stock tail-branches on the
+    // accepted headers to the real processors with
+    // (a0, a2, 3, h).
+    if h == 0x00000210 {
+        return unsafe { ext_081f4050(a0, a2, 0x00000003, h) };
+    }
+    if h == 0x00000211 {
+        return unsafe { ext_081f3ff8(a0, a2, 0x00000003, h) };
     }
     0
 }

@@ -26,6 +26,7 @@
 #![no_std]
 
 extern "C" {
+    fn ext_0820e48e(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
@@ -49,7 +50,10 @@ pub extern "C" fn table_find_word_entry__082131d4(key: u32, _a1: u32, _a2: u32, 
         let base = TABLE_BASE + i * STRIDE;
         if unsafe { read_word(base + 16) } == key {
             unsafe { ext_08309260(0x08339484, 0x060762F0, 2, i) };
-            return base;
+            // OC Phase 1 (NX R1 F16): stock tail-branches
+            // via 0x0820e48e to the clear routine with
+            // (entry, 0, 0x18, entry + 0x18).
+            return unsafe { ext_0820e48e(base, 0, 0x18, base + 0x18) };
         }
     }
     key

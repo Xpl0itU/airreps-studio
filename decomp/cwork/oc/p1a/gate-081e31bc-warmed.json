@@ -1,0 +1,27 @@
+{
+ "address": "0x081e31bc",
+ "corpora": {
+  "a": {
+   "cases": 28,
+   "comparable": 28,
+   "divergent": 0,
+   "joint_fail": 0
+  },
+  "b": {
+   "cases": 68,
+   "comparable": 3,
+   "divergent": 0,
+   "joint_fail": 0
+  }
+ },
+ "record": {
+  "size": 48,
+  "build": "gcc13@-Os",
+  "c_src": "src/app/081e/app_fn_081e31bc.c",
+  "rs_src": "src/rust/advance_wrapping_cursor.rs",
+  "rs_symbol": "advance_wrapping_cursor"
+ },
+ "comparable_total": 31,
+ "verdict": "IDENTICAL",
+ "secs": 40.2
+}

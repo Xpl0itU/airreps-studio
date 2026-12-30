@@ -27,6 +27,7 @@
 #![no_std]
 
 extern "C" {
+    fn ext_081ecd40(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_081f4214(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_081fdb00(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
@@ -62,7 +63,8 @@ fn write_u16(addr: u32, value: u16) {
 pub extern "C" fn fn_081f2e9c(value: u32, fwd1: u32, fwd2: u32, fwd3: u32) -> u32 {
     let first = unsafe { ext_081fdb00(value, fwd1, fwd2, fwd3) };
     unsafe { ext_08309260(0x083393DC, 0x06023E34, 0x08, first) };
-    let object = unsafe { ext_081f4214(0x5B, 0x0E15, 0x0B, read_u8(GLOBAL_BYTE)) };
+    let key = read_u8(GLOBAL_BYTE);
+    let object = unsafe { ext_081f4214(0x5B, 0x0E15, 0x0B, key) };
     if object == 0 {
         return 0;
     }
@@ -76,5 +78,9 @@ pub extern "C" fn fn_081f2e9c(value: u32, fwd1: u32, fwd2: u32, fwd3: u32) -> u3
     write_u8(object.wrapping_add(8), 0);
     write_u8(object.wrapping_add(9), 0);
     write_u8(object.wrapping_add(10), 0);
-    object
+    // OC Phase 1 (NX R1 F12): stock tail-branches to
+    // 0x081ecd40 with (object, the global byte re-read,
+    // 0xB, the byte as first read).
+    let key2 = read_u8(GLOBAL_BYTE);
+    unsafe { ext_081ecd40(object, key2, 0x0B, key) }
 }

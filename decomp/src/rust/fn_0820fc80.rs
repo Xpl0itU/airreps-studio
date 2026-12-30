@@ -36,8 +36,8 @@ extern "C" {
 }
 
 #[no_mangle]
-pub extern "C" fn fn_0820fc80(a0: u32, _a1: u32, _a2: u32, a3: u32) -> u32 {
-    let v = unsafe { ext_0820fc38(a0, _a1, _a2, a3) };
+pub extern "C" fn fn_0820fc80(a0: u32, a1: u32, _a2: u32, a3: u32) -> u32 {
+    let v = unsafe { ext_0820fc38(a0, a1, _a2, a3) };
     if v == 0 {
         unsafe { ext_08267e20(0x06074154 + 0x51, 0x06074154, 0x21C, a3) };
     }
@@ -48,6 +48,11 @@ pub extern "C" fn fn_0820fc80(a0: u32, _a1: u32, _a2: u32, a3: u32) -> u32 {
         return ret;
     }
     write_byte(v + 14, (b14 | 2) as u8);
-    let _ = read_word(v + 16);
-    4
+    // OC Phase 1 (NX R1 F15): stock ends in bx r3 through
+    // the function pointer at v + 16 with (4, v, entry
+    // a1, the pointer itself in the r3 slot).
+    let t = read_word(v + 16);
+    let fp: extern "C" fn(u32, u32, u32, u32) -> u32 =
+        unsafe { core::mem::transmute(t) };
+    fp(4, v, a1, t)
 }

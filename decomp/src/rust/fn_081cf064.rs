@@ -12,6 +12,12 @@
 #[path = "shared/mod.rs"]
 mod shared;
 
+// OC Phase 1 (NX R4 F2): stock is a bare tail branch to
+// 0x081cef64 forwarding all four arguments.
+extern "C" {
+    fn ext_081cef64(_: u32, _: u32, _: u32, _: u32) -> u32;
+}
+
 #[no_mangle]
 pub extern "C" fn fn_081cf064(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
 
@@ -25,6 +31,7 @@ pub extern "C" fn fn_081cf064(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
         }
     }
     let fp = frame_ptr as u32;
+    let _ = fp;
 
-    a0
+    unsafe { ext_081cef64(a0, a1, a2, a3) }
 }

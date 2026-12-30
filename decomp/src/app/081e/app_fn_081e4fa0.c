@@ -25,6 +25,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
+uint32_t ext_0826774c(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_08309870(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t fn_081e4fa0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
@@ -60,7 +61,10 @@ L081e4fae:
     r3 = *(uint32_t *)(_frame + 1016);
     lr_ = *(uint32_t *)(_frame + 1020);
     r0 = 0x0830E56Au;
-    return r0;
+    /* OC Phase 1 (NX R4 F4): stock tail-calls the log formatter
+     * 0x0826774c with (r0, r1=0, r2, r3) as restored here (the
+     * epilogue pop restores the entry r3); restore it. */
+    return ext_0826774c(r0, r1, r2, r3);
 L081e4fb8:
     r3 = *(uint32_t *)(_frame + 1016);
     return r0;

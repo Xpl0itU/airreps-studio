@@ -16,6 +16,7 @@
 #![no_std]
 
 extern "C" {
+    fn ext_081ebdfc(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_082665c0(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
@@ -39,10 +40,14 @@ pub extern "C" fn init_record_ffff_fields__081f4838(_a0: u32, _a1: u32, _a2: u32
             block = DEFAULT_BLOCK;
         }
         ext_082665c0(block, 0, 0xC, block);
-        let block = core::ptr::read_volatile(CELL as *const u32) as *mut u8;
+        let block_word = core::ptr::read_volatile(CELL as *const u32);
+        let block = block_word as *mut u8;
         core::ptr::write_volatile(block.add(6) as *mut u16, 0xFFFF);
         core::ptr::write_volatile(block.add(8) as *mut u16, 0xFFFF);
         core::ptr::write_volatile(block.add(10) as *mut u16, 0xFFFF);
-        0x0D
+        // OC Phase 1 (NX R1 F11): stock tail-branches to
+        // the registration function 0x081ebdfc with
+        // (0xD, 0x081F48A9, 0xFFFF, block).
+        ext_081ebdfc(0x0D, 0x081F48A9, 0xFFFF, block_word)
     }
 }

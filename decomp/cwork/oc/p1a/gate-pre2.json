@@ -1,0 +1,199 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x081dbf6c",
+   "corpora": {
+    "a": {
+     "cases": 113,
+     "comparable": 113,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "record": {
+    "size": 86,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/081d/app_fn_081dbf6c.c",
+    "rs_src": "src/rust/fn_081dbf6c.rs",
+    "rs_symbol": "fn_081dbf6c"
+   },
+   "comparable_total": 243,
+   "verdict": "IDENTICAL",
+   "secs": 377.1
+  },
+  {
+   "address": "0x081dec34",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 101,
+     "divergent": 0,
+     "joint_fail": 1
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 4
+    }
+   },
+   "record": {
+    "size": 76,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/081d/app_fn_081dec34.c",
+    "rs_src": "src/rust/fn_081dec34.rs",
+    "rs_symbol": "fn_081dec34"
+   },
+   "comparable_total": 231,
+   "verdict": "IDENTICAL",
+   "secs": 404.0
+  },
+  {
+   "address": "0x081df6e0",
+   "corpora": {
+    "a": {
+     "cases": 206,
+     "comparable": 0,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 0,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "record": {
+    "size": 54,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/081d/app_fn_081df6e0.c",
+    "rs_src": "src/rust/range_check_or_report__081df6e0.rs",
+    "rs_symbol": "range_check_or_report__081df6e0"
+   },
+   "comparable_total": 0,
+   "verdict": "UNTESTABLE",
+   "reason": "no comparable case in any corpus",
+   "secs": 721.0
+  },
+  {
+   "address": "0x081e31bc",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 7,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 68,
+     "comparable": 3,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "record": {
+    "size": 48,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/081e/app_fn_081e31bc.c",
+    "rs_src": "src/rust/advance_wrapping_cursor.rs",
+    "rs_symbol": "advance_wrapping_cursor"
+   },
+   "comparable_total": 31,
+   "verdict": "DIVERGENT",
+   "divergent_cases": [
+    {
+     "corpus": "a",
+     "case": "all-one",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Unhandled CPU exception (UC_ERR_EXCEPTION)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "all-zero",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "count2",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Unhandled CPU exception (UC_ERR_EXCEPTION)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "count4",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "count8",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Unhandled CPU exception (UC_ERR_EXCEPTION)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "field-index",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Unhandled CPU exception (UC_ERR_EXCEPTION)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "string",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Unhandled CPU exception (UC_ERR_EXCEPTION)",
+     "r_detail": ""
+    }
+   ],
+   "secs": 180.3
+  },
+  {
+   "address": "0x081e4da8",
+   "corpora": {
+    "a": {
+     "cases": 106,
+     "comparable": 82,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 101,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "record": {
+    "size": 74,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/081e/app_fn_081e4da8.c",
+    "rs_src": "src/rust/fn_081e4da8.rs",
+    "rs_symbol": "fn_081e4da8"
+   },
+   "comparable_total": 183,
+   "verdict": "IDENTICAL",
+   "secs": 305.5
+  }
+ ]
+}
