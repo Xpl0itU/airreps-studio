@@ -1,0 +1,32 @@
+{
+ "c-865": {
+  "sha256": "c6ad51bcf2050196db197694b369225ee2c876249e303bf7d75660b530e5f2aa",
+  "elf": "/home/hatch/workspace/airreps/nx-m1-wt/decomp/cwork/nx/m1/builds/c-865/module.elf",
+  "bin": "/home/hatch/workspace/airreps/nx-m1-wt/decomp/cwork/nx/m1/builds/c-865/module.bin"
+ },
+ "rust-865": {
+  "sha256": "1b8615f43b43d0f2571cb59cadd1abf045ca6e8951f33a2ad9e32104f10d93a6",
+  "elf": "/home/hatch/workspace/airreps/nx-m1-wt/decomp/cwork/nx/m1/builds/rust-865/module.elf",
+  "bin": "/home/hatch/workspace/airreps/nx-m1-wt/decomp/cwork/nx/m1/builds/rust-865/module.bin"
+ },
+ "c-705": {
+  "sha256": "738135ca76cc1ab563e61f2181fadb569969146b0413036088fc3121e6590d1b",
+  "elf": "/home/hatch/workspace/airreps/nx-m1-wt/decomp/cwork/nx/m1/builds/c-705/module.elf",
+  "bin": "/home/hatch/workspace/airreps/nx-m1-wt/decomp/cwork/nx/m1/builds/c-705/module.bin"
+ },
+ "rust-705": {
+  "sha256": "8355e2236a9eb9b3a1d2e5f1913521ead74c7a6e856f0ade17fbb709560b5ab6",
+  "elf": "/home/hatch/workspace/airreps/nx-m1-wt/decomp/cwork/nx/m1/builds/rust-705/module.elf",
+  "bin": "/home/hatch/workspace/airreps/nx-m1-wt/decomp/cwork/nx/m1/builds/rust-705/module.bin"
+ },
+ "c-605": {
+  "sha256": "8de322be612608940fb22a4e76c1b22af4f1da1cd751cc4f9a6277267d355f9d",
+  "elf": "/home/hatch/workspace/airreps/nx-m1-wt/decomp/cwork/nx/m1/builds/c-605/module.elf",
+  "bin": "/home/hatch/workspace/airreps/nx-m1-wt/decomp/cwork/nx/m1/builds/c-605/module.bin"
+ },
+ "rust-605": {
+  "sha256": "d31fd97f3dd130619dfdb077173c3fd906182a8764ca19da494a5f8c54050741",
+  "elf": "/home/hatch/workspace/airreps/nx-m1-wt/decomp/cwork/nx/m1/builds/rust-605/module.elf",
+  "bin": "/home/hatch/workspace/airreps/nx-m1-wt/decomp/cwork/nx/m1/builds/rust-605/module.bin"
+ }
+}

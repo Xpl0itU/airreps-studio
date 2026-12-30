@@ -1,0 +1,93 @@
+{
+ "model": "865",
+ "seed": 20261230,
+ "total_steps_executed": 10834,
+ "sequences": [
+  {
+   "sequence": "rand0_uniform",
+   "planned_steps": 1000,
+   "steps_executed": 1000,
+   "divergence": null
+  },
+  {
+   "sequence": "rand1_delete-heavy",
+   "planned_steps": 1000,
+   "steps_executed": 1000,
+   "divergence": null
+  },
+  {
+   "sequence": "rand2_init-heavy",
+   "planned_steps": 1000,
+   "steps_executed": 1000,
+   "divergence": null
+  },
+  {
+   "sequence": "rand3_crypto-heavy",
+   "planned_steps": 1000,
+   "steps_executed": 1000,
+   "divergence": null
+  },
+  {
+   "sequence": "rand4_uniform",
+   "planned_steps": 1000,
+   "steps_executed": 1000,
+   "divergence": null
+  },
+  {
+   "sequence": "rand5_delete-heavy",
+   "planned_steps": 1000,
+   "steps_executed": 1000,
+   "divergence": null
+  },
+  {
+   "sequence": "rand6_init-heavy",
+   "planned_steps": 1000,
+   "steps_executed": 1000,
+   "divergence": null
+  },
+  {
+   "sequence": "rand7_crypto-heavy",
+   "planned_steps": 1000,
+   "steps_executed": 1000,
+   "divergence": null
+  },
+  {
+   "sequence": "rand8_uniform",
+   "planned_steps": 1000,
+   "steps_executed": 1000,
+   "divergence": null
+  },
+  {
+   "sequence": "rand9_delete-heavy",
+   "planned_steps": 1000,
+   "steps_executed": 1000,
+   "divergence": null
+  },
+  {
+   "sequence": "adv_preinit",
+   "planned_steps": 301,
+   "steps_executed": 301,
+   "divergence": null
+  },
+  {
+   "sequence": "adv_del_reinit_req",
+   "planned_steps": 211,
+   "steps_executed": 211,
+   "divergence": null
+  },
+  {
+   "sequence": "adv_double_init",
+   "planned_steps": 160,
+   "steps_executed": 160,
+   "divergence": null
+  },
+  {
+   "sequence": "adv_scoped_deletes",
+   "planned_steps": 162,
+   "steps_executed": 162,
+   "divergence": null
+  }
+ ],
+ "findings": [],
+ "wall_s": 392.5
+}
