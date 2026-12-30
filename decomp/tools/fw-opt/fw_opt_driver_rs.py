@@ -138,11 +138,30 @@ def rust_compile(cfg, src: Path, opt: str, tag: str) -> Path:
     if os.environ.get("NY_RS_OPT"):
         cmd[cmd.index(f"opt-level={OPT_MAP[opt]}")] = \
             f"opt-level={os.environ['NY_RS_OPT']}"
-    if os.environ.get("NY_RS_TARGET"):
-        cmd[cmd.index(target)] = os.environ["NY_RS_TARGET"]
+    if os.environ.get("NY_RS_TARGET_DIR"):
+        # Custom target JSON route (frame-pointer shed):
+        # spec + build-std core/compiler_builtins rlibs
+        # live side by side in the target dir, one pair
+        # per float-ness, chosen exactly as the standing
+        # target is chosen above.
+        import glob as _glob
+        tdir = os.environ["NY_RS_TARGET_DIR"]
+        kind = "ny-eabihf" if _uses_float(src) else "ny-eabi"
+        deps = os.path.join(tdir, f"{kind}-deps")
+        core = _glob.glob(os.path.join(deps, "libcore-*.rlib"))
+        builtins = _glob.glob(
+            os.path.join(deps, "libcompiler_builtins-*.rlib"))
+        if not core or not builtins:
+            raise RuntimeError(
+                f"NY_RS_TARGET_DIR {tdir}: build-std rlibs "
+                f"missing for {kind}")
+        cmd[cmd.index(target)] = os.path.join(
+            tdir, f"{kind}.json")
         cmd[1:1] = ["-Z", "unstable-options"]
-        if os.environ.get("NY_RS_SYSROOT"):
-            cmd += ["--sysroot", os.environ["NY_RS_SYSROOT"]]
+        cmd += ["--extern", f"core={core[0]}",
+                "--extern",
+                f"compiler_builtins={builtins[0]}",
+                "-L", f"dependency={deps}"]
     if os.environ.get("NY_RS_EXTRA"):
         cmd += os.environ["NY_RS_EXTRA"].split()
     cmd += [str(src), "-o", str(obj)]

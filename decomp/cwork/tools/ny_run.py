@@ -196,7 +196,8 @@ def main():
     c_recipe = {k: v for k, v in os.environ.items()
                 if k.startswith("NY_C_")}
     rs_recipe = {k: v for k, v in os.environ.items()
-                 if k.startswith("NY_RS_")}
+                 if k.startswith("NY_RS_") or
+                 k == "RUSTC_BOOTSTRAP"}
     OUT.mkdir(parents=True, exist_ok=True)
     CAP.mkdir(parents=True, exist_ok=True)
     done = {}
