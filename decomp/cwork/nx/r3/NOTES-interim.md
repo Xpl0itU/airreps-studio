@@ -66,3 +66,45 @@ CHECK PENDING: does the port call ext_08309900? (scanner said no BL flag
 because target is reached by b.w; C twin returns codes directly -> likely
 FINDING too, verify.) 0x083484c0 tail to thunk 0x08366848 IS modelled in C/Rust
 as return ext_08366848(...) = equivalent.
+
+## Late findings
+- F21 0x082d4e24: in-range paths tail-call thunk 0x08309900 -> RAM 0x040052A5
+  (code, code, ..); port returns the code directly. TBB table decoded by hand:
+  C/Rust case mapping itself is CORRECT (d=3 enters mid-block at 0x082d4e32).
+- F22 0x083652c8: entry guards INVERTED. Stock exits when mode bit5==0
+  (lsls r3,#0x1a; bpl exit) and when bit7==0; port returns when the bits are
+  SET (mode & 0x20 / & 0x80). C twin has the same inversion.
+- F23 0x083652c8: ext_08364e74 arg3: stock r2 = x ([obj+0xB8], never
+  subtracted); port passes x - y. C twin also passes x - y.
+- F24 0x082f3108: the GAINS+0x50 (g20) pair is never written by C or Rust:
+  stock writes [dest+0x10] and [dest+0x14] from (d1+d2+d3) x g20 on BOTH
+  paths (SMLAW accumulate / SMULW plain). All other 10 writes verified equal.
+- F25 0x08357fac: ext_0835e6c4 arg4: stock r3 = gate_byte << 31 = 0 on the
+  only branch reaching the call (bit0 clear); port passes the raw gate byte
+  (e.g. 2, 4, 0x80). C twin also passes the raw byte.
+- F14 extended 0x0833f324: completing paths also do msr basepri, 0
+  (0x0833F386) before the tail call; port never touches BASEPRI.
+## Suspicion class V: dropped 0x81FD344 stack varargs
+0x81FD344 forwards &caller-r3 + caller stack slots to a RAM-table-dispatched
+handler (table at RAM 0x040243C0 via thunk chain 0x08309560 -> RAM). Records
+whose stock builds deliberate stack varargs the port drops: 0x082d17e0 (2),
+0x082d4914 (2), 0x082d4994 (2), 0x082d901c (2), 0x082dc4ec (5, call 2),
+0x082dd6a0 (7/6/8/2 across 4 calls), 0x0835b94c (1, via thunk 0x08366168 =
+0x81FD344). Observability depends on the RAM-registered handler; settle by
+LZ-style differential run with the real handler active or a boot RAM dump.
+## Other suspicions
+- S1 0x082d17e0 r2 leftover at bl 0x082D1710 (see above).
+- S2 0x0833f324: arg4 of bl 0x08340150 is 0x0833FD60's r3 leftover in stock;
+  port passes ctx.
+- S3 0x083439e0: stock zeroes the out-cell slot before bl 0x08342DD8; the
+  port passes an uninitialised MaybeUninit cell. Matters only if the callee
+  reads before writing.
+## Verified clean (22): 0x082d4d18 0x082d5760 0x082d591c 0x082ddb98
+0x082dde84 0x082ddf38 0x082ee9f8 0x08303694 0x0833d9ee 0x083445d8 0x0834460e
+0x08346da8 0x083484c0 0x083555cc 0x0835e978 0x0835ead4 0x083635d8 0x08364062
+0x083644d0 0x0836341c 0x08365c28 0x08365cf4
+Near-misses checked and cleared: 0x082dc4ec call-2 r3 (byte [q+1], reloaded
+at 0x082DC572); 0x0835b94c slot index (r2 is the loaded slot word, not a2);
+ring-buffer negation idiom in 0x083445d8/0x0834460e (ANDs are non-flag-
+setting encodings 0xF004/0xF003, S=0; flags come from rsbs, rsbpl never
+executes; sane (x+1)&0x1F semantics confirmed from raw encodings).
