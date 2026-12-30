@@ -1,0 +1,9 @@
+# 0x081d014c stock size 18 insns 7 decoded_end 0x81d015e record_end 0x81d015e
+# blocks: 0x81d014c-0x81d015e
+0x081d014c: ldr      r3, [pc, #0x10] ; BLOCK
+0x081d014e: ldr      r1, [pc, #0x14]
+0x081d0150: movs     r2, #1
+0x081d0152: strb     r2, [r3]
+0x081d0154: add.w    r0, r1, #0x38
+0x081d0158: movs     r2, #0x52
+0x081d015a: b.w      #0x8267e20

@@ -1,0 +1,9 @@
+# 0x0825d514 stock size 16 insns 7 decoded_end 0x825d524 record_end 0x825d524
+# blocks: 0x825d514-0x825d524
+0x0825d514: ldr      r3, [pc, #0xc] ; BLOCK
+0x0825d516: ldr      r1, [pc, #0x10]
+0x0825d518: ldr      r0, [pc, #0x10]
+0x0825d51a: movs     r2, #1
+0x0825d51c: str      r2, [r3, #4]
+0x0825d51e: movs     r2, #0
+0x0825d520: b.w      #0x8309260

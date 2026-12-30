@@ -1,0 +1,10 @@
+# 0x082111b0 stock size 22 insns 8 decoded_end 0x82111c6 record_end 0x82111c6
+# blocks: 0x82111b0-0x82111bc 0x82111bc-0x82111c6
+0x082111b0: push     {r3, lr} ; BLOCK
+0x082111b2: ldr      r0, [pc, #0x14]
+0x082111b4: ldr      r1, [pc, #0x14]
+0x082111b6: movs     r2, #0
+0x082111b8: bl       #0x8309260
+0x082111bc: pop.w    {r3, lr} ; BLOCK
+0x082111c0: movs     r0, #1
+0x082111c2: b.w      #0x8211158

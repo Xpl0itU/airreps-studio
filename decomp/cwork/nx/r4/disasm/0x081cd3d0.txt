@@ -1,0 +1,11 @@
+# 0x081cd3d0 stock size 20 insns 9 decoded_end 0x81cd3e4 record_end 0x81cd3e4
+# blocks: 0x81cd3d0-0x81cd3e4
+0x081cd3d0: sub      sp, #8 ; BLOCK
+0x081cd3d2: ldr      r3, [r0, #0xc]
+0x081cd3d4: str      r3, [sp, #4]
+0x081cd3d6: ldr      r3, [r0, #0xc]
+0x081cd3d8: bic      r3, r3, #1
+0x081cd3dc: str      r3, [r0, #0xc]
+0x081cd3de: ldr      r0, [sp, #4]
+0x081cd3e0: add      sp, #8
+0x081cd3e2: bx       lr

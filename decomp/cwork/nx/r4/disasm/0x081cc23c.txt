@@ -1,0 +1,10 @@
+# 0x081cc23c stock size 16 insns 8 decoded_end 0x81cc24c record_end 0x81cc24c
+# blocks: 0x81cc23c-0x81cc24c
+0x081cc23c: ldr      r3, [pc, #0xc] ; BLOCK
+0x081cc23e: ldr      r2, [pc, #0x10]
+0x081cc240: cmp      r1, #0
+0x081cc242: ite      ne
+0x081cc244: movne    r1, r3
+0x081cc246: moveq    r1, r2
+0x081cc248: str      r1, [r0, #0x14]
+0x081cc24a: bx       lr

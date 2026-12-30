@@ -1,0 +1,16 @@
+# 0x0825e02c stock size 36 insns 14 decoded_end 0x825e050 record_end 0x825e050
+# blocks: 0x825e02c-0x825e03e 0x825e03e-0x825e046 0x825e046-0x825e050
+0x0825e02c: push     {r0, r1, r2, lr} ; BLOCK
+0x0825e02e: ldr      r3, [pc, #0x20]
+0x0825e030: str      r3, [sp]
+0x0825e032: movs     r3, #0
+0x0825e034: mov      r2, r3
+0x0825e036: movs     r1, #0x64
+0x0825e038: ldr      r0, [pc, #0x18]
+0x0825e03a: bl       #0x8309920
+0x0825e03e: ldr      r3, [pc, #0x18] ; BLOCK
+0x0825e040: str      r0, [r3, #0x40]
+0x0825e042: bl       #0x825d514
+0x0825e046: add      sp, #0xc ; BLOCK
+0x0825e048: ldr      lr, [sp], #4
+0x0825e04c: b.w      #0x825dc38

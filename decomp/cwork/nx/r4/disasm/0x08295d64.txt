@@ -1,0 +1,52 @@
+# 0x08295d64 stock size 124 insns 50 decoded_end 0x8295de0 record_end 0x8295de0
+# blocks: 0x8295d64-0x8295d7a 0x8295d7a-0x8295d82 0x8295d82-0x8295d84 0x8295d84-0x8295d88 0x8295d88-0x8295d8a 0x8295d8a-0x8295d98 0x8295d98-0x8295d9c 0x8295d9c-0x8295d9e 0x8295d9e-0x8295da6 0x8295da6-0x8295db0 0x8295db0-0x8295db4 0x8295db4-0x8295dba 0x8295dba-0x8295dc4 0x8295dc4-0x8295dc8 0x8295dc8-0x8295dca 0x8295dca-0x8295ddc 0x8295ddc-0x8295de0
+0x08295d64: push.w   {r0, r1, r2, r4, r5, r6, r7, r8, sb, lr} ; BLOCK
+0x08295d68: ldr      r6, [pc, #0x74]
+0x08295d6a: ldr.w    sb, [r0, #4]
+0x08295d6e: ldrb     r7, [r6, #8]
+0x08295d70: ldrb     r5, [r6, #9]
+0x08295d72: mov      r4, r0
+0x08295d74: mov      r8, r1
+0x08295d76: bl       #0x82832d0
+0x08295d7a: mov      r1, r4 ; BLOCK
+0x08295d7c: movs     r0, #0xd
+0x08295d7e: bl       #0x8282898
+0x08295d82: cbnz     r0, #0x8295d8a ; BLOCK
+0x08295d84: cmp      r7, #0x40 ; BLOCK
+0x08295d86: bne      #0x8295d8a
+0x08295d88: cbz      r5, #0x8295da6 ; BLOCK
+0x08295d8a: ldr      r1, [pc, #0x58] ; BLOCK
+0x08295d8c: ldr      r0, [pc, #0x58]
+0x08295d8e: str      r5, [sp]
+0x08295d90: mov      r3, r7
+0x08295d92: movs     r2, #2
+0x08295d94: bl       #0x81fc33c
+0x08295d98: bl       #0x82832ec ; BLOCK
+0x08295d9c: ldr      r4, [pc, #0x4c] ; BLOCK
+0x08295d9e: mov      r0, r4 ; BLOCK
+0x08295da0: add      sp, #0xc
+0x08295da2: pop.w    {r4, r5, r6, r7, r8, sb, pc}
+0x08295da6: movs     r1, #1 ; BLOCK
+0x08295da8: mov      r0, sb
+0x08295daa: strb     r1, [r6, #9]
+0x08295dac: bl       #0x82966b8
+0x08295db0: mov      r4, r0 ; BLOCK
+0x08295db2: cbz      r0, #0x8295dba
+0x08295db4: ldr      r3, [pc, #0x38] ; BLOCK
+0x08295db6: cmp      r0, r3
+0x08295db8: bne      #0x8295dca
+0x08295dba: ldr      r0, [pc, #0x38] ; BLOCK
+0x08295dbc: movs     r2, #6
+0x08295dbe: mov      r1, r8
+0x08295dc0: bl       #0x8283798
+0x08295dc4: bl       #0x82832ec ; BLOCK
+0x08295dc8: b        #0x8295d9e ; BLOCK
+0x08295dca: ldr      r3, [pc, #0x20] ; BLOCK
+0x08295dcc: str      r3, [sp]
+0x08295dce: mov      r2, r5
+0x08295dd0: mov      r3, r5
+0x08295dd2: add.w    r1, sb, #0x23
+0x08295dd6: mov      r0, r7
+0x08295dd8: bl       #0x826e2f8
+0x08295ddc: strb     r5, [r6, #9] ; BLOCK
+0x08295dde: b        #0x8295dc4

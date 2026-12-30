@@ -1,0 +1,482 @@
+{
+ "0x081cb184": {
+  "comparable": [
+   "28",
+   "0"
+  ],
+  "blocks": [
+   "3",
+   "3"
+  ],
+  "form": "C-semantic",
+  "by": "Task NV-A"
+ },
+ "0x081cc23c": {
+  "comparable": [
+   "28",
+   "0"
+  ],
+  "blocks": [
+   "1",
+   "1"
+  ],
+  "form": "C-semantic",
+  "by": "Task NV-B"
+ },
+ "0x081cc2ac": {
+  "comparable": [
+   "112",
+   "0"
+  ],
+  "blocks": [
+   "14",
+   "14"
+  ],
+  "form": "C-semantic",
+  "by": "Task NV-B"
+ },
+ "0x081cc358": {
+  "comparable": [
+   "28",
+   "0"
+  ],
+  "blocks": [
+   "1",
+   "1"
+  ],
+  "form": "C-semantic",
+  "by": "Task NV-B"
+ },
+ "0x081cc494": {
+  "comparable": [
+   "36",
+   "0"
+  ],
+  "blocks": [
+   "3",
+   "3"
+  ],
+  "form": "C-semantic",
+  "by": "Task NV-B"
+ },
+ "0x081cc568": {
+  "comparable": [
+   "40",
+   "0"
+  ],
+  "blocks": [
+   "15",
+   "15"
+  ],
+  "form": "C-semantic",
+  "by": "Task NV-B"
+ },
+ "0x081cc874": {
+  "comparable": [
+   "103",
+   "0"
+  ],
+  "blocks": [
+   "8",
+   "8"
+  ],
+  "form": "C-semantic",
+  "by": "Task NV-B"
+ },
+ "0x081cc9d4": {
+  "comparable": [
+   "35",
+   "0"
+  ],
+  "blocks": [
+   "11",
+   "11"
+  ],
+  "form": "C-semantic",
+  "by": "Task NV-B"
+ },
+ "0x081ccc48": {
+  "comparable": [
+   "103",
+   "0"
+  ],
+  "blocks": [
+   "4",
+   "4"
+  ],
+  "form": "C-semantic",
+  "by": "Task NV-B"
+ },
+ "0x081cd3d0": {
+  "comparable": [
+   "28",
+   "0"
+  ],
+  "blocks": [
+   "1",
+   "1"
+  ],
+  "form": "C-semantic",
+  "by": "Task NV-C"
+ },
+ "0x081ce3d8": {
+  "comparable": [
+   "103",
+   "0"
+  ],
+  "blocks": [
+   "3",
+   "3"
+  ],
+  "form": "C-semantic",
+  "by": "Task NV-C"
+ },
+ "0x081cee8c": {
+  "comparable": [
+   "28",
+   "0"
+  ],
+  "blocks": [
+   "4",
+   "4"
+  ],
+  "form": "C-semantic",
+  "by": "Task NV-D"
+ },
+ "0x081cef2c": {
+  "comparable": [
+   "92",
+   "0"
+  ],
+  "blocks": [
+   "6",
+   "6"
+  ],
+  "form": "C-semantic",
+  "by": "Task NV-D"
+ },
+ "0x081cf064": {
+  "comparable": [
+   "35",
+   "0"
+  ],
+  "blocks": [
+   "1",
+   "1"
+  ],
+  "form": "C-semantic",
+  "by": "Task NV-D"
+ },
+ "0x081d014c": {
+  "comparable": [
+   "35",
+   "0"
+  ],
+  "blocks": [
+   "1",
+   "1"
+  ],
+  "form": "C-semantic",
+  "by": "Task NC2-A"
+ },
+ "0x081e4fa0": {
+  "comparable": [
+   "104",
+   "0"
+  ],
+  "blocks": [
+   "3",
+   "3"
+  ],
+  "form": "C-semantic",
+  "by": "Task NC2-A"
+ },
+ "0x0820f2dc": {
+  "comparable": [
+   "83",
+   "0"
+  ],
+  "blocks": [
+   "5",
+   "5"
+  ],
+  "form": "C-semantic",
+  "by": "Task IV3"
+ },
+ "0x082111b0": {
+  "comparable": [
+   "103",
+   "0"
+  ],
+  "blocks": [
+   "1",
+   "1"
+  ],
+  "form": "C-semantic",
+  "by": "Task NC2-A"
+ },
+ "0x08239030": {
+  "comparable": [
+   "143",
+   "0"
+  ],
+  "blocks": [
+   "10",
+   "10"
+  ],
+  "form": "C-semantic",
+  "by": "Task NC2-A"
+ },
+ "0x0825d514": {
+  "comparable": [
+   "103",
+   "0"
+  ],
+  "blocks": [
+   "1",
+   "1"
+  ],
+  "form": "C-semantic",
+  "by": "Task NC2-A"
+ },
+ "0x0825dc38": {
+  "comparable": [
+   "35",
+   "0"
+  ],
+  "blocks": [
+   "1",
+   "1"
+  ],
+  "form": "C-semantic",
+  "by": "Task NC2-A"
+ },
+ "0x0825e02c": {
+  "comparable": [
+   "103",
+   "0"
+  ],
+  "blocks": [
+   "1",
+   "1"
+  ],
+  "form": "C-semantic",
+  "by": "Task NC2-A"
+ },
+ "0x08288f1c": {
+  "comparable": [
+   "65",
+   "0"
+  ],
+  "blocks": [
+   "6",
+   "6"
+  ],
+  "form": "C-semantic",
+  "by": "Task NC2-B"
+ },
+ "0x0828b0ec": {
+  "comparable": [
+   "79",
+   "0"
+  ],
+  "blocks": [
+   "5",
+   "5"
+  ],
+  "form": "C-semantic",
+  "by": "Task NC2-B"
+ },
+ "0x0828b2fc": {
+  "comparable": [
+   "79",
+   "0"
+  ],
+  "blocks": [
+   "2",
+   "2"
+  ],
+  "form": "C-semantic",
+  "by": "Task NC2-B"
+ },
+ "0x0828bc80": {
+  "comparable": [
+   "103",
+   "0"
+  ],
+  "blocks": [
+   "3",
+   "3"
+  ],
+  "form": "C-semantic",
+  "by": "Task NC2-B"
+ },
+ "0x0828be94": {
+  "comparable": [
+   "103",
+   "0"
+  ],
+  "blocks": [
+   "3",
+   "3"
+  ],
+  "form": "C-semantic",
+  "by": "Task NC2-B"
+ },
+ "0x0828d724": {
+  "comparable": [
+   "103",
+   "0"
+  ],
+  "blocks": [
+   "3",
+   "3"
+  ],
+  "form": "C-semantic",
+  "by": "Task NC2-B"
+ },
+ "0x0828d7dc": {
+  "comparable": [
+   "103",
+   "0"
+  ],
+  "blocks": [
+   "3",
+   "3"
+  ],
+  "form": "C-semantic",
+  "by": "Task NC2-B"
+ },
+ "0x0828d8c8": {
+  "comparable": [
+   "79",
+   "0"
+  ],
+  "blocks": [
+   "7",
+   "7"
+  ],
+  "form": "C-semantic",
+  "by": "Task NC2-B"
+ },
+ "0x0828e2e8": {
+  "comparable": [
+   "103",
+   "0"
+  ],
+  "blocks": [
+   "7",
+   "7"
+  ],
+  "form": "C-semantic",
+  "by": "Task NC2-B"
+ },
+ "0x0828e4fc": {
+  "comparable": [
+   "80",
+   "0"
+  ],
+  "blocks": [
+   "10",
+   "10"
+  ],
+  "form": "C-semantic",
+  "by": "Task NC2-C"
+ },
+ "0x0828f16c": {
+  "comparable": [
+   "35",
+   "0"
+  ],
+  "blocks": [
+   "1",
+   "1"
+  ],
+  "form": "C-semantic",
+  "by": "Task NC2-C"
+ },
+ "0x0828f2d0": {
+  "comparable": [
+   "80",
+   "0"
+  ],
+  "blocks": [
+   "4",
+   "4"
+  ],
+  "form": "C-semantic",
+  "by": "Task NC2-C"
+ },
+ "0x0828f5a4": {
+  "comparable": [
+   "28",
+   "0"
+  ],
+  "blocks": [
+   "1",
+   "1"
+  ],
+  "form": "C-semantic",
+  "by": "Task NC2-C"
+ },
+ "0x08295d64": {
+  "comparable": [
+   "102",
+   "0"
+  ],
+  "blocks": [
+   "10",
+   "10"
+  ],
+  "form": "C-semantic",
+  "by": "Task NE-T3"
+ },
+ "0x082adf1c": {
+  "comparable": [
+   "113",
+   "0"
+  ],
+  "blocks": [
+   "3",
+   "3"
+  ],
+  "form": "C-semantic",
+  "by": "Task NC2-C"
+ },
+ "0x082de19c": {
+  "comparable": [
+   "38",
+   "0"
+  ],
+  "blocks": [
+   "3",
+   "3"
+  ],
+  "form": "C-semantic",
+  "by": "Task IV5"
+ },
+ "0x082fbd28": {
+  "comparable": [
+   "29",
+   "0"
+  ],
+  "blocks": [
+   "7",
+   "7"
+  ],
+  "form": "C-semantic",
+  "by": "Task NC2-C"
+ },
+ "0x08309870": {
+  "comparable": [
+   "35",
+   "0"
+  ],
+  "blocks": [
+   "1",
+   "1"
+  ],
+  "form": "C-semantic",
+  "by": "Task NC2-C"
+ }
+}

@@ -1,0 +1,42 @@
+# 0x08239030 stock size 104 insns 40 decoded_end 0x8239098 record_end 0x8239098
+# blocks: 0x8239030-0x8239044 0x8239044-0x823904e 0x823904e-0x823906e 0x823906e-0x8239072 0x8239072-0x8239076 0x8239076-0x823907a 0x823907a-0x823907c 0x823907c-0x8239088 0x8239088-0x823908e 0x823908e-0x8239092 0x8239092-0x8239098
+0x08239030: push.w   {r0, r1, r4, r5, r6, r7, r8, lr} ; BLOCK
+0x08239034: ldr.w    r8, [pc, #0x74]
+0x08239038: ldr      r4, [pc, #0x5c]
+0x0823903a: ldr.w    r5, [r8]
+0x0823903e: mov      r7, r0
+0x08239040: mov      r6, r1
+0x08239042: cbnz     r5, #0x823906e
+0x08239044: mov      r2, r5 ; BLOCK
+0x08239046: movs     r1, #8
+0x08239048: movs     r0, #0x14
+0x0823904a: bl       #0x83093b0
+0x0823904e: ldr      r3, [pc, #0x4c] ; BLOCK
+0x08239050: str      r3, [sp, #4]
+0x08239052: movs     r3, #7
+0x08239054: str.w    r0, [r8]
+0x08239058: str      r3, [sp]
+0x0823905a: ldr      r1, [pc, #0x44]
+0x0823905c: ldr      r0, [pc, #0x44]
+0x0823905e: str      r5, [r4, #8]
+0x08239060: mov      r3, r5
+0x08239062: mov.w    r2, #0x280
+0x08239066: strd     r5, r5, [r4]
+0x0823906a: bl       #0x830a160
+0x0823906e: ldr      r3, [r4] ; BLOCK
+0x08239070: cbz      r3, #0x823907c
+0x08239072: ldr      r3, [r4, #4] ; BLOCK
+0x08239074: cbz      r3, #0x823908e
+0x08239076: ldr      r3, [r4, #8] ; BLOCK
+0x08239078: cbnz     r3, #0x8239092
+0x0823907a: movs     r3, #2 ; BLOCK
+0x0823907c: ldr      r2, [pc, #0x28] ; BLOCK
+0x0823907e: str.w    r7, [r4, r3, lsl #2]
+0x08239082: str.w    r6, [r2, r3, lsl #2]
+0x08239086: movs     r0, #0
+0x08239088: add      sp, #8 ; BLOCK
+0x0823908a: pop.w    {r4, r5, r6, r7, r8, pc}
+0x0823908e: movs     r3, #1 ; BLOCK
+0x08239090: b        #0x823907c
+0x08239092: mov.w    r0, #-1 ; BLOCK
+0x08239096: b        #0x8239088
