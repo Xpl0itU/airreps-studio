@@ -23,6 +23,7 @@
 extern "C" {
     fn ext_082cf634(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309de0(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_082d11a0(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 /// Source of the forwarded block.
@@ -65,5 +66,6 @@ pub extern "C" fn append_bytes_and_forward_block__082b08f8(
     write_u8(tail + TAIL_OFF_1, 2);
     write_u8(tail + TAIL_OFF_4, 0x54);
     unsafe { ext_08309de0(tail + 5, FORWARD_SRC, 4, 0x54) };
-    buf
+    // SAFETY: FFI call to the chain-bound callee (stock's exit tail call).
+    unsafe { ext_082d11a0(buf, 2, 4, 0x54) }
 }

@@ -14,6 +14,7 @@
 #include <stddef.h>
 
 uint32_t ext_082cf634(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_082d11a0(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t fn_082b8f64(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     (void)a3;
@@ -29,7 +30,7 @@ uint32_t fn_082b8f64(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
         *(volatile uint16_t *)((uint8_t *)(uintptr_t)a0 + 184);
     *(volatile uint16_t *)((uint8_t *)(uintptr_t)end + 7) =
         *(volatile uint16_t *)((uint8_t *)(uintptr_t)a0 + 186);
-    *(volatile uint16_t *)((uint8_t *)(uintptr_t)end + 9) =
-        *(volatile uint16_t *)((uint8_t *)(uintptr_t)a0 + 188);
-    return a2;
+    uint32_t last = *(volatile uint16_t *)((uint8_t *)(uintptr_t)a0 + 188);
+    *(volatile uint16_t *)((uint8_t *)(uintptr_t)end + 9) = (uint16_t)last;
+    return ext_082d11a0(a2, 2u, last, end);
 }

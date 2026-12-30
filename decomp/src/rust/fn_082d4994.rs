@@ -35,6 +35,7 @@ use shared::{
 // the address in its name.
 extern "C" {
     fn ext_081fd344(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_082d11a0(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
@@ -57,6 +58,8 @@ pub extern "C" fn fn_082d4994(a0: u32, a1: u32, _a2: u32, _a3: u32) -> u32 {
     write_byte_wide(dst + 16, read_byte(rec + 14));
     write_byte_wide(dst + 17, read_byte(rec + 15));
     let p8 = read_word(rec + 8);
-    write_halfword(dst + 18, read_halfword(p8));
-    a1
+    let inner = read_halfword(p8);
+    write_halfword(dst + 18, inner);
+    // SAFETY: FFI call to the chain-bound callee (stock's exit tail call).
+    unsafe { ext_082d11a0(a1, 6, 3, inner as u32) }
 }

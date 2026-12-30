@@ -24,6 +24,7 @@ extern "C" {
     fn ext_081fd344(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_082cf634(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_082d2fec(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_082d11a0(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 /// Fixed globals: the reference signed byte at
@@ -129,5 +130,6 @@ pub extern "C" fn fn_082b99c8(record: u32, fields: u32, _unused2: u32, _unused3:
     );
     let avg = read_i16(GLOBAL_AVG.wrapping_add(GLOBAL_AVG_OFF_130)) / 10;
     write_u8(out.wrapping_add(REC_OFF_AVERAGED), s8.wrapping_add(avg) as u8);
-    record
+    // SAFETY: FFI call to the chain-bound callee (stock's exit tail call).
+    unsafe { ext_082d11a0(record, 2, 0xA, avg as u32) }
 }

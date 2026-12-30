@@ -23,6 +23,7 @@
 
 extern "C" {
     fn ext_081fd344(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_082d11a0(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 /// Source record offsets (mechanical).
@@ -98,6 +99,8 @@ pub extern "C" fn fn_082d4914(source_base: u32, dest_base: u32, _unused2: u32, _
     write_u8(dest.wrapping_add(22), read_u8(source.wrapping_add(13)) as u8);
     write_u8(dest.wrapping_add(23), read_u8(source.wrapping_add(15)) as u8);
     write_u8(dest.wrapping_add(24), read_u8(source.wrapping_add(16)) as u8);
-    write_u16(dest.wrapping_add(25), inner_halfword(source) as u16);
-    dest_base
+    let inner = inner_halfword(source);
+    write_u16(dest.wrapping_add(25), inner as u16);
+    // SAFETY: FFI call to the chain-bound callee (stock's exit tail call).
+    unsafe { ext_082d11a0(dest_base, 6, 0x17, inner) }
 }

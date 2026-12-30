@@ -7,8 +7,12 @@
 
 #![no_std]
 
+extern "C" {
+    fn ext_08309900(_: u32, _: u32, _: u32, _: u32) -> u32;
+}
+
 #[no_mangle]
-pub extern "C" fn lookup_code__082d4e24(selector: u32, level: u32, _a2: u32, _a3: u32) -> u32 {
+pub extern "C" fn lookup_code__082d4e24(selector: u32, level: u32, a2: u32, a3: u32) -> u32 {
     // A two-level constant table: selector-1 picks the
     // row (out-of-range selectors pass through), level
     // picks within the row by threshold.
@@ -16,10 +20,13 @@ pub extern "C" fn lookup_code__082d4e24(selector: u32, level: u32, _a2: u32, _a3
     if d > 3 {
         return d;
     }
-    match d {
+    let code = match d {
         0 => 3,
         1 => if level <= 1 { 0xC } else { 0xE },
         2 => if level <= 1 { 8 } else { 0xA },
         _ => if level <= 2 { 4 } else { 6 },
-    }
+    };
+    let r2 = if d == 3 { level >> 16 } else { a2 };
+    // SAFETY: FFI call to the chain-bound callee (stock's exit tail call).
+    unsafe { ext_08309900(code, code, r2, a3) }
 }

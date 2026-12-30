@@ -120,9 +120,10 @@ pub extern "C" fn fn_082de19c(buffer: u32, fwd1: u32, fwd2: u32, fwd3: u32) -> u
     write_u32(BASE.wrapping_add(WORD_OFF_236), read_u32(end.wrapping_add(4)));
     let byte_at_1 = read_u8(end.wrapping_add(1));
     write_u8(BASE.wrapping_add(BYTE_OFF_225), byte_at_1 as u8);
+    let byte_at_blk2_3 = read_u8(BLK2.wrapping_add(3));
     let byte_at_blk2_4 = read_u8(BLK2.wrapping_add(4));
     let produced = unsafe {
-        ext_08308bd0(read_u8(obtained), byte_at_blk2_4, byte_at_blk2_4, byte_at_1)
+        ext_08308bd0(read_u8(obtained), byte_at_blk2_3, byte_at_blk2_4, byte_at_1)
     };
     write_u16(BASE.wrapping_add(HALF_OFF_256), read_u16(end.wrapping_add(2)) as u16);
     write_u16(BASE.wrapping_add(HALF_OFF_254), read_u16(end.wrapping_add(8)) as u16);

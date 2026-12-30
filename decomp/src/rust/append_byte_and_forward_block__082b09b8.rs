@@ -29,6 +29,7 @@ use shared::{read_halfword_wide, write_byte};
 extern "C" {
     fn ext_082cf634(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309de0(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_082d11a0(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
@@ -37,5 +38,6 @@ pub extern "C" fn append_byte_and_forward_block__082b09b8(a0: u32, block: u32, _
     let h = read_halfword_wide(block);
     write_byte(block + h, 0x7B);
     unsafe { ext_08309de0(block + h + 1, 0x142423B4, 0x10, h) };
-    block
+    // SAFETY: FFI call to the chain-bound callee (stock's exit tail call).
+    unsafe { ext_082d11a0(block, 2, 0x10, h) }
 }

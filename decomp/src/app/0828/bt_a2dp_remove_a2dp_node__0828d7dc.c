@@ -26,6 +26,7 @@
 #include <stddef.h>
 
 uint32_t ext_081fc310(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_0828298c(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t bt_a2dp_remove_a2dp_node(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     uint32_t c1;
@@ -33,5 +34,5 @@ uint32_t bt_a2dp_remove_a2dp_node(uint32_t a0, uint32_t a1, uint32_t a2, uint32_
     if (a0 == 0) {
         return c1;
     }
-    return 0x00000007u;
+    return ext_0828298c(0x00000007u, a0, 0x0832DDF0u, 0x0000005Fu);
 }

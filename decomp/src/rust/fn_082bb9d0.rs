@@ -16,6 +16,8 @@
 extern "C" {
     fn ext_082bb9ac(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_082d0e64(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_082bb96c(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_082bb986(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
@@ -49,5 +51,14 @@ pub extern "C" fn fn_082bb9d0(obj: u32, word1: u32, word2: u32, ctx: u32) -> u32
     unsafe {
         ext_082d0e64(obj, 0x01, word2, mode_byte);
     }
-    obj
+    // SAFETY: FFI call to the chain-bound callee (stock's exit
+    // tail call: clears the gating byte, then runs the shared
+    // continuation; only obj is read by either target).
+    unsafe {
+        if mode_byte == 1 {
+            ext_082bb986(obj, obj, word2, mode_byte)
+        } else {
+            ext_082bb96c(obj, obj, word2, mode_byte)
+        }
+    }
 }

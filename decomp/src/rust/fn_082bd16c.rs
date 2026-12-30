@@ -32,17 +32,21 @@ use shared::{read_byte, write_byte, write_halfword};
 extern "C" {
     fn ext_082abd14(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309de0(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_081fd344(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_082abc2c(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
 pub extern "C" fn fn_082bd16c(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
     let m = read_byte(a1 + 5) & 0xD0;
     if m != 0x10 || a3 != 0 {
-        return 0;
+        // SAFETY: FFI call to the chain-bound callee (stock's exit tail call).
+        return unsafe { ext_081fd344(0, 0x0605AF6D, 0, m) };
     }
     let buf = unsafe { ext_082abd14(0xB, 3, a2, m) };
     if buf == 0 {
-        return 0;
+        // SAFETY: FFI call to the chain-bound callee (stock's exit tail call).
+        return unsafe { ext_081fd344(0, 0x0605AFCD, 0, m) };
     }
     write_halfword(buf, 0xC);
     let p = buf + 12;
@@ -55,5 +59,6 @@ pub extern "C" fn fn_082bd16c(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
     unsafe { ext_08309de0(buf + 0x11, 0x14242F14, 6, !0x7Eu32) };
     write_byte(p + 11, mark as u8);
     write_byte(p + 12, a3 as u8);
-    buf
+    // SAFETY: FFI call to the chain-bound callee (stock's exit tail call).
+    unsafe { ext_082abc2c(buf, 0x14242F14, 6, !0x7Eu32) }
 }

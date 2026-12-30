@@ -17,6 +17,7 @@ mod shared;
 
 extern "C" {
     fn ext_081fc310(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_0828298c(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
@@ -31,5 +32,6 @@ pub extern "C" fn bt_a2dp_remove_a2dp_node__0828d7dc(
     if a0 == 0 {
         return res;
     }
-    7
+    // SAFETY: FFI call to the chain-bound callee (stock's exit tail call).
+    unsafe { ext_0828298c(7, a0, 0x0832DDF0, 0x5F) }
 }
