@@ -4982,7 +4982,11 @@ export const IT: Dictionary = {
   "reports2.known.iphoneUpdate.body":
     "Studio non aggiorna gli auricolari da iPhone o iPad. Su questi dispositivi la connessione può interrompersi a metà di un aggiornamento.",
   "reports2.model.label": "Che auricolari sono?",
+  "reports2.model.choose": "Scegli i tuoi auricolari",
   "reports2.model.unsure": "Non lo so",
+  "reports2.model.unlisted": "Non sono in questo elenco",
+  "reports2.model.need": "Scegli i tuoi auricolari oppure “Non lo so”.",
+  "reports2.model.shopName": "Come si chiamavano nel negozio?",
   "reports2.shot.add": "Aggiungi uno screenshot o una foto",
   "reports2.shot.drop": "Rilascia qui l’immagine",
   "reports2.shot.paste": "Puoi anche incollare un’immagine o trascinarla qui.",

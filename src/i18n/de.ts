@@ -4934,7 +4934,11 @@ export const DE: Dictionary = {
   "reports2.known.iphoneUpdate.body":
     "Von iPhone oder iPad aus aktualisiert Studio keine Kopfhörer. Da kann die Verbindung mitten im Update abreißen.",
   "reports2.model.label": "Welche Kopfhörer sind es?",
+  "reports2.model.choose": "Wähle deine Kopfhörer",
   "reports2.model.unsure": "Ich bin nicht sicher",
+  "reports2.model.unlisted": "Nicht in dieser Liste",
+  "reports2.model.need": "Wähle deine Kopfhörer oder „Ich bin nicht sicher“.",
+  "reports2.model.shopName": "Wie hießen sie im Shop?",
   "reports2.shot.add": "Screenshot oder Foto hinzufügen",
   "reports2.shot.drop": "Bild hier ablegen",
   "reports2.shot.paste": "Du kannst ein Bild auch einfügen oder hier ablegen.",

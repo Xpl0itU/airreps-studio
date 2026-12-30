@@ -4855,7 +4855,11 @@ export const VI: Dictionary = {
   "reports2.known.iphoneUpdate.body":
     "Studio không cập nhật tai nghe từ iPhone hoặc iPad. Kết nối trên các thiết bị đó có thể bị ngắt giữa chừng khi đang cập nhật.",
   "reports2.model.label": "Tai nghe của bạn là mẫu nào?",
+  "reports2.model.choose": "Chọn tai nghe của bạn",
   "reports2.model.unsure": "Tôi không chắc",
+  "reports2.model.unlisted": "Không có trong danh sách này",
+  "reports2.model.need": "Hãy chọn tai nghe của bạn, hoặc “Tôi không chắc”.",
+  "reports2.model.shopName": "Shop gọi tai nghe này là gì?",
   "reports2.shot.add": "Thêm ảnh chụp màn hình hoặc ảnh",
   "reports2.shot.drop": "Thả ảnh vào đây",
   "reports2.shot.paste": "Bạn cũng có thể dán ảnh hoặc thả ảnh vào đây.",

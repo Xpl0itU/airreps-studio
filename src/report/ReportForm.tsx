@@ -19,7 +19,7 @@ import { KnownProblemAnswer } from "./KnownProblemAnswer";
 import { findKnownProblem } from "./knownProblems";
 import { MeasurementField } from "./MeasurementField";
 import { markAnswered, rememberReport, useMyReports } from "./myReports";
-import { REPORT_LIMITS, REPORT_RETENTION_DAYS, type ReportDiagnostics, type ReportPayload } from "./schema";
+import { MODEL_UNLISTED, MODEL_UNSURE, REPORT_LIMITS, REPORT_RETENTION_DAYS, type ReportDiagnostics, type ReportPayload } from "./schema";
 import { ScreenshotField } from "./ScreenshotField";
 import { SenderQuestions } from "./SenderQuestions";
 import { SendFailed } from "./SendFailed";
@@ -84,7 +84,7 @@ export function ReportForm({
   const turnstile = useTurnstile(TURNSTILE_SITE_KEY, true, localeInfo(locale).htmlLang);
 
   const patch = (change: Partial<Draft>) => setDraft((d) => ({ ...d, ...change }));
-  const { category, description, contact, model, image } = draft;
+  const { category, description, contact, model, shopName, image } = draft;
   /** The earlier report this one adds to. */
   const answers = request?.source === "follow-up" ? request.message : undefined;
   const questions = useMyReports().find((r) => r.id === answers)?.questions;
@@ -104,8 +104,12 @@ export function ReportForm({
   const answer = known && !passedAnswers.has(known.id) ? known : null;
   /** The answer comes first, the form only after "Send anyway". */
   const answerFirst = answer !== null && !writing;
+  const fromConnecting = source === "connect-error" || source === "connect-hint";
   // Earbuds that are connected name themselves.
-  const askModel = category !== "app" && (!diagnostics.device || diagnostics.connection.demo);
+  const askModel = (category !== "app" || fromConnecting) && (!diagnostics.device || diagnostics.connection.demo);
+  /** Without the model nobody can say why earbuds don't connect. "I'm not sure" is an answer too. */
+  const needModel = askModel && !answers && (category === "connect" || fromConnecting);
+  const askShopName = askModel && (model === MODEL_UNSURE || model === MODEL_UNLISTED);
 
   useEffect(() => saveDraft(request, draft), [request, draft]);
   useEffect(() => () => abortRef.current?.abort(), []);
@@ -115,6 +119,7 @@ export function ReportForm({
       category: category ?? "other",
       description,
       contact,
+      ...(askShopName ? { shopName } : {}),
       locale,
       context: request,
       diagnostics: {
@@ -145,6 +150,7 @@ export function ReportForm({
   const missing = {
     category: showErrors && !category,
     description: showErrors && !descriptionOk,
+    model: showErrors && needModel && !model,
   };
   const focus = (selector: string) => formRef.current?.querySelector<HTMLElement>(selector)?.focus();
 
@@ -161,9 +167,9 @@ export function ReportForm({
 
   const send = async () => {
     if (sending) return;
-    if (!category || !descriptionOk) {
+    if (!category || !descriptionOk || (needModel && !model)) {
       setShowErrors(true);
-      focus(category ? "textarea" : "input[type=radio]");
+      focus(!category ? "input[type=radio]" : !descriptionOk ? "textarea" : "#report-model");
       // It is only drawn after this, and could be below the edge of a small screen.
       requestAnimationFrame(() =>
         formRef.current?.querySelector(".report-error")?.scrollIntoView({ block: "nearest" }),
@@ -316,18 +322,45 @@ export function ReportForm({
             {askModel && (
               <div className="mt-6">
                 <label htmlFor="report-model" className="report-label mb-2">
-                  {t("reports2.model.label")} <small>{t("report.optional")}</small>
+                  {t("reports2.model.label")} {!needModel && <small>{t("report.optional")}</small>}
                 </label>
                 <Select
                   id="report-model"
                   label={t("reports2.model.label")}
                   value={model}
                   disabled={sending}
+                  invalid={missing.model}
+                  describedBy={missing.model ? "report-model-missing" : undefined}
                   options={[
-                    { value: "", label: t("reports2.model.unsure") },
+                    { value: "", label: t("reports2.model.choose") },
                     ...SUPPORTED_MODELS.map(({ name }) => ({ value: name, label: modelChoice(name, t) })),
+                    { value: MODEL_UNLISTED, label: t("reports2.model.unlisted") },
+                    { value: MODEL_UNSURE, label: t("reports2.model.unsure") },
                   ]}
                   onChange={(next) => patch({ model: next })}
+                />
+                {missing.model && (
+                  <p id="report-model-missing" className="report-error" role="alert">
+                    {t("reports2.model.need")}
+                  </p>
+                )}
+              </div>
+            )}
+            {askShopName && (
+              <div className="mt-4">
+                <label htmlFor="report-shop-name" className="report-label mb-2">
+                  {t("reports2.model.shopName")} <small>{t("report.optional")}</small>
+                </label>
+                <input
+                  id="report-shop-name"
+                  type="text"
+                  className="input"
+                  maxLength={REPORT_LIMITS.modelNameMax}
+                  value={shopName}
+                  disabled={sending}
+                  autoComplete="off"
+                  spellCheck={false}
+                  onChange={(e) => patch({ shopName: e.target.value })}
                 />
               </div>
             )}

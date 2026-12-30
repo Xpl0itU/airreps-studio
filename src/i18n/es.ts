@@ -4980,7 +4980,11 @@ export const ES: Dictionary = {
   "reports2.known.iphoneUpdate.body":
     "Studio no actualiza auriculares desde un iPhone o iPad. Ahí, la conexión puede cortarse en medio de una actualización.",
   "reports2.model.label": "¿Qué auriculares son?",
+  "reports2.model.choose": "Elige tus auriculares",
   "reports2.model.unsure": "No lo sé",
+  "reports2.model.unlisted": "No están en esta lista",
+  "reports2.model.need": "Elige tus auriculares o “No lo sé”.",
+  "reports2.model.shopName": "¿Cómo se llamaban en la tienda?",
   "reports2.shot.add": "Añadir captura de pantalla o foto",
   "reports2.shot.drop": "Suelta la imagen aquí",
   "reports2.shot.paste": "También puedes pegar una imagen o arrastrarla aquí.",

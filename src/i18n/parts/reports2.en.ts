@@ -116,7 +116,11 @@ export const REPORTS2_EN = {
     "Studio doesn’t update earbuds from an iPhone or iPad. The connection there can stop in the middle of an update.",
 
   "reports2.model.label": "Which earbuds are they?",
+  "reports2.model.choose": "Choose your earbuds",
   "reports2.model.unsure": "I’m not sure",
+  "reports2.model.unlisted": "Not in this list",
+  "reports2.model.need": "Choose your earbuds, or “I’m not sure”.",
+  "reports2.model.shopName": "What did the shop call them?",
 
   "reports2.shot.add": "Add a screenshot or photo",
   "reports2.shot.drop": "Drop the image here",

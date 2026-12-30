@@ -14,6 +14,10 @@
 export const REPORT_SCHEMA = "airreps-studio-report-v1" as const;
 
 /** Plain-language problem buckets. Order is the order shown in the form. */
+/** Answers to "Which earbuds are they?" that are no model. Kept in English, like the names. */
+export const MODEL_UNSURE = "not sure";
+export const MODEL_UNLISTED = "not in the list";
+
 export const REPORT_CATEGORIES = [
   "connect",
   "firmware",
@@ -88,6 +92,7 @@ export const REPORT_LIMITS = {
   descriptionMin: 3,
   descriptionMax: 4000,
   contactMax: 120,
+  modelNameMax: 80,
   contextMessageMax: 1500,
   /** Serialized `report` part. */
   jsonMaxBytes: 256 * 1024,
@@ -304,8 +309,13 @@ export interface ReportDiagnostics {
     firmwareUpdateInProgress: boolean;
   };
   device: ReportDevice | null;
-  /** The model the sender picked from a list. Their words, not read from any earbuds. */
+  /**
+   * The model the sender picked from a list, or {@link MODEL_UNSURE} or {@link MODEL_UNLISTED}. Their
+   * words, not read from any earbuds. Absent when they did not answer.
+   */
   saidModel?: string;
+  /** What the shop called them, typed by a sender whose model was not in the list. */
+  saidName?: string;
   /** The known problem Studio answered first, and the sender said that did not help. */
   answerShown?: string;
   /** Present only when the iPhone identity check was run on this connection. */

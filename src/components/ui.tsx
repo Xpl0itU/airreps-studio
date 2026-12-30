@@ -1057,6 +1057,8 @@ export function Select<T extends string | number>({
   label,
   className,
   id,
+  invalid,
+  describedBy,
 }: {
   value: T;
   options: ReadonlyArray<SelectOption<T>>;
@@ -1066,6 +1068,9 @@ export function Select<T extends string | number>({
   label: string;
   className?: string;
   id?: string;
+  invalid?: boolean;
+  /** Id of the text that explains the choice, or what is missing. */
+  describedBy?: string;
 }) {
   const { t } = useI18n();
   const known = options.some((o) => o.value === value);
@@ -1076,6 +1081,8 @@ export function Select<T extends string | number>({
         aria-label={label}
         aria-busy={pending || undefined}
         aria-disabled={pending || undefined}
+        aria-invalid={invalid || undefined}
+        aria-describedby={describedBy}
         className="input select pe-9"
         value={String(value)}
         disabled={disabled}
