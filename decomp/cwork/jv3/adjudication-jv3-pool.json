@@ -1,0 +1,10 @@
+{
+ "task": "JV3 pool reconciliation",
+ "date": "2026-12-30",
+ "rows": {
+  "0x081e672c": {
+   "c_conversion.source": "src/rust/fn_081e672c.rs",
+   "c_conversion.proof_append": " Task JV3 pool reconciliation (2026-12-30): the record's Rust port (Task NB-S2, decomp/src/rust/fn_081e672c.rs; harvested-entry-state gate 9 comparable, 0 failures, coverage 23/23; snapshot-5 row verified blob-identical 1d6e0067..HEAD by Task NU) is named as the source of record so the segment build's --rust-ports candidate set covers it, following the convention of every other ported row; the C candidate above remains the port's baseline of record."
+  }
+ }
+}

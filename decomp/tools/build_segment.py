@@ -1134,6 +1134,16 @@ def main():
                          "baseline's byte-identity verdict and Gate "
                          "2's envelope have no room for Rust-placed "
                          "diffs")
+    if args.rust_ports and os.environ.get("MP_RUST") is None:
+        # Task JV3: a --rust-ports build is the Rust-bearing
+        # generation, so the MagicPairing module is built from
+        # its Rust port too (Task NT's MP_RUST switch). Selected
+        # here, from the flag, rather than left to the ambient
+        # environment, so a pinned generation tree reproduces
+        # the shipped segment under --check with no ambient
+        # state. The C-module control is the same tree built
+        # without --rust-ports.
+        os.environ["MP_RUST"] = "1"
     if args.fast_pair and args.baseline != "custom":
         raise SystemExit("--fast-pair requires the custom baseline: "
                          "its confinement verdict is the stock-"

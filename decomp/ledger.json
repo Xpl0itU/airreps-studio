@@ -24008,8 +24008,8 @@
    "by": "Task NB1",
    "date": "2026-12-29",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: confirmed C-semantic (harvested-entry-state adjudication, Task NB1) -- formed chain still yields no comparable case (GJ ceiling stands), but on real entry states harvested from a genuine-SoC stock boot the candidate is comparable on 9 cases (3 harvested snapshots + 6 modelled-callee variants), zero failures, coverage 23/23 (full); candidate gcc13@-Os, source staged at src/app/081e/app_fn_081e672c.c",
-   "source": "src/app/081e/app_fn_081e672c.c"
+   "proof": "PROMOTE C-semantic: confirmed C-semantic (harvested-entry-state adjudication, Task NB1) -- formed chain still yields no comparable case (GJ ceiling stands), but on real entry states harvested from a genuine-SoC stock boot the candidate is comparable on 9 cases (3 harvested snapshots + 6 modelled-callee variants), zero failures, coverage 23/23 (full); candidate gcc13@-Os, source staged at src/app/081e/app_fn_081e672c.c Task JV3 pool reconciliation (2026-12-30): the record's Rust port (Task NB-S2, decomp/src/rust/fn_081e672c.rs; harvested-entry-state gate 9 comparable, 0 failures, coverage 23/23; snapshot-5 row verified blob-identical 1d6e0067..HEAD by Task NU) is named as the source of record so the segment build's --rust-ports candidate set covers it, following the convention of every other ported row; the C candidate above remains the port's baseline of record.",
+   "source": "src/rust/fn_081e672c.rs"
   },
   "caller_count": 1,
   "calls": [
