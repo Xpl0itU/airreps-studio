@@ -31,6 +31,23 @@ TIE_PREF = {"c": ["c-o2", "c-o3"], "rs": ["rs-json", "rs-o3"]}
 sys.path.insert(0, str(TOOLS))
 import ny_run as nyr  # gate() + TIER, exact chain logic
 
+# Task OC overlap tagging (RESULTS-OC.md s.7): counts stay
+# recipe evidence on pre-fix sources; integration excludes.
+def load_tags():
+    p = NY / "oc-overlap.json"
+    tags = {}
+    if p.exists():
+        d = json.loads(p.read_text())
+        for a in d.get("oc60", []):
+            tags[a] = "oc-source-changed"
+        for a in d.get("pulled", []):
+            tags[a] = "pulled-by-oc"
+    tags["0x082d4b00"] = "oc-pending-decision"
+    return tags
+
+
+TAGS = load_tags()
+
 
 def sel_path(s):
     return NY / f"p2{s}-sel.json"
@@ -376,6 +393,9 @@ def cmd_process(s, start=0, end=None):
                    "rs_recipe": "error", "rs_gate": "error",
                    "rs_lz": "n/a",
                    "notes": f"process error: {type(e).__name__}: {e}"[:400]}
+        if addr in TAGS:
+            row["notes"] = (row["notes"] + "; " if row["notes"]
+                            else "") + TAGS[addr]
         with ROWS.open("a") as f:
             f.write(json.dumps(row) + "\n")
         st["done"][addr] = row
