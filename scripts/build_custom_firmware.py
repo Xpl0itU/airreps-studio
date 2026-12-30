@@ -186,9 +186,9 @@ CHANGES = [
     {
         "title": "Rust in the build — the v6 generation (S865 only)",
         "items": [
-            "190 functions in this package are compiled from Rust: 16,324 bytes of the CM4 segment are placed from the Rust sources in decomp/src/rust/ by the segment build's --rust-ports path (187 placed spans; the remaining placed entries are contained alternates whose addresses carry their containing entry's bytes). The pool is the conversion programme's full 666 ports — the v5 generation's 480 plus the audio set, the overnight keeps and the handover keeps landed since — each first proved in C and then ported to Rust under per-record exact-hold gates (identical behaviour over the formed case corpus in emulation). The MagicPairing module in this package is also the Rust build (the NT port), linked into its cave by the same flag. This manifest's per-model rustPorts record lists every placed section by address, size and source file.",
-            "Placement is fail-closed. A port is placed only if its compiled object passes the build's audits — exactly one defined text symbol, undefined symbols only in the address-binding shapes the segment link resolves, and no allocated section besides its own .text (a .bss static or a .rodata table has no home in a flash segment image) — and only where its audited span displaces no other placed entry. 476 ports are refused by name in the rustPorts record, each a named record whose compiled form does not fit its neighbours (the contained-entry guard and the displacement guard) or whose object fails an audit; none is silently built from another source.",
-            "Measured against stock, every byte this build changes lies inside the declared change set — the placed Rust spans, the C change set and the MagicPairing module slot and sites (23,429 diff bytes, 0 outside; the stock-confinement gate in the segment build is the proof). The same tree built without --rust-ports reproduces the C-module segment byte-for-byte. The full proof and the placed-set benchmarks are in decomp/cwork/RESULTS-JV3.md. Emulator-verified only, like the rest of this firmware: the Rust content has not been tested on real hardware.",
+            "189 functions in this package are compiled from Rust: 16,244 bytes of the CM4 segment are placed from the Rust sources in decomp/src/rust/ by the segment build's --rust-ports path (186 placed spans; the remaining placed entries are contained alternates whose addresses carry their containing entry's bytes). The pool is the conversion programme's full 666 ports — the v5 generation's 480 plus the audio set, the overnight keeps and the handover keeps landed since — each first proved in C and then ported to Rust under per-record exact-hold gates (identical behaviour over the formed case corpus in emulation). The MagicPairing module in this package is also the Rust build (the NT port), linked into its cave by the same flag. This manifest's per-model rustPorts record lists every placed section by address, size and source file.",
+            "Placement is fail-closed. A port is placed only if its compiled object passes the build's audits — exactly one defined text symbol, undefined symbols only in the address-binding shapes the segment link resolves, and no allocated section besides its own .text (a .bss static or a .rodata table has no home in a flash segment image) — and only where its audited span displaces no other placed entry. 477 ports are refused by name in the rustPorts record, each a named record whose compiled form does not fit its neighbours (the contained-entry guard and the displacement guard) or whose object fails an audit; none is silently built from another source.",
+            "Measured against stock, every byte this build changes lies inside the declared change set — the placed Rust spans, the C change set and the MagicPairing module slot and sites (23,352 diff bytes, 0 outside; the stock-confinement gate in the segment build is the proof). The same tree built without --rust-ports reproduces the C-module segment byte-for-byte. The full proof and the placed-set benchmarks are in decomp/cwork/RESULTS-JV3.md. Emulator-verified only, like the rest of this firmware: the Rust content has not been tested on real hardware.",
         ],
     },
     {
@@ -671,11 +671,19 @@ def build_model(model, out_dir, work_dir, do_boot, rust_ports=False,
     # Functional proof 2: the emulator's boot trace for this
     # package matches the stock package's. Without Rust ports
     # the trace must be identical in full. With Rust ports
-    # (v5, S865) the accepted profile is identical-or-explained
-    # (Programme MS/MT boot legs, RESULTS-JV2): same stop
-    # reason and end PC, the same single stock fault event,
-    # and the measured +74-instruction / +1-cycle delta of the
-    # 150-record placed set. Any other delta fails.
+    # (S865) the accepted profile is identical-or-explained,
+    # per generation (Programme MS/MT boot legs, RESULTS-JV2
+    # and RESULTS-JV3): same stop reason ("budget"), the same
+    # single stock fault event, and the generation's measured
+    # delta pinned below. v5: end PC == stock's, +74 insns /
+    # +1 cycle (the 150-record placed set). v6: end PC
+    # 0x826934c, -3,785,742 insns / 0 cycles — the placed audio
+    # class executes its boot-path renders in fewer
+    # instructions (identical output, per-record gates), so
+    # the boot reaches its idle phase earlier; reverting the
+    # 23 placed audio records returns the trace to stock +80
+    # insns (RESULTS-JV3 attribution boots). Any other delta
+    # fails.
     if do_boot:
         custom_trace = boot_trace(pkg_path, raw_path)
         stock_trace = boot_trace(CORPUS / cfg["stock_pkg"],
@@ -688,23 +696,29 @@ def build_model(model, out_dir, work_dir, do_boot, rust_ports=False,
             d_ins = (custom_trace["instructions"]
                      - stock_trace["instructions"])
             d_cyc = custom_trace["cycles"] - stock_trace["cycles"]
-            explained = (
+            base_ok = (
                 custom_trace["reason"] == stock_trace["reason"]
                 == "budget"
-                and custom_trace["pc"] == stock_trace["pc"]
-                and d_ins == 74 and d_cyc == 1
                 and len(custom_trace["faultEvents"]) == 1
                 and len(stock_trace["faultEvents"]) == 1
                 and all(custom_trace["faultEvents"][0][k]
                         == stock_trace["faultEvents"][0][k]
                         for k in ("exc", "addr", "info", "pc")))
+            explained = base_ok and (
+                (custom_trace["pc"] == stock_trace["pc"]
+                 and d_ins == 74 and d_cyc == 1)
+                or (meta["tag_suffix"] == ".CUSTOM.v6"
+                    and custom_trace["pc"] == "0x826934c"
+                    and d_ins == -3785742 and d_cyc == 0))
             if explained:
                 audit["bootTraceDelta"] = {
                     "instructions": d_ins, "cycles": d_cyc,
-                    "note": "identical-or-explained: +74 insns "
+                    "note": "identical-or-explained: the delta "
                             "is the placed set's measured boot-"
-                            "path delta (RESULTS-MSF §7, "
-                            "RESULTS-MSG §5, RESULTS-JV2)"}
+                            "path delta for this generation "
+                            "(v5: RESULTS-MSF §7, RESULTS-MSG "
+                            "§5, RESULTS-JV2; v6: RESULTS-JV3 "
+                            "attribution boots)"}
         require(same or explained,
                 f"boot trace differs from stock: custom "
                 f"{trace_summary(custom_trace)} vs stock "

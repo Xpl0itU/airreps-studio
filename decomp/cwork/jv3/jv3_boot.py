@@ -17,9 +17,12 @@ base = int(report["segment_base"], 16)
 if revert:
     stock_seg_src = WT / "decomp/cwork/jv3/stock-segment.bin"
     stock_seg = stock_seg_src.read_bytes()
-    chg = {('0x%08x' % c['addr']): c['span'] for c in report['change_set']
+    chg = {('0x%08x' % int(c['addr'], 16)): c['span'] for c in report['change_set']
            if c.get('class') == 'source-rust'}
     for a in revert:
+        if a not in chg:
+            print("no change-set span (contained alternate, no bytes):", a)
+            continue
         off = int(a, 16) - base
         segment[off:off + chg[a]] = stock_seg[off:off + chg[a]]
     print("reverted spans:", revert)
@@ -61,5 +64,5 @@ if proc.returncode != 0:
 boot = json.loads(proc.stdout)
 (OUT / "boot.json").write_text(json.dumps(boot, indent=1))
 print("reason", boot["reason"], "instructions", boot["instructions"],
-      "cycles", boot["cycles"], "pc", hex(boot["pc"]))
+      "cycles", boot["cycles"], "pc", boot["pc"])
 print("faultEvents", json.dumps(boot.get("faultEvents")))
