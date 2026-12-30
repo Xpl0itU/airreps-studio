@@ -224,8 +224,8 @@ the Phase 0 inventory (`oa/pilot/oa-rescue-pilot.json`).
 Every record was re-gated at its cave address and
 differential-tested relocated; the pilot segment was then
 built with all 9 and boot-compared against stock. **All 9
-records RESCUED; the pilot package boots byte-identically
-to stock in the emulator.** Artefacts: `decomp/cwork/oa/
+records RESCUED; the pilot package's boot summary is
+identical in full to stock's in the emulator.** Artefacts: `decomp/cwork/oa/
 pilot/` (`verdicts.json`, `gate-*.json`, `fndiff-*.json`,
 `segment-legs.json`, `boot-compare.json`, build reports and
 logs, segment/package binaries).
