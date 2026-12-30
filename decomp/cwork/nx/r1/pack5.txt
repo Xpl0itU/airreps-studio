@@ -1,0 +1,1340 @@
+
+======================================================================
+### 0x0823cce8  rs=src/rust/fn_0823cce8.rs cfg=gcc13@-Oz span=152 cases=114 cov=8/8
+--- STOCK DISASM ---
+# 0x0823cce8 stock size=132 census_conf=probable calls=['0x81d0efe', '0x81d0f02', '0x81e0f0c', '0x823cc20', '0x8308db0', '0x8309260', '0x8309850', '0x8309ec0'] caller_count=0
+BLOCKS 14: 0x823cce8-0x823ccf4 0x823ccf4-0x823ccf8 0x823ccf8-0x823ccfc 0x823ccfc-0x823ccfe 0x823ccfe-0x823cd08 0x823cd08-0x823cd12 0x823cd12-0x823cd28 0x823cd28-0x823cd30 0x823cd30-0x823cd3c 0x823cd3c-0x823cd40 0x823cd40-0x823cd46 0x823cd46-0x823cd50 0x823cd50-0x823cd5a 0x823cd5a-0x823cd6c
+ENTRY_LIVEIN_R4_R11_LINEARSCAN: none
+RAM_COPY_TRIPLES_COVERING: none
+0x0823cce8: push     {r0, r1, r2, r3, r4, lr}
+0x0823ccea: ldr      r3, [pc, #0x80]
+0x0823ccec: ldrb.w   r0, [r3, #0x23]
+0x0823ccf0: cmp      r0, #5
+0x0823ccf2: beq      #0x823cd08
+0x0823ccf4: cmp      r0, #0x14
+0x0823ccf6: beq      #0x823cd12
+0x0823ccf8: cmp      r0, #3
+0x0823ccfa: bne      #0x823cd5a
+0x0823ccfc: movs     r1, #5
+0x0823ccfe: add      sp, #0x14
+0x0823cd00: ldr      lr, [sp], #4
+0x0823cd04: b.w      #0x823c9b4
+0x0823cd08: movs     r2, #7
+0x0823cd0a: strb.w   r2, [r3, #0x20]
+0x0823cd0e: movs     r1, #0x14
+0x0823cd10: b        #0x823ccfe
+0x0823cd12: movs     r2, #0x15
+0x0823cd14: strb.w   r2, [r3, #0x23]
+0x0823cd18: ldr      r0, [pc, #0x54]
+0x0823cd1a: movs     r3, #0
+0x0823cd1c: str      r3, [sp]
+0x0823cd1e: mov      r2, r3
+0x0823cd20: movs     r1, #8
+0x0823cd22: ldr      r0, [r0]
+0x0823cd24: bl       #0x8309850
+0x0823cd28: ldr      r3, [pc, #0x48]
+0x0823cd2a: ldrb     r0, [r3]
+0x0823cd2c: bl       #0x81e0f0c
+0x0823cd30: ldr      r1, [pc, #0x44]
+0x0823cd32: mov      r3, r0
+0x0823cd34: movs     r2, #1
+0x0823cd36: ldr      r0, [pc, #0x44]
+0x0823cd38: bl       #0x8309260
+0x0823cd3c: bl       #0x81d0f02
+0x0823cd40: str      r0, [sp, #0xc]
+0x0823cd42: bl       #0x81d0efe
+0x0823cd46: ldr      r1, [sp, #0xc]
+0x0823cd48: mov      r2, r0
+0x0823cd4a: movs     r0, #8
+0x0823cd4c: bl       #0x823cc20
+0x0823cd50: add      sp, #0x14
+0x0823cd52: ldr      lr, [sp], #4
+0x0823cd56: b.w      #0x823cc90
+0x0823cd5a: mov      r3, r0
+0x0823cd5c: ldr      r1, [pc, #0x20]
+0x0823cd5e: ldr      r0, [pc, #0x1c]
+0x0823cd60: movs     r2, #1
+0x0823cd62: add      sp, #0x14
+0x0823cd64: ldr      lr, [sp], #4
+0x0823cd68: b.w      #0x8309260
+--- C TWIN ---
+/*
+ * app_fn_0823CCE8 -- S865 stock function at 0x0823cce8.
+ *
+ * Task IJ3 (2026-12-28) readability rewrite of the shipped
+ * gen_band register-machine render: frame save/restore and
+ * flag bookkeeping dropped as scaffolding; behaviour
+ * transcribed block by block.
+ * Proof is the fw-opt adjudication of this source (see
+ * RESULTS-IJ3 / adjudication-ij3.json).
+ */
+#include <stdint.h>
+#include <stddef.h>
+
+uint32_t ext_081d0efe(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_081d0f02(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_081e0f0c(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_0823cc20(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_08309260(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_08309850(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t fn_0823cce8(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+{
+    (void)a0; (void)a1; (void)a2; (void)a3;
+    uint32_t v = *(volatile uint8_t *)((uint8_t *)(uintptr_t)0x14239D1C + 35);
+    if (v == 5) {
+        *(volatile uint8_t *)((uint8_t *)(uintptr_t)0x14239D1C + 32) = 7u;
+        return v;
+    }
+    if (v == 0x14u) {
+        *(volatile uint8_t *)((uint8_t *)(uintptr_t)0x14239D1C + 35) = 0x15u;
+        uint32_t w = *(volatile uint32_t *)(uintptr_t)0x14239E44;
+        ext_08309850(w, 8u, 0u, 0u);
+        uint32_t b = *(volatile uint8_t *)(uintptr_t)0x14239D18;
+        uint32_t mid = ext_081e0f0c(b, 8u, 0u, 0x14239D18u);
+        uint32_t t = ext_08309260(0x08339238u, 0x0609D4FCu, 1u, mid);
+        uint32_t u = ext_081d0f02(t, 0x0609D4FCu, 1u, mid);
+        uint32_t x = ext_081d0efe(u, u, 1u, mid);
+        return ext_0823cc20(8u, u, x, mid);
+    }
+    if (v == 3)
+        return v;
+    return ext_08309260(0x08339238u, 0x0609D53Bu, 1u, v);
+}
+--- RUST ---
+//! S865 stock function at 0x0823cce8 — Rust port (Task IR7)
+//! of the Task IJ3 readability rewrite in
+//! `src/app/0823/app_fn_0823cce8.c`. Written to the Task
+//! IX idiom standard v2: every volatile access goes
+//! through the shared JD helpers, each FFI call in its
+//! own unsafe block, control flow in safe code. Proof
+//! is the fw-opt adjudication of this source through
+//! fw_opt_driver_rs.py (see RESULTS-IR7 /
+//! adjudication-ir7.json).
+//!
+//! Understanding: partial — the mechanics are traced (a
+//! state byte at the fixed block 0x14239D1C +35
+//! dispatches: 5 sets the byte at +32 to 7 and returns
+//! 5; 0x14 advances itself to 0x15 and runs a chain of
+//! callees over the word at 0x14239E44 and the byte at
+//! 0x14239D18, returning the last callee's result; 3
+//! returns 3; anything else returns a log callee's
+//! result on the state byte; no argument is used), but
+//! the state machine's role is not established, so the
+//! entry keeps its fn_ name.
+
+#![no_std]
+
+#[path = "shared/mod.rs"]
+mod shared;
+
+use shared::{read_byte, read_word, write_byte};
+
+// The chain binds each ext_ name to the stock callee at
+// the address in its name.
+extern "C" {
+    fn ext_081d0efe(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_081d0f02(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_081e0f0c(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_0823cc20(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309850(_: u32, _: u32, _: u32, _: u32) -> u32;
+}
+
+/// The fixed state block.
+const BLOCK: u32 = 0x14239D1C;
+
+#[no_mangle]
+pub extern "C" fn fn_0823cce8(_a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
+    let v = read_byte(BLOCK + 35);
+    if v == 5 {
+        write_byte(BLOCK + 32, 7);
+        return v;
+    }
+    if v == 0x14 {
+        write_byte(BLOCK + 35, 0x15);
+        let w = read_word(0x14239E44);
+        unsafe { ext_08309850(w, 8, 0, 0) };
+        let b = read_byte(0x14239D18);
+        let mid = unsafe { ext_081e0f0c(b, 8, 0, 0x14239D18) };
+        let t = unsafe { ext_08309260(0x08339238, 0x0609D4FC, 1, mid) };
+        let u = unsafe { ext_081d0f02(t, 0x0609D4FC, 1, mid) };
+        let x = unsafe { ext_081d0efe(u, u, 1, mid) };
+        return unsafe { ext_0823cc20(8, u, x, mid) };
+    }
+    if v == 3 {
+        return v;
+    }
+    unsafe { ext_08309260(0x08339238, 0x0609D53B, 1, v) }
+}
+
+
+======================================================================
+### 0x0823d668  rs=src/rust/find_table_index__0823d668.rs cfg=gcc13@-Os span=82 cases=103 cov=not-in-ledger-proof-text
+--- STOCK DISASM ---
+# 0x0823d668 stock size=66 census_conf=confirmed calls=['0x8267e20', '0x8309260'] caller_count=1
+BLOCKS 7: 0x823d668-0x823d670 0x823d670-0x823d676 0x823d676-0x823d686 0x823d686-0x823d694 0x823d694-0x823d698 0x823d698-0x823d6a4 0x823d6a4-0x823d6aa
+ENTRY_LIVEIN_R4_R11_LINEARSCAN: none
+RAM_COPY_TRIPLES_COVERING: none
+0x0823d668: push     {r0, r1, r4, r5, r6, lr}
+0x0823d66a: ldr      r4, [pc, #0x40]
+0x0823d66c: movs     r3, #0
+0x0823d66e: movs     r5, #0x2c
+0x0823d670: cmp      r3, #6
+0x0823d672: uxtb     r2, r3
+0x0823d674: bne      #0x823d698
+0x0823d676: strd     r1, r0, [sp]
+0x0823d67a: mov      r3, r1
+0x0823d67c: ldr      r0, [pc, #0x30]
+0x0823d67e: ldr      r1, [pc, #0x34]
+0x0823d680: movs     r2, #3
+0x0823d682: bl       #0x8309260
+0x0823d686: ldr      r1, [pc, #0x30]
+0x0823d688: mov.w    r2, #0x134
+0x0823d68c: add.w    r0, r1, #0x4a
+0x0823d690: bl       #0x8267e20
+0x0823d694: movs     r2, #0xff
+0x0823d696: b        #0x823d6a4
+0x0823d698: mul      r6, r5, r3
+0x0823d69c: adds     r3, #1
+0x0823d69e: ldr      r6, [r6, r4]
+0x0823d6a0: cmp      r6, r1
+0x0823d6a2: bne      #0x823d670
+0x0823d6a4: mov      r0, r2
+0x0823d6a6: add      sp, #8
+0x0823d6a8: pop      {r4, r5, r6, pc}
+--- C TWIN ---
+/*
+ * app_fn_0823D668 -- S865 stock function at 0x0823d668.
+ *
+ * Task IJ3 (2026-12-28) readability rewrite of the shipped
+ * gen_band register-machine render: frame save/restore and
+ * flag bookkeeping dropped as scaffolding; behaviour
+ * transcribed block by block. The render's frame stores on
+ * the found path are dead saves (no frame pointer
+ * escapes), so the frame is dropped. The table stride is
+ * the render's 0x2C multiplier.
+ * Proof is the fw-opt adjudication of this source (see
+ * RESULTS-IJ3 / adjudication-ij3.json).
+ */
+#include <stdint.h>
+#include <stddef.h>
+
+uint32_t ext_08267e20(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_08309260(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t fn_0823d668(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+{
+    (void)a0; (void)a2; (void)a3;
+    for (uint32_t i = 0;; i++) {
+        if (i == 6u)
+            break;
+        uint32_t w = *(volatile uint32_t *)(
+            (uint8_t *)(uintptr_t)0x14207690u + 0x2Cu * i);
+        if (w == a1)
+            return i & 0xFFu;
+    }
+    ext_08309260(0x0833928Cu, 0x0609E8B0u, 3u, a1);
+    ext_08267e20(0x0609E8FCu + 0x4Au, 0x0609E8FCu, 0x134u, a1);
+    return 0xFFu;
+}
+--- RUST ---
+//! S865 stock function at 0x0823d668 — Rust port (Task IR2)
+//! of the Task IJ3 readability rewrite in
+//! `src/app/0823/app_fn_0823d668.c`. Behaviour transcribed
+//! statement by statement; proof is the fw-opt adjudication
+//! of this source through fw_opt_driver_rs.py (see
+//! RESULTS-IR2 / adjudication-ir2.json). Rewritten to
+//! idiom standard v2 under Task IV3 (the scan is an
+//! iterator `find`, reads through a scoped helper).
+//!
+//! Name evidence: the body scans the six-entry table at
+//! 0x14207690 (stride 0x2C) for a word equal to its
+//! second argument and returns the entry index, or logs
+//! and returns 0xFF when no entry matches.
+
+#![no_std]
+
+extern "C" {
+    fn ext_08267e20(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
+}
+
+/// Entry table base.
+const TABLE: u32 = 0x14207690;
+/// Entry stride.
+const STRIDE: u32 = 0x2C;
+/// Entries scanned (the C's bound).
+const ENTRY_COUNT: u32 = 6;
+
+/// Volatile word read at a raw address (the fixed
+/// table, read through the C's volatile discipline).
+#[inline(always)]
+fn read_u32(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
+
+/// Table word at entry `i`.
+#[inline(always)]
+fn entry_word(i: u32) -> u32 {
+    read_u32(TABLE.wrapping_add(STRIDE * i))
+}
+
+#[no_mangle]
+pub extern "C" fn find_table_index__0823d668(_a0: u32, key: u32, _a2: u32, _a3: u32) -> u32 {
+    // `find` stops at the first match, as the C's
+    // early return does; the reads stay in order.
+    if let Some(i) = (0..ENTRY_COUNT).find(|&i| entry_word(i) == key) {
+        return i & 0xFF;
+    }
+    unsafe { ext_08309260(0x0833928C, 0x0609E8B0, 3, key) };
+    unsafe { ext_08267e20(0x0609E8FC + 0x4A, 0x0609E8FC, 0x134, key) };
+    0xFF
+}
+
+
+======================================================================
+### 0x08240a0c  rs=src/rust/fn_08240a0c.rs cfg=gcc13@-Os span=80 cases=35 cov=not-in-ledger-proof-text
+--- STOCK DISASM ---
+# 0x08240a0c stock size=52 census_conf=probable calls=['0x81d6ed4', '0x81d6fcc', '0x81df490', '0x8240890', '0x8240914', '0x8240928', '0x825b42c', '0x825b850', '0x8308fc0', '0x8309850'] caller_count=0
+BLOCKS 8: 0x8240a0c-0x8240a12 0x8240a12-0x8240a14 0x8240a14-0x8240a18 0x8240a18-0x8240a1c 0x8240a1c-0x8240a22 0x8240a22-0x8240a32 0x8240a32-0x8240a36 0x8240a36-0x8240a40
+ENTRY_LIVEIN_R4_R11_LINEARSCAN: none
+RAM_COPY_TRIPLES_COVERING: none
+0x08240a0c: push     {r0, r1, r4, lr}
+0x08240a0e: bl       #0x825b850
+0x08240a12: cbnz     r0, #0x8240a36
+0x08240a14: bl       #0x825b42c
+0x08240a18: mov      r4, r0
+0x08240a1a: cbnz     r0, #0x8240a36
+0x08240a1c: movs     r0, #1
+0x08240a1e: bl       #0x8240890
+0x08240a22: ldr      r0, [pc, #0x1c]
+0x08240a24: str      r4, [sp]
+0x08240a26: mov      r3, r4
+0x08240a28: movs     r2, #0x96
+0x08240a2a: movs     r1, #4
+0x08240a2c: ldr      r0, [r0]
+0x08240a2e: bl       #0x8309850
+0x08240a32: add      sp, #8
+0x08240a34: pop      {r4, pc}
+0x08240a36: add      sp, #8
+0x08240a38: pop.w    {r4, lr}
+0x08240a3c: b.w      #0x82409c8
+--- C TWIN ---
+/*
+ * app_fn_08240A0C -- S865 stock function at 0x08240a0c.
+ *
+ * Task IJ3 (2026-12-28) readability rewrite of the shipped
+ * gen_band register-machine render: frame save/restore and
+ * flag bookkeeping dropped as scaffolding; behaviour
+ * transcribed block by block. The render's one frame store
+ * is a dead save (no frame pointer escapes), so the frame
+ * is dropped.
+ * Proof is the fw-opt adjudication of this source (see
+ * RESULTS-IJ3 / adjudication-ij3.json).
+ */
+#include <stdint.h>
+#include <stddef.h>
+
+uint32_t ext_08240890(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_0825b42c(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_0825b850(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_08309850(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t fn_08240a0c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+{
+    uint32_t t = ext_0825b850(a0, a1, a2, a3);
+    if (t != 0)
+        return t;
+    uint32_t u = ext_0825b42c(0u, a1, a2, a3);
+    if (u != 0)
+        return u;
+    ext_08240890(1u, a1, a2, a3);
+    uint32_t w = *(volatile uint32_t *)(uintptr_t)0x1423A414u;
+    return ext_08309850(w, 4u, 0x96u, u);
+}
+--- RUST ---
+//! S865 stock function at 0x08240a0c — Rust port (Task IR4)
+//! of the Task IJ readability rewrite in
+//! `src/app/0824/app_fn_08240a0c.c`. Behaviour transcribed
+//! statement by statement; proof is the fw-opt adjudication
+//! of this source through fw_opt_driver_rs.py (see
+//! RESULTS-IR4 / adjudication-ir4.json). Rewritten to
+//! idiom standard v2 under Task IV4 (scoped volatile
+//! helpers, FFI calls in their own scoped blocks,
+//! control flow in safe code).
+//!
+//! Understanding: partial — the mechanics are fully
+//! traced (a fallback chain: the first callee's
+//! nonzero result wins, then the second callee's,
+//! otherwise a third callee runs and a fourth is
+//! called with the word at 0x1423A414 and the second
+//! callee's zero result), but the chain's purpose is
+//! not established, so the entry keeps its fn_ name.
+
+#![no_std]
+
+extern "C" {
+    fn ext_08240890(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_0825b42c(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_0825b850(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309850(_: u32, _: u32, _: u32, _: u32) -> u32;
+}
+
+/// The fixed cell read for the fourth callee.
+const FIXED_CELL: u32 = 0x1423A414;
+
+/// Volatile word read at a raw address (the fixed
+/// cell, read through the C's volatile discipline).
+#[inline(always)]
+fn read_u32(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u32) }
+}
+
+#[no_mangle]
+pub extern "C" fn fn_08240a0c(lead: u32, ctx1: u32, ctx2: u32, ctx3: u32) -> u32 {
+    // FFI calls: each is its own scoped block.
+    let first = unsafe { ext_0825b850(lead, ctx1, ctx2, ctx3) };
+    if first != 0 {
+        return first;
+    }
+    let second = unsafe { ext_0825b42c(0, ctx1, ctx2, ctx3) };
+    if second != 0 {
+        return second;
+    }
+    unsafe { ext_08240890(1, ctx1, ctx2, ctx3) };
+    let word = read_u32(FIXED_CELL);
+    unsafe { ext_08309850(word, 4, 0x96, second) }
+}
+
+
+======================================================================
+### 0x08245604  rs=src/rust/fn_08245604.rs cfg=gcc13@-Os span=50 cases=28 cov=1/1
+--- STOCK DISASM ---
+# 0x08245604 stock size=74 census_conf=probable calls=['0x8244bec', '0x8244c20', '0x8244e84', '0x8244f34'] caller_count=1
+BLOCKS 4: 0x8245604-0x824561a 0x824561a-0x8245628 0x8245628-0x8245640 0x8245640-0x824564e
+ENTRY_LIVEIN_R4_R11_LINEARSCAN: none
+RAM_COPY_TRIPLES_COVERING: none
+0x08245604: push     {r4, r5, r6, r7, lr}
+0x08245606: mov      r4, r0
+0x08245608: sub      sp, #0x14
+0x0824560a: mov      r5, r1
+0x0824560c: ldrb.w   r1, [r0, #0xa2]
+0x08245610: movs     r0, #0
+0x08245612: mov      r6, r2
+0x08245614: mov      r7, r3
+0x08245616: bl       #0x8244e84
+0x0824561a: movs     r2, #0
+0x0824561c: ldrb     r3, [r4]
+0x0824561e: ldrb.w   r1, [r4, #0xa3]
+0x08245622: mov      r0, r2
+0x08245624: bl       #0x8244f34
+0x08245628: ldrb     r3, [r4, #1]
+0x0824562a: str      r3, [sp, #0xc]
+0x0824562c: ldrb     r3, [r4]
+0x0824562e: str      r6, [sp]
+0x08245630: strd     r7, r3, [sp, #4]
+0x08245634: movs     r3, #0
+0x08245636: mov      r2, r5
+0x08245638: movs     r1, #1
+0x0824563a: mov      r0, r3
+0x0824563c: bl       #0x8244c20
+0x08245640: movs     r1, #1
+0x08245642: movs     r0, #0
+0x08245644: add      sp, #0x14
+0x08245646: pop.w    {r4, r5, r6, r7, lr}
+0x0824564a: b.w      #0x8244bec
+--- C TWIN ---
+/*
+ * app_fn_08245604 -- S865 stock function at 0x08245604.
+ *
+ * Task IJ4 (2026-12-28) readability rewrite of the shipped
+ * gen_band register-machine render: flag bookkeeping
+ * dropped as scaffolding; behaviour transcribed block by
+ * block. The render's frame record stores are dead
+ * (never read back, no address escapes), so no frame is
+ * retained. The return value is 0, as the render's tail
+ * leaves it.
+ * Proof is the fw-opt adjudication of this source (see
+ * RESULTS-IJ4 / adjudication-ij4.json).
+ */
+#include <stdint.h>
+#include <stddef.h>
+
+uint32_t ext_08244c20(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_08244e84(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_08244f34(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t fn_08245604(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+{
+    ext_08244e84(0u, *(volatile uint8_t *)((uint8_t *)(uintptr_t)a0 + 162),
+                 a2, a3);
+    ext_08244f34(0u, *(volatile uint8_t *)((uint8_t *)(uintptr_t)a0 + 163),
+                 0u, *(volatile uint8_t *)(uintptr_t)a0);
+    ext_08244c20(0u, 0x00000001u, a1, 0u);
+    return 0;
+}
+--- RUST ---
+//! S865 stock function at 0x08245604 — Rust port (Task IR3),
+//! refactored under Task IV batch 2. Original: the Task IJ4
+//! readability rewrite in `src/app/0824/app_fn_08245604.c`.
+//!
+//! What it does (traced from the body): forwards three of
+//! the record's bytes to callees in a fixed sequence — the
+//! byte at +162 to a first callee (with arguments 2 and 3),
+//! the byte at +163 and the byte at +0 to a second, and a
+//! constant 1 with the second argument to a third — and
+//! returns 0.
+
+#![no_std]
+
+extern "C" {
+    fn ext_08244c20(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08244e84(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08244f34(_: u32, _: u32, _: u32, _: u32) -> u32;
+}
+
+#[no_mangle]
+pub extern "C" fn fn_08245604(record: u32, word1: u32, word2: u32, word3: u32) -> u32 {
+    // Volatile byte reads through the caller's record and
+    // the FFI calls, in the C's order: the unsafe boundary.
+    // The chain binds each ext_ name to the stock callee.
+    unsafe {
+        ext_08244e84(
+            0,
+            core::ptr::read_volatile(record.wrapping_add(162) as *const u8) as u32,
+            word2,
+            word3,
+        );
+        ext_08244f34(
+            0,
+            core::ptr::read_volatile(record.wrapping_add(163) as *const u8) as u32,
+            0,
+            core::ptr::read_volatile(record as *const u8) as u32,
+        );
+        ext_08244c20(0, 1, word1, 0);
+    }
+    0
+}
+
+
+======================================================================
+### 0x082476bc  rs=src/rust/gather_copy_records__082476bc.rs cfg=gcc13@-Os span=96 cases=30 cov=not-in-ledger-proof-text
+--- STOCK DISASM ---
+# 0x082476bc stock size=74 census_conf=heuristic calls=[] caller_count=1
+BLOCKS 6: 0x82476bc-0x82476ca 0x82476ca-0x82476da 0x82476da-0x82476de 0x82476de-0x82476e0 0x82476e0-0x8247702 0x8247702-0x8247706
+ENTRY_LIVEIN_R4_R11_LINEARSCAN: none
+RAM_COPY_TRIPLES_COVERING: none
+0x082476bc: push     {r4, r5, r6, r7, lr}
+0x082476be: ldr      r4, [pc, #0x48]
+0x082476c0: ldrb.w   r3, [r4, #0x93]
+0x082476c4: cmp      r3, #0x18
+0x082476c6: mov      r6, r0
+0x082476c8: bne      #0x8247702
+0x082476ca: ldrb.w   r2, [r4, #0x92]
+0x082476ce: mov      r0, r3
+0x082476d0: adds     r2, #0x17
+0x082476d2: add.w    r1, r6, #0x90
+0x082476d6: mov      r5, r3
+0x082476d8: movs     r7, #6
+0x082476da: cmp      r1, r6
+0x082476dc: bne      #0x82476e0
+0x082476de: pop      {r4, r5, r6, r7, pc}
+0x082476e0: sdiv     r3, r2, r5
+0x082476e4: mls      r3, r5, r3, r2
+0x082476e8: uxtb     r3, r3
+0x082476ea: mla      r3, r7, r3, r4
+0x082476ee: subs     r2, #1
+0x082476f0: ldr      ip, [r3, #2]!
+0x082476f4: str      ip, [r1, #-0x6]
+0x082476f8: ldrh     r3, [r3, #4]
+0x082476fa: strh     r3, [r1, #-0x2]
+0x082476fe: subs     r1, #6
+0x08247700: b        #0x82476da
+0x08247702: movs     r0, #0
+0x08247704: b        #0x82476de
+--- C TWIN ---
+/*
+ * app_fn_082476BC -- S865 stock function at 0x082476bc.
+ *
+ * Task IJ3 (2026-12-28) readability rewrite of the shipped
+ * gen_band register-machine render: frame save/restore and
+ * flag bookkeeping dropped as scaffolding; behaviour
+ * transcribed block by block. The remainder is the
+ * render's signed-division helper with divisor 0x18 (its
+ * zero and overflow guards cannot fire). The loop runs
+ * 24 times (0x90 bytes in 6-byte steps) and returns the
+ * byte at G + 147, 0x18 on this path.
+ * Proof is the fw-opt adjudication of this source (see
+ * RESULTS-IJ3 / adjudication-ij3.json).
+ */
+#include <stdint.h>
+#include <stddef.h>
+
+uint32_t fn_082476bc(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+{
+    (void)a1; (void)a2; (void)a3;
+    const uint32_t G = 0x1423AD10u;
+    uint32_t b147 = *(volatile uint8_t *)((uint8_t *)(uintptr_t)G + 147);
+    if (b147 != 0x18u)
+        return 0;
+    uint32_t b146 = *(volatile uint8_t *)((uint8_t *)(uintptr_t)G + 146);
+    uint32_t n = b146 + 0x17u;
+    uint32_t dst = a0 + 0x90u;
+    while (dst != a0) {
+        uint32_t rem = (uint32_t)((int32_t)n % (int32_t)b147) & 0xFFu;
+        uint32_t src = G + 6u * rem;
+        n -= 1u;
+        uint32_t w = *(volatile uint32_t *)((uint8_t *)(uintptr_t)src
+                                            + 2);
+        *(volatile uint32_t *)((uint8_t *)(uintptr_t)dst - 6) = w;
+        uint32_t h = *(volatile uint16_t *)((uint8_t *)(uintptr_t)src
+                                            + 6);
+        *(volatile uint16_t *)((uint8_t *)(uintptr_t)dst - 2) =
+            (uint16_t)h;
+        dst -= 6u;
+    }
+    return b147;
+}
+--- RUST ---
+//! S865 stock function at 0x082476bc — Rust port (Task IR)
+//! of the Task IJ readability rewrite in
+//! `src/data/0824/data_fn_082476bc.c`, restated to the
+//! Task IX idiom standard v2: the unaligned word/halfword
+//! transfers of the shipped port become byte-array
+//! reconstruction (`from_le_bytes` / `to_le_bytes` over
+//! individually read bytes) — the read window crosses the
+//! 6-byte source record boundary, so no source slice is
+//! formed; the honest extent is bytes. Behaviour transcribed
+//! statement by statement from the shipped port; proof is
+//! the fw-opt adjudication of this source through
+//! fw_opt_driver_rs.py (see RESULTS-IX /
+//! adjudication-ix.json).
+//!
+//! Task ME (2026-12-29): two measured optimisations, both
+//! behaviour-preserving and re-gated (RESULTS-ME). The
+//! stores are `write_unaligned` word/halfword stores —
+//! the C performs genuine unaligned stores to the
+//! destination record, the shape v2 §1 keeps
+//! `write_unaligned` for; the IX byte-loop stores lowered
+//! to a stack temporary plus per-byte store loops
+//! (~55 insns/iteration vs the C's ~14; LB snapshot 2
+//! measured this port at 3.135x the C leg). And the
+//! per-iteration remainder is stepped down incrementally
+//! with wraparound instead of recomputed. Measured after
+//! the fix: 0.8982x the C leg (emulator counts).
+
+#![no_std]
+
+const STATE_BASE: u32 = 0x1423AD10;
+const RECORD_LEN: u32 = 6;
+const EXPECTED_COUNT: u32 = 0x18;
+
+#[inline(always)]
+fn read_byte(addr: u32) -> u8 {
+    unsafe { core::ptr::read(addr as *const u8) }
+}
+
+#[inline(always)]
+fn read_volatile_byte(addr: u32) -> u8 {
+    unsafe { core::ptr::read_volatile(addr as *const u8) }
+}
+
+/// Unaligned word store (Task ME fix candidate): the C
+/// performs a genuine unaligned word store to the
+/// destination record; idiom standard v2 §1 keeps
+/// `write_unaligned` for exactly that shape.
+#[inline(always)]
+fn write_word_unaligned(addr: u32, value: u32) {
+    unsafe { core::ptr::write_unaligned(addr as *mut u32, value) }
+}
+
+/// Unaligned halfword store; same shape as above.
+#[inline(always)]
+fn write_half_unaligned(addr: u32, value: u16) {
+    unsafe { core::ptr::write_unaligned(addr as *mut u16, value) }
+}
+
+#[no_mangle]
+pub extern "C" fn gather_copy_records__082476bc(dst_base: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
+    let count = read_volatile_byte(STATE_BASE + 147) as u32;
+    if count != EXPECTED_COUNT {
+        return 0;
+    }
+    let seed = read_volatile_byte(STATE_BASE + 146) as u32;
+    // dst descends from dst_base + 0x90 in 6-byte steps;
+    // iteration k writes the block at dst_base + 0x90 -
+    // 6*(k+1) and reads source record index (seed + 0x17 -
+    // k) mod count, exactly as the C's descending loop.
+    // The C computes the non-negative remainder of a
+    // signed division per iteration; the dividend
+    // (seed + 0x17 - k) is non-negative throughout
+    // (seed <= 0xFF, k <= 0x17) and decreases by one per
+    // step, so the remainder is the first step's
+    // remainder stepped down with wraparound at zero —
+    // the same values, computed incrementally (Task ME).
+    let n0 = seed.wrapping_add(0x17);
+    let mut src_index = ((n0 as i32).checked_rem(count as i32).unwrap_or(0) as u32) & 0xFF;
+    for step in 0..count {
+        let src = STATE_BASE.wrapping_add(RECORD_LEN.wrapping_mul(src_index));
+        src_index = if src_index == 0 {
+            count - 1
+        } else {
+            src_index - 1
+        };
+        let block = dst_base
+            .wrapping_add(0x90)
+            .wrapping_sub(RECORD_LEN.wrapping_mul(step + 1));
+        let word = u32::from_le_bytes([
+            read_byte(src + 2),
+            read_byte(src + 3),
+            read_byte(src + 4),
+            read_byte(src + 5),
+        ]);
+        write_word_unaligned(block, word);
+        let half = u16::from_le_bytes([read_byte(src + 6), read_byte(src + 7)]);
+        write_half_unaligned(block + 4, half);
+    }
+    count
+}
+
+
+======================================================================
+### 0x08248088  rs=src/rust/fn_08248088.rs cfg=gcc13@-Oz span=80 cases=103 cov=4/4
+--- STOCK DISASM ---
+# 0x08248088 stock size=66 census_conf=probable calls=['0x824079c', '0x8240854', '0x8309260', '0x8309ea0'] caller_count=1
+BLOCKS 8: 0x8248088-0x824809c 0x824809c-0x82480a4 0x82480a4-0x82480a6 0x82480a6-0x82480ba 0x82480ba-0x82480be 0x82480be-0x82480c2 0x82480c2-0x82480c6 0x82480c6-0x82480ca
+ENTRY_LIVEIN_R4_R11_LINEARSCAN: none
+RAM_COPY_TRIPLES_COVERING: none
+0x08248088: push     {r4, r5, lr}
+0x0824808a: mov      r3, r0
+0x0824808c: ldr      r1, [pc, #0x3c]
+0x0824808e: ldr      r5, [pc, #0x40]
+0x08248090: sub      sp, #0x14
+0x08248092: movs     r2, #1
+0x08248094: mov      r4, r0
+0x08248096: ldr      r0, [pc, #0x3c]
+0x08248098: bl       #0x8309260
+0x0824809c: movs     r1, #0x19
+0x0824809e: movs     r0, #1
+0x082480a0: bl       #0x8240854
+0x082480a4: cbz      r4, #0x82480c6
+0x082480a6: movs     r0, #0
+0x082480a8: movs     r3, #0x19
+0x082480aa: movs     r2, #1
+0x082480ac: movs     r1, #4
+0x082480ae: strd     r0, r0, [sp, #4]
+0x082480b2: str      r4, [sp, #0xc]
+0x082480b4: str      r0, [sp]
+0x082480b6: bl       #0x824079c
+0x082480ba: bl       #0x8309ea0
+0x082480be: add      r0, r4
+0x082480c0: str      r0, [r5]
+0x082480c2: add      sp, #0x14
+0x082480c4: pop      {r4, r5, pc}
+0x082480c6: str      r4, [r5]
+0x082480c8: b        #0x82480c2
+--- C TWIN ---
+/*
+ * app_fn_08248088 -- S865 stock function at 0x08248088.
+ *
+ * Task IJ (2026-12-27) readability rewrite of the shipped
+ * gen_band register-machine render: frame save/restore and
+ * flag bookkeeping dropped as scaffolding; behaviour
+ * transcribed block by block. The render's frame stores on
+ * the a0 != 0 path are never passed anywhere or reloaded
+ * and are not reproduced. Proof is the fw-opt adjudication
+ * of this source (see RESULTS-IJ / adjudication-ij.json).
+ */
+#include <stdint.h>
+#include <stddef.h>
+
+uint32_t ext_0824079c(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_08240854(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_08309260(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_08309ea0(uint32_t, uint32_t, uint32_t, uint32_t);
+
+uint32_t fn_08248088(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+{
+    (void)a1; (void)a2; (void)a3;
+    ext_08309260(0x08339008u, 0x060A2A1Cu, 1u, a0);
+    uint32_t v = ext_08240854(1u, 0x19u, 1u, a0);
+    if (a0 == 0) {
+        *(volatile uint32_t *)(uintptr_t)0x1423ADC0u = 0u;
+        return v;
+    }
+    uint32_t t = ext_0824079c(0u, 4u, 1u, 0x19u);
+    t = ext_08309ea0(t, 4u, 1u, 0x19u);
+    uint32_t total = t + a0;
+    *(volatile uint32_t *)(uintptr_t)0x1423ADC0u = total;
+    return total;
+}
+--- RUST ---
+//! S865 stock function at 0x08248088 — Rust port (Task IR7)
+//! of the Task IJ readability rewrite in
+//! `src/app/0824/app_fn_08248088.c`. Written to the Task
+//! IX idiom standard v2: the volatile stores go through
+//! the shared JD helpers, each FFI call in its own
+//! unsafe block, control flow in safe code. Proof is
+//! the fw-opt adjudication of this source through
+//! fw_opt_driver_rs.py (see RESULTS-IR7 /
+//! adjudication-ir7.json).
+//!
+//! Understanding: partial — the mechanics are traced (a
+//! logging callee and a second callee run on the first
+//! argument with the constants 1 and 0x19; on a null
+//! first argument the cell 0x1423ADC0 is zeroed and the
+//! second callee's result returned; otherwise two more
+//! callees chain on the constants 4, 1 and 0x19, the
+//! chained result plus the first argument is stored to
+//! the cell and returned; the middle arguments are
+//! unused), but the callees' roles are not established,
+//! so the entry keeps its fn_ name.
+
+#![no_std]
+
+#[path = "shared/mod.rs"]
+mod shared;
+
+use shared::write_word;
+
+// The chain binds each ext_ name to the stock callee at
+// the address in its name.
+extern "C" {
+    fn ext_0824079c(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08240854(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309ea0(_: u32, _: u32, _: u32, _: u32) -> u32;
+}
+
+/// The result cell.
+const CELL: u32 = 0x1423ADC0;
+
+#[no_mangle]
+pub extern "C" fn fn_08248088(a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
+    unsafe { ext_08309260(0x08339008, 0x060A2A1C, 1, a0) };
+    let v = unsafe { ext_08240854(1, 0x19, 1, a0) };
+    if a0 == 0 {
+        write_word(CELL, 0);
+        return v;
+    }
+    let mut t = unsafe { ext_0824079c(0, 4, 1, 0x19) };
+    t = unsafe { ext_08309ea0(t, 4, 1, 0x19) };
+    let total = t + a0;
+    write_word(CELL, total);
+    total
+}
+
+
+======================================================================
+### 0x0824b16c  rs=src/rust/fn_0824b16c.rs cfg=gcc13@-Os span=148 cases=113 cov=not-in-ledger-proof-text
+--- STOCK DISASM ---
+# 0x0824b16c stock size=74 census_conf=heuristic calls=['0x8255668', '0x8309260', '0x8309de0'] caller_count=0
+BLOCKS 9: 0x824b16c-0x824b176 0x824b176-0x824b180 0x824b180-0x824b18a 0x824b18a-0x824b196 0x824b196-0x824b1a0 0x824b1a0-0x824b1ac 0x824b1ac-0x824b1ae 0x824b1ae-0x824b1b2 0x824b1b2-0x824b1b6
+ENTRY_LIVEIN_R4_R11_LINEARSCAN: none
+RAM_COPY_TRIPLES_COVERING: none
+0x0824b16c: push     {r4, lr}
+0x0824b16e: ldr      r4, [pc, #0x48]
+0x0824b170: ldrb     r2, [r4]
+0x0824b172: sub      sp, #0x18
+0x0824b174: cbz      r2, #0x824b180
+0x0824b176: ldr      r1, [pc, #0x44]
+0x0824b178: ldr      r0, [pc, #0x44]
+0x0824b17a: movs     r2, #0
+0x0824b17c: bl       #0x8309260
+0x0824b180: ldr      r1, [pc, #0x40]
+0x0824b182: movs     r2, #6
+0x0824b184: add      r0, sp, #4
+0x0824b186: bl       #0x8309de0
+0x0824b18a: ldr      r1, [pc, #0x3c]
+0x0824b18c: movs     r2, #6
+0x0824b18e: add.w    r0, sp, #0xa
+0x0824b192: bl       #0x8309de0
+0x0824b196: ldr      r1, [pc, #0x34]
+0x0824b198: movs     r2, #6
+0x0824b19a: add      r0, sp, #0x10
+0x0824b19c: bl       #0x8309de0
+0x0824b1a0: movs     r3, #0x12
+0x0824b1a2: add      r2, sp, #4
+0x0824b1a4: movs     r1, #0
+0x0824b1a6: movs     r0, #0x16
+0x0824b1a8: bl       #0x8255668
+0x0824b1ac: cbnz     r0, #0x824b1b2
+0x0824b1ae: movs     r3, #1
+0x0824b1b0: strb     r3, [r4]
+0x0824b1b2: add      sp, #0x18
+0x0824b1b4: pop      {r4, pc}
+--- C TWIN ---
+/*
+ * app_fn_0824B16C -- S865 stock function at 0x0824b16c.
+ *
+ * Task IJ4 (2026-12-28) readability rewrite of the shipped
+ * gen_band register-machine render: flag bookkeeping
+ * dropped as scaffolding; behaviour transcribed block by
+ * block. The frame is retained: three destination slots
+ * inside the frame record at frame + 992 are passed to
+ * the copy callee, and the first of them is passed again
+ * to the final callee. Every callee's fourth argument is
+ * the entry a3, unchanged throughout.
+ * Proof is the fw-opt adjudication of this source (see
+ * RESULTS-IJ4 / adjudication-ij4.json).
+ */
+#include <stdint.h>
+#include <stddef.h>
+
+uint32_t ext_08255668(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_08309260(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_08309de0(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t fn_0824b16c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+{
+    (void)a0; (void)a1; (void)a2;
+    uint8_t _frame[2048];
+    for (volatile uint8_t *_p = _frame; _p < _frame + 1024; _p++) *_p = 0;
+    uint32_t flag_addr = 0x1423AE24u;
+    if (*(volatile uint8_t *)(uintptr_t)flag_addr != 0)
+        ext_08309260(0x08339008u, 0x060A5E07u, 0u, a3);
+    uint32_t rec = (uint32_t)(uintptr_t)(_frame + 992);
+    ext_08309de0(rec + 0x00000004u, 0x1423AE32u, 0x00000006u, a3);
+    ext_08309de0(rec + 0x0000000Au, 0x1423AE7Eu, 0x00000006u, a3);
+    ext_08309de0(rec + 0x00000010u, 0x1423AECAu, 0x00000006u, a3);
+    uint32_t res = ext_08255668(0x00000016u, 0u, rec + 0x00000004u, 0x00000012u);
+    if (res == 0)
+        *(volatile uint8_t *)(uintptr_t)flag_addr = (uint8_t)0x00000001u;
+    return res;
+}
+--- RUST ---
+//! S865 stock function at 0x0824b16c — Rust port (Task IR5)
+//! of the Task IJ4 readability rewrite in
+//! `src/app/0824/app_fn_0824b16c.c`. Behaviour transcribed
+//! statement by statement; proof is the fw-opt adjudication
+//! of this source through fw_opt_driver_rs.py (see
+//! RESULTS-IR5 / adjudication-ir5.json). Rewritten to
+//! idiom standard v2 under Task IV5 (scoped volatile
+//! helpers, the frame zeroing as one scoped block, FFI
+//! calls in their own scoped blocks).
+//!
+//! Understanding: partial — the mechanics are fully traced
+//! (a one-shot initialisation guarded by the flag byte at
+//! 0x1423AE24: a log call fires only when the flag is
+//! already set; three 6-byte constant strings are copied
+//! into the frame record at +992, a callee validates the
+//! first slot over an 0x12 range, and the flag is set only
+//! when that validation returns zero), but what the
+//! strings or the flag represent is not established, so
+//! the entry keeps its fn_ name.
+
+#![no_std]
+
+extern "C" {
+    fn ext_08255668(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309de0(_: u32, _: u32, _: u32, _: u32) -> u32;
+}
+
+/// One-shot flag byte.
+const FLAG: u32 = 0x1423AE24;
+/// Frame offset of the record the strings land in.
+const RECORD_OFF_992: u32 = 992;
+/// String slot offsets within the record.
+const SLOT_OFF_4: u32 = 4;
+const SLOT_OFF_10: u32 = 10;
+const SLOT_OFF_16: u32 = 16;
+/// The constant string sources.
+const STR_SRC_1: u32 = 0x1423AE32;
+const STR_SRC_2: u32 = 0x1423AE7E;
+const STR_SRC_3: u32 = 0x1423AECA;
+
+/// Volatile byte read at a raw address (the flag byte is
+/// raw memory at a fixed address).
+#[inline(always)]
+fn read_u8(addr: u32) -> u8 {
+    unsafe { core::ptr::read_volatile(addr as *const u8) }
+}
+
+/// Volatile byte store at a raw address.
+#[inline(always)]
+fn write_u8(addr: u32, value: u8) {
+    unsafe { core::ptr::write_volatile(addr as *mut u8, value) }
+}
+
+#[no_mangle]
+pub extern "C" fn fn_0824b16c(_unused0: u32, _unused1: u32, _unused2: u32, fwd3: u32) -> u32 {
+    // The C's 2048-byte frame; only raw-pointer accesses
+    // below touch it, exactly as the C does.
+    let mut frame = core::mem::MaybeUninit::<[u32; 512]>::uninit();
+    let bp = frame.as_mut_ptr() as *mut u8;
+    // Frame zeroing: one scoped block for the compound
+    // raw operation. Only the first 1024 bytes of the
+    // frame are zeroed, as in the C.
+    unsafe {
+        let mut zp = bp;
+        while zp < bp.add(1024) {
+            core::ptr::write_volatile(zp, 0);
+            zp = zp.add(1);
+        }
+    }
+    if read_u8(FLAG) != 0 {
+        unsafe { ext_08309260(0x08339008, 0x060A5E07, 0, fwd3) };
+    }
+    let record = (bp as u32).wrapping_add(RECORD_OFF_992);
+    unsafe { ext_08309de0(record.wrapping_add(SLOT_OFF_4), STR_SRC_1, 6, fwd3) };
+    unsafe { ext_08309de0(record.wrapping_add(SLOT_OFF_10), STR_SRC_2, 6, fwd3) };
+    unsafe { ext_08309de0(record.wrapping_add(SLOT_OFF_16), STR_SRC_3, 6, fwd3) };
+    let result = unsafe { ext_08255668(0x16, 0, record.wrapping_add(SLOT_OFF_4), 0x12) };
+    if result == 0 {
+        write_u8(FLAG, 1);
+    }
+    result
+}
+
+
+======================================================================
+### 0x082511b4  rs=src/rust/fn_082511b4.rs cfg=gcc13@-Os span=84 cases=79 cov=3/3
+--- STOCK DISASM ---
+# 0x082511b4 stock size=74 census_conf=heuristic calls=['0x824079c', '0x8255668', '0x8309260'] caller_count=1
+BLOCKS 5: 0x82511b4-0x82511bc 0x82511bc-0x82511ce 0x82511ce-0x82511e6 0x82511e6-0x82511fa 0x82511fa-0x82511fe
+ENTRY_LIVEIN_R4_R11_LINEARSCAN: none
+RAM_COPY_TRIPLES_COVERING: none
+0x082511b4: push     {r4, lr}
+0x082511b6: mov      r4, r0
+0x082511b8: sub      sp, #0x18
+0x082511ba: cbz      r1, #0x82511ce
+0x082511bc: ldrh     r3, [r0]
+0x082511be: strh.w   r3, [sp, #0x14]
+0x082511c2: add      r2, sp, #0x14
+0x082511c4: movs     r3, #2
+0x082511c6: movs     r1, #0x4a
+0x082511c8: movs     r0, #1
+0x082511ca: bl       #0x8255668
+0x082511ce: ldrb     r3, [r4, #3]
+0x082511d0: str      r3, [sp, #8]
+0x082511d2: ldrb     r3, [r4, #2]
+0x082511d4: str      r3, [sp, #4]
+0x082511d6: ldrb     r3, [r4, #1]
+0x082511d8: str      r3, [sp]
+0x082511da: ldr      r1, [pc, #0x24]
+0x082511dc: ldrb     r3, [r4]
+0x082511de: ldr      r0, [pc, #0x24]
+0x082511e0: movs     r2, #4
+0x082511e2: bl       #0x8309260
+0x082511e6: movs     r0, #0
+0x082511e8: strd     r0, r0, [sp, #8]
+0x082511ec: strd     r0, r0, [sp]
+0x082511f0: movs     r3, #0x4a
+0x082511f2: movs     r2, #1
+0x082511f4: movs     r1, #4
+0x082511f6: bl       #0x824079c
+0x082511fa: add      sp, #0x18
+0x082511fc: pop      {r4, pc}
+--- C TWIN ---
+/*
+ * app_fn_082511B4 -- S865 stock function at 0x082511b4.
+ *
+ * Task IJ2 (2026-12-27) readability rewrite of the shipped
+ * gen_band register-machine render: frame save/restore and
+ * flag bookkeeping dropped as scaffolding; behaviour
+ * transcribed block by block.
+ * Proof is the fw-opt adjudication of this source (see
+ * RESULTS-IJ2 / adjudication-ij2.json).
+ */
+#include <stdint.h>
+#include <stddef.h>
+
+uint32_t ext_0824079c(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_08255668(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_08309260(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t fn_082511b4(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+{
+    (void)a2; (void)a3;
+    if (a1 != 0) {
+        uint8_t fbuf[32];
+        for (volatile uint8_t *zp = fbuf; zp < fbuf + 32; zp++) *zp = 0;
+        *(uint16_t *)(fbuf + 20) = *(volatile uint16_t *)(uintptr_t)a0;
+        ext_08255668(1u, 0x4Au, (uint32_t)(uintptr_t)(fbuf + 14), 2u);
+    }
+    uint32_t b0 = *(volatile uint8_t *)(uintptr_t)a0;
+    ext_08309260(0x08339008u, 0x060ABE6Du, 4u, b0);
+    return ext_0824079c(0u, 4u, 1u, 0x4Au);
+}
+--- RUST ---
+//! S865 stock function at 0x082511b4 — Rust port (Task IR3),
+//! refactored under Task IV batch 2. Original: the Task IJ2
+//! readability rewrite in `src/app/0825/app_fn_082511b4.c`.
+//!
+//! What it does (traced from the body): if the second
+//! argument is nonzero, it builds a small record in a
+//! 32-byte stack buffer (volatile-zeroed): the source
+//! record's first halfword is stored plainly at
+//! buffer + 20 and a callee runs on buffer + 14. On both
+//! paths it then reports the source's first byte through a
+//! reporting callee and returns a final callee's result.
+//! Arguments 2 and 3 are unused.
+
+#![no_std]
+
+extern "C" {
+    fn ext_0824079c(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08255668(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
+}
+
+#[no_mangle]
+pub extern "C" fn fn_082511b4(record: u32, flag: u32, _unused2: u32, _unused3: u32) -> u32 {
+    if flag != 0 {
+        // The C's 32-byte stack buffer, 4-aligned here by
+        // construction ([u32; 8]).
+        let mut fbuf = core::mem::MaybeUninit::<[u32; 8]>::uninit();
+        let buf_ptr = fbuf.as_mut_ptr() as *mut u8;
+        // Volatile zeroing of the buffer, the volatile
+        // read of the record's head halfword, its plain
+        // store into the buffer (plain in the C), and the
+        // FFI call: the unsafe boundary.
+        unsafe {
+            let mut zp = buf_ptr;
+            while zp < buf_ptr.add(32) {
+                core::ptr::write_volatile(zp, 0);
+                zp = zp.add(1);
+            }
+            let head = core::ptr::read_volatile(record as *const u16);
+            core::ptr::write(buf_ptr.add(20) as *mut u16, head);
+            ext_08255668(1, 0x4A, (buf_ptr as u32).wrapping_add(14), 2);
+        }
+    }
+    // Volatile read of the record's first byte and the
+    // reporting call: the unsafe boundary.
+    let first_byte = unsafe { core::ptr::read_volatile(record as *const u8) } as u32;
+    // FFI reporting and final calls: the unsafe boundary.
+    // The chain binds each ext_ name to the stock callee.
+    unsafe {
+        ext_08309260(0x08339008, 0x060ABE6D, 4, first_byte);
+        ext_0824079c(0, 4, 1, 0x4A)
+    }
+}
+
+
+======================================================================
+### 0x08251f08  rs=src/rust/fn_08251f08.rs cfg=gcc13@-Os span=100 cases=104 cov=not-in-ledger-proof-text
+--- STOCK DISASM ---
+# 0x08251f08 stock size=88 census_conf=probable calls=['0x824079c', '0x8309830', '0x8309de0', '0x8309e10'] caller_count=0
+BLOCKS 12: 0x8251f08-0x8251f16 0x8251f16-0x8251f18 0x8251f18-0x8251f1e 0x8251f1e-0x8251f22 0x8251f22-0x8251f2a 0x8251f2a-0x8251f42 0x8251f42-0x8251f46 0x8251f46-0x8251f50 0x8251f50-0x8251f52 0x8251f52-0x8251f58 0x8251f58-0x8251f5c 0x8251f5c-0x8251f60
+ENTRY_LIVEIN_R4_R11_LINEARSCAN: none
+RAM_COPY_TRIPLES_COVERING: none
+0x08251f08: push.w   {r0, r1, r2, r3, r4, r5, r6, r7, r8, lr}
+0x08251f0c: mov      r7, r0
+0x08251f0e: mov      r8, r1
+0x08251f10: mov      r6, r3
+0x08251f12: mov      r4, r2
+0x08251f14: cbz      r2, #0x8251f58
+0x08251f16: cbz      r3, #0x8251f5c
+0x08251f18: mov      r0, r3
+0x08251f1a: bl       #0x8309830
+0x08251f1e: mov      r5, r0
+0x08251f20: cbz      r0, #0x8251f46
+0x08251f22: mov      r2, r6
+0x08251f24: mov      r1, r4
+0x08251f26: bl       #0x8309de0
+0x08251f2a: movs     r4, #0
+0x08251f2c: strd     r4, r4, [sp, #8]
+0x08251f30: strd     r5, r6, [sp]
+0x08251f34: orr.w    r3, r7, r8, lsl #16
+0x08251f38: movs     r2, #8
+0x08251f3a: movs     r1, #2
+0x08251f3c: mov      r0, r4
+0x08251f3e: bl       #0x824079c
+0x08251f42: mov      r0, r4
+0x08251f44: b        #0x8251f52
+0x08251f46: mov      r2, r0
+0x08251f48: ldr      r1, [pc, #0x14]
+0x08251f4a: ldr      r0, [pc, #0x18]
+0x08251f4c: bl       #0x8309e10
+0x08251f50: ldr      r0, [pc, #0x14]
+0x08251f52: add      sp, #0x10
+0x08251f54: pop.w    {r4, r5, r6, r7, r8, pc}
+0x08251f58: mov      r5, r2
+0x08251f5a: b        #0x8251f2a
+0x08251f5c: mov      r5, r3
+0x08251f5e: b        #0x8251f2a
+--- C TWIN ---
+/*
+ * app_fn_08251F08 -- S865 stock function at 0x08251f08.
+ *
+ * Task IJ2 (2026-12-27) readability rewrite of the shipped
+ * gen_band register-machine render: frame save/restore and
+ * flag bookkeeping dropped as scaffolding; behaviour
+ * transcribed block by block.
+ * The render's frame stores at +984..+996 only
+ * restate the argument values in a local descriptor
+ * that nothing reads back; they are dropped as
+ * scaffolding.
+ * Proof is the fw-opt adjudication of this source (see
+ * RESULTS-IJ2 / adjudication-ij2.json).
+ */
+#include <stdint.h>
+#include <stddef.h>
+
+uint32_t ext_0824079c(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_08309830(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_08309de0(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_08309e10(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t fn_08251f08(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+{
+    if (a2 != 0 && a3 != 0) {
+        uint32_t v = ext_08309830(a3, a1, a2, a3);
+        if (v == 0) {
+            ext_08309e10(0x08339008u, 0x060AC9D0u, 0u, a3);
+            return 0x03FFFFF1u;
+        }
+        ext_08309de0(v, a2, a3, a3);
+    }
+    ext_0824079c(0u, 2u, 8u, a0 | (a1 << 16));
+    return 0;
+}
+--- RUST ---
+//! S865 stock function at 0x08251f08 — Rust port (Task IR6)
+//! of the Task IJ2 readability rewrite in
+//! `src/app/0825/app_fn_08251f08.c`. Written to the Task
+//! IX idiom standard v2: each FFI call in its own unsafe
+//! block, control flow in safe code, no memory accesses
+//! of its own. Proof is the fw-opt adjudication of this
+//! source through fw_opt_driver_rs.py (see RESULTS-IR6 /
+//! adjudication-ir6.json).
+//!
+//! Understanding: partial — the flow is fully traced
+//! (when both trailing arguments are nonzero, a callee
+//! resolves the third against the fourth; a zero result
+//! is logged and returns 0x03FFFFF1, otherwise a copy
+//! callee moves the data; the closing call always runs
+//! with the packed word a0 | (a1 << 16)), but the data's
+//! meaning is not established, so the entry keeps its
+//! fn_ name.
+
+#![no_std]
+
+extern "C" {
+    fn ext_0824079c(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309830(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309de0(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309e10(_: u32, _: u32, _: u32, _: u32) -> u32;
+}
+
+#[no_mangle]
+pub extern "C" fn fn_08251f08(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
+    if a2 != 0 && a3 != 0 {
+        let v = unsafe { ext_08309830(a3, a1, a2, a3) };
+        if v == 0 {
+            unsafe { ext_08309e10(0x08339008, 0x060AC9D0, 0, a3) };
+            return 0x03FFFFF1;
+        }
+        unsafe { ext_08309de0(v, a2, a3, a3) };
+    }
+    unsafe { ext_0824079c(0, 2, 8, a0 | (a1 << 16)) };
+    0
+}
+
+
+======================================================================
+### 0x08254a7c  rs=src/rust/fn_08254a7c.rs cfg=gcc13@-Os span=64 cases=104 cov=not-in-ledger-proof-text
+--- STOCK DISASM ---
+# 0x08254a7c stock size=72 census_conf=probable calls=['0x824079c', '0x8309260', '0x8309830', '0x8309e10'] caller_count=1
+BLOCKS 6: 0x8254a7c-0x8254a86 0x8254a86-0x8254a8a 0x8254a8a-0x8254aa2 0x8254aa2-0x8254ab0 0x8254ab0-0x8254ab4 0x8254ab4-0x8254ac4
+ENTRY_LIVEIN_R4_R11_LINEARSCAN: none
+RAM_COPY_TRIPLES_COVERING: none
+0x08254a7c: push     {r0, r1, r2, r3, r4, lr}
+0x08254a7e: mov      r4, r0
+0x08254a80: movs     r0, #2
+0x08254a82: bl       #0x8309830
+0x08254a86: mov      r3, r0
+0x08254a88: cbz      r0, #0x8254ab4
+0x08254a8a: strh     r4, [r0]
+0x08254a8c: movs     r2, #2
+0x08254a8e: movs     r0, #0
+0x08254a90: strd     r3, r2, [sp]
+0x08254a94: strd     r0, r0, [sp, #8]
+0x08254a98: movw     r3, #0xffff
+0x08254a9c: movs     r1, #3
+0x08254a9e: bl       #0x824079c
+0x08254aa2: ldr      r1, [pc, #0x20]
+0x08254aa4: str      r0, [sp]
+0x08254aa6: mov      r3, r4
+0x08254aa8: ldr      r0, [pc, #0x1c]
+0x08254aaa: movs     r2, #2
+0x08254aac: bl       #0x8309260
+0x08254ab0: add      sp, #0x10
+0x08254ab2: pop      {r4, pc}
+0x08254ab4: mov      r2, r0
+0x08254ab6: ldr      r1, [pc, #0x14]
+0x08254ab8: ldr      r0, [pc, #0xc]
+0x08254aba: add      sp, #0x10
+0x08254abc: pop.w    {r4, lr}
+0x08254ac0: b.w      #0x8309e10
+--- C TWIN ---
+/*
+ * app_fn_08254A7C -- S865 stock function at 0x08254a7c.
+ *
+ * Task IJ4 (2026-12-28) readability rewrite of the shipped
+ * gen_band register-machine render: flag bookkeeping
+ * dropped as scaffolding; behaviour transcribed block by
+ * block. The render's frame slots are dead (stored but
+ * never read back, and the frame address never escapes),
+ * so no frame is retained. The zero path returns the
+ * constant the render leaves in the return register,
+ * transcribed exactly.
+ * Proof is the fw-opt adjudication of this source (see
+ * RESULTS-IJ4 / adjudication-ij4.json).
+ */
+#include <stdint.h>
+#include <stddef.h>
+
+uint32_t ext_0824079c(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_08309260(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_08309830(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t fn_08254a7c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+{
+    uint32_t v = ext_08309830(0x00000002u, a1, a2, a3);
+    if (v == 0)
+        return 0x08339008u;
+    *(volatile uint16_t *)(uintptr_t)v = (uint16_t)a0;
+    ext_0824079c(0u, 0x00000003u, 0x00000002u, 0xFFFFu);
+    return ext_08309260(0x08339008u, 0x060AFB99u, 0x00000002u, a0);
+}
+--- RUST ---
+//! S865 stock function at 0x08254a7c — Rust port (Task IR7)
+//! of the Task IJ4 readability rewrite in
+//! `src/app/0825/app_fn_08254a7c.c`. Written to the Task
+//! IX idiom standard v2: the one volatile store goes
+//! through the shared JD helper, each FFI call in its
+//! own unsafe block, control flow in safe code. Proof
+//! is the fw-opt adjudication of this source through
+//! fw_opt_driver_rs.py (see RESULTS-IR7 /
+//! adjudication-ir7.json).
+//!
+//! Understanding: partial — the mechanics are traced (a
+//! probe callee is called with the constant 2 and the
+//! last three arguments; on a zero result the constant
+//! 0x08339008 is returned, otherwise the first argument
+//! is stored as a halfword at the probe's result, a
+//! fixed four-argument call is made, and a final callee
+//! returns the result), but the probe's purpose is not
+//! established, so the entry keeps its fn_ name.
+
+#![no_std]
+
+#[path = "shared/mod.rs"]
+mod shared;
+
+use shared::write_halfword;
+
+// The chain binds each ext_ name to the stock callee at
+// the address in its name.
+extern "C" {
+    fn ext_0824079c(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309830(_: u32, _: u32, _: u32, _: u32) -> u32;
+}
+
+#[no_mangle]
+pub extern "C" fn fn_08254a7c(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
+    let v = unsafe { ext_08309830(2, a1, a2, a3) };
+    if v == 0 {
+        return 0x08339008;
+    }
+    write_halfword(v, a0 as u16);
+    unsafe { ext_0824079c(0, 3, 2, 0xFFFF) };
+    unsafe { ext_08309260(0x08339008, 0x060AFB99, 2, a0) }
+}
