@@ -7,16 +7,18 @@ Publication: **HELD for Task NX clearance** (maintainer gate change,
 
 ## 0. NX PICKUP BLOCK (candidate state for the deep-validation programme)
 
-- v6 candidate package: **BUILDING** from the build-#1 placed set
-  (log `decomp/cwork/jv3/package-build-1.log`). Sha256 + size land
-  here the moment the candidate exists.
-- Final placed-set list: `decomp/cwork/jv3/placed-set-1.json`
-  (**190 records**; the segment build's report is
-  `decomp/cwork/jv3/on-report-1.json`, segment sha256 `ae8b9ecc…`).
-- Residue census: **476 refused of 666** — 292 contained-entry guard,
-  168 guard-A/B displacement, 16 object audit (§3.2). Every refused
-  record is named with its mechanism in the build report's
-  `rust_ports.refused` list.
+- v6 candidate package: **BUILDING** (attempt 2, from the final
+  189-record placed set; log `decomp/cwork/jv3/package-build-2.log`).
+  Attempt 1 failed the builder's boot audit and produced the boot
+  conviction in §3.4. Sha256 + size land here when the candidate
+  exists.
+- Final placed-set list: `decomp/cwork/jv3/placed-set-2.json`
+  (**189 records**; segment build report
+  `decomp/cwork/jv3/on-report-2.json`, segment sha256 `34fc1de2…`).
+- Residue census: **477 refused of 666** — 292 contained-entry guard,
+  168 guard-A/B displacement, 16 object audit, 1 standing placement
+  refusal (the boot convict, §3.4). Every refused record is named
+  with its mechanism in the build report's `rust_ports.refused` list.
 - Open blocker for the parent: the NR fix is NOT in this candidate
   (§5, measured build-path blocker).
 
@@ -146,6 +148,46 @@ marker); NV overnight **15 of 100**. JV2 carry-over: 149 of JV2's
 150 placed records are placed again; the one loss is 0x08210a60
 (§3.2).
 
+### 3.4 The boot conviction: 0x081cbf6c (NV-A port)
+
+Build #1's set (190 placed) faulted the emulator boot. Bisection
+boots on the rig (revert = restore stock bytes for a span in the
+built segment, repack, boot): full set faults (4,736,827 insns,
+PC 0x0); revert first 19 of the 41-record delta → clean; revert
+first 10 → clean; first 5 → clean; first 2 → clean; revert only
+0x081cb184 → faults; revert only 0x081cbf6c → **clean**
+(20,216,853 insns, budget). Convicted alone.
+
+Mechanism: the port's audited span is **80 B against a 30 B census
+span** — a 50 B overshoot past a pointer-target-only entry. No
+build guard sees a victim in the overshoot region: guard A/B
+protect entries, the contained-entry guard protects census
+entries, and the overshoot region holds neither. Overshoot alone
+is not the defect — 116 of the 189 placed records also compile
+past their census spans (census extents are lower bounds; the
+overshoot normally lands in inter-function padding, as JV2's set
+did). This record's overshoot evidently lands on live boot-path
+bytes: the placed bytes corrupt the flow after stock's own fault
+event and it reaches 0x0. The formed gate corpus cannot cover the
+overshoot (it adjudicates the function's own extent). The boot is
+the evidence; the arithmetic only explains why no guard fired.
+Disposition: standing placement refusal in the ledger (payload
+`adjudication-jv3-bootconvict.json`, placement field only, one
+row) + a named exclusion in the JV3 tree's `build_segment.py`.
+Rebuild (build #3): placed **189**, refused 477, segment
+`34fc1de2…`, confinement PASS (23,352 diff bytes, 0 outside); the
+new segment differs from build #1's exactly by the convict span
+reverting to stock (77 diff bytes removed). The port itself
+stands (gate-proven at its own extent); a future generation may
+re-attempt it with a span-fitting recipe. Class note for NX: the
+116-record overshoot class is named here for the deep audit —
+per record, only the boot (collective) clears them in JV3.
+
+Final placed split by landing programme (proof-text
+classification): original pool 151 of 480 (JV2 carry-over 149 of
+150; the loss is 0x08210a60, §3.2), NC audio 23 of 82 identified,
+NV overnight 14 of 100 (15 placed in build #1, minus the convict).
+
 ## 4. MagicPairing module
 
 Integrated via `MP_RUST=1` (NT's build switch; JV3 wiring makes it
@@ -189,7 +231,7 @@ Runs on the candidate package; legs land here as they complete.
 
 - **Confinement (segment level)**: PASS — build #1 report: 23,429
   diff bytes vs stock, 0 outside the 204 declared change-set regions.
-- **Placed-set benchmarks (MZ basis)**: 174 of the 190 placed records
+- **Placed-set benchmarks (MZ basis)**: 174 of the 189 placed records
   carry snapshot-5 counting rows with sources byte-identical to the
   measurement basis (git-verified against `cff0ea1a6`): C 15,114,508
   insns (0.07267 s est) → Rust 5,429,934 insns (0.02611 s est),
@@ -197,29 +239,33 @@ Runs on the candidate package; legs land here as they complete.
   aggregate win is concentrated in the sim-render class, the same
   caveat as snapshot 5 (the typical ordinary port is ~5% slower;
   seconds are lower-bound estimates at 208 MHz, CPI 1.0; hardware
-  wall-clock unmeasured). The 16 uncovered records (15 NV-line keeps
+  wall-clock unmeasured). The 15 uncovered records (14 NV-line keeps
   with no snapshot-basis row + 0x082de19c, edited after the snapshot)
-  are listed in `decomp/cwork/jv3/bench-placed-1.json`; a fresh
+  are listed in `decomp/cwork/jv3/bench-placed-2.json`; a fresh
   counting leg for them is owed and named here rather than silently
   substituted.
-- **Boot trace: FAIL — a newly placed record faults the boot.** The
-  package build's boot audit: custom 4,736,827 instructions, stop
-  reason `fault`, PC 0x0, vs stock 24,002,595 / budget / 0x4000920.
-  The MagicPairing harness leg passed before it (the build reached
-  the boot require). The MS-pattern boot rig
-  (`decomp/cwork/jv3/jv3_boot.py`: segment → fota repack → emulator)
-  reproduces the fault digit-exact and adds the diagnosis: first
-  fault at cycle 6,938,000 — "Read from unmapped address
-  0x1c20b608" at PC 0x081e4f22 — then flow reaches 0x0. JV2's proven
-  149 (150 minus 0x08210a60) boot clean, so the culprit is in the
-  41-record newly placed delta (39 with spans; the 2 spanless
-  alternates change no bytes and cannot be it). **Bisection running**
-  (revert-half boots on the rig); a convicted record is refused by
-  name with a standing placement refusal, the segment rebuilds, and
-  the boot re-runs — the JV2/MS discipline. The candidate package is
-  NOT built until the placed set boots.
+- **Boot trace: PASS on the final set, with the v6 profile
+  explained and pinned in the builder.** Story: the 190-record set
+  FAULTED the package build's boot audit (4,736,827 instructions,
+  `fault`, PC 0x0). The MS-pattern rig
+  (`decomp/cwork/jv3/jv3_boot.py`) reproduced it digit-exact;
+  bisection over the 41-record delta (boots H1–H6) convicted
+  **0x081cbf6c** alone (in-Rust faults; singleton revert boots
+  clean) — §3.4. With it refused, the candidate boot is:
+  **20,216,853 instructions / 50,000,001 cycles / budget / end PC
+  0x826934c**, exactly one fault event, identical to stock's own
+  (the unmapped read at 0x081e4f22 is stock's own event, present in
+  both traces). Delta vs stock: **−3,785,742 insns, 0 cycles**,
+  attributed by revert boot: reverting the 23 placed audio records
+  returns the trace to stock +80 insns (24,002,675), so the delta
+  is the audio class's measured instruction reduction on the boot
+  path (identical output per the per-record gates), and the boot
+  reaches its idle phase earlier (hence the different end PC).
+  The builder's boot acceptance now pins this profile for the v6
+  tag alongside v5's (JV3 tree only). Boot artefacts:
+  `decomp/cwork/jv3/boots/{full3,noaudio,stock-boot.json}`.
 - Presence, in-package harness (passed inside the failed build),
-  smoke flash, full bindiff: follow the boot fix.
+  smoke flash, full bindiff: follow the candidate build.
 
 ## 7. Phase 4 — publication
 
