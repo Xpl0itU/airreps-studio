@@ -202,9 +202,24 @@ Runs on the candidate package; legs land here as they complete.
   are listed in `decomp/cwork/jv3/bench-placed-1.json`; a fresh
   counting leg for them is owed and named here rather than silently
   substituted.
-- Presence, in-package harness, boot trace, smoke flash, full
-  bindiff: PENDING the candidate package (the builder's own legs run
-  inside the package build; the independent legs follow it).
+- **Boot trace: FAIL — a newly placed record faults the boot.** The
+  package build's boot audit: custom 4,736,827 instructions, stop
+  reason `fault`, PC 0x0, vs stock 24,002,595 / budget / 0x4000920.
+  The MagicPairing harness leg passed before it (the build reached
+  the boot require). The MS-pattern boot rig
+  (`decomp/cwork/jv3/jv3_boot.py`: segment → fota repack → emulator)
+  reproduces the fault digit-exact and adds the diagnosis: first
+  fault at cycle 6,938,000 — "Read from unmapped address
+  0x1c20b608" at PC 0x081e4f22 — then flow reaches 0x0. JV2's proven
+  149 (150 minus 0x08210a60) boot clean, so the culprit is in the
+  41-record newly placed delta (39 with spans; the 2 spanless
+  alternates change no bytes and cannot be it). **Bisection running**
+  (revert-half boots on the rig); a convicted record is refused by
+  name with a standing placement refusal, the segment rebuilds, and
+  the boot re-runs — the JV2/MS discipline. The candidate package is
+  NOT built until the placed set boots.
+- Presence, in-package harness (passed inside the failed build),
+  smoke flash, full bindiff: follow the boot fix.
 
 ## 7. Phase 4 — publication
 
