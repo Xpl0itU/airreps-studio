@@ -113,20 +113,17 @@ No stock work differs between the legs.
 
 ## Triple-check recounts (fresh, this daemon, ny_run c-before/rs-before)
 
-Controls: digit-exact (above). Population recounts, all agreeing
-digit-exact with the landed BEFORE figures so far:
-
-- 0x081cffcc 634686/1030 ✓ · 0x081d0134 215950/560 ✓ ·
-  0x081d1738 38/114 ✓ · 0x081d7d6e 103/309 ✓ ·
-  0x08202fd0 7007/1656 ✓
-
-RECOUNT STATUS: in progress at this checkpoint — the box is
-heavily contended (each record is minutes of daemon time; the
-controls run's second record alone took 1,307 s wall). Remaining
-recounts (rest of the 31 fully-checked) are queued in
-recount1.jsonl / recount2.jsonl in this directory and the CSV's
-recount/agree columns are filled as they land. 0x081e672c excluded
-per brief (harvested-state route, no formed cases).
+Controls: digit-exact (above). Population recounts: **all 31
+fully-checked records recount digit-exact against the landed
+BEFORE figures — 31/31 agree, 0 disagreements** (recount1.jsonl
+18, recount2.jsonl 7, recount2b.jsonl 6; the batch-2 run was
+killed once by a runtime restart at 7/13 and its remaining 6
+records were re-run as recount2b, all agreeing). Includes the
+NVB-basis record 0x081cc2ac (691277/2493 ✓) and 0x0834615c
+(215782/585 ✓). 0x081e672c excluded per brief (harvested-state
+route, no formed cases). The 70 mechanical rows carry no recount
+by design (class confirmation only); their class siblings in the
+fully-checked set recount exact at every sampled point.
 
 Note on basis differences that are **not** errors: mj-rows carry
 older RS figures for 0x082131d4 (3,919) and 0x08364062 (9,093)
@@ -161,6 +158,6 @@ sources reproduce them.
 
 - `verify-before.csv` — per-record table: address, class, verdict,
   mechanism, landed C/RS, recount C/RS, agree?.
-- `recount-controls.jsonl`, `recount1.jsonl`, `recount2.jsonl` —
-  fresh ny_run rows on this daemon.
+- `recount-controls.jsonl`, `recount1.jsonl`, `recount2.jsonl`,
+  `recount2b.jsonl` — fresh ny_run rows on this daemon.
 - `cap/` — IU capture JSONs for the recount legs.

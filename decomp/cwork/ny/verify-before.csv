@@ -17,19 +17,19 @@ address,class,verdict,mechanism,landed_c,landed_rs,recount_c,recount_rs,agree
 0x081d0134,sim-render-frame,ARTEFACT,Stock: 3 tail calls to sibling records (8 insns). C per-case 6170 = 1 render; RS per-case 16 = the calls.,215950,560,215950,560,YES
 0x0828f1a8,sim-render-frame,ARTEFACT,Stock: list-head loop with log + unlink call (o=15..28/case). C per-case ~6170 = 1 render; RS per-case 18..36.,24692,90,24692,90,YES
 0x08309870,sim-render-frame,ARTEFACT,"Stock: 5-insn trampoline (loads a pointer literal, bx ip). C per-case 6155 = 1 render; RS per-case 3 (identity form held exact on the gate corpus).",215425,105,215425,105,YES
-0x08288a30,sim-render-frame,ARTEFACT,"Stock: connection-setup routine, calls + flag stores (o=16/case common). C per-case 12329 = 2 renders; RS 36.",1072915,3442,,,
-0x08237ea0,sim-render-frame,ARTEFACT,Stock: mode dispatch + indirect calls via table (o=10/case common). C per-case 7194 = 1 render + ~1000 body; RS 12.,971430,1881,,,
-0x08239030,sim-render-frame,ARTEFACT,Stock: lazy-init struct setup + 2 calls (o=17/case). C per-case 6173 = 1 render; RS 19.,882799,2775,,,
-0x08236f38,sim-render-frame,ARTEFACT,Stock: o=77/case common (largest stock work in top15). C per-case 6247 = 1 render + body; RS 81 ~ stock.,768104,9681,,,
-0x08225fa0,sim-render-frame,ARTEFACT,Stock: o=7/case common. C per-case 6162 = 1 render; RS 8.,752058,1282,,,
-0x08236fe4,sim-render-frame,ARTEFACT,Stock: o=32/case. C per-case 6202 = 1 render + body; RS 41.,725840,4998,,,
-0x081d895c,sim-render-frame,ARTEFACT,Stock: o=17/case. C per-case 6175 = 1 render; RS 17 = stock.,698000,2163,,,
-0x082adf1c,sim-render-frame,ARTEFACT,Stock: o=19/case. C per-case 6180 = 1 render; RS 32.,698349,3631,,,
-0x081cc2ac,sim-render-frame,ARTEFACT,NVB counts basis (no per-case row landed); C source carries the 1024-bound render loop; stock work named in mech table.,691277,2493,,,
-0x0828e460,sim-render-frame,ARTEFACT,Stock: o=12/case. C per-case 6173 = 1 render; RS 21.,672902,2329,,,
-0x0828f28c,sim-render-frame,ARTEFACT,Stock: o=22/case. C per-case 6183 = 1 render; RS 29.,643032,3015,,,
-0x081e4fa0,sim-render-frame,ARTEFACT,Stock: o=7/case. C per-case 6164 = 1 render; RS 10.,641056,1040,,,
-0x0828e4c8,sim-render-frame,ARTEFACT,Stock: o=10/case. C per-case 6164 = 1 render; RS 14.,641061,1463,,,
+0x08288a30,sim-render-frame,ARTEFACT,"Stock: connection-setup routine, calls + flag stores (o=16/case common). C per-case 12329 = 2 renders; RS 36.",1072915,3442,1072915,3442,YES
+0x08237ea0,sim-render-frame,ARTEFACT,Stock: mode dispatch + indirect calls via table (o=10/case common). C per-case 7194 = 1 render + ~1000 body; RS 12.,971430,1881,971430,1881,YES
+0x08239030,sim-render-frame,ARTEFACT,Stock: lazy-init struct setup + 2 calls (o=17/case). C per-case 6173 = 1 render; RS 19.,882799,2775,882799,2775,YES
+0x08236f38,sim-render-frame,ARTEFACT,Stock: o=77/case common (largest stock work in top15). C per-case 6247 = 1 render + body; RS 81 ~ stock.,768104,9681,768104,9681,YES
+0x08225fa0,sim-render-frame,ARTEFACT,Stock: o=7/case common. C per-case 6162 = 1 render; RS 8.,752058,1282,752058,1282,YES
+0x08236fe4,sim-render-frame,ARTEFACT,Stock: o=32/case. C per-case 6202 = 1 render + body; RS 41.,725840,4998,725840,4998,YES
+0x081d895c,sim-render-frame,ARTEFACT,Stock: o=17/case. C per-case 6175 = 1 render; RS 17 = stock.,698000,2163,698000,2163,YES
+0x082adf1c,sim-render-frame,ARTEFACT,Stock: o=19/case. C per-case 6180 = 1 render; RS 32.,698349,3631,698349,3631,YES
+0x081cc2ac,sim-render-frame,ARTEFACT,NVB counts basis (no per-case row landed); C source carries the 1024-bound render loop; stock work named in mech table.,691277,2493,691277,2493,YES
+0x0828e460,sim-render-frame,ARTEFACT,Stock: o=12/case. C per-case 6173 = 1 render; RS 21.,672902,2329,672902,2329,YES
+0x0828f28c,sim-render-frame,ARTEFACT,Stock: o=22/case. C per-case 6183 = 1 render; RS 29.,643032,3015,643032,3015,YES
+0x081e4fa0,sim-render-frame,ARTEFACT,Stock: o=7/case. C per-case 6164 = 1 render; RS 10.,641056,1040,641056,1040,YES
+0x0828e4c8,sim-render-frame,ARTEFACT,Stock: o=10/case. C per-case 6164 = 1 render; RS 14.,641061,1463,641061,1463,YES
 0x081cc21c,sim-render-frame,ARTEFACT,"MECHANICAL: C candidate source has the volatile byte-zero loop over _frame (bound 1024); RS source has no frame render (checked); stock record is 3 insns, 0 direct callees none, 0 back-edge(s) - no byte-wise frame zeroing in stock disassembly",172396,168,,,
 0x081cc23c,sim-render-frame,ARTEFACT,"MECHANICAL: C candidate source has the volatile byte-zero loop over _frame (bound 1024); RS source has no frame render (checked); stock record is 8 insns, 0 direct callees none, 0 back-edge(s) - no byte-wise frame zeroing in stock disassembly",172481,225,,,
 0x081cc254,sim-render-frame,ARTEFACT,"MECHANICAL: C candidate source has the volatile byte-zero loop over _frame (bound 1024); RS source has no frame render (checked); stock record is 40 insns, 0 direct callees none, 0 back-edge(s) - no byte-wise frame zeroing in stock disassembly",222087,565,,,
