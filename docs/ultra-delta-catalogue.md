@@ -1992,3 +1992,112 @@ setting map and upstream's additions, and `race.ts`, `fota.ts`,
 `firmwareVerify.ts` and `customFirmware.ts` are untouched by this batch.
 The reuse review for this batch is recorded with the sync state
 (reuse-review-2026-12-29-v253.md).
+
+## 22. Addendum (2026-12-30): no new firmware packages — Studio v2.6.0–v2.7.0
+
+Upstream 513bd1dd (14 commits, 19f50f03..513bd1dd). 79 files, +1,630/−396
+upstream (+1,641/−398 as merged, the difference being the fork-union
+resolutions below). NO new firmware packages: `public/firmware/` is
+untouched and no `.bin` file changes anywhere in the batch, so there is
+nothing new to byte-verify and no new PORT candidates. The one catalogue
+entry whose status changes was already bundled and hashed in §-earlier
+rounds. The batch, per delta:
+
+- **Pro 2 V5.2 TB (S505) iCloud Connect graduates** (52e07fb2): the
+  `s505-505.190-icloud-tester` entry (sha256 7d50a27f…, right d2c859209…)
+  is finished since 2026-12-30 — all five real pairs run it (#65). Same
+  bundled files, same hashes; the entry drops `experimental`/`tester`
+  for the new `onlyFrom: ["31.6.505.190"]` form (a finished build that
+  has only ever gone on top of one version), the advisory is renamed
+  `testerRoughStart` → `roughStart`, and the id stays because owners'
+  browsers remember it. Host-side, `models.ts` generalises the tester
+  machinery: `startVersions` / `runsStartVersion` / `limitedBuildForSha`
+  cover both `tester` and `onlyFrom` builds, and the recommendation
+  gains a `chosen` state (a finished iCloud build is not traded away for
+  the catalogue pick). CATALOGUE-ONLY status change; no package delta,
+  .CUSTOM unchanged.
+- **iPhone check + Apple mode for the Pro 2 V5.2 TB on 505.190**
+  (a6ab4156, 78bc876d, 513bd1dd parts): the identity check now applies
+  to S505 units running 505.190 (both spellings, `31.6.505.190` /
+  `310.6.505.190`; the version number also keeps out the S52 board
+  listed under the same model). One real pair proved the switch: Apple
+  mode on for both buds, two iPhones showed model and serial without
+  re-pairing (#65). That firmware sends built-in defaults for missing
+  records and truncates over-long ones, so only the switch itself is
+  needed; S505 keeps no partner version in `0xFC06`, so the repair gate
+  is single-bud there. MERGE NOTE (fork union): upstream renamed the
+  hint gate to `appleModeWorthAHint` (unasked hints only where Apple
+  mode hides features: S865/S705) and refactored `IdentityRules` from
+  the fork's `fillsGaps` boolean to a `needed` set. The merged tree
+  keeps both: `repairFirmwareOk` gains upstream's S505 early return on
+  top of the fork's ULTRA-or-.CUSTOM repairable checks, `IdentityRules`
+  carries `needed` AND the fork's `fillsGaps` (identical semantics:
+  `needed` is {mode, serial, model} exactly when `fillsGaps` is true;
+  .CUSTOM stays `fillsGaps: false` — it loads records with the stock
+  code), and `canRepairAppleModeOn` survives as the fork's name for
+  `appleModeWorthAHint`. Three files conflicted
+  (`appleModeBuilds.ts`, `iphoneIdentity.ts`, `iphoneIdentity.test.ts`)
+  and were resolved as these unions by hand.
+- **Test versions that start switched off lead to their settings**
+  (ee112a2a): ULTRA v1.9.0 and v1.8 Test 12 (both already catalogued,
+  §19/§20) change nothing until the owner sets something in the
+  Advanced Lab; one owner took v1.9.0, found no difference and went
+  back (AR-KEDRE6). The receipt and firmware page now say so and open
+  the Lab (`TestSetup.tsx`, gated on the nod / two-devices test-build
+  recognisers). Host UX only; no firmware delta. The same commit adds
+  the hiss note to the v1.8.0/v1.9.0 build notes and help: some owners
+  hear a faint hiss or short chirps in a quiet room while nothing
+  plays, one of them on official firmware too; the DSP part is the
+  same in every version, so another version most likely won't change
+  it (#12) — upstream softened that wording again in 513bd1dd. NOTED
+  for our DSP track: consistent with our own finding that DSP0 is
+  byte-identical across stock/ULTRA versions on S865; the hiss is not
+  a per-version DSP delta and there is nothing to port.
+- **"Build on the original sound" for Huilian** (081a086a, plus the
+  8261f7f0 and 513bd1dd sound fixes): a Studio curve no longer silently
+  replaces the maker's own tuning. The maker's standard sound is the
+  first list in the partition EQ2P, in the same kind of file as the
+  owner's curve, readable with `C0 83` from the running firmware
+  (owner-found, #141); Studio now draws the sum of both with the bands
+  the earbuds have and keeps the maker's level or goes below it.
+  Read-only; an unexpected value leaves everything as before; not yet
+  tested on a real pair. The companion fixes: some Huilian firmware
+  answers 1 to every stored curve even on success, so a save is now
+  verified by re-reading (up to 3 tries) and reported as unverifiable
+  rather than refused when nothing comes back (8261f7f0); a curve sets
+  the quieter level first and never trusts an unconfirmed level
+  (513bd1dd). NOTED-ONLY for our tracks: Huilian protocol, not
+  TigerBuilder/Airoha — no RACE/NVKEY consequence for TB. The reusable
+  pattern is generic and worth remembering: read the device's own
+  baseline before layering a user curve on top, and verify a store by
+  re-reading it, not by trusting the store's answer code. Our TB EQ
+  path already reads live coefficients back (`peqDecode`), so no code
+  was folded in.
+- **Reports ask which earbuds did not connect** (17e22992): the model
+  question is now required for failed-connection reports, and "not in
+  this list" / "I'm not sure" are answers that offer a shop-name line.
+  Host/reporting only. NOTED for the double-connection track: future
+  failed-connection reports upstream will carry a model, which makes
+  them usable evidence; nothing to fold in.
+- **Test-pattern deltas** (fed6df23, 50ff7aa4, 382493fc): the e2e word
+  test hunts hyphen-less word breaks in all seven languages and waits
+  for a late-arriving language; the S505 demo now ships with Apple
+  mode off, as every real pair does (`src/lib/demo/airoha.ts`) — the
+  demo-fidelity rule we also hold for the virtual device: the demo
+  must match the real pair's default state, not the convenient one.
+  Folded in by the merge itself.
+- **CodeRabbit review fixes** (78bc876d for v2.6.0, 513bd1dd for
+  v2.7.0): the small correctness/wording fixes listed inside each
+  commit (identity texts per record-source, S505 truncation instead of
+  replacement, one readable file sufficing to believe a refused save,
+  Huilian level ordering, hiss wording, required-model label). Merged
+  normally.
+- **Version chores** (947f6c4f v2.6.0, 07718114 v2.7.0) and the pr-140
+  merge (a5b19479): no content beyond the above.
+
+Fork-feature unions verified in the merged tree: `src/i18n/de.ts`
+keeps the fork's German `lab.*` keys (204 `lab.` matches, as in §21);
+`models.ts` keeps the manifest-driven custom-build wiring; `race.ts`,
+`fota.ts` and `firmwareVerify.ts` are untouched by this batch (zero
+diff vs the fork parent). The reuse review for this batch is recorded
+with the sync state (reuse-review-2026-12-30-v270.md).
