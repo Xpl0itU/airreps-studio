@@ -102,7 +102,7 @@ Usage:
               segment build's --rust-ports path, Task JC2/JU)
               and record the placed set in the manifest's
               per-model rustPorts block. The 865 package built
-              with this flag is the v5 generation. Without it the
+              with this flag is the v6 generation (JV3 tree). Without it the
               build is byte-identical to the v4 generation's.
 """
 import argparse
@@ -127,7 +127,7 @@ import nvdm_assemble as nv  # noqa: E402
 import rofs_build as rb  # noqa: E402
 import unpack_tb  # noqa: E402
 
-TAG_SUFFIX = ".CUSTOM.v5"
+TAG_SUFFIX = ".CUSTOM.v6"
 CHIP = "AB1571AM_Earbuds"
 STATUS_LINE = "Emulator-verified — not tested on real hardware."
 
@@ -149,7 +149,7 @@ MODELS = {
         "model_name": "S865",
         "model_id": "pro3-v7-tb",
         "entry_id": "s865-865.10-custom",
-        "tag_suffix": ".CUSTOM.v5",
+        "tag_suffix": ".CUSTOM.v6",
         "nvdm_records": 320,
     },
     "705": {
@@ -634,9 +634,33 @@ def build_model(model, out_dir, work_dir, do_boot, rust_ports=False,
                     f"stock and is neither ours nor adopted")
     require(n_adopted == len(adopted_hashes),
             "not every adopted chime is in the packaged ROFS")
-    audit["rofsFiles"] = len(packaged_inv)
-    audit["rofsOurFiles"] = n_ours
-    audit["rofsAdoptedFiles"] = n_adopted
+    # Manifest counts follow the shipped-ROFS parse convention
+    # (NS audit, NW runner): distinct files by name, classified by
+    # content with stock-equality winning ties, then equality with
+    # the adoption source package's entry of the same name, else
+    # ours. (The inventory count above is entry records: ui.lz4
+    # ships under two rids with identical content, 35 records over
+    # 34 distinct files; the provenance-set count above reads 28
+    # adopted / 3 ours because it cannot see the tables' ULTRA
+    # equality or the stock-identical adopted files.)
+    ultra_raw = fp.unpack(
+        (CORPUS / prov["adopted_from"]["package"]).read_bytes(),
+        kv, bounds)
+    ultra_contents = {name.decode(): content
+                      for _entry, content in
+                      rb.rofs_entries(ultra_raw[bounds[3]:bounds[4]])
+                      for _rid, name in [rb.entry_key(_entry)]}
+    cnt_stock = cnt_adopted = cnt_ours = 0
+    for name, data in contents.items():
+        if name in stock_contents and data == stock_contents[name]:
+            cnt_stock += 1
+        elif name in ultra_contents and data == ultra_contents[name]:
+            cnt_adopted += 1
+        else:
+            cnt_ours += 1
+    audit["rofsFiles"] = len(contents)
+    audit["rofsOurFiles"] = cnt_ours
+    audit["rofsAdoptedFiles"] = cnt_adopted
     audit["rofsAdoptionSource"] = prov["adopted_from"]["package"]
 
     # Functional proof 1: the harness battery on the module this
@@ -823,7 +847,7 @@ def main():
                     help="S865 only: place the ledger's "
                          "Rust-sourced records into the segment "
                          "and record them in the manifest "
-                         "(the v5 generation)")
+                         "(the v6 generation)")
     args = ap.parse_args()
     models = ["865", "705", "605"] if args.model == "all" \
         else [args.model]
