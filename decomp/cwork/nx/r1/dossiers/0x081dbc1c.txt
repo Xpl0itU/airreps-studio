@@ -1,0 +1,33 @@
+# 0x081dbc1c stock size=74 census_conf=confirmed calls=['0x81db890', '0x8308fc0'] caller_count=1
+BLOCKS 5: 0x81dbc1c-0x81dbc32 0x81dbc32-0x81dbc42 0x81dbc42-0x81dbc50 0x81dbc50-0x81dbc5e 0x81dbc5e-0x81dbc66
+ENTRY_LIVEIN_R4_R11_LINEARSCAN: none
+RAM_COPY_TRIPLES_COVERING: none
+0x081dbc1c: push     {r3, r4, r5, lr}
+0x081dbc1e: ldr      r4, [pc, #0x48]
+0x081dbc20: ldr      r2, [r4]
+0x081dbc22: ldr      r3, [r2, #4]
+0x081dbc24: movs     r1, #0
+0x081dbc26: orr      r3, r3, #0x160000
+0x081dbc2a: mov      r0, r1
+0x081dbc2c: str      r3, [r2, #4]
+0x081dbc2e: bl       #0x81db890
+0x081dbc32: ldr      r3, [r4]
+0x081dbc34: ldr      r5, [r3, #0x74]
+0x081dbc36: orr      r2, r5, #0x2000
+0x081dbc3a: str      r2, [r3, #0x74]
+0x081dbc3c: movs     r0, #0x32
+0x081dbc3e: bl       #0x8308fc0
+0x081dbc42: ldr      r3, [r4]
+0x081dbc44: orr      r2, r5, #0x3000
+0x081dbc48: str      r2, [r3, #0x74]
+0x081dbc4a: movs     r0, #0x41
+0x081dbc4c: bl       #0x8308fc0
+0x081dbc50: ldr      r3, [r4]
+0x081dbc52: orr      r5, r5, #0x3100
+0x081dbc56: str      r5, [r3, #0x74]
+0x081dbc58: movs     r0, #5
+0x081dbc5a: bl       #0x8308fc0
+0x081dbc5e: ldr      r3, [r4]
+0x081dbc60: ldr      r2, [pc, #8]
+0x081dbc62: str      r2, [r3, #0x70]
+0x081dbc64: pop      {r3, r4, r5, pc}

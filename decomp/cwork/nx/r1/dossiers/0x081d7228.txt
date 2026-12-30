@@ -1,0 +1,19 @@
+# 0x081d7228 stock size=40 census_conf=confirmed calls=[] caller_count=1
+BLOCKS 3: 0x81d7228-0x81d722e 0x81d722e-0x81d724a 0x81d724a-0x81d7250
+ENTRY_LIVEIN_R4_R11_LINEARSCAN: none
+RAM_COPY_TRIPLES_COVERING: none
+0x081d7228: cmp.w    r0, #0x1000
+0x081d722c: bhi      #0x81d724a
+0x081d722e: ldr      r3, [pc, #0x20]
+0x081d7230: ldr      r2, [r3]
+0x081d7232: ldr      r3, [r2, #0xc]
+0x081d7234: bic      r3, r3, #0xff00000
+0x081d7238: bic      r3, r3, #0xf0000
+0x081d723c: str      r3, [r2, #0xc]
+0x081d723e: ldr      r3, [r2, #0xc]
+0x081d7240: orr.w    r0, r3, r0, lsl #16
+0x081d7244: str      r0, [r2, #0xc]
+0x081d7246: movs     r0, #0
+0x081d7248: bx       lr
+0x081d724a: mvn      r0, #1
+0x081d724e: bx       lr
