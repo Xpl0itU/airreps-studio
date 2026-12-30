@@ -7,14 +7,18 @@ Publication: **HELD for Task NX clearance** (maintainer gate change,
 
 ## 0. NX PICKUP BLOCK (candidate state for the deep-validation programme)
 
-- v6 candidate package: **NOT YET BUILT** (Phase 2 pending the final
-  placed set). Sha256 + size land here the moment the candidate exists.
-- Final placed-set list: pending (build #1 placed set:
-  `decomp/cwork/jv3/placed-set-1.json`, 190 records; superseded by the
-  post-sweep build).
-- Residue census: pending (build #1: 476 refused of 666 — 292
-  contained-entry guard, 168 guard-A/B displacement, 16 object audit;
-  the z/s sweep over that list is running).
+- v6 candidate package: **BUILDING** from the build-#1 placed set
+  (log `decomp/cwork/jv3/package-build-1.log`). Sha256 + size land
+  here the moment the candidate exists.
+- Final placed-set list: `decomp/cwork/jv3/placed-set-1.json`
+  (**190 records**; the segment build's report is
+  `decomp/cwork/jv3/on-report-1.json`, segment sha256 `ae8b9ecc…`).
+- Residue census: **476 refused of 666** — 292 contained-entry guard,
+  168 guard-A/B displacement, 16 object audit (§3.2). Every refused
+  record is named with its mechanism in the build report's
+  `rust_ports.refused` list.
+- Open blocker for the parent: the NR fix is NOT in this candidate
+  (§5, measured build-path blocker).
 
 ## 1. Pool reconciliation (settled, re-derived from the ledger)
 
@@ -120,7 +124,27 @@ Per-compile timeout 300 s and incremental output after the first run
 starved under box contention (one 3 KB file held a rustc for over an
 hour at ~3% CPU share while Task NX's worktrees compile in parallel).
 
-Sweep results: PENDING.
+Sweep outcome: **starved, not completed.** The first run processed
+~300 of 476 records in memory (results lost when the run was killed
+— the original script held them in memory; JV3's adaptation writes
+incrementally, but by then the box load had reached 13+ on 1.5 cores
+under Task NX's parallel compiles and individual rustc invocations
+ran for over an hour at ~2–3% CPU share, one leaving a zombie child).
+The sweep was stopped and build #1's placed set stands as the
+candidate set: the sweep is a placement maximiser, not a gate, and
+every record it might have admitted remains refused **by name** with
+its build-#1 mechanism in the census. Re-running the sweep on a quiet
+box is the named route to a larger placed set in a future generation;
+it does not block NX (NX validates the placed set as built).
+
+Placed split by landing programme (proof-text classification over
+the ledger; the two small lines' keeps mostly cite their own task
+names and fold into the original-pool row): original pool (JV2's
+480, incl. the NE handover and NB-line keeps) **151 placed of 480**;
+NC audio **23 of 82** identified (86 landed, 4 proofs cite no NC
+marker); NV overnight **15 of 100**. JV2 carry-over: 149 of JV2's
+150 placed records are placed again; the one loss is 0x08210a60
+(§3.2).
 
 ## 4. MagicPairing module
 
@@ -161,7 +185,26 @@ candidate.** Evidence:
 
 ## 6. Phase 3 — acceptance suite
 
-PENDING (runs on the candidate package).
+Runs on the candidate package; legs land here as they complete.
+
+- **Confinement (segment level)**: PASS — build #1 report: 23,429
+  diff bytes vs stock, 0 outside the 204 declared change-set regions.
+- **Placed-set benchmarks (MZ basis)**: 174 of the 190 placed records
+  carry snapshot-5 counting rows with sources byte-identical to the
+  measurement basis (git-verified against `cff0ea1a6`): C 15,114,508
+  insns (0.07267 s est) → Rust 5,429,934 insns (0.02611 s est),
+  **−0.04656 s (−64.07%)**, corpus ratio 0.3593, median 1.0541 — the
+  aggregate win is concentrated in the sim-render class, the same
+  caveat as snapshot 5 (the typical ordinary port is ~5% slower;
+  seconds are lower-bound estimates at 208 MHz, CPI 1.0; hardware
+  wall-clock unmeasured). The 16 uncovered records (15 NV-line keeps
+  with no snapshot-basis row + 0x082de19c, edited after the snapshot)
+  are listed in `decomp/cwork/jv3/bench-placed-1.json`; a fresh
+  counting leg for them is owed and named here rather than silently
+  substituted.
+- Presence, in-package harness, boot trace, smoke flash, full
+  bindiff: PENDING the candidate package (the builder's own legs run
+  inside the package build; the independent legs follow it).
 
 ## 7. Phase 4 — publication
 

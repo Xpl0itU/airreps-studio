@@ -1,0 +1,15 @@
+{
+ "pool": {
+  "original pool": 480,
+  "NC audio": 82,
+  "NV overnight": 100,
+  "NB lines": 1,
+  "NE handover": 3
+ },
+ "placed": {
+  "NC audio": 23,
+  "original pool": 151,
+  "NV overnight": 15,
+  "NE handover": 1
+ }
+}
