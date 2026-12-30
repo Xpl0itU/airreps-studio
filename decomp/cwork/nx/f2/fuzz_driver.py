@@ -340,12 +340,48 @@ def spec_jsonable(spec):
 
 
 def run_mutated(ctx, seed, spec, case_id):
-    regs, image, pokes = ctx.materialize(
-        seed,
-        overrides_extra=spec.get("overrides_extra"),
-        image_ops=spec.get("image_ops", ()),
-        reg_extra=spec.get("reg_extra"),
-        pokes_extra=spec.get("pokes_extra"))
+    if not spec.get("overrides_extra"):
+        # Fast path: seeds are fixed per record, so the base
+        # materialisation is cached once and copied; the
+        # mutation applies on the copy.
+        cache = getattr(ctx, "_seed_cache", None)
+        if cache is None:
+            cache = ctx._seed_cache = {}
+        key = id(seed)
+        if key not in cache:
+            cache[key] = ctx.materialize(seed)
+        regs0, image0, pokes0 = cache[key]
+        regs = list(regs0)
+        image = bytearray(image0)
+        pokes = dict(pokes0)
+        if spec.get("pokes_extra"):
+            pokes.update(spec["pokes_extra"])
+        if spec.get("reg_extra"):
+            for k, v in spec["reg_extra"].items():
+                regs[k] = v
+        for op in spec.get("image_ops", ()):
+            kind = op["kind"]
+            if kind == "byte":
+                image[op["off"]] = op["val"] & 0xFF
+            elif kind == "fill":
+                for i in range(op["len"]):
+                    image[op["off"] + i] = op["pattern"](i)
+            elif kind == "word":
+                image[op["off"]:op["off"] + 4] = \
+                    (op["val"] & 0xFFFFFFFF).to_bytes(4, "little")
+            elif kind == "swap":
+                a, b = op["a"], op["b"]
+                wa = bytes(image[a:a + 4])
+                image[a:a + 4] = image[b:b + 4]
+                image[b:b + 4] = wa
+        regs, image, pokes = regs, bytes(image), pokes
+    else:
+        regs, image, pokes = ctx.materialize(
+            seed,
+            overrides_extra=spec.get("overrides_extra"),
+            image_ops=spec.get("image_ops", ()),
+            reg_extra=spec.get("reg_extra"),
+            pokes_extra=spec.get("pokes_extra"))
     sc, dc = fd.run_pair(ctx.orig, ctx.c_bytes, ctx.addr, regs,
                          image, pokes, case_id)
     sr, dr = fd.run_pair(ctx.orig, ctx.r_bytes, ctx.addr, regs,

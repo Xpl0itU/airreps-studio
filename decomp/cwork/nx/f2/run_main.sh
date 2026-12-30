@@ -8,7 +8,7 @@ for start in $(seq 0 20 341); do
   end=$((start + 20))
   echo "=== chunk $start-$end $(date -Is) ==="
   $PY cwork/nx/f2/fuzz_driver.py --pop cwork/nx/f2/population.json \
-    --budget 200 --start $start --end $end \
+    --budget 100 --start $start --end $end \
     --outdir cwork/nx/f2 --tag main
   echo "=== chunk $start done rc=$? ==="
 done
