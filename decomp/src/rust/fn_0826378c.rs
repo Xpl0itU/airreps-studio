@@ -21,6 +21,7 @@
 
 extern "C" {
     fn ext_082630c0(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08263764(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
@@ -51,7 +52,10 @@ pub extern "C" fn fn_0826378c(_unused0: u32, value: u32, mode: u32, gate: u32) -
     let mut result = unsafe { ext_08309260(0x08338C18, 0x060C004C, 5, value) };
     if mode == 1 {
         if value == 0x40 {
-            let _ = read_u8(FLAG_LO);
+            let flag = read_u8(FLAG_LO) as u32;
+            if flag == 1 {
+                return unsafe { ext_08263764(result, 0x060C004C, 5, flag) };
+            }
         }
         return result;
     }

@@ -20,16 +20,17 @@
 // the address in its name.
 extern "C" {
     fn ext_081fc2e4(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08282cb4(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
 pub extern "C" fn pack_two_fields_word__0828662c(
     a0: u32,
     a1: u32,
-    _a2: u32,
+    a2: u32,
     _a3: u32,
 ) -> u32 {
     let packed = ((0x00FF_FF00 & (a0 << 8)) | a1) | 0x2C00_0000;
     unsafe { ext_081fc2e4(0x0830F7BF, 0x06039CD1, 4, a0) };
-    packed
+    unsafe { ext_08282cb4(packed, a0, a2, 0x08286315) }
 }

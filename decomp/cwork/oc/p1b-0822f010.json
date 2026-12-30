@@ -1,0 +1,32 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x0822f010",
+   "corpora": {
+    "a": {
+     "cases": 55,
+     "comparable": 55,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 129,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "record": {
+    "size": 90,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0822f010.c",
+    "rs_src": "src/rust/fn_0822f010.rs",
+    "rs_symbol": "fn_0822f010"
+   },
+   "comparable_total": 184,
+   "verdict": "IDENTICAL",
+   "secs": 93.1
+  }
+ ]
+}

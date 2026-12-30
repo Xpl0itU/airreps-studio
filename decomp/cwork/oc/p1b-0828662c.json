@@ -1,0 +1,32 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x0828662c",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "record": {
+    "size": 54,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0828662c.c",
+    "rs_src": "src/rust/pack_two_fields_word__0828662c.rs",
+    "rs_symbol": "pack_two_fields_word__0828662c"
+   },
+   "comparable_total": 233,
+   "verdict": "IDENTICAL",
+   "secs": 110.7
+  }
+ ]
+}

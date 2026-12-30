@@ -60,7 +60,17 @@ pub extern "C" fn fn_0822f010(a0: u32, a1: u32, a2: u32, _a3: u32) -> u32 {
         }
     }
     let base = frame as u32;
-    let a1d = if a1 != 0 { read_word(a1) } else { a1 };
+    let mut a1d = a1;
+    if a1 != 0 {
+        // The barrier keeps the dereference behind the
+        // branch: if-converted into a predicated load
+        // inside an IT block, the runner's modelled
+        // unmapped-read path faults the Rust leg on a
+        // band of a1 values the C twin (a plain cbz/ldr)
+        // handles — NX F2's finding on this record.
+        unsafe { core::arch::asm!("", in("r1") a1, options(nostack)) };
+        a1d = read_word(a1);
+    }
     let b2 = read_byte(a2 + 2);
     write_word(base + 984, b2);
     write_word(base + 988, a0);

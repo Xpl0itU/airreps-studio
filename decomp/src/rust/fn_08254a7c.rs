@@ -28,6 +28,7 @@ use shared::write_halfword;
 // the address in its name.
 extern "C" {
     fn ext_0824079c(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309e10(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309830(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
@@ -36,9 +37,13 @@ extern "C" {
 pub extern "C" fn fn_08254a7c(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
     let v = unsafe { ext_08309830(2, a1, a2, a3) };
     if v == 0 {
-        return 0x08339008;
+        return unsafe { ext_08309e10(0x08339008, 0x060AFBDD, 0, 0) };
     }
     write_halfword(v, a0 as u16);
     unsafe { ext_0824079c(0, 3, 2, 0xFFFF) };
-    unsafe { ext_08309260(0x08339008, 0x060AFB99, 2, a0) }
+    let logged = unsafe { ext_08309260(0x08339008, 0x060AFB99, 2, a0) };
+    // Stock calls the 0x08309260 veneer with a plain bl;
+    // the barrier keeps the compiled form a call, not a
+    // sibcall into the veneer.
+    core::hint::black_box(logged)
 }

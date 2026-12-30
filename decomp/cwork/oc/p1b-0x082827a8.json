@@ -1,0 +1,57 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x082827a8",
+   "corpora": {
+    "a": {
+     "cases": 79,
+     "comparable": 79,
+     "divergent": 1,
+     "joint_fail": 78
+    },
+    "b": {
+     "cases": 136,
+     "comparable": 95,
+     "divergent": 1,
+     "joint_fail": 6
+    }
+   },
+   "record": {
+    "size": 90,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082827a8.c",
+    "rs_src": "src/rust/checked_end_pointer__082827a8.rs",
+    "rs_symbol": "checked_end_pointer__082827a8"
+   },
+   "comparable_total": 174,
+   "verdict": "DIVERGENT",
+   "divergent_cases": [
+    {
+     "corpus": "a",
+     "case": "arg1=0x2",
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "r0 differs"
+    },
+    {
+     "corpus": "b",
+     "case": "b-gradptr-a1-4",
+     "reg": [
+      1,
+      4
+     ],
+     "n_overrides": 0,
+     "n_pokes": 1024,
+     "image_fill": "pos",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    }
+   ],
+   "secs": 111.8
+  }
+ ]
+}

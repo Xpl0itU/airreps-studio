@@ -12,6 +12,7 @@
 #![no_std]
 
 extern "C" {
+    fn ext_08244bec(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08244c20(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08244e84(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08244f34(_: u32, _: u32, _: u32, _: u32) -> u32;
@@ -36,6 +37,6 @@ pub extern "C" fn fn_08245604(record: u32, word1: u32, word2: u32, word3: u32) -
             core::ptr::read_volatile(record as *const u8) as u32,
         );
         ext_08244c20(0, 1, word1, 0);
+        ext_08244bec(0, 1, word1, 0)
     }
-    0
 }
