@@ -327,8 +327,16 @@ def diff_ranges(a, b):
 # while packaging and the audits stay in this builder (the
 # combination Task NA proved reproduces the v5 package byte-exact).
 # A future package build records its own generation commit here.
+# JV3 (2026-12-30): the pin below is the v6 generation — the
+# candidate-landing commit on branch jv3 (RESULTS-JV3); it
+# supersedes the v5 pin 743bb2bd00ddf6de4e82c37adcdae032aed93e55
+# (Programme JV2), which remains the generation of record for the
+# shipped v5 package in git history and RESULTS-JV2. The v6
+# candidate is BUILT-BUT-UNPUBLISHED pending Task NX clearance;
+# the pin is set now so the branch --check witness reproduces the
+# candidate from its recorded generation.
 GENERATION_TREES = {
-    "865": "743bb2bd00ddf6de4e82c37adcdae032aed93e55",
+    "865": "90e581575a8f28a82cc87917f9db9d463ac20c71",
 }
 
 
