@@ -1,9 +1,13 @@
 # RESULTS-JV3 — Programme JV3: integrate all Rust ports into the custom image (.CUSTOM v6, S865)
 
-Status: **IN PROGRESS** (draft state; updated at every checkpoint).
-Publication: **HELD for Task NX clearance** (maintainer gate change,
-2026-12-30 06:31). Nothing in this file is a published package until
-§7 records the publish commit.
+Status: **CLOSED — candidate BUILT-BUT-UNPUBLISHED; Task NX gate
+verdict NO-GO (2026-12-30, `decomp/cwork/RESULTS-NX.md` on main,
+63dda2cd1).** The candidate as built must NOT publish: 76 of its
+189 placed records are NX-convicted (§7). The clearance path is
+Task OC (fix programme), then a rebuilt candidate re-gated by NX.
+Publication was held for Task NX clearance throughout (maintainer
+gate change, 2026-12-30 06:31; safety reinforcement 11:17 — any
+NX-convicted record comes out, no exceptions).
 
 ## 0. NX PICKUP BLOCK (candidate state for the deep-validation programme)
 
@@ -24,7 +28,18 @@ Publication: **HELD for Task NX clearance** (maintainer gate change,
   refusal (the boot convict, §3.4). Every refused record is named
   with its mechanism in the build report's `rust_ports.refused` list.
 - Open blocker for the parent: the NR fix is NOT in this candidate
-  (§5, measured build-path blocker).
+  (§5, measured build-path blocker). **NX confirmed this finding**
+  and coordinates its integration route via Tasks OC/OA.
+- **NX GATE VERDICT: NO-GO.** Record level: **76 of the 189 placed
+  records convicted** (64 of JV2's 150 carried over, 12 of JV3's 40
+  newly placed) — demonstrated divergences from stock, dominant
+  class = exit tail calls rendered as plain returns in the C twins,
+  inherited faithfully by the ports (F1: 75,374 comparable fuzz
+  cases, 0 RS-vs-C divergences; the divergence is C+Rust vs stock).
+  Package legs PASS (S2: 20/20 boots on the pinned v6 profile,
+  install-over stock→v6 and v5→v6 PASS, in-situ diff clean,
+  0x08210a60 revert verified). 0x081cbf6c stays excluded — NX did
+  not clear it either. This candidate does not publish; see §7.
 
 ## 1. Pool reconciliation (settled, re-derived from the ledger)
 
@@ -330,8 +345,27 @@ That is a branch-manifest artefact, not a package mismatch.
 Remedy, applied and committed on the branch: the manifest is
 merged into its publication form (main's three-model manifest
 with the S865 entry replaced by the v6 entry; S705 v3 and S605
-v2 entries and packages untouched) and the full --check is
-re-run against it (run 4) before this programme closes. Publication —
+v2 entries and packages untouched; commit 59374d2bd). Witness
+runs 4 and 5 against the merged manifest were both killed by VM
+restarts mid-run (logs survive, empty — the builder prints at
+completion); run 5 was stopped for good when the NX verdict
+landed. **The branch's full all-model "check OK" line was
+therefore never obtained** — what stands proven is run 3's S865
+leg (the only leg JV3 changes) plus all three models' build
+audits passing in that run; the S705/S605 entries in the merged
+manifest are byte-identical to main's, whose witness is NK's CI
+run 52611390423. A rebuilt candidate under Task OC needs its own
+witness run regardless.
+**NX GATE (final, 2026-12-30): NO-GO.** Publication of this
+candidate is cancelled, not merely held: 76 of 189 placed
+records convicted at record level (§0), package legs green.
+Per the maintainer's safety reinforcement (2026-12-30 11:17),
+no convicted record ships on the acceptance suite's say-so.
+Clearance path = Task OC: repair the runner's tail-call blind
+spot, fix the convicted C twins + ports, re-gate, rebuild the
+candidate, NX legs again. The placed set as it would publish
+after OC is exactly the NX-cleared set, by construction of that
+programme — JV3's candidate is NOT that set. Publication —
 landing the candidate on main with the pin, the models.ts entry
 and the site build — happens only when NX has cleared (i) every
 record in the final placed set (189) and (ii) the candidate
@@ -351,4 +385,14 @@ rustPorts block.
    emulator-verified only, never hardware-tested; rollback is the
    stock .10 package (`47e72be0…`) via the same flasher; post-commit
    boot-failure fallback remains undocumented. The flash stays the
-   maintainer's separate call.
+   maintainer's separate call. (Moot for this candidate — NX NO-GO;
+   restated for the OC-rebuilt successor.)
+3. **Handover to Task OA** (size-refused residue, rebuild route):
+   JV3's final refused list — **477 records, each named with its
+   mechanism** in `decomp/cwork/jv3/on-report-2.json`
+   (`rust_ports.refused`: 292 contained-entry / 168 guard-A/B
+   displacement / 16 object audit / 1 standing boot-conviction
+   refusal) — is OA's input. JV3's placed set stands as built;
+   OA rescues reach a build only after NX validation, coordinated
+   by the parent. JV3's final placed list of record:
+   `decomp/cwork/jv3/placed-set-2.json` (189 records).
