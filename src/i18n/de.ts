@@ -676,10 +676,10 @@ export const DE: Dictionary = {
     "Studio prüft nur, ob die Seriennummern und die Build-Nummer da sind und wie lang sie sind. Es zeigt sie hier nicht an, versteckt sie in der Paketkonsole und schreibt sie nie in einen Bericht.",
   "identity.check.okTitle": "Die Kopfhörer sagen dem iPhone alles, was es braucht",
   "identity.check.okBody":
-    "Alle acht Einträge sind auf beiden Kopfhörern gespeichert und der Apple-Modus ist an. Das iPhone sollte also Modell und Seriennummer anzeigen.",
+    "Alles, was das iPhone braucht, ist auf beiden Kopfhörern gespeichert, und der Apple-Modus ist an. Es sollte also Modell und Seriennummer anzeigen.",
   "identity.check.okGapsTitle": "Das iPhone sollte Modell und Seriennummer kriegen",
   "identity.check.okGapsBody":
-    "Alles, was diese ULTRA-Version braucht, ist gespeichert, und der Apple-Modus ist an. Fehlt ein anderer Eintrag oder ist er zu lang, schicken die Kopfhörer einfach einen Standardwert.",
+    "Alles, was diese Firmware braucht, ist gespeichert, und der Apple-Modus ist an. Fehlt ein anderer Eintrag oder ist er zu lang, macht das nichts: Die Kopfhörer schicken dann einen Standardwert oder kürzen ihn.",
   "identity.check.neededBody":
     "Diese ULTRA-Version braucht den Apple-Modus, die Hauptseriennummer und die Modellnummer. Fehlt eines davon oder ist es zu lang, zeigt das iPhone „Unbekannt“ und blendet vielleicht Funktionen aus.",
   "identity.check.okSteps":
@@ -688,7 +688,7 @@ export const DE: Dictionary = {
     "Danach immer noch „Unbekannt“? Dann liegt’s an was anderem. Sag uns bitte Bescheid:",
   "identity.check.okOneTitle": "Beim verbundenen Kopfhörer passt alles",
   "identity.check.okOneBody":
-    "Alle acht Einträge sind gespeichert und der Apple-Modus ist an. Der andere Kopfhörer hat eigene Einträge. An den kam Studio nicht ran, er ist also ungeprüft. Nimm beide aus dem Case und prüf noch mal.",
+    "Alles ist gespeichert und der Apple-Modus ist an. Der andere Kopfhörer hat eigene Einträge. An den kam Studio nicht ran, er ist also ungeprüft. Nimm beide aus dem Case und prüf noch mal.",
   "identity.check.missingTitle": "Etwas, das das iPhone braucht, fehlt",
   "identity.check.missingBody":
     "Fehlt auch nur einer der acht Einträge, sagen die Kopfhörer dem iPhone gar nichts. Das iPhone zeigt dann „Unbekannt“ und blendet vielleicht Funktionen aus.",
@@ -720,6 +720,8 @@ export const DE: Dictionary = {
   "identity.check.enableAppleModeDoneTitle": "Der Apple-Modus ist für beide Kopfhörer an",
   "identity.check.enableAppleModeDoneBody":
     "Studio hat’s bei beiden nachgeprüft. Leg jetzt beide Kopfhörer ins Case, mach den Deckel für etwa 10 Sekunden zu und verbinde sie dann mit deinem iPhone. Bis Modell, Seriennummer und Funktionen wie Live-Übersetzung auftauchen, kann’s dauern. Ein Besitzer musste etwa 20 Minuten warten und noch mal verbinden. Tut sich nichts, wähl auf dem iPhone „Dieses Gerät ignorieren“ und kopple sie neu.",
+  "identity.check.enableAppleModeDoneS505":
+    "Studio hat’s bei beiden nachgeprüft. Leg jetzt beide Kopfhörer ins Case, mach den Deckel für etwa 10 Sekunden zu und verbinde sie dann mit deinem iPhone. Danach zeigt es eine Modellnummer und eine Seriennummer an. Beim ersten echten Paar war beides sofort da, ohne neu zu koppeln. Andere Paare dieses Modells zeigen vielleicht dieselbe Seriennummer, denn sie kann aus der Firmware kommen. Tut sich nichts, wähl auf dem iPhone „Dieses Gerät ignorieren“ und kopple sie neu.",
   "identity.check.enableAppleModeNeedsUltra":
     "Studio kann ihn einschalten, sobald {firmware} auf beiden Kopfhörern installiert ist. Installier sie erst und prüf dann noch mal.",
   "identity.check.enableAppleModeNeedsPartner":
@@ -930,8 +932,8 @@ export const DE: Dictionary = {
     "Experimentell: Diese Version hatte noch niemand auf einem echten Kopfhörer laufen. Sie wurde nur am Computer geprüft. Geht ein Update schief, ist ein Max nicht mehr zu retten. Teste sie nur, wenn du damit leben kannst.",
   "firmware.advisoryTesterMaxFew":
     "Experimentell: Bisher läuft diese Version nur auf zwei echten Kopfhörern. Beide lassen sich wieder mit iOS 27 koppeln, aber keiner wechselt von selbst zwischen iPhone und Mac. Geht ein Update schief, ist ein Max nicht mehr zu retten. Teste sie nur, wenn du damit leben kannst.",
-  "firmware.advisoryTesterRough":
-    "Experimentell: Bisher läuft diese Version nur auf fünf echten Paaren von vier Besitzern. Bei allen funktioniert sie. Drei hatten aber direkt nach dem Update Probleme: Die Kopfhörer liefen nicht synchron, die Geräuschmodi waren vertauscht, Studio kam nicht ran oder das iPhone zeigte kein Pop-up. Zurücksetzen hat’s behoben.",
+  "firmware.advisoryRoughStart":
+    "Vielleicht musst du die Kopfhörer nach dem Update zurücksetzen. Diese Version funktioniert auf allen fünf echten Paaren, von denen wir wissen. Drei der vier Besitzer hatten aber am Anfang Probleme: Die Kopfhörer liefen nicht synchron, die Geräuschmodi waren vertauscht, Studio kam nicht ran oder das iPhone zeigte kein Pop-up. Zurücksetzen hat’s behoben.",
   "firmware.advisoryAppleTv":
     "Mit einem Apple TV kann die Wiedergabe kurz mit voller Lautstärke loslegen. Starte sie, bevor du die Kopfhörer einsetzt.",
   "firmware.advisoryErasesChimes":
@@ -962,8 +964,6 @@ export const DE: Dictionary = {
   "firmware.testerVersionChange":
     "Auf deinem Kopfhörer läuft {from}. Nach dem Update zeigt er {to} an und nutzt die Standardabstimmung der Geräuschunterdrückung dieser Version. Vom Hersteller gibt’s keine Datei, mit der du zu {from} zurückkommst. Sichere also erst eine Kopie deiner eigenen Abstimmung.",
   "firmware.testerVersionChangeLink": "So sicherst du sie",
-  "firmware.testerAckRough":
-    "Mir ist klar, dass das eine experimentelle Version ist, die bisher nur auf fünf echten Paaren läuft, und dass ich meine Kopfhörer nach dem Update vielleicht ein- oder zweimal zurücksetzen muss. Ich will sie testen.",
   "firmware.testerSendResult": "Ergebnis senden",
   "appleModeHint.title": "Dein iPhone blendet vielleicht Funktionen aus",
   "appleModeHint.body":
@@ -991,16 +991,15 @@ export const DE: Dictionary = {
     "Die zweite Hörmuschel antwortet nicht. Beide müssen verbunden sein, damit jede ihre eigene Datei kriegt.",
   "firmware.gatePairNeedsPartner":
     "Jeder Kopfhörer hat seine eigene Datei, aber der andere antwortet nicht. Beide müssen verbunden sein, damit jeder seine kriegt.",
-  "firmware.checkTesterVersion":
-    "Hat {version}, die Version, für die diese Testversion gemacht ist",
+  "firmware.checkTesterVersion": "Hat {version}, die Version, für die diese hier gemacht ist",
   "firmware.gateTesterVersion":
-    "Diese Testversion kommt nur auf Kopfhörer, auf denen schon {version} läuft. Installier erst {name} und verbinde neu. Wähl danach die Testversion noch mal aus.",
+    "Diese Version kommt nur auf Kopfhörer, auf denen schon {version} läuft. Installier erst {name} und verbinde neu. Wähl sie danach noch mal aus.",
   "firmware.gateTesterVersionOnly":
-    "Diese Testversion kommt nur auf Kopfhörer, auf denen schon {version} läuft.",
+    "Diese Version kommt nur auf Kopfhörer, auf denen schon {version} läuft.",
   "firmware.gateTesterVersionMax":
     "Diese Testversion ist nur für {version}, und auf diesem Kopfhörer läuft {current}. Nimm nur eine Testversion, die für deine Version gemacht ist. Installier nicht extra für den Test eine andere Version.",
   "firmware.gateTesterUnread":
-    "Studio konnte nicht auslesen, welche Version auf den Kopfhörern läuft. Verbinde neu und wähl dann die Testversion noch mal aus.",
+    "Studio konnte nicht auslesen, welche Version auf den Kopfhörern läuft. Verbinde neu und wähl diese hier dann noch mal aus.",
   "firmware.gateWithheldBuild":
     "Diese Version ist noch nicht auf echten Kopfhörern bestätigt, deshalb installiert Studio sie nicht. Nimm eine andere Version für dein Modell.",
   "firmware.gateBleIos":
@@ -1518,7 +1517,7 @@ export const DE: Dictionary = {
     "{press}: Links und rechts haben vorher Verschiedenes gemacht.",
   "controls2.gesture.tapTwice": "Zweimal tippen",
   "controls2.gesture.nothing": "Nichts",
-  "controls2.gesture.changeNoise": "Geräuschmodus wechseln",
+  "controls2.gesture.changeNoise": "Modus wechseln",
   "controls2.gesture.allThree": "Modus: alle drei",
   "controls2.gesture.hlSpatial": "3D-Audio und Spielmodus",
   "controls2.pair.split": "Links und rechts getrennt einstellen",
@@ -1736,7 +1735,7 @@ export const DE: Dictionary = {
   "sound.refusedSlot":
     "Diese Kopfhörer spielen nur Kurven, die auf ihnen gespeichert sind. Du kannst deine auf Platz 4 testen und zurückgehen, wenn sie dir nicht gefällt.",
   "sound.refusedHuilian":
-    "Die Kopfhörer antworten nicht, wenn Studio eine Kurve sendet. Dieses Modell hat vielleicht nur seine eingebauten Klänge.",
+    "Die Kopfhörer antworten nicht, wenn Studio eine Kurve zum Testen sendet. Manche spielen deine eigene Kurve erst, wenn sie gespeichert ist. Drück auf „{save}“, um sie zu hören.",
   "sound.saveFailed": "Das Klangprofil wurde nicht gespeichert",
   "sound.chooseFailed": "Die Kopfhörer haben nicht gewechselt",
   "sound.replaceTitle": "„{name}“ ersetzen?",
@@ -1756,6 +1755,9 @@ export const DE: Dictionary = {
   "sound.savedStays":
     "Beide Kopfhörer haben es. Da bleibt es, egal welches Handy oder welchen Computer du nimmst.",
   "sound.savedStaysOne": "Da bleibt es, egal welches Handy oder welchen Computer du nimmst.",
+  "sound.savedOneUnchecked": "Studio konnte nicht prüfen, ob „{name}“ gespeichert wurde",
+  "sound.savedOneUncheckedBody":
+    "Wenn du den Klang hörst, hat es wahrscheinlich geklappt. Verbinde neu, um zu sehen, was auf den Kopfhörern gespeichert ist.",
   "sound.savedDifferent": "Die Kopfhörer haben eine andere Kurve gespeichert",
   "sound.savedDifferentBody":
     "Speichere sie noch mal. Passiert das jedes Mal, runden diese Kopfhörer die Werte.",
@@ -1826,7 +1828,7 @@ export const DE: Dictionary = {
   "sound.styleLeft": "Deine Kurve läuft statt des eingebauten Klangs „{name}“.",
   "sound.hrOwnPlaying":
     "Gerade ist ein Equalizer aus einer anderen App an. Wähl einen eingebauten Klang, um ihn zu ersetzen.",
-  "sound.hrStyle.0": "Ausgewogen",
+  "sound.hrStyle.0": "Ausge\u00adwogen",
   "sound.hrStyle.1": "Bass-Boost",
   "sound.hrStyle.2": "Sanfte Höhen",
   "sound.hrStyle.3": "Stimmen-Boost",
@@ -2393,6 +2395,9 @@ export const DE: Dictionary = {
   "fw.status.testing": "Du testest {name}",
   "fw.status.testingBody":
     "Das ist eine Testversion. Wenn was nicht geht, geh zurück zu {recommended}.",
+  "fw.status.chosen": "Du hast {name}",
+  "fw.status.chosenBody":
+    "Die meisten nehmen {recommended}. Deine Version kann etwas, das der fehlt. Darum schlägt Studio kein Update vor.",
   "fw.status.goBack": "Zurück zu {name}",
   "fw.status.noted": "Du hast diese Version installiert",
   "fw.status.notedBody":
@@ -2765,6 +2770,9 @@ export const DE: Dictionary = {
     "Der Kopfhörer nutzt jetzt die Abstimmung aus der Datei. Seine Werksabstimmung wurde nicht behalten.",
   "fw.receipt.tester":
     "Das ist eine Testversion. Erzähl uns, wie’s lief, gut oder schlecht: was geht, was nicht und welches Handy du nutzt.",
+  "fw.test.startsOff":
+    "Was an dieser Testversion neu ist, ist am Anfang aus. Du stellst es unter „{place}“ ein.",
+  "fw.test.setUp": "Jetzt einstellen",
   "fw.receipt.putBack": "Name und Einstellungen zurückschreiben",
   "fw.receipt.putNameBack": "Namen zurückschreiben",
   "fw.receipt.putSettingsBack": "Einstellungen zurückschreiben",
@@ -3845,7 +3853,7 @@ export const DE: Dictionary = {
     "Ein kleiner Unterschied zwischen links und rechts ist normal. Der Akkuverlauf zeigt, wie schnell jede Seite wirklich leer wird. Nutz die Kopfhörer eine Weile, während Studio verbunden ist, und schau dann da nach.",
   "help.p.hiss": "Ich höre Rauschen",
   "help.p.hissA":
-    "Rauschen kommt oft von der Transparenz. Öffne bei TigerBuilder-Kopfhörern „Bedienung“, geh zu „Feineinstellung“ und stell „Transparenz“ um 2 bis 4 dB herunter.",
+    "Rauschen kommt oft von der Transparenz. Öffne bei TigerBuilder-Kopfhörern „Bedienung“, geh zu „Feineinstellung“ und stell „Transparenz“ um 2 bis 4 dB herunter. Hörst du es in einem stillen Raum auch mit ausgeschalteter Geräuschkontrolle? Dann kommt es sehr wahrscheinlich von den Kopfhörern selbst, und eine andere Firmware ändert daran wohl nichts.",
   "help.p.update": "Ein Update brach ab oder ging schief",
   "help.p.updateA":
     "Verbinde neu und starte dasselbe Update noch mal. Bei TigerBuilder- und HR-Kopfhörern macht Studio da weiter, wo es aufgehört hat. Bei Huilian-Kopfhörern lass den, der gerade aktualisiert wurde, außerhalb des Case, bis sein Update fertig ist.",
@@ -3987,7 +3995,7 @@ export const DE: Dictionary = {
   "identity.check.rowOk": "Alles in Ordnung",
   "identity.check.rowProblem": "Problem gefunden",
   "identity.repair.wrongModel":
-    "Studio kann den Apple-Modus nur für die AirPods Pro 3 V7 TB und die AirPods Pro 2 V5.3 TB einschalten.",
+    "Studio kann den Apple-Modus nur für die AirPods Pro 3 V7 TB, die AirPods Pro 2 V5.3 TB und die AirPods Pro 2 V5.2 TB mit 505.190 einschalten.",
   "identity.repair.needsUltra":
     "Beide Kopfhörer brauchen erst die ULTRA-Firmware. Es wurde nichts geändert.",
   "identity.repair.needsBoth":
@@ -3995,6 +4003,8 @@ export const DE: Dictionary = {
   "identity.repair.alreadyOn": "Der Apple-Modus ist schon für beide Kopfhörer an.",
   "identity.repair.otherGaps":
     "Was anderes fehlt, ist zu lang oder nicht lesbar, deshalb würde das nichts bringen. Es wurde nichts geändert.",
+  "identity.repair.otherSource":
+    "Mindestens ein Kopfhörer holt sich seine Angaben von einer anderen Stelle im Speicher. So hat den Apple-Modus noch niemand ausprobiert, deshalb wurde nichts geändert. Schick bitte einen Bericht.",
   "identity.repair.otherFirmware":
     "Auf dem anderen Kopfhörer läuft eine andere Firmware. Installier erst ULTRA v1.7.0 oder neuer auf beiden Kopfhörern. Es wurde nichts geändert.",
   "identity.repair.noVersion":
@@ -4940,7 +4950,11 @@ export const DE: Dictionary = {
   "reports2.known.iphoneUpdate.body":
     "Von iPhone oder iPad aus aktualisiert Studio keine Kopfhörer. Da kann die Verbindung mitten im Update abreißen.",
   "reports2.model.label": "Welche Kopfhörer sind es?",
+  "reports2.model.choose": "Wähle deine Kopfhörer",
   "reports2.model.unsure": "Ich bin nicht sicher",
+  "reports2.model.unlisted": "Nicht in dieser Liste",
+  "reports2.model.need": "Wähle deine Kopfhörer oder „Ich bin nicht sicher“.",
+  "reports2.model.shopName": "Wie hießen sie im Shop?",
   "reports2.shot.add": "Screenshot oder Foto hinzufügen",
   "reports2.shot.drop": "Bild hier ablegen",
   "reports2.shot.paste": "Du kannst ein Bild auch einfügen oder hier ablegen.",

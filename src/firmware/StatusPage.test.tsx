@@ -11,7 +11,7 @@ import type { Flashers } from "./flashers";
 import type { InstalledCheck } from "./installedCheck";
 import { BuildList } from "./BuildList";
 import { StatusPage } from "./StatusPage";
-import { firmwareStatus, summaryOf } from "./summary";
+import { firmwareStatus, summaryOf, type FirmwareStatus } from "./summary";
 import { BUILD_ID } from "../s52/files";
 
 vi.mock("../session", () => ({ useSession: () => ({ fotaLock: false, pending: {} }) }));
@@ -38,13 +38,18 @@ const twoBuilds = (session: YfySession) => {
   return [official, ours];
 };
 
-const page = (session: Session, check: InstalledCheck | null = null, canInstall = true) =>
+const page = (
+  session: Session,
+  check: InstalledCheck | null = null,
+  canInstall = true,
+  noted: FirmwareStatus["noted"] = null,
+) =>
   text(
     renderToStaticMarkup(
       <I18nProvider initialLocale="en">
         <StatusPage
           session={session}
-          status={firmwareStatus(session, check, null)}
+          status={firmwareStatus(session, check, noted)}
           flashers={{ current: null, tb: { maxOverride: null } } as unknown as Flashers}
           chimes={{} as ChimePlayer}
           onChoose={canInstall ? () => {} : undefined}
@@ -253,6 +258,32 @@ describe("the build with a page of its own", () => {
   });
 });
 
+describe("a number that the maker's firmware and ours share", () => {
+  it("is not said to be ours", async () => {
+    for (const [firmwareVersion, fotaCompany] of [["31.6.505.190", "S505_cc pro"], ["152.6.20.126", "H20_cc pro max"]]) {
+      const status = firmwareStatus(await earbuds({ firmwareVersion, fotaCompany }), null, null);
+      expect(status.recommendation.state, firmwareVersion).toBe("update");
+      expect(status.channel, firmwareVersion).toBeNull();
+    }
+    const ultra = await earbuds({ firmwareVersion: "V310.1.865.10.ULTRA.v1.7.0" });
+    expect(firmwareStatus(ultra, null, null).channel).toBe("community-mod");
+  });
+});
+
+describe("iCloud Connect on earbuds whose recommended build has none", () => {
+  it("is what they have, and our pick only a way back", async () => {
+    const session = await earbuds({ firmwareVersion: "31.6.505.190", fotaCompany: "S505_cc pro" });
+    const build = OFFERED_FIRMWARES.find((b) => b.id === "s505-505.190-icloud-tester")!;
+    const noted = { build, at: Date.UTC(2026, 11, 29), found: false };
+    expect(summaryOf(firmwareStatus(session, null, noted))).toMatchObject({ recommended: null, state: "unknown" });
+    const html = page(session, null, true, noted);
+    expect(html).toContain("You have 505.190 iCloud");
+    expect(html).toContain("Go back to 505.190 ULTRA");
+    expect(html).toContain(en["firmware.advisoryRoughStart"]);
+    expect(html).not.toContain(`>${en["fw.status.get"]}<`);
+  });
+});
+
 describe("a test build", () => {
   it("is described itself, with our pick as the way back and not as an update", async () => {
     const session = await earbuds({ firmwareVersion: "V310.1.865.10.ULTRA.v1.8T5" });
@@ -296,8 +327,12 @@ describe("a test build", () => {
       const html = page(await earbuds({ firmwareVersion: `V310.1.705.59.ULTRA.v1${current}` }));
       expect(html, current).toContain("Go back to ULTRA 1.8.0");
       expect(html, current).not.toContain(`>${en["fw.status.get"]}<`);
+      // What they add does nothing by itself.
+      expect(html, current).toContain(en["fw.test.setUp"]);
     }
-    expect(page(await earbuds({ firmwareVersion: "V310.1.705.59.ULTRA.v1.8.0" }))).toContain(en["fw.status.latest"]);
+    const recommended = page(await earbuds({ firmwareVersion: "V310.1.705.59.ULTRA.v1.8.0" }));
+    expect(recommended).toContain(en["fw.status.latest"]);
+    expect(recommended).not.toContain(en["fw.test.setUp"]);
   });
 });
 

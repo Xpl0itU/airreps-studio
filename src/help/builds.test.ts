@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { OFFERED_FIRMWARES, SUPPORTED_MODELS, WITHHELD_FIRMWARES } from "../lib/models";
-import { buildsFor, dependsOnVersion, heldBackFor, isFallback } from "./builds";
+import { OFFERED_FIRMWARES, SUPPORTED_MODELS, WITHHELD_FIRMWARES, isFallback } from "../lib/models";
+import { buildsFor, dependsOnVersion, heldBackFor } from "./builds";
 import { decodeFirmwareText, subjectOfModel } from "./subject";
 
 const subject = (text: string) => {

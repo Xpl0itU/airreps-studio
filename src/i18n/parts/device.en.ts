@@ -82,13 +82,15 @@ export const DEVICE_EN = {
   "identity.check.rowOk": "All fine",
   "identity.check.rowProblem": "Problem found",
   "identity.repair.wrongModel":
-    "Studio can turn on Apple mode only for the AirPods Pro 3 V7 TB and the AirPods Pro 2 V5.3 TB.",
+    "Studio can turn on Apple mode only for the AirPods Pro 3 V7 TB, the AirPods Pro 2 V5.3 TB and the AirPods Pro 2 V5.2 TB on 505.190.",
   "identity.repair.needsUltra": "Both earbuds need ULTRA firmware first. Nothing was changed.",
   "identity.repair.needsBoth":
     "Both earbuds have to be connected for this. Take both out of the case and try again. Nothing was changed.",
   "identity.repair.alreadyOn": "Apple mode is already on for both earbuds.",
   "identity.repair.otherGaps":
     "Something else is missing, too long or unreadable, so this would not help. Nothing was changed.",
+  "identity.repair.otherSource":
+    "At least one earbud takes its details from another place in its memory. Nobody has tried Apple mode that way yet, so nothing was changed. Please send a report.",
   "identity.repair.otherFirmware":
     "The other earbud runs different firmware. Install ULTRA v1.7.0 or newer on both earbuds first. Nothing was changed.",
   "identity.repair.noVersion": "The other earbud did not report its firmware version, so nothing was changed. Keep both earbuds out of the case and try again.",

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { MESSAGES } from "../testing/messages";
 import { notesOf } from "../lib/buildNotes";
-import { COMMUNITY_FIRMWARES, OFFERED_FIRMWARES, runsTesterBase, shownVersionAfterUpdate, SUPPORTED_MODELS } from "../lib/models";
+import { COMMUNITY_FIRMWARES, OFFERED_FIRMWARES, runsStartVersion, shownVersionAfterUpdate, SUPPORTED_MODELS } from "../lib/models";
 import { BENEFIT_TEXT, bringsNewSounds } from "./benefits";
 import {
   buildLabel,
@@ -149,6 +149,20 @@ describe("recommendation", () => {
     expect(recommendFor(s505.filter((b) => b !== test), "31.6.505.190", test.id).state).toBe("update");
   });
 
+  it("doesn't call our pick an update when it would take something away", () => {
+    const s505 = buildsForModel("pro2-v52-tb");
+    const own = build("s505-505.190-icloud-tester");
+    const pick = build("s505-505.190-ultra-chimes");
+    expect(recommendFor(s505, "31.6.505.190", null, own)).toEqual({ state: "chosen", build: pick, own });
+    // A name fix has nothing that the sound pack lacks.
+    const max = buildsForModel("max-v3-tb").filter((b) => b.targetProject === "H20");
+    expect(recommendFor(max, "152.6.20.126", null, build("h20-20.126-ultra-name")).state).toBe("update");
+    expect(recommendFor(max, "152.6.20.126", null, build("h20-20.126-icloud-beta")).state).toBe("chosen");
+    // Neither has an older release, or one kept to go back to.
+    expect(recommendFor(s865, "V310.1.865.10", "s865-865.10-patched").state).toBe("update");
+    expect(recommendFor(s865, "V310.1.865.10", "s865-865.10-arcade").state).toBe("update");
+  });
+
   it("never recommends a build for testers", () => {
     const testers = OFFERED_FIRMWARES.filter((b) => b.tester);
     expect(recommendFor(testers, "31.6.62.15")).toEqual({ state: "choose", build: null });
@@ -217,9 +231,13 @@ describe("what a build brings", () => {
       if (!base) continue;
       found++;
       expect(base.tester, tester.id).toBeUndefined();
-      expect(runsTesterBase(tester, shownVersionAfterUpdate(base.version) ?? base.version), tester.id).toBe(true);
+      expect(runsStartVersion(tester, shownVersionAfterUpdate(base.version) ?? base.version), tester.id).toBe(true);
       expect(testerBase(tester, [tester])).toBeUndefined();
     }
+    // The same for a finished build with such a limit, which can't be its own first step.
+    const limited = build("s505-505.190-icloud-tester");
+    expect(testerBase(limited, buildsForModel(limited.modelId))?.id).toBe("s505-505.190-ultra-chimes");
+    expect(testerBase(limited, [limited])).toBeUndefined();
     expect(found).toBeGreaterThan(4);
     const v865 = testers.find((b) => b.tester!.fromVersions.includes("310.1.865.10"))!;
     expect(testerBase(v865, buildsForModel(v865.modelId))?.recommended).toBe(true);

@@ -288,7 +288,8 @@ describe("frames sent by the Huilian engine", () => {
     const raw = new Uint8Array(
       await (await buildDemoHuilianUpPackage({ version: 261212, firmwareKb: 3 })).arrayBuffer(),
     );
-    const t = new HuilianDemoTransport();
+    // The short file the simulated earbuds had when these frames were written down.
+    const t = new HuilianDemoTransport({ maker: new HuilianDemoTransport().customEqFlash });
     const client = new HuilianClient(t);
     await virtually(async () => {
       // The handshake has a random part.

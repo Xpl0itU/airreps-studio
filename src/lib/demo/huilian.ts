@@ -9,6 +9,40 @@ import { buildHuilianEq } from "../huilianEq";
 import { createDefaultBands } from "../peq";
 import type { ByteTransport } from "../race";
 
+/** Frequency, gain and width of a maker's sound. */
+export type MakerBand = readonly [freq: number, gain: number, q: number];
+const MAKER_SOUND: readonly MakerBand[] = [
+  [25, 1.5, 0.7], [50, 3, 0.8], [75, 0, 0.75], [150, -1.5, 0.8], [300, -3, 0.7], [600, -1, 0.75], [1000, 0, 0.75],
+  [2000, 2, 1], [3000, 4, 1.2], [6000, -2.5, 2], [8000, 1.5, 2], [10000, 0, 0.75], [12000, 2, 1.5], [16000, 0, 0.75],
+];
+
+/**
+ * A maker's file with the built-in sounds, built like the one on a real pair (#141): seven lists,
+ * the first with 21 values Studio does not know in front of the input volume.
+ */
+export function makerSoundFile({ bands = MAKER_SOUND, inputDb = -5, type = 1 } = {}): Uint8Array {
+  const list = (gains: number): number[][] => [
+    [221, 0, inputDb],
+    ...bands.flatMap(([freq, gain, q], i) => [[0, i, freq], [2, i, gain * gains], [1, i, q], [3, i, type], [252, i, 1]]),
+  ];
+  const unknown = Array.from({ length: 21 }, (_, i) => [60 + (i % 6), i, 1]);
+  const lists = [[...unknown, ...list(1)], ...[1, 0.5, -0.5, 0.2, -1, 0].map(list)];
+  const start = 14 + 2 * lists.length;
+  const file = new Uint8Array(start + 8 * lists.flat().length);
+  const view = new DataView(file.buffer);
+  file.set(new TextEncoder().encode("SLEQ"));
+  file.set([2, lists.length], 4);
+  view.setUint16(8, start, true);
+  lists.forEach((values, i) => view.setUint16(10 + 2 * i, values.length, true));
+  lists.flat().forEach(([kind, band, value], i) => {
+    file.set([0, kind, band], start + 8 * i);
+    view.setFloat32(start + 8 * i + 4, value, true);
+  });
+  view.setUint16(start - 4, crc16Ccitt(0xffff, file.subarray(0, start - 4)), true);
+  view.setUint16(start - 2, crc16Ccitt(0xffff, file.subarray(start)), true);
+  return file;
+}
+
 /**
  * Full binary-accurate Huilian virtual earbuds simulator for Demo Mode (Pro 3 V7 Huilian · 377H3).
  */
@@ -38,6 +72,8 @@ export class HuilianDemoTransport implements ByteTransport {
   enforceBothInEar = false;
   /** The stored `.eq2` file (read via `C093`/`C094`, written via `C0A4`). */
   customEqFlash: Uint8Array;
+  /** The maker's sounds, in the partition EQ2P. */
+  readonly makerFlash: Uint8Array;
   private customEqUploadChunks: Uint8Array[] = [];
   private otaExpectedCrc = 0;
   private otaExpectedLength = 0;
@@ -52,7 +88,7 @@ export class HuilianDemoTransport implements ByteTransport {
    * @param opts.customEq `false` simulates a presets-only model: the firmware ignores the
    *   custom-EQ commands (`C0 92`/`93`/`94`/`A3`/`A4`) while built-in presets keep working.
    */
-  constructor(opts: { customEq?: boolean } = {}) {
+  constructor(opts: { customEq?: boolean; maker?: Uint8Array } = {}) {
     const presetsOnly = opts.customEq === false;
     this.name = presetsOnly
       ? "AirPods Pro 3 V7 Huilian (Demo · 377H3 · presets only)"
@@ -113,18 +149,19 @@ export class HuilianDemoTransport implements ByteTransport {
     this.state[0x76] = new Uint8Array([0x01]); // Conversation awareness
     this.state[0x77] = new Uint8Array([0x00]); // Loud sound reduction
 
+    this.makerFlash = opts.maker ?? makerSoundFile();
     // Populate a realistic 2 MB SL6801 partition table at 0x3000 + live EQ2P bytes for C0 83 reads
     this.setDemoPartitionTable({
       version: 261118,
       partitions: [
         { tag: "FIRM", offset: 0x4000, length: 0x2000, crc: 0 },
         { tag: "TONE", offset: 0x6000, length: 0x200, crc: 0 },
-        { tag: "EQ2P", offset: 0x7000, length: this.customEqFlash.length, crc: crc16Ccitt(0xffff, this.customEqFlash) },
+        { tag: "EQ2P", offset: 0x7000, length: this.makerFlash.length, crc: crc16Ccitt(0xffff, this.makerFlash) },
         { tag: "OTAP", offset: 0x1d2000, length: 0x28d50, crc: 0 },
         { tag: "PSMP", offset: 0x1fc000, length: 0x4000, crc: 0 },
       ],
     });
-    this.setDemoFlashBytes(0x7000, this.customEqFlash);
+    this.setDemoFlashBytes(0x7000, this.makerFlash);
   }
 
   /** Write raw bytes into the simulated SPI flash for `C0 83` read tests. */

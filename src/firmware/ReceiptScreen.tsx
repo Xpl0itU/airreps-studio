@@ -15,6 +15,7 @@ import { canCheckInstalled, runInstalledCheck, useInstalledCheck } from "./insta
 import { MaxCaseStep } from "./MaxCaseStep";
 import { judgeUpdate, type Verdict } from "./receipt";
 import type { FlashRun, NextEarbud } from "./run";
+import { TestSetup } from "./TestSetup";
 import { UpdateHeading } from "./UpdateHeading";
 import { useHrRestore } from "./useHrRestore";
 import { GROUP_LABEL, useSettingsOffer } from "./useSettingsOffer";
@@ -340,6 +341,7 @@ export function ReceiptScreen({
           </Button>
         )}
       </div>
+      <TestSetup session={session} onOpen={onDone} />
       {run.build.tester && run.build.entryId && run.link.kind !== "demo" && (
         <section className="card grid gap-3 p-4">
           <p className="text-[14px] leading-relaxed text-ink-2">{t("fw.receipt.tester")}</p>

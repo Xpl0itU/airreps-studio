@@ -37,10 +37,12 @@ import {
   isWithheldFirmwareSha,
   readBaseVersion,
   replacementFor,
-  runsTesterBase,
+  runsStartVersion,
   shownVersionAfterUpdate,
   testerAckKeyFor,
   testerVersionChange,
+  limitedBuildForSha,
+  startVersions,
   testerBuildForSha,
 } from "./models";
 
@@ -343,14 +345,14 @@ describe("firmware catalog honesty", () => {
       expect(count("firmware.advisoryChimesOnly"), locale).toBe(7);
       expect(count("firmware.advisoryNameFixOnly"), locale).toBe(3);
       const lines = (key: keyof typeof MESSAGES.en) => html.split(MESSAGES[locale][key].slice(0, 50)).length - 1;
-      // ULTRA v1.8.0 on S865 (two), four sound packs, two H20 builds, the H22 build and the 5.2 TB iCloud build.
+      // ULTRA v1.8.0 on S865 (two), four sound packs, two H20 builds and the H22 build.
       expect(lines("firmware.advisoryTester"), locale).toBe(6);
       // ULTRA v1.8.0 Test 6 and Test 12 and v1.9.0 on S705, longer chimes on S505, and the S52 build for iOS 27.
       expect(lines("firmware.advisoryTesterOne"), locale).toBe(5);
       expect(lines("firmware.advisoryErasesChimes"), locale).toBe(1);
       expect(lines("firmware.advisoryTesterMax"), locale).toBe(2);
       expect(lines("firmware.advisoryTesterMaxFew"), locale).toBe(1);
-      expect(lines("firmware.advisoryTesterRough"), locale).toBe(1);
+      expect(lines("firmware.advisoryRoughStart"), locale).toBe(1);
       expect(html, locale).toContain(MESSAGES[locale]["firmware.testerBuilds"]);
       expect(count("firmware.advisoryPreviousRelease"), locale).toBe(3);
     }
@@ -359,8 +361,8 @@ describe("firmware catalog honesty", () => {
 });
 
 describe("tester builds", () => {
-  // The 5.2 TB iCloud build runs on five real pairs, so it carries its own text. See below.
-  const ROUGH = "s505-505.190-icloud-tester";
+  // The 5.2 TB iCloud build was one of them and is finished now. See below.
+  const ICLOUD = "s505-505.190-icloud-tester";
   // Two owners run this one and confirmed what it is for (#36), so its text says that.
   const FEW_REAL = "h22-22.131-ios27-tester";
   // v1.9.0: one owner nods with it (#76), for a second one it made nods worse.
@@ -370,7 +372,7 @@ describe("tester builds", () => {
   const S52 = "s52-52.128-ios27-tester";
   // The longer chimes of the 5.2 TB: one owner compared them on the earbuds (#65).
   const ONE_REAL = ["s705-705.59-ultra-v180t6-tester", "s705-705.59-ultra-v180t12-tester", "s505-505.190-chimes-tester", FINISHED, S52];
-  const testers = OFFERED_FIRMWARES.filter((f) => f.tester && f.id !== ROUGH);
+  const testers = OFFERED_FIRMWARES.filter((f) => f.tester);
 
   it("lists exactly the fourteen builds for testers, each marked with what is known", () => {
     expect(testers.map((f) => f.id).sort()).toEqual([
@@ -437,12 +439,15 @@ describe("tester builds", () => {
     }
   });
 
-  it("brings the 5.2 TB iCloud build back only for testers, with its history in plain sight", async () => {
-    const build = entry(ROUGH);
-    expect(OFFERED_FIRMWARES.filter((f) => f.tester)).toHaveLength(testers.length + 1);
-    expect(build.advisories).toEqual(["testerRoughStart"]);
+  it("offers the 5.2 TB iCloud build as a finished one, but still on the version that five pairs ran it on", async () => {
+    const build = entry(ICLOUD);
+    expect(build.tester).toBeUndefined();
+    expect(build.experimental).toBeFalsy();
     expect(build.recommended).toBeFalsy();
-    expect(build.tester!.fromVersions).toEqual(["31.6.505.190"]);
+    expect(build.advisories).toEqual(["roughStart"]);
+    expect(build.onlyFrom).toEqual(["31.6.505.190"]);
+    // The only finished build with such a limit. None has both kinds.
+    expect(COMMUNITY_FIRMWARES.filter((f) => f.onlyFrom)).toEqual([build]);
     for (const [url, sha, side] of [
       [build.bundledLeftUrl, build.sha256, "_L"],
       [build.bundledRightUrl, build.rightSha256, "_R"],
@@ -453,12 +458,12 @@ describe("tester builds", () => {
       expect(pkg.targetProject).toBe("S505");
       expect(pkg.headerSha256).toBe(sha);
       expect(pkg.version).toContain(side!);
-      // Loaded from disk it is still a tester build, with the same limits.
-      expect(testerBuildForSha(pkg.headerSha256)).toBe(build);
+      // Loaded from disk it has the same limit.
+      expect(limitedBuildForSha(pkg.headerSha256)).toBe(build);
+      expect(testerBuildForSha(pkg.headerSha256)).toBeNull();
     }
     for (const locale of ["en", "zh"] as const) {
-      expect(MESSAGES[locale]["firmware.advisoryTesterRough"]).toMatch(/five real pairs|五副真实耳机/);
-      expect(MESSAGES[locale]["firmware.testerAckRough"]).toMatch(/five real pairs|五副真实耳机/);
+      expect(MESSAGES[locale]["firmware.advisoryRoughStart"]).toMatch(/five real pairs|五副真实耳机/);
     }
     // The headset build with the same module stays blocked.
     expect(COMMUNITY_FIRMWARES.some((f) => f.targetProject === "H25" && /icloud/i.test(f.id))).toBe(false);
@@ -493,10 +498,10 @@ describe("tester builds", () => {
   it("only goes on the version it was made from, and never on an unread one", () => {
     const h20 = entry("h20-20.126-ios27-tester");
     for (const v of ["V152.6.20.126", "152.6.20.126", "V152.6.20.126.CC", "V152.6.20.126.ULTRA"]) {
-      expect(runsTesterBase(h20, v), v).toBe(true);
+      expect(runsStartVersion(h20, v), v).toBe(true);
     }
     for (const v of ["V152.6.20.125", "V152.6.20.12", "V152.6.20.1260", "V152.6.22.126", "", null, undefined]) {
-      expect(runsTesterBase(h20, v), String(v)).toBe(false);
+      expect(runsStartVersion(h20, v), String(v)).toBe(false);
     }
     const input = {
       deviceProject: "H20",
@@ -518,16 +523,16 @@ describe("tester builds", () => {
   it("accepts the version number real 5.2 TB earbuds report, not the one in the file name", () => {
     // As read from a real pair on 505.190 (AR-JJ4H9T). Until v1.16.8 both builds refused it.
     const reported = "31.6.505.190";
-    for (const id of ["s505-505.190-chimes-tester", ROUGH]) {
+    for (const id of ["s505-505.190-chimes-tester", ICLOUD]) {
       const build = entry(id);
-      expect(runsTesterBase(build, reported), id).toBe(true);
+      expect(runsStartVersion(build, reported), id).toBe(true);
       expect(testerVersionChange(build, reported), id).toBeNull();
-      for (const v of ["31.6.505.185", "31.6.505.19", "31.6.62.190"]) expect(runsTesterBase(build, v), v).toBe(false);
+      for (const v of ["31.6.505.185", "31.6.505.19", "31.6.62.190"]) expect(runsStartVersion(build, v), v).toBe(false);
       expect(checkFotaProjectMatch(reported, build.version, null, "S505_cc ultra").ok, id).toBe(true);
     }
     // No device reports 310.6.x, so a build limited to that could never be installed.
     for (const f of COMMUNITY_FIRMWARES) {
-      for (const v of f.tester?.fromVersions ?? []) expect(v, f.id).not.toMatch(/^310\.6\./);
+      for (const v of startVersions(f) ?? []) expect(v, f.id).not.toMatch(/^310\.6\./);
     }
   });
 
@@ -550,11 +555,11 @@ describe("tester builds", () => {
 
   it("offers the H22 build to .131 and its twin .31 only", () => {
     const h22 = entry("h22-22.131-ios27-tester");
-    expect(runsTesterBase(h22, "152.6.22.131")).toBe(true);
-    expect(runsTesterBase(h22, "152.6.22.31")).toBe(true);
+    expect(runsStartVersion(h22, "152.6.22.131")).toBe(true);
+    expect(runsStartVersion(h22, "152.6.22.31")).toBe(true);
     // Never .33, which is a later build of its own. Never another board.
     for (const v of ["152.6.22.33", "152.6.22.3", "152.6.22.311", "152.6.20.31", "152.6.22.13", "152.6.20.131", "152.6.20.22", "152.6.23.50", null]) {
-      expect(runsTesterBase(h22, v), String(v)).toBe(false);
+      expect(runsStartVersion(h22, v), String(v)).toBe(false);
     }
     // A .31 owner is told what else changes and that there is no way back to .31.
     expect(testerVersionChange(h22, "152.6.22.31")).toEqual({ from: "152.6.22.31", to: "152.6.22.131" });
@@ -579,6 +584,8 @@ describe("tester builds", () => {
   it("needs its own confirmation in the flash card, however the file was loaded", () => {
     const source = fs.readFileSync("src/firmware/useTbFlasher.ts", "utf8");
     expect(source).toContain("const testerBuild = testerBuildForSha(pkg?.headerSha256);");
+    // The version is looked at for every build with a limit, a finished one included.
+    expect(source).toContain("const testerBaseOk = limitedBuild\n    ? runsStartVersion(limitedBuild, info?.firmwareVersion)");
     expect(source).toContain("if (!yfy || !data || !allOk || !ack || (testerBuild && !testerAck)) return;");
     expect(source).toContain("canInstall: allOk && ack && !(testerBuild && !testerAck) && olderAck,");
     const page = fs.readFileSync("src/firmware/GetReadyPage.tsx", "utf8");
@@ -592,7 +599,6 @@ describe("tester builds", () => {
     const keys = Object.fromEntries(
       OFFERED_FIRMWARES.filter((f) => f.tester).map((f) => [f.id, testerAckKeyFor(f)]),
     );
-    expect(keys[ROUGH]).toBe("firmware.testerAckRough");
     for (const f of testers) {
       expect(keys[f.id], f.id).toBe(
         f.id === FEW_REAL
@@ -735,12 +741,12 @@ describe("ULTRA v1.7.0 for Pro 3 V7 TB, with v1.5.0 kept as the rollback", () =>
     expect(testerBuildForSha(pkg.headerSha256)).toBe(test6);
     // It goes on any S865 at 865.10, whatever ULTRA is on it, and the way back stays open.
     for (const v of ["V310.1.865.10", "V310.1.865.10.ULTRA.v1.5.0", "V310.1.865.10.ULTRA.v1.7.0", "V310.1.865.10.ULTRA.v1.8T1", "V310.1.865.10.ULTRA.v1.8T2", "V310.1.865.10.ULTRA.v1.8T3", "V310.1.865.10.ULTRA.v1.8T5", pkg.version]) {
-      expect(runsTesterBase(test6, v), v!).toBe(true);
+      expect(runsStartVersion(test6, v), v!).toBe(true);
       expect(checkFotaProjectMatch(v!, pkg.version, null, null).ok, v!).toBe(true);
     }
     expect(checkFotaProjectMatch(pkg.version!, old.version, null, null).ok).toBe(true);
     for (const v of ["V310.1.865.8", "V310.1.705.59.ULTRA.v1.7.0", "V310.1.605.27"]) {
-      expect(runsTesterBase(test6, v), v).toBe(false);
+      expect(runsStartVersion(test6, v), v).toBe(false);
     }
     expect(catalogText("s865-865.10-ultra-v180t6-tester")).toMatch(/Stop and go back to v1\.7\.0 if/);
     // Never on real earbuds, so the two new parts are not promised.
@@ -879,12 +885,12 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     expect(testerBuildForSha(pkg.headerSha256)).toBe(test1);
     // It goes on any S705 at 705.59, whatever ULTRA is on it, and the way back stays open.
     for (const v of ["V310.1.705.59", "V310.1.705.59.CC", "V310.1.705.59.ULTRA.v1.5.0", "V310.1.705.59.ULTRA.v1.7.0", pkg.version]) {
-      expect(runsTesterBase(test1, v), v!).toBe(true);
+      expect(runsStartVersion(test1, v), v!).toBe(true);
       expect(checkFotaProjectMatch(v!, pkg.version, null, null).ok, v!).toBe(true);
     }
     expect(checkFotaProjectMatch(pkg.version!, old.version, null, null).ok).toBe(true);
     for (const v of ["V310.1.865.10.ULTRA.v1.7.0", "V310.1.605.27", "V31.6.505.190"]) {
-      expect(runsTesterBase(test1, v), v).toBe(false);
+      expect(runsStartVersion(test1, v), v).toBe(false);
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(false);
     }
     // Says what one owner found on a real pair, the iPhone's limit included, and when to stop.
@@ -920,12 +926,12 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     expect(testerBuildForSha(pkg.headerSha256)).toBe(test1);
     // It goes on any S705 at 705.59, whatever ULTRA is on it, and the way back stays open.
     for (const v of ["V310.1.705.59", "V310.1.705.59.CC", "V310.1.705.59.ULTRA.v1.5.0", "V310.1.705.59.ULTRA.v1.7.0", "V310.1.705.59.ULTRA.v1.7T1", pkg.version]) {
-      expect(runsTesterBase(test1, v), v!).toBe(true);
+      expect(runsStartVersion(test1, v), v!).toBe(true);
       expect(checkFotaProjectMatch(v!, pkg.version, null, null).ok, v!).toBe(true);
     }
     expect(checkFotaProjectMatch(pkg.version!, old.version, null, null).ok).toBe(true);
     for (const v of ["V310.1.865.10.ULTRA.v1.7.0", "V310.1.605.27", "V31.6.505.190"]) {
-      expect(runsTesterBase(test1, v), v).toBe(false);
+      expect(runsStartVersion(test1, v), v).toBe(false);
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(false);
     }
     const text = catalogText("s705-705.59-ultra-v180t1-tester");
@@ -958,12 +964,12 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     expect(pkg.regionShas[1]).not.toBe(test1.regionShas[1]);
     expect(testerBuildForSha(pkg.headerSha256)).toBe(test2);
     for (const v of ["V310.1.705.59", "V310.1.705.59.ULTRA.v1.7.0", "V310.1.705.59.ULTRA.v1.7T1", test1.version!, pkg.version!]) {
-      expect(runsTesterBase(test2, v), v).toBe(true);
+      expect(runsStartVersion(test2, v), v).toBe(true);
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(true);
     }
     expect(checkFotaProjectMatch(pkg.version!, test1.version, null, null).ok).toBe(true);
     for (const v of ["V310.1.865.10.ULTRA.v1.8T3", "V310.1.605.27", "V31.6.505.190"]) {
-      expect(runsTesterBase(test2, v), v).toBe(false);
+      expect(runsStartVersion(test2, v), v).toBe(false);
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(false);
     }
     const text = catalogText("s705-705.59-ultra-v180t2-tester");
@@ -996,14 +1002,14 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     expect(pkg.regionShas[1]).not.toBe(test2.regionShas[1]);
     expect(testerBuildForSha(pkg.headerSha256)).toBe(test4);
     for (const v of ["V310.1.705.59", "V310.1.705.59.ULTRA.v1.7.0", "V310.1.705.59.ULTRA.v1.8T1", test2.version!, pkg.version!]) {
-      expect(runsTesterBase(test4, v), v).toBe(true);
+      expect(runsStartVersion(test4, v), v).toBe(true);
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(true);
     }
     for (const back of [test2, v170]) {
       expect(checkFotaProjectMatch(pkg.version!, back.version, null, null).ok, back.version!).toBe(true);
     }
     for (const v of ["V310.1.865.10.ULTRA.v1.8T5", "V310.1.605.27", "V31.6.505.190"]) {
-      expect(runsTesterBase(test4, v), v).toBe(false);
+      expect(runsStartVersion(test4, v), v).toBe(false);
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(false);
     }
     // Two owners run it, 2026-12-25: the notes say what works and what doesn't.
@@ -1039,14 +1045,14 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     expect(pkg.regionShas[1]).not.toBe(test4.regionShas[1]);
     expect(testerBuildForSha(pkg.headerSha256)).toBe(test5);
     for (const v of ["V310.1.705.59", "V310.1.705.59.ULTRA.v1.7.0", "V310.1.705.59.ULTRA.v1.8T2", test4.version!, pkg.version!]) {
-      expect(runsTesterBase(test5, v), v).toBe(true);
+      expect(runsStartVersion(test5, v), v).toBe(true);
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(true);
     }
     for (const back of [test4, v170]) {
       expect(checkFotaProjectMatch(pkg.version!, back.version, null, null).ok, back.version!).toBe(true);
     }
     for (const v of ["V310.1.865.10.ULTRA.v1.8T6", "V310.1.605.27", "V31.6.505.190"]) {
-      expect(runsTesterBase(test5, v), v).toBe(false);
+      expect(runsStartVersion(test5, v), v).toBe(false);
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(false);
     }
     // One owner ran it, 2026-12-25, and confirmed the Apple TV part.
@@ -1124,12 +1130,12 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
       expect(pkg.regionShas[1], id).not.toBe(old.regionShas[1]);
       expect(testerBuildForSha(pkg.headerSha256), id).toBe(item);
       // Forward from the build before, and back again.
-      expect(runsTesterBase(item, old.version!), id).toBe(true);
+      expect(runsStartVersion(item, old.version!), id).toBe(true);
       expect(checkFotaProjectMatch(old.version!, pkg.version, null, null).ok, id).toBe(true);
       expect(checkFotaProjectMatch(pkg.version!, old.version, null, null).ok, id).toBe(true);
       const other = project === "S705" ? "V310.1.865.10.ULTRA.v1.8T7" : "V310.1.705.59.ULTRA.v1.8T6";
       for (const v of [other, "V310.1.605.27", "V31.6.505.190"]) {
-        expect(runsTesterBase(item, v), `${id} ${v}`).toBe(false);
+        expect(runsStartVersion(item, v), `${id} ${v}`).toBe(false);
         expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, `${id} ${v}`).toBe(false);
       }
       // It has a price that not everybody wants to pay, so it replaces nothing.
@@ -1176,7 +1182,7 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
       const release = await read(v170.file);
       const maker = project === "S705" ? "V310.1.705.59" : "V310.1.865.10";
       for (const v of [maker, release.version!, old.version!, `${maker}.ULTRA.v1.8T7`, pkg.version!]) {
-        expect(runsTesterBase(item, v), `${id} ${v}`).toBe(true);
+        expect(runsStartVersion(item, v), `${id} ${v}`).toBe(true);
         expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, `${id} ${v}`).toBe(true);
       }
       for (const back of [old, release]) {
@@ -1184,7 +1190,7 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
       }
       const other = project === "S705" ? "V310.1.865.10.ULTRA.v1.8T9" : "V310.1.705.59.ULTRA.v1.8T9";
       for (const v of [other, "V310.1.605.27", "V31.6.505.190"]) {
-        expect(runsTesterBase(item, v), `${id} ${v}`).toBe(false);
+        expect(runsStartVersion(item, v), `${id} ${v}`).toBe(false);
         expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, `${id} ${v}`).toBe(false);
       }
       // The first owner was worse off with it, so the build it came from is back in its place.
@@ -1237,14 +1243,14 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     const release = await read(S705_ULTRA_V170_BUILD.file);
     const test8 = await read(S705_ULTRA_V180_TEST8_BUILD.file);
     for (const v of ["V310.1.705.59", release.version!, v180.version!, test8.version!, test1.version!, pkg.version!]) {
-      expect(runsTesterBase(item, v), v).toBe(true);
+      expect(runsStartVersion(item, v), v).toBe(true);
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(true);
     }
     for (const back of [v180, test8, test1, release]) {
       expect(checkFotaProjectMatch(pkg.version!, back.version, null, null).ok, back.version!).toBe(true);
     }
     for (const v of ["V310.1.865.10.ULTRA.v1.8T6", "V310.1.605.27", "V31.6.505.190"]) {
-      expect(runsTesterBase(item, v), v).toBe(false);
+      expect(runsStartVersion(item, v), v).toBe(false);
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(false);
     }
     // It helps some pairs and spoils others, so it stays apart from v1.8.0.
@@ -1301,12 +1307,12 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
       [S705_ULTRA_V190_BUILD, S705_ULTRA_V180_BUILD, S705_ULTRA_V170_BUILD].map((b) => read(b.file)),
     );
     for (const v of ["V310.1.705.59", pkg.version!, ...backs.map((b) => b.version!)]) {
-      expect(runsTesterBase(item, v), v).toBe(true);
+      expect(runsStartVersion(item, v), v).toBe(true);
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(true);
       expect(checkFotaProjectMatch(pkg.version!, v, null, null).ok, v).toBe(true);
     }
     for (const v of ["V310.1.865.10.ULTRA.v1.8T6", "V310.1.605.27", "V31.6.505.190"]) {
-      expect(runsTesterBase(item, v), v).toBe(false);
+      expect(runsStartVersion(item, v), v).toBe(false);
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(false);
     }
     expect(OFFERED_FIRMWARES).not.toContain(item);
@@ -1366,14 +1372,14 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     const release = await read(S705_ULTRA_V170_BUILD.file);
     const test9 = await read(S705_ULTRA_V180_TEST9_BUILD.file);
     for (const v of ["V310.1.705.59", release.version!, test5.version!, test9.version!, pkg.version!]) {
-      expect(runsTesterBase(item, v), v).toBe(true);
+      expect(runsStartVersion(item, v), v).toBe(true);
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(true);
     }
     for (const back of [test5, test9, release]) {
       expect(checkFotaProjectMatch(pkg.version!, back.version, null, null).ok, back.version!).toBe(true);
     }
     for (const v of ["V310.1.865.10.ULTRA.v1.8T9", "V310.1.605.27", "V31.6.505.190"]) {
-      expect(runsTesterBase(item, v), v).toBe(false);
+      expect(runsStartVersion(item, v), v).toBe(false);
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(false);
     }
     expect(replacementFor(item)?.id).toBe("s705-705.59-ultra-v190");
@@ -1426,14 +1432,14 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     const test5 = await read(S705_ULTRA_V180_TEST5_BUILD.file);
     const test9 = await read(S705_ULTRA_V180_TEST9_BUILD.file);
     for (const v of ["V310.1.705.59", release.version!, v180.version!, test5.version!, test9.version!, pkg.version!]) {
-      expect(runsTesterBase(item, v), v).toBe(true);
+      expect(runsStartVersion(item, v), v).toBe(true);
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(true);
     }
     for (const back of [v180, release]) {
       expect(checkFotaProjectMatch(pkg.version!, back.version, null, null).ok, back.version!).toBe(true);
     }
     for (const v of ["V310.1.865.10.ULTRA.v1.8T9", "V310.1.605.27", "V31.6.505.190"]) {
-      expect(runsTesterBase(item, v), v).toBe(false);
+      expect(runsStartVersion(item, v), v).toBe(false);
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(false);
     }
     // It takes the place of both earlier ones and leads nowhere. Its place in the list is checked with v1.9.0.
@@ -1494,14 +1500,14 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     const test5 = await read(S705_ULTRA_V180_TEST5_BUILD.file);
     const test9 = await read(S705_ULTRA_V180_TEST9_BUILD.file);
     for (const v of ["V310.1.705.59", release.version!, v180.version!, test5.version!, test9.version!, pkg.version!]) {
-      expect(runsTesterBase(item, v), v).toBe(true);
+      expect(runsStartVersion(item, v), v).toBe(true);
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(true);
     }
     for (const back of [v180, release]) {
       expect(checkFotaProjectMatch(pkg.version!, back.version, null, null).ok, back.version!).toBe(true);
     }
     for (const v of ["V310.1.865.10.ULTRA.v1.8T9", "V310.1.605.27", "V31.6.505.190"]) {
-      expect(runsTesterBase(item, v), v).toBe(false);
+      expect(runsStartVersion(item, v), v).toBe(false);
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(false);
     }
     // Studio's page for the test works with Test 12 only.
@@ -1556,14 +1562,14 @@ describe("ULTRA v1.7.0 for Pro 2 V5.3 TB (S705), with v1.5.0 kept as the rollbac
     const test5 = await read(S705_ULTRA_V180_TEST5_BUILD.file);
     const test9 = await read(S705_ULTRA_V180_TEST9_BUILD.file);
     for (const v of ["V310.1.705.59", release.version!, v180.version!, test5.version!, test9.version!, pkg.version!]) {
-      expect(runsTesterBase(item, v), v).toBe(true);
+      expect(runsStartVersion(item, v), v).toBe(true);
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(true);
     }
     for (const back of [v180, release]) {
       expect(checkFotaProjectMatch(pkg.version!, back.version, null, null).ok, back.version!).toBe(true);
     }
     for (const v of ["V310.1.865.10.ULTRA.v1.8T9", "V310.1.605.27", "V31.6.505.190"]) {
-      expect(runsTesterBase(item, v), v).toBe(false);
+      expect(runsStartVersion(item, v), v).toBe(false);
       expect(checkFotaProjectMatch(v, pkg.version, null, null).ok, v).toBe(false);
     }
     // Studio's page for the test works with Test 12 only.

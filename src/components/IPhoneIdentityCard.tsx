@@ -253,7 +253,9 @@ function Verdict({
           <CircleCheck size={17} className="mt-0.5 flex-none" />
           <div>
             <div className="font-medium">{t("identity.check.enableAppleModeDoneTitle")}</div>
-            <div className="mt-0.5 opacity-85">{t("identity.check.enableAppleModeDoneBody")}</div>
+            <div className="mt-0.5 opacity-85">
+              {t(project === "S505" ? "identity.check.enableAppleModeDoneS505" : "identity.check.enableAppleModeDoneBody")}
+            </div>
             <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] opacity-85">
               <span>{t("identity.check.okStill")}</span>
               {report("link")}
@@ -377,9 +379,9 @@ function Verdict({
         </ul>
         <div className="mt-2 opacity-85">
           {t(
-            !missing && !tooLong
+            (!missing && !tooLong) || rules.needed.size === 1
               ? "identity.check.modeOffBody"
-              : rules.fillsGaps
+              : rules.needed.size < rules.records.length
                 ? "identity.check.neededBody"
                 : missing
                   ? "identity.check.missingBody"
@@ -517,10 +519,10 @@ export function RepairNotice({
 }
 
 /**
- * iPhone says "Unknown"? For Pro 3 V7 TB (S865) and Pro 2 V5.3 TB (S705): reads whether
- * the eight records iOS depends on are stored on each bud and whether Apple mode is on, and
- * offers a guarded one-click `0xFB00 = 0x01` repair on ULTRA when only Apple mode is off.
- * Rendered only for models the finding is verified on (see `iphoneIdentityCheckApplies`).
+ * iPhone says "Unknown"? For Pro 3 V7 TB (S865), Pro 2 V5.3 TB (S705) and Pro 2 V5.2 TB (S505):
+ * reads whether the records iOS depends on are stored on each bud and whether Apple mode is on, and
+ * offers a guarded one-click `0xFB00 = 0x01` repair when only Apple mode is off (S865 and S705: on
+ * ULTRA). Rendered only for models the finding is verified on (see `iphoneIdentityCheckApplies`).
  */
 export function IPhoneIdentityCard({
   session,
@@ -668,7 +670,7 @@ export function IPhoneIdentityCard({
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
-                {IDENTITY_RECORDS.map(({ key, id }, i) => (
+                {rules.records.map(({ key, id }, i) => (
                   <tr key={key}>
                     <th scope="row" className="py-2.5 ps-4 pe-2 text-start font-normal text-ink-2 sm:ps-5">
                       {t(RECORD_LABEL[id])}

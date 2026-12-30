@@ -17,7 +17,7 @@ import {
 } from "./race";
 
 import { batteryEvent, parseYfyBattery, readRoleBatteries, type BatterySnapshot } from "./battery";
-import { iphoneIdentityCheckApplies } from "./appleModeBuilds";
+import { appleModeHidesFeatures } from "./appleModeBuilds";
 import {
   verifyInstalledFirmware as runVerifyInstalledFirmware,
   type FirmwareVerificationResult,
@@ -1004,7 +1004,7 @@ export class YfyDevice {
       }
     }
     let appleModeOff: boolean | undefined;
-    if (iphoneIdentityCheckApplies(extractProjectCode(firmwareVersion))) {
+    if (appleModeHidesFeatures(extractProjectCode(firmwareVersion))) {
       const mode = await this.safeReadNvkey(YFY_NVKEY.APPLE_MODE);
       if (mode) appleModeOff = !mode[0];
     }

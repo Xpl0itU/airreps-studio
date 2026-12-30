@@ -134,7 +134,7 @@ export const SOUND_ZH: Record<keyof typeof SOUND_EN, string> = {
   "sound.refusedTitle": "耳机没有接受这条曲线",
   "sound.refusedFirst": "没有任何改动。请先在耳机上播放音乐，然后重试。",
   "sound.refusedSlot": "这副耳机只播放存储在耳机里的曲线。你可以先在槽位 4 试听，不喜欢就恢复原样。",
-  "sound.refusedHuilian": "Studio 发送曲线时，耳机没有回应。这个型号可能只有内置声音。",
+  "sound.refusedHuilian": "Studio 发送曲线试听时，耳机没有回应。有些耳机只有在保存后才会播放你自己的曲线，请按“{save}”来试听。",
   "sound.saveFailed": "声音没有保存",
   "sound.chooseFailed": "耳机没有切换",
   "sound.replaceTitle": "替换“{name}”？",
@@ -149,6 +149,9 @@ export const SOUND_ZH: Record<keyof typeof SOUND_EN, string> = {
   "sound.savedOne": "“{name}”已保存到耳机",
   "sound.savedStays": "两只耳机都已保存。换用任何手机或电脑都会保留。",
   "sound.savedStaysOne": "换用任何手机或电脑都会保留。",
+  "sound.savedOneUnchecked": "Studio 无法确认“{name}”是否已保存",
+  "sound.savedOneUncheckedBody":
+    "如果你能听到它，很可能已经保存。请重新连接，查看耳机上保存了什么。",
   "sound.savedDifferent": "耳机保存的曲线不一样",
   "sound.savedDifferentBody": "请再保存一次。如果每次都这样，说明这副耳机会对数值取整。",
   "sound.savedOnlyLeft": "只保存到了左耳机",

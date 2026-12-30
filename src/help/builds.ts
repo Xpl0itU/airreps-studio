@@ -3,7 +3,8 @@ import {
   OFFERED_FIRMWARES,
   SUPPORTED_MODELS,
   WITHHELD_FIRMWARES,
-  runsTesterBase,
+  isFallback,
+  runsStartVersion,
   type CommunityFirmwareEntry,
 } from "../lib/models";
 import type { Subject } from "./subject";
@@ -36,9 +37,9 @@ export function listedFor(s: Subject): CommunityFirmwareEntry[] {
   return OFFERED_FIRMWARES.filter((f) => fits(f, s));
 }
 
-/** The part of it these earbuds can take: test builds only go on the version they are made for. */
+/** The part of it these earbuds can take: some builds only go on certain versions. */
 export function buildsFor(s: Subject): CommunityFirmwareEntry[] {
-  return listedFor(s).filter((f) => !f.tester || !s.version || runsTesterBase(f, s.version));
+  return listedFor(s).filter((f) => !s.version || runsStartVersion(f, s.version));
 }
 
 /** The model has builds, but each is for one board or version, and this subject names none. */
@@ -50,12 +51,4 @@ export function dependsOnVersion(s: Subject): boolean {
 /** Builds that exist but are not offered until someone has confirmed them on real earbuds. */
 export function heldBackFor(s: Subject): CommunityFirmwareEntry[] {
   return WITHHELD_FIRMWARES.filter((f) => fits(f, s));
-}
-
-/** Kept to go back to, or older than what is recommended: nothing to point anybody at. */
-export function isFallback(f: CommunityFirmwareEntry): boolean {
-  return (
-    f.channel === "official" ||
-    Boolean(f.advisories?.some((a) => a === "previousRelease" || a === "patchedFallback" || a === "arcadeLoudChimes"))
-  );
 }

@@ -606,9 +606,9 @@ export const ZH: Record<MessageKey, string> = {
   "identity.check.cellNotReached": "未连上",
   "identity.check.valuesHidden": "Studio 只检查序列号和构建编号是否存在，以及它们的长度。这里不会显示它们，数据包控制台会隐藏它们，反馈里也绝不会包含它们。",
   "identity.check.okTitle": "耳机已把 iPhone 需要的全部信息告诉它",
-  "identity.check.okBody": "两只耳机都保存了全部八项，Apple 模式也已开启，所以 iPhone 应该会显示型号和序列号。",
+  "identity.check.okBody": "两只耳机都保存了 iPhone 需要的全部内容，Apple 模式也已开启，所以 iPhone 应该会显示型号和序列号。",
   "identity.check.okGapsTitle": "iPhone 应该能收到型号和序列号",
-  "identity.check.okGapsBody": "这个 ULTRA 版本需要的内容都已保存，Apple 模式也已开启。如果其他项目缺少或太长，耳机会改为发送标准值。",
+  "identity.check.okGapsBody": "这个固件需要的内容都已保存，Apple 模式也已开启。如果其他项目缺少或太长，也没有关系：耳机会改为发送标准值，或将其截短。",
   "identity.check.neededBody":
     "这个 ULTRA 版本需要 Apple 模式、主序列号和型号代码。只要其中一项缺少或太长，iPhone 就会显示“未知”，并可能隐藏功能。",
   "identity.check.okSteps":
@@ -616,7 +616,7 @@ export const ZH: Record<MessageKey, string> = {
   "identity.check.okStill": "这样做之后仍然显示“未知”？那么原因在别处。请告诉我们：",
   "identity.check.okOneTitle": "已连接的耳机一切正常",
   "identity.check.okOneBody":
-    "全部八项都已保存，Apple 模式也已开启。另一只耳机有自己的一份，但 Studio 联系不上它，所以没有检查。请将两只都从充电盒中取出，然后重新检查。",
+    "需要的内容都已保存，Apple 模式也已开启。另一只耳机有自己的一份，但 Studio 联系不上它，所以没有检查。请将两只都从充电盒中取出，然后重新检查。",
   "identity.check.missingTitle": "缺少 iPhone 需要的信息",
   "identity.check.missingBody": "八项中只要缺少一项，耳机就什么都不告诉 iPhone。这时 iPhone 会显示“未知”，并可能隐藏功能。",
   "identity.check.modeOffTitle": "Apple 模式已关闭",
@@ -645,6 +645,8 @@ export const ZH: Record<MessageKey, string> = {
   "identity.check.enableAppleModeDoneTitle": "两只耳机都已开启 Apple 模式",
   "identity.check.enableAppleModeDoneBody":
     "Studio 已从两只耳机读回确认。现在把两只耳机放入充电盒，合上盒盖约 10 秒，然后连接 iPhone。型号、序列号以及实时翻译等功能可能要过一会儿才出现。有一位用户等了大约 20 分钟，并重新连接了一次。如果没有变化，请在 iPhone 上选择“忽略此设备”，然后重新配对。",
+  "identity.check.enableAppleModeDoneS505":
+    "Studio 已从两只耳机读回确认。现在把两只耳机放入充电盒，合上盒盖约 10 秒，然后连接 iPhone。之后 iPhone 会显示型号和序列号。在第一副真实耳机上，两者立刻就出现了，无需重新配对。同型号的其他耳机可能显示相同的序列号，因为它可能来自固件。如果没有变化，请在 iPhone 上选择“忽略此设备”，然后重新配对。",
   "identity.check.enableAppleModeNeedsUltra": "两只耳机都安装 {firmware} 后，Studio 才能开启它。请先安装，然后重新检查。",
   "identity.check.enableAppleModeNeedsPartner": "Studio 必须联系上两只耳机才能开启它。请将两只都从充电盒中取出，然后重新检查。",
   "identity.check.enableAppleModeFailed": "Apple 模式没有开启",
@@ -821,8 +823,7 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.advisoryTesterMax": "实验版：还没有人在真实的头戴耳机上运行过此版本，只在电脑上检查过。如果更新失败，Max 无法恢复。请只在能接受这一点时测试。",
   "firmware.advisoryTesterMaxFew":
     "实验版：目前只有两副真实的头戴耳机在运行此版本。两副都能重新与 iOS 27 配对，但都不能在 iPhone 和 Mac 之间自动切换。如果更新失败，Max 无法恢复。请只在能接受这一点时测试。",
-  "firmware.advisoryTesterRough":
-    "实验版：目前只有五副真实耳机（来自四位用户）在运行此版本，全部可以正常使用。但其中三位用户在刚更新后遇到了问题：两只耳机播放不同步、降噪模式混乱、Studio 无法连接，或 iPhone 没有弹窗。重置后恢复正常。",
+  "firmware.advisoryRoughStart": "更新后，你的耳机可能需要重置。我们所知的五副真实耳机都能正常使用此版本。但四位用户中有三位起初遇到了问题：两只耳机播放不同步、降噪模式混乱、Studio 无法连接，或 iPhone 没有弹窗。重置后恢复正常。",
   "firmware.advisoryAppleTv": "连接 Apple TV 时，播放开始的瞬间可能会是最大音量。请先开始播放，再戴上耳机。",
   "firmware.advisoryErasesChimes": "安装会清除提示音。Studio 会一步一步带你完成，最后把提示音写回去。",
   "firmware.advisoryBeforeFlash": "安装前请了解",
@@ -844,7 +845,6 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.testerVersionChange":
     "你的头戴耳机运行 {from}。更新后会显示 {to}，并使用该版本的默认降噪调校。厂商没有提供 {from} 的文件，无法退回。所以请先保存一份你自己的调校。",
   "firmware.testerVersionChangeLink": "怎样保存",
-  "firmware.testerAckRough": "我了解这是实验版，目前只有五副真实耳机在运行它，更新后我的耳机可能需要重置一两次。我愿意测试它。",
   "firmware.testerSendResult": "发送测试结果",
   "appleModeHint.title": "iPhone 可能隐藏了部分功能",
   "appleModeHint.body": "这副耳机的 Apple 模式已关闭。iPhone 可能会把型号和序列号显示为“未知”，并缺少实时翻译等功能。可以在 iPhone 检查中开启它。",
@@ -865,12 +865,12 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.gateDualCupNeedsPair": "这副头戴耳机的两个耳罩需要不同的文件，而这里只有一个。请从列表中选择版本，或下载厂商成对的左右文件。",
   "firmware.gateDualCupNeedsPartner": "第二个耳罩没有回应。两个耳罩都必须处于连接状态，才能各自装入对应的文件。",
   "firmware.gatePairNeedsPartner": "左右耳机各有一个文件，但另一只耳机没有回应。两只耳机都必须处于连接状态，才能各自装入对应的文件。",
-  "firmware.checkTesterVersion": "正在运行 {version}，此测试版正适用于它",
-  "firmware.gateTesterVersion": "此测试版只能安装到已经运行 {version} 的耳机上。请先安装 {name}，然后重新连接，再次选择此测试版。",
-  "firmware.gateTesterVersionOnly": "此测试版只能安装到已经运行 {version} 的耳机上。",
+  "firmware.checkTesterVersion": "正在运行 {version}，此版本正适用于它",
+  "firmware.gateTesterVersion": "此版本只能安装到已经运行 {version} 的耳机上。请先安装 {name}，然后重新连接，再次选择此版本。",
+  "firmware.gateTesterVersionOnly": "此版本只能安装到已经运行 {version} 的耳机上。",
   "firmware.gateTesterVersionMax":
     "此测试版只适用于 {version}，而这副头戴耳机运行 {current}。请只使用为你的版本制作的测试版。不要只为了这次测试而安装其他版本。",
-  "firmware.gateTesterUnread": "Studio 无法读取耳机正在运行的版本。请重新连接，然后再次选择此测试版。",
+  "firmware.gateTesterUnread": "Studio 无法读取耳机正在运行的版本。请重新连接，然后再次选择此版本。",
   "firmware.gateWithheldBuild": "此版本尚未在真实耳机上确认，因此 Studio 不会安装它。请为你的型号选择其他版本。",
   "firmware.gateBleIos": "iPhone 和 iPad 无法更新耳机，因为连接可能会中途断开。请在电脑上使用 Chrome 或 Edge，或在安卓手机上使用 Chrome。",
   "firmware.checkTransport": "这种连接支持更新",

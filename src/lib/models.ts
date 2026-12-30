@@ -398,8 +398,8 @@ export interface ActivePartitionMap {
  *   - `testerBuildOne`: one or two owners run this tester build on real earbuds. The release notes say
  *     what they found.
  *   - `testerBuildMaxFew`: a Max tester build that only a few real headsets run, and that does what it is for.
- *   - `testerRoughStart`: a tester build that five real pairs run, and that misbehaved right after
- *     the update for three of the four owners, until the buds had been reset.
+ *   - `roughStart`: it works on all five real pairs we know of, but misbehaved right after the
+ *     update for three of the four owners, until the buds had been reset.
  *   - `appleTvFullVolume`: loud enough to matter before the first song, so it is not left to the notes.
  *   - `erasesChimes`: installing it erases the sounds, and its guided page puts them back.
  */
@@ -416,7 +416,7 @@ export type FirmwareAdvisory =
   | "testerBuildOne"
   | "testerBuildMax"
   | "testerBuildMaxFew"
-  | "testerRoughStart"
+  | "roughStart"
   | "appleTvFullVolume"
   | "erasesChimes";
 
@@ -489,6 +489,11 @@ export interface CommunityFirmwareEntry {
    * The first one is the version the file was made from; see `testerVersionChange` for the others.
    */
   tester?: { fromVersions: readonly string[] };
+  /**
+   * A finished build that has only ever been installed on top of these versions, so it goes on no
+   * other one either. Written like `tester.fromVersions`; a build has one of the two at most.
+   */
+  onlyFrom?: readonly string[];
   /**
    * The id of the build that replaced this test build: a newer test, or the finished version. It is
    * no longer listed, but earbuds that run it are still recognised and told about the newer one.
@@ -2089,15 +2094,16 @@ export const COMMUNITY_FIRMWARES: CommunityFirmwareEntry[] = [
     benefits: ["chimesLonger", "ticksSofter"],
   },
   {
+    // Finished since 2026-12-30: all five real pairs run it (#65). The id stays, because the
+    // browsers of their owners remember it.
     id: "s505-505.190-icloud-tester",
     modelId: "pro2-v52-tb",
     targetProject: "S505",
     version: "V310.6.505.190.U_ICLOUD (Pro 2 V5.2 TB · iCloud Connect + Chimes)",
     chip: "AB1562AE",
     channel: "community-mod",
-    experimental: true,
-    tester: { fromVersions: ["31.6.505.190"] },
-    advisories: ["testerRoughStart"],
+    onlyFrom: ["31.6.505.190"],
+    advisories: ["roughStart"],
     sha256: "7d50a27fba3383dea640adb41f68256d1dd9a994e7c5a5ea5b886734af680284",
     rightSha256: "d2c859209d4ecf1031ed7837dc886820f81f51c0de78d2d0c56a022c134d9204",
     bundledLeftUrl: "./firmware/S505_V310.6.505.190_icloud_beta_L_fota.bin?v=7d50a27f",
@@ -2480,8 +2486,12 @@ export function replacementFor(
   return COMMUNITY_FIRMWARES.find((f) => f.id === entry?.supersededBy) ?? null;
 }
 
-const TESTER_BUILDS: ReadonlyMap<string, CommunityFirmwareEntry> = new Map(
-  COMMUNITY_FIRMWARES.filter((f) => f.tester).flatMap((f) =>
+/** The versions a build may go on top of, or undefined when it goes on any the board has. */
+export const startVersions = (entry: Pick<CommunityFirmwareEntry, "tester" | "onlyFrom">): readonly string[] | undefined =>
+  entry.tester?.fromVersions ?? entry.onlyFrom;
+
+const LIMITED_BUILDS: ReadonlyMap<string, CommunityFirmwareEntry> = new Map(
+  COMMUNITY_FIRMWARES.filter(startVersions).flatMap((f) =>
     [f.sha256, f.rightSha256]
       .filter((sha): sha is string => Boolean(sha))
       .map((sha) => [sha.toLowerCase(), f] as const),
@@ -2495,32 +2505,44 @@ export function testerAckKeyFor(
   | "firmware.testerAck"
   | "firmware.testerAckOne"
   | "firmware.testerAckMax"
-  | "firmware.testerAckMaxFew"
-  | "firmware.testerAckRough" {
+  | "firmware.testerAckMaxFew" {
   if (build?.advisories?.includes("testerBuildOne")) return "firmware.testerAckOne";
   if (build?.advisories?.includes("testerBuildMax")) return "firmware.testerAckMax";
   if (build?.advisories?.includes("testerBuildMaxFew")) return "firmware.testerAckMaxFew";
-  if (build?.advisories?.includes("testerRoughStart")) return "firmware.testerAckRough";
   return "firmware.testerAck";
 }
 
-/** The tester build a package is, however it was loaded, or null. */
-export function testerBuildForSha(
-  sha256: string | null | undefined,
-): CommunityFirmwareEntry | null {
-  return (sha256 && TESTER_BUILDS.get(sha256.toLowerCase())) || null;
+/** The build with `startVersions` a package is, however it was loaded, or null. */
+export function limitedBuildForSha(sha256: string | null | undefined): CommunityFirmwareEntry | null {
+  return (sha256 && LIMITED_BUILDS.get(sha256.toLowerCase())) || null;
+}
+
+/** The same for tester builds only. */
+export function testerBuildForSha(sha256: string | null | undefined): CommunityFirmwareEntry | null {
+  const build = limitedBuildForSha(sha256);
+  return build?.tester ? build : null;
+}
+
+/** Kept to go back to, or older than what is recommended: nothing to point anybody at. */
+export function isFallback(f: CommunityFirmwareEntry): boolean {
+  return (
+    f.channel === "official" ||
+    Boolean(f.advisories?.some((a) => a === "previousRelease" || a === "patchedFallback" || a === "arcadeLoudChimes"))
+  );
 }
 
 /**
- * True when the device already runs the base version a tester build is made from. A version
- * that can't be read is a no. Suffixes such as `.CC` or `.ULTRA` name the same base.
+ * True when the device already runs a version this build may go on top of, or the build has no such
+ * limit. A version that can't be read is a no. Suffixes such as `.CC` or `.ULTRA` name the same base.
  */
-export function runsTesterBase(
-  entry: Pick<CommunityFirmwareEntry, "tester">,
+export function runsStartVersion(
+  entry: Pick<CommunityFirmwareEntry, "tester" | "onlyFrom">,
   deviceVersion: string | null | undefined,
 ): boolean {
+  const allowed = startVersions(entry);
+  if (!allowed) return true;
   const base = readBaseVersion(deviceVersion);
-  return Boolean(base && entry.tester?.fromVersions.includes(base));
+  return base !== null && allowed.includes(base);
 }
 
 /**
@@ -2533,7 +2555,7 @@ export function testerVersionChange(
 ): { from: string; to: string } | null {
   const from = readBaseVersion(deviceVersion);
   const to = entry?.tester?.fromVersions[0];
-  return entry && from && to && from !== to && runsTesterBase(entry, from) ? { from, to } : null;
+  return entry && from && to && from !== to && runsStartVersion(entry, from) ? { from, to } : null;
 }
 
 /**

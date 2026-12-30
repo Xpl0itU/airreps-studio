@@ -86,7 +86,11 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
   "reports2.known.iphoneUpdate.body": "Studio 不会从 iPhone 或 iPad 更新耳机。那里的连接可能会在更新中途断开。",
 
   "reports2.model.label": "是哪一款耳机？",
+  "reports2.model.choose": "请选择你的耳机",
   "reports2.model.unsure": "我不确定",
+  "reports2.model.unlisted": "不在此列表中",
+  "reports2.model.need": "请选择你的耳机，或选“我不确定”。",
+  "reports2.model.shopName": "商店里叫什么名字？",
 
   "reports2.shot.add": "添加截图或照片",
   "reports2.shot.drop": "把图片拖到这里",

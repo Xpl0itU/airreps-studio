@@ -668,10 +668,10 @@ export const VI: Dictionary = {
     "Studio chỉ kiểm tra xem tai nghe có các số sê-ri và số bản dựng hay không, và các số đó dài bao nhiêu. Studio không hiện chúng ở đây, ẩn chúng trong console gói tin và không bao giờ đưa vào báo cáo.",
   "identity.check.okTitle": "Tai nghe cho iPhone biết mọi thông tin cần thiết",
   "identity.check.okBody":
-    "Cả tám mục đều đã được lưu trên cả hai tai nghe và chế độ Apple đang bật, nên thông thường iPhone sẽ hiện mẫu tai nghe và số sê-ri.",
+    "Mọi thứ iPhone cần đều đã được lưu trên cả hai tai nghe và chế độ Apple đang bật, nên thông thường iPhone sẽ hiện mẫu tai nghe và số sê-ri.",
   "identity.check.okGapsTitle": "Thông thường iPhone sẽ nhận được mẫu tai nghe và số sê-ri",
   "identity.check.okGapsBody":
-    "Mọi thứ mà phiên bản ULTRA này cần đều đã được lưu, và chế độ Apple đang bật. Nếu một mục khác bị thiếu hoặc quá dài, tai nghe sẽ gửi giá trị tiêu chuẩn thay cho mục đó.",
+    "Mọi thứ mà firmware này cần đều đã được lưu, và chế độ Apple đang bật. Nếu một mục khác bị thiếu hoặc quá dài thì cũng không sao: tai nghe sẽ gửi giá trị tiêu chuẩn hoặc rút ngắn mục đó.",
   "identity.check.neededBody":
     "Phiên bản ULTRA này cần chế độ Apple, số sê-ri chính và số kiểu máy. Khi một trong ba mục này bị thiếu hoặc quá dài, iPhone hiện “Không xác định” và có thể ẩn một số tính năng.",
   "identity.check.okSteps":
@@ -680,7 +680,7 @@ export const VI: Dictionary = {
     "Sau đó vẫn hiện “Không xác định”? Vậy thì nguyên nhân nằm ở chỗ khác. Vui lòng cho chúng tôi biết:",
   "identity.check.okOneTitle": "Tai nghe đang kết nối không có vấn đề gì",
   "identity.check.okOneBody":
-    "Cả tám mục đều đã được lưu và chế độ Apple đang bật. Tai nghe còn lại có các mục riêng. Studio không kết nối được với tai nghe đó nên chưa kiểm tra. Lấy cả hai tai nghe ra khỏi hộp sạc rồi kiểm tra lại.",
+    "Mọi thứ đều đã được lưu và chế độ Apple đang bật. Tai nghe còn lại có các mục riêng. Studio không kết nối được với tai nghe đó nên chưa kiểm tra. Lấy cả hai tai nghe ra khỏi hộp sạc rồi kiểm tra lại.",
   "identity.check.missingTitle": "Thiếu thông tin mà iPhone cần",
   "identity.check.missingBody":
     "Chỉ cần thiếu một trong tám mục, tai nghe sẽ không cho iPhone biết gì cả. Khi đó iPhone hiện “Không xác định” và có thể ẩn một số tính năng.",
@@ -712,6 +712,8 @@ export const VI: Dictionary = {
   "identity.check.enableAppleModeDoneTitle": "Chế độ Apple đã bật trên cả hai tai nghe",
   "identity.check.enableAppleModeDoneBody":
     "Studio đã đọc lại từ cả hai để xác nhận. Bây giờ, đặt cả hai tai nghe vào hộp sạc, đóng nắp trong khoảng 10 giây, rồi kết nối với iPhone. Mẫu tai nghe, số sê-ri và các tính năng như Dịch trực tiếp có thể mất một lúc mới hiện. Một người dùng phải chờ khoảng 20 phút và kết nối lại thêm một lần. Nếu không có gì thay đổi, hãy chọn “Quên thiết bị này” trên iPhone rồi ghép đôi lại.",
+  "identity.check.enableAppleModeDoneS505":
+    "Studio đã đọc lại từ cả hai để xác nhận. Bây giờ, đặt cả hai tai nghe vào hộp sạc, đóng nắp trong khoảng 10 giây, rồi kết nối với iPhone. Sau đó iPhone sẽ hiện số kiểu máy và số sê-ri. Trên cặp tai nghe thực tế đầu tiên, cả hai hiện ra ngay mà không cần ghép đôi lại. Các cặp khác của mẫu này có thể hiện cùng một số sê-ri, vì số đó có thể đến từ firmware. Nếu không có gì thay đổi, hãy chọn “Quên thiết bị này” trên iPhone rồi ghép đôi lại.",
   "identity.check.enableAppleModeNeedsUltra":
     "Studio có thể bật chế độ này sau khi cả hai tai nghe đã cài {firmware}. Hãy cài phiên bản đó trước, rồi kiểm tra lại.",
   "identity.check.enableAppleModeNeedsPartner":
@@ -919,8 +921,8 @@ export const VI: Dictionary = {
     "Thử nghiệm: chưa có ai chạy phiên bản này trên tai nghe chụp tai thực tế. Phiên bản này mới chỉ được kiểm tra trên máy tính. Nếu cập nhật thất bại thì không thể cứu được AirPods Max. Chỉ thử nếu bạn chấp nhận được điều đó.",
   "firmware.advisoryTesterMaxFew":
     "Thử nghiệm: đến nay mới chỉ có hai chiếc tai nghe chụp tai thực tế chạy phiên bản này. Cả hai chiếc đều ghép đôi lại được với iOS 27, nhưng không chiếc nào tự động chuyển đổi giữa iPhone và máy Mac. Nếu cập nhật thất bại thì không thể cứu được AirPods Max. Chỉ thử nếu bạn chấp nhận được điều đó.",
-  "firmware.advisoryTesterRough":
-    "Thử nghiệm: đến nay mới chỉ có năm cặp tai nghe thực tế, của bốn người dùng, chạy phiên bản này. Cả năm cặp đều hoạt động. Nhưng ba người gặp vấn đề ngay sau khi cập nhật: âm thanh hai bên bị lệch nhau, các chế độ nghe bị lẫn lộn, Studio không kết nối được hoặc popup iPhone không hiện. Đặt lại tai nghe đã giải quyết được vấn đề.",
+  "firmware.advisoryRoughStart":
+    "Bạn có thể cần đặt lại tai nghe sau khi cập nhật. Phiên bản này hoạt động trên cả năm cặp tai nghe thực tế mà chúng tôi biết. Nhưng ba trong bốn người dùng gặp vấn đề lúc đầu: âm thanh hai bên bị lệch nhau, các chế độ nghe bị lẫn lộn, Studio không kết nối được hoặc popup iPhone không hiện. Đặt lại tai nghe đã giải quyết được vấn đề.",
   "firmware.advisoryAppleTv":
     "Với Apple TV, âm lượng có thể ở mức tối đa trong chốc lát khi bắt đầu phát. Hãy bắt đầu phát trước rồi mới đeo tai nghe.",
   "firmware.advisoryErasesChimes":
@@ -951,8 +953,6 @@ export const VI: Dictionary = {
   "firmware.testerVersionChange":
     "Tai nghe chụp tai của bạn đang chạy {from}. Sau khi cập nhật, tai nghe sẽ hiện {to} và dùng bản hiệu chỉnh khử tiếng ồn mặc định của phiên bản đó. Không có tệp nào của nhà sản xuất để quay lại {from}. Vì vậy, trước tiên hãy sao lưu bản hiệu chỉnh của riêng bạn.",
   "firmware.testerVersionChangeLink": "Cách sao lưu",
-  "firmware.testerAckRough":
-    "Tôi hiểu rằng đây là phiên bản thử nghiệm, đến nay mới chỉ có năm cặp tai nghe thực tế chạy phiên bản này, và tôi có thể cần đặt lại tai nghe một hoặc hai lần sau khi cập nhật. Tôi muốn thử.",
   "firmware.testerSendResult": "Gửi kết quả",
   "appleModeHint.title": "iPhone của bạn có thể đang ẩn một số tính năng",
   "appleModeHint.body":
@@ -981,15 +981,14 @@ export const VI: Dictionary = {
     "Chụp tai thứ hai không phản hồi. Cả hai bên đều phải được kết nối để mỗi bên nhận đúng tệp của mình.",
   "firmware.gatePairNeedsPartner":
     "Mỗi bên tai nghe có một tệp riêng, nhưng tai nghe còn lại không phản hồi. Cả hai đều phải được kết nối để mỗi bên nhận đúng tệp của mình.",
-  "firmware.checkTesterVersion": "Đang chạy {version}, phiên bản cần có cho bản thử nghiệm này",
+  "firmware.checkTesterVersion": "Đang chạy {version}, phiên bản cần có cho bản này",
   "firmware.gateTesterVersion":
-    "Bản thử nghiệm này chỉ cài được vào tai nghe đang chạy {version}. Trước tiên, cài {name} rồi kết nối lại. Sau đó chọn lại bản thử nghiệm này.",
-  "firmware.gateTesterVersionOnly":
-    "Bản thử nghiệm này chỉ cài được vào tai nghe đang chạy {version}.",
+    "Phiên bản này chỉ cài được vào tai nghe đang chạy {version}. Trước tiên, cài {name} rồi kết nối lại. Sau đó chọn lại phiên bản này.",
+  "firmware.gateTesterVersionOnly": "Phiên bản này chỉ cài được vào tai nghe đang chạy {version}.",
   "firmware.gateTesterVersionMax":
     "Bản thử nghiệm này chỉ dành cho {version}, còn tai nghe chụp tai này đang chạy {current}. Chỉ dùng bản thử nghiệm dành cho phiên bản của bạn. Đừng cài phiên bản khác chỉ vì bản thử nghiệm này.",
   "firmware.gateTesterUnread":
-    "Studio không đọc được tai nghe đang chạy phiên bản nào. Kết nối lại rồi chọn lại bản thử nghiệm này.",
+    "Studio không đọc được tai nghe đang chạy phiên bản nào. Kết nối lại rồi chọn lại phiên bản này.",
   "firmware.gateWithheldBuild":
     "Phiên bản này chưa được xác nhận trên tai nghe thực tế nên Studio không cài. Chọn phiên bản khác dành cho mẫu tai nghe của bạn.",
   "firmware.gateBleIos":
@@ -1711,7 +1710,7 @@ export const VI: Dictionary = {
   "sound.refusedSlot":
     "Tai nghe này chỉ dùng được những đường EQ đã lưu trên tai nghe. Bạn có thể thử đường EQ này ở ô lưu 4 và trở về như cũ nếu không thích.",
   "sound.refusedHuilian":
-    "Tai nghe không phản hồi khi Studio gửi đường EQ. Có thể mẫu này chỉ có các chất âm tích hợp.",
+    "Tai nghe không phản hồi khi Studio gửi đường EQ để nghe thử. Một số tai nghe chỉ phát đường EQ của bạn sau khi đã lưu. Nhấn “{save}” để nghe.",
   "sound.saveFailed": "Chất âm chưa được lưu",
   "sound.chooseFailed": "Tai nghe không chuyển chất âm",
   "sound.replaceTitle": "Thay thế “{name}”?",
@@ -1731,6 +1730,9 @@ export const VI: Dictionary = {
   "sound.savedStays":
     "Cả hai tai nghe đều đã có. Chất âm vẫn ở đó, dù bạn dùng điện thoại hay máy tính nào.",
   "sound.savedStaysOne": "Chất âm vẫn ở đó, dù bạn dùng điện thoại hay máy tính nào.",
+  "sound.savedOneUnchecked": "Studio không kiểm tra được “{name}” đã được lưu hay chưa",
+  "sound.savedOneUncheckedBody":
+    "Nếu bạn nghe thấy chất âm này thì có lẽ đã lưu xong. Kết nối lại để xem tai nghe đang lưu gì.",
   "sound.savedDifferent": "Tai nghe đã lưu một đường EQ khác",
   "sound.savedDifferentBody":
     "Hãy lưu lại. Nếu lần nào cũng vậy thì tai nghe này làm tròn các giá trị.",
@@ -2352,6 +2354,9 @@ export const VI: Dictionary = {
   "fw.status.testing": "Bạn đang thử {name}",
   "fw.status.testingBody":
     "Đây là bản thử nghiệm. Nếu có gì không hoạt động, hãy quay về {recommended}.",
+  "fw.status.chosen": "Bạn đang có {name}",
+  "fw.status.chosenBody":
+    "Đa số người dùng cài {recommended}. Bản của bạn có thứ mà bản đó không có, nên Studio không gợi ý cập nhật.",
   "fw.status.goBack": "Quay về {name}",
   "fw.status.noted": "Bạn đã cài phiên bản này",
   "fw.status.notedBody":
@@ -2722,6 +2727,9 @@ export const VI: Dictionary = {
     "Bên tai nghe này hiện dùng bản hiệu chỉnh trong tệp. Bản hiệu chỉnh từ nhà máy không được giữ lại.",
   "fw.receipt.tester":
     "Đây là bản thử nghiệm. Hãy cho chúng tôi biết kết quả, dù tốt hay không: những gì hoạt động, những gì không, và bạn dùng điện thoại nào.",
+  "fw.test.startsOff":
+    "Phần mới của bản thử nghiệm này ban đầu đang tắt. Bạn thiết lập trong “{place}”.",
+  "fw.test.setUp": "Thiết lập",
   "fw.receipt.putBack": "Khôi phục tên và cài đặt của tôi",
   "fw.receipt.putNameBack": "Khôi phục tên tai nghe của tôi",
   "fw.receipt.putSettingsBack": "Khôi phục cài đặt của tôi",
@@ -3781,7 +3789,7 @@ export const VI: Dictionary = {
     "Hai bên trái và phải chênh nhau một chút là bình thường. Lịch sử pin cho biết mỗi bên thực sự hao pin nhanh đến mức nào. Dùng tai nghe một thời gian trong khi vẫn kết nối với Studio, rồi xem ở đó.",
   "help.p.hiss": "Tôi nghe thấy tiếng xì",
   "help.p.hissA":
-    "Tiếng xì thường là do chế độ Xuyên âm. Trên tai nghe TigerBuilder, mở “Điều khiển”, đến “Mức tinh chỉnh” và giảm “Xuyên âm” đi 2 đến 4 dB.",
+    "Tiếng xì thường là do chế độ Xuyên âm. Trên tai nghe TigerBuilder, mở “Điều khiển”, đến “Mức tinh chỉnh” và giảm “Xuyên âm” đi 2 đến 4 dB. Trong phòng yên tĩnh, vẫn nghe thấy khi đã tắt kiểm soát tiếng ồn? Vậy rất có thể nó đến từ chính tai nghe, và phiên bản firmware khác có lẽ cũng không thay đổi được.",
   "help.p.update": "Quá trình cập nhật bị dừng hoặc thất bại",
   "help.p.updateA":
     "Kết nối lại rồi bắt đầu lại đúng bản cập nhật đó. Với tai nghe TigerBuilder và HR, Studio tiếp tục từ chỗ đã dừng. Với tai nghe Huilian, hãy để bên tai nghe đang cập nhật dở ở ngoài hộp sạc cho đến khi bên đó cập nhật xong.",
@@ -3925,7 +3933,7 @@ export const VI: Dictionary = {
   "identity.check.rowOk": "Mọi thứ đều ổn",
   "identity.check.rowProblem": "Phát hiện vấn đề",
   "identity.repair.wrongModel":
-    "Studio chỉ có thể bật chế độ Apple cho AirPods Pro 3 V7 TB và AirPods Pro 2 V5.3 TB.",
+    "Studio chỉ có thể bật chế độ Apple cho AirPods Pro 3 V7 TB, AirPods Pro 2 V5.3 TB và AirPods Pro 2 V5.2 TB chạy 505.190.",
   "identity.repair.needsUltra":
     "Trước tiên, cả hai tai nghe cần có firmware ULTRA. Không có gì thay đổi.",
   "identity.repair.needsBoth":
@@ -3933,6 +3941,8 @@ export const VI: Dictionary = {
   "identity.repair.alreadyOn": "Chế độ Apple đã bật sẵn trên cả hai tai nghe.",
   "identity.repair.otherGaps":
     "Có mục khác bị thiếu, quá dài hoặc không đọc được, nên bật chế độ này cũng không giải quyết được. Không có gì thay đổi.",
+  "identity.repair.otherSource":
+    "Ít nhất một tai nghe lấy thông tin từ một vị trí khác trong bộ nhớ. Chưa ai thử chế độ Apple trong trường hợp này nên không có gì thay đổi. Vui lòng gửi báo cáo.",
   "identity.repair.otherFirmware":
     "Tai nghe còn lại đang chạy firmware khác. Hãy cài ULTRA v1.7.0 hoặc mới hơn trên cả hai tai nghe trước. Không có gì thay đổi.",
   "identity.repair.noVersion":
@@ -4861,7 +4871,11 @@ export const VI: Dictionary = {
   "reports2.known.iphoneUpdate.body":
     "Studio không cập nhật tai nghe từ iPhone hoặc iPad. Kết nối trên các thiết bị đó có thể bị ngắt giữa chừng khi đang cập nhật.",
   "reports2.model.label": "Tai nghe của bạn là mẫu nào?",
+  "reports2.model.choose": "Chọn tai nghe của bạn",
   "reports2.model.unsure": "Tôi không chắc",
+  "reports2.model.unlisted": "Không có trong danh sách này",
+  "reports2.model.need": "Hãy chọn tai nghe của bạn, hoặc “Tôi không chắc”.",
+  "reports2.model.shopName": "Shop gọi tai nghe này là gì?",
   "reports2.shot.add": "Thêm ảnh chụp màn hình hoặc ảnh",
   "reports2.shot.drop": "Thả ảnh vào đây",
   "reports2.shot.paste": "Bạn cũng có thể dán ảnh hoặc thả ảnh vào đây.",

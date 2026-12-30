@@ -4,7 +4,7 @@ import { COMMUNITY_FIRMWARES } from "../src/lib/models";
 import { MESSAGES } from "../src/testing/messages";
 import "../src/testing/setup";
 import { fake, withBluetooth } from "./bluetooth";
-import { connected, openStudio, startBrowser, stopBrowser, swipe, type Demo } from "./harness";
+import { connected, eachControlsPage, openStudio, startBrowser, stopBrowser, swipe, type Demo } from "./harness";
 import { atRest, problems } from "./layout";
 
 beforeAll(startBrowser);
@@ -23,30 +23,6 @@ const firstControl = (page: Page) =>
     );
     return Math.min(...[...controls].map((el) => el.getBoundingClientRect()).filter((r) => r.height > 1).map((r) => r.top));
   });
-
-/** Opens every page of Controls in turn, the way a person does, and calls `look` on each. */
-async function eachControlsPage(page: Page, look: (name: string) => Promise<void>): Promise<void> {
-  // From 1024 px on the list stays next to the page.
-  const beside = page.viewportSize()!.width >= 1024;
-  const links = page.locator(beside ? "main .side-link" : "main .list-row");
-  await links.first().waitFor();
-  const count = await links.count();
-  expect(count).toBeGreaterThan(1);
-  for (let i = 0; i < count; i++) {
-    const list = page.url();
-    await links.nth(i).click();
-    await page.locator("main .subpage").getByRole("heading", { level: 1 }).waitFor();
-    // Setups are the one page without a setting.
-    await page.locator("main .setting-item, main .subpage button.list-row").first().waitFor();
-    await atRest(page);
-    await look(new URL(page.url()).searchParams.get("section") ?? "");
-    if (!beside) {
-      await page.goBack();
-      await links.first().waitFor();
-      expect(page.url()).toBe(list);
-    }
-  }
-}
 
 /** The sections are tabs in the header on a computer and a bar at the bottom on a phone. */
 const sections = (page: Page) => page.locator("[role=tab], .mobile-tabbar button").filter({ visible: true });

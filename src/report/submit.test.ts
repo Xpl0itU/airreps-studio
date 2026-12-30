@@ -72,6 +72,14 @@ describe("buildReportPayload", () => {
     expect(buildReportPayload(draft({ contact: "   " }))).not.toHaveProperty("contact");
   });
 
+  it("sends the shop's name for the earbuds masked and on one line, and leaves an empty one out", () => {
+    const { diagnostics } = buildReportPayload(draft({ shopName: "  Air\u0007 Pro 3\n AA:BB:CC:DD:EE:4F " }));
+    expect(diagnostics.saidName).toBe("Air Pro 3 xx:xx:xx:xx:xx:4F");
+    expect(diagnostics.redaction.masked).toBe(1);
+    expect(buildReportPayload(draft({ shopName: "x".repeat(500) })).diagnostics.saidName).toHaveLength(REPORT_LIMITS.modelNameMax);
+    expect(buildReportPayload(draft({ shopName: "  " })).diagnostics).not.toHaveProperty("saidName");
+  });
+
   it("drops invisible characters from pasted text, which the server refuses", () => {
     const payload = buildReportPayload(
       draft({

@@ -64,7 +64,7 @@ export function identityWriteGate(i: {
 export function lengthNeeded(key: number | null, bytes: Uint8Array | null, firmwareVersion: string | null): number | null {
   const project = extractProjectCode(firmwareVersion);
   const id = IDENTITY_RECORDS.find((r) => r.key === key)?.id;
-  if (!id || !bytes?.length || !iphoneIdentityCheckApplies(project)) return null;
+  if (!id || !bytes?.length || !iphoneIdentityCheckApplies(project, firmwareVersion)) return null;
   const needed = identityRules(project).fullLength[id];
   return needed && filledLength(bytes) < needed ? needed : null;
 }

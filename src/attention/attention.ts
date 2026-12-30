@@ -2,7 +2,7 @@ import type { DeviceView } from "../deviceView";
 import { batteryParts, earbudsTogether, isLow } from "../home/pair";
 import type { HuilianExtraInfo } from "../lib/huilian";
 import type { Unfinished } from "../firmware/secondEarbud";
-import { canRepairAppleModeOn } from "../lib/appleModeBuilds";
+import { appleModeWorthAHint } from "../lib/appleModeBuilds";
 import type { Waiting } from "../s52/waiting";
 import type { Session } from "../session";
 
@@ -59,7 +59,7 @@ function appleModeOff(session: Session, view: DeviceView): boolean {
   return (
     session.chipset === "yfy" &&
     session.info.appleModeOff === true &&
-    canRepairAppleModeOn(view.model?.yfyProject, session.info.firmwareVersion)
+    appleModeWorthAHint(view.model?.yfyProject, session.info.firmwareVersion)
   );
 }
 

@@ -111,7 +111,7 @@ export function SoundBar({ sound }: { sound: Sound }) {
           variant="primary"
           icon={Headphones}
           className={cx("min-w-0 flex-1", !sound.trying && "max-sm:[&>svg]:hidden")}
-          loading={sound.trying}
+          loading={sound.trying || sound.waiting}
           onClick={() => {
             tried.current = true;
             sound.tryIt();
@@ -132,8 +132,8 @@ export function SoundBar({ sound }: { sound: Sound }) {
             className={cx("btn", saveTone, reach === "slots" && "!rounded-e-none !pe-3")}
             aria-label={saveLabel}
             // Not `disabled`: that would drop the keyboard focus in the middle of a save.
-            aria-disabled={sound.saving}
-            onClick={() => !sound.saving && save()}
+            aria-disabled={sound.saving || sound.waiting}
+            onClick={() => !sound.saving && !sound.waiting && save()}
           >
             {sound.saving ? <Spinner size={16} /> : <Save size={16} className="max-sm:hidden" />}
             <span className="max-sm:hidden">{saveLabel}</span>

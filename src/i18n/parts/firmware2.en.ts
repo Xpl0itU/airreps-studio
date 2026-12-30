@@ -26,6 +26,9 @@ export const FIRMWARE2_EN = {
     "There is nothing to do. If you want to try another version, you find them below.",
   "fw.status.testing": "You are testing {name}",
   "fw.status.testingBody": "This is a test build. If something does not work, go back to {recommended}.",
+  "fw.status.chosen": "You have {name}",
+  "fw.status.chosenBody":
+    "Most people get {recommended}. Yours has something that one doesn’t, so Studio doesn’t suggest an update.",
   "fw.status.goBack": "Go back to {name}",
   "fw.status.noted": "You installed this version",
   "fw.status.notedBody":
@@ -393,6 +396,9 @@ export const FIRMWARE2_EN = {
     "The earbud now uses the tuning in the file. Its factory tuning was not kept.",
   "fw.receipt.tester":
     "This is a test build. Tell us how it went, good or bad: what works, what does not, and which phone you use.",
+  "fw.test.startsOff":
+    "What is new in this test version is switched off at first. You set it up under “{place}”.",
+  "fw.test.setUp": "Set it up",
   "fw.receipt.putBack": "Put my name and settings back",
   "fw.receipt.putNameBack": "Put my name back",
   "fw.receipt.putSettingsBack": "Put my settings back",

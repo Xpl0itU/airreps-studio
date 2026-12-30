@@ -685,10 +685,10 @@ export const ES: Dictionary = {
     "Studio solo comprueba si están los números de serie y el número de compilación, y qué longitud tienen. No los muestra aquí, los oculta en la consola de paquetes y nunca los incluye en un informe.",
   "identity.check.okTitle": "Los auriculares le dicen al iPhone todo lo que necesita",
   "identity.check.okBody":
-    "Los ocho datos están guardados en los dos auriculares y el modo Apple está activado, así que el iPhone debería mostrar el modelo y el número de serie.",
+    "Todo lo que necesita el iPhone está guardado en los dos auriculares y el modo Apple está activado, así que debería mostrar el modelo y el número de serie.",
   "identity.check.okGapsTitle": "El iPhone debería recibir el modelo y el número de serie",
   "identity.check.okGapsBody":
-    "Todo lo que necesita esta versión ULTRA está guardado y el modo Apple está activado. Si falta otro dato o es demasiado largo, los auriculares envían un valor estándar en su lugar.",
+    "Todo lo que necesita este firmware está guardado y el modo Apple está activado. Si falta otro dato o es demasiado largo, no pasa nada: los auriculares envían un valor estándar o lo acortan.",
   "identity.check.neededBody":
     "Esta versión ULTRA necesita el modo Apple, el número de serie principal y el número de modelo. Si falta uno de ellos o es demasiado largo, el iPhone muestra “Desconocido” y puede que oculte funciones.",
   "identity.check.okSteps":
@@ -697,7 +697,7 @@ export const ES: Dictionary = {
     "¿Sigue saliendo “Desconocido” después de eso? Entonces la causa es otra. Cuéntanoslo:",
   "identity.check.okOneTitle": "El auricular conectado está bien",
   "identity.check.okOneBody":
-    "Los ocho datos están guardados y el modo Apple está activado. El otro auricular tiene sus propios datos. No se pudo acceder a él, así que no se comprobó. Saca los dos del estuche y vuelve a comprobarlo.",
+    "Todo está guardado y el modo Apple está activado. El otro auricular tiene sus propios datos. No se pudo acceder a él, así que no se comprobó. Saca los dos del estuche y vuelve a comprobarlo.",
   "identity.check.missingTitle": "Falta algo que el iPhone necesita",
   "identity.check.missingBody":
     "Si falta uno solo de los ocho datos, los auriculares no le dicen nada al iPhone. Entonces el iPhone muestra “Desconocido” y puede que oculte funciones.",
@@ -729,6 +729,8 @@ export const ES: Dictionary = {
   "identity.check.enableAppleModeDoneTitle": "El modo Apple está activado en los dos auriculares",
   "identity.check.enableAppleModeDoneBody":
     "Studio lo comprobó leyéndolo en los dos. Ahora pon los dos auriculares en el estuche, cierra la tapa durante unos 10 segundos y luego conéctalos a tu iPhone. El modelo, el número de serie y funciones como la Traducción en tiempo real pueden tardar un rato en aparecer. Una persona tuvo que esperar unos 20 minutos y conectarlos una vez más. Si no cambia nada, elige “Omitir dispositivo” u “Olvidar este dispositivo” en el iPhone y vuelve a emparejarlos.",
+  "identity.check.enableAppleModeDoneS505":
+    "Studio lo comprobó leyéndolo en los dos. Ahora pon los dos auriculares en el estuche, cierra la tapa durante unos 10 segundos y luego conéctalos a tu iPhone. Después mostrará un número de modelo y un número de serie. En el primer par real, los dos aparecieron enseguida, sin volver a emparejar. Otros pares de este modelo pueden mostrar el mismo número de serie, porque puede venir del firmware. Si no cambia nada, elige “Omitir dispositivo” u “Olvidar este dispositivo” en el iPhone y vuelve a emparejarlos.",
   "identity.check.enableAppleModeNeedsUltra":
     "Studio podrá activarlo cuando los dos auriculares tengan instalado {firmware}. Instálalo primero y luego vuelve a comprobarlo.",
   "identity.check.enableAppleModeNeedsPartner":
@@ -941,8 +943,8 @@ export const ES: Dictionary = {
     "Experimental: nadie ha usado todavía esta versión en auriculares de diadema reales. Solo se ha comprobado en una computadora. Si falla una actualización, los AirPods Max no se pueden recuperar. Pruébala solo si puedes aceptar ese riesgo.",
   "firmware.advisoryTesterMaxFew":
     "Experimental: hasta ahora, solo dos pares reales de auriculares de diadema usan esta versión. Los dos vuelven a emparejarse con iOS 27, pero ninguno cambia automáticamente entre iPhone y Mac. Si falla una actualización, los AirPods Max no se pueden recuperar. Pruébala solo si puedes aceptar ese riesgo.",
-  "firmware.advisoryTesterRough":
-    "Experimental: hasta ahora, solo cinco pares reales, de cuatro personas, tienen esta versión. Funciona en todos. Pero tres personas tuvieron problemas justo después de la actualización: los auriculares sonaban desincronizados, los modos de escucha estaban intercambiados, Studio no podía conectarse o el iPhone no mostraba la ventana emergente. Se solucionó al restablecer los auriculares.",
+  "firmware.advisoryRoughStart":
+    "Puede que tengas que restablecer los auriculares después de la actualización. Esta versión funciona en los cinco pares reales que conocemos. Pero tres de sus cuatro dueños tuvieron problemas al principio: los auriculares sonaban desincronizados, los modos de escucha estaban intercambiados, Studio no podía conectarse o el iPhone no mostraba la ventana emergente. Se solucionó al restablecerlos.",
   "firmware.advisoryAppleTv":
     "Con un Apple TV, el volumen puede estar un momento al máximo cuando empieza la reproducción. Inicia la reproducción antes de ponerte los auriculares.",
   "firmware.advisoryErasesChimes":
@@ -973,8 +975,6 @@ export const ES: Dictionary = {
   "firmware.testerVersionChange":
     "Tus auriculares de diadema tienen {from}. Después de la actualización mostrarán {to} y usarán la calibración predeterminada de cancelación de ruido de esa versión. No hay ningún archivo del fabricante para volver a {from}. Por eso, guarda primero una copia de tu propia calibración.",
   "firmware.testerVersionChangeLink": "Cómo guardarla",
-  "firmware.testerAckRough":
-    "Entiendo que esta es una versión experimental, que hasta ahora solo la usan cinco pares reales y que es posible que tenga que restablecer mis auriculares una o dos veces después de la actualización. Quiero probarla.",
   "firmware.testerSendResult": "Enviar el resultado",
   "appleModeHint.title": "Puede que tu iPhone esté ocultando funciones",
   "appleModeHint.body":
@@ -1002,15 +1002,15 @@ export const ES: Dictionary = {
     "La segunda copa no responde. Las dos tienen que estar conectadas para que cada una reciba su propio archivo.",
   "firmware.gatePairNeedsPartner":
     "Hay un archivo para cada auricular, pero el otro auricular no responde. Los dos tienen que estar conectados para que cada uno reciba su propio archivo.",
-  "firmware.checkTesterVersion": "Tienen {version}, para la que está hecha esta versión de prueba",
+  "firmware.checkTesterVersion": "Tienen {version}, para la que está hecha esta versión",
   "firmware.gateTesterVersion":
-    "Esta versión de prueba solo se puede instalar en auriculares que ya tienen {version}. Instala primero {name} y vuelve a conectarlos. Luego elige otra vez la versión de prueba.",
+    "Esta versión solo se puede instalar en auriculares que ya tienen {version}. Instala primero {name} y vuelve a conectarlos. Luego elige otra vez esta versión.",
   "firmware.gateTesterVersionOnly":
-    "Esta versión de prueba solo se puede instalar en auriculares que ya tienen {version}.",
+    "Esta versión solo se puede instalar en auriculares que ya tienen {version}.",
   "firmware.gateTesterVersionMax":
     "Esta versión de prueba es solo para {version}, y estos auriculares de diadema tienen {current}. Usa solo una versión de prueba hecha para la versión que tienes. No instales otra versión solo para esta prueba.",
   "firmware.gateTesterUnread":
-    "Studio no pudo leer qué versión tienen los auriculares. Vuelve a conectarlos y luego elige otra vez la versión de prueba.",
+    "Studio no pudo leer qué versión tienen los auriculares. Vuelve a conectarlos y luego elige otra vez esta versión.",
   "firmware.gateWithheldBuild":
     "Esta versión todavía no está confirmada en auriculares reales, así que Studio no la instala. Elige otra versión para tu modelo.",
   "firmware.gateBleIos":
@@ -1767,7 +1767,7 @@ export const ES: Dictionary = {
   "sound.refusedSlot":
     "Estos auriculares solo reproducen curvas que están guardadas en ellos. Puedes probar la tuya en la ranura 4 y volver al sonido anterior si no te gusta.",
   "sound.refusedHuilian":
-    "Los auriculares no responden cuando Studio envía una curva. Puede que este modelo solo tenga sus sonidos integrados.",
+    "Los auriculares no responden cuando Studio envía una curva de prueba. Algunos solo reproducen tu propia curva cuando ya está guardada. Pulsa “{save}” para escucharla.",
   "sound.saveFailed": "No se guardó el sonido",
   "sound.chooseFailed": "Los auriculares no cambiaron de sonido",
   "sound.replaceTitle": "¿Reemplazar “{name}”?",
@@ -1787,6 +1787,9 @@ export const ES: Dictionary = {
   "sound.savedStays":
     "Los dos auriculares lo tienen. Se queda ahí, sea cual sea el teléfono o la computadora que uses.",
   "sound.savedStaysOne": "Se queda ahí, sea cual sea el teléfono o la computadora que uses.",
+  "sound.savedOneUnchecked": "Studio no pudo comprobar si “{name}” se guardó",
+  "sound.savedOneUncheckedBody":
+    "Si lo escuchas, probablemente sí. Vuelve a conectarlos para ver qué hay guardado en los auriculares.",
   "sound.savedDifferent": "Los auriculares guardaron una curva distinta",
   "sound.savedDifferentBody":
     "Guárdala otra vez. Si pasa siempre, es que estos auriculares redondean los valores.",
@@ -1855,7 +1858,7 @@ export const ES: Dictionary = {
   "sound.styleLeft": "Suena tu curva en lugar del sonido integrado “{name}”.",
   "sound.hrOwnPlaying":
     "Hay activado un ecualizador de otra app. Elige un sonido integrado para reemplazarlo.",
-  "sound.hrStyle.0": "Equilibrado",
+  "sound.hrStyle.0": "Equili\u00adbrado",
   "sound.hrStyle.1": "Realce de graves",
   "sound.hrStyle.2": "Agudos suaves",
   "sound.hrStyle.3": "Realce de voces",
@@ -2424,6 +2427,9 @@ export const ES: Dictionary = {
   "fw.status.testing": "Estás probando {name}",
   "fw.status.testingBody":
     "Esta es una versión de prueba. Si algo no funciona, vuelve a {recommended}.",
+  "fw.status.chosen": "Tienes {name}",
+  "fw.status.chosenBody":
+    "La mayoría instala {recommended}. La tuya tiene algo que a esa le falta, así que Studio no sugiere actualizar.",
   "fw.status.goBack": "Volver a {name}",
   "fw.status.noted": "Instalaste esta versión",
   "fw.status.notedBody":
@@ -2802,6 +2808,9 @@ export const ES: Dictionary = {
     "El auricular usa ahora la calibración del archivo. Su calibración de fábrica no se conservó.",
   "fw.receipt.tester":
     "Esta es una versión de prueba. Cuéntanos cómo te fue, bien o mal: qué funciona, qué no y qué teléfono usas.",
+  "fw.test.startsOff":
+    "Lo nuevo de esta versión de prueba viene desactivado. Se configura en “{place}”.",
+  "fw.test.setUp": "Configurar",
   "fw.receipt.putBack": "Restaurar el nombre y los ajustes",
   "fw.receipt.putNameBack": "Restaurar el nombre",
   "fw.receipt.putSettingsBack": "Restaurar mis ajustes",
@@ -3894,7 +3903,7 @@ export const ES: Dictionary = {
     "Una pequeña diferencia entre el izquierdo y el derecho es normal. El historial de batería muestra con qué rapidez se gasta realmente cada lado. Úsalos un tiempo con Studio conectado y luego míralo ahí.",
   "help.p.hiss": "Oigo un siseo",
   "help.p.hissA":
-    "El siseo suele venir del modo “Sonido ambiente”. Si tienes auriculares TigerBuilder, abre “Controles”, ve a “Ajuste fino” y baja “Sonido ambiente” entre 2 y 4 dB.",
+    "El siseo suele venir del modo “Sonido ambiente”. Si tienes auriculares TigerBuilder, abre “Controles”, ve a “Ajuste fino” y baja “Sonido ambiente” entre 2 y 4 dB. ¿Lo oyes en una habitación silenciosa también con el control de ruido desactivado? Entonces lo más probable es que venga de los propios auriculares, y otra versión del firmware probablemente no lo cambiará.",
   "help.p.update": "Una actualización se detuvo o falló",
   "help.p.updateA":
     "Vuelve a conectarlos y empieza otra vez la misma actualización. En los auriculares TigerBuilder y HR, Studio continúa donde se detuvo. Si tienes auriculares Huilian, deja el auricular que se estaba actualizando fuera del estuche hasta que termine su actualización.",
@@ -4037,7 +4046,7 @@ export const ES: Dictionary = {
   "identity.check.rowOk": "Todo bien",
   "identity.check.rowProblem": "Problema detectado",
   "identity.repair.wrongModel":
-    "Studio solo puede activar el modo Apple en los AirPods Pro 3 V7 TB y los AirPods Pro 2 V5.3 TB.",
+    "Studio solo puede activar el modo Apple en los AirPods Pro 3 V7 TB, los AirPods Pro 2 V5.3 TB y los AirPods Pro 2 V5.2 TB con 505.190.",
   "identity.repair.needsUltra":
     "Los dos auriculares necesitan primero el firmware ULTRA. No se cambió nada.",
   "identity.repair.needsBoth":
@@ -4045,6 +4054,8 @@ export const ES: Dictionary = {
   "identity.repair.alreadyOn": "El modo Apple ya está activado en los dos auriculares.",
   "identity.repair.otherGaps":
     "Además, hay otra cosa que falta, que es demasiado larga o que no se puede leer, así que esto no serviría. No se cambió nada.",
+  "identity.repair.otherSource":
+    "Al menos un auricular toma sus datos de otro lugar de su memoria. Nadie ha probado así el modo Apple, así que no se cambió nada. Envía un informe, por favor.",
   "identity.repair.otherFirmware":
     "El otro auricular tiene un firmware distinto. Instala primero ULTRA v1.7.0 o una versión más nueva en los dos auriculares. No se cambió nada.",
   "identity.repair.noVersion":
@@ -4985,7 +4996,11 @@ export const ES: Dictionary = {
   "reports2.known.iphoneUpdate.body":
     "Studio no actualiza auriculares desde un iPhone o iPad. Ahí, la conexión puede cortarse en medio de una actualización.",
   "reports2.model.label": "¿Qué auriculares son?",
+  "reports2.model.choose": "Elige tus auriculares",
   "reports2.model.unsure": "No lo sé",
+  "reports2.model.unlisted": "No están en esta lista",
+  "reports2.model.need": "Elige tus auriculares o “No lo sé”.",
+  "reports2.model.shopName": "¿Cómo se llamaban en la tienda?",
   "reports2.shot.add": "Añadir captura de pantalla o foto",
   "reports2.shot.drop": "Suelta la imagen aquí",
   "reports2.shot.paste": "También puedes pegar una imagen o arrastrarla aquí.",

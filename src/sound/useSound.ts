@@ -9,6 +9,7 @@ import {
   hasCustomEq,
   readEarbudSounds,
   readHuilianEq,
+  readHuilianOwn,
   setEarbudState,
   useEarbudState,
   type EarbudSound,
@@ -67,6 +68,10 @@ export function reachOf(s: Session | null, state: EarbudState): Reach {
       return hasCustomEq(state.huilian) ? "one" : "styles";
   }
 }
+
+/** The maker's sound on Huilian earbuds arrives a moment after the rest. */
+const ownPending = ({ huilian }: EarbudState) =>
+  huilian !== null && huilian !== "reading" && huilian.layout !== null && huilian.maker === undefined;
 
 /** A question the page has to ask before it replaces something. */
 export interface Question {
@@ -136,6 +141,9 @@ export function useSound() {
   // The owner is listening to this curve, so later changes follow by themselves.
   const following = state.follow && heard !== null && heard.sig === state.live?.curve.sig;
 
+  /** A curve taken now would leave out the sound it is meant to be added to. */
+  const waiting = reach === "one" && draft.onTop && ownPending(state);
+
   const where = ((): CurveState => {
     if (reach === "styles") return "browser";
     if (playing && state.original) return "original";
@@ -143,6 +151,7 @@ export function useSound() {
     if (found === "offline") return found;
     // The change is on its way.
     if (following && (drawing || found === "draft")) return "trying";
+    if (waiting) return "checking";
     return drawing && ON_EARBUDS.includes(found) ? "checking" : found;
   })();
 
@@ -280,6 +289,7 @@ export function useSound() {
     });
     if (same === undefined) return;
     if (same) say("success", "sound.savedOne", "sound.savedStaysOne", { name: title });
+    else if (same === null) say("warning", "sound.savedOneUnchecked", "sound.savedOneUncheckedBody", { name: title });
     else say("warning", "sound.savedDifferent", "sound.savedDifferentBody", { name: title });
   };
 
@@ -374,6 +384,8 @@ export function useSound() {
     /** Huilian earbuds that did not say whether they have an equalizer. */
     curveUnclear: session?.chipset === "huilian" && !!state.huilian && state.huilian !== "reading" && state.huilian.caps === null,
     where,
+    /** Trying and saving have to wait a moment, for the maker's sound. */
+    waiting,
     /** The earbuds play the curve on the page, or are about to. */
     onEarbuds: ON_EARBUDS.includes(where),
     sounds,
@@ -417,7 +429,10 @@ export function useSound() {
     putBack: () => void putBack(),
     puttingBack: Boolean(pending.soundPutBack),
     checkAgain: () => {
-      if (session?.chipset === "huilian") void readHuilianEq(session, true);
+      if (session?.chipset === "huilian") {
+        void readHuilianEq(session, true);
+        void readHuilianOwn(session);
+      }
       if (yfy) void readEarbudSounds(yfy, "all", true);
     },
     question,

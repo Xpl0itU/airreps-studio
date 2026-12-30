@@ -266,6 +266,7 @@ describe("report a problem", () => {
     // A double tap: the second one lands on "Cancel", which has just taken the place of the button.
     await dialog.getByRole("button", { name: "Send anyway" }).dblclick();
     await dialog.locator("textarea").fill("Bluefy does not work for me either.");
+    await dialog.locator("#report-model").selectOption("AirPods Pro 3 V7 TB");
     // Nobody types that fast: Studio takes a press this soon for a third tap.
     await page.waitForTimeout(450);
     await dialog.getByRole("button", { name: "Send report" }).click();
@@ -311,6 +312,43 @@ describe("report a problem", () => {
     await dialog.getByRole("button", { name: "Open Home" }).click();
     await eventually(() => dialog.count()).toBe(0);
     expect(await page.getByRole("button", { name: "Connect earbuds" }).first().isVisible()).toBe(true);
+    await close();
+  });
+
+  it("asks which earbuds did not connect, whatever kind of problem is chosen", async () => {
+    const tried = ["winPair", "winRepair", "winOthers", "linuxPair", "linuxRepair", "stepCloseApps"].map((k) => `guide.${k}`);
+    const { page, errors, close } = await openStudio({
+      width: 360, height: 740, touch: true, ...withBluetooth({ device: "windows" }),
+      // Every step was done, so the help ends with the report.
+      storage: {
+        "airreps.connectJournal": JSON.stringify({ attempts: [], tried, listed: { webserial: false }, at: Date.now() }),
+      },
+    });
+    const seen = await fakeIntake(page, { send: [201, SENT] });
+    await page.evaluate(() => {
+      const serial = (navigator as unknown as { serial: { requestPort: () => Promise<never> } }).serial;
+      serial.requestPort = () => Promise.reject(new DOMException("No port selected by the user.", "NotFoundError"));
+    });
+    await page.getByRole("button", { name: "Connect earbuds" }).first().click();
+    await page.getByRole("button", { name: "Report this problem" }).first().click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("radio", { name: "Studio itself" }).check();
+    await dialog.locator("textarea").fill("It does not find my earbuds.");
+    await dialog.getByRole("button", { name: "Send report" }).click();
+    await dialog.getByRole("alert").getByText("Choose your earbuds, or “I’m not sure”.").waitFor();
+    const model = dialog.locator("#report-model");
+    expect(await hasFocus(model)).toBe(true);
+    await eventually(() => inView(dialog.getByRole("alert"))).toBe(true);
+    expect(seen.sent).toEqual([]);
+
+    await model.selectOption({ label: "Not in this list" });
+    expect(await dialog.getByRole("alert").count()).toBe(0);
+    await dialog.getByLabel("What did the shop call them?").fill("Air Pro 3 ANC");
+    await dialog.getByRole("button", { name: "Send report" }).click();
+    await dialog.getByText(SENT.id).waitFor();
+    expect(seen.sent[0]).toContain('"saidModel":"not in the list"');
+    expect(seen.sent[0]).toContain('"saidName":"Air Pro 3 ANC"');
+    expect(errors).toEqual([]);
     await close();
   });
 

@@ -7,8 +7,10 @@ export interface Draft {
   category: ReportCategory | null;
   description: string;
   contact: string;
-  /** Name of the model picked from the list, or empty. */
+  /** Name of the model picked from the list, one of the other answers there, or empty. */
   model: string;
+  /** What the shop called them, for a model that is not in the list. */
+  shopName: string;
   /** Too big for the browser's storage, so it is only kept until the page is reloaded. */
   image: Blob | null;
 }
@@ -38,7 +40,8 @@ export function startDraft(request: ReportOpenRequest | null): Draft {
       request?.category ?? REPORT_CATEGORIES.find((category) => category === saved.category) ?? null,
     description: text(saved.description, REPORT_LIMITS.descriptionMax) || (request?.description ?? ""),
     contact: text(saved.contact, REPORT_LIMITS.contactMax),
-    model: text(saved.model, 80),
+    model: text(saved.model, REPORT_LIMITS.modelNameMax),
+    shopName: text(saved.shopName, REPORT_LIMITS.modelNameMax),
     image: images.get(key) ?? null,
   };
 }

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { resolveModel } from "../util";
 import {
+  appleModeWorthAHint,
   canRepairAppleModeOn,
   iphoneIdentityCheckApplies,
   isS705CustomFirmware,
@@ -19,6 +20,7 @@ import {
   appleModeSpread,
   enableAppleMode,
   identityRules,
+  isIdentityRecordOptional,
   runIphoneIdentityCheck,
   summarizeIdentityResult,
   undoAppleMode,
@@ -552,6 +554,19 @@ describe("iPhone identity check classification", () => {
 });
 
 describe("iPhone identity check availability", () => {
+  it("is offered for the S505 on 505.190 only, and never brought up unasked there", () => {
+    for (const v of ["31.6.505.190", "V310.6.505.190", "V310.6.505.190.ULTRA", "310.6.505.190.CC"]) {
+      expect(iphoneIdentityCheckApplies("S505", v), v).toBe(true);
+      expect(appleModeWorthAHint("S505", v), v).toBe(false);
+      expect(repairFirmwareOk({ project: "S505", firmwareVersion: v }), v).toBe(true);
+    }
+    // The last one is the S52: another board under the same model, so its model says S505 too.
+    for (const v of ["31.6.505.185", "31.6.505.1900", "", null, undefined, "130.6.52.128"]) {
+      expect(iphoneIdentityCheckApplies("S505", v), String(v)).toBe(false);
+      expect(repairFirmwareOk({ project: "S505", firmwareVersion: v }), String(v)).toBe(false);
+    }
+  });
+
   it("is offered for Pro 3 V7 TB (S865) and Pro 2 V5.3 TB (S705), and for nothing else", () => {
     expect(iphoneIdentityCheckApplies("S865")).toBe(true);
     expect(iphoneIdentityCheckApplies("S705")).toBe(true);
@@ -1040,8 +1055,8 @@ describe("Pro 2 V5.3 TB (S705)", () => {
     // Test builds made from it load the records with the same code.
     for (const t of ["V310.1.705.59.ULTRA.v1.7T1", "V310.1.705.59.ULTRA.v1.8T1", "V310.1.705.59.ULTRA.v1.8T2", "V310.1.705.59.ULTRA.v1.8T4", "V310.1.705.59.ULTRA.v1.8T5", "V310.1.705.59.ULTRA.v1.8T6", "V310.1.705.59.ULTRA.v1.8T8", "V310.1.705.59.ULTRA.v1.8T9", "V310.1.705.59.ULTRA.v1.8T10", "V310.1.705.59.ULTRA.v1.8T11", "V310.1.705.59.ULTRA.v1.8T12", "V310.1.705.59.ULTRA.v1.9T1", "V310.1.705.59.ULTRA.v1.9.0", "V310.1.705.59.ULTRA.v1.9T2"]) {
       expect(isS705RepairableUltra(t, t), t).toBe(true);
-      expect(canRepairAppleModeOn("S705", t), t).toBe(true);
-      expect(identityRules("S705", t).fillsGaps, t).toBe(true);
+      expect(appleModeWorthAHint("S705", t), t).toBe(true);
+      expect(isIdentityRecordOptional("maker", identityRules("S705", t)), t).toBe(true);
     }
     for (const v of ["V310.1.705.59", "V310.1.705.59.CC", "V310.1.705.59.ULTRA.v1.5.0", "V310.1.865.10.ULTRA.v1.7.0", ""]) {
       expect(isS705RepairableUltra(v), v).toBe(false);
@@ -1097,5 +1112,97 @@ describe("Pro 2 V5.3 TB (S705)", () => {
       text: { key: "identity.repair.otherFirmware" },
     });
     expect(writes).toEqual([]);
+  });
+});
+
+describe("Pro 2 V5.2 TB (S505)", () => {
+  const V190 = "31.6.505.190";
+  const input = { project: "S505", firmwareVersion: V190 };
+  /** As the first real pair had it: only some texts are stored, and it keeps no version in `0xFC06` (#65). */
+  const bud = (changes: Record<number, Uint8Array> = {}) =>
+    new Map<number, Uint8Array>([
+      [0xfb00, new Uint8Array([0])],
+      [0xfb01, ascii("SYN1234567")],
+      [0xfb15, new Uint8Array([2])],
+      ...Object.entries(changes).map(([k, v]) => [Number(k), v] as const),
+    ]);
+  const pair = (connected = bud(), partner = bud()) => {
+    const writes: string[] = [];
+    const asked = new Set<number>();
+    const read = (store: Map<number, Uint8Array>, key: number) => {
+      asked.add(key);
+      return store.get(key)?.slice() ?? new Uint8Array(0);
+    };
+    const io: IdentityWriter = {
+      readNvkey: async (key) => read(connected, key),
+      getPeerDestination: async () => ({ type: 5, id: 6 }),
+      readPeerNvkey: async (key) => read(partner, key),
+      async writeNvkey(key, value) {
+        writes.push(`connected ${key.toString(16)}=${[...value]}`);
+        connected.set(key, value.slice());
+        return true;
+      },
+      async relayFrame(inner) {
+        const key = inner[6] | (inner[7] << 8);
+        writes.push(`partner ${key.toString(16)}=${[...inner.slice(8)]}`);
+        partner.set(key, inner.slice(8));
+        return null;
+      },
+    };
+    return { io, writes, asked };
+  };
+  const check = (connected = bud(), partner = bud()) =>
+    runIphoneIdentityCheck(pair(connected, partner).io, { ...FAST, rules: identityRules("S505", V190) });
+
+  it("needs nothing but the switch, and leaves the record out that this firmware never reads", async () => {
+    const off = await check();
+    expect(off.verdict).toBe("mode-off");
+    expect(off.connected.records.map((r) => r.id)).not.toContain("extra");
+    expect(off.connected.missing).toContain(0xfb02);
+    expect(canEnableAppleMode({ ...input, result: off })).toEqual({ ok: true });
+
+    // Too long is cut off, not dropped. Too short moves what follows, as on the others.
+    const on = { 0xfb00: new Uint8Array([1]) };
+    const odd = await check(bud({ ...on, 0xfb01: ascii("SYN12345678901"), 0xfb17: ascii("SYNLEFT01") }), bud(on));
+    expect(odd.verdict).toBe("ok");
+    expect(odd.connected).toMatchObject({ tooLong: [], tooShort: [0xfb17] });
+  });
+
+  it("switches both earbuds on with one byte each, without a version from the other one", async () => {
+    const { io, writes, asked } = pair();
+    const res = await enableAppleMode(io, input, FAST);
+    expect(res.verified).toBe(true);
+    expect(writes).toEqual(["connected fb00=1", "partner fb00=1"]);
+    expect(asked.has(0xfc06)).toBe(false);
+
+    const back = await undoAppleMode(io, input, { ...FAST, sentBoth: true });
+    expect(back.undone).toBe(true);
+    expect(writes.slice(2)).toEqual(["connected fb00=0", "partner fb00=0"]);
+  });
+
+  it("changes nothing when an earbud takes its details from elsewhere, or does not say", async () => {
+    const other = { 0xfb15: new Uint8Array([1]) };
+    for (const [connected, partner] of [[bud(other), bud()], [bud(), bud(other)]] as const) {
+      const { io, writes } = pair(connected, partner);
+      await expect(enableAppleMode(io, input, FAST)).rejects.toMatchObject({ text: { key: "identity.repair.otherSource" } });
+      expect(writes).toEqual([]);
+    }
+    const silent = pair();
+    const read = silent.io.readPeerNvkey;
+    silent.io.readPeerNvkey = async (key, ...rest) => (key === 0xfb15 ? null : read(key, ...rest));
+    await expect(enableAppleMode(silent.io, input, FAST)).rejects.toMatchObject({ text: { key: "identity.repair.otherGaps" } });
+    expect(silent.writes).toEqual([]);
+    // Never stored is as good as on the first real pair.
+    expect((await enableAppleMode(pair(bud({ 0xfb15: new Uint8Array(0) })).io, input, FAST)).verified).toBe(true);
+  });
+
+  it("stays away from every other version of this model", async () => {
+    for (const firmwareVersion of ["31.6.505.185", "130.6.52.128", null]) {
+      const { io, writes } = pair();
+      await expect(enableAppleMode(io, { project: "S505", firmwareVersion }, FAST)).rejects.toMatchObject({
+        text: { key: "identity.repair.wrongModel" },
+      });
+      expect(writes).toEqual([]);
+    }
   });
 });

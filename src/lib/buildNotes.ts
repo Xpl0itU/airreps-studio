@@ -213,6 +213,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
         items: [
           "On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality. Dictation with the keyboard works in short pieces: after about 12 seconds it stops writing, and Siri stops listening in the same way (#135).",
           "The volume of an Apple TV follows its remote and your swipes, and stays.",
+          "Some owners hear a faint hiss or short chirps in a quiet room while nothing plays, one of them with the official firmware too. The sound processor's part is the same in every version, so another version most likely won't change it (#12).",
         ],
       },
       {
@@ -430,6 +431,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
           "If recording or dictation fails after the update, forget the earbuds on that device and pair them again.",
           "Dictation and Siri on the iPhone can also stop while a second device is connected. If that happens, put both earbuds in the case for a few seconds (#118).",
           "An Apple TV starts at about half volume while the earbuds don't know its level yet, also after a night in the case.",
+          "Some owners hear a faint hiss or short chirps in a quiet room while nothing plays, one of them with the official firmware too. The sound processor's part is the same in every version, so another version most likely won't change it (#12).",
           "The earbuds hold three devices at the same time. When a fourth one connects, they disconnect another, often the Apple TV. It is the same with the official firmware.",
         ],
       },
@@ -1654,10 +1656,10 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
   },
   "s505-505.190-icloud-tester": {
     notes:
-      "Test build with Apple iCloud Connect, ten 48 kHz chimes and the \"AirPods Pro\" name. It was withdrawn in v1.10.1 and is back to find more testers. It runs on five real pairs. The newest result, from an iPhone 15 and a MacBook (#65): both stay connected at the same time, and the sound moves to the one where you press play. A second iPhone on another Apple Account of the same family works as well. The iPhone may say \"Unknown\" for the model and serial number, as it does with the official firmware: the earbuds only send them while their Apple mode is on, and it is off from the factory. We are finding out with an owner if switching it on helps. Adaptive is a second Transparency with a tuning of its own, also in the official firmware. Nothing in it follows the noise around you. Head Gestures are the same as with the official firmware: the earbuds still send your head movement to the iPhone, but one owner says nodding stopped working with iOS 26. If the buds glitch after the update: forget them on every device, put both in the case with the lid open, hold the button until the light turns amber and then white, and pair again. If the iPhone popup stays away, turn on iOS Connect Popup under Controls and do the same reset. If a Mac doesn't find the earbuds, open Find My on the iPhone: that helped one owner. To go back, flash the Chimes + Name pack above: its firmware code is the official one.",
+      "Apple iCloud Connect, ten 48 kHz chimes and the \"AirPods Pro\" name. It works on all five real pairs we know of, and only goes on earbuds that already run 505.190. The most detailed result, from an iPhone 15 and a MacBook (#65): both stay connected at the same time, and the sound moves to the one where you press play. A second iPhone on another Apple Account of the same family works as well. The iPhone says \"Unknown\" for the model and serial number, as it does with the official firmware: the earbuds only send them while their Apple mode is on, and it is off from the factory. Studio can turn it on under Device, in the iPhone check. On the first real pair both numbers then showed up on two iPhones. Adaptive is a second Transparency with a tuning of its own, also in the official firmware. Nothing in it follows the noise around you. Head Gestures are the same as with the official firmware: the earbuds still send your head movement to the iPhone, but one owner says nodding stopped working with iOS 26. If the buds glitch after the update: forget them on every device, put both in the case with the lid open, hold the button until the light turns amber and then white, and pair again. If the iPhone popup stays away, turn on iOS Connect Popup under Controls and do the same reset. If a Mac doesn't find the earbuds, open Find My on the iPhone: that helped one owner. To go back, flash the Chimes + Name pack above: its firmware code is the official one.",
     features: [
       "Pro 2 V5.2 TB (S505) dual L+R",
-      "Apple iCloud Connect (beta)",
+      "Apple iCloud Connect",
       "10 padded 48 kHz AirPods Pro chimes",
       "Default name fixed (AirPods Pro)",
     ],

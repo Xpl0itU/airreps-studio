@@ -57,7 +57,7 @@ const TEST_FACTS: Partial<Record<FirmwareAdvisory, MessageKey>> = {
   testerBuildOne: "firmware.advisoryTesterOne",
   testerBuildMax: "firmware.advisoryTesterMax",
   testerBuildMaxFew: "firmware.advisoryTesterMaxFew",
-  testerRoughStart: "firmware.advisoryTesterRough",
+  roughStart: "firmware.advisoryRoughStart",
   erasesChimes: "firmware.advisoryErasesChimes",
 };
 
@@ -221,7 +221,7 @@ function StillNot({ verdict, subject, live }: { verdict: IosVerdict; subject: Su
           {t("help.ios.noPopup")}
         </Button>
       )}
-      {live && iphoneIdentityCheckApplies(subject.board) && (
+      {live && iphoneIdentityCheckApplies(subject.board, subject.version) && (
         <Button variant="ghost" icon={Smartphone} onClick={() => setTab("identity", "iphone")}>
           {t("help.next.identity")}
         </Button>

@@ -4,12 +4,30 @@
  * soon as earbuds connect and the check only runs on the iPhone page.
  */
 
-/** FlyCC projects the finding is verified for. Other AB157x models are not offered the check. */
-const IPHONE_IDENTITY_PROJECTS: ReadonlySet<string> = new Set(["S865", "S705"]);
+/**
+ * AB157x projects the finding is verified for. Here a switched-off Apple mode can hide features
+ * such as Live Translation, so Studio looks at it on every connection and says so unasked.
+ */
+const HIDES_FEATURES: ReadonlySet<string> = new Set(["S865", "S705"]);
 
-/** Whether the check applies to a device, by its resolved FlyCC project. */
-export function iphoneIdentityCheckApplies(project: string | null | undefined): boolean {
-  return project != null && IPHONE_IDENTITY_PROJECTS.has(project);
+export const appleModeHidesFeatures = (project: string | null | undefined): boolean =>
+  project != null && HIDES_FEATURES.has(project);
+
+/**
+ * The one version of the Pro 2 V5.2 TB (S505) this is known for, in both spellings. The official
+ * build, ours with chimes and the one with iCloud Connect share the code behind the switch. On a
+ * real pair two iPhones showed the model and serial number once it was on (#65, comment 8201932513).
+ * The number also keeps out the S52, another board that is listed under the same model.
+ */
+const isS505WithSwitch = (firmwareVersion: string | null | undefined): boolean =>
+  /^V?(31|310)\.6\.505\.190(?!\d)/i.test((firmwareVersion ?? "").trim());
+
+/** Whether the check applies to a device, by its FlyCC project and what it runs. */
+export function iphoneIdentityCheckApplies(
+  project: string | null | undefined,
+  firmwareVersion?: string | null,
+): boolean {
+  return appleModeHidesFeatures(project) || (project === "S505" && isS505WithSwitch(firmwareVersion));
 }
 
 const S865_ULTRA = /^V?310\.1\.865\.10\.ULTRA\b/i;
@@ -95,20 +113,27 @@ export function isS705RepairableFirmware(
   return everySide((v) => S705_ULTRA_17.test(v) || S705_CUSTOM.test(v), firmwareVersion, partnerFirmwareVersion);
 }
 
-/** Whether the firmware on both earbuds is one of those, for the given project. */
+/**
+ * Whether Studio can switch Apple mode on with this firmware. On the S505 nobody can ask for the
+ * version of the second earbud: it keeps none in `0xFC06`.
+ */
 export function repairFirmwareOk(input: {
   project: string | null | undefined;
   firmwareVersion: string | null | undefined;
   partnerFirmwareVersion?: string | null;
 }): boolean {
+  if (input.project === "S505") return isS505WithSwitch(input.firmwareVersion);
   const check = input.project === "S705" ? isS705RepairableFirmware : isS865RepairableFirmware;
   return check(input.firmwareVersion, input.partnerFirmwareVersion);
 }
 
-/** Whether Studio can switch Apple mode on for this model and firmware. */
-export function canRepairAppleModeOn(
+/** Whether to say unasked that Apple mode is off: it hides features here, and Studio can switch it on. */
+export function appleModeWorthAHint(
   project: string | null | undefined,
   firmwareVersion: string | null | undefined,
 ): boolean {
-  return iphoneIdentityCheckApplies(project) && repairFirmwareOk({ project, firmwareVersion });
+  return appleModeHidesFeatures(project) && repairFirmwareOk({ project, firmwareVersion });
 }
+
+/** The fork's name for the same gate, kept for its tests and callers. */
+export const canRepairAppleModeOn = appleModeWorthAHint;

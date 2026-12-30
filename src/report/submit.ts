@@ -35,6 +35,8 @@ export interface ReportDraftInput {
   category: ReportCategory;
   description: string;
   contact: string;
+  /** What the shop called the earbuds. */
+  shopName?: string;
   /** Language tag Studio is shown in. */
   locale: string;
   context?: { source: string; message?: string } | null;
@@ -61,6 +63,9 @@ export function buildReportPayload(input: ReportDraftInput): ReportPayload {
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, REPORT_LIMITS.contactMax);
+  const saidName = redactor
+    .text(stripControls(input.shopName ?? "").replace(/\s+/g, " ").trim())
+    .slice(0, REPORT_LIMITS.modelNameMax);
   const context = input.context
     ? {
         source: input.context.source,
@@ -77,6 +82,7 @@ export function buildReportPayload(input: ReportDraftInput): ReportPayload {
   redactor.masked = maskedBefore;
   const diagnostics: ReportDiagnostics = {
     ...input.diagnostics,
+    ...(saidName ? { saidName } : {}),
     redaction: {
       ...input.diagnostics.redaction,
       masked: input.diagnostics.redaction.masked + maskedInTypedText,
