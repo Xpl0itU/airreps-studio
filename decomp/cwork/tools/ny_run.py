@@ -111,6 +111,7 @@ def build_selection():
 
 
 def run_leg(mode, rec, src_rel, symbol, tag, extra_env):
+    tag = tag + os.environ.get("NY_SUFFIX", "")
     cap_path = CAP / f"{rec['address'][2:]}_{tag}.json"
     env = dict(os.environ)
     env["AE2RUN_BIN"] = str(DAEMON)
@@ -215,7 +216,8 @@ def main():
         t0 = time.time()
         row = {"address": addr, "size": rec["size"],
                "build": rec["build"], "origin": rec.get("origin"),
-               "legs": legs, "validation": []}
+               "legs": legs, "validation": [],
+               "suffix": os.environ.get("NY_SUFFIX", "")}
         try:
             mj_run.recover_c_source(rec)
             c_rel = f"cwork/mj/csrc/{rec['c_symbol']}.c"
