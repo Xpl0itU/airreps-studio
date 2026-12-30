@@ -1,0 +1,22 @@
+[
+ {
+  "address": "0x081d1738",
+  "size": 76,
+  "build": "gcc13@-Os",
+  "c_source": "src/app/081d/return_first_arg.c",
+  "c_symbol": "return_first_arg",
+  "rs_source": "src/rust/return_first_arg__081d1738.rs",
+  "rs_symbol": "return_first_arg__081d1738",
+  "origin": "mj"
+ },
+ {
+  "address": "0x0828d724",
+  "size": 72,
+  "build": "gcc13@-Os",
+  "c_source": "src/app/0828/bt_a2dp_allocate_memory__0828d724.c",
+  "c_symbol": "bt_a2dp_allocate_memory",
+  "rs_source": "src/rust/bt_a2dp_allocate_memory__0828d724.rs",
+  "rs_symbol": "bt_a2dp_allocate_memory__0828d724",
+  "origin": "nc3a"
+ }
+]
