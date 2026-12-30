@@ -327,8 +327,12 @@ describe("a test build", () => {
       const html = page(await earbuds({ firmwareVersion: `V310.1.705.59.ULTRA.v1${current}` }));
       expect(html, current).toContain("Go back to ULTRA 1.8.0");
       expect(html, current).not.toContain(`>${en["fw.status.get"]}<`);
+      // What they add does nothing by itself.
+      expect(html, current).toContain(en["fw.test.setUp"]);
     }
-    expect(page(await earbuds({ firmwareVersion: "V310.1.705.59.ULTRA.v1.8.0" }))).toContain(en["fw.status.latest"]);
+    const recommended = page(await earbuds({ firmwareVersion: "V310.1.705.59.ULTRA.v1.8.0" }));
+    expect(recommended).toContain(en["fw.status.latest"]);
+    expect(recommended).not.toContain(en["fw.test.setUp"]);
   });
 });
 

@@ -396,6 +396,9 @@ export const FIRMWARE2_EN = {
     "The earbud now uses the tuning in the file. Its factory tuning was not kept.",
   "fw.receipt.tester":
     "This is a test build. Tell us how it went, good or bad: what works, what does not, and which phone you use.",
+  "fw.test.startsOff":
+    "What is new in this test version is switched off at first. You set it up under “{place}”.",
+  "fw.test.setUp": "Set it up",
   "fw.receipt.putBack": "Put my name and settings back",
   "fw.receipt.putNameBack": "Put my name back",
   "fw.receipt.putSettingsBack": "Put my settings back",

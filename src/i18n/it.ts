@@ -2794,6 +2794,9 @@ export const IT: Dictionary = {
     "Ora l’auricolare usa la calibrazione del file. La sua calibrazione di fabbrica non è stata mantenuta.",
   "fw.receipt.tester":
     "Questa è una versione di test. Dicci com’è andata, nel bene e nel male: cosa funziona, cosa no e quale telefono usi.",
+  "fw.test.startsOff":
+    "Le novità di questa versione di test all’inizio sono disattivate. Le imposti in “{place}”.",
+  "fw.test.setUp": "Imposta ora",
   "fw.receipt.putBack": "Ripristina nome e impostazioni",
   "fw.receipt.putNameBack": "Ripristina il mio nome",
   "fw.receipt.putSettingsBack": "Ripristina le mie impostazioni",
@@ -3889,7 +3892,7 @@ export const IT: Dictionary = {
     "Una piccola differenza tra sinistro e destro è normale. La cronologia della batteria mostra quanto in fretta si scarica davvero ogni lato. Usa gli auricolari per un po’ con Studio connesso, poi guarda lì.",
   "help.p.hiss": "Sento un fruscio",
   "help.p.hissA":
-    "Il fruscio viene spesso dalla modalità Trasparenza. Con gli auricolari TigerBuilder, apri “Comandi”, vai a “Regolazione fine” e abbassa “Trasparenza” di 2-4 dB.",
+    "Il fruscio viene spesso dalla modalità Trasparenza. Con gli auricolari TigerBuilder, apri “Comandi”, vai a “Regolazione fine” e abbassa “Trasparenza” di 2-4 dB. Lo senti in una stanza silenziosa anche con il controllo del rumore disattivato? Allora molto probabilmente viene dagli auricolari stessi, e un’altra versione del firmware non cambia nulla.",
   "help.p.update": "Un aggiornamento si è interrotto o non è riuscito",
   "help.p.updateA":
     "Riconnetti gli auricolari e fai ripartire lo stesso aggiornamento. Con gli auricolari TigerBuilder e HR, Studio riprende da dove si era fermato. Con gli auricolari Huilian, tieni fuori dalla custodia l’auricolare che stavi aggiornando finché il suo aggiornamento non è completo.",

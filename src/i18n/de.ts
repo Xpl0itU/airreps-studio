@@ -2757,6 +2757,9 @@ export const DE: Dictionary = {
     "Der Kopfhörer nutzt jetzt die Abstimmung aus der Datei. Seine Werksabstimmung wurde nicht behalten.",
   "fw.receipt.tester":
     "Das ist eine Testversion. Erzähl uns, wie’s lief, gut oder schlecht: was geht, was nicht und welches Handy du nutzt.",
+  "fw.test.startsOff":
+    "Was an dieser Testversion neu ist, ist am Anfang aus. Du stellst es unter „{place}“ ein.",
+  "fw.test.setUp": "Jetzt einstellen",
   "fw.receipt.putBack": "Name und Einstellungen zurückschreiben",
   "fw.receipt.putNameBack": "Namen zurückschreiben",
   "fw.receipt.putSettingsBack": "Einstellungen zurückschreiben",
@@ -3837,7 +3840,7 @@ export const DE: Dictionary = {
     "Ein kleiner Unterschied zwischen links und rechts ist normal. Der Akkuverlauf zeigt, wie schnell jede Seite wirklich leer wird. Nutz die Kopfhörer eine Weile, während Studio verbunden ist, und schau dann da nach.",
   "help.p.hiss": "Ich höre Rauschen",
   "help.p.hissA":
-    "Rauschen kommt oft von der Transparenz. Öffne bei TigerBuilder-Kopfhörern „Bedienung“, geh zu „Feineinstellung“ und stell „Transparenz“ um 2 bis 4 dB herunter.",
+    "Rauschen kommt oft von der Transparenz. Öffne bei TigerBuilder-Kopfhörern „Bedienung“, geh zu „Feineinstellung“ und stell „Transparenz“ um 2 bis 4 dB herunter. Hörst du es in einem stillen Raum auch mit ausgeschalteter Geräuschkontrolle? Dann kommt es sehr wahrscheinlich von den Kopfhörern selbst, und eine andere Firmware ändert daran nichts.",
   "help.p.update": "Ein Update brach ab oder ging schief",
   "help.p.updateA":
     "Verbinde neu und starte dasselbe Update noch mal. Bei TigerBuilder- und HR-Kopfhörern macht Studio da weiter, wo es aufgehört hat. Bei Huilian-Kopfhörern lass den, der gerade aktualisiert wurde, außerhalb des Case, bis sein Update fertig ist.",

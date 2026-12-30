@@ -150,6 +150,10 @@ describe("the receipt", () => {
       receipt("en", back("V310.1.865.10.ULTRA.v1.7.0", { build: { ...run().build, tester }, link: { ...run().link, kind: "webserial" } }));
     expect(real(true)).toContain(send);
     expect(real(true)).toContain(MESSAGES.en["fw.receipt.tester"]);
+    // What the nod builds add is off until it is set, so the receipt leads there.
+    const nods = { ...session, info: { ...session.info, firmwareVersion: "V310.1.705.59.ULTRA.v1.9.0" } } as Session;
+    expect(receipt("en", back("V310.1.705.59.ULTRA.v1.9.0"), nods)).toContain(MESSAGES.en["fw.test.setUp"]);
+    expect(real(true)).not.toContain(MESSAGES.en["fw.test.setUp"]);
     expect(real(false)).not.toContain(send);
     // The file is known by its fingerprint, so the result names the build and not the file.
     expect(fs.readFileSync("src/firmware/useTbFlasher.ts", "utf8")).toContain(

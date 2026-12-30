@@ -246,7 +246,7 @@ export const HELP_EN = {
     "A small difference between left and right is normal. The battery history shows how fast each side really runs down. Use them for a while with Studio connected, then look there.",
   "help.p.hiss": "I hear hiss",
   "help.p.hissA":
-    "Hiss often comes from Transparency. On TigerBuilder earbuds, open “Controls”, go to “Fine level” and turn “Transparency” down by 2 to 4 dB.",
+    "Hiss often comes from Transparency. On TigerBuilder earbuds, open “Controls”, go to “Fine level” and turn “Transparency” down by 2 to 4 dB. Is it there with noise control off too, in a quiet room? Then it most likely comes from the earbuds themselves, and another firmware version won’t change it.",
   "help.p.update": "An update stopped or failed",
   "help.p.updateA":
     "Connect again and start the same update once more. On TigerBuilder and HR earbuds Studio goes on where it stopped. On Huilian earbuds, leave the earbud that was being updated out of the case until its update is finished.",

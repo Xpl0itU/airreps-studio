@@ -213,6 +213,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
         items: [
           "On the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality. Dictation with the keyboard works in short pieces: after about 12 seconds it stops writing, and Siri stops listening in the same way (#135).",
           "The volume of an Apple TV follows its remote and your swipes, and stays.",
+          "Some owners hear a faint hiss or short chirps in a quiet room while nothing plays, one of them with the official firmware too. The sound processor's part is the same in every version, so another version most likely won't change it (#12).",
         ],
       },
       {
@@ -430,6 +431,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
           "If recording or dictation fails after the update, forget the earbuds on that device and pair them again.",
           "Dictation and Siri on the iPhone can also stop while a second device is connected. If that happens, put both earbuds in the case for a few seconds (#118).",
           "An Apple TV starts at about half volume while the earbuds don't know its level yet, also after a night in the case.",
+          "Some owners hear a faint hiss or short chirps in a quiet room while nothing plays, one of them with the official firmware too. The sound processor's part is the same in every version, so another version most likely won't change it (#12).",
           "The earbuds hold three devices at the same time. When a fourth one connects, they disconnect another, often the Apple TV. It is the same with the official firmware.",
         ],
       },

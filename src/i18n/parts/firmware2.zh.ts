@@ -343,6 +343,9 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
   "fw.receipt.noCopy": "Studio 没能保存你的设置副本，因此无法恢复它们。请在“控制”里重新设置。",
   "fw.receipt.tuningFile": "耳机现在使用文件中的校准。它的出厂声音校准没有保留。",
   "fw.receipt.tester": "这是测试版。无论好坏，都请告诉我们：哪些正常，哪些不正常，以及你用什么手机。",
+  "fw.test.startsOff":
+    "这个测试版的新功能一开始是关闭的。请在“{place}”中设置。",
+  "fw.test.setUp": "去设置",
   "fw.receipt.putBack": "恢复我的名称和设置",
   "fw.receipt.putNameBack": "恢复我的名称",
   "fw.receipt.putSettingsBack": "恢复我的设置",

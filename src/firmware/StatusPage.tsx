@@ -38,6 +38,7 @@ import type { Flashers } from "./flashers";
 import { HrRestoreNotice } from "./HrRestoreNotice";
 import { canCheckInstalled, lacksPopup } from "./installedCheck";
 import type { FirmwareStatus } from "./summary";
+import { TestSetup } from "./TestSetup";
 import { VersionPair } from "./VersionPair";
 
 function Notice({ icon: Icon, title, children }: { icon: LucideIcon; title?: string; children: ReactNode }) {
@@ -207,6 +208,7 @@ function Recommended({
           {t("fw.status.testingBody", { recommended: buildLabel(build) })}
         </Headline>
       )}
+      <TestSetup session={session} />
       {state === "chosen" && (
         <Headline title={t("fw.status.chosen", { name: testName })}>
           {t("fw.status.chosenBody", { recommended: buildLabel(build) })}

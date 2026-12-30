@@ -2795,6 +2795,9 @@ export const ES: Dictionary = {
     "El auricular usa ahora la calibración del archivo. Su calibración de fábrica no se conservó.",
   "fw.receipt.tester":
     "Esta es una versión de prueba. Cuéntanos cómo te fue, bien o mal: qué funciona, qué no y qué teléfono usas.",
+  "fw.test.startsOff":
+    "Lo nuevo de esta versión de prueba viene desactivado. Se configura en “{place}”.",
+  "fw.test.setUp": "Configurar",
   "fw.receipt.putBack": "Restaurar el nombre y los ajustes",
   "fw.receipt.putNameBack": "Restaurar el nombre",
   "fw.receipt.putSettingsBack": "Restaurar mis ajustes",
@@ -3887,7 +3890,7 @@ export const ES: Dictionary = {
     "Una pequeña diferencia entre el izquierdo y el derecho es normal. El historial de batería muestra con qué rapidez se gasta realmente cada lado. Úsalos un tiempo con Studio conectado y luego míralo ahí.",
   "help.p.hiss": "Oigo un siseo",
   "help.p.hissA":
-    "El siseo suele venir del modo “Sonido ambiente”. Si tienes auriculares TigerBuilder, abre “Controles”, ve a “Ajuste fino” y baja “Sonido ambiente” entre 2 y 4 dB.",
+    "El siseo suele venir del modo “Sonido ambiente”. Si tienes auriculares TigerBuilder, abre “Controles”, ve a “Ajuste fino” y baja “Sonido ambiente” entre 2 y 4 dB. ¿Lo oyes en una habitación silenciosa también con el control de ruido desactivado? Entonces lo más probable es que venga de los propios auriculares, y otra versión del firmware no lo cambiará.",
   "help.p.update": "Una actualización se detuvo o falló",
   "help.p.updateA":
     "Vuelve a conectarlos y empieza otra vez la misma actualización. En los auriculares TigerBuilder y HR, Studio continúa donde se detuvo. Si tienes auriculares Huilian, deja el auricular que se estaba actualizando fuera del estuche hasta que termine su actualización.",
