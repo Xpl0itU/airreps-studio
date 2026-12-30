@@ -1,0 +1,11 @@
+
+ RUN  v3.2.7 /home/hatch/workspace/airreps/nx-s1-wt
+
+ ✓ emulator/customFirmware.test.ts (3 tests | 2 skipped) 25525ms
+   ✓ custom firmware — virtual-device smoke flash > flashes the S865 custom package end-to-end and reboots into V310.1.865.10.CUSTOM.v5  25517ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 2 skipped (3)
+   Start at  06:50:24
+   Duration  36.69s (transform 17.93s, setup 7.94s, collect 1.36s, tests 25.52s, environment 0ms, prepare 479ms)
+

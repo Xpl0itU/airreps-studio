@@ -1,0 +1,70 @@
+
+ RUN  v3.2.7 /home/hatch/workspace/airreps/nx-s1-wt
+
+ ✓ emulator/xtensa.test.ts (41 tests) 56685ms
+   ✓ xtensa SoC integration (Ab1571Soc) > loadImage attaches the DSP0 segment; ANC functions run through the endpoint  381ms
+   ✓ xtensa SoC integration (Ab1571Soc) > ROM release at SoC boot boots the Xtensa core; the tranche-8 TLB model carries the reset path past WITLB  520ms
+   ✓ xtensa SoC integration (Ab1571Soc) > the stock CM4 boot trace matches the solo run until the first CCNI completion, then diverges by the modelled drain (Task DF)  34077ms
+   ✓ xtensa tranche-8 fuller boot (real DSP0 image) > reset boot with live window exceptions stops at the unidentified density word 0x824D (Task BF)  807ms
+   ✓ xtensa tranche-8 fuller boot (real DSP0 image) > callLive anc_init completes on the booted core; process entry stops at the MAC word (Tasks BB/BF)  718ms
+   ✓ xtensa tranche-8 fuller boot (real DSP0 image) > callLive stream_init on the booted core dies in the portable layer's library-not-loaded fatal (Task BB)  908ms
+   ✓ xtensa tranche-8 fuller boot (real DSP0 image) > vivid library-load path: registry + region inits run; pisplit load stops in the async completion wait (Task BX)  1161ms
+   ✓ xtensa tranche-8 fuller boot (real DSP0 image) > vivid library load completes: queue descriptors + dispatcher fire the callback and install the exports (Task BZ)  14672ms
+   ✓ xtensa tranche-8 fuller boot (real DSP0 image) > density-group proofs on the real image: setter (r=6), strtol battery (r=2 + LOOP), interleave/deinterleave (r=3/r=7)  575ms
+   ✓ xtensa S605 DSP0 segment (real image, Task CI) > reset boot stops at the same density word 0x824D as S865's boot (pinned, Task CI)  715ms
+ ✓ emulator/cm4.test.ts (69 tests | 1 skipped) 296685ms
+   ✓ real firmware (S865 stock CC) > memchr (flash 0x081CB1A0) over the formatter's tables, incl. the word path (Task BP)  309ms
+   ✓ real firmware (S865 stock CC) > verified loader accepts the stock package and rejects a corrupted segment  473ms
+   ✓ real firmware (S865 stock CC) > boot reaches main() with no faults  1234ms
+   ✓ real firmware (S865 stock CC) > boot passes the former peripheral wall and crosses BT-stack bring-up (AH4)  5182ms
+   ✓ real firmware (S865 stock CC) > furthest point (pinned, AH4): BT init crossed; registry search faults on the corpus-missing phys-0 resource table  50692ms
+   ✓ real firmware (S865 stock CC) > debug tooling: watchpoints record the scatter copy into the veneer segment  713ms
+   ✓ real firmware (S865 stock CC) > debug tooling: conditional breakpoints pin the AH4 ordering — search fault, init slice, gate arming  1687ms
+   ✓ real firmware (S605 stock CC) > boot reaches main() with no faults  604ms
+   ✓ real firmware (S605 stock CC) > furthest point (pinned, Task BL): registry search faults over the erased boot region; MemManage handler cycles its full body — the S865 erased configuration's end state  209282ms
+   ✓ real firmware (S705 stock CC) > boot reaches main() with no faults  599ms
+   ✓ real firmware (S705 stock CC) > furthest point, erased (pinned, Task CI): registry search faults over the erased boot region; MemManage handler cycles its full body — the siblings' end state  24800ms
+   ✓ MagicPairing SIV (v1.5.0 image) > AES-SIV encrypt of a 32-byte input matches the Python reference exactly  581ms
+ ❯ emulator/customFirmware.test.ts (3 tests | 1 failed) 414707ms
+   × custom firmware — virtual-device smoke flash > flashes the S865 custom package end-to-end and reboots into V310.1.865.10.CUSTOM.v5 256697ms
+     → Test timed out in 180000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   ✓ custom firmware — virtual-device smoke flash > flashes the S705 custom package end-to-end and reboots into V310.1.705.59.CUSTOM.v3  88180ms
+   ✓ custom firmware — virtual-device smoke flash > flashes the S605 custom package end-to-end and reboots into V310.1.605.27.CUSTOM.v2  69826ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  emulator/customFirmware.test.ts > custom firmware — virtual-device smoke flash > flashes the S865 custom package end-to-end and reboots into V310.1.865.10.CUSTOM.v5
+Error: Test timed out in 180000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ emulator/customFirmware.test.ts:50:5
+     48| describe("custom firmware — virtual-device smoke flash", () => {
+     49|   for (const c of CASES) {
+     50|     it(
+       |     ^
+     51|       `flashes the ${c.model} custom package end-to-end and reboots in…
+     52|       async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-worker]: Timeout calling "onTaskUpdate"
+ ❯ Object.onTimeoutError ../fork-rewrite/node_modules/vitest/dist/chunks/rpc.-pEldfrD.js:53:10
+ ❯ Timeout._onTimeout ../fork-rewrite/node_modules/vitest/dist/chunks/index.B521nVV-.js:59:62
+ ❯ listOnTimeout node:internal/timers:685:17
+ ❯ processTimers node:internal/timers:618:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 111 passed | 1 skipped (113)
+     Errors  1 error
+   Start at  06:41:36
+   Duration  443.64s (transform 67.17s, setup 24.58s, collect 56.60s, tests 768.08s, environment 1ms, prepare 1.72s)
+

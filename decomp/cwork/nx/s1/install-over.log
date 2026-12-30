@@ -1,0 +1,9 @@
+$ npx vitest run decomp/cwork/nx/s1/install-over.test.ts --reporter=basic
+ ✓ decomp/cwork/nx/s1/install-over.test.ts (2 tests) 107288ms
+   ✓ NX-S1 install-over (S865, emulator flasher) > stock .10 -> v5  57130ms
+   ✓ NX-S1 install-over (S865, emulator flasher) > v4 -> v5  50154ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Duration  122.74s (transform 23.72s, setup 10.69s, collect 1.72s, tests 107.29s)
+(Note: wall times inflated by the concurrent leg-1 boot batch sharing the box.)
