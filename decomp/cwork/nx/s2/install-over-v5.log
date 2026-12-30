@@ -1,0 +1,16 @@
+
+ RUN  v3.2.7 /home/hatch/workspace/airreps/nx-s2-wt
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  decomp/cwork/nx/s2/install-over.test.ts [ decomp/cwork/nx/s2/install-over.test.ts ]
+Error: [vitest-worker]: Timeout calling "fetch" with "["/src/i18n/parts/help.en.ts","ssr"]"
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  12:26:37
+   Duration  124.22s (transform 39.51s, setup 0ms, collect 0ms, tests 0ms, environment 0ms, prepare 1.53s)
+

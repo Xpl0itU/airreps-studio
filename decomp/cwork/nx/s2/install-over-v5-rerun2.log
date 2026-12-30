@@ -1,0 +1,24 @@
+
+ RUN  v3.2.7 /home/hatch/workspace/airreps/nx-s2-wt
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  decomp/cwork/nx/s2/install-over.test.ts [ decomp/cwork/nx/s2/install-over.test.ts ]
+ViewLoadError: Could not load a part of Studio: no answer in 20 s
+ ❯ Timeout.<anonymous> src/platform/fetchPart.ts:27:37
+     25|   let timer: ReturnType<typeof setTimeout>;
+     26|   const silence = new Promise<never>((_, reject) => {
+     27|     timer = setTimeout(() => reject(new ViewLoadError(`no answer in ${…
+       |                                     ^
+     28|   });
+     29|   return Promise.race([download, silence]).finally(() => clearTimeout(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  12:34:39
+   Duration  128.81s (transform 210.29s, setup 0ms, collect 0ms, tests 0ms, environment 0ms, prepare 1.88s)
+

@@ -1,0 +1,45 @@
+
+ RUN  v3.2.7 /home/hatch/workspace/airreps/nx-s2-wt
+
+ ❯ decomp/cwork/nx/s2/install-over.test.ts (2 tests | 2 failed) 450186ms
+   × NX-S2 install-over (S865, emulator flasher) > stock .10 -> v6 270181ms
+     → Test timed out in 180000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   × NX-S2 install-over (S865, emulator flasher) > v5 -> v6 180001ms
+     → Test timed out in 180000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  decomp/cwork/nx/s2/install-over.test.ts > NX-S2 install-over (S865, emulator flasher) > stock .10 -> v6
+Error: Test timed out in 180000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ decomp/cwork/nx/s2/install-over.test.ts:44:3
+     42| 
+     43| describe("NX-S2 install-over (S865, emulator flasher)", () => {
+     44|   it(
+       |   ^
+     45|     "stock .10 -> v6",
+     46|     async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  decomp/cwork/nx/s2/install-over.test.ts > NX-S2 install-over (S865, emulator flasher) > v5 -> v6
+Error: Test timed out in 180000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ decomp/cwork/nx/s2/install-over.test.ts:53:3
+     51|   );
+     52| 
+     53|   it(
+       |   ^
+     54|     "v5 -> v6",
+     55|     async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  12:14:31
+   Duration  474.08s (transform 33.30s, setup 15.96s, collect 2.62s, tests 450.19s, environment 0ms, prepare 1.54s)
+

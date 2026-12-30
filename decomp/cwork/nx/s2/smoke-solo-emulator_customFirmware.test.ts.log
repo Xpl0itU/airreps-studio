@@ -1,0 +1,16 @@
+
+ RUN  v3.2.7 /home/hatch/workspace/airreps/nx-s2-wt
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  emulator/customFirmware.test.ts [ emulator/customFirmware.test.ts ]
+Error: [vitest-worker]: Timeout calling "fetch" with "["/src/lib/maxLayout.ts","ssr"]"
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  13:07:13
+   Duration  95.28s (transform 79.11s, setup 23.18s, collect 0ms, tests 0ms, environment 0ms, prepare 994ms)
+

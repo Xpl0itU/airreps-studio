@@ -1,0 +1,11 @@
+
+ RUN  v3.2.7 /home/hatch/workspace/airreps/nx-s2-wt
+
+ ✓ decomp/cwork/nx/s2/install-over.test.ts (2 tests | 1 skipped) 47137ms
+   ✓ NX-S2 install-over (S865, emulator flasher) > v5 -> v6  47130ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 1 skipped (2)
+   Start at  12:37:05
+   Duration  72.04s (transform 30.19s, setup 17.11s, collect 2.89s, tests 47.14s, environment 0ms, prepare 1.81s)
+
