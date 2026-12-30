@@ -330,6 +330,13 @@ fn run_pair_job(image: &[u8], job: &Value) -> Value {
     let orig = hex_decode(job["orig"].as_str().unwrap_or(""));
     let cand = hex_decode(job["cand"].as_str().unwrap_or(""));
     let addr = as_u32(&job["addr"]);
+    // Task OA: optional candidate relocation — the candidate
+    // blob runs at "cand_addr" (its link VMA) instead of the
+    // original's entry. Absent = addr, as before.
+    let cand_addr = job
+        .get("cand_addr")
+        .map(as_u32)
+        .unwrap_or(addr);
     let mut regs = [0u32; 13];
     if let Some(r) = job.get("regs").and_then(|v| v.as_array()) {
         for (i, x) in r.iter().take(13).enumerate() {
@@ -354,7 +361,7 @@ fn run_pair_job(image: &[u8], job: &Value) -> Value {
     // Absent/false = the production path, byte-identical.
     if job.get("count").and_then(|v| v.as_bool()).unwrap_or(false) {
         let (res, o_n, c_n) = formed::run_pair_counted(
-            image, &orig, &cand, addr, &regs, &scratch, case, &o_opts,
+            image, &orig, &cand, addr, cand_addr, &regs, &scratch, case, &o_opts,
             &c_opts, frame_relativize,
         );
         return json!({
@@ -371,6 +378,7 @@ fn run_pair_job(image: &[u8], job: &Value) -> Value {
         &orig,
         &cand,
         addr,
+        cand_addr,
         &regs,
         &scratch,
         case,
@@ -401,6 +409,11 @@ fn run_pair_batch_job(image: &[u8], job: &Value) -> Value {
     let orig = hex_decode(job["orig"].as_str().unwrap_or(""));
     let cand = hex_decode(job["cand"].as_str().unwrap_or(""));
     let addr = as_u32(&job["addr"]);
+    // Task OA: see run_pair_job — optional "cand_addr".
+    let cand_addr = job
+        .get("cand_addr")
+        .map(as_u32)
+        .unwrap_or(addr);
     let (o_opts, c_opts) = pair_opts(job);
     let frame_relativize = job
         .get("frame_relativize")
@@ -442,14 +455,14 @@ fn run_pair_batch_job(image: &[u8], job: &Value) -> Value {
         };
         if count {
             let (res, o_n, c_n) = formed::run_pair_counted(
-                image, &orig, &cand, addr, regs, scratch, *case, &oo, &co,
+                image, &orig, &cand, addr, cand_addr, regs, scratch, *case, &oo, &co,
                 frame_relativize,
             );
             return json!({"status": res.status, "detail": res.detail,
                           "o_insns": o_n, "c_insns": c_n});
         }
         let res = formed::run_pair(
-            image, &orig, &cand, addr, regs, scratch, *case, &oo, &co,
+            image, &orig, &cand, addr, cand_addr, regs, scratch, *case, &oo, &co,
             frame_relativize,
         );
         json!({"status": res.status, "detail": res.detail})

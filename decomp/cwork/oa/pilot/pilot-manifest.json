@@ -1,0 +1,201 @@
+[
+ {
+  "entry": "0x082aeb40",
+  "cave": "0x8310430",
+  "cave_len": 48,
+  "cave_source": "sf",
+  "class": "build audit",
+  "subclass": "rodata-only",
+  "source": "src/rust/index_code_table_write.rs",
+  "entry_symbol": "index_code_table_write",
+  "config": "gcc13@-Os",
+  "census_span": 50,
+  "text": 36,
+  "extra_sections": [
+   {
+    "name": ".rodata..Lswitch.table.index_code_table_write",
+    "size": 5
+   }
+  ],
+  "baseline": {
+   "comparable": 80,
+   "failures": 0,
+   "blocks_covered": 9,
+   "blocks_total": 9,
+   "tier": "C-semantic"
+  }
+ },
+ {
+  "entry": "0x082abfb8",
+  "cave": "0x8335c70",
+  "cave_len": 49,
+  "cave_source": "sf",
+  "class": "guard-A displacement",
+  "subclass": null,
+  "source": "src/rust/build_message__082abfb8.rs",
+  "entry_symbol": "build_message__082abfb8",
+  "config": "gcc13@-Os",
+  "census_span": 44,
+  "text": 48,
+  "extra_sections": [],
+  "baseline": {
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "tier": "C-semantic"
+  }
+ },
+ {
+  "entry": "0x082b8484",
+  "cave": "0x8341e98",
+  "cave_len": 53,
+  "cave_source": "sf",
+  "class": "contained-entry guard",
+  "subclass": null,
+  "source": "src/rust/fn_082b8484.rs",
+  "entry_symbol": "fn_082b8484",
+  "config": "gcc13@-Os",
+  "census_span": 42,
+  "text": 48,
+  "extra_sections": [],
+  "baseline": {
+   "comparable": 29,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "tier": "C-semantic"
+  }
+ },
+ {
+  "entry": "0x082cc010",
+  "cave": "0x83276e0",
+  "cave_len": 58,
+  "cave_source": "sf",
+  "class": "contained-entry guard",
+  "subclass": null,
+  "source": "src/rust/fn_082cc010.rs",
+  "entry_symbol": "fn_082cc010",
+  "config": "gcc13@-Os",
+  "census_span": 40,
+  "text": 50,
+  "extra_sections": [],
+  "baseline": {
+   "comparable": 22,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "tier": "C-semantic"
+  }
+ },
+ {
+  "entry": "0x0821a27a",
+  "cave": "0x8327b84",
+  "cave_len": 58,
+  "cave_source": "sf",
+  "class": "contained-entry guard",
+  "subclass": null,
+  "source": "src/rust/table_search_three_word_keys__0821a27a.rs",
+  "entry_symbol": "table_search_three_word_keys__0821a27a",
+  "config": "gcc13@-Os",
+  "census_span": 48,
+  "text": 52,
+  "extra_sections": [],
+  "baseline": {
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 9,
+   "blocks_total": 9,
+   "tier": "C-semantic"
+  }
+ },
+ {
+  "entry": "0x082b7c4c",
+  "cave": "0x8327bc6",
+  "cave_len": 58,
+  "cave_source": "sf",
+  "class": "contained-entry guard",
+  "subclass": null,
+  "source": "src/rust/record_field_product_sum__082b7c4c.rs",
+  "entry_symbol": "record_field_product_sum__082b7c4c",
+  "config": "gcc13@-Os",
+  "census_span": 42,
+  "text": 52,
+  "extra_sections": [],
+  "baseline": {
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 4,
+   "blocks_total": 4,
+   "tier": "C-semantic"
+  }
+ },
+ {
+  "entry": "0x0821e0c0",
+  "cave": "0x8327972",
+  "cave_len": 60,
+  "cave_source": "sf",
+  "class": "guard-A displacement",
+  "subclass": null,
+  "source": "src/rust/broadcast_byte_six_strided_fields__0821e0c0.rs",
+  "entry_symbol": "broadcast_byte_six_strided_fields__0821e0c0",
+  "config": "gcc13@-Os",
+  "census_span": 40,
+  "text": 60,
+  "extra_sections": [],
+  "baseline": {
+   "comparable": 103,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "tier": "C-semantic"
+  }
+ },
+ {
+  "entry": "0x08202fd0",
+  "cave": "0x8326554",
+  "cave_len": 62,
+  "cave_source": "sf",
+  "class": "guard-A displacement",
+  "subclass": null,
+  "source": "src/rust/fn_08202fd0.rs",
+  "entry_symbol": "fn_08202fd0",
+  "config": "gcc13@-Os",
+  "census_span": 44,
+  "text": 62,
+  "extra_sections": [],
+  "baseline": {
+   "comparable": 103,
+   "failures": 0,
+   "blocks_covered": 4,
+   "blocks_total": 4,
+   "tier": "C-semantic"
+  }
+ },
+ {
+  "entry": "0x082a13e4",
+  "cave": "0x8366d04",
+  "cave_len": 764,
+  "cave_source": "inventory-largest-cave",
+  "class": "build audit",
+  "subclass": "rodata-only",
+  "source": "src/rust/lookup_with_fallbacks__082a13e4.rs",
+  "entry_symbol": "lookup_with_fallbacks__082a13e4",
+  "config": "gcc13@-Os",
+  "census_span": 90,
+  "text": 120,
+  "extra_sections": [
+   {
+    "name": ".rodata..Lanon.b7b75b2a18767ab24f0eae7c43598103.0",
+    "size": 12
+   }
+  ],
+  "baseline": {
+   "comparable": 30,
+   "failures": 0,
+   "blocks_covered": 8,
+   "blocks_total": 8,
+   "tier": "C-semantic"
+  }
+ }
+]

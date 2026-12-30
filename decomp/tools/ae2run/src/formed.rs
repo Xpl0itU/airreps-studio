@@ -24,11 +24,16 @@ pub struct PairResult {
 
 const CMP_REGS: [usize; 9] = [0, 4, 5, 6, 7, 8, 9, 10, 11];
 
+/// Task OA: `cand_addr` is the candidate's execution address
+/// (its link VMA); the original always runs at `addr`. Callers
+/// pass cand_addr == addr for the standing in-place gate, so
+/// the default path is unchanged.
 pub fn run_pair(
     image: &[u8],
     orig: &[u8],
     cand: &[u8],
     addr: u32,
+    cand_addr: u32,
     regs: &[u32; 13],
     scratch: &[u8],
     case: u32,
@@ -47,7 +52,7 @@ pub fn run_pair(
             }
         }
     };
-    let mut c = match run_vma_filled(image, cand, addr, regs, scratch, case, false, c_opts, Some(&fills)) {
+    let mut c = match run_vma_filled(image, cand, cand_addr, regs, scratch, case, false, c_opts, Some(&fills)) {
         Ok(s) => s,
         Err(e) => {
             return PairResult {
@@ -72,6 +77,7 @@ pub fn run_pair_counted(
     orig: &[u8],
     cand: &[u8],
     addr: u32,
+    cand_addr: u32,
     regs: &[u32; 13],
     scratch: &[u8],
     case: u32,
@@ -94,7 +100,7 @@ pub fn run_pair_counted(
             )
         }
     };
-    let (c, c_n) = match run_vma_counted(image, cand, addr, regs, scratch, case, false, c_opts, Some(&fills)) {
+    let (c, c_n) = match run_vma_counted(image, cand, cand_addr, regs, scratch, case, false, c_opts, Some(&fills)) {
         (Ok(s), n) => (s, n),
         (Err(e), _) => {
             return (

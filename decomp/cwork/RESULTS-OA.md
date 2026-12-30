@@ -214,3 +214,174 @@ exceed even the largest cave (764 B) on their own.
 Phase 1 follows: pilot first (machinery + relocated gates
 proven on a small cross-class set), then the Tier 1 set,
 then the Tier 2 probe.
+
+## Phase 1 pilot — machinery + 9 records rescued end to end
+
+Pilot set: 9 records spanning all three refusal classes
+(4 contained-entry guard, 3 guard-A displacement, 2 build
+audit / rodata-only), each assigned an in-segment cave from
+the Phase 0 inventory (`oa/pilot/oa-rescue-pilot.json`).
+Every record was re-gated at its cave address and
+differential-tested relocated; the pilot segment was then
+built with all 9 and boot-compared against stock. **All 9
+records RESCUED; the pilot package boots byte-identically
+to stock in the emulator.** Artefacts: `decomp/cwork/oa/
+pilot/` (`verdicts.json`, `gate-*.json`, `fndiff-*.json`,
+`segment-legs.json`, `boot-compare.json`, build reports and
+logs, segment/package binaries).
+
+### Per-record verdicts
+
+Exact-hold = the relocated gate's comparable / failures /
+blocks / tier equal the record's ledger baseline. fn_diff
+comparable is corpora (a)+(b) (see Limits). All amounts
+re-derived from the per-record `gate-*.json` /
+`fndiff-*.json` files, which agree with `verdicts.json` on
+every field.
+
+| entry | class | cave | baseline comp/fail, blocks, tier | relocated gate comp/fail, blocks, tier | cand B / stock B | fn_diff comparable, verdict | verdict |
+|---|---|---|---|---|---|---|---|
+| 0x082aeb40 | build audit (rodata-only) | 0x8310430 | 80/0, 9/9, C-semantic | 80/0, 9/9, C-semantic | 41 / 50 | 210, IDENTICAL | RESCUED |
+| 0x082abfb8 | guard-A displacement | 0x8335c70 | 35/0, 3/3, C-semantic | 35/0, 3/3, C-semantic | 48 / 44 | 97, IDENTICAL | RESCUED |
+| 0x082b8484 | contained-entry guard | 0x8341e98 | 29/0, 3/3, C-semantic | 29/0, 3/3, C-semantic | 48 / 42 | 92, IDENTICAL | RESCUED |
+| 0x082cc010 | contained-entry guard | 0x83276e0 | 22/0, 3/3, C-semantic | 22/0, 3/3, C-semantic | 50 / 40 | 91, IDENTICAL | RESCUED |
+| 0x0821a27a | contained-entry guard | 0x8327b84 | 28/0, 9/9, C-semantic | 28/0, 9/9, C-semantic | 52 / 48 | 108, IDENTICAL | RESCUED |
+| 0x082b7c4c | contained-entry guard | 0x8327bc6 | 28/0, 4/4, C-semantic | 28/0, 4/4, C-semantic | 52 / 42 | 96, IDENTICAL | RESCUED |
+| 0x0821e0c0 | guard-A displacement | 0x8327972 | 103/0, 1/1, C-semantic | 103/0, 1/1, C-semantic | 60 / 40 | 233, IDENTICAL | RESCUED |
+| 0x08202fd0 | guard-A displacement | 0x8326554 | 103/0, 4/4, C-semantic | 103/0, 4/4, C-semantic | 62 / 44 | 233, IDENTICAL | RESCUED |
+| 0x082a13e4 | build audit (rodata-only) | 0x8366d04 | 30/0, 8/8, C-semantic | 30/0, 8/8, C-semantic | 132 / 90 | 91, IDENTICAL | RESCUED |
+
+Totals: relocated gate 458 comparable, 0 failures, every
+record exact-hold; fn_diff 1,251 comparable cases,
+0 divergent. (0x082a13e4's fn_diff corpus (b) holds 62
+cases of which 61 are comparable — 1 non-comparable case,
+0 divergent; its comparable total is 30 + 61 = 91.)
+
+### Machinery
+
+- **`build_segment.py --oa-rescue <json>`** (S865/custom
+  only, off by default). New `oa_rescue_entries`: per
+  record, the standing `rust_port_entries` audit widened by
+  exactly the OA route's one allowance — allocated sections
+  may be the entry's `.text` plus any `.rodata*` (constants
+  have a flash home, the cave; `.bss`/`.data` still refuse),
+  and a standing placement refusal (Task MS-F) still
+  refuses outright. Layout: `.text` at the cave, each
+  `.rodata` section after it at its own alignment, the
+  whole layout required to fit the cave length. Emitted
+  rows: the text/rodata rows at the cave (cls
+  `source-rust`) and a 4-byte thunk row at the stock entry
+  (cls `source-oa-thunk`, an assembler section holding a
+  `B.W` to the port's entry symbol — the MagicPairing hook
+  precedent), assembled into `oa_sites.S`. The rescued set
+  joins the promoted set **after** every standing placement
+  guard has run (those guards govern in-place placement;
+  Phase 0's fail-closed eligibility plus this per-record
+  audit govern the OA route); the overlap audit still
+  applies, and a post-audit check fails the build if any OA
+  section was dropped by it. The build report gains an
+  `oa_rescue` block (`report-pilot.json`: 9 placed,
+  0 refused). One build fix rides along: the promoted
+  object list is deduplicated, since an OA record's text
+  and rodata rows share one object file.
+- **Relocated execution in ae2run** (the gate change):
+  `formed.rs` `run_pair` / `run_pair_counted` take a
+  `cand_addr` — the candidate blob executes at `cand_addr`
+  (its link VMA, the cave), the original at the entry;
+  `main.rs` reads an optional `"cand_addr"` job field,
+  absent = the entry address, so the standing in-place path
+  is unchanged. The Python side mirrors it:
+  `gl/ae2run_formed.py` `run_case_rs` / `run_cases_rs`
+  accept `cand_addr` (job field set, candidate IT-arm
+  addresses computed at the cave), and
+  `cwork/tools/ft_formed.py` gains the `CAND_ADDR` global
+  (default `None` = standing gate), threaded through
+  `run_case` and `_run_cases`. Cross-validation that the
+  daemon change does not perturb the in-place path:
+  `xval-082aeb40.json` — the OA-built daemon (target-v2)
+  run through the standing in-place gate on 0x082aeb40
+  reproduces its ledger baseline exactly (80/0, blocks
+  9/9, C-semantic).
+- **New tools** (`decomp/cwork/tools/`): `oa_reloc.py` —
+  the shared relocation primitive (candidate linked at the
+  cave via `ft_formed._link_extract`, `CAND_ADDR`
+  installed); `oa_gate_driver.py` — `fw_opt_driver_rs.py`
+  with exactly those two changes and the standing chain
+  otherwise (same configuration, analysis, adjudication,
+  verdicts); `oa_fn_diff.py` — `fn_diff_test.py` with the
+  Rust leg relocated (corpora, case ids, verdict shape
+  unchanged; the C leg and the original run at the entry).
+  Pilot drivers: `oa/pilot/run_gates.py`,
+  `oa/pilot/segment_legs.py`, `oa/pilot/boot_leg.py`.
+
+### Flag-off invariant
+
+With `--oa-rescue` off, the build reproduces the standing
+segment byte-for-byte: `segment-off.bin` sha256
+`3996c307f25244d30b1203a457f44abb0a5c29f3b6bf5d3087e59e3e681a2148`
+(re-hashed and confirmed in the completion run), and
+`report-off.json` carries no `oa_rescue` block. The flag
+is the only route by which OA sections enter a build.
+
+### Segment legs (`segment-legs.json`)
+
+- **Confinement: pass.** Pilot segment vs flag-off segment:
+  566 differing bytes, **0 outside the declared spans**
+  (9 thunk spans of 4 B at the stock entries + 11 cave
+  spans: 9 text layouts, with 0x082aeb40's and 0x082a13e4's
+  rodata split into second spans).
+- **Thunks:** all 9 decode to their assigned cave
+  (`target_is_cave` true for every record), and every
+  record's span bytes after the 4-byte thunk are
+  stock-identical (`span_rest_stock_identical` true).
+- **Census re-run on the built segment:** reference sites
+  unchanged for 8 of 9 records. The one delta is explained:
+  at 0x082aeb40, stock site 0x82aeb42 → target 0x82aeb68
+  disappears from the built image — a branch decoded from
+  the stock head bytes the thunk replaced (head-decode
+  delta, recorded in `delta_explained_head_decode`).
+  `delta_unexplained` is empty for all 9 records and no
+  site targets the inside of any thunk window.
+
+### Boot leg (`boot-compare.json`)
+
+The JV2 comparison, run by `boot_leg.py` (pilot segment
+spliced into the stock raw image at the CM4 offset, packed
+with `fota_pack` under the stock header and version tag
+with recomputed mover/header SHA-256s; Studio emulator via
+vite-node, 50,000,000-cycle budget): **identical in full.**
+
+| | stock | pilot |
+|---|---|---|
+| instructions | 24,002,595 | 24,002,595 |
+| cycles | 50,000,001 | 50,000,001 |
+| reason | budget | budget |
+| pc / sp / ipsr | 0x4000920 / 0x14241180 / 5 | 0x4000920 / 0x14241180 / 5 |
+| fault events | 1 (cycle 6,938,006, exc 5, read from unmapped 0x1c20b608 — stock's own) | identical |
+| DSP mailbox writes | 0 | 0 |
+
+Δ instructions 0, Δ cycles 0. The single fault event is
+present in the stock boot itself; the pilot adds none.
+
+### Limits
+
+- **fn_diff corpus (c) is untestable for all 9 records** —
+  each is absent from the harvest (`fndiff-*.json`: corpus
+  (c) "untestable: record absent from the harvest"). The
+  fn_diff IDENTICAL verdicts rest on corpora (a) + (b)
+  only: 1,251 comparable cases, 0 divergent. The gate
+  exact-holds rest on the standing gate corpora executed
+  at the cave address, compared per record against the
+  ledger baselines above.
+- The boot leg proves the pilot package reaches the same
+  budget-bound end state as stock; it does not prove any
+  individual rescued record is entered during boot
+  (boot-pass is necessary, not sufficient — the per-record
+  gates and fn_diff are the behaviour evidence for the
+  records themselves).
+- Emulator only, as everywhere in this programme: nothing
+  here flashes, v5 is untouched, and the pilot package is
+  an emulator artefact. Tier 1 (the 61-record in-segment
+  set) and the Tier 2 beyond-segment probe remain to run;
+  any candidate from them reaches a future build only
+  through Task NX's validation legs.
