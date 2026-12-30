@@ -4863,6 +4863,8 @@ export const VI: Dictionary = {
   "reports2.model.unlisted": "Không có trong danh sách này",
   "reports2.model.need": "Hãy chọn tai nghe của bạn, hoặc “Tôi không chắc”.",
   "reports2.model.shopName": "Shop gọi tai nghe này là gì?",
+  "reports2.model.otherBrand":
+    "Studio chỉ kết nối được với tai nghe rep AirPods dùng một số loại chip. Với tai nghe của hãng khác, hãy dùng ứng dụng của hãng đó.",
   "reports2.shot.add": "Thêm ảnh chụp màn hình hoặc ảnh",
   "reports2.shot.drop": "Thả ảnh vào đây",
   "reports2.shot.paste": "Bạn cũng có thể dán ảnh hoặc thả ảnh vào đây.",

@@ -121,6 +121,8 @@ export const REPORTS2_EN = {
   "reports2.model.unlisted": "Not in this list",
   "reports2.model.need": "Choose your earbuds, or “I’m not sure”.",
   "reports2.model.shopName": "What did the shop call them?",
+  "reports2.model.otherBrand":
+    "Studio only connects to AirPods replicas with certain chips. For earbuds of another brand, use the app of their maker.",
 
   "reports2.shot.add": "Add a screenshot or photo",
   "reports2.shot.drop": "Drop the image here",

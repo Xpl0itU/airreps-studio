@@ -343,6 +343,8 @@ describe("report a problem", () => {
 
     await model.selectOption({ label: "Not in this list" });
     expect(await dialog.getByRole("alert").count()).toBe(0);
+    // Somebody sent a report about earbuds of another brand (AR-GQY3TE).
+    await dialog.getByText(/For earbuds of another brand/).waitFor();
     await dialog.getByLabel("What did the shop call them?").fill("Air Pro 3 ANC");
     await dialog.getByRole("button", { name: "Send report" }).click();
     await dialog.getByText(SENT.id).waitFor();

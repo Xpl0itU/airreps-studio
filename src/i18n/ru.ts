@@ -4915,6 +4915,8 @@ export const RU: Dictionary = {
   "reports2.model.unlisted": "Нет в этом списке",
   "reports2.model.need": "Выберите свои наушники или «Точно не знаю».",
   "reports2.model.shopName": "Как они назывались в магазине?",
+  "reports2.model.otherBrand":
+    "Studio подключается только к репликам AirPods с определёнными чипами. Для наушников другой марки используйте приложение их производителя.",
   "reports2.shot.add": "Добавить скриншот или фото",
   "reports2.shot.drop": "Отпустите изображение здесь",
   "reports2.shot.paste": "Изображение можно также вставить или перетащить сюда.",

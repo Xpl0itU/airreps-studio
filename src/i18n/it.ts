@@ -4990,6 +4990,8 @@ export const IT: Dictionary = {
   "reports2.model.unlisted": "Non sono in questo elenco",
   "reports2.model.need": "Scegli i tuoi auricolari oppure “Non lo so”.",
   "reports2.model.shopName": "Come si chiamavano nel negozio?",
+  "reports2.model.otherBrand":
+    "Studio si collega solo a repliche di AirPods con determinati chip. Se i tuoi auricolari sono di un’altra marca, usa l’app del produttore.",
   "reports2.shot.add": "Aggiungi uno screenshot o una foto",
   "reports2.shot.drop": "Rilascia qui l’immagine",
   "reports2.shot.paste": "Puoi anche incollare un’immagine o trascinarla qui.",

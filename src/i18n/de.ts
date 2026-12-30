@@ -4942,6 +4942,8 @@ export const DE: Dictionary = {
   "reports2.model.unlisted": "Nicht in dieser Liste",
   "reports2.model.need": "Wähle deine Kopfhörer oder „Ich bin nicht sicher“.",
   "reports2.model.shopName": "Wie hießen sie im Shop?",
+  "reports2.model.otherBrand":
+    "Studio verbindet sich nur mit AirPods-Replicas mit bestimmten Chips. Für Kopfhörer einer anderen Marke gibt’s meist eine App vom Hersteller.",
   "reports2.shot.add": "Screenshot oder Foto hinzufügen",
   "reports2.shot.drop": "Bild hier ablegen",
   "reports2.shot.paste": "Du kannst ein Bild auch einfügen oder hier ablegen.",
