@@ -1216,6 +1216,7 @@ def main():
     # unchanged. A byte-PASS record that is also Rust-sourced (none
     # exists today — see the JC2 census) is built from its .rs.
     rust_report = None
+    rust_twins = {}
     if args.rust_ports:
         subset = None
         if args.rust_subset:
@@ -1223,8 +1224,22 @@ def main():
                       json.loads(Path(args.rust_subset).read_text())}
         rentries, rplaced, rrefused = rust_port_entries(work, subset)
         by_addr = {p["addr"]: p for p in promoted}
+        # Task JV3: remember the byte-PASS entry each Rust entry
+        # replaces. A replaced entry whose C form lives in a
+        # shared cluster source (the app/bt cluster .S files hold
+        # many functions in one compilation unit) leaves its twin
+        # section in the compiled cluster object — the unit stays
+        # in the link for its unported siblings — and the link
+        # then sees the symbol twice. The compile stage strips
+        # exactly the replaced sections from their objects
+        # (search "JV3 twin strip" below).
+        rust_twins = {}
         for e in rentries:
             if e["addr"] in by_addr:
+                old = by_addr[e["addr"]]
+                if not old.get("rust"):
+                    rust_twins[e["addr"]] = (old["file"],
+                                             old["section"])
                 by_addr[e["addr"]].update(
                     {k: e[k] for k in ("file", "section", "cls",
                                        "rust", "obj", "entry",
@@ -1646,11 +1661,29 @@ def main():
     # ---- compile promoted sources first (section-size audit) ---------
     sources = sorted({p["file"] for p in promoted if not p.get("rust")})
     objects = [Path(p["obj"]) for p in promoted if p.get("rust")]
+    # Task JV3 twin strip: sections of byte-PASS entries that a
+    # live Rust entry replaced, grouped by the C source file that
+    # still compiles them (shared cluster units). Stripping is
+    # byte-safe even if a later guard refuses the Rust entry:
+    # a byte-PASS form is byte-identical to stock, so the span
+    # then falls to residue with identical bytes.
+    twin_strip = {}
+    for p in promoted:
+        if p.get("rust") and p["addr"] in rust_twins:
+            tfile, tsec = rust_twins[p["addr"]]
+            twin_strip.setdefault(tfile, []).append(tsec)
     for rel in sources:
         src = (SRC / rel).resolve()
         obj = work / "obj" / (re.sub(r"[^A-Za-z0-9]+", "_", rel) + ".o")
         run([P.CC, *P.CPU_FLAGS, "-I", str(work), "-c", str(src),
              "-o", str(obj)])
+        if rel in twin_strip:
+            strip_cmd = [P.OBJCOPY]
+            for tsec in twin_strip[rel]:
+                strip_cmd += [f"--remove-section={tsec}",
+                              f"--strip-symbol={tsec[len('.text.'):]}"]
+            strip_cmd.append(str(obj))
+            run(strip_cmd)
         objects.append(obj)
     # Actual section sizes win over census spans where they differ
     # (scatter_copy: census 14 B, registered/section 16 B). A larger
