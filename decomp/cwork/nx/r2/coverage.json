@@ -1,0 +1,302 @@
+{
+ "0x082551bc": {
+  "cfg_blocks_total": 5,
+  "ledger_blocks": "4/4",
+  "comparable": 104,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IR7 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s,"
+ },
+ "0x08256e44": {
+  "cfg_blocks_total": 1,
+  "ledger_blocks": "1/1",
+  "comparable": 28,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IV3 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-no"
+ },
+ "0x082596a4": {
+  "cfg_blocks_total": 8,
+  "ledger_blocks": null,
+  "comparable": null,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver"
+ },
+ "0x0825b18a": {
+  "cfg_blocks_total": 7,
+  "ledger_blocks": "6/6",
+  "comparable": 35,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-no"
+ },
+ "0x0825e0ec": {
+  "cfg_blocks_total": 10,
+  "ledger_blocks": "6/6",
+  "comparable": 103,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IV5 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-no"
+ },
+ "0x0825e8fc": {
+  "cfg_blocks_total": 7,
+  "ledger_blocks": null,
+  "comparable": null,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt r"
+ },
+ "0x08262a68": {
+  "cfg_blocks_total": 6,
+  "ledger_blocks": "4/4",
+  "comparable": 80,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s,"
+ },
+ "0x0826369c": {
+  "cfg_blocks_total": 6,
+  "ledger_blocks": "4/4",
+  "comparable": 123,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IV5 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-no"
+ },
+ "0x0826378c": {
+  "cfg_blocks_total": 15,
+  "ledger_blocks": "13/13",
+  "comparable": 125,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IV5 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-no"
+ },
+ "0x08267e78": {
+  "cfg_blocks_total": 5,
+  "ledger_blocks": "5/5",
+  "comparable": 114,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IV5 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-no"
+ },
+ "0x08270490": {
+  "cfg_blocks_total": 7,
+  "ledger_blocks": "6/6",
+  "comparable": null,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs."
+ },
+ "0x0827902c": {
+  "cfg_blocks_total": 9,
+  "ledger_blocks": "3/3",
+  "comparable": 56,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IV6 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-no"
+ },
+ "0x0827de70": {
+  "cfg_blocks_total": 14,
+  "ledger_blocks": null,
+  "comparable": null,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; cand"
+ },
+ "0x082821ec": {
+  "cfg_blocks_total": 10,
+  "ledger_blocks": "9/9",
+  "comparable": 35,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s,"
+ },
+ "0x082827a8": {
+  "cfg_blocks_total": 5,
+  "ledger_blocks": "5/5",
+  "comparable": 79,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IV Rust quality refactor (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, o"
+ },
+ "0x082864c4": {
+  "cfg_blocks_total": 1,
+  "ledger_blocks": null,
+  "comparable": null,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt r"
+ },
+ "0x0828662c": {
+  "cfg_blocks_total": 2,
+  "ledger_blocks": "1/1",
+  "comparable": 103,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s,"
+ },
+ "0x0828ca60": {
+  "cfg_blocks_total": 34,
+  "ledger_blocks": "2/2",
+  "comparable": 55,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IR4 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s,"
+ },
+ "0x08294d14": {
+  "cfg_blocks_total": 13,
+  "ledger_blocks": "2/2",
+  "comparable": 79,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IR2 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s,"
+ },
+ "0x08294ecc": {
+  "cfg_blocks_total": 6,
+  "ledger_blocks": null,
+  "comparable": null,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver"
+ },
+ "0x0829afd0": {
+  "cfg_blocks_total": 9,
+  "ledger_blocks": "3/3",
+  "comparable": 38,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IV6 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-no"
+ },
+ "0x0829d42c": {
+  "cfg_blocks_total": 8,
+  "ledger_blocks": "7/7",
+  "comparable": 45,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IR7 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s,"
+ },
+ "0x082a32d0": {
+  "cfg_blocks_total": 3,
+  "ledger_blocks": null,
+  "comparable": null,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver"
+ },
+ "0x082abea4": {
+  "cfg_blocks_total": 4,
+  "ledger_blocks": "3/3",
+  "comparable": 35,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IR8 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s,"
+ },
+ "0x082abf16": {
+  "cfg_blocks_total": 5,
+  "ledger_blocks": "3/3",
+  "comparable": 35,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IR8 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s,"
+ },
+ "0x082abfe4": {
+  "cfg_blocks_total": 4,
+  "ledger_blocks": "3/3",
+  "comparable": 35,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IV3 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-no"
+ },
+ "0x082ac034": {
+  "cfg_blocks_total": 2,
+  "ledger_blocks": "1/1",
+  "comparable": 28,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IR7 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s,"
+ },
+ "0x082ade88": {
+  "cfg_blocks_total": 4,
+  "ledger_blocks": "1/1",
+  "comparable": 35,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-no"
+ },
+ "0x082aeae2": {
+  "cfg_blocks_total": 14,
+  "ledger_blocks": "11/11",
+  "comparable": 35,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-no"
+ },
+ "0x082afe70": {
+  "cfg_blocks_total": 6,
+  "ledger_blocks": "6/6",
+  "comparable": 7,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IV3 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-no"
+ },
+ "0x082b08f8": {
+  "cfg_blocks_total": 3,
+  "ledger_blocks": "1/1",
+  "comparable": 28,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IV3 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-no"
+ },
+ "0x082b09b8": {
+  "cfg_blocks_total": 3,
+  "ledger_blocks": "1/1",
+  "comparable": 28,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IR7 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s,"
+ },
+ "0x082b109c": {
+  "cfg_blocks_total": 10,
+  "ledger_blocks": null,
+  "comparable": null,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver"
+ },
+ "0x082b17f0": {
+  "cfg_blocks_total": 2,
+  "ledger_blocks": null,
+  "comparable": null,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver"
+ },
+ "0x082b2c50": {
+  "cfg_blocks_total": 8,
+  "ledger_blocks": "7/7",
+  "comparable": null,
+  "proof_head": "PROMOTE C-semantic restated \u2014 Task JD shared-helpers migration: the port's private volatile accessor copies replaced by imports from src/rust/shared/mod.rs (#[inline(always)] pub helpers; object audit"
+ },
+ "0x082b30e2": {
+  "cfg_blocks_total": 4,
+  "ledger_blocks": "4/4",
+  "comparable": 22,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IR7 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s,"
+ },
+ "0x082b54c4": {
+  "cfg_blocks_total": 2,
+  "ledger_blocks": "1/1",
+  "comparable": 28,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IV5 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-no"
+ },
+ "0x082b5b2c": {
+  "cfg_blocks_total": 8,
+  "ledger_blocks": "7/7",
+  "comparable": 35,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IV Rust quality refactor (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, o"
+ },
+ "0x082b5eee": {
+  "cfg_blocks_total": 9,
+  "ledger_blocks": "9/9",
+  "comparable": null,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs."
+ },
+ "0x082b8a94": {
+  "cfg_blocks_total": 9,
+  "ledger_blocks": "7/7",
+  "comparable": null,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs."
+ },
+ "0x082b8f64": {
+  "cfg_blocks_total": 2,
+  "ledger_blocks": "1/1",
+  "comparable": 21,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s,"
+ },
+ "0x082b99c8": {
+  "cfg_blocks_total": 7,
+  "ledger_blocks": "4/4",
+  "comparable": 36,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IV6 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-no"
+ },
+ "0x082bb9d0": {
+  "cfg_blocks_total": 10,
+  "ledger_blocks": null,
+  "comparable": null,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt r"
+ },
+ "0x082bba18": {
+  "cfg_blocks_total": 1,
+  "ledger_blocks": "1/1",
+  "comparable": 28,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IR2 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s,"
+ },
+ "0x082bd16c": {
+  "cfg_blocks_total": 9,
+  "ledger_blocks": "7/7",
+  "comparable": 37,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IR8 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s,"
+ },
+ "0x082bef30": {
+  "cfg_blocks_total": 13,
+  "ledger_blocks": null,
+  "comparable": null,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task MS-G (Programme MS Phase 1 follow-on: recovering the records the extended contained-entry guard newly refused) (fw-opt route via fw_opt_driver_rs.py, c"
+ },
+ "0x082c0948": {
+  "cfg_blocks_total": 25,
+  "ledger_blocks": "25/25",
+  "comparable": 21,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s,"
+ },
+ "0x082c2154": {
+  "cfg_blocks_total": 22,
+  "ledger_blocks": null,
+  "comparable": null,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver"
+ },
+ "0x082c2ca4": {
+  "cfg_blocks_total": 7,
+  "ledger_blocks": "7/7",
+  "comparable": 33,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IR7 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s,"
+ },
+ "0x082c5d40": {
+  "cfg_blocks_total": 18,
+  "ledger_blocks": "13/13",
+  "comparable": 96,
+  "proof_head": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-no"
+ }
+}
