@@ -1,0 +1,7 @@
+cm4 lens 1691648 1691648
+placed spans in on-report: 149
+v5-vs-v4 CM4: ranges=653 bytes=12754 outside_merged_placed_spans=0
+segment DSP0: len 688128/688128 diff_bytes=0 sha_equal=True
+segment CM4: len 1691648/1691648 diff_bytes=12754 sha_equal=False
+segment NVDM: len 131072/131072 diff_bytes=2 sha_equal=False
+segment ROFS: len 204800/204800 diff_bytes=0 sha_equal=True
