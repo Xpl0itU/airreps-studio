@@ -1,0 +1,224 @@
+{
+ "seed": 20261230,
+ "total_steps_executed": 2400,
+ "scenarios": [
+  {
+   "scenario": 0,
+   "case_id": 810000,
+   "copy_model": true,
+   "steps_executed": 100,
+   "divergence": null,
+   "noncomparable": null,
+   "py_mismatch": []
+  },
+  {
+   "scenario": 1,
+   "case_id": 810007,
+   "copy_model": false,
+   "steps_executed": 100,
+   "divergence": null,
+   "noncomparable": null,
+   "py_mismatch": []
+  },
+  {
+   "scenario": 2,
+   "case_id": 810014,
+   "copy_model": true,
+   "steps_executed": 100,
+   "divergence": null,
+   "noncomparable": null,
+   "py_mismatch": []
+  },
+  {
+   "scenario": 3,
+   "case_id": 810021,
+   "copy_model": false,
+   "steps_executed": 100,
+   "divergence": null,
+   "noncomparable": null,
+   "py_mismatch": []
+  },
+  {
+   "scenario": 4,
+   "case_id": 810028,
+   "copy_model": true,
+   "steps_executed": 100,
+   "divergence": null,
+   "noncomparable": null,
+   "py_mismatch": []
+  },
+  {
+   "scenario": 5,
+   "case_id": 810035,
+   "copy_model": false,
+   "steps_executed": 100,
+   "divergence": null,
+   "noncomparable": null,
+   "py_mismatch": []
+  },
+  {
+   "scenario": 6,
+   "case_id": 810042,
+   "copy_model": true,
+   "steps_executed": 100,
+   "divergence": null,
+   "noncomparable": null,
+   "py_mismatch": []
+  },
+  {
+   "scenario": 7,
+   "case_id": 810049,
+   "copy_model": false,
+   "steps_executed": 100,
+   "divergence": null,
+   "noncomparable": null,
+   "py_mismatch": []
+  },
+  {
+   "scenario": 8,
+   "case_id": 810056,
+   "copy_model": true,
+   "steps_executed": 100,
+   "divergence": null,
+   "noncomparable": null,
+   "py_mismatch": []
+  },
+  {
+   "scenario": 9,
+   "case_id": 810063,
+   "copy_model": false,
+   "steps_executed": 100,
+   "divergence": null,
+   "noncomparable": null,
+   "py_mismatch": []
+  },
+  {
+   "scenario": 10,
+   "case_id": 810070,
+   "copy_model": true,
+   "steps_executed": 100,
+   "divergence": null,
+   "noncomparable": null,
+   "py_mismatch": []
+  },
+  {
+   "scenario": 11,
+   "case_id": 810077,
+   "copy_model": false,
+   "steps_executed": 100,
+   "divergence": null,
+   "noncomparable": null,
+   "py_mismatch": []
+  },
+  {
+   "scenario": 12,
+   "case_id": 810084,
+   "copy_model": true,
+   "steps_executed": 100,
+   "divergence": null,
+   "noncomparable": null,
+   "py_mismatch": []
+  },
+  {
+   "scenario": 13,
+   "case_id": 810091,
+   "copy_model": false,
+   "steps_executed": 100,
+   "divergence": null,
+   "noncomparable": null,
+   "py_mismatch": []
+  },
+  {
+   "scenario": 14,
+   "case_id": 810098,
+   "copy_model": true,
+   "steps_executed": 100,
+   "divergence": null,
+   "noncomparable": null,
+   "py_mismatch": []
+  },
+  {
+   "scenario": 15,
+   "case_id": 810105,
+   "copy_model": false,
+   "steps_executed": 100,
+   "divergence": null,
+   "noncomparable": null,
+   "py_mismatch": []
+  },
+  {
+   "scenario": 16,
+   "case_id": 810112,
+   "copy_model": true,
+   "steps_executed": 100,
+   "divergence": null,
+   "noncomparable": null,
+   "py_mismatch": []
+  },
+  {
+   "scenario": 17,
+   "case_id": 810119,
+   "copy_model": false,
+   "steps_executed": 100,
+   "divergence": null,
+   "noncomparable": null,
+   "py_mismatch": []
+  },
+  {
+   "scenario": 18,
+   "case_id": 810126,
+   "copy_model": true,
+   "steps_executed": 100,
+   "divergence": null,
+   "noncomparable": null,
+   "py_mismatch": []
+  },
+  {
+   "scenario": 19,
+   "case_id": 810133,
+   "copy_model": false,
+   "steps_executed": 100,
+   "divergence": null,
+   "noncomparable": null,
+   "py_mismatch": []
+  },
+  {
+   "scenario": 20,
+   "case_id": 810140,
+   "copy_model": true,
+   "steps_executed": 100,
+   "divergence": null,
+   "noncomparable": null,
+   "py_mismatch": []
+  },
+  {
+   "scenario": 21,
+   "case_id": 810147,
+   "copy_model": false,
+   "steps_executed": 100,
+   "divergence": null,
+   "noncomparable": null,
+   "py_mismatch": []
+  },
+  {
+   "scenario": 22,
+   "case_id": 810154,
+   "copy_model": true,
+   "steps_executed": 100,
+   "divergence": null,
+   "noncomparable": null,
+   "py_mismatch": []
+  },
+  {
+   "scenario": 23,
+   "case_id": 810161,
+   "copy_model": false,
+   "steps_executed": 100,
+   "divergence": null,
+   "noncomparable": null,
+   "py_mismatch": []
+  }
+ ],
+ "findings": [],
+ "wall_s": 1255.0
+}
