@@ -22,7 +22,7 @@ import pipeline as P  # noqa: E402
 
 RUSTC = str(Path.home() / ".cargo" / "bin" / "rustc")
 OBJDUMP = str(P.TC_BIN / "arm-none-eabi-objdump")
-WORK = DECOMP / "cwork" / "mt" / "sweep-obj"
+WORK = DECOMP / "cwork" / "jv3" / "sweep-obj"
 WORK.mkdir(parents=True, exist_ok=True)
 
 
@@ -41,14 +41,17 @@ def audit(src: Path, opt: str, tag: str):
               if re.search(r"\bf32\b|\bf64\b", text)
               else "thumbv7em-none-eabi")
     obj = WORK / f"{tag}_{opt}.o"
-    r = subprocess.run(
-        [RUSTC, "--edition", "2021", "--crate-type", "lib",
-         "--emit", "obj", "--target", target,
-         "-C", f"opt-level={opt}", "-C", "codegen-units=1",
-         "-C", "panic=abort", "-C", "overflow-checks=off",
-         "-C", "debuginfo=0", "-C", "target-cpu=cortex-m4",
-         str(src), "-o", str(obj)],
-        capture_output=True, text=True)
+    try:
+        r = subprocess.run(
+            [RUSTC, "--edition", "2021", "--crate-type", "lib",
+             "--emit", "obj", "--target", target,
+             "-C", f"opt-level={opt}", "-C", "codegen-units=1",
+             "-C", "panic=abort", "-C", "overflow-checks=off",
+             "-C", "debuginfo=0", "-C", "target-cpu=cortex-m4",
+             str(src), "-o", str(obj)],
+            capture_output=True, text=True, timeout=900)
+    except subprocess.TimeoutExpired:
+        return None, None, ["rustc timeout 900s"], 0, None
     if r.returncode != 0:
         return None, None, ["rustc failed: " +
                             (r.stderr.strip().splitlines() or [""])[-1][:160]], 0, None
@@ -118,7 +121,18 @@ def main():
 
     records, skipped = [], []
     refused = report["rust_ports"]["refused"]
+    prog_path = DECOMP / "cwork/jv3/sweep-progress.jsonl"
+    done = {}
+    if prog_path.exists():
+        for line in prog_path.read_text().splitlines():
+            if line.strip():
+                rec = json.loads(line)
+                done[rec["addr"]] = rec
+    prog = prog_path.open("a")
     for i, item in enumerate(refused):
+        if item["addr"] in done:
+            records.append(done[item["addr"]])
+            continue
         cls = classify(item["reason"])
         if cls not in ("contained-entry", "guard-A displacement", "audit"):
             skipped.append({"addr": item["addr"], "class": cls,
@@ -129,8 +143,19 @@ def main():
         rel = (row.get("c_conversion") or {}).get("source") or ""
         src = DECOMP / rel
         tag = re.sub(r"[^A-Za-z0-9]+", "_", rel)
-        s_size, s_entry, s_extra, s_def, s_diag = audit(src, "s", tag)
-        z_size, z_entry, z_extra, z_def, z_diag = audit(src, "z", tag)
+        ccfg = ((row.get("c_conversion") or {}).get(
+            "probe_semantic_build") or "")
+        m2 = re.search(r"-O([sz])\b", ccfg)
+        recorded_opt = m2.group(1) if m2 else None
+        if recorded_opt == "s":
+            s_size, s_entry, s_extra, s_def, s_diag = None, None, None, None, None
+            z_size, z_entry, z_extra, z_def, z_diag = audit(src, "z", tag)
+        elif recorded_opt == "z":
+            s_size, s_entry, s_extra, s_def, s_diag = audit(src, "s", tag)
+            z_size, z_entry, z_extra, z_def, z_diag = None, None, None, None, None
+        else:
+            s_size, s_entry, s_extra, s_def, s_diag = audit(src, "s", tag)
+            z_size, z_entry, z_extra, z_def, z_diag = audit(src, "z", tag)
         rec = {"addr": item["addr"], "refusal_class": cls,
                "source": rel, "entry": s_entry or z_entry,
                "S_s": s_size, "S_z": z_size,
@@ -162,6 +187,8 @@ def main():
         rec["shrinks_z"] = bool(s_size is not None and z_size is not None
                                 and z_size < s_size)
         records.append(rec)
+        prog.write(json.dumps(rec) + "\n")
+        prog.flush()
         if (i + 1) % 50 == 0:
             print(f"{i + 1}/{len(refused)}", flush=True)
 
