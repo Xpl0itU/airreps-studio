@@ -401,21 +401,21 @@ fn call_arrival_decode(hw1: u32, hw2: u32, base: u32, address: u32) -> bool {
 mod arrival_tests {
     use super::call_arrival_decode;
 
-    // BL.W at 0x1000 to 0x1100 (off = 0xFC: s=0, imm10=0,
-    // j1=j2=1 so i1=i2=0, imm11 = 0xFC>>1): a call arrival
-    // at its target, not at any other address.
+    // Real stock bytes (dossier-verified): BL at
+    // 0x082110e6 to 0x08212ec4 is a call arrival at its
+    // target, not at any other address.
     #[test]
     fn bl_wide_is_call_at_target_only() {
-        assert!(call_arrival_decode(0xF000, 0xFF7E, 0x1000, 0x1100));
-        assert!(!call_arrival_decode(0xF000, 0xFF7E, 0x1000, 0x1200));
+        assert!(call_arrival_decode(0xF001, 0xFEED, 0x0821_10E6, 0x0821_2EC4));
+        assert!(!call_arrival_decode(0xF001, 0xFEED, 0x0821_10E6, 0x0821_2EC6));
     }
 
-    // B.W with the same halfwords' low bits: hw2's top
-    // pattern is the branch form, not BL/BLX — a tail
-    // arrival, never a call (NX §1.1's dominant shape).
+    // Real stock bytes: the B.W tail at 0x081dbfbe to
+    // 0x081dbaa0 (NX R1 F5's dropped callee) is NOT a
+    // call arrival — it must execute, not abstract.
     #[test]
     fn b_wide_is_not_call() {
-        assert!(!call_arrival_decode(0xF000, 0xAF7E, 0x1000, 0x1100));
+        assert!(!call_arrival_decode(0xF7FF, 0xBD6F, 0x081D_BFBE, 0x081D_BAA0));
     }
 
     // BLX r3 (0x4798): a call to anywhere but the
