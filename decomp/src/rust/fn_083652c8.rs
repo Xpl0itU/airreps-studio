@@ -93,10 +93,14 @@ fn state_word(off: u32) -> u32 {
 #[no_mangle]
 pub extern "C" fn fn_083652c8(input: u32, fwd1: u32, _unused2: u32, _unused3: u32) -> u32 {
     let mode = read_u8(STATE.wrapping_add(STATE_OFF_MODE));
-    if mode & 0x20 != 0 {
+    // OC fix (NX R3 F22): the entry guards were inverted.
+    // Stock exits when bit 0x20 is CLEAR and likewise
+    // when bit 0x80 is clear; the body runs only with
+    // both bits set.
+    if mode & 0x20 == 0 {
         return input;
     }
-    if mode & 0x80 != 0 {
+    if mode & 0x80 == 0 {
         return input;
     }
     let obj = state_word(STATE_OFF_OBJECT);
@@ -108,8 +112,9 @@ pub extern "C" fn fn_083652c8(input: u32, fwd1: u32, _unused2: u32, _unused3: u3
     let hdrp = state_word(STATE_OFF_HEADER);
     let hp = hdrp.wrapping_add(read_u16(hdrp));
     let old16 = read_u16(hp.wrapping_add(HDR_OFF_HALF_16));
-    // FFI call in its own scoped block.
-    unsafe { ext_08364e74(3, fwd1, x.wrapping_sub(y), read_u16(hdrp)) };
+    // FFI call in its own scoped block. OC fix (NX R3
+    // F23): the call receives r2 = x, not x - y.
+    unsafe { ext_08364e74(3, fwd1, x, read_u16(hdrp)) };
     let obj_r = state_word(STATE_OFF_OBJECT);
     let y2 = read_u32(obj_r.wrapping_add(OBJ_OFF_WORD_176));
     write_u32(hp.wrapping_add(HDR_OFF_WORD_8), y2);

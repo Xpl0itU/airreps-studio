@@ -115,6 +115,21 @@ pub extern "C" fn fixedpoint_transform3__082f3108(src: u32, dest: u32, accumulat
         write_u32(dest.wrapping_add(8), mulhi(w, hi16(g19)));
         write_u32(dest.wrapping_add(12), mulhi(w, lo16(g19)));
     }
+    // OC fix (NX R3 F24): stock writes the GAINS+0x50
+    // (g20) pair at dest+0x10/+0x14 on both paths, from
+    // sumd = d1 + d2 + d3: accumulate on the accumulate
+    // path, plain stores on the other.
+    let sumd = d1.wrapping_add(d2).wrapping_add(d3);
+    let g20 = read_u32(GAINS.wrapping_add(20 * 4));
+    if accumulate != 0 {
+        let old = read_u32(dest.wrapping_add(16));
+        write_u32(dest.wrapping_add(16), (old as i32).wrapping_add(mulhi(sumd, hi16(g20)) as i32) as u32);
+        let old = read_u32(dest.wrapping_add(20));
+        write_u32(dest.wrapping_add(20), (old as i32).wrapping_add(mulhi(sumd, lo16(g20)) as i32) as u32);
+    } else {
+        write_u32(dest.wrapping_add(16), mulhi(sumd, hi16(g20)));
+        write_u32(dest.wrapping_add(20), mulhi(sumd, lo16(g20)));
+    }
     let out = dest.wrapping_add(0x18);
     let t4 = asr1(d1).wrapping_sub(d2).wrapping_add(asr1(d3));
     let m2 = mulhi(s3.wrapping_sub(s1), 0x6EDA);

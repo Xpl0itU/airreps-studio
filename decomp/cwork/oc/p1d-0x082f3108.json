@@ -1,0 +1,32 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x082f3108",
+   "corpora": {
+    "a": {
+     "cases": 55,
+     "comparable": 55,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 128,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "record": {
+    "size": 384,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082f3108.c",
+    "rs_src": "src/rust/fixedpoint_transform3__082f3108.rs",
+    "rs_symbol": "fixedpoint_transform3__082f3108"
+   },
+   "comparable_total": 183,
+   "verdict": "IDENTICAL",
+   "secs": 285.5
+  }
+ ]
+}

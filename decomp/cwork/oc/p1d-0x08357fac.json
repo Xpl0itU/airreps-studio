@@ -1,0 +1,32 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x08357fac",
+   "corpora": {
+    "a": {
+     "cases": 22,
+     "comparable": 22,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 63,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "record": {
+    "size": 122,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_08357fac.c",
+    "rs_src": "src/rust/fn_08357fac.rs",
+    "rs_symbol": "fn_08357fac"
+   },
+   "comparable_total": 84,
+   "verdict": "IDENTICAL",
+   "secs": 58.6
+  }
+ ]
+}
