@@ -1,0 +1,11 @@
+record,population,seeds,cases_run,comparable,divergences,joint_fail,flaky,findings_ref,untestable_reason,secs
+0x081cb26c,placed,130,1000,1000,0,0,0,,,91.6
+0x081cc090,placed,62,500,500,0,0,0,,,95.0
+0x081cf78c,placed,64,500,500,0,0,0,,,134.8
+0x081d1738,placed,62,500,500,0,0,0,,,137.6
+0x081d7228,placed,62,500,500,0,0,0,,,139.6
+0x081d7508,placed,62,500,500,0,0,0,,,191.8
+0x081d9e5c,placed,130,500,500,0,0,0,,,145.7
+0x081dbc1c,placed,62,500,500,0,0,0,,,121.7
+0x081dbf6c,placed,130,500,500,0,0,0,,,100.5
+0x081dec34,placed,130,500,500,0,0,0,,,141.2
