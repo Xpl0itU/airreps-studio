@@ -131,7 +131,8 @@ export function buildHuilianEq(
   layout: HuilianBands | null,
 ): Uint8Array {
   const kinds = layout?.kinds.length ? layout.kinds : caps.paramTypes;
-  const has = (kind: number) => kinds.includes(kind);
+  // The level counts for the whole curve, so it is stored wherever it can be set.
+  const has = (kind: number) => kinds.includes(kind) || (kind === KIND.INPUT_VOLUME && caps.supportsPreGain);
   const values: Value[] = has(KIND.INPUT_VOLUME) ? [{ kind: KIND.INPUT_VOLUME, band: 0, value: preGain }] : [];
   bands.forEach((b, band) => {
     const type = caps.paramTypes.includes(KIND.FILTER_TYPE) ? encodeHuilianFilterType(b.type) : layout?.bands[band]?.type;
@@ -165,24 +166,35 @@ export function buildHuilianEq(
 export const hasFixedBands = ({ paramTypes }: HuilianCustomEqCapabilities) =>
   ![KIND.FREQ, KIND.Q].every((kind) => paramTypes.includes(kind));
 
+export interface PlacedBands {
+  bands: EqBand[];
+  /** Overall level the bands leave out: curve = bands + offset. Only where they can move. */
+  offsetDb: number;
+  errorDb: number;
+}
+
+const exactly = (bands: EqBand[]): PlacedBands => ({ bands, offsetDb: 0, errorDb: 0 });
+const rounded = (v: number, digits: number) => Number(v.toFixed(digits));
+
 /**
  * A curve for the bands these earbuds have. Where their frequencies are fixed, the gains that
  * come closest to the curve; before that was known, ten gains went to ten wrong frequencies.
  */
-export function bandsFor(
-  curve: EqBand[],
-  caps: HuilianCustomEqCapabilities,
-  layout: HuilianBands | null,
-): { bands: EqBand[]; errorDb: number } {
+export function bandsFor(curve: EqBand[], caps: HuilianCustomEqCapabilities, layout: HuilianBands | null): PlacedBands {
   const free = !hasFixedBands(caps);
-  if (!layout || (free && curve.length === caps.freqCount)) return { bands: curve, errorDb: 0 };
+  const shapes = caps.supportsFilterType || curve.every((b) => b.type === "peaking");
+  if (!layout || (free && shapes && curve.length === caps.freqCount)) return exactly(curve);
   const own = layout.bands.map(({ freq, q }): EqBand => ({ ...createDefaultBands()[0], freq, q, gain: 0, type: "peaking" }));
   // More bands than the curve needs: the rest stays flat instead of keeping an old gain.
-  if (free && curve.length < own.length) return { bands: [...curve, ...own.slice(curve.length)], errorDb: 0 };
-  if (!curve.some((b) => b.enabled && b.gain)) return { bands: own, errorDb: 0 };
-  const { bands, errorDb } = fitBands((freqs) => computeFrequencyResponse(curve, freqs), own, { onlyGains: true });
-  return {
-    bands: bands.map((b, i) => ({ ...own[i], gain: Math.round(b.gain * 10) / 10 })),
-    errorDb,
-  };
+  const filled = (bands: EqBand[]) => [...bands, ...own.slice(bands.length)];
+  if (free && shapes && curve.length < own.length) return exactly(filled(curve));
+  if (!curve.some((b) => b.enabled && b.gain)) return exactly(own);
+  const response = (freqs: readonly number[]) => computeFrequencyResponse(curve, freqs);
+  if (free) {
+    const { bands, offsetDb, errorDb } = fitBands(response, curve, { maxBands: own.length });
+    const drawn = bands.map((b) => ({ ...b, freq: Math.round(b.freq), gain: rounded(b.gain, 1), q: rounded(b.q, 2) }));
+    return { bands: filled(drawn), offsetDb, errorDb };
+  }
+  const { bands, errorDb } = fitBands(response, own, { onlyGains: true });
+  return { bands: bands.map((b, i) => ({ ...own[i], gain: rounded(b.gain, 1) })), offsetDb: 0, errorDb };
 }

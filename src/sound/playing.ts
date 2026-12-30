@@ -4,7 +4,7 @@ import { DEFAULT_FREQUENCIES, computeFrequencyResponse, type EqBand } from "../l
 import type { StoredCurve } from "../lib/peqDecode";
 import type { Session } from "../session";
 import type { SendableCurve } from "./curve";
-import { readEarbudSounds, readHuilianEq, type EarbudSound, type EarbudState, type LiveCurve } from "./earbudSounds";
+import { readEarbudSounds, readHuilianEq, readHuilianOwn, type EarbudSound, type EarbudState, type LiveCurve } from "./earbudSounds";
 import type { PairMemory } from "./pairMemory";
 
 /** What the earbuds play, as far as Studio has read it or sent it itself. */
@@ -112,7 +112,10 @@ export function useReadPlaying(session: Session | null, scope: "playing" | "all"
   const index = session?.chipset === "yfy" ? session.settings.eqPresetIndex : null;
   useEffect(() => {
     if (session?.chipset === "yfy") void readEarbudSounds(session, scope);
-    if (session?.chipset === "huilian") void readHuilianEq(session);
+    if (session?.chipset === "huilian") {
+      void readHuilianEq(session);
+      if (scope === "all") void readHuilianOwn(session);
+    }
     // Not on every settings change: only another connection or another sound needs a look.
   }, [session?.id, index, scope]);
 }

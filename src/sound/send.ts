@@ -5,7 +5,7 @@
 import { loudnessMatchDb } from "../lib/findMySound";
 import { HUILIAN_EQ_CUSTOM_ID, isHuilianTimeout } from "../lib/huilian";
 import { buildHuilianEq, hasFixedBands } from "../lib/huilianEq";
-import { createDefaultBands, groupToPresetIndex, headroomDb, type EqBand } from "../lib/peq";
+import { computeFrequencyResponse, createDefaultBands, groupToPresetIndex, headroomDb, type EqBand } from "../lib/peq";
 import { decodePeqCoefs, liveCoefs } from "../lib/peqDecode";
 import { DetailedError, StudioError } from "../lib/say";
 import type { YfySettings } from "../lib/yfy";
@@ -20,7 +20,7 @@ import {
   type EarbudState,
   type HuilianEq,
 } from "./earbudSounds";
-import { originalAsLoudAs } from "./onTop";
+import { originalAsLoudAs, originalLevelDb } from "./onTop";
 import {
   SLOTS,
   fromBase64,
@@ -49,7 +49,8 @@ function patchHuilian(s: HuilianSession, patch: Partial<HuilianEq>): void {
 function notePreset(s: HuilianSession, current: number): void {
   const { huilian } = earbudState(s);
   const presets = huilian && huilian !== "reading" ? huilian.presets : null;
-  if (presets) patchHuilian(s, { presets: { ...presets, current } });
+  // Another style comes with a level of its own.
+  patchHuilian(s, { levelDb: null, ...(presets && { presets: { ...presets, current } }) });
 }
 
 /** The maker's style that plays on Huilian earbuds; null for a curve or when it isn't known. */
@@ -108,8 +109,19 @@ async function transmit(s: Session, curve: SendableCurve): Promise<boolean> {
       const style = eq?.presets?.current;
       // "Custom" first, as in StarFun: choosing it may bring back the curve that is stored.
       if (style !== HUILIAN_EQ_CUSTOM_ID) await chooseHuilianPreset(s, HUILIAN_EQ_CUSTOM_ID);
+      const { preGainDb = 0, levelDb = null } = huilianEq(s) ?? {};
+      const level = curve.preGainDb ?? preGainDb;
+      const louder = levelDb !== null && level > levelDb;
+      const setLevel = async () => {
+        if (eq?.caps?.supportsPreGain && level !== levelDb) await s.hl.setCustomEqPreGain(level);
+      };
+      patchHuilian(s, { levelDb: null });
       try {
+        // The quieter one first: a boost must not play at the level of the sound before it.
+        if (!louder) await setLevel();
         await s.hl.applyCustomEqGains(curve.bands, { paramTypes: eq?.caps?.paramTypes });
+        if (louder) await setLevel();
+        patchHuilian(s, { levelDb: level });
       } catch (e) {
         if (!isHuilianTimeout(e)) throw e;
         if (style !== undefined && style !== HUILIAN_EQ_CUSTOM_ID) await chooseHuilianPreset(s, style).catch(() => {});
@@ -159,6 +171,14 @@ export function noteLive(s: Session, bands: EqBand[], name: string): void {
   });
 }
 
+/** On Huilian earbuds that can play the original at another level: the one that is as loud as `playing`. */
+function originalLevel(s: Session, original: SendableCurve, playing: SendableCurve, own: EarbudSound | null) {
+  if (s.chipset !== "huilian" || !own?.curve || original.preGainDb === undefined) return {};
+  const gainDb = playing.preGainDb ?? huilianEq(s)?.preGainDb ?? 0;
+  const responseDb = (freqs: readonly number[]) => computeFrequencyResponse(playing.bands, freqs);
+  return { preGainDb: Math.max(-12, originalLevelDb(own.curve, { responseDb, gainDb })) };
+}
+
 /** "Hold for original": the earbuds' own sound, or no equalizer, as loud as `playing`. */
 export async function playOriginal(s: Session, playing: SendableCurve, own: EarbudSound | null): Promise<boolean> {
   const flat = createDefaultBands();
@@ -171,7 +191,8 @@ export async function playOriginal(s: Session, playing: SendableCurve, own: Earb
     await s.bt.applyLiveEq(flat, Math.min(0, louder + headroomDb(playing.bands)));
     ok = true;
   } else {
-    ok = await transmit(s, await placed(s, sendable(s, earbudState(s), flat, null)));
+    const original = await placed(s, sendable(s, earbudState(s), flat, own));
+    ok = await transmit(s, { ...original, ...originalLevel(s, original, playing, own) });
   }
   setEarbudState(s, ok ? { original: true, refused: 0 } : { refused: earbudState(s).refused + 1 });
   return ok;
@@ -258,7 +279,8 @@ async function savedNow(s: HuilianSession, caps: HuilianEq["caps"]) {
 export async function saveHuilian(s: HuilianSession, sound: NamedCurve): Promise<boolean | null> {
   const curve = await placed(s, sound.curve);
   const before = beforeCurve(s);
-  const { caps, layout, preGainDb: preGain } = huilianEq(s)!;
+  const { caps, layout, preGainDb } = huilianEq(s)!;
+  const preGain = curve.preGainDb ?? preGainDb;
   const refusal = await s.hl.writeCustomEqFile(buildHuilianEq({ preGain, bands: curve.bands }, caps!, layout));
   const { saved, answered } = await savedNow(s, caps);
   const unknown = !saved && refusal !== 0;
@@ -275,14 +297,14 @@ export async function saveHuilian(s: HuilianSession, sound: NamedCurve): Promise
     refused: 0,
     original: false,
   });
-  patchHuilian(s, { saved });
+  patchHuilian(s, { saved, levelDb: preGain });
   return unknown ? null : !saved || saved.sig === curve.sig;
 }
 
 /** The overall level of a curve on Huilian earbuds. It is stored with the next save. */
 export async function setHuilianLevel(s: HuilianSession, preGainDb: number): Promise<void> {
   await s.hl.setCustomEqPreGain(preGainDb);
-  patchHuilian(s, { preGainDb });
+  patchHuilian(s, { preGainDb, levelDb: preGainDb });
 }
 
 /** What it takes to play a sound: also possible when only its number is known. */

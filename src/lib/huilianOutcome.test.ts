@@ -317,7 +317,7 @@ describe("the EQ calibration on Huilian earbuds", () => {
       return chunk.data[offset + i - chunk.offset];
     });
   };
-  const COPY = new HuilianDemoTransport().customEqFlash.map((b, i) => (i % 7 === 3 ? b ^ 0x15 : b));
+  const COPY = new HuilianDemoTransport().makerFlash.map((b, i) => (i % 7 === 3 ? b ^ 0x15 : b));
 
   it("of a half-written earbud is the one that was read before", async () => {
     const asked: string[] = [];
@@ -338,7 +338,7 @@ describe("the EQ calibration on Huilian earbuds", () => {
   it("of a whole earbud is the one it holds now, whatever was read before", async () => {
     const { earbud, flash, pkg } = await setUp({ preserveLiveEq2p: true, before: { ...LEFT_CUT_OFF, halfWritten: "right" }, savedEq2p: () => COPY });
     await flash();
-    expect(written(earbud, pkg)).toEqual(earbud.customEqFlash);
+    expect(written(earbud, pkg)).toEqual(earbud.makerFlash);
   });
 
   it("falls back on what was read before when it reads back damaged", async () => {

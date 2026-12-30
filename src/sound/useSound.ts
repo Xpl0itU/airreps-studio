@@ -9,6 +9,7 @@ import {
   hasCustomEq,
   readEarbudSounds,
   readHuilianEq,
+  readHuilianOwn,
   setEarbudState,
   useEarbudState,
   type EarbudSound,
@@ -67,6 +68,10 @@ export function reachOf(s: Session | null, state: EarbudState): Reach {
       return hasCustomEq(state.huilian) ? "one" : "styles";
   }
 }
+
+/** The maker's sound on Huilian earbuds arrives a moment after the rest, and the curve is added to it. */
+const ownPending = ({ huilian }: EarbudState) =>
+  huilian !== null && huilian !== "reading" && huilian.layout !== null && huilian.maker === undefined;
 
 /** A question the page has to ask before it replaces something. */
 export interface Question {
@@ -143,6 +148,7 @@ export function useSound() {
     if (found === "offline") return found;
     // The change is on its way.
     if (following && (drawing || found === "draft")) return "trying";
+    if (reach === "one" && draft.onTop && ownPending(state)) return "checking";
     return drawing && ON_EARBUDS.includes(found) ? "checking" : found;
   })();
 
@@ -418,7 +424,10 @@ export function useSound() {
     putBack: () => void putBack(),
     puttingBack: Boolean(pending.soundPutBack),
     checkAgain: () => {
-      if (session?.chipset === "huilian") void readHuilianEq(session, true);
+      if (session?.chipset === "huilian") {
+        void readHuilianEq(session, true);
+        void readHuilianOwn(session);
+      }
       if (yfy) void readEarbudSounds(yfy, "all", true);
     },
     question,

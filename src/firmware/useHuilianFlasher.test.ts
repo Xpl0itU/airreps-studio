@@ -60,7 +60,7 @@ class Earbud extends HuilianDemoTransport {
     super();
     this.otaSide = side;
     this.rebootDisconnects = true;
-    this.tuning = this.customEqFlash.map((b, i) => (i % 5 === seed ? b ^ 0x2a : b));
+    this.tuning = this.makerFlash.map((b, i) => (i % 5 === seed ? b ^ 0x2a : b));
     this.hold(this.tuning);
   }
 

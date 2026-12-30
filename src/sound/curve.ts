@@ -4,13 +4,15 @@ import { buildSavePeqCoefPayload, headroomDb, type EqBand } from "../lib/peq";
 import { applyTuningLayer, type StoredTuning } from "../lib/personalTuning";
 import type { Session } from "../session";
 import { bandsSig, curveSig, type EarbudSound, type EarbudState } from "./earbudSounds";
-import { combineOnTop, onTopLevelDb } from "./onTop";
+import { bandsOnTop, combineOnTop, onTopLevelDb } from "./onTop";
 import type { PairMemory, SoundName } from "./pairMemory";
 
 export interface SendableCurve {
   bands: EqBand[];
   /** Coefficient record, for TigerBuilder earbuds. */
   coefs: Uint8Array | null;
+  /** The level it is made for, on Huilian earbuds; without one it plays at the level the owner set. */
+  preGainDb?: number;
   /** The same curve has the same one, wherever it was read from or sent to. */
   sig: string;
 }
@@ -30,13 +32,20 @@ export interface DrawnCurve extends SendableCurve {
   levelDb: number;
   /** How far it is from the exact curve at most, in dB: the earbuds take ten filters, or have fixed bands. */
   errorDb: number;
+  /** These earbuds can't play it that much quieter, so loud music can distort. */
+  mayDistort: boolean;
 }
+
+/** The lowest level Huilian earbuds take for a curve. */
+const LOWEST_LEVEL_DB = -12;
 
 /**
  * The maker's sound that changes are added to: the one used last on this pair, else the first.
  * Null while it isn't read, and for earbuds that don't let Studio read it.
  */
-export function ownSound({ sounds }: EarbudState, memory: PairMemory): EarbudSound | null {
+export function ownSound({ sounds, huilian }: EarbudState, memory: PairMemory): EarbudSound | null {
+  // Without a place for the bands nothing can be added to anything.
+  if (huilian && huilian !== "reading") return (huilian.layout && huilian.maker) || null;
   const makers = Array.isArray(sounds) ? sounds.filter((x) => x.builtIn && x.curve) : [];
   return makers.find((x) => x.key === memory.base) ?? makers[0] ?? null;
 }
@@ -47,18 +56,32 @@ export function sendable(
   bands: EqBand[],
   base: EarbudSound | null,
 ): DrawnCurve {
+  const own = base?.curve;
   if (s?.chipset !== "yfy") {
     const eq = huilian && huilian !== "reading" ? huilian : null;
-    const own = eq?.caps ? bandsFor(bands, eq.caps, eq.layout) : { bands, errorDb: 0 };
-    return { ...own, coefs: null, sig: bandsSig(own.bands, eq?.caps?.paramTypes), levelDb: headroomDb(own.bands) };
+    const caps = eq?.caps;
+    if (caps && own) {
+      const { bands: sum, gainDb, levelDb, errorDb } = bandsOnTop(own, bands, caps, eq.layout);
+      return {
+        bands: sum,
+        coefs: null,
+        preGainDb: caps.supportsPreGain ? Math.max(LOWEST_LEVEL_DB, gainDb) : undefined,
+        sig: bandsSig(sum, caps.paramTypes),
+        levelDb,
+        errorDb,
+        mayDistort: !caps.supportsPreGain || gainDb < LOWEST_LEVEL_DB,
+      };
+    }
+    const { bands: placed, errorDb } = caps ? bandsFor(bands, caps, eq.layout) : { bands, errorDb: 0 };
+    const mayDistort = s?.chipset === "huilian";
+    return { bands: placed, coefs: null, sig: bandsSig(placed, caps?.paramTypes), levelDb: headroomDb(placed), errorDb, mayDistort };
   }
-  const own = base?.curve;
   if (!own) {
     const coefs = buildSavePeqCoefPayload(bands);
-    return { bands, coefs, sig: curveSig(coefs), levelDb: headroomDb(bands), errorDb: 0 };
+    return { bands, coefs, sig: curveSig(coefs), levelDb: headroomDb(bands), errorDb: 0, mayDistort: false };
   }
   const { coefs, levelDb, errorDb } = combineOnTop(own, bands);
-  return { bands, coefs, sig: curveSig(coefs), levelDb, errorDb };
+  return { bands, coefs, sig: curveSig(coefs), levelDb, errorDb, mayDistort: false };
 }
 
 /** Further from the exact curve than this and it can be heard. */

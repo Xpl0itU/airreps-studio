@@ -8,6 +8,7 @@ import { useMediaQuery } from "../useMediaQuery";
 import { cx, readStore, writeStore } from "../util";
 import { BandEditor } from "./BandEditor";
 import { INEXACT_DB, QUIET_DB } from "./curve";
+import type { EarbudState } from "./earbudSounds";
 import { chooseOnTop, draftBands, isUntouched, moveDraft, settleDraft } from "./draft";
 import { NameDialog } from "./dialogs";
 import { HuilianLevel } from "./HuilianSoundCard";
@@ -54,6 +55,10 @@ function earbudNote(t: Translate, { where, onEarbuds, music, title, playingInste
   if (playingInstead) return t("sound.playingInstead", { name: playingInstead });
   return onEarbuds && where === "trying" && reach !== "temporary" ? t("sound.tryingHint") : null;
 }
+
+/** Studio looked for the maker's sound and can't build on it. */
+const ownUnread = ({ sounds, huilian }: EarbudState) =>
+  sounds === "unreadable" || (huilian !== null && huilian !== "reading" && huilian.maker === null);
 
 export function CurveCard({ sound, onOpenMine }: { sound: Sound; onOpenMine: () => void }) {
   const { t } = useI18n();
@@ -161,12 +166,13 @@ export function CurveCard({ sound, onOpenMine }: { sound: Sound; onOpenMine: () 
             <BandEditor bands={draft.bands} selected={selected} onSelect={setSelected} onMove={moveBand} onEnd={endBand} />
           )}
         </div>
-        {session?.chipset === "huilian" && reach === "one" && sound.playing?.kind !== "style" && <HuilianLevel sound={sound} />}
+        {/* On top of the original the level follows from the curve. */}
+        {session?.chipset === "huilian" && reach === "one" && !onTop && sound.playing?.kind !== "style" && <HuilianLevel sound={sound} />}
 
         {curve.levelDb < QUIET_DB && (
           <div className="notice notice-info mt-3 flex-wrap items-center" role="status">
             <Volume1 size={17} className="flex-none" />
-            <span className="min-w-0 flex-1 basis-52">{t(reach === "one" ? "sound.mayDistort" : "sound.quieter")}</span>
+            <span className="min-w-0 flex-1 basis-52">{t(curve.mayDistort ? "sound.mayDistort" : "sound.quieter")}</span>
             <Button
               className="!h-10"
               onClick={() => {
@@ -192,7 +198,7 @@ export function CurveCard({ sound, onOpenMine }: { sound: Sound; onOpenMine: () 
             <Switch label={t("sound.keepOwn")} checked={draft.onTop} onChange={chooseOnTop} />
           </div>
         )}
-        {session?.chipset === "yfy" && state.sounds === "unreadable" && (
+        {ownUnread(state) && (
           <p className="mt-3 text-[12.5px] leading-snug text-ink-3">{t("sound.ownUnreadable")}</p>
         )}
         {reach === "temporary" && <p className="mt-3 text-[12.5px] leading-snug text-ink-3">{t("sound.temporaryOnly")}</p>}

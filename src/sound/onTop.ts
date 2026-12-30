@@ -7,6 +7,8 @@ import { loudnessGrid, loudnessOffsetDb } from "../lib/findMySound";
 import { EQ_RATES, buildSavePeqCoefPayload, computeFrequencyResponse, peakDb, sectionResponseDb, type EqBand } from "../lib/peq";
 import { storedPeakDb, type StoredCurve } from "../lib/peqDecode";
 import { MAX_FIT_BANDS, fitBands } from "../lib/peqFit";
+import { bandsFor, type HuilianBands } from "../lib/huilianEq";
+import type { HuilianCustomEqCapabilities } from "../lib/huilian";
 
 /** Below this a band changes nothing anyone can hear or see. */
 const SILENT_DB = 0.05;
@@ -43,6 +45,7 @@ export interface Combined {
 
 /** Drawing the sum again takes a moment, and the page asks for the same one several times. */
 const last = new WeakMap<StoredCurve, { key: string; combined: Combined }>();
+const lastBands = new WeakMap<StoredCurve, { key: string; combined: CombinedBands }>();
 
 /**
  * The record for the maker's own sound with `change` on top. The level stays the maker's as
@@ -69,8 +72,41 @@ export function combineOnTop(own: StoredCurve, change: readonly EqBand[]): Combi
   return combined;
 }
 
+export interface CombinedBands extends Omit<Combined, "coefs"> {
+  bands: EqBand[];
+  /** The level these bands belong to, in dB; the maker's own when nothing was changed. */
+  gainDb: number;
+}
+
+/** The same for Huilian earbuds, which take bands and a level: the sum in the bands they have. */
+export function bandsOnTop(
+  own: StoredCurve,
+  change: readonly EqBand[],
+  caps: HuilianCustomEqCapabilities,
+  layout: HuilianBands | null,
+): CombinedBands {
+  const added = activeBands(change);
+  const key = JSON.stringify([added, caps, layout]);
+  const known = lastBands.get(own);
+  if (known?.key === key) return known.combined;
+
+  const { bands, offsetDb, errorDb } = bandsFor([...own.bands, ...added], caps, layout);
+  const levelDb = added.length === 0 ? 0 : Math.min(0, -overshootDb(own, bands) - offsetDb);
+  const combined = { bands, gainDb: own.gainDb + offsetDb + levelDb, levelDb, errorDb };
+  lastBands.set(own, { key, combined });
+  return combined;
+}
+
 const GRID = loudnessGrid();
-const loudnessDb = (c: StoredCurve) => loudnessOffsetDb(c.responseDb(GRID), GRID) + c.gainDb;
+type Heard = Pick<StoredCurve, "responseDb" | "gainDb">;
+const loudnessDb = (c: Heard) => loudnessOffsetDb(c.responseDb(GRID), GRID) + c.gainDb;
+
+/** The level at which the maker's own sound is as loud as `curve`, as far as there is room. */
+export function originalLevelDb(own: StoredCurve, curve: Heard): number {
+  const ownPeak = storedPeakDb(own);
+  const room = Math.max(0, ownPeak) - ownPeak;
+  return own.gainDb + Math.min(room, loudnessDb(curve) - loudnessDb(own));
+}
 
 /**
  * What "Hold for original" plays: the maker's own sound, or no equalizer at all, as loud as the
@@ -78,8 +114,5 @@ const loudnessDb = (c: StoredCurve) => loudnessOffsetDb(c.responseDb(GRID), GRID
  */
 export function originalAsLoudAs(own: StoredCurve | null, curve: StoredCurve): Uint8Array {
   if (!own) return buildSavePeqCoefPayload([], Math.min(0, loudnessDb(curve)));
-  const ownPeak = storedPeakDb(own);
-  const room = Math.max(0, ownPeak) - ownPeak;
-  const change = Math.min(room, loudnessDb(curve) - loudnessDb(own));
-  return buildSavePeqCoefPayload(own.bands, own.gainDb + change, own.other);
+  return buildSavePeqCoefPayload(own.bands, originalLevelDb(own, curve), own.other);
 }

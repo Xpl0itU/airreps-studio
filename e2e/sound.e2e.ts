@@ -900,7 +900,9 @@ describe("every size", () => {
   });
 
   it.each([320, 360])("gives every slider room at %i px, also with the loudness of a saved curve", async (width) => {
-    const { page, close } = await openStudio({ demo: "huilian", tab: "eq", width, height: 700, touch: true });
+    // Only a curve from zero has a loudness of its own.
+    const storage = { "airreps.eq.fromzero": "1" };
+    const { page, close } = await openStudio({ demo: "huilian", tab: "eq", width, height: 700, touch: true, storage });
     await page.getByRole("button", { name: "Save", exact: true }).tap();
     const level = page.getByRole("slider", { name: "Loudness of your own curve" });
     await level.waitFor();
@@ -911,6 +913,25 @@ describe("every size", () => {
       const value = await page.getByText(/^[+-]?\d+\.\d dB$/).last().evaluate((el) => el.getBoundingClientRect().right - el.parentElement!.getBoundingClientRect().right);
       expect(value).toBeLessThanOrEqual(0.5);
     }
+    await close();
+  });
+
+  it("adds to the maker's sound on Huilian earbuds, or replaces it", async () => {
+    const { page, errors, close } = await openStudio({ demo: "huilian", tab: "eq" });
+    await page.getByRole("button", { name: "All 10 bands" }).or(page.getByRole("radio", { name: "All 10 bands" })).click();
+    const switcher = page.getByRole("switch", { name: "Build on the original sound" });
+    const level = page.getByRole("slider", { name: "Loudness of your own curve" });
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+    await card(page).getByText("On your earbuds").waitFor();
+    expect(await switcher.isChecked()).toBe(true);
+    expect(await level.count()).toBe(0);
+    // The earbuds follow, because this curve plays.
+    await switcher.click();
+    await card(page).getByText("Trying it out").waitFor();
+    await level.waitFor();
+    await switcher.click();
+    await card(page).getByText("On your earbuds").waitFor();
+    expect(errors).toEqual([]);
     await close();
   });
 

@@ -50,6 +50,10 @@ export interface HuilianEq {
   layout: HuilianBands | null;
   /** Overall level of the owner's curve, kept on the earbuds next to it. */
   preGainDb: number;
+  /** The level that plays now, as far as Studio knows. */
+  levelDb: number | null;
+  /** The maker's standard sound. Undefined until it was read, null when it could not be. */
+  maker: EarbudSound | null | undefined;
 }
 
 /** The curve Studio sent last. It plays until another sound is chosen or the earbuds restart. */
@@ -260,7 +264,9 @@ export function huilianSaved(
   const { config, layout } = file && caps ? parseHuilianEq(file, caps) : { config: null, layout: null };
   if (!config) return { saved: null, preGainDb: 0, layout };
   const bands = config.bands.map((b): EqBand => ({ ...b, type: typeof b.type === "string" ? b.type : "peaking" }));
-  return { saved: { bands, coefs: null, sig: bandsSig(bands, caps?.paramTypes) }, preGainDb: config.preGain, layout };
+  const preGainDb = config.preGain;
+  const level = caps?.supportsPreGain ? { preGainDb } : {};
+  return { saved: { bands, coefs: null, sig: bandsSig(bands, caps?.paramTypes), ...level }, preGainDb, layout };
 }
 
 export const readHuilianSaved = async (
@@ -277,7 +283,27 @@ export function readHuilianEq(s: HuilianSession, again = false): Promise<void> {
     const caps = first ?? (await s.hl.readCustomEqCapabilities());
     const custom = huilianCustomEqSupport(caps) === "supported";
     const stored = custom ? await readHuilianSaved(s, caps) : { saved: null, preGainDb: 0, layout: null };
-    setEarbudState(s, { huilian: { caps, presets, ...stored } });
+    const levelDb = stored.saved && stored.preGainDb;
+    setEarbudState(s, { huilian: { caps, presets, ...stored, levelDb, maker: makers.get(s.hl) } });
+  });
+}
+
+/** They have no list with keys; this only says that a curve was built on the maker's sound. */
+const HUILIAN_MAKER_KEY = 1;
+/** What the maker put on the earbuds stays the same while they are connected. */
+const makers = new WeakMap<HuilianSession["hl"], EarbudSound>();
+
+/** Reads the maker's sound to build on, after `readHuilianEq` and only for earbuds that take a curve. */
+export function readHuilianOwn(s: HuilianSession): Promise<void> {
+  return inTurn(s.hl, async () => {
+    const { huilian } = earbudState(s);
+    if (!huilian || huilian === "reading" || huilian.maker !== undefined || !hasCustomEq(huilian)) return;
+    const read = async () => (await import("../lib/huilianMaker")).readHuilianMaker(s.hl);
+    const curve = await read().catch(() => null);
+    const maker = curve && { presetIndex: 0, key: HUILIAN_MAKER_KEY, slot: null, builtIn: 1, curve, sig: null };
+    if (maker) makers.set(s.hl, maker);
+    const now = earbudState(s).huilian;
+    if (now && now !== "reading") setEarbudState(s, { huilian: { ...now, maker } });
   });
 }
 

@@ -2,11 +2,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PEQ_NVKEY_AB157X, computeFrequencyResponse, createDefaultBands, type EqBand } from "../lib/peq";
 import { decodePeqCoefs, liveCoefs } from "../lib/peqDecode";
 import type { DemoTransport } from "../lib/demo/airoha";
-import type { Session, YfySession } from "../session";
+import { HuilianDemoTransport } from "../lib/demo/huilian";
+import type { HuilianSession, Session, YfySession } from "../session";
 import { bluetrumSession, closeSessions, huilianSession, yfySession, yfySessionOn } from "../testing/soundSessions";
-import { FixedBandsTransport } from "../testing/fixedBands";
-import { ownSound, sendable, type NamedCurve } from "./curve";
-import { earbudState, readEarbudSounds, readHuilianEq, setEarbudState } from "./earbudSounds";
+import { FIXED_FREQS, FixedBandsTransport } from "../testing/fixedBands";
+import { ownSound, sendable, type DrawnCurve, type NamedCurve } from "./curve";
+import { earbudState, readEarbudSounds, readHuilianEq, readHuilianOwn, setEarbudState } from "./earbudSounds";
 import { gallerySound } from "./gallery";
 import { forgetPairsForTest, pairMemory } from "./pairMemory";
 import { curveState, playingOn } from "./playing";
@@ -23,6 +24,7 @@ import {
   putSlotsBack,
   saveHuilian,
   saveToSlot,
+  setHuilianLevel,
   storedCurve,
   trialRunning,
   trialSlotCopy,
@@ -43,6 +45,13 @@ function named(s: Session, bands: EqBand[], { onTop = true, name = "Test" } = {}
   const state = earbudState(s);
   const own = onTop && s.chipset === "yfy" ? ownSound(state, pairMemory(s)) : null;
   return { curve: sendable(s, state, bands, own), name, bands, base: own?.key ?? null };
+}
+
+/** The same on Huilian earbuds, once their maker's sound was read. */
+function onOriginal(s: HuilianSession, bands: EqBand[]): NamedCurve & { curve: DrawnCurve } {
+  const own = ownSound(earbudState(s), pairMemory(s as unknown as YfySession));
+  if (!own) throw new Error("no maker's sound");
+  return { curve: sendable(s, earbudState(s), bands, own), name: "Test", bands, base: own.key };
 }
 
 /** What the state pill shows for this curve. */
@@ -585,6 +594,132 @@ describe("Huilian earbuds with fourteen fixed bands", () => {
     };
     expect(await tryCurve(session, named(session, vocal))).toBe(false);
     expect(playingOn(session, earbudState(session))).toEqual({ kind: "style", id: 2 });
+  });
+});
+
+describe("Huilian earbuds with the maker's sound underneath", () => {
+  /** Writes down what the earbuds are sent: the level and the gains, in this order. */
+  class Listening extends HuilianDemoTransport {
+    level = 0;
+    readonly gains: number[] = [];
+    readonly sent: string[] = [];
+    override async write(data: Uint8Array): Promise<void> {
+      for (let at = 3; data[1] === 0xa3 && at + 8 <= data.length; at += 8) {
+        const value = new DataView(data.buffer, data.byteOffset).getFloat32(at + 4, true);
+        if (data[at + 1] === 221) this.level = value;
+        if (data[at + 1] === 2) this.gains[data[at + 2]] = value;
+        const what = { 221: "level", 2: "gains" }[data[at + 1]];
+        if (what && this.sent.at(-1) !== what) this.sent.push(what);
+      }
+      return super.write(data);
+    }
+  }
+  const start = async <T extends HuilianDemoTransport>(buds: T) => {
+    const made = await huilianSession(buds);
+    await readHuilianEq(made.session);
+    await readHuilianOwn(made.session);
+    return { ...made, maker: ownSound(earbudState(made.session), pairMemory(made.session as unknown as YfySession))!.curve! };
+  };
+  const off = (a: readonly number[], b: readonly number[]) => {
+    const rest = a.map((v, i) => v - b[i]);
+    return (Math.max(...rest) - Math.min(...rest)) / 2;
+  };
+
+  it("plays both together, as low as the maker or lower", async () => {
+    const { session, buds, maker } = await start(new Listening());
+    for (const [change, lower] of [[createDefaultBands(), false], [vocal, true], [deep, true]] as const) {
+      const sound = onOriginal(session, change);
+      expect(sound.curve.bands).toHaveLength(10);
+      expect(sound.curve.errorDb).toBeLessThan(1);
+      const wanted = maker.responseDb(FREQS).map((v, i) => v + computeFrequencyResponse(change, FREQS)[i]);
+      expect(off(computeFrequencyResponse(sound.curve.bands, FREQS), wanted)).toBeLessThan(1);
+      expect(await tryCurve(session, sound)).toBe(true);
+      expect(buds.level).toBeCloseTo(sound.curve.preGainDb!);
+      if (lower) expect(buds.level).toBeLessThan(0);
+      else expect(buds.level).toBeCloseTo(-5);
+      // Never over full level, and never louder than the maker lets it get.
+      const peak = Math.max(...computeFrequencyResponse(sound.curve.bands, FREQS)) + buds.level;
+      expect(peak).toBeLessThan(0.3);
+      expect(pill(session, sound)).toBe("trying");
+    }
+  });
+
+  it("keeps the level with the curve, also after connecting once more", async () => {
+    const { session } = await start(new Listening());
+    const sound = onOriginal(session, deep);
+    expect(await saveHuilian(session, sound)).toBe(true);
+    await readHuilianEq(session, true);
+    setEarbudState(session, { live: null });
+    expect(pill(session, onOriginal(session, deep))).toBe("saved");
+    expect(earbudState(session).huilian).toMatchObject({ preGainDb: expect.closeTo(sound.curve.preGainDb!) });
+  });
+
+  it("goes back to the owner's level for a curve from zero, and gets quieter before it gets a boost", async () => {
+    const { session, buds } = await start(new Listening());
+    await setHuilianLevel(session, -1);
+    await tryCurve(session, named(session, vocal));
+    expect(buds.level).toBe(-1);
+    buds.sent.length = 0;
+    await tryCurve(session, onOriginal(session, deep));
+    expect(buds.level).toBeLessThan(-5);
+    expect(buds.sent).toEqual(["level", "gains"]);
+    buds.sent.length = 0;
+    await tryCurve(session, named(session, vocal));
+    expect(buds.level).toBe(-1);
+    expect(buds.sent).toEqual(["gains", "level"]);
+    // The same level isn't sent again with every move of a slider.
+    buds.sent.length = 0;
+    await tryCurve(session, named(session, deep));
+    expect(buds.sent).toEqual(["gains"]);
+  });
+
+  it("holds the original as loud as the curve, and brings the curve back at its own level", async () => {
+    const { session, buds, maker } = await start(new Listening());
+    const own = ownSound(earbudState(session), pairMemory(session as unknown as YfySession));
+    const sound = onOriginal(session, deep);
+    await tryCurve(session, sound);
+    expect(await playOriginal(session, sound.curve, own)).toBe(true);
+    expect(off(computeFrequencyResponse(buds.gains.map((gain, i) => ({ ...createDefaultBands()[0], ...onOriginal(session, createDefaultBands()).curve.bands[i], gain })), FREQS), maker.responseDb(FREQS))).toBeLessThan(0.5);
+    expect(buds.level).toBeLessThanOrEqual(-3);
+    await playAgain(session, sound.curve);
+    expect(buds.level).toBeCloseTo(sound.curve.preGainDb!);
+    expect(pill(session, sound)).toBe("trying");
+  });
+
+  it("comes as close as fixed bands can, and says so", async () => {
+    const { session, buds, maker } = await start(new FixedBandsTransport());
+    const sound = onOriginal(session, createDefaultBands());
+    expect(sound.curve).toMatchObject({ preGainDb: undefined, mayDistort: true, levelDb: 0 });
+    expect(sound.curve.bands.map((b) => b.freq)).toEqual(FIXED_FREQS);
+    expect(sound.curve.errorDb).toBeLessThan(2);
+    await tryCurve(session, sound);
+    const heard = sound.curve.bands.map((b, i) => ({ ...b, gain: buds.playing[i] }));
+    expect(off(computeFrequencyResponse(heard, FREQS), maker.responseDb(FREQS))).toBeLessThan(2);
+    expect(await saveHuilian(session, sound)).toBe(true);
+    // No value they did not have before.
+    expect(buds.customEqFlash).toHaveLength(464);
+  });
+
+  it("says when there is nothing to build on, and looks again when asked", async () => {
+    const buds = new HuilianDemoTransport();
+    const { session } = await huilianSession(buds);
+    session.hl.sendCommand = new Proxy(session.hl.sendCommand, {
+      apply: (send, hl, [frame]) => (buds.failFlashRead && frame[1] === 0x83 ? Promise.reject(new Error("no answer")) : Reflect.apply(send, hl, [frame])),
+    });
+    buds.failFlashRead = true;
+    await readHuilianEq(session);
+    await readHuilianOwn(session);
+    expect(earbudState(session).huilian).toMatchObject({ maker: null });
+    expect(ownSound(earbudState(session), pairMemory(session as unknown as YfySession))).toBeNull();
+
+    buds.failFlashRead = false;
+    await readHuilianEq(session, true);
+    await readHuilianOwn(session);
+    expect(onOriginal(session, vocal).curve.preGainDb).toBeLessThan(0);
+    // From here on it is known, whatever else is read again.
+    buds.failFlashRead = true;
+    await readHuilianEq(session, true);
+    expect(onOriginal(session, vocal).curve.preGainDb).toBeLessThan(0);
   });
 });
 

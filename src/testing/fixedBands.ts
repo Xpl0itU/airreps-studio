@@ -9,14 +9,14 @@ export const FIXED_BANDS: HuilianCustomEqCapabilities = {
   supportsFilterType: false,
 };
 
-const FREQS = [25, 50, 75, 150, 300, 600, 1000, 2000, 3000, 6000, 8000, 10000, 12000, 16000];
+export const FIXED_FREQS = [25, 50, 75, 150, 300, 600, 1000, 2000, 3000, 6000, 8000, 10000, 12000, 16000];
 
 /** The 464 bytes these earbuds keep: no checksums, and frequency, gain, width and kind of every band. */
 export function fourteenBands(gains: Record<number, number> = {}): Uint8Array {
   const file = new Uint8Array(464);
   const view = new DataView(file.buffer);
   file.set([0x55, 0x44, 0x45, 0x51, 2, 1, 0, 0, 16, 0, 56, 0]);
-  FREQS.forEach((freq, band) =>
+  FIXED_FREQS.forEach((freq, band) =>
     [[0, freq], [2, gains[band] ?? 0], [1, 0.75], [3, 0]].forEach(([kind, value], i) => {
       const at = 16 + (band * 4 + i) * 8;
       file.set([0, kind, band], at);
