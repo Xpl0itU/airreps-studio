@@ -1,0 +1,393 @@
+
+ RUN  v3.2.7 /home/hatch/workspace/airreps/nx-s2-wt
+
+ ✓ emulator/xtensaAssumptions.test.ts (22 tests) 110001ms
+   ✓ xtensa assumption track — switch-off purity > default core has the track off and zero assumption executions  13557ms
+   ✓ xtensa assumption track — real-image distances (ASSUMPTION-TRACK data) > switch-off boot still stops at the r=8 word (463,036) with zero assumption executions  2028ms
+   ✓ xtensa assumption track — real-image distances (ASSUMPTION-TRACK data) > assumption boot passes r=8 and the trace-hook word, stopping in the window-spill path (541,424), identical under every candidate  11916ms
+   ✓ xtensa assumption track — real-image distances (ASSUMPTION-TRACK data) > the /100 helper (file 0x367BC) is where the r=8 candidates first diverge  2395ms
+   ✓ xtensa assumption track — real-image distances (ASSUMPTION-TRACK data) > PEQ handler body passes its r=9 words and RETURNS on a constructed frame (Task DJ state)  2410ms
+   ✓ xtensa assumption track — real-image distances (ASSUMPTION-TRACK data) > process entry passes the MAC and FE words, stopping at the kernel body's store (A5 intolerance)  1293ms
+   ✓ xtensa assumption track — real-image distances (ASSUMPTION-TRACK data) > stream_init passes maddn.s, the vivid FE word and the MAC16 muls group, and RETURNS (278,932)  75406ms
+ ✓ emulator/xtensa.test.ts (41 tests) 189924ms
+   ✓ xtensa decoder (synthetic + census patterns) > decodes an unidentified density pattern as dens? (size 2) and faults on execution  492ms
+   ✓ xtensa SoC integration (Ab1571Soc) > loadImage attaches the DSP0 segment; ANC functions run through the endpoint  688ms
+   ✓ xtensa SoC integration (Ab1571Soc) > ROM release at SoC boot boots the Xtensa core; the tranche-8 TLB model carries the reset path past WITLB  1116ms
+   ✓ xtensa SoC integration (Ab1571Soc) > the stock CM4 boot trace matches the solo run until the first CCNI completion, then diverges by the modelled drain (Task DF)  98906ms
+   ✓ xtensa tranche-8 fuller boot (real DSP0 image) > reset boot with live window exceptions stops at the unidentified density word 0x824D (Task BF)  1273ms
+   ✓ xtensa tranche-8 fuller boot (real DSP0 image) > callLive anc_init completes on the booted core; process entry stops at the MAC word (Tasks BB/BF)  1282ms
+   ✓ xtensa tranche-8 fuller boot (real DSP0 image) > callLive stream_init on the booted core dies in the portable layer's library-not-loaded fatal (Task BB)  1405ms
+   ✓ xtensa tranche-8 fuller boot (real DSP0 image) > vivid library-load path: registry + region inits run; pisplit load stops in the async completion wait (Task BX)  1871ms
+   ✓ xtensa tranche-8 fuller boot (real DSP0 image) > vivid library load completes: queue descriptors + dispatcher fire the callback and install the exports (Task BZ)  77037ms
+   ✓ xtensa tranche-8 fuller boot (real DSP0 image) > density-group proofs on the real image: setter (r=6), strtol battery (r=2 + LOOP), interleave/deinterleave (r=3/r=7)  1664ms
+   ✓ xtensa S605 DSP0 segment (real image, Task CI) > reset boot stops at the same density word 0x824D as S865's boot (pinned, Task CI)  912ms
+   ✓ xtensa MAC16 muls group (Task DK — stock MAC16, xspe mac16.lisp) > muls.aa: ACC -= sext16(a_s half) * sext16(a_t half), all half selects  570ms
+ ❯ emulator/audioLoop.test.ts (14 tests | 1 failed) 133826ms
+   ✓ audio loop — plant model > leakage path applies its stated delay and gain exactly 8ms
+   ✓ audio loop — plant model > secondary path carries the driver output back to the mic 1ms
+   ✓ audio loop — plant model > closed-loop evaluator flags a runaway loop and passes a tame one 296ms
+   ✓ audio loop — plant model > family members stay within their labelled bounds 10ms
+   × audio loop — probe corpus > committed data is exactly the generator's output (SHA-256 per probe) 82472ms
+     → Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   ✓ audio loop — probe corpus > probe shapes match their roles 205ms
+   ✓ audio loop — metrics (synthetic captures, known answers) > ANC attenuation of a 0.25x residual is 12.04 dB overall and in band  396ms
+   ✓ audio loop — metrics (synthetic captures, known answers) > transparency recovers an exact delay and gain error  1514ms
+   ✓ audio loop — metrics (synthetic captures, known answers) > settling time lands on the first window that stays within tolerance 0ms
+   ✓ audio loop — metrics (synthetic captures, known answers) > dip detector finds the planted dip and stays quiet on a flat envelope 77ms
+   ✓ audio loop — metrics (synthetic captures, known answers) > ENC metrics separate suppression from speech preservation 0ms
+   ✓ audio loop — metrics (synthetic captures, known answers) > delta machinery: identical records are zero; any change is named 1ms
+   ✓ audio loop — feeder/capture alignment > samples written by the feeder read back sample-exact at the getter address  305ms
+   ✓ audio loop — zero-delta self-check (ASSUMPTION-TRACK data) > a no-op candidate produces an all-zero delta table against the pinned baseline  48528ms
+ ❯ emulator/evidenceBundle.test.ts (4 tests | 1 failed) 71982ms
+   ✓ evidence bundle intake (Task CJ) > a real dump's bundle lands both NVDM legs in the machine; the no-route register leg leaves the store blank  33774ms
+   ✓ evidence bundle intake (Task CJ) > a pre-Task-CT bundle (area 1 only) still loads as before: area 1 lands, area 0 stays unset  5717ms
+   × evidence bundle intake (Task CJ) > a bundle-shaped register entry lands verbatim via setSecurityRegisters 32484ms
+     → Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   ✓ evidence bundle intake (Task CJ) > setSecurityRegisters is length-checked, restores the blank part on null, and clears the synthetic flag 4ms
+ ✓ emulator/ab157x.test.ts (16 tests) 37000ms
+   ✓ Layer C — real image loader (V310.1.865.10_fota.bin) > loads every segment at its mover destination with matching SHA-256  602ms
+   ✓ Layer C — real image loader (V310.1.865.10_fota.bin) > decodes the real CM4 boot parameters (no vector table; SP from the reset literal pool)  601ms
+   ✓ Layer C — real image loader (V310.1.865.10_fota.bin) > still refuses to fake execution on the real image  469ms
+   ✓ Layer C — real image loader (V310.1.705.59_fota.bin) > loads every segment at its mover destination with matching SHA-256  916ms
+   ✓ Layer C — real image loader (V310.1.705.59_fota.bin) > decodes the real CM4 boot parameters (no vector table; SP from the reset literal pool)  1023ms
+   ✓ Layer C — real image loader (V310.1.705.59_fota.bin) > still refuses to fake execution on the real image  28560ms
+   ✓ Layer C — v1.5.0 ULTRA image (V310.1.865.10_ultra_fota.bin) > loads with all segment digests matching and the v1.5.0 version tag  832ms
+   ✓ Layer C — v1.5.0 ULTRA image (V310.1.865.10_ultra_fota.bin) > hooks the AACP unknown-opcode and AWS RX paths into the module region  598ms
+   ✓ Layer C — v1.5.0 ULTRA image (V310.1.705.59_ultra_fota.bin) > carries the MagicPairing module at the documented flash region  384ms
+   ✓ Layer C — v1.5.0 ULTRA image (V310.1.705.59_ultra_fota.bin) > hooks the AACP unknown-opcode and AWS RX paths into the module region  500ms
+   ✓ Layer C — loader with a synthetic v1.5.0-shape raw (always runs) > loads the bundled v1.5.0 ULTRA package layout and exposes the MP region  1106ms
+   ✓ Layer C — loader with a synthetic raw (always runs) > loads a crafted image, reports digest mismatches, and decodes the SP literal  690ms
+   ✓ Layer C — loader with a synthetic raw (always runs) > rejects a raw whose size disagrees with the package layout  300ms
+ ✓ emulator/ab1562mp.test.ts (26 tests) 7395ms
+   ✓ catalogue cross-checks (static, §3.3 re-measured) > the shared-prefix diff is exactly the builder's patch sites (230 bytes)  432ms
+   ✓ loader revival + stock image execution (scope 1) > loadAb1562Image loads both .190 packages at the mover destinations  793ms
+   ✓ loader revival + stock image execution (scope 1) > the five stock L2CAP wrappers execute to completion on the current core  384ms
+   ✓ loader revival + stock image execution (scope 1) > the stage-1 boot stub at the segment base runs 403 instructions and stops at the core's TLB limit  602ms
+   ✓ dynamic hook verification — the five L2CAP getters > CID 0x0030 resolves to the module's own handlers, with the state anchor created  525ms
+   ✓ dynamic hook verification — the five L2CAP getters > CID 0x0001 source lookup captures the ROM handler and returns the module wrapper slot  667ms
+   ✓ dynamic hook verification — the five L2CAP getters > unclaimed CIDs pass through byte-for-byte like stock (all five getters)  731ms
+   ✓ dynamic hook verification — the five L2CAP getters > dynamic CIDs 79..81 resolve through the RAM tables on both images  367ms
+   ✓ dynamic hook verification — module entry points > AACP RX hook function: foreign packets pass, a RequestKeys is consumed and answered  663ms
+   ✓ inline hook blocks, driven in situ > AACP RX block: counter bumps, MP packet branches to the drop label, foreign packet falls through  319ms
+   ✓ inline hook blocks, driven in situ > AWS RX block: sub-op 0x5A record is consumed, other AWS events fall through  487ms
+   ✓ CID 0x0001 wrapper + the settings-channel exercise (scope 3) > PRE-CAPTURE: on a fresh state the same Connection Request is silently dropped  392ms
+ ✓ emulator/ab1562.test.ts (23 tests) 10010ms
+   ✓ unpack.ts — AB1562 layout byte-matched vs the Python tool > matches unpack_tb.py manifest on V5.2TB_V310.6.505.133_left_FotaPackage.bin  908ms
+   ✓ unpack.ts — AB1562 layout byte-matched vs the Python tool > matches unpack_tb.py manifest on V5.2TB_V310.6.505.133_right_FotaPackage.bin  1093ms
+   ✓ unpack.ts — AB1562 layout byte-matched vs the Python tool > matches unpack_tb.py manifest on V5.2TB_V310.6.505.135_left_FotaPackage.bin  837ms
+   ✓ unpack.ts — AB1562 layout byte-matched vs the Python tool > matches unpack_tb.py manifest on V5.2TB_V310.6.505.135_right_FotaPackage.bin  794ms
+   ✓ unpack.ts — AB1562 layout byte-matched vs the Python tool > matches unpack_tb.py manifest on V5.2TB_V310.6.505.152_left_FotaPackage.bin  693ms
+   ✓ unpack.ts — AB1562 layout byte-matched vs the Python tool > matches unpack_tb.py manifest on V5.2TB_V310.6.505.152_right_FotaPackage.bin  684ms
+   ✓ unpack.ts — AB1562 layout byte-matched vs the Python tool > matches unpack_tb.py manifest on V5.2TB_V310.6.505.153_left_FotaPackage.bin  923ms
+   ✓ unpack.ts — AB1562 layout byte-matched vs the Python tool > matches unpack_tb.py manifest on V5.2TB_V310.6.505.153_right_FotaPackage.bin  1161ms
+   ✓ unpack.ts — AB1562 layout byte-matched vs the Python tool > matches unpack_tb.py manifest on V4.9TB_V31.6.305.162_left_FotaPackage.bin  603ms
+   ✓ unpack.ts — AB1562 layout byte-matched vs the Python tool > matches unpack_tb.py manifest on V4.9TB_V31.6.305.162_right_FotaPackage.bin  500ms
+   ✓ unpack.ts — AB1562 layout byte-matched vs the Python tool > matches unpack_tb.py manifest on V1E_V31.6.45.144_left_FotaPackage.bin  792ms
+   ✓ unpack.ts — AB1562 layout byte-matched vs the Python tool > matches unpack_tb.py manifest on V1E_V31.6.45.144_right_FotaPackage.bin  729ms
+ ✓ emulator/anc.test.ts (6 tests) 2100ms
+   ✓ ANC mode — byte-exact end-to-end (YfyDevice → VirtualTbDevice → read-back) > setAncMode("off") writes the exact frame, lands in device state, reads back  393ms
+   ✓ ANC mode — byte-exact end-to-end (YfyDevice → VirtualTbDevice → read-back) > setAncMode("adaptive") writes the exact frame, lands in device state, reads back  371ms
+   ✓ ANC mode — byte-exact end-to-end (YfyDevice → VirtualTbDevice → read-back) > cycles through all four modes in sequence on one device  808ms
+ ✓ emulator/emulator.test.ts (13 tests) 3706ms
+   ✓ Layer A — golden / binary-matched FOTA parser reimplementation > matches the original parser byte-for-byte on V310.1.705.59_fota.bin  617ms
+   ✓ Layer A — golden / binary-matched FOTA parser reimplementation > matches the original parser byte-for-byte on V310.1.705.59_ultra_fota.bin  524ms
+   ✓ Layer A — golden / binary-matched FOTA parser reimplementation > matches the original parser byte-for-byte on V310.1.865.10_ultra_fota.bin  420ms
+   ✓ Layer A — golden / binary-matched FOTA parser reimplementation > matches the original parser byte-for-byte on V310.1.865.10_popup_patched_fota.bin  402ms
+   ✓ Layer A — golden / binary-matched FOTA parser reimplementation > matches the original parser byte-for-byte on V310.1.865.10_arcade_fota.bin  309ms
+   ✓ Layer B — VirtualTbDevice (RACE endpoint) > runs Studio's real flashTwsFota end-to-end and reboots into the new version  498ms
+ ❯ src/lib/customFirmware.test.ts (5 tests | 1 failed) 308ms
+   × custom firmware catalog entries > lists exactly the three source-built models, mapped to the right Studio models 100ms
+     → expected [ 's865-865.10-custom' ] to deeply equal [ 's605-605.27-custom', …(2) ]
+   ✓ custom firmware catalog entries > keeps the public manifest and the UI's manifest copy in sync 101ms
+   ✓ custom firmware catalog entries > carries the full changes listing, including F3/F5, P1–P6 and the DID status 4ms
+   ✓ custom firmware packages match the manifest > manifest records a completed audit 1ms
+   ✓ custom firmware packages match the manifest > S865: package parses, is tagged ours, and matches every manifest hash 97ms
+ ✓ emulator/yfySettings.test.ts (3 tests) 1195ms
+   ✓ YFY settings — VirtualTbDevice (v1.10.5 semantics) > spatial head-tracking writes confirm through the settle poll  601ms
+   ✓ YFY settings — VirtualTbDevice (v1.10.5 semantics) > press sensitivity percent passes through un-inverted (1 and 100)  378ms
+ ❯ emulator/cm4.test.ts (69 tests | 2 failed | 1 skipped) 521799ms
+   ✓ cm4 core semantics + cycles (synthetic) > sums 1..10 = 55 with hand-computed cycles 10ms
+   ✓ cm4 core semantics + cycles (synthetic) > REV r3, r5 byte-reverses (and is not shadowed by the extend group) 35ms
+   ✓ cm4 core semantics + cycles (synthetic) > CBZ branches forward from pc+4 0ms
+   ✓ cm4 core semantics + cycles (synthetic) > ITE block: exactly one of movs pair executes per condition 0ms
+   ✓ cm4 core semantics + cycles (synthetic) > BL round trip via push {lr} / pop {pc} 86ms
+   ✓ cm4 core semantics + cycles (synthetic) > divide by zero: result 0 without DIV_0_TRP, UsageFault with it 1ms
+   ✓ cm4 core semantics + cycles (synthetic) > B.W T4 is discriminated by hw1[15:12]=1011, not by the hw0 condition field 10ms
+   ✓ cm4 core semantics + cycles (synthetic) > TBB [pc, Rm] branches through the byte table (E8DF F0Rm) 0ms
+   ✓ cm4 core semantics + cycles (synthetic) > unmapped read raises BusFault; undefined instruction throws 55ms
+   ✓ cm4 core semantics + cycles (synthetic) > AH3: ldr pc, [sp], #4 (imm8 family) loads PC and writes back, not a PLD no-op 1ms
+   ✓ cm4 core semantics + cycles (synthetic) > AH3: non-S ADD.W preserves the flags a preceding ANDS.W set (bounded walk terminates) 13ms
+   ✓ cm4 core semantics + cycles (synthetic) > AH3: B.W discrimination — BL with J1=J2=0 is a BL; T3 uses direct I1/I2 offsets 68ms
+   ✓ cm4 core semantics + cycles (synthetic) > AH3: bitfield group (0xF3xx) is not shadowed by the DP-immediate decode 0ms
+   ✓ cm4 core semantics + cycles (synthetic) > AH3: VFP data-processing page (0xEExx) is reachable — VMOV/VCVT/VDIV 1ms
+   ✓ cm4 core semantics + cycles (synthetic) > AH4: VFP opcode matches mask the destination low bit (hw0 bit 6) 14ms
+   ✓ cm4 core semantics + cycles (synthetic) > BU: VLDR/VSTR direction is hw0 bit 4 (the L bit), not bit 8 7ms
+   ✓ cm4 core semantics + cycles (synthetic) > AH3: SXTH.W (Rn=1111) is not stolen by the shift-by-register group 4ms
+   ✓ cm4 core semantics + cycles (synthetic) > BI: CMN.W immediate (F110 0F51) sets flags and discards the result — no write to PC 9ms
+   ✓ cm4 core semantics + cycles (synthetic) > BI: CMN.W register form (EB10 0F01) also discards; BHI after CMN follows the flags 1ms
+   ✓ cm4 core semantics + cycles (synthetic) > BR: the sysram memcpy tail copies exactly len bytes for len 1/2/3 (defect 2: the storage-read over-deposit) 71ms
+   ✓ cm4 core semantics + cycles (synthetic) > BR: IT encodings with firstcond EQ and mask 1..4 are IT, not hints (ITTTE EQ is not a WFI) 84ms
+   ✓ cm4 core semantics + cycles (synthetic) > BR: the genuine hint encodings still behave (WFI 0xBF30 halts; YIELD/WFE/SEV are NOPs) 1ms
+   ✓ cm4 core semantics + cycles (synthetic) > AH3: VPUSH {d8} moves SP and saves the register before VLDR/VSTR decode 0ms
+   ✓ cm4 core semantics + cycles (synthetic) > faults-as-exceptions: undefined instruction enters the UsageFault handler 7ms
+   ✓ cm4 decoder: branch/template collisions + FA-page parallel group (Task BP) > BL whose hw0 matches the MOVT template still branches 0ms
+   ✓ cm4 decoder: branch/template collisions + FA-page parallel group (Task BP) > BL whose hw0 is in the F300 bitfield page still branches 0ms
+   ✓ cm4 decoder: branch/template collisions + FA-page parallel group (Task BP) > the genuine bls.w F240 8085 (main's registry loop) honours its condition 0ms
+   ✓ cm4 decoder: branch/template collisions + FA-page parallel group (Task BP) > genuine MOVW/MOVT (hw1 bit15 = 0) still execute, with the i bit from hw0[10] 0ms
+   ✓ cm4 decoder: branch/template collisions + FA-page parallel group (Task BP) > genuine BFI/SBFX (F300 page, hw1 bit15 = 0) still execute 7ms
+   ✓ cm4 decoder: branch/template collisions + FA-page parallel group (Task BP) > UADD8/USUB8 compute per-byte lanes and set GE per lane 4ms
+   ✓ cm4 decoder: branch/template collisions + FA-page parallel group (Task BP) > SADD8 sets GE from the signed lane result 3ms
+   ✓ cm4 decoder: branch/template collisions + FA-page parallel group (Task BP) > SEL after UADD8 picks bytes by GE (the memchr word-path idiom) 5ms
+   ✓ cm4 decoder: branch/template collisions + FA-page parallel group (Task BP) > SADD16 is not REVSH and SASX is not SEL 69ms
+   ✓ cm4 decoder: branch/template collisions + FA-page parallel group (Task BP) > QADD8 saturates, sets Q, and leaves GE unchanged 1ms
+   ✓ cm4 decoder: branch/template collisions + FA-page parallel group (Task BP) > SHADD8 halves the signed lane sums and sets GE from the unhalved sum 3ms
+   ✓ cm4 decoder: branch/template collisions + FA-page parallel group (Task BP) > UQADD16 saturates the overflowing halfword and sets Q 3ms
+   ✓ cm4 decoder: branch/template collisions + FA-page parallel group (Task BP) > UHADD16 averages and sets GE pairs on carry 8ms
+   ✓ cm4 decoder: branch/template collisions + FA-page parallel group (Task BP) > QDADD doubles the second operand; QSUB subtracts in syntax order (map and field order were both wrong) 9ms
+   ✓ cm4 decoder differential fixes (Task CL) > ADDW adds imm12 (was: executed as AND with a ThumbExpandImm constant); SUBW subtracts (was: UndefinedInstruction) 0ms
+   ✓ cm4 decoder differential fixes (Task CL) > extend-and-add: UXTAH/UXTAB execute (were Undefined), SXTAH adds (was eaten as LSL.W) 0ms
+   ✓ cm4 decoder differential fixes (Task CL) > shift-by-register S forms execute and set flags (were UndefinedInstruction) 4ms
+   ✓ cm4 decoder differential fixes (Task CL) > register-offset LDRSB sign-extends (was LDRB); LDRSH likewise 1ms
+   ✓ cm4 decoder differential fixes (Task CL) > VLDM/VSTM general form stores/loads the register list (was decoded as VMOV two-register) 7ms
+   ✓ cm4 decoder differential fixes (Task CL) > VFP register ops: VMOV/VABS/VNEG/VSQRT and VCMP/VCMPE with #0 (were UndefinedInstruction) 60ms
+   ✓ cm4 decoder differential fixes (Task CL) > VFMA family semantics (Unicorn oracle: vd=10, vn*vm=6 -> 16 / 4 / -16 / -4) 1ms
+   ✓ cm4 decoder differential fixes (Task CL) > VMOV immediate and VCVT float<->float / fixed-point (were UndefinedInstruction) 0ms
+   ✓ cm4 decoder differential fixes (Task CL) > ORN keeps its Rn operand (was MVN); VNMUL negates (was VMUL); VNEG odd-destination is not VMRS 0ms
+   ✓ cm4 decoder differential fixes (Task CL) > USAT is not MSR (hw1[15] discriminates the F380 page); coprocessor/NEON space fails loud 9ms
+   ✓ cm4 decoder differential fixes (Task CL) > reserved encodings fail loud: REV page op2, CPS bit3, empty PUSH/POP/LDM/STM lists 3ms
+   ✓ aes128 (harness-boundary substitute) > matches the FIPS-197 vector 3ms
+   ✓ real firmware (S865 stock CC) > CRC-8 leaf verifies against the independent reference 102ms
+   ✓ real firmware (S865 stock CC) > NVDM checksum leaf reproduces the stored record checksum 192ms
+   ✓ real firmware (S865 stock CC) > scatter_copy leaf copies byte-exactly 127ms
+   ✓ real firmware (S865 stock CC) > memchr (flash 0x081CB1A0) over the formatter's tables, incl. the word path (Task BP)  700ms
+   ✓ real firmware (S865 stock CC) > verified loader accepts the stock package and rejects a corrupted segment  1399ms
+   ✓ real firmware (S865 stock CC) > boot reaches main() with no faults  2364ms
+   ✓ real firmware (S865 stock CC) > boot passes the former peripheral wall and crosses BT-stack bring-up (AH4)  9629ms
+   ✓ real firmware (S865 stock CC) > furthest point (pinned, AH4): BT init crossed; registry search faults on the corpus-missing phys-0 resource table  99953ms
+   × real firmware (S865 stock CC) > debug tooling: watchpoints record the scatter copy into the veneer segment 70897ms
+     → Test timed out in 60000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   ✓ real firmware (S865 stock CC) > debug tooling: conditional breakpoints pin the AH4 ordering — search fault, init slice, gate arming  4390ms
+   ✓ real firmware (S605 stock CC) > flash placement: the CM4 segment lands at its mover destination, not at the S865 raw offset (Task BL)  508ms
+   ✓ real firmware (S605 stock CC) > boot reaches main() with no faults  1692ms
+   ✓ real firmware (S605 stock CC) > furthest point (pinned, Task BL): registry search faults over the erased boot region; MemManage handler cycles its full body — the S865 erased configuration's end state  101112ms
+   ✓ real firmware (S705 stock CC) > boot reaches main() with no faults  2315ms
+   ✓ real firmware (S705 stock CC) > furthest point, erased (pinned, Task CI): registry search faults over the erased boot region; MemManage handler cycles its full body — the siblings' end state  166761ms
+   ↓ real firmware (S705 stock CC, mapped boot region) > furthest point, mapped (pinned, Task CI): index builds, host-init reached, the calibration assert's deliberate crash; handler cycles its full body in the UsageFault context
+   × MagicPairing SIV (v1.5.0 image) > AES-SIV encrypt of a 32-byte input matches the Python reference exactly 58436ms
+     → Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   ✓ integrated SoC: DSP endpoint contract > mailbox round-trip: doorbell releases the DSP, service completes with both cycle stamps 5ms
+   ✓ integrated SoC: DSP endpoint contract > audio-frame deadline accounting: on-time vs overrun 1ms
+ ❯ emulator/mmioTriage.test.ts (17 tests | 1 failed) 57927ms
+   ✓ Task CM peripheral models 9-14 > A208 commit (+0x74): bit 0 write posts busy bit 8 for the modelled latency; bit 8 cannot be latched  477ms
+   ✓ Task CM peripheral models 9-14 > A21F set/clear/status banks verify exactly as the sysram helpers require 8ms
+   ✓ Task CM peripheral models 9-14 > A224 handshake: write 1 posts 0x101, write saved value posts 0 1ms
+   ✓ Task CM peripheral models 9-14 > A00C settle status +0x80 posts after configuration writes 9ms
+   ✓ Task CM peripheral models 9-14 > A002 busy bit +0x04 bit 4 self-clears; other bits stored 1ms
+   ✓ Task CM peripheral models 9-14 > IRQ status bases read hardware-owned 0; A205 identity registers read the code-proven constants 1ms
+   ✓ Task CM peripheral models 9-14 > GPT counters cover every channel page; common status reads hardware-owned 0 1ms
+   ✓ Task CM peripheral models 9-14 > CCNI symmetry: DSP doorbell posts pending + IRQ; in-service retires pending both ways 1ms
+   ✓ Task CM peripheral models 9-14 > sub-word writes to modelled registers splice lanes instead of vanishing 0ms
+   ✓ Task CM machine lane accuracy + DWT > generic MMIO sub-word accesses splice and slice lanes 7ms
+   ✓ Task CM machine lane accuracy + DWT > cache-control and PPB fallback accesses are lane-accurate and logged 2ms
+   ✓ Task CM machine lane accuracy + DWT > DWT block is mapped: CTRL reports NUMCOMP, comparators store-and-return 2ms
+   ✓ Task CM machine lane accuracy + DWT > vendor PPB state words at 0xE0101000/0xE0101004 read 0 (Task CW) 1ms
+   ✓ Task CM DSP windows + sharing > C000 and C90x sibling windows are store-and-return bounded; rest of C-space faults both ways  6389ms
+   ✓ Task CM DSP windows + sharing > DSP GPT counters: second channel runs, writes cannot latch 94ms
+   ✓ Task CM DSP windows + sharing > first-touch summary survives chronological-log saturation 132ms
+   × Task CM DSP windows + sharing > SoC: DSP A-window accesses reach the machine's modelled registers, not a shadow store 50002ms
+     → Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ✓ emulator/ui/nodeCryptoShim.test.ts (5 tests) 402ms
+   ✓ nodeCryptoShim — SHA-256 (NIST vectors) > 1,000,000 × 'a'  370ms
+ ✓ emulator/magicpairing.test.ts (20 tests) 204ms
+ ✓ emulator/factoryState.test.ts (3 tests) 188ms
+ ✓ emulator/ui/ancModel.test.ts (8 tests) 80ms
+ ✓ emulator/smp-kernel-vectors.test.ts (9 tests) 21ms
+ ✓ emulator/peripherals.test.ts (16 tests) 91ms
+ ✓ emulator/ccni.test.ts (3 tests | 2 skipped) 5ms
+ ✓ emulator/aacpCaseSounds.test.ts (16 tests) 97ms
+ ↓ emulator/bootregion.test.ts (3 tests | 3 skipped)
+ ↓ emulator/d1Closure.test.ts (5 tests | 5 skipped)
+ ↓ emulator/dcClockGate.test.ts (1 test | 1 skipped)
+ ↓ emulator/d3Lifecycle.test.ts (2 tests | 2 skipped)
+ ↓ emulator/deValueClass.test.ts (4 tests | 4 skipped)
+ ↓ emulator/dgStatusWords.test.ts (5 tests | 5 skipped)
+ ↓ emulator/dlConnectionAttempt.test.ts (1 test | 1 skipped)
+ ↓ emulator/evidenceBoot.test.ts (8 tests | 8 skipped)
+ ↓ emulator/nvdmDump.test.ts (2 tests | 2 skipped)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  emulator/audioBridge.test.ts [ emulator/audioBridge.test.ts ]
+Error: [vitest-worker]: Timeout calling "fetch" with "["/home/hatch/workspace/airreps/nx-s2-wt/emulator/audioBridge.test.ts","ssr"]"
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  emulator/customFirmware.test.ts [ emulator/customFirmware.test.ts ]
+Error: custom manifest has no entry for S705
+ ❯ manifestEntry emulator/customFirmware.test.ts:31:11
+     29|   const entry = customManifest.models.find((m) => m.model === model);
+     30|   if (!entry) {
+     31|     throw new Error(`custom manifest has no entry for ${model}`);
+       |           ^
+     32|   }
+     33|   return entry;
+ ❯ emulator/customFirmware.test.ts:44:8
+ ❯ emulator/customFirmware.test.ts:42:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  emulator/dspControls.test.ts [ emulator/dspControls.test.ts ]
+Error: [vitest-worker]: Timeout calling "fetch" with "["/home/hatch/workspace/airreps/nx-s2-wt/emulator/dspControls.test.ts","ssr"]"
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  emulator/settingsBackup.test.ts [ emulator/settingsBackup.test.ts ]
+ViewLoadError: Could not load a part of Studio: no answer in 20 s
+ ❯ Timeout.<anonymous> src/platform/fetchPart.ts:27:37
+     25|   let timer: ReturnType<typeof setTimeout>;
+     26|   const silence = new Promise<never>((_, reject) => {
+     27|     timer = setTimeout(() => reject(new ViewLoadError(`no answer in ${…
+       |                                     ^
+     28|   });
+     29|   return Promise.race([download, silence]).finally(() => clearTimeout(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  emulator/audioLoop.test.ts > audio loop — probe corpus > committed data is exactly the generator's output (SHA-256 per probe)
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ emulator/audioLoop.test.ts:87:3
+     85| 
+     86| describe("audio loop — probe corpus", () => {
+     87|   it("committed data is exactly the generator's output (SHA-256 per pr…
+       |   ^
+     88|     const committed = JSON.parse(readFileSync(resolve(DATA, "manifest.…
+     89|     expect(corpusManifest()).toEqual(committed);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  emulator/cm4.test.ts > real firmware (S865 stock CC) > debug tooling: watchpoints record the scatter copy into the veneer segment
+Error: Test timed out in 60000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ emulator/cm4.test.ts:1239:3
+    1237|   }, 300_000);
+    1238| 
+    1239|   it("debug tooling: watchpoints record the scatter copy into the vene…
+       |   ^
+    1240|     // The machine's watchpoint tooling (Task AH2, permanent): watch t…
+    1241|     // RAM veneer segment [0x04024200, 0x04024380) for writes. The fir…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  emulator/cm4.test.ts > MagicPairing SIV (v1.5.0 image) > AES-SIV encrypt of a 32-byte input matches the Python reference exactly
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ emulator/cm4.test.ts:1611:3
+    1609| 
+    1610| describe.skipIf(!haveCorpus || !existsSync(SEG_V150))("MagicPairing SI…
+    1611|   it("AES-SIV encrypt of a 32-byte input matches the Python reference …
+       |   ^
+    1612|     const raw = new Uint8Array(readFileSync(RAW_865));
+    1613|     const seg = new Uint8Array(readFileSync(SEG_V150));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  emulator/evidenceBundle.test.ts > evidence bundle intake (Task CJ) > a bundle-shaped register entry lands verbatim via setSecurityRegisters
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ emulator/evidenceBundle.test.ts:124:3
+    122|   });
+    123| 
+    124|   it("a bundle-shaped register entry lands verbatim via setSecurityReg…
+       |   ^
+    125|     const nvdm = pattern(NVDM_AREA_LENGTH, 0x11);
+    126|     const nvdm0 = pattern(NVDM_AREA0_LENGTH, 0x6d);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  emulator/mmioTriage.test.ts > Task CM DSP windows + sharing > SoC: DSP A-window accesses reach the machine's modelled registers, not a shadow store
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ emulator/mmioTriage.test.ts:243:3
+    241|   });
+    242| 
+    243|   it("SoC: DSP A-window accesses reach the machine's modelled register…
+       |   ^
+    244|     const soc = new Ab1571Soc();
+    245|     soc.dsp.attachXtensa(new Uint8Array(0x1000));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  src/lib/customFirmware.test.ts > custom firmware catalog entries > lists exactly the three source-built models, mapped to the right Studio models
+AssertionError: expected [ 's865-865.10-custom' ] to deeply equal [ 's605-605.27-custom', …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "s605-605.27-custom",[39m
+[32m-   "s705-705.59-custom",[39m
+[2m    "s865-865.10-custom",[22m
+[2m  ][22m
+
+ ❯ src/lib/customFirmware.test.ts:24:61
+     22| describe("custom firmware catalog entries", () => {
+     23|   it("lists exactly the three source-built models, mapped to the right…
+     24|     expect(CUSTOM_FIRMWARE_ENTRIES.map((e) => e.id).sort()).toEqual([
+       |                                                             ^
+     25|       "s605-605.27-custom",
+     26|       "s705-705.59-custom",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 4 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-worker]: Timeout calling "onTaskUpdate"
+ ❯ Object.onTimeoutError ../fork-rewrite/node_modules/vitest/dist/chunks/rpc.-pEldfrD.js:53:10
+ ❯ Timeout._onTimeout ../fork-rewrite/node_modules/vitest/dist/chunks/index.B521nVV-.js:59:62
+ ❯ listOnTimeout node:internal/timers:685:17
+ ❯ processTimers node:internal/timers:618:7
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-worker]: Timeout calling "onTaskUpdate"
+ ❯ Object.onTimeoutError ../fork-rewrite/node_modules/vitest/dist/chunks/rpc.-pEldfrD.js:53:10
+ ❯ Timeout._onTimeout ../fork-rewrite/node_modules/vitest/dist/chunks/index.B521nVV-.js:59:62
+ ❯ listOnTimeout node:internal/timers:685:17
+ ❯ processTimers node:internal/timers:618:7
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-worker]: Timeout calling "onTaskUpdate"
+ ❯ Object.onTimeoutError ../fork-rewrite/node_modules/vitest/dist/chunks/rpc.-pEldfrD.js:53:10
+ ❯ Timeout._onTimeout ../fork-rewrite/node_modules/vitest/dist/chunks/index.B521nVV-.js:59:62
+ ❯ listOnTimeout node:internal/timers:685:17
+ ❯ processTimers node:internal/timers:618:7
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-worker]: Timeout calling "onTaskUpdate"
+ ❯ Object.onTimeoutError ../fork-rewrite/node_modules/vitest/dist/chunks/rpc.-pEldfrD.js:53:10
+ ❯ Timeout._onTimeout ../fork-rewrite/node_modules/vitest/dist/chunks/index.B521nVV-.js:59:62
+ ❯ listOnTimeout node:internal/timers:685:17
+ ❯ processTimers node:internal/timers:618:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  9 failed | 16 passed | 9 skipped (34)
+      Tests  6 failed | 330 passed | 34 skipped (370)
+     Errors  4 errors
+   Start at  12:38:35
+   Duration  623.69s (transform 219.28s, setup 218.33s, collect 81.87s, tests 1148.26s, environment 99ms, prepare 45.10s)
+

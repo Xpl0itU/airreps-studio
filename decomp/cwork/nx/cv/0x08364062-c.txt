@@ -1,0 +1,26 @@
+# C cwork/mj/csrc/fn_08364062.c gcc13@-Os sym=fn_08364062 bytes=56 insns=25
+0x08364062: push       {r4, r5, lr}
+0x08364064: adds       r1, r0, #5
+0x08364066: movs       r2, #0
+0x08364068: ldrb       r3, [r0]
+0x0836406a: uxtb       r4, r3
+0x0836406c: ands       r3, r3, #1
+0x08364070: bne        #0x8364096
+0x08364072: adds       r3, #1
+0x08364074: cmp        r3, #8
+0x08364076: bne        #0x8364086
+0x08364078: adds       r0, #1
+0x0836407a: adds       r2, #1
+0x0836407c: cmp        r0, r1
+0x0836407e: uxtb       r2, r2
+0x08364080: bne        #0x8364068
+0x08364082: movs       r0, #0xff
+0x08364084: b          #0x8364094
+0x08364086: lsr.w      r5, r4, r3
+0x0836408a: lsls       r5, r5, #0x1f
+0x0836408c: bpl        #0x8364072
+0x0836408e: add.w      r0, r3, r2, lsl #3
+0x08364092: uxtb       r0, r0
+0x08364094: pop        {r4, r5, pc}
+0x08364096: movs       r3, #0
+0x08364098: b          #0x836408e

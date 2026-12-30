@@ -1,0 +1,10 @@
+# 0x0828f5a4 stock size 22 insns 8 decoded_end 0x828f5ba record_end 0x828f5ba
+# blocks: 0x828f5a4-0x828f5ba
+0x0828f5a4: movs     r2, #3 ; BLOCK
+0x0828f5a6: strb.w   r1, [r0, #0x2d]
+0x0828f5aa: movs     r1, #1
+0x0828f5ac: strh     r2, [r0, #0x2a]
+0x0828f5ae: str      r0, [r0, #0x24]
+0x0828f5b0: strb.w   r1, [r0, #0x29]
+0x0828f5b4: movs     r2, #0
+0x0828f5b6: b.w      #0x828f420

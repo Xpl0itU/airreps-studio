@@ -1,0 +1,11 @@
+
+ RUN  v3.2.7 /home/hatch/workspace/airreps/nx-s2-wt
+
+ ✓ emulator/mmioTriage.test.ts (17 tests) 1119ms
+   ✓ Task CM DSP windows + sharing > C000 and C90x sibling windows are store-and-return bounded; rest of C-space faults both ways  472ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  12:54:35
+   Duration  23.21s (transform 31.15s, setup 14.13s, collect 3.50s, tests 1.12s, environment 0ms, prepare 1.07s)
+

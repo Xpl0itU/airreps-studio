@@ -1,0 +1,32 @@
+# 0x082476bc stock size=74 census_conf=heuristic calls=[] caller_count=1
+BLOCKS 6: 0x82476bc-0x82476ca 0x82476ca-0x82476da 0x82476da-0x82476de 0x82476de-0x82476e0 0x82476e0-0x8247702 0x8247702-0x8247706
+ENTRY_LIVEIN_R4_R11_LINEARSCAN: none
+RAM_COPY_TRIPLES_COVERING: none
+0x082476bc: push     {r4, r5, r6, r7, lr}
+0x082476be: ldr      r4, [pc, #0x48]
+0x082476c0: ldrb.w   r3, [r4, #0x93]
+0x082476c4: cmp      r3, #0x18
+0x082476c6: mov      r6, r0
+0x082476c8: bne      #0x8247702
+0x082476ca: ldrb.w   r2, [r4, #0x92]
+0x082476ce: mov      r0, r3
+0x082476d0: adds     r2, #0x17
+0x082476d2: add.w    r1, r6, #0x90
+0x082476d6: mov      r5, r3
+0x082476d8: movs     r7, #6
+0x082476da: cmp      r1, r6
+0x082476dc: bne      #0x82476e0
+0x082476de: pop      {r4, r5, r6, r7, pc}
+0x082476e0: sdiv     r3, r2, r5
+0x082476e4: mls      r3, r5, r3, r2
+0x082476e8: uxtb     r3, r3
+0x082476ea: mla      r3, r7, r3, r4
+0x082476ee: subs     r2, #1
+0x082476f0: ldr      ip, [r3, #2]!
+0x082476f4: str      ip, [r1, #-0x6]
+0x082476f8: ldrh     r3, [r3, #4]
+0x082476fa: strh     r3, [r1, #-0x2]
+0x082476fe: subs     r1, #6
+0x08247700: b        #0x82476da
+0x08247702: movs     r0, #0
+0x08247704: b        #0x82476de

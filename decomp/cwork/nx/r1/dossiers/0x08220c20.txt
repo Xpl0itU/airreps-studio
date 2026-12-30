@@ -1,0 +1,25 @@
+# 0x08220c20 stock size=50 census_conf=probable calls=['0x81e640c', '0x8309260'] caller_count=1
+BLOCKS 3: 0x8220c20-0x8220c30 0x8220c30-0x8220c46 0x8220c46-0x8220c52
+ENTRY_LIVEIN_R4_R11_LINEARSCAN: none
+RAM_COPY_TRIPLES_COVERING: none
+0x08220c20: push     {r0, r1, r2, r3, r4, r5, r6, lr}
+0x08220c22: mov      r4, r0
+0x08220c24: ldrb     r0, [r0, #6]
+0x08220c26: add.w    r0, r0, #0x1860
+0x08220c2a: mov      r6, r2
+0x08220c2c: bl       #0x81e640c
+0x08220c30: ldrb     r3, [r4, #6]
+0x08220c32: str      r3, [sp]
+0x08220c34: strd     r0, r6, [sp, #4]
+0x08220c38: mov      r5, r0
+0x08220c3a: ldr      r1, [pc, #0x18]
+0x08220c3c: ldr      r0, [pc, #0x18]
+0x08220c3e: mov      r3, r4
+0x08220c40: movs     r2, #4
+0x08220c42: bl       #0x8309260
+0x08220c46: ldr      r0, [pc, #0x14]
+0x08220c48: cmp      r5, #0
+0x08220c4a: it       eq
+0x08220c4c: moveq    r0, #0
+0x08220c4e: add      sp, #0x10
+0x08220c50: pop      {r4, r5, r6, pc}

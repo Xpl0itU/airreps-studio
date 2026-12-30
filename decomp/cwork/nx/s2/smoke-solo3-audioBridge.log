@@ -1,0 +1,12 @@
+
+ RUN  v3.2.7 /home/hatch/workspace/airreps/nx-s2-wt
+
+ ✓ emulator/audioBridge.test.ts (5 tests) 1081ms
+   ✓ audio bridge (Phase 1) > measures strong attenuation for a perfect-cancellation processor  588ms
+   ✓ audio bridge (Phase 1) > drops anti-noise and counts overruns for a deadline-missing processor  400ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  13:21:58
+   Duration  9.46s (transform 12.59s, setup 6.18s, collect 121ms, tests 1.08s, environment 1ms, prepare 516ms)
+

@@ -1,0 +1,5 @@
+# 0x0828f16c stock size 6 insns 3 decoded_end 0x828f172 record_end 0x828f172
+# blocks: 0x828f16c-0x828f172
+0x0828f16c: ldr      r3, [pc, #4] ; BLOCK
+0x0828f16e: strh     r0, [r3, #8]
+0x0828f170: bx       lr

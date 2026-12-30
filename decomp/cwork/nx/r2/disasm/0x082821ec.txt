@@ -1,0 +1,38 @@
+# 0x082821ec stock size 88 insns 36 decoded_end 0x8282244 record_end 0x8282244
+# blocks: 0x82821ec-0x828220e 0x828220e-0x8282218 0x8282218-0x828221a 0x828221a-0x828221c 0x828221c-0x8282224 0x8282224-0x828222e 0x828222e-0x8282232 0x8282232-0x8282236 0x8282236-0x8282240 0x8282240-0x8282244
+0x082821ec: push     {r3, r4, r5, lr} ; BLOCK
+0x082821ee: ldr      r3, [pc, #0x54]
+0x082821f0: cmp      r0, #2
+0x082821f2: ldr      r3, [r3]
+0x082821f4: ittte    ne
+0x082821f6: addne    r5, r0, #5
+0x082821f8: addne.w  r5, r3, r5, lsl #2
+0x082821fc: addne.w  r3, r3, r0, lsl #2
+0x08282200: addeq.w  r5, r3, #0x30
+0x08282204: ite      ne
+0x08282206: ldrne    r3, [r3, #0x14]
+0x08282208: ldreq    r3, [r3, #0x30]
+0x0828220a: mov      r4, r1
+0x0828220c: cbz      r3, #0x828221c
+0x0828220e: ldr      r3, [r3] ; BLOCK
+0x08282210: bic      r3, r3, #0xc0000000
+0x08282214: cmp      r3, r1
+0x08282216: blo      #0x828221c
+0x08282218: movs     r0, #0 ; BLOCK
+0x0828221a: pop      {r3, r4, r5, pc} ; BLOCK
+0x0828221c: ldr      r3, [pc, #0x28] ; BLOCK
+0x0828221e: ldrb     r3, [r3]
+0x08282220: cmp      r3, #4
+0x08282222: bne      #0x828222e
+0x08282224: mov      r1, r4 ; BLOCK
+0x08282226: pop.w    {r3, r4, r5, lr}
+0x0828222a: b.w      #0x828210c
+0x0828222e: bl       #0x828216c ; BLOCK
+0x08282232: ldr      r3, [r5] ; BLOCK
+0x08282234: cbz      r3, #0x8282240
+0x08282236: ldr      r3, [r3] ; BLOCK
+0x08282238: bic      r3, r3, #0xc0000000
+0x0828223c: cmp      r3, r4
+0x0828223e: bhs      #0x8282218
+0x08282240: ldr      r0, [pc, #8] ; BLOCK
+0x08282242: b        #0x828221a

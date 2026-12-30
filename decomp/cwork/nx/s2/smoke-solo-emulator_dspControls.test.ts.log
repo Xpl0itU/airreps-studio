@@ -1,0 +1,10 @@
+
+ RUN  v3.2.7 /home/hatch/workspace/airreps/nx-s2-wt
+
+ ✓ emulator/dspControls.test.ts (7 tests) 312ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  13:02:31
+   Duration  145.69s (transform 41.57s, setup 14.30s, collect 1.23s, tests 312ms, environment 0ms, prepare 125.46s)
+

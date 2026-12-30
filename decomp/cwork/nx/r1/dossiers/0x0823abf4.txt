@@ -1,0 +1,34 @@
+# 0x0823abf4 stock size=64 census_conf=confirmed calls=['0x830a300'] caller_count=1
+BLOCKS 10: 0x823abf4-0x823ac00 0x823ac00-0x823ac02 0x823ac02-0x823ac0c 0x823ac0c-0x823ac10 0x823ac10-0x823ac14 0x823ac14-0x823ac1e 0x823ac1e-0x823ac22 0x823ac22-0x823ac26 0x823ac26-0x823ac32 0x823ac32-0x823ac34
+ENTRY_LIVEIN_R4_R11_LINEARSCAN: none
+RAM_COPY_TRIPLES_COVERING: none
+0x0823abf4: push     {r4, lr}
+0x0823abf6: ldr      r2, [pc, #0x3c]
+0x0823abf8: ldr      r2, [r2]
+0x0823abfa: mov      r3, r0
+0x0823abfc: movs     r4, #0x12
+0x0823abfe: movs     r0, #0
+0x0823ac00: cbnz     r2, #0x823ac14
+0x0823ac02: ldr      r0, [pc, #0x34]
+0x0823ac04: ldr      r1, [pc, #0x34]
+0x0823ac06: movs     r2, #1
+0x0823ac08: bl       #0x830a300
+0x0823ac0c: movs     r0, #0
+0x0823ac0e: b        #0x823ac32
+0x0823ac10: adds     r0, #1
+0x0823ac12: b        #0x823ac00
+0x0823ac14: mul      r1, r4, r0
+0x0823ac18: ldrb     r1, [r2, r1]
+0x0823ac1a: cmp      r1, #0xff
+0x0823ac1c: beq      #0x823ac22
+0x0823ac1e: cmp      r1, r3
+0x0823ac20: bne      #0x823ac10
+0x0823ac22: cmp      r2, #0
+0x0823ac24: beq      #0x823ac02
+0x0823ac26: movs     r1, #0x12
+0x0823ac28: muls     r1, r0, r1
+0x0823ac2a: adds     r0, r2, r1
+0x0823ac2c: ldrb     r2, [r2, r1]
+0x0823ac2e: cmp      r2, r3
+0x0823ac30: bne      #0x823ac02
+0x0823ac32: pop      {r4, pc}

@@ -1,0 +1,41 @@
+
+ RUN  v3.2.7 /home/hatch/workspace/airreps/nx-s2-wt
+
+ ❯ src/lib/customFirmware.test.ts (5 tests | 1 failed) 4123ms
+   × custom firmware catalog entries > lists exactly the three source-built models, mapped to the right Studio models 231ms
+     → expected [ 's865-865.10-custom' ] to deeply equal [ 's605-605.27-custom', …(2) ]
+   ✓ custom firmware catalog entries > keeps the public manifest and the UI's manifest copy in sync 256ms
+   ✓ custom firmware catalog entries > carries the full changes listing, including F3/F5, P1–P6 and the DID status 2ms
+   ✓ custom firmware packages match the manifest > manifest records a completed audit 1ms
+   ✓ custom firmware packages match the manifest > S865: package parses, is tagged ours, and matches every manifest hash  3345ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/customFirmware.test.ts > custom firmware catalog entries > lists exactly the three source-built models, mapped to the right Studio models
+AssertionError: expected [ 's865-865.10-custom' ] to deeply equal [ 's605-605.27-custom', …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "s605-605.27-custom",[39m
+[32m-   "s705-705.59-custom",[39m
+[2m    "s865-865.10-custom",[22m
+[2m  ][22m
+
+ ❯ src/lib/customFirmware.test.ts:24:61
+     22| describe("custom firmware catalog entries", () => {
+     23|   it("lists exactly the three source-built models, mapped to the right…
+     24|     expect(CUSTOM_FIRMWARE_ENTRIES.map((e) => e.id).sort()).toEqual([
+       |                                                             ^
+     25|       "s605-605.27-custom",
+     26|       "s705-705.59-custom",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  13:09:17
+   Duration  23.46s (transform 21.87s, setup 11.51s, collect 2.17s, tests 4.12s, environment 0ms, prepare 887ms)
+

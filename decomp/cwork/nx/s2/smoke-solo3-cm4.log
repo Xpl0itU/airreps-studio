@@ -1,0 +1,35 @@
+
+ RUN  v3.2.7 /home/hatch/workspace/airreps/nx-s2-wt
+
+ ✓ emulator/cm4.test.ts (69 tests | 1 skipped) 120586ms
+   ✓ real firmware (S865 stock CC) > boot reaches main() with no faults  864ms
+   ✓ real firmware (S865 stock CC) > boot passes the former peripheral wall and crosses BT-stack bring-up (AH4)  3333ms
+   ✓ real firmware (S865 stock CC) > furthest point (pinned, AH4): BT init crossed; registry search faults on the corpus-missing phys-0 resource table  30185ms
+   ✓ real firmware (S865 stock CC) > debug tooling: watchpoints record the scatter copy into the veneer segment  2414ms
+   ✓ real firmware (S865 stock CC) > debug tooling: conditional breakpoints pin the AH4 ordering — search fault, init slice, gate arming  5544ms
+   ✓ real firmware (S605 stock CC) > boot reaches main() with no faults  670ms
+   ✓ real firmware (S605 stock CC) > furthest point (pinned, Task BL): registry search faults over the erased boot region; MemManage handler cycles its full body — the S865 erased configuration's end state  37801ms
+   ✓ real firmware (S705 stock CC) > boot reaches main() with no faults  1111ms
+   ✓ real firmware (S705 stock CC) > furthest point, erased (pinned, Task CI): registry search faults over the erased boot region; MemManage handler cycles its full body — the siblings' end state  36897ms
+   ✓ MagicPairing SIV (v1.5.0 image) > AES-SIV encrypt of a 32-byte input matches the Python reference exactly  925ms
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-worker]: Timeout calling "onTaskUpdate"
+ ❯ Object.onTimeoutError ../fork-rewrite/node_modules/vitest/dist/chunks/rpc.-pEldfrD.js:53:10
+ ❯ Timeout._onTimeout ../fork-rewrite/node_modules/vitest/dist/chunks/index.B521nVV-.js:59:62
+ ❯ listOnTimeout node:internal/timers:685:17
+ ❯ processTimers node:internal/timers:618:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 passed (1)
+      Tests  68 passed | 1 skipped (69)
+     Errors  1 error
+   Start at  13:22:37
+   Duration  128.04s (transform 10.15s, setup 4.52s, collect 1.11s, tests 120.59s, environment 0ms, prepare 469ms)
+

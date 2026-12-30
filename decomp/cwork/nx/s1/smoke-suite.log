@@ -1,0 +1,93 @@
+
+ RUN  v3.2.7 /home/hatch/workspace/airreps/nx-s1-wt
+
+ ✓ emulator/evidenceBundle.test.ts (4 tests) 13187ms
+   ✓ evidence bundle intake (Task CJ) > a real dump's bundle lands both NVDM legs in the machine; the no-route register leg leaves the store blank  7991ms
+   ✓ evidence bundle intake (Task CJ) > a pre-Task-CT bundle (area 1 only) still loads as before: area 1 lands, area 0 stays unset  1903ms
+   ✓ evidence bundle intake (Task CJ) > a bundle-shaped register entry lands verbatim via setSecurityRegisters  3285ms
+ ✓ emulator/ab1562.test.ts (23 tests) 3670ms
+   ✓ unpack.ts — AB1562 layout byte-matched vs the Python tool > matches unpack_tb.py manifest on V5.2TB_V310.6.505.133_left_FotaPackage.bin  388ms
+   ✓ unpack.ts — AB1562 layout byte-matched vs the Python tool > matches unpack_tb.py manifest on V5.2TB_V310.6.505.133_right_FotaPackage.bin  307ms
+   ✓ unpack.ts — AB1562 layout byte-matched vs the Python tool > matches unpack_tb.py manifest on V5.2TB_V310.6.505.135_left_FotaPackage.bin  321ms
+   ✓ unpack.ts — AB1562 layout byte-matched vs the Python tool > matches unpack_tb.py manifest on V5.2TB_V310.6.505.135_right_FotaPackage.bin  335ms
+   ✓ unpack.ts — AB1562 layout byte-matched vs the Python tool > matches unpack_tb.py manifest on V1E_V31.6.45.144_left_FotaPackage.bin  316ms
+ ✓ emulator/audioLoop.test.ts (14 tests) 28120ms
+   ✓ audio loop — probe corpus > committed data is exactly the generator's output (SHA-256 per probe)  6623ms
+   ✓ audio loop — metrics (synthetic captures, known answers) > ANC attenuation of a 0.25x residual is 12.04 dB overall and in band  301ms
+   ✓ audio loop — metrics (synthetic captures, known answers) > transparency recovers an exact delay and gain error  618ms
+   ✓ audio loop — zero-delta self-check (ASSUMPTION-TRACK data) > a no-op candidate produces an all-zero delta table against the pinned baseline  20106ms
+ ✓ emulator/ab1562mp.test.ts (26 tests) 3625ms
+   ✓ catalogue cross-checks (static, §3.3 re-measured) > the shared-prefix diff is exactly the builder's patch sites (230 bytes)  402ms
+   ✓ loader revival + stock image execution (scope 1) > loadAb1562Image loads both .190 packages at the mover destinations  580ms
+   ✓ loader revival + stock image execution (scope 1) > the stage-1 boot stub at the segment base runs 403 instructions and stops at the core's TLB limit  384ms
+ ✓ emulator/xtensaAssumptions.test.ts (22 tests) 32373ms
+   ✓ xtensa assumption track — real-image distances (ASSUMPTION-TRACK data) > switch-off boot still stops at the r=8 word (463,036) with zero assumption executions  1515ms
+   ✓ xtensa assumption track — real-image distances (ASSUMPTION-TRACK data) > assumption boot passes r=8 and the trace-hook word, stopping in the window-spill path (541,424), identical under every candidate  8168ms
+   ✓ xtensa assumption track — real-image distances (ASSUMPTION-TRACK data) > the /100 helper (file 0x367BC) is where the r=8 candidates first diverge  1596ms
+   ✓ xtensa assumption track — real-image distances (ASSUMPTION-TRACK data) > PEQ handler body passes its r=9 words and RETURNS on a constructed frame (Task DJ state)  523ms
+   ✓ xtensa assumption track — real-image distances (ASSUMPTION-TRACK data) > process entry passes the MAC and FE words, stopping at the kernel body's store (A5 intolerance)  995ms
+   ✓ xtensa assumption track — real-image distances (ASSUMPTION-TRACK data) > stream_init passes maddn.s, the vivid FE word and the MAC16 muls group, and RETURNS (278,932)  18315ms
+ ✓ emulator/ab157x.test.ts (16 tests) 4412ms
+   ✓ Layer C — real image loader (V310.1.865.10_fota.bin) > decodes the real CM4 boot parameters (no vector table; SP from the reset literal pool)  309ms
+   ✓ Layer C — real image loader (V310.1.705.59_fota.bin) > loads every segment at its mover destination with matching SHA-256  306ms
+   ✓ Layer C — v1.5.0 ULTRA image (V310.1.705.59_ultra_fota.bin) > loads with all segment digests matching and the v1.5.0 version tag  314ms
+   ✓ Layer C — loader with a synthetic v1.5.0-shape raw (always runs) > loads the bundled v1.5.0 ULTRA package layout and exposes the MP region  480ms
+   ✓ Layer C — loader with a synthetic raw (always runs) > loads a crafted image, reports digest mismatches, and decodes the SP literal  493ms
+ ✓ emulator/audioBridge.test.ts (5 tests) 1603ms
+   ✓ audio bridge (Phase 1) > measures strong attenuation for a perfect-cancellation processor  867ms
+   ✓ audio bridge (Phase 1) > drops anti-noise and counts overruns for a deadline-missing processor  624ms
+ ✓ emulator/emulator.test.ts (13 tests) 2678ms
+   ✓ Layer A — golden / binary-matched FOTA parser reimplementation > matches the original parser byte-for-byte on V310.1.865.10_popup_patched_fota.bin  304ms
+   ✓ Layer B — VirtualTbDevice (RACE endpoint) > serves YFY handshake and ANC/EQ-relevant settings through Studio's YfyDevice  363ms
+   ✓ Layer B — VirtualTbDevice (RACE endpoint) > runs Studio's real flashTwsFota end-to-end and reboots into the new version  330ms
+ ✓ emulator/anc.test.ts (6 tests) 1620ms
+   ✓ ANC mode — byte-exact end-to-end (YfyDevice → VirtualTbDevice → read-back) > cycles through all four modes in sequence on one device  638ms
+ ✓ emulator/settingsBackup.test.ts (5 tests) 1566ms
+   ✓ Settings backup & restore — VirtualTbDevice > backup captures the device's seeded name, DSP NVKEYs, settings and saved PEQ slot  449ms
+   ✓ Settings backup & restore — VirtualTbDevice > restore round-trip: mutated name, PEQ slot, chime volume and case chime return to the backup state  933ms
+ ✓ emulator/yfySettings.test.ts (3 tests) 879ms
+   ✓ YFY settings — VirtualTbDevice (v1.10.5 semantics) > spatial head-tracking writes confirm through the settle poll  495ms
+ ✓ emulator/dspControls.test.ts (7 tests) 103ms
+ ✓ src/lib/customFirmware.test.ts (7 tests) 700ms
+   ✓ custom firmware packages match the manifest > S865: package parses, is tagged ours, and matches every manifest hash  396ms
+ ✓ emulator/mmioTriage.test.ts (17 tests) 381ms
+ ✓ emulator/ui/nodeCryptoShim.test.ts (5 tests) 39ms
+ ✓ emulator/factoryState.test.ts (3 tests) 39ms
+ ✓ emulator/magicpairing.test.ts (20 tests) 64ms
+ ✓ emulator/smp-kernel-vectors.test.ts (9 tests) 28ms
+ ✓ emulator/aacpCaseSounds.test.ts (16 tests) 10ms
+ ✓ emulator/ui/ancModel.test.ts (8 tests) 13ms
+ ✓ emulator/peripherals.test.ts (16 tests) 16ms
+ ↓ emulator/bootregion.test.ts (3 tests | 3 skipped)
+ ✓ emulator/ccni.test.ts (3 tests | 2 skipped) 5ms
+ ↓ emulator/d3Lifecycle.test.ts (2 tests | 2 skipped)
+ ↓ emulator/dcClockGate.test.ts (1 test | 1 skipped)
+ ↓ emulator/d1Closure.test.ts (5 tests | 5 skipped)
+ ↓ emulator/dgStatusWords.test.ts (5 tests | 5 skipped)
+ ↓ emulator/deValueClass.test.ts (4 tests | 4 skipped)
+ ↓ emulator/dlConnectionAttempt.test.ts (1 test | 1 skipped)
+ ↓ emulator/evidenceBoot.test.ts (8 tests | 8 skipped)
+ ↓ emulator/nvdmDump.test.ts (2 tests | 2 skipped)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  emulator/cm4.test.ts [ emulator/cm4.test.ts ]
+ FAIL  emulator/customFirmware.test.ts [ emulator/customFirmware.test.ts ]
+ FAIL  emulator/xtensa.test.ts [ emulator/xtensa.test.ts ]
+ViewLoadError: Could not load a part of Studio: no answer in 20 s
+ ❯ Timeout.<anonymous> src/platform/fetchPart.ts:27:37
+     25|   let timer: ReturnType<typeof setTimeout>;
+     26|   const silence = new Promise<never>((_, reject) => {
+     27|     timer = setTimeout(() => reject(new ViewLoadError(`no answer in ${…
+       |                                     ^
+     28|   });
+     29|   return Promise.race([download, silence]).finally(() => clearTimeout(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+ Test Files  3 failed | 22 passed | 9 skipped (34)
+      Tests  246 passed | 33 skipped (279)
+   Start at  06:37:29
+   Duration  158.59s (transform 185.33s, setup 82.31s, collect 127.45s, tests 95.13s, environment 12ms, prepare 23.21s)
+

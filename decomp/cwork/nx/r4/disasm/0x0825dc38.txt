@@ -1,0 +1,12 @@
+# 0x0825dc38 stock size 30 insns 10 decoded_end 0x825dc56 record_end 0x825dc56
+# blocks: 0x825dc38-0x825dc3e 0x825dc3e-0x825dc56
+0x0825dc38: push     {r3, lr} ; BLOCK
+0x0825dc3a: bl       #0x8225ed0
+0x0825dc3e: vldr     s15, [pc, #0x18] ; BLOCK
+0x0825dc42: vldr     s14, [pc, #0x18]
+0x0825dc46: ldr      r3, [pc, #0x18]
+0x0825dc48: cmp      r0, #0
+0x0825dc4a: it       ne
+0x0825dc4c: vmovne.f32 s15, s14
+0x0825dc50: vstr     s15, [r3]
+0x0825dc54: pop      {r3, pc}

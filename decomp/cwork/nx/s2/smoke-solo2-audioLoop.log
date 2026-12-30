@@ -1,0 +1,30 @@
+
+ RUN  v3.2.7 /home/hatch/workspace/airreps/nx-s2-wt
+
+ ✓ emulator/audioLoop.test.ts (14 tests) 192215ms
+   ✓ audio loop — plant model > closed-loop evaluator flags a runaway loop and passes a tame one  367ms
+   ✓ audio loop — probe corpus > committed data is exactly the generator's output (SHA-256 per probe)  8378ms
+   ✓ audio loop — metrics (synthetic captures, known answers) > ANC attenuation of a 0.25x residual is 12.04 dB overall and in band  591ms
+   ✓ audio loop — metrics (synthetic captures, known answers) > transparency recovers an exact delay and gain error  9719ms
+   ✓ audio loop — zero-delta self-check (ASSUMPTION-TRACK data) > a no-op candidate produces an all-zero delta table against the pinned baseline  172387ms
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-worker]: Timeout calling "onTaskUpdate"
+ ❯ Object.onTimeoutError ../fork-rewrite/node_modules/vitest/dist/chunks/rpc.-pEldfrD.js:53:10
+ ❯ Timeout._onTimeout ../fork-rewrite/node_modules/vitest/dist/chunks/index.B521nVV-.js:59:62
+ ❯ listOnTimeout node:internal/timers:685:17
+ ❯ processTimers node:internal/timers:618:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+     Errors  1 error
+   Start at  13:10:06
+   Duration  209.23s (transform 20.36s, setup 11.70s, collect 1.59s, tests 192.21s, environment 0ms, prepare 1.28s)
+

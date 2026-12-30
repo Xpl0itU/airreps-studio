@@ -1,0 +1,24 @@
+# 0x081cc358 stock size 44 insns 22 decoded_end 0x81cc384 record_end 0x81cc384
+# blocks: 0x81cc358-0x81cc384
+0x081cc358: movs     r3, #0 ; BLOCK
+0x081cc35a: str      r3, [r0, #0x1c]
+0x081cc35c: str      r3, [r0, #0x24]
+0x081cc35e: str      r3, [r0, #8]
+0x081cc360: str      r3, [r0, #0xc]
+0x081cc362: str      r3, [r0, #0x14]
+0x081cc364: str      r3, [r0, #0x18]
+0x081cc366: str      r3, [r0, #0x20]
+0x081cc368: str      r3, [r0, #0x2c]
+0x081cc36a: str      r3, [r0, #0x34]
+0x081cc36c: str      r3, [r0, #0x38]
+0x081cc36e: str      r3, [r0, #0x40]
+0x081cc370: str      r3, [r0, #0x30]
+0x081cc372: str      r3, [r0, #0x44]
+0x081cc374: str      r3, [r0, #0x48]
+0x081cc376: str      r3, [r0, #0x4c]
+0x081cc378: str      r3, [r0, #0x50]
+0x081cc37a: str      r3, [r0, #0x54]
+0x081cc37c: str      r3, [r0, #0x58]
+0x081cc37e: str      r3, [r0, #0x60]
+0x081cc380: str      r3, [r0, #0x5c]
+0x081cc382: bx       lr

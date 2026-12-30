@@ -1,0 +1,23 @@
+# 0x0828662c stock size 54 insns 21 decoded_end 0x8286662 record_end 0x8286662
+# blocks: 0x828662c-0x8286650 0x8286650-0x8286662
+0x0828662c: push     {r0, r1, r2, r3, r4, r5, r6, lr} ; BLOCK
+0x0828662e: ldr      r4, [pc, #0x34]
+0x08286630: str      r1, [sp]
+0x08286632: and.w    r4, r4, r0, lsl #8
+0x08286636: orrs     r4, r1
+0x08286638: orr      r4, r4, #0x2c000000
+0x0828663c: strd     r2, r4, [sp, #4]
+0x08286640: mov      r5, r0
+0x08286642: mov      r6, r2
+0x08286644: mov      r3, r0
+0x08286646: ldr      r1, [pc, #0x20]
+0x08286648: ldr      r0, [pc, #0x20]
+0x0828664a: movs     r2, #4
+0x0828664c: bl       #0x81fc2e4
+0x08286650: ldr      r3, [pc, #0x1c] ; BLOCK
+0x08286652: mov      r2, r6
+0x08286654: mov      r1, r5
+0x08286656: mov      r0, r4
+0x08286658: add      sp, #0x10
+0x0828665a: pop.w    {r4, r5, r6, lr}
+0x0828665e: b.w      #0x8282cb4

@@ -1,0 +1,25 @@
+# 0x082864c4 stock size 54 insns 23 decoded_end 0x82864fa record_end 0x82864fa
+# blocks: 0x82864c4-0x82864fa
+0x082864c4: ldrb     r3, [r1] ; BLOCK
+0x082864c6: push     {r4, lr}
+0x082864c8: strb     r3, [r0]
+0x082864ca: ldrb     r3, [r1, #1]
+0x082864cc: strb     r3, [r0, #1]
+0x082864ce: ldrb     r3, [r1, #2]
+0x082864d0: tst.w    r3, #1
+0x082864d4: it       eq
+0x082864d6: ldrbeq   r4, [r1, #3]
+0x082864d8: lsr.w    r3, r3, #1
+0x082864dc: itete    eq
+0x082864de: orreq.w  r3, r3, r4, lsl #7
+0x082864e2: strhne   r3, [r0, #2]
+0x082864e4: strheq   r3, [r0, #2]
+0x082864e6: addne    r3, r1, #3
+0x082864e8: it       eq
+0x082864ea: addeq    r3, r1, #4
+0x082864ec: add      r2, r1
+0x082864ee: str      r3, [r0, #4]
+0x082864f0: ldrb     r3, [r2, #-0x1]
+0x082864f4: strb     r3, [r0, #8]
+0x082864f6: movs     r0, #0
+0x082864f8: pop      {r4, pc}

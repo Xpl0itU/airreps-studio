@@ -1,0 +1,20 @@
+# 0x0825b18a stock size 44 insns 18 decoded_end 0x825b1b6 record_end 0x825b1b6
+# blocks: 0x825b18a-0x825b194 0x825b194-0x825b19a 0x825b19a-0x825b1a0 0x825b1a0-0x825b1a4 0x825b1a4-0x825b1b0 0x825b1b0-0x825b1b4 0x825b1b4-0x825b1b6
+0x0825b18a: push     {r4, lr} ; BLOCK
+0x0825b18c: and      r4, r0, #0xf
+0x0825b190: lsrs     r0, r0, #4
+0x0825b192: beq      #0x825b1b0
+0x0825b194: subs     r1, r0, #2 ; BLOCK
+0x0825b196: it       ne
+0x0825b198: movne    r1, #1
+0x0825b19a: movs     r0, #0 ; BLOCK
+0x0825b19c: bl       #0x825a3ec
+0x0825b1a0: cmp      r4, #2 ; BLOCK
+0x0825b1a2: bhi      #0x825b1b4
+0x0825b1a4: mov      r1, r4 ; BLOCK
+0x0825b1a6: movs     r0, #0
+0x0825b1a8: pop.w    {r4, lr}
+0x0825b1ac: b.w      #0x825a3ac
+0x0825b1b0: movs     r1, #2 ; BLOCK
+0x0825b1b2: b        #0x825b19a
+0x0825b1b4: pop      {r4, pc} ; BLOCK

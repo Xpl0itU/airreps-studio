@@ -1,0 +1,37 @@
+# STOCK 0x081d1738 size=76 bytes=76 insns=36
+0x081d1738: mov        r2, r1
+0x081d173a: cmp        r0, #0xb
+0x081d173c: bhi        #0x81d1782
+0x081d173e: tbb        [pc, r0]
+0x081d1742: lsrs       r6, r0, #8
+0x081d1744: asrs       r5, r1, #4
+0x081d1746: asrs       r4, r2, #0x1c
+0x081d1748: movs       r0, #0x1a
+0x081d174a: movs       r0, #0x20
+0x081d174c: adds       r0, r4, #4
+0x081d174e: movs       r1, #1
+0x081d1750: movs       r0, #0
+0x081d1752: b.w        #0x81d1608
+0x081d1756: movs       r1, #1
+0x081d1758: mov        r0, r1
+0x081d175a: b          #0x81d1752
+0x081d175c: movs       r2, #1
+0x081d175e: mov        r1, r2
+0x081d1760: movs       r0, #2
+0x081d1762: b          #0x81d1752
+0x081d1764: movs       r1, #1
+0x081d1766: movs       r0, #3
+0x081d1768: b          #0x81d1752
+0x081d176a: movs       r1, #1
+0x081d176c: movs       r0, #4
+0x081d176e: b          #0x81d1752
+0x081d1770: movs       r1, #1
+0x081d1772: movs       r0, #5
+0x081d1774: b          #0x81d1752
+0x081d1776: movs       r1, #1
+0x081d1778: movs       r0, #6
+0x081d177a: b          #0x81d1752
+0x081d177c: movs       r1, #1
+0x081d177e: movs       r0, #0xb
+0x081d1780: b          #0x81d1752
+0x081d1782: bx         lr

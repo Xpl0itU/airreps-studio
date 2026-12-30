@@ -1,0 +1,19 @@
+# RUST src/rust/first_set_bit.rs rustc1.100.1 opt-level=s sym=first_set_bit bytes=44 insns=18
+0x08364062: push       {r7, lr}
+0x08364064: mov        r7, sp
+0x08364066: movs       r1, #0
+0x08364068: nop        
+0x0836406a: ldrb       r2, [r0]
+0x0836406c: cbnz       r2, #0x836407e
+0x0836406e: adds       r1, #1
+0x08364070: uxtb       r1, r1
+0x08364072: cmp        r1, #5
+0x08364074: add.w      r0, r0, #1
+0x08364078: bne        #0x836406a
+0x0836407a: movs       r0, #0xff
+0x0836407c: pop        {r7, pc}
+0x0836407e: rbit       r0, r2
+0x08364082: clz        r0, r0
+0x08364086: orr.w      r0, r0, r1, lsl #3
+0x0836408a: uxtb       r0, r0
+0x0836408c: pop        {r7, pc}

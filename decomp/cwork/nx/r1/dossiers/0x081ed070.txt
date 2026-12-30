@@ -1,0 +1,22 @@
+# 0x081ed070 stock size=42 census_conf=heuristic calls=['0x8309260'] caller_count=1
+BLOCKS 7: 0x81ed070-0x81ed080 0x81ed080-0x81ed088 0x81ed088-0x81ed08c 0x81ed08c-0x81ed090 0x81ed090-0x81ed092 0x81ed092-0x81ed096 0x81ed096-0x81ed09a
+ENTRY_LIVEIN_R4_R11_LINEARSCAN: none
+RAM_COPY_TRIPLES_COVERING: none
+0x081ed070: push     {r4, lr}
+0x081ed072: mov      r3, r0
+0x081ed074: mov      r4, r0
+0x081ed076: movs     r2, #1
+0x081ed078: ldr      r1, [pc, #0x20]
+0x081ed07a: ldr      r0, [pc, #0x24]
+0x081ed07c: bl       #0x8309260
+0x081ed080: and      r2, r4, #3
+0x081ed084: cmp      r2, #3
+0x081ed086: beq      #0x81ed092
+0x081ed088: lsls     r3, r4, #0x1f
+0x081ed08a: bmi      #0x81ed096
+0x081ed08c: and      r0, r4, #2
+0x081ed090: pop      {r4, pc}
+0x081ed092: mov      r0, r2
+0x081ed094: b        #0x81ed090
+0x081ed096: movs     r0, #1
+0x081ed098: b        #0x81ed090

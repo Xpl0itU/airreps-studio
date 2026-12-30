@@ -1,0 +1,28 @@
+# 0x08226c14 stock size=60 census_conf=heuristic calls=['0x8226b20', '0x8309260'] caller_count=1
+BLOCKS 3: 0x8226c14-0x8226c2a 0x8226c2a-0x8226c4c 0x8226c4c-0x8226c50
+ENTRY_LIVEIN_R4_R11_LINEARSCAN: none
+RAM_COPY_TRIPLES_COVERING: none
+0x08226c14: push     {r4, r5, r6, r7, lr}
+0x08226c16: mov      r7, r0
+0x08226c18: sub      sp, #0x64
+0x08226c1a: mov      r6, r1
+0x08226c1c: mov      r5, r2
+0x08226c1e: ldr      r1, [pc, #0x30]
+0x08226c20: ldr      r0, [pc, #0x30]
+0x08226c22: movs     r2, #0
+0x08226c24: mov      r4, r3
+0x08226c26: bl       #0x8309260
+0x08226c2a: movs     r3, #0x10
+0x08226c2c: str      r3, [sp, #4]
+0x08226c2e: movs     r3, #0
+0x08226c30: strb.w   r3, [sp, #8]
+0x08226c34: add      r1, sp, #4
+0x08226c36: ldr      r3, [sp, #0x78]
+0x08226c38: strb.w   r7, [sp, #9]
+0x08226c3c: mov.w    r0, #-1
+0x08226c40: strd     r6, r5, [sp, #0xc]
+0x08226c44: str      r4, [sp, #0x14]
+0x08226c46: str      r3, [sp, #0x18]
+0x08226c48: bl       #0x8226b20
+0x08226c4c: add      sp, #0x64
+0x08226c4e: pop      {r4, r5, r6, r7, pc}

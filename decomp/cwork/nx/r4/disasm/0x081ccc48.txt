@@ -1,0 +1,17 @@
+# 0x081ccc48 stock size 38 insns 15 decoded_end 0x81ccc6e record_end 0x81ccc6e
+# blocks: 0x81ccc48-0x81ccc50 0x81ccc50-0x81ccc58 0x81ccc58-0x81ccc66 0x81ccc66-0x81ccc68 0x81ccc68-0x81ccc6e
+0x081ccc48: cmp      r0, #0x15 ; BLOCK
+0x081ccc4a: push     {r4, lr}
+0x081ccc4c: mov      r4, r0
+0x081ccc4e: bhi      #0x81ccc68
+0x081ccc50: ldr      r3, [pc, #0x1c] ; BLOCK
+0x081ccc52: ldrb     r0, [r3, r0]
+0x081ccc54: bl       #0x81cc9d4
+0x081ccc58: ldr      r3, [pc, #0x18] ; BLOCK
+0x081ccc5a: ldr.w    r3, [r3, r4, lsl #2]
+0x081ccc5e: mov.w    r2, #0x8000
+0x081ccc62: str      r2, [r3, #8]
+0x081ccc64: movs     r0, #0
+0x081ccc66: pop      {r4, pc} ; BLOCK
+0x081ccc68: mvn      r0, #1 ; BLOCK
+0x081ccc6c: b        #0x81ccc66

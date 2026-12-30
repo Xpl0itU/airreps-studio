@@ -1,0 +1,33 @@
+
+ RUN  v3.2.7 /home/hatch/workspace/airreps/nx-s2-wt
+
+ ❯ emulator/settingsBackup.test.ts (5 tests | 1 failed) 99988ms
+   × Settings backup & restore — VirtualTbDevice > backup captures the device's seeded name, DSP NVKEYs, settings and saved PEQ slot 97724ms
+     → Test timed out in 60000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   ✓ Settings backup & restore — VirtualTbDevice > restore round-trip: mutated name, PEQ slot, chime volume and case chime return to the backup state  1783ms
+   ✓ Settings backup & restore — VirtualTbDevice > guard: an ab1562 backup's PEQ slots are skipped on the ab157x device — zero write frames 189ms
+   ✓ Settings backup & restore — VirtualTbDevice > guard: a backup for a different device identity is rejected at parse, before any device traffic 1ms
+   ✓ Settings backup & restore — VirtualTbDevice > guard: a factory-name backup never overwrites the device identity, while real settings still restore 289ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  emulator/settingsBackup.test.ts > Settings backup & restore — VirtualTbDevice > backup captures the device's seeded name, DSP NVKEYs, settings and saved PEQ slot
+Error: Test timed out in 60000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ emulator/settingsBackup.test.ts:136:3
+    134| 
+    135| describe("Settings backup & restore — VirtualTbDevice", () => {
+    136|   it("backup captures the device's seeded name, DSP NVKEYs, settings a…
+       |   ^
+    137|     const { race, yfy, peq } = setup();
+    138|     const { info, settings } = await yfy.handshakeAndRead();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  13:00:12
+   Duration  120.40s (transform 28.41s, setup 13.18s, collect 3.34s, tests 99.99s, environment 1ms, prepare 969ms)
+

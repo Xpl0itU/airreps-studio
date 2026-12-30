@@ -1,0 +1,20 @@
+# 0x08294ecc stock size 42 insns 18 decoded_end 0x8294ef6 record_end 0x8294ef6
+# blocks: 0x8294ecc-0x8294ed8 0x8294ed8-0x8294eda 0x8294eda-0x8294ee2 0x8294ee2-0x8294eee 0x8294eee-0x8294ef2 0x8294ef2-0x8294ef6
+0x08294ecc: push     {r4, lr} ; BLOCK
+0x08294ece: mov      r1, r0
+0x08294ed0: ldr      r2, [pc, #0x24]
+0x08294ed2: movs     r0, #0
+0x08294ed4: bl       #0x8285974
+0x08294ed8: cbz      r0, #0x8294ef2 ; BLOCK
+0x08294eda: movs     r3, #9 ; BLOCK
+0x08294edc: movs     r4, #1
+0x08294ede: smlabb   r4, r3, r0, r4
+0x08294ee2: ldr      r1, [pc, #0x18] ; BLOCK
+0x08294ee4: ldr      r0, [pc, #0x18]
+0x08294ee6: mov      r3, r4
+0x08294ee8: movs     r2, #1
+0x08294eea: bl       #0x81fc2e4
+0x08294eee: mov      r0, r4 ; BLOCK
+0x08294ef0: pop      {r4, pc}
+0x08294ef2: mov      r4, r0 ; BLOCK
+0x08294ef4: b        #0x8294ee2
