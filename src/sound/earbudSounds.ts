@@ -276,14 +276,16 @@ export const readHuilianSaved = async (
 
 export function readHuilianEq(s: HuilianSession, again = false): Promise<void> {
   return inTurn(s.hl, async () => {
-    if (earbudState(s).huilian && !again) return;
+    const { huilian: before } = earbudState(s);
+    if (before && !again) return;
     setEarbudState(s, { huilian: "reading", refused: 0, styleBefore: null });
     const first = await s.hl.readCustomEqCapabilities();
     const presets = await s.hl.readEqPresets();
     const caps = first ?? (await s.hl.readCustomEqCapabilities());
     const custom = huilianCustomEqSupport(caps) === "supported";
     const stored = custom ? await readHuilianSaved(s, caps) : { saved: null, preGainDb: 0, layout: null };
-    const levelDb = stored.saved && stored.preGainDb;
+    // The file says what is stored. What plays after a curve was sent can be another level.
+    const levelDb = before && before !== "reading" ? before.levelDb : stored.saved && stored.preGainDb;
     setEarbudState(s, { huilian: { caps, presets, ...stored, levelDb, maker: makers.get(s.hl) } });
   });
 }

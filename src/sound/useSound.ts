@@ -69,7 +69,7 @@ export function reachOf(s: Session | null, state: EarbudState): Reach {
   }
 }
 
-/** The maker's sound on Huilian earbuds arrives a moment after the rest, and the curve is added to it. */
+/** The maker's sound on Huilian earbuds arrives a moment after the rest. */
 const ownPending = ({ huilian }: EarbudState) =>
   huilian !== null && huilian !== "reading" && huilian.layout !== null && huilian.maker === undefined;
 
@@ -141,6 +141,9 @@ export function useSound() {
   // The owner is listening to this curve, so later changes follow by themselves.
   const following = state.follow && heard !== null && heard.sig === state.live?.curve.sig;
 
+  /** A curve taken now would leave out the sound it is meant to be added to. */
+  const waiting = reach === "one" && draft.onTop && ownPending(state);
+
   const where = ((): CurveState => {
     if (reach === "styles") return "browser";
     if (playing && state.original) return "original";
@@ -148,7 +151,7 @@ export function useSound() {
     if (found === "offline") return found;
     // The change is on its way.
     if (following && (drawing || found === "draft")) return "trying";
-    if (reach === "one" && draft.onTop && ownPending(state)) return "checking";
+    if (waiting) return "checking";
     return drawing && ON_EARBUDS.includes(found) ? "checking" : found;
   })();
 
@@ -381,6 +384,8 @@ export function useSound() {
     /** Huilian earbuds that did not say whether they have an equalizer. */
     curveUnclear: session?.chipset === "huilian" && !!state.huilian && state.huilian !== "reading" && state.huilian.caps === null,
     where,
+    /** Trying and saving have to wait a moment, for the maker's sound. */
+    waiting,
     /** The earbuds play the curve on the page, or are about to. */
     onEarbuds: ON_EARBUDS.includes(where),
     sounds,

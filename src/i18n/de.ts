@@ -3840,7 +3840,7 @@ export const DE: Dictionary = {
     "Ein kleiner Unterschied zwischen links und rechts ist normal. Der Akkuverlauf zeigt, wie schnell jede Seite wirklich leer wird. Nutz die Kopfhörer eine Weile, während Studio verbunden ist, und schau dann da nach.",
   "help.p.hiss": "Ich höre Rauschen",
   "help.p.hissA":
-    "Rauschen kommt oft von der Transparenz. Öffne bei TigerBuilder-Kopfhörern „Bedienung“, geh zu „Feineinstellung“ und stell „Transparenz“ um 2 bis 4 dB herunter. Hörst du es in einem stillen Raum auch mit ausgeschalteter Geräuschkontrolle? Dann kommt es sehr wahrscheinlich von den Kopfhörern selbst, und eine andere Firmware ändert daran nichts.",
+    "Rauschen kommt oft von der Transparenz. Öffne bei TigerBuilder-Kopfhörern „Bedienung“, geh zu „Feineinstellung“ und stell „Transparenz“ um 2 bis 4 dB herunter. Hörst du es in einem stillen Raum auch mit ausgeschalteter Geräuschkontrolle? Dann kommt es sehr wahrscheinlich von den Kopfhörern selbst, und eine andere Firmware ändert daran wohl nichts.",
   "help.p.update": "Ein Update brach ab oder ging schief",
   "help.p.updateA":
     "Verbinde neu und starte dasselbe Update noch mal. Bei TigerBuilder- und HR-Kopfhörern macht Studio da weiter, wo es aufgehört hat. Bei Huilian-Kopfhörern lass den, der gerade aktualisiert wurde, außerhalb des Case, bis sein Update fertig ist.",

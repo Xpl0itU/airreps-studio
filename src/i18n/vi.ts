@@ -3776,7 +3776,7 @@ export const VI: Dictionary = {
     "Hai bên trái và phải chênh nhau một chút là bình thường. Lịch sử pin cho biết mỗi bên thực sự hao pin nhanh đến mức nào. Dùng tai nghe một thời gian trong khi vẫn kết nối với Studio, rồi xem ở đó.",
   "help.p.hiss": "Tôi nghe thấy tiếng xì",
   "help.p.hissA":
-    "Tiếng xì thường là do chế độ Xuyên âm. Trên tai nghe TigerBuilder, mở “Điều khiển”, đến “Mức tinh chỉnh” và giảm “Xuyên âm” đi 2 đến 4 dB. Trong phòng yên tĩnh, vẫn nghe thấy khi đã tắt kiểm soát tiếng ồn? Vậy rất có thể nó đến từ chính tai nghe, và phiên bản firmware khác cũng không thay đổi được.",
+    "Tiếng xì thường là do chế độ Xuyên âm. Trên tai nghe TigerBuilder, mở “Điều khiển”, đến “Mức tinh chỉnh” và giảm “Xuyên âm” đi 2 đến 4 dB. Trong phòng yên tĩnh, vẫn nghe thấy khi đã tắt kiểm soát tiếng ồn? Vậy rất có thể nó đến từ chính tai nghe, và phiên bản firmware khác có lẽ cũng không thay đổi được.",
   "help.p.update": "Quá trình cập nhật bị dừng hoặc thất bại",
   "help.p.updateA":
     "Kết nối lại rồi bắt đầu lại đúng bản cập nhật đó. Với tai nghe TigerBuilder và HR, Studio tiếp tục từ chỗ đã dừng. Với tai nghe Huilian, hãy để bên tai nghe đang cập nhật dở ở ngoài hộp sạc cho đến khi bên đó cập nhật xong.",

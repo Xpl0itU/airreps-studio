@@ -1057,6 +1057,7 @@ export function Select<T extends string | number>({
   label,
   className,
   id,
+  required,
   invalid,
   describedBy,
 }: {
@@ -1068,6 +1069,7 @@ export function Select<T extends string | number>({
   label: string;
   className?: string;
   id?: string;
+  required?: boolean;
   invalid?: boolean;
   /** Id of the text that explains the choice, or what is missing. */
   describedBy?: string;
@@ -1081,6 +1083,7 @@ export function Select<T extends string | number>({
         aria-label={label}
         aria-busy={pending || undefined}
         aria-disabled={pending || undefined}
+        aria-required={required || undefined}
         aria-invalid={invalid || undefined}
         aria-describedby={describedBy}
         className="input select pe-9"

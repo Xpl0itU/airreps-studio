@@ -3892,7 +3892,7 @@ export const IT: Dictionary = {
     "Una piccola differenza tra sinistro e destro è normale. La cronologia della batteria mostra quanto in fretta si scarica davvero ogni lato. Usa gli auricolari per un po’ con Studio connesso, poi guarda lì.",
   "help.p.hiss": "Sento un fruscio",
   "help.p.hissA":
-    "Il fruscio viene spesso dalla modalità Trasparenza. Con gli auricolari TigerBuilder, apri “Comandi”, vai a “Regolazione fine” e abbassa “Trasparenza” di 2-4 dB. Lo senti in una stanza silenziosa anche con il controllo del rumore disattivato? Allora molto probabilmente viene dagli auricolari stessi, e un’altra versione del firmware non cambia nulla.",
+    "Il fruscio viene spesso dalla modalità Trasparenza. Con gli auricolari TigerBuilder, apri “Comandi”, vai a “Regolazione fine” e abbassa “Trasparenza” di 2-4 dB. Lo senti in una stanza silenziosa anche con il controllo del rumore disattivato? Allora molto probabilmente viene dagli auricolari stessi, e un’altra versione del firmware probabilmente non cambia nulla.",
   "help.p.update": "Un aggiornamento si è interrotto o non è riuscito",
   "help.p.updateA":
     "Riconnetti gli auricolari e fai ripartire lo stesso aggiornamento. Con gli auricolari TigerBuilder e HR, Studio riprende da dove si era fermato. Con gli auricolari Huilian, tieni fuori dalla custodia l’auricolare che stavi aggiornando finché il suo aggiornamento non è completo.",

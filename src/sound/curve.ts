@@ -37,7 +37,7 @@ export interface DrawnCurve extends SendableCurve {
 }
 
 /** The lowest level Huilian earbuds take for a curve. */
-const LOWEST_LEVEL_DB = -12;
+export const LOWEST_LEVEL_DB = -12;
 
 /**
  * The maker's sound that changes are added to: the one used last on this pair, else the first.

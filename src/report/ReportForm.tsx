@@ -329,6 +329,7 @@ export function ReportForm({
                   label={t("reports2.model.label")}
                   value={model}
                   disabled={sending}
+                  required={needModel}
                   invalid={missing.model}
                   describedBy={missing.model ? "report-model-missing" : undefined}
                   options={[

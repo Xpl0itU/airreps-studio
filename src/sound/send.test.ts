@@ -659,6 +659,8 @@ describe("Huilian earbuds with the maker's sound underneath", () => {
     await setHuilianLevel(session, -1);
     await tryCurve(session, named(session, vocal));
     expect(buds.level).toBe(-1);
+    // The earbuds came from a style of the maker, so nobody knows how loud they play.
+    expect(buds.sent).toEqual(["level", "gains", "level"]);
     buds.sent.length = 0;
     await tryCurve(session, onOriginal(session, deep));
     expect(buds.level).toBeLessThan(-5);
@@ -671,6 +673,27 @@ describe("Huilian earbuds with the maker's sound underneath", () => {
     buds.sent.length = 0;
     await tryCurve(session, named(session, deep));
     expect(buds.sent).toEqual(["gains"]);
+
+    // A curve they gave no answer to can have changed the level, and what is stored doesn't tell.
+    const send = session.hl.applyCustomEqGains;
+    session.hl.applyCustomEqGains = async () => {
+      throw new Error("Timeout waiting for Huilian response 0xa3");
+    };
+    expect(await tryCurve(session, onOriginal(session, deep))).toBe(false);
+    session.hl.applyCustomEqGains = send;
+    await readHuilianEq(session, true);
+    buds.sent.length = 0;
+    await tryCurve(session, onOriginal(session, deep));
+    expect(buds.sent).toEqual(["level", "gains", "level"]);
+  });
+
+  it("sends the level of a curve again when saving it left another one there", async () => {
+    const { session, buds } = await start(new Listening());
+    await tryCurve(session, named(session, vocal));
+    session.hl.writeCustomEqFile = async () => 1;
+    expect(await saveHuilian(session, onOriginal(session, deep))).toBe(false);
+    await tryCurve(session, onOriginal(session, deep));
+    expect(buds.level).toBeCloseTo(onOriginal(session, deep).curve.preGainDb!);
   });
 
   it("holds the original as loud as the curve, and brings the curve back at its own level", async () => {
