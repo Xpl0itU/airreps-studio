@@ -1,0 +1,8 @@
+# C cwork/mj/csrc/fn_0828ca60.c gcc13@-Os sym=fn_0828ca60 bytes=8 insns=4
+0x0828ca60: ldr        r0, [pc, #0]
+0x0828ca62: bx         lr
+0x0828ca64: ble        #0x828c99c
+0x0828ca66: lsrs       r2, r6, #0x20
+
+# NOTE: bytes at +4..+7 are the literal pool (0x0832DD9A), not instructions;
+# executed C path = ldr r0,[pc,#0] + bx lr = 2 insns.

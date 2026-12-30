@@ -1,0 +1,24 @@
+# RUST src/rust/table_find_word_entry__082131d4.rs rustc1.100.1 opt-level=s sym=table_find_word_entry__082131d4 bytes=62 insns=23
+0x082131d4: push       {r4, r6, r7, lr}
+0x082131d6: add        r7, sp, #8
+0x082131d8: movw       r4, #0x3018
+0x082131dc: movs       r3, #0
+0x082131de: movt       r4, #0x1423
+0x082131e2: nop        
+0x082131e4: ldr        r1, [r4, #0x10]
+0x082131e6: cmp        r1, r0
+0x082131e8: beq        #0x82131f8
+0x082131ea: adds       r3, #1
+0x082131ec: cmp        r3, #4
+0x082131ee: add.w      r4, r4, #0x18
+0x082131f2: bne        #0x82131e4
+0x082131f4: mov        r4, r0
+0x082131f6: b          #0x821320e
+0x082131f8: movw       r0, #0x9484
+0x082131fc: movw       r1, #0x62f0
+0x08213200: movt       r0, #0x833
+0x08213204: movt       r1, #0x607
+0x08213208: movs       r2, #2
+0x0821320a: bl         #0x821320a
+0x0821320e: mov        r0, r4
+0x08213210: pop        {r4, r6, r7, pc}

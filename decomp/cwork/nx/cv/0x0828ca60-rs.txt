@@ -1,0 +1,6 @@
+# RUST src/rust/fn_0828ca60.rs rustc1.100.1 opt-level=s sym=fn_0828ca60 bytes=14 insns=5
+0x0828ca60: push       {r7, lr}
+0x0828ca62: mov        r7, sp
+0x0828ca64: movw       r0, #0xdd9a
+0x0828ca68: movt       r0, #0x832
+0x0828ca6c: pop        {r7, pc}

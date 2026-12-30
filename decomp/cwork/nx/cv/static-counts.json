@@ -1,0 +1,42 @@
+{
+ "0x081d1738": {
+  "stock_bytes": 76,
+  "stock_insns_decoded": 36,
+  "c_bytes": 2,
+  "c_insns": 1,
+  "rs_bytes": 6,
+  "rs_insns": 3
+ },
+ "0x082131d4": {
+  "stock_bytes": 62,
+  "stock_insns_decoded": 26,
+  "c_bytes": 80,
+  "c_insns": 38,
+  "rs_bytes": 62,
+  "rs_insns": 23
+ },
+ "0x0828ca60": {
+  "stock_bytes": 3120,
+  "stock_insns_decoded": 80,
+  "c_bytes": 8,
+  "c_insns": 4,
+  "rs_bytes": 14,
+  "rs_insns": 5
+ },
+ "0x08294d14": {
+  "stock_bytes": 976,
+  "stock_insns_decoded": 37,
+  "c_bytes": 8,
+  "c_insns": 4,
+  "rs_bytes": 14,
+  "rs_insns": 5
+ },
+ "0x08364062": {
+  "stock_bytes": 50,
+  "stock_insns_decoded": 22,
+  "c_bytes": 56,
+  "c_insns": 25,
+  "rs_bytes": 44,
+  "rs_insns": 18
+ }
+}

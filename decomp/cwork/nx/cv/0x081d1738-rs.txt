@@ -1,0 +1,4 @@
+# RUST src/rust/return_first_arg__081d1738.rs rustc1.100.1 opt-level=s sym=return_first_arg__081d1738 bytes=6 insns=3
+0x081d1738: push       {r7, lr}
+0x081d173a: mov        r7, sp
+0x081d173c: pop        {r7, pc}

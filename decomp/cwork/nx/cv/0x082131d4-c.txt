@@ -1,0 +1,39 @@
+# C cwork/mj/csrc/table_find_word_entry__082131d4.c gcc13@-Os sym=table_find_word_entry__082131d4 bytes=80 insns=38
+0x082131d4: ldr        r3, [pc, #0x3c]
+0x082131d6: ldr        r2, [r3, #0x28]
+0x082131d8: cmp        r0, r2
+0x082131da: push       {r4, lr}
+0x082131dc: beq        #0x8213208
+0x082131de: ldr        r2, [r3, #0x40]
+0x082131e0: cmp        r0, r2
+0x082131e2: beq        #0x821320c
+0x082131e4: ldr        r2, [r3, #0x58]
+0x082131e6: cmp        r0, r2
+0x082131e8: beq        #0x8213210
+0x082131ea: ldr        r3, [r3, #0x70]
+0x082131ec: cmp        r0, r3
+0x082131ee: bne        #0x8213206
+0x082131f0: movs       r4, #3
+0x082131f2: mov        r3, r4
+0x082131f4: ldr        r1, [pc, #0x20]
+0x082131f6: ldr        r0, [pc, #0x24]
+0x082131f8: movs       r2, #2
+0x082131fa: bl         #0x82131fa
+0x082131fe: ldr        r0, [pc, #0x20]
+0x08213200: movs       r3, #0x18
+0x08213202: mla        r0, r3, r4, r0
+0x08213206: pop        {r4, pc}
+0x08213208: movs       r4, #0
+0x0821320a: b          #0x82131f2
+0x0821320c: movs       r4, #1
+0x0821320e: b          #0x82131f2
+0x08213210: movs       r4, #2
+0x08213212: b          #0x82131f2
+0x08213214: adds       r0, #0
+0x08213216: asrs       r3, r4, #0x10
+0x08213218: str        r0, [r6, #0x2c]
+0x0821321a: lsls       r7, r0, #0x18
+0x0821321c: str        r4, [sp, #0x210]
+0x0821321e: lsrs       r3, r6, #0x20
+0x08213220: adds       r0, #0x18
+0x08213222: asrs       r3, r4, #0x10
