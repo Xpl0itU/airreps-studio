@@ -1,0 +1,37 @@
+{
+ "tool": "oa_fn_diff",
+ "results": [
+  {
+   "address": "0x0829b89c",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 46,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0829b89c.c",
+    "rs_src": "src/rust/build_and_send_message__0829b89c.rs",
+    "rs_symbol": "build_and_send_message__0829b89c"
+   },
+   "comparable_total": 89,
+   "verdict": "IDENTICAL",
+   "secs": 99.1,
+   "cave": "0x83279b4",
+   "tool": "oa_fn_diff (fn_diff_test, Rust leg relocated)"
+  }
+ ]
+}

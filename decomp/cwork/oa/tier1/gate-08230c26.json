@@ -1,0 +1,16 @@
+{
+ "address": "0x08230c26",
+ "cave": "0x83406d9",
+ "verdict": "FAIL",
+ "formed_verdict": "FAIL",
+ "byte_identical": false,
+ "comparable": 1,
+ "failures": 6,
+ "fail_detail": "case arg1=0x1: memory writes differ (['scratch'])",
+ "blocks_total": 4,
+ "blocks_covered": 3,
+ "cand_blob_bytes": 73,
+ "orig_bytes": 54,
+ "secs": 26.0,
+ "secs_adjudicate": 23.6
+}

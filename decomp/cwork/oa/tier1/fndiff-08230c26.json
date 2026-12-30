@@ -1,0 +1,147 @@
+{
+ "tool": "oa_fn_diff",
+ "results": [
+  {
+   "address": "0x08230c26",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 7,
+     "divergent": 6,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 68,
+     "comparable": 13,
+     "divergent": 12,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 54,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_08230c26.c",
+    "rs_src": "src/rust/bytes_to_hex_ascii__08230c26.rs",
+    "rs_symbol": "bytes_to_hex_ascii__08230c26"
+   },
+   "comparable_total": 20,
+   "verdict": "DIVERGENT",
+   "divergent_cases": [
+    {
+     "corpus": "a",
+     "case": "arg1=0x1",
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "memory writes differ (['scratch'])"
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x10",
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "memory writes differ (['scratch'])"
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x2",
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "memory writes differ (['scratch'])"
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x3",
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "memory writes differ (['scratch'])"
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x5",
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "memory writes differ (['scratch'])"
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x8",
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "memory writes differ (['scratch'])"
+    },
+    {
+     "corpus": "b",
+     "case": "b-arg1-1",
+     "reg": [
+      1,
+      1
+     ],
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "memory writes differ (['scratch'])"
+    },
+    {
+     "corpus": "b",
+     "case": "b-arg1-2",
+     "reg": [
+      1,
+      1
+     ],
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "memory writes differ (['scratch'])"
+    },
+    {
+     "corpus": "b",
+     "case": "b-arg1-3",
+     "reg": [
+      1,
+      1
+     ],
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "memory writes differ (['scratch'])"
+    },
+    {
+     "corpus": "b",
+     "case": "b-arg1-5",
+     "reg": [
+      1,
+      1
+     ],
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "memory writes differ (['scratch'])"
+    }
+   ],
+   "secs": 227.8,
+   "cave": "0x83406d9",
+   "tool": "oa_fn_diff (fn_diff_test, Rust leg relocated)"
+  }
+ ]
+}

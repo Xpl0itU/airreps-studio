@@ -1,0 +1,16 @@
+{
+ "address": "0x081ec024",
+ "cave": "0x8341f15",
+ "verdict": "FAIL",
+ "formed_verdict": "FAIL",
+ "byte_identical": false,
+ "comparable": 0,
+ "failures": 29,
+ "fail_detail": "case all-zero: r0 differs",
+ "blocks_total": 8,
+ "blocks_covered": 0,
+ "cand_blob_bytes": 67,
+ "orig_bytes": 42,
+ "secs": 18.4,
+ "secs_adjudicate": 15.3
+}

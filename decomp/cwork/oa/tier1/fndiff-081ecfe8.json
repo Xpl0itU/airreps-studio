@@ -1,0 +1,37 @@
+{
+ "tool": "oa_fn_diff",
+ "results": [
+  {
+   "address": "0x081ecfe8",
+   "corpora": {
+    "a": {
+     "cases": 29,
+     "comparable": 29,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   },
+   "record": {
+    "size": 42,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081ecfe8.c",
+    "rs_src": "src/rust/checked_decrement_word__081ecfe8.rs",
+    "rs_symbol": "checked_decrement_word__081ecfe8"
+   },
+   "comparable_total": 91,
+   "verdict": "IDENTICAL",
+   "secs": 107.0,
+   "cave": "0x8326512",
+   "tool": "oa_fn_diff (fn_diff_test, Rust leg relocated)"
+  }
+ ]
+}

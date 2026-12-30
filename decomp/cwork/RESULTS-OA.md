@@ -385,3 +385,229 @@ present in the stock boot itself; the pilot adds none.
   set) and the Tier 2 beyond-segment probe remain to run;
   any candidate from them reaches a future build only
   through Task NX's validation legs.
+
+## Phase 1 Tier 1 — the full 61-record in-segment set
+
+The packing file governs: `oa/oa-packing-sf.json` assigns
+each of the 61 records its cave (best-fit splits 32 cave
+runs between two or more records; a record's cave_len is
+its allocation extent inside the run). Every record was
+re-gated relocated at its packing cave and fn_diff-tested
+relocated, same standards as the pilot (exact-hold AND
+fn_diff IDENTICAL). **47 of 61 records RESCUED.** The
+Tier-1 candidate segment (below) carries those 47; the
+14 OUT records are recorded with their evidence, never
+forced. Artefacts: `decomp/cwork/oa/tier1/`
+(`tier1-manifest.json`, `verdicts.json`, per-record
+`gate-*.json` / `fndiff-*.json`, `oa-rescue-tier1.json`,
+`segment-tier1.bin`, `report-tier1.json`,
+`segment-legs.json`, `boot-compare.json`, build logs).
+
+Two corrections to the pilot-era assumptions, measured
+this run:
+
+- The pilot's 9 records are **not** all in the Tier-1
+  set: 0x082a13e4 (need 132 B) is not among the 61
+  (packing maximum need is 86 B). 8 pilot verdicts carry
+  at identical packing caves; **53 records were gated
+  new**, not 52.
+- The standing segment build for this worktree is the
+  C-only build (`--baseline custom`, **no** `--rust-ports`):
+  the pilot's `report-off.json` carries no `rust_ports`
+  block and no `source-rust` provenance, and a
+  `--rust-ports` build fails at link on this tree
+  (multiple definition of `leaf_sub_ldr_str_ldr__081cd3d0`
+  and `aws_mce_partner_state_query__08295d64` between the
+  app-cluster objects and the Rust objects — the pilot's
+  own `build-on.log` records the same failed attempt).
+  Tier 1 therefore builds flag-off and `--oa-rescue`
+  exactly as the pilot did, without `--rust-ports`.
+
+### The odd-cave mechanism (12 gate/fn_diff failures + 2 assembly failures)
+
+All 14 OUT records sit at **odd cave addresses**; the 47
+even-cave records all passed every leg. The packing was
+computed at 2-byte alignment, so 14 of the 61 caves are
+odd. At an odd link base the relocated candidate comes
+back one byte larger and shifted (0x082de130: 67 B at
+0x83240f3 vs 66 B at an even base), and execution
+diverges — typically `r0 differs` on every gate case and
+fn_diff DIVERGENT across both corpora. Diagnostic
+(`diag-082de130-even-cave.json`): the same port gated at
+0x83240f4 (the same cave run, +1) exact-holds (29/0,
+blocks 1/1, C-semantic). The ports are sound; the
+relocation primitive's link/extract geometry assumes an
+even base. The 12 records whose ports reach the shifted
+bytes fail both legs and are OUT. Two odd-cave records
+(0x0833e464, 0x081f7560) passed both legs at their odd
+caves but fail the **assembly** leg: their placed .text
+is 67 B against a 66 B packing allocation, and
+arm-none-eabi-ld refuses the link (section overlap with
+the following residue chunk). They are OUT on that leg.
+Net: an odd packing cave is unusable by this route as
+packed — a packing-side fix (assign odd caves at +1, or
+restrict caves to even addresses) is future work, not
+applied here, because the packing file governs Tier 1.
+
+### Per-record ledger (61)
+
+| entry | class | cave | baseline comp/fail, blocks, tier | relocated gate comp/fail, blocks, tier | cand B / stock B | fn_diff comparable, verdict | verdict |
+|---|---|---|---|---|---|---|---|
+| 0x082aeb40 | build audit (rodata-only) | 0x8310430 | 80/0, 9/9, C-semantic | 80/0, 9/9, C-semantic | 41 / 50 | 210, IDENTICAL | RESCUED (pilot verdict carried) |
+| 0x082abfb8 | guard-A displacement | 0x8335c70 | 35/0, 3/3, C-semantic | 35/0, 3/3, C-semantic | 48 / 44 | 97, IDENTICAL | RESCUED (pilot verdict carried) |
+| 0x082b8484 | contained-entry guard | 0x8341e98 | 29/0, 3/3, C-semantic | 29/0, 3/3, C-semantic | 48 / 42 | 92, IDENTICAL | RESCUED (pilot verdict carried) |
+| 0x082cc010 | contained-entry guard | 0x83276e0 | 22/0, 3/3, C-semantic | 22/0, 3/3, C-semantic | 50 / 40 | 91, IDENTICAL | RESCUED (pilot verdict carried) |
+| 0x0821a27a | contained-entry guard | 0x8327b84 | 28/0, 9/9, C-semantic | 28/0, 9/9, C-semantic | 52 / 48 | 108, IDENTICAL | RESCUED (pilot verdict carried) |
+| 0x082b7c4c | contained-entry guard | 0x8327bc6 | 28/0, 4/4, C-semantic | 28/0, 4/4, C-semantic | 52 / 42 | 96, IDENTICAL | RESCUED (pilot verdict carried) |
+| 0x082e8c66 | contained-entry guard | 0x8327c4a | 7/0, 4/4, C-semantic | 7/0, 4/4, C-semantic | 52 / 40 | 21, IDENTICAL | RESCUED |
+| 0x0834a2cc | contained-entry guard | 0x8327c8c | 28/0, 4/4, C-semantic | 28/0, 4/4, C-semantic | 54 / 46 | 90, IDENTICAL | RESCUED |
+| 0x082124a4 | contained-entry guard | 0x8328340 | 35/0, 10/10, C-semantic | 35/0, 10/10, C-semantic | 56 / 48 | 97, IDENTICAL | RESCUED |
+| 0x0821283c | contained-entry guard | 0x8327930 | 103/0, 5/5, C-semantic | 103/0, 5/5, C-semantic | 58 / 48 | 233, IDENTICAL | RESCUED |
+| 0x0821e0c0 | guard-A displacement | 0x8327972 | 103/0, 1/1, C-semantic | 103/0, 1/1, C-semantic | 60 / 40 | 233, IDENTICAL | RESCUED (pilot verdict carried) |
+| 0x0829b89c | contained-entry guard | 0x83279b4 | 28/0, 3/3, C-semantic | 28/0, 3/3, C-semantic | 60 / 46 | 89, IDENTICAL | RESCUED |
+| 0x082b4a98 | contained-entry guard | 0x8327d50 | 29/0, 3/3, C-semantic | 29/0, 3/3, C-semantic | 60 / 56 | 92, IDENTICAL | RESCUED |
+| 0x081ecfe8 | contained-entry guard | 0x8326512 | 29/0, 11/11, C-semantic | 29/0, 11/11, C-semantic | 62 / 42 | 91, IDENTICAL | RESCUED |
+| 0x08202fd0 | guard-A displacement | 0x8326554 | 103/0, 4/4, C-semantic | 103/0, 4/4, C-semantic | 62 / 44 | 233, IDENTICAL | RESCUED (pilot verdict carried) |
+| 0x0834b6d0 | contained-entry guard | 0x8326596 | 35/0, 1/1, C-semantic | 35/0, 1/1, C-semantic | 62 / 42 | 97, IDENTICAL | RESCUED |
+| 0x081ec024 | contained-entry guard | 0x8341f15 | 35/0, 8/8, C-semantic | 0/29, 0/8, FAIL | 67 / 42 | 92, DIVERGENT | OUT (odd cave: gate FAIL + fn_diff DIVERGENT) |
+| 0x0820ecd4 | contained-entry guard | 0x8323df6 | 80/0, 3/3, C-semantic | 80/0, 3/3, C-semantic | 64 / 42 | 210, IDENTICAL | RESCUED |
+| 0x08298d18 | contained-entry guard | 0x8323f4a | 18/0, 3/3, C-semantic | 18/0, 3/3, C-semantic | 64 / 44 | 54, IDENTICAL | RESCUED |
+| 0x082a0c48 | contained-entry guard | 0x8366c83 | 28/0, 1/1, C-semantic | 0/28, 0/1, FAIL | 65 / 50 | 90, DIVERGENT | OUT (odd cave: gate FAIL + fn_diff DIVERGENT) |
+| 0x08240064 | contained-entry guard | 0x8340a70 | 103/0, 3/3, C-semantic | 103/0, 3/3, C-semantic | 66 / 42 | 233, IDENTICAL | RESCUED |
+| 0x082d49f8 | guard-A displacement | 0x8340ab2 | 21/0, 1/1, C-semantic | 21/0, 1/1, C-semantic | 66 / 56 | 82, IDENTICAL | RESCUED |
+| 0x082de130 | contained-entry guard | 0x83240f3 | 29/0, 1/1, C-semantic | 0/29, 0/1, FAIL | 67 / 52 | 91, DIVERGENT | OUT (odd cave: gate FAIL + fn_diff DIVERGENT) |
+| 0x0833e464 | contained-entry guard | 0x8324135 | 36/0, 5/5, C-semantic | 36/0, 5/5, C-semantic | 67 / 44 | 104, IDENTICAL | OUT (assembly leg: section overrun, see text above) |
+| 0x081ddc9c | contained-entry guard | 0x832641e | 35/0, 5/5, C-semantic | 35/0, 5/5, C-semantic | 68 / 50 | 97, IDENTICAL | RESCUED |
+| 0x0820ebcc | contained-entry guard | 0x8326462 | 87/0, 5/5, C-semantic | 87/0, 5/5, C-semantic | 68 / 42 | 223, IDENTICAL | RESCUED |
+| 0x08294340 | contained-entry guard | 0x83264a6 | 79/0, 1/1, C-semantic | 79/0, 1/1, C-semantic | 68 / 40 | 205, IDENTICAL | RESCUED |
+| 0x0829bda2 | contained-entry guard | 0x8340651 | 21/0, 1/1, C-semantic | 0/21, 0/1, FAIL | 69 / 64 | 82, DIVERGENT | OUT (odd cave: gate FAIL + fn_diff DIVERGENT) |
+| 0x08359d14 | contained-entry guard | 0x8340695 | 35/0, 1/1, C-semantic | 1/34, 1/1, FAIL | 69 / 40 | 97, DIVERGENT | OUT (odd cave: gate FAIL + fn_diff DIVERGENT) |
+| 0x08230c26 | contained-entry guard | 0x83406d9 | 7/0, 4/4, C-semantic | 1/6, 3/4, FAIL | 73 / 54 | 20, DIVERGENT | OUT (odd cave: gate FAIL + fn_diff DIVERGENT) |
+| 0x08281f64 | contained-entry guard | 0x8322c96 | 21/0, 1/1, C-semantic | 21/0, 1/1, C-semantic | 70 / 44 | 81, IDENTICAL | RESCUED |
+| 0x082b3e56 | contained-entry guard | 0x8322cdc | 21/0, 1/1, C-semantic | 21/0, 1/1, C-semantic | 70 / 60 | 82, IDENTICAL | RESCUED |
+| 0x082091d8 | contained-entry guard | 0x8322d22 | 80/0, 3/3, C-semantic | 80/0, 3/3, C-semantic | 72 / 40 | 210, IDENTICAL | RESCUED |
+| 0x0823f23c | contained-entry guard | 0x8325c78 | 7/0, 4/4, C-semantic | 7/0, 4/4, C-semantic | 72 / 40 | 20, IDENTICAL | RESCUED |
+| 0x082a60ea | contained-entry guard | 0x8325cc0 | 36/0, 4/4, C-semantic | 36/0, 4/4, C-semantic | 72 / 46 | 98, IDENTICAL | RESCUED |
+| 0x081cd39c | guard-A displacement | 0x8325d08 | 11/0, 3/3, C-semantic | 11/0, 3/3, C-semantic | 74 / 48 | 42, IDENTICAL | RESCUED |
+| 0x081ceac8 | contained-entry guard | 0x8325d52 | 91/0, 5/5, C-semantic | 91/0, 5/5, C-semantic | 74 / 40 | 228, IDENTICAL | RESCUED |
+| 0x08217338 | contained-entry guard | 0x8325d9c | 80/0, 6/6, C-semantic | 80/0, 6/6, C-semantic | 74 / 42 | 179, IDENTICAL | RESCUED |
+| 0x08243124 | contained-entry guard | 0x8325de6 | 35/0, 3/3, C-semantic | 35/0, 3/3, C-semantic | 74 / 46 | 97, IDENTICAL | RESCUED |
+| 0x082431ae | contained-entry guard | 0x8326208 | 35/0, 3/3, C-semantic | 35/0, 3/3, C-semantic | 74 / 46 | 97, IDENTICAL | RESCUED |
+| 0x08364e20 | contained-entry guard | 0x8326252 | 35/0, 3/3, C-semantic | 35/0, 3/3, C-semantic | 74 / 56 | 97, IDENTICAL | RESCUED |
+| 0x081f4618 | contained-entry guard | 0x832629c | 36/0, 5/5, C-semantic | 36/0, 5/5, C-semantic | 76 / 46 | 98, IDENTICAL | RESCUED |
+| 0x081fcb3c | contained-entry guard | 0x83262e8 | 35/0, 9/9, C-semantic | 35/0, 9/9, C-semantic | 76 / 52 | 97, IDENTICAL | RESCUED |
+| 0x082a56b0 | contained-entry guard | 0x8326334 | 36/0, 4/4, C-semantic | 36/0, 4/4, C-semantic | 76 / 48 | 98, IDENTICAL | RESCUED |
+| 0x081e6128 | contained-entry guard | 0x8326380 | 104/0, 4/4, C-semantic | 104/0, 4/4, C-semantic | 78 / 50 | 234, IDENTICAL | RESCUED |
+| 0x081f7560 | contained-entry guard | 0x8323b5b | 35/0, 1/1, C-semantic | 35/0, 1/1, C-semantic | 79 / 50 | 97, IDENTICAL | OUT (assembly leg: section overrun, see text above) |
+| 0x08212e28 | contained-entry guard | 0x8323ba9 | 103/0, 5/5, C-semantic | 0/103, 0/5, FAIL | 79 / 54 | 233, DIVERGENT | OUT (odd cave: gate FAIL + fn_diff DIVERGENT) |
+| 0x08239dc0 | contained-entry guard | 0x8323bf7 | 52/0, 8/8, C-semantic | 0/29, 0/8, FAIL | 79 / 70 | 133, DIVERGENT | OUT (odd cave: gate FAIL + fn_diff DIVERGENT) |
+| 0x082d52e8 | contained-entry guard | 0x8323c45 | 35/0, 1/1, C-semantic | 0/35, 0/1, FAIL | 79 / 46 | 97, DIVERGENT | OUT (odd cave: gate FAIL + fn_diff DIVERGENT) |
+| 0x082e6840 | contained-entry guard | 0x8323c93 | 30/0, 4/4, C-semantic | 0/21, 0/4, FAIL | 79 / 54 | 96, DIVERGENT | OUT (odd cave: gate FAIL + fn_diff DIVERGENT) |
+| 0x0821480c | contained-entry guard | 0x8323ce1 | 131/0, 8/8, C-semantic | 1/102, 5/8, FAIL | 81 / 50 | 261, DIVERGENT | OUT (odd cave: gate FAIL + fn_diff DIVERGENT) |
+| 0x082263f0 | contained-entry guard | 0x8323d31 | 45/0, 3/3, C-semantic | 34/1, 2/3, FAIL | 81 / 44 | 107, DIVERGENT | OUT (odd cave: gate FAIL + fn_diff DIVERGENT) |
+| 0x0824b828 | contained-entry guard | 0x8366d04 | 103/0, 1/1, C-semantic | 103/0, 1/1, C-semantic | 80 / 44 | 233, IDENTICAL | RESCUED |
+| 0x0825644c | contained-entry guard | 0x8366d54 | 103/0, 3/3, C-semantic | 103/0, 3/3, C-semantic | 80 / 52 | 233, IDENTICAL | RESCUED |
+| 0x082a7b70 | contained-entry guard | 0x8366da4 | 36/0, 4/4, C-semantic | 36/0, 4/4, C-semantic | 80 / 50 | 98, IDENTICAL | RESCUED |
+| 0x082d057c | contained-entry guard | 0x8366df4 | 31/0, 4/4, C-semantic | 31/0, 4/4, C-semantic | 80 / 58 | 94, IDENTICAL | RESCUED |
+| 0x0829cfa8 | contained-entry guard | 0x8366e44 | 35/0, 3/3, C-semantic | 35/0, 3/3, C-semantic | 82 / 64 | 97, IDENTICAL | RESCUED |
+| 0x082a2608 | contained-entry guard | 0x8366e96 | 22/0, 4/4, C-semantic | 22/0, 4/4, C-semantic | 82 / 54 | 83, IDENTICAL | RESCUED |
+| 0x0821d744 | contained-entry guard | 0x8366ee8 | 104/0, 5/5, C-semantic | 104/0, 5/5, C-semantic | 84 / 52 | 234, IDENTICAL | RESCUED |
+| 0x08244bec | contained-entry guard | 0x8366f3c | 35/0, 1/1, C-semantic | 35/0, 1/1, C-semantic | 84 / 52 | 97, IDENTICAL | RESCUED |
+| 0x081f05d4 | guard-A displacement | 0x8366f90 | 36/0, 5/5, C-semantic | 36/0, 5/5, C-semantic | 86 / 72 | 98, IDENTICAL | RESCUED |
+
+Totals: rescued gate **2,313 comparable, 0 failures**,
+every record exact-hold (comparable ≥ baseline, full
+block coverage, tier = baseline); rescued fn_diff
+**6,099 comparable cases, 0 divergent** (a further 287
+fn_diff cases across the rescued set were
+non-comparable in fn_diff's own accounting — neither
+comparable nor divergent — and corpus (c) is untestable
+for all 61 records, absent from the LZ harvest, exactly
+as in the pilot). OUT records: gate 438 failures over
+the 12 relocated-execution failures; fn_diff 1,356
+divergent of 1,399 comparable across the 12 (the 2
+assembly-leg records are IDENTICAL in fn_diff over 201
+comparable cases and exact-hold in the gate; their
+divergence count is 0).
+
+### Tier-1 candidate segment (`segment-tier1.bin`)
+
+Built with `--oa-rescue oa-rescue-tier1.json` over the
+47 passing records: report `oa_rescue` block **47
+placed, 0 refused**; segment sha256
+`92913ae7cdb8adf151ab69e496891aff4bb6c85abd32e0194d8250181e3b87d3`.
+
+Segment legs (`segment-legs.json`), pilot standard:
+
+- **Confinement: pass.** Tier-1 segment vs flag-off
+  segment: 3,251 differing bytes in 190 ranges, **0
+  outside the declared spans** (47 thunk spans of 4 B +
+  48 cave layout spans).
+- **Thunks:** all 47 decode to their assigned cave;
+  every record's span bytes after the 4-byte thunk are
+  stock-identical.
+- **Census re-run on the built segment:** site sets
+  unchanged for 43 of 47 records; `delta_unexplained`
+  empty for all 47; no site targets the inside of any
+  thunk window. The 4 explained deltas: 2 head-decode
+  (stock-only sites decoded from stock head bytes the
+  thunk replaced — 0x082aeb40, as in the pilot, and
+  0x081ceac8) and 2 of a new Tier-1 class,
+  **relocated-port-outgoing-site**: a built-only site
+  whose source lies inside another rescued record's
+  placed cave bytes and whose target is the record's
+  entry (for 0x082124a4: site 0x832793a, inside
+  0x0821283c's cave layout; for 0x082b4a98: site
+  0x8366ec0, inside the end-of-segment cave layouts).
+  In the stock image those cave bytes are cave fill and
+  decode to no site; in the built image the relocated
+  port's own outgoing branch is real code. The stock
+  site from the caller's own span is unchanged, so the
+  built image carries both paths, as the thunk route
+  intends.
+
+### Boot leg (`boot-compare.json`)
+
+Same construction as the pilot (Tier-1 segment spliced
+into the stock raw image, `fota_pack` under the stock
+header/tag, recomputed hashes; emulator CLI run from
+the na-wt tree — its `emulator/` core is byte-identical
+to this worktree's, diff-verified this run; the
+fork-rewrite tree was not used): **identical in full**.
+
+| | stock | Tier 1 |
+|---|---|---|
+| instructions | 24,002,595 | 24,002,595 |
+| cycles | 50,000,001 | 50,000,001 |
+| reason | budget | budget |
+| pc / sp / ipsr | 0x4000920 / 0x14241180 / 5 | 0x4000920 / 0x14241180 / 5 |
+| fault events | 1 (cycle 6,938,006, exc 5, read from unmapped 0x1c20b608 — stock's own) | identical |
+| DSP mailbox writes | 0 | 0 |
+
+Δ instructions 0, Δ cycles 0.
+
+### Flag-off invariant
+
+Re-verified on the final tree this run: the flag-off
+build reproduces the standing segment byte-for-byte,
+sha256
+`3996c307f25244d30b1203a457f44abb0a5c29f3b6bf5d3087e59e3e681a2148`,
+and `report-off.json` carries no `oa_rescue` block.
+
+### What the Tier-1 candidate is
+
+A **segment-level candidate**: the standing segment
+plus 47 entry-thunk rescues, proven at segment level
+(confinement, thunk decode, census, boot-identical).
+It is **not a package release** — no FOTA package was
+assembled for distribution, v5's package and generation
+pin are untouched, and nothing here flashes. The
+candidate reaches a future build (v6) only through
+Task NX's validation legs, with JV3. The remaining
+Tier-1 residue is exactly the 14 odd-cave records: the
+route's next fix is on the packing side (even caves
+only, or +1 assignment), after which those 14 records
+re-gate at their corrected caves — 0x082de130's
+diagnostic says at least that one passes the moment
+its cave is even.
+

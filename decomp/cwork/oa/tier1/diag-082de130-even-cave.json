@@ -1,0 +1,18 @@
+{
+ "record": "0x082de130",
+ "packing_cave": "0x83240f3",
+ "gate_at_packing_cave": {
+  "comparable": 0,
+  "failures": 29,
+  "verdict": "FAIL"
+ },
+ "diagnostic_cave": "0x83240f4",
+ "diagnostic_gate": {
+  "comparable": 29,
+  "failures": 0,
+  "verdict": "C-semantic",
+  "blocks": "1/1",
+  "cand_blob_bytes": 66
+ },
+ "note": "Same port, same chain, cave shifted +1 to even: exact-hold. At the odd packing cave the extracted blob is 67 B (vs 66 B) and every gate case fails r0-differs. The port is sound; the odd link base breaks the relocation extraction. Record stays OUT: the packing file governs."
+}
