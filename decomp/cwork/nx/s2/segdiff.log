@@ -1,0 +1,17 @@
+v6 change_set regions 203 merged 200
+v5 change_set regions 166 merged 163
+module regions v6 [('0x822f300', 8064)]
+0x08210a60 spans (v6+v5 reports) [('0x8210a60', 88)]
+== v6-vs-stock ==
+segment DSP0: len 688128/688128 diff_bytes=0 sha_equal=True
+segment CM4: len 1691648/1691648 diff_bytes=23352 sha_equal=False
+segment NVDM: len 131072/131072 diff_bytes=1283 sha_equal=False
+segment ROFS: len 204800/204800 diff_bytes=193821 sha_equal=False
+== v6-vs-v5 ==
+segment DSP0: len 688128/688128 diff_bytes=0 sha_equal=True
+segment CM4: len 1691648/1691648 diff_bytes=9270 sha_equal=False
+segment NVDM: len 131072/131072 diff_bytes=2 sha_equal=False
+segment ROFS: len 204800/204800 diff_bytes=0 sha_equal=True
+v6-vs-stock CM4: ranges=954 bytes=23352 outside_change_set_ranges=0 outside_bytes=0
+v6-vs-v5 CM4: ranges=265 bytes=9270 by_class={'new-placement': 2688, 'revert-08210a60': 70, 'mp-module': 6488, 'shared-hook-pointer': 24, 'other': 0}
+08210a60 span 0x8210a60 len 88: v6==stock True v6==v5 False

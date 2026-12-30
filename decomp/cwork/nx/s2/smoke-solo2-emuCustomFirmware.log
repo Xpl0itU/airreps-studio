@@ -1,0 +1,26 @@
+
+ RUN  v3.2.7 /home/hatch/workspace/airreps/nx-s2-wt
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  emulator/customFirmware.test.ts [ emulator/customFirmware.test.ts ]
+Error: custom manifest has no entry for S705
+ ❯ manifestEntry emulator/customFirmware.test.ts:31:11
+     29|   const entry = customManifest.models.find((m) => m.model === model);
+     30|   if (!entry) {
+     31|     throw new Error(`custom manifest has no entry for ${model}`);
+       |           ^
+     32|   }
+     33|   return entry;
+ ❯ emulator/customFirmware.test.ts:44:8
+ ❯ emulator/customFirmware.test.ts:42:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  13:18:54
+   Duration  19.58s (transform 23.81s, setup 12.00s, collect 0ms, tests 0ms, environment 0ms, prepare 1.48s)
+

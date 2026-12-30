@@ -1,0 +1,57 @@
+
+ RUN  v3.2.7 /home/hatch/workspace/airreps/nx-s2-wt
+
+ ❯ emulator/audioLoop.test.ts (14 tests | 1 failed) 86401ms
+   ✓ audio loop — plant model > leakage path applies its stated delay and gain exactly 10ms
+   ✓ audio loop — plant model > secondary path carries the driver output back to the mic 5ms
+   ✓ audio loop — plant model > closed-loop evaluator flags a runaway loop and passes a tame one  402ms
+   ✓ audio loop — plant model > family members stay within their labelled bounds 18ms
+   × audio loop — probe corpus > committed data is exactly the generator's output (SHA-256 per probe) 62300ms
+     → Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   ✓ audio loop — probe corpus > probe shapes match their roles 136ms
+   ✓ audio loop — metrics (synthetic captures, known answers) > ANC attenuation of a 0.25x residual is 12.04 dB overall and in band 206ms
+   ✓ audio loop — metrics (synthetic captures, known answers) > transparency recovers an exact delay and gain error  600ms
+   ✓ audio loop — metrics (synthetic captures, known answers) > settling time lands on the first window that stays within tolerance 1ms
+   ✓ audio loop — metrics (synthetic captures, known answers) > dip detector finds the planted dip and stays quiet on a flat envelope 8ms
+   ✓ audio loop — metrics (synthetic captures, known answers) > ENC metrics separate suppression from speech preservation 5ms
+   ✓ audio loop — metrics (synthetic captures, known answers) > delta machinery: identical records are zero; any change is named 1ms
+   ✓ audio loop — feeder/capture alignment > samples written by the feeder read back sample-exact at the getter address 115ms
+   ✓ audio loop — zero-delta self-check (ASSUMPTION-TRACK data) > a no-op candidate produces an all-zero delta table against the pinned baseline  22458ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  emulator/audioLoop.test.ts > audio loop — probe corpus > committed data is exactly the generator's output (SHA-256 per probe)
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ emulator/audioLoop.test.ts:87:3
+     85| 
+     86| describe("audio loop — probe corpus", () => {
+     87|   it("committed data is exactly the generator's output (SHA-256 per pr…
+       |   ^
+     88|     const committed = JSON.parse(readFileSync(resolve(DATA, "manifest.…
+     89|     expect(corpusManifest()).toEqual(committed);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-worker]: Timeout calling "onTaskUpdate"
+ ❯ Object.onTimeoutError ../fork-rewrite/node_modules/vitest/dist/chunks/rpc.-pEldfrD.js:53:10
+ ❯ Timeout._onTimeout ../fork-rewrite/node_modules/vitest/dist/chunks/index.B521nVV-.js:59:62
+ ❯ listOnTimeout node:internal/timers:685:17
+ ❯ processTimers node:internal/timers:618:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+     Errors  1 error
+   Start at  12:49:46
+   Duration  122.61s (transform 37.44s, setup 17.10s, collect 3.00s, tests 86.40s, environment 0ms, prepare 1.68s)
+

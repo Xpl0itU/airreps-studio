@@ -1,0 +1,16 @@
+
+ RUN  v3.2.7 /home/hatch/workspace/airreps/nx-s2-wt
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  emulator/audioBridge.test.ts [ emulator/audioBridge.test.ts ]
+Error: [vitest-worker]: Timeout calling "fetch" with "["/src/i18n/parts/connect2.en.ts","ssr"]"
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  13:05:35
+   Duration  80.82s (transform 14.67s, setup 0ms, collect 0ms, tests 0ms, environment 0ms, prepare 1.09s)
+

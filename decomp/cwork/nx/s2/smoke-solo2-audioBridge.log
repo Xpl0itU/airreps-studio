@@ -1,0 +1,24 @@
+
+ RUN  v3.2.7 /home/hatch/workspace/airreps/nx-s2-wt
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  emulator/audioBridge.test.ts [ emulator/audioBridge.test.ts ]
+ViewLoadError: Could not load a part of Studio: no answer in 20 s
+ ❯ Timeout.<anonymous> src/platform/fetchPart.ts:27:37
+     25|   let timer: ReturnType<typeof setTimeout>;
+     26|   const silence = new Promise<never>((_, reject) => {
+     27|     timer = setTimeout(() => reject(new ViewLoadError(`no answer in ${…
+       |                                     ^
+     28|   });
+     29|   return Promise.race([download, silence]).finally(() => clearTimeout(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  13:15:52
+   Duration  93.15s (transform 89.58s, setup 0ms, collect 0ms, tests 0ms, environment 0ms, prepare 1.42s)
+
