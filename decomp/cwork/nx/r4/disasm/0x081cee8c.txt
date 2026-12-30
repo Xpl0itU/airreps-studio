@@ -1,0 +1,11 @@
+# 0x081cee8c stock size 24 insns 9 decoded_end 0x81ceea4 record_end 0x81ceea4
+# blocks: 0x81cee8c-0x81cee90 0x81cee90-0x81cee98 0x81cee98-0x81cee9a 0x81cee9a-0x81ceea4
+0x081cee8c: adds     r3, r0, #4 ; BLOCK
+0x081cee8e: movs     r0, #0
+0x081cee90: ldr      r2, [r3, #-0x4] ; BLOCK
+0x081cee94: adds     r3, #8
+0x081cee96: cbnz     r2, #0x81cee9a
+0x081cee98: bx       lr ; BLOCK
+0x081cee9a: ldr      r1, [r3, #-0x8] ; BLOCK
+0x081cee9e: mla      r0, r1, r2, r0
+0x081ceea2: b        #0x81cee90

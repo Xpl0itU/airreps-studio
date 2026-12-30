@@ -1,0 +1,9 @@
+# 0x081cb184 stock size 16 insns 7 decoded_end 0x81cb194 record_end 0x81cb194
+# blocks: 0x81cb184-0x81cb186 0x81cb186-0x81cb18e 0x81cb18e-0x81cb194
+0x081cb184: mov      r3, r0 ; BLOCK
+0x081cb186: ldrb     r2, [r3], #1 ; BLOCK
+0x081cb18a: cmp      r2, #0
+0x081cb18c: bne      #0x81cb186
+0x081cb18e: subs     r0, r3, r0 ; BLOCK
+0x081cb190: subs     r0, #1
+0x081cb192: bx       lr

@@ -1,0 +1,19 @@
+# 0x081cc494 stock size 40 insns 17 decoded_end 0x81cc4bc record_end 0x81cc4bc
+# blocks: 0x81cc494-0x81cc49a 0x81cc49a-0x81cc4b8 0x81cc4b8-0x81cc4bc
+0x081cc494: uxtb     r3, r0 ; BLOCK
+0x081cc496: cmp      r3, #0x24
+0x081cc498: bhi      #0x81cc4b8
+0x081cc49a: lsrs     r0, r0, #5 ; BLOCK
+0x081cc49c: adds     r0, #0x40
+0x081cc49e: ldr      r2, [pc, #0x1c]
+0x081cc4a0: and      r3, r3, #0x1f
+0x081cc4a4: ldr.w    r1, [r2, r0, lsl #2]
+0x081cc4a8: movs     r2, #1
+0x081cc4aa: lsl.w    r3, r2, r3
+0x081cc4ae: tst      r3, r1
+0x081cc4b0: ite      ne
+0x081cc4b2: movne    r0, r2
+0x081cc4b4: moveq    r0, #0
+0x081cc4b6: bx       lr
+0x081cc4b8: movs     r0, #0xff ; BLOCK
+0x081cc4ba: bx       lr

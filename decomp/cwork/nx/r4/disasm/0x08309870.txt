@@ -1,0 +1,7 @@
+# 0x08309870 stock size 10 insns 5 decoded_end 0x830987a record_end 0x830987a
+# blocks: 0x8309870-0x8309878 0x8309878-0x830987a
+0x08309870: push     {r0} ; BLOCK
+0x08309872: ldr      r0, [pc, #8]
+0x08309874: mov      ip, r0
+0x08309876: pop      {r0}
+0x08309878: bx       ip ; BLOCK
