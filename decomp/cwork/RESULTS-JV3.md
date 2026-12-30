@@ -316,8 +316,22 @@ The candidate package, manifest and this file are landed on
 branch `jv3`; main is untouched and the v5 witness on main is
 unaffected (NK's CI run 52611390423 stands; nothing in JV3 has
 pushed to main). The JV3 generation pin for the v6 witness is set
-in the branch's builder (GENERATION_TREES, §2) and the branch
---check is run before this programme closes. Publication —
+in the branch's builder (GENERATION_TREES, §2). Branch --check
+witness, run 3 (log `decomp/cwork/jv3/check-witness-3.log`):
+all three models rebuilt and passed their build audits; the
+**S865 comparison passed** — the pinned generation tree
+(90e581575) reproduces the candidate package byte-for-byte
+(rebuilt hash == committed manifest hash == committed package
+bytes). The run then stopped at the S705 comparison with
+`KeyError: 'S705'`: the candidate landing had written a
+single-model manifest (the package build ran `--model 865`), so
+the branch manifest had no S705/S605 entries to compare against.
+That is a branch-manifest artefact, not a package mismatch.
+Remedy, applied and committed on the branch: the manifest is
+merged into its publication form (main's three-model manifest
+with the S865 entry replaced by the v6 entry; S705 v3 and S605
+v2 entries and packages untouched) and the full --check is
+re-run against it (run 4) before this programme closes. Publication —
 landing the candidate on main with the pin, the models.ts entry
 and the site build — happens only when NX has cleared (i) every
 record in the final placed set (189) and (ii) the candidate

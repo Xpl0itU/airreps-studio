@@ -2,7 +2,7 @@
  "schema": 1,
  "kind": "airreps-custom-firmware",
  "name": "AirReps Custom Firmware",
- "tagSuffix": ".CUSTOM.v6",
+ "tagSuffix": ".CUSTOM.v5",
  "status": "Emulator-verified \u2014 not tested on real hardware.",
  "auditStatus": "verified",
  "builtBy": "scripts/build_custom_firmware.py",
@@ -22,17 +22,17 @@
   {
    "title": "Built from source in this repo",
    "items": [
-    "The CM4 application segment is compiled and linked by the whole-segment source build (decomp/tools/build_segment.py, baseline \"custom\") from the STOCK firmware image and the decompiled source tree \u2014 promoted functions as source, the feature changes as native source forms of the functions they modify, and MagicPairing compiled from Rust (the NT port of the C module; the C module remains the build's control path when the Rust placements are off). It is not a stock or ULTRA binary with patches applied, and no ULTRA package is opened at any point in the build.",
+    "The CM4 application segment is compiled and linked by the whole-segment source build (decomp/tools/build_segment.py, baseline \"custom\") from the STOCK firmware image and the decompiled source tree \u2014 promoted functions as source, the feature changes as native source forms of the functions they modify, and MagicPairing compiled from C. It is not a stock or ULTRA binary with patches applied, and no ULTRA package is opened at any point in the build.",
     "Bytes the decompilation has not promoted yet are carried as byte-exact residue from the stock image (S865: the full-census conversion programme is landed \u2014 7,238 of its 11,228 active functions are in C as source, the readability-rewrite programme included, the rest is residue; S705: the four feature functions are source, the rest is residue \u2014 its census of 11,493 functions is landed, its promotion tranche has not run; S605: the four feature functions are source, the rest is residue \u2014 its census of 11,631 functions is landed, its promotion tranche has not run). Residue is identical to stock by construction, and the build's provenance report accounts for every byte.",
     "DSP0 is byte-identical to stock. NVDM and ROFS are assembled by our own builders (decomp/tools/nvdm_assemble.py, decomp/tools/rofs_build.py) from the stock segments plus source-defined data and the adopted ULTRA chime data \u2014 see the chime/prompt section below."
    ]
   },
   {
-   "title": "Rust in the build \u2014 the v6 generation (S865 only)",
+   "title": "Rust in the build \u2014 the v5 generation (S865 only)",
    "items": [
-    "189 functions in this package are compiled from Rust: 16,244 bytes of the CM4 segment are placed from the Rust sources in decomp/src/rust/ by the segment build's --rust-ports path (186 placed spans; the remaining placed entries are contained alternates whose addresses carry their containing entry's bytes). The pool is the conversion programme's full 666 ports \u2014 the v5 generation's 480 plus the audio set, the overnight keeps and the handover keeps landed since \u2014 each first proved in C and then ported to Rust under per-record exact-hold gates (identical behaviour over the formed case corpus in emulation). The MagicPairing module in this package is also the Rust build (the NT port), linked into its cave by the same flag. This manifest's per-model rustPorts record lists every placed section by address, size and source file.",
-    "Placement is fail-closed. A port is placed only if its compiled object passes the build's audits \u2014 exactly one defined text symbol, undefined symbols only in the address-binding shapes the segment link resolves, and no allocated section besides its own .text (a .bss static or a .rodata table has no home in a flash segment image) \u2014 and only where its audited span displaces no other placed entry. 477 ports are refused by name in the rustPorts record, each a named record whose compiled form does not fit its neighbours (the contained-entry guard and the displacement guard) or whose object fails an audit; none is silently built from another source.",
-    "Measured against stock, every byte this build changes lies inside the declared change set \u2014 the placed Rust spans, the C change set and the MagicPairing module slot and sites (23,352 diff bytes, 0 outside; the stock-confinement gate in the segment build is the proof). The same tree built without --rust-ports reproduces the C-module segment byte-for-byte. The full proof and the placed-set benchmarks are in decomp/cwork/RESULTS-JV3.md. Emulator-verified only, like the rest of this firmware: the Rust content has not been tested on real hardware."
+    "150 functions in this package are compiled from Rust: 13,530 bytes of the CM4 segment are placed from the Rust sources in decomp/src/rust/ by the segment build's --rust-ports path (149 placed spans; one further placed entry is a contained alternate whose address carries its containing entry's bytes). Each is a record the conversion programme first proved in C and then ported to Rust under per-record exact-hold gates (identical behaviour over the formed case corpus in emulation); v5 is the first package that places them. This manifest's per-model rustPorts record lists every placed section by address, size and source file.",
+    "Placement is fail-closed. A port is placed only if its compiled object passes the build's audits \u2014 exactly one defined text symbol, undefined symbols only in the address-binding shapes the segment link resolves, and no allocated section besides its own .text (a .bss static or a .rodata table has no home in a flash segment image) \u2014 and only where its audited span displaces no other placed entry. 330 ports are refused by name in the rustPorts record, each a named record whose compiled form does not fit its neighbours or whose object fails an audit; none is silently built from another source.",
+    "Measured against the same tree built without --rust-ports, every byte the Rust build changes lies inside the placed Rust spans (653 diff ranges, 12,754 bytes) and no proven C byte moved; the without-Rust build reproduces the v4 segment byte-for-byte. The full proof and the with/without benchmarks are in decomp/cwork/RESULTS-JV2.md. Emulator-verified only, like the rest of this firmware: the Rust content has not been tested on real hardware."
    ]
   },
   {
@@ -3673,6 +3673,128 @@
       "censusSpan": 50
      }
     ]
+   }
+  },
+  {
+   "model": "S705",
+   "modelId": "pro2-v53-tb",
+   "entryId": "s705-705.59-custom",
+   "stockVersion": "V310.1.705.59",
+   "versionTag": "V310.1.705.59.CUSTOM.v3",
+   "chip": "AB1571AM_Earbuds",
+   "file": "V310.1.705.59_custom_fota.bin",
+   "packageBytes": 1594368,
+   "packageSha256": "b63d2eb8438a07993020d9ae7c00b0379d8ce7de26c65e9c0ce0d59165c9038f",
+   "headerSha256": "38064acc70b749f696d3383c6efb7451452dabd188dac7c3c3b29ca58568bf94",
+   "segments": {
+    "cm4": {
+     "addr": 1875968,
+     "length": 1658880,
+     "sha256": "c34efeb20466718c977d5ddead0cb4aae355b1bd9325fac78694142bbc37f056"
+    },
+    "rofs": {
+     "addr": 4648960,
+     "length": 204800,
+     "sha256": "f4cca883c08e1e9a98e8a4f4a2039652d93a1a2c03e9d36257988a601cf596e7"
+    },
+    "dsp0Sha256": "086610e8652ce79a5e42d9844d87deb5eef22dd8e286760d10e9abf482bce16b",
+    "nvdmSha256": "cf5c366b65c9d60fe3fd5c41ec1a21b91e9436cee972b76f2e65fb127e50940b"
+   },
+   "audit": {
+    "roundTripExact": true,
+    "headerSha256Valid": true,
+    "segmentSha256Recomputed": true,
+    "stockConfinementPass": true,
+    "changeSetRegions": 17,
+    "cm4DiffVsStockRanges": 153,
+    "cm4DiffVsStockBytes": 8011,
+    "cm4DiffRangesOutsideChangeSet": 0,
+    "nvdmRecordDiffVsStock": [
+     "AB15\u00003901\u0000",
+     "AB15\u0000F202\u0000",
+     "AB15\u0000F203\u0000",
+     "AB15\u0000FC06\u0000"
+    ],
+    "rofsFiles": 34,
+    "rofsOurFiles": 1,
+    "rofsAdoptedFiles": 26,
+    "rofsAdoptionSource": "V310.1.865.10_ultra_v170_fota.bin",
+    "mpHarnessChecks": 93,
+    "mpHarnessPass": true,
+    "bootTraceMatchesStock": true,
+    "bootTrace": {
+     "instructions": 24000464,
+     "cycles": 50000000,
+     "stopReason": "budget",
+     "pc": "0x40005b4"
+    },
+    "bootTraceStock": {
+     "instructions": 24000464,
+     "cycles": 50000000,
+     "stopReason": "budget",
+     "pc": "0x40005b4"
+    }
+   }
+  },
+  {
+   "model": "S605",
+   "modelId": "airpods4-v3-tb",
+   "entryId": "s605-605.27-custom",
+   "stockVersion": "V310.1.605.27",
+   "versionTag": "V310.1.605.27.CUSTOM.v2",
+   "chip": "AB1571AM_Earbuds",
+   "file": "V310.1.605.27_custom_fota.bin",
+   "packageBytes": 1670656,
+   "packageSha256": "0f19df7b5b0efccae70d633336f81c73e2666f7438f656c4c135919ea2ab626e",
+   "headerSha256": "fe46eb6571fb5e023424be623e4ea15dec9aa78f9990c19fc58fb9bf3a4be470",
+   "segments": {
+    "cm4": {
+     "addr": 1875968,
+     "length": 1675264,
+     "sha256": "e34ddece8c44ddc09260fcd4525b974160c750a23a4850d916198f1d8d60568d"
+    },
+    "rofs": {
+     "addr": 4648960,
+     "length": 204800,
+     "sha256": "f4cca883c08e1e9a98e8a4f4a2039652d93a1a2c03e9d36257988a601cf596e7"
+    },
+    "dsp0Sha256": "32cb741d7707f8aa9418193008b1053e0010a557fb71fc84f0f0d58f42a0a1aa",
+    "nvdmSha256": "557b5d1f735448aa3608cb394f7c551b383cd6d38ca9a6e7b413ae9dd1ef9228"
+   },
+   "audit": {
+    "roundTripExact": true,
+    "headerSha256Valid": true,
+    "segmentSha256Recomputed": true,
+    "stockConfinementPass": true,
+    "changeSetRegions": 21,
+    "cm4DiffVsStockRanges": 135,
+    "cm4DiffVsStockBytes": 7008,
+    "cm4DiffRangesOutsideChangeSet": 0,
+    "nvdmRecordDiffVsStock": [
+     "AB15\u00003901\u0000",
+     "AB15\u0000F202\u0000",
+     "AB15\u0000F203\u0000",
+     "AB15\u0000FC06\u0000"
+    ],
+    "rofsFiles": 34,
+    "rofsOurFiles": 1,
+    "rofsAdoptedFiles": 26,
+    "rofsAdoptionSource": "V310.1.865.10_ultra_v170_fota.bin",
+    "mpHarnessChecks": 93,
+    "mpHarnessPass": true,
+    "bootTraceMatchesStock": true,
+    "bootTrace": {
+     "instructions": 24004493,
+     "cycles": 50000001,
+     "stopReason": "budget",
+     "pc": "0x40005f4"
+    },
+    "bootTraceStock": {
+     "instructions": 24004493,
+     "cycles": 50000001,
+     "stopReason": "budget",
+     "pc": "0x40005f4"
+    }
    }
   }
  ],
