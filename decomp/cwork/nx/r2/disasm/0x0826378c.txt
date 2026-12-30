@@ -1,0 +1,48 @@
+# 0x0826378c stock size 114 insns 46 decoded_end 0x82637fe record_end 0x82637fe
+# blocks: 0x826378c-0x82637b6 0x82637b6-0x82637ba 0x82637ba-0x82637be 0x82637be-0x82637c4 0x82637c4-0x82637c8 0x82637c8-0x82637d0 0x82637d0-0x82637da 0x82637da-0x82637de 0x82637de-0x82637e0 0x82637e0-0x82637e2 0x82637e2-0x82637e4 0x82637e4-0x82637f0 0x82637f0-0x82637f4 0x82637f4-0x82637fa 0x82637fa-0x82637fe
+0x0826378c: push.w   {r0, r1, r2, r3, r4, r5, r6, r7, r8, lr} ; BLOCK
+0x08263790: ldr      r5, [pc, #0x6c]
+0x08263792: ldr.w    r8, [pc, #0x7c]
+0x08263796: str      r2, [sp]
+0x08263798: mov      r7, r3
+0x0826379a: ldrb     r3, [r5]
+0x0826379c: str      r3, [sp, #0xc]
+0x0826379e: ldrb.w   r3, [r8]
+0x082637a2: ldr      r0, [pc, #0x60]
+0x082637a4: strd     r7, r3, [sp, #4]
+0x082637a8: mov      r6, r2
+0x082637aa: mov      r3, r1
+0x082637ac: mov      r4, r1
+0x082637ae: movs     r2, #5
+0x082637b0: ldr      r1, [pc, #0x54]
+0x082637b2: bl       #0x8309260
+0x082637b6: cmp      r6, #1 ; BLOCK
+0x082637b8: beq      #0x82637c4
+0x082637ba: cmp      r6, #2 ; BLOCK
+0x082637bc: beq      #0x82637da
+0x082637be: add      sp, #0x10 ; BLOCK
+0x082637c0: pop.w    {r4, r5, r6, r7, r8, pc}
+0x082637c4: cmp      r4, #0x40 ; BLOCK
+0x082637c6: bne      #0x82637be
+0x082637c8: ldrb.w   r3, [r8] ; BLOCK
+0x082637cc: cmp      r3, #1
+0x082637ce: bne      #0x82637be
+0x082637d0: add      sp, #0x10 ; BLOCK
+0x082637d2: pop.w    {r4, r5, r6, r7, r8, lr}
+0x082637d6: b.w      #0x8263764
+0x082637da: ldrb     r3, [r5] ; BLOCK
+0x082637dc: cbz      r3, #0x82637f4
+0x082637de: cbnz     r7, #0x82637fa ; BLOCK
+0x082637e0: cmp      r4, #0x20 ; BLOCK
+0x082637e2: bne      #0x82637f4 ; BLOCK
+0x082637e4: ldr      r1, [pc, #0x24] ; BLOCK
+0x082637e6: ldr      r0, [pc, #0x1c]
+0x082637e8: mov      r3, r4
+0x082637ea: movs     r2, #1
+0x082637ec: bl       #0x8309260
+0x082637f0: bl       #0x82630c0 ; BLOCK
+0x082637f4: movs     r3, #0 ; BLOCK
+0x082637f6: strb     r3, [r5]
+0x082637f8: b        #0x82637be
+0x082637fa: cmp      r4, #0x40 ; BLOCK
+0x082637fc: b        #0x82637e2

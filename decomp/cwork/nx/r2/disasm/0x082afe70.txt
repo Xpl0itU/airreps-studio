@@ -1,0 +1,35 @@
+# 0x082afe70 stock size 86 insns 33 decoded_end 0x82afec6 record_end 0x82afec6
+# blocks: 0x82afe70-0x82afe82 0x82afe82-0x82afe86 0x82afe86-0x82afe8c 0x82afe8c-0x82afeb0 0x82afeb0-0x82afeb2 0x82afeb2-0x82afec6
+0x082afe70: push     {r4, r5, r6, r7, lr} ; BLOCK
+0x082afe72: lsrs     r5, r1, #2
+0x082afe74: movs     r4, #0
+0x082afe76: mov      r3, r0
+0x082afe78: add.w    ip, r0, r5, lsl #2
+0x082afe7c: mov      r6, r4
+0x082afe7e: rsb.w    lr, r2, #0x20
+0x082afe82: cmp      r3, ip ; BLOCK
+0x082afe84: bne      #0x82afeb2
+0x082afe86: ands     r1, r1, #3 ; BLOCK
+0x082afe8a: beq      #0x82afeb0
+0x082afe8c: movs     r3, #1 ; BLOCK
+0x082afe8e: lsls     r1, r1, #3
+0x082afe90: lsl.w    r1, r3, r1
+0x082afe94: sxth     r3, r5
+0x082afe96: subs     r6, r1, #1
+0x082afe98: ldr.w    r5, [r0, r3, lsl #2]
+0x082afe9c: rsbs     r1, r1, #0
+0x082afe9e: lsl.w    r2, r5, r2
+0x082afea2: ands     r2, r6
+0x082afea4: ands     r1, r5
+0x082afea6: orrs     r2, r1
+0x082afea8: ands     r4, r6
+0x082afeaa: orrs     r2, r4
+0x082afeac: str.w    r2, [r0, r3, lsl #2]
+0x082afeb0: pop      {r4, r5, r6, r7, pc} ; BLOCK
+0x082afeb2: ldr      r7, [r3] ; BLOCK
+0x082afeb4: lsl.w    r4, r7, r2
+0x082afeb8: orrs     r4, r6
+0x082afeba: str      r4, [r3], #4
+0x082afebe: mov      r4, r6
+0x082afec0: lsr.w    r6, r7, lr
+0x082afec4: b        #0x82afe82

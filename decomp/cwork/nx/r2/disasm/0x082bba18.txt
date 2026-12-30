@@ -1,0 +1,17 @@
+# 0x082bba18 stock size 42 insns 15 decoded_end 0x82bba42 record_end 0x82bba42
+# blocks: 0x82bba18-0x82bba42
+0x082bba18: subs     r1, #1 ; BLOCK
+0x082bba1a: ubfx     r3, r1, #3, #5
+0x082bba1e: add      r3, r0
+0x082bba20: and      r1, r1, #7
+0x082bba24: ldrb.w   r2, [r3, #0x31c]
+0x082bba28: asr.w    r0, r2, r1
+0x082bba2c: lsls     r0, r0, #0x1f
+0x082bba2e: itttt    pl
+0x082bba30: movpl    r0, #1
+0x082bba32: lslpl.w  r1, r0, r1
+0x082bba36: orrpl    r1, r2
+0x082bba38: strbpl.w r1, [r3, #0x31c]
+0x082bba3c: it       mi
+0x082bba3e: movmi    r0, #0
+0x082bba40: bx       lr

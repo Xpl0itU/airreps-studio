@@ -1,0 +1,23 @@
+# 0x08270490 stock size 50 insns 21 decoded_end 0x82704c2 record_end 0x82704c2
+# blocks: 0x8270490-0x8270498 0x8270498-0x827049e 0x827049e-0x82704a0 0x82704a0-0x82704b6 0x82704b6-0x82704ba 0x82704ba-0x82704bc 0x82704bc-0x82704c2
+0x08270490: push     {r0, r1, r2, lr} ; BLOCK
+0x08270492: ldr      r3, [pc, #0x30]
+0x08270494: ldrb     r3, [r3]
+0x08270496: cbnz     r3, #0x82704ba
+0x08270498: mov      r0, sp ; BLOCK
+0x0827049a: bl       #0x8270438
+0x0827049e: cbnz     r0, #0x82704b6 ; BLOCK
+0x082704a0: ldr      r3, [pc, #0x24] ; BLOCK
+0x082704a2: ldrh.w   r2, [sp, #4]
+0x082704a6: strb     r2, [r3, #0x11]
+0x082704a8: lsrs     r1, r2, #8
+0x082704aa: ldrh.w   r2, [sp, #6]
+0x082704ae: strb     r1, [r3, #0x10]
+0x082704b0: lsrs     r1, r2, #8
+0x082704b2: strb     r1, [r3, #0x13]
+0x082704b4: strb     r2, [r3, #0x14]
+0x082704b6: ldr      r0, [pc, #0x14] ; BLOCK
+0x082704b8: b        #0x82704bc
+0x082704ba: movs     r0, #0 ; BLOCK
+0x082704bc: add      sp, #0xc ; BLOCK
+0x082704be: ldr      pc, [sp], #4
