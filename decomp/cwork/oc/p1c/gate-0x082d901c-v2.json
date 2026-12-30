@@ -1,0 +1,50 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x082d901c",
+   "corpora": {
+    "a": {
+     "cases": 29,
+     "comparable": 29,
+     "divergent": 2,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 63,
+     "comparable": 63,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "record": {
+    "size": 44,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/082d/app_fn_082d901c.c",
+    "rs_src": "src/rust/fn_082d901c.rs",
+    "rs_symbol": "fn_082d901c"
+   },
+   "comparable_total": 92,
+   "verdict": "DIVERGENT",
+   "divergent_cases": [
+    {
+     "corpus": "a",
+     "case": "all-one",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "all-zero",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Unhandled CPU exception (UC_ERR_EXCEPTION)",
+     "r_detail": ""
+    }
+   ],
+   "secs": 50.0
+  }
+ ]
+}
