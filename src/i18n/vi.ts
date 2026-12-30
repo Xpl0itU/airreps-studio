@@ -2100,7 +2100,7 @@ export const VI: Dictionary = {
     "Nếu bạn dừng ở đây, hãy gửi kết quả cho chúng tôi để chúng tôi biết điều gì đang cản trở.",
   "s52.check.title.model": "Cả hai đều là tai nghe S52 với cách bố trí bộ nhớ mà chúng tôi biết",
   "s52.check.title.sides": "Đã rõ bên nào là trái, bên nào là phải",
-  "s52.check.title.version": "Cả hai chạy phiên bản mà bản thử nghiệm hỗ trợ (.11, .29 hoặc .128)",
+  "s52.check.title.version": "Cả hai chạy phiên bản mà bản thử nghiệm hỗ trợ (.11, .27, .29 hoặc .128)",
   "s52.check.title.state": "Không có bản cập nhật nào khác đang chờ trên tai nghe",
   "s52.check.title.space": "Chỗ dành cho bản cập nhật nằm đúng nơi chúng tôi dự kiến",
   "s52.check.title.sounds": "Sau đó Studio có thể ghi bộ âm báo phù hợp",
@@ -2176,7 +2176,7 @@ export const VI: Dictionary = {
   "s52.agree.noBegun":
     "Bạn không cần tiếp tục, và cũng không cần giải thích. Chỉ cần rời trang này. Âm báo đã bị xóa sẽ không có lại cho đến khi bạn quay lại.",
   "s52.agree.tried":
-    "Việc này đã thành công trên ba cặp tai nghe thực tế, hai cặp từ phiên bản .128 và một cặp từ .11. Ba cặp chưa chứng minh được rằng tai nghe của bạn cũng sẽ thành công. Chưa ai bắt đầu từ .29.",
+    "Việc này đã thành công trên ba cặp tai nghe thực tế, hai cặp từ phiên bản .128 và một cặp từ .11. Ba cặp chưa chứng minh được rằng tai nghe của bạn cũng sẽ thành công. Chưa ai bắt đầu từ .27 hoặc .29.",
   "s52.agree.first":
     "Tai nghe của bạn chạy phiên bản {from}, và chưa ai bắt đầu từ {from}. Bạn sẽ là người đầu tiên. Việc này đã thành công trên ba cặp tai nghe thực tế, nhưng từ phiên bản .128 và .11.",
   "s52.agree.worst":
@@ -2305,7 +2305,7 @@ export const VI: Dictionary = {
     "Các bản cập nhật của nhà sản xuất xóa âm báo của tai nghe này, nên Studio không cài bản nào.",
   "s52.offer.title": "Dành cho iPhone chạy iOS 27",
   "s52.offer.body":
-    "Studio có một bản thử nghiệm giúp iPhone chạy iOS 27 ghép đôi lại với tai nghe này. Cài bản này cũng xóa âm báo, và Studio sẽ khôi phục ngay sau đó. Cho đến nay việc này đã thành công trên ba cặp tai nghe thực tế, hai cặp từ phiên bản .128 và một cặp từ .11. Chưa ai bắt đầu từ .29.",
+    "Studio có một bản thử nghiệm giúp iPhone chạy iOS 27 ghép đôi lại với tai nghe này. Cài bản này cũng xóa âm báo, và Studio sẽ khôi phục ngay sau đó. Cho đến nay việc này đã thành công trên ba cặp tai nghe thực tế, hai cặp từ phiên bản .128 và một cặp từ .11. Chưa ai bắt đầu từ .27 hoặc .29.",
   "s52.offer.open": "Xem các bước",
   "s52.offer.instead": "Với iPhone chạy iOS 27, có một bản thử nghiệm trong “{list}”.",
   "s52.wait.title": "Tai nghe của bạn còn bước chưa làm xong",
@@ -3665,7 +3665,7 @@ export const VI: Dictionary = {
   "help.ios.dependsHrNumber":
     "Tai nghe HR có bo mạch bên trong khác nhau, và số này không cho biết tai nghe của bạn dùng bo mạch nào. Studio đọc bo mạch khi bạn kết nối.",
   "help.ios.dependsS52":
-    "Mẫu tai nghe này dùng một trong hai loại bo mạch. Với hầu hết các cặp, chưa ghi nhận vấn đề nào với các iPhone mới hơn. Nếu số phiên bản bắt đầu bằng 130.6.52, iOS 27 có thể từ chối tai nghe của bạn. Có một bản thử nghiệm cho 130.6.52.11, 130.6.52.29 và 130.6.52.128. Nhập số phiên bản hoặc kết nối tai nghe.",
+    "Mẫu tai nghe này dùng một trong hai loại bo mạch. Với hầu hết các cặp, chưa ghi nhận vấn đề nào với các iPhone mới hơn. Nếu số phiên bản bắt đầu bằng 130.6.52, iOS 27 có thể từ chối tai nghe của bạn. Có một bản thử nghiệm cho 130.6.52.11, 130.6.52.27, 130.6.52.29 và 130.6.52.128. Nhập số phiên bản hoặc kết nối tai nghe.",
   "help.ios.dependsUnread":
     "Studio không đọc được bo mạch bên trong tai nghe của bạn nên không thể cho biết đã có bản sửa lỗi hay chưa. Ngắt kết nối, kết nối lại rồi xem lại ở đây. Nếu vẫn như vậy, hãy gửi báo cáo.",
   "help.ios.notListedHr":

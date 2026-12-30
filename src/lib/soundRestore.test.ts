@@ -243,9 +243,12 @@ describe("checking the sounds, without writing", () => {
     expect(link.changes).toEqual([]);
   });
 
-  it("finds nothing open when the maker's app has put the sounds back", async () => {
+  it.each([
+    ["on both together", 0x0311, 0x0322],
+    ["on each on its own", 0x0211, 0x0222],
+  ])("finds nothing open when the maker's app has put the sounds back %s", async (_, copied, done) => {
     const buds = new S52Buds(IMAGE);
-    BUDS.forEach((bud) => buds.note(bud, 0x0311, 0x0101, 0x0322));
+    BUDS.forEach((bud) => buds.note(bud, copied, 0x0101, done));
     const link = new S52Link(buds);
     expect(await check(link)).toMatchObject({ complete: true, refusal: null });
     expect(await restore(link)).toMatchObject({ alreadyThere: true });
@@ -310,6 +313,8 @@ describe("earbuds that must not be written to", () => {
     ["an update that waits", "sounds.refuse.update", (b) => b.note(1, 0x0311, 0x0101, 0x0311)],
     ["an update that failed", "sounds.refuse.update", (b) => b.note(0, 0x0311, 0x0102)],
     ["sounds that were put back and are gone all the same", "sounds.refuse.update", (b) => b.note(1, 0x0311, 0x0101, 0x0322)],
+    ["the same on an earbud that was updated on its own", "sounds.refuse.update", (b) => b.note(1, 0x0211, 0x0101, 0x0222)],
+    ["an update of one earbud that waits", "sounds.refuse.update", (b) => b.note(1, 0x0211, 0x0101, 0x0211)],
     ["the same side twice", "sounds.refuse.sides", sameSide],
     ["the same side twice with an update that waits", "sounds.refuse.sides", (b) => {
       sameSide(b);

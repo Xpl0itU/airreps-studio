@@ -49,8 +49,12 @@ export const OLDER_CHIMES: readonly string[] = ["130.6.52.11"];
 /** Where real pairs have started from: two from `.128` and one from `.11` (#78). */
 export const TRIED_VERSIONS: readonly string[] = ["130.6.52.11", TEST_VERSION];
 
-/** The versions this was worked out for. */
-export const KNOWN_VERSIONS: readonly string[] = [...OLDER_CHIMES, "130.6.52.29", TEST_VERSION];
+/**
+ * The versions this was worked out for. Studio has no file of `.27` and `.29`, but they report the
+ * same build time as `.127` and `.128`, whose files have the same memory layout. A real pair on
+ * `.27` (AR-GVK3X4) answers like one on `.128`, and the maker's server sends it there.
+ */
+export const KNOWN_VERSIONS: readonly string[] = [...OLDER_CHIMES, "130.6.52.27", "130.6.52.29", TEST_VERSION];
 
 /** The part of the flash one package takes up: 191 sectors of 4 KB. */
 export const PACKAGE_SPACE = 0xbf000;

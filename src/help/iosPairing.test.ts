@@ -37,8 +37,9 @@ describe("iosVerdict", () => {
     ["V310.1.865.10", "fine"],
     ["31.6.82.8", "fine"],
     ["31.6.305.162", "none"],
-    // The V5.2 TB on the other board: iOS 27 refuses it, and three of its versions have a test build (#78).
+    // The V5.2 TB on the other board: iOS 27 refuses it, and four of its versions have a test build (#78).
     ["130.6.52.11", "test s52-52.128-ios27-tester"],
+    ["130.6.52.27", "test s52-52.128-ios27-tester"],
     ["130.6.52.29", "test s52-52.128-ios27-tester"],
     ["130.6.52.128", "test s52-52.128-ios27-tester"],
     ["130.6.52.127", "none"],

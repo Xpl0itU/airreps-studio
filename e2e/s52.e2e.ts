@@ -144,15 +144,17 @@ describe("S52 earbuds and an iPhone with iOS 27", () => {
     await s.close();
   }, TIMEOUT);
 
-  it("are told that nobody has started from .29 yet", async () => {
-    const buds = new S52Buds(SOUNDS, { version: 29 });
-    const s = await studioWith(buds, 29, { ...PHONE, tab: "firmware/s52" });
+  it.each([[27], [29]])("are told that nobody has started from .%i yet", async (version) => {
+    const buds = new S52Buds(SOUNDS, { version });
+    // How the first pair on .27 answered (AR-GVK3X4): the maker's app had updated each earbud on its own.
+    if (version === 27) for (const bud of [0, 1] as const) buds.addNote(bud, 0x0222);
+    const s = await studioWith(buds, version, { ...PHONE, tab: "firmware/s52" });
     const { page } = s;
     await s.connect();
     await s.press(EN["s52.steps.check"]);
     await s.press(EN["s52.save.dumpYes"]);
     await s.press(EN["s52.save.next"]);
-    const from = ".29";
+    const from = `.${version}`;
     for (const key of ["s52.agree.first", "s52.agree.noWayBackFrom", "s52.agree.tick.first"] as const) {
       await page.getByText(fill(EN[key], { from }), { exact: true }).waitFor(until);
     }

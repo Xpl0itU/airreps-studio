@@ -406,7 +406,7 @@ export interface EarbudSounds {
   reported: { company: string | null; module: string | null };
   updateArea: Partition | null;
   soundPartition: Partition | null;
-  /** Last note about an update: `0xffff` none, `0x0101` done, `0x0322` done with its sounds. */
+  /** Last note about an update: `0xffff` none, `0x0101` done, `0x0322` or `0x0222` done with its sounds. */
   updateState: number | null;
   /** The earbud's own checksum of a sector agrees with reading that sector. */
   hashFits: boolean;
@@ -424,8 +424,12 @@ export interface SoundCheck {
 }
 
 const NO_UPDATE_WAITING = [0xffff, 0x0101];
-/** The maker's app writes this at the very end, once it has put the sounds back. */
-const SOUNDS_PUT_BACK = 0x0322;
+/**
+ * The maker's app writes this at the very end, once it has put the sounds back: `0x0322` for both
+ * earbuds together, `0x0222` for one on its own. The second one is on a real pair that came with
+ * all its sounds (AR-GVK3X4).
+ */
+export const SOUNDS_PUT_BACK: readonly number[] = [0x0322, 0x0222];
 
 /**
  * Nothing about an update is left to do. `SOUNDS_PUT_BACK` counts only when they really are
@@ -434,7 +438,7 @@ const SOUNDS_PUT_BACK = 0x0322;
  */
 const isAtRest = ({ updateState, found }: Pick<EarbudSounds, "updateState" | "found">) =>
   updateState !== null &&
-  (NO_UPDATE_WAITING.includes(updateState) || (updateState === SOUNDS_PUT_BACK && found === "present"));
+  (NO_UPDATE_WAITING.includes(updateState) || (SOUNDS_PUT_BACK.includes(updateState) && found === "present"));
 
 const sideOf = ({ module }: FirmwareHeader): "left" | "right" =>
   module.endsWith("_L") ? "left" : "right";
