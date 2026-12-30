@@ -1,0 +1,307 @@
+[
+ {
+  "addr": "0x082aeb40",
+  "cave": "0x8310430",
+  "need": 41
+ },
+ {
+  "addr": "0x082abfb8",
+  "cave": "0x8335c70",
+  "need": 48
+ },
+ {
+  "addr": "0x082b8484",
+  "cave": "0x8341e98",
+  "need": 48
+ },
+ {
+  "addr": "0x082cc010",
+  "cave": "0x83276e0",
+  "need": 50
+ },
+ {
+  "addr": "0x0821a27a",
+  "cave": "0x8327b84",
+  "need": 52
+ },
+ {
+  "addr": "0x082b7c4c",
+  "cave": "0x8327bc6",
+  "need": 52
+ },
+ {
+  "addr": "0x082e8c66",
+  "cave": "0x8327c4a",
+  "need": 52
+ },
+ {
+  "addr": "0x0834a2cc",
+  "cave": "0x8327c8c",
+  "need": 54
+ },
+ {
+  "addr": "0x082124a4",
+  "cave": "0x8328340",
+  "need": 56
+ },
+ {
+  "addr": "0x0821283c",
+  "cave": "0x8327930",
+  "need": 58
+ },
+ {
+  "addr": "0x0821e0c0",
+  "cave": "0x8327972",
+  "need": 60
+ },
+ {
+  "addr": "0x0829b89c",
+  "cave": "0x83279b4",
+  "need": 60
+ },
+ {
+  "addr": "0x082b4a98",
+  "cave": "0x8327d50",
+  "need": 60
+ },
+ {
+  "addr": "0x081ecfe8",
+  "cave": "0x8326512",
+  "need": 62
+ },
+ {
+  "addr": "0x08202fd0",
+  "cave": "0x8326554",
+  "need": 62
+ },
+ {
+  "addr": "0x0834b6d0",
+  "cave": "0x8326596",
+  "need": 62
+ },
+ {
+  "addr": "0x081ec024",
+  "cave": "0x8341f15",
+  "need": 64
+ },
+ {
+  "addr": "0x0820ecd4",
+  "cave": "0x8323df6",
+  "need": 64
+ },
+ {
+  "addr": "0x08298d18",
+  "cave": "0x8323f4a",
+  "need": 64
+ },
+ {
+  "addr": "0x082a0c48",
+  "cave": "0x8366c83",
+  "need": 64
+ },
+ {
+  "addr": "0x08240064",
+  "cave": "0x8340a70",
+  "need": 66
+ },
+ {
+  "addr": "0x082d49f8",
+  "cave": "0x8340ab2",
+  "need": 66
+ },
+ {
+  "addr": "0x082de130",
+  "cave": "0x83240f3",
+  "need": 66
+ },
+ {
+  "addr": "0x0833e464",
+  "cave": "0x8324135",
+  "need": 66
+ },
+ {
+  "addr": "0x081ddc9c",
+  "cave": "0x832641e",
+  "need": 68
+ },
+ {
+  "addr": "0x0820ebcc",
+  "cave": "0x8326462",
+  "need": 68
+ },
+ {
+  "addr": "0x08294340",
+  "cave": "0x83264a6",
+  "need": 68
+ },
+ {
+  "addr": "0x0829bda2",
+  "cave": "0x8340651",
+  "need": 68
+ },
+ {
+  "addr": "0x08359d14",
+  "cave": "0x8340695",
+  "need": 68
+ },
+ {
+  "addr": "0x08230c26",
+  "cave": "0x83406d9",
+  "need": 70
+ },
+ {
+  "addr": "0x08281f64",
+  "cave": "0x8322c96",
+  "need": 70
+ },
+ {
+  "addr": "0x082b3e56",
+  "cave": "0x8322cdc",
+  "need": 70
+ },
+ {
+  "addr": "0x082091d8",
+  "cave": "0x8322d22",
+  "need": 72
+ },
+ {
+  "addr": "0x0823f23c",
+  "cave": "0x8325c78",
+  "need": 72
+ },
+ {
+  "addr": "0x082a60ea",
+  "cave": "0x8325cc0",
+  "need": 72
+ },
+ {
+  "addr": "0x081cd39c",
+  "cave": "0x8325d08",
+  "need": 74
+ },
+ {
+  "addr": "0x081ceac8",
+  "cave": "0x8325d52",
+  "need": 74
+ },
+ {
+  "addr": "0x08217338",
+  "cave": "0x8325d9c",
+  "need": 74
+ },
+ {
+  "addr": "0x08243124",
+  "cave": "0x8325de6",
+  "need": 74
+ },
+ {
+  "addr": "0x082431ae",
+  "cave": "0x8326208",
+  "need": 74
+ },
+ {
+  "addr": "0x08364e20",
+  "cave": "0x8326252",
+  "need": 74
+ },
+ {
+  "addr": "0x081f4618",
+  "cave": "0x832629c",
+  "need": 76
+ },
+ {
+  "addr": "0x081fcb3c",
+  "cave": "0x83262e8",
+  "need": 76
+ },
+ {
+  "addr": "0x082a56b0",
+  "cave": "0x8326334",
+  "need": 76
+ },
+ {
+  "addr": "0x081e6128",
+  "cave": "0x8326380",
+  "need": 78
+ },
+ {
+  "addr": "0x081f7560",
+  "cave": "0x8323b5b",
+  "need": 78
+ },
+ {
+  "addr": "0x08212e28",
+  "cave": "0x8323ba9",
+  "need": 78
+ },
+ {
+  "addr": "0x08239dc0",
+  "cave": "0x8323bf7",
+  "need": 78
+ },
+ {
+  "addr": "0x082d52e8",
+  "cave": "0x8323c45",
+  "need": 78
+ },
+ {
+  "addr": "0x082e6840",
+  "cave": "0x8323c93",
+  "need": 78
+ },
+ {
+  "addr": "0x0821480c",
+  "cave": "0x8323ce1",
+  "need": 80
+ },
+ {
+  "addr": "0x082263f0",
+  "cave": "0x8323d31",
+  "need": 80
+ },
+ {
+  "addr": "0x0824b828",
+  "cave": "0x8366d04",
+  "need": 80
+ },
+ {
+  "addr": "0x0825644c",
+  "cave": "0x8366d54",
+  "need": 80
+ },
+ {
+  "addr": "0x082a7b70",
+  "cave": "0x8366da4",
+  "need": 80
+ },
+ {
+  "addr": "0x082d057c",
+  "cave": "0x8366df4",
+  "need": 80
+ },
+ {
+  "addr": "0x0829cfa8",
+  "cave": "0x8366e44",
+  "need": 82
+ },
+ {
+  "addr": "0x082a2608",
+  "cave": "0x8366e96",
+  "need": 82
+ },
+ {
+  "addr": "0x0821d744",
+  "cave": "0x8366ee8",
+  "need": 84
+ },
+ {
+  "addr": "0x08244bec",
+  "cave": "0x8366f3c",
+  "need": 84
+ },
+ {
+  "addr": "0x081f05d4",
+  "cave": "0x8366f90",
+  "need": 86
+ }
+]

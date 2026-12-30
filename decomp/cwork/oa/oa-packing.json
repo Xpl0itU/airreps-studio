@@ -1,0 +1,1211 @@
+{
+ "placed": [
+  {
+   "addr": "0x082006a4",
+   "cave": "0x8366d04",
+   "need": 694,
+   "text": 694,
+   "rodata": 0
+  },
+  {
+   "addr": "0x08299468",
+   "cave": "0x8325c78",
+   "need": 468,
+   "text": 468,
+   "rodata": 0
+  },
+  {
+   "addr": "0x081fb48a",
+   "cave": "0x8326208",
+   "need": 452,
+   "text": 452,
+   "rodata": 0
+  },
+  {
+   "addr": "0x082e4570",
+   "cave": "0x8323b5b",
+   "need": 428,
+   "text": 428,
+   "rodata": 0
+  },
+  {
+   "addr": "0x082030dc",
+   "cave": "0x8322c96",
+   "need": 250,
+   "text": 250,
+   "rodata": 0
+  },
+  {
+   "addr": "0x082128a4",
+   "cave": "0x8340651",
+   "need": 230,
+   "text": 230,
+   "rodata": 0
+  },
+  {
+   "addr": "0x082a5498",
+   "cave": "0x832641e",
+   "need": 222,
+   "text": 222,
+   "rodata": 0
+  },
+  {
+   "addr": "0x0823c6e2",
+   "cave": "0x8323d07",
+   "need": 142,
+   "text": 142,
+   "rodata": 0
+  },
+  {
+   "addr": "0x08218d80",
+   "cave": "0x83240f3",
+   "need": 138,
+   "text": 138,
+   "rodata": 0
+  },
+  {
+   "addr": "0x082dc472",
+   "cave": "0x8340a70",
+   "need": 136,
+   "text": 136,
+   "rodata": 0
+  },
+  {
+   "addr": "0x08236162",
+   "cave": "0x8366c83",
+   "need": 128,
+   "text": 128,
+   "rodata": 0
+  },
+  {
+   "addr": "0x0821c3a8",
+   "cave": "0x8323f4a",
+   "need": 104,
+   "text": 104,
+   "rodata": 0
+  },
+  {
+   "addr": "0x0821d744",
+   "cave": "0x8323df6",
+   "need": 84,
+   "text": 84,
+   "rodata": 0
+  },
+  {
+   "addr": "0x08230c26",
+   "cave": "0x8366fba",
+   "need": 70,
+   "text": 70,
+   "rodata": 0
+  },
+  {
+   "addr": "0x081ec024",
+   "cave": "0x8341f15",
+   "need": 64,
+   "text": 64,
+   "rodata": 0
+  },
+  {
+   "addr": "0x081ecfe8",
+   "cave": "0x8326512",
+   "need": 62,
+   "text": 62,
+   "rodata": 0
+  },
+  {
+   "addr": "0x08202fd0",
+   "cave": "0x8326554",
+   "need": 62,
+   "text": 62,
+   "rodata": 0
+  },
+  {
+   "addr": "0x0834b6d0",
+   "cave": "0x8326596",
+   "need": 62,
+   "text": 62,
+   "rodata": 0
+  },
+  {
+   "addr": "0x0821e0c0",
+   "cave": "0x8327930",
+   "need": 60,
+   "text": 60,
+   "rodata": 0
+  },
+  {
+   "addr": "0x0829b89c",
+   "cave": "0x8327972",
+   "need": 60,
+   "text": 60,
+   "rodata": 0
+  },
+  {
+   "addr": "0x082b4a98",
+   "cave": "0x83279b4",
+   "need": 60,
+   "text": 60,
+   "rodata": 0
+  },
+  {
+   "addr": "0x0821283c",
+   "cave": "0x83276e0",
+   "need": 58,
+   "text": 58,
+   "rodata": 0
+  },
+  {
+   "addr": "0x082124a4",
+   "cave": "0x8327b84",
+   "need": 56,
+   "text": 56,
+   "rodata": 0
+  },
+  {
+   "addr": "0x0834a2cc",
+   "cave": "0x8327bc6",
+   "need": 54,
+   "text": 54,
+   "rodata": 0
+  },
+  {
+   "addr": "0x0821a27a",
+   "cave": "0x8341e98",
+   "need": 52,
+   "text": 52,
+   "rodata": 0
+  },
+  {
+   "addr": "0x082b7c4c",
+   "cave": "0x8327c4a",
+   "need": 52,
+   "text": 52,
+   "rodata": 0
+  },
+  {
+   "addr": "0x082e8c66",
+   "cave": "0x8327c8c",
+   "need": 52,
+   "text": 52,
+   "rodata": 0
+  },
+  {
+   "addr": "0x082cc010",
+   "cave": "0x8328340",
+   "need": 50,
+   "text": 50,
+   "rodata": 0
+  },
+  {
+   "addr": "0x082abfb8",
+   "cave": "0x8310430",
+   "need": 48,
+   "text": 48,
+   "rodata": 0
+  },
+  {
+   "addr": "0x082b8484",
+   "cave": "0x8335c70",
+   "need": 48,
+   "text": 48,
+   "rodata": 0
+  },
+  {
+   "addr": "0x082aeb40",
+   "cave": "0x83263cc",
+   "need": 41,
+   "text": 36,
+   "rodata": 5
+  }
+ ],
+ "unplaced": [
+  {
+   "addr": "0x081f8d70",
+   "need": 2178
+  },
+  {
+   "addr": "0x082fd580",
+   "need": 2176
+  },
+  {
+   "addr": "0x0822d1fc",
+   "need": 858
+  },
+  {
+   "addr": "0x081d26bc",
+   "need": 634
+  },
+  {
+   "addr": "0x0827d4c0",
+   "need": 594
+  },
+  {
+   "addr": "0x082de898",
+   "need": 426
+  },
+  {
+   "addr": "0x082cd3b8",
+   "need": 420
+  },
+  {
+   "addr": "0x081e5678",
+   "need": 416
+  },
+  {
+   "addr": "0x081f3aa4",
+   "need": 388
+  },
+  {
+   "addr": "0x083536a4",
+   "need": 378
+  },
+  {
+   "addr": "0x081dd528",
+   "need": 368
+  },
+  {
+   "addr": "0x0825c210",
+   "need": 366
+  },
+  {
+   "addr": "0x082e5cb0",
+   "need": 354
+  },
+  {
+   "addr": "0x08220810",
+   "need": 330
+  },
+  {
+   "addr": "0x082edba0",
+   "need": 318
+  },
+  {
+   "addr": "0x08209fbc",
+   "need": 312
+  },
+  {
+   "addr": "0x083610fc",
+   "need": 310
+  },
+  {
+   "addr": "0x082b8adc",
+   "need": 304
+  },
+  {
+   "addr": "0x08360c94",
+   "need": 304
+  },
+  {
+   "addr": "0x081dd85c",
+   "need": 292
+  },
+  {
+   "addr": "0x082cac18",
+   "need": 292
+  },
+  {
+   "addr": "0x0823ed18",
+   "need": 290
+  },
+  {
+   "addr": "0x082c7ce8",
+   "need": 288
+  },
+  {
+   "addr": "0x082ce82c",
+   "need": 288
+  },
+  {
+   "addr": "0x08279960",
+   "need": 286
+  },
+  {
+   "addr": "0x08257b20",
+   "need": 280
+  },
+  {
+   "addr": "0x082156e4",
+   "need": 274
+  },
+  {
+   "addr": "0x08294a64",
+   "need": 272
+  },
+  {
+   "addr": "0x082201ac",
+   "need": 270
+  },
+  {
+   "addr": "0x08263814",
+   "need": 264
+  },
+  {
+   "addr": "0x08204fc4",
+   "need": 262
+  },
+  {
+   "addr": "0x08363000",
+   "need": 258
+  },
+  {
+   "addr": "0x081d6d98",
+   "need": 256
+  },
+  {
+   "addr": "0x08274d3c",
+   "need": 250
+  },
+  {
+   "addr": "0x0825a02c",
+   "need": 248
+  },
+  {
+   "addr": "0x0833a06c",
+   "need": 248
+  },
+  {
+   "addr": "0x08262d04",
+   "need": 244
+  },
+  {
+   "addr": "0x08255668",
+   "need": 238
+  },
+  {
+   "addr": "0x082b0c40",
+   "need": 226
+  },
+  {
+   "addr": "0x081dece0",
+   "need": 220
+  },
+  {
+   "addr": "0x082f7fec",
+   "need": 220
+  },
+  {
+   "addr": "0x08238dbc",
+   "need": 216
+  },
+  {
+   "addr": "0x0826ef6c",
+   "need": 216
+  },
+  {
+   "addr": "0x08346874",
+   "need": 214
+  },
+  {
+   "addr": "0x0835b994",
+   "need": 214
+  },
+  {
+   "addr": "0x0826eba0",
+   "need": 212
+  },
+  {
+   "addr": "0x082a0d20",
+   "need": 204
+  },
+  {
+   "addr": "0x0827eeb0",
+   "need": 202
+  },
+  {
+   "addr": "0x081e7abc",
+   "need": 198
+  },
+  {
+   "addr": "0x082d0d90",
+   "need": 198
+  },
+  {
+   "addr": "0x082ec2de",
+   "need": 196
+  },
+  {
+   "addr": "0x08361334",
+   "need": 196
+  },
+  {
+   "addr": "0x08201074",
+   "need": 192
+  },
+  {
+   "addr": "0x081fcf2c",
+   "need": 190
+  },
+  {
+   "addr": "0x08361ab4",
+   "need": 190
+  },
+  {
+   "addr": "0x08283940",
+   "need": 188
+  },
+  {
+   "addr": "0x082e8370",
+   "need": 188
+  },
+  {
+   "addr": "0x0821c274",
+   "need": 186
+  },
+  {
+   "addr": "0x083616c0",
+   "need": 186
+  },
+  {
+   "addr": "0x0836382c",
+   "need": 186
+  },
+  {
+   "addr": "0x081d5cf0",
+   "need": 184
+  },
+  {
+   "addr": "0x08236a6c",
+   "need": 184
+  },
+  {
+   "addr": "0x0820c358",
+   "need": 182
+  },
+  {
+   "addr": "0x082afc58",
+   "need": 182
+  },
+  {
+   "addr": "0x082433ca",
+   "need": 180
+  },
+  {
+   "addr": "0x082454dc",
+   "need": 180
+  },
+  {
+   "addr": "0x0828f67c",
+   "need": 180
+  },
+  {
+   "addr": "0x0826c8e8",
+   "need": 178
+  },
+  {
+   "addr": "0x08355554",
+   "need": 178
+  },
+  {
+   "addr": "0x0820c6c8",
+   "need": 176
+  },
+  {
+   "addr": "0x082369f8",
+   "need": 176
+  },
+  {
+   "addr": "0x08251c2c",
+   "need": 174
+  },
+  {
+   "addr": "0x081ed7f0",
+   "need": 172
+  },
+  {
+   "addr": "0x08275d20",
+   "need": 172
+  },
+  {
+   "addr": "0x08210f54",
+   "need": 170
+  },
+  {
+   "addr": "0x082d09dc",
+   "need": 170
+  },
+  {
+   "addr": "0x0821e90c",
+   "need": 166
+  },
+  {
+   "addr": "0x08355214",
+   "need": 166
+  },
+  {
+   "addr": "0x081e6378",
+   "need": 162
+  },
+  {
+   "addr": "0x08233944",
+   "need": 160
+  },
+  {
+   "addr": "0x0829f4e8",
+   "need": 160
+  },
+  {
+   "addr": "0x0835f558",
+   "need": 160
+  },
+  {
+   "addr": "0x081ff6d4",
+   "need": 158
+  },
+  {
+   "addr": "0x08245b18",
+   "need": 158
+  },
+  {
+   "addr": "0x08264e64",
+   "need": 158
+  },
+  {
+   "addr": "0x08228ea0",
+   "need": 156
+  },
+  {
+   "addr": "0x0825fa00",
+   "need": 154
+  },
+  {
+   "addr": "0x08218f68",
+   "need": 152
+  },
+  {
+   "addr": "0x0823920c",
+   "need": 152
+  },
+  {
+   "addr": "0x0823ba54",
+   "need": 152
+  },
+  {
+   "addr": "0x082d1e44",
+   "need": 152
+  },
+  {
+   "addr": "0x082867b0",
+   "need": 150
+  },
+  {
+   "addr": "0x082d2250",
+   "need": 150
+  },
+  {
+   "addr": "0x082de568",
+   "need": 150
+  },
+  {
+   "addr": "0x081eb1b8",
+   "need": 148
+  },
+  {
+   "addr": "0x082777dc",
+   "need": 146
+  },
+  {
+   "addr": "0x082de19c",
+   "need": 146
+  },
+  {
+   "addr": "0x0827ab5c",
+   "need": 144
+  },
+  {
+   "addr": "0x082edcaa",
+   "need": 144
+  },
+  {
+   "addr": "0x08249c34",
+   "need": 142
+  },
+  {
+   "addr": "0x082d5f30",
+   "need": 142
+  },
+  {
+   "addr": "0x082045e0",
+   "need": 140
+  },
+  {
+   "addr": "0x0820f2dc",
+   "need": 140
+  },
+  {
+   "addr": "0x0823ff24",
+   "need": 140
+  },
+  {
+   "addr": "0x0828b230",
+   "need": 140
+  },
+  {
+   "addr": "0x082d2da8",
+   "need": 140
+  },
+  {
+   "addr": "0x08245aa4",
+   "need": 138
+  },
+  {
+   "addr": "0x0825a0fc",
+   "need": 138
+  },
+  {
+   "addr": "0x08271cdc",
+   "need": 138
+  },
+  {
+   "addr": "0x082fcbe4",
+   "need": 138
+  },
+  {
+   "addr": "0x082e5e74",
+   "need": 136
+  },
+  {
+   "addr": "0x0833bed8",
+   "need": 136
+  },
+  {
+   "addr": "0x081f67d4",
+   "need": 134
+  },
+  {
+   "addr": "0x0820c2ec",
+   "need": 134
+  },
+  {
+   "addr": "0x082a5d48",
+   "need": 134
+  },
+  {
+   "addr": "0x082075e8",
+   "need": 132
+  },
+  {
+   "addr": "0x08245a30",
+   "need": 132
+  },
+  {
+   "addr": "0x082a13e4",
+   "need": 132
+  },
+  {
+   "addr": "0x0834ab7c",
+   "need": 132
+  },
+  {
+   "addr": "0x08362708",
+   "need": 132
+  },
+  {
+   "addr": "0x0829ed10",
+   "need": 128
+  },
+  {
+   "addr": "0x0823ee18",
+   "need": 126
+  },
+  {
+   "addr": "0x0828f704",
+   "need": 126
+  },
+  {
+   "addr": "0x081dc1c0",
+   "need": 124
+  },
+  {
+   "addr": "0x08248f90",
+   "need": 124
+  },
+  {
+   "addr": "0x08266a08",
+   "need": 124
+  },
+  {
+   "addr": "0x082840a4",
+   "need": 124
+  },
+  {
+   "addr": "0x0829cc48",
+   "need": 124
+  },
+  {
+   "addr": "0x0833cab0",
+   "need": 124
+  },
+  {
+   "addr": "0x08346e0c",
+   "need": 124
+  },
+  {
+   "addr": "0x081d5808",
+   "need": 122
+  },
+  {
+   "addr": "0x082a2698",
+   "need": 122
+  },
+  {
+   "addr": "0x082b2024",
+   "need": 122
+  },
+  {
+   "addr": "0x081dc5ec",
+   "need": 120
+  },
+  {
+   "addr": "0x0820e3c4",
+   "need": 120
+  },
+  {
+   "addr": "0x0822ba44",
+   "need": 120
+  },
+  {
+   "addr": "0x08251160",
+   "need": 120
+  },
+  {
+   "addr": "0x082704d0",
+   "need": 118
+  },
+  {
+   "addr": "0x0827abbc",
+   "need": 118
+  },
+  {
+   "addr": "0x0829cbf8",
+   "need": 118
+  },
+  {
+   "addr": "0x082d890c",
+   "need": 118
+  },
+  {
+   "addr": "0x081ce5f4",
+   "need": 116
+  },
+  {
+   "addr": "0x081e7d04",
+   "need": 116
+  },
+  {
+   "addr": "0x08297efc",
+   "need": 116
+  },
+  {
+   "addr": "0x081d11ec",
+   "need": 114
+  },
+  {
+   "addr": "0x081eaea8",
+   "need": 114
+  },
+  {
+   "addr": "0x08214188",
+   "need": 114
+  },
+  {
+   "addr": "0x082207cc",
+   "need": 114
+  },
+  {
+   "addr": "0x08258c10",
+   "need": 114
+  },
+  {
+   "addr": "0x08294bc0",
+   "need": 114
+  },
+  {
+   "addr": "0x082a0fe0",
+   "need": 114
+  },
+  {
+   "addr": "0x0835e2b0",
+   "need": 114
+  },
+  {
+   "addr": "0x0829f638",
+   "need": 112
+  },
+  {
+   "addr": "0x0829fe1c",
+   "need": 112
+  },
+  {
+   "addr": "0x082e6690",
+   "need": 112
+  },
+  {
+   "addr": "0x082f7d78",
+   "need": 112
+  },
+  {
+   "addr": "0x081d4768",
+   "need": 110
+  },
+  {
+   "addr": "0x081efe60",
+   "need": 110
+  },
+  {
+   "addr": "0x081f9894",
+   "need": 110
+  },
+  {
+   "addr": "0x082603a0",
+   "need": 110
+  },
+  {
+   "addr": "0x08296b54",
+   "need": 110
+  },
+  {
+   "addr": "0x08255fd8",
+   "need": 106
+  },
+  {
+   "addr": "0x082c3820",
+   "need": 106
+  },
+  {
+   "addr": "0x0827923c",
+   "need": 104
+  },
+  {
+   "addr": "0x0827b290",
+   "need": 104
+  },
+  {
+   "addr": "0x082c84b0",
+   "need": 104
+  },
+  {
+   "addr": "0x082883bc",
+   "need": 102
+  },
+  {
+   "addr": "0x08246fb4",
+   "need": 100
+  },
+  {
+   "addr": "0x08277cc4",
+   "need": 100
+  },
+  {
+   "addr": "0x082a9d28",
+   "need": 100
+  },
+  {
+   "addr": "0x0835ea44",
+   "need": 100
+  },
+  {
+   "addr": "0x08365380",
+   "need": 100
+  },
+  {
+   "addr": "0x08202eb8",
+   "need": 98
+  },
+  {
+   "addr": "0x082434b8",
+   "need": 98
+  },
+  {
+   "addr": "0x08265674",
+   "need": 98
+  },
+  {
+   "addr": "0x082a6a94",
+   "need": 98
+  },
+  {
+   "addr": "0x082d4a34",
+   "need": 98
+  },
+  {
+   "addr": "0x0834ae68",
+   "need": 98
+  },
+  {
+   "addr": "0x081ec070",
+   "need": 96
+  },
+  {
+   "addr": "0x081fb3b6",
+   "need": 96
+  },
+  {
+   "addr": "0x08245044",
+   "need": 96
+  },
+  {
+   "addr": "0x082fcedc",
+   "need": 96
+  },
+  {
+   "addr": "0x081f470c",
+   "need": 94
+  },
+  {
+   "addr": "0x082114b8",
+   "need": 94
+  },
+  {
+   "addr": "0x082155ec",
+   "need": 94
+  },
+  {
+   "addr": "0x0836173c",
+   "need": 94
+  },
+  {
+   "addr": "0x0821fd24",
+   "need": 92
+  },
+  {
+   "addr": "0x082a5ab0",
+   "need": 92
+  },
+  {
+   "addr": "0x0835c4fc",
+   "need": 92
+  },
+  {
+   "addr": "0x0836258c",
+   "need": 92
+  },
+  {
+   "addr": "0x081dab64",
+   "need": 90
+  },
+  {
+   "addr": "0x081f061c",
+   "need": 90
+  },
+  {
+   "addr": "0x081f46e4",
+   "need": 90
+  },
+  {
+   "addr": "0x08254a44",
+   "need": 90
+  },
+  {
+   "addr": "0x0825a4d0",
+   "need": 90
+  },
+  {
+   "addr": "0x082a6ea4",
+   "need": 90
+  },
+  {
+   "addr": "0x082e28c4",
+   "need": 90
+  },
+  {
+   "addr": "0x081faf6c",
+   "need": 88
+  },
+  {
+   "addr": "0x08257594",
+   "need": 88
+  },
+  {
+   "addr": "0x0826f5b0",
+   "need": 88
+  },
+  {
+   "addr": "0x08290f52",
+   "need": 88
+  },
+  {
+   "addr": "0x082ba988",
+   "need": 88
+  },
+  {
+   "addr": "0x082cf578",
+   "need": 88
+  },
+  {
+   "addr": "0x081f05d4",
+   "need": 86
+  },
+  {
+   "addr": "0x082a6a00",
+   "need": 86
+  },
+  {
+   "addr": "0x08306348",
+   "need": 86
+  },
+  {
+   "addr": "0x08244bec",
+   "need": 84
+  },
+  {
+   "addr": "0x0829cfa8",
+   "need": 82
+  },
+  {
+   "addr": "0x082a2608",
+   "need": 82
+  },
+  {
+   "addr": "0x0821480c",
+   "need": 80
+  },
+  {
+   "addr": "0x082263f0",
+   "need": 80
+  },
+  {
+   "addr": "0x0824b828",
+   "need": 80
+  },
+  {
+   "addr": "0x0825644c",
+   "need": 80
+  },
+  {
+   "addr": "0x082a7b70",
+   "need": 80
+  },
+  {
+   "addr": "0x082d057c",
+   "need": 80
+  },
+  {
+   "addr": "0x081e6128",
+   "need": 78
+  },
+  {
+   "addr": "0x081f7560",
+   "need": 78
+  },
+  {
+   "addr": "0x08212e28",
+   "need": 78
+  },
+  {
+   "addr": "0x08239dc0",
+   "need": 78
+  },
+  {
+   "addr": "0x082d52e8",
+   "need": 78
+  },
+  {
+   "addr": "0x082e6840",
+   "need": 78
+  },
+  {
+   "addr": "0x081f4618",
+   "need": 76
+  },
+  {
+   "addr": "0x081fcb3c",
+   "need": 76
+  },
+  {
+   "addr": "0x082a56b0",
+   "need": 76
+  },
+  {
+   "addr": "0x081cd39c",
+   "need": 74
+  },
+  {
+   "addr": "0x081ceac8",
+   "need": 74
+  },
+  {
+   "addr": "0x08217338",
+   "need": 74
+  },
+  {
+   "addr": "0x08243124",
+   "need": 74
+  },
+  {
+   "addr": "0x082431ae",
+   "need": 74
+  },
+  {
+   "addr": "0x08364e20",
+   "need": 74
+  },
+  {
+   "addr": "0x082091d8",
+   "need": 72
+  },
+  {
+   "addr": "0x0823f23c",
+   "need": 72
+  },
+  {
+   "addr": "0x082a60ea",
+   "need": 72
+  },
+  {
+   "addr": "0x08281f64",
+   "need": 70
+  },
+  {
+   "addr": "0x082b3e56",
+   "need": 70
+  },
+  {
+   "addr": "0x081ddc9c",
+   "need": 68
+  },
+  {
+   "addr": "0x0820ebcc",
+   "need": 68
+  },
+  {
+   "addr": "0x08294340",
+   "need": 68
+  },
+  {
+   "addr": "0x0829bda2",
+   "need": 68
+  },
+  {
+   "addr": "0x08359d14",
+   "need": 68
+  },
+  {
+   "addr": "0x08240064",
+   "need": 66
+  },
+  {
+   "addr": "0x082d49f8",
+   "need": 66
+  },
+  {
+   "addr": "0x082de130",
+   "need": 66
+  },
+  {
+   "addr": "0x0833e464",
+   "need": 66
+  },
+  {
+   "addr": "0x0820ecd4",
+   "need": 64
+  },
+  {
+   "addr": "0x08298d18",
+   "need": 64
+  },
+  {
+   "addr": "0x082a0c48",
+   "need": 64
+  }
+ ]
+}

@@ -1,0 +1,3141 @@
+[
+ {
+  "addr": "0x081ccf70",
+  "class": "build audit",
+  "eligible": true,
+  "blockers": [],
+  "text": 196,
+  "subclass": "bss-bearing",
+  "extras": [
+   {
+    "name": ".bss._RNvCs6xfGq8z77we_29set_bit_in_register__081ccf703SHC",
+    "size": 4
+   }
+  ]
+ },
+ {
+  "addr": "0x081cd39c",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 74,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081ce5f4",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 116,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081ceac8",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 74,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081d1138",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "standing_refusal"
+  ],
+  "text": 102,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081d11ec",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 114,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081d26bc",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 634,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081d4440",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 212,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081d4768",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 110,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081d5808",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 122,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081d5cf0",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 184,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081d6a90",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "standing_refusal"
+  ],
+  "text": 286,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081d6d98",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 256,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081d7460",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "thunk_collision"
+  ],
+  "text": 60,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081d7d6e",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 6,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081d8d58",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 132,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081dab64",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 90,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081dc1c0",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 124,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081dc5ec",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 120,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081dd528",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 368,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081dd85c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 292,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081ddc9c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 68,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081de474",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "standing_refusal"
+  ],
+  "text": 354,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081dece0",
+  "class": "build audit",
+  "eligible": true,
+  "blockers": [],
+  "text": 200,
+  "subclass": "rodata-only",
+  "extras": [
+   {
+    "name": ".rodata..Lanon.276657a8fbda643d4bd74b2d3cd4c823.0",
+    "size": 20
+   }
+  ]
+ },
+ {
+  "addr": "0x081e4fc8",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside",
+   "standing_refusal"
+  ],
+  "text": 276,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081e5378",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 158,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081e5678",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 416,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081e6128",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 78,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081e6378",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 162,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081e7abc",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 198,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081e7d04",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 116,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081e95cc",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 158,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081e9ff8",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 104,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081eaea8",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 114,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081eb1b8",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 148,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081ec024",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 64,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081ec070",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 96,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081ecfe8",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 62,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081ed7f0",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 172,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081efe60",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 110,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081f05d4",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 86,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081f061c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 90,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081f0b4c",
+  "class": "build audit",
+  "eligible": true,
+  "blockers": [],
+  "text": 298,
+  "subclass": "bss-bearing",
+  "extras": [
+   {
+    "name": ".bss._RNvCs8ntPsE0g9Cd_11fn_081f0b4c5FRAME",
+    "size": 2048
+   }
+  ]
+ },
+ {
+  "addr": "0x081f3aa4",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 388,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081f4618",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 76,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081f46e4",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 90,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081f470c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 94,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081f67d4",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 134,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081f7560",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 78,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081f8d70",
+  "class": "build audit",
+  "eligible": true,
+  "blockers": [],
+  "text": 130,
+  "subclass": "rodata-only",
+  "extras": [
+   {
+    "name": ".rodata._RNvCs1GpKt90ETZL_33record_key_accept_check__081f8d705FRAME",
+    "size": 2048
+   }
+  ]
+ },
+ {
+  "addr": "0x081f9894",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 110,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081faf6c",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 88,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081fb3b6",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 96,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081fb48a",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 452,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081fcb3c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 76,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081fcf2c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 190,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081fd3f4",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 82,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081fdbc8",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 274,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081fea6c",
+  "class": "guard-A displacement",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 342,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x081ff6d4",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 158,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082006a4",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 694,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08201074",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 192,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08202eb8",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 98,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08202fd0",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 62,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082030dc",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 250,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082045e0",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 140,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08204fc4",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 262,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082075e8",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 132,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082091d8",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 72,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082096c0",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside",
+   "thunk_collision"
+  ],
+  "text": 80,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08209fbc",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 312,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0820c2ec",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 134,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0820c358",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 182,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0820c6c8",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 176,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0820e358",
+  "class": "guard-A displacement",
+  "eligible": false,
+  "blockers": [
+   "thunk_collision"
+  ],
+  "text": 134,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0820e3c4",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 120,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0820ebcc",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 68,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0820ecd4",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 64,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0820f2dc",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 140,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08210f54",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 170,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082114b8",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 94,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082124a4",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 56,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0821283c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 58,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082128a4",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 230,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08212e28",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 78,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08214188",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 114,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0821480c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 80,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082155ec",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 94,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082156e4",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 274,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08217338",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 74,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08218d80",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 138,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08218f68",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 152,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0821a27a",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 52,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0821ab20",
+  "class": "build audit",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 126,
+  "subclass": "bss-bearing",
+  "extras": [
+   {
+    "name": ".bss._RNvCs6FTgvHtmZhn_11fn_0821ab205FRAME",
+    "size": 2048
+   }
+  ]
+ },
+ {
+  "addr": "0x0821abdc",
+  "class": "guard-A displacement",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 102,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0821c274",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 186,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0821c3a8",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 104,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0821d744",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 84,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0821e0c0",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 60,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0821e90c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 166,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0821fd24",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 92,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082201ac",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 270,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082207cc",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 114,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08220810",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 330,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082263f0",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 80,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08228ea0",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 156,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0822ba44",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 120,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0822d1fc",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 858,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0822f010",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 194,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08230c26",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 70,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08233944",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 160,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08236162",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 128,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082369f8",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 176,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08236a6c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 184,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08238dbc",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 216,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0823920c",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 152,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08239dc0",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 78,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0823ba54",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 152,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0823c6e2",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 142,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0823cb08",
+  "class": "build audit",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 182,
+  "subclass": "bss-bearing",
+  "extras": [
+   {
+    "name": ".bss._RNvCscmInvk8BQaI_11fn_0823cb085FRAME",
+    "size": 2048
+   }
+  ]
+ },
+ {
+  "addr": "0x0823d220",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 70,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0823e438",
+  "class": "guard-A displacement",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 210,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0823ed18",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 290,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0823ee18",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 126,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0823f23c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 72,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0823ff24",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 140,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08240064",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 66,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08240b68",
+  "class": "build audit",
+  "eligible": true,
+  "blockers": [],
+  "text": 84,
+  "subclass": "bss-bearing",
+  "extras": [
+   {
+    "name": ".bss._RNvCsgHkbIZHhQbR_11fn_08240b685FRAME",
+    "size": 2048
+   }
+  ]
+ },
+ {
+  "addr": "0x08240c60",
+  "class": "build audit",
+  "eligible": true,
+  "blockers": [],
+  "text": 168,
+  "subclass": "bss-bearing",
+  "extras": [
+   {
+    "name": ".bss._RNvCs2W1hmVqIh9V_11fn_08240c605FRAME",
+    "size": 2048
+   }
+  ]
+ },
+ {
+  "addr": "0x08243124",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 74,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082431ae",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 74,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082433ca",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 180,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082434b8",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 98,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08244bec",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 84,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08245044",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 96,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0824511c",
+  "class": "build audit",
+  "eligible": true,
+  "blockers": [],
+  "text": 128,
+  "subclass": "bss-bearing",
+  "extras": [
+   {
+    "name": ".bss._RNvCsltvVie6sSmg_30pack_fields_and_send__0824511c5FRAME",
+    "size": 2048
+   }
+  ]
+ },
+ {
+  "addr": "0x082454dc",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 180,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08245a30",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 132,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08245aa4",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 138,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08245b18",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 158,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08246fb4",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 100,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08248f90",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 124,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08249c34",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 142,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0824b828",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 80,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08251160",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 120,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08251c2c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 174,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0825319c",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 102,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08254a44",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 90,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08255668",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 238,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08255fd8",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 106,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0825644c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 80,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08257594",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 88,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08257b20",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 280,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08258c10",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 114,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08258c5c",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 80,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0825a02c",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 248,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0825a0fc",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 138,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0825a4d0",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 90,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0825c210",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 366,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0825d288",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 96,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0825ef5c",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "thunk_collision"
+  ],
+  "text": 52,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0825f67c",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 192,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0825fa00",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 154,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082603a0",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 110,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082609b8",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 104,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08262d04",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 244,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08263814",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 264,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08264bd4",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 94,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08264e64",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 158,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08265674",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 98,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08265d38",
+  "class": "build audit",
+  "eligible": true,
+  "blockers": [],
+  "text": 190,
+  "subclass": "bss-bearing",
+  "extras": [
+   {
+    "name": ".bss._RNvCskgQar2daW4l_11fn_08265d385FRAME",
+    "size": 2048
+   }
+  ]
+ },
+ {
+  "addr": "0x08266534",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "standing_refusal"
+  ],
+  "text": 142,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08266a08",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 124,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0826c8e8",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 178,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0826eba0",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 212,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0826ef6c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 216,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0826f5b0",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 88,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082704d0",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 118,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08270758",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 322,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08271cdc",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 138,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08274d3c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 250,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08275d20",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 172,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082777dc",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 146,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08277cc4",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 100,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0827923c",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 104,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08279960",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 286,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0827ab5c",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 144,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0827abbc",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 118,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0827acc0",
+  "class": "build audit",
+  "eligible": true,
+  "blockers": [],
+  "text": 246,
+  "subclass": "bss-bearing",
+  "extras": [
+   {
+    "name": ".bss._RNvCsaAGY9Ivs9Ft_11fn_0827acc05FRAME",
+    "size": 2048
+   }
+  ]
+ },
+ {
+  "addr": "0x0827b290",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 104,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0827d4c0",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 594,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0827eeb0",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 202,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08281f64",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 70,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08283940",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 188,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082840a4",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 124,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082867b0",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 150,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082883bc",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 102,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0828b230",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 140,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0828b604",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 242,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0828bf00",
+  "class": "guard-A displacement",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 168,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0828f67c",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 180,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0828f704",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 126,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08290f52",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 88,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082925a4",
+  "class": "guard-A displacement",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 450,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08294340",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 68,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08294a64",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 272,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08294bc0",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 114,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082969e8",
+  "class": "build audit",
+  "eligible": true,
+  "blockers": [],
+  "text": 170,
+  "subclass": "bss-bearing",
+  "extras": [
+   {
+    "name": ".bss._RNvCs3FabQk2U993_11fn_082969e85FRAME",
+    "size": 2048
+   }
+  ]
+ },
+ {
+  "addr": "0x08296b54",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 110,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08297efc",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 116,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08298d18",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 64,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08299468",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 468,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0829b89c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 60,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0829bda2",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 68,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0829cbf8",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 118,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0829cc48",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 124,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0829cfa8",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 82,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0829ed10",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 128,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0829f4e8",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 160,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0829f638",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 112,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0829fe1c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 112,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082a026c",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 140,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082a0c48",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 64,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082a0d20",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 204,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082a0fe0",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 114,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082a13e4",
+  "class": "build audit",
+  "eligible": true,
+  "blockers": [],
+  "text": 120,
+  "subclass": "rodata-only",
+  "extras": [
+   {
+    "name": ".rodata..Lanon.b7b75b2a18767ab24f0eae7c43598103.0",
+    "size": 12
+   }
+  ]
+ },
+ {
+  "addr": "0x082a1484",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside",
+   "thunk_collision"
+  ],
+  "text": 62,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082a2608",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 82,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082a2698",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 122,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082a5498",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 222,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082a56b0",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 76,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082a5ab0",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 92,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082a5d48",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 134,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082a60ea",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 72,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082a6a00",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 86,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082a6a94",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 98,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082a6ea4",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 90,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082a7b70",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 80,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082a8278",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 88,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082a9d28",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 100,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082abfb8",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 48,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082aeb40",
+  "class": "build audit",
+  "eligible": true,
+  "blockers": [],
+  "text": 36,
+  "subclass": "rodata-only",
+  "extras": [
+   {
+    "name": ".rodata..Lswitch.table.index_code_table_write",
+    "size": 5
+   }
+  ]
+ },
+ {
+  "addr": "0x082afc58",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 182,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082b0c40",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 226,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082b2024",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 122,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082b3e56",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 70,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082b4a98",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 60,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082b7c4c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 52,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082b8484",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 48,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082b8adc",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 304,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082ba988",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 88,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082c3820",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 106,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082c7ce8",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 288,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082c84b0",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 104,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082cac18",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 292,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082cc010",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 50,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082cd3b8",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 420,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082ce82c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 288,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082cf578",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 88,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082d057c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 80,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082d09dc",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 170,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082d0d90",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 198,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082d1e44",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 152,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082d2250",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 150,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082d2da8",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 140,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082d49f8",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 66,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082d4a34",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 98,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082d4cc8",
+  "class": "guard-A displacement",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 90,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082d52e8",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 78,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082d5f30",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 142,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082d890c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 118,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082dc472",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 136,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082de130",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 66,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082de19c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 146,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082de568",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 150,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082de898",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 426,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082e28c4",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 90,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082e4570",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 428,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082e5cb0",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 354,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082e5e74",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 136,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082e6690",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 112,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082e6840",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 78,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082e8370",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 188,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082e8c66",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 52,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082ec2de",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 196,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082edba0",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 318,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082edcaa",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 144,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082f7d78",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 112,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082f7fec",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 220,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082fcbe4",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 138,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082fcedc",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 96,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x082fd580",
+  "class": "build audit",
+  "eligible": true,
+  "blockers": [],
+  "text": 128,
+  "subclass": "rodata-only",
+  "extras": [
+   {
+    "name": ".rodata._RNvCsi26WNu9awE0_11fn_082fd5805FRAME",
+    "size": 2048
+   }
+  ]
+ },
+ {
+  "addr": "0x08306348",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 86,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08339684",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "standing_refusal"
+  ],
+  "text": 370,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0833a06c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 248,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0833bed8",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 136,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0833cab0",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 124,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0833cfc4",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside",
+   "thunk_collision"
+  ],
+  "text": 120,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0833e464",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 66,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0834615c",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "standing_refusal"
+  ],
+  "text": 84,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08346874",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 214,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08346e0c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 124,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0834a2cc",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 54,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0834ab7c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 132,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0834ae68",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 98,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0834b6d0",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 62,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08353534",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside",
+   "thunk_collision"
+  ],
+  "text": 188,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x083536a4",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 378,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08355214",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 166,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08355554",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 178,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0835833c",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside"
+  ],
+  "text": 282,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08358b58",
+  "class": "contained-entry guard",
+  "eligible": false,
+  "blockers": [
+   "bare_interior_outside",
+   "thunk_collision"
+  ],
+  "text": 64,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08359d14",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 68,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0835b994",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 214,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0835c4fc",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 92,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0835e2b0",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 114,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0835ea44",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 100,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0835f558",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 160,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08360c94",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 304,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x083610fc",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 310,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08361334",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 196,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x083616c0",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 186,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0836173c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 94,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08361ab4",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 190,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0836258c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 92,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08362708",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 132,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08363000",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 258,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x0836382c",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 186,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08364e20",
+  "class": "contained-entry guard",
+  "eligible": true,
+  "blockers": [],
+  "text": 74,
+  "subclass": null,
+  "extras": []
+ },
+ {
+  "addr": "0x08365380",
+  "class": "guard-A displacement",
+  "eligible": true,
+  "blockers": [],
+  "text": 100,
+  "subclass": null,
+  "extras": []
+ }
+]
