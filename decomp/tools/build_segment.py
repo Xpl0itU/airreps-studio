@@ -997,6 +997,20 @@ def rust_port_entries(work, subset=None):
                             "excluded by --rust-subset selection "
                             "(Task MS-D bisection)"})
             continue
+        # Task JV3: boot-convicted placements are refused BY NAME
+        # here — no build guard catches them (their overshoot
+        # region holds no census entry), so the boot evidence is
+        # the refusal. The ledger row carries the standing
+        # placement refusal with the full record.
+        if addr == 0x081CBF6C:
+            refused.append({"addr": key, "reason":
+                            "standing placement refusal (Task JV3 "
+                            "boot conviction: audited span 80 B vs "
+                            "30 B census span overshoots into "
+                            "unguarded residue; placed set faults "
+                            "the boot at 4,736,827 instructions, "
+                            "singleton revert boots clean)"})
+            continue
         src = DECOMP / rel
         if not src.exists():
             refused.append({"addr": key,

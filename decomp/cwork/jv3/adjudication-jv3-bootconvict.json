@@ -1,0 +1,13 @@
+{
+ "0x081cbf6c": {
+  "placement": {
+   "status": "refused",
+   "by": "Task JV3",
+   "date": "2026-12-30",
+   "cause_class": "port placement defect (boot-convicted): the port's audited span is 80 B against a 30 B census span \u2014 a 50 B overshoot past a pointer-target-only entry into unguarded residue; the placed bytes corrupt the boot path (first fault: unmapped read 0x1c20b608 at 0x081e4f22, flow reaches 0x0 at 4,736,827 instructions). Bisection over the 41-record JV3 delta convicted this record alone: in-Rust faults (full set and H5), reverted boots clean (H4 pair, H6 singleton). The gate corpus does not cover the overshoot region; the contained-entry guard sees no census entry inside the overshoot, so no build guard refuses it \u2014 this standing refusal is the record of the boot evidence.",
+   "segment_sha256": "ae8b9eccd904ce2d367b48a9c909a6c47e71aae5c8a005a65e86a2abd7ac2cb5",
+   "package_sha256": "5d7f5013d44bf4103fe4c54974f2dba916edc22ae38cd21dca653a5839b9e8db",
+   "singleton_step": "jv3-boot-h5-h6"
+  }
+ }
+}
