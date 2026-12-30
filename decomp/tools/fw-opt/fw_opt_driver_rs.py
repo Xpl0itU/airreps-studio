@@ -56,6 +56,7 @@ symbol the source does not export is refused by
 _link_extract (empty entry section), never verdicted.
 """
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -131,6 +132,19 @@ def rust_compile(cfg, src: Path, opt: str, tag: str) -> Path:
            "-C", "target-cpu=cortex-m4"]
     if OPT_MAP[opt] == "z":
         cmd += Z_NO_OUTLINER
+    # Task NY (worktree-only experiment hook, NOT part of
+    # the standing recipe): env overrides for recipe
+    # exploration. Unset = the standing recipe exactly.
+    if os.environ.get("NY_RS_OPT"):
+        cmd[cmd.index(f"opt-level={OPT_MAP[opt]}")] = \
+            f"opt-level={os.environ['NY_RS_OPT']}"
+    if os.environ.get("NY_RS_TARGET"):
+        cmd[cmd.index(target)] = os.environ["NY_RS_TARGET"]
+        cmd[1:1] = ["-Z", "unstable-options"]
+        if os.environ.get("NY_RS_SYSROOT"):
+            cmd += ["--sysroot", os.environ["NY_RS_SYSROOT"]]
+    if os.environ.get("NY_RS_EXTRA"):
+        cmd += os.environ["NY_RS_EXTRA"].split()
     cmd += [str(src), "-o", str(obj)]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode != 0:

@@ -103,8 +103,14 @@ def compile_obj(cfg, src: Path, opt: str, tag: str,
                 flags=None) -> Path:
     BUILD.mkdir(parents=True, exist_ok=True)
     obj = BUILD / f"{tag}_{opt[1:]}.o"
+    # Task NY (worktree-only experiment hook, NOT part of
+    # the standing recipe): env overrides for C recipe
+    # exploration. Unset = the standing recipe exactly.
+    _ny_extra = os.environ.get("NY_C_EXTRA", "").split()
+    _ny_opt = os.environ.get("NY_C_OPT") or opt
     cmd = [cfg["cc"], *cfg.get("extra", []),
-           *(CPU_FLAGS if flags is None else flags), opt, "-c",
+           *(CPU_FLAGS if flags is None else flags),
+           *_ny_extra, _ny_opt, "-c",
            str(src), "-o", str(obj)]
     run(cmd)
     return obj
