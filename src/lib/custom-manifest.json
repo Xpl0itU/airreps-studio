@@ -2,7 +2,7 @@
  "schema": 1,
  "kind": "airreps-custom-firmware",
  "name": "AirReps Custom Firmware",
- "tagSuffix": ".CUSTOM.v5",
+ "tagSuffix": ".CUSTOM.v6",
  "status": "Emulator-verified \u2014 not tested on real hardware.",
  "auditStatus": "verified",
  "builtBy": "scripts/build_custom_firmware.py",
@@ -22,17 +22,17 @@
   {
    "title": "Built from source in this repo",
    "items": [
-    "The CM4 application segment is compiled and linked by the whole-segment source build (decomp/tools/build_segment.py, baseline \"custom\") from the STOCK firmware image and the decompiled source tree \u2014 promoted functions as source, the feature changes as native source forms of the functions they modify, and MagicPairing compiled from C. It is not a stock or ULTRA binary with patches applied, and no ULTRA package is opened at any point in the build.",
+    "The CM4 application segment is compiled and linked by the whole-segment source build (decomp/tools/build_segment.py, baseline \"custom\") from the STOCK firmware image and the decompiled source tree \u2014 promoted functions as source, the feature changes as native source forms of the functions they modify, and MagicPairing compiled from Rust (the NT port of the C module; the C module remains the build's control path when the Rust placements are off). It is not a stock or ULTRA binary with patches applied, and no ULTRA package is opened at any point in the build.",
     "Bytes the decompilation has not promoted yet are carried as byte-exact residue from the stock image (S865: the full-census conversion programme is landed \u2014 7,238 of its 11,228 active functions are in C as source, the readability-rewrite programme included, the rest is residue; S705: the four feature functions are source, the rest is residue \u2014 its census of 11,493 functions is landed, its promotion tranche has not run; S605: the four feature functions are source, the rest is residue \u2014 its census of 11,631 functions is landed, its promotion tranche has not run). Residue is identical to stock by construction, and the build's provenance report accounts for every byte.",
     "DSP0 is byte-identical to stock. NVDM and ROFS are assembled by our own builders (decomp/tools/nvdm_assemble.py, decomp/tools/rofs_build.py) from the stock segments plus source-defined data and the adopted ULTRA chime data \u2014 see the chime/prompt section below."
    ]
   },
   {
-   "title": "Rust in the build \u2014 the v5 generation (S865 only)",
+   "title": "Rust in the build \u2014 the v6 generation (S865 only)",
    "items": [
-    "150 functions in this package are compiled from Rust: 13,530 bytes of the CM4 segment are placed from the Rust sources in decomp/src/rust/ by the segment build's --rust-ports path (149 placed spans; one further placed entry is a contained alternate whose address carries its containing entry's bytes). Each is a record the conversion programme first proved in C and then ported to Rust under per-record exact-hold gates (identical behaviour over the formed case corpus in emulation); v5 is the first package that places them. This manifest's per-model rustPorts record lists every placed section by address, size and source file.",
-    "Placement is fail-closed. A port is placed only if its compiled object passes the build's audits \u2014 exactly one defined text symbol, undefined symbols only in the address-binding shapes the segment link resolves, and no allocated section besides its own .text (a .bss static or a .rodata table has no home in a flash segment image) \u2014 and only where its audited span displaces no other placed entry. 330 ports are refused by name in the rustPorts record, each a named record whose compiled form does not fit its neighbours or whose object fails an audit; none is silently built from another source.",
-    "Measured against the same tree built without --rust-ports, every byte the Rust build changes lies inside the placed Rust spans (653 diff ranges, 12,754 bytes) and no proven C byte moved; the without-Rust build reproduces the v4 segment byte-for-byte. The full proof and the with/without benchmarks are in decomp/cwork/RESULTS-JV2.md. Emulator-verified only, like the rest of this firmware: the Rust content has not been tested on real hardware."
+    "189 functions in this package are compiled from Rust: 16,244 bytes of the CM4 segment are placed from the Rust sources in decomp/src/rust/ by the segment build's --rust-ports path (186 placed spans; the remaining placed entries are contained alternates whose addresses carry their containing entry's bytes). The pool is the conversion programme's full 666 ports \u2014 the v5 generation's 480 plus the audio set, the overnight keeps and the handover keeps landed since \u2014 each first proved in C and then ported to Rust under per-record exact-hold gates (identical behaviour over the formed case corpus in emulation). The MagicPairing module in this package is also the Rust build (the NT port), linked into its cave by the same flag. This manifest's per-model rustPorts record lists every placed section by address, size and source file.",
+    "Placement is fail-closed. A port is placed only if its compiled object passes the build's audits \u2014 exactly one defined text symbol, undefined symbols only in the address-binding shapes the segment link resolves, and no allocated section besides its own .text (a .bss static or a .rodata table has no home in a flash segment image) \u2014 and only where its audited span displaces no other placed entry. 477 ports are refused by name in the rustPorts record, each a named record whose compiled form does not fit its neighbours (the contained-entry guard and the displacement guard) or whose object fails an audit; none is silently built from another source.",
+    "Measured against stock, every byte this build changes lies inside the declared change set \u2014 the placed Rust spans, the C change set and the MagicPairing module slot and sites (23,352 diff bytes, 0 outside; the stock-confinement gate in the segment build is the proof). The same tree built without --rust-ports reproduces the C-module segment byte-for-byte. The full proof and the placed-set benchmarks are in decomp/cwork/RESULTS-JV3.md. Emulator-verified only, like the rest of this firmware: the Rust content has not been tested on real hardware."
    ]
   },
   {
@@ -283,17 +283,17 @@
    "modelId": "pro3-v7-tb",
    "entryId": "s865-865.10-custom",
    "stockVersion": "V310.1.865.10",
-   "versionTag": "V310.1.865.10.CUSTOM.v5",
+   "versionTag": "V310.1.865.10.CUSTOM.v6",
    "chip": "AB1571AM_Earbuds",
    "file": "V310.1.865.10_custom_fota.bin",
-   "packageBytes": 1618432,
-   "packageSha256": "2bf34988bfe18fe7eb3493b12a6f743690f71e137e62f1e88da06ed856df46ee",
-   "headerSha256": "2a5550efa97974644d1c68f27f103b167707ed34b1974e7281d68132f62a7ec3",
+   "packageBytes": 1619712,
+   "packageSha256": "997abfc2ef8a792dc7ffc05ba1405180ba33fcf10aa907e884648eec287b1b76",
+   "headerSha256": "a0b5f8a6196d4fd7dd6139c866a13f97e3be8ae127bc4b135db4b54e716eb48b",
    "segments": {
     "cm4": {
      "addr": 1875968,
      "length": 1691648,
-     "sha256": "d9d0707a7b60b87029ae48136a8e2d1937250707a14063ad541688c2272e9343"
+     "sha256": "34fc1de2f55321b762e909f774b2f7438146bdf81d5084fe44029780c229a7cd"
     },
     "rofs": {
      "addr": 4648960,
@@ -301,16 +301,16 @@
      "sha256": "f4cca883c08e1e9a98e8a4f4a2039652d93a1a2c03e9d36257988a601cf596e7"
     },
     "dsp0Sha256": "3fcca1fd8de11c177e28a04332443b83b675c987558b602074e00f131660b899",
-    "nvdmSha256": "99e744a49efaf7c536ec306a41fc15ea25874ee5b3695f92c85346096a91c557"
+    "nvdmSha256": "43d9a151160b77c42f78392c1094d5883930561ce44c2f7bab553a10be26eddc"
    },
    "audit": {
     "roundTripExact": true,
     "headerSha256Valid": true,
     "segmentSha256Recomputed": true,
     "stockConfinementPass": true,
-    "changeSetRegions": 166,
-    "cm4DiffVsStockRanges": 806,
-    "cm4DiffVsStockBytes": 20766,
+    "changeSetRegions": 203,
+    "cm4DiffVsStockRanges": 954,
+    "cm4DiffVsStockBytes": 23352,
     "cm4DiffRangesOutsideChangeSet": 0,
     "nvdmRecordDiffVsStock": [
      "AB15\u00003901\u0000",
@@ -325,16 +325,16 @@
     "mpHarnessChecks": 93,
     "mpHarnessPass": true,
     "bootTraceDelta": {
-     "instructions": 74,
-     "cycles": 1,
-     "note": "identical-or-explained: +74 insns is the placed set's measured boot-path delta (RESULTS-MSF \u00a77, RESULTS-MSG \u00a75, RESULTS-JV2)"
+     "instructions": -3785742,
+     "cycles": 0,
+     "note": "identical-or-explained: the delta is the placed set's measured boot-path delta for this generation (v5: RESULTS-MSF \u00a77, RESULTS-MSG \u00a75, RESULTS-JV2; v6: RESULTS-JV3 attribution boots)"
     },
     "bootTraceMatchesStock": true,
     "bootTrace": {
-     "instructions": 24002669,
-     "cycles": 50000002,
+     "instructions": 20216853,
+     "cycles": 50000001,
      "stopReason": "budget",
-     "pc": "0x4000920"
+     "pc": "0x826934c"
     },
     "bootTraceStock": {
      "instructions": 24002595,
@@ -342,13 +342,19 @@
      "stopReason": "budget",
      "pc": "0x4000920"
     },
-    "rustPortsPlaced": 149,
-    "rustPortsRefused": 330
+    "rustPortsPlaced": 186,
+    "rustPortsRefused": 477
    },
    "rustPorts": {
-    "placedCount": 149,
-    "placedBytes": 13530,
+    "placedCount": 186,
+    "placedBytes": 16244,
     "placed": [
+     {
+      "addr": "0x081cb184",
+      "entry": "scan_loop_app_2__081cb184",
+      "source": "src/rust/scan_loop_app_2__081cb184.rs",
+      "bytes": 24
+     },
      {
       "addr": "0x081cb26c",
       "entry": "fn_081cb26c",
@@ -362,10 +368,94 @@
       "bytes": 26
      },
      {
+      "addr": "0x081cc23c",
+      "entry": "fn_081cc23c",
+      "source": "src/rust/fn_081cc23c.rs",
+      "bytes": 24
+     },
+     {
+      "addr": "0x081cc2ac",
+      "entry": "fn_081cc2ac",
+      "source": "src/rust/fn_081cc2ac.rs",
+      "bytes": 94
+     },
+     {
+      "addr": "0x081cc358",
+      "entry": "fn_081cc358",
+      "source": "src/rust/fn_081cc358.rs",
+      "bytes": 48
+     },
+     {
+      "addr": "0x081cc494",
+      "entry": "fn_081cc494",
+      "source": "src/rust/fn_081cc494.rs",
+      "bytes": 42
+     },
+     {
+      "addr": "0x081cc568",
+      "entry": "fn_081cc568",
+      "source": "src/rust/fn_081cc568.rs",
+      "bytes": 106
+     },
+     {
+      "addr": "0x081cc874",
+      "entry": "fn_081cc874",
+      "source": "src/rust/fn_081cc874.rs",
+      "bytes": 108
+     },
+     {
+      "addr": "0x081cc9d4",
+      "entry": "fn_081cc9d4",
+      "source": "src/rust/fn_081cc9d4.rs",
+      "bytes": 108
+     },
+     {
+      "addr": "0x081ccc48",
+      "entry": "fn_081ccc48",
+      "source": "src/rust/fn_081ccc48.rs",
+      "bytes": 48
+     },
+     {
+      "addr": "0x081cd3d0",
+      "entry": "leaf_sub_ldr_str_ldr__081cd3d0",
+      "source": "src/rust/leaf_sub_ldr_str_ldr__081cd3d0.rs",
+      "bytes": 18
+     },
+     {
+      "addr": "0x081ce3d8",
+      "entry": "fn_081ce3d8",
+      "source": "src/rust/fn_081ce3d8.rs",
+      "bytes": 88
+     },
+     {
+      "addr": "0x081cee8c",
+      "entry": "fn_081cee8c",
+      "source": "src/rust/fn_081cee8c.rs",
+      "bytes": 32
+     },
+     {
+      "addr": "0x081cef2c",
+      "entry": "fn_081cef2c",
+      "source": "src/rust/fn_081cef2c.rs",
+      "bytes": 104
+     },
+     {
+      "addr": "0x081cf064",
+      "entry": "fn_081cf064",
+      "source": "src/rust/fn_081cf064.rs",
+      "bytes": 4
+     },
+     {
       "addr": "0x081cf78c",
       "entry": "init_struct_fields",
       "source": "src/rust/init_struct_fields.rs",
       "bytes": 84
+     },
+     {
+      "addr": "0x081d014c",
+      "entry": "fn_081d014c",
+      "source": "src/rust/fn_081d014c.rs",
+      "bytes": 26
      },
      {
       "addr": "0x081d1738",
@@ -440,6 +530,12 @@
       "bytes": 70
      },
      {
+      "addr": "0x081e4fa0",
+      "entry": "fn_081e4fa0",
+      "source": "src/rust/fn_081e4fa0.rs",
+      "bytes": 34
+     },
+     {
       "addr": "0x081e61a8",
       "entry": "fn_081e61a8",
       "source": "src/rust/fn_081e61a8.rs",
@@ -506,22 +602,28 @@
       "bytes": 62
      },
      {
+      "addr": "0x0820f2dc",
+      "entry": "alloc_and_init_object__0820f2dc",
+      "source": "src/rust/alloc_and_init_object__0820f2dc.rs",
+      "bytes": 108
+     },
+     {
       "addr": "0x0820fc80",
       "entry": "fn_0820fc80",
       "source": "src/rust/fn_0820fc80.rs",
       "bytes": 80
      },
      {
-      "addr": "0x08210a60",
-      "entry": "find_table_entry__08210a60",
-      "source": "src/rust/find_table_entry__08210a60.rs",
-      "bytes": 88
-     },
-     {
       "addr": "0x082110e0",
       "entry": "fn_082110e0",
       "source": "src/rust/fn_082110e0.rs",
       "bytes": 202
+     },
+     {
+      "addr": "0x082111b0",
+      "entry": "bt_sink_srv_hf_call_state_change__082111b0",
+      "source": "src/rust/bt_sink_srv_hf_call_state_change__082111b0.rs",
+      "bytes": 56
      },
      {
       "addr": "0x082131d4",
@@ -576,6 +678,12 @@
       "entry": "header_check_map_byte_outputs__082383c8",
       "source": "src/rust/header_check_map_byte_outputs__082383c8.rs",
       "bytes": 60
+     },
+     {
+      "addr": "0x08239030",
+      "entry": "fn_08239030",
+      "source": "src/rust/fn_08239030.rs",
+      "bytes": 114
      },
      {
       "addr": "0x0823abf4",
@@ -674,6 +782,24 @@
       "bytes": 46
      },
      {
+      "addr": "0x0825d514",
+      "entry": "fn_0825d514",
+      "source": "src/rust/fn_0825d514.rs",
+      "bytes": 26
+     },
+     {
+      "addr": "0x0825dc38",
+      "entry": "fn_0825dc38",
+      "source": "src/rust/fn_0825dc38.rs",
+      "bytes": 44
+     },
+     {
+      "addr": "0x0825e02c",
+      "entry": "fn_0825e02c",
+      "source": "src/rust/fn_0825e02c.rs",
+      "bytes": 44
+     },
+     {
       "addr": "0x0825e0ec",
       "entry": "fn_0825e0ec",
       "source": "src/rust/fn_0825e0ec.rs",
@@ -752,16 +878,88 @@
       "bytes": 50
      },
      {
+      "addr": "0x08288f1c",
+      "entry": "fn_08288f1c",
+      "source": "src/rust/fn_08288f1c.rs",
+      "bytes": 88
+     },
+     {
+      "addr": "0x0828b0ec",
+      "entry": "fn_0828b0ec",
+      "source": "src/rust/fn_0828b0ec.rs",
+      "bytes": 42
+     },
+     {
+      "addr": "0x0828b2fc",
+      "entry": "fn_0828b2fc",
+      "source": "src/rust/fn_0828b2fc.rs",
+      "bytes": 4
+     },
+     {
       "addr": "0x0828ca60",
       "entry": "fn_0828ca60",
       "source": "src/rust/fn_0828ca60.rs",
       "bytes": 4
      },
      {
+      "addr": "0x0828d724",
+      "entry": "bt_a2dp_allocate_memory__0828d724",
+      "source": "src/rust/bt_a2dp_allocate_memory__0828d724.rs",
+      "bytes": 88
+     },
+     {
+      "addr": "0x0828d7dc",
+      "entry": "bt_a2dp_remove_a2dp_node__0828d7dc",
+      "source": "src/rust/bt_a2dp_remove_a2dp_node__0828d7dc.rs",
+      "bytes": 38
+     },
+     {
+      "addr": "0x0828d8c8",
+      "entry": "fn_0828d8c8",
+      "source": "src/rust/fn_0828d8c8.rs",
+      "bytes": 188
+     },
+     {
+      "addr": "0x0828e2e8",
+      "entry": "fn_0828e2e8",
+      "source": "src/rust/fn_0828e2e8.rs",
+      "bytes": 62
+     },
+     {
+      "addr": "0x0828e4fc",
+      "entry": "fn_0828e4fc",
+      "source": "src/rust/fn_0828e4fc.rs",
+      "bytes": 250
+     },
+     {
+      "addr": "0x0828f16c",
+      "entry": "fn_0828f16c",
+      "source": "src/rust/fn_0828f16c.rs",
+      "bytes": 16
+     },
+     {
+      "addr": "0x0828f2d0",
+      "entry": "fn_0828f2d0",
+      "source": "src/rust/fn_0828f2d0.rs",
+      "bytes": 58
+     },
+     {
+      "addr": "0x0828f5a4",
+      "entry": "fn_0828f5a4",
+      "source": "src/rust/fn_0828f5a4.rs",
+      "bytes": 22
+     },
+     {
       "addr": "0x08294d14",
       "entry": "fn_08294d14",
       "source": "src/rust/fn_08294d14.rs",
       "bytes": 4
+     },
+     {
+      "addr": "0x08295d64",
+      "entry": "aws_mce_partner_state_query__08295d64",
+      "source": "src/rust/aws_mce_partner_state_query__08295d64.rs",
+      "bytes": 210
      },
      {
       "addr": "0x0829afd0",
@@ -810,6 +1008,12 @@
       "entry": "clear_table_bytes__082ade88",
       "source": "src/rust/clear_table_bytes__082ade88.rs",
       "bytes": 104
+     },
+     {
+      "addr": "0x082adf1c",
+      "entry": "fn_082adf1c",
+      "source": "src/rust/fn_082adf1c.rs",
+      "bytes": 148
      },
      {
       "addr": "0x082aeae2",
@@ -1040,6 +1244,12 @@
       "bytes": 50
      },
      {
+      "addr": "0x082de19c",
+      "entry": "fn_082de19c",
+      "source": "src/rust/fn_082de19c.rs",
+      "bytes": 146
+     },
+     {
       "addr": "0x082deafc",
       "entry": "fn_082deafc",
       "source": "src/rust/fn_082deafc.rs",
@@ -1082,6 +1292,12 @@
       "bytes": 362
      },
      {
+      "addr": "0x082fbd28",
+      "entry": "fn_082fbd28",
+      "source": "src/rust/fn_082fbd28.rs",
+      "bytes": 136
+     },
+     {
       "addr": "0x08303694",
       "entry": "init_register_block__08303694",
       "source": "src/rust/init_register_block__08303694.rs",
@@ -1092,6 +1308,12 @@
       "entry": "grow_buffer__08308ad0",
       "source": "src/rust/grow_buffer__08308ad0.rs",
       "bytes": 98
+     },
+     {
+      "addr": "0x08309870",
+      "entry": "fn_08309870",
+      "source": "src/rust/fn_08309870.rs",
+      "bytes": 6
      },
      {
       "addr": "0x0833b188",
@@ -1246,6 +1468,18 @@
     ],
     "containedAlternates": [
      {
+      "addr": "0x0828bc80",
+      "entry": "bt_hfp_util_alloc_channel__0828bc80",
+      "source": "src/rust/bt_hfp_util_alloc_channel__0828bc80.rs",
+      "note": "contained alternate entry or superseded by the module slot"
+     },
+     {
+      "addr": "0x0828be94",
+      "entry": "hfp_channel_clear__0828be94",
+      "source": "src/rust/hfp_channel_clear__0828be94.rs",
+      "note": "contained alternate entry or superseded by the module slot"
+     },
+     {
       "addr": "0x08294ecc",
       "entry": "fn_08294ecc",
       "source": "src/rust/fn_08294ecc.rs",
@@ -1254,8 +1488,16 @@
     ],
     "refused": [
      {
+      "addr": "0x081cbf6c",
+      "reason": "standing placement refusal (Task JV3 boot conviction: audited span 80 B vs 30 B census span overshoots into unguarded residue; placed set faults the boot at 4,736,827 instructions, singleton revert boots clean)"
+     },
+     {
       "addr": "0x081ccf70",
       "reason": "allocated sections besides .text.set_bit_in_register__081ccf70: ['.bss._RNvCs6xfGq8z77we_29set_bit_in_register__081ccf703SHC']"
+     },
+     {
+      "addr": "0x081cd37e",
+      "reason": "allocated sections besides .text.leaf_cbz_cmp_b_cmp__081cd37e: ['.rodata.cst8']"
      },
      {
       "addr": "0x081dece0",
@@ -1314,12 +1556,304 @@
       "reason": "allocated sections besides .text.fn_082fd580: ['.rodata._RNvCsi26WNu9awE0_11fn_082fd5805FRAME']"
      },
      {
+      "addr": "0x81ca518",
+      "reason": "audited span would displace promoted entry 0x81ca76c"
+     },
+     {
+      "addr": "0x81ca76c",
+      "reason": "audited span would displace promoted entry 0x81ca9c8"
+     },
+     {
+      "addr": "0x81ca9c8",
+      "reason": "audited span would displace promoted entry 0x81ca9d8"
+     },
+     {
+      "addr": "0x81ca9d8",
+      "reason": "audited span would displace promoted entry 0x81ca9e8"
+     },
+     {
+      "addr": "0x81ca9e8",
+      "reason": "audited span would displace promoted entry 0x81ca9fc"
+     },
+     {
+      "addr": "0x81ca9fc",
+      "reason": "audited span would displace promoted entry 0x81caa10"
+     },
+     {
+      "addr": "0x81caa10",
+      "reason": "audited span would displace promoted entry 0x81caa24"
+     },
+     {
+      "addr": "0x81caa24",
+      "reason": "audited span would displace promoted entry 0x81caa38"
+     },
+     {
+      "addr": "0x81cae68",
+      "reason": "audited span would displace promoted entry 0x81caea8"
+     },
+     {
+      "addr": "0x81cb170",
+      "reason": "audited span would displace promoted entry 0x81cb184"
+     },
+     {
+      "addr": "0x81cbe10",
+      "reason": "audited span would displace promoted entry 0x81cbec0"
+     },
+     {
+      "addr": "0x81cbec0",
+      "reason": "audited span would displace promoted entry 0x81cbee4"
+     },
+     {
+      "addr": "0x81cc058",
+      "reason": "audited span would displace promoted entry 0x81cc06c"
+     },
+     {
+      "addr": "0x81cc06c",
+      "reason": "audited span would displace promoted entry 0x81cc090"
+     },
+     {
+      "addr": "0x81cc1a4",
+      "reason": "audited span would displace promoted entry 0x81cc1ca"
+     },
+     {
+      "addr": "0x81cc1d4",
+      "reason": "audited span would displace promoted entry 0x81cc1e6"
+     },
+     {
+      "addr": "0x81cc1e6",
+      "reason": "audited span would displace promoted entry 0x81cc200"
+     },
+     {
+      "addr": "0x81cc200",
+      "reason": "audited span would displace promoted entry 0x81cc21c"
+     },
+     {
+      "addr": "0x81cc21c",
+      "reason": "audited span would displace promoted entry 0x81cc228"
+     },
+     {
+      "addr": "0x81cc254",
+      "reason": "audited span would displace promoted entry 0x81cc2ac"
+     },
+     {
+      "addr": "0x81cc354",
+      "reason": "audited span would displace promoted entry 0x81cc358"
+     },
+     {
+      "addr": "0x81cc444",
+      "reason": "audited span would displace promoted entry 0x81cc46c"
+     },
+     {
+      "addr": "0x81cc46c",
+      "reason": "audited span would displace promoted entry 0x81cc494"
+     },
+     {
+      "addr": "0x81cc4c0",
+      "reason": "audited span would displace promoted entry 0x81cc4e8"
+     },
+     {
+      "addr": "0x81cc4e8",
+      "reason": "audited span would displace promoted entry 0x81cc568"
+     },
+     {
+      "addr": "0x81cc5f4",
+      "reason": "audited span would displace promoted entry 0x81cc65c"
+     },
+     {
+      "addr": "0x81cc95c",
+      "reason": "audited span would displace promoted entry 0x81cc984"
+     },
+     {
+      "addr": "0x81cc984",
+      "reason": "audited span would displace promoted entry 0x81cc9ac"
+     },
+     {
+      "addr": "0x81cc9ac",
+      "reason": "audited span would displace promoted entry 0x81cc9d4"
+     },
+     {
+      "addr": "0x81ccce0",
+      "reason": "audited span would displace promoted entry 0x81cccfc"
+     },
+     {
+      "addr": "0x81cccfc",
+      "reason": "audited span would displace promoted entry 0x81ccd18"
+     },
+     {
+      "addr": "0x81ccd18",
+      "reason": "audited span would displace promoted entry 0x81ccd40"
+     },
+     {
+      "addr": "0x81ccd40",
+      "reason": "audited span would displace promoted entry 0x81ccd6c"
+     },
+     {
+      "addr": "0x81ccd6c",
+      "reason": "audited span would displace promoted entry 0x81ccd94"
+     },
+     {
+      "addr": "0x81ccd94",
+      "reason": "audited span would displace promoted entry 0x81ccdbc"
+     },
+     {
+      "addr": "0x81cce6c",
+      "reason": "audited span would displace promoted entry 0x81ccebc"
+     },
+     {
+      "addr": "0x81cd35c",
+      "reason": "audited span would displace promoted entry 0x81cd36a"
+     },
+     {
+      "addr": "0x81cd36a",
+      "reason": "audited span would displace promoted entry 0x81cd370"
+     },
+     {
+      "addr": "0x81cd370",
+      "reason": "audited span would displace promoted entry 0x81cd37e"
+     },
+     {
       "addr": "0x81cd39c",
       "reason": "audited span would displace promoted entry 0x81cd3d0"
      },
      {
+      "addr": "0x81cd3e4",
+      "reason": "audited span would displace promoted entry 0x81cd444"
+     },
+     {
+      "addr": "0x81cd7ec",
+      "reason": "audited span would displace promoted entry 0x81cd7f0"
+     },
+     {
+      "addr": "0x81cd7f0",
+      "reason": "audited span would displace promoted entry 0x81cd8ac"
+     },
+     {
+      "addr": "0x81cd8ac",
+      "reason": "audited span would displace promoted entry 0x81cd8ec"
+     },
+     {
+      "addr": "0x81cd8ec",
+      "reason": "audited span would displace promoted entry 0x81ce0e0"
+     },
+     {
+      "addr": "0x81ce384",
+      "reason": "audited span would displace promoted entry 0x81ce3d0"
+     },
+     {
+      "addr": "0x81ce3d0",
+      "reason": "audited span would displace promoted entry 0x81ce3d8"
+     },
+     {
+      "addr": "0x81ce4a0",
+      "reason": "audited span would displace promoted entry 0x81ce4c4"
+     },
+     {
+      "addr": "0x81ce4c4",
+      "reason": "audited span would displace promoted entry 0x81ce4d0"
+     },
+     {
+      "addr": "0x81ce4d0",
+      "reason": "audited span would displace promoted entry 0x81ce4e4"
+     },
+     {
+      "addr": "0x81ce4e4",
+      "reason": "audited span would displace promoted entry 0x81ce4f4"
+     },
+     {
+      "addr": "0x81ce4f4",
+      "reason": "audited span would displace promoted entry 0x81ce50c"
+     },
+     {
+      "addr": "0x81ce50c",
+      "reason": "audited span would displace promoted entry 0x81ce548"
+     },
+     {
+      "addr": "0x81ce548",
+      "reason": "audited span would displace promoted entry 0x81ce5cc"
+     },
+     {
+      "addr": "0x81ce5cc",
+      "reason": "audited span would displace promoted entry 0x81ce5e4"
+     },
+     {
+      "addr": "0x81ce5e4",
+      "reason": "audited span would displace promoted entry 0x81ce5f4"
+     },
+     {
+      "addr": "0x81ce5f4",
+      "reason": "audited span would displace promoted entry 0x81ce640"
+     },
+     {
+      "addr": "0x81ce838",
+      "reason": "audited span would displace promoted entry 0x81ce868"
+     },
+     {
+      "addr": "0x81ce868",
+      "reason": "audited span would displace promoted entry 0x81ce8a0"
+     },
+     {
+      "addr": "0x81ce970",
+      "reason": "audited span would displace promoted entry 0x81ce9c4"
+     },
+     {
+      "addr": "0x81ce9c4",
+      "reason": "audited span would displace promoted entry 0x81cea18"
+     },
+     {
+      "addr": "0x81cea18",
+      "reason": "audited span would displace promoted entry 0x81cea64"
+     },
+     {
+      "addr": "0x81cea64",
+      "reason": "audited span would displace promoted entry 0x81cea98"
+     },
+     {
+      "addr": "0x81cea98",
+      "reason": "audited span would displace promoted entry 0x81ceac8"
+     },
+     {
+      "addr": "0x81ceb68",
+      "reason": "audited span would displace promoted entry 0x81cebb4"
+     },
+     {
+      "addr": "0x81cee80",
+      "reason": "audited span would displace promoted entry 0x81cee8c"
+     },
+     {
+      "addr": "0x81cef04",
+      "reason": "audited span would displace promoted entry 0x81cef2c"
+     },
+     {
+      "addr": "0x81cf04c",
+      "reason": "audited span would displace promoted entry 0x81cf064"
+     },
+     {
+      "addr": "0x81cffcc",
+      "reason": "audited span would displace promoted entry 0x81d0004"
+     },
+     {
+      "addr": "0x81d0004",
+      "reason": "audited span would displace promoted entry 0x81d003c"
+     },
+     {
+      "addr": "0x81d00fc",
+      "reason": "audited span would displace promoted entry 0x81d0134"
+     },
+     {
+      "addr": "0x81d0134",
+      "reason": "audited span would displace promoted entry 0x81d014c"
+     },
+     {
+      "addr": "0x81d895c",
+      "reason": "audited span would displace promoted entry 0x81d8aa8"
+     },
+     {
       "addr": "0x81e6378",
       "reason": "audited span would displace promoted entry 0x81e63e0"
+     },
+     {
+      "addr": "0x81e672c",
+      "reason": "audited span would displace promoted entry 0x81e68e0"
      },
      {
       "addr": "0x81f05d4",
@@ -1358,6 +1892,10 @@
       "reason": "audited span would displace promoted entry 0x820e3c4"
      },
      {
+      "addr": "0x8210a60",
+      "reason": "audited span would displace promoted entry 0x8210ae8"
+     },
+     {
       "addr": "0x82155ec",
       "reason": "audited span would displace promoted entry 0x8215634"
      },
@@ -1382,8 +1920,24 @@
       "reason": "audited span would displace promoted entry 0x82208f4"
      },
      {
+      "addr": "0x8228ea0",
+      "reason": "audited span would displace promoted entry 0x8228f20"
+     },
+     {
+      "addr": "0x8228f20",
+      "reason": "audited span would displace promoted entry 0x8228f34"
+     },
+     {
       "addr": "0x82369f8",
       "reason": "audited span would displace promoted entry 0x8236a6c"
+     },
+     {
+      "addr": "0x8236f38",
+      "reason": "audited span would displace promoted entry 0x8236fe4"
+     },
+     {
+      "addr": "0x8237e78",
+      "reason": "audited span would displace promoted entry 0x8237ea0"
      },
      {
       "addr": "0x8238dbc",
@@ -1430,6 +1984,10 @@
       "reason": "audited span would displace promoted entry 0x8260404"
      },
      {
+      "addr": "0x8265370",
+      "reason": "audited span would displace promoted entry 0x826537c"
+     },
+     {
       "addr": "0x826c8e8",
       "reason": "audited span would displace promoted entry 0x826c95c"
      },
@@ -1454,8 +2012,116 @@
       "reason": "audited span would displace promoted entry 0x827abbc"
      },
      {
+      "addr": "0x8288ee0",
+      "reason": "audited span would displace promoted entry 0x8288f1c"
+     },
+     {
+      "addr": "0x828b590",
+      "reason": "audited span would displace promoted entry 0x828b604"
+     },
+     {
+      "addr": "0x828bc5c",
+      "reason": "audited span would displace promoted entry 0x828bc80"
+     },
+     {
+      "addr": "0x828be3c",
+      "reason": "audited span would displace promoted entry 0x828be94"
+     },
+     {
       "addr": "0x828bf00",
       "reason": "audited span would displace promoted entry 0x828bf78"
+     },
+     {
+      "addr": "0x828d694",
+      "reason": "audited span would displace promoted entry 0x828d6b4"
+     },
+     {
+      "addr": "0x828d6b4",
+      "reason": "audited span would displace promoted entry 0x828d720"
+     },
+     {
+      "addr": "0x828d720",
+      "reason": "audited span would displace promoted entry 0x828d724"
+     },
+     {
+      "addr": "0x828dad4",
+      "reason": "audited span would displace promoted entry 0x828db40"
+     },
+     {
+      "addr": "0x828dbe8",
+      "reason": "audited span would displace promoted entry 0x828dc48"
+     },
+     {
+      "addr": "0x828dc48",
+      "reason": "audited span would displace promoted entry 0x828dcac"
+     },
+     {
+      "addr": "0x828e328",
+      "reason": "audited span would displace promoted entry 0x828e358"
+     },
+     {
+      "addr": "0x828e358",
+      "reason": "audited span would displace promoted entry 0x828e364"
+     },
+     {
+      "addr": "0x828e364",
+      "reason": "audited span would displace promoted entry 0x828e3a0"
+     },
+     {
+      "addr": "0x828e3a0",
+      "reason": "audited span would displace promoted entry 0x828e3dc"
+     },
+     {
+      "addr": "0x828e3dc",
+      "reason": "audited span would displace promoted entry 0x828e428"
+     },
+     {
+      "addr": "0x828e428",
+      "reason": "audited span would displace promoted entry 0x828e460"
+     },
+     {
+      "addr": "0x828e460",
+      "reason": "audited span would displace promoted entry 0x828e4c8"
+     },
+     {
+      "addr": "0x828e4c8",
+      "reason": "audited span would displace promoted entry 0x828e4fc"
+     },
+     {
+      "addr": "0x828f154",
+      "reason": "audited span would displace promoted entry 0x828f16c"
+     },
+     {
+      "addr": "0x828f1a8",
+      "reason": "audited span would displace promoted entry 0x828f208"
+     },
+     {
+      "addr": "0x828f208",
+      "reason": "audited span would displace promoted entry 0x828f258"
+     },
+     {
+      "addr": "0x828f258",
+      "reason": "audited span would displace promoted entry 0x828f28c"
+     },
+     {
+      "addr": "0x828f28c",
+      "reason": "audited span would displace promoted entry 0x828f2d0"
+     },
+     {
+      "addr": "0x828f584",
+      "reason": "audited span would displace promoted entry 0x828f5a4"
+     },
+     {
+      "addr": "0x828f5bc",
+      "reason": "audited span would displace promoted entry 0x828f63c"
+     },
+     {
+      "addr": "0x828f63c",
+      "reason": "audited span would displace promoted entry 0x828f65c"
+     },
+     {
+      "addr": "0x828f65c",
+      "reason": "audited span would displace promoted entry 0x828f67c"
      },
      {
       "addr": "0x828f67c",
@@ -1464,6 +2130,10 @@
      {
       "addr": "0x82925a4",
       "reason": "audited span would displace promoted entry 0x829271c"
+     },
+     {
+      "addr": "0x82954dc",
+      "reason": "audited span would displace promoted entry 0x829552c"
      },
      {
       "addr": "0x8296b54",
@@ -1506,6 +2176,10 @@
       "reason": "audited span would displace promoted entry 0x82d4d18"
      },
      {
+      "addr": "0x82d5528",
+      "reason": "audited span would displace promoted entry 0x82d5550"
+     },
+     {
       "addr": "0x82dc472",
       "reason": "audited span would displace promoted entry 0x82dc4ec"
      },
@@ -1516,6 +2190,10 @@
      {
       "addr": "0x82edba0",
       "reason": "audited span would displace promoted entry 0x82edcaa"
+     },
+     {
+      "addr": "0x82f7d78",
+      "reason": "audited span would displace promoted entry 0x82f7db4"
      },
      {
       "addr": "0x8306348",
@@ -1534,16 +2212,100 @@
       "reason": "audited span would displace promoted entry 0x836173c"
      },
      {
+      "addr": "0x836382c",
+      "reason": "audited span would displace promoted entry 0x83638dc"
+     },
+     {
+      "addr": "0x83638dc",
+      "reason": "audited span would displace promoted entry 0x83639ac"
+     },
+     {
       "addr": "0x8365380",
       "reason": "audited span would displace promoted entry 0x83653dc"
      },
      {
-      "addr": "0x81ce5f4",
-      "reason": "contained-entry guard: audited span contains census entry 0x81ce640 (referenced from outside the span at 0x822e5d6)"
+      "addr": "0x81caa38",
+      "reason": "contained-entry guard: audited span contains census entry 0x81caa4c (referenced from outside the span at 0x822c178 (+17 more))"
+     },
+     {
+      "addr": "0x81cb500",
+      "reason": "contained-entry guard: audited span contains census entry 0x81cb512 (no findable reference sites, fail-closed)"
+     },
+     {
+      "addr": "0x81cbee4",
+      "reason": "contained-entry guard: audited span contains census entry 0x81cbf28 (referenced from outside the span at 0x81e35aa (+1 more))"
+     },
+     {
+      "addr": "0x81cc0c6",
+      "reason": "contained-entry guard: audited span contains census entry 0x81cc0d4 (referenced from outside the span at 0x81cb5fe (+2 more))"
+     },
+     {
+      "addr": "0x81cc65c",
+      "reason": "contained-entry guard: audited span contains census entry 0x81cc6d4 (referenced from outside the span at 0x81cb2f4 (+3 more)); 0x81cc714 (referenced from outside the span at 0x81cc602)"
+     },
+     {
+      "addr": "0x81cc7f0",
+      "reason": "contained-entry guard: audited span contains census entry 0x81cc814 (referenced from outside the span at 0x81ccb2c)"
+     },
+     {
+      "addr": "0x81ccab8",
+      "reason": "contained-entry guard: audited span contains census entry 0x81ccb30 (referenced from outside the span at 0x81cbb74 (+1 more))"
+     },
+     {
+      "addr": "0x81ccc78",
+      "reason": "contained-entry guard: audited span contains census entry 0x81ccc9c (referenced from outside the span at 0x81cbb9c (+1 more))"
+     },
+     {
+      "addr": "0x81ccdbc",
+      "reason": "contained-entry guard: audited span contains census entry 0x81ccde0 (referenced from outside the span at 0x81cbece (+1 more))"
+     },
+     {
+      "addr": "0x81cd0ec",
+      "reason": "contained-entry guard: audited span contains census entry 0x81cd1a4 (referenced from outside the span at 0x81ce48a (+1 more)); 0x81cd214 (referenced from outside the span at 0x81ce2e2 (+16 more))"
+     },
+     {
+      "addr": "0x81cd444",
+      "reason": "contained-entry guard: audited span contains census entry 0x81cd470 (referenced from outside the span at 0x81cd308)"
+     },
+     {
+      "addr": "0x81ce434",
+      "reason": "contained-entry guard: audited span contains census entry 0x81ce440 (referenced from outside the span at 0x81ce814)"
+     },
+     {
+      "addr": "0x81ce640",
+      "reason": "contained-entry guard: audited span contains census entry 0x81ce67c (referenced from outside the span at 0x822cab2)"
+     },
+     {
+      "addr": "0x81ce8a0",
+      "reason": "contained-entry guard: audited span contains census entry 0x81ce8d0 (referenced from outside the span at 0x81ce98e (+2 more))"
      },
      {
       "addr": "0x81ceac8",
       "reason": "contained-entry guard: audited span contains census entry 0x81ceaf8 (referenced from outside the span at 0x81d05b4 (+1 more))"
+     },
+     {
+      "addr": "0x81cebb4",
+      "reason": "contained-entry guard: audited span contains census entry 0x81cebe8 (referenced from outside the span at 0x822ccea (+4 more))"
+     },
+     {
+      "addr": "0x81ceca8",
+      "reason": "contained-entry guard: audited span contains census entry 0x81cecdc (referenced from outside the span at 0x833ff9c)"
+     },
+     {
+      "addr": "0x81cedb0",
+      "reason": "contained-entry guard: audited span contains census entry 0x81cedc8 (referenced from outside the span at 0x81cef30)"
+     },
+     {
+      "addr": "0x81cee40",
+      "reason": "contained-entry guard: audited span contains census entry 0x81cee50 (referenced from outside the span at 0x81cee84 (+1 more))"
+     },
+     {
+      "addr": "0x81d003c",
+      "reason": "contained-entry guard: audited span contains census entry 0x81d0074 (referenced from outside the span at 0x81d0000)"
+     },
+     {
+      "addr": "0x81d053c",
+      "reason": "contained-entry guard: audited span contains census entry 0x81d0574 (referenced from outside the span at 0x81d06c8)"
      },
      {
       "addr": "0x81d1138",
@@ -1782,6 +2544,10 @@
       "reason": "contained-entry guard: audited span contains census entry 0x820e42c (referenced from outside the span at 0x8219588)"
      },
      {
+      "addr": "0x820e544",
+      "reason": "contained-entry guard: audited span contains census entry 0x820e588 (referenced from outside the span at 0x820f4dc)"
+     },
+     {
       "addr": "0x820ebcc",
       "reason": "contained-entry guard: audited span contains census entry 0x820ec04 (referenced from outside the span at 0x8210f1e (+8 more))"
      },
@@ -1790,16 +2556,16 @@
       "reason": "contained-entry guard: audited span contains census entry 0x820ed0c (referenced from outside the span at 0x8213cc0 (+2 more))"
      },
      {
-      "addr": "0x820f2dc",
-      "reason": "contained-entry guard: audited span contains census entry 0x820f348 (referenced from outside the span at 0x820ea9e (+1 more))"
-     },
-     {
       "addr": "0x8210f54",
       "reason": "contained-entry guard: audited span contains census entry 0x8210fc4 (referenced from outside the span at 0x8211412)"
      },
      {
       "addr": "0x82114b8",
       "reason": "contained-entry guard: audited span contains census entry 0x821150c (referenced from outside the span at 0x821368a)"
+     },
+     {
+      "addr": "0x82115cc",
+      "reason": "contained-entry guard: audited span contains census entry 0x8211f48 (referenced from outside the span at 0x82128ac (+2 more)); 0x8211fb4 (referenced from outside the span at 0x820e276); 0x8211ff4 (referenced from outside the span at 0x820e748); 0x82121a4 (referenced from outside the span at 0x8212914 (+1 more)); 0x82121f0 (referenced from outside the span at 0x8212718); 0x8212288 (referenced from outside the span at 0x821248c)"
      },
      {
       "addr": "0x82124a4",
@@ -1866,12 +2632,28 @@
       "reason": "contained-entry guard: audited span contains census entry 0x8220260 (referenced from outside the span at 0x8220466 (+2 more))"
      },
      {
+      "addr": "0x82221b4",
+      "reason": "contained-entry guard: audited span contains census entry 0x8222220 (referenced from outside the span at 0x820f378 (+1 more))"
+     },
+     {
+      "addr": "0x8225fa0",
+      "reason": "contained-entry guard: audited span contains census entry 0x822600c (referenced from outside the span at 0x81f2238 (+4 more))"
+     },
+     {
+      "addr": "0x8226340",
+      "reason": "contained-entry guard: audited span contains census entry 0x8226388 (referenced from outside the span at 0x8226406 (+1 more))"
+     },
+     {
       "addr": "0x82263f0",
       "reason": "contained-entry guard: audited span contains census entry 0x8226420 (referenced from outside the span at 0x81d8ec6 (+9 more))"
      },
      {
-      "addr": "0x8228ea0",
-      "reason": "contained-entry guard: audited span contains census entry 0x8228f20 (referenced from outside the span at 0x822f872); 0x8228f34 (referenced from outside the span at 0x8228f66 (+1 more))"
+      "addr": "0x8228f34",
+      "reason": "contained-entry guard: audited span contains census entry 0x8228f4c (referenced from outside the span at 0x8229254)"
+     },
+     {
+      "addr": "0x822a578",
+      "reason": "contained-entry guard: audited span contains census entry 0x822a584 (referenced from outside the span at 0x81f230c)"
      },
      {
       "addr": "0x822ba44",
@@ -1894,12 +2676,24 @@
       "reason": "contained-entry guard: audited span contains census entry 0x82339c4 (referenced from outside the span at 0x8233af8 (+1 more))"
      },
      {
+      "addr": "0x82350c4",
+      "reason": "contained-entry guard: audited span contains census entry 0x82350fc (referenced from outside the span at 0x8311a90 (+1 more))"
+     },
+     {
       "addr": "0x8236162",
       "reason": "contained-entry guard: audited span contains census entry 0x82361c0 (referenced from outside the span at 0x82361f2 (+3 more))"
      },
      {
       "addr": "0x8236a6c",
       "reason": "contained-entry guard: audited span contains census entry 0x8236ae8 (referenced from outside the span at 0x8236dd0)"
+     },
+     {
+      "addr": "0x8236fe4",
+      "reason": "contained-entry guard: audited span contains census entry 0x823710c (referenced from outside the span at 0x822efc0 (+1 more))"
+     },
+     {
+      "addr": "0x8237ea0",
+      "reason": "contained-entry guard: audited span contains census entry 0x8237f4c (referenced from outside the span at 0x8239664 (+1 more))"
      },
      {
       "addr": "0x8239dc0",
@@ -2062,6 +2856,10 @@
       "reason": "contained-entry guard: audited span contains census entry 0x8264ec4 (referenced from outside the span at 0x83417e8)"
      },
      {
+      "addr": "0x826537c",
+      "reason": "contained-entry guard: audited span contains census entry 0x8265388 (referenced from outside the span at 0x82622c0 (+1 more))"
+     },
+     {
       "addr": "0x8265674",
       "reason": "contained-entry guard: audited span contains census entry 0x82656b8 (referenced from outside the span at 0x8265794)"
      },
@@ -2114,6 +2912,10 @@
       "reason": "contained-entry guard: audited span contains census entry 0x827b2cc (referenced from outside the span at 0x827b524 (+2 more))"
      },
      {
+      "addr": "0x827cbd8",
+      "reason": "contained-entry guard: audited span contains census entry 0x827cc2c (referenced from outside the span at 0x832e380)"
+     },
+     {
       "addr": "0x827d4c0",
       "reason": "contained-entry guard: audited span contains census entry 0x827d62c (referenced from outside the span at 0x827a278)"
      },
@@ -2142,12 +2944,28 @@
       "reason": "contained-entry guard: audited span contains census entry 0x82883f8 (referenced from outside the span at 0x82887c4)"
      },
      {
+      "addr": "0x8288a30",
+      "reason": "contained-entry guard: audited span contains census entry 0x8288b24 (referenced from outside the span at 0x82109fa); 0x8288bbc (referenced from outside the span at 0x8211684 (+1 more))"
+     },
+     {
+      "addr": "0x8288e00",
+      "reason": "contained-entry guard: audited span contains census entry 0x8288e48 (referenced from outside the span at 0x832d6dc)"
+     },
+     {
       "addr": "0x828b230",
       "reason": "contained-entry guard: audited span contains census entry 0x828b284 (referenced from outside the span at 0x832d260)"
      },
      {
       "addr": "0x828b604",
       "reason": "contained-entry guard: audited span contains census entry 0x828b6b8 (referenced from outside the span at 0x828a18a (+1 more))"
+     },
+     {
+      "addr": "0x828d860",
+      "reason": "contained-entry guard: audited span contains census entry 0x828d87c (referenced from outside the span at 0x821566a)"
+     },
+     {
+      "addr": "0x828e2a0",
+      "reason": "contained-entry guard: audited span contains census entry 0x828e2e0 (referenced from outside the span at 0x832e340)"
      },
      {
       "addr": "0x828f704",
@@ -2350,6 +3168,10 @@
       "reason": "contained-entry guard: audited span contains census entry 0x82d0e28 (referenced from outside the span at 0x82b21bc (+5 more)); 0x82d0e36 (referenced from outside the span at 0x82a01f6 (+6 more))"
      },
      {
+      "addr": "0x82d1942",
+      "reason": "contained-entry guard: audited span contains census entry 0x82d198a (referenced from outside the span at 0x82b0a74 (+43 more)); 0x82d19a0 (referenced from outside the span at 0x82cde6a (+2 more)); 0x82d19a8 (referenced from outside the span at 0x82af20c (+1 more))"
+     },
+     {
       "addr": "0x82d1e44",
       "reason": "contained-entry guard: audited span contains census entry 0x82d1ecc (referenced from outside the span at 0x82d1fa4 (+1 more))"
      },
@@ -2366,6 +3188,10 @@
       "reason": "contained-entry guard: audited span contains census entry 0x82d5324 (referenced from outside the span at 0x8366574)"
      },
      {
+      "addr": "0x82d5550",
+      "reason": "contained-entry guard: audited span contains census entry 0x82d5578 (referenced from outside the span at 0x82e4bc6 (+3 more))"
+     },
+     {
       "addr": "0x82d5f30",
       "reason": "contained-entry guard: audited span contains census entry 0x82d5f90 (referenced from outside the span at 0x82d5ef4)"
      },
@@ -2376,10 +3202,6 @@
      {
       "addr": "0x82de130",
       "reason": "contained-entry guard: audited span contains census entry 0x82de16c (referenced from outside the span at 0x83313a4)"
-     },
-     {
-      "addr": "0x82de19c",
-      "reason": "contained-entry guard: audited span contains census entry 0x82de23c (referenced from outside the span at 0x83313b0)"
      },
      {
       "addr": "0x82de568",
@@ -2426,8 +3248,8 @@
       "reason": "contained-entry guard: audited span contains census entry 0x82edd0c (referenced from outside the span at 0x82ee8c4)"
      },
      {
-      "addr": "0x82f7d78",
-      "reason": "contained-entry guard: audited span contains census entry 0x82f7db4 (referenced from outside the span at 0x82f9eba (+2 more))"
+      "addr": "0x82f7db4",
+      "reason": "contained-entry guard: audited span contains census entry 0x82f7e20 (referenced from outside the span at 0x82f9f12 (+3 more))"
      },
      {
       "addr": "0x82f7fec",
@@ -2566,8 +3388,8 @@
       "reason": "contained-entry guard: audited span contains census entry 0x83630ec (no findable reference sites, fail-closed)"
      },
      {
-      "addr": "0x836382c",
-      "reason": "contained-entry guard: audited span contains census entry 0x83638dc (referenced from outside the span at 0x8363a48)"
+      "addr": "0x83639ac",
+      "reason": "contained-entry guard: audited span contains census entry 0x8363af4 (referenced from outside the span at 0x8355766)"
      },
      {
       "addr": "0x8364e20",
@@ -2575,6 +3397,21 @@
      }
     ],
     "shortSections": [
+     {
+      "addr": "0x81cc2ac",
+      "auditedSpan": 94,
+      "censusSpan": 142
+     },
+     {
+      "addr": "0x81cc568",
+      "auditedSpan": 106,
+      "censusSpan": 134
+     },
+     {
+      "addr": "0x81cd3d0",
+      "auditedSpan": 18,
+      "censusSpan": 20
+     },
      {
       "addr": "0x81d1738",
       "auditedSpan": 6,
@@ -2659,6 +3496,16 @@
       "addr": "0x828662c",
       "auditedSpan": 50,
       "censusSpan": 54
+     },
+     {
+      "addr": "0x828b0ec",
+      "auditedSpan": 42,
+      "censusSpan": 58
+     },
+     {
+      "addr": "0x828b2fc",
+      "auditedSpan": 4,
+      "censusSpan": 5912
      },
      {
       "addr": "0x828ca60",
@@ -2776,6 +3623,11 @@
       "censusSpan": 116
      },
      {
+      "addr": "0x8309870",
+      "auditedSpan": 6,
+      "censusSpan": 10
+     },
+     {
       "addr": "0x833b188",
       "auditedSpan": 42,
       "censusSpan": 48
@@ -2821,128 +3673,6 @@
       "censusSpan": 50
      }
     ]
-   }
-  },
-  {
-   "model": "S705",
-   "modelId": "pro2-v53-tb",
-   "entryId": "s705-705.59-custom",
-   "stockVersion": "V310.1.705.59",
-   "versionTag": "V310.1.705.59.CUSTOM.v3",
-   "chip": "AB1571AM_Earbuds",
-   "file": "V310.1.705.59_custom_fota.bin",
-   "packageBytes": 1594368,
-   "packageSha256": "b63d2eb8438a07993020d9ae7c00b0379d8ce7de26c65e9c0ce0d59165c9038f",
-   "headerSha256": "38064acc70b749f696d3383c6efb7451452dabd188dac7c3c3b29ca58568bf94",
-   "segments": {
-    "cm4": {
-     "addr": 1875968,
-     "length": 1658880,
-     "sha256": "c34efeb20466718c977d5ddead0cb4aae355b1bd9325fac78694142bbc37f056"
-    },
-    "rofs": {
-     "addr": 4648960,
-     "length": 204800,
-     "sha256": "f4cca883c08e1e9a98e8a4f4a2039652d93a1a2c03e9d36257988a601cf596e7"
-    },
-    "dsp0Sha256": "086610e8652ce79a5e42d9844d87deb5eef22dd8e286760d10e9abf482bce16b",
-    "nvdmSha256": "cf5c366b65c9d60fe3fd5c41ec1a21b91e9436cee972b76f2e65fb127e50940b"
-   },
-   "audit": {
-    "roundTripExact": true,
-    "headerSha256Valid": true,
-    "segmentSha256Recomputed": true,
-    "stockConfinementPass": true,
-    "changeSetRegions": 17,
-    "cm4DiffVsStockRanges": 153,
-    "cm4DiffVsStockBytes": 8011,
-    "cm4DiffRangesOutsideChangeSet": 0,
-    "nvdmRecordDiffVsStock": [
-     "AB15\u00003901\u0000",
-     "AB15\u0000F202\u0000",
-     "AB15\u0000F203\u0000",
-     "AB15\u0000FC06\u0000"
-    ],
-    "rofsFiles": 34,
-    "rofsOurFiles": 1,
-    "rofsAdoptedFiles": 26,
-    "rofsAdoptionSource": "V310.1.865.10_ultra_v170_fota.bin",
-    "mpHarnessChecks": 93,
-    "mpHarnessPass": true,
-    "bootTraceMatchesStock": true,
-    "bootTrace": {
-     "instructions": 24000464,
-     "cycles": 50000000,
-     "stopReason": "budget",
-     "pc": "0x40005b4"
-    },
-    "bootTraceStock": {
-     "instructions": 24000464,
-     "cycles": 50000000,
-     "stopReason": "budget",
-     "pc": "0x40005b4"
-    }
-   }
-  },
-  {
-   "model": "S605",
-   "modelId": "airpods4-v3-tb",
-   "entryId": "s605-605.27-custom",
-   "stockVersion": "V310.1.605.27",
-   "versionTag": "V310.1.605.27.CUSTOM.v2",
-   "chip": "AB1571AM_Earbuds",
-   "file": "V310.1.605.27_custom_fota.bin",
-   "packageBytes": 1670656,
-   "packageSha256": "0f19df7b5b0efccae70d633336f81c73e2666f7438f656c4c135919ea2ab626e",
-   "headerSha256": "fe46eb6571fb5e023424be623e4ea15dec9aa78f9990c19fc58fb9bf3a4be470",
-   "segments": {
-    "cm4": {
-     "addr": 1875968,
-     "length": 1675264,
-     "sha256": "e34ddece8c44ddc09260fcd4525b974160c750a23a4850d916198f1d8d60568d"
-    },
-    "rofs": {
-     "addr": 4648960,
-     "length": 204800,
-     "sha256": "f4cca883c08e1e9a98e8a4f4a2039652d93a1a2c03e9d36257988a601cf596e7"
-    },
-    "dsp0Sha256": "32cb741d7707f8aa9418193008b1053e0010a557fb71fc84f0f0d58f42a0a1aa",
-    "nvdmSha256": "557b5d1f735448aa3608cb394f7c551b383cd6d38ca9a6e7b413ae9dd1ef9228"
-   },
-   "audit": {
-    "roundTripExact": true,
-    "headerSha256Valid": true,
-    "segmentSha256Recomputed": true,
-    "stockConfinementPass": true,
-    "changeSetRegions": 21,
-    "cm4DiffVsStockRanges": 135,
-    "cm4DiffVsStockBytes": 7008,
-    "cm4DiffRangesOutsideChangeSet": 0,
-    "nvdmRecordDiffVsStock": [
-     "AB15\u00003901\u0000",
-     "AB15\u0000F202\u0000",
-     "AB15\u0000F203\u0000",
-     "AB15\u0000FC06\u0000"
-    ],
-    "rofsFiles": 34,
-    "rofsOurFiles": 1,
-    "rofsAdoptedFiles": 26,
-    "rofsAdoptionSource": "V310.1.865.10_ultra_v170_fota.bin",
-    "mpHarnessChecks": 93,
-    "mpHarnessPass": true,
-    "bootTraceMatchesStock": true,
-    "bootTrace": {
-     "instructions": 24004493,
-     "cycles": 50000001,
-     "stopReason": "budget",
-     "pc": "0x40005f4"
-    },
-    "bootTraceStock": {
-     "instructions": 24004493,
-     "cycles": 50000001,
-     "stopReason": "budget",
-     "pc": "0x40005f4"
-    }
    }
   }
  ],

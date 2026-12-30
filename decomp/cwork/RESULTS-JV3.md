@@ -7,11 +7,15 @@ Publication: **HELD for Task NX clearance** (maintainer gate change,
 
 ## 0. NX PICKUP BLOCK (candidate state for the deep-validation programme)
 
-- v6 candidate package: **BUILDING** (attempt 2, from the final
-  189-record placed set; log `decomp/cwork/jv3/package-build-2.log`).
-  Attempt 1 failed the builder's boot audit and produced the boot
-  conviction in §3.4. Sha256 + size land here when the candidate
-  exists.
+- v6 candidate package: **BUILT** —
+  `public/firmware/custom/V310.1.865.10_custom_fota.bin`,
+  **sha256 997abfc2ef8a792dc7ffc05ba1405180ba33fcf10aa907e884648eec287b1b76**,
+  **1,619,712 bytes**, tag `V310.1.865.10.CUSTOM.v6`, manifest
+  auditStatus **verified** (builder log
+  `decomp/cwork/jv3/package-build-2.log`). Attempt 1 failed the
+  builder's boot audit and produced the boot conviction in §3.4.
+  The package sits on branch `jv3` only — NOT on main, NOT
+  published (Phase 4 holds for NX, §7).
 - Final placed-set list: `decomp/cwork/jv3/placed-set-2.json`
   (**189 records**; segment build report
   `decomp/cwork/jv3/on-report-2.json`, segment sha256 `34fc1de2…`).
@@ -62,6 +66,19 @@ Worktree `jv3-wt`, branch `jv3`, based on origin/main `ad6b6806a`
   Control proven the same run: the same tree without `--rust-ports`
   reproduces the standing C-module segment sha `3996c307…` exactly.
 - `49f8f349c` — twin strip (see §3.1).
+- Builder (JV3 tree only): 865 tag `.CUSTOM.v6`; ROFS manifest
+  counts by the shipped-ROFS parse convention (reproduces 34/1/26/7
+  on the shipped v5 bytes; fixes the 35/3/28 inventory counting NW
+  flagged); v6 CHANGES/build-notes text; boot acceptance extended
+  with the measured v6 profile (§6).
+- `be13cbb70` — the boot convict's standing refusal + named
+  exclusion (§3.4).
+- The candidate-landing commit (package + manifest + this file):
+  its hash is the v6 generation pin (GENERATION_TREES in the
+  branch builder, set in the follow-up commit — the extracted
+  generation paths are `decomp/tools`, `decomp/src`,
+  `decomp/ledger.json`, `decomp/census-s865.json`, identical
+  between the two commits).
 
 ## 3. Phase 1 — placement campaign
 
@@ -264,15 +281,52 @@ Runs on the candidate package; legs land here as they complete.
   The builder's boot acceptance now pins this profile for the v6
   tag alongside v5's (JV3 tree only). Boot artefacts:
   `decomp/cwork/jv3/boots/{full3,noaudio,stock-boot.json}`.
-- Presence, in-package harness (passed inside the failed build),
-  smoke flash, full bindiff: follow the candidate build.
+- **Presence**: PASS — the packaged CM4 segment is byte-identical
+  to build #3's segment (sha 34fc1de2…; the package build's own
+  segment rebuild reproduced it a third time). Manifest rustPorts:
+  186 placed spans / 16,244 B + 3 contained alternates
+  (0x0828bc80, 0x0828be94, 0x08294ecc) = 189 records; 477 refused.
+- **MagicPairing harness on the in-package Rust module**: PASS —
+  93 checks, `mpHarnessPass: true` in the manifest audit (the
+  builder runs the battery on the module this build compiled).
+- **Emulator smoke flash**: PASS — the builder's boot audit booted
+  the packaged v6 image itself (trace above); the image loads and
+  runs to the cycle budget with stock's sole fault event.
+- **Full bindiff vs stock .10 (NS method, independent leg on the
+  shipped bytes)**: region [0, CM4) 0 diff bytes (DSP0 sha
+  identical to stock's and v5's, 3fcca1fd…); post-ROFS region 0;
+  CM4 23,352 diff bytes, all inside the declared change set
+  (confinement PASS in the segment build, packaged segment
+  byte-equal to it); NVDM changed records exactly
+  {3901, F202, F203, FC06} (1,283 diff bytes — the FC06 diff vs
+  v5 is the v6 tag itself); ROFS segment sha identical to v5's
+  shipped ROFS (f4cca883…), so NS's file-span attribution carries
+  over byte-for-byte. **0 unattributed bytes.**
+- **Divergence list for v6: EMPTY.** The one expected divergence
+  (the NR fix) is not in the package — §5's build-path blocker.
+  Everything else in the package is behaviour-identical to stock
+  under its gates.
+- Owed leg (named, not substituted): fresh MZ counting rows for
+  the 15 benchmark-uncovered placed records (§6, benchmarks).
 
 ## 7. Phase 4 — publication
 
-HELD for Task NX clearance (gate change 2026-12-30 06:31). The v5
-witness stays green at every push; v6 publishes only when NX has
-cleared (i) every record in the final placed set and (ii) the
-candidate package.
+**HELD for Task NX clearance** (gate change 2026-12-30 06:31).
+The candidate package, manifest and this file are landed on
+branch `jv3`; main is untouched and the v5 witness on main is
+unaffected (NK's CI run 52611390423 stands; nothing in JV3 has
+pushed to main). The JV3 generation pin for the v6 witness is set
+in the branch's builder (GENERATION_TREES, §2) and the branch
+--check is run before this programme closes. Publication —
+landing the candidate on main with the pin, the models.ts entry
+and the site build — happens only when NX has cleared (i) every
+record in the final placed set (189) and (ii) the candidate
+package (sha 997abfc2…). FREEZE STATEMENT (pre-recorded for the
+publish commit): from publication, v6's placed sources are
+frozen — any later edit to a v6-placed record's source requires a
+republish decision (the NB-S3/NK lesson); the v6 placed set of
+record is `decomp/cwork/jv3/placed-set-2.json` plus the manifest's
+rustPorts block.
 
 ## 8. Open items for the parent
 
