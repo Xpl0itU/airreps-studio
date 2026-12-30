@@ -204,7 +204,8 @@ def gen_mutation(ctx, rng):
         ops += ["M3", "M3", "M9"]
     if ctx.ptr_fields:
         ops += ["M4", "M5"]
-    if any(ctx.nested.values()):
+    if [(k, n) for k, v in ctx.nested.items()
+            for n in v if n["kind"] == "load"]:
         ops += ["M11"]
     op = rng.choice(ops)
     if op == "M1":
@@ -532,9 +533,20 @@ def main():
                               else "no Rust port")}
             findings = []
         else:
-            row, findings = fuzz_record(
-                addr, rec, reg, args.budget,
-                2_000_000 + (args.start + idx) * 100_000, outdir)
+            try:
+                row, findings = fuzz_record(
+                    addr, rec, reg, args.budget,
+                    2_000_000 + (args.start + idx) * 100_000,
+                    outdir)
+            except Exception as e:
+                row = {"address": f"0x{addr:08x}",
+                       "verdict": "UNTESTABLE", "seeds": 0,
+                       "cases": 0, "comparable": 0, "divergent": 0,
+                       "joint_fail": 0, "flaky": 0, "findings": 0,
+                       "secs": 0.0,
+                       "reason": f"driver error: "
+                                 f"{type(e).__name__}: {e}"[:200]}
+                findings = []
         w.writerow([row["address"], row["verdict"], row["seeds"],
                     row["cases"], row["comparable"],
                     row["divergent"], row["joint_fail"],
