@@ -1,0 +1,2 @@
+# C cwork/mj/csrc/return_first_arg.c gcc13@-Os sym=return_first_arg bytes=2 insns=1
+0x081d1738: bx         lr

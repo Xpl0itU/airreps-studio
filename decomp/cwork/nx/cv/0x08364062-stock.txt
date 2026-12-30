@@ -1,0 +1,23 @@
+# STOCK 0x08364062 size=50 bytes=50 insns=22
+0x08364062: push       {r4, lr}
+0x08364064: movs       r2, #0
+0x08364066: cmp        r2, #5
+0x08364068: bne        #0x8364084
+0x0836406a: movs       r0, #0xff
+0x0836406c: b          #0x8364082
+0x0836406e: ldrb       r4, [r0]
+0x08364070: asrs       r4, r1
+0x08364072: tst.w      r4, #1
+0x08364076: add.w      r1, r1, #1
+0x0836407a: beq        #0x8364086
+0x0836407c: add.w      r0, r3, r2, lsl #3
+0x08364080: uxtb       r0, r0
+0x08364082: pop        {r4, pc}
+0x08364084: movs       r1, #0
+0x08364086: cmp        r1, #8
+0x08364088: uxtb       r3, r1
+0x0836408a: bne        #0x836406e
+0x0836408c: adds       r2, #1
+0x0836408e: uxtb       r2, r2
+0x08364090: adds       r0, #1
+0x08364092: b          #0x8364066

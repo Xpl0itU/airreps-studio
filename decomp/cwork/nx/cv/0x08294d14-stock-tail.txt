@@ -1,0 +1,4 @@
+# STOCK TAIL BLOCK 0x08294d14 entry target
+0x082950e0: ldr r0, [pc, #0]  ; literal 0x0832E2A6
+0x082950e2: bx lr
+# stock executed per case = b.w (entry) + ldr + bx lr = 3
