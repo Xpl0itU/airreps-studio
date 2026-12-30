@@ -1,0 +1,26 @@
+# 0x082097c8 stock size=48 census_conf=probable calls=['0x8309260'] caller_count=1
+BLOCKS 7: 0x82097c8-0x82097d8 0x82097d8-0x82097dc 0x82097dc-0x82097e6 0x82097e6-0x82097e8 0x82097e8-0x82097ea 0x82097ea-0x82097f4 0x82097f4-0x82097f8
+ENTRY_LIVEIN_R4_R11_LINEARSCAN: none
+RAM_COPY_TRIPLES_COVERING: none
+0x082097c8: push     {r4, r5, r6, lr}
+0x082097ca: ldr      r2, [pc, #0x2c]
+0x082097cc: ldrb     r1, [r2]
+0x082097ce: ldr      r2, [pc, #0x2c]
+0x082097d0: mov      r3, r0
+0x082097d2: ldr      r4, [r2]
+0x082097d4: movs     r5, #0x27
+0x082097d6: movs     r2, #0
+0x082097d8: cmp      r1, r2
+0x082097da: bhi      #0x82097ea
+0x082097dc: ldr      r0, [pc, #0x20]
+0x082097de: ldr      r1, [pc, #0x24]
+0x082097e0: movs     r2, #1
+0x082097e2: bl       #0x8309260
+0x082097e6: movs     r0, #0
+0x082097e8: pop      {r4, r5, r6, pc}
+0x082097ea: mla      r0, r5, r2, r4
+0x082097ee: ldrh     r6, [r0]
+0x082097f0: cmp      r6, r3
+0x082097f2: beq      #0x82097e8
+0x082097f4: adds     r2, #1
+0x082097f6: b        #0x82097d8

@@ -1,0 +1,41 @@
+# 0x08218c38 stock size=94 census_conf=heuristic calls=['0x8309260'] caller_count=0
+BLOCKS 2: 0x8218c38-0x8218c92 0x8218c92-0x8218c96
+ENTRY_LIVEIN_R4_R11_LINEARSCAN: none
+RAM_COPY_TRIPLES_COVERING: none
+0x08218c38: push     {r4, r5, r6, r7, lr}
+0x08218c3a: movs     r3, #2
+0x08218c3c: strb     r3, [r0]
+0x08218c3e: ldrb     r3, [r1, #6]
+0x08218c40: ubfx     r2, r3, #7, #1
+0x08218c44: strb     r2, [r0, #4]
+0x08218c46: ldrb     r5, [r1, #3]
+0x08218c48: ubfx     r2, r5, #1, #7
+0x08218c4c: strb     r2, [r0, #6]
+0x08218c4e: ldrb     r2, [r1, #5]
+0x08218c50: ubfx     r4, r2, #0, #4
+0x08218c54: strb     r4, [r0, #7]
+0x08218c56: ldrb     r4, [r1, #5]
+0x08218c58: and      r7, r2, #0xf
+0x08218c5c: ldrb     r2, [r1, #4]
+0x08218c5e: lsrs     r4, r4, #4
+0x08218c60: orr.w    r4, r4, r2, lsl #4
+0x08218c64: strh     r4, [r0, #8]
+0x08218c66: ldrb     r2, [r1, #6]
+0x08218c68: and      r6, r2, #0x7f
+0x08218c6c: ldrb     r2, [r1, #7]
+0x08218c6e: ldrb     r1, [r1, #8]
+0x08218c70: lsls     r2, r2, #8
+0x08218c72: orr.w    r2, r2, r6, lsl #16
+0x08218c76: sub      sp, #0x14
+0x08218c78: orrs     r2, r1
+0x08218c7a: lsrs     r5, r5, #1
+0x08218c7c: str      r2, [r0, #0xc]
+0x08218c7e: ldr      r1, [pc, #0x18]
+0x08218c80: ldr      r0, [pc, #0x18]
+0x08218c82: strd     r4, r2, [sp, #8]
+0x08218c86: strd     r5, r7, [sp]
+0x08218c8a: lsrs     r3, r3, #7
+0x08218c8c: movs     r2, #5
+0x08218c8e: bl       #0x8309260
+0x08218c92: add      sp, #0x14
+0x08218c94: pop      {r4, r5, r6, r7, pc}

@@ -1,0 +1,26 @@
+# 0x081e31bc stock size=48 census_conf=probable calls=['0x830a170'] caller_count=0
+BLOCKS 1: 0x81e31bc-0x81e31ec
+ENTRY_LIVEIN_R4_R11_LINEARSCAN: none
+RAM_COPY_TRIPLES_COVERING: none
+0x081e31bc: ldr      r3, [r0, #0x20]
+0x081e31be: ldr      r2, [r0, #0x2c]
+0x081e31c0: add      r3, r1
+0x081e31c2: cmp      r3, r2
+0x081e31c4: ite      hs
+0x081e31c6: ldrhs    r3, [r0, #0x28]
+0x081e31c8: ldrlo    r3, [r0, #0x20]
+0x081e31ca: push     {r4}
+0x081e31cc: itttt    hs
+0x081e31ce: ldrhs    r4, [r0, #0x20]
+0x081e31d0: ldrhs    r2, [r0, #0x2c]
+0x081e31d2: addhs    r3, r3, r4
+0x081e31d4: addhs    r3, r3, r1
+0x081e31d6: ite      lo
+0x081e31d8: addlo    r3, r3, r1
+0x081e31da: subhs    r3, r3, r2
+0x081e31dc: str      r3, [r0, #0x20]
+0x081e31de: ldr      r3, [r0, #0x38]
+0x081e31e0: ldr      r4, [sp], #4
+0x081e31e4: add      r1, r3
+0x081e31e6: str      r1, [r0, #0x38]
+0x081e31e8: b.w      #0x830a170

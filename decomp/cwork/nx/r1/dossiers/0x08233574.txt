@@ -1,0 +1,26 @@
+# 0x08233574 stock size=50 census_conf=probable calls=['0x8309850', '0x830a080'] caller_count=1
+BLOCKS 7: 0x8233574-0x823357c 0x823357c-0x8233580 0x8233580-0x8233582 0x8233582-0x8233592 0x8233592-0x82335a0 0x82335a0-0x82335a2 0x82335a2-0x82335a6
+ENTRY_LIVEIN_R4_R11_LINEARSCAN: none
+RAM_COPY_TRIPLES_COVERING: none
+0x08233574: push     {r0, r1, r2, r4, r5, lr}
+0x08233576: ldr      r5, [pc, #0x30]
+0x08233578: ldr      r0, [r5]
+0x0823357a: cbz      r0, #0x82335a2
+0x0823357c: bl       #0x830a080
+0x08233580: cbz      r0, #0x82335a2
+0x08233582: movs     r4, #0
+0x08233584: mov      r3, r4
+0x08233586: mov      r2, r4
+0x08233588: movs     r1, #3
+0x0823358a: ldr      r0, [r5]
+0x0823358c: str      r4, [sp]
+0x0823358e: bl       #0x8309850
+0x08233592: ldr      r0, [r5]
+0x08233594: str      r4, [sp]
+0x08233596: mov      r3, r4
+0x08233598: mov      r2, r4
+0x0823359a: movs     r1, #5
+0x0823359c: bl       #0x8309850
+0x082335a0: str      r4, [r5]
+0x082335a2: add      sp, #0xc
+0x082335a4: pop      {r4, r5, pc}

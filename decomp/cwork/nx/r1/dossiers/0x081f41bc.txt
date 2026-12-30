@@ -1,0 +1,37 @@
+# 0x081f41bc stock size=80 census_conf=probable calls=['0x81f424a', '0x8309260', '0x8309c10', '0x830a130'] caller_count=0
+BLOCKS 7: 0x81f41bc-0x81f41d4 0x81f41d4-0x81f41da 0x81f41da-0x81f41e2 0x81f41e2-0x81f41ea 0x81f41ea-0x81f41f0 0x81f41f0-0x81f41fe 0x81f41fe-0x81f420c
+ENTRY_LIVEIN_R4_R11_LINEARSCAN: none
+RAM_COPY_TRIPLES_COVERING: none
+0x081f41bc: push     {r0, r1, r2, r4, r5, lr}
+0x081f41be: str      r2, [sp, #4]
+0x081f41c0: ldrh     r3, [r0, #4]
+0x081f41c2: str      r3, [sp]
+0x081f41c4: mov      r4, r0
+0x081f41c6: ldrb     r3, [r0, #1]
+0x081f41c8: ldr      r1, [pc, #0x40]
+0x081f41ca: ldr      r0, [pc, #0x44]
+0x081f41cc: mov      r5, r2
+0x081f41ce: movs     r2, #3
+0x081f41d0: bl       #0x8309260
+0x081f41d4: ldrb     r3, [r4, #1]
+0x081f41d6: cmp      r3, #0x5a
+0x081f41d8: bne      #0x81f41ea
+0x081f41da: ldrh     r3, [r4, #4]
+0x081f41dc: cmp.w    r3, #0x210
+0x081f41e0: beq      #0x81f41f0
+0x081f41e2: movw     r2, #0x211
+0x081f41e6: cmp      r3, r2
+0x081f41e8: beq      #0x81f41fe
+0x081f41ea: movs     r0, #0
+0x081f41ec: add      sp, #0xc
+0x081f41ee: pop      {r4, r5, pc}
+0x081f41f0: mov      r1, r5
+0x081f41f2: mov      r0, r4
+0x081f41f4: add      sp, #0xc
+0x081f41f6: pop.w    {r4, r5, lr}
+0x081f41fa: b.w      #0x81f4050
+0x081f41fe: mov      r1, r5
+0x081f4200: mov      r0, r4
+0x081f4202: add      sp, #0xc
+0x081f4204: pop.w    {r4, r5, lr}
+0x081f4208: b.w      #0x81f3ff8

@@ -1,0 +1,35 @@
+# 0x08210a60 stock size=74 census_conf=probable calls=['0x820e48e', '0x8309260'] caller_count=1
+BLOCKS 8: 0x8210a60-0x8210a70 0x8210a70-0x8210a76 0x8210a76-0x8210a7a 0x8210a7a-0x8210a8a 0x8210a8a-0x8210aa0 0x8210aa0-0x8210aa4 0x8210aa4-0x8210aa6 0x8210aa6-0x8210aaa
+ENTRY_LIVEIN_R4_R11_LINEARSCAN: none
+RAM_COPY_TRIPLES_COVERING: none
+0x08210a60: push     {r3, r4, r5, lr}
+0x08210a62: ldr      r1, [pc, #0x48]
+0x08210a64: mov      r3, r0
+0x08210a66: movs     r2, #1
+0x08210a68: mov      r4, r0
+0x08210a6a: ldr      r0, [pc, #0x44]
+0x08210a6c: bl       #0x8309260
+0x08210a70: ldr      r1, [pc, #0x40]
+0x08210a72: movs     r2, #0
+0x08210a74: mov      r0, r1
+0x08210a76: cmp      r2, #4
+0x08210a78: beq      #0x8210aa4
+0x08210a7a: ldr.w    r5, [r1, #0xa4]
+0x08210a7e: cmp      r5, r4
+0x08210a80: add.w    r3, r2, #1
+0x08210a84: add.w    r1, r1, #0xac
+0x08210a88: bne      #0x8210aa6
+0x08210a8a: movs     r3, #0xac
+0x08210a8c: muls     r3, r2, r3
+0x08210a8e: movs     r4, #0
+0x08210a90: strb     r4, [r0, r3]
+0x08210a92: adds     r5, r0, r3
+0x08210a94: adds     r3, #4
+0x08210a96: movs     r2, #0xa0
+0x08210a98: mov      r1, r4
+0x08210a9a: add      r0, r3
+0x08210a9c: bl       #0x820e48e
+0x08210aa0: str.w    r4, [r5, #0xa4]
+0x08210aa4: pop      {r3, r4, r5, pc}
+0x08210aa6: mov      r2, r3
+0x08210aa8: b        #0x8210a76
