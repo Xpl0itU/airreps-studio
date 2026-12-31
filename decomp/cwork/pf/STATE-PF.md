@@ -1,6 +1,6 @@
 # STATE-PF — checkpoint, Task PF (Apple firmware, second material drop)
 
-Updated: 2026-12-31, end of Phase 0. Deliverable: `decomp/cwork/pf/RESULTS-PF-P0.md` (this branch, `pf-apple2`).
+Updated: 2026-12-31, end of Phase 1. Deliverables on this branch (`pf-apple2`): `decomp/cwork/pf/RESULTS-PF-P0.md`, `RESULTS-PF-P1.md`, `SPEC-case-system.md`, `SPEC-im4m.md`, `SPEC-bud-openlegs.md`, `SPEC-bud-case-pair.md`.
 
 ## Phase 0 outcome (one line each)
 
@@ -16,11 +16,19 @@ Updated: 2026-12-31, end of Phase 0. Deliverable: `decomp/cwork/pf/RESULTS-PF-P0
 - `summary.txt`, `diff.txt` — human-readable run outputs.
 - `pf0.py` (extract+hash+plist+UARP parse/carve), `pf1.py` (manifest/plist/segment diffs), `gen_md.py` (deliverable generator).
 
-## Where Phase 1 starts
+## Phase 1 outcome (one line each; full record RESULTS-PF-P1.md)
 
-1. The only byte-level novelty in the new material is the FTAB/CTAB trailing IM4M difference (zip1 vs zip2) — decode the IM4M (DER) structure of both FTAB tails (IM4M at FTAB offset 0x804A06, tail 5,626 B) and name the differing sub-fields; Phase 0 left this UNIDENTIFIED.
-2. CTAB internal structure remains encoded (segment table not decodable with on-disk tools); any CTAB work starts there, not from the new asset — its CTAB code bytes are identical to corpus.
-3. No new build, payload, tag, or case component exists in this material; do not re-inventory. Corpus reference: PA-P0 on branch `pa-apple` (`decomp/cwork/pa/RESULTS-PA-P0.md`).
+- IM4M closed: zip1↔zip2 = the `srvn` MANB property (20 B) + consequential re-signing; both signatures valid over their own MANB; `srvn` = per-bundle signing value (inferred nonce/personalisation). No board/asset property differs.
+- CTAB partially decoded: FTAB-format bundle under substring-dedup packing; segment map recovered; token-blob format NOT reversed (blocks full unpack and sbd threshold extraction alike).
+- Case system + bud↔case pair specified (SPEC-case-system.md, SPEC-bud-case-pair.md): B2P-over-UART peer channel on Pro 3 bud and case; bud = UARP controller, case accepts/denies, dual-bank fallback in BAPP; case runs its own pairing FSM and Find My identity.
+- Bud open legs: watchdog decoded (per-client periods 16M/4M/1M, units inferred µs; rkof consequence log-only; kernel consequence blocked — rkos wrapper 0x5f98 unreferenced); APMU format resolved (plain Cortex-M RAM image), internals blocked on mailbox protocol; ULLA post-timeout state narrowed to 0x32710+, unnamed.
+- Ghidra retry failed again (`Script not found: Decompile` after JDK located); no claim depends on it.
+
+## Where Phase 2 starts
+
+- Input set: RESULTS-PF-P0.md, RESULTS-PF-P1.md, the four SPECs (this branch), PA's dossier RESULTS-PA.md + SPECs (branch `pa-apple`, `decomp/cwork/pa/`), PD's retirement of PA-1 (branch `pd-consolidation`), PE's classified candidates (branch `pe-rtkit`, RESULTS-PE.md §3).
+- Output: RESULTS-PF.md — new candidates from the case/pair/IM4M evidence, disposition moves for PA-1…PA-18 where the new evidence moves them (PA-1 stays retired unless the dspControls comparison itself changes), refreshed non-transfer list, ranked by gain-per-risk.
+- Named TB-side ground Phase 2 must check before sketching any case-related candidate: the TB case is a charger, not a computer (~/workspace/airreps/case-analysis.md §1, PROVEN: no case firmware image exists in any TB package) — Apple-case behaviours mostly have no TB-case substrate; candidates must name where the behaviour would live instead (bud firmware / Studio host side) or be classed non-transferable.
 
 ## PE facts Phase 1 inherits (Task PE, RTKit reference study — COMPLETED)
 
