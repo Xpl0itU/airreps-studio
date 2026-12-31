@@ -20,8 +20,12 @@ use shared::write_byte_wide;
 
 const FLAG_BYTE: u32 = 0x14209798;
 
+extern "C" {
+    fn ext_08267e20(_: u32, _: u32, _: u32, _: u32) -> u32;
+}
+
 #[no_mangle]
 pub extern "C" fn fn_081d014c(_a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
     write_byte_wide(FLAG_BYTE, 1);
-    0x060032DCu32.wrapping_add(0x38)
+    unsafe { ext_08267e20(0x060032DCu32.wrapping_add(0x38), 0x060032DC, 0x52, FLAG_BYTE) }
 }

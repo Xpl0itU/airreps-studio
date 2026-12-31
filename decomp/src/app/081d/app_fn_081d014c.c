@@ -19,6 +19,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
+uint32_t ext_08267e20(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t fn_081d014c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
@@ -50,6 +51,5 @@ L081d014c:
     r2 = 0x00000052u;
     _res = r2;
     fN = (int)(_res >> 31); fZ = (_res == 0);
-    return r0;
-    return r0;
+    return ext_08267e20(0x060032DCu + 0x38u, 0x060032DCu, 0x52u, 0x14209798u);
 }
