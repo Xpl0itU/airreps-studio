@@ -21,6 +21,10 @@ mod shared;
 
 use shared::write_byte;
 
+extern "C" {
+    fn ext_08267dd4(_: u32, _: u32, _: u32, _: u32) -> u32;
+}
+
 #[no_mangle]
 pub extern "C" fn index_code_table_write(a0: u32, a1: u32, _a2: u32, _a3: u32) -> u32 {
     let val = match a0 {
@@ -29,7 +33,10 @@ pub extern "C" fn index_code_table_write(a0: u32, a1: u32, _a2: u32, _a3: u32) -
         2 => 0x12,
         3 => 0x10,
         4 => 0x15,
-        _ => return 0x0832E881,
+        // Task OI: stock tail-branches to 0x08267dd4 with
+        // (0x0832E881, 0x0832F9D8, 0xED, entry a3); the
+        // port returned the pointer. See the C twin.
+        _ => return unsafe { ext_08267dd4(0x0832E881, 0x0832F9D8, 0xED, _a3) },
     };
     write_byte(a1, val);
     write_byte(a1 + 1, 0);

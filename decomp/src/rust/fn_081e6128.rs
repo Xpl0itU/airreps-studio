@@ -28,6 +28,7 @@ use shared::read_word;
 // The chain binds each ext_ name to the stock callee at
 // the address in its name.
 extern "C" {
+    fn ext_08267e20(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08308f00(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309630(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309e10(_: u32, _: u32, _: u32, _: u32) -> u32;
@@ -48,5 +49,8 @@ pub extern "C" fn fn_081e6128(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
         return t;
     }
     unsafe { ext_08309e10(0x0833936C, 0x0601B39A, 0, CELL) };
-    0x0601B3D0 + 0x36
+    // Task OI: stock tail-branches to 0x08267e20 with
+    // (0x0601B3D0 + 0x36, 0x0601B3D0, 0x204, CELL); the
+    // port returned the constant. See the C twin.
+    unsafe { ext_08267e20(0x0601B3D0 + 0x36, 0x0601B3D0, 0x204, CELL) }
 }
