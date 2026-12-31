@@ -124,6 +124,19 @@ local --check, as JV3's was.)
 
 - P0 DONE 2026-12-31: populations derived + reconciled
   (derive_populations.py, populations.json). Base 2e444ad9a.
+- P2 DONE 2026-12-31: NR fix realised in cluster_081f8000.S
+  byte form (commit 3a22d4470; sections exactly 136 / 756 B).
+  Gate 2 PASS vs built segment (refresh 192: control 192/192,
+  in 5/5, out 187/187; handler 212: control 212/212, in
+  20/20, out 192/192; daemon 39cea41c…). Gate 3 PASS: boot
+  JSON identical in full vs stock and Phase-1 (24,002,595
+  insns). Gate 1 PARTIAL: segment diff vs Phase-1 = 702 B,
+  0 outside the two spans (new segment sha f920b27b…), but
+  build exits 1 / confinement_pass false — the builder's
+  declared change set has no class for a divergent promoted
+  .S section; declaring the two spans in build_segment.py
+  is owed before Phase 3's build can pass confinement.
+  Record: decomp/cwork/jv4/nr/RESULTS-NR-JV4.md.
 - P1 DONE 2026-12-31: tree assembled (imports: 4 OC batch patches
   restricted to decomp/src + cwork/lz; OE twin blobs from 93f87788b;
   OI's 16 src files from eaa49492e; NR C sources from jv3;
