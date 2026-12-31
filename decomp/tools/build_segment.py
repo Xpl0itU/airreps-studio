@@ -331,12 +331,20 @@ def build_teardown_log_module_rust(model, tcfg, tlwork):
     has no segment slot (no package is built, per
     STATE-PB), so it is linked standalone at base 0 with a
     wildcard script and its two firmware-boundary externs
-    (pb_syslog / pb_nvkey_write — the stock syslog logger
-    and NVKEY write, bound by name in the firmware link
-    map at placement time) are left unresolved on purpose.
+    (pb_syslog / pb_nvkey_write) are bound in the script
+    to their S865 stock addresses (Thumb bit set: syslog
+    logger 0x081FC310, NVKEY write 0x081E640C — the
+    bindings the firmware link map will supply at
+    placement time). The S865 bindings are the only ones
+    evidenced in this tranche, so other models refuse
+    loudly instead of linking against invented addresses.
     The segment bytes are not touched either way; the
     declared hook sites are the C-source calls in the
     converted records (NOTES-B2)."""
+    if model != "865":
+        raise SystemExit("TEARDOWN_LOG_RUST: teardown_log "
+                         "boundary bindings are S865-only "
+                         "in this tranche (NOTES-B2)")
     gcc15 = (Path.home() / "workspace/airreps/mp-build/toolchains"
              / "gcc15/bin/arm-none-eabi-gcc")
     gcc = os.environ.get("TEARDOWN_LOG_GCC") or (
@@ -362,7 +370,9 @@ def build_teardown_log_module_rust(model, tcfg, tlwork):
             run([objcopy, f"--remove-section={parts[1]}", str(obj)])
     elf = tlwork / "teardown_module.elf"
     raw = tlwork / "teardown_module.raw"
-    script = ("MEMORY { TL_FLASH (rx) : ORIGIN = 0, "
+    script = ("pb_syslog = 0x081fc311;\n"
+              "pb_nvkey_write = 0x081e640d;\n"
+              "MEMORY { TL_FLASH (rx) : ORIGIN = 0, "
               "LENGTH = 0x10000 }\nSECTIONS {\n"
               "    .text 0 : {\n"
               "        *(.text*)\n"
@@ -374,8 +384,7 @@ def build_teardown_log_module_rust(model, tcfg, tlwork):
     ldfile = tlwork / "teardown_module.ld"
     ldfile.write_text(script)
     cmd = [gcc, "-T", str(ldfile), str(obj), "-nostdlib",
-           "-Wl,--build-id=none",
-           "-Wl,--unresolved-symbols=ignore-all"]
+           "-Wl,--build-id=none"]
     for sym in ("pb_log_teardown", "pb_register_sleep_wake",
                 "pb_notify_sleep_wake", "pb_sleep_enter",
                 "pb_wake", "pb_registry_reset"):
