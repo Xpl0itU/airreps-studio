@@ -1,0 +1,35 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x081e3044",
+   "corpora": {
+    "a": {
+     "cases": 21,
+     "comparable": 21,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 68,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_081e3044.c",
+    "rs_src": "src/rust/fn_081e3044.rs",
+    "rs_symbol": "fn_081e3044"
+   },
+   "comparable_total": 82,
+   "verdict": "IDENTICAL",
+   "secs": 17.0
+  }
+ ]
+}

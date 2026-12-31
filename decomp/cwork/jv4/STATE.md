@@ -206,6 +206,21 @@ local --check, as JV3's was.)
   source-nr-divergent); flag-off rebuild verified by the
   coordinator: sha f920b27b… reproduced, confinement PASS
   (8,714 B total = 8,012 standing + 702 NR, 0 outside).
+- P3a DONE 2026-12-31: recipes.json FINAL for the 217 population
+  (rs snapshot6 152 / derived 63 / fallback 2; c snapshot6 141 /
+  derived 42 / fallback 41). Six shard-tree driver errors root-caused
+  (missing cwork/include shim + bogus pool-sel c_symbol in the shard
+  trees) and re-gated in this tree: decisions + counts reproduced
+  bit-exactly. 0x082eb4f2 charter fallback to standing (formed gate
+  vacuous, 0 comparable on all legs; fn_diff IDENTICAL; NX-2
+  directed-leg residue noted). Counting (MZ basis, 216 measured):
+  rs standing 5,410,869 → adopted 2,975,412 insns (0.02601 s →
+  0.01430 s); c 16,001,625 → 9,426,360 (0.07693 s → 0.04531 s);
+  adopted fewer in every population/language. Daemon: NX-OA
+  composed ae2run md5 44506103…; control 0x0834615c IDENTICAL
+  [a:35 b:62] fresh on it. Flag-off proof of 875b11ad7 stands
+  (no build_segment change). Record:
+  decomp/cwork/jv4/RESULTS-RECIPES-JV4.md.
 - P1 DONE 2026-12-31: tree assembled (imports: 4 OC batch patches
   restricted to decomp/src + cwork/lz; OE twin blobs from 93f87788b;
   OI's 16 src files from eaa49492e; NR C sources from jv3;

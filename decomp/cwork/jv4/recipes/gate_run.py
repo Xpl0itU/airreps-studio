@@ -176,6 +176,43 @@ def oa_gate_cmp(after, base):
 def main():
     sel = {r["address"]: r for r in json.loads(
         (DECOMP / "cwork/ny/pool-sel.json").read_text())}
+    # pool-sel.json carries a bogus c_symbol for some NV
+    # records ("__attribute__", or a __<addr8>-suffixed name
+    # where the source defines the plain name) -- NY's shard
+    # sels carried the corrections. Re-derive: parse the
+    # source's non-static function definitions; if c_symbol
+    # is not one of them, take the single definition, else
+    # the one ending with the record's addr8.
+    import re as _re
+    for _addr, _r in sel.items():
+        _src = DECOMP / _r["c_source"]
+        if not _src.exists():
+            continue
+        _lines = _src.read_text(errors="ignore").splitlines()
+        _defs = []
+        for _i, _ln in enumerate(_lines):
+            if _ln.startswith("static"):
+                continue
+            _m = _re.match(
+                r"^[A-Za-z_]\w*(?:[\s\*]+[A-Za-z_]\w*)*"
+                r"[\s\*]+([A-Za-z_]\w*)\s*\([^;]*\)\s*(\{.*)?$",
+                _ln)
+            if not _m:
+                continue
+            if not _m.group(2) and not (
+                    _i + 1 < len(_lines)
+                    and _lines[_i + 1].startswith("{")):
+                continue
+            if _m.group(1) not in ("if", "while", "for",
+                                    "return", "sizeof"):
+                _defs.append(_m.group(1))
+        if _r["c_symbol"] in _defs or not _defs:
+            continue
+        _suf = [d for d in _defs if d.endswith(_addr[2:])]
+        if len(_suf) == 1:
+            _r["c_symbol"] = _suf[0]
+        elif len(_defs) == 1:
+            _r["c_symbol"] = _defs[0]
     classify = json.loads((HERE / "classify.json").read_text())
     caves = {}
     for f in ("oa-rescue-44.json", "oa-rescue-45.json"):

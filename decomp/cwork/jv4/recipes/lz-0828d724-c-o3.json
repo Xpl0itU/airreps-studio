@@ -1,0 +1,35 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x0828d724",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 72,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0828/bt_a2dp_allocate_memory__0828d724.c",
+    "rs_src": "src/rust/bt_a2dp_allocate_memory__0828d724.rs",
+    "rs_symbol": "bt_a2dp_allocate_memory__0828d724"
+   },
+   "comparable_total": 233,
+   "verdict": "IDENTICAL",
+   "secs": 34.5
+  }
+ ]
+}

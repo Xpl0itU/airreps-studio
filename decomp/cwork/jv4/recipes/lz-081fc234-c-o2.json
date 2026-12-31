@@ -1,0 +1,35 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x081fc234",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 50,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081fc234.c",
+    "rs_src": "src/rust/parallel_table_first_mismatch__081fc234.rs",
+    "rs_symbol": "parallel_table_first_mismatch__081fc234"
+   },
+   "comparable_total": 233,
+   "verdict": "IDENTICAL",
+   "secs": 53.2
+  }
+ ]
+}

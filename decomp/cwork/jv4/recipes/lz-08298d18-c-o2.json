@@ -1,0 +1,35 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x08298d18",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 18,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 36,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 44,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0829/app_fn_08298d18.c",
+    "rs_src": "src/rust/hw_block_init_wait_ready__08298d18.rs",
+    "rs_symbol": "hw_block_init_wait_ready__08298d18"
+   },
+   "comparable_total": 54,
+   "verdict": "IDENTICAL",
+   "secs": 11.9
+  }
+ ]
+}
