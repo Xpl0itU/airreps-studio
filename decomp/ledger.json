@@ -4281,10 +4281,10 @@
  "0x081cf064": {
   "address": 136114276,
   "c_conversion": {
-   "by": "Task NV-D",
-   "date": "2026-12-29",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task NV-D Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 34 B -> Rust candidate .text 32 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081cf064; LZ differential IDENTICAL; C insns 215425, RS insns 143675",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 35 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_081cf064.rs"
   },
   "caller_count": 1,
@@ -7324,10 +7324,10 @@
  "0x081d1738": {
   "address": 136124216,
   "c_conversion": {
-   "by": "Task IR7",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR7 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 38 comparable, 0 failures, blocks 12/12, C candidate .text 2 B -> Rust candidate .text 6 B; port holds the standing exactly (baseline 38 comparable, 0 failures, blocks 12/12); entry symbol return_first_arg__081d1738; source is the Rust port of the IJ2 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): dropped exit tail call to 0x081d1608 restored per a0 arm (the 0x18-byte matched-entry clear and return-a0 arms per disassembly). NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 31 / b 55, 0 divergent, 0 joint_fail; fuzz 200 cases, 181 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): corpus-a 12/43 cases skip in both legs identically: tail-arm cases whose stock leg faults inside 0x081d1608 under formed entry state.",
    "source": "src/rust/return_first_arg__081d1738.rs"
   },
   "caller_count": 1,
@@ -10979,10 +10979,10 @@
  "0x081d7508": {
   "address": 136148232,
   "c_conversion": {
-   "by": "Task IR8",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR8 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 60 B -> Rust candidate .text 46 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol bitmask_gated_byte_stores; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 28 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/bitmask_gated_byte_stores.rs"
   },
   "caller_count": 1,
@@ -14780,10 +14780,10 @@
  "0x081dbf6c": {
   "address": 136167276,
   "c_conversion": {
-   "by": "Task IV2",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 113/0 5/5; variant C-semantic 113/0 5/5); unsafe blocks 8 -> 8, lines inside unsafe 10 -> 10; source is the Task IV batch 2 refactor of the IR Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 113 / b 130, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_081dbf6c.rs"
   },
   "caller_count": 0,
@@ -20073,10 +20073,10 @@
  "0x081e31bc": {
   "address": 136196540,
   "c_conversion": {
-   "by": "Task IR8",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR8 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 30 B -> Rust candidate .text 32 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol advance_wrapping_cursor; source is the Rust port of the IJ2 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 28 / b 3, 0 divergent, 0 joint_fail; fuzz 200 cases, 103 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): corpus-b comparable low (3/68; both legs skip identically on formed descriptor/veneer faults); validation protocol requires one discarded warm-up adjudication per fresh daemon process (cold first-touch artefact, CONFIRMED - see contested section); fuzz flaky=2 is the same artefact.",
    "source": "src/rust/advance_wrapping_cursor.rs"
   },
   "caller_count": 0,
@@ -21928,10 +21928,10 @@
  "0x081e4da8": {
   "address": 136203688,
   "c_conversion": {
-   "by": "Task IR8",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR8 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 7/7, C candidate .text 60 B -> Rust candidate .text 70 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 7/7); entry symbol fn_081e4da8; source is the Rust port of the IJ2 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 82 / b 101, 0 divergent, 0 joint_fail; fuzz 200 cases, 148 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): corpus-a 24/106 cases skip in both legs identically: cases reaching the 0x08267e20 handler crash path under formed state (OC RESULTS-OC-P1A note 4 class).",
    "source": "src/rust/fn_081e4da8.rs"
   },
   "caller_count": 1,
@@ -22114,10 +22114,10 @@
  "0x081e4fa0": {
   "address": 136204192,
   "c_conversion": {
-   "by": "Task NC2-A",
-   "date": "2026-12-29",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 104 comparable, 0 failures, blocks 3/3, C candidate .text 72 B -> Rust candidate .text 34 B; port holds the standing exactly (baseline 104 comparable, 0 failures, blocks 3/3); entry symbol fn_081e4fa0; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 234 comparable",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 104 / b 130, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_081e4fa0.rs"
   },
   "caller_count": 0,
@@ -23474,12 +23474,11 @@
  "0x081e61a8": {
   "address": 136208808,
   "c_conversion": {
-   "by": "Task MT-B",
-   "date": "2026-12-29",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 104/0 4/4; candidate gate at gcc13@-Oz C-semantic 104/0 4/4); cand_text 74 -> 68 B, fits G'=72 to the first contained census entry 0x081e61f0; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
-   "source": "src/rust/fn_081e61a8.rs",
-   "probe_semantic_build": "gcc13@-Oz"
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 102 / b 129, 0 divergent, 0 joint_fail; fuzz 200 cases, 198 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): corpus-a 3/105 and corpus-b 1/130 cases skip in both legs identically: 0x08267e20 handler crash-path class.",
+   "source": "src/rust/fn_081e61a8.rs"
   },
   "caller_count": 1,
   "calls": [
@@ -32877,10 +32876,10 @@
  "0x081f2e9c": {
   "address": 136261276,
   "c_conversion": {
-   "by": "Task MO",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task MO optimisation fix (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): fix holds the standing exactly (C-semantic, 104 comparable, 0 failures, blocks 3/3), candidate .text 82 -> 84 B; EMULATOR executed instructions (MJ counting route, Unicorn/ae2run) over the 104-case intersection 5,685 -> 3,316, ratio vs the C leg 1.8931 -> 1.1042; change: the seven zero byte stores at +4..+10 are written explicitly, as the C writes them, instead of through a store loop (four instructions per byte where the C pays one store); the volatile store sequence is unchanged; no semantics moved (see RESULTS-MO)",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 104 / b 130, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): N1 leftover-arg: stock r2/r3 at the tail are formally post-bl residue of 0x081f4214; twins pass the pre-call values (0xB, first-read key). Equivalence rests on the callee preserving r2/r3, exercised on all 104+130 gate cases and 200 fuzz cases with 0 divergences.",
    "source": "src/rust/fn_081f2e9c.rs"
   },
   "caller_count": 0,
@@ -33265,10 +33264,10 @@
  "0x081f41bc": {
   "address": 136266172,
   "c_conversion": {
-   "by": "Task IR8",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR8 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 97 comparable, 0 failures, blocks 6/6, C candidate .text 56 B -> Rust candidate .text 58 B; port holds the standing exactly (baseline 97 comparable, 0 failures, blocks 6/6); entry symbol record_type_accept_check__081f41bc; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 97 / b 142, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/record_type_accept_check__081f41bc.rs"
   },
   "caller_count": 0,
@@ -33838,10 +33837,10 @@
  "0x081f4838": {
   "address": 136267832,
   "c_conversion": {
-   "by": "Task MS-E",
-   "date": "2026-12-29",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE (restated) \u2014 Task MS-E SHRINK tranche (Programme MS Phase 1 follow-on): the [6, 8, 10] halfword-fill loop unrolled to three explicit volatile writes (same writes, same order, same values; no behaviour change). Audited .text 98 B -> 68 B, gap G = 76 B (classification.json SHRINK, overshoot 22 B): the contained-entry guard now admits the record. Exact-hold re-gate (gcc13@-Os, fw_opt_driver_rs.py, standing port measured fresh the same way): baseline C-semantic, 104 comparable, 0 failures, blocks 3/3, cand_text 98 B; variant C-semantic, 104 comparable, 0 failures, blocks 3/3, cand_text 68 B. ON build (build_segment.py --rust-ports): record placed (not contained-refused); placed 195 -> 196, contained refusals 206 -> 205, confinement PASS. RESULTS-MS5.",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 104 / b 130, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/init_record_ffff_fields__081f4838.rs"
   },
   "caller_count": 1,
@@ -37374,10 +37373,10 @@
  "0x081f8a20": {
   "address": 136284704,
   "c_conversion": {
-   "by": "Task IR7",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR7 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 37 comparable, 0 failures, blocks 12/12, C candidate .text 44 B -> Rust candidate .text 52 B; port holds the standing exactly (baseline 37 comparable, 0 failures, blocks 12/12); entry symbol fn_081f8a20; source is the Rust port of the IJ2 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 37 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_081f8a20.rs"
   },
   "caller_count": 0,
@@ -55355,12 +55354,11 @@
  "0x0820fc80": {
   "address": 136379520,
   "c_conversion": {
-   "by": "Task MT-B",
-   "date": "2026-12-29",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 12/0 5/5; candidate gate at gcc13@-Oz C-semantic 12/0 5/5); cand_text 84 -> 80 B, fits G'=80 to the first contained census entry 0x0820fcd0; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
-   "source": "src/rust/fn_0820fc80.rs",
-   "probe_semantic_build": "gcc13@-Oz"
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): register-indirect exit tail (bx r3) restored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 12 / b 31, 0 divergent, 0 joint_fail; fuzz 200 cases, 60 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): low comparable: corpus-a 12/103, corpus-b 31/130, fuzz 60/200 - formed descriptor-pointer sparsity; skips identical in both legs (stock faults on descriptors not formed).",
+   "source": "src/rust/fn_0820fc80.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -57746,10 +57744,10 @@
  "0x082131d4": {
   "address": 136393172,
   "c_conversion": {
-   "by": "Task MS-G",
-   "date": "2026-12-29",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task MS-G (Programme MS Phase 1 follow-on: recovering the records the extended contained-entry guard newly refused) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): range restatement: the four unrolled table probes are one loop over the four entries in the same order, with the same reporting call and result per entry (84 -> 62 B, fits G'=76; PLACED in the MS-G verification ON build); the edited port holds the current port's freshly measured standing (baseline C-semantic 113/0 6/6; variant C-semantic 113/0 6/6); cand_text 84 -> 62 B; source is the Task MS-G edit of the standing Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): dropped exit tail restored, including the 0x18-byte matched-entry clear. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 113 / b 130, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): N1 leftover-arg: stock r3 at the tail is formally post-bl residue of 0x08309260; twins pass entry+0x18. Equivalence rests on the callee register behaviour, exercised on all 113+130 gate cases and 200 fuzz cases with 0 divergences.",
    "source": "src/rust/table_find_word_entry__082131d4.rs"
   },
   "caller_count": 1,
@@ -68983,10 +68981,10 @@
  "0x08222f38": {
   "address": 136458040,
   "c_conversion": {
-   "by": "Task IR8",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR8 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 6/6, C candidate .text 72 B -> Rust candidate .text 88 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 6/6); entry symbol fn_08222f38; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): register-indirect exit tail (bx ip) restored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 35 / b 57, 0 divergent, 0 joint_fail; fuzz 200 cases, 178 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_08222f38.rs"
   },
   "caller_count": 0,
@@ -73942,10 +73940,10 @@
  "0x0822f010": {
   "address": 136507408,
   "c_conversion": {
-   "by": "Task IR7",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR7 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 53 comparable, 0 failures, blocks 6/6, C candidate .text 168 B -> Rust candidate .text 194 B; port holds the standing exactly (baseline 53 comparable, 0 failures, blocks 6/6); entry symbol fn_0822f010; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): RS-side only (C twin untouched): asm barrier defeats the LLVM if-converted predicated load that faulted on the runner unmapped-read path; compiled form now matches the C twin; all six NX F2 minimised cases pass both legs. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 55 / b 129, 0 divergent, 0 joint_fail; fuzz 200 cases, 198 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_0822f010.rs"
   },
   "caller_count": 0,
@@ -85595,10 +85593,10 @@
  "0x08240a0c": {
   "address": 136579596,
   "c_conversion": {
-   "by": "Task IV4",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 35 comparable, 0 failures, blocks 4/4, 80 B; variant C-semantic, 35 comparable, 0 failures, blocks 4/4, 80 B); unsafe blocks 1 -> 5, unsafe lines 13 -> 5; source is the Task IV4 v2 rewrite of the standing Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail restored; compiled-form veneer class: sibcall form replaced by the plain call form stock uses (asm barrier in C, black_box in Rust), no source-semantics change. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 35 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_08240a0c.rs"
   },
   "caller_count": 0,
@@ -89857,10 +89855,10 @@
  "0x08245604": {
   "address": 136599044,
   "c_conversion": {
-   "by": "Task IV2",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 28/0 1/1; variant C-semantic 28/0 1/1); unsafe blocks 1 -> 1, lines inside unsafe 15 -> 14; source is the Task IV batch 2 refactor of the IR3 Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 28 / b 61, 0 divergent, 0 joint_fail; fuzz 200 cases, 199 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_08245604.rs"
   },
   "caller_count": 1,
@@ -98967,10 +98965,10 @@
  "0x08254a7c": {
   "address": 136661628,
   "c_conversion": {
-   "by": "Task IR7",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR7 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 104 comparable, 0 failures, blocks 3/3, C candidate .text 60 B -> Rust candidate .text 64 B; port holds the standing exactly (baseline 104 comparable, 0 failures, blocks 3/3); entry symbol fn_08254a7c; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail restored; compiled-form veneer class: sibcall form replaced by the plain call form stock uses, no source-semantics change. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 103 / b 130, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_08254a7c.rs"
   },
   "caller_count": 1,
@@ -99283,10 +99281,10 @@
  "0x082551bc": {
   "address": 136663484,
   "c_conversion": {
-   "by": "Task IR7",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR7 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 104 comparable, 0 failures, blocks 4/4, C candidate .text 40 B -> Rust candidate .text 52 B; port holds the standing exactly (baseline 104 comparable, 0 failures, blocks 4/4); entry symbol fn_082551bc; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 104 / b 130, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_082551bc.rs"
   },
   "caller_count": 1,
@@ -104302,10 +104300,10 @@
  "0x0825b18a": {
   "address": 136688010,
   "c_conversion": {
-   "by": "Task IV4",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 35 comparable, 0 failures, blocks 6/6, 46 B; variant C-semantic, 35 comparable, 0 failures, blocks 6/6, 46 B); unsafe blocks 1 -> 1, unsafe lines 8 -> 1; source is the Task IV4 v2 rewrite of the standing Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 35 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_0825b18a.rs"
   },
   "caller_count": 0,
@@ -107227,10 +107225,10 @@
  "0x0825e02c": {
   "address": 136699948,
   "c_conversion": {
-   "by": "Task NC2-A",
-   "date": "2026-12-29",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, C candidate .text 88 B -> Rust candidate .text 44 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1); entry symbol fn_0825e02c; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 233 comparable",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 103 / b 130, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_0825e02c.rs"
   },
   "caller_count": 1,
@@ -107615,10 +107613,10 @@
  "0x0825e8fc": {
   "address": 136702204,
   "c_conversion": {
-   "by": "Task IV2",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 89/0 5/5; variant C-semantic 89/0 5/5); unsafe blocks 1 -> 6, lines inside unsafe 12 -> 10; source is the Task IV batch 2 refactor of the IR3 Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 88 / b 128, 0 divergent, 0 joint_fail; fuzz 200 cases, 196 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_0825e8fc.rs"
   },
   "caller_count": 0,
@@ -112221,10 +112219,10 @@
  "0x0826369c": {
   "address": 136722076,
   "c_conversion": {
-   "by": "Task IV5",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV5 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 123 comparable, 0 failures, blocks 4/4, 68 B; variant C-semantic, 123 comparable, 0 failures, blocks 4/4, 68 B); unsafe blocks 1 -> 4, unsafe lines 8 -> 4; source is the Task IV5 v2 rewrite of the standing Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): dropped exit tail restored; twin also gained the flag-byte read at 0x142404AF that stock performs. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 123 / b 130, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): tail r3: stock carries the re-read flag byte (==1 on the tail path, ldrb at 0x082636d4 after the call); twin carries the pre-call leftover 0x14. Callee 0x08263658 never reads entry r3 (writes it first / returns without using it) - verified from callee disassembly; gate and fuzz observe no difference..",
    "source": "src/rust/fn_0826369c.rs"
   },
   "caller_count": 0,
@@ -112296,10 +112294,10 @@
  "0x0826378c": {
   "address": 136722316,
   "c_conversion": {
-   "by": "Task IV5",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV5 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 125 comparable, 0 failures, blocks 13/13, 132 B; variant C-semantic, 125 comparable, 0 failures, blocks 13/13, 132 B); unsafe blocks 1 -> 5, unsafe lines 20 -> 5; source is the Task IV5 v2 rewrite of the standing Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 125 / b 130, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_0826378c.rs"
   },
   "caller_count": 0,
@@ -116087,10 +116085,10 @@
  "0x08267e78": {
   "address": 136740472,
   "c_conversion": {
-   "by": "Task IV5",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV5 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 114 comparable, 0 failures, blocks 5/5, 62 B; variant C-semantic, 114 comparable, 0 failures, blocks 5/5, 62 B); unsafe blocks 1 -> 2, unsafe lines 17 -> 2; source is the Task IV5 v2 rewrite of the standing Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): both NX F6 defects fixed: state-1 tail restored; ext_08267818 now takes 6 args so w8/w12 land at [sp]/[sp+4] where the callee va-walk reads them. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 114 / b 130, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_08267e78.rs"
   },
   "caller_count": 1,
@@ -132685,10 +132683,10 @@
  "0x082821ec": {
   "address": 136847852,
   "c_conversion": {
-   "by": "Task IR6",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 9/9, C candidate .text 100 B -> Rust candidate .text 98 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 9/9); entry symbol fn_082821ec; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 35 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_082821ec.rs"
   },
   "caller_count": 1,
@@ -136145,10 +136143,10 @@
  "0x0828662c": {
   "address": 136865324,
   "c_conversion": {
-   "by": "Task IR9",
-   "date": "2026-12-29",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, C candidate .text 44 B -> Rust candidate .text 50 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1); entry symbol pack_two_fields_word__0828662c; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 103 / b 130, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/pack_two_fields_word__0828662c.rs"
   },
   "caller_count": 1,
@@ -139725,10 +139723,10 @@
  "0x0828b0ec": {
   "address": 136884460,
   "c_conversion": {
-   "by": "Task NC2-B",
-   "date": "2026-12-29",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 5/5, C candidate .text 76 B -> Rust candidate .text 42 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 5/5); entry symbol fn_0828b0ec; source is the Rust port of the ledger C source of record",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): dropped exit tail restored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 10 / b 133, 0 divergent, 0 joint_fail; fuzz 200 cases, 198 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): both tails r3: stock carries the byte re-read at a0+0x58 (1..3 for 0x08285acc, >3 for 0x08285cd8; ldrb at 0x0828b102 after the log call); twins carry a0. Both callees write r3 before any read - verified from callee disassembly; gate and fuzz observe no difference. Coverage note: corpus a only 10/87 comparable (stock-leg skips, identical for both legs)..",
    "source": "src/rust/fn_0828b0ec.rs"
   },
   "caller_count": 1,
@@ -140914,10 +140912,10 @@
   "attempts": 3,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task NC2-B",
-   "date": "2026-12-29",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 3/3, C candidate .text 44 B -> Rust candidate .text 54 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 3/3); entry symbol hfp_channel_clear__0828be94; source is the Rust port of the ledger C source of record",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 103 / b 129, 0 divergent, 0 joint_fail; fuzz 200 cases, 198 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): fixed tail exact. Residue is outside the fixed tail: mid-body call 0x0828380c arg r3 - twin passes entry a3; stock last record-placed r3 value is a0 (entry mov r3,r0; r3 then callee-clobbered by the log call, byte-exact value indeterminate). Unobserved by gate and fuzz..",
    "source": "src/rust/hfp_channel_clear__0828be94.rs"
   },
   "caller_count": 0,
@@ -142413,10 +142411,10 @@
   "attempts": 2,
   "byte_compare": "PASS",
   "c_conversion": {
-   "by": "Task NC2-B",
-   "date": "2026-12-29",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task NC2-B Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 3/3, C candidate .text 32 B -> Rust candidate .text 38 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 3/3); entry symbol bt_a2dp_remove_a2dp_node__0828d7dc; source is the Rust port of the ledger C source of record",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 103 / b 129, 0 divergent, 0 joint_fail; fuzz 200 cases, 198 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/bt_a2dp_remove_a2dp_node__0828d7dc.rs"
   },
   "caller_count": 1,
@@ -144275,10 +144273,10 @@
  "0x0828f5a4": {
   "address": 136902052,
   "c_conversion": {
-   "by": "Task NC2-C",
-   "date": "2026-12-29",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task NC2-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 52 B -> Rust candidate .text 22 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol fn_0828f5a4; source is the Rust port of the NC2C readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 28 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_0828f5a4.rs"
   },
   "caller_count": 1,
@@ -154677,10 +154675,10 @@
  "0x0829d42c": {
   "address": 136959020,
   "c_conversion": {
-   "by": "Task IR7",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR7 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 45 comparable, 0 failures, blocks 7/7, C candidate .text 112 B -> Rust candidate .text 122 B; port holds the standing exactly (baseline 45 comparable, 0 failures, blocks 7/7); entry symbol fn_0829d42c; source is the Rust port of the IJ2 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 45 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_0829d42c.rs"
   },
   "caller_count": 1,
@@ -166495,10 +166493,10 @@
  "0x082ac034": {
   "address": 137019444,
   "c_conversion": {
-   "by": "Task IR7",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR7 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 40 B -> Rust candidate .text 40 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol append_three_trailer_bytes__082ac034; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 4 / b 50, 0 divergent, 0 joint_fail; fuzz 200 cases, 59 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/append_three_trailer_bytes__082ac034.rs"
   },
   "caller_count": 0,
@@ -169945,10 +169943,10 @@
  "0x082b08f8": {
   "address": 137038072,
   "c_conversion": {
-   "by": "Task IV3",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV3 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 28 comparable, 0 failures, blocks 1/1, 62 B; variant C-semantic, 28 comparable, 0 failures, blocks 1/1, 62 B); unsafe blocks 4 -> 4, unsafe lines 4 -> 4; source is the Task IV3 v2 rewrite of the standing Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 28 / b 61, 0 divergent, 0 joint_fail; fuzz 200 cases, 198 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/append_bytes_and_forward_block__082b08f8.rs"
   },
   "caller_count": 0,
@@ -170018,10 +170016,10 @@
  "0x082b09b8": {
   "address": 137038264,
   "c_conversion": {
-   "by": "Task IR7",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR7 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 28 comparable, 0 failures, blocks 1/1, C candidate .text 44 B -> Rust candidate .text 44 B; port holds the standing exactly (baseline 28 comparable, 0 failures, blocks 1/1); entry symbol append_byte_and_forward_block__082b09b8; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 28 / b 61, 0 divergent, 0 joint_fail; fuzz 200 cases, 197 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/append_byte_and_forward_block__082b09b8.rs"
   },
   "caller_count": 1,
@@ -173412,10 +173410,10 @@
  "0x082b54c4": {
   "address": 137057476,
   "c_conversion": {
-   "by": "Task IV5",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV5 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 28 comparable, 0 failures, blocks 1/1, 68 B; variant C-semantic, 28 comparable, 0 failures, blocks 1/1, 68 B); unsafe blocks 1 -> 5, unsafe lines 13 -> 5; source is the Task IV5 v2 rewrite of the standing Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 28 / b 61, 0 divergent, 0 joint_fail; fuzz 200 cases, 198 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_082b54c4.rs"
   },
   "caller_count": 0,
@@ -175691,10 +175689,10 @@
  "0x082b8f64": {
   "address": 137072484,
   "c_conversion": {
-   "by": "Task IR9",
-   "date": "2026-12-29",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 21 comparable, 0 failures, blocks 1/1, C candidate .text 84 B -> Rust candidate .text 72 B; port holds the standing exactly (baseline 21 comparable, 0 failures, blocks 1/1); entry symbol fn_082b8f64; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 21 / b 61, 0 divergent, 0 joint_fail; fuzz 200 cases, 198 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_082b8f64.rs"
   },
   "caller_count": 0,
@@ -176169,10 +176167,10 @@
  "0x082b99c8": {
   "address": 137075144,
   "c_conversion": {
-   "by": "Task IV6",
-   "date": "2026-12-29",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV6 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 36 comparable, 0 failures, blocks 4/4, 198 B; variant C-semantic, 36 comparable, 0 failures, blocks 4/4, 198 B); unsafe blocks 1 -> 8, unsafe lines 49 -> 8; source is the Task IV6 v2 rewrite of the standing Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 36 / b 73, 0 divergent, 0 joint_fail; fuzz 200 cases, 198 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_082b99c8.rs"
   },
   "caller_count": 1,
@@ -177525,10 +177523,10 @@
  "0x082bb9d0": {
   "address": 137083344,
   "c_conversion": {
-   "by": "Task IV2",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 37/0 6/6; variant C-semantic 37/0 6/6); unsafe blocks 1 -> 5, lines inside unsafe 16 -> 5; source is the Task IV batch 2 refactor of the IR2 Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 37 / b 80, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_082bb9d0.rs"
   },
   "caller_count": 1,
@@ -178368,10 +178366,10 @@
  "0x082bd16c": {
   "address": 137089388,
   "c_conversion": {
-   "by": "Task IR8",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR8 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 37 comparable, 0 failures, blocks 7/7, C candidate .text 100 B -> Rust candidate .text 120 B; port holds the standing exactly (baseline 37 comparable, 0 failures, blocks 7/7); entry symbol fn_082bd16c; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 36 / b 68, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_082bd16c.rs"
   },
   "caller_count": 1,
@@ -180645,10 +180643,10 @@
  "0x082c0948": {
   "address": 137103688,
   "c_conversion": {
-   "by": "Task IR6",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 21 comparable, 0 failures, blocks 25/25, C candidate .text 208 B -> Rust candidate .text 208 B; port holds the standing exactly (baseline 21 comparable, 0 failures, blocks 25/25); entry symbol apply_base_record_bitmask__082c0948; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): branch-sense inversion on both signed tests flipped back to stock sense in C + RS; directed proof 8/8 both legs post-fix (pre-fix twins joint-fail 6/8). NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 21 / b 73, 0 divergent, 0 joint_fail; fuzz 200 cases, 196 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/apply_base_record_bitmask__082c0948.rs"
   },
   "caller_count": 1,
@@ -184118,10 +184116,10 @@
  "0x082cab84": {
   "address": 137145220,
   "c_conversion": {
-   "by": "Task IV3",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV3 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 29 comparable, 0 failures, blocks 1/1, 38 B; variant C-semantic, 29 comparable, 0 failures, blocks 1/1, 38 B); unsafe blocks 3 -> 3, unsafe lines 3 -> 3; source is the Task IV3 v2 rewrite of the standing Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 29 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 198 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/append_two_trailer_bytes__082cab84.rs"
   },
   "caller_count": 1,
@@ -184215,12 +184213,11 @@
  "0x082cacec": {
   "address": 137145580,
   "c_conversion": {
-   "by": "Task MT-B",
-   "date": "2026-12-29",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 79/0 9/9; candidate gate at gcc13@-Oz C-semantic 79/0 9/9); cand_text 94 -> 88 B, fits G'=92 to the first contained census entry 0x082cad48; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
-   "source": "src/rust/state_byte_transition__082cacec.rs",
-   "probe_semantic_build": "gcc13@-Oz"
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): 5th stack argument (= 1) now forwarded to 0x082D31C8 via the established 5-arg ext_ AAPCS pattern in C + RS (callee call-abstracted in both legs; no regression on 214 comparable cases). NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 79 / b 135, 0 divergent, 0 joint_fail; fuzz 200 cases, 198 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): 5th stack arg downstream store not gate-observable under call abstraction; value+callee read verified from disassembly.",
+   "source": "src/rust/state_byte_transition__082cacec.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -191286,10 +191283,10 @@
  "0x082d4914": {
   "address": 137185556,
   "c_conversion": {
-   "by": "Task IV5",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV5 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 22 comparable, 0 failures, blocks 1/1, 128 B; variant C-semantic, 22 comparable, 0 failures, blocks 1/1, 128 B); unsafe blocks 1 -> 7, unsafe lines 40 -> 7; source is the Task IV5 v2 rewrite of the standing Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 22 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 198 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_082d4914.rs"
   },
   "caller_count": 1,
@@ -191309,10 +191306,10 @@
  "0x082d4994": {
   "address": 137185684,
   "c_conversion": {
-   "by": "Task IR8",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR8 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 22 comparable, 0 failures, blocks 1/1, C candidate .text 104 B -> Rust candidate .text 100 B; port holds the standing exactly (baseline 22 comparable, 0 failures, blocks 1/1); entry symbol fn_082d4994; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 22 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 196 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_082d4994.rs"
   },
   "caller_count": 1,
@@ -191685,10 +191682,10 @@
  "0x082d4e24": {
   "address": 137186852,
   "c_conversion": {
-   "by": "Task IR",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 36 comparable, 0 failures, blocks 8/8, C candidate .text 50 B -> Rust candidate .text 56 B; port holds the standing exactly (baseline 36 comparable, 0 failures, blocks 8/8); entry symbol lookup_code__082d4e24; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration. The Task OC batch-C fix for this record (branch oc-p1c, commit 016c32f38) was convicted by Task NX-2 (RESULTS-NX2 \u00a74: on the a0=4 arm the twins computed code 4 iff a1 <= 2 where stock computes code 4 iff a1 in {1,2} (a1=0 diverges), and passed tail r2 = a1>>16 where stock passes entry a2). Task OE fixed exactly that arm (branch oe-fix, commit 2136c08d1: code = (a1 == 1 || a1 == 2) ? 4 : 6; tail passes plain a2), and RESULTS-OE-CHECK (branch oe-check) independently re-validated it: fixed-runner fn_diff corpora a+b IDENTICAL, comparable a 32 / b 57 (89 total), 0 divergent, 0 joint_fail; directed leg 17/17 pass in both legs on the fixed twins while the pre-fix twins fail 9 of 17 (8/17 pass); extended a0=4 x a1 boundary sweep 19/19 pass both legs. Verdict VALIDATED; the fixed sources live on branch oe-fix, not merged to main. This row describes the OE-fixed sources.",
    "source": "src/rust/lookup_code__082d4e24.rs"
   },
   "caller_count": 1,
@@ -195318,10 +195315,10 @@
  "0x082de19c": {
   "address": 137224604,
   "c_conversion": {
-   "by": "Task IV5",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV5 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 38 comparable, 0 failures, blocks 3/3, 184 B; variant C-semantic, 38 comparable, 0 failures, blocks 3/3, 184 B); unsafe blocks 1 -> 8, unsafe lines 55 -> 10; source is the Task IV5 v2 rewrite of the standing Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): arg mis-track at the ext_08308BD0 call fixed in C + RS (arg1 = byte[blk2+3], arg2 = byte[blk2+4]). NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 38 / b 61, 0 divergent, 0 joint_fail; fuzz 200 cases, 198 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_082de19c.rs"
   },
   "caller_count": 0,
@@ -200774,10 +200771,10 @@
  "0x082eb4f2": {
   "address": 137278706,
   "c_conversion": {
-   "by": "Task IV4",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 28 comparable, 0 failures, blocks 4/4, 52 B; variant C-semantic, 28 comparable, 0 failures, blocks 4/4, 52 B); unsafe blocks 1 -> 2, unsafe lines 22 -> 2; source is the Task IV4 v2 rewrite of the standing Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch D, branch oc-p1d, commit 0c7993e9e; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): exit tail to 0x082EB490 restored on both paths. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 0 / b 24, 0 divergent, 0 joint_fail; fuzz 200 cases, 101 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): corpus-a formed states unobservable: stock-side fault in tail-executed 0x082EB490, candidate-independent (fault_probe-proven, NX2-D landed); both tail paths observed by passing legs (path A a1!=0: corpus b 24 comparable; path B a1==0: directed leg 12 comparable).",
    "source": "src/rust/fn_082eb4f2.rs"
   },
   "caller_count": 1,
@@ -200860,10 +200857,10 @@
  "0x082eb60e": {
   "address": 137278990,
   "c_conversion": {
-   "by": "Task IV2",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to the batch-1 quality bar (pre-v2; idiom standard v2 landed mid-batch and the v2 pass revisits this record) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 35/0 3/3; variant C-semantic 35/0 3/3); unsafe blocks 1 -> 3, lines inside unsafe 10 -> 7; source is the Task IV batch 2 refactor of the IR Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch D, branch oc-p1d, commit 0c7993e9e; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): masked exit tail to 0x082EB59E restored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 25 / b 38, 0 divergent, 0 joint_fail; fuzz 200 cases, 115 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_082eb60e.rs"
   },
   "caller_count": 1,
@@ -200948,10 +200945,10 @@
  "0x082ec204": {
   "address": 137282052,
   "c_conversion": {
-   "by": "Task IV5",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV5 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 28 comparable, 0 failures, blocks 8/8, 138 B; variant C-semantic, 28 comparable, 0 failures, blocks 8/8, 138 B); unsafe blocks 1 -> 2, unsafe lines 35 -> 2; source is the Task IV5 v2 rewrite of the standing Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch D, branch oc-p1d, commit 0c7993e9e; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): all exits now tail-call 0x082EB51C with per-path r4/r2 from disassembly. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 7 / b 15, 0 divergent, 0 joint_fail; fuzz 200 cases, 38 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_082ec204.rs"
   },
   "caller_count": 1,
@@ -202018,10 +202015,10 @@
  "0x082f3108": {
   "address": 137310472,
   "c_conversion": {
-   "by": "Task IV4",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 55 comparable, 0 failures, blocks 4/4, 362 B; variant C-semantic, 55 comparable, 0 failures, blocks 4/4, 362 B); unsafe blocks 1 -> 2, unsafe lines 71 -> 2; source is the Task IV4 v2 rewrite of the standing Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch D, branch oc-p1d, commit 0c7993e9e; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): the two missing GAINS+0x50 output writes restored (dest+0x10 SMLAW-accumulate / dest+0x14 SMULW-store per disassembly). NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 55 / b 128, 0 divergent, 0 joint_fail; fuzz 200 cases, 195 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fixedpoint_transform3__082f3108.rs"
   },
   "caller_count": 1,
@@ -208153,10 +208150,10 @@
  "0x08308ad0": {
   "address": 137398992,
   "c_conversion": {
-   "by": "Task IV4",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 37 comparable, 0 failures, blocks 8/8, 98 B; variant C-semantic, 37 comparable, 0 failures, blocks 8/8, 98 B); unsafe blocks 1 -> 6, unsafe lines 29 -> 6; source is the Task IV4 v2 rewrite of the standing Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch D, branch oc-p1d, commit 0c7993e9e; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): mid-body copy call ext_08309de0(n+sz, n, sz, tgt) restored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 37 / b 67, 0 divergent, 0 joint_fail; fuzz 200 cases, 197 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): r3 at the mid-body copy call: stock carries the realloc callee's leftover; the twins carry tgt (the record's own last placement). Gate-unobservable: gate IDENTICAL and fuzz 197 comparable / 0 divergent with the difference present.",
    "source": "src/rust/grow_buffer__08308ad0.rs"
   },
   "caller_count": 1,
@@ -247820,10 +247817,10 @@
  "0x0833f324": {
   "address": 137622308,
   "c_conversion": {
-   "by": "Task IV2",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 67/0 10/10; variant C-semantic 67/0 10/10); unsafe blocks 1 -> 5, lines inside unsafe 35 -> 2; source is the Task IV batch 2 refactor of the IR2 Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch D, branch oc-p1d, commit 0c7993e9e; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): in-range exit tail calls to 0x0833BC24 restored with per-path args; BASEPRI clear (msr basepri, 0) restored on both countdown-zero exits. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 66 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_0833f324.rs"
   },
   "caller_count": 1,
@@ -247946,12 +247943,11 @@
  "0x0833fa28": {
   "address": 137624104,
   "c_conversion": {
-   "by": "Task MT-B",
-   "date": "2026-12-29",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 35/0 3/3; candidate gate at gcc13@-Oz C-semantic 35/0 3/3); cand_text 58 -> 52 B, fits G'=56 to the first contained census entry 0x0833fa60; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
-   "source": "src/rust/fn_0833fa28.rs",
-   "probe_semantic_build": "gcc13@-Oz"
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch D, branch oc-p1d, commit 0c7993e9e; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): both exits now tail-call 0x0833BCE4; s0 carried via a fifth float/f32 parameter (hard-float ABI). NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 35 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): post-call r1-r3 at the 0x0833BCE4 tail = record's last placements (1, 1, 0x14206DA0) where stock carries 0x0833F950 callee leftovers. Gate-unobservable: gate IDENTICAL and fuzz 200 comparable / 0 divergent with the difference present.",
+   "source": "src/rust/fn_0833fa28.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -262860,10 +262856,10 @@
  "0x08357fac": {
   "address": 137723820,
   "c_conversion": {
-   "by": "Task IV2",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV batch 2 Rust quality refactor to idiom standard v2 (docs/rust-idiom-standard.md) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic 22/0 7/7; variant C-semantic 22/0 7/7); unsafe blocks 1 -> 8, lines inside unsafe 37 -> 0; source is the Task IV batch 2 refactor of the IR2 Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch D, branch oc-p1d, commit 0c7993e9e; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): exit tail to 0x08363D10 restored with the kept r5 value; arg4 = 0. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 22 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 197 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): r2 at the 0x08363D10 tail = record's last placement (1) where stock carries the 0x08366168 log callee's leftover. Gate-unobservable: gate IDENTICAL and fuzz 197 comparable / 0 divergent with the difference present.",
    "source": "src/rust/fn_08357fac.rs"
   },
   "caller_count": 1,
@@ -264615,10 +264611,10 @@
  "0x0835be7c": {
   "address": 137739900,
   "c_conversion": {
-   "by": "Task MS-C",
-   "date": "2026-12-29",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "RESTATE (census classification only, Task MS-C): this record is a landed Task IR2 Rust port, not an IR7 source-not-c non-port. IR2 gate: PROMOTE C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 64 B -> Rust candidate .text 46 B (RESULTS-IR2 table; adjudication-ir2.json row stands unchanged). Task IT later renamed the entry symbol to the clean name init_fixed_struct and repointed the source to src/rust/init_fixed_struct.rs. Form and proof unchanged; the IR9 closing census double-counted the record (counted in the 480 landed ports and again in the 5 named non-ports).",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch D, branch oc-p1d, commit 0c7993e9e; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 35 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/init_fixed_struct.rs"
   },
   "caller_count": 1,
@@ -268773,10 +268769,10 @@
  "0x08361df4": {
   "address": 137764340,
   "c_conversion": {
-   "by": "Task IR7",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR7 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 104 comparable, 0 failures, blocks 3/3, C candidate .text 44 B -> Rust candidate .text 40 B; port holds the standing exactly (baseline 104 comparable, 0 failures, blocks 3/3); entry symbol append_byte_pair_at_offset__08361df4; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch D, branch oc-p1d, commit 0c7993e9e; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): success exit now tail-calls 0x0835EE90; null path tail-calls the logger thunk 0x08366848 instead of returning its first argument. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 103 / b 130, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/append_byte_pair_at_offset__08361df4.rs"
   },
   "caller_count": 0,
@@ -269263,10 +269259,10 @@
  "0x0836248c": {
   "address": 137766028,
   "c_conversion": {
-   "by": "Task IV",
-   "date": "2026-12-28",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV Rust quality refactor (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic, 28 comparable, 0 failures, blocks 1/1, 46 B; variant C-semantic, 28 comparable, 0 failures, blocks 1/1, 46 B); unsafe blocks 1 -> 1 (finer scoping; lines inside unsafe fall \u2014 see RESULTS-IV); source is the Task IV refactor of the IR2 Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch D, branch oc-p1d, commit 0c7993e9e; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 28 / b 54, 0 divergent, 0 joint_fail; fuzz 200 cases, 176 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_0836248c.rs"
   },
   "caller_count": 2,
@@ -271844,12 +271840,11 @@
  "0x083652c8": {
   "address": 137777864,
   "c_conversion": {
-   "by": "Task MT-D",
-   "date": "2026-12-29",
+   "by": "Task OF",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task MT-D (Programme MT Stage 1, batch 2: recipe re-gate of the guard-A displacement records that shrink at opt-level=z) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z, target-cpu=cortex-m4, LLVM machine outliner disabled (-C llvm-args=-enable-machine-outliner=never, Task MT-C recipe)): recipe re-gate gcc13@-Os/opt-s -> gcc13@-Oz/opt-z; source unchanged, config change only; the port holds its freshly measured standing at the new recipe (baseline gcc13@-Os C-semantic 35/0 blocks 5/5; candidate gcc13@-Oz C-semantic 35/0 blocks 5/5); cand_text 186 -> 184 B; source is the standing Rust port",
-   "source": "src/rust/fn_083652c8.rs",
-   "probe_semantic_build": "gcc13@-Oz"
+   "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch D, branch oc-p1d, commit 0c7993e9e; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): entry guards un-inverted to stock sense and call arg restored to x (was x-y); directed guard-bit evidence both legs. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 35 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+   "source": "src/rust/fn_083652c8.rs"
   },
   "caller_count": 1,
   "calls": [
