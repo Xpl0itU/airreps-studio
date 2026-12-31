@@ -1,0 +1,126 @@
+# Task JV4 — STATE (coordinator's cold-pickup file)
+
+Branch `jv4`, worktree `~/workspace/airreps/jv4-wt`, base origin/main
+`2e444ad9a` (post-OH). Goal: build .CUSTOM v7 candidate(s) from the
+fully validated set; publish nothing; flash nothing.
+
+## Populations (derived in Phase 0, `populations.json` is the record)
+
+- In-span S_in = **172** = JV3's placed 189 − 17 out + 59 fixed-back-in
+  (the arithmetic: NX classes on the 189 = 85 VALIDATED + 28
+  VALIDATED-WITH-RESIDUE + 76 FAILED; of the 76 FAILED, 59 are in the
+  NX-2/OE-CHECK placeable 60 and return with FIXED sources; the other
+  17 = OC's 16 PULLED + blocker 0x082d4b00, all out).
+- The 60th placeable record, 0x0822f010, was never in JV3's in-span
+  set and is in no relocation list: NOT placed in JV4 (named
+  non-placement; port-level clearance only, no validated placement
+  route).
+- Relocation: **44** in-segment at `oa-rescue-tier1-44.json` caves
+  (NXOI joint segment sha 0360c19f…) = NXOA's 39 + OI's 5 fixed
+  (0x0821283c, 0x08298d18, 0x082d49f8, 0x082b3e56, 0x0825644c at
+  NXOI's re-packed caves).
+- Tier-2: 0x082a13e4 at cave 0x08367000, extension 132 B (artefact B
+  only).
+- Artefact A placed total = 172 + 44 = **216**; B = 217.
+- NR fix: units 0x081fa540 (span 136 B) + 0x081fab14 (span 756 B) in
+  `decomp/src/app/cluster_081f8000.S`, byte-form realisation; C
+  sources on jv3 commits 4b1988b82 + 715ff43bd are the semantic
+  record. Scenario differential: nr-fix branch
+  `decomp/cwork/nr/nr_scenario_diff.py` (refresh 192 cases: in-class
+  5/5 diverge, out 187/187 identical; handler 212: in-class 20/20,
+  out 192/192; control legs 192/192 + 212/212 clean).
+
+## Tree assembly plan (Phase 1)
+
+1. Cherry-pick batch fix commits: oc-p1a aaa2ddaa8, oc-p1b
+   0408de318, oc-p1c 016c32f38, oc-p1d 0c7993e9e.
+2. OE incremental fix for 0x082d4e24: diff 016c32f38..2136c08d1 on
+   its two twin files, applied over step 1's oc-p1c state.
+3. OI sources: decomp/src paths of oi-fix eaa49492e (8 records;
+   only the 5 fixed are placed, via the rescue list).
+4. build_segment.py: JV3's 3 changes (boot-convict refusal,
+   MP_RUST wiring, twin strip) + OA's --oa-rescue + new
+   --rust-allowlist (JV4: refuse-by-name outside the cleared set).
+   Config JSONs live under decomp/tools/jv4/ so the witness's
+   generation extraction (decomp/tools, decomp/src, ledger,
+   census) carries them.
+5. Builder scripts/build_custom_firmware.py: JV3 diff adapted
+   (tag .CUSTOM.v7, ROFS parse-convention counts, boot-profile
+   branch for v7 measured later, CHANGES text after build,
+   run_segment_build passes --rust-allowlist + --oa-rescue for
+   the 865 rust build, manifest records the oaRescue block).
+6. NR C sources cherry-picked (semantic record only — build does
+   not consume them; JV3 §5 control).
+7. GATE: flag-off segment build on the assembled tree (pre-.S-fix)
+   reproduces 3996c307f25244d30b1203a457f44abb0a5c29f3b6bf5d3087e59e3e681a2148.
+
+## Phase 2 — NR .S realisation
+
+- Edit cluster_081f8000.S within the two units' sections; section
+  sizes stay exactly 136 / 756 B.
+- New baseline: flag-off segment differs from 3996c307… only inside
+  the two units' spans; confinement PASS.
+- Scenario differential re-run against the built segment bytes:
+  in-class divergences exactly the finalising writes (refresh:
+  r0 0xF8300002 vs 0, [ctx+7], [ctx+0x2C]; handler: [ctx+7]);
+  out-of-class identical; control (stock segment) clean.
+
+## Phase 3 — segment A
+
+`build_segment.py --model 865 --baseline custom --rust-ports
+--rust-allowlist <S_in> --oa-rescue <44>` (+ MP_RUST via wiring).
+Gates: placed records == S_in exactly (JV3 report semantics: spans +
+3 contained alternates accounted as in on-report-2.json);
+oa_rescue 44 placed / 0 refused; confinement PASS; segment sha
+recorded; boot trace measured for the builder profile (attribution
+boots if the delta needs it, JV3 §6 method).
+
+## Phase 4 — package A + acceptance
+
+Builder `--model 865 --rust-ports` with FOTA keys sourced from
+~/workspace/airreps/work/fota-keys.env (never printed). Tag
+V310.1.865.10.CUSTOM.v7. Acceptance on shipped bytes: presence
+(packaged segment == Phase-3 segment), confinement, boot (builder
+audit + independent trace), smoke flash (builder boot audit on the
+packaged image), full bindiff vs stock .10 (NS method, 0
+unattributed), install-over stock→A and v5→A (NX S1/S2 method:
+flashTwsFota + RaceClient + VirtualTbDevice), MP harness 93/93
+(builder audit). Manifest merged to publication form on the
+branch (865 entry = v7; 705/605 entries + packages untouched),
+both manifest copies. GENERATION_TREES["865"] pinned to the
+candidate-landing commit in the follow-up commit.
+
+## Phase 5 — artefact B (extended variant)
+
+Wrapper (OA tier2-probe pattern, generalised): segment build with
+MODELS["865"]["seg_len"] += 132 and rescue JSON = 44 + Tier-2
+record; package by inserting the extended segment into A's raw
+image and repacking with extended bounds + TLV 0x0012 rewrite
+(CM4 length 0x19D000 → 0x19D084). Full acceptance suite on B's own
+bytes. B is a branch artefact + cwork audit record; it does NOT
+enter manifest.json (keeps the witness's comparison set = A).
+
+## Phase 6 — witness
+
+`build_custom_firmware.py --check` (all models) on the branch
+until the full "check OK: rebuild matches the committed packages
++ manifest" line lands; log committed. Timeout-class failures:
+solo re-runs with raised timeout, never a second full run as
+classification. (CI's firmware-custom job runs this on main
+pushes; JV4 is branch-only by charter, so the witness is the
+local --check, as JV3's was.)
+
+## Provisioning notes
+
+- node_modules: jv4-wt has none; symlink to jv3-wt's (same repo)
+  for the vite-node boot trace. Gitignored, uncommitted.
+- Daemons: production ae2run is now the Blood port (Task OH);
+  segment builds don't use it. NR differential uses the harness
+  daemon per nr-fix artefacts.
+- Scratch on workspace disk only, never /tmp.
+- Name scrub: "the maintainer" in all artefacts.
+
+## Phase log
+
+- P0 DONE 2026-12-31: populations derived + reconciled
+  (derive_populations.py, populations.json). Base 2e444ad9a.
