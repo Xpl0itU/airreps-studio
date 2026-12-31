@@ -39,5 +39,15 @@ Dispositions (detail + citations in RESULTS-PD.md):
   evidenced vs src/lib/peq.ts); decomp/cwork/pb/b1/ artefacts
   stay as the audit trail.
 
-## Phase B — consolidation (TODO)
-## Phase C — gates + RESULTS-PD + RESULTS-PB pointer (TODO)
+## Phase B — consolidation (COMPLETE, commit e4a7a8364)
+All PA-1+PA-13 code surfaces retired (−920 lines vs
+pb-tranche1); restored C files + yfy.tsx byte-identical to
+origin/main; kept: PA-15 0xFC27 define, PEQ correction,
+cwork/pb/b1/ history.
+
+## Phase C — gates + reports (COMPLETE)
+Segment build: built_sha256 3996c307f25244d30b1203a457f44
+abb0a5c29f3b6bf5d3087e59e3e681a2148 (standing), confinement
+pass, 8,012 in / 0 out. Studio: dspControls + aacpCaps +
+settingsBackup suites 59/59. RESULTS-PD.md written;
+RESULTS-PB.md gained a correction pointer (append-only).

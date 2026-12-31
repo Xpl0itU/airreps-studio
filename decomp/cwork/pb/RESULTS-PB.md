@@ -256,3 +256,18 @@ their own lines: PB-A ~16, B1 18, B2 9, B3 8. Bulk evidence was
 retrieved in full via direct reads per the carve-out; one plain-git
 fallback was required where rtk truncated dossier content, and one
 plain-command fallback for content extraction throughout.)
+
+---
+
+## Correction (Task PD, 2026-12-31) — §1 superseded
+
+§1 (PA-1 + PA-13) duplicated a capability the Studio already
+shipped: `src/lib/dspControls.ts` drives the stock ANC /
+Transparency runtime gains (NVKEY 0xE1E0 + RACE 0x0E06 subcmd
+0x0F, caps −6..+3 / −6..+6 dB) via the FineLevel card, on stock
+and ULTRA firmware, with no custom firmware involved. All
+PA-1 + PA-13 code surfaces were retired on branch
+`pd-consolidation` (PB history not rewritten). §5 flag item 2
+and the PA-1 bullets of §6 are withdrawn. Full audit,
+dispositions and re-run gates: `decomp/cwork/pd/RESULTS-PD.md`.
+§§2–3 (PA-2/PA-15, PA-10) are unaffected.
