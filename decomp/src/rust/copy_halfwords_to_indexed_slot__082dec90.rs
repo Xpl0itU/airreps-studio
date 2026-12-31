@@ -13,6 +13,10 @@
 
 #![no_std]
 
+extern "C" {
+    fn ext_08309200(_: u32, _: u32, _: u32, _: u32) -> u32;
+}
+
 #[no_mangle]
 pub extern "C" fn copy_halfwords_to_indexed_slot__082dec90(
     record: u32,
@@ -41,5 +45,8 @@ pub extern "C" fn copy_halfwords_to_indexed_slot__082dec90(
     unsafe {
         core::ptr::write_volatile(slot.wrapping_add(1676) as *mut u32, pair);
     }
-    record
+    // Task OY-B: re-applied OC P1D fix (was reverted) — stock
+    // ends with a tail call to thunk 0x08309200
+    // (record, 0, slot, second_halfword).
+    unsafe { ext_08309200(record, 0, slot, second_half as u32) }
 }

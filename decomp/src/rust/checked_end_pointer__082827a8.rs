@@ -14,7 +14,7 @@
 
 extern "C" {
     fn ext_081fc2e4(_: u32, _: u32, _: u32, _: u32) -> u32;
-    fn ext_081fc7fc(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08283798(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
@@ -30,9 +30,10 @@ pub extern "C" fn checked_end_pointer__082827a8(ptr: u32, len: u32, _unused2: u3
         }
         let limit_again = core::ptr::read_volatile(ptr.wrapping_sub(4) as *const u32)
             & !0xC0000000u32;
-        if total >= limit_again {
-            ext_081fc7fc(0, 0x060DF461 + 0x45, 0x060DF461, 0x29A);
-        }
-        ptr.wrapping_add(len)
+        // Task OY-B: re-applied OC P1B fix (was reverted) — stock
+        // ends with an unconditional tail call to 0x08283798
+        // (ptr+len, a2, a3, reloaded masked limit).
+        return ext_08283798(ptr.wrapping_add(len), _unused2, extra,
+                            limit_again);
     }
 }

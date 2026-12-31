@@ -29,6 +29,7 @@ use shared::{read_byte, read_halfword_wide, read_word};
 // the address in its name.
 extern "C" {
     fn ext_082dea28(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309200(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
@@ -39,5 +40,7 @@ pub extern "C" fn fn_082deafc(a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
     let slot = 0x1B4 * idx + 0x04025B98;
     let w = read_word(slot + 1552);
     unsafe { ext_082dea28(w, 0x1B4, 0x04025B98, slot) };
-    a0
+    // Task OY-B: re-applied OC P1D fix (was reverted) — stock
+    // ends with a tail call to thunk 0x08309200.
+    unsafe { ext_08309200(a0, 0, 0x04025B98, slot) }
 }

@@ -20,6 +20,7 @@
 
 extern "C" {
     fn ext_081fd344(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309650(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 /// Register block whose word at +1556 is sent.
@@ -43,5 +44,9 @@ pub extern "C" fn fn_082d901c(a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
     let _ = unsafe { read_word(base.wrapping_add(52)) };
     let _ = unsafe { read_byte(base.wrapping_add(56)) };
     let w = unsafe { read_word(REG_BLOCK.wrapping_add(1556)) };
-    unsafe { ext_081fd344(1, 0x060CDA66, 3, w & 0xFFFF) }
+    // Task OY-B: re-applied OC P1C fix (was reverted) — stock
+    // takes 0x081fd344's return value v and tail-calls thunk
+    // 0x08309650 (v, 0x060CDA66, 3, w & 0xFFFF).
+    let v = unsafe { ext_081fd344(1, 0x060CDA66, 3, w & 0xFFFF) };
+    unsafe { ext_08309650(v, 0x060CDA66, 3, w & 0xFFFF) }
 }
