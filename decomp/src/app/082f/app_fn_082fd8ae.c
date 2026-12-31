@@ -31,6 +31,19 @@
 #include <stddef.h>
 
 uint32_t ext_082fbecc(uint32_t, uint32_t, uint32_t, uint32_t);
+#ifdef PB_ANC_DELTA_HOOK
+/* Task PB-B1 (PA-1): ANC-delta adjust entry of the Rust module
+ * decomp/src/rust/anc_delta.rs; compiled only when a build
+ * defines PB_ANC_DELTA_HOOK and links that module (default
+ * build = stock conversion unchanged). Applied here, after the
+ * 0x7FFF no-op sentinel check, so the sentinel stays a no-op.
+ * fn_0824d420 passes its direct-call gain here UNadjusted and
+ * adjusts only its own stored/queued copies, so the delta
+ * lands exactly once. No mode selector reaches this function
+ * either (args are (gain, ctx)); the ANC delta is applied —
+ * see decomp/cwork/pb/b1/NOTES-B1.md. */
+int32_t anc_delta_adjust_anc(int32_t);
+#endif
 uint32_t fn_082fd8ae(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
@@ -61,6 +74,9 @@ L082fd8ae:
     fN = (int)(_res >> 31); fZ = (_res == 0);
     if (fZ) goto L082fd8c2;
 L082fd8b8:
+#ifdef PB_ANC_DELTA_HOOK
+    r0 = (uint32_t)anc_delta_adjust_anc((int32_t)(int16_t)r0);
+#endif
     r2 = 0x00000003u;
     _res = r2;
     fN = (int)(_res >> 31); fZ = (_res == 0);
