@@ -314,6 +314,72 @@ def build_mp_module_rust(model, tcfg, module_len, mpwork):
     return content + b"\xff" * (module_len - len(content)), elf
 
 
+def build_anc_delta_module_rust(model, tcfg, adwork):
+    """Task PB-B1: build the ANC-delta module from its Rust
+    source (src/rust/anc_delta.rs), mirroring
+    build_mp_module_rust's recorded recipe exactly (same rustc
+    flags, same exidx/extab strip, same tool overrides via
+    MP_RUSTC / MP_GCC). Selected with ANC_DELTA_RUST=1; with the
+    variable unset nothing here runs and the segment build is
+    byte-identical.
+
+    The module is built STANDALONE (linked at a nominal base,
+    padded to ANC_DELTA_MODULE_LEN) and written to the work
+    dir; it is NOT placed into the segment in this tranche —
+    no placement slot has been allocated for it (STATE-PB: no
+    package built, nothing into any package), so with the
+    switch on the segment bytes are unchanged and confinement
+    is trivially total. A future placement tranche gives it a
+    slot the way targets.json gives MagicPairing its slot.
+    Returns (padded module bytes, module ELF path)."""
+    gcc15 = (Path.home() / "workspace/airreps/mp-build/toolchains"
+             / "gcc15/bin/arm-none-eabi-gcc")
+    gcc = os.environ.get("MP_GCC") or (str(gcc15) if gcc15.exists()
+                                       else "arm-none-eabi-gcc")
+    objcopy = str(Path(gcc).parent / "arm-none-eabi-objcopy")
+    cargo_rustc = Path.home() / ".cargo" / "bin" / "rustc"
+    rustc = os.environ.get("MP_RUSTC") or (
+        str(cargo_rustc) if cargo_rustc.exists() else "rustc")
+    obj = adwork / "anc_delta_rust.o"
+    run([rustc, "--edition", "2021", "--crate-type", "lib",
+         "--emit", "obj", "--target", "thumbv7em-none-eabi",
+         "-C", "opt-level=z", "-C", "target-cpu=cortex-m4",
+         "-C", "codegen-units=1", "-C", "panic=abort",
+         "-C", "overflow-checks=off", "-C", "debuginfo=0",
+         "-C", "llvm-args=-enable-machine-outliner=never",
+         "--cfg", tcfg["define"],
+         str(SRC / "rust" / "anc_delta.rs"), "-o", str(obj)])
+    objdump = str(Path(gcc).parent / "arm-none-eabi-objdump")
+    for line in run([objdump, "-h", str(obj)]).splitlines():
+        parts = line.split()
+        if len(parts) >= 3 and (parts[1].startswith(".ARM.exidx")
+                                or parts[1].startswith(".ARM.extab")):
+            run([objcopy, f"--remove-section={parts[1]}", str(obj)])
+    elf = adwork / "anc-delta-module.elf"
+    raw = adwork / "anc-delta-module.raw"
+    base = 0x083A0000  # nominal link base only; not a segment slot
+    module_len = 8192
+    script = (f"MEMORY {{ AD_FLASH (rx) : ORIGIN = {base:#x}, "
+              f"LENGTH = {module_len:#x} }}\nSECTIONS {{\n"
+              f"    .text {base:#x} : {{\n"
+              "        *(.text*)\n"
+              "        *(.rodata*)\n"
+              "        . = ALIGN(4);\n"
+              "    } > AD_FLASH\n"
+              "    /DISCARD/ : { *(.ARM.exidx*) *(.ARM.extab*) "
+              "*(.ARM.attributes*) *(.comment*) *(.note*) }\n}\n")
+    ldfile = adwork / "anc_delta_module.ld"
+    ldfile.write_text(script)
+    run([gcc, "-T", str(ldfile), str(obj),
+         "-nostdlib", "-Wl,--build-id=none", "-o", str(elf)])
+    run([objcopy, "-O", "binary", str(elf), str(raw)])
+    content = raw.read_bytes()
+    if len(content) > module_len:
+        raise SystemExit("ANC delta Rust module exceeds its "
+                         "nominal slot")
+    return content + b"\xff" * (module_len - len(content)), elf
+
+
 def build_mp_module(model, tcfg, link_order, module_len, mpwork):
     """Compile the MagicPairing module from its C sources
     (src/magicpairing/) and link it standalone at its slot.
@@ -1539,6 +1605,24 @@ def main():
                      **({"host_section": c["host_section"]}
                         if "host_section" in c else {})}
                     for c in carve]
+
+    # ANC delta module (opt-in env ANC_DELTA_RUST=1, Task PB-B1):
+    # built standalone from src/rust/anc_delta.rs into the work
+    # dir and NOT placed into the segment (no slot allocated in
+    # this tranche). With the variable unset this block does not
+    # run and the segment is byte-identical to the standing build.
+    if os.environ.get("ANC_DELTA_RUST"):
+        ad_targets = json.loads(
+            (SRC / "magicpairing" / "targets.json").read_text())
+        ad_tcfg = ad_targets["models"][args.model]
+        adwork = work / "anc-delta-module"
+        adwork.mkdir(parents=True, exist_ok=True)
+        ad_bin, ad_elf = build_anc_delta_module_rust(
+            args.model, ad_tcfg, adwork)
+        (work / "anc-delta-module.bin").write_bytes(ad_bin)
+        print(f"ANC_DELTA_RUST=1: anc_delta module built "
+              f"({len(ad_bin)} B, elf {ad_elf}); not placed "
+              f"into the segment")
 
     # Fast Pair module (opt-in --fast-pair, custom only): compiled
     # from src/fastpair/ and placed in the ATCI carve slot measured
