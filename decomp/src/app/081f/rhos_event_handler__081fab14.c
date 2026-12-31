@@ -43,6 +43,7 @@ uint32_t ext_08295e70(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_08309260(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_08309de0(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_08309e10(uint32_t, uint32_t, uint32_t, uint32_t);
+void pb_log_teardown(uint32_t reason, uint32_t role, uint32_t site_id); /* PB-B2 PA-2 (decomp/src/rust/teardown_log.rs) */
 
 static int _shc;
 static inline __attribute__((always_inline)) uint32_t sh_lsl(uint32_t v, uint32_t n)
@@ -133,6 +134,7 @@ L081fab34:
     _res = r2;
     fN = (int)(_res >> 31); fZ = (_res == 0);
     r0 = ext_08309260(r0, r1, r2, r3);
+    pb_log_teardown(0u, 0u, 1u); /* PB-B2 PA-2: log-only, beside the existing syslog call; reason REASON_NO_SPECIFIC, role PB_ROLE_UNKNOWN — evidence in decomp/cwork/pb/b2/NOTES-B2.md site 1 */
     r3 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r5 + 12));
     r2 = sh_lsl(r3, 0x0000001Du);
     _res = r2;

@@ -19,6 +19,7 @@
 
 extern void *ext_082665c0(void *dst, int val, uint32_t n);   /* memset */
 extern int   ext_081fc310(const char *tag, uint32_t id, int level, ...);
+void pb_log_teardown(uint32_t reason, uint32_t role, uint32_t site_id); /* PB-B2 PA-2 (decomp/src/rust/teardown_log.rs) */
 
 #define AWS_MCE_CTX ((void *)0x1424193Cu)
 
@@ -26,4 +27,5 @@ void aws_mce_context_reset__0829548c(void)
 {
     ext_082665c0(AWS_MCE_CTX, 0, 0x14);
     (void)ext_081fc310((const char *)0x0832E2E4u, 0x06030F27u, 0);
+    pb_log_teardown(14u, 0u, 9u); /* PB-B2 PA-2: log-only, beside the existing syslog call; reason REASON_NOT_APPLICABLE (unconditional reset, no outcome precondition), role PB_ROLE_UNKNOWN — NOTES-B2 site 9 */
 }

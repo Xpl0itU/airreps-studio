@@ -31,6 +31,7 @@ extern void     ext_081fa320(const void *timer, void *slot, int delay);
 extern void     ext_081fa0c8(uint32_t a0, uint32_t a1);
 extern uint32_t ext_081fa390(void);                            /* rhos_retry_check */
 extern void     ext_081fa404(void);
+void pb_log_teardown(uint32_t reason, uint32_t role, uint32_t site_id); /* PB-B2 PA-2 (decomp/src/rust/teardown_log.rs) */
 
 struct rhos_ctx {
     uint8_t  reserved_00[0x1C];
@@ -49,6 +50,7 @@ uint32_t rhos_schedule__081fa608(void)
         return r;
     (void)ext_08309260((const char *)0x08338D4Cu, 0x0602715Fu, 2,
                        ctx->field_0x1c, ctx->field_0x20);
+    pb_log_teardown(0u, 0u, 2u); /* PB-B2 PA-2: log-only, beside the existing syslog call; reason REASON_NO_SPECIFIC, role PB_ROLE_UNKNOWN — evidence in decomp/cwork/pb/b2/NOTES-B2.md site 2 */
     if ((ctx->field_0x1c | ctx->field_0x20) == 0) {
         ext_081fa0c8(1, r);
         r = ext_081fa390();
