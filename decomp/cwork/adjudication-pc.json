@@ -1,0 +1,93 @@
+{
+ "0x081d014c": {
+  "by": "Task PC",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task PC integration of the Task OC fix as re-validated by Task PC Phase 2 (RESULTS-PC-P23) on the landed tree: the fixed sources were landed on main by Task PC Phase 1 (RESULTS-PC-P1) and re-gated there through the repaired fn_diff source resolution on the production Blood ae2run daemon (OS-adopted OJ pin), corpora a+b, triple-source reading (C twin and Rust port each adjudicated against stock). Verdict RE-VALIDATED: formed-model fn_diff IDENTICAL, comparable a 35 / b 62 (97 total), 0 divergent, 0 joint_fail \u2014 OY's tally reproduced exactly. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_081d014c.rs"
+ },
+ "0x082aeb40": {
+  "by": "Task PC",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task PC integration of the Task OC fix as re-validated by Task PC Phase 2 (RESULTS-PC-P23) on the landed tree: the fixed sources were landed on main by Task PC Phase 1 (RESULTS-PC-P1) and re-gated there through the repaired fn_diff source resolution on the production Blood ae2run daemon (OS-adopted OJ pin), corpora a+b, triple-source reading (C twin and Rust port each adjudicated against stock). Verdict RE-VALIDATED: formed-model fn_diff IDENTICAL, comparable a 80 / b 130 (210 total), 0 divergent, 0 joint_fail \u2014 OY's tally reproduced exactly, resolved via the repaired named-clean path to src/app/082a/index_code_table_write.c. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/index_code_table_write.rs"
+ },
+ "0x0823ca1c": {
+  "by": "Task PC",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task PC integration of the Task OC fix as re-validated by Task PC Phase 2 (RESULTS-PC-P23) on the landed tree: the fixed sources were landed on main by Task PC Phase 1 (RESULTS-PC-P1) and re-gated there through the repaired fn_diff source resolution on the production Blood ae2run daemon (OS-adopted OJ pin), corpora a+b, triple-source reading (C twin and Rust port each adjudicated against stock). Verdict RE-VALIDATED: RAM-model fn_diff IDENTICAL, comparable a 104 / b 130 (234 total), 0 divergent, 0 joint_fail \u2014 OY's tally reproduced exactly. Gate-invisibility note (Phase 1): the gate cannot distinguish the OC fix from standing on these corpora (the log callee's observable result equals the twin's constant); the fix passes identically. This row describes the fixed sources.",
+  "source": "src/rust/register_four_handlers__0823ca1c.rs"
+ },
+ "0x0825d514": {
+  "by": "Task PC",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task PC integration of the Task OC fix as re-validated by Task PC Phase 2 (RESULTS-PC-P23) on the landed tree: the fixed sources were landed on main by Task PC Phase 1 (RESULTS-PC-P1) and re-gated there through the repaired fn_diff source resolution on the production Blood ae2run daemon (OS-adopted OJ pin), corpora a+b, triple-source reading (C twin and Rust port each adjudicated against stock). Verdict RE-VALIDATED: RAM-model fn_diff IDENTICAL, comparable a 103 / b 130 (233 total), 0 divergent, 0 joint_fail \u2014 OY's tally reproduced exactly. Gate-invisibility note (Phase 1): the gate cannot distinguish the OC fix from standing on these corpora; the fix passes identically. This row describes the fixed sources.",
+  "source": "src/rust/fn_0825d514.rs"
+ },
+ "0x0823cce8": {
+  "by": "Task PC",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task PC Phase 2 re-validation (RESULTS-PC-P23) on the landed tree. No OC fix exists for this record (Task OC pulled it unedited) and Task PC Phase 1 landed nothing for it; this row describes the standing sources, resolved via the git-history/cache route (no in-tree C twin exists). RAM-model fn_diff IDENTICAL on 237 comparable (corpus a 107 comparable of 115 cases, corpus b 130), 0 divergent, joint_fail 1 (corpus a) \u2014 exactly OY's tally including the 1 joint-fail. Named residue: its three F21 flash-tail transcriptions remain gate-invisible (OY \u00a72), not cleared by this run.",
+  "source": "src/rust/fn_0823cce8.rs"
+ },
+ "0x082d901c": {
+  "by": "Task PC",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task PC integration of the Task OC fix as re-validated by Task PC Phase 2 (RESULTS-PC-P23) on the landed tree: the fixed sources were landed on main by Task PC Phase 1 (RESULTS-PC-P1) and re-gated there through the repaired fn_diff source resolution on the production Blood ae2run daemon (OS-adopted OJ pin), corpora a+b, triple-source reading (C twin and Rust port each adjudicated against stock). Verdict RE-VALIDATED: RAM-model fn_diff IDENTICAL, comparable a 29 / b 63 (92 total), 0 divergent, 0 joint_fail \u2014 OY's tally reproduced exactly; standing twins were convicted. This row describes the fixed sources.",
+  "source": "src/rust/fn_082d901c.rs"
+ },
+ "0x082deafc": {
+  "by": "Task PC",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task PC integration of the Task OC fix as re-validated by Task PC Phase 2 (RESULTS-PC-P23) on the landed tree: the fixed sources were landed on main by Task PC Phase 1 (RESULTS-PC-P1) and re-gated there through the repaired fn_diff source resolution on the production Blood ae2run daemon (OS-adopted OJ pin), corpora a+b, triple-source reading (C twin and Rust port each adjudicated against stock). Verdict RE-VALIDATED: RAM-model fn_diff IDENTICAL, comparable a 29 / b 55 (84 total), 0 divergent, 0 joint_fail \u2014 OY's tally reproduced exactly; standing twins were convicted. This row describes the fixed sources.",
+  "source": "src/rust/fn_082deafc.rs"
+ },
+ "0x082dec90": {
+  "by": "Task PC",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task PC integration of the Task OC fix as re-validated by Task PC Phase 2 (RESULTS-PC-P23) on the landed tree: the fixed sources were landed on main by Task PC Phase 1 (RESULTS-PC-P1) and re-gated there through the repaired fn_diff source resolution on the production Blood ae2run daemon (OS-adopted OJ pin), corpora a+b, triple-source reading (C twin and Rust port each adjudicated against stock). Verdict RE-VALIDATED: RAM-model fn_diff IDENTICAL, comparable a 29 / b 55 (84 total), 0 divergent, 0 joint_fail \u2014 OY's tally reproduced exactly; standing twins were convicted. This row describes the fixed sources.",
+  "source": "src/rust/copy_halfwords_to_indexed_slot__082dec90.rs"
+ },
+ "0x0833b188": {
+  "by": "Task PC",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task PC integration of the Task OC fix as re-validated by Task PC Phase 2 (RESULTS-PC-P23) on the landed tree: the fixed sources were landed on main by Task PC Phase 1 (RESULTS-PC-P1) and re-gated there through the repaired fn_diff source resolution on the production Blood ae2run daemon (OS-adopted OJ pin), corpora a+b, triple-source reading (C twin and Rust port each adjudicated against stock). Verdict RE-VALIDATED: RAM-model fn_diff IDENTICAL, comparable a 35 / b 62 (97 total), 0 divergent, 0 joint_fail \u2014 OY's tally reproduced exactly. This row describes the fixed sources.",
+  "source": "src/rust/fn_0833b188.rs"
+ },
+ "0x08309870": {
+  "by": "Task PC",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task PC integration of the Task OC fix as re-validated by Task PC Phase 2 (RESULTS-PC-P23) on the landed tree: the fixed sources were landed on main by Task PC Phase 1 (RESULTS-PC-P1) and re-gated there through the repaired fn_diff source resolution on the production Blood ae2run daemon (OS-adopted OJ pin), corpora a+b, triple-source reading (C twin and Rust port each adjudicated against stock). Verdict RE-VALIDATED: RAM-model fn_diff IDENTICAL, comparable a 35 / b 62 (97 total), 0 divergent, 0 joint_fail \u2014 OY's tally reproduced exactly. The faithful form was written by OY-B (C + Rust transfer all args to ext_14201e24 (ccni_send) and return its result). This row describes the fixed sources.",
+  "source": "src/rust/fn_08309870.rs"
+ },
+ "0x08294340": {
+  "by": "Task PC",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task PC integration of the Task OC fix as re-validated by Task PC Phase 2 (RESULTS-PC-P23) on the landed tree: the fixed sources were landed on main by Task PC Phase 1 (RESULTS-PC-P1) and re-gated there through the repaired fn_diff source resolution on the production Blood ae2run daemon (OS-adopted OJ pin), corpora a+b, triple-source reading (C twin and Rust port each adjudicated against stock). Verdict RE-VALIDATED: RAM-model fn_diff IDENTICAL, comparable a 79 / b 126 (205 total), 0 divergent, 0 joint_fail \u2014 OY's tally reproduced exactly. This row describes the fixed sources.",
+  "source": "src/rust/fn_08294340.rs"
+ },
+ "0x082827a8": {
+  "by": "Task PC",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task PC integration of the Task OC fix as re-validated by Task PC Phase 2 (RESULTS-PC-P23) on the landed tree: the fixed sources were landed on main by Task PC Phase 1 (RESULTS-PC-P1) and re-gated there through the repaired fn_diff source resolution on the production Blood ae2run daemon (OS-adopted OJ pin), corpora a+b, triple-source reading (C twin and Rust port each adjudicated against stock). Verdict RE-VALIDATED-WITH-RESIDUE: RAM-model fn_diff IDENTICAL on the comparable set, comparable a 7 / b 13 (20 of 215 cases), 0 divergent, 0 joint_fail, where the standing twins joint-fail 18/20. Named residue: seeded data word feeding the memcpy length, not RAM code. This row describes the fixed sources.",
+  "source": "src/rust/checked_end_pointer__082827a8.rs"
+ },
+ "0x081df6e0": {
+  "by": "Task PC",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task PC Phase 3 (RESULTS-PC-P23 Job 2): the Task OC tail-call fix (OC-P1A transcription, NX R1 F7 \u2014 in-range exit tail-calls 0x081df604; out-of-range exit tail-calls handler 0x08267e20 after the 0x08309e10 report call) was applied to the C twin (restored at its standing path from git history, IJ2 text) with the Rust port mirrored, gated under the formed model on the production Blood ae2run daemon (OS-adopted OJ pin), and landed on main as commit b7005c4bc. Formed-model fn_diff corpora a+b IDENTICAL: comparable a 104 / b 130 (234 total), 0 divergent, 0 joint_fail. Standing twins were convicted 233/233 by OY (\u00a71) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/range_check_or_report__081df6e0.rs"
+ }
+}
