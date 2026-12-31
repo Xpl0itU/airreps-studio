@@ -1,0 +1,6 @@
+entry,tail_targets,tail_arrivals_of_128,gate_orig_cave,gate_final,fn_diff_final,final_cave,cave_len,blob_bytes,nxoi_verdict
+0x0821283c,0x08288c94,28,"comp 103/103 fail 0 blocks 5/5 @0x8327930","comp 103/103 fail 0 blocks 5/5 @0x83240f4","IDENTICAL comp 233 jf 0",0x83240f4,138,84,VALIDATED
+0x08298d18,0x081fd13c,72,"comp 18/18 fail 0 blocks 3/3 @0x8323f4a","comp 18/18 fail 0 blocks 3/3 @0x8323f4a (unchanged cave)","IDENTICAL comp 54 jf 0",0x8323f4a,104,84,VALIDATED
+0x082d49f8,0x082d11a0,127,"comp 21/21 fail 0 blocks 1/1 @0x8340ab2","comp 21/21 fail 0 blocks 1/1 @0x8340652","IDENTICAL comp 82 jf 0",0x8340652,234,78,VALIDATED
+0x082b3e56,0x082d11a0,127,"comp 21/21 fail 0 blocks 1/1 @0x8322cdc","comp 21/21 fail 0 blocks 1/1 @0x8366c84","IDENTICAL comp 82 jf 0",0x8366c84,128,90,VALIDATED
+0x0825644c,0x08255f08+0x08255d18,126+2,"comp 103/103 fail 0 blocks 3/3 @0x8366d54","comp 103/103 fail 0 blocks 3/3 @0x8323b5c","IDENTICAL comp 232 jf 0",0x8323b5c,570,116,VALIDATED

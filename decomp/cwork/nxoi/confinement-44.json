@@ -1,0 +1,325 @@
+{
+ "segment44_sha256": "0360c19f79fb0f56056d7f6791dfdff8a0ce45c9de99a2b67e72bce0f403cc7f",
+ "off_sha256": "3996c307f25244d30b1203a457f44abb0a5c29f3b6bf5d3087e59e3e681a2148",
+ "placed": 44,
+ "refused": 0,
+ "diff_bytes_vs_off": 3165,
+ "diff_ranges_vs_off": 190,
+ "declared_spans_total": 88,
+ "declared_thunk_spans": 44,
+ "declared_cave_layout_spans": 44,
+ "ranges_outside_declared": [],
+ "confinement_pass": true,
+ "thunks_all_target_cave": true,
+ "span_rest_all_stock_identical": true,
+ "thunks": {
+  "0x081cd39c": {
+   "thunk_bytes": "58f1b4bc",
+   "decoded_target": "0x8325d08",
+   "cave": "0x8325d08",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x081ceac8": {
+   "thunk_bytes": "57f143b9",
+   "decoded_target": "0x8325d52",
+   "cave": "0x8325d52",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x081ddc9c": {
+   "thunk_bytes": "48f1bfbb",
+   "decoded_target": "0x832641e",
+   "cave": "0x832641e",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x081ecfe8": {
+   "thunk_bytes": "39f193ba",
+   "decoded_target": "0x8326512",
+   "cave": "0x8326512",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x081f05d4": {
+   "thunk_bytes": "76f1dcbc",
+   "decoded_target": "0x8366f90",
+   "cave": "0x8366f90",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x081f4618": {
+   "thunk_bytes": "31f140be",
+   "decoded_target": "0x832629c",
+   "cave": "0x832629c",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x081fcb3c": {
+   "thunk_bytes": "29f1d4bb",
+   "decoded_target": "0x83262e8",
+   "cave": "0x83262e8",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x08202fd0": {
+   "thunk_bytes": "23f1c0ba",
+   "decoded_target": "0x8326554",
+   "cave": "0x8326554",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x082091d8": {
+   "thunk_bytes": "19f1a3bd",
+   "decoded_target": "0x8322d22",
+   "cave": "0x8322d22",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x0820ebcc": {
+   "thunk_bytes": "17f149bc",
+   "decoded_target": "0x8326462",
+   "cave": "0x8326462",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x0820ecd4": {
+   "thunk_bytes": "15f18fb8",
+   "decoded_target": "0x8323df6",
+   "cave": "0x8323df6",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x082124a4": {
+   "thunk_bytes": "15f14cbf",
+   "decoded_target": "0x8328340",
+   "cave": "0x8328340",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x0821283c": {
+   "thunk_bytes": "11f15abc",
+   "decoded_target": "0x83240f4",
+   "cave": "0x83240f4",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x08217338": {
+   "thunk_bytes": "0ef130bd",
+   "decoded_target": "0x8325d9c",
+   "cave": "0x8325d9c",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x0821a27a": {
+   "thunk_bytes": "0df183bc",
+   "decoded_target": "0x8327b84",
+   "cave": "0x8327b84",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x0821d744": {
+   "thunk_bytes": "49f1d0bb",
+   "decoded_target": "0x8366ee8",
+   "cave": "0x8366ee8",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x0821e0c0": {
+   "thunk_bytes": "09f157bc",
+   "decoded_target": "0x8327972",
+   "cave": "0x8327972",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x0823f23c": {
+   "thunk_bytes": "e6f01cbd",
+   "decoded_target": "0x8325c78",
+   "cave": "0x8325c78",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x08240064": {
+   "thunk_bytes": "00f104bd",
+   "decoded_target": "0x8340a70",
+   "cave": "0x8340a70",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x08243124": {
+   "thunk_bytes": "e2f05fbe",
+   "decoded_target": "0x8325de6",
+   "cave": "0x8325de6",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x082431ae": {
+   "thunk_bytes": "e3f02bb8",
+   "decoded_target": "0x8326208",
+   "cave": "0x8326208",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x08244bec": {
+   "thunk_bytes": "22f1a6b9",
+   "decoded_target": "0x8366f3c",
+   "cave": "0x8366f3c",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x0824b828": {
+   "thunk_bytes": "1bf16cba",
+   "decoded_target": "0x8366d04",
+   "cave": "0x8366d04",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x0825644c": {
+   "thunk_bytes": "cdf086bb",
+   "decoded_target": "0x8323b5c",
+   "cave": "0x8323b5c",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x08281f64": {
+   "thunk_bytes": "a0f097be",
+   "decoded_target": "0x8322c96",
+   "cave": "0x8322c96",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x08298d18": {
+   "thunk_bytes": "8bf017b9",
+   "decoded_target": "0x8323f4a",
+   "cave": "0x8323f4a",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x0829b89c": {
+   "thunk_bytes": "8cf08ab8",
+   "decoded_target": "0x83279b4",
+   "cave": "0x83279b4",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x0829cfa8": {
+   "thunk_bytes": "c9f04cbf",
+   "decoded_target": "0x8366e44",
+   "cave": "0x8366e44",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x082a2608": {
+   "thunk_bytes": "c4f045bc",
+   "decoded_target": "0x8366e96",
+   "cave": "0x8366e96",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x082a56b0": {
+   "thunk_bytes": "80f040be",
+   "decoded_target": "0x8326334",
+   "cave": "0x8326334",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x082a60ea": {
+   "thunk_bytes": "7ff0e9bd",
+   "decoded_target": "0x8325cc0",
+   "cave": "0x8325cc0",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x082a7b70": {
+   "thunk_bytes": "bff018b9",
+   "decoded_target": "0x8366da4",
+   "cave": "0x8366da4",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x082abfb8": {
+   "thunk_bytes": "89f05abe",
+   "decoded_target": "0x8335c70",
+   "cave": "0x8335c70",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x082b3e56": {
+   "thunk_bytes": "b2f015bf",
+   "decoded_target": "0x8366c84",
+   "cave": "0x8366c84",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x082b4a98": {
+   "thunk_bytes": "73f05ab9",
+   "decoded_target": "0x8327d50",
+   "cave": "0x8327d50",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x082b7c4c": {
+   "thunk_bytes": "6ff0bbbf",
+   "decoded_target": "0x8327bc6",
+   "cave": "0x8327bc6",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x082b8484": {
+   "thunk_bytes": "89f008bd",
+   "decoded_target": "0x8341e98",
+   "cave": "0x8341e98",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x082cc010": {
+   "thunk_bytes": "5bf066bb",
+   "decoded_target": "0x83276e0",
+   "cave": "0x83276e0",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x082d057c": {
+   "thunk_bytes": "96f03abc",
+   "decoded_target": "0x8366df4",
+   "cave": "0x8366df4",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x082d49f8": {
+   "thunk_bytes": "6bf02bbe",
+   "decoded_target": "0x8340652",
+   "cave": "0x8340652",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x082e8c66": {
+   "thunk_bytes": "3ef0f0bf",
+   "decoded_target": "0x8327c4a",
+   "cave": "0x8327c4a",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x0834a2cc": {
+   "thunk_bytes": "ddf7debc",
+   "decoded_target": "0x8327c8c",
+   "cave": "0x8327c8c",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x0834b6d0": {
+   "thunk_bytes": "daf761bf",
+   "decoded_target": "0x8326596",
+   "cave": "0x8326596",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  },
+  "0x08364e20": {
+   "thunk_bytes": "c1f717ba",
+   "decoded_target": "0x8326252",
+   "cave": "0x8326252",
+   "target_is_cave": true,
+   "span_rest_stock_identical": true
+  }
+ }
+}
