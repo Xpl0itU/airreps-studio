@@ -1,0 +1,218 @@
+{
+ "task": "NXOA-REF leg 4 (fuzz sample)",
+ "sample_selection": "tail-exit records (first 4 of leg-3 set): 082aeb40,0821283c,08298d18,082d49f8; largest-baseline remaining: 0821d744 (104), 08202fd0 (103), 0821e0c0 (103); plus 082a13e4 (tier2)",
+ "mutation_driver_found": false,
+ "mutation_driver_search": "decomp/cwork/tools/ searched for fuzz/mutation drivers usable with relocated candidates (oa_*, *fuzz*, *mut*, random/mutat grep): only oa_fn_diff.py, oa_gate_driver.py, oa_reloc.py exist for relocated candidates; no input-mutation driver. decomp/cwork/nx/ does not exist.",
+ "substitution": "oa_fn_diff.py via its relocation path with --max-b 100000 (maximum effective: boundary_cases truncates at max_b with no lower cap, so this takes the entire generated boundary pool) plus standing corpora a,b,c. Corpus c untestable in all runs: no harvest file supplied (oa_fn_diff run without --harvest, as in OA tier1 fndiff runs for these records corpus c was likewise absent from harvest).",
+ "daemon": "AE2RUN_BIN=/home/hatch/workspace/airreps/nxoa-daemon-src/target-v2/release/ae2run md5 44506103fee29d3fa5b60304ab0f8e9c",
+ "rows": [
+  {
+   "entry": "0x082aeb40",
+   "cave": "0x8310430",
+   "file": "decomp/cwork/nxoa/ref/fuzz-082aeb40.json",
+   "method": "oa_fn_diff --max-b 100000, corpora a,b,c, NXOA daemon (tail-repaired)",
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 81,
+     "comparable": 5,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 6,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "comparable_total": 11,
+   "secs": 298.9
+  },
+  {
+   "entry": "0x0821283c",
+   "cave": "0x8327930",
+   "file": "decomp/cwork/nxoa/ref/fuzz-0821283c.json",
+   "method": "oa_fn_diff --max-b 100000, corpora a,b,c, NXOA daemon (tail-repaired)",
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 24
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 35
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "comparable_total": 233,
+   "secs": 1353.4
+  },
+  {
+   "entry": "0x08298d18",
+   "cave": "0x8323f4a",
+   "file": "decomp/cwork/nxoa/ref/fuzz-08298d18.json",
+   "method": "oa_fn_diff --max-b 100000, corpora a,b,c, NXOA daemon (tail-repaired)",
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 18,
+     "divergent": 0,
+     "joint_fail": 18
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 36,
+     "divergent": 0,
+     "joint_fail": 36
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "comparable_total": 54,
+   "secs": 68.0
+  },
+  {
+   "entry": "0x082d49f8",
+   "cave": "0x8340ab2",
+   "file": "decomp/cwork/nxoa/ref/fuzz-082d49f8.json",
+   "method": "oa_fn_diff --max-b 100000, corpora a,b,c, NXOA daemon (tail-repaired)",
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 21,
+     "comparable": 21,
+     "divergent": 0,
+     "joint_fail": 21
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 0,
+     "joint_fail": 61
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "comparable_total": 82,
+   "secs": 119.3
+  },
+  {
+   "entry": "0x0821d744",
+   "cave": "0x8366ee8",
+   "file": "decomp/cwork/nxoa/ref/fuzz-0821d744.json",
+   "method": "oa_fn_diff --max-b 100000, corpora a,b,c, NXOA daemon (tail-repaired)",
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 104,
+     "comparable": 104,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "comparable_total": 234,
+   "secs": 55.3
+  },
+  {
+   "entry": "0x08202fd0",
+   "cave": "0x8326554",
+   "file": "decomp/cwork/nxoa/ref/fuzz-08202fd0-maxb160.json",
+   "method": "TIMEOUT at --max-b 100000 after 1800s (no result written); fallback run --max-b 160 (standing default)",
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "comparable_total": 233,
+   "secs": 53.3
+  },
+  {
+   "entry": "0x0821e0c0",
+   "cave": "0x8327972",
+   "file": "decomp/cwork/nxoa/ref/fuzz-0821e0c0.json",
+   "method": "oa_fn_diff --max-b 100000, corpora a,b,c, NXOA daemon (tail-repaired)",
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "comparable_total": 233,
+   "secs": 346.6
+  },
+  {
+   "entry": "0x082a13e4",
+   "cave": "0x8367000",
+   "file": "decomp/cwork/nxoa/ref/fuzz-082a13e4.json",
+   "method": "oa_fn_diff --max-b 100000, corpora a,b,c, NXOA daemon (tail-repaired)",
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 30,
+     "comparable": 30,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "comparable_total": 91,
+   "secs": 27.3
+  }
+ ]
+}

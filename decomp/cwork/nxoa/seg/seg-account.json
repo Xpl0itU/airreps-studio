@@ -1,0 +1,214 @@
+{
+ "task": "NXOA-SEG independent validation of Task NX-OA (audit only, nothing fixed, nothing committed)",
+ "daemon": "ae2run md5 44506103fee29d3fa5b60304ab0f8e9c (as briefed)",
+ "leg1_tier2_record_082a13e4_at_08367000": {
+  "gate_mine": {
+   "address": "0x082a13e4",
+   "cave": "0x8367000",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 30,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 8,
+   "blocks_covered": 8,
+   "cand_blob_bytes": 132,
+   "orig_bytes": 90,
+   "secs": 57.2,
+   "secs_adjudicate": 52.6
+  },
+  "baseline": {
+   "comparable": 30,
+   "failures": 0,
+   "blocks_covered": 8,
+   "blocks_total": 8,
+   "tier": "C-semantic"
+  },
+  "exact_hold": true,
+  "fndiff_mine": {
+   "verdict": "IDENTICAL",
+   "comparable_total": 91,
+   "corpora": {
+    "a": {
+     "cases": 30,
+     "comparable": 30,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: record absent from the harvest"
+    }
+   }
+  },
+  "oa_claim": "gate 30/0, blocks 8/8, C-semantic; fn_diff 91 comparable IDENTICAL (a 30/30, b 61/62, c untestable)",
+  "match": true
+ },
+ "leg2_flag_off_control": {
+  "sha256_mine": "3996c307f25244d30b1203a457f44abb0a5c29f3b6bf5d3087e59e3e681a2148",
+  "oa_claim": "3996c307f25244d30b1203a457f44abb0a5c29f3b6bf5d3087e59e3e681a2148",
+  "report_has_oa_rescue_block": false,
+  "match": true
+ },
+ "leg3_tier1_confinement": {
+  "tier1_sha256_mine": "92913ae7cdb8adf151ab69e496891aff4bb6c85abd32e0194d8250181e3b87d3",
+  "oa_claim_sha256": "92913ae7cdb8adf151ab69e496891aff4bb6c85abd32e0194d8250181e3b87d3",
+  "byte_equal_to_oa_segment_tier1_bin": true,
+  "second_independent_rebuild_sha256": "92913ae7cdb8adf151ab69e496891aff4bb6c85abd32e0194d8250181e3b87d3",
+  "diff_bytes_mine": 3251,
+  "diff_ranges_mine": 190,
+  "oa_claim": "3251 bytes / 190 ranges / 0 outside; declared = 47 thunk (4B) + 48 cave layout spans recomputed from MY report-tier1.json rows",
+  "declared_spans_mine": [
+   47,
+   48
+  ],
+  "ranges_outside_mine": [],
+  "match": true
+ },
+ "leg4_thunks_span_rest": {
+  "mine": {
+   "records": 47,
+   "all_targets_are_cave": true,
+   "all_span_rest_stock_identical": true
+  },
+  "oa_claim": "47/47 decode to assigned cave; span-rest stock-identical 47/47",
+  "match": true
+ },
+ "leg5_census_delta": {
+  "unchanged_mine": 43,
+  "records": 47,
+  "changed_mine": {
+   "0x081ceac8": [
+    {
+     "target": "0x81ceaea",
+     "site": "0x81ceaca",
+     "side": "stock-only"
+    }
+   ],
+   "0x082124a4": [
+    {
+     "target": "0x82124a4",
+     "site": "0x832793a",
+     "side": "built-only",
+     "explained": "relocated-port-outgoing-site"
+    }
+   ],
+   "0x082aeb40": [
+    {
+     "target": "0x82aeb68",
+     "site": "0x82aeb42",
+     "side": "stock-only"
+    }
+   ],
+   "0x082b4a98": [
+    {
+     "target": "0x82b4a98",
+     "site": "0x8366ec0",
+     "side": "built-only",
+     "explained": "relocated-port-outgoing-site"
+    }
+   ]
+  },
+  "any_unexplained_mine": {},
+  "any_thunk_window_interior_mine": {},
+  "oa_claim": "43/47 unchanged; head-decode deltas 0x082aeb40 + 0x081ceac8; relocated-port-outgoing deltas 0x082124a4 + 0x082b4a98; delta_unexplained empty all 47; no interior thunk-window targets",
+  "match": true
+ },
+ "leg6_tier2_segment": {
+  "probe_sha256_mine": "3edd5143f152108b5ef356acbe6d4e0e28fbe67d58e7e652b6ed214969c9da01",
+  "oa_report_probe_sha256": "3edd5143f152108b5ef356acbe6d4e0e28fbe67d58e7e652b6ed214969c9da01",
+  "len_delta_mine": 132,
+  "diff_common_mine": [
+   [
+    "0x82a13e4",
+    4
+   ]
+  ],
+  "thunk_mine": [
+   "c5f00cbe",
+   "0x8367000"
+  ],
+  "span_rest_stock_mine": true,
+  "extension_equals_oa_block_hex": true,
+  "pack_roundtrip_mine": {
+   "ext": 132,
+   "ext_bounds": [
+    "0x0",
+    "0xa8000",
+    "0x245084",
+    "0x265084",
+    "0x297084"
+   ],
+   "stock_bounds": [
+    "0x0",
+    "0xa8000",
+    "0x245000",
+    "0x265000",
+    "0x297000"
+   ],
+   "raw_len_stock": 2715648,
+   "raw_len_probe": 2715780,
+   "mover_table_before": [
+    [
+     4096,
+     688128,
+     81920
+    ],
+    [
+     692224,
+     1691648,
+     1875968
+    ],
+    [
+     2383872,
+     131072,
+     4227072
+    ],
+    [
+     2514944,
+     204800,
+     4648960
+    ]
+   ],
+   "mover_table_after": [
+    [
+     4096,
+     688128,
+     81920
+    ],
+    [
+     692224,
+     1691780,
+     1875968
+    ],
+    [
+     2384004,
+     131072,
+     4227072
+    ],
+    [
+     2515076,
+     204800,
+     4648960
+    ]
+   ],
+   "roundtrip_unpack_equals_raw": true,
+   "pkg_equals_oa_probe_fota": true,
+   "raw_equals_oa_probe_raw": true
+  },
+  "oa_claim": "seg_len +132; common-length diff exactly 4 bytes at 0x82a13e4; thunk -> 0x8367000; span-rest stock-identical; pack unpack == raw under extended bounds",
+  "match": true
+ },
+ "notes": [
+  "Build reports: build_segment.py prints report JSON to stdout and writes build/segment/865-custom/report.json (single shared name); my copies report-off.json/report-tier1.json/report-probe.json were taken from the per-build stdout logs / report.json immediately after each build. Segment binaries were copied per-build before the next build overwrote segment.bin; tier1 was built twice, both sha256 92913ae7... (segment-tier1.bin, segment-tier1b.bin).",
+  "Leg 6 extension cross-check uses OA block_hex only as comparison target; the extension bytes come from MY probe build.",
+  "Boot itself not re-run (BOOT shard owns it); pack round-trip re-run in full."
+ ],
+ "all_legs_match": true
+}

@@ -1,0 +1,344 @@
+[
+ {
+  "entry": "0x082abfb8",
+  "cave": "0x8335c70",
+  "baseline": {
+   "tier": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3
+  },
+  "gate": {
+   "address": "0x082abfb8",
+   "cave": "0x8335c70",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 35,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "cand_blob_bytes": 48,
+   "orig_bytes": 44,
+   "secs": 9.8,
+   "secs_adjudicate": 9.4
+  },
+  "gate_attempts": 1,
+  "gate_error": null,
+  "exact_hold": true,
+  "fndiff_attempts": 1,
+  "fndiff_verdict": "IDENTICAL",
+  "fndiff": {
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "comparable_total": 97,
+   "divergent_cases": null,
+   "reason": null
+  },
+  "fndiff_error": null,
+  "disposition": "CONFIRMS-OA",
+  "reason": "exact-hold + fn_diff IDENTICAL"
+ },
+ {
+  "entry": "0x082b7c4c",
+  "cave": "0x8327bc6",
+  "baseline": {
+   "tier": "C-semantic",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 4,
+   "blocks_total": 4
+  },
+  "gate": {
+   "address": "0x082b7c4c",
+   "cave": "0x8327bc6",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 28,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "cand_blob_bytes": 52,
+   "orig_bytes": 42,
+   "secs": 10.5,
+   "secs_adjudicate": 9.5
+  },
+  "gate_attempts": 1,
+  "gate_error": null,
+  "exact_hold": true,
+  "fndiff_attempts": 1,
+  "fndiff_verdict": "IDENTICAL",
+  "fndiff": {
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 68,
+     "comparable": 68,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "comparable_total": 96,
+   "divergent_cases": null,
+   "reason": null
+  },
+  "fndiff_error": null,
+  "disposition": "CONFIRMS-OA",
+  "reason": "exact-hold + fn_diff IDENTICAL"
+ },
+ {
+  "entry": "0x0821283c",
+  "cave": "0x8327930",
+  "baseline": {
+   "tier": "C-semantic",
+   "comparable": 103,
+   "failures": 0,
+   "blocks_covered": 5,
+   "blocks_total": 5
+  },
+  "gate": {
+   "address": "0x0821283c",
+   "cave": "0x8327930",
+   "verdict": "FAIL",
+   "formed_verdict": "FAIL",
+   "byte_identical": false,
+   "comparable": 79,
+   "failures": 24,
+   "fail_detail": "case all-one: memory writes differ (['win_00000000'])",
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "cand_blob_bytes": 58,
+   "orig_bytes": 48,
+   "secs": 183.6,
+   "secs_adjudicate": 178.2
+  },
+  "gate_attempts": 1,
+  "gate_error": null,
+  "exact_hold": false,
+  "fndiff_attempts": 1,
+  "fndiff_verdict": "IDENTICAL",
+  "fndiff": {
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 24
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 35
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "comparable_total": 233,
+   "divergent_cases": null,
+   "reason": null
+  },
+  "fndiff_error": null,
+  "disposition": "CONVICTS-OA",
+  "reason": "exact_hold=False gate(comp=79 fail=24 blocks=5/5 verdict=FAIL) fndiff=IDENTICAL divergent=None"
+ },
+ {
+  "entry": "0x081ecfe8",
+  "cave": "0x8326512",
+  "baseline": {
+   "tier": "C-semantic",
+   "comparable": 29,
+   "failures": 0,
+   "blocks_covered": 11,
+   "blocks_total": 11
+  },
+  "gate": {
+   "address": "0x081ecfe8",
+   "cave": "0x8326512",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 29,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 11,
+   "blocks_covered": 11,
+   "cand_blob_bytes": 62,
+   "orig_bytes": 42,
+   "secs": 104.1,
+   "secs_adjudicate": 12.5
+  },
+  "gate_attempts": 1,
+  "gate_error": null,
+  "exact_hold": true,
+  "fndiff_attempts": 1,
+  "fndiff_verdict": "IDENTICAL",
+  "fndiff": {
+   "corpora": {
+    "a": {
+     "cases": 29,
+     "comparable": 29,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "comparable_total": 91,
+   "divergent_cases": null,
+   "reason": null
+  },
+  "fndiff_error": null,
+  "disposition": "CONFIRMS-OA",
+  "reason": "exact-hold + fn_diff IDENTICAL"
+ },
+ {
+  "entry": "0x08298d18",
+  "cave": "0x8323f4a",
+  "baseline": {
+   "tier": "C-semantic",
+   "comparable": 18,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3
+  },
+  "gate": {
+   "address": "0x08298d18",
+   "cave": "0x8323f4a",
+   "verdict": "FAIL",
+   "formed_verdict": "FAIL",
+   "byte_identical": false,
+   "comparable": 0,
+   "failures": 18,
+   "fail_detail": "case all-one: r0 differs",
+   "blocks_total": 3,
+   "blocks_covered": 0,
+   "cand_blob_bytes": 64,
+   "orig_bytes": 44,
+   "secs": 43.9,
+   "secs_adjudicate": 24.6
+  },
+  "gate_attempts": 1,
+  "gate_error": null,
+  "exact_hold": false,
+  "fndiff_attempts": 1,
+  "fndiff_verdict": "IDENTICAL",
+  "fndiff": {
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 18,
+     "divergent": 0,
+     "joint_fail": 18
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 36,
+     "divergent": 0,
+     "joint_fail": 36
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "comparable_total": 54,
+   "divergent_cases": null,
+   "reason": null
+  },
+  "fndiff_error": null,
+  "disposition": "CONVICTS-OA",
+  "reason": "exact_hold=False gate(comp=0 fail=18 blocks=0/3 verdict=FAIL) fndiff=IDENTICAL divergent=None"
+ },
+ {
+  "entry": "0x0820ebcc",
+  "cave": "0x8326462",
+  "baseline": {
+   "tier": "C-semantic",
+   "comparable": 87,
+   "failures": 0,
+   "blocks_covered": 5,
+   "blocks_total": 5
+  },
+  "gate": {
+   "address": "0x0820ebcc",
+   "cave": "0x8326462",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 87,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "cand_blob_bytes": 68,
+   "orig_bytes": 42,
+   "secs": 52.3,
+   "secs_adjudicate": 28.7
+  },
+  "gate_attempts": 1,
+  "gate_error": null,
+  "exact_hold": true,
+  "fndiff_attempts": 1,
+  "fndiff_verdict": "IDENTICAL",
+  "fndiff": {
+   "corpora": {
+    "a": {
+     "cases": 87,
+     "comparable": 87,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 136,
+     "comparable": 136,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "comparable_total": 223,
+   "divergent_cases": null,
+   "reason": null
+  },
+  "fndiff_error": null,
+  "disposition": "CONFIRMS-OA",
+  "reason": "exact-hold + fn_diff IDENTICAL"
+ }
+]

@@ -1,0 +1,16 @@
+{
+ "address": "0x0821283c",
+ "cave": "0x8327930",
+ "verdict": "FAIL",
+ "formed_verdict": "FAIL",
+ "byte_identical": false,
+ "comparable": 79,
+ "failures": 24,
+ "fail_detail": "case all-one: memory writes differ (['win_00000000'])",
+ "blocks_total": 5,
+ "blocks_covered": 5,
+ "cand_blob_bytes": 58,
+ "orig_bytes": 48,
+ "secs": 183.6,
+ "secs_adjudicate": 178.2
+}

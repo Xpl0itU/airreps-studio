@@ -1,0 +1,7 @@
+0x082cc010 CONFIRMS-OA exact-hold + fn_diff IDENTICAL
+0x0834a2cc CONFIRMS-OA exact-hold + fn_diff IDENTICAL
+0x0829b89c CONFIRMS-OA exact-hold + fn_diff IDENTICAL
+0x0834b6d0 CONFIRMS-OA exact-hold + fn_diff IDENTICAL
+0x082d49f8 CONVICTS-OA exact_hold=False gate(comp=0 fail=21 blocks=0/1 verdict=FAIL) fndiff=IDENTICAL divergent=None
+0x08281f64 CONFIRMS-OA exact-hold + fn_diff IDENTICAL
+shard done 3 6

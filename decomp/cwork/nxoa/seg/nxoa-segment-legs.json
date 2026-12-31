@@ -1,0 +1,2953 @@
+{
+ "leg3_confinement": {
+  "tier1_sha256_mine": "92913ae7cdb8adf151ab69e496891aff4bb6c85abd32e0194d8250181e3b87d3",
+  "tier1_equals_oa_segment_tier1_bin": true,
+  "off_sha256_mine": "3996c307f25244d30b1203a457f44abb0a5c29f3b6bf5d3087e59e3e681a2148",
+  "diff_bytes_vs_off": 3251,
+  "diff_ranges_vs_off": 190,
+  "diff_ranges_list": [
+   [
+    "0x81cd39c",
+    4
+   ],
+   [
+    "0x81ceac8",
+    4
+   ],
+   [
+    "0x81ddc9c",
+    4
+   ],
+   [
+    "0x81e6128",
+    4
+   ],
+   [
+    "0x81ecfe8",
+    4
+   ],
+   [
+    "0x81f05d4",
+    4
+   ],
+   [
+    "0x81f4618",
+    4
+   ],
+   [
+    "0x81fcb3c",
+    4
+   ],
+   [
+    "0x8202fd0",
+    4
+   ],
+   [
+    "0x82091d8",
+    4
+   ],
+   [
+    "0x820ebcc",
+    4
+   ],
+   [
+    "0x820ecd4",
+    4
+   ],
+   [
+    "0x82124a4",
+    4
+   ],
+   [
+    "0x821283c",
+    4
+   ],
+   [
+    "0x8217338",
+    4
+   ],
+   [
+    "0x821a27a",
+    4
+   ],
+   [
+    "0x821d744",
+    4
+   ],
+   [
+    "0x821e0c0",
+    4
+   ],
+   [
+    "0x823f23c",
+    4
+   ],
+   [
+    "0x8240064",
+    4
+   ],
+   [
+    "0x8243124",
+    4
+   ],
+   [
+    "0x82431ae",
+    4
+   ],
+   [
+    "0x8244bec",
+    4
+   ],
+   [
+    "0x824b828",
+    4
+   ],
+   [
+    "0x825644c",
+    4
+   ],
+   [
+    "0x8281f64",
+    4
+   ],
+   [
+    "0x8294340",
+    4
+   ],
+   [
+    "0x8298d18",
+    1
+   ],
+   [
+    "0x8298d1a",
+    2
+   ],
+   [
+    "0x829b89c",
+    4
+   ],
+   [
+    "0x829cfa8",
+    4
+   ],
+   [
+    "0x82a2608",
+    4
+   ],
+   [
+    "0x82a56b0",
+    4
+   ],
+   [
+    "0x82a60ea",
+    4
+   ],
+   [
+    "0x82a7b70",
+    4
+   ],
+   [
+    "0x82abfb8",
+    4
+   ],
+   [
+    "0x82aeb40",
+    4
+   ],
+   [
+    "0x82b3e56",
+    4
+   ],
+   [
+    "0x82b4a98",
+    4
+   ],
+   [
+    "0x82b7c4c",
+    4
+   ],
+   [
+    "0x82b8484",
+    4
+   ],
+   [
+    "0x82cc010",
+    4
+   ],
+   [
+    "0x82d057c",
+    4
+   ],
+   [
+    "0x82d49f8",
+    4
+   ],
+   [
+    "0x82e8c66",
+    4
+   ],
+   [
+    "0x8310430",
+    7
+   ],
+   [
+    "0x8310438",
+    3
+   ],
+   [
+    "0x831043c",
+    18
+   ],
+   [
+    "0x831044f",
+    10
+   ],
+   [
+    "0x8322c96",
+    6
+   ],
+   [
+    "0x8322c9d",
+    3
+   ],
+   [
+    "0x8322ca1",
+    11
+   ],
+   [
+    "0x8322cad",
+    17
+   ],
+   [
+    "0x8322cbf",
+    17
+   ],
+   [
+    "0x8322cd1",
+    3
+   ],
+   [
+    "0x8322cd5",
+    3
+   ],
+   [
+    "0x8322cd9",
+    9
+   ],
+   [
+    "0x8322ce3",
+    59
+   ],
+   [
+    "0x8322d1f",
+    14
+   ],
+   [
+    "0x8322d2e",
+    27
+   ],
+   [
+    "0x8322d4a",
+    24
+   ],
+   [
+    "0x8322d63",
+    7
+   ],
+   [
+    "0x8323df6",
+    25
+   ],
+   [
+    "0x8323e10",
+    21
+   ],
+   [
+    "0x8323e26",
+    16
+   ],
+   [
+    "0x8323f4a",
+    10
+   ],
+   [
+    "0x8323f55",
+    4
+   ],
+   [
+    "0x8323f5a",
+    2
+   ],
+   [
+    "0x8323f5d",
+    11
+   ],
+   [
+    "0x8323f69",
+    7
+   ],
+   [
+    "0x8323f71",
+    4
+   ],
+   [
+    "0x8323f76",
+    8
+   ],
+   [
+    "0x8323f7f",
+    11
+   ],
+   [
+    "0x8325c78",
+    12
+   ],
+   [
+    "0x8325c85",
+    19
+   ],
+   [
+    "0x8325c9a",
+    4
+   ],
+   [
+    "0x8325c9f",
+    2
+   ],
+   [
+    "0x8325ca2",
+    4
+   ],
+   [
+    "0x8325ca7",
+    53
+   ],
+   [
+    "0x8325cdd",
+    31
+   ],
+   [
+    "0x8325cfd",
+    1
+   ],
+   [
+    "0x8325cff",
+    13
+   ],
+   [
+    "0x8325d0d",
+    9
+   ],
+   [
+    "0x8325d17",
+    3
+   ],
+   [
+    "0x8325d1b",
+    27
+   ],
+   [
+    "0x8325d37",
+    34
+   ],
+   [
+    "0x8325d5a",
+    14
+   ],
+   [
+    "0x8325d69",
+    5
+   ],
+   [
+    "0x8325d6f",
+    13
+   ],
+   [
+    "0x8325d7d",
+    71
+   ],
+   [
+    "0x8325dc5",
+    12
+   ],
+   [
+    "0x8325dd2",
+    34
+   ],
+   [
+    "0x8325df5",
+    3
+   ],
+   [
+    "0x8325df9",
+    34
+   ],
+   [
+    "0x8325e1c",
+    20
+   ],
+   [
+    "0x8326208",
+    14
+   ],
+   [
+    "0x8326217",
+    3
+   ],
+   [
+    "0x832621b",
+    34
+   ],
+   [
+    "0x832623e",
+    46
+   ],
+   [
+    "0x832626d",
+    5
+   ],
+   [
+    "0x8326273",
+    14
+   ],
+   [
+    "0x8326283",
+    31
+   ],
+   [
+    "0x83262a3",
+    23
+   ],
+   [
+    "0x83262bb",
+    33
+   ],
+   [
+    "0x83262dd",
+    1
+   ],
+   [
+    "0x83262df",
+    5
+   ],
+   [
+    "0x83262e5",
+    13
+   ],
+   [
+    "0x83262f3",
+    7
+   ],
+   [
+    "0x83262fb",
+    11
+   ],
+   [
+    "0x8326307",
+    3
+   ],
+   [
+    "0x832630b",
+    7
+   ],
+   [
+    "0x8326313",
+    19
+   ],
+   [
+    "0x8326327",
+    77
+   ],
+   [
+    "0x8326375",
+    1
+   ],
+   [
+    "0x8326377",
+    66
+   ],
+   [
+    "0x83263ba",
+    2
+   ],
+   [
+    "0x83263bd",
+    10
+   ],
+   [
+    "0x83263c8",
+    6
+   ],
+   [
+    "0x832641e",
+    18
+   ],
+   [
+    "0x8326431",
+    11
+   ],
+   [
+    "0x832643d",
+    11
+   ],
+   [
+    "0x8326449",
+    1
+   ],
+   [
+    "0x832644b",
+    44
+   ],
+   [
+    "0x8326478",
+    22
+   ],
+   [
+    "0x832648f",
+    10
+   ],
+   [
+    "0x832649a",
+    45
+   ],
+   [
+    "0x83264c8",
+    34
+   ],
+   [
+    "0x8326512",
+    10
+   ],
+   [
+    "0x832651d",
+    4
+   ],
+   [
+    "0x8326522",
+    2
+   ],
+   [
+    "0x8326525",
+    19
+   ],
+   [
+    "0x8326539",
+    19
+   ],
+   [
+    "0x832654d",
+    3
+   ],
+   [
+    "0x8326554",
+    6
+   ],
+   [
+    "0x832655b",
+    3
+   ],
+   [
+    "0x832655f",
+    30
+   ],
+   [
+    "0x832657e",
+    4
+   ],
+   [
+    "0x8326583",
+    15
+   ],
+   [
+    "0x8326596",
+    18
+   ],
+   [
+    "0x83265a9",
+    15
+   ],
+   [
+    "0x83265b9",
+    27
+   ],
+   [
+    "0x83276e0",
+    40
+   ],
+   [
+    "0x8327709",
+    1
+   ],
+   [
+    "0x832770b",
+    7
+   ],
+   [
+    "0x8327930",
+    43
+   ],
+   [
+    "0x832795c",
+    6
+   ],
+   [
+    "0x8327963",
+    1
+   ],
+   [
+    "0x8327965",
+    5
+   ],
+   [
+    "0x8327972",
+    17
+   ],
+   [
+    "0x8327984",
+    42
+   ],
+   [
+    "0x83279b4",
+    14
+   ],
+   [
+    "0x83279c3",
+    3
+   ],
+   [
+    "0x83279c7",
+    21
+   ],
+   [
+    "0x83279dd",
+    19
+   ],
+   [
+    "0x8327b84",
+    8
+   ],
+   [
+    "0x8327b8d",
+    33
+   ],
+   [
+    "0x8327baf",
+    6
+   ],
+   [
+    "0x8327bb6",
+    2
+   ],
+   [
+    "0x8327bc6",
+    38
+   ],
+   [
+    "0x8327bed",
+    13
+   ],
+   [
+    "0x8327c4a",
+    22
+   ],
+   [
+    "0x8327c61",
+    29
+   ],
+   [
+    "0x8327c8c",
+    20
+   ],
+   [
+    "0x8327ca1",
+    33
+   ],
+   [
+    "0x8327d50",
+    56
+   ],
+   [
+    "0x8327d89",
+    3
+   ],
+   [
+    "0x8328340",
+    30
+   ],
+   [
+    "0x832835f",
+    19
+   ],
+   [
+    "0x8328373",
+    5
+   ],
+   [
+    "0x8335c70",
+    48
+   ],
+   [
+    "0x8340a70",
+    18
+   ],
+   [
+    "0x8340a83",
+    11
+   ],
+   [
+    "0x8340a8f",
+    16
+   ],
+   [
+    "0x8340aa1",
+    5
+   ],
+   [
+    "0x8340aa7",
+    23
+   ],
+   [
+    "0x8340abf",
+    13
+   ],
+   [
+    "0x8340acd",
+    7
+   ],
+   [
+    "0x8340ad5",
+    31
+   ],
+   [
+    "0x8341e98",
+    44
+   ],
+   [
+    "0x8341ec5",
+    3
+   ],
+   [
+    "0x834a2cc",
+    4
+   ],
+   [
+    "0x834b6d0",
+    4
+   ],
+   [
+    "0x8364e20",
+    4
+   ],
+   [
+    "0x8366d04",
+    183
+   ],
+   [
+    "0x8366dbc",
+    43
+   ],
+   [
+    "0x8366de8",
+    72
+   ],
+   [
+    "0x8366e31",
+    3
+   ],
+   [
+    "0x8366e35",
+    27
+   ],
+   [
+    "0x8366e51",
+    21
+   ],
+   [
+    "0x8366e67",
+    383
+   ]
+  ],
+  "declared_spans_total": 95,
+  "declared_thunk_spans": 47,
+  "declared_cave_layout_spans": 48,
+  "ranges_outside_declared": [],
+  "confinement_pass": true
+ },
+ "leg4_thunks": {
+  "records": 47,
+  "all_targets_are_cave": true,
+  "all_span_rest_stock_identical": true,
+  "detail": {
+   "0x081cd39c": {
+    "thunk_bytes": "58f1b4bc",
+    "decoded_target": "0x8325d08",
+    "cave": "0x8325d08",
+    "target_is_cave": true,
+    "census_span": 48,
+    "span_rest_stock_identical": true
+   },
+   "0x081ceac8": {
+    "thunk_bytes": "57f143b9",
+    "decoded_target": "0x8325d52",
+    "cave": "0x8325d52",
+    "target_is_cave": true,
+    "census_span": 40,
+    "span_rest_stock_identical": true
+   },
+   "0x081ddc9c": {
+    "thunk_bytes": "48f1bfbb",
+    "decoded_target": "0x832641e",
+    "cave": "0x832641e",
+    "target_is_cave": true,
+    "census_span": 50,
+    "span_rest_stock_identical": true
+   },
+   "0x081e6128": {
+    "thunk_bytes": "40f12ab9",
+    "decoded_target": "0x8326380",
+    "cave": "0x8326380",
+    "target_is_cave": true,
+    "census_span": 50,
+    "span_rest_stock_identical": true
+   },
+   "0x081ecfe8": {
+    "thunk_bytes": "39f193ba",
+    "decoded_target": "0x8326512",
+    "cave": "0x8326512",
+    "target_is_cave": true,
+    "census_span": 42,
+    "span_rest_stock_identical": true
+   },
+   "0x081f05d4": {
+    "thunk_bytes": "76f1dcbc",
+    "decoded_target": "0x8366f90",
+    "cave": "0x8366f90",
+    "target_is_cave": true,
+    "census_span": 72,
+    "span_rest_stock_identical": true
+   },
+   "0x081f4618": {
+    "thunk_bytes": "31f140be",
+    "decoded_target": "0x832629c",
+    "cave": "0x832629c",
+    "target_is_cave": true,
+    "census_span": 46,
+    "span_rest_stock_identical": true
+   },
+   "0x081fcb3c": {
+    "thunk_bytes": "29f1d4bb",
+    "decoded_target": "0x83262e8",
+    "cave": "0x83262e8",
+    "target_is_cave": true,
+    "census_span": 52,
+    "span_rest_stock_identical": true
+   },
+   "0x08202fd0": {
+    "thunk_bytes": "23f1c0ba",
+    "decoded_target": "0x8326554",
+    "cave": "0x8326554",
+    "target_is_cave": true,
+    "census_span": 44,
+    "span_rest_stock_identical": true
+   },
+   "0x082091d8": {
+    "thunk_bytes": "19f1a3bd",
+    "decoded_target": "0x8322d22",
+    "cave": "0x8322d22",
+    "target_is_cave": true,
+    "census_span": 40,
+    "span_rest_stock_identical": true
+   },
+   "0x0820ebcc": {
+    "thunk_bytes": "17f149bc",
+    "decoded_target": "0x8326462",
+    "cave": "0x8326462",
+    "target_is_cave": true,
+    "census_span": 42,
+    "span_rest_stock_identical": true
+   },
+   "0x0820ecd4": {
+    "thunk_bytes": "15f18fb8",
+    "decoded_target": "0x8323df6",
+    "cave": "0x8323df6",
+    "target_is_cave": true,
+    "census_span": 42,
+    "span_rest_stock_identical": true
+   },
+   "0x082124a4": {
+    "thunk_bytes": "15f14cbf",
+    "decoded_target": "0x8328340",
+    "cave": "0x8328340",
+    "target_is_cave": true,
+    "census_span": 48,
+    "span_rest_stock_identical": true
+   },
+   "0x0821283c": {
+    "thunk_bytes": "15f178b8",
+    "decoded_target": "0x8327930",
+    "cave": "0x8327930",
+    "target_is_cave": true,
+    "census_span": 48,
+    "span_rest_stock_identical": true
+   },
+   "0x08217338": {
+    "thunk_bytes": "0ef130bd",
+    "decoded_target": "0x8325d9c",
+    "cave": "0x8325d9c",
+    "target_is_cave": true,
+    "census_span": 42,
+    "span_rest_stock_identical": true
+   },
+   "0x0821a27a": {
+    "thunk_bytes": "0df183bc",
+    "decoded_target": "0x8327b84",
+    "cave": "0x8327b84",
+    "target_is_cave": true,
+    "census_span": 48,
+    "span_rest_stock_identical": true
+   },
+   "0x0821d744": {
+    "thunk_bytes": "49f1d0bb",
+    "decoded_target": "0x8366ee8",
+    "cave": "0x8366ee8",
+    "target_is_cave": true,
+    "census_span": 52,
+    "span_rest_stock_identical": true
+   },
+   "0x0821e0c0": {
+    "thunk_bytes": "09f157bc",
+    "decoded_target": "0x8327972",
+    "cave": "0x8327972",
+    "target_is_cave": true,
+    "census_span": 40,
+    "span_rest_stock_identical": true
+   },
+   "0x0823f23c": {
+    "thunk_bytes": "e6f01cbd",
+    "decoded_target": "0x8325c78",
+    "cave": "0x8325c78",
+    "target_is_cave": true,
+    "census_span": 40,
+    "span_rest_stock_identical": true
+   },
+   "0x08240064": {
+    "thunk_bytes": "00f104bd",
+    "decoded_target": "0x8340a70",
+    "cave": "0x8340a70",
+    "target_is_cave": true,
+    "census_span": 42,
+    "span_rest_stock_identical": true
+   },
+   "0x08243124": {
+    "thunk_bytes": "e2f05fbe",
+    "decoded_target": "0x8325de6",
+    "cave": "0x8325de6",
+    "target_is_cave": true,
+    "census_span": 46,
+    "span_rest_stock_identical": true
+   },
+   "0x082431ae": {
+    "thunk_bytes": "e3f02bb8",
+    "decoded_target": "0x8326208",
+    "cave": "0x8326208",
+    "target_is_cave": true,
+    "census_span": 46,
+    "span_rest_stock_identical": true
+   },
+   "0x08244bec": {
+    "thunk_bytes": "22f1a6b9",
+    "decoded_target": "0x8366f3c",
+    "cave": "0x8366f3c",
+    "target_is_cave": true,
+    "census_span": 52,
+    "span_rest_stock_identical": true
+   },
+   "0x0824b828": {
+    "thunk_bytes": "1bf16cba",
+    "decoded_target": "0x8366d04",
+    "cave": "0x8366d04",
+    "target_is_cave": true,
+    "census_span": 44,
+    "span_rest_stock_identical": true
+   },
+   "0x0825644c": {
+    "thunk_bytes": "10f182bc",
+    "decoded_target": "0x8366d54",
+    "cave": "0x8366d54",
+    "target_is_cave": true,
+    "census_span": 52,
+    "span_rest_stock_identical": true
+   },
+   "0x08281f64": {
+    "thunk_bytes": "a0f097be",
+    "decoded_target": "0x8322c96",
+    "cave": "0x8322c96",
+    "target_is_cave": true,
+    "census_span": 44,
+    "span_rest_stock_identical": true
+   },
+   "0x08294340": {
+    "thunk_bytes": "92f0b1b8",
+    "decoded_target": "0x83264a6",
+    "cave": "0x83264a6",
+    "target_is_cave": true,
+    "census_span": 40,
+    "span_rest_stock_identical": true
+   },
+   "0x08298d18": {
+    "thunk_bytes": "8bf017b9",
+    "decoded_target": "0x8323f4a",
+    "cave": "0x8323f4a",
+    "target_is_cave": true,
+    "census_span": 44,
+    "span_rest_stock_identical": true
+   },
+   "0x0829b89c": {
+    "thunk_bytes": "8cf08ab8",
+    "decoded_target": "0x83279b4",
+    "cave": "0x83279b4",
+    "target_is_cave": true,
+    "census_span": 46,
+    "span_rest_stock_identical": true
+   },
+   "0x0829cfa8": {
+    "thunk_bytes": "c9f04cbf",
+    "decoded_target": "0x8366e44",
+    "cave": "0x8366e44",
+    "target_is_cave": true,
+    "census_span": 64,
+    "span_rest_stock_identical": true
+   },
+   "0x082a2608": {
+    "thunk_bytes": "c4f045bc",
+    "decoded_target": "0x8366e96",
+    "cave": "0x8366e96",
+    "target_is_cave": true,
+    "census_span": 54,
+    "span_rest_stock_identical": true
+   },
+   "0x082a56b0": {
+    "thunk_bytes": "80f040be",
+    "decoded_target": "0x8326334",
+    "cave": "0x8326334",
+    "target_is_cave": true,
+    "census_span": 48,
+    "span_rest_stock_identical": true
+   },
+   "0x082a60ea": {
+    "thunk_bytes": "7ff0e9bd",
+    "decoded_target": "0x8325cc0",
+    "cave": "0x8325cc0",
+    "target_is_cave": true,
+    "census_span": 46,
+    "span_rest_stock_identical": true
+   },
+   "0x082a7b70": {
+    "thunk_bytes": "bff018b9",
+    "decoded_target": "0x8366da4",
+    "cave": "0x8366da4",
+    "target_is_cave": true,
+    "census_span": 50,
+    "span_rest_stock_identical": true
+   },
+   "0x082abfb8": {
+    "thunk_bytes": "89f05abe",
+    "decoded_target": "0x8335c70",
+    "cave": "0x8335c70",
+    "target_is_cave": true,
+    "census_span": 44,
+    "span_rest_stock_identical": true
+   },
+   "0x082aeb40": {
+    "thunk_bytes": "61f076bc",
+    "decoded_target": "0x8310430",
+    "cave": "0x8310430",
+    "target_is_cave": true,
+    "census_span": 50,
+    "span_rest_stock_identical": true
+   },
+   "0x082b3e56": {
+    "thunk_bytes": "6ef041bf",
+    "decoded_target": "0x8322cdc",
+    "cave": "0x8322cdc",
+    "target_is_cave": true,
+    "census_span": 60,
+    "span_rest_stock_identical": true
+   },
+   "0x082b4a98": {
+    "thunk_bytes": "73f05ab9",
+    "decoded_target": "0x8327d50",
+    "cave": "0x8327d50",
+    "target_is_cave": true,
+    "census_span": 56,
+    "span_rest_stock_identical": true
+   },
+   "0x082b7c4c": {
+    "thunk_bytes": "6ff0bbbf",
+    "decoded_target": "0x8327bc6",
+    "cave": "0x8327bc6",
+    "target_is_cave": true,
+    "census_span": 42,
+    "span_rest_stock_identical": true
+   },
+   "0x082b8484": {
+    "thunk_bytes": "89f008bd",
+    "decoded_target": "0x8341e98",
+    "cave": "0x8341e98",
+    "target_is_cave": true,
+    "census_span": 42,
+    "span_rest_stock_identical": true
+   },
+   "0x082cc010": {
+    "thunk_bytes": "5bf066bb",
+    "decoded_target": "0x83276e0",
+    "cave": "0x83276e0",
+    "target_is_cave": true,
+    "census_span": 40,
+    "span_rest_stock_identical": true
+   },
+   "0x082d057c": {
+    "thunk_bytes": "96f03abc",
+    "decoded_target": "0x8366df4",
+    "cave": "0x8366df4",
+    "target_is_cave": true,
+    "census_span": 58,
+    "span_rest_stock_identical": true
+   },
+   "0x082d49f8": {
+    "thunk_bytes": "6cf05bb8",
+    "decoded_target": "0x8340ab2",
+    "cave": "0x8340ab2",
+    "target_is_cave": true,
+    "census_span": 56,
+    "span_rest_stock_identical": true
+   },
+   "0x082e8c66": {
+    "thunk_bytes": "3ef0f0bf",
+    "decoded_target": "0x8327c4a",
+    "cave": "0x8327c4a",
+    "target_is_cave": true,
+    "census_span": 40,
+    "span_rest_stock_identical": true
+   },
+   "0x0834a2cc": {
+    "thunk_bytes": "ddf7debc",
+    "decoded_target": "0x8327c8c",
+    "cave": "0x8327c8c",
+    "target_is_cave": true,
+    "census_span": 46,
+    "span_rest_stock_identical": true
+   },
+   "0x0834b6d0": {
+    "thunk_bytes": "daf761bf",
+    "decoded_target": "0x8326596",
+    "cave": "0x8326596",
+    "target_is_cave": true,
+    "census_span": 42,
+    "span_rest_stock_identical": true
+   },
+   "0x08364e20": {
+    "thunk_bytes": "c1f717ba",
+    "decoded_target": "0x8326252",
+    "cave": "0x8326252",
+    "target_is_cave": true,
+    "census_span": 56,
+    "span_rest_stock_identical": true
+   }
+  }
+ },
+ "leg5_census": {
+  "records": 47,
+  "unchanged_count": 43,
+  "changed_records": {
+   "0x081ceac8": {
+    "sites_unchanged": false,
+    "stock_sites": {
+     "0x81ceac8": [
+      "0x81d05e8",
+      "0x81d05f4"
+     ],
+     "0x81ceae6": [
+      "0x81cead8"
+     ],
+     "0x81ceaea": [
+      "0x81ceaca"
+     ]
+    },
+    "built_sites": {
+     "0x81ceac8": [
+      "0x81d05e8",
+      "0x81d05f4"
+     ],
+     "0x81ceae6": [
+      "0x81cead8"
+     ]
+    },
+    "delta_explained": [
+     {
+      "target": "0x81ceaea",
+      "site": "0x81ceaca",
+      "side": "stock-only"
+     }
+    ],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x082124a4": {
+    "sites_unchanged": false,
+    "stock_sites": {
+     "0x82124a4": [
+      "0x821250e",
+      "0x82125ec",
+      "0x8212600",
+      "0x821262c",
+      "0x8212636",
+      "0x8212662",
+      "0x821268e",
+      "0x8212696",
+      "0x8212728",
+      "0x821273c",
+      "0x8212744",
+      "0x8212750",
+      "0x8212766",
+      "0x8212770",
+      "0x82127b6",
+      "0x82127fe",
+      "0x8212842",
+      "0x8212876",
+      "0x82128c0",
+      "0x8212968",
+      "0x82129e0",
+      "0x8212f08",
+      "0x8212f44",
+      "0x8212f4e",
+      "0x8212f90",
+      "0x8212f9a"
+     ],
+     "0x82124b4": [
+      "0x82124ac"
+     ],
+     "0x82124b8": [
+      "0x82124ce"
+     ],
+     "0x82124be": [
+      "0x82124b2",
+      "0x82124d2"
+     ],
+     "0x82124c0": [
+      "0x82124ba"
+     ],
+     "0x82124ca": [
+      "0x82124c2"
+     ],
+     "0x82124d0": [
+      "0x82124c8"
+     ]
+    },
+    "built_sites": {
+     "0x82124a4": [
+      "0x821250e",
+      "0x82125ec",
+      "0x8212600",
+      "0x821262c",
+      "0x8212636",
+      "0x8212662",
+      "0x821268e",
+      "0x8212696",
+      "0x8212728",
+      "0x821273c",
+      "0x8212744",
+      "0x8212750",
+      "0x8212766",
+      "0x8212770",
+      "0x82127b6",
+      "0x82127fe",
+      "0x8212842",
+      "0x8212876",
+      "0x82128c0",
+      "0x8212968",
+      "0x82129e0",
+      "0x8212f08",
+      "0x8212f44",
+      "0x8212f4e",
+      "0x8212f90",
+      "0x8212f9a",
+      "0x832793a"
+     ],
+     "0x82124b4": [
+      "0x82124ac"
+     ],
+     "0x82124b8": [
+      "0x82124ce"
+     ],
+     "0x82124be": [
+      "0x82124b2",
+      "0x82124d2"
+     ],
+     "0x82124c0": [
+      "0x82124ba"
+     ],
+     "0x82124ca": [
+      "0x82124c2"
+     ],
+     "0x82124d0": [
+      "0x82124c8"
+     ]
+    },
+    "delta_explained": [
+     {
+      "target": "0x82124a4",
+      "site": "0x832793a",
+      "side": "built-only",
+      "explained": "relocated-port-outgoing-site"
+     }
+    ],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x082aeb40": {
+    "sites_unchanged": false,
+    "stock_sites": {
+     "0x82aeb40": [
+      "0x829c0f6",
+      "0x82a707e"
+     ],
+     "0x82aeb50": [
+      "0x82aeb5a",
+      "0x82aeb5e",
+      "0x82aeb62",
+      "0x82aeb66"
+     ],
+     "0x82aeb68": [
+      "0x82aeb42"
+     ]
+    },
+    "built_sites": {
+     "0x82aeb40": [
+      "0x829c0f6",
+      "0x82a707e"
+     ],
+     "0x82aeb50": [
+      "0x82aeb5a",
+      "0x82aeb5e",
+      "0x82aeb62",
+      "0x82aeb66"
+     ]
+    },
+    "delta_explained": [
+     {
+      "target": "0x82aeb68",
+      "site": "0x82aeb42",
+      "side": "stock-only"
+     }
+    ],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x082b4a98": {
+    "sites_unchanged": false,
+    "stock_sites": {
+     "0x82b4a98": [
+      "0x82a2624",
+      "0x82b503a",
+      "0x82b53f4"
+     ],
+     "0x82b4ace": [
+      "0x82b4aa8"
+     ]
+    },
+    "built_sites": {
+     "0x82b4a98": [
+      "0x82a2624",
+      "0x82b503a",
+      "0x82b53f4",
+      "0x8366ec0"
+     ],
+     "0x82b4ace": [
+      "0x82b4aa8"
+     ]
+    },
+    "delta_explained": [
+     {
+      "target": "0x82b4a98",
+      "site": "0x8366ec0",
+      "side": "built-only",
+      "explained": "relocated-port-outgoing-site"
+     }
+    ],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   }
+  },
+  "any_unexplained": {},
+  "any_thunk_window_interior": {},
+  "detail": {
+   "0x081cd39c": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x81cd39c": [
+      "0x81ccfb0"
+     ],
+     "0x81cd3b6": [
+      "0x81cd3ba"
+     ]
+    },
+    "built_sites": {
+     "0x81cd39c": [
+      "0x81ccfb0"
+     ],
+     "0x81cd3b6": [
+      "0x81cd3ba"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x081ceac8": {
+    "sites_unchanged": false,
+    "stock_sites": {
+     "0x81ceac8": [
+      "0x81d05e8",
+      "0x81d05f4"
+     ],
+     "0x81ceae6": [
+      "0x81cead8"
+     ],
+     "0x81ceaea": [
+      "0x81ceaca"
+     ]
+    },
+    "built_sites": {
+     "0x81ceac8": [
+      "0x81d05e8",
+      "0x81d05f4"
+     ],
+     "0x81ceae6": [
+      "0x81cead8"
+     ]
+    },
+    "delta_explained": [
+     {
+      "target": "0x81ceaea",
+      "site": "0x81ceaca",
+      "side": "stock-only"
+     }
+    ],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x081ddc9c": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x81ddc9c": [
+      "0x822c456",
+      "0x824192c"
+     ],
+     "0x81ddcc4": [
+      "0x81ddccc"
+     ],
+     "0x81ddcc8": [
+      "0x81ddca4",
+      "0x81ddca6"
+     ]
+    },
+    "built_sites": {
+     "0x81ddc9c": [
+      "0x822c456",
+      "0x824192c"
+     ],
+     "0x81ddcc4": [
+      "0x81ddccc"
+     ],
+     "0x81ddcc8": [
+      "0x81ddca4",
+      "0x81ddca6"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x081e6128": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x81e6128": [
+      "0x81e6f16",
+      "0x81e6f5c",
+      "0x81e6fa0",
+      "0x81e705a",
+      "0x81e7388",
+      "0x81e7490",
+      "0x81e74b6",
+      "0x81e759e",
+      "0x81e75ec",
+      "0x81e760a",
+      "0x81e7632",
+      "0x81e76a4",
+      "0x81e7766",
+      "0x81e77e6",
+      "0x81e784c",
+      "0x81e79dc",
+      "0x81e7cee",
+      "0x81e7d3e",
+      "0x81e91f6",
+      "0x81e9264",
+      "0x81e9280",
+      "0x81e92f8"
+     ],
+     "0x81e6158": [
+      "0x81e6130",
+      "0x81e613c"
+     ]
+    },
+    "built_sites": {
+     "0x81e6128": [
+      "0x81e6f16",
+      "0x81e6f5c",
+      "0x81e6fa0",
+      "0x81e705a",
+      "0x81e7388",
+      "0x81e7490",
+      "0x81e74b6",
+      "0x81e759e",
+      "0x81e75ec",
+      "0x81e760a",
+      "0x81e7632",
+      "0x81e76a4",
+      "0x81e7766",
+      "0x81e77e6",
+      "0x81e784c",
+      "0x81e79dc",
+      "0x81e7cee",
+      "0x81e7d3e",
+      "0x81e91f6",
+      "0x81e9264",
+      "0x81e9280",
+      "0x81e92f8"
+     ],
+     "0x81e6158": [
+      "0x81e6130",
+      "0x81e613c"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x081ecfe8": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x81ecfe8": [
+      "0x81ef986",
+      "0x81f6268"
+     ],
+     "0x81ed002": [
+      "0x81ed008",
+      "0x81ed00c"
+     ],
+     "0x81ed004": [
+      "0x81ed010"
+     ],
+     "0x81ed006": [
+      "0x81ecff2"
+     ],
+     "0x81ed00a": [
+      "0x81ecff8"
+     ],
+     "0x81ed00e": [
+      "0x81ecfec",
+      "0x81ecfee",
+      "0x81ecff0"
+     ]
+    },
+    "built_sites": {
+     "0x81ecfe8": [
+      "0x81ef986",
+      "0x81f6268"
+     ],
+     "0x81ed002": [
+      "0x81ed008",
+      "0x81ed00c"
+     ],
+     "0x81ed004": [
+      "0x81ed010"
+     ],
+     "0x81ed006": [
+      "0x81ecff2"
+     ],
+     "0x81ed00a": [
+      "0x81ecff8"
+     ],
+     "0x81ed00e": [
+      "0x81ecfec",
+      "0x81ecfee",
+      "0x81ecff0"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x081f05d4": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x81f05d4": [
+      "0x81f06ca",
+      "0x81f0740",
+      "0x81f0802"
+     ],
+     "0x81f0610": [
+      "0x81f0608",
+      "0x81f061a"
+     ],
+     "0x81f0618": [
+      "0x81f05f2"
+     ]
+    },
+    "built_sites": {
+     "0x81f05d4": [
+      "0x81f06ca",
+      "0x81f0740",
+      "0x81f0802"
+     ],
+     "0x81f0610": [
+      "0x81f0608",
+      "0x81f061a"
+     ],
+     "0x81f0618": [
+      "0x81f05f2"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x081f4618": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x81f4618": [
+      "0x81f077e",
+      "0x81f07f6",
+      "0x81f0b16",
+      "0x81f0ca4",
+      "0x81f0d0e",
+      "0x81f156a",
+      "0x81f15f8",
+      "0x81f166a",
+      "0x81f16cc"
+     ],
+     "0x81f463e": [
+      "0x81f4636",
+      "0x81f4644"
+     ],
+     "0x81f4642": [
+      "0x81f4626"
+     ]
+    },
+    "built_sites": {
+     "0x81f4618": [
+      "0x81f077e",
+      "0x81f07f6",
+      "0x81f0b16",
+      "0x81f0ca4",
+      "0x81f0d0e",
+      "0x81f156a",
+      "0x81f15f8",
+      "0x81f166a",
+      "0x81f16cc"
+     ],
+     "0x81f463e": [
+      "0x81f4636",
+      "0x81f4644"
+     ],
+     "0x81f4642": [
+      "0x81f4626"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x081fcb3c": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x81fcb3c": [
+      "0x81fcc8c",
+      "0x81fce5e",
+      "0x81fcff2"
+     ],
+     "0x81fcb46": [
+      "0x81fcb62"
+     ],
+     "0x81fcb4c": [
+      "0x81fcb48"
+     ],
+     "0x81fcb60": [
+      "0x81fcb52",
+      "0x81fcb5a",
+      "0x81fcb6e"
+     ],
+     "0x81fcb64": [
+      "0x81fcb5c"
+     ]
+    },
+    "built_sites": {
+     "0x81fcb3c": [
+      "0x81fcc8c",
+      "0x81fce5e",
+      "0x81fcff2"
+     ],
+     "0x81fcb46": [
+      "0x81fcb62"
+     ],
+     "0x81fcb4c": [
+      "0x81fcb48"
+     ],
+     "0x81fcb60": [
+      "0x81fcb52",
+      "0x81fcb5a",
+      "0x81fcb6e"
+     ],
+     "0x81fcb64": [
+      "0x81fcb5c"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x08202fd0": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x8202fd0": [
+      "0x820375a",
+      "0x82039f2",
+      "0x8203a14",
+      "0x8203af4",
+      "0x8203b1c",
+      "0x8203b3e",
+      "0x8203bba",
+      "0x8203bda",
+      "0x8203c30",
+      "0x8203cb8",
+      "0x8203d50",
+      "0x8203d6e"
+     ],
+     "0x8202ff4": [
+      "0x8202ffa"
+     ],
+     "0x8202ff8": [
+      "0x8202fe8"
+     ]
+    },
+    "built_sites": {
+     "0x8202fd0": [
+      "0x820375a",
+      "0x82039f2",
+      "0x8203a14",
+      "0x8203af4",
+      "0x8203b1c",
+      "0x8203b3e",
+      "0x8203bba",
+      "0x8203bda",
+      "0x8203c30",
+      "0x8203cb8",
+      "0x8203d50",
+      "0x8203d6e"
+     ],
+     "0x8202ff4": [
+      "0x8202ffa"
+     ],
+     "0x8202ff8": [
+      "0x8202fe8"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x082091d8": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x82091d8": [
+      "0x8310174"
+     ],
+     "0x82091d9": [
+      "0x8310174"
+     ],
+     "0x82091fc": [
+      "0x82091f4"
+     ]
+    },
+    "built_sites": {
+     "0x82091d8": [
+      "0x8310174"
+     ],
+     "0x82091d9": [
+      "0x8310174"
+     ],
+     "0x82091fc": [
+      "0x82091f4"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x0820ebcc": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x820ebcc": [
+      "0x8211090"
+     ],
+     "0x820ebe0": [
+      "0x820ebd2"
+     ],
+     "0x820ebf4": [
+      "0x820ebe4"
+     ]
+    },
+    "built_sites": {
+     "0x820ebcc": [
+      "0x8211090"
+     ],
+     "0x820ebe0": [
+      "0x820ebd2"
+     ],
+     "0x820ebf4": [
+      "0x820ebe4"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x0820ecd4": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x820ecd4": [
+      "0x8210fae",
+      "0x8214a00"
+     ],
+     "0x820ecea": [
+      "0x820ecda"
+     ]
+    },
+    "built_sites": {
+     "0x820ecd4": [
+      "0x8210fae",
+      "0x8214a00"
+     ],
+     "0x820ecea": [
+      "0x820ecda"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x082124a4": {
+    "sites_unchanged": false,
+    "stock_sites": {
+     "0x82124a4": [
+      "0x821250e",
+      "0x82125ec",
+      "0x8212600",
+      "0x821262c",
+      "0x8212636",
+      "0x8212662",
+      "0x821268e",
+      "0x8212696",
+      "0x8212728",
+      "0x821273c",
+      "0x8212744",
+      "0x8212750",
+      "0x8212766",
+      "0x8212770",
+      "0x82127b6",
+      "0x82127fe",
+      "0x8212842",
+      "0x8212876",
+      "0x82128c0",
+      "0x8212968",
+      "0x82129e0",
+      "0x8212f08",
+      "0x8212f44",
+      "0x8212f4e",
+      "0x8212f90",
+      "0x8212f9a"
+     ],
+     "0x82124b4": [
+      "0x82124ac"
+     ],
+     "0x82124b8": [
+      "0x82124ce"
+     ],
+     "0x82124be": [
+      "0x82124b2",
+      "0x82124d2"
+     ],
+     "0x82124c0": [
+      "0x82124ba"
+     ],
+     "0x82124ca": [
+      "0x82124c2"
+     ],
+     "0x82124d0": [
+      "0x82124c8"
+     ]
+    },
+    "built_sites": {
+     "0x82124a4": [
+      "0x821250e",
+      "0x82125ec",
+      "0x8212600",
+      "0x821262c",
+      "0x8212636",
+      "0x8212662",
+      "0x821268e",
+      "0x8212696",
+      "0x8212728",
+      "0x821273c",
+      "0x8212744",
+      "0x8212750",
+      "0x8212766",
+      "0x8212770",
+      "0x82127b6",
+      "0x82127fe",
+      "0x8212842",
+      "0x8212876",
+      "0x82128c0",
+      "0x8212968",
+      "0x82129e0",
+      "0x8212f08",
+      "0x8212f44",
+      "0x8212f4e",
+      "0x8212f90",
+      "0x8212f9a",
+      "0x832793a"
+     ],
+     "0x82124b4": [
+      "0x82124ac"
+     ],
+     "0x82124b8": [
+      "0x82124ce"
+     ],
+     "0x82124be": [
+      "0x82124b2",
+      "0x82124d2"
+     ],
+     "0x82124c0": [
+      "0x82124ba"
+     ],
+     "0x82124ca": [
+      "0x82124c2"
+     ],
+     "0x82124d0": [
+      "0x82124c8"
+     ]
+    },
+    "delta_explained": [
+     {
+      "target": "0x82124a4",
+      "site": "0x832793a",
+      "side": "built-only",
+      "explained": "relocated-port-outgoing-site"
+     }
+    ],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x0821283c": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x821283c": [
+      "0x82113d6"
+     ],
+     "0x821286a": [
+      "0x8212846",
+      "0x821284c",
+      "0x8212852"
+     ]
+    },
+    "built_sites": {
+     "0x821283c": [
+      "0x82113d6"
+     ],
+     "0x821286a": [
+      "0x8212846",
+      "0x821284c",
+      "0x8212852"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x08217338": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x8217338": [
+      "0x82175e4",
+      "0x8217618"
+     ],
+     "0x821733e": [
+      "0x8217360"
+     ],
+     "0x8217344": [
+      "0x821735c"
+     ],
+     "0x8217354": [
+      "0x8217340"
+     ]
+    },
+    "built_sites": {
+     "0x8217338": [
+      "0x82175e4",
+      "0x8217618"
+     ],
+     "0x821733e": [
+      "0x8217360"
+     ],
+     "0x8217344": [
+      "0x821735c"
+     ],
+     "0x8217354": [
+      "0x8217340"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x0821a27a": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x821a27a": [
+      "0x821ab2a",
+      "0x821ab96",
+      "0x821ac04",
+      "0x821ac7c",
+      "0x821ac86",
+      "0x821ad28",
+      "0x821adcc",
+      "0x821add6",
+      "0x821afa6",
+      "0x821b04e",
+      "0x821bd74",
+      "0x821bde2",
+      "0x821be7e",
+      "0x821bebe"
+     ],
+     "0x821a280": [
+      "0x821a2a8"
+     ],
+     "0x821a288": [
+      "0x821a282"
+     ],
+     "0x821a28e": [
+      "0x821a29a",
+      "0x821a2a4"
+     ],
+     "0x821a294": [
+      "0x821a286"
+     ],
+     "0x821a296": [
+      "0x821a28c"
+     ]
+    },
+    "built_sites": {
+     "0x821a27a": [
+      "0x821ab2a",
+      "0x821ab96",
+      "0x821ac04",
+      "0x821ac7c",
+      "0x821ac86",
+      "0x821ad28",
+      "0x821adcc",
+      "0x821add6",
+      "0x821afa6",
+      "0x821b04e",
+      "0x821bd74",
+      "0x821bde2",
+      "0x821be7e",
+      "0x821bebe"
+     ],
+     "0x821a280": [
+      "0x821a2a8"
+     ],
+     "0x821a288": [
+      "0x821a282"
+     ],
+     "0x821a28e": [
+      "0x821a29a",
+      "0x821a2a4"
+     ],
+     "0x821a294": [
+      "0x821a286"
+     ],
+     "0x821a296": [
+      "0x821a28c"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x0821d744": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x821d744": [
+      "0x830a698"
+     ],
+     "0x821d745": [
+      "0x830a698"
+     ],
+     "0x821d75a": [
+      "0x821d750"
+     ],
+     "0x821d762": [
+      "0x821d776"
+     ],
+     "0x821d774": [
+      "0x821d758"
+     ]
+    },
+    "built_sites": {
+     "0x821d744": [
+      "0x830a698"
+     ],
+     "0x821d745": [
+      "0x830a698"
+     ],
+     "0x821d75a": [
+      "0x821d750"
+     ],
+     "0x821d762": [
+      "0x821d776"
+     ],
+     "0x821d774": [
+      "0x821d758"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x0821e0c0": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x821e0c0": [
+      "0x821e53c",
+      "0x821e54e"
+     ]
+    },
+    "built_sites": {
+     "0x821e0c0": [
+      "0x821e53c",
+      "0x821e54e"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x0823f23c": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x823f23c": [
+      "0x823f34e"
+     ],
+     "0x823f24e": [
+      "0x823f262"
+     ],
+     "0x823f258": [
+      "0x823f252"
+     ]
+    },
+    "built_sites": {
+     "0x823f23c": [
+      "0x823f34e"
+     ],
+     "0x823f24e": [
+      "0x823f262"
+     ],
+     "0x823f258": [
+      "0x823f252"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x08240064": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x8240064": [
+      "0x823fc72"
+     ],
+     "0x824008a": [
+      "0x824006e"
+     ]
+    },
+    "built_sites": {
+     "0x8240064": [
+      "0x823fc72"
+     ],
+     "0x824008a": [
+      "0x824006e"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x08243124": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x8243124": [
+      "0x8242c88",
+      "0x8242cbc",
+      "0x8242e30"
+     ],
+     "0x824314e": [
+      "0x8243134"
+     ]
+    },
+    "built_sites": {
+     "0x8243124": [
+      "0x8242c88",
+      "0x8242cbc",
+      "0x8242e30"
+     ],
+     "0x824314e": [
+      "0x8243134"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x082431ae": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x82431ae": [
+      "0x8242dec"
+     ],
+     "0x82431d8": [
+      "0x82431be"
+     ]
+    },
+    "built_sites": {
+     "0x82431ae": [
+      "0x8242dec"
+     ],
+     "0x82431d8": [
+      "0x82431be"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x08244bec": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x8244bec": [
+      "0x8245600",
+      "0x824564a",
+      "0x8245916",
+      "0x8245f16",
+      "0x8245f2a"
+     ]
+    },
+    "built_sites": {
+     "0x8244bec": [
+      "0x8245600",
+      "0x824564a",
+      "0x8245916",
+      "0x8245f16",
+      "0x8245f2a"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x0824b828": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x824b828": [
+      "0x824bb48",
+      "0x824c690"
+     ]
+    },
+    "built_sites": {
+     "0x824b828": [
+      "0x824bb48",
+      "0x824c690"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x0825644c": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x825644c": [
+      "0x82567f0"
+     ],
+     "0x8256464": [
+      "0x8256454"
+     ]
+    },
+    "built_sites": {
+     "0x825644c": [
+      "0x82567f0"
+     ],
+     "0x8256464": [
+      "0x8256454"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x08281f64": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x8281f64": [
+      "0x8281fc2"
+     ]
+    },
+    "built_sites": {
+     "0x8281f64": [
+      "0x8281fc2"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x08294340": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x8294340": [
+      "0x81e9a5e",
+      "0x81e9d24"
+     ]
+    },
+    "built_sites": {
+     "0x8294340": [
+      "0x81e9a5e",
+      "0x81e9d24"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x08298d18": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x8298d18": [
+      "0x82ddde8"
+     ],
+     "0x8298d28": [
+      "0x8298d2c"
+     ]
+    },
+    "built_sites": {
+     "0x8298d18": [
+      "0x82ddde8"
+     ],
+     "0x8298d28": [
+      "0x8298d2c"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x0829b89c": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x829b89c": [
+      "0x82a657a"
+     ],
+     "0x829b8c8": [
+      "0x829b8ac"
+     ]
+    },
+    "built_sites": {
+     "0x829b89c": [
+      "0x82a657a"
+     ],
+     "0x829b8c8": [
+      "0x829b8ac"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x0829cfa8": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x829cfa8": [
+      "0x82a9ac0"
+     ],
+     "0x829cfe4": [
+      "0x829cfbc"
+     ]
+    },
+    "built_sites": {
+     "0x829cfa8": [
+      "0x82a9ac0"
+     ],
+     "0x829cfe4": [
+      "0x829cfbc"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x082a2608": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x82a2608": [
+      "0x82a281a"
+     ],
+     "0x82a2632": [
+      "0x82a263c"
+     ],
+     "0x82a263a": [
+      "0x82a262a"
+     ]
+    },
+    "built_sites": {
+     "0x82a2608": [
+      "0x82a281a"
+     ],
+     "0x82a2632": [
+      "0x82a263c"
+     ],
+     "0x82a263a": [
+      "0x82a262a"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x082a56b0": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x82a56b0": [
+      "0x832f2e0"
+     ],
+     "0x82a56b1": [
+      "0x832f2e0"
+     ],
+     "0x82a56da": [
+      "0x82a56de"
+     ],
+     "0x82a56dc": [
+      "0x82a56c0"
+     ]
+    },
+    "built_sites": {
+     "0x82a56b0": [
+      "0x832f2e0"
+     ],
+     "0x82a56b1": [
+      "0x832f2e0"
+     ],
+     "0x82a56da": [
+      "0x82a56de"
+     ],
+     "0x82a56dc": [
+      "0x82a56c0"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x082a60ea": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x82a60ea": [
+      "0x832f39c"
+     ],
+     "0x82a60eb": [
+      "0x832f39c"
+     ],
+     "0x82a6112": [
+      "0x82a6116"
+     ],
+     "0x82a6114": [
+      "0x82a60fa"
+     ]
+    },
+    "built_sites": {
+     "0x82a60ea": [
+      "0x832f39c"
+     ],
+     "0x82a60eb": [
+      "0x832f39c"
+     ],
+     "0x82a6112": [
+      "0x82a6116"
+     ],
+     "0x82a6114": [
+      "0x82a60fa"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x082a7b70": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x82a7b70": [
+      "0x832f568"
+     ],
+     "0x82a7b71": [
+      "0x832f568"
+     ],
+     "0x82a7b9c": [
+      "0x82a7ba0"
+     ],
+     "0x82a7b9e": [
+      "0x82a7b80"
+     ]
+    },
+    "built_sites": {
+     "0x82a7b70": [
+      "0x832f568"
+     ],
+     "0x82a7b71": [
+      "0x832f568"
+     ],
+     "0x82a7b9c": [
+      "0x82a7ba0"
+     ],
+     "0x82a7b9e": [
+      "0x82a7b80"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x082abfb8": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x82abfb8": [
+      "0x82b2482",
+      "0x82b29ba"
+     ],
+     "0x82abfe2": [
+      "0x82abfc8"
+     ]
+    },
+    "built_sites": {
+     "0x82abfb8": [
+      "0x82b2482",
+      "0x82b29ba"
+     ],
+     "0x82abfe2": [
+      "0x82abfc8"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x082aeb40": {
+    "sites_unchanged": false,
+    "stock_sites": {
+     "0x82aeb40": [
+      "0x829c0f6",
+      "0x82a707e"
+     ],
+     "0x82aeb50": [
+      "0x82aeb5a",
+      "0x82aeb5e",
+      "0x82aeb62",
+      "0x82aeb66"
+     ],
+     "0x82aeb68": [
+      "0x82aeb42"
+     ]
+    },
+    "built_sites": {
+     "0x82aeb40": [
+      "0x829c0f6",
+      "0x82a707e"
+     ],
+     "0x82aeb50": [
+      "0x82aeb5a",
+      "0x82aeb5e",
+      "0x82aeb62",
+      "0x82aeb66"
+     ]
+    },
+    "delta_explained": [
+     {
+      "target": "0x82aeb68",
+      "site": "0x82aeb42",
+      "side": "stock-only"
+     }
+    ],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x082b3e56": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x82b3e56": [
+      "0x82b41e4"
+     ]
+    },
+    "built_sites": {
+     "0x82b3e56": [
+      "0x82b41e4"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x082b4a98": {
+    "sites_unchanged": false,
+    "stock_sites": {
+     "0x82b4a98": [
+      "0x82a2624",
+      "0x82b503a",
+      "0x82b53f4"
+     ],
+     "0x82b4ace": [
+      "0x82b4aa8"
+     ]
+    },
+    "built_sites": {
+     "0x82b4a98": [
+      "0x82a2624",
+      "0x82b503a",
+      "0x82b53f4",
+      "0x8366ec0"
+     ],
+     "0x82b4ace": [
+      "0x82b4aa8"
+     ]
+    },
+    "delta_explained": [
+     {
+      "target": "0x82b4a98",
+      "site": "0x8366ec0",
+      "side": "built-only",
+      "explained": "relocated-port-outgoing-site"
+     }
+    ],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x082b7c4c": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x82b7c4c": [
+      "0x82b7e06",
+      "0x82b8246"
+     ],
+     "0x82b7c6e": [
+      "0x82b7c74"
+     ],
+     "0x82b7c72": [
+      "0x82b7c6a"
+     ]
+    },
+    "built_sites": {
+     "0x82b7c4c": [
+      "0x82b7e06",
+      "0x82b8246"
+     ],
+     "0x82b7c6e": [
+      "0x82b7c74"
+     ],
+     "0x82b7c72": [
+      "0x82b7c6a"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x082b8484": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x82b8484": [
+      "0x82b8844",
+      "0x82b894a"
+     ],
+     "0x82b84ac": [
+      "0x82b8494"
+     ]
+    },
+    "built_sites": {
+     "0x82b8484": [
+      "0x82b8844",
+      "0x82b894a"
+     ],
+     "0x82b84ac": [
+      "0x82b8494"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x082cc010": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x82cc010": [
+      "0x82cc118",
+      "0x82cc2b4",
+      "0x82d0684"
+     ],
+     "0x82cc011": [
+      "0x82cc118",
+      "0x82cc2b4",
+      "0x82d0684"
+     ],
+     "0x82cc036": [
+      "0x82cc016"
+     ]
+    },
+    "built_sites": {
+     "0x82cc010": [
+      "0x82cc118",
+      "0x82cc2b4",
+      "0x82d0684"
+     ],
+     "0x82cc011": [
+      "0x82cc118",
+      "0x82cc2b4",
+      "0x82d0684"
+     ],
+     "0x82cc036": [
+      "0x82cc016"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x082d057c": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x82d057c": [
+      "0x82b794a"
+     ],
+     "0x82d05b0": [
+      "0x82d05b4"
+     ],
+     "0x82d05b2": [
+      "0x82d0586"
+     ]
+    },
+    "built_sites": {
+     "0x82d057c": [
+      "0x82b794a"
+     ],
+     "0x82d05b0": [
+      "0x82d05b4"
+     ],
+     "0x82d05b2": [
+      "0x82d0586"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x082d49f8": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x82d49f8": [
+      "0x82adafe",
+      "0x82adb88",
+      "0x82c236a",
+      "0x82c288e"
+     ]
+    },
+    "built_sites": {
+     "0x82d49f8": [
+      "0x82adafe",
+      "0x82adb88",
+      "0x82c236a",
+      "0x82c288e"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x082e8c66": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x82e8c66": [
+      "0x82e914c",
+      "0x82e91f0"
+     ],
+     "0x82e8c74": [
+      "0x82e8c8c"
+     ],
+     "0x82e8c7a": [
+      "0x82e8c76"
+     ]
+    },
+    "built_sites": {
+     "0x82e8c66": [
+      "0x82e914c",
+      "0x82e91f0"
+     ],
+     "0x82e8c74": [
+      "0x82e8c8c"
+     ],
+     "0x82e8c7a": [
+      "0x82e8c76"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x0834a2cc": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x834a2cc": [
+      "0x834a32e",
+      "0x834a402",
+      "0x834a7c8"
+     ],
+     "0x834a2e6": [
+      "0x834a2f8"
+     ],
+     "0x834a2e8": [
+      "0x834a2e0"
+     ]
+    },
+    "built_sites": {
+     "0x834a2cc": [
+      "0x834a32e",
+      "0x834a402",
+      "0x834a7c8"
+     ],
+     "0x834a2e6": [
+      "0x834a2f8"
+     ],
+     "0x834a2e8": [
+      "0x834a2e0"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x0834b6d0": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x834b6d0": [
+      "0x834c104",
+      "0x834c97e",
+      "0x834cb54",
+      "0x834ccca",
+      "0x834d02e",
+      "0x834d208"
+     ]
+    },
+    "built_sites": {
+     "0x834b6d0": [
+      "0x834c104",
+      "0x834c97e",
+      "0x834cb54",
+      "0x834ccca",
+      "0x834d02e",
+      "0x834d208"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   },
+   "0x08364e20": {
+    "sites_unchanged": true,
+    "stock_sites": {
+     "0x8364e20": [
+      "0x835f58e",
+      "0x83620f6",
+      "0x83658ba",
+      "0x8365962"
+     ],
+     "0x8364e54": [
+      "0x8364e2e"
+     ]
+    },
+    "built_sites": {
+     "0x8364e20": [
+      "0x835f58e",
+      "0x83620f6",
+      "0x83658ba",
+      "0x8365962"
+     ],
+     "0x8364e54": [
+      "0x8364e2e"
+     ]
+    },
+    "delta_explained": [],
+    "delta_unexplained": [],
+    "targets_inside_thunk_window": []
+   }
+  }
+ },
+ "leg6_tier2_segment": {
+  "probe_len": 1691780,
+  "off_len": 1691648,
+  "len_delta": 132,
+  "probe_sha256_mine": "3edd5143f152108b5ef356acbe6d4e0e28fbe67d58e7e652b6ed214969c9da01",
+  "diff_ranges_vs_off_common": [
+   [
+    "0x82a13e4",
+    4
+   ]
+  ],
+  "diff_bytes_common": 4,
+  "thunk_bytes": "c5f00cbe",
+  "thunk_decoded_target": "0x8367000",
+  "thunk_target_is_cave": true,
+  "span_rest_stock_identical": true,
+  "extension_len": 132,
+  "extension_equals_layout_block": null,
+  "layout": [
+   [
+    ".text.lookup_with_fallbacks__082a13e4",
+    "0x8367000",
+    120
+   ],
+   [
+    ".rodata..Lanon.b7b75b2a18767ab24f0eae7c43598103.0",
+    "0x8367078",
+    12
+   ]
+  ],
+  "cave_span": 132,
+  "extension_hex": "f0b503af2de9000f81b080460088924608eb000616f8030c334669f749fd47f2780b814600f52c740025c0f6360b00bf5bf805002146524633466bf7cfff38b904350c2df4d140462146524633460ce099f82e302bb148460021424669f798fe05e04046214652460023a2f771f8002001b0bde8000ff0bd210000001700000031000000",
+  "extension_all_ff": false
+ }
+}

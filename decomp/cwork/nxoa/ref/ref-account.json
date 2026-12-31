@@ -1,0 +1,6012 @@
+{
+ "task": "NXOA-REF legs 1-3",
+ "population": 48,
+ "stock_segment_sha256": "cc95be57057c00970c665756c29eb94c9d071a2f4734bdf1f289ededecb10f20",
+ "cand_tier1_sha256": "92913ae7cdb8adf151ab69e496891aff4bb6c85abd32e0194d8250181e3b87d3",
+ "cand_tier2_common_sha256": "e586165c75e04e50a9452185a4e22ee74a37d273bdc5c0d25be10fe65760c3d9",
+ "rows": [
+  {
+   "entry": "0x082aeb40",
+   "cave": "0x08310430",
+   "tier": 1,
+   "span": 50,
+   "text_len": 36,
+   "baseline_comparable": 80,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x0829c0f6",
+     "0x082a707e"
+    ],
+    "entry_sites_oa": [
+     "0x0829c0f6",
+     "0x082a707e"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 5,
+    "my_bare_count": 5,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x082aeb40",
+     "0x082aeb72"
+    ],
+    "targets": {
+     "0x082aeb40": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x0829c0f6",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x082a707e",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x082aeb50": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082aeb5a",
+        "kind": "branch",
+        "outside": false
+       },
+       {
+        "site": "0x082aeb5e",
+        "kind": "branch",
+        "outside": false
+       },
+       {
+        "site": "0x082aeb62",
+        "kind": "branch",
+        "outside": false
+       },
+       {
+        "site": "0x082aeb66",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x082aeb68": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082aeb42",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08310430",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x0829c0f6",
+     "0x082a707e"
+    ],
+    "entry_sites_candidate": [
+     "0x0829c0f6",
+     "0x082a707e"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [
+     {
+      "site": "0x082aeb6e",
+      "target": "0x08267dd4",
+      "text": "b.w #0x8267dd4",
+      "pop_plus_branch": false,
+      "port_class": "return-substituted",
+      "port_bl_to_target": false
+     }
+    ],
+    "stock_return_exits": [
+     "0x082aeb56"
+    ],
+    "stock_calls": [],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08310452"
+    ],
+    "port_calls": [],
+    "conviction": true
+   }
+  },
+  {
+   "entry": "0x082abfb8",
+   "cave": "0x08335c70",
+   "tier": 1,
+   "span": 44,
+   "text_len": 48,
+   "baseline_comparable": 35,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x082b2482",
+     "0x082b29ba"
+    ],
+    "entry_sites_oa": [
+     "0x082b2482",
+     "0x082b29ba"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 1,
+    "my_bare_count": 1,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x082abfb8",
+     "0x082abfe4"
+    ],
+    "targets": {
+     "0x082abfb8": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x082b2482",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x082b29ba",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x082abfe2": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082abfc8",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08335c70",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x082b2482",
+     "0x082b29ba"
+    ],
+    "entry_sites_candidate": [
+     "0x082b2482",
+     "0x082b29ba"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x082abfe2"
+    ],
+    "stock_calls": [
+     "0x08309bb0"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08335c9e"
+    ],
+    "port_calls": [
+     "0x08309bb0"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x082b8484",
+   "cave": "0x08341e98",
+   "tier": 1,
+   "span": 42,
+   "text_len": 48,
+   "baseline_comparable": 29,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x082b8844",
+     "0x082b894a"
+    ],
+    "entry_sites_oa": [
+     "0x082b8844",
+     "0x082b894a"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 1,
+    "my_bare_count": 1,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x082b8484",
+     "0x082b84ae"
+    ],
+    "targets": {
+     "0x082b8484": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x082b8844",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x082b894a",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x082b84ac": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082b8494",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08341e98",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x082b8844",
+     "0x082b894a"
+    ],
+    "entry_sites_candidate": [
+     "0x082b8844",
+     "0x082b894a"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x082b84ac"
+    ],
+    "stock_calls": [
+     "0x082abc2c",
+     "0x082abf16"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08341ec2",
+     "0x08341ec6"
+    ],
+    "port_calls": [
+     "0x082abc2c",
+     "0x082abf16"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x082cc010",
+   "cave": "0x083276e0",
+   "tier": 1,
+   "span": 40,
+   "text_len": 50,
+   "baseline_comparable": 22,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x082cc118",
+     "0x082cc2b4",
+     "0x082d0684"
+    ],
+    "entry_sites_oa": [
+     "0x082cc118",
+     "0x082cc2b4",
+     "0x082d0684"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 1,
+    "my_bare_count": 1,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x082cc010",
+     "0x082cc038"
+    ],
+    "targets": {
+     "0x082cc010": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x082cc118",
+        "kind": "word",
+        "outside": true
+       },
+       {
+        "site": "0x082cc2b4",
+        "kind": "word",
+        "outside": true
+       },
+       {
+        "site": "0x082d0684",
+        "kind": "word",
+        "outside": true
+       }
+      ]
+     },
+     "0x082cc036": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082cc016",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x083276e0",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x082cc118",
+     "0x082cc2b4",
+     "0x082d0684"
+    ],
+    "entry_sites_candidate": [
+     "0x082cc118",
+     "0x082cc2b4",
+     "0x082d0684"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x082cc036"
+    ],
+    "stock_calls": [],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08327710"
+    ],
+    "port_calls": [],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x0821a27a",
+   "cave": "0x08327b84",
+   "tier": 1,
+   "span": 48,
+   "text_len": 52,
+   "baseline_comparable": 28,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x0821ab2a",
+     "0x0821ab96",
+     "0x0821ac04",
+     "0x0821ac7c",
+     "0x0821ac86",
+     "0x0821ad28",
+     "0x0821adcc",
+     "0x0821add6",
+     "0x0821afa6",
+     "0x0821b04e",
+     "0x0821bd74",
+     "0x0821bde2",
+     "0x0821be7e",
+     "0x0821bebe"
+    ],
+    "entry_sites_oa": [
+     "0x0821ab2a",
+     "0x0821ab96",
+     "0x0821ac04",
+     "0x0821ac7c",
+     "0x0821ac86",
+     "0x0821ad28",
+     "0x0821adcc",
+     "0x0821add6",
+     "0x0821afa6",
+     "0x0821b04e",
+     "0x0821bd74",
+     "0x0821bde2",
+     "0x0821be7e",
+     "0x0821bebe"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 6,
+    "my_bare_count": 6,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x0821a27a",
+     "0x0821a2aa"
+    ],
+    "targets": {
+     "0x0821a27a": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x0821ab2a",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x0821ab96",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x0821ac04",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x0821ac7c",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x0821ac86",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x0821ad28",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x0821adcc",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x0821add6",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x0821afa6",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x0821b04e",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x0821bd74",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x0821bde2",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x0821be7e",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x0821bebe",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x0821a280": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x0821a2a8",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x0821a288": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x0821a282",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x0821a28e": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x0821a29a",
+        "kind": "branch",
+        "outside": false
+       },
+       {
+        "site": "0x0821a2a4",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x0821a294": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x0821a286",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x0821a296": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x0821a28c",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08327b84",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x0821ab2a",
+     "0x0821ab96",
+     "0x0821ac04",
+     "0x0821ac7c",
+     "0x0821ac86",
+     "0x0821ad28",
+     "0x0821adcc",
+     "0x0821add6",
+     "0x0821afa6",
+     "0x0821b04e",
+     "0x0821bd74",
+     "0x0821bde2",
+     "0x0821be7e",
+     "0x0821bebe"
+    ],
+    "entry_sites_candidate": [
+     "0x0821ab2a",
+     "0x0821ab96",
+     "0x0821ac04",
+     "0x0821ac7c",
+     "0x0821ac86",
+     "0x0821ad28",
+     "0x0821adcc",
+     "0x0821add6",
+     "0x0821afa6",
+     "0x0821b04e",
+     "0x0821bd74",
+     "0x0821bde2",
+     "0x0821be7e",
+     "0x0821bebe"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x0821a294"
+    ],
+    "stock_calls": [],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08327bb0",
+     "0x08327bb6"
+    ],
+    "port_calls": [],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x082b7c4c",
+   "cave": "0x08327bc6",
+   "tier": 1,
+   "span": 42,
+   "text_len": 52,
+   "baseline_comparable": 28,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x082b7e06",
+     "0x082b8246"
+    ],
+    "entry_sites_oa": [
+     "0x082b7e06",
+     "0x082b8246"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 2,
+    "my_bare_count": 2,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x082b7c4c",
+     "0x082b7c76"
+    ],
+    "targets": {
+     "0x082b7c4c": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x082b7e06",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x082b8246",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x082b7c6e": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082b7c74",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x082b7c72": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082b7c6a",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08327bc6",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x082b7e06",
+     "0x082b8246"
+    ],
+    "entry_sites_candidate": [
+     "0x082b7e06",
+     "0x082b8246"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x082b7c70"
+    ],
+    "stock_calls": [],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08327bf8"
+    ],
+    "port_calls": [],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x082e8c66",
+   "cave": "0x08327c4a",
+   "tier": 1,
+   "span": 40,
+   "text_len": 52,
+   "baseline_comparable": 7,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x082e914c",
+     "0x082e91f0"
+    ],
+    "entry_sites_oa": [
+     "0x082e914c",
+     "0x082e91f0"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 2,
+    "my_bare_count": 2,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x082e8c66",
+     "0x082e8c8e"
+    ],
+    "targets": {
+     "0x082e8c66": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x082e914c",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x082e91f0",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x082e8c74": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082e8c8c",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x082e8c7a": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082e8c76",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08327c4a",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x082e914c",
+     "0x082e91f0"
+    ],
+    "entry_sites_candidate": [
+     "0x082e914c",
+     "0x082e91f0"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x082e8c78"
+    ],
+    "stock_calls": [],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08327c7c"
+    ],
+    "port_calls": [],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x0834a2cc",
+   "cave": "0x08327c8c",
+   "tier": 1,
+   "span": 46,
+   "text_len": 54,
+   "baseline_comparable": 28,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x0834a32e",
+     "0x0834a402",
+     "0x0834a7c8"
+    ],
+    "entry_sites_oa": [
+     "0x0834a32e",
+     "0x0834a402",
+     "0x0834a7c8"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 2,
+    "my_bare_count": 2,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x0834a2cc",
+     "0x0834a2fa"
+    ],
+    "targets": {
+     "0x0834a2cc": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x0834a32e",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x0834a402",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x0834a7c8",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x0834a2e6": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x0834a2f8",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x0834a2e8": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x0834a2e0",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08327c8c",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x0834a32e",
+     "0x0834a402",
+     "0x0834a7c8"
+    ],
+    "entry_sites_candidate": [
+     "0x0834a32e",
+     "0x0834a402",
+     "0x0834a7c8"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x0834a2e6"
+    ],
+    "stock_calls": [
+     "0x0834ae68"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08327cc0"
+    ],
+    "port_calls": [
+     "0x0834ae68"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x082124a4",
+   "cave": "0x08328340",
+   "tier": 1,
+   "span": 48,
+   "text_len": 56,
+   "baseline_comparable": 35,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x0821250e",
+     "0x082125ec",
+     "0x08212600",
+     "0x0821262c",
+     "0x08212636",
+     "0x08212662",
+     "0x0821268e",
+     "0x08212696",
+     "0x08212728",
+     "0x0821273c",
+     "0x08212744",
+     "0x08212750",
+     "0x08212766",
+     "0x08212770",
+     "0x082127b6",
+     "0x082127fe",
+     "0x08212842",
+     "0x08212876",
+     "0x082128c0",
+     "0x08212968",
+     "0x082129e0",
+     "0x08212f08",
+     "0x08212f44",
+     "0x08212f4e",
+     "0x08212f90",
+     "0x08212f9a"
+    ],
+    "entry_sites_oa": [
+     "0x0821250e",
+     "0x082125ec",
+     "0x08212600",
+     "0x0821262c",
+     "0x08212636",
+     "0x08212662",
+     "0x0821268e",
+     "0x08212696",
+     "0x08212728",
+     "0x0821273c",
+     "0x08212744",
+     "0x08212750",
+     "0x08212766",
+     "0x08212770",
+     "0x082127b6",
+     "0x082127fe",
+     "0x08212842",
+     "0x08212876",
+     "0x082128c0",
+     "0x08212968",
+     "0x082129e0",
+     "0x08212f08",
+     "0x08212f44",
+     "0x08212f4e",
+     "0x08212f90",
+     "0x08212f9a"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 7,
+    "my_bare_count": 7,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x082124a4",
+     "0x082124d4"
+    ],
+    "targets": {
+     "0x082124a4": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x0821250e",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x082125ec",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08212600",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x0821262c",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08212636",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08212662",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x0821268e",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08212696",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08212728",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x0821273c",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08212744",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08212750",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08212766",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08212770",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x082127b6",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x082127fe",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08212842",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08212876",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x082128c0",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08212968",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x082129e0",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08212f08",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08212f44",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08212f4e",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08212f90",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08212f9a",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x082124b4": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082124ac",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x082124b8": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082124ce",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x082124be": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082124b2",
+        "kind": "branch",
+        "outside": false
+       },
+       {
+        "site": "0x082124d2",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x082124c0": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082124ba",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x082124ca": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082124c2",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x082124d0": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082124c8",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08328340",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x0821250e",
+     "0x082125ec",
+     "0x08212600",
+     "0x0821262c",
+     "0x08212636",
+     "0x08212662",
+     "0x0821268e",
+     "0x08212696",
+     "0x08212728",
+     "0x0821273c",
+     "0x08212744",
+     "0x08212750",
+     "0x08212766",
+     "0x08212770",
+     "0x082127b6",
+     "0x082127fe",
+     "0x08212842",
+     "0x08212876",
+     "0x082128c0",
+     "0x08212968",
+     "0x082129e0",
+     "0x08212f08",
+     "0x08212f44",
+     "0x08212f4e",
+     "0x08212f90",
+     "0x08212f9a"
+    ],
+    "entry_sites_candidate": [
+     "0x0821250e",
+     "0x082125ec",
+     "0x08212600",
+     "0x0821262c",
+     "0x08212636",
+     "0x08212662",
+     "0x0821268e",
+     "0x08212696",
+     "0x08212728",
+     "0x0821273c",
+     "0x08212744",
+     "0x08212750",
+     "0x08212766",
+     "0x08212770",
+     "0x082127b6",
+     "0x082127fe",
+     "0x08212842",
+     "0x08212876",
+     "0x082128c0",
+     "0x08212968",
+     "0x082129e0",
+     "0x08212f08",
+     "0x08212f44",
+     "0x08212f4e",
+     "0x08212f90",
+     "0x08212f9a",
+     "0x0832793a"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [
+     "0x0832793a"
+    ],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x082124be"
+    ],
+    "stock_calls": [
+     "0x08212ec4"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08328376"
+    ],
+    "port_calls": [
+     "0x08212ec4"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x0821283c",
+   "cave": "0x08327930",
+   "tier": 1,
+   "span": 48,
+   "text_len": 58,
+   "baseline_comparable": 103,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x082113d6"
+    ],
+    "entry_sites_oa": [
+     "0x082113d6"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 3,
+    "my_bare_count": 3,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x0821283c",
+     "0x0821286c"
+    ],
+    "targets": {
+     "0x0821283c": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x082113d6",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x0821286a": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x08212846",
+        "kind": "branch",
+        "outside": false
+       },
+       {
+        "site": "0x0821284c",
+        "kind": "branch",
+        "outside": false
+       },
+       {
+        "site": "0x08212852",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08327930",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x082113d6"
+    ],
+    "entry_sites_candidate": [
+     "0x082113d6"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [
+     {
+      "site": "0x08212866",
+      "target": "0x08288c94",
+      "text": "b.w #0x8288c94",
+      "pop_plus_branch": true,
+      "port_class": "return-substituted",
+      "port_bl_to_target": false
+     }
+    ],
+    "stock_return_exits": [
+     "0x0821286a"
+    ],
+    "stock_calls": [
+     "0x0820e4b2",
+     "0x082124a4"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08327968"
+    ],
+    "port_calls": [
+     "0x0820e4b2",
+     "0x082124a4"
+    ],
+    "conviction": true
+   }
+  },
+  {
+   "entry": "0x0821e0c0",
+   "cave": "0x08327972",
+   "tier": 1,
+   "span": 40,
+   "text_len": 60,
+   "baseline_comparable": 103,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x0821e53c",
+     "0x0821e54e"
+    ],
+    "entry_sites_oa": [
+     "0x0821e53c",
+     "0x0821e54e"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 0,
+    "my_bare_count": 0,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": true,
+    "oa_span": [
+     "0x0821e0c0",
+     "0x0821e0e8"
+    ],
+    "targets": {
+     "0x0821e0c0": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x0821e53c",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x0821e54e",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08327972",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x0821e53c",
+     "0x0821e54e"
+    ],
+    "entry_sites_candidate": [
+     "0x0821e53c",
+     "0x0821e54e"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x0821e0e6"
+    ],
+    "stock_calls": [
+     "0x08309260"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x083279ac"
+    ],
+    "port_calls": [
+     "0x08309260"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x0829b89c",
+   "cave": "0x083279b4",
+   "tier": 1,
+   "span": 46,
+   "text_len": 60,
+   "baseline_comparable": 28,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x082a657a"
+    ],
+    "entry_sites_oa": [
+     "0x082a657a"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 1,
+    "my_bare_count": 1,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x0829b89c",
+     "0x0829b8ca"
+    ],
+    "targets": {
+     "0x0829b89c": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x082a657a",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x0829b8c8": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x0829b8ac",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x083279b4",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x082a657a"
+    ],
+    "entry_sites_candidate": [
+     "0x082a657a"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x0829b8c8"
+    ],
+    "stock_calls": [
+     "0x0829b5b2",
+     "0x082d11a0"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x083279ee"
+    ],
+    "port_calls": [
+     "0x0829b5b2",
+     "0x082d11a0"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x082b4a98",
+   "cave": "0x08327d50",
+   "tier": 1,
+   "span": 56,
+   "text_len": 60,
+   "baseline_comparable": 29,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x082a2624",
+     "0x082b503a",
+     "0x082b53f4"
+    ],
+    "entry_sites_oa": [
+     "0x082a2624",
+     "0x082b503a",
+     "0x082b53f4"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 1,
+    "my_bare_count": 1,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x082b4a98",
+     "0x082b4ad0"
+    ],
+    "targets": {
+     "0x082b4a98": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x082a2624",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x082b503a",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x082b53f4",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x082b4ace": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082b4aa8",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08327d50",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x082a2624",
+     "0x082b503a",
+     "0x082b53f4"
+    ],
+    "entry_sites_candidate": [
+     "0x082a2624",
+     "0x082b503a",
+     "0x082b53f4",
+     "0x08366ec0"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [
+     "0x08366ec0"
+    ],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x082b4ace"
+    ],
+    "stock_calls": [
+     "0x082abf16",
+     "0x082af3ec"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08327d86",
+     "0x08327d8a"
+    ],
+    "port_calls": [
+     "0x082abf16",
+     "0x082af3ec"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x081ecfe8",
+   "cave": "0x08326512",
+   "tier": 1,
+   "span": 42,
+   "text_len": 62,
+   "baseline_comparable": 29,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x081ef986",
+     "0x081f6268"
+    ],
+    "entry_sites_oa": [
+     "0x081ef986",
+     "0x081f6268"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 8,
+    "my_bare_count": 8,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x081ecfe8",
+     "0x081ed012"
+    ],
+    "targets": {
+     "0x081ecfe8": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x081ef986",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081f6268",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x081ed002": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x081ed008",
+        "kind": "branch",
+        "outside": false
+       },
+       {
+        "site": "0x081ed00c",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x081ed004": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x081ed010",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x081ed006": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x081ecff2",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x081ed00a": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x081ecff8",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x081ed00e": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x081ecfec",
+        "kind": "branch",
+        "outside": false
+       },
+       {
+        "site": "0x081ecfee",
+        "kind": "branch",
+        "outside": false
+       },
+       {
+        "site": "0x081ecff0",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08326512",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x081ef986",
+     "0x081f6268"
+    ],
+    "entry_sites_candidate": [
+     "0x081ef986",
+     "0x081f6268"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x081ed004"
+    ],
+    "stock_calls": [
+     "0x0823ac40"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08326528",
+     "0x0832652c",
+     "0x08326532",
+     "0x08326542",
+     "0x0832654e"
+    ],
+    "port_calls": [
+     "0x0823ac40"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x08202fd0",
+   "cave": "0x08326554",
+   "tier": 1,
+   "span": 44,
+   "text_len": 62,
+   "baseline_comparable": 103,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x0820375a",
+     "0x082039f2",
+     "0x08203a14",
+     "0x08203af4",
+     "0x08203b1c",
+     "0x08203b3e",
+     "0x08203bba",
+     "0x08203bda",
+     "0x08203c30",
+     "0x08203cb8",
+     "0x08203d50",
+     "0x08203d6e"
+    ],
+    "entry_sites_oa": [
+     "0x0820375a",
+     "0x082039f2",
+     "0x08203a14",
+     "0x08203af4",
+     "0x08203b1c",
+     "0x08203b3e",
+     "0x08203bba",
+     "0x08203bda",
+     "0x08203c30",
+     "0x08203cb8",
+     "0x08203d50",
+     "0x08203d6e"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 2,
+    "my_bare_count": 2,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x08202fd0",
+     "0x08202ffc"
+    ],
+    "targets": {
+     "0x08202fd0": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x0820375a",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x082039f2",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08203a14",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08203af4",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08203b1c",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08203b3e",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08203bba",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08203bda",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08203c30",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08203cb8",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08203d50",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08203d6e",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x08202ff4": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x08202ffa",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x08202ff8": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x08202fe8",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08326554",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x0820375a",
+     "0x082039f2",
+     "0x08203a14",
+     "0x08203af4",
+     "0x08203b1c",
+     "0x08203b3e",
+     "0x08203bba",
+     "0x08203bda",
+     "0x08203c30",
+     "0x08203cb8",
+     "0x08203d50",
+     "0x08203d6e"
+    ],
+    "entry_sites_candidate": [
+     "0x0820375a",
+     "0x082039f2",
+     "0x08203a14",
+     "0x08203af4",
+     "0x08203b1c",
+     "0x08203b3e",
+     "0x08203bba",
+     "0x08203bda",
+     "0x08203c30",
+     "0x08203cb8",
+     "0x08203d50",
+     "0x08203d6e"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x08202ff6"
+    ],
+    "stock_calls": [
+     "0x08221a30",
+     "0x083056a8",
+     "0x08309260"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08326590"
+    ],
+    "port_calls": [
+     "0x08221a30",
+     "0x083056a8",
+     "0x08309260"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x0834b6d0",
+   "cave": "0x08326596",
+   "tier": 1,
+   "span": 42,
+   "text_len": 62,
+   "baseline_comparable": 35,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x0834c104",
+     "0x0834c97e",
+     "0x0834cb54",
+     "0x0834ccca",
+     "0x0834d02e",
+     "0x0834d208"
+    ],
+    "entry_sites_oa": [
+     "0x0834c104",
+     "0x0834c97e",
+     "0x0834cb54",
+     "0x0834ccca",
+     "0x0834d02e",
+     "0x0834d208"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 0,
+    "my_bare_count": 0,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": true,
+    "oa_span": [
+     "0x0834b6d0",
+     "0x0834b6fa"
+    ],
+    "targets": {
+     "0x0834b6d0": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x0834c104",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x0834c97e",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x0834cb54",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x0834ccca",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x0834d02e",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x0834d208",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08326596",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x0834c104",
+     "0x0834c97e",
+     "0x0834cb54",
+     "0x0834ccca",
+     "0x0834d02e",
+     "0x0834d208"
+    ],
+    "entry_sites_candidate": [
+     "0x0834c104",
+     "0x0834c97e",
+     "0x0834cb54",
+     "0x0834ccca",
+     "0x0834d02e",
+     "0x0834d208"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x0834b6f8"
+    ],
+    "stock_calls": [
+     "0x0834ad7c",
+     "0x0835e814"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x083265d2"
+    ],
+    "port_calls": [
+     "0x0834ad7c",
+     "0x0835e814"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x0820ecd4",
+   "cave": "0x08323df6",
+   "tier": 1,
+   "span": 42,
+   "text_len": 64,
+   "baseline_comparable": 80,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x08210fae",
+     "0x08214a00"
+    ],
+    "entry_sites_oa": [
+     "0x08210fae",
+     "0x08214a00"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 1,
+    "my_bare_count": 1,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x0820ecd4",
+     "0x0820ecfe"
+    ],
+    "targets": {
+     "0x0820ecd4": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x08210fae",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08214a00",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x0820ecea": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x0820ecda",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08323df6",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x08210fae",
+     "0x08214a00"
+    ],
+    "entry_sites_candidate": [
+     "0x08210fae",
+     "0x08214a00"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x0820ecfc"
+    ],
+    "stock_calls": [
+     "0x08267e20",
+     "0x08309260"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08323e34"
+    ],
+    "port_calls": [
+     "0x08267e20",
+     "0x08309260"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x08298d18",
+   "cave": "0x08323f4a",
+   "tier": 1,
+   "span": 44,
+   "text_len": 64,
+   "baseline_comparable": 18,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x082ddde8"
+    ],
+    "entry_sites_oa": [
+     "0x082ddde8"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 1,
+    "my_bare_count": 1,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x08298d18",
+     "0x08298d44"
+    ],
+    "targets": {
+     "0x08298d18": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x082ddde8",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x08298d28": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x08298d2c",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08323f4a",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x082ddde8"
+    ],
+    "entry_sites_candidate": [
+     "0x082ddde8"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [
+     {
+      "site": "0x08298d40",
+      "target": "0x081fd13c",
+      "text": "b.w #0x81fd13c",
+      "pop_plus_branch": false,
+      "port_class": "return-substituted",
+      "port_bl_to_target": false
+     }
+    ],
+    "stock_return_exits": [],
+    "stock_calls": [],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08323f88"
+    ],
+    "port_calls": [],
+    "conviction": true
+   }
+  },
+  {
+   "entry": "0x08240064",
+   "cave": "0x08340a70",
+   "tier": 1,
+   "span": 42,
+   "text_len": 66,
+   "baseline_comparable": 103,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x0823fc72"
+    ],
+    "entry_sites_oa": [
+     "0x0823fc72"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 1,
+    "my_bare_count": 1,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x08240064",
+     "0x0824008e"
+    ],
+    "targets": {
+     "0x08240064": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x0823fc72",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x0824008a": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x0824006e",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08340a70",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x0823fc72"
+    ],
+    "entry_sites_candidate": [
+     "0x0823fc72"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x0824008c"
+    ],
+    "stock_calls": [
+     "0x0823fea8",
+     "0x08308c90",
+     "0x08309c20"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08340ab0"
+    ],
+    "port_calls": [
+     "0x0823fea8",
+     "0x08308c90",
+     "0x08309c20"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x082d49f8",
+   "cave": "0x08340ab2",
+   "tier": 1,
+   "span": 56,
+   "text_len": 66,
+   "baseline_comparable": 21,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x082adafe",
+     "0x082adb88",
+     "0x082c236a",
+     "0x082c288e"
+    ],
+    "entry_sites_oa": [
+     "0x082adafe",
+     "0x082adb88",
+     "0x082c236a",
+     "0x082c288e"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 0,
+    "my_bare_count": 0,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": true,
+    "oa_span": [
+     "0x082d49f8",
+     "0x082d4a30"
+    ],
+    "targets": {
+     "0x082d49f8": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x082adafe",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x082adb88",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x082c236a",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x082c288e",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08340ab2",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x082adafe",
+     "0x082adb88",
+     "0x082c236a",
+     "0x082c288e"
+    ],
+    "entry_sites_candidate": [
+     "0x082adafe",
+     "0x082adb88",
+     "0x082c236a",
+     "0x082c288e"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [
+     {
+      "site": "0x082d4a2c",
+      "target": "0x082d11a0",
+      "text": "b.w #0x82d11a0",
+      "pop_plus_branch": true,
+      "port_class": "return-substituted",
+      "port_bl_to_target": false
+     }
+    ],
+    "stock_return_exits": [],
+    "stock_calls": [
+     "0x081fd344"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08340af2"
+    ],
+    "port_calls": [
+     "0x081fd344"
+    ],
+    "conviction": true
+   }
+  },
+  {
+   "entry": "0x081ddc9c",
+   "cave": "0x0832641e",
+   "tier": 1,
+   "span": 50,
+   "text_len": 68,
+   "baseline_comparable": 35,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x0822c456",
+     "0x0824192c"
+    ],
+    "entry_sites_oa": [
+     "0x0822c456",
+     "0x0824192c"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 3,
+    "my_bare_count": 3,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x081ddc9c",
+     "0x081ddcce"
+    ],
+    "targets": {
+     "0x081ddc9c": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x0822c456",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x0824192c",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x081ddcc4": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x081ddccc",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x081ddcc8": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x081ddca4",
+        "kind": "branch",
+        "outside": false
+       },
+       {
+        "site": "0x081ddca6",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x0832641e",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x0822c456",
+     "0x0824192c"
+    ],
+    "entry_sites_candidate": [
+     "0x0822c456",
+     "0x0824192c"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x081ddcc6"
+    ],
+    "stock_calls": [
+     "0x081de2f4",
+     "0x081dea30"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08326460"
+    ],
+    "port_calls": [
+     "0x081de2f4",
+     "0x081dea30"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x0820ebcc",
+   "cave": "0x08326462",
+   "tier": 1,
+   "span": 42,
+   "text_len": 68,
+   "baseline_comparable": 87,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x08211090"
+    ],
+    "entry_sites_oa": [
+     "0x08211090"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 2,
+    "my_bare_count": 2,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x0820ebcc",
+     "0x0820ebf6"
+    ],
+    "targets": {
+     "0x0820ebcc": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x08211090",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x0820ebe0": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x0820ebd2",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x0820ebf4": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x0820ebe4",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08326462",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x08211090"
+    ],
+    "entry_sites_candidate": [
+     "0x08211090"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x0820ebf4"
+    ],
+    "stock_calls": [
+     "0x08267e20",
+     "0x08309260"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x083264a4"
+    ],
+    "port_calls": [
+     "0x08267e20",
+     "0x08309260"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x08294340",
+   "cave": "0x083264a6",
+   "tier": 1,
+   "span": 40,
+   "text_len": 68,
+   "baseline_comparable": 79,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x081e9a5e",
+     "0x081e9d24"
+    ],
+    "entry_sites_oa": [
+     "0x081e9a5e",
+     "0x081e9d24"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 0,
+    "my_bare_count": 0,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": true,
+    "oa_span": [
+     "0x08294340",
+     "0x08294368"
+    ],
+    "targets": {
+     "0x08294340": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x081e9a5e",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081e9d24",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x083264a6",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x081e9a5e",
+     "0x081e9d24"
+    ],
+    "entry_sites_candidate": [
+     "0x081e9a5e",
+     "0x081e9d24"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [
+     {
+      "site": "0x08294364",
+      "target": "0x082832ec",
+      "text": "b.w #0x82832ec",
+      "pop_plus_branch": true,
+      "port_class": "divergent-tail",
+      "port_bl_to_target": false
+     }
+    ],
+    "stock_return_exits": [],
+    "stock_calls": [
+     "0x081fc2e4",
+     "0x0826be5c",
+     "0x082832d0"
+    ],
+    "port_tail_exits": [
+     {
+      "site": "0x083264e6",
+      "target": "0x0826be5c",
+      "text": "b.w #0x826be5c",
+      "pop_plus_branch": true
+     }
+    ],
+    "port_return_exits": [],
+    "port_calls": [
+     "0x081fc2e4",
+     "0x082832d0"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x08281f64",
+   "cave": "0x08322c96",
+   "tier": 1,
+   "span": 44,
+   "text_len": 70,
+   "baseline_comparable": 21,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x08281fc2"
+    ],
+    "entry_sites_oa": [
+     "0x08281fc2"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 0,
+    "my_bare_count": 0,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": true,
+    "oa_span": [
+     "0x08281f64",
+     "0x08281f90"
+    ],
+    "targets": {
+     "0x08281f64": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x08281fc2",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08322c96",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x08281fc2"
+    ],
+    "entry_sites_candidate": [
+     "0x08281fc2"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x08281f8e"
+    ],
+    "stock_calls": [
+     "0x0828380c"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08322cda"
+    ],
+    "port_calls": [
+     "0x0828380c"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x082b3e56",
+   "cave": "0x08322cdc",
+   "tier": 1,
+   "span": 60,
+   "text_len": 70,
+   "baseline_comparable": 21,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x082b41e4"
+    ],
+    "entry_sites_oa": [
+     "0x082b41e4"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 0,
+    "my_bare_count": 0,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": true,
+    "oa_span": [
+     "0x082b3e56",
+     "0x082b3e92"
+    ],
+    "targets": {
+     "0x082b3e56": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x082b41e4",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08322cdc",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x082b41e4"
+    ],
+    "entry_sites_candidate": [
+     "0x082b41e4"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [
+     {
+      "site": "0x082b3e8e",
+      "target": "0x082d11a0",
+      "text": "b.w #0x82d11a0",
+      "pop_plus_branch": true,
+      "port_class": "return-substituted",
+      "port_bl_to_target": false
+     }
+    ],
+    "stock_return_exits": [],
+    "stock_calls": [
+     "0x082cf634",
+     "0x08309de0"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08322d20"
+    ],
+    "port_calls": [
+     "0x082cf634",
+     "0x08309de0"
+    ],
+    "conviction": true
+   }
+  },
+  {
+   "entry": "0x082091d8",
+   "cave": "0x08322d22",
+   "tier": 1,
+   "span": 40,
+   "text_len": 72,
+   "baseline_comparable": 80,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x08310174"
+    ],
+    "entry_sites_oa": [
+     "0x08310174"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 1,
+    "my_bare_count": 1,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x082091d8",
+     "0x08209200"
+    ],
+    "targets": {
+     "0x082091d8": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x08310174",
+        "kind": "word",
+        "outside": true
+       }
+      ]
+     },
+     "0x082091fc": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082091f4",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08322d22",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x08310174"
+    ],
+    "entry_sites_candidate": [
+     "0x08310174"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x082091fe"
+    ],
+    "stock_calls": [
+     "0x08208720",
+     "0x08209174",
+     "0x08309260"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08322d68"
+    ],
+    "port_calls": [
+     "0x08208720",
+     "0x08209174",
+     "0x08309260"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x0823f23c",
+   "cave": "0x08325c78",
+   "tier": 1,
+   "span": 40,
+   "text_len": 72,
+   "baseline_comparable": 7,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x0823f34e"
+    ],
+    "entry_sites_oa": [
+     "0x0823f34e"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 2,
+    "my_bare_count": 2,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x0823f23c",
+     "0x0823f264"
+    ],
+    "targets": {
+     "0x0823f23c": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x0823f34e",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x0823f24e": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x0823f262",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x0823f258": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x0823f252",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08325c78",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x0823f34e"
+    ],
+    "entry_sites_candidate": [
+     "0x0823f34e"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x0823f256"
+    ],
+    "stock_calls": [],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08325cbe"
+    ],
+    "port_calls": [],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x082a60ea",
+   "cave": "0x08325cc0",
+   "tier": 1,
+   "span": 46,
+   "text_len": 72,
+   "baseline_comparable": 36,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x0832f39c"
+    ],
+    "entry_sites_oa": [
+     "0x0832f39c"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 2,
+    "my_bare_count": 2,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x082a60ea",
+     "0x082a6118"
+    ],
+    "targets": {
+     "0x082a60ea": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x0832f39c",
+        "kind": "word",
+        "outside": true
+       }
+      ]
+     },
+     "0x082a6112": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082a6116",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x082a6114": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082a60fa",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08325cc0",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x0832f39c"
+    ],
+    "entry_sites_candidate": [
+     "0x0832f39c"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x082a6112"
+    ],
+    "stock_calls": [
+     "0x082abc2c",
+     "0x082abdb2",
+     "0x08309150"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08325d06"
+    ],
+    "port_calls": [
+     "0x082abc2c",
+     "0x082abdb2",
+     "0x08309150"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x081cd39c",
+   "cave": "0x08325d08",
+   "tier": 1,
+   "span": 48,
+   "text_len": 74,
+   "baseline_comparable": 11,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x081ccfb0"
+    ],
+    "entry_sites_oa": [
+     "0x081ccfb0"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 1,
+    "my_bare_count": 1,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x081cd39c",
+     "0x081cd3cc"
+    ],
+    "targets": {
+     "0x081cd39c": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x081ccfb0",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x081cd3b6": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x081cd3ba",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08325d08",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x081ccfb0"
+    ],
+    "entry_sites_candidate": [
+     "0x081ccfb0"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x081cd3ca"
+    ],
+    "stock_calls": [],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08325d50"
+    ],
+    "port_calls": [],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x081ceac8",
+   "cave": "0x08325d52",
+   "tier": 1,
+   "span": 40,
+   "text_len": 74,
+   "baseline_comparable": 91,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x081d05e8",
+     "0x081d05f4"
+    ],
+    "entry_sites_oa": [
+     "0x081d05e8",
+     "0x081d05f4"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 2,
+    "my_bare_count": 2,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x081ceac8",
+     "0x081ceaf0"
+    ],
+    "targets": {
+     "0x081ceac8": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x081d05e8",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081d05f4",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x081ceae6": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x081cead8",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x081ceaea": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x081ceaca",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08325d52",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x081d05e8",
+     "0x081d05f4"
+    ],
+    "entry_sites_candidate": [
+     "0x081d05e8",
+     "0x081d05f4"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x081ceae8",
+     "0x081ceaee"
+    ],
+    "stock_calls": [],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08325d9a"
+    ],
+    "port_calls": [],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x08217338",
+   "cave": "0x08325d9c",
+   "tier": 1,
+   "span": 42,
+   "text_len": 74,
+   "baseline_comparable": 80,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x082175e4",
+     "0x08217618"
+    ],
+    "entry_sites_oa": [
+     "0x082175e4",
+     "0x08217618"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 3,
+    "my_bare_count": 3,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x08217338",
+     "0x08217362"
+    ],
+    "targets": {
+     "0x08217338": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x082175e4",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08217618",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x0821733e": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x08217360",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x08217344": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x0821735c",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x08217354": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x08217340",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08325d9c",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x082175e4",
+     "0x08217618"
+    ],
+    "entry_sites_candidate": [
+     "0x082175e4",
+     "0x08217618"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x08217352"
+    ],
+    "stock_calls": [
+     "0x081fcb20",
+     "0x08309260"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08325de4"
+    ],
+    "port_calls": [
+     "0x081fcb20",
+     "0x08309260"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x08243124",
+   "cave": "0x08325de6",
+   "tier": 1,
+   "span": 46,
+   "text_len": 74,
+   "baseline_comparable": 35,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x08242c88",
+     "0x08242cbc",
+     "0x08242e30"
+    ],
+    "entry_sites_oa": [
+     "0x08242c88",
+     "0x08242cbc",
+     "0x08242e30"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 1,
+    "my_bare_count": 1,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x08243124",
+     "0x08243152"
+    ],
+    "targets": {
+     "0x08243124": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x08242c88",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08242cbc",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08242e30",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x0824314e": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x08243134",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08325de6",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x08242c88",
+     "0x08242cbc",
+     "0x08242e30"
+    ],
+    "entry_sites_candidate": [
+     "0x08242c88",
+     "0x08242cbc",
+     "0x08242e30"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x08243150"
+    ],
+    "stock_calls": [
+     "0x08242f58",
+     "0x08242f66"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08325e2e"
+    ],
+    "port_calls": [
+     "0x08242f58",
+     "0x08242f66"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x082431ae",
+   "cave": "0x08326208",
+   "tier": 1,
+   "span": 46,
+   "text_len": 74,
+   "baseline_comparable": 35,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x08242dec"
+    ],
+    "entry_sites_oa": [
+     "0x08242dec"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 1,
+    "my_bare_count": 1,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x082431ae",
+     "0x082431dc"
+    ],
+    "targets": {
+     "0x082431ae": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x08242dec",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x082431d8": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082431be",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08326208",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x08242dec"
+    ],
+    "entry_sites_candidate": [
+     "0x08242dec"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x082431da"
+    ],
+    "stock_calls": [
+     "0x08242f58",
+     "0x08242f66"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08326250"
+    ],
+    "port_calls": [
+     "0x08242f58",
+     "0x08242f66"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x08364e20",
+   "cave": "0x08326252",
+   "tier": 1,
+   "span": 56,
+   "text_len": 74,
+   "baseline_comparable": 35,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x0835f58e",
+     "0x083620f6",
+     "0x083658ba",
+     "0x08365962"
+    ],
+    "entry_sites_oa": [
+     "0x0835f58e",
+     "0x083620f6",
+     "0x083658ba",
+     "0x08365962"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 1,
+    "my_bare_count": 1,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x08364e20",
+     "0x08364e58"
+    ],
+    "targets": {
+     "0x08364e20": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x0835f58e",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x083620f6",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x083658ba",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08365962",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x08364e54": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x08364e2e",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08326252",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x0835f58e",
+     "0x083620f6",
+     "0x083658ba",
+     "0x08365962"
+    ],
+    "entry_sites_candidate": [
+     "0x0835f58e",
+     "0x083620f6",
+     "0x083658ba",
+     "0x08365962"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x08364e56"
+    ],
+    "stock_calls": [
+     "0x08346e74",
+     "0x08366578"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x0832629a"
+    ],
+    "port_calls": [
+     "0x08346e74",
+     "0x08366578"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x081f4618",
+   "cave": "0x0832629c",
+   "tier": 1,
+   "span": 46,
+   "text_len": 76,
+   "baseline_comparable": 36,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x081f077e",
+     "0x081f07f6",
+     "0x081f0b16",
+     "0x081f0ca4",
+     "0x081f0d0e",
+     "0x081f156a",
+     "0x081f15f8",
+     "0x081f166a",
+     "0x081f16cc"
+    ],
+    "entry_sites_oa": [
+     "0x081f077e",
+     "0x081f07f6",
+     "0x081f0b16",
+     "0x081f0ca4",
+     "0x081f0d0e",
+     "0x081f156a",
+     "0x081f15f8",
+     "0x081f166a",
+     "0x081f16cc"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 3,
+    "my_bare_count": 3,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x081f4618",
+     "0x081f4646"
+    ],
+    "targets": {
+     "0x081f4618": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x081f077e",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081f07f6",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081f0b16",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081f0ca4",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081f0d0e",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081f156a",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081f15f8",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081f166a",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081f16cc",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x081f463e": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x081f4636",
+        "kind": "branch",
+        "outside": false
+       },
+       {
+        "site": "0x081f4644",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x081f4642": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x081f4626",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x0832629c",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x081f077e",
+     "0x081f07f6",
+     "0x081f0b16",
+     "0x081f0ca4",
+     "0x081f0d0e",
+     "0x081f156a",
+     "0x081f15f8",
+     "0x081f166a",
+     "0x081f16cc"
+    ],
+    "entry_sites_candidate": [
+     "0x081f077e",
+     "0x081f07f6",
+     "0x081f0b16",
+     "0x081f0ca4",
+     "0x081f0d0e",
+     "0x081f156a",
+     "0x081f15f8",
+     "0x081f166a",
+     "0x081f16cc"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x081f4640"
+    ],
+    "stock_calls": [
+     "0x081ed0f0",
+     "0x081ed10c",
+     "0x081f45ac"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x083262e6"
+    ],
+    "port_calls": [
+     "0x081ed0f0",
+     "0x081ed10c",
+     "0x081f45ac"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x081fcb3c",
+   "cave": "0x083262e8",
+   "tier": 1,
+   "span": 52,
+   "text_len": 76,
+   "baseline_comparable": 35,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x081fcc8c",
+     "0x081fce5e",
+     "0x081fcff2"
+    ],
+    "entry_sites_oa": [
+     "0x081fcc8c",
+     "0x081fce5e",
+     "0x081fcff2"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 6,
+    "my_bare_count": 6,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x081fcb3c",
+     "0x081fcb70"
+    ],
+    "targets": {
+     "0x081fcb3c": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x081fcc8c",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081fce5e",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081fcff2",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x081fcb46": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x081fcb62",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x081fcb4c": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x081fcb48",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x081fcb60": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x081fcb52",
+        "kind": "branch",
+        "outside": false
+       },
+       {
+        "site": "0x081fcb5a",
+        "kind": "branch",
+        "outside": false
+       },
+       {
+        "site": "0x081fcb6e",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x081fcb64": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x081fcb5c",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x083262e8",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x081fcc8c",
+     "0x081fce5e",
+     "0x081fcff2"
+    ],
+    "entry_sites_candidate": [
+     "0x081fcc8c",
+     "0x081fce5e",
+     "0x081fcff2"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x081fcb4a"
+    ],
+    "stock_calls": [],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08326332"
+    ],
+    "port_calls": [],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x082a56b0",
+   "cave": "0x08326334",
+   "tier": 1,
+   "span": 48,
+   "text_len": 76,
+   "baseline_comparable": 36,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x0832f2e0"
+    ],
+    "entry_sites_oa": [
+     "0x0832f2e0"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 2,
+    "my_bare_count": 2,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x082a56b0",
+     "0x082a56e0"
+    ],
+    "targets": {
+     "0x082a56b0": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x0832f2e0",
+        "kind": "word",
+        "outside": true
+       }
+      ]
+     },
+     "0x082a56da": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082a56de",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x082a56dc": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082a56c0",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08326334",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x0832f2e0"
+    ],
+    "entry_sites_candidate": [
+     "0x0832f2e0"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x082a56da"
+    ],
+    "stock_calls": [
+     "0x082abc2c",
+     "0x082abdb2",
+     "0x08309150"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x0832637e"
+    ],
+    "port_calls": [
+     "0x082abc2c",
+     "0x082abdb2",
+     "0x08309150"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x081e6128",
+   "cave": "0x08326380",
+   "tier": 1,
+   "span": 50,
+   "text_len": 78,
+   "baseline_comparable": 104,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x081e6f16",
+     "0x081e6f5c",
+     "0x081e6fa0",
+     "0x081e705a",
+     "0x081e7388",
+     "0x081e7490",
+     "0x081e74b6",
+     "0x081e759e",
+     "0x081e75ec",
+     "0x081e760a",
+     "0x081e7632",
+     "0x081e76a4",
+     "0x081e7766",
+     "0x081e77e6",
+     "0x081e784c",
+     "0x081e79dc",
+     "0x081e7cee",
+     "0x081e7d3e",
+     "0x081e91f6",
+     "0x081e9264",
+     "0x081e9280",
+     "0x081e92f8"
+    ],
+    "entry_sites_oa": [
+     "0x081e6f16",
+     "0x081e6f5c",
+     "0x081e6fa0",
+     "0x081e705a",
+     "0x081e7388",
+     "0x081e7490",
+     "0x081e74b6",
+     "0x081e759e",
+     "0x081e75ec",
+     "0x081e760a",
+     "0x081e7632",
+     "0x081e76a4",
+     "0x081e7766",
+     "0x081e77e6",
+     "0x081e784c",
+     "0x081e79dc",
+     "0x081e7cee",
+     "0x081e7d3e",
+     "0x081e91f6",
+     "0x081e9264",
+     "0x081e9280",
+     "0x081e92f8"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 2,
+    "my_bare_count": 2,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x081e6128",
+     "0x081e615a"
+    ],
+    "targets": {
+     "0x081e6128": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x081e6f16",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081e6f5c",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081e6fa0",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081e705a",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081e7388",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081e7490",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081e74b6",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081e759e",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081e75ec",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081e760a",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081e7632",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081e76a4",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081e7766",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081e77e6",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081e784c",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081e79dc",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081e7cee",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081e7d3e",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081e91f6",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081e9264",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081e9280",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081e92f8",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x081e6158": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x081e6130",
+        "kind": "branch",
+        "outside": false
+       },
+       {
+        "site": "0x081e613c",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08326380",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x081e6f16",
+     "0x081e6f5c",
+     "0x081e6fa0",
+     "0x081e705a",
+     "0x081e7388",
+     "0x081e7490",
+     "0x081e74b6",
+     "0x081e759e",
+     "0x081e75ec",
+     "0x081e760a",
+     "0x081e7632",
+     "0x081e76a4",
+     "0x081e7766",
+     "0x081e77e6",
+     "0x081e784c",
+     "0x081e79dc",
+     "0x081e7cee",
+     "0x081e7d3e",
+     "0x081e91f6",
+     "0x081e9264",
+     "0x081e9280",
+     "0x081e92f8"
+    ],
+    "entry_sites_candidate": [
+     "0x081e6f16",
+     "0x081e6f5c",
+     "0x081e6fa0",
+     "0x081e705a",
+     "0x081e7388",
+     "0x081e7490",
+     "0x081e74b6",
+     "0x081e759e",
+     "0x081e75ec",
+     "0x081e760a",
+     "0x081e7632",
+     "0x081e76a4",
+     "0x081e7766",
+     "0x081e77e6",
+     "0x081e784c",
+     "0x081e79dc",
+     "0x081e7cee",
+     "0x081e7d3e",
+     "0x081e91f6",
+     "0x081e9264",
+     "0x081e9280",
+     "0x081e92f8"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [
+     {
+      "site": "0x081e6154",
+      "target": "0x08267e20",
+      "text": "b.w #0x8267e20",
+      "pop_plus_branch": true,
+      "port_class": "return-substituted",
+      "port_bl_to_target": false
+     }
+    ],
+    "stock_return_exits": [
+     "0x081e6158"
+    ],
+    "stock_calls": [
+     "0x08308f00",
+     "0x08309630",
+     "0x08309e10"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x083263cc"
+    ],
+    "port_calls": [
+     "0x08308f00",
+     "0x08309630",
+     "0x08309e10"
+    ],
+    "conviction": true
+   }
+  },
+  {
+   "entry": "0x0824b828",
+   "cave": "0x08366d04",
+   "tier": 1,
+   "span": 44,
+   "text_len": 80,
+   "baseline_comparable": 103,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x0824bb48",
+     "0x0824c690"
+    ],
+    "entry_sites_oa": [
+     "0x0824bb48",
+     "0x0824c690"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 0,
+    "my_bare_count": 0,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": true,
+    "oa_span": [
+     "0x0824b828",
+     "0x0824b854"
+    ],
+    "targets": {
+     "0x0824b828": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x0824bb48",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x0824c690",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08366d04",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x0824bb48",
+     "0x0824c690"
+    ],
+    "entry_sites_candidate": [
+     "0x0824bb48",
+     "0x0824c690"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x0824b850"
+    ],
+    "stock_calls": [
+     "0x081e640c",
+     "0x08309260"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08366d52"
+    ],
+    "port_calls": [
+     "0x081e640c",
+     "0x08309260"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x0825644c",
+   "cave": "0x08366d54",
+   "tier": 1,
+   "span": 52,
+   "text_len": 80,
+   "baseline_comparable": 103,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x082567f0"
+    ],
+    "entry_sites_oa": [
+     "0x082567f0"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 1,
+    "my_bare_count": 1,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x0825644c",
+     "0x08256480"
+    ],
+    "targets": {
+     "0x0825644c": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x082567f0",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x08256464": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x08256454",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08366d54",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x082567f0"
+    ],
+    "entry_sites_candidate": [
+     "0x082567f0"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [
+     {
+      "site": "0x08256460",
+      "target": "0x08255f08",
+      "text": "b.w #0x8255f08",
+      "pop_plus_branch": true,
+      "port_class": "divergent-tail",
+      "port_bl_to_target": false
+     },
+     {
+      "site": "0x0825647c",
+      "target": "0x08255d18",
+      "text": "b.w #0x8255d18",
+      "pop_plus_branch": true,
+      "port_class": "return-substituted",
+      "port_bl_to_target": false
+     }
+    ],
+    "stock_return_exits": [],
+    "stock_calls": [
+     "0x08256e98",
+     "0x08257204",
+     "0x082578a8",
+     "0x082578e0",
+     "0x08309260"
+    ],
+    "port_tail_exits": [
+     {
+      "site": "0x08366d6c",
+      "target": "0x08257204",
+      "text": "b.w #0x8257204",
+      "pop_plus_branch": true
+     }
+    ],
+    "port_return_exits": [
+     "0x08366da2"
+    ],
+    "port_calls": [
+     "0x08256e98",
+     "0x082578a8",
+     "0x082578e0",
+     "0x08309260"
+    ],
+    "conviction": true
+   }
+  },
+  {
+   "entry": "0x082a7b70",
+   "cave": "0x08366da4",
+   "tier": 1,
+   "span": 50,
+   "text_len": 80,
+   "baseline_comparable": 36,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x0832f568"
+    ],
+    "entry_sites_oa": [
+     "0x0832f568"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 2,
+    "my_bare_count": 2,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x082a7b70",
+     "0x082a7ba2"
+    ],
+    "targets": {
+     "0x082a7b70": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x0832f568",
+        "kind": "word",
+        "outside": true
+       }
+      ]
+     },
+     "0x082a7b9c": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082a7ba0",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x082a7b9e": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082a7b80",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08366da4",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x0832f568"
+    ],
+    "entry_sites_candidate": [
+     "0x0832f568"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x082a7b9c"
+    ],
+    "stock_calls": [
+     "0x08298fc4",
+     "0x082abc2c",
+     "0x082abdb2",
+     "0x08309150"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08366df2"
+    ],
+    "port_calls": [
+     "0x08298fc4",
+     "0x082abc2c",
+     "0x082abdb2",
+     "0x08309150"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x082d057c",
+   "cave": "0x08366df4",
+   "tier": 1,
+   "span": 58,
+   "text_len": 80,
+   "baseline_comparable": 31,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x082b794a"
+    ],
+    "entry_sites_oa": [
+     "0x082b794a"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 2,
+    "my_bare_count": 2,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x082d057c",
+     "0x082d05b6"
+    ],
+    "targets": {
+     "0x082d057c": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x082b794a",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x082d05b0": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082d05b4",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x082d05b2": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082d0586",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08366df4",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x082b794a"
+    ],
+    "entry_sites_candidate": [
+     "0x082b794a"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x082d05b0"
+    ],
+    "stock_calls": [
+     "0x082665c0",
+     "0x082d1650"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08366e42"
+    ],
+    "port_calls": [
+     "0x082665c0",
+     "0x082d1650"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x0829cfa8",
+   "cave": "0x08366e44",
+   "tier": 1,
+   "span": 64,
+   "text_len": 82,
+   "baseline_comparable": 35,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x082a9ac0"
+    ],
+    "entry_sites_oa": [
+     "0x082a9ac0"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 1,
+    "my_bare_count": 1,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x0829cfa8",
+     "0x0829cfe8"
+    ],
+    "targets": {
+     "0x0829cfa8": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x082a9ac0",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x0829cfe4": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x0829cfbc",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08366e44",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x082a9ac0"
+    ],
+    "entry_sites_candidate": [
+     "0x082a9ac0"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x0829cfe4"
+    ],
+    "stock_calls": [
+     "0x0829b5b2",
+     "0x0829b5ce",
+     "0x082d11a0"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08366e94"
+    ],
+    "port_calls": [
+     "0x0829b5b2",
+     "0x0829b5ce",
+     "0x082d11a0"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x082a2608",
+   "cave": "0x08366e96",
+   "tier": 1,
+   "span": 54,
+   "text_len": 82,
+   "baseline_comparable": 22,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x082a281a"
+    ],
+    "entry_sites_oa": [
+     "0x082a281a"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 2,
+    "my_bare_count": 2,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x082a2608",
+     "0x082a263e"
+    ],
+    "targets": {
+     "0x082a2608": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x082a281a",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x082a2632": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082a263c",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x082a263a": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082a262a",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08366e96",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x082a281a"
+    ],
+    "entry_sites_candidate": [
+     "0x082a281a"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x082a2638"
+    ],
+    "stock_calls": [
+     "0x081fd344",
+     "0x082b4a98",
+     "0x08309150"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08366ee6"
+    ],
+    "port_calls": [
+     "0x081fd344",
+     "0x082b4a98",
+     "0x08309150"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x0821d744",
+   "cave": "0x08366ee8",
+   "tier": 1,
+   "span": 52,
+   "text_len": 84,
+   "baseline_comparable": 104,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x0830a698"
+    ],
+    "entry_sites_oa": [
+     "0x0830a698"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 3,
+    "my_bare_count": 3,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x0821d744",
+     "0x0821d778"
+    ],
+    "targets": {
+     "0x0821d744": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x0830a698",
+        "kind": "word",
+        "outside": true
+       }
+      ]
+     },
+     "0x0821d75a": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x0821d750",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x0821d762": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x0821d776",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x0821d774": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x0821d758",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08366ee8",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x0830a698"
+    ],
+    "entry_sites_candidate": [
+     "0x0830a698"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x0821d772"
+    ],
+    "stock_calls": [
+     "0x082186b0",
+     "0x082186b8",
+     "0x08309260"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08366f36"
+    ],
+    "port_calls": [
+     "0x082186b0",
+     "0x082186b8",
+     "0x08309260"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x08244bec",
+   "cave": "0x08366f3c",
+   "tier": 1,
+   "span": 52,
+   "text_len": 84,
+   "baseline_comparable": 35,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x08245600",
+     "0x0824564a",
+     "0x08245916",
+     "0x08245f16",
+     "0x08245f2a"
+    ],
+    "entry_sites_oa": [
+     "0x08245600",
+     "0x0824564a",
+     "0x08245916",
+     "0x08245f16",
+     "0x08245f2a"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 0,
+    "my_bare_count": 0,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": true,
+    "oa_span": [
+     "0x08244bec",
+     "0x08244c20"
+    ],
+    "targets": {
+     "0x08244bec": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x08245600",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x0824564a",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08245916",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08245f16",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x08245f2a",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08366f3c",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x08245600",
+     "0x0824564a",
+     "0x08245916",
+     "0x08245f16",
+     "0x08245f2a"
+    ],
+    "entry_sites_candidate": [
+     "0x08245600",
+     "0x0824564a",
+     "0x08245916",
+     "0x08245f16",
+     "0x08245f2a"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x08244c1e"
+    ],
+    "stock_calls": [
+     "0x0824701c",
+     "0x08247060"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08366f8e"
+    ],
+    "port_calls": [
+     "0x0824701c",
+     "0x08247060"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x081f05d4",
+   "cave": "0x08366f90",
+   "tier": 1,
+   "span": 72,
+   "text_len": 86,
+   "baseline_comparable": 36,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x081f06ca",
+     "0x081f0740",
+     "0x081f0802"
+    ],
+    "entry_sites_oa": [
+     "0x081f06ca",
+     "0x081f0740",
+     "0x081f0802"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 3,
+    "my_bare_count": 3,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x081f05d4",
+     "0x081f061c"
+    ],
+    "targets": {
+     "0x081f05d4": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x081f06ca",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081f0740",
+        "kind": "branch",
+        "outside": true
+       },
+       {
+        "site": "0x081f0802",
+        "kind": "branch",
+        "outside": true
+       }
+      ]
+     },
+     "0x081f0610": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x081f0608",
+        "kind": "branch",
+        "outside": false
+       },
+       {
+        "site": "0x081f061a",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x081f0618": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x081f05f2",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08366f90",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x081f06ca",
+     "0x081f0740",
+     "0x081f0802"
+    ],
+    "entry_sites_candidate": [
+     "0x081f06ca",
+     "0x081f0740",
+     "0x081f0802"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x081f0614"
+    ],
+    "stock_calls": [
+     "0x081ee06a",
+     "0x081f424a",
+     "0x081f4288"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08366fe4"
+    ],
+    "port_calls": [
+     "0x081ee06a",
+     "0x081f424a",
+     "0x081f4288"
+    ],
+    "conviction": false
+   }
+  },
+  {
+   "entry": "0x082a13e4",
+   "cave": "0x08367000",
+   "tier": 2,
+   "span": 90,
+   "text_len": 120,
+   "baseline_comparable": 30,
+   "leg1": {
+    "entry_sites_mine": [
+     "0x0832ed4c"
+    ],
+    "entry_sites_oa": [
+     "0x0832ed4c"
+    ],
+    "entry_match": true,
+    "bare_sites_match": true,
+    "oa_bare_count": 6,
+    "my_bare_count": 6,
+    "victims": [],
+    "oa_victims": [],
+    "external_bare_interior": [],
+    "oa_eligible": false,
+    "oa_span": [
+     "0x082a13e4",
+     "0x082a143e"
+    ],
+    "targets": {
+     "0x082a13e4": {
+      "cls": "entry",
+      "sites": [
+       {
+        "site": "0x0832ed4c",
+        "kind": "word",
+        "outside": true
+       }
+      ]
+     },
+     "0x082a1406": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082a1420",
+        "kind": "branch",
+        "outside": false
+       },
+       {
+        "site": "0x082a142a",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x082a140c": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082a142c",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x082a1414": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082a1404",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x082a142e": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082a140a",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     },
+     "0x082a1438": {
+      "cls": "bare-interior",
+      "sites": [
+       {
+        "site": "0x082a1412",
+        "kind": "branch",
+        "outside": false
+       }
+      ]
+     }
+    }
+   },
+   "leg2": {
+    "changed_offsets_in_span": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "changed_outside_first4": [],
+    "thunk_target": "0x08367000",
+    "thunk_target_is_cave": true,
+    "entry_sites_stock": [
+     "0x0832ed4c"
+    ],
+    "entry_sites_candidate": [
+     "0x0832ed4c"
+    ],
+    "entry_sites_preserved": true,
+    "entry_sites_only_stock": [],
+    "entry_sites_only_candidate": [],
+    "thunk_interior_hits": [],
+    "entry_plus4_sites": []
+   },
+   "leg3": {
+    "stock_tail_exits": [],
+    "stock_return_exits": [
+     "0x082a143c"
+    ],
+    "stock_calls": [
+     "0x082d0ab0",
+     "0x082d0d90",
+     "0x082d2fdc",
+     "0x08309150"
+    ],
+    "port_tail_exits": [],
+    "port_return_exits": [
+     "0x08367076"
+    ],
+    "port_calls": [
+     "0x082d0ab0",
+     "0x082d0d90",
+     "0x082d2fdc",
+     "0x08309150"
+    ],
+    "conviction": false
+   }
+  }
+ ],
+ "leg3_convictions": [
+  {
+   "entry": "0x082aeb40",
+   "cave": "0x08310430",
+   "exits": [
+    {
+     "site": "0x082aeb6e",
+     "target": "0x08267dd4",
+     "text": "b.w #0x8267dd4",
+     "pop_plus_branch": false,
+     "port_class": "return-substituted",
+     "port_bl_to_target": false
+    }
+   ]
+  },
+  {
+   "entry": "0x0821283c",
+   "cave": "0x08327930",
+   "exits": [
+    {
+     "site": "0x08212866",
+     "target": "0x08288c94",
+     "text": "b.w #0x8288c94",
+     "pop_plus_branch": true,
+     "port_class": "return-substituted",
+     "port_bl_to_target": false
+    }
+   ]
+  },
+  {
+   "entry": "0x08298d18",
+   "cave": "0x08323f4a",
+   "exits": [
+    {
+     "site": "0x08298d40",
+     "target": "0x081fd13c",
+     "text": "b.w #0x81fd13c",
+     "pop_plus_branch": false,
+     "port_class": "return-substituted",
+     "port_bl_to_target": false
+    }
+   ]
+  },
+  {
+   "entry": "0x082d49f8",
+   "cave": "0x08340ab2",
+   "exits": [
+    {
+     "site": "0x082d4a2c",
+     "target": "0x082d11a0",
+     "text": "b.w #0x82d11a0",
+     "pop_plus_branch": true,
+     "port_class": "return-substituted",
+     "port_bl_to_target": false
+    }
+   ]
+  },
+  {
+   "entry": "0x082b3e56",
+   "cave": "0x08322cdc",
+   "exits": [
+    {
+     "site": "0x082b3e8e",
+     "target": "0x082d11a0",
+     "text": "b.w #0x82d11a0",
+     "pop_plus_branch": true,
+     "port_class": "return-substituted",
+     "port_bl_to_target": false
+    }
+   ]
+  },
+  {
+   "entry": "0x081e6128",
+   "cave": "0x08326380",
+   "exits": [
+    {
+     "site": "0x081e6154",
+     "target": "0x08267e20",
+     "text": "b.w #0x8267e20",
+     "pop_plus_branch": true,
+     "port_class": "return-substituted",
+     "port_bl_to_target": false
+    }
+   ]
+  },
+  {
+   "entry": "0x0825644c",
+   "cave": "0x08366d54",
+   "exits": [
+    {
+     "site": "0x0825647c",
+     "target": "0x08255d18",
+     "text": "b.w #0x8255d18",
+     "pop_plus_branch": true,
+     "port_class": "return-substituted",
+     "port_bl_to_target": false
+    }
+   ]
+  }
+ ],
+ "leg1_external_bare": [],
+ "tail_exit_records": [
+  "0x082aeb40",
+  "0x0821283c",
+  "0x08298d18",
+  "0x082d49f8",
+  "0x08294340",
+  "0x082b3e56",
+  "0x081e6128",
+  "0x0825644c"
+ ]
+}

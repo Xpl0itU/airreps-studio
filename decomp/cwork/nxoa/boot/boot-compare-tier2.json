@@ -1,0 +1,43 @@
+{
+ "stock": {
+  "instructions": 24002595,
+  "cycles": 50000001,
+  "reason": "budget",
+  "pc": "0x4000920",
+  "sp": "0x14241180",
+  "ipsr": 5,
+  "faultEvents": [
+   {
+    "cycle": 6938006,
+    "exc": 5,
+    "addr": 471905800,
+    "info": "Read from unmapped address 0x1c20b608",
+    "pc": 136206978
+   }
+  ],
+  "dspMailboxWrites": 0
+ },
+ "probe": {
+  "instructions": 24002595,
+  "cycles": 50000001,
+  "reason": "budget",
+  "pc": "0x4000920",
+  "sp": "0x14241180",
+  "ipsr": 5,
+  "faultEvents": [
+   {
+    "cycle": 6938006,
+    "exc": 5,
+    "addr": 471905800,
+    "info": "Read from unmapped address 0x1c20b608",
+    "pc": 136206978
+   }
+  ],
+  "dspMailboxWrites": 0
+ },
+ "delta_instructions": 0,
+ "delta_cycles": 0,
+ "same_reason_pc_sp_ipsr": true,
+ "fault_events_equal": true,
+ "identical_in_full": true
+}

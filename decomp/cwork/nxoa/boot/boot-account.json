@@ -1,0 +1,102 @@
+{
+ "tier1_segment_sha256": "92913ae7cdb8adf151ab69e496891aff4bb6c85abd32e0194d8250181e3b87d3",
+ "tier1_segment_expected": "92913ae7cdb8adf151ab69e496891aff4bb6c85abd32e0194d8250181e3b87d3",
+ "tier1_segment_match": true,
+ "tier1_fota_sha256_mine": "7d7ed2aa7a048c58f9b5796e386e51b2ff20316460df6c473b56cfda79f49c2e",
+ "tier1_fota_sha256_oa": "7d7ed2aa7a048c58f9b5796e386e51b2ff20316460df6c473b56cfda79f49c2e",
+ "tier1_fota_byte_identical_to_oa": true,
+ "tier2_probe_fota_sha256_mine": "2a9f62edd59e25c227f3faa0e1eedeec6583f876387fe884e929464073bdd8b3",
+ "tier2_probe_fota_sha256_oa": "2a9f62edd59e25c227f3faa0e1eedeec6583f876387fe884e929464073bdd8b3",
+ "tier2_fota_byte_identical_to_oa": true,
+ "tier1_full_trace_json_equal": true,
+ "tier2_full_trace_json_equal": true,
+ "tier1_stock_equals_tier2_stock_full": true,
+ "stock_reuse_note": "Tier-2 stock was run independently (attempt2) because Tier-2 GEN tree is fork-rewrite vs Tier-1 na-wt; NOT reused. Full JSON equality with Tier-1 stock confirmed post-hoc.",
+ "tier1_compare": {
+  "stock": {
+   "instructions": 24002595,
+   "cycles": 50000001,
+   "reason": "budget",
+   "pc": "0x4000920",
+   "sp": "0x14241180",
+   "ipsr": 5,
+   "faultEvents": [
+    {
+     "cycle": 6938006,
+     "exc": 5,
+     "addr": 471905800,
+     "info": "Read from unmapped address 0x1c20b608",
+     "pc": 136206978
+    }
+   ],
+   "dspMailboxWrites": 0
+  },
+  "tier1": {
+   "instructions": 24002595,
+   "cycles": 50000001,
+   "reason": "budget",
+   "pc": "0x4000920",
+   "sp": "0x14241180",
+   "ipsr": 5,
+   "faultEvents": [
+    {
+     "cycle": 6938006,
+     "exc": 5,
+     "addr": 471905800,
+     "info": "Read from unmapped address 0x1c20b608",
+     "pc": 136206978
+    }
+   ],
+   "dspMailboxWrites": 0
+  },
+  "delta_instructions": 0,
+  "delta_cycles": 0,
+  "same_reason_pc_sp_ipsr": true,
+  "fault_events_equal": true,
+  "identical_in_full": true
+ },
+ "tier2_compare": {
+  "stock": {
+   "instructions": 24002595,
+   "cycles": 50000001,
+   "reason": "budget",
+   "pc": "0x4000920",
+   "sp": "0x14241180",
+   "ipsr": 5,
+   "faultEvents": [
+    {
+     "cycle": 6938006,
+     "exc": 5,
+     "addr": 471905800,
+     "info": "Read from unmapped address 0x1c20b608",
+     "pc": 136206978
+    }
+   ],
+   "dspMailboxWrites": 0
+  },
+  "probe": {
+   "instructions": 24002595,
+   "cycles": 50000001,
+   "reason": "budget",
+   "pc": "0x4000920",
+   "sp": "0x14241180",
+   "ipsr": 5,
+   "faultEvents": [
+    {
+     "cycle": 6938006,
+     "exc": 5,
+     "addr": 471905800,
+     "info": "Read from unmapped address 0x1c20b608",
+     "pc": 136206978
+    }
+   ],
+   "dspMailboxWrites": 0
+  },
+  "delta_instructions": 0,
+  "delta_cycles": 0,
+  "same_reason_pc_sp_ipsr": true,
+  "fault_events_equal": true,
+  "identical_in_full": true
+ },
+ "attempts": "attempt1 tier1-stock start 2026-12-31T09:24:48+00:00\nexit=0 2026-12-31T09:30:17+00:00\nattempt1 tier1-candidate start 2026-12-31T09:30:22+00:00\nexit=0 2026-12-31T09:35:15+00:00\nattempt1 tier2-stock start 2026-12-31T09:35:40+00:00 GEN=fork-rewrite (differs from tier1 na-wt, so NOT reusing tier1 stock)\nexit=1 2026-12-31T09:58:14+00:00\nattempt1 tier2-stock FAILED oom_killed after ~1366s, retrying as attempt2\nattempt2 tier2-stock start 2026-12-31T09:58:19+00:00\nexit=0 2026-12-31T10:42:34+00:00\nattempt1 tier2-probe start 2026-12-31T10:42:38+00:00\nexit=0 2026-12-31T10:48:06+00:00\n"
+}

@@ -1,0 +1,9 @@
+{
+ "segment_sha256": "6e7f111523c6f741f78b69e8f42d1055ebbdea0792976bda5131909b6ca5764e",
+ "placed": 39,
+ "refused": 0,
+ "diff_bytes_vs_flagoff": 2717,
+ "diff_ranges": 158,
+ "outside_declared_spans": 0,
+ "method": "diff ranges tested against merged declared spans (47 thunk+cave spans method of nxoa/seg, applied to the 39-record report): thunk span per record + layout spans from report-39 oa_rescue block"
+}

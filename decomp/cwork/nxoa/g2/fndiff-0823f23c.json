@@ -1,0 +1,37 @@
+{
+ "tool": "oa_fn_diff",
+ "results": [
+  {
+   "address": "0x0823f23c",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 7,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 13,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 40,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0823f23c.c",
+    "rs_src": "src/rust/sum_strided_words__0823f23c.rs",
+    "rs_symbol": "sum_strided_words__0823f23c"
+   },
+   "comparable_total": 20,
+   "verdict": "IDENTICAL",
+   "secs": 93.8,
+   "cave": "0x8325c78",
+   "tool": "oa_fn_diff (fn_diff_test, Rust leg relocated)"
+  }
+ ]
+}

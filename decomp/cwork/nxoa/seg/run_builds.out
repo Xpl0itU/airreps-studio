@@ -1,0 +1,30 @@
++ cd /home/hatch/workspace/airreps/nxoa-wt
++ PY=/home/hatch/workspace/airreps/decomp-tools/venv/bin/python
++ SEG=decomp/cwork/nxoa/seg
++ /home/hatch/workspace/airreps/decomp-tools/venv/bin/python decomp/tools/build_segment.py --model 865 --baseline custom
++ echo 'off exit 0'
+off exit 0
++ cp decomp/build/segment/865-custom/segment.bin decomp/cwork/nxoa/seg/segment-off.bin
++ cp decomp/build/segment/865-custom/report-865-custom.json decomp/cwork/nxoa/seg/report-off.json
+cp: cannot stat 'decomp/build/segment/865-custom/report-865-custom.json': No such file or directory
++ sha256sum decomp/cwork/nxoa/seg/segment-off.bin
+3996c307f25244d30b1203a457f44abb0a5c29f3b6bf5d3087e59e3e681a2148  decomp/cwork/nxoa/seg/segment-off.bin
++ /home/hatch/workspace/airreps/decomp-tools/venv/bin/python decomp/tools/build_segment.py --model 865 --baseline custom --oa-rescue decomp/cwork/oa/tier1/oa-rescue-tier1.json
++ echo 'tier1 exit 0'
+tier1 exit 0
++ cp decomp/build/segment/865-custom/segment.bin decomp/cwork/nxoa/seg/segment-tier1.bin
++ cp decomp/build/segment/865-custom/report-865-custom.json decomp/cwork/nxoa/seg/report-tier1.json
+cp: cannot stat 'decomp/build/segment/865-custom/report-865-custom.json': No such file or directory
++ cp decomp/build/segment/865-custom/segment.ld decomp/cwork/nxoa/seg/segment-tier1.ld
++ sha256sum decomp/cwork/nxoa/seg/segment-tier1.bin
+92913ae7cdb8adf151ab69e496891aff4bb6c85abd32e0194d8250181e3b87d3  decomp/cwork/nxoa/seg/segment-tier1.bin
++ /home/hatch/workspace/airreps/decomp-tools/venv/bin/python decomp/cwork/oa/tier2-probe/tier2_build.py 132 --model 865 --baseline custom --oa-rescue decomp/cwork/oa/tier2-probe/oa-rescue-tier2.json
++ echo 'tier2 exit 0'
+tier2 exit 0
++ cp decomp/build/segment/865-custom/segment.bin decomp/cwork/nxoa/seg/segment-probe.bin
++ cp decomp/build/segment/865-custom/report-865-custom.json decomp/cwork/nxoa/seg/report-probe.json
+cp: cannot stat 'decomp/build/segment/865-custom/report-865-custom.json': No such file or directory
++ sha256sum decomp/cwork/nxoa/seg/segment-probe.bin
+3edd5143f152108b5ef356acbe6d4e0e28fbe67d58e7e652b6ed214969c9da01  decomp/cwork/nxoa/seg/segment-probe.bin
++ echo BUILDS-DONE
+BUILDS-DONE
