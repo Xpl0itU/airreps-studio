@@ -443,7 +443,9 @@ export function useTbFlasher() {
     // wiring the leg must not silently change the policy the checks below show.
     // An acknowledged older build defers to the `older` confirmation above: going
     // back to the maker's version is a deliberate choice, not an oversight.
-    deviceVersion: olderAck ? undefined : (info?.firmwareVersion ?? null),
+    // (`olderAck` alone is true for every non-older build, so the deferral has to
+    // name the older build itself.)
+    deviceVersion: older && olderAckFor === confirming ? undefined : (info?.firmwareVersion ?? null),
     battery: info ?? null,
     minChargePercent: MIN_BATTERY,
     // `pendingVersion` deliberately left out: no caller-side source exists.
