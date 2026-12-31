@@ -2239,6 +2239,18 @@ def main():
                 continue
             declared.append((c["addr"], c["addr"] + c["span"],
                              c["cls"]))
+        # Task JV4: the NR role-adoption fix deliberately diverges
+        # inside two promoted cluster sections (byte-form .S
+        # realisation, RESULTS-NR-JV4). Their spans are declared
+        # from the generation's own config so confinement accounts
+        # them as the deliberate divergence they are. Trees
+        # without the config file are unaffected.
+        nr_decl = DECOMP / "tools" / "jv4" / "nr-divergent-spans.json"
+        if args.model == "865" and nr_decl.exists():
+            for row in json.loads(nr_decl.read_text()):
+                a = int(row["addr"], 16)
+                declared.append((a, a + int(row["span"]),
+                                 "source-nr-divergent"))
         declared.sort()
         change_set = [{"addr": hex(a), "span": e - a, "class": cl}
                       for a, e, cl in declared]

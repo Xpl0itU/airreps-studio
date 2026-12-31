@@ -65,15 +65,64 @@ fully validated set; publish nothing; flash nothing.
   r0 0xF8300002 vs 0, [ctx+7], [ctx+0x2C]; handler: [ctx+7]);
   out-of-class identical; control (stock segment) clean.
 
-## Phase 3 — segment A
+## Recipes — ADOPTED (maintainer instruction change, 2026-12-31
+## 12:59: "Since you did an optimization run for both c and rust,
+## adopt those changes into the custom firmware, all of them")
+
+NY snapshot-6 policy is adopted in full; the original
+standing-recipes-only paragraph is reversed.
+
+- Rust: per-record best gated recipe from snapshot6.csv —
+  `json` (custom target JSON, "frame-pointer": "may-omit",
+  RUSTC_BOOTSTRAP=1 + -Z build-std + -Z json-target-spec on
+  pinned rustc 1.100.1) or `o3` (-C opt-level=3); standing where
+  neither beat it gated.
+- C: per-record best of -O2 / -O3 over the standing -Os-class,
+  adopted as the generation's per-record twin recipe config (the
+  JV4 gate/count compiles use it). Shipped C forms are byte-PASS
+  promotions whose recipe is fixed by the byte-identity gate, so
+  the C policy's shipped-byte effect is nil by construction —
+  proven by the flag-off control and byte-compare gates, and
+  stated exactly so in RESULTS-JV4.
+- Strip: NY measured it a no-op; noted, no machinery.
+- Gate discipline: a record ships its recipe build ONLY if that
+  build passes the full gate + LZ fn_diff IDENTICAL in JV4's
+  population. Records with no NY after-measurement (the OC-77
+  exclusions incl. the 59 fixed-back-in, plus any other gaps)
+  derive their recipe by NY's methodology (measure both, pick
+  the best gated; else standing, fallback named). NY's
+  recipe-rejected records keep standing bytes unless JV4's own
+  gating proves otherwise (live case: 0x082c0948 RS, in S_in via
+  its OC fix; 0x0822f010 is not placed in JV4 at all).
+- Toolchain pin of record: rustc 1.100.1 (~/.cargo rustup),
+  RUSTC_BOOTSTRAP=1, -Z build-std (NY's set), -Z
+  json-target-spec, target JSON under decomp/tools/jv4/.
+
+## Phase 3a — recipe machinery + derivation + re-gating
+
+1. decomp/tools/jv4/recipes.json for the 217-record population:
+   rs_recipe + c_recipe per record (snapshot6 where valid;
+   NY-method derivation otherwise; NY's drivers in
+   decomp/cwork/ny/ are the method of record).
+2. build_segment.py --jv4-recipes <file> (default off): per-record
+   recipe compile in rust_port_entries AND oa_rescue_entries;
+   builder passes it for the 865 rust build.
+3. Per-record re-gate at the shipped recipe (full gate + fn_diff
+   IDENTICAL) for the whole placed population; fallbacks named.
+4. Counting leg: placed-set aggregate counts standing vs
+   adopted, both languages, seconds-estimate format.
+
+## Phase 3b — segment A
 
 `build_segment.py --model 865 --baseline custom --rust-ports
---rust-allowlist <S_in> --oa-rescue <44>` (+ MP_RUST via wiring).
+--rust-allowlist <S_in> --oa-rescue <44> --jv4-recipes <recipes>`
+(+ MP_RUST via wiring).
 Gates: placed records == S_in exactly (JV3 report semantics: spans +
 3 contained alternates accounted as in on-report-2.json);
-oa_rescue 44 placed / 0 refused; confinement PASS; segment sha
-recorded; boot trace measured for the builder profile (attribution
-boots if the delta needs it, JV3 §6 method).
+oa_rescue 44 placed / 0 refused; confinement PASS (incl. the
+source-nr-divergent declaration); segment sha recorded; boot
+trace measured for the builder profile (attribution boots if
+the delta needs it, JV3 §6 method).
 
 ## Phase 4 — package A + acceptance
 
@@ -137,6 +186,26 @@ local --check, as JV3's was.)
   .S section; declaring the two spans in build_segment.py
   is owed before Phase 3's build can pass confinement.
   Record: decomp/cwork/jv4/nr/RESULTS-NR-JV4.md.
+- P2 DONE 2026-12-31: NR fix realised in cluster_081f8000.S
+  (commit 3a22d4470; section sizes exact 136/756). Differential
+  vs the built segment: refresh 192 (control clean, in-class
+  5/5 diverge exactly {r0, [ctx+7], [ctx+0x2C]}, out 187/187
+  identical); handler 212 (in-class 20/20 exactly {[ctx+7]},
+  out 192/192). Boot: flag-off-with-fix image identical in
+  full to stock (24,002,595 insns) — the fix contributes no
+  boot delta. New JV4 flag-off baseline sha:
+  f920b27bdd8e0cc145253fe722cff72fb917abe042ad99e55c62de328bcdf1af
+  (diff vs 3996c307… = 702 B, 41 ranges, all inside the two
+  spans; RESULTS-NR-JV4.md). Named residual from the .S
+  re-encoding: one never-read stack-slot store dropped in the
+  refresh epilogue — if a variadic log stack arg exists it
+  would print differently; no functional state affected (the
+  differential's full-diff footprint shows exactly NR's set).
+  Coordinator follow-up LANDED: build_segment declares the two
+  spans via decomp/tools/jv4/nr-divergent-spans.json (class
+  source-nr-divergent); flag-off rebuild verified by the
+  coordinator: sha f920b27b… reproduced, confinement PASS
+  (8,714 B total = 8,012 standing + 702 NR, 0 outside).
 - P1 DONE 2026-12-31: tree assembled (imports: 4 OC batch patches
   restricted to decomp/src + cwork/lz; OE twin blobs from 93f87788b;
   OI's 16 src files from eaa49492e; NR C sources from jv3;
