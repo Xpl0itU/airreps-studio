@@ -997,6 +997,20 @@ def rust_port_entries(work, subset=None):
                             "excluded by --rust-subset selection "
                             "(Task MS-D bisection)"})
             continue
+        # Task JV3: boot-convicted placements are refused BY NAME
+        # here — no build guard catches them (their overshoot
+        # region holds no census entry), so the boot evidence is
+        # the refusal. The ledger row carries the standing
+        # placement refusal with the full record.
+        if addr == 0x081CBF6C:
+            refused.append({"addr": key, "reason":
+                            "standing placement refusal (Task JV3 "
+                            "boot conviction: audited span 80 B vs "
+                            "30 B census span overshoots into "
+                            "unguarded residue; placed set faults "
+                            "the boot at 4,736,827 instructions, "
+                            "singleton revert boots clean)"})
+            continue
         src = DECOMP / rel
         if not src.exists():
             refused.append({"addr": key,
@@ -1134,6 +1148,16 @@ def main():
                          "baseline's byte-identity verdict and Gate "
                          "2's envelope have no room for Rust-placed "
                          "diffs")
+    if args.rust_ports and os.environ.get("MP_RUST") is None:
+        # Task JV3: a --rust-ports build is the Rust-bearing
+        # generation, so the MagicPairing module is built from
+        # its Rust port too (Task NT's MP_RUST switch). Selected
+        # here, from the flag, rather than left to the ambient
+        # environment, so a pinned generation tree reproduces
+        # the shipped segment under --check with no ambient
+        # state. The C-module control is the same tree built
+        # without --rust-ports.
+        os.environ["MP_RUST"] = "1"
     if args.fast_pair and args.baseline != "custom":
         raise SystemExit("--fast-pair requires the custom baseline: "
                          "its confinement verdict is the stock-"
@@ -1206,6 +1230,7 @@ def main():
     # unchanged. A byte-PASS record that is also Rust-sourced (none
     # exists today — see the JC2 census) is built from its .rs.
     rust_report = None
+    rust_twins = {}
     if args.rust_ports:
         subset = None
         if args.rust_subset:
@@ -1213,8 +1238,22 @@ def main():
                       json.loads(Path(args.rust_subset).read_text())}
         rentries, rplaced, rrefused = rust_port_entries(work, subset)
         by_addr = {p["addr"]: p for p in promoted}
+        # Task JV3: remember the byte-PASS entry each Rust entry
+        # replaces. A replaced entry whose C form lives in a
+        # shared cluster source (the app/bt cluster .S files hold
+        # many functions in one compilation unit) leaves its twin
+        # section in the compiled cluster object — the unit stays
+        # in the link for its unported siblings — and the link
+        # then sees the symbol twice. The compile stage strips
+        # exactly the replaced sections from their objects
+        # (search "JV3 twin strip" below).
+        rust_twins = {}
         for e in rentries:
             if e["addr"] in by_addr:
+                old = by_addr[e["addr"]]
+                if not old.get("rust"):
+                    rust_twins[e["addr"]] = (old["file"],
+                                             old["section"])
                 by_addr[e["addr"]].update(
                     {k: e[k] for k in ("file", "section", "cls",
                                        "rust", "obj", "entry",
@@ -1636,11 +1675,29 @@ def main():
     # ---- compile promoted sources first (section-size audit) ---------
     sources = sorted({p["file"] for p in promoted if not p.get("rust")})
     objects = [Path(p["obj"]) for p in promoted if p.get("rust")]
+    # Task JV3 twin strip: sections of byte-PASS entries that a
+    # live Rust entry replaced, grouped by the C source file that
+    # still compiles them (shared cluster units). Stripping is
+    # byte-safe even if a later guard refuses the Rust entry:
+    # a byte-PASS form is byte-identical to stock, so the span
+    # then falls to residue with identical bytes.
+    twin_strip = {}
+    for p in promoted:
+        if p.get("rust") and p["addr"] in rust_twins:
+            tfile, tsec = rust_twins[p["addr"]]
+            twin_strip.setdefault(tfile, []).append(tsec)
     for rel in sources:
         src = (SRC / rel).resolve()
         obj = work / "obj" / (re.sub(r"[^A-Za-z0-9]+", "_", rel) + ".o")
         run([P.CC, *P.CPU_FLAGS, "-I", str(work), "-c", str(src),
              "-o", str(obj)])
+        if rel in twin_strip:
+            strip_cmd = [P.OBJCOPY]
+            for tsec in twin_strip[rel]:
+                strip_cmd += [f"--remove-section={tsec}",
+                              f"--strip-symbol={tsec[len('.text.'):]}"]
+            strip_cmd.append(str(obj))
+            run(strip_cmd)
         objects.append(obj)
     # Actual section sizes win over census spans where they differ
     # (scatter_copy: census 14 B, registered/section 16 B). A larger
