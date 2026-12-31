@@ -49,7 +49,14 @@ rtk truncates long output, do NOT extract dossier text via rtk):
   against the NVDM registry dump before any id lands in code).
   Coordinator merges B1 -> B2 -> B3 into pb-tranche1 and reviews the
   combined build_segment.py diff.
-- C: gate/review + RESULTS-PB.md (coordinator)
+- C: gate/review + RESULTS-PB.md (coordinator) — DONE (2026-12-31).
+  All three areas merged (B1 -> B3 -> B2; build_segment.py conflict
+  resolved keeping both builders, combined diff reviewed). Merged-tree
+  verification: default segment sha = standing 3996c307… (tranche is
+  default-off inert), all switch builds confinement_pass, harness
+  re-runs 64/72/49 green, Studio 47/47, name-scrub 0. RESULTS-PB.md
+  carries the per-candidate account + the maintainer flag list (§5)
+  + package-inclusion remainder (§6).
 
 ## Known wrinkle — RESOLVED by Phase A (sources win)
 Both numbers are real, for different chip families. Target S865 =
