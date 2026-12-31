@@ -1,0 +1,46 @@
+diff --git a/decomp/src/rust/magicpairing.rs b/decomp/src/rust/magicpairing.rs
+index bb45bf443..d5d86c00d 100644
+--- a/decomp/src/rust/magicpairing.rs
++++ b/decomp/src/rust/magicpairing.rs
+@@ -38,6 +38,9 @@ mod shared;
+ #[path = "magicpairing/siv_crypto.rs"]
+ mod siv_crypto;
+ 
++#[path = "aacp_caps.rs"]
++mod aacp_caps;
++
+ use core::ffi::c_void;
+ use siv_crypto::{
+     mp_aes_siv_decrypt, mp_aes_siv_encrypt, mp_derive_ble_rpa, mp_is_all_zero, mp_kdf1_ratchet,
+@@ -1179,6 +1182,31 @@ fn mp_push_case_tone_state(st: *mut State, slot: u8) {
+ // targets.json branch/pointer sites)
+ // ---------------------------------------------------------------------------
+ 
++/// PA-10 caps query (Task PB-B3): writes the advertised
++/// (identifier, value) byte pairs for `flags` into
++/// `out`/`out_cap` and returns the number of bytes written
++/// (0 when `out` is null). Pure query — it reads no module
++/// state, writes no state, and is not called from any
++/// dispatch path; see `aacp_caps.rs` for the flag semantics
++/// and the proof obligations. With
++/// `aacp_caps::FLAGS_DEFAULT` the output is the stock
++/// advertised set exactly.
++#[no_mangle]
++pub extern "C" fn mp_pb_caps_advertised(flags: u32, out: *mut u8, out_cap: u16) -> u16 {
++    if out.is_null() {
++        return 0;
++    }
++    // SAFETY: `out` is non-null (checked above) and
++    // `out_cap` is the caller's declared extent for it —
++    // the same caller-extent contract every buffer-taking
++    // entry in this module relies on. The slice is formed
++    // once, used only inside `aacp_caps::evaluate`, and
++    // never retained; no other reference to the buffer
++    // exists in this module, so no aliasing arises.
++    let buf = unsafe { core::slice::from_raw_parts_mut(out, out_cap as usize) };
++    aacp_caps::evaluate(flags, buf) as u16
++}
++
+ /// AACP dispatch hook body (trampoline
+ /// mp_aacp_hook_trampoline reaches this via the stock
+ /// parser's unknown-opcode path; slot = the AACP slot,
