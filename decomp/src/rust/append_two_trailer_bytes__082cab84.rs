@@ -21,6 +21,7 @@
 
 extern "C" {
     fn ext_082cab0c(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_082d11a0(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 /// Volatile halfword read at a raw address (the caller
@@ -56,5 +57,6 @@ pub extern "C" fn append_two_trailer_bytes__082cab84(
     let e2 = end_of(buf);
     write_u8(e2.wrapping_add(1), 0x11);
     unsafe { ext_082cab0c(fwd0.wrapping_add(0x91), e1.wrapping_add(2), e1, e2) };
-    buf
+    // SAFETY: FFI call to the chain-bound callee (stock's exit tail call).
+    unsafe { ext_082d11a0(buf, 1, e1, e2) }
 }

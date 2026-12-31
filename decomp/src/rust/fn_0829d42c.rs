@@ -35,6 +35,7 @@ use shared::{read_byte, read_halfword_wide, write_byte};
 extern "C" {
     fn ext_0829b5b2(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309de0(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_082d11a0(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
@@ -62,5 +63,6 @@ pub extern "C" fn fn_0829d42c(_a0: u32, _a1: u32, _a2: u32, a3: u32) -> u32 {
         write_byte(g + 118, 0);
         unsafe { ext_08309de0(q + 8, 0x1424246A, 0x10, 0) };
     }
-    p
+    // SAFETY: FFI call to the chain-bound callee (stock's exit tail call).
+    unsafe { ext_082d11a0(p, 0, 0, 0) }
 }

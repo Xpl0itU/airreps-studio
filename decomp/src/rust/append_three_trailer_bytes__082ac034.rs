@@ -27,6 +27,7 @@ use shared::{read_halfword_wide, write_byte};
 // the address in its name.
 extern "C" {
     fn ext_08309de0(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_082bba60(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
@@ -37,5 +38,6 @@ pub extern "C" fn append_three_trailer_bytes__082ac034(a0: u32, block: u32, a2: 
     write_byte(end + 1, 0xFF);
     write_byte(end + 2, a0 as u8);
     unsafe { ext_08309de0(end + 3, a2 + 6, 6, end) };
-    block
+    // SAFETY: FFI call to the chain-bound callee (stock's exit tail call).
+    unsafe { ext_082bba60(block, a2, 6, end) }
 }

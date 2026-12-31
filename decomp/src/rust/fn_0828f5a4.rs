@@ -23,11 +23,16 @@ mod shared;
 
 use shared::{write_byte_wide, write_halfword_wide, write_word};
 
+extern "C" {
+    fn ext_0828f420(_: u32, _: u32, _: u32, _: u32) -> u32;
+}
+
 #[no_mangle]
-pub extern "C" fn fn_0828f5a4(a0: u32, a1: u32, _a2: u32, _a3: u32) -> u32 {
+pub extern "C" fn fn_0828f5a4(a0: u32, a1: u32, _a2: u32, a3: u32) -> u32 {
     write_byte_wide(a0 + 45, a1);
     write_halfword_wide(a0 + 42, 3);
     write_word(a0 + 36, a0);
     write_byte_wide(a0 + 41, 1);
-    a0
+    // SAFETY: FFI call to the chain-bound callee (stock's exit tail call).
+    unsafe { ext_0828f420(a0, 1, 0, a3) }
 }
