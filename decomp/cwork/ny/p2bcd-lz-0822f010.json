@@ -1,0 +1,97 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x0822f010",
+   "corpora": {
+    "a": {
+     "cases": 55,
+     "comparable": 53,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 127,
+     "divergent": 7,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 90,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0822f010.c",
+    "rs_src": "src/rust/fn_0822f010.rs",
+    "rs_symbol": "fn_0822f010"
+   },
+   "comparable_total": 180,
+   "verdict": "DIVERGENT",
+   "divergent_cases": [
+    {
+     "corpus": "b",
+     "case": "b-arg1-65536",
+     "reg": [
+      1,
+      65536
+     ],
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "b",
+     "case": "b-arg1-536892",
+     "reg": [
+      1,
+      536892
+     ],
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "b",
+     "case": "b-arg1-536917",
+     "reg": [
+      1,
+      536917
+     ],
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "b",
+     "case": "b-arg1-3764500",
+     "reg": [
+      1,
+      3764500
+     ],
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    }
+   ],
+   "secs": 15.7
+  }
+ ]
+}
