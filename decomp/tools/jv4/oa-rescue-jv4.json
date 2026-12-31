@@ -263,5 +263,10 @@
   "entry": "0x0835be7c",
   "cave": "0x832665c",
   "cave_len": 62
+ },
+ {
+  "entry": "0x0828be94",
+  "cave": "0x8340ab2",
+  "cave_len": 70
  }
 ]

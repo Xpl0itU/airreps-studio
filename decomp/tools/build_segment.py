@@ -1988,10 +1988,42 @@ def main():
     # a cave or thunk span colliding with a live span is
     # dropped there and the post-audit check fails the build.
     oa_report = None
+    oa_twins = {}
     if args.oa_rescue:
         records = json.loads(Path(args.oa_rescue).read_text())
         oentries, oplaced, orefused = oa_rescue_entries(
             work, records)
+        # Task JV4 Phase 3d: OA entries get the same twin-strip
+        # treatment as rust_port_entries (JV3 twin strip). A
+        # rescued record whose byte-PASS C form lives in a shared
+        # cluster source leaves its twin section in the compiled
+        # cluster object — the unit stays in the link for its
+        # unported siblings — and the link then sees the symbol
+        # twice (convicted on 0x0828be94, RESULTS-RELOCATION-JV4
+        # §3). Record the twin (file, section) of each placed OA
+        # entry exactly as rust_twins does for in-span entries:
+        # only where a byte-PASS promoted entry exists for the
+        # record's stock address.
+        if oplaced:
+            c_twins = {p["addr"]: (p["file"], p["section"])
+                       for p in promoted_865()[0]}
+            for pl in oplaced:
+                addr = int(pl["addr"], 16)
+                if addr in c_twins:
+                    oa_twins[addr] = c_twins[addr]
+            # Same supersede as the in-span route: the twin's
+            # promoted entry drops out (the OA thunk row below
+            # takes its place at the stock entry; the rest of
+            # its span falls to residue, byte-identical since
+            # the twin is byte-PASS). Only an exact (file,
+            # section) match drops — a live Rust entry at the
+            # same address is not the twin.
+            if oa_twins:
+                promoted = [p for p in promoted
+                            if not (p["addr"] in oa_twins
+                                    and not p.get("rust")
+                                    and (p["file"], p["section"])
+                                    == oa_twins[p["addr"]])]
         site_lines = ["    .thumb", "    .syntax unified"]
         for e in oentries:
             if "asm" in e:
@@ -2011,12 +2043,31 @@ def main():
     promoted.sort(key=lambda p: (p["addr"], -p["span"]))
     kept, contained = [], []
     covered_end = 0
+    coverer = None
     for p in promoted:
         if p["addr"] < covered_end:
+            # Task JV4 Phase 3d: an OA thunk whose stock entry
+            # lies inside a Rust entry's CENSUS span but outside
+            # its AUDITED span is not contained by it — the
+            # census span overstates the port's placed extent
+            # (Task JU's audited-span rule, as in guard A), and
+            # the container's bytes never reach the thunk.
+            # Dropping the thunk would lose the rescue silently
+            # (its section would orphan-place at link). Keep it;
+            # covered_end is the container's and stays as-is.
+            if p.get("cls") == "source-oa-thunk" \
+                    and coverer is not None \
+                    and coverer.get("rust") \
+                    and coverer["addr"] + (coverer.get(
+                        "audited_span") or coverer["span"]) \
+                    <= p["addr"]:
+                kept.append(p)
+                continue
             contained.append(p)
             continue
         kept.append(p)
         covered_end = p["addr"] + p["span"]
+        coverer = p
     promoted = kept
     spans = [(p["addr"], p["addr"] + p["span"]) for p in promoted]
     if spans and (spans[0][0] < APP_BASE
@@ -2040,6 +2091,15 @@ def main():
         if p.get("rust") and p["addr"] in rust_twins:
             tfile, tsec = rust_twins[p["addr"]]
             twin_strip.setdefault(tfile, []).append(tsec)
+        # Task JV4 Phase 3d: same strip for OA rescue entries —
+        # the OA text row sits at its cave, so it keys on the
+        # row's oa_entry (the record's stock address), not its
+        # own address.
+        if p.get("rust") and p.get("oa_entry") in oa_twins \
+                and p["section"] == f".text.{p['entry']}":
+            tfile, tsec = oa_twins[p["oa_entry"]]
+            if tsec not in twin_strip.get(tfile, []):
+                twin_strip.setdefault(tfile, []).append(tsec)
     for rel in sources:
         src = (SRC / rel).resolve()
         obj = work / "obj" / (re.sub(r"[^A-Za-z0-9]+", "_", rel) + ".o")

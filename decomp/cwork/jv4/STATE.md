@@ -269,3 +269,18 @@ local --check, as JV3's was.)
   Inputs: oa-rescue-jv4.json (53), oa-rescue-jv4-ext.json (54),
   recipes-final.json (11 pins). Record:
   RESULTS-RELOCATION-JV4.md, artefacts in decomp/cwork/jv4/reloc/.
+- P3d DONE 2026-12-31: build_segment twin strip extended to OA
+  rescue entries (+ twin supersede + thunk-vs-census-span
+  exemption, both OA-scoped and found necessary; flag-off
+  f920b27b… reproduced exactly with final code). 0x0828be94
+  placed at cave 0x8340ab2/70: rescue files 54 / 55 rows.
+  Artefact A final: in-span 116 + relocated 54 = 170. New
+  joint segment sha 815cd3b5…; confinement PASS 22,300 B / 0
+  outside; diff vs 3c joint = 72 B, all inside be94 span+cave;
+  recipe-vs-standing 818 ranges / 15,355 B, 0 unclassified;
+  thunk confinement 54/54; reference audit 0 violations.
+  Boot 24,002,696 insns (+101, unchanged vs 3c; be94
+  contributes 0; revert-all = stock exactly) — Phase 4 pin
+  stands, artefact superseded by this segment. Record:
+  RESULTS-RELOCATION-JV4-ADDENDUM.md, artefacts in
+  decomp/cwork/jv4/reloc3d/.
