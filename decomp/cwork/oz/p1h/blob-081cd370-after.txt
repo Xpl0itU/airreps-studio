@@ -1,0 +1,19 @@
+C blob 46B for 0x081cd370:
+0x081cd370: push     {r4, r5, r6, r7, lr}
+0x081cd372: movs     r4, #0
+0x081cd374: subw     sp, sp, #0x804
+0x081cd378: movw     r6, #0x401
+0x081cd37c: mov      r5, r4
+0x081cd37e: add.w    r7, sp, r4
+0x081cd382: adds     r4, #1
+0x081cd384: cmp      r4, r6
+0x081cd386: bne      #0x81cd39a
+0x081cd388: movs     r4, #1
+0x081cd38a: str      r5, [sp, #0x3f8]
+0x081cd38c: str      r4, [sp, #0x3f0]
+0x081cd38e: bl       #0x81cd560
+0x081cd392: ldr      r3, [sp, #0x3f8]
+0x081cd394: addw     sp, sp, #0x804
+0x081cd398: pop      {r4, r5, r6, r7, pc}
+0x081cd39a: strb     r5, [r7]
+0x081cd39c: b        #0x81cd37e

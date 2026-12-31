@@ -69,7 +69,11 @@ L081cd35c:
     fN = (int)(_res >> 31); fZ = (_res == 0);
     *(volatile uint32_t *)((_frame + 1008)) = (uint32_t)r4;
     r0 = ext_081cd560(r0, r1, r2, r3);
-    r4 = *(uint32_t *)(_frame + 1016);
+    /* volatile: the frame reload must stay after the call, or
+     * -Os sibling-calls ext_081cd560 (b.w, SP restored) and the
+     * callee executes for real instead of under the chain's
+     * call abstraction (OZ P1-H; stock exits via a true BL). */
+    r4 = *(volatile uint32_t *)(_frame + 1016);
     return r0;
     return r0;
 }

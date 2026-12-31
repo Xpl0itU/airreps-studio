@@ -1,0 +1,18 @@
+C blob 44B for 0x081cd35c:
+0x081cd35c: push     {r4, r5, r6, r7, lr}
+0x081cd35e: movs     r4, #0
+0x081cd360: subw     sp, sp, #0x804
+0x081cd364: movw     r6, #0x401
+0x081cd368: mov      r5, r4
+0x081cd36a: add.w    r7, sp, r4
+0x081cd36e: adds     r4, #1
+0x081cd370: cmp      r4, r6
+0x081cd372: bne      #0x81cd384
+0x081cd374: str      r5, [sp, #0x3f8]
+0x081cd376: str      r5, [sp, #0x3f0]
+0x081cd378: bl       #0x81cd560
+0x081cd37c: ldr      r3, [sp, #0x3f8]
+0x081cd37e: addw     sp, sp, #0x804
+0x081cd382: pop      {r4, r5, r6, r7, pc}
+0x081cd384: strb     r5, [r7]
+0x081cd386: b        #0x81cd36a

@@ -1,0 +1,33 @@
+{
+ "addr": "0x081cd35c",
+ "case": "corpus-a all-zero",
+ "regs_in": [
+  805320704,
+  805321728,
+  805322752,
+  805323776,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "rec": {
+  "size": 14,
+  "build": "gcc13@-Os",
+  "c_src": "src/app/081c/app_fn_081cd35c.c",
+  "rs_src": "src/rust/fn_081cd35c.rs"
+ },
+ "C": {
+  "status": "pass",
+  "detail": ""
+ },
+ "R": {
+  "status": "pass",
+  "detail": ""
+ }
+}
