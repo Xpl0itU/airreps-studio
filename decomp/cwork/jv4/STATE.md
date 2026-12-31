@@ -251,3 +251,21 @@ local --check, as JV3's was.)
   GATE PASS: flag-off build on the assembled tree reproduces
   3996c307f25244d30b1203a457f44abb0a5c29f3b6bf5d3087e59e3e681a2148,
   confinement 8,012 B inside / 0 outside.
+- P3c DONE-WITH-REFUSALS 2026-12-31: relocation leg for the 66
+  guard-refused. Cave pool after rescue-44 exclusion: 6,815 B /
+  181 fragments, largest 118 B. 24 assigned (14 recipe, 10
+  standing), 0 thunk exclusions; relocated gate cleared 20
+  (comparable == Phase 3a in-span, 0 failures, LZ IDENTICAL).
+  Route split at joint build: 10 of the 20 place in-span at
+  standing (pins), 9 relocated, 0x0828be94 refused (C-twin
+  duplication at link). Refused remainder 47 of 66: 42 no-cave,
+  4 blob-overflow, 1 twin. Artefact A final: in-span 116 +
+  relocated 53 = 169 (chartered 216, shortfall 47 named).
+  Segment sha 8b69f550…, confinement PASS 22,228 B / 0 outside;
+  diff vs standing 815 ranges / 15,283 B, 0 unclassified;
+  thunk confinement 53/53; reference audit 0 violations.
+  Boot 24,002,696 insns (+101 = trio +91 + new-19 +10;
+  revert-all = stock exactly) — Phase 4 pin supersedes 3b's.
+  Inputs: oa-rescue-jv4.json (53), oa-rescue-jv4-ext.json (54),
+  recipes-final.json (11 pins). Record:
+  RESULTS-RELOCATION-JV4.md, artefacts in decomp/cwork/jv4/reloc/.
