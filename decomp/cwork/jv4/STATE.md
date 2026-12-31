@@ -335,3 +335,28 @@ local --check, as JV3's was.)
   byte-identical to Phase 4's); A byte-untouched; ledger
   untouched. Record: RESULTS-EXTENDED-JV4.md, artefacts
   in decomp/cwork/jv4/extended/.
+- P6 DONE 2026-12-31: witness landed first run —
+  `build_custom_firmware.py --check` (all models) on branch
+  jv4 at tip aa0ea4849, exit 0, full line "check OK: rebuild
+  matches the committed packages + manifest" (JV3 never
+  obtained its branch's full line). No timeout-class failure,
+  no solo re-run needed. Log: decomp/cwork/jv4/witness/
+  witness.log (commit 8367333db). Machine-readable placed
+  lists committed with it: placed-a.json (170),
+  placed-b.json (171).
+- P7 DONE 2026-12-31: closing record at
+  decomp/cwork/RESULTS-JV4.md — placed populations with
+  authority trail (A 170 = 116 in-span [106 at adopted
+  recipes + 10 standing-pinned] + 54 relocated [44 rescue +
+  9 guard-pool + 0x0828be94]; B 171 = A + Tier-2
+  0x082a13e4 at standing), reconciliation 216 = 170 + 46
+  (42 no-cave + 4 cave-too-small, named in
+  RESULTS-RELOCATION-JV4.md), acceptance legs per artefact,
+  recipe reporting (A aggregates RS 3,902,701 → 2,887,769
+  −26.0%, C 12,506,549 → 7,616,912 −39.1%), the NR
+  divergence as the sole deliberate divergence (bindiff
+  source-nr-divergent 702 B the only such class), both
+  package + segment shas recomputed in the closing run,
+  witness identity + line, publish-readiness residuals
+  restated. **Charter complete.** Nothing published to
+  main; nothing flashed.
