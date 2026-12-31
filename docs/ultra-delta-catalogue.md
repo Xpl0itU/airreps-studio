@@ -2101,3 +2101,73 @@ keeps the fork's German `lab.*` keys (204 `lab.` matches, as in §21);
 `fota.ts` and `firmwareVerify.ts` are untouched by this batch (zero
 diff vs the fork parent). The reuse review for this batch is recorded
 with the sync state (reuse-review-2026-12-30-v270.md).
+
+## 23. Addendum (2026-12-31): no new firmware packages — Studio v2.7.1
+
+Upstream 060fd675 (4 commits, 513bd1dd..060fd675). 28 files, +117/−62,
+merged as a true git merge (51c17717) with zero conflicts. NO new
+firmware packages: `public/firmware/` is untouched and no `.bin` file
+changes anywhere in the batch (verified by name-only diff), so there is
+nothing new to byte-verify, no new PORT candidates and no .CUSTOM
+changes. The batch, per delta:
+
+- **S52: the iOS 27 test version also starts from .27** (f482ca78):
+  130.6.52.27 joins the tester build's `fromVersions` (`models.ts`, one
+  line — the fork's manifest-driven custom wiring is untouched by it)
+  and `KNOWN_VERSIONS` (`s52/files.ts`). Studio holds no file of `.27`
+  (or `.29`); the fact that makes this safe is recorded in the code:
+  `.27`/`.29` report the same build time as the maker's `.127`, the
+  `.128` files have the same memory layout, a real pair on `.27`
+  (AR-GVK3X4) answers like one on `.128`, and the maker's own server
+  sends `.27` pairs the same `.27`→`.128` step with the same files. The
+  bundled `.128` package is unchanged (sha256 ef100cf8…), so .CUSTOM
+  and the catalogue's S52 entries stand as they were. Nobody has yet
+  started the guided flow from `.27` (build notes say so).
+- **Update-note 0x0222: chimes restored on ONE earbud** (f482ca78,
+  `soundRestore.ts` / `s52/inspect.ts`): the maker's app writes its
+  "sounds put back" note at the very end of a restore — `0x0322` when
+  both earbuds were restored together, `0x0222` when one earbud was
+  restored on its own (the second value is proven by the real AR-GVK3X4
+  pair, which carries all its sounds). Either note counts as finished
+  ONLY when the chimes are actually present; a note with missing chimes
+  still reads "chimesBack". Upstream exports this as
+  `SOUNDS_PUT_BACK = [0x0322, 0x0222]`. REUSED for our tracks: this is
+  S52 update-state semantics the emulator/virtual device must reproduce
+  — a single-bud restore is a distinct terminal note, not a partial
+  `0x0322`. Folded in by the merge itself; no fork code of ours
+  duplicates the table.
+- **Reports: scope note for unlisted earbuds** (f9344c14): when a
+  reporter picks "not in this list", the form now states what Studio
+  works with (`ReportForm.tsx`, `reports2.model.otherBrand` in all
+  languages). Host UI only. NOTED-ONLY: no protocol, device or emulator
+  consequence.
+- **Offline-copy test waits for the service worker to settle**
+  (30459de5, `e2e/platform.e2e.ts`): a new `settled()` gate — exactly
+  one registration, no installing/waiting worker, active worker
+  `activated` — before the offline copy is exercised. Root cause
+  recorded upstream: a page that loaded while a worker was taking over
+  got no answer (seen in the v2.7.0 checks). REUSED as a test pattern:
+  folded in by the merge; it is the standing answer to the
+  SW-takeover flake class behind part of §22's timeout residue.
+- **Version chore** (060fd675): package.json/package-lock 2.7.0 →
+  2.7.1 only.
+
+Fork-feature unions verified in the merged tree: the merge conflicted
+nowhere; `src/i18n/de.ts` keeps the fork's German `lab.*` keys (204
+`lab.` matches, as in §21/§22); `models.ts` differs from the fork
+parent by exactly the one `fromVersions` line; `race.ts`, `fota.ts`,
+`yfy.ts` and `firmwareVerify.ts` are untouched by this batch (zero diff
+vs the fork parent), and `emulator/` has zero files in the merge diff.
+Tests: full suite 207 files — 196 passed / 9 skipped / 2 failed; 3,631
+tests — 3,594 passed / 34 skipped / 3 failed. All 3 failures are
+pre-existing on the pre-merge fork head and byte-identical there
+(verified by a control run on 2e444ad9: same 3 failed / 14 passed in
+the two files): the known `race.test.ts` H22 diagnostic-handoff
+failure (§21/§22), and two `decomp/cwork/nx/s2/install-over.test.ts`
+assertions that expect a `.CUSTOM.v6` package where the fork carries
+only v5 (v6 publication is cancelled; the merge touches no `decomp/`
+file). ZERO assertion failures in merge-changed logic; every
+merge-changed test file passed. Residue named, not hidden. The reuse
+review for this batch is recorded with the sync state
+(reuse-review-2026-12-31-v271.md); full run record in
+`decomp/cwork/RESULTS-NM.md`.
