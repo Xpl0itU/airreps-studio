@@ -17,6 +17,8 @@
 #include <stdint.h>
 #include <stddef.h>
 
+uint32_t ext_081cb310(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_081cb3e8(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t fn_081cb500(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
@@ -45,8 +47,13 @@ L081cb506:
     r1 = 0x00000000u;
     _res = r1;
     fN = (int)(_res >> 31); fZ = (_res == 0);
-    return r0;
+    /* OZ P1-G fix (ASM-AUDIT-P1F record 6, item (a)): both
+     * exits are tail branches with r0 = byte[a1+1] and
+     * r1 = 0 -- byte[a1] != 0 goes b.w 0x081CB310, the
+     * byte[a1] == 0 path (r1 already 0) b.w 0x081CB3E8.
+     * Restored as tail calls. */
+    return ext_081cb310(r0, r1, r2, r3);
 L081cb50c:
-    return r0;
+    return ext_081cb3e8(r0, r1, r2, r3);
     return r0;
 }

@@ -18,8 +18,14 @@
 
 #![no_std]
 
+// The chain binds each ext_ name to the stock callee at
+// the address in its name.
+extern "C" {
+    fn ext_081ce3d8(_: u32, _: u32, _: u32, _: u32) -> u32;
+}
+
 #[no_mangle]
-pub extern "C" fn fn_081ce434(a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
+pub extern "C" fn fn_081ce434(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
     let mut r0 = a0;
     let mut res: u32;
     let mut f_n: i32;
@@ -47,9 +53,13 @@ pub extern "C" fn fn_081ce434(a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
     f_z = (res == 0) as i32;
     let _ = (f_n, f_v);
     if !(f_c != 0 && f_z == 0) {
-        // L081ce438
+        // L081ce438 — OZ P1-G fix (ASM-AUDIT-P1F record 5,
+        // item (a)): on the a0 <= 1 path stock tail-branches
+        // to 0x081CE3D8 with r0 = uxtb(a0); the a0 > 1 path
+        // keeps its plain return.
+        // SAFETY: FFI call to the chain-bound tail target.
         r0 &= 0xFF;
-        return r0;
+        return unsafe { ext_081ce3d8(r0, a1, a2, a3) };
     }
     // L081ce43e
     r0

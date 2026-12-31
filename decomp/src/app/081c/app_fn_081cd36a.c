@@ -17,6 +17,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
+uint32_t ext_081cd67c(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t fn_081cd36a(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
@@ -41,6 +42,9 @@ L081cd36a:
     r1 = 0x00000000u;
     _res = r1;
     fN = (int)(_res >> 31); fZ = (_res == 0);
-    return r0;
+    /* OZ P1-G fix (ASM-AUDIT-P1F record 3, item (a)): stock
+     * tail-branches b.w 0x081CD67C with r1 = 0.
+     * Restored as a tail call. */
+    return ext_081cd67c(r0, r1, r2, r3);
     return r0;
 }

@@ -40,6 +40,7 @@
 
 uint32_t ext_0828e2e8(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_0828f1a8(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_082665c0(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t fn_0828d694(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
@@ -77,6 +78,11 @@ L0828d694:
     r1 = 0x00000000u;
     _res = r1;
     fN = (int)(_res >> 31); fZ = (_res == 0);
-    return r0;
+    /* OZ P1-G fix (ASM-AUDIT-P1F record 8, items (a)+(e)):
+     * the register setup above is the argument setup of
+     * stock's tail branch b.w 0x082665C0 -- the 8-byte
+     * zero-fill at 0x142418F8 (r3 = entry a3, restored
+     * from the frame). Restored as a tail call. */
+    return ext_082665c0(r0, r1, r2, r3);
     return r0;
 }

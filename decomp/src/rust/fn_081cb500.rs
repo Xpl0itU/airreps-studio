@@ -16,6 +16,13 @@ mod shared;
 
 use shared::{read_byte, read_frame_byte, read_frame_halfword, read_frame_word, read_halfword_wide, read_sbyte_wide, read_word, write_byte_wide, write_frame_byte_wide, write_frame_halfword, write_frame_word, write_halfword_wide, write_word};
 
+// The chain binds each ext_ name to the stock callee at
+// the address in its name.
+extern "C" {
+    fn ext_081cb310(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_081cb3e8(_: u32, _: u32, _: u32, _: u32) -> u32;
+}
+
 #[no_mangle]
 pub extern "C" fn fn_081cb500(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
     let mut r0: u32 = a0;
@@ -72,14 +79,20 @@ pub extern "C" fn fn_081cb500(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
                 res = r1;
                 flag_n = ((res >> 31) as i32);
                 flag_z = ((res == 0)) as i32;
-                return r0;
+                // OZ P1-G fix (ASM-AUDIT-P1F record 6, item
+                // (a)): byte[a1] != 0 exit is the tail branch
+                // to 0x081CB310 with r0 = byte[a1+1], r1 = 0.
+                // SAFETY: FFI call to the chain-bound target.
+                return unsafe { ext_081cb310(r0, r1, r2, r3) };
             }
         }
         2 => {
             pc = 3;
             'arm: {
-                return r0;
-                return r0;
+                // OZ P1-G fix: byte[a1] == 0 exit is the tail
+                // branch to 0x081CB3E8 (r1 already 0 there).
+                // SAFETY: FFI call to the chain-bound target.
+                return unsafe { ext_081cb3e8(r0, r1, r2, r3) };
             }
         }
             _ => return res,

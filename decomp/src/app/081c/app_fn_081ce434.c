@@ -19,6 +19,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
+uint32_t ext_081ce3d8(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t fn_081ce434(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
@@ -47,7 +48,11 @@ L081ce434:
     if ((fC && !fZ)) goto L081ce43e;
 L081ce438:
     r0 = r0 & 0xFFu;
-    return r0;
+    /* OZ P1-G fix (ASM-AUDIT-P1F record 5, item (a)): on the
+     * a0 <= 1 path stock tail-branches b.w 0x081CE3D8 with
+     * r0 = uxtb(a0); the a0 > 1 path keeps its plain return.
+     * Restored as a tail call. */
+    return ext_081ce3d8(r0, r1, r2, r3);
 L081ce43e:
     return r0;
     return r0;

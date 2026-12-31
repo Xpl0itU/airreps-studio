@@ -17,6 +17,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
+uint32_t ext_081e5a60(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t fn_081cd7ec(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
@@ -38,6 +39,9 @@ uint32_t fn_081cd7ec(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
     (void)_frame; (void)lr_;
     goto L081cd7ec;
 L081cd7ec:
-    return r0;
+    /* OZ P1-G fix (ASM-AUDIT-P1F record 4, item (a)): the
+     * record's only instruction is b.w 0x081E5A60 with the
+     * entry registers unchanged. Restored as a tail call. */
+    return ext_081e5a60(r0, r1, r2, r3);
     return r0;
 }

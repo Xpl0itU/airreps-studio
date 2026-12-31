@@ -17,6 +17,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
+uint32_t ext_08309dd0(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t fn_081ce4d0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
@@ -42,6 +43,10 @@ L081ce4d0:
     r0 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r3));
     r0 = (r0 ^ 0x00000001u);
     *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r3)) = (uint8_t)r0;
-    return r0;
+    /* OZ P1-G fix (ASM-AUDIT-P1F record 1, item (a)): stock
+     * never returns -- the sole exit is b.w 0x08309DD0 with
+     * r0 = the toggled byte, r1/r2 = entry a1/a2 and
+     * r3 = 0x14206D4C. Restored as a tail call. */
+    return ext_08309dd0(r0, r1, r2, r3);
     return r0;
 }

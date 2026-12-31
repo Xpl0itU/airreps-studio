@@ -16,8 +16,14 @@
 
 #![no_std]
 
+// The chain binds each ext_ name to the stock callee at
+// the address in its name.
+extern "C" {
+    fn ext_081e5a60(_: u32, _: u32, _: u32, _: u32) -> u32;
+}
+
 #[no_mangle]
-pub extern "C" fn fn_081cd7ec(a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
+pub extern "C" fn fn_081cd7ec(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
     let r0 = a0;
     // The render's 2048-byte frame, first 1024 bytes
     // zeroed by the volatile loop: the unsafe boundary.
@@ -30,5 +36,10 @@ pub extern "C" fn fn_081cd7ec(a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
             zp = zp.add(1);
         }
     }
-    r0
+    let _ = r0;
+    // OZ P1-G fix (ASM-AUDIT-P1F record 4, item (a)):
+    // the record's only instruction is the tail branch
+    // to 0x081E5A60 with the entry registers unchanged.
+    // SAFETY: FFI call to the chain-bound tail target.
+    unsafe { ext_081e5a60(a0, a1, a2, a3) }
 }

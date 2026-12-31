@@ -27,6 +27,7 @@
 
 uint32_t ext_081d0004(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_081d003c(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_081d00fc(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t fn_081d0134(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
@@ -57,6 +58,10 @@ L081d0134:
     r0 = r4;
     r4 = *(uint32_t *)(_frame + 1016);
     lr_ = *(uint32_t *)(_frame + 1020);
-    return r0;
+    /* OZ P1-G fix (ASM-AUDIT-P1F record 7, item (a)): after
+     * the two calls stock pops {r4, lr} and tail-branches
+     * b.w 0x081D00FC with the entry registers (r0 = a0
+     * restored above). Restored as a tail call. */
+    return ext_081d00fc(r0, r1, r2, r3);
     return r0;
 }
