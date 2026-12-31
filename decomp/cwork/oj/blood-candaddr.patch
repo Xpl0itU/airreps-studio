@@ -1,0 +1,116 @@
+diff -ruN '--exclude=ae2run' '--exclude=vendor' blood-pristine/main.blood blood-candaddr/main.blood
+--- blood-pristine/main.blood	2026-12-31 09:19:16.864869959 +0000
++++ blood-candaddr/main.blood	2026-12-31 11:15:01.547971032 +0000
+@@ -407,6 +407,8 @@
+ // 128 hits_cap    132 off_hits     (4 B each)
+ // 136 out_cap     140 off_out      (16 B each)
+ // 144 image_len   148 off_image
++// 152 tail_exec (Task OJ: OC tail-exec flag, 0/1; rest of the
++//     152..256 header tail stays zero/unused)
+ // Header size 256.
+ fn ctx_get(p: std.ffi.MutPtr<u8>, off: u64) -> u32 needs { std.Unsafe } {
+     let b0 = std.ffi.MutPtr.read_at(p, off).to_u64()
+@@ -507,6 +509,7 @@
+     ctx_set(buf, 140, off_out.to_u32())
+     ctx_set(buf, 144, image.len().to_u32())
+     ctx_set(buf, 148, off_image.to_u32())
++    ctx_set(buf, 152, 0)
+     let i: u64 = 0
+     while i < opts.callees.len() { ctx_set(buf, off_callees + i * 4, opts.callees[i]); i = i + 1 }
+     i = 0
+@@ -845,11 +848,34 @@
+             if ((w2 >> 32) & 1) == 1 {
+                 std.ffi.MutPtr.write_at(q, 3, std.ffi.MutPtr.read_at(q, 3) + 1)
+             }
++            // Back in the span: any tail execution is over
++            // (Task OJ: OC tail-exec, ctx offset 152).
++            std.ffi.MutPtr.write_at(q, 19, 0)
+             std.ffi.MutPtr.write_at(q, 1, (w1 & 0xFFFFFFFF00000000) | addr.to_u64())
+             return
+         }
+     }
+-    if vma_sentinel() <= addr && addr < vma_sentinel() + page_sz() { return }
++    if vma_sentinel() <= addr && addr < vma_sentinel() + page_sz() { ctx_set(p, 152, 0); return }
++    // Out-of-span arrival (Task OJ: OC phase 0, NX 1.1): classify
++    // by the last executed instruction (prev). A CALL arrival
++    // (BL/BLX to this address) falls through to the callee
++    // abstraction below, exactly as before — including from
++    // inside a tail-executed body, where PC=LR returns into
++    // that body and the return address does not decode as the
++    // call target, so the next firing executes normally. A
++    // NON-call arrival (tail branch / fallthrough span exit,
++    // or no prev) EXECUTES the target body from the resident
++    // stock image instead: set tail_exec (offset 152) and keep
++    // prev updated per instruction so nested arrivals classify
++    // the same way. No instruction counting here — the count
++    // stays in-span only, as in the Rust repair.
++    let prev_oos = ctx_get(p, 8)
++    let call_arrival = if prev_oos != 0xFFFFFFFF { is_call_arrival(eng, prev_oos, addr) } else { false }
++    if !call_arrival {
++        ctx_set(p, 152, 1)
++        ctx_set(p, 8, addr)
++        return
++    }
+     abstract_call(eng, p, addr, false)
+ }
+ 
+@@ -1506,6 +1532,11 @@
+     let orig = hex_decode(jstr(c, "orig")?)
+     let cand = hex_decode(jstr(c, "cand")?)
+     let addr = ju(c, "addr")?.to_u32()
++    // Task OJ (OA semantics): optional "cand_addr" — the
++    // candidate blob runs at cand_addr (its link VMA) instead
++    // of addr. Absent = addr, as before (present 0 honoured).
++    let ca = c.opt_u64("cand_addr")?
++    let cand_addr = if ca.is_some() { (ca ?? 0).to_u32() } else { addr }
+     let regs = Vec.filled<u32>(13, 0)
+     let ra = arr_u32(c, "regs")?
+     let ri: u64 = 0
+@@ -1518,7 +1549,7 @@
+     let frame_relativize = jb(c, "frame_relativize", false)?
+     let cse = ju(c, "case")?.to_u32()
+     let counted = jb(c, "count", false)?
+-    let res = run_pair(image, orig, cand, addr, regs, scratch, cse, o_opts, c_opts, frame_relativize, counted)
++    let res = run_pair(image, orig, cand, addr, cand_addr, regs, scratch, cse, o_opts, c_opts, frame_relativize, counted)
+     let b = resp_open()
+     b.push_str("{")
+     let first = true
+@@ -1542,6 +1573,9 @@
+     let orig = hex_decode(jstr(c, "orig")?)
+     let cand = hex_decode(jstr(c, "cand")?)
+     let addr = ju(c, "addr")?.to_u32()
++    // Task OJ: see run_pair_job — optional "cand_addr".
++    let ca = c.opt_u64("cand_addr")?
++    let cand_addr = if ca.is_some() { (ca ?? 0).to_u32() } else { addr }
+     let (o_opts, c_opts) = pair_opts(c)?
+     let frame_relativize = jb(c, "frame_relativize", false)?
+     let counted = jb(c, "count", false)?
+@@ -1576,7 +1610,7 @@
+             co.pokes_addr = pa
+             co.pokes_data = pd
+         }
+-        let res = run_pair(image, orig, cand, addr, regs, scratch, cse, oo, co, frame_relativize, counted)
++        let res = run_pair(image, orig, cand, addr, cand_addr, regs, scratch, cse, oo, co, frame_relativize, counted)
+         rb.push_str("{")
+         let first = true
+         if counted {
+@@ -2310,14 +2344,17 @@
+     PairResult { status: "pass", detail: "", o_insns: -1, c_insns: -1 }
+ }
+ 
+-fn run_pair(image: [u8], orig: [u8], cand: [u8], addr: u32, regs: [u32], scratch: [u8], cse: u32, o_opts: RunOpts, c_opts: RunOpts, frame_relativize: bool, counted: bool) -> PairResult needs { Uc, std.Unsafe } {
++fn run_pair(image: [u8], orig: [u8], cand: [u8], addr: u32, cand_addr: u32, regs: [u32], scratch: [u8], cse: u32, o_opts: RunOpts, c_opts: RunOpts, frame_relativize: bool, counted: bool) -> PairResult needs { Uc, std.Unsafe } {
++    // Task OJ (OA semantics): cand_addr is the candidate's
++    // execution address (its link VMA); the original always
++    // runs at addr. cand_addr == addr = the in-place gate.
+     let fills = make_fills(cse, false)
+     let oo = o_opts.clone()
+     let co = c_opts.clone()
+     if counted { oo.count = true; co.count = true }
+     let (o_ok, o_snap, o_err) = run_vma(image, orig, addr, regs, scratch, cse, false, oo, fills)
+     if !o_ok { return PairResult { status: "skip", detail: o_err, o_insns: -1, c_insns: -1 } }
+-    let (c_ok, c_snap, c_err) = run_vma(image, cand, addr, regs, scratch, cse, false, co, fills)
++    let (c_ok, c_snap, c_err) = run_vma(image, cand, cand_addr, regs, scratch, cse, false, co, fills)
+     if !c_ok { return PairResult { status: "nonreturn", detail: c_err, o_insns: if counted { o_snap.insns.to_i64() } else { -1 }, c_insns: -1 } }
+     let r = compare_snaps(o_snap, mut c_snap, c_opts, frame_relativize)
+     if counted { r.o_insns = o_snap.insns.to_i64(); r.c_insns = c_snap.insns.to_i64() }
