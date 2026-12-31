@@ -1,0 +1,991 @@
+namespace ae2run
+
+// probe.rs port: compiler ladder (subprocess tools), orphan-section
+// tripwire, GH linked build, FP nm check, pipeline semantic check.
+// Serial ladder (the Rust scoped-thread lanes are observationally
+// identical: results are re-sorted by (compiler, opt) afterwards).
+
+fn path_exists(p: str) -> bool needs { std.sys.Fs } {
+    let r = false
+    try { r = std.sys.Fs.exists(p)? } catch { std.sys.IoError { .. } => r = false }
+    r
+}
+
+fn arr_str(c: std.json.Cursor, k: str) -> Vec<str> fails { std.json.Bad } {
+    let out: Vec<str> = []
+    let f = c.get_field(k)?
+    if f.is_none() { return out }
+    let ac = f ?? c
+    if ac.kind()? is .Array {
+        while true {
+            let e = ac.next_elem()?
+            let .Some(ev) = e else { break }
+            let s = ev.as_str()?
+            out.push(s.clone())
+        }
+    }
+    out
+}
+
+struct ToolOut {
+    failed: u64, // 0 ok, 1 runtime, 2 crash
+    msg: str,
+    stdout: str,
+    stderr: str
+}
+
+fn tool_ok() -> ToolOut { ToolOut { failed: 0, msg: "", stdout: "", stderr: "" } }
+
+fn tool_fail_msg(stderr: str, stdout: str) -> str {
+    let pick = if stderr.is_empty() { stdout } else { stderr }
+    let t = pick.trim()
+    if t.is_empty() { "tool failed" } else {
+        let lines = t.lines()
+        if lines.is_empty() { "tool failed" } else { lines[lines.len() - 1].clone() }
+    }
+}
+
+fn spawn_tool(argv: [str]) -> ToolOut needs { std.sys.Process } {
+    let cmd = std.sys.command(argv[0])
+    let i: u64 = 1
+    while i < argv.len() { cmd.args.push(argv[i].clone()); i = i + 1 }
+    let out = ToolOut { failed: 2, msg: "spawn ${argv[0]}: io error", stdout: "", stderr: "" }
+    try {
+        let o = std.sys.Process.run_status(cmd)?
+        out.failed = 0
+        out.msg = ""
+        out.stdout = o.stdout
+        out.stderr = o.stderr
+        let code = match o.status { std.sys.Exit.Code { code } => code.to_i64(), std.sys.Exit.Signal { number } => 128 + number.to_i64(), std.sys.Exit.Unknown => 1 }
+        out.msg = "${std.text.show(code)}"
+    } catch { std.sys.IoError { .. } => out.failed = 2 }
+    out
+}
+
+fn run_tool(argv: [str]) -> ToolOut needs { std.sys.Process } {
+    let o = spawn_tool(argv)
+    if o.failed == 2 { return o }
+    let code = std.num.parse_i64(o.msg) ?? 0
+    if code != 0 {
+        return ToolOut { failed: 1, msg: tool_fail_msg(o.stderr, o.stdout), stdout: o.stdout, stderr: o.stderr }
+    }
+    o
+}
+
+fn capture_tool(argv: [str]) -> ToolOut needs { std.sys.Process } {
+    spawn_tool(argv)
+}
+
+fn trunc300(s: str) -> str {
+    // Rust: chars().take(300) — count UTF-8 scalar starts
+    let count: u64 = 0
+    let i: u64 = 0
+    while i < s.len() {
+        let b = s.byte(i)
+        if b < 128 || b >= 192 { count = count + 1 }
+        if count > 300 { return s[0..i].clone() }
+        i = i + 1
+    }
+    s.clone()
+}
+
+struct Cfg {
+    name: str,
+    cc: str,
+    ld: str,
+    objcopy: str,
+    nm: str,
+    extra: Vec<str>
+}
+
+fn path_join(dir: str, name: str) -> str {
+    if dir.is_empty() { name } else { "${dir}/${name}" }
+}
+
+fn read_file_tool(p: str) -> (bool, Vec<u8>, str) needs { std.sys.Fs } {
+    let data: Vec<u8> = []
+    let err = ""
+    try { data = std.sys.Fs.read(p)? } catch { std.sys.IoError { .. } => err = "read ${p}: io error" }
+    (err.is_empty(), data, err)
+}
+
+fn write_file_tool(p: str, data: [u8]) -> str needs { std.sys.Fs } {
+    let err = ""
+    try { std.sys.Fs.write(p, data.to_vec())? } catch { std.sys.IoError { .. } => err = "write ${p}: io error" }
+    err
+}
+
+fn compile_obj(cfg: Cfg, src: str, opt: str, tag: str, flags: [str], build: str) -> (str, ToolOut) needs { std.sys.Fs, std.sys.Process } {
+    let merr = ""
+    try { std.sys.Fs.make_dir_all(build)? } catch { std.sys.IoError { .. } => merr = "mkdir ${build}: io error" }
+    if !merr.is_empty() { return ("", ToolOut { failed: 2, msg: merr, stdout: "", stderr: "" }) }
+    let obj = path_join(build, "${tag}_${opt[1..opt.len()]}.o")
+    let argv: Vec<str> = [cfg.cc.clone()]
+    for x in cfg.extra { argv.push(x.clone()) }
+    for x in flags { argv.push(x.clone()) }
+    argv.push(opt.clone())
+    argv.push("-c")
+    argv.push(src.clone())
+    argv.push("-o")
+    argv.push(obj.clone())
+    let o = run_tool(argv)
+    if o.failed != 0 { return ("", o) }
+    (obj, tool_ok())
+}
+
+fn which(prog: str) -> bool needs { std.sys.Fs, std.sys.Env } {
+    if prog.contains("/") { return path_exists(prog) }
+    let path = std.sys.Env.var("PATH") ?? ""
+    let dirs = path.split(":")
+    let i: u64 = 0
+    while i < dirs.len() {
+        if path_exists(path_join(dirs[i], prog)) { return true }
+        i = i + 1
+    }
+    false
+}
+
+fn readelf_for(cfg: Cfg) -> (bool, str, ToolOut) needs { std.sys.Fs, std.sys.Env } {
+    let nm = cfg.nm
+    if nm.ends_with("nm") {
+        let cand = "${nm[0..nm.len() - 2]}readelf"
+        if path_exists(cand) || which(cand) { return (true, cand, tool_ok()) }
+    }
+    if which("llvm-readelf") { return (true, "llvm-readelf", tool_ok()) }
+    if which("arm-none-eabi-readelf") { return (true, "arm-none-eabi-readelf", tool_ok()) }
+    (false, "", ToolOut { failed: 1, msg: "no readelf available for the Task DZ orphan-section tripwire", stdout: "", stderr: "" })
+}
+
+fn split_ws(line: str) -> Vec<str> {
+    let out: Vec<str> = []
+    let cur = ""
+    let i: u64 = 0
+    while i < line.len() {
+        let b = line.byte(i)
+        if b == 32 || b == 9 {
+            if !cur.is_empty() { out.push(cur); cur = "" }
+        } else {
+            cur.push(line[i..i + 1])
+        }
+        i = i + 1
+    }
+    if !cur.is_empty() { out.push(cur) }
+    out
+}
+
+fn check_obj_orphans(cfg: Cfg, obj: str, symbol: str) -> ToolOut needs { std.sys.Fs, std.sys.Env, std.sys.Process } {
+    let out = capture_tool([cfg.nm.clone(), obj.clone()])
+    if out.failed == 2 { return out }
+    let defined: Vec<str> = []
+    for line in out.stdout.lines() {
+        let parts = split_ws(line)
+        if parts.len() >= 3 && (parts[parts.len() - 2] == "t" || parts[parts.len() - 2] == "T") {
+            let s = parts[parts.len() - 1]
+            if !str_in(defined, s) { defined.push(s.clone()) }
+        }
+    }
+    let kept: Vec<str> = []
+    for s in defined { if s != symbol { kept.push(s.clone()) } }
+    if kept.is_empty() { return tool_ok() }
+    let (rok, readelf, rerr) = readelf_for(cfg)
+    if !rok { return rerr }
+    let rout = capture_tool([readelf, "-r", "-W", obj.clone()])
+    if rout.failed == 2 { return rout }
+    let cur = ""
+    let has_cur = false
+    for line in rout.stdout.lines() {
+        let sec = reloc_section(line)
+        if !sec.is_empty() { cur = sec; has_cur = true; continue }
+        if has_cur && (cur.ends_with(".text.${symbol}") || cur == ".rel.text" || cur == ".rela.text") {
+            let parts = split_ws(line)
+            if parts.len() >= 5 && str_in(kept, parts[4]) {
+                return ToolOut { failed: 1, msg: "candidate ${symbol} calls into orphan section symbol ${parts[4]} (out-of-line helper clone dropped by extraction — Task DZ tripwire)", stdout: "", stderr: "" }
+            }
+        }
+    }
+    tool_ok()
+}
+
+fn reloc_section(line: str) -> str {
+    let marker = "Relocation section '"
+    if !line.contains(marker) { return "" }
+    let start = (line.find(marker) ?? 0) + marker.len()
+    let rest = line[start..line.len()]
+    let end = rest.find("'") ?? rest.len()
+    rest[0..end].clone()
+}
+
+fn section_bytes(cfg: Cfg, obj: str, symbol: str, tag: str, build: str) -> (Vec<u8>, ToolOut) needs { std.sys.Fs, std.sys.Env, std.sys.Process } {
+    let outp = path_join(build, "${tag}.bin")
+    let o = run_tool([cfg.objcopy.clone(), "-O", "binary", "--only-section=.text.${symbol}", obj.clone(), outp.clone()])
+    if o.failed != 0 { return ([], o) }
+    let (rok, data, rerr) = read_file_tool(outp)
+    if !rok { return ([], ToolOut { failed: 2, msg: rerr, stdout: "", stderr: "" }) }
+    if data.is_empty() {
+        return ([], ToolOut { failed: 1, msg: "section .text.${symbol} empty/not found in object", stdout: "", stderr: "" })
+    }
+    let co = check_obj_orphans(cfg, obj, symbol)
+    if co.failed != 0 { return ([], co) }
+    (data, tool_ok())
+}
+
+fn nm_undefined(cfg: Cfg, obj: str) -> (Vec<str>, ToolOut) needs { std.sys.Process } {
+    let out = capture_tool([cfg.nm.clone(), "-u", obj.clone()])
+    if out.failed == 2 { return ([], out) }
+    let syms: Vec<str> = []
+    for line in out.stdout.lines() {
+        let parts = split_ws(line)
+        if !parts.is_empty() { syms.push(parts[parts.len() - 1].clone()) }
+    }
+    (syms, tool_ok())
+}
+
+fn is_ext_sym(sym: str) -> str {
+    // returns the 8 hex digits or "" (Rust Option<String>)
+    if !sym.starts_with("ext_") { return "" }
+    let rest = sym[4..sym.len()]
+    if rest.len() != 8 { return "" }
+    let i: u64 = 0
+    while i < 8 {
+        let b = rest.byte(i)
+        let okc = (b >= 48 && b <= 57) || (b >= 97 && b <= 102)
+        if !okc { return "" }
+        i = i + 1
+    }
+    rest.clone()
+}
+
+fn link_script(assigns: [str], symbol: str, addr: u32) -> str {
+    let s = join_str(assigns, "\n")
+    "${s}\nSECTIONS {\n  .text.${symbol} 0x${hex_lower(addr)} : { *(.text.${symbol}) }\n  /DISCARD/ : { *(.ARM.attributes) *(.comment) *(.note*) }\n}\n"
+}
+
+fn vma_bytes(cfg: Cfg, obj: str, symbol: str, addr: u32, tag: str, build: str) -> (Vec<u8>, str, ToolOut) needs { std.sys.Fs, std.sys.Process } {
+    let (syms, nerr) = nm_undefined(cfg, obj)
+    if nerr.failed != 0 { return ([], "", nerr) }
+    let assigns: Vec<str> = []
+    for sym in syms {
+        let d = is_ext_sym(sym)
+        if !d.is_empty() {
+            assigns.push("${sym} = 0x${d};")
+        } else {
+            return ([], "", ToolOut { failed: 1, msg: "undefined symbol ${sym} is not an ext_<addr> binding", stdout: "", stderr: "" })
+        }
+    }
+    let script = path_join(build, "${tag}_vma.ld")
+    let werr = write_file_tool(script, std.bytes.of_str(link_script(assigns, symbol, addr)))
+    if !werr.is_empty() { return ([], "", ToolOut { failed: 2, msg: werr, stdout: "", stderr: "" }) }
+    let elf = path_join(build, "${tag}_vma.elf")
+    let o = run_tool([cfg.ld.clone(), "-T", script.clone(), "-o", elf.clone(), obj.clone()])
+    if o.failed != 0 { return ([], "", o) }
+    let outp = path_join(build, "${tag}_vma.bin")
+    let o2 = run_tool([cfg.objcopy.clone(), "-O", "binary", "--only-section=.text.${symbol}", elf.clone(), outp.clone()])
+    if o2.failed != 0 { return ([], "", o2) }
+    let (rok, data, rerr) = read_file_tool(outp)
+    if !rok { return ([], "", ToolOut { failed: 2, msg: rerr, stdout: "", stderr: "" }) }
+    (data, elf, tool_ok())
+}
+
+fn linked_bytes(cfg: Cfg, obj: str, symbol: str, addr: u32, tag: str, build: str) -> (Vec<u8>, str, ToolOut) needs { std.sys.Fs, std.sys.Process } {
+    let (syms, nerr) = nm_undefined(cfg, obj)
+    if nerr.failed != 0 { return ([], "", nerr) }
+    let assigns: Vec<str> = []
+    for sym in syms {
+        let d = is_ext_sym(sym)
+        if !d.is_empty() {
+            assigns.push("${sym} = 0x${d};")
+        } else if sym == "func_${hex8_pad(addr, false)}" {
+            assigns.push("${sym} = 0x${hex_lower(addr)};")
+        } else {
+            return ([], "", ToolOut { failed: 1, msg: "undefined symbol ${sym} is not an ext_<addr> binding or the record's own func_ self-call", stdout: "", stderr: "" })
+        }
+    }
+    let script = path_join(build, "${tag}_lnk.ld")
+    let werr = write_file_tool(script, std.bytes.of_str(link_script(assigns, symbol, addr)))
+    if !werr.is_empty() { return ([], "", ToolOut { failed: 2, msg: werr, stdout: "", stderr: "" }) }
+    let elf = path_join(build, "${tag}_lnk.elf")
+    let o = run_tool([cfg.ld.clone(), "-T", script.clone(), "-o", elf.clone(), obj.clone()])
+    if o.failed != 0 { return ([], "", o) }
+    let outp = path_join(build, "${tag}_lnk.bin")
+    let o2 = run_tool([cfg.objcopy.clone(), "-O", "binary", "--only-section=.text.${symbol}", elf.clone(), outp.clone()])
+    if o2.failed != 0 { return ([], "", o2) }
+    let (rok, data, rerr) = read_file_tool(outp)
+    if !rok { return ([], "", ToolOut { failed: 2, msg: rerr, stdout: "", stderr: "" }) }
+    if data.is_empty() {
+        return ([], "", ToolOut { failed: 1, msg: "section .text.${symbol} empty after linked build", stdout: "", stderr: "" })
+    }
+    (data, elf, tool_ok())
+}
+
+fn classify(orig: [u8], cand: [u8]) -> str {
+    if vec_u8_eq(orig, cand) { return "identical" }
+    if orig.len() != cand.len() {
+        return "length differs (orig ${std.text.show(orig.len())} vs cand ${std.text.show(cand.len())})"
+    }
+    let n = orig.len()
+    let diffs: u64 = 0
+    let i: u64 = 0
+    while i < n { if orig[i] != cand[i] { diffs = diffs + 1 }; i = i + 1 }
+    let thresh = if n / 8 > 2 { n / 8 } else { 2 }
+    if diffs <= thresh {
+        "encoding-class (${std.text.show(diffs)}/${std.text.show(n)} bytes differ)"
+    } else {
+        "structural (${std.text.show(diffs)}/${std.text.show(n)} bytes differ)"
+    }
+}
+
+// ---- pipeline (probe.rs pipe_run_one / pipe_semantic_check) ----
+fn sem_code() -> u32 { 0x10000000 }
+fn sem_stack() -> u32 { 0x20000000 }
+fn sem_scratch() -> u32 { 0x30000000 }
+fn sem_sentinel() -> u32 { 0x0000FFF0 }
+
+struct PipeOut {
+    regs: Vec<u32>,
+    sp: u32,
+    mem: Vec<u8>
+}
+
+// (outcome, out, msg): outcome 0 = done, 1 = failed (msg), 2 = crash (msg)
+fn pipe_run_one(code: [u8], regs: [u32], scratch: [u8]) -> (u64, PipeOut, str) needs { Uc } {
+    let dummy = PipeOut { regs: Vec.filled<u32>(13, 0), sp: 0, mem: [] }
+    if code.len() > 0x10000 { return (2, dummy, "pipeline code exceeds 64K region") }
+    let eng = std.ffi.MutPtr.null()
+    let e = Uc.open(1, 48, mut eng)
+    if e != 0 { return (2, dummy, "uc new: ${err_str(e)}") }
+    let bases: Vec<u32> = [sem_code(), sem_stack(), sem_scratch()]
+    let bi: u64 = 0
+    while bi < 3 {
+        let me = Uc.mem_map(eng, bases[bi].to_u64(), 0x10000, 7)
+        if me != 0 { let _ = Uc.close(eng); return (2, dummy, "mem_map: ${err_str(me)}") }
+        bi = bi + 1
+    }
+    let padded = Vec.filled<u8>(0x10000, 0)
+    let ci: u64 = 0
+    while ci < code.len() { padded[ci] = code[ci]; ci = ci + 1 }
+    let we = Uc.mem_write(eng, sem_code().to_u64(), padded)
+    if we != 0 { let _ = Uc.close(eng); return (2, dummy, "mem_write code: ${err_str(we)}") }
+    let we2 = Uc.mem_write(eng, sem_scratch().to_u64(), scratch)
+    if we2 != 0 { let _ = Uc.close(eng); return (2, dummy, "mem_write scratch: ${err_str(we2)}") }
+    let ri: u64 = 0
+    while ri < 13 {
+        let v = regs[ri]
+        let re_ = Uc.reg_write(eng, reg_id(ri), mut v)
+        if re_ != 0 { let _ = Uc.close(eng); return (2, dummy, "reg_write: ${err_str(re_)}") }
+        ri = ri + 1
+    }
+    let spv = sem_stack() + 0x8000
+    let re3 = Uc.reg_write(eng, reg_sp(), mut spv)
+    if re3 != 0 { let _ = Uc.close(eng); return (2, dummy, "reg_write sp: ${err_str(re3)}") }
+    let lrv = sem_sentinel() | 1
+    let re4 = Uc.reg_write(eng, reg_lr(), mut lrv)
+    if re4 != 0 { let _ = Uc.close(eng); return (2, dummy, "reg_write lr: ${err_str(re4)}") }
+    let emu = Uc.emu_start(eng, (sem_code() | 1).to_u64(), sem_sentinel().to_u64(), 0, 20000)
+    if emu != 0 { let _ = Uc.close(eng); return (1, dummy, "fault: ${err_str(emu)}") }
+    let pc: u32 = 0
+    let rpe = Uc.reg_read(eng, reg_pc(), mut pc)
+    if rpe != 0 { let _ = Uc.close(eng); return (2, dummy, "reg_read pc: ${err_str(rpe)}") }
+    if pc != sem_sentinel() { let _ = Uc.close(eng); return (1, dummy, "did not return (instruction cap or wild branch)") }
+    let regs_out = Vec.filled<u32>(13, 0)
+    let ri2: u64 = 0
+    while ri2 < 13 {
+        let v: u32 = 0
+        let re5 = Uc.reg_read(eng, reg_id(ri2), mut v)
+        if re5 != 0 { let _ = Uc.close(eng); return (2, dummy, "reg_read: ${err_str(re5)}") }
+        regs_out[ri2] = v
+        ri2 = ri2 + 1
+    }
+    let sp: u32 = 0
+    let re6 = Uc.reg_read(eng, reg_sp(), mut sp)
+    if re6 != 0 { let _ = Uc.close(eng); return (2, dummy, "reg_read sp: ${err_str(re6)}") }
+    let mem = Vec.filled<u8>(0x10000, 0)
+    let me1 = Uc.mem_read(eng, sem_scratch().to_u64(), mut mem)
+    if me1 != 0 { let _ = Uc.close(eng); return (2, dummy, "mem_read scratch: ${err_str(me1)}") }
+    let hi = Vec.filled<u8>(0x4000, 0)
+    let me2 = Uc.mem_read(eng, (sem_stack() + 0x4000).to_u64(), mut hi)
+    if me2 != 0 { let _ = Uc.close(eng); return (2, dummy, "mem_read stack: ${err_str(me2)}") }
+    let j: u64 = 0
+    while j < 0x4000 { mem.push(hi[j]); j = j + 1 }
+    let _ = Uc.close(eng)
+    (0, PipeOut { regs: regs_out, sp: sp, mem: mem }, "")
+}
+
+// (verdict, detail, crash)
+fn pipe_semantic_check(orig: [u8], cand: [u8], addr: u32, cases: u32) -> (str, str, str) needs { Uc } {
+    let rng = rng_seed_int(addr.to_u64())
+    let compared: u32 = 0
+    let skipped: u32 = 0
+    let cse: u32 = 0
+    while cse < cases {
+        let scratch = Vec.filled<u8>(0x10000, 0)
+        let si: u64 = 0
+        while si < 4096 { scratch[si] = rng_randrange(mut rng, 256).to_u8(); si = si + 1 }
+        let family = cse % 3
+        let regs = Vec.filled<u32>(13, 0)
+        if family == 0 {
+            let i: u64 = 0
+            while i < 13 { regs[i] = rng_randrange(mut rng, 256).to_u32(); i = i + 1 }
+        } else if family == 1 {
+            let offs: Vec<u32> = []
+            let i: u64 = 0
+            while i < 4 { offs.push((rng_randrange(mut rng, 0x40) * 4).to_u32()); i = i + 1 }
+            offs.sort()
+            i = 0
+            while i < 4 { regs[i] = sem_scratch() + 0x100 + offs[i]; i = i + 1 }
+            i = 4
+            while i < 13 { regs[i] = rng_randrange(mut rng, 256).to_u32(); i = i + 1 }
+        } else {
+            let i: u64 = 0
+            while i < 13 {
+                let m = rng_randrange(mut rng, 4)
+                if m == 0 { regs[i] = rng_randrange(mut rng, 64).to_u32() }
+                else if m == 1 { regs[i] = sem_scratch() + (rng_randrange(mut rng, 0x800) * 4).to_u32() }
+                else if m == 2 { regs[i] = rng_randrange(mut rng, 1 << 32).to_u32() }
+                else { regs[i] = sem_scratch() + rng_randrange(mut rng, 0x1000).to_u32() }
+                i = i + 1
+            }
+        }
+        let (o_out, o, o_msg) = pipe_run_one(orig, regs, scratch)
+        if o_out == 2 { return ("", "", o_msg) }
+        if o_out == 1 { skipped = skipped + 1; cse = cse + 1; continue }
+        let (c_out, cc, c_msg) = pipe_run_one(cand, regs, scratch)
+        if c_out == 2 { return ("", "", c_msg) }
+        if c_out == 1 {
+            return ("INCONCLUSIVE", "candidate ${c_msg} where original completed (case ${std.text.show(cse)})", "")
+        }
+        compared = compared + 1
+        let same = regs_eq(o.regs, cc.regs) && o.sp == cc.sp && vec_u8_eq(o.mem, cc.mem)
+        if !same {
+            let diffs: Vec<u64> = []
+            let i: u64 = 0
+            while i < 13 { if o.regs[i] != cc.regs[i] { diffs.push(i) }; i = i + 1 }
+            let why = if !diffs.is_empty() { "r${std.text.show(diffs[0])} differs" } else if o.sp != cc.sp { "sp differs" } else { "memory writes differ" }
+            return ("FAIL", "case ${std.text.show(cse)}: ${why} (orig r0=0x${hex8_pad(o.regs[0], true)} cand r0=0x${hex8_pad(cc.regs[0], true)})", "")
+        }
+        cse = cse + 1
+    }
+    if compared < 6 {
+        return ("INCONCLUSIVE", "only ${std.text.show(compared)} comparable cases completed (${std.text.show(skipped)} skipped: original faults / no return on synthetic inputs)", "")
+    }
+    ("PASS", "${std.text.show(compared)} seeded input cases (${std.text.show(skipped)} skipped): registers + memory writes identical", "")
+}
+
+fn regs_eq(a: [u32], b: [u32]) -> bool {
+    let i: u64 = 0
+    while i < a.len() { if a[i] != b[i] { return false }; i = i + 1 }
+    true
+}
+
+// ---- ladder + probe job assembly ----
+struct LadderCtx {
+    src: str,
+    symbol: str,
+    leaf: bool,
+    addr: u32,
+    orig: Vec<u8>,
+    flags: Vec<str>,
+    build: str
+}
+
+struct TaskOut {
+    ci: u64,
+    opt: str,
+    entry: str, // JSON object text for this (compiler, opt)
+    has_cand: bool,
+    cand: Vec<u8>,
+    has_tw: bool,
+    tw_kind: str,
+    tw_elf: str
+}
+
+fn entry_error(msg: str) -> str {
+    let b = resp_open()
+    b.push_str("{\"error\":\"")
+    json_escape_into(mut b, trunc300(msg))
+    b.push_str("\"}")
+    b.to_str() ?? "{}"
+}
+
+fn ladder_task(ctx: LadderCtx, cfg: Cfg, opt: str) -> (TaskOut, str) needs { std.sys.Fs, std.sys.Env, std.sys.Process } {
+    // returns (taskout, crash_msg)
+    let tag = "${ctx.symbol}_${cfg.name}"
+    let empty = TaskOut { ci: 0, opt: opt.clone(), entry: "", has_cand: false, cand: [], has_tw: false, tw_kind: "", tw_elf: "" }
+    let (obj, co) = compile_obj(cfg, ctx.src, opt, tag, ctx.flags, ctx.build)
+    if co.failed == 1 { empty.entry = entry_error(co.msg); return (empty, "") }
+    if co.failed == 2 { return (empty, co.msg) }
+    let etag = "${tag}_${opt[1..opt.len()]}"
+    if ctx.leaf {
+        let (data, so) = section_bytes(cfg, obj, ctx.symbol, etag, ctx.build)
+        if so.failed == 1 { empty.entry = entry_error(so.msg); return (empty, "") }
+        if so.failed == 2 { return (empty, so.msg) }
+        empty.has_cand = true
+        empty.entry = entry_pass(ctx.orig, data)
+        empty.cand = data
+        return (empty, "")
+    }
+    let (data, elf, vo) = vma_bytes(cfg, obj, ctx.symbol, ctx.addr, etag, ctx.build)
+    if vo.failed == 1 { empty.entry = entry_error(vo.msg); return (empty, "") }
+    if vo.failed == 2 { return (empty, vo.msg) }
+    empty.has_cand = true
+    empty.entry = entry_pass(ctx.orig, data)
+    empty.cand = data
+    empty.has_tw = true
+    empty.tw_kind = "vma"
+    empty.tw_elf = elf
+    (empty, "")
+}
+
+fn entry_pass(orig: [u8], cand: [u8]) -> str {
+    let bc = if vec_u8_eq(orig, cand) { "PASS" } else { "FAIL" }
+    let cls = classify(orig, cand)
+    let b = resp_open()
+    b.push_str("{\"byte_compare\":\"${bc}\",\"cand_len\":${std.text.show(cand.len())},\"class\":\"")
+    json_escape_into(mut b, cls)
+    b.push_str("\"}")
+    b.to_str() ?? "{}"
+}
+
+fn run_probe_job(c: std.json.Cursor, idraw: str, t0: u64) -> str needs { Uc, std.Unsafe, std.sys.Fs, std.sys.Env, std.sys.Process } fails { std.json.Bad } {
+    let fnf = c.get_field("fn")?
+    let fnj = fnf ?? c
+    let addr_s = jstr(fnj, "address")?
+    let addr = parse_hex_u32(addr_s)
+    let symbol = jstr(fnj, "symbol")?
+    let leaf = jb(fnj, "leaf", true)?
+    let rv = jb(fnj, "returns_value", true)?
+    let src = jstr(fnj, "source")?
+    let orig = hex_decode(jstr(c, "orig")?)
+    let cases = ju_def(c, "cases", 32)?.to_u32()
+    let fp_declared = jb(c, "fp_declared", false)?
+    let build = jstr(c, "build_dir")?
+    let flags = if fp_declared { arr_str(c, "fp_cpu_flags")? } else { arr_str(c, "cpu_flags")? }
+    let opt_levels = arr_str(c, "opt_levels")?
+    let cfgs: Vec<Cfg> = []
+    let comp_elems = arr_elems(c, "compilers")?
+    let ci0: u64 = 0
+    while ci0 < comp_elems.len() {
+        let cc = std.json.Cursor.new(comp_elems[ci0])
+        cfgs.push(Cfg { name: jstr(cc, "name")?, cc: jstr(cc, "cc")?, ld: jstr(cc, "ld")?, objcopy: jstr(cc, "objcopy")?, nm: jstr(cc, "nm")?, extra: arr_str(cc, "extra")? })
+        ci0 = ci0 + 1
+    }
+    let ctx = LadderCtx { src: src.clone(), symbol: symbol.clone(), leaf: leaf, addr: addr, orig: orig.clone(), flags: flags.clone(), build: build.clone() }
+    // skipped compilers + task list
+    let skipped_ci: Vec<u64> = []
+    let skipped_msg: Vec<str> = []
+    let outs: Vec<TaskOut> = []
+    let crash = ""
+    let ci: u64 = 0
+    while ci < cfgs.len() {
+        let cfg = cfgs[ci]
+        if cfg.cc != "clang" && !path_exists(cfg.cc) {
+            skipped_ci.push(ci)
+            skipped_msg.push("compiler not found: ${cfg.cc}")
+            ci = ci + 1
+            continue
+        }
+        let oi: u64 = 0
+        while oi < opt_levels.len() {
+            let (tout, cmsg) = ladder_task(ctx, cfg, opt_levels[oi])
+            if !cmsg.is_empty() { crash = cmsg; break }
+            let t2 = tout
+            t2.ci = ci
+            outs.push(t2)
+            oi = oi + 1
+        }
+        if !crash.is_empty() { break }
+        ci = ci + 1
+    }
+    if !crash.is_empty() {
+        return job_error(idraw, crash, t0)
+    }
+    // outs are already in (ci, opt_levels order): serial execution order
+    // ---- assemble compilers object (job order; per-compiler opt keys sorted) ----
+    let comp_b = resp_open()
+    comp_b.push_str("{")
+    let first_c = true
+    let ci2: u64 = 0
+    while ci2 < cfgs.len() {
+        let cfg = cfgs[ci2]
+        // skipped?
+        let sk = -1
+        let si: u64 = 0
+        while si < skipped_ci.len() { if skipped_ci[si] == ci2 { sk = si.to_i64() }; si = si + 1 }
+        if sk >= 0 {
+            if !first_c { comp_b.push_str(",") }
+            first_c = false
+            comp_b.push_str("\"")
+            json_escape_into(mut comp_b, cfg.name)
+            comp_b.push_str("\":{\"error\":\"")
+            json_escape_into(mut comp_b, skipped_msg[sk.to_u64()])
+            comp_b.push_str("\"}")
+            ci2 = ci2 + 1
+            continue
+        }
+        // collect this compiler's entries, sort by opt string
+        let e_opts: Vec<str> = []
+        let e_json: Vec<str> = []
+        let ti: u64 = 0
+        while ti < outs.len() {
+            if outs[ti].ci == ci2 { e_opts.push(outs[ti].opt.clone()); e_json.push(outs[ti].entry.clone()) }
+            ti = ti + 1
+        }
+        if e_opts.is_empty() { ci2 = ci2 + 1; continue }
+        // insertion sort by opt
+        let a: u64 = 0
+        while a < e_opts.len() {
+            let bb: u64 = a + 1
+            while bb < e_opts.len() {
+                if e_opts[bb] < e_opts[a] {
+                    let tmp = e_opts[a].clone(); e_opts[a] = e_opts[bb].clone(); e_opts[bb] = tmp
+                    let tmp2 = e_json[a].clone(); e_json[a] = e_json[bb].clone(); e_json[bb] = tmp2
+                }
+                bb = bb + 1
+            }
+            a = a + 1
+        }
+        if !first_c { comp_b.push_str(",") }
+        first_c = false
+        comp_b.push_str("\"")
+        json_escape_into(mut comp_b, cfg.name)
+        comp_b.push_str("\":{")
+        let ei: u64 = 0
+        while ei < e_opts.len() {
+            if ei > 0 { comp_b.push_str(",") }
+            comp_b.push_str("\"")
+            json_escape_into(mut comp_b, e_opts[ei])
+            comp_b.push_str("\":")
+            comp_b.push_str(e_json[ei])
+            ei = ei + 1
+        }
+        comp_b.push_str("}")
+        ci2 = ci2 + 1
+    }
+    comp_b.push_str("}")
+    let compilers_s = comp_b.to_str() ?? "{}"
+    // cand_store: compiler -> opt -> bytes (sorted by compiler, then opt)
+    let store_names: Vec<str> = []
+    let ti2: u64 = 0
+    while ti2 < outs.len() {
+        if outs[ti2].has_cand {
+            let nm = cfgs[outs[ti2].ci].name
+            if !str_in(store_names, nm) { store_names.push(nm.clone()) }
+        }
+        ti2 = ti2 + 1
+    }
+    store_names.sort()
+    let cand_bytes_b = resp_open()
+    cand_bytes_b.push_str("{")
+    let first_n = true
+    let ni: u64 = 0
+    while ni < store_names.len() {
+        if !first_n { cand_bytes_b.push_str(",") }
+        first_n = false
+        cand_bytes_b.push_str("\"")
+        json_escape_into(mut cand_bytes_b, store_names[ni])
+        cand_bytes_b.push_str("\":{")
+        let o_opts2: Vec<str> = []
+        let o_lens: Vec<u64> = []
+        let tj: u64 = 0
+        while tj < outs.len() {
+            if outs[tj].has_cand && cfgs[outs[tj].ci].name == store_names[ni] { o_opts2.push(outs[tj].opt.clone()); o_lens.push(outs[tj].cand.len()) }
+            tj = tj + 1
+        }
+        o_opts2.sort()
+        // re-sort lens alongside: rebuild by matching (opts unique per compiler)
+        let oi2: u64 = 0
+        while oi2 < o_opts2.len() {
+            if oi2 > 0 { cand_bytes_b.push_str(",") }
+            cand_bytes_b.push_str("\"")
+            json_escape_into(mut cand_bytes_b, o_opts2[oi2])
+            cand_bytes_b.push_str("\":${std.text.show(cand_len_of(outs, cfgs, store_names[ni], o_opts2[oi2]))}")
+            oi2 = oi2 + 1
+        }
+        cand_bytes_b.push_str("}")
+        ni = ni + 1
+    }
+    cand_bytes_b.push_str("}")
+    let cand_bytes_s = cand_bytes_b.to_str() ?? "{}"
+    let cand_store_b = resp_open()
+    cand_store_b.push_str("{")
+    first_n = true
+    ni = 0
+    while ni < store_names.len() {
+        if !first_n { cand_store_b.push_str(",") }
+        first_n = false
+        cand_store_b.push_str("\"")
+        json_escape_into(mut cand_store_b, store_names[ni])
+        cand_store_b.push_str("\":{")
+        let o_opts3: Vec<str> = []
+        let tj: u64 = 0
+        while tj < outs.len() {
+            if outs[tj].has_cand && cfgs[outs[tj].ci].name == store_names[ni] { o_opts3.push(outs[tj].opt.clone()) }
+            tj = tj + 1
+        }
+        o_opts3.sort()
+        let oi3: u64 = 0
+        while oi3 < o_opts3.len() {
+            if oi3 > 0 { cand_store_b.push_str(",") }
+            cand_store_b.push_str("\"")
+            json_escape_into(mut cand_store_b, o_opts3[oi3])
+            cand_store_b.push_str("\":\"${hex_encode(cand_of(outs, cfgs, store_names[ni], o_opts3[oi3]))}\"")
+            oi3 = oi3 + 1
+        }
+        cand_store_b.push_str("}")
+        ni = ni + 1
+    }
+    cand_store_b.push_str("}")
+    let cand_store_s = cand_store_b.to_str() ?? "{}"
+    // byte_passes (job compiler order x opt_levels order)
+    let byte_passes: Vec<str> = []
+    let ci3: u64 = 0
+    while ci3 < cfgs.len() {
+        let oi4: u64 = 0
+        while oi4 < opt_levels.len() {
+            if entry_byte_compare(outs, ci3, opt_levels[oi4]) == "PASS" {
+                byte_passes.push("${cfgs[ci3].name}@${opt_levels[oi4]}")
+            }
+            oi4 = oi4 + 1
+        }
+        ci3 = ci3 + 1
+    }
+    // tripwires in outs order
+    let tw_b = resp_open()
+    tw_b.push_str("[")
+    let tw_first = true
+    let ti3: u64 = 0
+    while ti3 < outs.len() {
+        if outs[ti3].has_tw {
+            if !tw_first { tw_b.push_str(",") }
+            tw_first = false
+            tw_b.push_str("{\"cname\":\"")
+            json_escape_into(mut tw_b, cfgs[outs[ti3].ci].name)
+            tw_b.push_str("\",\"elf\":\"")
+            json_escape_into(mut tw_b, outs[ti3].tw_elf)
+            tw_b.push_str("\",\"kind\":\"${outs[ti3].tw_kind}\",\"opt\":\"")
+            json_escape_into(mut tw_b, outs[ti3].opt)
+            tw_b.push_str("\"}")
+        }
+        ti3 = ti3 + 1
+    }
+    // FP nm check (may rewrite the gcc13 -Os entry and set fp_check)
+    let fp_check_s = "null"
+    if fp_declared {
+        let gi: i64 = -1
+        let gj: u64 = 0
+        while gj < cfgs.len() { if cfgs[gj].name == "gcc13" { gi = gj.to_i64() }; gj = gj + 1 }
+        if gi >= 0 && has_cand(outs, gi.to_u64(), "-Os") {
+            let gcc = cfgs[gi.to_u64()]
+            let obj = path_join(build, "${symbol}_gcc13_Os.o")
+            let (syms, nerr) = nm_undefined(gcc, obj)
+            if nerr.failed != 0 { return job_error(idraw, nerr.msg, t0) }
+            let bad: Vec<str> = []
+            let si2: u64 = 0
+            while si2 < syms.len() {
+                let s = syms[si2]
+                if s.contains("__aeabi_f") || s.contains("__aeabi_d") || s.contains("__aeabi_i2f") || s.contains("__aeabi_ui2f") { bad.push(s.clone()) }
+                si2 = si2 + 1
+            }
+            if !bad.is_empty() {
+                let msg = "FP-hard option void for 0x${hex8_pad(addr, false)}: candidate pulls FP libcalls ${py_str_list(bad)}"
+                // rewrite the gcc13/-Os entry inside compilers_s
+                let new_entry = entry_error(msg)
+                let replaced = replace_entry(compilers_s, "gcc13", "-Os", new_entry)
+                if !replaced.is_empty() { compilers_s = replaced }
+            } else {
+                let fb = resp_open()
+                fb.push_str("{\"obj\":\"")
+                json_escape_into(mut fb, obj)
+                fb.push_str("\"}")
+                fp_check_s = fb.to_str() ?? "null"
+            }
+        }
+    }
+    tw_b.push_str("]")
+    let tripwires_s = tw_b.to_str() ?? "[]"
+    // ---- response assembly (keys in serde_json's sorted order) ----
+    let tree = ""
+    let cand_hex_s = ""
+    let linked_s = ""
+    let pipeline_s = ""
+    let semantic_s = ""
+    let vcand_s = ""
+    if !byte_passes.is_empty() {
+        tree = "byte"
+    } else {
+        let pick_names: Vec<str> = ["gcc13", "llvm-et", "gcc15", "clang-sys"]
+        let pick = ""
+        let pick_cand: Vec<u8> = []
+        let pi: u64 = 0
+        while pi < pick_names.len() {
+            if has_cand_named(outs, cfgs, pick_names[pi], "-Os") {
+                pick = pick_names[pi]
+                pick_cand = cand_of_named(outs, cfgs, pick_names[pi], "-Os")
+                break
+            }
+            pi = pi + 1
+        }
+        if pick.is_empty() {
+            tree = "no_cand"
+        } else {
+            cand_hex_s = "\"${hex_encode(pick_cand)}\""
+            let vcand = pick_cand.clone()
+            let linked = false
+            if leaf {
+                let gi2: i64 = -1
+                let gj2: u64 = 0
+                while gj2 < cfgs.len() { if cfgs[gj2].name == pick { gi2 = gj2.to_i64() }; gj2 = gj2 + 1 }
+                if gi2 >= 0 {
+                    let cfg2 = cfgs[gi2.to_u64()].clone()
+                    let obj2 = path_join(build, "${symbol}_${pick}_Os.o")
+                    if path_exists(obj2) {
+                        let (undef, nerr2) = nm_undefined(cfg2, obj2)
+                        if nerr2.failed != 0 { return job_error(idraw, nerr2.msg, t0) }
+                        if !undef.is_empty() {
+                            let tag2 = "${symbol}_${pick}"
+                            let (data2, elf2, lerr) = linked_bytes(cfg2, obj2, symbol, addr, tag2, build)
+                            if lerr.failed == 0 {
+                                vcand = data2
+                                linked = true
+                                let tw2 = tripwires_s[0..tripwires_s.len() - 1]
+                                let add = "{\"cname\":\"${pick}\",\"elf\":\"${elf2}\",\"kind\":\"linked\",\"opt\":null}"
+                                tripwires_s = if tw2 == "[" { "[${add}]" } else { "${tw2},${add}]" }
+                            } else if lerr.failed == 2 {
+                                return job_error(idraw, lerr.msg, t0)
+                            }
+                        }
+                    }
+                }
+            }
+            linked_s = if linked { "true" } else { "false" }
+            if fp_declared {
+                tree = "fp_vma"
+            } else if leaf && rv {
+                let (verdict, detail, crash2) = pipe_semantic_check(orig, pick_cand, addr, cases)
+                if !crash2.is_empty() { return job_error(idraw, crash2, t0) }
+                let pb = resp_open()
+                pb.push_str("{\"detail\":\"")
+                json_escape_into(mut pb, detail)
+                pb.push_str("\",\"verdict\":\"${verdict}\"}")
+                pipeline_s = pb.to_str() ?? "{}"
+                tree = "pipeline"
+            } else {
+                tree = "direct_vma"
+            }
+            semantic_s = "\"${pick}@-Os\""
+            vcand_s = "\"${hex_encode(vcand)}\""
+        }
+    }
+    let b = resp_open()
+    b.push_str("{")
+    resp_raw_field(mut b, "byte_passes", str_arr_json(byte_passes), true)
+    resp_raw_field(mut b, "cand_bytes", cand_bytes_s, false)
+    if !cand_hex_s.is_empty() { resp_raw_field(mut b, "cand_hex", cand_hex_s, false) }
+    resp_raw_field(mut b, "cand_store", cand_store_s, false)
+    resp_raw_field(mut b, "compilers", compilers_s, false)
+    resp_raw_field(mut b, "elapsed_ms", elapsed_json(t0), false)
+    resp_raw_field(mut b, "fp_check", fp_check_s, false)
+    resp_raw_field(mut b, "id", idraw, false)
+    if !linked_s.is_empty() { resp_raw_field(mut b, "linked_build", linked_s, false) }
+    if !pipeline_s.is_empty() { resp_raw_field(mut b, "pipeline", pipeline_s, false) }
+    if !semantic_s.is_empty() { resp_raw_field(mut b, "semantic_build", semantic_s, false) }
+    resp_str_field(mut b, "tree", tree, false)
+    resp_raw_field(mut b, "tripwires", tripwires_s, false)
+    if !vcand_s.is_empty() { resp_raw_field(mut b, "vcand_hex", vcand_s, false) }
+    b.push_str("}")
+    b.to_str() ?? "{}"
+}
+
+fn str_arr_json(items: [str]) -> str {
+    let b = resp_open()
+    b.push_str("[")
+    let i: u64 = 0
+    while i < items.len() {
+        if i > 0 { b.push_str(",") }
+        b.push_str("\"")
+        json_escape_into(mut b, items[i])
+        b.push_str("\"")
+        i = i + 1
+    }
+    b.push_str("]")
+    b.to_str() ?? "[]"
+}
+
+fn cand_len_of(outs: [TaskOut], cfgs: [Cfg], name: str, opt: str) -> u64 {
+    let i: u64 = 0
+    while i < outs.len() {
+        if outs[i].has_cand && cfgs[outs[i].ci].name == name && outs[i].opt == opt { return outs[i].cand.len() }
+        i = i + 1
+    }
+    0
+}
+
+fn cand_of(outs: [TaskOut], cfgs: [Cfg], name: str, opt: str) -> Vec<u8> {
+    cand_of_named(outs, cfgs, name, opt)
+}
+
+fn cand_of_named(outs: [TaskOut], cfgs: [Cfg], name: str, opt: str) -> Vec<u8> {
+    let i: u64 = 0
+    while i < outs.len() {
+        if outs[i].has_cand && cfgs[outs[i].ci].name == name && outs[i].opt == opt { return outs[i].cand.clone() }
+        i = i + 1
+    }
+    []
+}
+
+fn has_cand(outs: [TaskOut], ci: u64, opt: str) -> bool {
+    let i: u64 = 0
+    while i < outs.len() {
+        if outs[i].has_cand && outs[i].ci == ci && outs[i].opt == opt { return true }
+        i = i + 1
+    }
+    false
+}
+
+fn has_cand_named(outs: [TaskOut], cfgs: [Cfg], name: str, opt: str) -> bool {
+    let i: u64 = 0
+    while i < outs.len() {
+        if outs[i].has_cand && cfgs[outs[i].ci].name == name && outs[i].opt == opt { return true }
+        i = i + 1
+    }
+    false
+}
+
+fn entry_byte_compare(outs: [TaskOut], ci: u64, opt: str) -> str {
+    let i: u64 = 0
+    while i < outs.len() {
+        if outs[i].ci == ci && outs[i].opt == opt {
+            if outs[i].entry.contains("\"byte_compare\":\"PASS\"") { return "PASS" }
+            if outs[i].entry.contains("\"byte_compare\":\"FAIL\"") { return "FAIL" }
+            return ""
+        }
+        i = i + 1
+    }
+    ""
+}
+
+fn replace_entry(compilers_s: str, cname: str, opt: str, new_entry: str) -> str {
+    // locate "cname":{ ... "opt":<entry> } and swap the entry object text;
+    // entries are flat objects without nested braces.
+    let pat = "\"${cname}\":{"
+    let at = compilers_s.find(pat) ?? 18446744073709551615
+    if at == 18446744073709551615 { return "" }
+    let opat = "\"${opt}\":"
+    let rel = compilers_s[at..compilers_s.len()].find(opat) ?? 18446744073709551615
+    if rel == 18446744073709551615 { return "" }
+    let vstart = at + rel + opat.len()
+    // entry object spans to its closing brace
+    let depth: i64 = 0
+    let i = vstart
+    while i < compilers_s.len() {
+        let ch = compilers_s.byte(i).to_u64()
+        if ch == 123 { depth = depth + 1 }
+        if ch == 125 {
+            depth = depth - 1
+            if depth == 0 {
+                return "${compilers_s[0..vstart]}${new_entry}${compilers_s[i + 1..compilers_s.len()]}"
+            }
+        }
+        i = i + 1
+    }
+    ""
+}

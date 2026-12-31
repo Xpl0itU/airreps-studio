@@ -1,0 +1,2426 @@
+namespace ae2run
+
+// ae2run-blood: a Blood port of the Rust ae2run daemon (stdio JSON-lines
+// differential runner over libunicorn). Behaviour follows the Rust sources
+// in decomp/tools/ae2run/src/{main,runner,compare,formed,cover,mt,probe}.rs.
+// Port notes: fresh Unicorn instance per run (the Rust instance pool and
+// the original-side snapshot cache are observationally-identical
+// optimisations there); serial case execution (the Rust scoped-thread
+// parallelism reassembles results in index order); guest regions mapped
+// with uc_mem_map + uc_mem_write instead of uc_mem_map_ptr host buffers.
+
+extern service Uc {
+    fn open(arch: u32, mode: u32, mut eng: std.ffi.MutPtr<u8>) -> i32 = "uc_open"
+    fn close(eng: std.ffi.MutPtr<u8>) -> i32 = "uc_close"
+    fn mem_map(eng: std.ffi.MutPtr<u8>, addr: u64, size: u64, prot: u32) -> i32 = "uc_mem_map"
+    fn mem_write(eng: std.ffi.MutPtr<u8>, addr: u64, bytes: [u8]) -> i32 = "uc_mem_write"
+    fn mem_read(eng: std.ffi.MutPtr<u8>, addr: u64, mut bytes: [u8]) -> i32 = "uc_mem_read"
+    fn reg_read(eng: std.ffi.MutPtr<u8>, regid: i32, mut val: u32) -> i32 = "uc_reg_read"
+    fn reg_write(eng: std.ffi.MutPtr<u8>, regid: i32, mut val: u32) -> i32 = "uc_reg_write"
+    fn hook_add_code(eng: std.ffi.MutPtr<u8>, mut hh: u64, typ: i32, cb: (std.ffi.MutPtr<u8>, u64, u32, std.ffi.MutPtr<u8>) -> (), user: std.ffi.MutPtr<u8>, begin: u64, end: u64) -> i32 = "uc_hook_add"
+    fn hook_add_invalid(eng: std.ffi.MutPtr<u8>, mut hh: u64, typ: i32, cb: (std.ffi.MutPtr<u8>, i32, u64, i32, i64, std.ffi.MutPtr<u8>) -> bool, user: std.ffi.MutPtr<u8>, begin: u64, end: u64) -> i32 = "uc_hook_add"
+    fn hook_add_mem(eng: std.ffi.MutPtr<u8>, mut hh: u64, typ: i32, cb: (std.ffi.MutPtr<u8>, i32, u64, i32, i64, std.ffi.MutPtr<u8>) -> bool, user: std.ffi.MutPtr<u8>, begin: u64, end: u64) -> i32 = "uc_hook_add"
+    fn emu_start(eng: std.ffi.MutPtr<u8>, begin: u64, until: u64, timeout: u64, count: u64) -> i32 = "uc_emu_start"
+    fn ctl(eng: std.ffi.MutPtr<u8>, control: u32, begin: u64, end: u64) -> i32 = "uc_ctl"
+    fn ptr_id(@ptr p: [u8]) -> std.ffi.MutPtr<u8> = "ptr_id"
+    fn ctx_alloc(n: u64) -> std.ffi.MutPtr<u8> = "ctx_alloc"
+    fn ctx_free(p: std.ffi.MutPtr<u8>) -> () = "ctx_free"
+    fn buf_copy(dst: std.ffi.MutPtr<u8>, @ptr src: [u8], n: u64) -> () = "buf_copy"
+}
+
+// ---- constants (runner.rs) ----
+fn flash_base() -> u32 { 0x08122000 }
+fn img_win_base() -> u32 { 0x08000000 }
+fn img_win_size() -> u32 { 0x01000000 }
+fn vma_stack() -> u32 { 0x20000000 }
+fn vma_scratch() -> u32 { 0x30000000 }
+fn vma_sentinel() -> u32 { 0x70000000 }
+fn page_sz() -> u32 { 0x1000 }
+fn win_base(wi: u64) -> u32 { if wi == 0 { 0 } else if wi == 1 { 0x04000000 } else { 0x14000000 } }
+fn win_size(wi: u64) -> u32 { if wi == 0 { 0x4000 } else if wi == 1 { 0x800000 } else { 0x400000 } }
+fn reg_id(i: u64) -> i32 { 66 + i.to_i32() }
+fn reg_sp() -> i32 { 12 }
+fn reg_lr() -> i32 { 10 }
+fn reg_pc() -> i32 { 11 }
+fn reg_cpsr() -> i32 { 3 }
+fn reg_apsr() -> i32 { 1 }
+fn reg_s0() -> i32 { 79 }
+
+// uc_err text (libunicorn 2.1 uc_strerror strings, by enum value)
+fn err_str(e: i32) -> str {
+    if e == 0 { "OK (UC_ERR_OK)" }
+    else if e == 1 { "No memory available or memory not present (UC_ERR_NOMEM)" }
+    else if e == 2 { "Invalid/unsupported architecture (UC_ERR_ARCH)" }
+    else if e == 3 { "Invalid handle (UC_ERR_HANDLE)" }
+    else if e == 4 { "Invalid mode (UC_ERR_MODE)" }
+    else if e == 5 { "Different API version between core & binding (UC_ERR_VERSION)" }
+    else if e == 6 { "Invalid memory read (UC_ERR_READ_UNMAPPED)" }
+    else if e == 7 { "Invalid memory write (UC_ERR_WRITE_UNMAPPED)" }
+    else if e == 8 { "Invalid memory fetch (UC_ERR_FETCH_UNMAPPED)" }
+    else if e == 9 { "Invalid hook type (UC_ERR_HOOK)" }
+    else if e == 10 { "Invalid instruction (UC_ERR_INSN_INVALID)" }
+    else if e == 11 { "Invalid memory mapping (UC_ERR_MAP)" }
+    else if e == 12 { "Write to write-protected memory (UC_ERR_WRITE_PROT)" }
+    else if e == 13 { "Read from non-readable memory (UC_ERR_READ_PROT)" }
+    else if e == 14 { "Fetch from non-executable memory (UC_ERR_FETCH_PROT)" }
+    else if e == 15 { "Invalid argument (UC_ERR_ARG)" }
+    else if e == 16 { "Read from unaligned memory (UC_ERR_READ_UNALIGNED)" }
+    else if e == 17 { "Write to unaligned memory (UC_ERR_WRITE_UNALIGNED)" }
+    else if e == 18 { "Fetch from unaligned memory (UC_ERR_FETCH_UNALIGNED)" }
+    else if e == 19 { "Hook for this event already existed (UC_ERR_HOOK_EXIST)" }
+    else if e == 20 { "Insufficient resource (UC_ERR_RESOURCE)" }
+    else if e == 21 { "Unhandled CPU exception (UC_ERR_EXCEPTION)" }
+    else if e == 22 { "Provided buffer is too small (UC_ERR_OVERFLOW)" }
+    else { "Unknown error (UC_ERR_UNKNOWN)" }
+}
+
+// ---- small helpers ----
+fn hex_decode(s: str) -> Vec<u8> {
+    let out: Vec<u8> = []
+    let i: u64 = 0
+    while i + 1 < s.len() {
+        let hi = hex_val(s.byte(i))
+        let lo = hex_val(s.byte(i + 1))
+        out.push(((hi << 4) | lo).to_u8())
+        i = i + 2
+    }
+    out
+}
+
+fn hex_val(b: u8) -> u64 {
+    if b >= 48 && b <= 57 { (b - 48).to_u64() }
+    else if b >= 97 && b <= 102 { (b - 87).to_u64() }
+    else if b >= 65 && b <= 70 { (b - 55).to_u64() }
+    else { 0 }
+}
+
+fn hex_encode(b: [u8]) -> str {
+    std.enc.hex_str(b)
+}
+
+fn hex8_pad(v: u32, upper: bool) -> str {
+    let digits = if upper { "0123456789ABCDEF" } else { "0123456789abcdef" }
+    let db = std.bytes.of_str(digits)
+    let out = std.bytes.Bytes.new()
+    let i: u64 = 0
+    while i < 8 {
+        let nib = ((v >> ((7 - i) * 4).to_u32()) & 15).to_u64()
+        out.push_byte(db[nib])
+        i = i + 1
+    }
+    let r = out.to_str() ?? ""
+    r
+}
+
+fn json_escape_into(mut out: std.bytes.Bytes, s: str) {
+    let i: u64 = 0
+    while i < s.len() {
+        let b = s.byte(i)
+        if b == 34 { out.push_str("\\\"") }
+        else if b == 92 { out.push_str("\\\\") }
+        else if b == 10 { out.push_str("\\n") }
+        else if b == 13 { out.push_str("\\r") }
+        else if b == 9 { out.push_str("\\t") }
+        else if b == 8 { out.push_str("\\b") }
+        else if b == 12 { out.push_str("\\f") }
+        else if b < 32 {
+            out.push_str("\\u00")
+            let digits = std.bytes.of_str("0123456789abcdef")
+            out.push_byte(digits[(b >> 4).to_u64()])
+            out.push_byte(digits[(b & 15).to_u64()])
+        } else {
+            out.push_byte(b)
+        }
+        i = i + 1
+    }
+}
+
+fn fmt_ms(ns: u64) -> str {
+    // elapsed_ms as a JSON number: whole.frac with up to 6 digits
+    let whole = ns / 1000000
+    let frac = ns % 1000000
+    if frac == 0 { "${std.text.show(whole)}.0" } else {
+        let fs = "${std.text.show(frac)}"
+        let padded = fs
+        while padded.len() < 6 { padded = "0${padded}" }
+        let k = padded.len()
+        while k > 0 && padded.byte(k - 1) == 48 { k = k - 1 }
+        "${std.text.show(whole)}.${padded[0..k]}"
+    }
+}
+
+fn parse_hex_u32(s: str) -> u32 {
+    let t = if s.starts_with("0x") { s[2..s.len()] } else { s }
+    let v: u64 = 0
+    let i: u64 = 0
+    while i < t.len() {
+        v = (v << 4) | hex_val(t.byte(i))
+        i = i + 1
+    }
+    v.to_u32()
+}
+
+// ---- CPython-compatible MT19937 (mt.rs) ----
+struct PyRng {
+    mt: Vec<u32>,
+    idx: u64
+}
+
+fn rng_seed_int(seed: u64) -> PyRng {
+    let key: Vec<u32> = []
+    let v = seed
+    if v == 0 { key.push(0) }
+    while v > 0 {
+        key.push((v & 0xFFFFFFFF).to_u32())
+        v = v >> 32
+    }
+    rng_init_by_array(key)
+}
+
+fn rng_init_genrand(s: u32) -> PyRng {
+    let mt: Vec<u32> = []
+    mt.push(s)
+    let i: u64 = 1
+    while i < 624 {
+        let prev = mt[i - 1]
+        let mul: u32 = 1812433253
+        mt.push(mul.wrapping_mul(prev ^ (prev >> 30)).wrapping_add(i.to_u32()))
+        i = i + 1
+    }
+    PyRng { mt: mt, idx: 624 }
+}
+
+fn rng_init_by_array(key: [u32]) -> PyRng {
+    let r = rng_init_genrand(19650218)
+    let i: u64 = 1
+    let j: u64 = 0
+    let k = if 624 > key.len() { 624 } else { key.len() }
+    let n: u64 = 0
+    while n < k {
+        let prev = r.mt[i - 1]
+        r.mt[i] = (r.mt[i] ^ ((prev ^ (prev >> 30)).wrapping_mul(1664525))).wrapping_add(key[j]).wrapping_add(j.to_u32())
+        i = i + 1
+        j = j + 1
+        if i >= 624 { r.mt[0] = r.mt[623]; i = 1 }
+        if j >= key.len() { j = 0 }
+        n = n + 1
+    }
+    let m: u64 = 0
+    while m < 623 {
+        let prev = r.mt[i - 1]
+        r.mt[i] = (r.mt[i] ^ ((prev ^ (prev >> 30)).wrapping_mul(1566083941))).wrapping_sub(i.to_u32())
+        i = i + 1
+        if i >= 624 { r.mt[0] = r.mt[623]; i = 1 }
+        m = m + 1
+    }
+    r.mt[0] = 0x80000000
+    r.idx = 624
+    r
+}
+
+fn rng_twist(mut r: PyRng) {
+    let i: u64 = 0
+    while i < 624 {
+        let next = if i == 623 { 0 } else { i + 1 }
+        let mid = if i >= 227 { i - 227 } else { i + 397 }
+        let y = (r.mt[i] & 0x80000000) | (r.mt[next] & 0x7FFFFFFF)
+        let x0 = r.mt[mid] ^ (y >> 1)
+        let x = if y & 1 != 0 { x0 ^ 2567483615 } else { x0 }
+        r.mt[i] = x
+        i = i + 1
+    }
+    r.idx = 0
+}
+
+fn rng_next(mut r: PyRng) -> u32 {
+    if r.idx >= 624 { rng_twist(mut r) }
+    let y0 = r.mt[r.idx]
+    r.idx = r.idx + 1
+    let y1 = y0 ^ (y0 >> 11)
+    let y2 = y1 ^ ((y1 << 7) & 2636928640)
+    let y3 = y2 ^ ((y2 << 15) & 4022730752)
+    y3 ^ (y3 >> 18)
+}
+
+fn rng_getrandbits(mut r: PyRng, k: u32) -> u64 {
+    if k == 0 { 0 } else if k <= 32 {
+        (rng_next(mut r) >> (32 - k)).to_u64()
+    } else {
+        let value: u64 = 0
+        let remaining = k
+        let shift: u32 = 0
+        while remaining > 0 {
+            let take = if remaining < 32 { remaining } else { 32 }
+            let w = if take == 32 { rng_next(mut r) } else { rng_next(mut r) >> (32 - take) }
+            value = value | (w.to_u64() << shift)
+            shift = shift + 32
+            remaining = remaining - take
+        }
+        value
+    }
+}
+
+fn rng_randbytes_into(mut r: PyRng, mut out: Vec<u8>, start: u64, n: u64) {
+    let i: u64 = 0
+    while i + 4 <= n {
+        let w = rng_next(mut r)
+        out[start + i] = (w & 0xFF).to_u8()
+        out[start + i + 1] = ((w >> 8) & 0xFF).to_u8()
+        out[start + i + 2] = ((w >> 16) & 0xFF).to_u8()
+        out[start + i + 3] = ((w >> 24) & 0xFF).to_u8()
+        i = i + 4
+    }
+    if i < n {
+        let rem = n - i
+        let w = rng_getrandbits(mut r, (rem * 8).to_u32())
+        let j: u64 = 0
+        while j < rem {
+            out[start + i + j] = ((w >> (j * 8)) & 0xFF).to_u8()
+            j = j + 1
+        }
+    }
+}
+
+fn rng_randbytes(mut r: PyRng, n: u64) -> Vec<u8> {
+    let out = Vec.filled<u8>(n, 0)
+    rng_randbytes_into(mut r, mut out, 0, n)
+    out
+}
+
+fn rng_randbelow(mut r: PyRng, n: u64) -> u64 {
+    let k = 64 - n.leading_zeros().to_u32()
+    loop {
+        let v = rng_getrandbits(mut r, k)
+        if v < n { break v }
+    }
+}
+
+fn rng_randrange(mut r: PyRng, width: u64) -> u64 {
+    rng_randbelow(mut r, width)
+}
+
+// mt.rs seeded_page / seeded_window
+fn seeded_page(page_addr: u32, cse: u32) -> Vec<u8> {
+    let seed = page_addr.to_u64().wrapping_mul(2654435761).wrapping_add(cse.to_u64() * 97).wrapping_add(0xAE2)
+    let r = rng_seed_int(seed)
+    rng_randbytes(mut r, 4096)
+}
+
+fn seeded_window_into(wbase: u32, wsize: u32, cse: u32, mut out: Vec<u8>) {
+    let off: u32 = 0
+    while off < wsize {
+        let seed = (wbase + off).to_u64().wrapping_mul(2654435761).wrapping_add(cse.to_u64() * 97).wrapping_add(0xAE2)
+        let r = rng_seed_int(seed)
+        rng_randbytes_into(mut r, mut out, off.to_u64(), 4096)
+        off = off + 4096
+    }
+}
+
+fn seeded_window(wbase: u32, wsize: u32, cse: u32) -> Vec<u8> {
+    let out = Vec.filled<u8>(wsize.to_u64(), 0)
+    seeded_window_into(wbase, wsize, cse, mut out)
+    out
+}
+
+// cover.rs scratch_from_seed
+fn scratch_from_seed(seed: u64, zero_ram: bool) -> Vec<u8> {
+    if zero_ram {
+        Vec.filled<u8>(0x10000, 0)
+    } else {
+        let r = rng_seed_int(seed)
+        let s: Vec<u8> = []
+        let i: u64 = 0
+        while i < 4096 {
+            s.push(rng_randrange(mut r, 256).to_u8())
+            i = i + 1
+        }
+        while s.len() < 0x10000 { s.push(0) }
+        s
+    }
+}
+
+// ---- call model / run options (runner.rs CallModel / RunOpts) ----
+struct CallModel {
+    present: bool,
+    e_kind: Vec<u32>,
+    e_addr: Vec<u32>,
+    e_sstart: Vec<u64>,
+    e_scount: Vec<u64>,
+    s_typ: Vec<u32>,
+    s_ret: Vec<u32>,
+    s_ws: Vec<u64>,
+    s_wc: Vec<u64>,
+    s_as: Vec<u64>,
+    s_ac: Vec<u64>,
+    w_reg: Vec<u64>,
+    w_off: Vec<u32>,
+    w_data: Vec<Vec<u8>>,
+    a_addr: Vec<u32>,
+    a_data: Vec<Vec<u8>>
+}
+
+fn empty_model() -> CallModel {
+    CallModel { present: false, e_kind: [], e_addr: [], e_sstart: [], e_scount: [], s_typ: [], s_ret: [], s_ws: [], s_wc: [], s_as: [], s_ac: [], w_reg: [], w_off: [], w_data: [], a_addr: [], a_data: [] }
+}
+
+struct RunOpts {
+    cap: u64,
+    has_lo: bool,
+    lo: u32,
+    model: CallModel,
+    env_on: bool,
+    env_reg: u64,
+    env_off: u32,
+    env_step: u32,
+    callees: Vec<u32>,
+    pokes_addr: Vec<u32>,
+    pokes_data: Vec<Vec<u8>>,
+    sp_shift: i64,
+    entry_apsr: i64,
+    observe_s0: bool,
+    entry_regs_addr: i64,
+    it_arms: Vec<u32>,
+    count: bool
+}
+
+fn default_opts() -> RunOpts {
+    RunOpts { cap: 40000, has_lo: false, lo: 0, model: empty_model(), env_on: false, env_reg: 0, env_off: 0, env_step: 0, callees: [], pokes_addr: [], pokes_data: [], sp_shift: 0, entry_apsr: -1, observe_s0: false, entry_regs_addr: -1, it_arms: [], count: false }
+}
+
+// ---- hook context: one flat byte buffer, handed to libunicorn as
+// user_data (probes/puser pattern: capture-free closures call named
+// helpers that needs { std.Unsafe } and read/write it via MutPtr).
+// Layout (u32 LE fields at fixed offsets; regions after the header):
+//   0 span_lo        4 span_hi        8 prev (0xFFFFFFFF = none)
+//  12 cse           16 zero_ram     20 count_flag
+//  24 insns (u64)   32 env_on       36 env_waddr      40 env_step
+//  44 demand_count  48 hits_count   52 out_count      56 mode (0 vma, 1 cover)
+//  60 model_present
+//  64 n_callees    68 off_callees
+//  72 n_it_arms    76 off_it_arms
+//  80 n_entries    84 off_entries  (20 B: kind, addr, sstart, scount, calls)
+//  88 n_specs      92 off_specs    (24 B: typ, ret, ws, wc, as, ac)
+//  96 n_writes    100 off_writes   (16 B: reg, off, dstart, dlen)
+// 104 n_abs       108 off_abs      (16 B: addr, dstart, dlen, pad)
+// 112 blob_len    116 off_blob
+// 120 demand_cap  124 off_demand   (8 B: page, kind)
+// 128 hits_cap    132 off_hits     (4 B each)
+// 136 out_cap     140 off_out      (16 B each)
+// 144 image_len   148 off_image
+// Header size 256.
+fn ctx_get(p: std.ffi.MutPtr<u8>, off: u64) -> u32 needs { std.Unsafe } {
+    let b0 = std.ffi.MutPtr.read_at(p, off).to_u64()
+    let b1 = std.ffi.MutPtr.read_at(p, off + 1).to_u64()
+    let b2 = std.ffi.MutPtr.read_at(p, off + 2).to_u64()
+    let b3 = std.ffi.MutPtr.read_at(p, off + 3).to_u64()
+    (b0 | (b1 << 8) | (b2 << 16) | (b3 << 24)).to_u32()
+}
+
+fn ctx_set(p: std.ffi.MutPtr<u8>, off: u64, v: u32) needs { std.Unsafe } {
+    std.ffi.MutPtr.write_at(p, off, (v & 0xFF).to_u8())
+    std.ffi.MutPtr.write_at(p, off + 1, ((v >> 8) & 0xFF).to_u8())
+    std.ffi.MutPtr.write_at(p, off + 2, ((v >> 16) & 0xFF).to_u8())
+    std.ffi.MutPtr.write_at(p, off + 3, ((v >> 24) & 0xFF).to_u8())
+}
+
+fn ctx_get64(p: std.ffi.MutPtr<u8>, off: u64) -> u64 needs { std.Unsafe } {
+    ctx_get(p, off).to_u64() | (ctx_get(p, off + 4).to_u64() << 32)
+}
+
+fn ctx_set64(p: std.ffi.MutPtr<u8>, off: u64, v: u64) needs { std.Unsafe } {
+    ctx_set(p, off, (v & 0xFFFFFFFF).to_u32())
+    ctx_set(p, off + 4, ((v >> 32) & 0xFFFFFFFF).to_u32())
+}
+
+fn put32(mut b: Vec<u8>, off: u64, v: u32) {
+    b[off] = (v & 0xFF).to_u8()
+    b[off + 1] = ((v >> 8) & 0xFF).to_u8()
+    b[off + 2] = ((v >> 16) & 0xFF).to_u8()
+    b[off + 3] = ((v >> 24) & 0xFF).to_u8()
+}
+
+fn build_ctx(image: [u8], span_lo: u32, span_hi: u32, cse: u32, zero_ram: bool, opts: RunOpts, mode: u32) -> std.ffi.MutPtr<u8> needs { Uc, std.Unsafe } {
+    let m = opts.model.clone()
+    let blob: Vec<u8> = []
+    let w_dstart: Vec<u64> = []
+    let di: u64 = 0
+    while di < m.w_data.len() {
+        w_dstart.push(blob.len())
+        let d = m.w_data[di]
+        let bi: u64 = 0
+        while bi < d.len() { blob.push(d[bi]); bi = bi + 1 }
+        di = di + 1
+    }
+    let a_dstart: Vec<u64> = []
+    di = 0
+    while di < m.a_data.len() {
+        a_dstart.push(blob.len())
+        let d = m.a_data[di]
+        let bi: u64 = 0
+        while bi < d.len() { blob.push(d[bi]); bi = bi + 1 }
+        di = di + 1
+    }
+    let demand_cap: u64 = 8192
+    let hits_cap: u64 = 200000
+    let out_cap: u64 = 200000
+    let off_callees: u64 = 256
+    let off_it_arms = off_callees + opts.callees.len() * 4
+    let off_entries = off_it_arms + opts.it_arms.len() * 4
+    let off_specs = off_entries + m.e_kind.len() * 20
+    let off_writes = off_specs + m.s_typ.len() * 24
+    let off_abs = off_writes + m.w_data.len() * 16
+    let off_blob = off_abs + m.a_data.len() * 16
+    let off_demand = off_blob + blob.len()
+    let off_hits = off_demand + demand_cap * 8
+    let off_out = off_hits + hits_cap * 4
+    let off_image = off_out + out_cap * 16
+    let total = off_image + image.len()
+    let buf = Uc.ctx_alloc(total)
+    ctx_set(buf, 0, span_lo)
+    ctx_set(buf, 4, span_hi)
+    ctx_set(buf, 8, 0xFFFFFFFF)
+    ctx_set(buf, 12, cse)
+    ctx_set(buf, 16, if zero_ram { 1 } else { 0 })
+    ctx_set(buf, 20, if opts.count { 1 } else { 0 })
+    ctx_set(buf, 32, if opts.env_on { 1 } else { 0 })
+    ctx_set(buf, 56, mode)
+    ctx_set(buf, 60, if m.present { 1 } else { 0 })
+    ctx_set(buf, 64, opts.callees.len().to_u32())
+    ctx_set(buf, 68, off_callees.to_u32())
+    ctx_set(buf, 72, opts.it_arms.len().to_u32())
+    ctx_set(buf, 76, off_it_arms.to_u32())
+    ctx_set(buf, 80, m.e_kind.len().to_u32())
+    ctx_set(buf, 84, off_entries.to_u32())
+    ctx_set(buf, 88, m.s_typ.len().to_u32())
+    ctx_set(buf, 92, off_specs.to_u32())
+    ctx_set(buf, 96, m.w_data.len().to_u32())
+    ctx_set(buf, 100, off_writes.to_u32())
+    ctx_set(buf, 104, m.a_data.len().to_u32())
+    ctx_set(buf, 108, off_abs.to_u32())
+    ctx_set(buf, 112, blob.len().to_u32())
+    ctx_set(buf, 116, off_blob.to_u32())
+    ctx_set(buf, 120, demand_cap.to_u32())
+    ctx_set(buf, 124, off_demand.to_u32())
+    ctx_set(buf, 128, hits_cap.to_u32())
+    ctx_set(buf, 132, off_hits.to_u32())
+    ctx_set(buf, 136, out_cap.to_u32())
+    ctx_set(buf, 140, off_out.to_u32())
+    ctx_set(buf, 144, image.len().to_u32())
+    ctx_set(buf, 148, off_image.to_u32())
+    let i: u64 = 0
+    while i < opts.callees.len() { ctx_set(buf, off_callees + i * 4, opts.callees[i]); i = i + 1 }
+    i = 0
+    while i < opts.it_arms.len() { ctx_set(buf, off_it_arms + i * 4, opts.it_arms[i]); i = i + 1 }
+    i = 0
+    while i < m.e_kind.len() {
+        let eo = off_entries + i * 20
+        ctx_set(buf, eo, m.e_kind[i])
+        ctx_set(buf, eo + 4, m.e_addr[i])
+        ctx_set(buf, eo + 8, m.e_sstart[i].to_u32())
+        ctx_set(buf, eo + 12, m.e_scount[i].to_u32())
+        ctx_set(buf, eo + 16, 0)
+        i = i + 1
+    }
+    i = 0
+    while i < m.s_typ.len() {
+        let so = off_specs + i * 24
+        ctx_set(buf, so, m.s_typ[i])
+        ctx_set(buf, so + 4, m.s_ret[i])
+        ctx_set(buf, so + 8, m.s_ws[i].to_u32())
+        ctx_set(buf, so + 12, m.s_wc[i].to_u32())
+        ctx_set(buf, so + 16, m.s_as[i].to_u32())
+        ctx_set(buf, so + 20, m.s_ac[i].to_u32())
+        i = i + 1
+    }
+    i = 0
+    while i < m.w_reg.len() {
+        let wo = off_writes + i * 16
+        ctx_set(buf, wo, m.w_reg[i].to_u32())
+        ctx_set(buf, wo + 4, m.w_off[i])
+        ctx_set(buf, wo + 8, w_dstart[i].to_u32())
+        ctx_set(buf, wo + 12, m.w_data[i].len().to_u32())
+        i = i + 1
+    }
+    i = 0
+    while i < m.a_addr.len() {
+        let ao = off_abs + i * 16
+        ctx_set(buf, ao, m.a_addr[i])
+        ctx_set(buf, ao + 4, a_dstart[i].to_u32())
+        ctx_set(buf, ao + 8, m.a_data[i].len().to_u32())
+        ctx_set(buf, ao + 12, 0)
+        i = i + 1
+    }
+    i = 0
+    while i < blob.len() { std.ffi.MutPtr.write_at(buf, off_blob + i, blob[i]); i = i + 1 }
+    i = 0
+    Uc.buf_copy(std.ffi.MutPtr.byte_add(buf, off_image), image, image.len())
+    buf
+}
+
+fn ctx_set_env(p: std.ffi.MutPtr<u8>, waddr: u32, step: u32) needs { std.Unsafe } {
+    ctx_set(p, 32, 1)
+    ctx_set(p, 36, waddr)
+    ctx_set(p, 40, step)
+}
+
+fn ctx_image_page(p: std.ffi.MutPtr<u8>, page: u32) -> Vec<u8> needs { std.Unsafe } {
+    let out = Vec.filled<u8>(4096, 0)
+    let img_len = ctx_get(p, 144).to_u64()
+    let off_image = ctx_get(p, 148).to_u64()
+    let start = page.to_i64() - flash_base().to_i64()
+    let end = start + 4096
+    let lo = if start > 0 { start } else { 0 }
+    let hi = if end < img_len.to_i64() { end } else { img_len.to_i64() }
+    if lo < hi {
+        let i = lo
+        while i < hi {
+            out[(i - start).to_u64()] = std.ffi.MutPtr.read_at(p, off_image + i.to_u64())
+            i = i + 1
+        }
+    }
+    out
+}
+
+fn stub_page() -> Vec<u8> {
+    let v: Vec<u8> = []
+    let i: u64 = 0
+    while i < 2048 { v.push(0x70); v.push(0x47); i = i + 1 }
+    v
+}
+
+fn ctx_upsert_demand(p: std.ffi.MutPtr<u8>, page: u32, kind: u32) needs { std.Unsafe } {
+    let n = ctx_get(p, 44).to_u64()
+    let off = ctx_get(p, 124).to_u64()
+    let cap = ctx_get(p, 120).to_u64()
+    let i: u64 = 0
+    while i < n {
+        if ctx_get(p, off + i * 8) == page { ctx_set(p, off + i * 8 + 4, kind); return }
+        i = i + 1
+    }
+    if n < cap {
+        ctx_set(p, off + n * 8, page)
+        ctx_set(p, off + n * 8 + 4, kind)
+        ctx_set(p, 44, (n + 1).to_u32())
+    }
+}
+
+fn ctx_in_list(p: std.ffi.MutPtr<u8>, n_off: u64, off_off: u64, v: u32) -> bool needs { std.Unsafe } {
+    let n = ctx_get(p, n_off).to_u64()
+    let off = ctx_get(p, off_off).to_u64()
+    let i: u64 = 0
+    while i < n {
+        if ctx_get(p, off + i * 4) == v { return true }
+        i = i + 1
+    }
+    false
+}
+
+fn ctx_blob_slice(p: std.ffi.MutPtr<u8>, start: u64, n: u64) -> Vec<u8> needs { std.Unsafe } {
+    let off_blob = ctx_get(p, 116).to_u64()
+    let out: Vec<u8> = []
+    let i: u64 = 0
+    while i < n {
+        out.push(std.ffi.MutPtr.read_at(p, off_blob + start + i))
+        i = i + 1
+    }
+    out
+}
+
+// ---- hooks (capture-free; all state via the ctx buffer) ----
+fn in_window(page: u32, wb: u32, ws: u32) -> bool {
+    wb <= page && page < wb + ws
+}
+
+fn hook_invalid(eng: std.ffi.MutPtr<u8>, mem_type: i32, address: u64, _size: i32, _value: i64, p: std.ffi.MutPtr<u8>) -> bool needs { Uc, std.Unsafe } {
+    let page = (address.to_u32()) & 0xFFFFF000
+    if page.to_u64() + 4096 >= 0x100000000 { return false }
+    let mode = ctx_get(p, 56)
+    let is_img = in_window(page, img_win_base(), img_win_size())
+    let is_ram = in_window(page, win_base(0), win_size(0)) || in_window(page, win_base(1), win_size(1)) || in_window(page, win_base(2), win_size(2))
+    let fill: Vec<u8> = []
+    let kind: u32 = 0
+    let have = true
+    if mode == 0 {
+        if is_img {
+            fill = ctx_image_page(p, page)
+            kind = 2
+        } else if is_ram {
+            kind = 2
+            if ctx_get(p, 16) == 1 { fill = Vec.filled<u8>(4096, 0) } else { fill = seeded_page(page, ctx_get(p, 12)) }
+        } else if mem_type == 21 {
+            // uc_mem_type (unicorn.h): READ=16, WRITE=17, FETCH=18,
+            // READ_UNMAPPED=19, WRITE_UNMAPPED=20, FETCH_UNMAPPED=21
+            fill = stub_page()
+            kind = 0
+        } else if mem_type == 19 || mem_type == 20 {
+            fill = seeded_page(page, ctx_get(p, 12))
+            kind = 1
+        } else {
+            return false
+        }
+    } else {
+        // cover.rs invalid hook: no image/RAM content kinds
+        if mem_type == 21 {
+            fill = stub_page()
+            kind = 0
+        } else if mem_type == 19 || mem_type == 20 {
+            fill = seeded_page(page, ctx_get(p, 12))
+            kind = 1
+        } else {
+            return false
+        }
+    }
+    if !have { return false }
+    if Uc.mem_map(eng, page.to_u64(), 4096, 7) != 0 { return false }
+    let _ = Uc.mem_write(eng, page.to_u64(), fill)
+    if mode == 0 { ctx_upsert_demand(p, page, kind) }
+    true
+}
+
+fn is_call_arrival(eng: std.ffi.MutPtr<u8>, prev: u32, address: u32) -> bool needs { Uc } {
+    let base = prev & 0xFFFFFFFE
+    let raw = Vec.filled<u8>(4, 0)
+    if Uc.mem_read(eng, base.to_u64(), mut raw) != 0 { return true }
+    let hw1 = (raw[0].to_u32()) | (raw[1].to_u32() << 8)
+    let hw2 = (raw[2].to_u32()) | (raw[3].to_u32() << 8)
+    if hw1 & 0xF800 == 0xF000 {
+        let is_bl = hw2 & 0xF800 == 0xF800
+        let is_blx = hw2 & 0xF800 == 0xE800
+        if is_bl || is_blx {
+            let s = (hw1 >> 10) & 1
+            let imm10 = hw1 & 0x3FF
+            let j1 = (hw2 >> 13) & 1
+            let j2 = (hw2 >> 11) & 1
+            let imm11 = hw2 & 0x7FF
+            let i1 = 1 ^ j1 ^ s
+            let i2 = 1 ^ j2 ^ s
+            let off25 = (s << 24) | (i1 << 23) | (i2 << 22) | (imm10 << 12) | (imm11 << 1)
+            let off = if off25 & (1 << 24) != 0 { (off25 | 0xFE000000).to_i32() } else { off25.to_i32() }
+            let target0 = (base.to_i64() + 4 + off.to_i64()).to_u32()
+            let target = if is_blx { target0 & 0xFFFFFFFC } else { target0 }
+            return (target & 0xFFFFFFFE) == address
+        }
+        return false
+    }
+    if hw1 & 0xFF87 == 0x4780 {
+        return address != base + 2
+    }
+    false
+}
+
+// Resolve + apply the call model for an abstracted call at `address`;
+// then PC := LR. Shared by the vma and cover code hooks (identical
+// logic in runner.rs / cover.rs).
+fn abstract_call(eng: std.ffi.MutPtr<u8>, p: std.ffi.MutPtr<u8>, address: u32, is_cover: bool) needs { Uc, std.Unsafe } {
+    if ctx_get(p, 60) == 1 {
+        let n_entries = ctx_get(p, 80).to_u64()
+        let off_entries = ctx_get(p, 84).to_u64()
+        let prev = ctx_get(p, 8)
+        let entry: i64 = -1
+        let i: u64 = 0
+        if prev != 0xFFFFFFFF {
+            while i < n_entries {
+                let eo = off_entries + i * 20
+                if ctx_get(p, eo) == 1 && ctx_get(p, eo + 4) == prev { entry = i.to_i64(); break }
+                i = i + 1
+            }
+        }
+        if entry < 0 {
+            i = 0
+            while i < n_entries {
+                let eo = off_entries + i * 20
+                if ctx_get(p, eo) == 0 && ctx_get(p, eo + 4) == address { entry = i.to_i64(); break }
+                i = i + 1
+            }
+        }
+        if entry < 0 {
+            i = 0
+            while i < n_entries {
+                let eo = off_entries + i * 20
+                if ctx_get(p, eo) == 2 { entry = i.to_i64(); break }
+                i = i + 1
+            }
+        }
+        if entry >= 0 {
+            let ei = entry.to_u64()
+            let eo = off_entries + ei * 20
+            let sstart = ctx_get(p, eo + 8).to_u64()
+            let scount = ctx_get(p, eo + 12).to_u64()
+            let calls = ctx_get(p, eo + 16)
+            ctx_set(p, eo + 16, calls + 1)
+            if scount > 0 {
+                let pick = if calls.to_u64() < scount { calls.to_u64() } else { scount - 1 }
+                apply_spec(eng, p, sstart + pick)
+            }
+        }
+    }
+    let lr: u32 = 0
+    let _ = Uc.reg_read(eng, reg_lr(), mut lr)
+    let _ = Uc.reg_write(eng, reg_pc(), mut lr)
+    if is_cover {
+        let pc_after: u32 = 0
+        let _ = Uc.reg_read(eng, reg_pc(), mut pc_after)
+        let sp: u32 = 0
+        let _ = Uc.reg_read(eng, reg_sp(), mut sp)
+        let n = ctx_get(p, 52).to_u64()
+        let cap = ctx_get(p, 136).to_u64()
+        if n < cap {
+            let oo = ctx_get(p, 140).to_u64() + n * 16
+            ctx_set(p, oo, address)
+            ctx_set(p, oo + 4, lr)
+            ctx_set(p, oo + 8, pc_after)
+            ctx_set(p, oo + 12, sp)
+            ctx_set(p, 52, (n + 1).to_u32())
+        }
+    }
+}
+
+fn apply_spec(eng: std.ffi.MutPtr<u8>, p: std.ffi.MutPtr<u8>, spec_idx: u64) needs { Uc, std.Unsafe } {
+    let off_specs = ctx_get(p, 92).to_u64()
+    let so = off_specs + spec_idx * 24
+    let typ = ctx_get(p, so)
+    let ret = ctx_get(p, so + 4)
+    if typ == 1 {
+        let ws = ctx_get(p, so + 8).to_u64()
+        let wc = ctx_get(p, so + 12).to_u64()
+        let as_ = ctx_get(p, so + 16).to_u64()
+        let ac = ctx_get(p, so + 20).to_u64()
+        let off_writes = ctx_get(p, 100).to_u64()
+        let off_abs = ctx_get(p, 108).to_u64()
+        let i: u64 = 0
+        while i < wc {
+            let wo = off_writes + (ws + i) * 16
+            let regidx = ctx_get(p, wo).to_u64()
+            let off = ctx_get(p, wo + 4)
+            let dstart = ctx_get(p, wo + 8).to_u64()
+            let dlen = ctx_get(p, wo + 12).to_u64()
+            let basev: u32 = 0
+            let _ = Uc.reg_read(eng, reg_id(regidx), mut basev)
+            let target = basev.wrapping_add(off)
+            let data = ctx_blob_slice(p, dstart, dlen)
+            let _ = Uc.mem_write(eng, target.to_u64(), data)
+            i = i + 1
+        }
+        i = 0
+        while i < ac {
+            let ao = off_abs + (as_ + i) * 16
+            let aaddr = ctx_get(p, ao)
+            let dstart = ctx_get(p, ao + 4).to_u64()
+            let dlen = ctx_get(p, ao + 8).to_u64()
+            let data = ctx_blob_slice(p, dstart, dlen)
+            let _ = Uc.mem_write(eng, aaddr.to_u64(), data)
+            i = i + 1
+        }
+    }
+    let _ = Uc.reg_write(eng, reg_id(0), mut ret)
+}
+
+fn hook_code_vma(eng: std.ffi.MutPtr<u8>, address: u64, _size: u32, p: std.ffi.MutPtr<u8>) needs { Uc, std.Unsafe } {
+    // hot path: header fields read as u64 words (offsets are 8-aligned)
+    let q = std.ffi.MutPtr.from_raw<u64>(std.ffi.MutPtr.raw(p))
+    let addr = address.to_u32()
+    let w0 = std.ffi.MutPtr.read_at(q, 0)
+    let span_lo = (w0 & 0xFFFFFFFF).to_u32()
+    let span_hi = (w0 >> 32).to_u32()
+    if span_lo <= addr && addr < span_hi {
+        let w8 = std.ffi.MutPtr.read_at(q, 8)
+        let n_callees = w8 & 0xFFFFFFFF
+        let in_callees = if n_callees == 0 { false } else { ctx_in_list(p, 64, 68, addr) }
+        let w1 = std.ffi.MutPtr.read_at(q, 1)
+        let prev = (w1 & 0xFFFFFFFF).to_u32()
+        let arrival = if in_callees && prev != 0xFFFFFFFF { is_call_arrival(eng, prev, addr) } else { false }
+        if !in_callees || !arrival {
+            let n_arms = std.ffi.MutPtr.read_at(q, 9) & 0xFFFFFFFF
+            if n_arms > 0 && !ctx_in_list(p, 72, 76, addr) {
+                let cpsr: u32 = 0
+                if Uc.reg_read(eng, reg_cpsr(), mut cpsr) == 0 {
+                    let mask: u32 = (3 << 25) | (0x3F << 10)
+                    if cpsr & mask != 0 {
+                        let nv = cpsr & (mask ^ 0xFFFFFFFF)
+                        let _ = Uc.reg_write(eng, reg_cpsr(), mut nv)
+                    }
+                    }
+            }
+            let w2 = std.ffi.MutPtr.read_at(q, 2)
+            if ((w2 >> 32) & 1) == 1 {
+                std.ffi.MutPtr.write_at(q, 3, std.ffi.MutPtr.read_at(q, 3) + 1)
+            }
+            std.ffi.MutPtr.write_at(q, 1, (w1 & 0xFFFFFFFF00000000) | addr.to_u64())
+            return
+        }
+    }
+    if vma_sentinel() <= addr && addr < vma_sentinel() + page_sz() { return }
+    abstract_call(eng, p, addr, false)
+}
+
+fn hook_code_cover(eng: std.ffi.MutPtr<u8>, address: u64, _size: u32, p: std.ffi.MutPtr<u8>) needs { Uc, std.Unsafe } {
+    let addr = address.to_u32()
+    let span_lo = ctx_get(p, 0)
+    let span_hi = ctx_get(p, 4)
+    if span_lo <= addr && addr < span_hi {
+        let n = ctx_get(p, 48).to_u64()
+        let cap = ctx_get(p, 128).to_u64()
+        if n < cap {
+            let off = ctx_get(p, 132).to_u64()
+            ctx_set(p, off + n * 4, addr)
+            ctx_set(p, 48, (n + 1).to_u32())
+        }
+        ctx_set(p, 8, addr)
+        return
+    }
+    if vma_sentinel() <= addr && addr < vma_sentinel() + page_sz() { return }
+    abstract_call(eng, p, addr, true)
+}
+
+fn hook_read_env(eng: std.ffi.MutPtr<u8>, _t: i32, address: u64, size: i32, _v: i64, p: std.ffi.MutPtr<u8>) -> bool needs { Uc, std.Unsafe } {
+    if ctx_get(p, 32) == 1 {
+        let waddr = ctx_get(p, 36)
+        let wstep = ctx_get(p, 40)
+        let addr = address.to_u32()
+        if (addr <= waddr && waddr + 4 <= addr + size.to_u32()) || addr == waddr {
+            let cur = Vec.filled<u8>(4, 0)
+            if Uc.mem_read(eng, waddr.to_u64(), mut cur) == 0 {
+                let v = (cur[0].to_u32()) | (cur[1].to_u32() << 8) | (cur[2].to_u32() << 16) | (cur[3].to_u32() << 24)
+                let nv = v.wrapping_add(wstep)
+                let nb: Vec<u8> = [ (nv & 0xFF).to_u8(), ((nv >> 8) & 0xFF).to_u8(), ((nv >> 16) & 0xFF).to_u8(), ((nv >> 24) & 0xFF).to_u8() ]
+                let _ = Uc.mem_write(eng, waddr.to_u64(), nb)
+            }
+        }
+    }
+    true
+}
+
+// ---- snapshot + run_vma (runner.rs fresh path) ----
+struct PageSet {
+    pages: Vec<u32>,
+    contents: Vec<Vec<u8>>
+}
+
+fn empty_pageset() -> PageSet { PageSet { pages: [], contents: [] } }
+
+struct Snap {
+    regs: Vec<u32>,
+    sp: u32,
+    s0_valid: bool,
+    s0: u32,
+    scratch: Vec<u8>,
+    stack: Vec<u8>,
+    w0: PageSet,
+    w1: PageSet,
+    w2: PageSet,
+    pages: PageSet,
+    cse: u32,
+    zero_ram: bool,
+    insns: u64
+}
+
+fn dummy_snap() -> Snap {
+    Snap { regs: Vec.filled<u32>(13, 0), sp: 0, s0_valid: false, s0: 0, scratch: [], stack: [], w0: empty_pageset(), w1: empty_pageset(), w2: empty_pageset(), pages: empty_pageset(), cse: 0, zero_ram: false, insns: 0 }
+}
+
+fn pageset_get(ps: PageSet, page: u32) -> Vec<u8> {
+    let i: u64 = 0
+    while i < ps.pages.len() {
+        if ps.pages[i] == page { return ps.contents[i].clone() }
+        i = i + 1
+    }
+    []
+}
+
+fn pageset_eq(a: PageSet, b: PageSet) -> bool {
+    if a.pages.len() != b.pages.len() { return false }
+    let i: u64 = 0
+    while i < a.pages.len() {
+        let found = false
+        let j: u64 = 0
+        while j < b.pages.len() {
+            if b.pages[j] == a.pages[i] { if b.contents[j] == a.contents[i] { found = true }; break }
+            j = j + 1
+        }
+        if !found { return false }
+        i = i + 1
+    }
+    true
+}
+
+fn vec_u8_eq(a: [u8], b: [u8]) -> bool {
+    a == b
+}
+
+// run result: (ok, snap, err_text) — err_text is compare.rs err_text form
+fn run_vma(image: [u8], code: [u8], addr: u32, regs_in: [u32], scratch_in: [u8], cse: u32, zero_ram: bool, opts: RunOpts, fills: Vec<Vec<u8>>) -> (bool, Snap, str) needs { Uc, std.Unsafe } {
+    let span_lo = if opts.has_lo { opts.lo } else { addr }
+    let span_hi = addr + code.len().to_u32()
+    let user = build_ctx(image, span_lo, span_hi, cse, zero_ram, opts, 0)
+    let r = run_vma_go(image, code, addr, regs_in, scratch_in, cse, zero_ram, opts, fills, user)
+    Uc.ctx_free(user)
+    r
+}
+
+fn run_vma_go(image: [u8], code: [u8], addr: u32, regs_in: [u32], scratch_in: [u8], cse: u32, zero_ram: bool, opts: RunOpts, fills: Vec<Vec<u8>>, user: std.ffi.MutPtr<u8>) -> (bool, Snap, str) needs { Uc, std.Unsafe } {
+    let eng = std.ffi.MutPtr.null()
+    let e_open = Uc.open(1, 48, mut eng)
+    if e_open != 0 { return (false, dummy_snap(), "fault: ${err_str(e_open)}") }
+    // regions, largest first (runner.rs map order)
+    let maps: Vec<(u64, u64)> = [(img_win_base().to_u64(), img_win_size().to_u64()), (win_base(1).to_u64(), win_size(1).to_u64()), (win_base(2).to_u64(), win_size(2).to_u64()), (vma_stack().to_u64(), 0x10000), (vma_scratch().to_u64(), 0x10000), (win_base(0).to_u64(), win_size(0).to_u64()), (vma_sentinel().to_u64(), 4096)]
+    let mi: u64 = 0
+    while mi < maps.len() {
+        let (a, s) = maps[mi]
+        let e = Uc.mem_map(eng, a, s, 7)
+        if e != 0 { let _ = Uc.close(eng); return (false, dummy_snap(), "fault: ${err_str(e)}") }
+        mi = mi + 1
+    }
+    let _ = Uc.mem_write(eng, flash_base().to_u64(), image)
+    let _ = Uc.mem_write(eng, addr.to_u64(), code)
+    let wi: u64 = 0
+    while wi < 3 {
+        let _ = Uc.mem_write(eng, win_base(wi).to_u64(), fills[wi])
+        wi = wi + 1
+    }
+    let _ = Uc.mem_write(eng, vma_scratch().to_u64(), scratch_in)
+    let _ = Uc.mem_write(eng, vma_sentinel().to_u64(), stub_page())
+    apply_pokes(eng, user, image, opts, zero_ram, cse)
+    if opts.entry_regs_addr >= 0 {
+        let er = opts.entry_regs_addr.to_u32()
+        let page: Vec<u8> = []
+        let ri: u64 = 4
+        while ri < 13 {
+            let v = regs_in[ri]
+            page.push((v & 0xFF).to_u8())
+            page.push(((v >> 8) & 0xFF).to_u8())
+            page.push(((v >> 16) & 0xFF).to_u8())
+            page.push(((v >> 24) & 0xFF).to_u8())
+            ri = ri + 1
+        }
+        let sv = vma_sentinel() | 1
+        page.push((sv & 0xFF).to_u8())
+        page.push(((sv >> 8) & 0xFF).to_u8())
+        page.push(((sv >> 16) & 0xFF).to_u8())
+        page.push(((sv >> 24) & 0xFF).to_u8())
+        let _ = Uc.mem_map(eng, er.to_u64(), 4096, 7)
+        let _ = Uc.mem_write(eng, er.to_u64(), page)
+    }
+    // hooks
+    let hh: u64 = 0
+    let e_h1 = Uc.hook_add_invalid(eng, mut hh, 1008, { u, t, a, s, v, usr => hook_invalid(u, t, a, s, v, usr) }, user, 1, 0)
+    if e_h1 != 0 { let _ = Uc.close(eng); return (false, dummy_snap(), "fault: ${err_str(e_h1)}") }
+    let e_h2 = Uc.hook_add_code(eng, mut hh, 4, { u, a, s, usr => hook_code_vma(u, a, s, usr) }, user, 1, 0)
+    if e_h2 != 0 { let _ = Uc.close(eng); return (false, dummy_snap(), "fault: ${err_str(e_h2)}") }
+    if opts.env_on {
+        ctx_set_env(user, regs_in[opts.env_reg].wrapping_add(opts.env_off), opts.env_step)
+        let e_h3 = Uc.hook_add_mem(eng, mut hh, 1024, { u, t, a, s, v, usr => hook_read_env(u, t, a, s, v, usr) }, user, 1, 0)
+        if e_h3 != 0 { let _ = Uc.close(eng); return (false, dummy_snap(), "fault: ${err_str(e_h3)}") }
+    }
+    let ri2: u64 = 0
+    while ri2 < 13 {
+        let v = regs_in[ri2]
+        let _ = Uc.reg_write(eng, reg_id(ri2), mut v)
+        ri2 = ri2 + 1
+    }
+    let sp0 = (vma_stack().to_i64() + 0x8000 + opts.sp_shift).to_u32()
+    let _ = Uc.reg_write(eng, reg_sp(), mut sp0)
+    let lrv = vma_sentinel() | 1
+    let _ = Uc.reg_write(eng, reg_lr(), mut lrv)
+    if opts.entry_apsr >= 0 {
+        let ap = opts.entry_apsr.to_u32()
+        let _ = Uc.reg_write(eng, reg_apsr(), mut ap)
+    }
+    let emu = Uc.emu_start(eng, (addr | 1).to_u64(), vma_sentinel().to_u64(), 0, opts.cap)
+    let pc: u32 = 0
+    let _ = Uc.reg_read(eng, reg_pc(), mut pc)
+    if emu != 0 && pc != vma_sentinel() {
+        let _ = Uc.close(eng)
+        return (false, dummy_snap(), "fault: ${err_str(emu)}")
+    }
+    if pc != vma_sentinel() {
+        let _ = Uc.close(eng)
+        return (false, dummy_snap(), "did not return (instruction cap or wild branch)")
+    }
+    let snap = take_snapshot(eng, user, fills, cse, zero_ram, opts.observe_s0)
+    let _ = Uc.close(eng)
+    (true, snap, "")
+}
+
+fn apply_pokes(eng: std.ffi.MutPtr<u8>, p: std.ffi.MutPtr<u8>, image: [u8], opts: RunOpts, zero_ram: bool, cse: u32) needs { Uc, std.Unsafe } {
+    let i: u64 = 0
+    while i < opts.pokes_addr.len() {
+        let paddr = opts.pokes_addr[i]
+        let data = opts.pokes_data[i]
+        if Uc.mem_write(eng, paddr.to_u64(), data) != 0 {
+            let page = paddr & 0xFFFFF000
+            if Uc.mem_map(eng, page.to_u64(), 4096, 7) == 0 {
+                let fill: Vec<u8> = []
+                if in_window(page, img_win_base(), img_win_size()) {
+                    fill = ctx_image_page(p, page)
+                } else if in_window(page, win_base(0), win_size(0)) || in_window(page, win_base(1), win_size(1)) || in_window(page, win_base(2), win_size(2)) {
+                    if zero_ram { fill = Vec.filled<u8>(4096, 0) } else { fill = seeded_page(page, cse) }
+                } else {
+                    fill = seeded_page(page, cse)
+                }
+                let _ = Uc.mem_write(eng, page.to_u64(), fill)
+                let _ = Uc.mem_write(eng, paddr.to_u64(), data)
+                if in_window(page, win_base(0), win_size(0)) || in_window(page, win_base(1), win_size(1)) || in_window(page, win_base(2), win_size(2)) {
+                    ctx_upsert_demand(p, page, 2)
+                } else if !in_window(page, img_win_base(), img_win_size()) {
+                    ctx_upsert_demand(p, page, 1)
+                }
+            }
+        }
+        i = i + 1
+    }
+}
+
+fn take_snapshot(eng: std.ffi.MutPtr<u8>, p: std.ffi.MutPtr<u8>, fills: Vec<Vec<u8>>, cse: u32, zero_ram: bool, observe_s0: bool) -> Snap needs { Uc, std.Unsafe } {
+    let regs: Vec<u32> = []
+    let ri: u64 = 0
+    while ri < 13 {
+        let v: u32 = 0
+        let _ = Uc.reg_read(eng, reg_id(ri), mut v)
+        regs.push(v)
+        ri = ri + 1
+    }
+    let s0v: u32 = 0
+    if observe_s0 { let _ = Uc.reg_read(eng, reg_s0(), mut s0v) }
+    let sp: u32 = 0
+    let _ = Uc.reg_read(eng, reg_sp(), mut sp)
+    let scratch = Vec.filled<u8>(0x10000, 0)
+    let _ = Uc.mem_read(eng, vma_scratch().to_u64(), mut scratch)
+    let stackbuf = Vec.filled<u8>(0x4000, 0)
+    let _ = Uc.mem_read(eng, (vma_stack() + 0x4000).to_u64(), mut stackbuf)
+    let wins: Vec<PageSet> = []
+    let wi: u64 = 0
+    while wi < 3 {
+        let content = Vec.filled<u8>(win_size(wi).to_u64(), 0)
+        let _ = Uc.mem_read(eng, win_base(wi).to_u64(), mut content)
+        let ps = empty_pageset()
+        let fill = fills[wi]
+        let off: u64 = 0
+        while off < content.len() {
+            let same = content[off..off + 4096] == fill[off..off + 4096]
+            if !same {
+                let pg: Vec<u8> = []
+                let j2: u64 = 0
+                while j2 < 4096 { pg.push(content[off + j2]); j2 = j2 + 1 }
+                ps.pages.push(win_base(wi) + off.to_u32())
+                ps.contents.push(pg)
+            }
+            off = off + 4096
+        }
+        wins.push(ps)
+        wi = wi + 1
+    }
+    let pages = empty_pageset()
+    let nd = ctx_get(p, 44).to_u64()
+    let off_d = ctx_get(p, 124).to_u64()
+    let di: u64 = 0
+    while di < nd {
+        let page = ctx_get(p, off_d + di * 8)
+        let kind = ctx_get(p, off_d + di * 8 + 4)
+        if kind == 1 {
+            let content = Vec.filled<u8>(4096, 0)
+            let _ = Uc.mem_read(eng, page.to_u64(), mut content)
+            if !vec_u8_eq(content, seeded_page(page, cse)) {
+                pages.pages.push(page)
+                pages.contents.push(content)
+            }
+        }
+        di = di + 1
+    }
+    Snap { regs: regs, sp: sp, s0_valid: observe_s0, s0: s0v, scratch: scratch, stack: stackbuf, w0: wins[0].clone(), w1: wins[1].clone(), w2: wins[2].clone(), pages: pages, cse: cse, zero_ram: zero_ram, insns: ctx_get64(p, 24) }
+}
+
+
+// ---- JSON job layer (main.rs) ----
+fn ju(c: std.json.Cursor, k: str) -> u64 fails { std.json.Bad } {
+    let v = c.opt_u64(k)?
+    v ?? 0
+}
+
+fn ju_def(c: std.json.Cursor, k: str, dflt: u64) -> u64 fails { std.json.Bad } {
+    let v = c.opt_u64(k)?
+    v ?? dflt
+}
+
+fn ji(c: std.json.Cursor, k: str) -> i64 fails { std.json.Bad } {
+    let v = c.opt_i64(k)?
+    v ?? 0
+}
+
+fn jb(c: std.json.Cursor, k: str, dflt: bool) -> bool fails { std.json.Bad } {
+    let v = c.opt_bool(k)?
+    v ?? dflt
+}
+
+fn jstr(c: std.json.Cursor, k: str) -> str fails { std.json.Bad } {
+    let v = c.opt_str(k)?
+    v ?? ""
+}
+
+fn jhas(c: std.json.Cursor, k: str) -> bool fails { std.json.Bad } {
+    let v = c.get_field(k)?
+    v.is_some()
+}
+
+fn arr_u32(c: std.json.Cursor, k: str) -> Vec<u32> fails { std.json.Bad } {
+    let out: Vec<u32> = []
+    let f = c.get_field(k)?
+    if f.is_none() { return out }
+    let ac = f ?? c
+    if ac.kind()? is .Array {
+        while true {
+            let e = ac.next_elem()?
+            let .Some(ev) = e else { break }
+            out.push(ev.as_u64()?.to_u32())
+        }
+    }
+    out
+}
+
+fn arr_u64(c: std.json.Cursor, k: str) -> Vec<u64> fails { std.json.Bad } {
+    let out: Vec<u64> = []
+    let f = c.get_field(k)?
+    if f.is_none() { return out }
+    let ac = f ?? c
+    if ac.kind()? is .Array {
+        while true {
+            let e = ac.next_elem()?
+            let .Some(ev) = e else { break }
+            out.push(ev.as_u64()?)
+        }
+    }
+    out
+}
+
+fn arr_elems(c: std.json.Cursor, k: str) -> Vec<Vec<u8>> fails { std.json.Bad } {
+    let out: Vec<Vec<u8>> = []
+    let f = c.get_field(k)?
+    if f.is_none() { return out }
+    let ac = f ?? c
+    if ac.kind()? is .Array {
+        while true {
+            let e = ac.next_elem()?
+            let .Some(ev) = e else { break }
+            let rb = ev.raw()?
+            out.push(rb.to_vec())
+        }
+    }
+    out
+}
+
+fn id_raw(line: [u8]) -> str {
+    let cur = std.json.Cursor.new(line)
+    let out = "null"
+    try {
+        let f = cur.get_field("id")?
+        if f.is_some() {
+            let ic = f ?? cur
+            let rb = ic.raw()?
+            out = std.text.from_utf8_slice(rb)?
+        }
+    } catch { std.json.Bad { .. } => out = "null", std.Malformed { .. } => out = "null" }
+    out
+}
+
+fn parse_pokes(c: std.json.Cursor, k: str) -> (Vec<u32>, Vec<Vec<u8>>) fails { std.json.Bad } {
+    let addrs: Vec<u32> = []
+    let datas: Vec<Vec<u8>> = []
+    let f = c.get_field(k)?
+    if f.is_none() { return (addrs, datas) }
+    let oc = f ?? c
+    if oc.kind()? is .Object {
+        while true {
+            let fld = oc.next_field()?
+            let .Some(fv) = fld else { break }
+            addrs.push(parse_hex_u32(fv.key_str()?))
+            let vs = fv.value.as_str() ?? ""
+            datas.push(hex_decode(vs))
+        }
+    }
+    (addrs, datas)
+}
+
+fn parse_call_model(mut c: std.json.Cursor) -> CallModel fails { std.json.Bad } {
+    let m = empty_model()
+    m.present = true
+    if !(c.kind()? is .Object) { return m }
+    while true {
+        let fld = c.next_field()?
+        let .Some(fv) = fld else { break }
+        let key = fv.key_str()?
+        let kind: u32 = 0
+        let addr: u32 = 0
+        if key == "indirect" {
+            kind = 2
+            addr = 0
+        } else if key.starts_with("site:") {
+            kind = 1
+            addr = parse_hex_u32(key[5..key.len()])
+        } else {
+            kind = 0
+            addr = parse_hex_u32(key)
+        }
+        let sstart = m.s_typ.len()
+        let scount: u64 = 0
+        let specs = fv.value
+        if specs.kind()? is .Array {
+            while true {
+                let e = specs.next_elem()?
+                let .Some(sv) = e else { break }
+                parse_one_spec(mut m, sv)?
+                scount = scount + 1
+            }
+        }
+        m.e_kind.push(kind)
+        m.e_addr.push(addr)
+        m.e_sstart.push(sstart)
+        m.e_scount.push(scount)
+    }
+    m
+}
+
+fn parse_one_spec(mut m: CallModel, sv: std.json.Cursor) -> () fails { std.json.Bad } {
+    if sv.kind()? is .Number {
+        m.s_typ.push(0)
+        m.s_ret.push(sv.as_u64()?.to_u32())
+        m.s_ws.push(0)
+        m.s_wc.push(0)
+        m.s_as.push(0)
+        m.s_ac.push(0)
+        return
+    }
+    let ret = ju(sv, "ret")?
+    let ws = m.w_reg.len()
+    let wc: u64 = 0
+    let wf = sv.get_field("writes")?
+    if wf.is_some() {
+        let wa = wf ?? sv
+        if wa.kind()? is .Array {
+            while true {
+                let e = wa.next_elem()?
+                let .Some(tv) = e else { break }
+                let reg = tv.index(0)?.as_u64()?
+                let off = tv.index(1)?.as_u64()?.to_u32()
+                let hs = tv.index(2)?.as_str() ?? ""
+                m.w_reg.push(reg)
+                m.w_off.push(off)
+                m.w_data.push(hex_decode(hs))
+                wc = wc + 1
+            }
+        }
+    }
+    let as_ = m.a_addr.len()
+    let ac: u64 = 0
+    let af = sv.get_field("abs_writes")?
+    if af.is_some() {
+        let aa = af ?? sv
+        if aa.kind()? is .Array {
+            while true {
+                let e = aa.next_elem()?
+                let .Some(tv) = e else { break }
+                let a = tv.index(0)?.as_u64()?.to_u32()
+                let hs = tv.index(1)?.as_str() ?? ""
+                m.a_addr.push(a)
+                m.a_data.push(hex_decode(hs))
+                ac = ac + 1
+            }
+        }
+    }
+    m.s_typ.push(1)
+    m.s_ret.push(ret.to_u32())
+    m.s_ws.push(ws)
+    m.s_wc.push(wc)
+    m.s_as.push(as_)
+    m.s_ac.push(ac)
+}
+
+fn resp_open() -> std.bytes.Bytes { std.bytes.Bytes.new() }
+
+fn resp_str_field(mut b: std.bytes.Bytes, name: str, val: str, first: bool) {
+    if !first { b.push_str(",") }
+    b.push_str("\"")
+    b.push_str(name)
+    b.push_str("\":\"")
+    json_escape_into(mut b, val)
+    b.push_str("\"")
+}
+
+fn resp_raw_field(mut b: std.bytes.Bytes, name: str, raw: str, first: bool) {
+    if !first { b.push_str(",") }
+    b.push_str("\"")
+    b.push_str(name)
+    b.push_str("\":")
+    b.push_str(raw)
+}
+
+fn elapsed_json(t0: u64) -> str {
+    fmt_ms(std.perf.now_ns() - t0)
+}
+
+// ---- job handlers ----
+fn pair_opts(c: std.json.Cursor) -> (RunOpts, RunOpts) fails { std.json.Bad } {
+    let base = default_opts()
+    base.cap = ju_def(c, "cap", 40000)?
+    let cmf = c.get_field("call_model")?
+    if cmf.is_some() { let mc = cmf ?? c
+    base.model = parse_call_model(mut mc)? }
+    base.callees = arr_u32(c, "callees")?
+    let (pa, pd) = parse_pokes(c, "pokes")?
+    base.pokes_addr = pa
+    base.pokes_data = pd
+    let ea = c.opt_u64("entry_apsr")?
+    base.entry_apsr = if ea.is_some() { (ea ?? 0).to_i64() } else { -1 }
+    let er = c.opt_u64("entry_regs_addr")?
+    base.entry_regs_addr = if er.is_some() { (er ?? 0).to_i64() } else { -1 }
+    let o_opts = base.clone()
+    o_opts.it_arms = arr_u32(c, "it_arms_orig")?
+    let lo = c.opt_u64("lo")?
+    if lo.is_some() { o_opts.has_lo = true; o_opts.lo = (lo ?? 0).to_u32() }
+    let c_opts = base.clone()
+    c_opts.it_arms = arr_u32(c, "it_arms_cand")?
+    let cmf2 = c.get_field("call_model_cand")?
+    if cmf2.is_some() { let mc2 = cmf2 ?? c
+    c_opts.model = parse_call_model(mut mc2)? }
+    c_opts.sp_shift = ji(c, "cand_sp_shift")?
+    (o_opts, c_opts)
+}
+
+fn job_error(idraw: str, msg: str, t0: u64) -> str {
+    let b = resp_open()
+    b.push_str("{")
+    resp_raw_field(mut b, "elapsed_ms", elapsed_json(t0), true)
+    resp_str_field(mut b, "error", msg, false)
+    resp_raw_field(mut b, "id", idraw, false)
+    b.push_str("}")
+    b.to_str() ?? "{}"
+}
+
+fn run_default_job(image: [u8], c: std.json.Cursor, idraw: str, t0: u64) -> str needs { Uc, std.Unsafe } fails { std.json.Bad } {
+    let orig = hex_decode(jstr(c, "orig")?)
+    let cand = hex_decode(jstr(c, "cand")?)
+    let addr = ju(c, "addr")?.to_u32()
+    let base = default_opts()
+    base.cap = ju_def(c, "cap", 40000)?
+    let lo = c.opt_u64("lo")?
+    if lo.is_some() { base.has_lo = true; base.lo = (lo ?? 0).to_u32() }
+    let cmf = c.get_field("call_model")?
+    if cmf.is_some() { let mc = cmf ?? c
+    base.model = parse_call_model(mut mc)? }
+    let evf = c.get_field("env_advance")?
+    if evf.is_some() {
+        let ev = evf ?? c
+        if ev.kind()? is .Array {
+            base.env_on = true
+            base.env_reg = ev.index(0)?.as_u64()?
+            base.env_off = ev.index(1)?.as_u64()?.to_u32()
+            base.env_step = ev.index(2)?.as_u64()?.to_u32()
+        }
+    }
+    base.callees = arr_u32(c, "callees")?
+    let (pa, pd) = parse_pokes(c, "std_pokes")?
+    base.pokes_addr = pa
+    base.pokes_data = pd
+    let ea = c.opt_u64("entry_apsr")?
+    base.entry_apsr = if ea.is_some() { (ea ?? 0).to_i64() } else { -1 }
+    base.observe_s0 = jb(c, "observe_s0", false)?
+    let er = c.opt_u64("entry_regs_addr")?
+    base.entry_regs_addr = if er.is_some() { (er ?? 0).to_i64() } else { -1 }
+    let spf = c.get_field("saved_push")?
+    let has_sp = spf.is_some()
+    let saved_push = arr_u64(c, "saved_push")?
+    let opts = CheckOpts {
+        cases: ju_def(c, "cases", 32)?.to_u32(),
+        returns_value: jb(c, "returns_value", true)?,
+        relativize_frame: jb(c, "relativize_frame", false)?,
+        has_saved_push: has_sp,
+        saved_push: saved_push,
+        cand_sp_shift: ji(c, "cand_sp_shift")?,
+        base: base,
+        it_arms_orig: arr_u32(c, "it_arms_orig")?,
+        it_arms_cand: arr_u32(c, "it_arms_cand")?,
+        trace: jb(c, "trace", false)?
+    }
+    let res = semantic_check(image, orig, cand, addr, opts)
+    let b = resp_open()
+    b.push_str("{")
+    let first = true
+    if opts.trace {
+        resp_raw_field(mut b, "cases", trace_json(res.trace), first)
+        first = false
+    }
+    resp_str_field(mut b, "detail", res.detail, first)
+    first = false
+    resp_raw_field(mut b, "elapsed_ms", elapsed_json(t0), first)
+    resp_raw_field(mut b, "id", idraw, false)
+    resp_str_field(mut b, "verdict", res.verdict, false)
+    b.push_str("}")
+    b.to_str() ?? "{}"
+}
+
+fn regs_json(regs: [u32]) -> str {
+    let b = resp_open()
+    b.push_str("[")
+    let i: u64 = 0
+    while i < regs.len() {
+        if i > 0 { b.push_str(",") }
+        b.push_str("${std.text.show(regs[i])}")
+        i = i + 1
+    }
+    b.push_str("]")
+    b.to_str() ?? "[]"
+}
+
+fn trace_json(trace: [CaseTrace]) -> str {
+    let b = resp_open()
+    b.push_str("[")
+    let i: u64 = 0
+    while i < trace.len() {
+        if i > 0 { b.push_str(",") }
+        let t = trace[i]
+        b.push_str("{\"c_regs\":")
+        if t.has_c { b.push_str(regs_json(t.c_regs)) } else { b.push_str("null") }
+        b.push_str(",\"c_sp\":")
+        if t.c_sp >= 0 { b.push_str("${std.text.show(t.c_sp)}") } else { b.push_str("null") }
+        b.push_str(",\"case\":${std.text.show(t.cse)},\"mem_diff_keys\":[")
+        let j: u64 = 0
+        while j < t.mem_diff_keys.len() {
+            if j > 0 { b.push_str(",") }
+            b.push_str("\"")
+            json_escape_into(mut b, t.mem_diff_keys[j])
+            b.push_str("\"")
+            j = j + 1
+        }
+        b.push_str("],\"o_regs\":")
+        if t.has_o { b.push_str(regs_json(t.o_regs)) } else { b.push_str("null") }
+        b.push_str(",\"o_sp\":")
+        if t.o_sp >= 0 { b.push_str("${std.text.show(t.o_sp)}") } else { b.push_str("null") }
+        b.push_str(",\"outcome\":\"")
+        json_escape_into(mut b, t.outcome)
+        b.push_str("\"}")
+        i = i + 1
+    }
+    b.push_str("]")
+    b.to_str() ?? "[]"
+}
+
+fn run_pair_job(image: [u8], c: std.json.Cursor, idraw: str, t0: u64) -> str needs { Uc, std.Unsafe } fails { std.json.Bad } {
+    let orig = hex_decode(jstr(c, "orig")?)
+    let cand = hex_decode(jstr(c, "cand")?)
+    let addr = ju(c, "addr")?.to_u32()
+    let regs = Vec.filled<u32>(13, 0)
+    let ra = arr_u32(c, "regs")?
+    let ri: u64 = 0
+    while ri < ra.len() && ri < 13 { regs[ri] = ra[ri]; ri = ri + 1 }
+    let scratch = hex_decode(jstr(c, "scratch")?)
+    if scratch.len() > 0x10000 {
+        return job_error(idraw, "Invalid memory write (UC_ERR_WRITE_UNMAPPED)", t0)
+    }
+    let (o_opts, c_opts) = pair_opts(c)?
+    let frame_relativize = jb(c, "frame_relativize", false)?
+    let cse = ju(c, "case")?.to_u32()
+    let counted = jb(c, "count", false)?
+    let res = run_pair(image, orig, cand, addr, regs, scratch, cse, o_opts, c_opts, frame_relativize, counted)
+    let b = resp_open()
+    b.push_str("{")
+    let first = true
+    if counted {
+        resp_raw_field(mut b, "c_insns", if res.c_insns >= 0 { "${std.text.show(res.c_insns)}" } else { "null" }, first)
+        first = false
+    }
+    resp_str_field(mut b, "detail", res.detail, first)
+    first = false
+    resp_raw_field(mut b, "elapsed_ms", elapsed_json(t0), first)
+    resp_raw_field(mut b, "id", idraw, false)
+    if counted {
+        resp_raw_field(mut b, "o_insns", if res.o_insns >= 0 { "${std.text.show(res.o_insns)}" } else { "null" }, false)
+    }
+    resp_str_field(mut b, "status", res.status, false)
+    b.push_str("}")
+    b.to_str() ?? "{}"
+}
+
+fn run_pair_batch_job(image: [u8], c: std.json.Cursor, idraw: str, t0: u64) -> str needs { Uc, std.Unsafe } fails { std.json.Bad } {
+    let orig = hex_decode(jstr(c, "orig")?)
+    let cand = hex_decode(jstr(c, "cand")?)
+    let addr = ju(c, "addr")?.to_u32()
+    let (o_opts, c_opts) = pair_opts(c)?
+    let frame_relativize = jb(c, "frame_relativize", false)?
+    let counted = jb(c, "count", false)?
+    let cases = arr_elems(c, "cases")?
+    let b = resp_open()
+    b.push_str("{")
+    resp_raw_field(mut b, "elapsed_ms", "0.0", true)
+    // elapsed must be last-computed; build results first into a string
+    let rb = resp_open()
+    rb.push_str("[")
+    let i: u64 = 0
+    while i < cases.len() {
+        if i > 0 { rb.push_str(",") }
+        let cc = std.json.Cursor.new(cases[i])
+        let regs = Vec.filled<u32>(13, 0)
+        let ra = arr_u32(cc, "regs")?
+        let ri: u64 = 0
+        while ri < ra.len() && ri < 13 { regs[ri] = ra[ri]; ri = ri + 1 }
+        let scratch = hex_decode(jstr(cc, "scratch")?)
+        if scratch.len() > 0x10000 {
+            rb.push_str("{\"error\":\"Invalid memory write (UC_ERR_WRITE_UNMAPPED)\"}")
+            i = i + 1
+            continue
+        }
+        let cse = ju(cc, "case")?.to_u32()
+        let oo = o_opts.clone()
+        let co = c_opts.clone()
+        if jhas(cc, "pokes")? {
+            let (pa, pd) = parse_pokes(cc, "pokes")?
+            oo.pokes_addr = pa.clone()
+            oo.pokes_data = pd.clone()
+            co.pokes_addr = pa
+            co.pokes_data = pd
+        }
+        let res = run_pair(image, orig, cand, addr, regs, scratch, cse, oo, co, frame_relativize, counted)
+        rb.push_str("{")
+        let first = true
+        if counted {
+            resp_raw_field(mut rb, "c_insns", if res.c_insns >= 0 { "${std.text.show(res.c_insns)}" } else { "null" }, first)
+            first = false
+        }
+        resp_str_field(mut rb, "detail", res.detail, first)
+        first = false
+        if counted {
+            resp_raw_field(mut rb, "o_insns", if res.o_insns >= 0 { "${std.text.show(res.o_insns)}" } else { "null" }, first)
+            first = false
+        }
+        resp_str_field(mut rb, "status", res.status, first)
+        rb.push_str("}")
+        i = i + 1
+    }
+    rb.push_str("]")
+    let results_s = rb.to_str() ?? "[]"
+    // rebuild outer with real elapsed (field order: elapsed_ms, id, results)
+    let b2 = resp_open()
+    b2.push_str("{")
+    resp_raw_field(mut b2, "elapsed_ms", elapsed_json(t0), true)
+    resp_raw_field(mut b2, "id", idraw, false)
+    resp_raw_field(mut b2, "results", results_s, false)
+    b2.push_str("}")
+    b2.to_str() ?? "{}"
+}
+
+fn run_cover_job(image: [u8], c: std.json.Cursor, idraw: str, t0: u64) -> str needs { Uc, std.Unsafe } fails { std.json.Bad } {
+    let code = hex_decode(jstr(c, "code")?)
+    let addr = ju(c, "addr")?.to_u32()
+    let cov_opts = default_opts()
+    let lo = c.opt_u64("lo")?
+    if lo.is_some() { cov_opts.has_lo = true; cov_opts.lo = (lo ?? 0).to_u32() }
+    let (pa, pd) = parse_pokes(c, "pokes")?
+    cov_opts.pokes_addr = pa
+    cov_opts.pokes_data = pd
+    let cmf = c.get_field("call_model")?
+    if cmf.is_some() { let mc3 = cmf ?? c
+    cov_opts.model = parse_call_model(mut mc3)? }
+    let cases = arr_elems(c, "cases")?
+    let rb = resp_open()
+    rb.push_str("[")
+    let i: u64 = 0
+    while i < cases.len() {
+        if i > 0 { rb.push_str(",") }
+        let cc = std.json.Cursor.new(cases[i])
+        let regs = Vec.filled<u32>(13, 0)
+        let ra = arr_u32(cc, "regs")?
+        let ri: u64 = 0
+        while ri < ra.len() && ri < 13 { regs[ri] = ra[ri]; ri = ri + 1 }
+        let zero_ram = jb(cc, "zero_ram", false)?
+        let scratch: Vec<u8> = []
+        if jhas(cc, "scratch")? {
+            let s = hex_decode(jstr(cc, "scratch")?)
+            if s.len() > 0x10000 {
+                return job_error(idraw, "Invalid memory write (UC_ERR_WRITE_UNMAPPED)", t0)
+            }
+            scratch = s
+        } else if jhas(cc, "scratch_seed")? {
+            scratch = scratch_from_seed(ju(cc, "scratch_seed")?, zero_ram)
+        } else {
+            scratch = Vec.filled<u8>(0x10000, 0)
+        }
+        let cse = CovCase { regs: regs, scratch: scratch, seed: ju(cc, "seed")?.to_u32(), zero_ram: zero_ram }
+        let trace = jb(cc, "trace", false)?
+        let res = run_cov(image, code, addr, cse, cov_opts)
+        rb.push_str("{\"completed\":${std.text.show(res.completed)},\"hits\":[")
+        let j: u64 = 0
+        while j < res.hits.len() {
+            if j > 0 { rb.push_str(",") }
+            rb.push_str("${std.text.show(res.hits[j])}")
+            j = j + 1
+        }
+        rb.push_str("]")
+        if trace {
+            rb.push_str(",\"out\":[")
+            let k: u64 = 0
+            while k < res.out.len() {
+                if k > 0 { rb.push_str(",") }
+                rb.push_str("[${std.text.show(res.out[k][0])},${std.text.show(res.out[k][1])},${std.text.show(res.out[k][2])},${std.text.show(res.out[k][3])}]")
+                k = k + 1
+            }
+            rb.push_str("]")
+        }
+        rb.push_str("}")
+        i = i + 1
+    }
+    rb.push_str("]")
+    let results_s = rb.to_str() ?? "[]"
+    let b = resp_open()
+    b.push_str("{")
+    resp_raw_field(mut b, "elapsed_ms", elapsed_json(t0), true)
+    resp_raw_field(mut b, "id", idraw, false)
+    resp_raw_field(mut b, "results", results_s, false)
+    b.push_str("}")
+    b.to_str() ?? "{}"
+}
+
+// ---- daemon loop ----
+fn handle_line(line: [u8], mut image: Vec<u8>) -> str needs { Uc, std.Unsafe, std.sys.Fs, std.sys.Process, std.sys.Stdio, std.sys.Env } fails { std.sys.IoError, std.Malformed, std.NotFound, std.Overflow } {
+    // whitespace-only line: no response (main.rs handle())
+    let all_ws = true
+    let i: u64 = 0
+    while i < line.len() {
+        let b = line[i]
+        if b != 32 && b != 9 && b != 13 && b != 10 { all_ws = false; break }
+        i = i + 1
+    }
+    if all_ws { return "" }
+    let text = ""
+    try { text = std.text.from_utf8_slice(line)? } catch { std.Malformed { .. } => text = "" }
+    if text.is_empty() { return "" }
+    // validate JSON (Rust: serde_json::from_str; bad -> error line)
+    let valid = true
+    try {
+        let _v = std.json.Value.parse(text)?
+    } catch { std.json.Bad { .. } => valid = false }
+    if !valid {
+        let b = resp_open()
+        b.push_str("{\"error\":\"bad json: invalid JSON\"}")
+        return b.to_str() ?? "{}"
+    }
+    let t0 = std.perf.now_ns()
+    let c = std.json.Cursor.new(line)
+    let init_path = ""
+    let has_init = false
+    try {
+        let f = c.get_field("init_image_path")?
+        if f.is_some() {
+            let ic = f ?? c
+            let s = ic.as_str()?
+            init_path = s
+            has_init = true
+        }
+    } catch { std.json.Bad { .. } => has_init = false }
+    if has_init {
+        let data = std.sys.Fs.read(init_path)?
+        image.clear()
+        let j: u64 = 0
+        while j < data.len() { image.push(data[j]); j = j + 1 }
+        let b = resp_open()
+        b.push_str("{\"image_bytes\":${std.text.show(image.len())},\"ready\":true}")
+        return b.to_str() ?? "{}"
+    }
+    let idraw = id_raw(line)
+    let kind = ""
+    try { kind = jstr(c, "kind")? } catch { std.json.Bad { .. } => kind = "" }
+    let resp = ""
+    try {
+        if kind == "cover" { resp = run_cover_job(image, c, idraw, t0)? }
+        else if kind == "pair" { resp = run_pair_job(image, c, idraw, t0)? }
+        else if kind == "pair_batch" { resp = run_pair_batch_job(image, c, idraw, t0)? }
+        else if kind == "probe" { resp = run_probe_job(c, idraw, t0)? }
+        else { resp = run_default_job(image, c, idraw, t0)? }
+    } catch { std.json.Bad { .. } => resp = "{\"error\":\"bad json: invalid JSON\"}" }
+    resp
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Fs, std.sys.Process, std.sys.Env } fails { std.sys.IoError, std.Malformed, std.NotFound, std.Overflow, std.json.Bad } {
+    provide { Uc, std.Unsafe } {
+        let image: Vec<u8> = []
+        let linebuf: Vec<u8> = []
+        let eof = false
+        while !eof {
+            let chunk = std.bytes.Bytes.new()
+            let n = std.sys.Stdio.read_in(mut chunk)?
+            if n == 0 {
+                eof = true
+            } else {
+                let cv = chunk.view_of()
+                let i: u64 = 0
+                while i < cv.len() { linebuf.push(cv[i]); i = i + 1 }
+            }
+            // process every complete line now buffered
+            let start: u64 = 0
+            let i: u64 = 0
+            while i < linebuf.len() {
+                if linebuf[i] == 10 {
+                    let line = linebuf.slice(start, i)
+                    let resp = handle_line(line, mut image)?
+                    if !resp.is_empty() {
+                        std.sys.Stdio.write_out(resp)?
+                        std.sys.Stdio.write_out("\n")?
+                    }
+                    start = i + 1
+                }
+                i = i + 1
+            }
+            if start > 0 {
+                let rest = linebuf.slice(start, linebuf.len())
+                linebuf.clear()
+                let j: u64 = 0
+                while j < rest.len() { linebuf.push(rest[j]); j = j + 1 }
+            }
+            if eof && !linebuf.is_empty() {
+                let line = linebuf.slice(0, linebuf.len())
+                let resp = handle_line(line, mut image)?
+                if !resp.is_empty() {
+                    std.sys.Stdio.write_out(resp)?
+                    std.sys.Stdio.write_out("\n")?
+                }
+                linebuf.clear()
+            }
+        }
+    }
+}
+
+// ---- compare.rs ----
+struct MemEntries {
+    keys: Vec<str>,
+    vals: Vec<Vec<u8>>
+}
+
+fn win_bytes(s: Snap, wi: u64) -> Vec<u8> {
+    let wb = win_base(wi)
+    let ws = win_size(wi)
+    let out = if s.zero_ram { Vec.filled<u8>(ws.to_u64(), 0) } else { seeded_window(wb, ws, s.cse) }
+    let ps = snap_wins(s, wi)
+    let i: u64 = 0
+    while i < ps.pages.len() {
+        let off = (ps.pages[i] - wb).to_u64()
+        let content = ps.contents[i]
+        let j: u64 = 0
+        while j < content.len() { out[off + j] = content[j]; j = j + 1 }
+        i = i + 1
+    }
+    out
+}
+
+fn mem_entries(s: Snap) -> MemEntries {
+    let keys: Vec<str> = ["scratch", "win_00000000", "win_04000000", "win_14000000"]
+    let vals: Vec<Vec<u8>> = [s.scratch.clone(), win_bytes(s, 0), win_bytes(s, 1), win_bytes(s, 2)]
+    let i: u64 = 0
+    while i < s.pages.pages.len() {
+        keys.push("page_${hex8_pad(s.pages.pages[i], false)}")
+        vals.push(s.pages.contents[i].clone())
+        i = i + 1
+    }
+    MemEntries { keys: keys, vals: vals }
+}
+
+fn snap_wins(s: Snap, wi: u64) -> PageSet {
+    if wi == 0 { s.w0.clone() } else if wi == 1 { s.w1.clone() } else { s.w2.clone() }
+}
+
+fn mem_equal(a: Snap, b: Snap) -> bool {
+    if !vec_u8_eq(a.scratch, b.scratch) { return false }
+    let wi: u64 = 0
+    while wi < 3 {
+        if !pageset_eq(snap_wins(a, wi), snap_wins(b, wi)) { return false }
+        wi = wi + 1
+    }
+    pageset_eq(a.pages, b.pages)
+}
+
+fn frame_check_word(ov: u32, cv: u32, delta: i64) -> (bool, i64) {
+    let d = ov.wrapping_sub(cv)
+    if !(vma_stack() <= ov && ov < vma_stack() + 0x10000 && vma_stack() <= cv && cv < vma_stack() + 0x10000) {
+        return (false, delta)
+    }
+    if delta < 0 { return (true, d.to_i64()) }
+    (delta == d.to_i64(), delta)
+}
+
+fn frame_delta_explains(o: Snap, c: Snap, cmp_regs: [u64]) -> i64 {
+    // returns delta as i64, or -1 for None
+    if o.sp != c.sp { return -1 }
+    let delta: i64 = -1
+    let i: u64 = 0
+    while i < cmp_regs.len() {
+        let ri = cmp_regs[i]
+        if o.regs[ri] != c.regs[ri] {
+            let (ok, nd) = frame_check_word(o.regs[ri], c.regs[ri], delta)
+            if !ok { return -1 }
+            delta = nd
+        }
+        i = i + 1
+    }
+    let o_mem = mem_entries(o)
+    let c_mem = mem_entries(c)
+    if o_mem.keys.len() != c_mem.keys.len() { return -1 }
+    let ki: u64 = 0
+    while ki < o_mem.keys.len() {
+        if !str_in(c_mem.keys, o_mem.keys[ki]) { return -1 }
+        ki = ki + 1
+    }
+    ki = 0
+    while ki < o_mem.keys.len() {
+        let k = o_mem.keys[ki]
+        let ob = o_mem.vals[ki]
+        let cb = mem_entries_get(c_mem, k)
+        if vec_u8_eq(ob, cb) { ki = ki + 1; continue }
+        if ob.len() != cb.len() { return -1 }
+        let n = ob.len()
+        let pos: u64 = 0
+        while pos < n {
+            if ob[pos] == cb[pos] { pos = pos + 1; continue }
+            let start = pos
+            while pos < n && ob[pos] != cb[pos] { pos = pos + 1 }
+            let p = start
+            while p < pos {
+                let placed = false
+                let w_lo = if p >= 3 { p - 3 } else { 0 }
+                let w = w_lo
+                while w <= p {
+                    if w + 4 <= n {
+                        let pre_eq = true
+                        let q = w
+                        while q < p { if ob[q] != cb[q] { pre_eq = false; break }; q = q + 1 }
+                        if pre_eq {
+                            let ow = (ob[w].to_u32()) | (ob[w + 1].to_u32() << 8) | (ob[w + 2].to_u32() << 16) | (ob[w + 3].to_u32() << 24)
+                            let cw = (cb[w].to_u32()) | (cb[w + 1].to_u32() << 8) | (cb[w + 2].to_u32() << 16) | (cb[w + 3].to_u32() << 24)
+                            let (ok, nd) = frame_check_word(ow, cw, delta)
+                            if ok { delta = nd; p = w + 4; placed = true; break }
+                        }
+                    }
+                    w = w + 1
+                }
+                if !placed { return -1 }
+            }
+        }
+        ki = ki + 1
+    }
+    delta
+}
+
+fn str_in(xs: [str], v: str) -> bool {
+    let i: u64 = 0
+    while i < xs.len() { if xs[i] == v { return true }; i = i + 1 }
+    false
+}
+
+fn mem_entries_get(me: MemEntries, k: str) -> Vec<u8> {
+    let i: u64 = 0
+    while i < me.keys.len() { if me.keys[i] == k { return me.vals[i].clone() }; i = i + 1 }
+    []
+}
+
+fn slot_explains_std(o: Snap, c: Snap, entry: [u32], push: [u64], cmp_regs: [u64]) -> bool {
+    if o.sp != c.sp { return false }
+    if !mem_equal(o, c) { return false }
+    let diffs: Vec<u64> = []
+    let i: u64 = 0
+    while i < cmp_regs.len() {
+        if o.regs[cmp_regs[i]] != c.regs[cmp_regs[i]] { diffs.push(cmp_regs[i]) }
+        i = i + 1
+    }
+    if diffs.is_empty() { return false }
+    let stk = o.stack
+    let base = vma_stack() + 0x4000
+    let sp0 = vma_stack() + 0x8000
+    let n = push.len().to_i64()
+    let di: u64 = 0
+    while di < diffs.len() {
+        let ri = diffs[di]
+        let idx: i64 = -1
+        let j: u64 = 0
+        while j < push.len() { if push[j] == ri { idx = j.to_i64(); break }; j = j + 1 }
+        if idx < 0 { return false }
+        if c.regs[ri] != entry[ri] { return false }
+        let off = (sp0.to_i64() - 4 * (n - idx) - base.to_i64()).to_u64()
+        if off + 4 > stk.len() { return false }
+        let word = (stk[off].to_u32()) | (stk[off + 1].to_u32() << 8) | (stk[off + 2].to_u32() << 16) | (stk[off + 3].to_u32() << 24)
+        if word != o.regs[ri] { return false }
+        di = di + 1
+    }
+    true
+}
+
+struct CaseInput {
+    regs: Vec<u32>,
+    scratch: Vec<u8>,
+    zero_ram: bool
+}
+
+fn gen_case(mut master: PyRng, cse: u32) -> CaseInput {
+    let seed = rng_randrange(mut master, 1 << 30) + cse.to_u64()
+    let rng = rng_seed_int(seed)
+    let zero_ram = cse % 4 == 3
+    let scratch: Vec<u8> = []
+    if zero_ram {
+        let z = Vec.filled<u8>(0x10000, 0)
+        let i: u64 = 0
+        while i < 0x10000 { scratch.push(z[i]); i = i + 1 }
+    } else {
+        let i: u64 = 0
+        while i < 4096 { scratch.push(rng_randrange(mut rng, 256).to_u8()); i = i + 1 }
+        while scratch.len() < 0x10000 { scratch.push(0) }
+    }
+    let regs = Vec.filled<u32>(13, 0)
+    if cse % 3 == 0 {
+        let i: u64 = 0
+        while i < 13 { regs[i] = rng_randrange(mut rng, 256).to_u32(); i = i + 1 }
+    } else if cse % 3 == 1 {
+        let base = vma_scratch() + 0x100
+        let offs: Vec<u32> = []
+        let i: u64 = 0
+        while i < 4 { offs.push((rng_randrange(mut rng, 0x40) * 4).to_u32()); i = i + 1 }
+        offs.sort()
+        i = 0
+        while i < 4 { regs[i] = base + offs[i]; i = i + 1 }
+        i = 4
+        while i < 13 { regs[i] = rng_randrange(mut rng, 256).to_u32(); i = i + 1 }
+    } else {
+        let i: u64 = 0
+        while i < 13 {
+            let m = rng_randrange(mut rng, 4)
+            if m == 0 { regs[i] = rng_randrange(mut rng, 64).to_u32() }
+            else if m == 1 { regs[i] = vma_scratch() + (rng_randrange(mut rng, 0x800) * 4).to_u32() }
+            else if m == 2 { regs[i] = rng_randrange(mut rng, 1 << 32).to_u32() }
+            else { regs[i] = vma_scratch() + rng_randrange(mut rng, 0x1000).to_u32() }
+            i = i + 1
+        }
+    }
+    CaseInput { regs: regs, scratch: scratch, zero_ram: zero_ram }
+}
+
+fn py_str_list(items: [str]) -> str {
+    let out = "["
+    let i: u64 = 0
+    while i < items.len() {
+        if i > 0 { out.push(", ") }
+        out.push("'")
+        out.push(items[i])
+        out.push("'")
+        i = i + 1
+    }
+    out.push("]")
+    out
+}
+
+struct CaseTrace {
+    cse: u32,
+    outcome: str,
+    has_o: bool,
+    o_regs: Vec<u32>,
+    has_c: bool,
+    c_regs: Vec<u32>,
+    o_sp: i64,
+    c_sp: i64,
+    mem_diff_keys: Vec<str>
+}
+
+struct CheckResult {
+    verdict: str,
+    detail: str,
+    trace: Vec<CaseTrace>
+}
+
+struct CheckOpts {
+    cases: u32,
+    returns_value: bool,
+    relativize_frame: bool,
+    has_saved_push: bool,
+    saved_push: Vec<u64>,
+    cand_sp_shift: i64,
+    base: RunOpts,
+    it_arms_orig: Vec<u32>,
+    it_arms_cand: Vec<u32>,
+    trace: bool
+}
+
+fn trace_keys(o: Snap, c: Snap) -> Vec<str> {
+    let oe = mem_entries(o)
+    let ce = mem_entries(c)
+    let keys: Vec<str> = []
+    let i: u64 = 0
+    while i < oe.keys.len() {
+        let k = oe.keys[i]
+        let j: u64 = 0
+        let found = false
+        let diff = true
+        while j < ce.keys.len() {
+            if ce.keys[j] == k { found = true; diff = !vec_u8_eq(oe.vals[i], ce.vals[j]); break }
+            j = j + 1
+        }
+        if !found || diff { keys.push(k.clone()) }
+        i = i + 1
+    }
+    i = 0
+    while i < ce.keys.len() {
+        if !str_in(oe.keys, ce.keys[i]) { keys.push(ce.keys[i].clone()) }
+        i = i + 1
+    }
+    keys
+}
+
+fn make_fills(cse: u32, zero_ram: bool) -> Vec<Vec<u8>> {
+    if zero_ram {
+        [Vec.filled<u8>(win_size(0).to_u64(), 0), Vec.filled<u8>(win_size(1).to_u64(), 0), Vec.filled<u8>(win_size(2).to_u64(), 0)]
+    } else {
+        [seeded_window(win_base(0), win_size(0), cse), seeded_window(win_base(1), win_size(1), cse), seeded_window(win_base(2), win_size(2), cse)]
+    }
+}
+
+fn u32_in(xs: [u32], v: u32) -> bool {
+    let i: u64 = 0
+    while i < xs.len() { if xs[i] == v { return true }; i = i + 1 }
+    false
+}
+
+fn hex_lower(v: u32) -> str {
+    if v == 0 { "0" } else {
+        let digits = std.bytes.of_str("0123456789abcdef")
+        let rev: Vec<u8> = []
+        let x = v
+        while x > 0 { rev.push(digits[(x & 15).to_u64()]); x = x >> 4 }
+        let out = std.bytes.Bytes.new()
+        let i = rev.len()
+        while i > 0 { out.push_byte(rev[i - 1]); i = i - 1 }
+        out.to_str() ?? "0"
+    }
+}
+
+fn fmt_i64(v: i64) -> str {
+    if v < 0 { "-${std.text.show(0 - v)}" } else { "+${std.text.show(v)}" }
+}
+
+fn join_str(items: [str], sep: str) -> str {
+    let out = ""
+    let i: u64 = 0
+    while i < items.len() {
+        if i > 0 { out.push(sep) }
+        out.push(items[i])
+        i = i + 1
+    }
+    out
+}
+
+fn semantic_check(image: [u8], orig: [u8], cand: [u8], addr: u32, opts: CheckOpts) -> CheckResult needs { Uc, std.Unsafe } {
+    let cmp_regs: Vec<u64> = []
+    if opts.returns_value { cmp_regs.push(0) }
+    let ri: u64 = 4
+    while ri < 12 { cmp_regs.push(ri); ri = ri + 1 }
+    let master = rng_seed_int(addr.to_u64())
+    let compared: u32 = 0
+    let skipped: u32 = 0
+    let stack_diff_cases: u32 = 0
+    let frame_deltas: Vec<u32> = []
+    let slot_explained: Vec<u32> = []
+    let trace: Vec<CaseTrace> = []
+    let inputs: Vec<CaseInput> = []
+    let ci: u32 = 0
+    while ci < opts.cases {
+        inputs.push(gen_case(mut master, ci))
+        ci = ci + 1
+    }
+    let o_opts = opts.base.clone()
+    o_opts.sp_shift = 0
+    o_opts.it_arms = opts.it_arms_orig.clone()
+    let c_opts = opts.base.clone()
+    c_opts.sp_shift = opts.cand_sp_shift
+    c_opts.it_arms = opts.it_arms_cand.clone()
+    let cse: u32 = 0
+    while cse < opts.cases {
+        let inp = inputs[cse.to_u64()]
+        let fills = make_fills(cse, inp.zero_ram)
+        let (o_ok, o_snap, _o_err) = run_vma(image, orig, addr, inp.regs, inp.scratch, cse, inp.zero_ram, o_opts, fills)
+        if !o_ok {
+            skipped = skipped + 1
+            if opts.trace { trace.push(CaseTrace { cse: cse, outcome: "skip", has_o: false, o_regs: [], has_c: false, c_regs: [], o_sp: -1, c_sp: -1, mem_diff_keys: [] }) }
+            cse = cse + 1
+            continue
+        }
+        let o = o_snap
+        let (c_ok, c_snap, c_err) = run_vma(image, cand, addr, inp.regs, inp.scratch, cse, inp.zero_ram, c_opts, fills)
+        if !c_ok {
+            if opts.trace { trace.push(CaseTrace { cse: cse, outcome: "cand_inconclusive", has_o: true, o_regs: o.regs.clone(), has_c: false, c_regs: [], o_sp: o.sp.to_i64(), c_sp: -1, mem_diff_keys: [] }) }
+            return CheckResult { verdict: "INCONCLUSIVE", detail: "candidate ${c_err} where original completed (case ${std.text.show(cse)})", trace: trace }
+        }
+        let c = c_snap
+        if opts.cand_sp_shift != 0 { c.sp = (c.sp.to_i64() - opts.cand_sp_shift).to_u32() }
+        compared = compared + 1
+        if !vec_u8_eq(o.stack, c.stack) { stack_diff_cases = stack_diff_cases + 1 }
+        let diffs: Vec<u64> = []
+        let di: u64 = 0
+        while di < cmp_regs.len() {
+            if o.regs[cmp_regs[di]] != c.regs[cmp_regs[di]] { diffs.push(cmp_regs[di]) }
+            di = di + 1
+        }
+        let mem_diff = !mem_equal(o, c)
+        if !diffs.is_empty() || o.sp != c.sp || mem_diff {
+            if opts.relativize_frame {
+                let d = frame_delta_explains(o, c, cmp_regs)
+                if d >= 0 {
+                    if !u32_in(frame_deltas, d.to_u32()) { frame_deltas.push(d.to_u32()) }
+                    if opts.trace { trace.push(CaseTrace { cse: cse, outcome: "relativized", has_o: true, o_regs: o.regs.clone(), has_c: true, c_regs: c.regs.clone(), o_sp: o.sp.to_i64(), c_sp: c.sp.to_i64(), mem_diff_keys: trace_keys(o, c) }) }
+                    cse = cse + 1
+                    continue
+                }
+            }
+            if opts.has_saved_push && !diffs.is_empty() && slot_explains_std(o, c, inp.regs, opts.saved_push, cmp_regs) {
+                slot_explained.push(cse)
+                if opts.trace { trace.push(CaseTrace { cse: cse, outcome: "slot", has_o: true, o_regs: o.regs.clone(), has_c: true, c_regs: c.regs.clone(), o_sp: o.sp.to_i64(), c_sp: c.sp.to_i64(), mem_diff_keys: trace_keys(o, c) }) }
+                cse = cse + 1
+                continue
+            }
+            if opts.trace { trace.push(CaseTrace { cse: cse, outcome: "fail", has_o: true, o_regs: o.regs.clone(), has_c: true, c_regs: c.regs.clone(), o_sp: o.sp.to_i64(), c_sp: c.sp.to_i64(), mem_diff_keys: trace_keys(o, c) }) }
+            let why = ""
+            if !diffs.is_empty() {
+                why = "r${std.text.show(diffs[0])} differs"
+            } else if o.sp != c.sp {
+                why = "sp differs"
+            } else {
+                let oe = mem_entries(o)
+                let ce = mem_entries(c)
+                let keys: Vec<str> = []
+                let ki: u64 = 0
+                while ki < oe.keys.len() && keys.len() < 2 {
+                    let j: u64 = 0
+                    let diff = true
+                    while j < ce.keys.len() {
+                        if ce.keys[j] == oe.keys[ki] { diff = !vec_u8_eq(oe.vals[ki], ce.vals[j]); break }
+                        j = j + 1
+                    }
+                    if diff { keys.push(oe.keys[ki].clone()) }
+                    ki = ki + 1
+                }
+                why = "memory writes differ (${py_str_list(keys)})"
+            }
+            return CheckResult { verdict: "FAIL", detail: "case ${std.text.show(cse)}: ${why} (orig r0=0x${hex8_pad(o.regs[0], true)} cand r0=0x${hex8_pad(c.regs[0], true)})", trace: trace }
+        }
+        if opts.base.observe_s0 && o.s0 != c.s0 {
+            if opts.trace { trace.push(CaseTrace { cse: cse, outcome: "fail", has_o: true, o_regs: o.regs.clone(), has_c: true, c_regs: c.regs.clone(), o_sp: o.sp.to_i64(), c_sp: c.sp.to_i64(), mem_diff_keys: [] }) }
+            return CheckResult { verdict: "FAIL", detail: "case ${std.text.show(cse)}: s0 differs (orig s0=0x${hex8_pad(o.s0, true)} cand s0=0x${hex8_pad(c.s0, true)})", trace: trace }
+        }
+        if opts.trace { trace.push(CaseTrace { cse: cse, outcome: "pass", has_o: true, o_regs: o.regs.clone(), has_c: true, c_regs: c.regs.clone(), o_sp: o.sp.to_i64(), c_sp: c.sp.to_i64(), mem_diff_keys: [] }) }
+        cse = cse + 1
+    }
+    if compared < 6 {
+        return CheckResult { verdict: "INCONCLUSIVE", detail: "only ${std.text.show(compared)} comparable cases completed (${std.text.show(skipped)} skipped)", trace: trace }
+    }
+    let stack_note = if stack_diff_cases == 0 { "stack bytes also identical" } else { "frame-private stack bytes differed in ${std.text.show(stack_diff_cases)} case(s) (not gated, see model note)" }
+    let rel_note = ""
+    if !frame_deltas.is_empty() {
+        let items2: Vec<str> = []
+        let i: u64 = 0
+        while i < frame_deltas.len() { items2.push("0x${hex_lower(frame_deltas[i])}"); i = i + 1 }
+        items2.sort()
+        rel_note.push("; frame-pointer relativized in ${std.text.show(frame_deltas.len())} delta class(es) ${py_str_list(items2)} (Task DY compare rule: every difference a stack-window pointer translated by one constant delta)")
+    }
+    if opts.base.model.present {
+        let items: Vec<str> = []
+        let seen: Vec<u32> = []
+        let i: u64 = 0
+        let mdl = opts.base.model
+        while i < mdl.e_kind.len() {
+            if mdl.e_kind[i] == 0 && !u32_in(seen, mdl.e_addr[i]) { seen.push(mdl.e_addr[i]); items.push("0x${hex_lower(mdl.e_addr[i])}") }
+            i = i + 1
+        }
+        i = 0
+        while i < mdl.e_kind.len() {
+            if mdl.e_kind[i] == 1 { items.push("site:0x${hex8_pad(mdl.e_addr[i], false)}") }
+            i = i + 1
+        }
+        i = 0
+        let has_ind = false
+        while i < mdl.e_kind.len() { if mdl.e_kind[i] == 2 { has_ind = true }; i = i + 1 }
+        if has_ind { items.push("indirect") }
+        items.sort()
+        rel_note.push("; environment call model active for ${py_str_list(items)} (Task DZ: modelled callee return values + side effects, identical for both sides)")
+    }
+    if opts.base.env_on {
+        rel_note.push("; environment advance model active (Task DZ: word at [r${std.text.show(opts.base.env_reg)}+0x${hex_lower(opts.base.env_off)}] += 0x${hex_lower(opts.base.env_step)} per read, identical for both sides)")
+    }
+    if !opts.base.pokes_addr.is_empty() {
+        rel_note.push("; environment precondition pokes active (Task FM STD_POKES: declared absolute writes applied after seeding, identical for both sides)")
+    }
+    if opts.base.observe_s0 {
+        rel_note.push("; s0 (AAPCS float return register) compared bit-exact (Task FQ FP observation for FP_HARD-declared records)")
+    }
+    if opts.cand_sp_shift != 0 {
+        rel_note.push("; candidate frame-base alignment active (SP_SHIFT ${fmt_i64(opts.cand_sp_shift)}: the Task EG model, extended to the std corpus by Task FM)")
+    }
+    if !slot_explained.is_empty() {
+        let items: Vec<str> = []
+        let i: u64 = 0
+        while i < slot_explained.len() { items.push("${std.text.show(slot_explained[i])}"); i = i + 1 }
+        rel_note.push("; saved-register slot model explained ${std.text.show(slot_explained.len())} case(s) [${join_str(items, ", ")}] (Task FJ: the original's own in-frame writes overwrote its saved callee-saved slots; the candidate's exit values are the ABI-restored entry values the Task ES model names)")
+    }
+    CheckResult { verdict: "PASS", detail: "${std.text.show(compared)} seeded input cases (${std.text.show(skipped)} skipped): registers + non-stack memory writes identical (callee-stub model); ${stack_note}${rel_note}", trace: trace }
+}
+
+// ---- formed.rs run_pair ----
+struct PairResult {
+    status: str,
+    detail: str,
+    o_insns: i64,
+    c_insns: i64
+}
+
+fn compare_snaps(o: Snap, mut c: Snap, c_opts: RunOpts, frame_relativize: bool) -> PairResult {
+    if c_opts.sp_shift != 0 { c.sp = (c.sp.to_i64() - c_opts.sp_shift).to_u32() }
+    let cmp: Vec<u64> = [0, 4, 5, 6, 7, 8, 9, 10, 11]
+    let diffs: Vec<u64> = []
+    let i: u64 = 0
+    while i < cmp.len() {
+        if o.regs[cmp[i]] != c.regs[cmp[i]] { diffs.push(cmp[i]) }
+        i = i + 1
+    }
+    let mem_diff = !mem_equal(o, c)
+    if !diffs.is_empty() || o.sp != c.sp || mem_diff {
+        if frame_relativize && frame_delta_explains(o, c, cmp) >= 0 {
+            return PairResult { status: "pass", detail: "", o_insns: -1, c_insns: -1 }
+        }
+        let why = ""
+        if !diffs.is_empty() {
+            why = "r${std.text.show(diffs[0])} differs"
+        } else if o.sp != c.sp {
+            why = "sp differs"
+        } else {
+            let oe = mem_entries(o)
+            let ce = mem_entries(c)
+            let keys: Vec<str> = []
+            let ki: u64 = 0
+            while ki < oe.keys.len() && keys.len() < 2 {
+                let j: u64 = 0
+                let diff = true
+                while j < ce.keys.len() {
+                    if ce.keys[j] == oe.keys[ki] { diff = !vec_u8_eq(oe.vals[ki], ce.vals[j]); break }
+                    j = j + 1
+                }
+                if diff { keys.push(oe.keys[ki].clone()) }
+                ki = ki + 1
+            }
+            why = "memory writes differ (${py_str_list(keys)})"
+        }
+        return PairResult { status: "fail", detail: why, o_insns: -1, c_insns: -1 }
+    }
+    PairResult { status: "pass", detail: "", o_insns: -1, c_insns: -1 }
+}
+
+fn run_pair(image: [u8], orig: [u8], cand: [u8], addr: u32, regs: [u32], scratch: [u8], cse: u32, o_opts: RunOpts, c_opts: RunOpts, frame_relativize: bool, counted: bool) -> PairResult needs { Uc, std.Unsafe } {
+    let fills = make_fills(cse, false)
+    let oo = o_opts.clone()
+    let co = c_opts.clone()
+    if counted { oo.count = true; co.count = true }
+    let (o_ok, o_snap, o_err) = run_vma(image, orig, addr, regs, scratch, cse, false, oo, fills)
+    if !o_ok { return PairResult { status: "skip", detail: o_err, o_insns: -1, c_insns: -1 } }
+    let (c_ok, c_snap, c_err) = run_vma(image, cand, addr, regs, scratch, cse, false, co, fills)
+    if !c_ok { return PairResult { status: "nonreturn", detail: c_err, o_insns: if counted { o_snap.insns.to_i64() } else { -1 }, c_insns: -1 } }
+    let r = compare_snaps(o_snap, mut c_snap, c_opts, frame_relativize)
+    if counted { r.o_insns = o_snap.insns.to_i64(); r.c_insns = c_snap.insns.to_i64() }
+    r
+}
+
+// ---- cover.rs run_cov (fresh path) ----
+struct CovCase {
+    regs: Vec<u32>,
+    scratch: Vec<u8>,
+    seed: u32,
+    zero_ram: bool
+}
+
+struct CovResult {
+    completed: bool,
+    hits: Vec<u32>,
+    out: Vec<Vec<u32>>
+}
+
+fn run_cov(image: [u8], code: [u8], addr: u32, cse: CovCase, opts: RunOpts) -> CovResult needs { Uc, std.Unsafe } {
+    let span_lo = if opts.has_lo { opts.lo } else { addr }
+    let span_hi = addr + code.len().to_u32()
+    let cov_opts = default_opts()
+    cov_opts.model = opts.model.clone()
+    cov_opts.pokes_addr = opts.pokes_addr.clone()
+    cov_opts.pokes_data = opts.pokes_data.clone()
+    let user = build_ctx(image, span_lo, span_hi, cse.seed, cse.zero_ram, cov_opts, 1)
+    let r = run_cov_go(image, code, addr, cse, opts, cov_opts, user)
+    Uc.ctx_free(user)
+    r
+}
+
+fn run_cov_go(image: [u8], code: [u8], addr: u32, cse: CovCase, opts: RunOpts, cov_opts: RunOpts, user: std.ffi.MutPtr<u8>) -> CovResult needs { Uc, std.Unsafe } {
+    let span_lo = if opts.has_lo { opts.lo } else { addr }
+    let span_hi = addr + code.len().to_u32()
+    let eng = std.ffi.MutPtr.null()
+    if Uc.open(1, 48, mut eng) != 0 { return CovResult { completed: false, hits: [], out: [] } }
+    let maps: Vec<(u64, u64)> = [(img_win_base().to_u64(), img_win_size().to_u64()), (win_base(1).to_u64(), win_size(1).to_u64()), (win_base(2).to_u64(), win_size(2).to_u64()), (vma_stack().to_u64(), 0x10000), (vma_scratch().to_u64(), 0x10000), (win_base(0).to_u64(), win_size(0).to_u64()), (vma_sentinel().to_u64(), 4096)]
+    let mi: u64 = 0
+    while mi < maps.len() {
+        let (a, s) = maps[mi]
+        let _ = Uc.mem_map(eng, a, s, 7)
+        mi = mi + 1
+    }
+    let _ = Uc.mem_write(eng, flash_base().to_u64(), image)
+    let _ = Uc.mem_write(eng, addr.to_u64(), code)
+    let fills = make_fills(cse.seed, cse.zero_ram)
+    let wi: u64 = 0
+    while wi < 3 {
+        let _ = Uc.mem_write(eng, win_base(wi).to_u64(), fills[wi])
+        wi = wi + 1
+    }
+    let _ = Uc.mem_write(eng, vma_scratch().to_u64(), cse.scratch)
+    let _ = Uc.mem_write(eng, vma_sentinel().to_u64(), stub_page())
+    let pi: u64 = 0
+    while pi < opts.pokes_addr.len() {
+        let paddr = opts.pokes_addr[pi]
+        let data = opts.pokes_data[pi]
+        if Uc.mem_write(eng, paddr.to_u64(), data) != 0 {
+            let page = paddr & 0xFFFFF000
+            if Uc.mem_map(eng, page.to_u64(), 4096, 7) == 0 {
+                let _ = Uc.mem_write(eng, page.to_u64(), seeded_page(page, cse.seed))
+                let _ = Uc.mem_write(eng, paddr.to_u64(), data)
+            }
+        }
+        pi = pi + 1
+    }
+    let hh: u64 = 0
+    let _ = Uc.hook_add_invalid(eng, mut hh, 1008, { u, t, a, s, v, usr => hook_invalid(u, t, a, s, v, usr) }, user, 1, 0)
+    let _ = Uc.hook_add_code(eng, mut hh, 4, { u, a, s, usr => hook_code_cover(u, a, s, usr) }, user, 1, 0)
+    let ri: u64 = 0
+    while ri < 13 {
+        let v = cse.regs[ri]
+        let _ = Uc.reg_write(eng, reg_id(ri), mut v)
+        ri = ri + 1
+    }
+    let sp0 = vma_stack() + 0x8000
+    let _ = Uc.reg_write(eng, reg_sp(), mut sp0)
+    let lrv = vma_sentinel() | 1
+    let _ = Uc.reg_write(eng, reg_lr(), mut lrv)
+    let _ = Uc.emu_start(eng, (addr | 1).to_u64(), vma_sentinel().to_u64(), 0, 40000)
+    let pc: u32 = 0
+    let _ = Uc.reg_read(eng, reg_pc(), mut pc)
+    let hits: Vec<u32> = []
+    let nh = ctx_get(user, 48).to_u64()
+    let off_h = ctx_get(user, 132).to_u64()
+    let hi2: u64 = 0
+    while hi2 < nh {
+        let a = ctx_get(user, off_h + hi2 * 4)
+        if !u32_in(hits, a) { hits.push(a) }
+        hi2 = hi2 + 1
+    }
+    hits.sort()
+    let out: Vec<Vec<u32>> = []
+    let no = ctx_get(user, 52).to_u64()
+    let off_o = ctx_get(user, 140).to_u64()
+    let oi: u64 = 0
+    while oi < no {
+        let oo = off_o + oi * 16
+        out.push([ctx_get(user, oo), ctx_get(user, oo + 4), ctx_get(user, oo + 8), ctx_get(user, oo + 12)])
+        oi = oi + 1
+    }
+    let _ = Uc.close(eng)
+    CovResult { completed: pc == vma_sentinel(), hits: hits, out: out }
+}

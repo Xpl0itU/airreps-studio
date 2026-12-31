@@ -1,0 +1,6 @@
+Package {
+    name: "ae2run-blood"
+    version: "0.1.0"
+    entry: "ae2run.main"
+    ffi: Ffi { symbols: ["uc_open", "uc_close", "uc_mem_map", "uc_mem_write", "uc_mem_read", "uc_reg_read", "uc_reg_write", "uc_hook_add", "uc_emu_start", "uc_ctl", "ptr_id", "ctx_alloc", "ctx_free", "buf_copy"], linux: Link { libs: ["unicorn_static", "arm-softmmu", "unicorn-common", "gcov"], lib_dirs: ["vendor/lib"], ld_flags: ["-pthread"], c_sources: ["shim.c"] } }
+}
