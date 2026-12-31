@@ -1119,6 +1119,170 @@ def rust_port_entries(work, subset=None):
     return entries, placed, refused
 
 
+def oa_rescue_entries(work, records):
+    """Task OA: compile entry-thunk rescue ports and lay them
+    out at their cave addresses. records: [{"entry", "cave",
+    "cave_len"}] (hex strings + int). Per record the audit is
+    rust_port_entries' own, widened by exactly the OA route's
+    one new allowance: allocated sections are the entry's
+    .text plus any .rodata* (constants have a flash home —
+    the cave; .bss/.data have none and still refuse). A
+    standing placement refusal (Task MS-F) refuses outright,
+    as on every route. Layout: .text at the cave, each
+    .rodata section immediately after at its own alignment;
+    the whole layout must fit cave_len. Returns (entries,
+    placed, refused): entries are promoted-set rows — the
+    text/rodata rows at the cave (cls source-rust) and a
+    4-byte thunk row at the stock entry (cls source-oa-thunk,
+    an assembler section holding a B.W to the port's entry
+    symbol, the MagicPairing hook precedent)."""
+    ledger = json.loads(P.LEDGER.read_text())
+    census = {f["address"]: f
+              for f in json.loads(P.CENSUS.read_text())["functions"]}
+    objdump = str(P.TC_BIN / "arm-none-eabi-objdump")
+    entries, placed, refused = [], [], []
+    for rec in records:
+        addr = int(rec["entry"], 16)
+        cave = int(rec["cave"], 16)
+        cave_len = int(rec["cave_len"])
+        key = f"{addr:#010x}"
+        row = ledger.get(key) or {}
+        if standing_placement_refusal(row):
+            refused.append({"addr": key, "reason":
+                            "standing placement refusal on the "
+                            "ledger row (Task MS-F)"})
+            continue
+        cc = row.get("c_conversion") or {}
+        rel = cc.get("source") or ""
+        if not rel.endswith(".rs"):
+            refused.append({"addr": key, "reason":
+                            "not a Rust-sourced record"})
+            continue
+        src = DECOMP / rel
+        if not src.exists():
+            refused.append({"addr": key,
+                            "reason": "source missing on disk"})
+            continue
+        if addr not in census:
+            refused.append({"addr": key, "reason": "not in census"})
+            continue
+        text_src = src.read_text(errors="ignore")
+        target = ("thumbv7em-none-eabihf"
+                  if re.search(r"\bf32\b|\bf64\b", text_src)
+                  else "thumbv7em-none-eabi")
+        cfg = cc.get("probe_semantic_build") or "gcc13@-Os"
+        opt = RUST_OPT_MAP[cfg.split("@")[-1]] if "@" in cfg else "s"
+        obj = work / "obj" / (re.sub(r"[^A-Za-z0-9]+", "_", rel)
+                              + ".oa.o")
+        cmd = [RUSTC, "--edition", "2021", "--crate-type", "lib",
+               "--emit", "obj", "--target", target,
+               "-C", f"opt-level={opt}", "-C", "codegen-units=1",
+               "-C", "panic=abort", "-C", "overflow-checks=off",
+               "-C", "debuginfo=0", "-C", "target-cpu=cortex-m4"]
+        if opt == "z":
+            cmd += RUST_Z_NO_OUTLINER
+        cmd += [str(src), "-o", str(obj)]
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode != 0:
+            refused.append({"addr": key, "reason": "rustc failed: " +
+                            (r.stderr.strip().splitlines()
+                             or [""])[-1][:160]})
+            continue
+        for line in run([objdump, "-h", str(obj)]).splitlines():
+            p = line.split()
+            if len(p) >= 3 and (p[1].startswith(".ARM.exidx")
+                                or p[1].startswith(".ARM.extab")):
+                run([P.OBJCOPY, f"--remove-section={p[1]}", str(obj)])
+        defined, undef = [], set()
+        for line in run([P.NM, str(obj)]).splitlines():
+            parts = line.split()
+            if len(parts) == 2 and parts[0] == "U":
+                undef.add(parts[1])
+            elif len(parts) == 3 and parts[1] in "Tt":
+                defined.append(parts[2])
+        if len(defined) != 1:
+            refused.append({"addr": key, "reason":
+                            f"{len(defined)} defined text symbols"})
+            continue
+        entry = defined[0]
+        run([P.OBJCOPY, "--set-section-alignment",
+             f".text.{entry}=2", str(obj)])
+        bad = sorted(s for s in undef
+                     if not re.fullmatch(r"(?:ext|fn)_[0-9a-f]{8}", s)
+                     and not re.fullmatch(r".*__[0-9a-f]{8}", s))
+        if bad:
+            refused.append({"addr": key, "reason":
+                            f"undefined not address bindings: {bad}"})
+            continue
+        text_size = None
+        rodata = []
+        extra = []
+        for line in run([objdump, "-h", str(obj)]).splitlines():
+            p = line.split()
+            if len(p) >= 7 and p[1].startswith("."):
+                try:
+                    size = int(p[2], 16)
+                    algn = int(p[6].split("**")[1])
+                except (ValueError, IndexError):
+                    continue
+                if not size:
+                    continue
+                if p[1] == f".text.{entry}":
+                    text_size = size
+                elif p[1].startswith(".rodata"):
+                    rodata.append((p[1], size, algn))
+                elif p[1] in (".comment", ".ARM.attributes",
+                              ".symtab", ".strtab", ".shstrtab") \
+                        or p[1].startswith((".debug", ".note")):
+                    continue
+                else:
+                    extra.append(p[1])
+        if extra:
+            refused.append({"addr": key, "reason":
+                            f"allocated sections besides "
+                            f".text.{entry}/.rodata: {extra}"})
+            continue
+        if text_size is None:
+            refused.append({"addr": key, "reason":
+                            f"no .text.{entry} section"})
+            continue
+        cur = cave
+        layout = [(f".text.{entry}", cur, text_size)]
+        cur += text_size
+        for name, size, algn in rodata:
+            cur = (cur + (1 << algn) - 1) & ~((1 << algn) - 1)
+            layout.append((name, cur, size))
+            cur += size
+        if cur - cave > cave_len:
+            refused.append({"addr": key, "reason":
+                            f"layout needs {cur - cave} B > cave "
+                            f"{cave_len} B at {cave:#x}"})
+            continue
+        for name, at, size in layout:
+            entries.append({
+                "addr": at, "span": size,
+                "census_span": census[addr]["size"]
+                if name == f".text.{entry}" else size,
+                "audited_span": size,
+                "file": rel, "section": name,
+                "cls": "source-rust", "rust": True,
+                "obj": str(obj), "entry": entry,
+                "oa_entry": addr})
+        sec = f".oa_thunk_{addr:08x}"
+        entries.append({
+            "addr": addr, "span": 4, "file": str(work / "oa_sites.S"),
+            "section": sec, "cls": "source-oa-thunk",
+            "sym": entry,
+            "asm": [f'    .section {sec}, "ax", %progbits',
+                    f"    b.w {entry}"]})
+        placed.append({"addr": key, "entry": entry, "source": rel,
+                       "config": cfg, "cave": hex(cave),
+                       "cave_span": cur - cave,
+                       "layout": [[n, hex(a), s]
+                                  for n, a, s in layout]})
+    return entries, placed, refused
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", choices=["865", "705", "605"], required=True)
@@ -1141,7 +1305,22 @@ def main():
                          "module in its ATCI carve slot and redirect "
                          "the carved handlers' table entries to "
                          "fp_atci_stub (Task JZ)")
+    ap.add_argument("--oa-rescue", default=None,
+                    help="Task OA: JSON file of {entry, cave, "
+                         "cave_len} records to rescue by entry "
+                         "thunk: each port is compiled at natural "
+                         "size and placed at its cave, the stock "
+                         "entry's first 4 bytes become a B.W thunk "
+                         "to it, every other span byte stays stock. "
+                         "S865/custom only. Off by default; off "
+                         "must reproduce the standing segment "
+                         "byte-for-byte")
     args = ap.parse_args()
+    if args.oa_rescue and (args.model != "865"
+                           or args.baseline != "custom"):
+        raise SystemExit("--oa-rescue is S865/custom only (the "
+                         "cave inventory and eligibility census "
+                         "are S865 stock facts)")
     if args.rust_ports and (args.model != "865"
                             or args.baseline != "custom"):
         raise SystemExit("--rust-ports is S865/custom only: the stock "
@@ -1651,6 +1830,30 @@ def main():
             "atci_redirect_sites": len(ftcfg["pointers"]),
         }
 
+    # OA entry-thunk rescue (opt-in --oa-rescue, Task OA): the
+    # rescued ports join the promoted set as cave placements +
+    # thunk sections, AFTER every standing placement guard has
+    # run (the guards govern in-place placement; the OA route's
+    # own eligibility — oa-eligibility.json, fail-closed in
+    # Phase 0 — plus the per-record audit in oa_rescue_entries
+    # govern this one). The overlap audit below still applies:
+    # a cave or thunk span colliding with a live span is
+    # dropped there and the post-audit check fails the build.
+    oa_report = None
+    if args.oa_rescue:
+        records = json.loads(Path(args.oa_rescue).read_text())
+        oentries, oplaced, orefused = oa_rescue_entries(
+            work, records)
+        site_lines = ["    .thumb", "    .syntax unified"]
+        for e in oentries:
+            if "asm" in e:
+                site_lines += e["asm"]
+        (work / "oa_sites.S").write_text(
+            "\n".join(site_lines) + "\n")
+        promoted += oentries
+        promoted.sort(key=lambda p: p["addr"])
+        oa_report = {"placed": oplaced, "refused": orefused}
+
     # Overlap audit: the leaf tranche contains overlapping alternate
     # entries (individually byte-verified, e.g. 0x082184F8 contains
     # 0x08218500). A whole-segment link places each byte once, so
@@ -1674,7 +1877,10 @@ def main():
 
     # ---- compile promoted sources first (section-size audit) ---------
     sources = sorted({p["file"] for p in promoted if not p.get("rust")})
-    objects = [Path(p["obj"]) for p in promoted if p.get("rust")]
+    # dict.fromkeys dedupes preserving order: an OA record's
+    # text and rodata rows share one object file.
+    objects = list(dict.fromkeys(
+        Path(p["obj"]) for p in promoted if p.get("rust")))
     # Task JV3 twin strip: sections of byte-PASS entries that a
     # live Rust entry replaced, grouped by the C source file that
     # still compiles them (shared cluster units). Stripping is
@@ -1788,6 +1994,18 @@ def main():
             raise SystemExit(f"placed Fast Pair sections were "
                              f"dropped by the overlap audit: "
                              f"{fp_missing}")
+        if oa_report is not None:
+            oa_missing = [pl["addr"] for pl in oa_report["placed"]
+                          if not any(
+                              p.get("oa_entry") == int(pl["addr"], 16)
+                              or (p["section"] ==
+                                  f".oa_thunk_"
+                                  f"{int(pl['addr'], 16):08x}")
+                              for p in promoted)]
+            if oa_missing:
+                raise SystemExit(f"OA rescue sections were "
+                                 f"dropped by the overlap audit: "
+                                 f"{oa_missing}")
 
     # ---- residue chunks ----------------------------------------------
     chunks = []
@@ -1989,7 +2207,7 @@ def main():
             if cls in ("source-native", "module-c-source",
                        "source-hook", "source-pointer", "source-data",
                        "source-rust", "module-fp-source",
-                       "source-fp-pointer"):
+                       "source-fp-pointer", "source-oa-thunk"):
                 declared.append((p["addr"], p["addr"] + p["span"], cls))
         for c in carve_all:
             if any(c["addr"] == a and c["cls"] == cl
@@ -2057,6 +2275,8 @@ def main():
     }
     if fp_report is not None:
         report["fast_pair_detail"] = fp_report
+    if oa_report is not None:
+        report["oa_rescue"] = oa_report
     if rust_report is not None:
         live = {p["addr"] for p in promoted
                 if p.get("cls") == "source-rust"}
