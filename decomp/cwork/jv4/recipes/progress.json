@@ -1,0 +1,1710 @@
+{
+ "0x081cc090": {
+  "runs": {
+   "A": {
+    "address": "0x081cc090",
+    "size": 54,
+    "build": "gcc13@-Os",
+    "origin": "mj",
+    "legs": [
+     "c-before",
+     "rs-before",
+     "c-after"
+    ],
+    "validation": [],
+    "suffix": "_jv4A",
+    "c_before_secs": 9.3,
+    "c_after_secs": 6.3,
+    "rs_before_secs": 7.0,
+    "drv": {
+     "c_before": {
+      "address": "0x081cc090",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 29,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 12,
+      "blocks_covered": 12,
+      "cand_text_bytes": 18,
+      "orig_bytes": 54,
+      "secs": 6.0,
+      "secs_adjudicate": 5.7
+     },
+     "c_after": {
+      "address": "0x081cc090",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 29,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 12,
+      "blocks_covered": 12,
+      "cand_text_bytes": 20,
+      "orig_bytes": 54,
+      "secs": 4.1,
+      "secs_adjudicate": 3.9
+     },
+     "rs_before": {
+      "address": "0x081cc090",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 29,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 12,
+      "blocks_covered": 12,
+      "cand_text_bytes": 26,
+      "orig_bytes": 54,
+      "secs": 5.1,
+      "secs_adjudicate": 4.6
+     }
+    },
+    "cases_intersection": 29,
+    "orig_insns": 122,
+    "c_before_insns": 111,
+    "c_after_insns": 111,
+    "rs_before_insns": 129,
+    "c_gate": {
+     "keep": true,
+     "reasons": []
+    },
+    "status": "done",
+    "secs": 22.6
+   },
+   "B": {
+    "address": "0x081cc090",
+    "size": 54,
+    "build": "gcc13@-Os",
+    "origin": "mj",
+    "legs": [
+     "c-before",
+     "rs-before",
+     "rs-after"
+    ],
+    "validation": [],
+    "suffix": "_jv4B",
+    "c_before_secs": 6.4,
+    "rs_before_secs": 8.3,
+    "rs_after_secs": 9.1,
+    "drv": {
+     "c_before": {
+      "address": "0x081cc090",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 29,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 12,
+      "blocks_covered": 12,
+      "cand_text_bytes": 18,
+      "orig_bytes": 54,
+      "secs": 4.8,
+      "secs_adjudicate": 4.6
+     },
+     "rs_before": {
+      "address": "0x081cc090",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 29,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 12,
+      "blocks_covered": 12,
+      "cand_text_bytes": 26,
+      "orig_bytes": 54,
+      "secs": 5.9,
+      "secs_adjudicate": 5.5
+     },
+     "rs_after": {
+      "address": "0x081cc090",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 29,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 12,
+      "blocks_covered": 12,
+      "cand_text_bytes": 18,
+      "orig_bytes": 54,
+      "secs": 6.6,
+      "secs_adjudicate": 6.2
+     }
+    },
+    "cases_intersection": 29,
+    "orig_insns": 122,
+    "c_before_insns": 111,
+    "rs_before_insns": 129,
+    "rs_after_insns": 111,
+    "rs_gate": {
+     "keep": true,
+     "reasons": []
+    },
+    "status": "done",
+    "secs": 23.8
+   }
+  },
+  "lz": {
+   "rs:json": "IDENTICAL",
+   "c:o2": "IDENTICAL"
+  },
+  "standing_gate": {
+   "c": {
+    "keep": true,
+    "reasons": [],
+    "verdict": "C-semantic",
+    "comparable": 29,
+    "failures": 0,
+    "blocks_covered": 12,
+    "blocks_total": 12,
+    "base_comparable": 29,
+    "base_blocks": 12,
+    "base_verdict": "C-semantic"
+   },
+   "rs": {
+    "keep": true,
+    "reasons": [],
+    "verdict": "C-semantic",
+    "comparable": 29,
+    "failures": 0,
+    "blocks_covered": 12,
+    "blocks_total": 12,
+    "base_comparable": 29,
+    "base_blocks": 12,
+    "base_verdict": "C-semantic"
+   }
+  },
+  "standing_counts": {
+   "c": 111,
+   "rs": 129,
+   "orig": 122
+  },
+  "eval": {
+   "rs": {
+    "json": {
+     "gate": {
+      "keep": true,
+      "reasons": [],
+      "verdict": "C-semantic",
+      "comparable": 29,
+      "failures": 0,
+      "blocks_covered": 12,
+      "blocks_total": 12,
+      "base_comparable": 29,
+      "base_blocks": 12,
+      "base_verdict": "C-semantic"
+     },
+     "lz": "IDENTICAL",
+     "after_insns": 111,
+     "before_insns": 129,
+     "orig_insns": 122,
+     "keep": true
+    }
+   },
+   "c": {
+    "o2": {
+     "gate": {
+      "keep": true,
+      "reasons": [],
+      "verdict": "C-semantic",
+      "comparable": 29,
+      "failures": 0,
+      "blocks_covered": 12,
+      "blocks_total": 12,
+      "base_comparable": 29,
+      "base_blocks": 12,
+      "base_verdict": "C-semantic"
+     },
+     "lz": "IDENTICAL",
+     "after_insns": 111,
+     "before_insns": 111,
+     "orig_insns": 122,
+     "keep": true
+    }
+   }
+  },
+  "decision": {
+   "rs": {
+    "recipe": "json",
+    "provenance": "snapshot6",
+    "after_insns": 111,
+    "before_insns": 129
+   },
+   "c": {
+    "recipe": "o2",
+    "provenance": "snapshot6",
+    "after_insns": 111,
+    "before_insns": 111
+   }
+  },
+  "secs": 93.9
+ },
+ "0x082a13e4": {
+  "runs": {
+   "A": {
+    "address": "0x082a13e4",
+    "size": 90,
+    "build": "gcc13@-Os",
+    "origin": "mj",
+    "legs": [
+     "c-before",
+     "rs-before",
+     "c-after",
+     "rs-after"
+    ],
+    "validation": [],
+    "suffix": "_jv4A",
+    "c_before_secs": 6.1,
+    "c_after_secs": 6.2,
+    "rs_before_secs": 8.0,
+    "rs_after_secs": 7.2,
+    "drv": {
+     "c_before": {
+      "address": "0x082a13e4",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 30,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 8,
+      "blocks_covered": 8,
+      "cand_text_bytes": 114,
+      "orig_bytes": 90,
+      "secs": 4.2,
+      "secs_adjudicate": 4.0
+     },
+     "c_after": {
+      "address": "0x082a13e4",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 30,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 8,
+      "blocks_covered": 8,
+      "cand_text_bytes": 136,
+      "orig_bytes": 90,
+      "secs": 4.6,
+      "secs_adjudicate": 4.4
+     },
+     "rs_before": {
+      "address": "0x082a13e4",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 30,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 8,
+      "blocks_covered": 8,
+      "cand_text_bytes": 120,
+      "orig_bytes": 90,
+      "secs": 5.6,
+      "secs_adjudicate": 5.2
+     },
+     "rs_after": {
+      "address": "0x082a13e4",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 30,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 8,
+      "blocks_covered": 8,
+      "cand_text_bytes": 140,
+      "orig_bytes": 90,
+      "secs": 5.2,
+      "secs_adjudicate": 4.8
+     }
+    },
+    "cases_intersection": 30,
+    "orig_insns": 667,
+    "c_before_insns": 791,
+    "c_after_insns": 762,
+    "rs_before_insns": 1040,
+    "rs_after_insns": 822,
+    "c_gate": {
+     "keep": true,
+     "reasons": []
+    },
+    "rs_gate": {
+     "keep": true,
+     "reasons": []
+    },
+    "status": "done",
+    "secs": 27.5
+   }
+  },
+  "lz": {
+   "rs:o3": "IDENTICAL",
+   "c:o2": "IDENTICAL"
+  },
+  "oa": {
+   "standing": {
+    "address": "0x082a13e4",
+    "cave": "0x8367000",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 30,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 8,
+    "blocks_covered": 8,
+    "cand_blob_bytes": 132,
+    "orig_bytes": 90,
+    "secs": 4.4,
+    "secs_adjudicate": 3.9
+   },
+   "oa:o3": {
+    "address": "0x082a13e4",
+    "cave": "0x8367000",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 30,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 8,
+    "blocks_covered": 8,
+    "cand_blob_bytes": 140,
+    "orig_bytes": 90,
+    "secs": 5.6,
+    "secs_adjudicate": 5.2
+   }
+  },
+  "standing_gate": {
+   "c": {
+    "keep": true,
+    "reasons": [],
+    "verdict": "C-semantic",
+    "comparable": 30,
+    "failures": 0,
+    "blocks_covered": 8,
+    "blocks_total": 8,
+    "base_comparable": 30,
+    "base_blocks": 8,
+    "base_verdict": "C-semantic"
+   },
+   "rs": {
+    "keep": true,
+    "reasons": [],
+    "verdict": "C-semantic",
+    "comparable": 30,
+    "failures": 0,
+    "blocks_covered": 8,
+    "blocks_total": 8,
+    "base_comparable": 30,
+    "base_blocks": 8,
+    "base_verdict": "C-semantic"
+   }
+  },
+  "standing_counts": {
+   "c": 791,
+   "rs": 1040,
+   "orig": 667
+  },
+  "eval": {
+   "rs": {
+    "o3": {
+     "gate": {
+      "keep": true,
+      "reasons": [],
+      "verdict": "C-semantic",
+      "comparable": 30,
+      "failures": 0,
+      "blocks_covered": 8,
+      "blocks_total": 8,
+      "base_comparable": 30,
+      "base_blocks": 8,
+      "base_verdict": "C-semantic"
+     },
+     "lz": "IDENTICAL",
+     "after_insns": 822,
+     "before_insns": 1040,
+     "orig_insns": 667,
+     "keep": true,
+     "oa_gate": {
+      "keep": true,
+      "reasons": [],
+      "verdict": "C-semantic",
+      "comparable": 30,
+      "failures": 0,
+      "blocks_covered": 8,
+      "base_comparable": 30,
+      "base_blocks": 8,
+      "base_verdict": "C-semantic"
+     }
+    }
+   },
+   "c": {
+    "o2": {
+     "gate": {
+      "keep": true,
+      "reasons": [],
+      "verdict": "C-semantic",
+      "comparable": 30,
+      "failures": 0,
+      "blocks_covered": 8,
+      "blocks_total": 8,
+      "base_comparable": 30,
+      "base_blocks": 8,
+      "base_verdict": "C-semantic"
+     },
+     "lz": "IDENTICAL",
+     "after_insns": 762,
+     "before_insns": 791,
+     "orig_insns": 667,
+     "keep": true
+    }
+   }
+  },
+  "decision": {
+   "rs": {
+    "recipe": "o3",
+    "provenance": "snapshot6",
+    "after_insns": 822,
+    "before_insns": 1040
+   },
+   "c": {
+    "recipe": "o2",
+    "provenance": "snapshot6",
+    "after_insns": 762,
+    "before_insns": 791
+   }
+  },
+  "secs": 78.8
+ },
+ "0x082abfb8": {
+  "runs": {
+   "A": {
+    "address": "0x082abfb8",
+    "size": 44,
+    "build": "gcc13@-Os",
+    "origin": "mj",
+    "legs": [
+     "c-before",
+     "rs-before",
+     "c-after"
+    ],
+    "validation": [],
+    "suffix": "_jv4A",
+    "c_before_secs": 8.5,
+    "c_after_secs": 8.5,
+    "rs_before_secs": 9.1,
+    "drv": {
+     "c_before": {
+      "address": "0x082abfb8",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 35,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 3,
+      "blocks_covered": 3,
+      "cand_text_bytes": 46,
+      "orig_bytes": 44,
+      "secs": 6.1,
+      "secs_adjudicate": 5.9
+     },
+     "c_after": {
+      "address": "0x082abfb8",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 35,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 3,
+      "blocks_covered": 3,
+      "cand_text_bytes": 48,
+      "orig_bytes": 44,
+      "secs": 6.2,
+      "secs_adjudicate": 6.0
+     },
+     "rs_before": {
+      "address": "0x082abfb8",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 35,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 3,
+      "blocks_covered": 3,
+      "cand_text_bytes": 48,
+      "orig_bytes": 44,
+      "secs": 6.3,
+      "secs_adjudicate": 5.8
+     }
+    },
+    "cases_intersection": 35,
+    "orig_insns": 665,
+    "c_before_insns": 735,
+    "c_after_insns": 735,
+    "rs_before_insns": 665,
+    "c_gate": {
+     "keep": true,
+     "reasons": []
+    },
+    "status": "done",
+    "secs": 26.1
+   },
+   "B": {
+    "address": "0x082abfb8",
+    "size": 44,
+    "build": "gcc13@-Os",
+    "origin": "mj",
+    "legs": [
+     "c-before",
+     "rs-before",
+     "rs-after"
+    ],
+    "validation": [],
+    "suffix": "_jv4B",
+    "c_before_secs": 7.7,
+    "rs_before_secs": 8.3,
+    "rs_after_secs": 8.5,
+    "drv": {
+     "c_before": {
+      "address": "0x082abfb8",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 35,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 3,
+      "blocks_covered": 3,
+      "cand_text_bytes": 46,
+      "orig_bytes": 44,
+      "secs": 5.3,
+      "secs_adjudicate": 5.1
+     },
+     "rs_before": {
+      "address": "0x082abfb8",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 35,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 3,
+      "blocks_covered": 3,
+      "cand_text_bytes": 48,
+      "orig_bytes": 44,
+      "secs": 6.4,
+      "secs_adjudicate": 6.1
+     },
+     "rs_after": {
+      "address": "0x082abfb8",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 35,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 3,
+      "blocks_covered": 3,
+      "cand_text_bytes": 38,
+      "orig_bytes": 44,
+      "secs": 6.6,
+      "secs_adjudicate": 6.1
+     }
+    },
+    "cases_intersection": 35,
+    "orig_insns": 665,
+    "c_before_insns": 735,
+    "rs_before_insns": 665,
+    "rs_after_insns": 560,
+    "rs_gate": {
+     "keep": true,
+     "reasons": []
+    },
+    "status": "done",
+    "secs": 24.5
+   }
+  },
+  "lz": {
+   "rs:json": "IDENTICAL",
+   "c:o2": "IDENTICAL"
+  },
+  "oa": {
+   "standing": {
+    "address": "0x082abfb8",
+    "cave": "0x8335c70",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 35,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 3,
+    "blocks_covered": 3,
+    "cand_blob_bytes": 48,
+    "orig_bytes": 44,
+    "secs": 6.7,
+    "secs_adjudicate": 6.2
+   },
+   "oa:json": {
+    "address": "0x082abfb8",
+    "cave": "0x8335c70",
+    "verdict": "C-semantic",
+    "formed_verdict": "C-semantic",
+    "byte_identical": false,
+    "comparable": 35,
+    "failures": 0,
+    "fail_detail": null,
+    "blocks_total": 3,
+    "blocks_covered": 3,
+    "cand_blob_bytes": 38,
+    "orig_bytes": 44,
+    "secs": 6.3,
+    "secs_adjudicate": 5.9
+   }
+  },
+  "standing_gate": {
+   "c": {
+    "keep": true,
+    "reasons": [],
+    "verdict": "C-semantic",
+    "comparable": 35,
+    "failures": 0,
+    "blocks_covered": 3,
+    "blocks_total": 3,
+    "base_comparable": 35,
+    "base_blocks": 3,
+    "base_verdict": "C-semantic"
+   },
+   "rs": {
+    "keep": true,
+    "reasons": [],
+    "verdict": "C-semantic",
+    "comparable": 35,
+    "failures": 0,
+    "blocks_covered": 3,
+    "blocks_total": 3,
+    "base_comparable": 35,
+    "base_blocks": 3,
+    "base_verdict": "C-semantic"
+   }
+  },
+  "standing_counts": {
+   "c": 735,
+   "rs": 665,
+   "orig": 665
+  },
+  "eval": {
+   "rs": {
+    "json": {
+     "gate": {
+      "keep": true,
+      "reasons": [],
+      "verdict": "C-semantic",
+      "comparable": 35,
+      "failures": 0,
+      "blocks_covered": 3,
+      "blocks_total": 3,
+      "base_comparable": 35,
+      "base_blocks": 3,
+      "base_verdict": "C-semantic"
+     },
+     "lz": "IDENTICAL",
+     "after_insns": 560,
+     "before_insns": 665,
+     "orig_insns": 665,
+     "keep": true,
+     "oa_gate": {
+      "keep": true,
+      "reasons": [],
+      "verdict": "C-semantic",
+      "comparable": 35,
+      "failures": 0,
+      "blocks_covered": 3,
+      "base_comparable": 35,
+      "base_blocks": 3,
+      "base_verdict": "C-semantic"
+     }
+    }
+   },
+   "c": {
+    "o2": {
+     "gate": {
+      "keep": true,
+      "reasons": [],
+      "verdict": "C-semantic",
+      "comparable": 35,
+      "failures": 0,
+      "blocks_covered": 3,
+      "blocks_total": 3,
+      "base_comparable": 35,
+      "base_blocks": 3,
+      "base_verdict": "C-semantic"
+     },
+     "lz": "IDENTICAL",
+     "after_insns": 735,
+     "before_insns": 735,
+     "orig_insns": 665,
+     "keep": true
+    }
+   }
+  },
+  "decision": {
+   "rs": {
+    "recipe": "json",
+    "provenance": "snapshot6",
+    "after_insns": 560,
+    "before_insns": 665
+   },
+   "c": {
+    "recipe": "o2",
+    "provenance": "snapshot6",
+    "after_insns": 735,
+    "before_insns": 735
+   }
+  },
+  "secs": 119.5
+ },
+ "0x081cc23c": {
+  "runs": {
+   "A": {
+    "address": "0x081cc23c",
+    "size": 16,
+    "build": "gcc13@-Os",
+    "origin": "nvb",
+    "legs": [
+     "c-before",
+     "rs-before",
+     "c-after"
+    ],
+    "validation": [],
+    "suffix": "_jv4A",
+    "c_before_secs": 9.8,
+    "c_after_secs": 13.5,
+    "rs_before_secs": 12.9,
+    "drv": {
+     "c_before": {
+      "address": "0x081cc23c",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 28,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 1,
+      "blocks_covered": 1,
+      "cand_text_bytes": 56,
+      "orig_bytes": 16,
+      "secs": 7.1,
+      "secs_adjudicate": 6.7
+     },
+     "c_after": {
+      "address": "0x081cc23c",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 28,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 1,
+      "blocks_covered": 1,
+      "cand_text_bytes": 48,
+      "orig_bytes": 16,
+      "secs": 9.6,
+      "secs_adjudicate": 6.3
+     },
+     "rs_before": {
+      "address": "0x081cc23c",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 28,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 1,
+      "blocks_covered": 1,
+      "cand_text_bytes": 24,
+      "orig_bytes": 16,
+      "secs": 9.5,
+      "secs_adjudicate": 9.0
+     }
+    },
+    "cases_intersection": 28,
+    "orig_insns": 196,
+    "c_before_insns": 172481,
+    "c_after_insns": 86325,
+    "rs_before_insns": 225,
+    "c_gate": {
+     "keep": true,
+     "reasons": []
+    },
+    "status": "done",
+    "secs": 36.2
+   },
+   "B": {
+    "address": "0x081cc23c",
+    "size": 16,
+    "build": "gcc13@-Os",
+    "origin": "nvb",
+    "legs": [
+     "c-before",
+     "rs-before",
+     "rs-after"
+    ],
+    "validation": [],
+    "suffix": "_jv4B",
+    "c_before_secs": 12.5,
+    "rs_before_secs": 11.4,
+    "rs_after_secs": 14.4,
+    "drv": {
+     "c_before": {
+      "address": "0x081cc23c",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 28,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 1,
+      "blocks_covered": 1,
+      "cand_text_bytes": 56,
+      "orig_bytes": 16,
+      "secs": 9.0,
+      "secs_adjudicate": 8.6
+     },
+     "rs_before": {
+      "address": "0x081cc23c",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 28,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 1,
+      "blocks_covered": 1,
+      "cand_text_bytes": 24,
+      "orig_bytes": 16,
+      "secs": 6.6,
+      "secs_adjudicate": 6.2
+     },
+     "rs_after": {
+      "address": "0x081cc23c",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 28,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 1,
+      "blocks_covered": 1,
+      "cand_text_bytes": 20,
+      "orig_bytes": 16,
+      "secs": 11.6,
+      "secs_adjudicate": 6.6
+     }
+    },
+    "cases_intersection": 28,
+    "orig_insns": 196,
+    "c_before_insns": 172481,
+    "rs_before_insns": 225,
+    "rs_after_insns": 169,
+    "rs_gate": {
+     "keep": true,
+     "reasons": []
+    },
+    "status": "done",
+    "secs": 38.3
+   }
+  },
+  "lz": {
+   "rs:json": "IDENTICAL",
+   "c:o2": "IDENTICAL"
+  },
+  "standing_gate": {
+   "c": {
+    "keep": true,
+    "reasons": [],
+    "verdict": "C-semantic",
+    "comparable": 28,
+    "failures": 0,
+    "blocks_covered": 1,
+    "blocks_total": 1,
+    "base_comparable": 28,
+    "base_blocks": 1,
+    "base_verdict": "C-semantic"
+   },
+   "rs": {
+    "keep": true,
+    "reasons": [],
+    "verdict": "C-semantic",
+    "comparable": 28,
+    "failures": 0,
+    "blocks_covered": 1,
+    "blocks_total": 1,
+    "base_comparable": 28,
+    "base_blocks": 1,
+    "base_verdict": "C-semantic"
+   }
+  },
+  "standing_counts": {
+   "c": 172481,
+   "rs": 225,
+   "orig": 196
+  },
+  "eval": {
+   "rs": {
+    "json": {
+     "gate": {
+      "keep": true,
+      "reasons": [],
+      "verdict": "C-semantic",
+      "comparable": 28,
+      "failures": 0,
+      "blocks_covered": 1,
+      "blocks_total": 1,
+      "base_comparable": 28,
+      "base_blocks": 1,
+      "base_verdict": "C-semantic"
+     },
+     "lz": "IDENTICAL",
+     "after_insns": 169,
+     "before_insns": 225,
+     "orig_insns": 196,
+     "keep": true
+    }
+   },
+   "c": {
+    "o2": {
+     "gate": {
+      "keep": true,
+      "reasons": [],
+      "verdict": "C-semantic",
+      "comparable": 28,
+      "failures": 0,
+      "blocks_covered": 1,
+      "blocks_total": 1,
+      "base_comparable": 28,
+      "base_blocks": 1,
+      "base_verdict": "C-semantic"
+     },
+     "lz": "IDENTICAL",
+     "after_insns": 86325,
+     "before_insns": 172481,
+     "orig_insns": 196,
+     "keep": true
+    }
+   }
+  },
+  "decision": {
+   "rs": {
+    "recipe": "json",
+    "provenance": "snapshot6",
+    "after_insns": 169,
+    "before_insns": 225
+   },
+   "c": {
+    "recipe": "o2",
+    "provenance": "snapshot6",
+    "after_insns": 86325,
+    "before_insns": 172481
+   }
+  },
+  "secs": 134.8
+ },
+ "0x081cb184": {
+  "runs": {
+   "A": {
+    "address": "0x081cb184",
+    "size": 16,
+    "build": "gcc13@-Os",
+    "origin": "nva",
+    "legs": [
+     "c-before",
+     "rs-before",
+     "c-after",
+     "rs-after"
+    ],
+    "validation": [],
+    "suffix": "_jv4A",
+    "c_before_secs": 14.7,
+    "c_after_secs": 15.7,
+    "rs_before_secs": 16.4,
+    "rs_after_secs": 12.0,
+    "drv": {
+     "c_before": {
+      "address": "0x081cb184",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 28,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 3,
+      "blocks_covered": 3,
+      "cand_text_bytes": 14,
+      "orig_bytes": 16,
+      "secs": 7.4,
+      "secs_adjudicate": 7.1
+     },
+     "c_after": {
+      "address": "0x081cb184",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 28,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 3,
+      "blocks_covered": 3,
+      "cand_text_bytes": 20,
+      "orig_bytes": 16,
+      "secs": 5.8,
+      "secs_adjudicate": 5.6
+     },
+     "rs_before": {
+      "address": "0x081cb184",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 28,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 3,
+      "blocks_covered": 3,
+      "cand_text_bytes": 24,
+      "orig_bytes": 16,
+      "secs": 8.7,
+      "secs_adjudicate": 7.7
+     },
+     "rs_after": {
+      "address": "0x081cb184",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 28,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 3,
+      "blocks_covered": 3,
+      "cand_text_bytes": 52,
+      "orig_bytes": 16,
+      "secs": 6.3,
+      "secs_adjudicate": 5.8
+     }
+    },
+    "cases_intersection": 28,
+    "orig_insns": 277,
+    "c_before_insns": 248,
+    "c_after_insns": 247,
+    "rs_before_insns": 443,
+    "rs_after_insns": 334,
+    "c_gate": {
+     "keep": true,
+     "reasons": []
+    },
+    "rs_gate": {
+     "keep": true,
+     "reasons": []
+    },
+    "status": "done",
+    "secs": 58.8
+   }
+  },
+  "lz": {
+   "rs:o3": "IDENTICAL",
+   "c:o2": "IDENTICAL"
+  },
+  "standing_gate": {
+   "c": {
+    "keep": true,
+    "reasons": [],
+    "verdict": "C-semantic",
+    "comparable": 28,
+    "failures": 0,
+    "blocks_covered": 3,
+    "blocks_total": 3,
+    "base_comparable": 28,
+    "base_blocks": 3,
+    "base_verdict": "C-semantic"
+   },
+   "rs": {
+    "keep": true,
+    "reasons": [],
+    "verdict": "C-semantic",
+    "comparable": 28,
+    "failures": 0,
+    "blocks_covered": 3,
+    "blocks_total": 3,
+    "base_comparable": 28,
+    "base_blocks": 3,
+    "base_verdict": "C-semantic"
+   }
+  },
+  "standing_counts": {
+   "c": 248,
+   "rs": 443,
+   "orig": 277
+  },
+  "eval": {
+   "rs": {
+    "o3": {
+     "gate": {
+      "keep": true,
+      "reasons": [],
+      "verdict": "C-semantic",
+      "comparable": 28,
+      "failures": 0,
+      "blocks_covered": 3,
+      "blocks_total": 3,
+      "base_comparable": 28,
+      "base_blocks": 3,
+      "base_verdict": "C-semantic"
+     },
+     "lz": "IDENTICAL",
+     "after_insns": 334,
+     "before_insns": 443,
+     "orig_insns": 277,
+     "keep": true
+    }
+   },
+   "c": {
+    "o2": {
+     "gate": {
+      "keep": true,
+      "reasons": [],
+      "verdict": "C-semantic",
+      "comparable": 28,
+      "failures": 0,
+      "blocks_covered": 3,
+      "blocks_total": 3,
+      "base_comparable": 28,
+      "base_blocks": 3,
+      "base_verdict": "C-semantic"
+     },
+     "lz": "IDENTICAL",
+     "after_insns": 247,
+     "before_insns": 248,
+     "orig_insns": 277,
+     "keep": true
+    }
+   }
+  },
+  "decision": {
+   "rs": {
+    "recipe": "o3",
+    "provenance": "snapshot6",
+    "after_insns": 334,
+    "before_insns": 443
+   },
+   "c": {
+    "recipe": "o2",
+    "provenance": "snapshot6",
+    "after_insns": 247,
+    "before_insns": 248
+   }
+  },
+  "secs": 136.3
+ },
+ "0x081cb26c": {
+  "runs": {
+   "A": {
+    "address": "0x081cb26c",
+    "size": 82,
+    "build": "gcc13@-Os",
+    "origin": "mj",
+    "legs": [
+     "c-before",
+     "rs-before",
+     "rs-after"
+    ],
+    "validation": [],
+    "suffix": "_jv4A",
+    "c_before_secs": 26.3,
+    "rs_before_secs": 27.2,
+    "rs_after_secs": 27.0,
+    "drv": {
+     "c_before": {
+      "address": "0x081cb26c",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 103,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 6,
+      "blocks_covered": 6,
+      "cand_text_bytes": 164,
+      "orig_bytes": 82,
+      "secs": 23.6,
+      "secs_adjudicate": 23.2
+     },
+     "rs_before": {
+      "address": "0x081cb26c",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 103,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 6,
+      "blocks_covered": 6,
+      "cand_text_bytes": 196,
+      "orig_bytes": 82,
+      "secs": 24.3,
+      "secs_adjudicate": 23.8
+     },
+     "rs_after": {
+      "address": "0x081cb26c",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 103,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 6,
+      "blocks_covered": 6,
+      "cand_text_bytes": 536,
+      "orig_bytes": 82,
+      "secs": 23.4,
+      "secs_adjudicate": 21.4
+     }
+    },
+    "cases_intersection": 103,
+    "orig_insns": 8737,
+    "c_before_insns": 645164,
+    "rs_before_insns": 435969,
+    "rs_after_insns": 126858,
+    "rs_gate": {
+     "keep": true,
+     "reasons": []
+    },
+    "status": "done",
+    "secs": 80.5
+   },
+   "B": {
+    "address": "0x081cb26c",
+    "size": 82,
+    "build": "gcc13@-Os",
+    "origin": "mj",
+    "legs": [
+     "c-before",
+     "rs-before",
+     "c-after"
+    ],
+    "validation": [],
+    "suffix": "_jv4B",
+    "c_before_secs": 25.2,
+    "c_after_secs": 28.7,
+    "rs_before_secs": 29.1,
+    "drv": {
+     "c_before": {
+      "address": "0x081cb26c",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 103,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 6,
+      "blocks_covered": 6,
+      "cand_text_bytes": 164,
+      "orig_bytes": 82,
+      "secs": 21.9,
+      "secs_adjudicate": 21.1
+     },
+     "c_after": {
+      "address": "0x081cb26c",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 103,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 6,
+      "blocks_covered": 6,
+      "cand_text_bytes": 340,
+      "orig_bytes": 82,
+      "secs": 25.5,
+      "secs_adjudicate": 24.9
+     },
+     "rs_before": {
+      "address": "0x081cb26c",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 103,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 6,
+      "blocks_covered": 6,
+      "cand_text_bytes": 196,
+      "orig_bytes": 82,
+      "secs": 24.7,
+      "secs_adjudicate": 24.1
+     }
+    },
+    "cases_intersection": 103,
+    "orig_insns": 8737,
+    "c_before_insns": 645164,
+    "c_after_insns": 327203,
+    "rs_before_insns": 435969,
+    "c_gate": {
+     "keep": true,
+     "reasons": []
+    },
+    "status": "done",
+    "secs": 83.0
+   }
+  },
+  "lz": {
+   "rs:o3": "IDENTICAL",
+   "c:o3": "IDENTICAL"
+  },
+  "standing_gate": {
+   "c": {
+    "keep": true,
+    "reasons": [],
+    "verdict": "C-semantic",
+    "comparable": 103,
+    "failures": 0,
+    "blocks_covered": 6,
+    "blocks_total": 6,
+    "base_comparable": 103,
+    "base_blocks": 6,
+    "base_verdict": "C-semantic"
+   },
+   "rs": {
+    "keep": true,
+    "reasons": [],
+    "verdict": "C-semantic",
+    "comparable": 103,
+    "failures": 0,
+    "blocks_covered": 6,
+    "blocks_total": 6,
+    "base_comparable": 103,
+    "base_blocks": 6,
+    "base_verdict": "C-semantic"
+   }
+  },
+  "standing_counts": {
+   "c": 645164,
+   "rs": 435969,
+   "orig": 8737
+  },
+  "eval": {
+   "rs": {
+    "o3": {
+     "gate": {
+      "keep": true,
+      "reasons": [],
+      "verdict": "C-semantic",
+      "comparable": 103,
+      "failures": 0,
+      "blocks_covered": 6,
+      "blocks_total": 6,
+      "base_comparable": 103,
+      "base_blocks": 6,
+      "base_verdict": "C-semantic"
+     },
+     "lz": "IDENTICAL",
+     "after_insns": 126858,
+     "before_insns": 435969,
+     "orig_insns": 8737,
+     "keep": true
+    }
+   },
+   "c": {
+    "o3": {
+     "gate": {
+      "keep": true,
+      "reasons": [],
+      "verdict": "C-semantic",
+      "comparable": 103,
+      "failures": 0,
+      "blocks_covered": 6,
+      "blocks_total": 6,
+      "base_comparable": 103,
+      "base_blocks": 6,
+      "base_verdict": "C-semantic"
+     },
+     "lz": "IDENTICAL",
+     "after_insns": 327203,
+     "before_insns": 645164,
+     "orig_insns": 8737,
+     "keep": true
+    }
+   }
+  },
+  "decision": {
+   "rs": {
+    "recipe": "o3",
+    "provenance": "snapshot6",
+    "after_insns": 126858,
+    "before_insns": 435969
+   },
+   "c": {
+    "recipe": "o3",
+    "provenance": "snapshot6",
+    "after_insns": 327203,
+    "before_insns": 645164
+   }
+  },
+  "secs": 283.5
+ },
+ "0x081cc358": {
+  "runs": {
+   "A": {
+    "address": "0x081cc358",
+    "size": 44,
+    "build": "gcc13@-Os",
+    "origin": "nvb",
+    "legs": [
+     "c-before",
+     "rs-before",
+     "c-after"
+    ],
+    "validation": [],
+    "suffix": "_jv4A",
+    "c_before_secs": 9.9,
+    "c_after_secs": 9.8,
+    "rs_before_secs": 8.9,
+    "drv": {
+     "c_before": {
+      "address": "0x081cc358",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 28,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 1,
+      "blocks_covered": 1,
+      "cand_text_bytes": 74,
+      "orig_bytes": 44,
+      "secs": 6.6,
+      "secs_adjudicate": 6.3
+     },
+     "c_after": {
+      "address": "0x081cc358",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 28,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 1,
+      "blocks_covered": 1,
+      "cand_text_bytes": 68,
+      "orig_bytes": 44,
+      "secs": 6.5,
+      "secs_adjudicate": 6.3
+     },
+     "rs_before": {
+      "address": "0x081cc358",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 28,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 1,
+      "blocks_covered": 1,
+      "cand_text_bytes": 48,
+      "orig_bytes": 44,
+      "secs": 6.0,
+      "secs_adjudicate": 5.5
+     }
+    },
+    "cases_intersection": 28,
+    "orig_insns": 616,
+    "c_before_insns": 172900,
+    "c_after_insns": 86744,
+    "rs_before_insns": 672,
+    "c_gate": {
+     "keep": true,
+     "reasons": []
+    },
+    "status": "done",
+    "secs": 28.6
+   },
+   "B": {
+    "address": "0x081cc358",
+    "size": 44,
+    "build": "gcc13@-Os",
+    "origin": "nvb",
+    "legs": [
+     "c-before",
+     "rs-before",
+     "rs-after"
+    ],
+    "validation": [],
+    "suffix": "_jv4B",
+    "c_before_secs": 8.2,
+    "rs_before_secs": 9.8,
+    "rs_after_secs": 15.3,
+    "drv": {
+     "c_before": {
+      "address": "0x081cc358",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 28,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 1,
+      "blocks_covered": 1,
+      "cand_text_bytes": 74,
+      "orig_bytes": 44,
+      "secs": 5.7,
+      "secs_adjudicate": 5.4
+     },
+     "rs_before": {
+      "address": "0x081cc358",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 28,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 1,
+      "blocks_covered": 1,
+      "cand_text_bytes": 48,
+      "orig_bytes": 44,
+      "secs": 6.3,
+      "secs_adjudicate": 5.8
+     },
+     "rs_after": {
+      "address": "0x081cc358",
+      "verdict": "C-semantic",
+      "formed_verdict": "C-semantic",
+      "byte_identical": false,
+      "comparable": 28,
+      "failures": 0,
+      "fail_detail": null,
+      "blocks_total": 1,
+      "blocks_covered": 1,
+      "cand_text_bytes": 44,
+      "orig_bytes": 44,
+      "secs": 11.4,
+      "secs_adjudicate": 8.5
+     }
+    },
+    "cases_intersection": 28,
+    "orig_insns": 616,
+    "c_before_insns": 172900,
+    "rs_before_insns": 672,
+    "rs_after_insns": 616,
+    "rs_gate": {
+     "keep": true,
+     "reasons": []
+    },
+    "status": "done",
+    "secs": 33.3
+   }
+  },
+  "lz": {
+   "rs:json": "IDENTICAL",
+   "c:o2": "IDENTICAL"
+  },
+  "standing_gate": {
+   "c": {
+    "keep": true,
+    "reasons": [],
+    "verdict": "C-semantic",
+    "comparable": 28,
+    "failures": 0,
+    "blocks_covered": 1,
+    "blocks_total": 1,
+    "base_comparable": 28,
+    "base_blocks": 1,
+    "base_verdict": "C-semantic"
+   },
+   "rs": {
+    "keep": true,
+    "reasons": [],
+    "verdict": "C-semantic",
+    "comparable": 28,
+    "failures": 0,
+    "blocks_covered": 1,
+    "blocks_total": 1,
+    "base_comparable": 28,
+    "base_blocks": 1,
+    "base_verdict": "C-semantic"
+   }
+  },
+  "standing_counts": {
+   "c": 172900,
+   "rs": 672,
+   "orig": 616
+  },
+  "eval": {
+   "rs": {
+    "json": {
+     "gate": {
+      "keep": true,
+      "reasons": [],
+      "verdict": "C-semantic",
+      "comparable": 28,
+      "failures": 0,
+      "blocks_covered": 1,
+      "blocks_total": 1,
+      "base_comparable": 28,
+      "base_blocks": 1,
+      "base_verdict": "C-semantic"
+     },
+     "lz": "IDENTICAL",
+     "after_insns": 616,
+     "before_insns": 672,
+     "orig_insns": 616,
+     "keep": true
+    }
+   },
+   "c": {
+    "o2": {
+     "gate": {
+      "keep": true,
+      "reasons": [],
+      "verdict": "C-semantic",
+      "comparable": 28,
+      "failures": 0,
+      "blocks_covered": 1,
+      "blocks_total": 1,
+      "base_comparable": 28,
+      "base_blocks": 1,
+      "base_verdict": "C-semantic"
+     },
+     "lz": "IDENTICAL",
+     "after_insns": 86744,
+     "before_insns": 172900,
+     "orig_insns": 616,
+     "keep": true
+    }
+   }
+  },
+  "decision": {
+   "rs": {
+    "recipe": "json",
+    "provenance": "snapshot6",
+    "after_insns": 616,
+    "before_insns": 672
+   },
+   "c": {
+    "recipe": "o2",
+    "provenance": "snapshot6",
+    "after_insns": 86744,
+    "before_insns": 172900
+   }
+  },
+  "secs": 119.0
+ }
+}
