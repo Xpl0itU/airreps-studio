@@ -54,6 +54,8 @@ uint32_t ext_083668d8(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_08366998(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_08366a38(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_08366b28(uint32_t, uint32_t, uint32_t, uint32_t);
+void pb_sleep_enter(void); /* PB-B2 PA-15 (decomp/src/rust/teardown_log.rs) */
+void pb_wake(uint32_t cause); /* PB-B2 PA-15 */
 
 static inline __attribute__((always_inline)) float _f32(uint32_t b)
 {   float f; __builtin_memcpy(&f, &b, 4); return f; }
@@ -102,6 +104,7 @@ L08344e98:
     r0 = ext_08366a38(r0, r1, r2, r3);
     if (r0 == 0) goto L08344ee8;
 L08344ea8:
+    pb_sleep_enter(); /* PB-B2 PA-15: SLEEP-transition log + registry notify, at the head of the wfi arm */
     r5 = 0x1422F638u;
     r0 = 0xDEADCAFEu;
     r0 = ext_083668d8(r0, r1, r2, r3);
@@ -113,6 +116,7 @@ L08344ea8:
     /* dsb (no observable effect in model) */
     /* wfi (no observable effect in model) */
     /* isb (no observable effect in model) */
+    pb_wake(1u); /* PB-B2 PA-15: wake-cause record + wake log/notify; cause PB_WAKE_CAUSE_INTERRUPT — the only cause the wfi arm evidences (NOTES-B2) */
     r6 = 0x1422F628u;
     r4 = 0x1422F65Cu;
     r1 = r6;

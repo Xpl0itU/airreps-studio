@@ -46,6 +46,7 @@ extern void ext_08309e10(const char *tag, uint32_t id, int level, ...);
 extern void ext_08309260(const char *tag, uint32_t id, int level, ...);
 extern uint32_t ext_08295d64(uint32_t field8, uint32_t arg);
 extern void ext_081fa320(void *timer, void *ctx28, int delay);
+void pb_log_teardown(uint32_t reason, uint32_t role, uint32_t site_id); /* PB-B2 PA-2 (decomp/src/rust/teardown_log.rs) */
 
 struct rhos_ctx {
     uint8_t  _pad00[6];
@@ -70,6 +71,7 @@ uint32_t rhos_retry_check__081fa390(void)
                  ctx->byte6, t - ctx->field_0x10);
     if (ctx->byte_0x14 != 0x60) {
         ext_08309260((const char *)0x08338D4Cu, 0x06026F55u, 0);
+        pb_log_teardown(0u, 0u, 3u); /* PB-B2 PA-2: log-only, beside the existing syslog call; reason REASON_NO_SPECIFIC, role PB_ROLE_UNKNOWN — evidence in decomp/cwork/pb/b2/NOTES-B2.md site 3 */
         return 0x03FFFFF1u;
     }
     uint32_t st = ext_08295d64(ctx->field8, arg);

@@ -71,6 +71,7 @@
 #include <stddef.h>
 
 uint32_t ext_081fc310(uint32_t, uint32_t, uint32_t, uint32_t);
+void pb_log_teardown(uint32_t reason, uint32_t role, uint32_t site_id); /* PB-B2 PA-2 (decomp/src/rust/teardown_log.rs) */
 uint32_t ext_08277440(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_08277490(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_08282898(uint32_t, uint32_t, uint32_t, uint32_t);
@@ -132,6 +133,7 @@ L08295550:
     r0 = 0x0832E2E4u;
     r4 = 0x03FFFFF1u;
     r0 = ext_081fc310(r0, r1, r2, r3);
+    pb_log_teardown(0u, 0u, 8u); /* PB-B2 PA-2: log-only, beside the existing syslog call; reason REASON_NO_SPECIFIC, role PB_ROLE_UNKNOWN — evidence in decomp/cwork/pb/b2/NOTES-B2.md site 8 */
     r0 = ext_082832ec(r0, r1, r2, r3);
 L0829555c:
     r0 = r4;

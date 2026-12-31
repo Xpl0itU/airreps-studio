@@ -43,6 +43,7 @@ extern void     ext_08296238(void *obj, const uint8_t *pkt);
 extern void     ext_08296654(uint32_t a0);
 extern uint8_t *ext_08295a08(void *obj, void *out, const uint8_t *cur, uint32_t remain);
 extern void     ext_081fd558(uint32_t cls, uint32_t a1, void *rec);
+void pb_log_teardown(uint32_t reason, uint32_t role, uint32_t site_id); /* PB-B2 PA-2 (decomp/src/rust/teardown_log.rs) */
 
 #define AWS_CTX_WORD  (*(const uint32_t *)0x1424193Cu)
 #define AWS_CTX_STATE (*(const uint8_t *)0x14241944u)
@@ -59,6 +60,7 @@ uint32_t aws_mce_link_proc__08295a78(uint32_t arg, const uint8_t *pkt)
 
     if (state == 0 || obj != NULL) {
         (void)ext_081fc310((const char *)0x0832E2E4u, 0x0603138Bu, 2, state);
+        pb_log_teardown(0u, 0u, 6u); /* PB-B2 PA-2: log-only, beside the existing syslog call; reason REASON_NO_SPECIFIC, role PB_ROLE_UNKNOWN — evidence in decomp/cwork/pb/b2/NOTES-B2.md site 6 */
         return 0x03FFFFF1u;
     }
     if (state == 0x40)

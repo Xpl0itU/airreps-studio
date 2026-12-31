@@ -379,6 +379,87 @@ def build_anc_delta_module_rust(model, tcfg, adwork):
                          "nominal slot")
     return content + b"\xff" * (module_len - len(content)), elf
 
+# ==== PB-B2 region (PA-2 + PA-15 teardown_log module) ====
+# Own region per INTEGRATION-MAP §8 serial order (B1 -> B2
+# -> B3 append to this file); anchored after the MP builder
+# functions. Nothing outside this region and the single
+# TEARDOWN_LOG_RUST switch block in main() belongs to B2.
+def build_teardown_log_module_rust(model, tcfg, tlwork):
+    """Task PB-B2: build the teardown diagnostics module
+    from its Rust source (src/rust/teardown_log.rs),
+    mirroring build_mp_module_rust's recorded recipe.
+    Selected with TEARDOWN_LOG_RUST=1 (the switch block in
+    main); the default path never calls this and the
+    segment is byte-identical.
+
+    The module is BUILD-PROVEN ONLY in this tranche: it
+    has no segment slot (no package is built, per
+    STATE-PB), so it is linked standalone at base 0 with a
+    wildcard script and its two firmware-boundary externs
+    (pb_syslog / pb_nvkey_write) are bound in the script
+    to their S865 stock addresses (Thumb bit set: syslog
+    logger 0x081FC310, NVKEY write 0x081E640C — the
+    bindings the firmware link map will supply at
+    placement time). The S865 bindings are the only ones
+    evidenced in this tranche, so other models refuse
+    loudly instead of linking against invented addresses.
+    The segment bytes are not touched either way; the
+    declared hook sites are the C-source calls in the
+    converted records (NOTES-B2)."""
+    if model != "865":
+        raise SystemExit("TEARDOWN_LOG_RUST: teardown_log "
+                         "boundary bindings are S865-only "
+                         "in this tranche (NOTES-B2)")
+    gcc15 = (Path.home() / "workspace/airreps/mp-build/toolchains"
+             / "gcc15/bin/arm-none-eabi-gcc")
+    gcc = os.environ.get("TEARDOWN_LOG_GCC") or (
+        str(gcc15) if gcc15.exists() else "arm-none-eabi-gcc")
+    objcopy = str(Path(gcc).parent / "arm-none-eabi-objcopy")
+    cargo_rustc = Path.home() / ".cargo" / "bin" / "rustc"
+    rustc = os.environ.get("TEARDOWN_LOG_RUSTC") or (
+        str(cargo_rustc) if cargo_rustc.exists() else "rustc")
+    obj = tlwork / "teardown_log_rust.o"
+    run([rustc, "--edition", "2021", "--crate-type", "lib",
+         "--emit", "obj", "--target", "thumbv7em-none-eabi",
+         "-C", "opt-level=z", "-C", "target-cpu=cortex-m4",
+         "-C", "codegen-units=1", "-C", "panic=abort",
+         "-C", "overflow-checks=off", "-C", "debuginfo=0",
+         "-C", "llvm-args=-enable-machine-outliner=never",
+         "--cfg", tcfg["define"],
+         str(SRC / "rust" / "teardown_log.rs"), "-o", str(obj)])
+    objdump = str(Path(gcc).parent / "arm-none-eabi-objdump")
+    for line in run([objdump, "-h", str(obj)]).splitlines():
+        parts = line.split()
+        if len(parts) >= 3 and (parts[1].startswith(".ARM.exidx")
+                                or parts[1].startswith(".ARM.extab")):
+            run([objcopy, f"--remove-section={parts[1]}", str(obj)])
+    elf = tlwork / "teardown_module.elf"
+    raw = tlwork / "teardown_module.raw"
+    script = ("pb_syslog = 0x081fc311;\n"
+              "pb_nvkey_write = 0x081e640d;\n"
+              "MEMORY { TL_FLASH (rx) : ORIGIN = 0, "
+              "LENGTH = 0x10000 }\nSECTIONS {\n"
+              "    .text 0 : {\n"
+              "        *(.text*)\n"
+              "        *(.rodata*)\n"
+              "        . = ALIGN(4);\n"
+              "    } > TL_FLASH\n"
+              "    /DISCARD/ : { *(.ARM.exidx*) *(.ARM.extab*) "
+              "*(.ARM.attributes*) *(.comment*) *(.note*) }\n}\n")
+    ldfile = tlwork / "teardown_module.ld"
+    ldfile.write_text(script)
+    cmd = [gcc, "-T", str(ldfile), str(obj), "-nostdlib",
+           "-Wl,--build-id=none"]
+    for sym in ("pb_log_teardown", "pb_register_sleep_wake",
+                "pb_notify_sleep_wake", "pb_sleep_enter",
+                "pb_wake", "pb_registry_reset"):
+        cmd.append(f"-Wl,-u,{sym}")
+    cmd += ["-o", str(elf)]
+    run(cmd)
+    run([objcopy, "-O", "binary", str(elf), str(raw)])
+    return raw.read_bytes(), elf
+# ==== end PB-B2 region ====
+
 
 def build_mp_module(model, tcfg, link_order, module_len, mpwork):
     """Compile the MagicPairing module from its C sources
@@ -1501,6 +1582,18 @@ def main():
         module_bin, module_elf = build_mp_module(
             args.model, tcfg, targets["link_order"], module_len, mpwork)
         (work / "module.bin").write_bytes(module_bin)
+        # PB-B2 switch (TEARDOWN_LOG_RUST=1): build-prove the
+        # teardown_log module beside the MP module. It is
+        # NOT placed into the segment (no slot allocated in
+        # this tranche), so the segment bytes are identical
+        # with the switch on or off; unset = the build does
+        # not run at all.
+        if os.environ.get("TEARDOWN_LOG_RUST"):
+            tlwork = work / "teardown-module"
+            tlwork.mkdir(parents=True, exist_ok=True)
+            tl_bin, _tl_elf = build_teardown_log_module_rust(
+                args.model, tcfg, tlwork)
+            (work / "teardown_module.bin").write_bytes(tl_bin)
         (work / "module.S").write_text(
             '    .section .mp_module, "a", %progbits\n'
             '    .incbin "module.bin"\n')

@@ -23,6 +23,7 @@ uint32_t ext_082953b0(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_082953fc(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_082954b4(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_08295ff8(uint32_t, uint32_t, uint32_t, uint32_t);
+void pb_log_teardown(uint32_t reason, uint32_t role, uint32_t site_id); /* PB-B2 PA-2 (decomp/src/rust/teardown_log.rs) */
 uint32_t aws_mce_conn_proc__08296038(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
@@ -82,6 +83,7 @@ L08296054:
     r4 = r0;
     r0 = 0x0832E2E4u;
     r0 = ext_081fc310(r0, r1, r2, r3);
+    pb_log_teardown(0u, 0u, 7u); /* PB-B2 PA-2: log-only, beside the existing syslog call; reason REASON_NO_SPECIFIC, role PB_ROLE_UNKNOWN — evidence in decomp/cwork/pb/b2/NOTES-B2.md site 7 */
     r3 = *(volatile uint16_t *)(((uint8_t *)(uintptr_t)r5 + 20));
     r2 = (r3 & ~0x00003000u);
     { int64_t _d = (int64_t)(r2) - (0x00008000u);
