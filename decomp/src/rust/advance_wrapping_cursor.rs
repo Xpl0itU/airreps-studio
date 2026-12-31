@@ -21,6 +21,12 @@ mod shared;
 
 use shared::{read_word, write_word};
 
+// OC Phase 1 (NX R1 F8): stock tail-branches to the
+// veneer at 0x0830a170 with (a0, new +56, f44, old +56).
+extern "C" {
+    fn ext_0830a170(_: u32, _: u32, _: u32, _: u32) -> u32;
+}
+
 #[no_mangle]
 pub extern "C" fn advance_wrapping_cursor(a0: u32, a1: u32, _a2: u32, _a3: u32) -> u32 {
     let field32 = read_word(a0 + 32);
@@ -34,5 +40,5 @@ pub extern "C" fn advance_wrapping_cursor(a0: u32, a1: u32, _a2: u32, _a3: u32) 
     write_word(a0 + 32, v);
     let f56 = read_word(a0 + 56);
     write_word(a0 + 56, a1 + f56);
-    a0
+    unsafe { ext_0830a170(a0, a1 + f56, f44, f56) }
 }

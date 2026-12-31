@@ -17,6 +17,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
+uint32_t ext_081cef64(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t fn_081cf064(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
@@ -38,6 +39,7 @@ uint32_t fn_081cf064(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
     (void)_frame; (void)lr_;
     goto L081cf064;
 L081cf064:
-    return r0;
-    return r0;
+    /* OC Phase 1 (NX R4 F2): stock is a bare tail branch to
+     * 0x081cef64 forwarding all four arguments; restore it. */
+    return ext_081cef64(r0, r1, r2, r3);
 }

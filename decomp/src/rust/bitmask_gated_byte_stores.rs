@@ -14,8 +14,9 @@
 //! argument each gate one store of the first argument's
 //! low byte into the block at 0x14209F80, at offsets
 //! 72, 120, 168 and 216 (the render's sh_lsl sign tests
-//! are the plain bit tests the rewrite states);
-//! returns 0x21.
+//! are the plain bit tests the rewrite states); then
+//! (OC Phase 1, NX R1 F2) the unconditional tail call
+//! to 0x081d9428 supplies the return value.
 
 #![no_std]
 
@@ -25,6 +26,12 @@ mod shared;
 use shared::write_byte;
 
 const BLOCK: u32 = 0x14209F80;
+
+// OC Phase 1 (NX R1 F2): stock ends in an unconditional
+// tail branch to 0x081d9428 with (0x21, 0, a0 | (a1 << 16), 0).
+extern "C" {
+    fn ext_081d9428(_: u32, _: u32, _: u32, _: u32) -> u32;
+}
 
 #[no_mangle]
 pub extern "C" fn bitmask_gated_byte_stores(a0: u32, a1: u32, _a2: u32, _a3: u32) -> u32 {
@@ -40,5 +47,5 @@ pub extern "C" fn bitmask_gated_byte_stores(a0: u32, a1: u32, _a2: u32, _a3: u32
     if (a1 & 8) != 0 {
         write_byte(BLOCK + 216, a0 as u8);
     }
-    0x21
+    unsafe { ext_081d9428(0x21, 0, a0 | (a1 << 16), 0) }
 }

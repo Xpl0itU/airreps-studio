@@ -26,19 +26,33 @@
 // the address in its name.
 extern "C" {
     fn ext_081e2974(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08267e20(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
 pub extern "C" fn fn_081e4da8(a0: u32, a1: u32, a2: u32, _a3: u32) -> u32 {
     let d = a0 - 8;
     let v = a0 & 0xFF;
-    let (ret, tag) = if d > 1 {
-        (unsafe { ext_081e2974(v, 0x0831181A, a1, a2) }, 0x0601A243u32)
+    // OC Phase 1 (NX R1 F9): the success path tail-calls
+    // the error handler 0x08267e20 with (tag + 0x40, tag,
+    // line, r3 as set before the call).
+    let (ret, tag, line, r3pre) = if d > 1 {
+        (
+            unsafe { ext_081e2974(v, 0x0831181A, a1, a2) },
+            0x0601A243u32,
+            0x3DDu32,
+            a2,
+        )
     } else {
-        (unsafe { ext_081e2974(v, 0x0831181A, a1, 0) }, 0x0601A201u32)
+        (
+            unsafe { ext_081e2974(v, 0x0831181A, a1, 0) },
+            0x0601A201u32,
+            0x3D8u32,
+            0u32,
+        )
     };
     if ret == 0 {
         return 0;
     }
-    tag + 0x40
+    unsafe { ext_08267e20(tag + 0x40, tag, line, r3pre) }
 }

@@ -57,7 +57,13 @@ pub extern "C" fn fn_08222f38(a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
         let head = read_word(HEAD2_CELL);
         let u = unsafe { ext_08309ea0(a0, 0x00000004, idx as u32, HEAD2_CELL) };
         unsafe { ext_08309850(head, 0x00000001, u, 0) };
-        return read_sbyte_wide(node);
+        // OC Phase 1 (NX R1 F23): stock loads ip from the
+        // word at node + 0x24 and ends in bx ip with
+        // (sign-extended type byte, 1, 0x81, 0).
+        let fp_addr = read_word(node + 0x24);
+        let fp: extern "C" fn(u32, u32, u32, u32) -> u32 =
+            unsafe { core::mem::transmute(fp_addr) };
+        return fp(read_sbyte_wide(node), 0x00000001, 0x00000081, 0);
     }
     a0
 }
