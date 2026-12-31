@@ -93,10 +93,14 @@ SPAN_OVERRIDES = {
 # with the REAL image bytes, so literal pools and in-flash data
 # resolve exactly; the plausible RAM windows are pre-mapped with
 # pages seeded deterministically by (page, case). Execution that
-# leaves the function's own span — a BL/BLX/BX to a callee, veneer
-# or shared tail — is skipped by a code hook (PC := LR), which
-# abstracts every callee identically for original and candidate:
-# registers unchanged, no side effects. (The first iteration's
+# leaves the function's own span via a CALL (BL/BLX) is skipped
+# by a code hook (PC := LR), which abstracts the callee
+# identically for original and candidate: registers unchanged,
+# no side effects. A NON-call exit — a tail branch or a
+# fallthrough span exit — is NOT abstracted: the target body
+# executes from the image (Task OS, mirroring the Rust
+# runner's Task OC phase 0 repair; the old abstract-everything
+# rule was NX §1.1's convicted blind spot). (The first iteration's
 # demand-mapped reads were abandoned: Unicorn 2.1.4's
 # UC_HOOK_MEM_INVALID retry does not honour read faults even when
 # the hook maps the page — verified directly — while fetch faults
@@ -288,8 +292,30 @@ def _run_vma(code: bytes, addr: int, regs_in, scratch_in: bytes, case: int,
             return
         if VMA_SENTINEL <= address < VMA_SENTINEL + PAGE:
             return
-        # execution left the function body: abstract the callee —
-        # resume at the return address with registers unchanged.
+        # Task OS: classify the out-of-span arrival by the last
+        # executed instruction (the tracker notes every executed
+        # instruction, tail-body ones included, exactly as the
+        # repaired Rust runner's prev). A NON-call arrival — an
+        # exit tail branch (b.w / b / bx reg) or a fallthrough
+        # span exit — EXECUTES the target body from the image:
+        # the full stock image is mapped with the candidate span
+        # overlaid, so the callee's stock bytes are present in
+        # both legs (Task OC phase 0's rule, mirrored from
+        # runner.rs; NX §1.1 convicted the old abstraction of
+        # every arrival). Nested arrivals classify the same
+        # way: a call from inside a tail body still abstracts
+        # (and its PC := LR returns into that body), a nested
+        # tail branch keeps executing. No note on a call
+        # arrival: prev must keep naming the call instruction,
+        # whose target is not the return address, so the next
+        # visit executes normally.
+        if not _arrival.is_call_arrival(uc, address):
+            _arrival.note(address)
+            prev[0] = address
+            return
+        # execution left the function body via a call: abstract
+        # the callee — resume at the return address with
+        # registers unchanged.
         # Task DZ: an opt-in call_model (default None — the pure
         # abstraction above) may give a modelled callee a return
         # value and memory side effects, with verify_dn.dn_run's
