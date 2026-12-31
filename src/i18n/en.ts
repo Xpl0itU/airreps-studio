@@ -16,6 +16,16 @@ import { SOUNDS_EN } from "./parts/sounds.en";
 
 /** English is the source of every text and the fallback for a missing translation. */
 export const EN = {
+  // AACP caps discipline (PA-10) — flag labels for the .CUSTOM options
+  "aacpCaps.caseToneEnable": "Case tone",
+  "aacpCaps.caseToneEnable.description":
+    "Advertise the in-case tone switch (control 0x31), which the earbuds service today.",
+  "aacpCaps.caseToneVolume": "Case tone volume",
+  "aacpCaps.caseToneVolume.description":
+    "Advertise the in-case tone volume (control 0x40), which the earbuds service today.",
+  "aacpCaps.trimToServiced": "Advertise only serviced features",
+  "aacpCaps.trimToServiced.description":
+    "Trim the advertised feature list to what the earbuds actually service. Off by default: the stock list is advertised unchanged.",
   // Common / shared
   "common.left": "Left",
   "common.right": "Right",

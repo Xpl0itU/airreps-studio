@@ -16,6 +16,16 @@ import { SOUNDS_ZH } from "./parts/sounds.zh";
 import type { MessageKey } from "./en";
 
 export const ZH: Record<MessageKey, string> = {
+  // AACP caps discipline (PA-10)
+  "aacpCaps.caseToneEnable": "充电盒提示音",
+  "aacpCaps.caseToneEnable.description":
+    "公布耳机当前确实支持的盒内提示音开关（控制项 0x31）。",
+  "aacpCaps.caseToneVolume": "充电盒提示音音量",
+  "aacpCaps.caseToneVolume.description":
+    "公布耳机当前确实支持的盒内提示音音量（控制项 0x40）。",
+  "aacpCaps.trimToServiced": "只公布实际支持的功能",
+  "aacpCaps.trimToServiced.description":
+    "将公布的功能列表裁剪为耳机实际支持的项目。默认关闭：保持原始列表不变。",
   // Common / shared
   "common.left": "左耳",
   "common.right": "右耳",
