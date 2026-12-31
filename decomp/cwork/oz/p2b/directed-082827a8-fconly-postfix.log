@@ -1,0 +1,14 @@
+stub @0x081fc2e4 slot 0x04006040:
+  0x081fc2e4: ldr.w ip, [pc, #8]
+  0x081fc2e8: stm.w ip!, {r0, r1, r2, r3}
+  0x081fc2ec: bx lr
+  0x081fc2ee: nop 
+stub @0x081fc7fc slot 0x04006000:
+  0x081fc7fc: ldr.w ip, [pc, #8]
+  0x081fc800: stm.w ip!, {r0, r1, r2, r3}
+  0x081fc804: bx lr
+  0x081fc806: nop 
+record: {"size": 90, "build": "gcc13@-Os", "rs_symbol": "checked_end_pointer__082827a8", "rs_src": "src/rust/checked_end_pointer__082827a8.rs", "c_src": "src/app/0828/app_fn_082827a8.c"}
+{"case": "limit<=sum, sum>=limit: both calls fire", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+{"case": "limit>sum: neither conditional call fires, tail still fires", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+SUMMARY 082827a8: cases 2  C pass 2  RS pass 2

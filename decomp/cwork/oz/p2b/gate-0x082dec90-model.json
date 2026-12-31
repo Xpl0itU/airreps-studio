@@ -1,0 +1,29 @@
+[
+ {
+  "address": "0x082dec90",
+  "corpora": {
+   "a": {
+    "cases": 29,
+    "comparable": 29,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 63,
+    "comparable": 55,
+    "divergent": 0,
+    "joint_fail": 0
+   }
+  },
+  "record": {
+   "size": 40,
+   "build": "gcc13@-Os",
+   "c_src": "src/app/082d/app_fn_082dec90.c",
+   "rs_src": "src/rust/copy_halfwords_to_indexed_slot__082dec90.rs",
+   "rs_symbol": "copy_halfwords_to_indexed_slot__082dec90"
+  },
+  "comparable_total": 84,
+  "verdict": "IDENTICAL",
+  "secs": 76.2
+ }
+]

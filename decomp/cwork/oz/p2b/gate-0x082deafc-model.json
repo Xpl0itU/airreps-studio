@@ -1,0 +1,29 @@
+[
+ {
+  "address": "0x082deafc",
+  "corpora": {
+   "a": {
+    "cases": 29,
+    "comparable": 29,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 63,
+    "comparable": 55,
+    "divergent": 0,
+    "joint_fail": 0
+   }
+  },
+  "record": {
+   "size": 42,
+   "build": "gcc13@-Os",
+   "c_src": "src/app/082d/app_fn_082deafc.c",
+   "rs_src": "src/rust/fn_082deafc.rs",
+   "rs_symbol": "fn_082deafc"
+  },
+  "comparable_total": 84,
+  "verdict": "IDENTICAL",
+  "secs": 68.1
+ }
+]

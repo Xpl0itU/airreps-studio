@@ -1,0 +1,29 @@
+[
+ {
+  "address": "0x0833b188",
+  "corpora": {
+   "a": {
+    "cases": 35,
+    "comparable": 35,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 62,
+    "comparable": 62,
+    "divergent": 0,
+    "joint_fail": 0
+   }
+  },
+  "record": {
+   "size": 48,
+   "build": "gcc13@-Os",
+   "c_src": "src/app/0833/app_fn_0833b188.c",
+   "rs_src": "src/rust/fn_0833b188.rs",
+   "rs_symbol": "fn_0833b188"
+  },
+  "comparable_total": 97,
+  "verdict": "IDENTICAL",
+  "secs": 102.3
+ }
+]
