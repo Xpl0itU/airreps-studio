@@ -42,3 +42,10 @@ this branch with named entry points for OV to adopt.
 
 Scratch: ~/workspace/airreps/oy-scratch/{a,b,c,d}/.
 Integration + RESULTS-OY.md by the coordinator after shards land.
+
+## Closing state (2026-12-31)
+
+All four shards landed; RESULTS-OY.md is the integrated report.
+Tooling + shard reports + sample/coverage data committed under
+decomp/cwork/oy/. Raw artefacts stay in ~/workspace/airreps/oy-scratch/.
+No ledger change; proposals in RESULTS-OY.md §6 only.

@@ -1,0 +1,52 @@
+address,stratum,size,tail_exits,twin_source,route,comparable,fails,class,detail
+0x0821283c,placed,48,1,git-history:src/app/0821/app_fn_0821283c.c,fn_diff a+b (C+RS legs),233,59,confirmed-defect,divergent=59 joint_fail=0
+0x0825644c,placed,52,2,git-history:src/app/0825/app_fn_0825644c.c,fn_diff a+b (C+RS legs),232,232,confirmed-defect,divergent=232 joint_fail=0
+0x082b3e56,placed,60,1,git-history:src/app/082b/app_fn_082b3e56.c,fn_diff a+b (C+RS legs),82,82,confirmed-defect,divergent=82 joint_fail=0
+0x082d49f8,placed,56,1,git-history:src/app/082d/app_fn_082d49f8.c,fn_diff a+b (C+RS legs),82,82,confirmed-defect,divergent=82 joint_fail=0
+0x08360898,random:high 0830+:l>64,110,1,src/app/0836/app_fn_08360898.c,fn_diff corpus-a C leg only (no Rust port),29,29,confirmed-defect,all-zero:fail:r0 differs; all-one:fail:r0 differs; count2:fail:r0 differs
+0x0835faec,random:high 0830+:l>64,136,1,src/app/0835/app_fn_0835faec.c,fn_diff corpus-a C leg only (no Rust port),28,28,confirmed-defect,all-zero:fail:r0 differs; all-one:fail:r0 differs; count2:fail:r0 differs
+0x0835b218,random:high 0830+:m17-64,24,1,src/app/0835/app_fn_0835b218.c,fn_diff corpus-a C leg only (no Rust port),35,35,confirmed-defect,all-zero:fail:r0 differs; all-one:fail:r0 differs; count2:fail:r0 differs
+0x083507ac,random:high 0830+:m17-64,26,1,src/app/0835/app_fn_083507ac.c,fn_diff corpus-a C leg only (no Rust port),0,0,untestable,0 comparable formed cases (all skip/error under formed state)
+0x083666a8,random:high 0830+:s<=16,10,1,src/app/0836/app_fn_083666a8.c,fn_diff corpus-a C leg only (no Rust port),2,1,confirmed-defect,arg0=0x8:fail:r4 differs
+0x083401f0,random:high 0830+:s<=16,10,1,src/app/0834/app_fn_083401f0.c,fn_diff corpus-a C leg only (no Rust port),103,103,confirmed-defect,all-zero:fail:r0 differs; all-one:fail:r0 differs; count2:fail:r0 differs
+0x08309d20,random:high 0830+:s<=16,10,1,src/app/0830/app_fn_08309d20.c,fn_diff corpus-a C leg only (no Rust port),1,1,confirmed-defect,arg1=0x0:fail:r5 differs
+0x08366968,random:high 0830+:s<=16,10,1,src/app/0836/app_fn_08366968.c,fn_diff corpus-a C leg only (no Rust port),103,102,confirmed-defect,all-zero:fail:r0 differs; all-one:fail:r0 differs; count2:fail:r0 differs
+0x08309160,random:high 0830+:s<=16,10,1,src/app/0830/app_fn_08309160.c,fn_diff corpus-a C leg only (no Rust port),2,1,confirmed-defect,arg3=0x3:fail:r0 differs
+0x083663f8,random:high 0830+:s<=16,10,1,src/app/0836/app_fn_083663f8.c,fn_diff corpus-a C leg only (no Rust port),103,0,rendered-clean,
+0x08366998,random:high 0830+:s<=16,10,1,src/app/0836/app_fn_08366998.c,fn_diff corpus-a C leg only (no Rust port),103,103,confirmed-defect,all-zero:fail:r0 differs; all-one:fail:r0 differs; count2:fail:r0 differs
+0x0834ab06,random:high 0830+:s<=16,14,1,src/app/0834/app_fn_0834ab06.c,fn_diff corpus-a C leg only (no Rust port),35,34,confirmed-defect,all-zero:fail:r0 differs; all-one:fail:r0 differs; count2:fail:r0 differs
+0x08345bec,random:high 0830+:s<=16,4,1,src/app/0834/app_fn_08345bec.c,fn_diff corpus-a C leg only (no Rust port),2,2,confirmed-defect,count4@300k:fail:r6 differs; arg2=0x0@300k:fail:memory writes differ (['win_00000000'])
+0x083094f0,random:high 0830+:s<=16,10,1,src/app/0830/app_fn_083094f0.c,fn_diff corpus-a C leg only (no Rust port),3,3,confirmed-defect,arg0=0x3:fail:r0 differs; arg0=0x5:fail:r0 differs; arg1=0x5:fail:memory writes differ (['win_00000000'])
+0x08308d00,random:high 0830+:s<=16,10,1,src/app/0830/app_fn_08308d00.c,fn_diff corpus-a C leg only (no Rust port),1,0,rendered-clean,
+0x0833fdb0,random:high 0830+:s<=16,10,1,src/app/0833/app_fn_0833fdb0.c,fn_diff corpus-a C leg only (no Rust port),103,103,confirmed-defect,all-zero:fail:r0 differs; all-one:fail:r0 differs; count2:fail:r0 differs
+0x081d2030,random:low 081c-0827:l>64,82,1,src/app/081d/app_fn_081d2030.c,fn_diff corpus-a C leg only (no Rust port),3,3,confirmed-defect,arg0=0x4003971:fail:memory writes differ (['win_00000000']); arg1=0x830:fail:r4 differs; arg3=0x830e5cd:fail:r0 differs
+0x0824e2d8,random:low 081c-0827:l>64,104,1,src/app/0824/app_fn_0824e2d8.c,fn_diff corpus-a C leg only (no Rust port),103,103,confirmed-defect,all-zero:fail:r0 differs; all-one:fail:r0 differs; count2:fail:r0 differs
+0x081f4164,random:low 081c-0827:l>64,80,2,src/app/081f/app_fn_081f4164.c,fn_diff corpus-a C leg only (no Rust port),96,1,confirmed-defect,"joint@081f4198:fld0:1=0x5a,fld0:4=0x1680:fail:r0 differs"
+0x0820df48,random:low 081c-0827:l>64,140,4,src/app/0820/app_fn_0820df48.c,fn_diff corpus-a C leg only (no Rust port),37,1,confirmed-defect,joint@0820df80:arg0=0x38000000:fail:r0 differs
+0x082331e6,random:low 081c-0827:m17-64,54,1,src/app/0823/app_fn_082331e6.c,fn_diff corpus-a C leg only (no Rust port),0,0,untestable,0 comparable formed cases (all skip/error under formed state)
+0x081dea0c,random:low 081c-0827:m17-64,32,1,src/app/081d/app_fn_081dea0c.c,fn_diff corpus-a C leg only (no Rust port),20,20,confirmed-defect,all-zero:fail:r0 differs; count2:fail:r0 differs; string:fail:r0 differs
+0x08221b10,random:low 081c-0827:m17-64,42,1,src/app/0822/app_fn_08221b10.c,fn_diff corpus-a C leg only (no Rust port),5,3,confirmed-defect,arg0=0x2:fail:r0 differs; arg1=0x1:fail:r4 differs; arg3=0x3:fail:r6 differs
+0x0823dd00,random:low 081c-0827:m17-64,42,2,src/app/0823/app_fn_0823dd00.c,fn_diff corpus-a C leg only (no Rust port),98,98,confirmed-defect,count2:nonreturn:fault: Invalid instruction (UC_ERR_INSN_INVALID); string:nonreturn:fault: Invalid instruction (UC_ERR_INSN_INVALID); arg0=0x0:nonreturn:fault: Invalid instruction (UC_ERR_INSN_INVALID)
+0x081fde54,random:low 081c-0827:m17-64,24,1,src/app/081f/app_fn_081fde54.c,fn_diff corpus-a C leg only (no Rust port),103,101,confirmed-defect,all-zero:fail:r0 differs; all-one:fail:r0 differs; count2:fail:r0 differs
+0x081fa24c,random:low 081c-0827:m17-64,64,1,src/app/081f/app_fn_081fa24c.c,fn_diff corpus-a C leg only (no Rust port),2,0,rendered-clean,
+0x081de27c,random:low 081c-0827:s<=16,8,1,src/app/081d/app_fn_081de27c.c,fn_diff corpus-a C leg only (no Rust port),35,35,confirmed-defect,all-zero:fail:r0 differs; all-one:fail:r0 differs; count2:fail:r0 differs
+0x08233ce8,random:low 081c-0827:s<=16,16,1,src/app/0823/app_fn_08233ce8.c,fn_diff corpus-a C leg only (no Rust port),35,7,confirmed-defect,arg1=0x0:fail:r0 differs; arg1=0x1:fail:r0 differs; arg1=0x2:fail:r0 differs
+0x0825f71a,random:low 081c-0827:s<=16,8,1,src/app/0825/app_fn_0825f71a.c,fn_diff corpus-a C leg only (no Rust port),15,15,confirmed-defect,all-zero:fail:r0 differs; all-one:fail:r0 differs; count8:fail:r0 differs
+0x08236452,random:low 081c-0827:s<=16,4,1,src/app/0823/app_fn_08236452.c,fn_diff corpus-a C leg only (no Rust port),0,0,untestable,0 comparable formed cases (all skip/error under formed state)
+0x082357ec,random:low 081c-0827:s<=16,4,1,src/app/0823/app_fn_082357ec.c,fn_diff corpus-a C leg only (no Rust port),35,35,confirmed-defect,all-zero:fail:r0 differs; all-one:fail:r0 differs; count2:fail:r0 differs
+0x0826239e,random:low 081c-0827:s<=16,10,1,src/app/0826/app_fn_0826239e.c,fn_diff corpus-a C leg only (no Rust port),35,35,confirmed-defect,all-zero:fail:r0 differs; all-one:fail:r0 differs; count2:fail:r0 differs
+0x082b66b4,random:mid 0828-082f:l>64,66,1,src/app/082b/app_fn_082b66b4.c,fn_diff corpus-a C leg only (no Rust port),15,15,confirmed-defect,all-zero:fail:r0 differs; all-one:fail:r0 differs; count2:fail:r0 differs
+0x082e296c,random:mid 0828-082f:l>64,98,1,src/app/082e/app_fn_082e296c.c,fn_diff corpus-a C leg only (no Rust port),1,1,confirmed-defect,arg3=0x1:fail:r5 differs
+0x082f91f0,random:mid 0828-082f:m17-64,34,1,src/app/082f/app_fn_082f91f0.c,fn_diff corpus-a C leg only (no Rust port),2,1,confirmed-defect,steer-gscalar0x142472d8=1:fail:r5 differs
+0x082d0e84,random:mid 0828-082f:m17-64,30,1,src/app/082d/app_fn_082d0e84.c,fn_diff corpus-a C leg only (no Rust port),35,33,confirmed-defect,all-zero:fail:r0 differs; all-one:fail:r0 differs; count2:fail:r0 differs
+0x082e6408,random:mid 0828-082f:m17-64,30,1,src/app/082e/app_fn_082e6408.c,fn_diff corpus-a C leg only (no Rust port),35,35,confirmed-defect,all-zero:fail:r0 differs; all-one:fail:r0 differs; count2:fail:r0 differs
+0x082a005a,random:mid 0828-082f:s<=16,4,1,src/app/082a/app_fn_082a005a.c,fn_diff corpus-a C leg only (no Rust port),35,34,confirmed-defect,all-zero:fail:r0 differs; all-one:fail:r0 differs; count2:fail:r0 differs
+0x08296bb0,random:mid 0828-082f:s<=16,8,1,src/app/0829/app_fn_08296bb0.c,fn_diff corpus-a C leg only (no Rust port),103,103,confirmed-defect,all-zero:fail:r0 differs; all-one:fail:r0 differs; count2:fail:r0 differs
+0x0833ffc0,unknown-class,10,1,src/app/0833/app_fn_0833ffc0.c,fn_diff corpus-a C leg only (no Rust port),103,102,confirmed-defect,all-zero:fail:r0 differs; all-one:fail:r0 differs; count2:fail:r0 differs
+0x0820e4b2,unknown-class,4,1,src/app/0820/app_fn_0820e4b2.c,fn_diff corpus-a C leg only (no Rust port),35,0,rendered-clean,
+0x081fd7cc,unknown-class,34,1,cwork/fv/cand/sim/fn_081fd7cc__081fd7cc.c,fn_diff corpus-a C leg only (no Rust port),0,0,untestable,no C source
+0x08283798,unknown-class,4,1,src/app/0828/app_fn_08283798.c,fn_diff corpus-a C leg only (no Rust port),5,0,rendered-clean,
+0x08201140,unknown-class,42,1,src/app/0820/app_fn_08201140.c,fn_diff corpus-a C leg only (no Rust port),89,0,rendered-clean,
+0x08308b50,unknown-class,6,1,src/app/0830/app_fn_08308b50.c,fn_diff corpus-a C leg only (no Rust port),35,0,rendered-clean,
+0x08202f64,unknown-class,94,2,src/app/0820/app_fn_08202f64.c,fn_diff corpus-a C leg only (no Rust port),104,1,confirmed-defect,joint@08202f8e:arg0=0xf8210002:fail:r4 differs
+0x081cd7ec,unknown-class,4,1,src/app/081c/app_fn_081cd7ec.c,fn_diff a+b (C+RS legs),97,97,confirmed-defect,divergent=0 joint_fail=97
