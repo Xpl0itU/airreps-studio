@@ -16,7 +16,14 @@
 
 #![no_std]
 
+extern "C" {
+    fn ext_14201e24(_: u32, _: u32, _: u32, _: u32) -> u32;
+}
+
 #[no_mangle]
-pub extern "C" fn fn_08309870(a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
-    a0
+pub extern "C" fn fn_08309870(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
+    // Task OY-B: faithful form — transfer all four arguments to
+    // the RAM-resident ccni_send at 0x14201E24 and return its
+    // result, as the stock veneer does.
+    unsafe { ext_14201e24(a0, a1, a2, a3) }
 }

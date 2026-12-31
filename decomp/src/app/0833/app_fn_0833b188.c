@@ -15,11 +15,16 @@
 #include <stdint.h>
 #include <stddef.h>
 
-uint32_t ext_0833a40c(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_0833a40c(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_0833a504(uint32_t, uint32_t, uint32_t, uint32_t);
-uint32_t fn_0833b188(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t ext_0833fef0(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t fn_0833b188(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
+                     uint32_t a4)
 {
     uint32_t v1 = ext_0833a504(a0, a1, a2, a3);
-    ext_0833a40c(a0, a1, a2, a3);
-    return v1;
+    /* Task OY-B: re-applied OC P1D fix (was reverted) — stock
+       forwards its incoming arg5 halfword to 0x0833a40c, then
+       tail-calls thunk 0x0833fef0 with v1. */
+    ext_0833a40c(a0, a1, a2, a3, (uint16_t)a4);
+    return ext_0833fef0(v1, a1, a2, a3);
 }
