@@ -5485,10 +5485,10 @@
  "0x081d014c": {
   "address": 136118604,
   "c_conversion": {
-   "by": "Task NC2-A",
-   "date": "2026-12-29",
+   "by": "Task PC",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 52 B -> Rust candidate .text 26 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081d014c; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 97 comparable",
+   "proof": "PROMOTE C-semantic: standing restated under Task PC integration of the Task OC fix as re-validated by Task PC Phase 2 (RESULTS-PC-P23) on the landed tree: the fixed sources were landed on main by Task PC Phase 1 (RESULTS-PC-P1) and re-gated there through the repaired fn_diff source resolution on the production Blood ae2run daemon (OS-adopted OJ pin), corpora a+b, triple-source reading (C twin and Rust port each adjudicated against stock). Verdict RE-VALIDATED: formed-model fn_diff IDENTICAL, comparable a 35 / b 62 (97 total), 0 divergent, 0 joint_fail \u2014 OY's tally reproduced exactly. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/fn_081d014c.rs"
   },
   "caller_count": 0,
@@ -17920,10 +17920,10 @@
  "0x081df6e0": {
   "address": 136181472,
   "c_conversion": {
-   "by": "Task IR8",
-   "date": "2026-12-28",
+   "by": "Task PC",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR8 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 104 comparable, 0 failures, blocks 4/4, C candidate .text 40 B -> Rust candidate .text 50 B; port holds the standing exactly (baseline 104 comparable, 0 failures, blocks 4/4); entry symbol range_check_or_report__081df6e0; source is the Rust port of the IJ2 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task PC Phase 3 (RESULTS-PC-P23 Job 2): the Task OC tail-call fix (OC-P1A transcription, NX R1 F7 \u2014 in-range exit tail-calls 0x081df604; out-of-range exit tail-calls handler 0x08267e20 after the 0x08309e10 report call) was applied to the C twin (restored at its standing path from git history, IJ2 text) with the Rust port mirrored, gated under the formed model on the production Blood ae2run daemon (OS-adopted OJ pin), and landed on main as commit b7005c4bc. Formed-model fn_diff corpora a+b IDENTICAL: comparable a 104 / b 130 (234 total), 0 divergent, 0 joint_fail. Standing twins were convicted 233/233 by OY (\u00a71) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/range_check_or_report__081df6e0.rs"
   },
   "caller_count": 1,
@@ -82511,10 +82511,10 @@
  "0x0823ca1c": {
   "address": 136563228,
   "c_conversion": {
-   "by": "Task IV3",
-   "date": "2026-12-28",
+   "by": "Task PC",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV3 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 104 comparable, 0 failures, blocks 3/3, 100 B; variant C-semantic, 104 comparable, 0 failures, blocks 3/3, 100 B); unsafe blocks 1 -> 5, unsafe lines 11 -> 5; source is the Task IV3 v2 rewrite of the standing Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task PC integration of the Task OC fix as re-validated by Task PC Phase 2 (RESULTS-PC-P23) on the landed tree: the fixed sources were landed on main by Task PC Phase 1 (RESULTS-PC-P1) and re-gated there through the repaired fn_diff source resolution on the production Blood ae2run daemon (OS-adopted OJ pin), corpora a+b, triple-source reading (C twin and Rust port each adjudicated against stock). Verdict RE-VALIDATED: RAM-model fn_diff IDENTICAL, comparable a 104 / b 130 (234 total), 0 divergent, 0 joint_fail \u2014 OY's tally reproduced exactly. Gate-invisibility note (Phase 1): the gate cannot distinguish the OC fix from standing on these corpora (the log callee's observable result equals the twin's constant); the fix passes identically. This row describes the fixed sources.",
    "source": "src/rust/register_four_handlers__0823ca1c.rs"
   },
   "caller_count": 1,
@@ -82702,12 +82702,11 @@
  "0x0823cce8": {
   "address": 136563944,
   "c_conversion": {
-   "by": "Task MT-B",
-   "date": "2026-12-29",
+   "by": "Task PC",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task MT-B (Programme MT Stage 1, batch 1: recipe re-gate of the contained-entry records whose z audited span fits their gap) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Oz; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=z with the LLVM machine outliner disabled (-enable-machine-outliner=never, Task MT-C), target-cpu=cortex-m4): recipe re-gate only, the standing port's source is unchanged; per-record config gcc13@-Os (opt-level=s) -> gcc13@-Oz (opt-level=z); the port holds its standing exactly under the relaxed keep rule (baseline gate at gcc13@-Os C-semantic 114/0 8/8; candidate gate at gcc13@-Oz C-semantic 114/0 8/8); cand_text 168 -> 152 B, fits G'=156 to the first contained census entry 0x0823cd84; PLACED in the Task MT-B verification ON build; source is the standing Rust port, unchanged",
-   "source": "src/rust/fn_0823cce8.rs",
-   "probe_semantic_build": "gcc13@-Oz"
+   "proof": "PROMOTE C-semantic: standing restated under Task PC Phase 2 re-validation (RESULTS-PC-P23) on the landed tree. No OC fix exists for this record (Task OC pulled it unedited) and Task PC Phase 1 landed nothing for it; this row describes the standing sources, resolved via the git-history/cache route (no in-tree C twin exists). RAM-model fn_diff IDENTICAL on 237 comparable (corpus a 107 comparable of 115 cases, corpus b 130), 0 divergent, joint_fail 1 (corpus a) \u2014 exactly OY's tally including the 1 joint-fail. Named residue: its three F21 flash-tail transcriptions remain gate-invisible (OY \u00a72), not cleared by this run.",
+   "source": "src/rust/fn_0823cce8.rs"
   },
   "caller_count": 0,
   "calls": [
@@ -106857,10 +106856,10 @@
  "0x0825d514": {
   "address": 136697108,
   "c_conversion": {
-   "by": "Task NC2-A",
-   "date": "2026-12-29",
+   "by": "Task PC",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task NC2-A Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, C candidate .text 52 B -> Rust candidate .text 26 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1); entry symbol fn_0825d514; source is the Rust port of the C source of record; LZ differential (fn_diff_test.py) IDENTICAL, 233 comparable",
+   "proof": "PROMOTE C-semantic: standing restated under Task PC integration of the Task OC fix as re-validated by Task PC Phase 2 (RESULTS-PC-P23) on the landed tree: the fixed sources were landed on main by Task PC Phase 1 (RESULTS-PC-P1) and re-gated there through the repaired fn_diff source resolution on the production Blood ae2run daemon (OS-adopted OJ pin), corpora a+b, triple-source reading (C twin and Rust port each adjudicated against stock). Verdict RE-VALIDATED: RAM-model fn_diff IDENTICAL, comparable a 103 / b 130 (233 total), 0 divergent, 0 joint_fail \u2014 OY's tally reproduced exactly. Gate-invisibility note (Phase 1): the gate cannot distinguish the OC fix from standing on these corpora; the fix passes identically. This row describes the fixed sources.",
    "source": "src/rust/fn_0825d514.rs"
   },
   "caller_count": 1,
@@ -132823,10 +132822,10 @@
  "0x082827a8": {
   "address": 136849320,
   "c_conversion": {
-   "by": "Task IV",
-   "date": "2026-12-28",
+   "by": "Task PC",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IV Rust quality refactor (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): refactored port holds the current port's freshly measured standing exactly (baseline C-semantic, 79 comparable, 0 failures, blocks 5/5, 92 B; variant C-semantic, 79 comparable, 0 failures, blocks 5/5, 92 B); unsafe blocks 1 -> 1 (finer scoping; lines inside unsafe fall \u2014 see RESULTS-IV); entry renamed fn_082827a8 -> checked_end_pointer__082827a8 per the IS/IS2 name decision; source is the Task IV refactor of the IR3 Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task PC integration of the Task OC fix as re-validated by Task PC Phase 2 (RESULTS-PC-P23) on the landed tree: the fixed sources were landed on main by Task PC Phase 1 (RESULTS-PC-P1) and re-gated there through the repaired fn_diff source resolution on the production Blood ae2run daemon (OS-adopted OJ pin), corpora a+b, triple-source reading (C twin and Rust port each adjudicated against stock). Verdict RE-VALIDATED-WITH-RESIDUE: RAM-model fn_diff IDENTICAL on the comparable set, comparable a 7 / b 13 (20 of 215 cases), 0 divergent, 0 joint_fail, where the standing twins joint-fail 18/20. Named residue: seeded data word feeding the memcpy length, not RAM code. This row describes the fixed sources.",
    "source": "src/rust/checked_end_pointer__082827a8.rs"
   },
   "caller_count": 1,
@@ -146620,10 +146619,10 @@
  "0x08294340": {
   "address": 136921920,
   "c_conversion": {
-   "by": "Task IR7",
-   "date": "2026-12-28",
+   "by": "Task PC",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR7 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 79 comparable, 0 failures, blocks 1/1, C candidate .text 60 B -> Rust candidate .text 68 B; port holds the standing exactly (baseline 79 comparable, 0 failures, blocks 1/1); entry symbol fn_08294340; source is the Rust port of the IJ readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task PC integration of the Task OC fix as re-validated by Task PC Phase 2 (RESULTS-PC-P23) on the landed tree: the fixed sources were landed on main by Task PC Phase 1 (RESULTS-PC-P1) and re-gated there through the repaired fn_diff source resolution on the production Blood ae2run daemon (OS-adopted OJ pin), corpora a+b, triple-source reading (C twin and Rust port each adjudicated against stock). Verdict RE-VALIDATED: RAM-model fn_diff IDENTICAL, comparable a 79 / b 126 (205 total), 0 divergent, 0 joint_fail \u2014 OY's tally reproduced exactly. This row describes the fixed sources.",
    "source": "src/rust/fn_08294340.rs"
   },
   "caller_count": 1,
@@ -168238,10 +168237,10 @@
  "0x082aeb40": {
   "address": 137030464,
   "c_conversion": {
-   "by": "Task IR9",
-   "date": "2026-12-29",
+   "by": "Task PC",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 80 comparable, 0 failures, blocks 9/9, C candidate .text 28 B -> Rust candidate .text 36 B; port holds the standing exactly (baseline 80 comparable, 0 failures, blocks 9/9); entry symbol index_code_table_write; source is the Rust port of the IJ4 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task PC integration of the Task OC fix as re-validated by Task PC Phase 2 (RESULTS-PC-P23) on the landed tree: the fixed sources were landed on main by Task PC Phase 1 (RESULTS-PC-P1) and re-gated there through the repaired fn_diff source resolution on the production Blood ae2run daemon (OS-adopted OJ pin), corpora a+b, triple-source reading (C twin and Rust port each adjudicated against stock). Verdict RE-VALIDATED: formed-model fn_diff IDENTICAL, comparable a 80 / b 130 (210 total), 0 divergent, 0 joint_fail \u2014 OY's tally reproduced exactly, resolved via the repaired named-clean path to src/app/082a/index_code_table_write.c. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
    "source": "src/rust/index_code_table_write.rs"
   },
   "caller_count": 1,
@@ -193474,10 +193473,10 @@
  "0x082d901c": {
   "address": 137203740,
   "c_conversion": {
-   "by": "Task IR6",
-   "date": "2026-12-28",
+   "by": "Task PC",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 29 comparable, 0 failures, blocks 1/1, C candidate .text 36 B -> Rust candidate .text 46 B; port holds the standing exactly (baseline 29 comparable, 0 failures, blocks 1/1); entry symbol fn_082d901c; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task PC integration of the Task OC fix as re-validated by Task PC Phase 2 (RESULTS-PC-P23) on the landed tree: the fixed sources were landed on main by Task PC Phase 1 (RESULTS-PC-P1) and re-gated there through the repaired fn_diff source resolution on the production Blood ae2run daemon (OS-adopted OJ pin), corpora a+b, triple-source reading (C twin and Rust port each adjudicated against stock). Verdict RE-VALIDATED: RAM-model fn_diff IDENTICAL, comparable a 29 / b 63 (92 total), 0 divergent, 0 joint_fail \u2014 OY's tally reproduced exactly; standing twins were convicted. This row describes the fixed sources.",
    "source": "src/rust/fn_082d901c.rs"
   },
   "caller_count": 0,
@@ -195715,10 +195714,10 @@
  "0x082deafc": {
   "address": 137227004,
   "c_conversion": {
-   "by": "Task IR8",
-   "date": "2026-12-28",
+   "by": "Task PC",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR8 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 29 comparable, 0 failures, blocks 1/1, C candidate .text 44 B -> Rust candidate .text 42 B; port holds the standing exactly (baseline 29 comparable, 0 failures, blocks 1/1); entry symbol fn_082deafc; source is the Rust port of the IJ3 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task PC integration of the Task OC fix as re-validated by Task PC Phase 2 (RESULTS-PC-P23) on the landed tree: the fixed sources were landed on main by Task PC Phase 1 (RESULTS-PC-P1) and re-gated there through the repaired fn_diff source resolution on the production Blood ae2run daemon (OS-adopted OJ pin), corpora a+b, triple-source reading (C twin and Rust port each adjudicated against stock). Verdict RE-VALIDATED: RAM-model fn_diff IDENTICAL, comparable a 29 / b 55 (84 total), 0 divergent, 0 joint_fail \u2014 OY's tally reproduced exactly; standing twins were convicted. This row describes the fixed sources.",
    "source": "src/rust/fn_082deafc.rs"
   },
   "caller_count": 0,
@@ -195782,10 +195781,10 @@
  "0x082dec90": {
   "address": 137227408,
   "c_conversion": {
-   "by": "Task MS-G",
-   "date": "2026-12-29",
+   "by": "Task PC",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task MS-G (Programme MS Phase 1 follow-on: recovering the records the extended contained-entry guard newly refused) (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): size restatement: the two halfwords at slot +1676/+1678 are one word store of (first | second << 16) -- every byte is this function's to write and the store address is 4-aligned by construction (slot = index*0x1B4 + 0x04025B98 + 1676, all terms 0 mod 4); the two halfword reads are unchanged (46 -> 38 B, fits G'=44 to the first contained census entry; PLACED in the MS-G verification ON build); the edited port holds the current port's freshly measured standing (baseline C-semantic 29/0 1/1; variant C-semantic 29/0 1/1); cand_text 46 -> 38 B; source is the Task MS-G edit of the standing Rust port",
+   "proof": "PROMOTE C-semantic: standing restated under Task PC integration of the Task OC fix as re-validated by Task PC Phase 2 (RESULTS-PC-P23) on the landed tree: the fixed sources were landed on main by Task PC Phase 1 (RESULTS-PC-P1) and re-gated there through the repaired fn_diff source resolution on the production Blood ae2run daemon (OS-adopted OJ pin), corpora a+b, triple-source reading (C twin and Rust port each adjudicated against stock). Verdict RE-VALIDATED: RAM-model fn_diff IDENTICAL, comparable a 29 / b 55 (84 total), 0 divergent, 0 joint_fail \u2014 OY's tally reproduced exactly; standing twins were convicted. This row describes the fixed sources.",
    "source": "src/rust/copy_halfwords_to_indexed_slot__082dec90.rs"
   },
   "caller_count": 0,
@@ -212023,10 +212022,10 @@
  "0x08309870": {
   "address": 137402480,
   "c_conversion": {
-   "by": "Task NC2-C",
-   "date": "2026-12-29",
+   "by": "Task PC",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task NC2-C Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 34 B -> Rust candidate .text 6 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_08309870; source is the Rust port of the NC2C readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task PC integration of the Task OC fix as re-validated by Task PC Phase 2 (RESULTS-PC-P23) on the landed tree: the fixed sources were landed on main by Task PC Phase 1 (RESULTS-PC-P1) and re-gated there through the repaired fn_diff source resolution on the production Blood ae2run daemon (OS-adopted OJ pin), corpora a+b, triple-source reading (C twin and Rust port each adjudicated against stock). Verdict RE-VALIDATED: RAM-model fn_diff IDENTICAL, comparable a 35 / b 62 (97 total), 0 divergent, 0 joint_fail \u2014 OY's tally reproduced exactly. The faithful form was written by OY-B (C + Rust transfer all args to ext_14201e24 (ccni_send) and return its result). This row describes the fixed sources.",
    "source": "src/rust/fn_08309870.rs"
   },
   "caller_count": 2,
@@ -244372,10 +244371,10 @@
  "0x0833b188": {
   "address": 137605512,
   "c_conversion": {
-   "by": "Task IR9",
-   "date": "2026-12-29",
+   "by": "Task PC",
+   "date": "2026-12-31",
    "form": "C-semantic",
-   "proof": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 36 B -> Rust candidate .text 42 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_0833b188; source is the Rust port of the IJ2 readability rewrite",
+   "proof": "PROMOTE C-semantic: standing restated under Task PC integration of the Task OC fix as re-validated by Task PC Phase 2 (RESULTS-PC-P23) on the landed tree: the fixed sources were landed on main by Task PC Phase 1 (RESULTS-PC-P1) and re-gated there through the repaired fn_diff source resolution on the production Blood ae2run daemon (OS-adopted OJ pin), corpora a+b, triple-source reading (C twin and Rust port each adjudicated against stock). Verdict RE-VALIDATED: RAM-model fn_diff IDENTICAL, comparable a 35 / b 62 (97 total), 0 divergent, 0 joint_fail \u2014 OY's tally reproduced exactly. This row describes the fixed sources.",
    "source": "src/rust/fn_0833b188.rs"
   },
   "caller_count": 1,
