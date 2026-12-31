@@ -44,6 +44,11 @@ Branch `pg-pf3`, worktree `~/workspace/airreps/pg3-wt`. Worker under PG coordina
    tws leg, all-green path ok.
 4. Run vitest on flashGates + neighbouring fota/flash suites, full suite, tsc typecheck.
 
-## Status
-- Phase 0 (recon + this state): done, committing.
-- Phase 1 (code): pending. Phase 2 (tests+proof): pending. Phase 3 (RESULTS-PG-PF3.md): pending.
+## Status — DONE (2027-01-01)
+- Phase 0: dc76784. Phase 1 (code): 18431fc. Phase 2 (tests): 9ad32d7. Phase 3: RESULTS-PG-PF3.md.
+- Codes added: pending-version-conflict, offer-not-newer, charge-too-low, charge-unknown.
+  tws fallback now reuses pair-needs-partner. Floor default 50 (chosen Studio default).
+- Proof: targeted 6 files 239/239; full 3566 passed / 3 pre-existing failures (verified
+  identical on clean tree); tsc 192 errors all e2e/, identical baseline.
+- Open (not this shard): caller wiring in useTbFlasher.ts (outside boundary) — new legs
+  dormant in UI until a caller passes deviceVersion/pendingVersion/battery.
