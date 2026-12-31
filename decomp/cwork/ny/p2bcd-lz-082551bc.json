@@ -1,0 +1,35 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x082551bc",
+   "corpora": {
+    "a": {
+     "cases": 104,
+     "comparable": 104,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 54,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082551bc.c",
+    "rs_src": "src/rust/fn_082551bc.rs",
+    "rs_symbol": "fn_082551bc"
+   },
+   "comparable_total": 234,
+   "verdict": "IDENTICAL",
+   "secs": 7.2
+  }
+ ]
+}
