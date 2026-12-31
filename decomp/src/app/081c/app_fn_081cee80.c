@@ -17,6 +17,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
+uint32_t ext_081cee50(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t fn_081cee80(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
@@ -40,6 +41,9 @@ uint32_t fn_081cee80(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 L081cee80:
     r3 = 0x142094D0u;
     r1 = *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r3));
-    return r0;
+    /* OZ P1-G fix (ASM-AUDIT-P1F record 2, item (a)): stock
+     * tail-branches b.w 0x081CEE50 with r0 = a0 and
+     * r1 = the word at 0x142094D0. Restored as a tail call. */
+    return ext_081cee50(r0, r1, r2, r3);
     return r0;
 }
