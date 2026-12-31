@@ -1,0 +1,26 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x0834615c",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "record": {
+    "size": 58,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0834615c.c",
+    "rs_src": "src/rust/stage_frame_copy__0834615c.rs",
+    "rs_symbol": "stage_frame_copy__0834615c"
+   },
+   "comparable_total": 35,
+   "verdict": "IDENTICAL",
+   "secs": 127.7
+  }
+ ]
+}
