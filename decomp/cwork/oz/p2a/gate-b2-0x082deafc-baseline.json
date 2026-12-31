@@ -1,0 +1,47 @@
+[
+ {
+  "address": "0x082deafc",
+  "corpora": {
+   "a": {
+    "cases": 58,
+    "comparable": 2,
+    "divergent": 2,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 63,
+    "comparable": 0,
+    "divergent": 0,
+    "joint_fail": 0
+   }
+  },
+  "record": {
+   "size": 42,
+   "build": "gcc13@-Os",
+   "c_src": "cwork/lz/csrc/app_fn_082deafc.c",
+   "rs_src": "src/rust/fn_082deafc.rs",
+   "rs_symbol": "fn_082deafc"
+  },
+  "comparable_total": 2,
+  "verdict": "DIVERGENT",
+  "divergent_cases": [
+   {
+    "corpus": "a",
+    "case": "arg1=0x2@300k",
+    "c_status": "pass",
+    "r_status": "fail",
+    "c_detail": "",
+    "r_detail": "r0 differs"
+   },
+   {
+    "corpus": "a",
+    "case": "arg2=0x10@300k",
+    "c_status": "pass",
+    "r_status": "fail",
+    "c_detail": "",
+    "r_detail": "r5 differs"
+   }
+  ],
+  "secs": 106.7
+ }
+]

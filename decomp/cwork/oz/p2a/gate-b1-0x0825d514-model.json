@@ -1,0 +1,29 @@
+[
+ {
+  "address": "0x0825d514",
+  "corpora": {
+   "a": {
+    "cases": 103,
+    "comparable": 103,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 130,
+    "comparable": 130,
+    "divergent": 0,
+    "joint_fail": 0
+   }
+  },
+  "record": {
+   "size": 16,
+   "build": "gcc13@-Os",
+   "c_src": "src/app/0825/app_fn_0825d514.c",
+   "rs_src": "src/rust/fn_0825d514.rs",
+   "rs_symbol": "fn_0825d514"
+  },
+  "comparable_total": 233,
+  "verdict": "IDENTICAL",
+  "secs": 910.1
+ }
+]

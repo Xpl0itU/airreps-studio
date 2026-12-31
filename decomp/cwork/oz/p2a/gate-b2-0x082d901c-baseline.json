@@ -1,0 +1,81 @@
+[
+ {
+  "address": "0x082d901c",
+  "corpora": {
+   "a": {
+    "cases": 29,
+    "comparable": 1,
+    "divergent": 1,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 63,
+    "comparable": 3,
+    "divergent": 3,
+    "joint_fail": 0
+   }
+  },
+  "record": {
+   "size": 44,
+   "build": "gcc13@-Os",
+   "c_src": "cwork/lz/csrc/app_fn_082d901c.c",
+   "rs_src": "src/rust/fn_082d901c.rs",
+   "rs_symbol": "fn_082d901c"
+  },
+  "comparable_total": 4,
+  "verdict": "DIVERGENT",
+  "divergent_cases": [
+   {
+    "corpus": "a",
+    "case": "count2",
+    "c_status": "pass",
+    "r_status": "fail",
+    "c_detail": "",
+    "r_detail": "r0 differs"
+   },
+   {
+    "corpus": "b",
+    "case": "b-null-a0-o216",
+    "reg": null,
+    "n_overrides": 1,
+    "n_pokes": 0,
+    "image_fill": null,
+    "c_status": "pass",
+    "r_status": "fail",
+    "c_detail": "",
+    "r_detail": "r0 differs"
+   },
+   {
+    "corpus": "b",
+    "case": "b-arg1-8",
+    "reg": [
+     1,
+     8
+    ],
+    "n_overrides": 0,
+    "n_pokes": 0,
+    "image_fill": null,
+    "c_status": "pass",
+    "r_status": "fail",
+    "c_detail": "",
+    "r_detail": "r0 differs"
+   },
+   {
+    "corpus": "b",
+    "case": "b-gradptr-a0-1",
+    "reg": [
+     0,
+     1
+    ],
+    "n_overrides": 0,
+    "n_pokes": 1024,
+    "image_fill": "pos",
+    "c_status": "pass",
+    "r_status": "fail",
+    "c_detail": "",
+    "r_detail": "r0 differs"
+   }
+  ],
+  "secs": 101.3
+ }
+]

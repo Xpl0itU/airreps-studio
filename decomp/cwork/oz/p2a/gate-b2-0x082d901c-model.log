@@ -1,0 +1,2 @@
+{"address": "0x082d901c", "verdict": "DIVERGENT", "comparable_total": 92, "corpora": {"a": {"cases": 29, "comparable": 29, "divergent": 29, "joint_fail": 0}, "b": {"cases": 63, "comparable": 63, "divergent": 63, "joint_fail": 0}}}
+WROTE /home/hatch/workspace/airreps/oz-wt/decomp/cwork/oz/p2a/gate-b2-0x082d901c-model.json

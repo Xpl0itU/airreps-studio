@@ -1,0 +1,29 @@
+[
+ {
+  "address": "0x08309870",
+  "corpora": {
+   "a": {
+    "cases": 35,
+    "comparable": 1,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 62,
+    "comparable": 4,
+    "divergent": 0,
+    "joint_fail": 4
+   }
+  },
+  "record": {
+   "size": 10,
+   "build": "gcc13@-Os",
+   "c_src": "src/app/0830/app_fn_08309870.c",
+   "rs_src": "src/rust/fn_08309870.rs",
+   "rs_symbol": "fn_08309870"
+  },
+  "comparable_total": 5,
+  "verdict": "IDENTICAL",
+  "secs": 8.7
+ }
+]

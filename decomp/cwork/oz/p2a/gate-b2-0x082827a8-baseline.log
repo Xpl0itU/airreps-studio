@@ -1,0 +1,2 @@
+{"address": "0x082827a8", "verdict": "IDENTICAL", "comparable_total": 22, "corpora": {"a": {"cases": 79, "comparable": 6, "divergent": 0, "joint_fail": 4}, "b": {"cases": 136, "comparable": 16, "divergent": 0, "joint_fail": 14}}}
+WROTE /home/hatch/workspace/airreps/oz-wt/decomp/cwork/oz/p2a/gate-b2-0x082827a8-baseline.json

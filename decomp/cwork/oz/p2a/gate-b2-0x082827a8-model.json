@@ -1,0 +1,29 @@
+[
+ {
+  "address": "0x082827a8",
+  "corpora": {
+   "a": {
+    "cases": 79,
+    "comparable": 7,
+    "divergent": 0,
+    "joint_fail": 6
+   },
+   "b": {
+    "cases": 136,
+    "comparable": 13,
+    "divergent": 0,
+    "joint_fail": 12
+   }
+  },
+  "record": {
+   "size": 90,
+   "build": "gcc13@-Os",
+   "c_src": "cwork/lz/csrc/app_fn_082827a8.c",
+   "rs_src": "src/rust/checked_end_pointer__082827a8.rs",
+   "rs_symbol": "checked_end_pointer__082827a8"
+  },
+  "comparable_total": 20,
+  "verdict": "IDENTICAL",
+  "secs": 915.4
+ }
+]
