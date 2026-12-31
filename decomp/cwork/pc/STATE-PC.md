@@ -57,3 +57,28 @@ directory; gate artefacts in p23/.
 
 Cold restart: nothing pending in Phases 2+3. Open item for
 the coordinator: the 0x081cc2ac joint_fail-1 case.
+
+# STATE-PC — Phase 5 + final report (worker, branch pc-landing)
+
+Status: COMPLETE. Task PC is complete. Full detail:
+RESULTS-PC.md in this directory.
+
+- Job 1: payload decomp/cwork/adjudication-pc.json, 13
+  rows (12 Phase 2 + 0x081df6e0), OF form, committed
+  60f800dd9, pushed FF to origin/main.
+- Job 2: ledger integration committed 913809abb, pushed
+  FF. Guards pass (no dissolved, no STAY-over-C).
+  Record-diff = exactly the 13 payload rows,
+  c_conversion only; 11,650 records unchanged in count.
+  Confinement: confinement_pass true, 8,012 inside /
+  0 outside, segment sha 3996c307f25244d30b1203a457f44abb0a5c29f3b6bf5d3087e59e3e681a2148.
+  Verified by content via git show origin/main:
+  decomp/ledger.json (13/13 rows, count unchanged).
+- Job 3: RESULTS-PC.md assembled from P1/P23/P4 shards
+  + the integration record; committed and pushed with
+  this state update.
+
+Cold restart: nothing pending in Task PC. Open items for
+the coordinator: 0x081cc2ac joint_fail-1 case
+unadjudicated; span-correct packaged leg owed for the
+10 Phase 4 artefact records; 0x0828f5bc has no fix.
