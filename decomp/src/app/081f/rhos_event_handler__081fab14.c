@@ -14,6 +14,15 @@
  * nonzero), 0x08295df8 (0 / 0x03fffffa / other) and
  * 0x08295e70; every other callee is a pass-through stub whose
  * return is unused.
+ *
+ * Task NR addendum (2026-12-29): the proof above covers the
+ * stock-faithful source as converted by Task FA2. The id-9
+ * case in this file now additionally carries the maintainer-
+ * approved deliberate divergence recorded in
+ * INVESTIGATION-T1 §10 (role-adoption fix: no finalisation
+ * while no AWS link exists), gated separately under Task
+ * NR; the proof above is NOT restated for the modified
+ * source.
  */
 #include <stdint.h>
 #include <stddef.h>
@@ -540,6 +549,22 @@ L081fad54:
     fN = (int)(_res >> 31); fZ = (_res == 0);
     if (fZ) goto L081fab86;
 L081fad62:
+    /* Task NR (2026-12-29): deliberate divergence, maintainer-
+       approved 2026-12-29 21:51 — defer finalisation while no
+       AWS link exists. The AWS link byte (0x1424193C + 8) reads
+       0x40 only after the partner-fed sync sequence has run
+       (INVESTIGATION-T1 §§7-8); when the byte adopted into
+       [ctx+6] above is 0x40 but the link byte is not, the
+       adoption came from the local mirror with no partner
+       behind it: skip this case's finalising effects ([ctx+7]
+       set, OS post, subscriber fan-out, message-field
+       processing) and return 0, as this case's other early
+       exits do. See INVESTIGATION-T1 §10. */
+    r3 = *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r5 + 6));
+    if (r3 == 0x40u) {
+        r3 = *(volatile uint8_t *)(uintptr_t)0x14241944u;
+        if (r3 != 0x40u) goto L081fab86;
+    }
     r2 = 0x00000006u;
     _res = r2;
     fN = (int)(_res >> 31); fZ = (_res == 0);
