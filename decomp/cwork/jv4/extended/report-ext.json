@@ -1,0 +1,6141 @@
+{
+ "model": "S865",
+ "baseline": "custom",
+ "segment_base": "0x81ca000",
+ "segment_len": 1691780,
+ "promoted_functions": 1208,
+ "promoted_source_bytes": 325922,
+ "promoted_pct": 19.265,
+ "residue_chunks": 875,
+ "residue_bytes": 1365858,
+ "residue_pct": 80.735,
+ "provenance_bytes": {
+  "residue": 1365858,
+  "source": 302894,
+  "source-rust": 14392,
+  "source-oa-thunk": 220,
+  "source-hook": 28,
+  "source-pointer": 12,
+  "module-c-source": 8064,
+  "source-native": 300,
+  "source-data": 12
+ },
+ "provenance_pct": {
+  "module-c-source": 0.477,
+  "residue": 80.735,
+  "source": 17.904,
+  "source-data": 0.001,
+  "source-hook": 0.002,
+  "source-native": 0.018,
+  "source-oa-thunk": 0.013,
+  "source-pointer": 0.001,
+  "source-rust": 0.851
+ },
+ "skipped_manifest_entries": [
+  [
+   "0x81e64c0",
+   "semantically-verified-only"
+  ]
+ ],
+ "contained_alternate_entries_not_placed": [
+  "0x8218500",
+  "0x828bc24",
+  "0x828bc5c",
+  "0x828bc80",
+  "0x828bd68",
+  "0x828be3c",
+  "0x828bf78",
+  "0x828c0f8",
+  "0x828ca04",
+  "0x828cd14",
+  "0x828d230",
+  "0x828d568",
+  "0x8294ecc",
+  "0x82d4838",
+  "0x82d483c",
+  "0x830c4a0",
+  "0x830c4ae",
+  "0x8322306",
+  "0x8341e10",
+  "0x8341e12",
+  "0x8341e14",
+  "0x8341e16",
+  "0x834312a"
+ ],
+ "native_forms_swapped_in": [
+  "apple_mode_gate__08263b0c.S",
+  "popup_is_enabled__0825cdb4.S",
+  "popup_mode_is_conditional__0825ce28.S",
+  "volume_swipe_prompts__0824fe24.S"
+ ],
+ "placed_ultra_sites": [
+  {
+   "addr": "0x822f300",
+   "span": 8064,
+   "section": ".mp_module",
+   "class": "module-c-source",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x825aa72",
+   "span": 4,
+   "section": ".mp_hook_0825aa72",
+   "class": "source-hook",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x825bae0",
+   "span": 4,
+   "section": ".mp_hook_0825bae0",
+   "class": "source-hook",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x825f67c",
+   "span": 4,
+   "section": ".mp_hook_0825f67c",
+   "class": "source-hook",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x825ae30",
+   "span": 4,
+   "section": ".mp_hook_0825ae30",
+   "class": "source-hook",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x825afc8",
+   "span": 4,
+   "section": ".mp_hook_0825afc8",
+   "class": "source-hook",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x827b5f0",
+   "span": 4,
+   "section": ".mp_hook_0827b5f0",
+   "class": "source-hook",
+   "realised": "in-span-variant",
+   "host_section": ".text.bt_l2cap_signal_handle"
+  },
+  {
+   "addr": "0x8219038",
+   "span": 4,
+   "section": ".mp_hook_08219038",
+   "class": "source-hook",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x8219246",
+   "span": 4,
+   "section": ".mp_hook_08219246",
+   "class": "source-hook",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x821e724",
+   "span": 4,
+   "section": ".mp_ptr_0821e724",
+   "class": "source-pointer",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x83118d0",
+   "span": 4,
+   "section": ".mp_ptr_083118d0",
+   "class": "source-pointer",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x8311950",
+   "span": 4,
+   "section": ".mp_ptr_08311950",
+   "class": "source-pointer",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x831788c",
+   "span": 12,
+   "section": ".rodata.bt_name",
+   "class": "source-data",
+   "realised": "placed-section"
+  }
+ ],
+ "promoted_superseded_by_module": [
+  "0x8230b68",
+  "0x8230d84"
+ ],
+ "did_apple_vendor": false,
+ "fast_pair": false,
+ "span_adjustments_census_to_section": [
+  [
+   "0x81ca180",
+   14,
+   16
+  ],
+  [
+   "0x81cb184",
+   16,
+   24
+  ],
+  [
+   "0x81cb26c",
+   82,
+   536
+  ],
+  [
+   "0x81cc090",
+   24,
+   18
+  ],
+  [
+   "0x81cc23c",
+   16,
+   20
+  ],
+  [
+   "0x81cc494",
+   40,
+   38
+  ],
+  [
+   "0x81cc568",
+   134,
+   104
+  ],
+  [
+   "0x81ccc48",
+   38,
+   46
+  ],
+  [
+   "0x81cd3d0",
+   20,
+   14
+  ],
+  [
+   "0x81ce3d8",
+   74,
+   86
+  ],
+  [
+   "0x81cee8c",
+   24,
+   28
+  ],
+  [
+   "0x81cf78c",
+   68,
+   80
+  ],
+  [
+   "0x81d1738",
+   76,
+   44
+  ],
+  [
+   "0x81d7508",
+   54,
+   52
+  ],
+  [
+   "0x81e05d8",
+   230,
+   652
+  ],
+  [
+   "0x81e31bc",
+   48,
+   30
+  ],
+  [
+   "0x81ed070",
+   42,
+   34
+  ],
+  [
+   "0x81f2210",
+   66,
+   72
+  ],
+  [
+   "0x81f2e9c",
+   96,
+   100
+  ],
+  [
+   "0x81f7074",
+   54,
+   58
+  ],
+  [
+   "0x81f8a20",
+   112,
+   124
+  ],
+  [
+   "0x8206cd0",
+   58,
+   76
+  ],
+  [
+   "0x82097c8",
+   48,
+   62
+  ],
+  [
+   "0x82111b0",
+   396,
+   46
+  ],
+  [
+   "0x8217578",
+   62,
+   70
+  ],
+  [
+   "0x8218c38",
+   94,
+   100
+  ],
+  [
+   "0x8219bf4",
+   62,
+   68
+  ],
+  [
+   "0x8220c20",
+   50,
+   56
+  ],
+  [
+   "0x8233574",
+   50,
+   54
+  ],
+  [
+   "0x8239030",
+   104,
+   106
+  ],
+  [
+   "0x823abf4",
+   64,
+   62
+  ],
+  [
+   "0x8240a0c",
+   52,
+   88
+  ],
+  [
+   "0x8245604",
+   74,
+   60
+  ],
+  [
+   "0x8248088",
+   66,
+   80
+  ],
+  [
+   "0x824b16c",
+   74,
+   412
+  ],
+  [
+   "0x82511b4",
+   74,
+   204
+  ],
+  [
+   "0x8251f08",
+   88,
+   94
+  ],
+  [
+   "0x82551bc",
+   54,
+   60
+  ],
+  [
+   "0x82596a4",
+   70,
+   84
+  ],
+  [
+   "0x825dc38",
+   30,
+   42
+  ],
+  [
+   "0x8262a68",
+   62,
+   58
+  ],
+  [
+   "0x826369c",
+   76,
+   84
+  ],
+  [
+   "0x826378c",
+   114,
+   138
+  ],
+  [
+   "0x8270490",
+   50,
+   60
+  ],
+  [
+   "0x827902c",
+   178,
+   170
+  ],
+  [
+   "0x827de70",
+   130,
+   190
+  ],
+  [
+   "0x82821ec",
+   88,
+   100
+  ],
+  [
+   "0x828662c",
+   54,
+   70
+  ],
+  [
+   "0x828b2fc",
+   5912,
+   4
+  ],
+  [
+   "0x828ca60",
+   3120,
+   4
+  ],
+  [
+   "0x828d7dc",
+   48,
+   54
+  ],
+  [
+   "0x828d8c8",
+   110,
+   184
+  ],
+  [
+   "0x828e2e8",
+   48,
+   54
+  ],
+  [
+   "0x828e4fc",
+   172,
+   244
+  ],
+  [
+   "0x828f16c",
+   6,
+   12
+  ],
+  [
+   "0x828f2d0",
+   52,
+   56
+  ],
+  [
+   "0x828f5a4",
+   22,
+   26
+  ],
+  [
+   "0x8294d14",
+   976,
+   4
+  ],
+  [
+   "0x8295d64",
+   148,
+   198
+  ],
+  [
+   "0x82a32d0",
+   80,
+   76
+  ],
+  [
+   "0x82abea4",
+   44,
+   34
+  ],
+  [
+   "0x82abfe4",
+   40,
+   36
+  ],
+  [
+   "0x82ade88",
+   124,
+   102
+  ],
+  [
+   "0x82adf1c",
+   70,
+   144
+  ],
+  [
+   "0x82aeae2",
+   92,
+   114
+  ],
+  [
+   "0x82b17f0",
+   40,
+   44
+  ],
+  [
+   "0x82b2c50",
+   102,
+   112
+  ],
+  [
+   "0x82b5b2c",
+   60,
+   56
+  ],
+  [
+   "0x82b5eee",
+   70,
+   60
+  ],
+  [
+   "0x82b8a94",
+   60,
+   68
+  ],
+  [
+   "0x82bef30",
+   152,
+   146
+  ],
+  [
+   "0x82c2ca4",
+   174,
+   120
+  ],
+  [
+   "0x82c5d40",
+   154,
+   160
+  ],
+  [
+   "0x82d17e0",
+   82,
+   124
+  ],
+  [
+   "0x82d4914",
+   124,
+   126
+  ],
+  [
+   "0x82d4994",
+   94,
+   100
+  ],
+  [
+   "0x82d4d18",
+   42,
+   38
+  ],
+  [
+   "0x82d5760",
+   110,
+   78
+  ],
+  [
+   "0x82d591c",
+   60,
+   68
+  ],
+  [
+   "0x82dc4ec",
+   238,
+   236
+  ],
+  [
+   "0x82ddb98",
+   40,
+   44
+  ],
+  [
+   "0x82dde84",
+   66,
+   62
+  ],
+  [
+   "0x82ddf38",
+   52,
+   46
+  ],
+  [
+   "0x82de19c",
+   146,
+   140
+  ],
+  [
+   "0x82eb4f2",
+   42,
+   60
+  ],
+  [
+   "0x82ee9f8",
+   64,
+   50
+  ],
+  [
+   "0x82fbd28",
+   136,
+   134
+  ],
+  [
+   "0x8303694",
+   80,
+   58
+  ],
+  [
+   "0x833f324",
+   122,
+   156
+  ],
+  [
+   "0x83439e0",
+   140,
+   138
+  ],
+  [
+   "0x83445d8",
+   54,
+   42
+  ],
+  [
+   "0x834460e",
+   58,
+   44
+  ],
+  [
+   "0x8346da8",
+   72,
+   64
+  ],
+  [
+   "0x83484c0",
+   100,
+   104
+  ],
+  [
+   "0x83555cc",
+   96,
+   116
+  ],
+  [
+   "0x835b94c",
+   64,
+   72
+  ],
+  [
+   "0x835e978",
+   60,
+   64
+  ],
+  [
+   "0x835ead4",
+   56,
+   64
+  ],
+  [
+   "0x836248c",
+   40,
+   48
+  ],
+  [
+   "0x836341c",
+   370,
+   388
+  ],
+  [
+   "0x83635d8",
+   60,
+   56
+  ],
+  [
+   "0x83644d0",
+   50,
+   48
+  ],
+  [
+   "0x8365c28",
+   166,
+   196
+  ],
+  [
+   "0x8365cf4",
+   120,
+   146
+  ]
+ ],
+ "built_len": 1691780,
+ "built_sha256": "28310fdbab68af1e03dbe43c9a882a3fee10e2a519be9f05f3a6c92d803166a1",
+ "baseline_sha256": "46ad4de92887b3f93ff2cb18cf4197d5d02d51b44d4461173a00605d5261abdf",
+ "byte_identical_to_baseline": false,
+ "diff_ranges": [
+  [
+   "0x81cb184",
+   4
+  ],
+  [
+   "0x81cb189",
+   13
+  ],
+  [
+   "0x81cb197",
+   5
+  ],
+  [
+   "0x81cb26c",
+   209
+  ],
+  [
+   "0x81cb33e",
+   19
+  ],
+  [
+   "0x81cb352",
+   27
+  ],
+  [
+   "0x81cb36e",
+   19
+  ],
+  [
+   "0x81cb382",
+   41
+  ],
+  [
+   "0x81cb3ac",
+   127
+  ],
+  [
+   "0x81cb42c",
+   88
+  ],
+  [
+   "0x81cc092",
+   4
+  ],
+  [
+   "0x81cc098",
+   10
+  ],
+  [
+   "0x81cc23c",
+   20
+  ],
+  [
+   "0x81cc359",
+   2
+  ],
+  [
+   "0x81cc35c",
+   1
+  ],
+  [
+   "0x81cc35e",
+   1
+  ],
+  [
+   "0x81cc360",
+   1
+  ],
+  [
+   "0x81cc362",
+   1
+  ],
+  [
+   "0x81cc364",
+   1
+  ],
+  [
+   "0x81cc366",
+   1
+  ],
+  [
+   "0x81cc368",
+   1
+  ],
+  [
+   "0x81cc36a",
+   1
+  ],
+  [
+   "0x81cc36c",
+   1
+  ],
+  [
+   "0x81cc36e",
+   1
+  ],
+  [
+   "0x81cc370",
+   1
+  ],
+  [
+   "0x81cc372",
+   1
+  ],
+  [
+   "0x81cc374",
+   1
+  ],
+  [
+   "0x81cc376",
+   1
+  ],
+  [
+   "0x81cc378",
+   1
+  ],
+  [
+   "0x81cc37a",
+   1
+  ],
+  [
+   "0x81cc37c",
+   1
+  ],
+  [
+   "0x81cc37e",
+   1
+  ],
+  [
+   "0x81cc380",
+   1
+  ],
+  [
+   "0x81cc494",
+   1
+  ],
+  [
+   "0x81cc497",
+   29
+  ],
+  [
+   "0x81cc4b5",
+   5
+  ],
+  [
+   "0x81cc56a",
+   102
+  ],
+  [
+   "0x81ccc4a",
+   36
+  ],
+  [
+   "0x81ccc6f",
+   7
+  ],
+  [
+   "0x81cd39c",
+   4
+  ],
+  [
+   "0x81cd3d0",
+   3
+  ],
+  [
+   "0x81cd3d4",
+   10
+  ],
+  [
+   "0x81ce3da",
+   1
+  ],
+  [
+   "0x81ce3dc",
+   57
+  ],
+  [
+   "0x81ce417",
+   23
+  ],
+  [
+   "0x81ceac8",
+   4
+  ],
+  [
+   "0x81cee8c",
+   16
+  ],
+  [
+   "0x81cee9d",
+   10
+  ],
+  [
+   "0x81cf064",
+   4
+  ],
+  [
+   "0x81cf78e",
+   25
+  ]
+ ],
+ "diff_range_count": 1020,
+ "diff_bytes_total": 22432,
+ "gate2": null,
+ "change_set": [
+  {
+   "addr": "0x81cb184",
+   "span": 24,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x81cb26c",
+   "span": 536,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x81cc090",
+   "span": 18,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x81cc23c",
+   "span": 20,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x81cc358",
+   "span": 44,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x81cc494",
+   "span": 38,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x81cc568",
+   "span": 104,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x81ccc48",
+   "span": 46,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x81cd39c",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x81cd3d0",
+   "span": 14,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x81ce3d8",
+   "span": 86,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x81ceac8",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x81cee8c",
+   "span": 28,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x81cf064",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x81cf78c",
+   "span": 80,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x81d1738",
+   "span": 44,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x81d7228",
+   "span": 40,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x81d7508",
+   "span": 52,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x81ddc9c",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x81e05d8",
+   "span": 652,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x81e3044",
+   "span": 68,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x81e31bc",
+   "span": 30,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x81e4fa0",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x81ecfe8",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x81ed070",
+   "span": 34,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x81f05d4",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x81f2210",
+   "span": 72,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x81f2e9c",
+   "span": 100,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x81f4618",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x81f7074",
+   "span": 58,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x81f8a20",
+   "span": 124,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x81fa540",
+   "span": 136,
+   "class": "source-nr-divergent"
+  },
+  {
+   "addr": "0x81fab14",
+   "span": 756,
+   "class": "source-nr-divergent"
+  },
+  {
+   "addr": "0x81fcb3c",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x8202fd0",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x8206cd0",
+   "span": 76,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82091d8",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x82097c8",
+   "span": 62,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x820ebcc",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x820ecd4",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x82111b0",
+   "span": 46,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82124a4",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x821283c",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x8217338",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x8217578",
+   "span": 70,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8218c38",
+   "span": 100,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8219038",
+   "span": 4,
+   "class": "source-hook"
+  },
+  {
+   "addr": "0x8219246",
+   "span": 4,
+   "class": "source-hook"
+  },
+  {
+   "addr": "0x8219bf4",
+   "span": 68,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x821a27a",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x821d744",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x821e0c0",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x821e724",
+   "span": 4,
+   "class": "source-pointer"
+  },
+  {
+   "addr": "0x8220c20",
+   "span": 56,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x822f300",
+   "span": 8064,
+   "class": "module-c-source"
+  },
+  {
+   "addr": "0x8233574",
+   "span": 54,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82383c8",
+   "span": 56,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8239030",
+   "span": 106,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x823abf4",
+   "span": 62,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x823f23c",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x8240064",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x8240a0c",
+   "span": 88,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8243124",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x82431ae",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x8244bec",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x8245604",
+   "span": 60,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8248088",
+   "span": 80,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x824b16c",
+   "span": 412,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x824b828",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x824fe24",
+   "span": 92,
+   "class": "source-native"
+  },
+  {
+   "addr": "0x82511b4",
+   "span": 204,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8251f08",
+   "span": 94,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82551bc",
+   "span": 60,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x825644c",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x82596a4",
+   "span": 84,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x825aa72",
+   "span": 4,
+   "class": "source-hook"
+  },
+  {
+   "addr": "0x825ae30",
+   "span": 4,
+   "class": "source-hook"
+  },
+  {
+   "addr": "0x825afc8",
+   "span": 4,
+   "class": "source-hook"
+  },
+  {
+   "addr": "0x825b18a",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x825bae0",
+   "span": 4,
+   "class": "source-hook"
+  },
+  {
+   "addr": "0x825cdb4",
+   "span": 116,
+   "class": "source-native"
+  },
+  {
+   "addr": "0x825ce28",
+   "span": 88,
+   "class": "source-native"
+  },
+  {
+   "addr": "0x825dc38",
+   "span": 42,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x825e02c",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x825f67c",
+   "span": 4,
+   "class": "source-hook"
+  },
+  {
+   "addr": "0x8262a68",
+   "span": 58,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x826369c",
+   "span": 84,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x826378c",
+   "span": 138,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8263b0c",
+   "span": 4,
+   "class": "source-native"
+  },
+  {
+   "addr": "0x8270490",
+   "span": 60,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x827902c",
+   "span": 170,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x827b5f0",
+   "span": 4,
+   "class": "source-hook"
+  },
+  {
+   "addr": "0x827de70",
+   "span": 190,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8281f64",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x82821ec",
+   "span": 100,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x828662c",
+   "span": 70,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x828b2fc",
+   "span": 4,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x828be94",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x828ca60",
+   "span": 4,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x828d724",
+   "span": 88,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x828d7dc",
+   "span": 54,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x828d8c8",
+   "span": 184,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x828e2e8",
+   "span": 54,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x828e4fc",
+   "span": 244,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x828f16c",
+   "span": 12,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x828f2d0",
+   "span": 56,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x828f5a4",
+   "span": 26,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8294d14",
+   "span": 4,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8295d64",
+   "span": 198,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8298d18",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x829b89c",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x829cfa8",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x82a13e4",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x82a2608",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x82a32d0",
+   "span": 76,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82a56b0",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x82a60ea",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x82a7b70",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x82abea4",
+   "span": 34,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82abf16",
+   "span": 54,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82abfb8",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x82abfe4",
+   "span": 36,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82ac034",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x82ade88",
+   "span": 102,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82adf1c",
+   "span": 144,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82aeae2",
+   "span": 114,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82b09b8",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x82b17f0",
+   "span": 44,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82b2c50",
+   "span": 112,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82b3e56",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x82b4a98",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x82b5b2c",
+   "span": 56,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82b5eee",
+   "span": 60,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82b7c4c",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x82b8484",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x82b8a94",
+   "span": 68,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82b8f64",
+   "span": 78,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82bba18",
+   "span": 42,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82bef30",
+   "span": 146,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82c2ca4",
+   "span": 120,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82c5d40",
+   "span": 160,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82cab84",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x82cc010",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x82d057c",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x82d17e0",
+   "span": 124,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82d4914",
+   "span": 126,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82d4994",
+   "span": 100,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82d49f8",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x82d4d18",
+   "span": 38,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82d4e24",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x82d5760",
+   "span": 78,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82d591c",
+   "span": 68,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82dc4ec",
+   "span": 236,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82ddb98",
+   "span": 44,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82dde84",
+   "span": 62,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82ddf38",
+   "span": 46,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82de19c",
+   "span": 140,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82e8c66",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x82eb4f2",
+   "span": 60,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82ee9f8",
+   "span": 50,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x82fbd28",
+   "span": 134,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8303694",
+   "span": 58,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x83118d0",
+   "span": 4,
+   "class": "source-pointer"
+  },
+  {
+   "addr": "0x8311950",
+   "span": 4,
+   "class": "source-pointer"
+  },
+  {
+   "addr": "0x831788c",
+   "span": 12,
+   "class": "source-data"
+  },
+  {
+   "addr": "0x8322c96",
+   "span": 62,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8322d22",
+   "span": 62,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8323b5c",
+   "span": 102,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8323df6",
+   "span": 54,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8323f4a",
+   "span": 84,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x83240f4",
+   "span": 76,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8325b4e",
+   "span": 40,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8325c78",
+   "span": 68,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8325cc0",
+   "span": 62,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8325d08",
+   "span": 70,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8325d52",
+   "span": 72,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8325d9c",
+   "span": 68,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8325de6",
+   "span": 104,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8326208",
+   "span": 74,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8326252",
+   "span": 64,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x832629c",
+   "span": 70,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x83262e8",
+   "span": 76,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8326334",
+   "span": 70,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x832641e",
+   "span": 58,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8326462",
+   "span": 66,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8326512",
+   "span": 60,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8326554",
+   "span": 60,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8326596",
+   "span": 52,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x832665c",
+   "span": 62,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x832669e",
+   "span": 60,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8326722",
+   "span": 60,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8326764",
+   "span": 56,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x83267a6",
+   "span": 54,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x832682a",
+   "span": 52,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x832686c",
+   "span": 50,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x83268ae",
+   "span": 48,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x83276e0",
+   "span": 46,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8327972",
+   "span": 58,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x83279b4",
+   "span": 50,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8327b84",
+   "span": 52,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8327bc6",
+   "span": 50,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8327c4a",
+   "span": 44,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8327c8c",
+   "span": 44,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8327d50",
+   "span": 58,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8328340",
+   "span": 52,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8335c70",
+   "span": 38,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x833d9ee",
+   "span": 46,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x833f324",
+   "span": 156,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8340652",
+   "span": 66,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8340a70",
+   "span": 64,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8340ab2",
+   "span": 70,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8341e98",
+   "span": 46,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x83439e0",
+   "span": 138,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x83445d8",
+   "span": 42,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x834460e",
+   "span": 44,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8346da8",
+   "span": 64,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x83484c0",
+   "span": 104,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x834a2cc",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x834b6d0",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x83555cc",
+   "span": 116,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x835b94c",
+   "span": 72,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x835be7c",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x835e978",
+   "span": 64,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x835ead4",
+   "span": 64,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x836248c",
+   "span": 48,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x836341c",
+   "span": 388,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x83635d8",
+   "span": 56,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8364062",
+   "span": 50,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x83644d0",
+   "span": 48,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8364e20",
+   "span": 4,
+   "class": "source-oa-thunk"
+  },
+  {
+   "addr": "0x83652c8",
+   "span": 178,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8365c28",
+   "span": 196,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8365cf4",
+   "span": 146,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8366c84",
+   "span": 80,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8366d04",
+   "span": 70,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8366da4",
+   "span": 74,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8366df4",
+   "span": 70,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8366e44",
+   "span": 78,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8366e96",
+   "span": 72,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8366ee8",
+   "span": 78,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8366f3c",
+   "span": 84,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8366f90",
+   "span": 80,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8367000",
+   "span": 120,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8367078",
+   "span": 12,
+   "class": "source-rust"
+  }
+ ],
+ "stock_confinement": {
+  "declared_regions": 244,
+  "diff_bytes_total": 22432,
+  "diff_bytes_inside_change_set": 22432,
+  "diff_ranges_outside_change_set": [],
+  "confinement_pass": true
+ },
+ "oa_rescue": {
+  "placed": [
+   {
+    "addr": "0x082abfb8",
+    "entry": "build_message__082abfb8",
+    "source": "src/rust/build_message__082abfb8.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8335c70",
+    "cave_span": 38,
+    "layout": [
+     [
+      ".text.build_message__082abfb8",
+      "0x8335c70",
+      38
+     ]
+    ]
+   },
+   {
+    "addr": "0x082b8484",
+    "entry": "fn_082b8484",
+    "source": "src/rust/fn_082b8484.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8341e98",
+    "cave_span": 46,
+    "layout": [
+     [
+      ".text.fn_082b8484",
+      "0x8341e98",
+      46
+     ]
+    ]
+   },
+   {
+    "addr": "0x082cc010",
+    "entry": "fn_082cc010",
+    "source": "src/rust/fn_082cc010.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x83276e0",
+    "cave_span": 46,
+    "layout": [
+     [
+      ".text.fn_082cc010",
+      "0x83276e0",
+      46
+     ]
+    ]
+   },
+   {
+    "addr": "0x0821a27a",
+    "entry": "table_search_three_word_keys__0821a27a",
+    "source": "src/rust/table_search_three_word_keys__0821a27a.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8327b84",
+    "cave_span": 52,
+    "layout": [
+     [
+      ".text.table_search_three_word_keys__0821a27a",
+      "0x8327b84",
+      52
+     ]
+    ]
+   },
+   {
+    "addr": "0x082b7c4c",
+    "entry": "record_field_product_sum__082b7c4c",
+    "source": "src/rust/record_field_product_sum__082b7c4c.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8327bc6",
+    "cave_span": 50,
+    "layout": [
+     [
+      ".text.record_field_product_sum__082b7c4c",
+      "0x8327bc6",
+      50
+     ]
+    ]
+   },
+   {
+    "addr": "0x082e8c66",
+    "entry": "copy_strided_word_pairs__082e8c66",
+    "source": "src/rust/copy_strided_word_pairs__082e8c66.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8327c4a",
+    "cave_span": 44,
+    "layout": [
+     [
+      ".text.copy_strided_word_pairs__082e8c66",
+      "0x8327c4a",
+      44
+     ]
+    ]
+   },
+   {
+    "addr": "0x0834a2cc",
+    "entry": "store_diff_halfword__0834a2cc",
+    "source": "src/rust/store_diff_halfword__0834a2cc.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8327c8c",
+    "cave_span": 44,
+    "layout": [
+     [
+      ".text.store_diff_halfword__0834a2cc",
+      "0x8327c8c",
+      44
+     ]
+    ]
+   },
+   {
+    "addr": "0x082124a4",
+    "entry": "find_record_by_mask__082124a4",
+    "source": "src/rust/find_record_by_mask__082124a4.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8328340",
+    "cave_span": 52,
+    "layout": [
+     [
+      ".text.find_record_by_mask__082124a4",
+      "0x8328340",
+      52
+     ]
+    ]
+   },
+   {
+    "addr": "0x0821e0c0",
+    "entry": "broadcast_byte_six_strided_fields__0821e0c0",
+    "source": "src/rust/broadcast_byte_six_strided_fields__0821e0c0.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8327972",
+    "cave_span": 58,
+    "layout": [
+     [
+      ".text.broadcast_byte_six_strided_fields__0821e0c0",
+      "0x8327972",
+      58
+     ]
+    ]
+   },
+   {
+    "addr": "0x0829b89c",
+    "entry": "build_and_send_message__0829b89c",
+    "source": "src/rust/build_and_send_message__0829b89c.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x83279b4",
+    "cave_span": 50,
+    "layout": [
+     [
+      ".text.build_and_send_message__0829b89c",
+      "0x83279b4",
+      50
+     ]
+    ]
+   },
+   {
+    "addr": "0x082b4a98",
+    "entry": "get_buffer_fill_tail_fields__082b4a98",
+    "source": "src/rust/get_buffer_fill_tail_fields__082b4a98.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8327d50",
+    "cave_span": 58,
+    "layout": [
+     [
+      ".text.get_buffer_fill_tail_fields__082b4a98",
+      "0x8327d50",
+      58
+     ]
+    ]
+   },
+   {
+    "addr": "0x081ecfe8",
+    "entry": "checked_decrement_word__081ecfe8",
+    "source": "src/rust/checked_decrement_word__081ecfe8.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8326512",
+    "cave_span": 60,
+    "layout": [
+     [
+      ".text.checked_decrement_word__081ecfe8",
+      "0x8326512",
+      60
+     ]
+    ]
+   },
+   {
+    "addr": "0x08202fd0",
+    "entry": "fn_08202fd0",
+    "source": "src/rust/fn_08202fd0.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8326554",
+    "cave_span": 60,
+    "layout": [
+     [
+      ".text.fn_08202fd0",
+      "0x8326554",
+      60
+     ]
+    ]
+   },
+   {
+    "addr": "0x0834b6d0",
+    "entry": "fn_0834b6d0",
+    "source": "src/rust/fn_0834b6d0.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8326596",
+    "cave_span": 52,
+    "layout": [
+     [
+      ".text.fn_0834b6d0",
+      "0x8326596",
+      52
+     ]
+    ]
+   },
+   {
+    "addr": "0x0820ecd4",
+    "entry": "fn_0820ecd4",
+    "source": "src/rust/fn_0820ecd4.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8323df6",
+    "cave_span": 54,
+    "layout": [
+     [
+      ".text.fn_0820ecd4",
+      "0x8323df6",
+      54
+     ]
+    ]
+   },
+   {
+    "addr": "0x08240064",
+    "entry": "alloc_struct_install_handlers__08240064",
+    "source": "src/rust/alloc_struct_install_handlers__08240064.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8340a70",
+    "cave_span": 64,
+    "layout": [
+     [
+      ".text.alloc_struct_install_handlers__08240064",
+      "0x8340a70",
+      64
+     ]
+    ]
+   },
+   {
+    "addr": "0x081ddc9c",
+    "entry": "fn_081ddc9c",
+    "source": "src/rust/fn_081ddc9c.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x832641e",
+    "cave_span": 58,
+    "layout": [
+     [
+      ".text.fn_081ddc9c",
+      "0x832641e",
+      58
+     ]
+    ]
+   },
+   {
+    "addr": "0x0820ebcc",
+    "entry": "update_cached_byte_if_changed__0820ebcc",
+    "source": "src/rust/update_cached_byte_if_changed__0820ebcc.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8326462",
+    "cave_span": 66,
+    "layout": [
+     [
+      ".text.update_cached_byte_if_changed__0820ebcc",
+      "0x8326462",
+      66
+     ]
+    ]
+   },
+   {
+    "addr": "0x08281f64",
+    "entry": "init_two_fixed_buffers__08281f64",
+    "source": "src/rust/init_two_fixed_buffers__08281f64.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8322c96",
+    "cave_span": 62,
+    "layout": [
+     [
+      ".text.init_two_fixed_buffers__08281f64",
+      "0x8322c96",
+      62
+     ]
+    ]
+   },
+   {
+    "addr": "0x082091d8",
+    "entry": "fn_082091d8",
+    "source": "src/rust/fn_082091d8.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8322d22",
+    "cave_span": 62,
+    "layout": [
+     [
+      ".text.fn_082091d8",
+      "0x8322d22",
+      62
+     ]
+    ]
+   },
+   {
+    "addr": "0x0823f23c",
+    "entry": "sum_strided_words__0823f23c",
+    "source": "src/rust/sum_strided_words__0823f23c.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8325c78",
+    "cave_span": 68,
+    "layout": [
+     [
+      ".text.sum_strided_words__0823f23c",
+      "0x8325c78",
+      68
+     ]
+    ]
+   },
+   {
+    "addr": "0x082a60ea",
+    "entry": "fn_082a60ea",
+    "source": "src/rust/fn_082a60ea.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8325cc0",
+    "cave_span": 62,
+    "layout": [
+     [
+      ".text.fn_082a60ea",
+      "0x8325cc0",
+      62
+     ]
+    ]
+   },
+   {
+    "addr": "0x081cd39c",
+    "entry": "hw_channel_kick_wait_clear__081cd39c",
+    "source": "src/rust/hw_channel_kick_wait_clear__081cd39c.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8325d08",
+    "cave_span": 70,
+    "layout": [
+     [
+      ".text.hw_channel_kick_wait_clear__081cd39c",
+      "0x8325d08",
+      70
+     ]
+    ]
+   },
+   {
+    "addr": "0x081ceac8",
+    "entry": "table_bit_mask_apply",
+    "source": "src/rust/table_bit_mask_apply.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8325d52",
+    "cave_span": 72,
+    "layout": [
+     [
+      ".text.table_bit_mask_apply",
+      "0x8325d52",
+      72
+     ]
+    ]
+   },
+   {
+    "addr": "0x08217338",
+    "entry": "scan_range_first_match__08217338",
+    "source": "src/rust/scan_range_first_match__08217338.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8325d9c",
+    "cave_span": 68,
+    "layout": [
+     [
+      ".text.scan_range_first_match__08217338",
+      "0x8325d9c",
+      68
+     ]
+    ]
+   },
+   {
+    "addr": "0x08243124",
+    "entry": "indexed_byte_low_nibble_update__08243124",
+    "source": "src/rust/indexed_byte_low_nibble_update__08243124.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8325de6",
+    "cave_span": 104,
+    "layout": [
+     [
+      ".text.indexed_byte_low_nibble_update__08243124",
+      "0x8325de6",
+      104
+     ]
+    ]
+   },
+   {
+    "addr": "0x082431ae",
+    "entry": "fn_082431ae",
+    "source": "src/rust/fn_082431ae.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8326208",
+    "cave_span": 74,
+    "layout": [
+     [
+      ".text.fn_082431ae",
+      "0x8326208",
+      74
+     ]
+    ]
+   },
+   {
+    "addr": "0x08364e20",
+    "entry": "get_record_init_fields__08364e20",
+    "source": "src/rust/get_record_init_fields__08364e20.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8326252",
+    "cave_span": 64,
+    "layout": [
+     [
+      ".text.get_record_init_fields__08364e20",
+      "0x8326252",
+      64
+     ]
+    ]
+   },
+   {
+    "addr": "0x081f4618",
+    "entry": "get_buffer_write_two_byte_header__081f4618",
+    "source": "src/rust/get_buffer_write_two_byte_header__081f4618.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x832629c",
+    "cave_span": 70,
+    "layout": [
+     [
+      ".text.get_buffer_write_two_byte_header__081f4618",
+      "0x832629c",
+      70
+     ]
+    ]
+   },
+   {
+    "addr": "0x081fcb3c",
+    "entry": "find_nearest_entry_above__081fcb3c",
+    "source": "src/rust/find_nearest_entry_above__081fcb3c.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x83262e8",
+    "cave_span": 76,
+    "layout": [
+     [
+      ".text.find_nearest_entry_above__081fcb3c",
+      "0x83262e8",
+      76
+     ]
+    ]
+   },
+   {
+    "addr": "0x082a56b0",
+    "entry": "fn_082a56b0",
+    "source": "src/rust/fn_082a56b0.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8326334",
+    "cave_span": 70,
+    "layout": [
+     [
+      ".text.fn_082a56b0",
+      "0x8326334",
+      70
+     ]
+    ]
+   },
+   {
+    "addr": "0x0824b828",
+    "entry": "nvkey_f082_write_0x55__0824b828",
+    "source": "src/rust/nvkey_f082_write_0x55__0824b828.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8366d04",
+    "cave_span": 70,
+    "layout": [
+     [
+      ".text.nvkey_f082_write_0x55__0824b828",
+      "0x8366d04",
+      70
+     ]
+    ]
+   },
+   {
+    "addr": "0x082a7b70",
+    "entry": "apply_ops_to_found_record__082a7b70",
+    "source": "src/rust/apply_ops_to_found_record__082a7b70.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8366da4",
+    "cave_span": 74,
+    "layout": [
+     [
+      ".text.apply_ops_to_found_record__082a7b70",
+      "0x8366da4",
+      74
+     ]
+    ]
+   },
+   {
+    "addr": "0x082d057c",
+    "entry": "fn_082d057c",
+    "source": "src/rust/fn_082d057c.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8366df4",
+    "cave_span": 70,
+    "layout": [
+     [
+      ".text.fn_082d057c",
+      "0x8366df4",
+      70
+     ]
+    ]
+   },
+   {
+    "addr": "0x0829cfa8",
+    "entry": "buffer_append_trailer_fields__0829cfa8",
+    "source": "src/rust/buffer_append_trailer_fields__0829cfa8.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8366e44",
+    "cave_span": 78,
+    "layout": [
+     [
+      ".text.buffer_append_trailer_fields__0829cfa8",
+      "0x8366e44",
+      78
+     ]
+    ]
+   },
+   {
+    "addr": "0x082a2608",
+    "entry": "copy_header_and_forward__082a2608",
+    "source": "src/rust/copy_header_and_forward__082a2608.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8366e96",
+    "cave_span": 72,
+    "layout": [
+     [
+      ".text.copy_header_and_forward__082a2608",
+      "0x8366e96",
+      72
+     ]
+    ]
+   },
+   {
+    "addr": "0x0821d744",
+    "entry": "fn_0821d744",
+    "source": "src/rust/fn_0821d744.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8366ee8",
+    "cave_span": 78,
+    "layout": [
+     [
+      ".text.fn_0821d744",
+      "0x8366ee8",
+      78
+     ]
+    ]
+   },
+   {
+    "addr": "0x08244bec",
+    "entry": "indexed_byte_bit7_update__08244bec",
+    "source": "src/rust/indexed_byte_bit7_update__08244bec.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8366f3c",
+    "cave_span": 84,
+    "layout": [
+     [
+      ".text.indexed_byte_bit7_update__08244bec",
+      "0x8366f3c",
+      84
+     ]
+    ]
+   },
+   {
+    "addr": "0x081f05d4",
+    "entry": "get_buffer_write_three_byte_header__081f05d4",
+    "source": "src/rust/get_buffer_write_three_byte_header__081f05d4.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8366f90",
+    "cave_span": 80,
+    "layout": [
+     [
+      ".text.get_buffer_write_three_byte_header__081f05d4",
+      "0x8366f90",
+      80
+     ]
+    ]
+   },
+   {
+    "addr": "0x08298d18",
+    "entry": "hw_block_init_wait_ready__08298d18",
+    "source": "src/rust/hw_block_init_wait_ready__08298d18.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8323f4a",
+    "cave_span": 84,
+    "layout": [
+     [
+      ".text.hw_block_init_wait_ready__08298d18",
+      "0x8323f4a",
+      84
+     ]
+    ]
+   },
+   {
+    "addr": "0x0821283c",
+    "entry": "fn_0821283c",
+    "source": "src/rust/fn_0821283c.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x83240f4",
+    "cave_span": 76,
+    "layout": [
+     [
+      ".text.fn_0821283c",
+      "0x83240f4",
+      76
+     ]
+    ]
+   },
+   {
+    "addr": "0x082d49f8",
+    "entry": "write_record_tail_fields__082d49f8",
+    "source": "src/rust/write_record_tail_fields__082d49f8.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8340652",
+    "cave_span": 66,
+    "layout": [
+     [
+      ".text.write_record_tail_fields__082d49f8",
+      "0x8340652",
+      66
+     ]
+    ]
+   },
+   {
+    "addr": "0x082b3e56",
+    "entry": "fn_082b3e56",
+    "source": "src/rust/fn_082b3e56.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8366c84",
+    "cave_span": 80,
+    "layout": [
+     [
+      ".text.fn_082b3e56",
+      "0x8366c84",
+      80
+     ]
+    ]
+   },
+   {
+    "addr": "0x0825644c",
+    "entry": "fn_0825644c",
+    "source": "src/rust/fn_0825644c.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8323b5c",
+    "cave_span": 102,
+    "layout": [
+     [
+      ".text.fn_0825644c",
+      "0x8323b5c",
+      102
+     ]
+    ]
+   },
+   {
+    "addr": "0x081cf064",
+    "entry": "fn_081cf064",
+    "source": "src/rust/fn_081cf064.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8325b4e",
+    "cave_span": 40,
+    "layout": [
+     [
+      ".text.fn_081cf064",
+      "0x8325b4e",
+      40
+     ]
+    ]
+   },
+   {
+    "addr": "0x081e4fa0",
+    "entry": "fn_081e4fa0",
+    "source": "src/rust/fn_081e4fa0.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x832686c",
+    "cave_span": 50,
+    "layout": [
+     [
+      ".text.fn_081e4fa0",
+      "0x832686c",
+      50
+     ]
+    ]
+   },
+   {
+    "addr": "0x0825b18a",
+    "entry": "fn_0825b18a",
+    "source": "src/rust/fn_0825b18a.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x832669e",
+    "cave_span": 60,
+    "layout": [
+     [
+      ".text.fn_0825b18a",
+      "0x832669e",
+      60
+     ]
+    ]
+   },
+   {
+    "addr": "0x0825e02c",
+    "entry": "fn_0825e02c",
+    "source": "src/rust/fn_0825e02c.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x83267a6",
+    "cave_span": 54,
+    "layout": [
+     [
+      ".text.fn_0825e02c",
+      "0x83267a6",
+      54
+     ]
+    ]
+   },
+   {
+    "addr": "0x082ac034",
+    "entry": "append_three_trailer_bytes__082ac034",
+    "source": "src/rust/append_three_trailer_bytes__082ac034.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x83268ae",
+    "cave_span": 48,
+    "layout": [
+     [
+      ".text.append_three_trailer_bytes__082ac034",
+      "0x83268ae",
+      48
+     ]
+    ]
+   },
+   {
+    "addr": "0x082b09b8",
+    "entry": "append_byte_and_forward_block__082b09b8",
+    "source": "src/rust/append_byte_and_forward_block__082b09b8.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8326764",
+    "cave_span": 56,
+    "layout": [
+     [
+      ".text.append_byte_and_forward_block__082b09b8",
+      "0x8326764",
+      56
+     ]
+    ]
+   },
+   {
+    "addr": "0x082cab84",
+    "entry": "append_two_trailer_bytes__082cab84",
+    "source": "src/rust/append_two_trailer_bytes__082cab84.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x832682a",
+    "cave_span": 52,
+    "layout": [
+     [
+      ".text.append_two_trailer_bytes__082cab84",
+      "0x832682a",
+      52
+     ]
+    ]
+   },
+   {
+    "addr": "0x082d4e24",
+    "entry": "lookup_code__082d4e24",
+    "source": "src/rust/lookup_code__082d4e24.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8326722",
+    "cave_span": 60,
+    "layout": [
+     [
+      ".text.lookup_code__082d4e24",
+      "0x8326722",
+      60
+     ]
+    ]
+   },
+   {
+    "addr": "0x0835be7c",
+    "entry": "init_fixed_struct",
+    "source": "src/rust/init_fixed_struct.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x832665c",
+    "cave_span": 62,
+    "layout": [
+     [
+      ".text.init_fixed_struct",
+      "0x832665c",
+      62
+     ]
+    ]
+   },
+   {
+    "addr": "0x082a13e4",
+    "entry": "lookup_with_fallbacks__082a13e4",
+    "source": "src/rust/lookup_with_fallbacks__082a13e4.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8367000",
+    "cave_span": 132,
+    "layout": [
+     [
+      ".text.lookup_with_fallbacks__082a13e4",
+      "0x8367000",
+      120
+     ],
+     [
+      ".rodata..Lanon.b7b75b2a18767ab24f0eae7c43598103.0",
+      "0x8367078",
+      12
+     ]
+    ]
+   },
+   {
+    "addr": "0x0828be94",
+    "entry": "hfp_channel_clear__0828be94",
+    "source": "src/rust/hfp_channel_clear__0828be94.rs",
+    "config": "gcc13@-Os",
+    "cave": "0x8340ab2",
+    "cave_span": 70,
+    "layout": [
+     [
+      ".text.hfp_channel_clear__0828be94",
+      "0x8340ab2",
+      70
+     ]
+    ]
+   }
+  ],
+  "refused": []
+ },
+ "jv4_recipes": {
+  "file": "decomp/cwork/jv4/extended/recipes-ext.json",
+  "rs_counts": {
+   "standing": 18,
+   "o3": 26,
+   "json": 173
+  }
+ },
+ "rust_ports": {
+  "placed": [
+   {
+    "addr": "0x081cb184",
+    "entry": "scan_loop_app_2__081cb184",
+    "source": "src/rust/scan_loop_app_2__081cb184.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x081cb26c",
+    "entry": "fn_081cb26c",
+    "source": "src/rust/fn_081cb26c.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x081cc090",
+    "entry": "store_value_split_bytes__081cc090",
+    "source": "src/rust/store_value_split_bytes__081cc090.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x081cc23c",
+    "entry": "fn_081cc23c",
+    "source": "src/rust/fn_081cc23c.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x081cc358",
+    "entry": "fn_081cc358",
+    "source": "src/rust/fn_081cc358.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x081cc494",
+    "entry": "fn_081cc494",
+    "source": "src/rust/fn_081cc494.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x081cc568",
+    "entry": "fn_081cc568",
+    "source": "src/rust/fn_081cc568.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x081ccc48",
+    "entry": "fn_081ccc48",
+    "source": "src/rust/fn_081ccc48.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x081cd3d0",
+    "entry": "leaf_sub_ldr_str_ldr__081cd3d0",
+    "source": "src/rust/leaf_sub_ldr_str_ldr__081cd3d0.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x081ce3d8",
+    "entry": "fn_081ce3d8",
+    "source": "src/rust/fn_081ce3d8.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x081cee8c",
+    "entry": "fn_081cee8c",
+    "source": "src/rust/fn_081cee8c.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x081cf78c",
+    "entry": "init_struct_fields",
+    "source": "src/rust/init_struct_fields.rs",
+    "config": "gcc13@-Oz"
+   },
+   {
+    "addr": "0x081d1738",
+    "entry": "return_first_arg__081d1738",
+    "source": "src/rust/return_first_arg__081d1738.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x081d7228",
+    "entry": "set_register_field_from_arg__081d7228",
+    "source": "src/rust/set_register_field_from_arg__081d7228.rs",
+    "config": "gcc13@-Oz"
+   },
+   {
+    "addr": "0x081d7508",
+    "entry": "bitmask_gated_byte_stores",
+    "source": "src/rust/bitmask_gated_byte_stores.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x081e05d8",
+    "entry": "fn_081e05d8",
+    "source": "src/rust/fn_081e05d8.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x081e3044",
+    "entry": "fn_081e3044",
+    "source": "src/rust/fn_081e3044.rs",
+    "config": "gcc13@-Oz"
+   },
+   {
+    "addr": "0x081e31bc",
+    "entry": "advance_wrapping_cursor",
+    "source": "src/rust/advance_wrapping_cursor.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x081ed070",
+    "entry": "fn_081ed070",
+    "source": "src/rust/fn_081ed070.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x081f2210",
+    "entry": "fn_081f2210",
+    "source": "src/rust/fn_081f2210.rs",
+    "config": "gcc13@-Oz"
+   },
+   {
+    "addr": "0x081f2e9c",
+    "entry": "fn_081f2e9c",
+    "source": "src/rust/fn_081f2e9c.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x081f7074",
+    "entry": "alloc_first_free_slot__081f7074",
+    "source": "src/rust/alloc_first_free_slot__081f7074.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x081f8a20",
+    "entry": "fn_081f8a20",
+    "source": "src/rust/fn_081f8a20.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x08206cd0",
+    "entry": "find_active_entry__08206cd0",
+    "source": "src/rust/find_active_entry__08206cd0.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082097c8",
+    "entry": "table_find_by_halfword__082097c8",
+    "source": "src/rust/table_find_by_halfword__082097c8.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082111b0",
+    "entry": "bt_sink_srv_hf_call_state_change__082111b0",
+    "source": "src/rust/bt_sink_srv_hf_call_state_change__082111b0.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x08217578",
+    "entry": "scan_entries_any_flagged_active__08217578",
+    "source": "src/rust/scan_entries_any_flagged_active__08217578.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x08218c38",
+    "entry": "fn_08218c38",
+    "source": "src/rust/fn_08218c38.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x08219bf4",
+    "entry": "fn_08219bf4",
+    "source": "src/rust/fn_08219bf4.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x08220c20",
+    "entry": "fn_08220c20",
+    "source": "src/rust/fn_08220c20.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x08233574",
+    "entry": "fn_08233574",
+    "source": "src/rust/fn_08233574.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082383c8",
+    "entry": "header_check_map_byte_outputs__082383c8",
+    "source": "src/rust/header_check_map_byte_outputs__082383c8.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x08239030",
+    "entry": "fn_08239030",
+    "source": "src/rust/fn_08239030.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x0823abf4",
+    "entry": "find_entry_by_key__0823abf4",
+    "source": "src/rust/find_entry_by_key__0823abf4.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x08240a0c",
+    "entry": "fn_08240a0c",
+    "source": "src/rust/fn_08240a0c.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x08245604",
+    "entry": "fn_08245604",
+    "source": "src/rust/fn_08245604.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x08248088",
+    "entry": "fn_08248088",
+    "source": "src/rust/fn_08248088.rs",
+    "config": "gcc13@-Oz"
+   },
+   {
+    "addr": "0x0824b16c",
+    "entry": "fn_0824b16c",
+    "source": "src/rust/fn_0824b16c.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082511b4",
+    "entry": "fn_082511b4",
+    "source": "src/rust/fn_082511b4.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x08251f08",
+    "entry": "fn_08251f08",
+    "source": "src/rust/fn_08251f08.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082551bc",
+    "entry": "fn_082551bc",
+    "source": "src/rust/fn_082551bc.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082596a4",
+    "entry": "fn_082596a4",
+    "source": "src/rust/fn_082596a4.rs",
+    "config": "gcc13@-Oz"
+   },
+   {
+    "addr": "0x0825dc38",
+    "entry": "fn_0825dc38",
+    "source": "src/rust/fn_0825dc38.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x08262a68",
+    "entry": "fn_08262a68",
+    "source": "src/rust/fn_08262a68.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x0826369c",
+    "entry": "fn_0826369c",
+    "source": "src/rust/fn_0826369c.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x0826378c",
+    "entry": "fn_0826378c",
+    "source": "src/rust/fn_0826378c.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x08270490",
+    "entry": "fn_08270490",
+    "source": "src/rust/fn_08270490.rs",
+    "config": "gcc13@-Oz"
+   },
+   {
+    "addr": "0x0827902c",
+    "entry": "fn_0827902c",
+    "source": "src/rust/fn_0827902c.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x0827de70",
+    "entry": "fn_0827de70",
+    "source": "src/rust/fn_0827de70.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082821ec",
+    "entry": "fn_082821ec",
+    "source": "src/rust/fn_082821ec.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x0828662c",
+    "entry": "pack_two_fields_word__0828662c",
+    "source": "src/rust/pack_two_fields_word__0828662c.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x0828b2fc",
+    "entry": "fn_0828b2fc",
+    "source": "src/rust/fn_0828b2fc.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x0828bc80",
+    "entry": "bt_hfp_util_alloc_channel__0828bc80",
+    "source": "src/rust/bt_hfp_util_alloc_channel__0828bc80.rs",
+    "config": "gcc13@-Os",
+    "not_placed": "contained alternate entry or superseded by the module slot"
+   },
+   {
+    "addr": "0x0828ca60",
+    "entry": "fn_0828ca60",
+    "source": "src/rust/fn_0828ca60.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x0828d724",
+    "entry": "bt_a2dp_allocate_memory__0828d724",
+    "source": "src/rust/bt_a2dp_allocate_memory__0828d724.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x0828d7dc",
+    "entry": "bt_a2dp_remove_a2dp_node__0828d7dc",
+    "source": "src/rust/bt_a2dp_remove_a2dp_node__0828d7dc.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x0828d8c8",
+    "entry": "fn_0828d8c8",
+    "source": "src/rust/fn_0828d8c8.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x0828e2e8",
+    "entry": "fn_0828e2e8",
+    "source": "src/rust/fn_0828e2e8.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x0828e4fc",
+    "entry": "fn_0828e4fc",
+    "source": "src/rust/fn_0828e4fc.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x0828f16c",
+    "entry": "fn_0828f16c",
+    "source": "src/rust/fn_0828f16c.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x0828f2d0",
+    "entry": "fn_0828f2d0",
+    "source": "src/rust/fn_0828f2d0.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x0828f5a4",
+    "entry": "fn_0828f5a4",
+    "source": "src/rust/fn_0828f5a4.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x08294d14",
+    "entry": "fn_08294d14",
+    "source": "src/rust/fn_08294d14.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x08294ecc",
+    "entry": "fn_08294ecc",
+    "source": "src/rust/fn_08294ecc.rs",
+    "config": "gcc13@-Oz",
+    "not_placed": "contained alternate entry or superseded by the module slot"
+   },
+   {
+    "addr": "0x08295d64",
+    "entry": "aws_mce_partner_state_query__08295d64",
+    "source": "src/rust/aws_mce_partner_state_query__08295d64.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082a32d0",
+    "entry": "fn_082a32d0",
+    "source": "src/rust/fn_082a32d0.rs",
+    "config": "gcc13@-Oz"
+   },
+   {
+    "addr": "0x082abea4",
+    "entry": "get_buffer_write_header__082abea4",
+    "source": "src/rust/get_buffer_write_header__082abea4.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082abf16",
+    "entry": "fn_082abf16",
+    "source": "src/rust/fn_082abf16.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082abfe4",
+    "entry": "get_buffer_write_header__082abfe4",
+    "source": "src/rust/get_buffer_write_header__082abfe4.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082ade88",
+    "entry": "clear_table_bytes__082ade88",
+    "source": "src/rust/clear_table_bytes__082ade88.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082adf1c",
+    "entry": "fn_082adf1c",
+    "source": "src/rust/fn_082adf1c.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082aeae2",
+    "entry": "append_tag_and_submit__082aeae2",
+    "source": "src/rust/append_tag_and_submit__082aeae2.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082b17f0",
+    "entry": "set_global_byte_low_bits__082b17f0",
+    "source": "src/rust/set_global_byte_low_bits__082b17f0.rs",
+    "config": "gcc13@-Oz"
+   },
+   {
+    "addr": "0x082b2c50",
+    "entry": "fn_082b2c50",
+    "source": "src/rust/fn_082b2c50.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082b5b2c",
+    "entry": "pick_table_slot__082b5b2c",
+    "source": "src/rust/pick_table_slot__082b5b2c.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082b5eee",
+    "entry": "distribute_offsets_four_records",
+    "source": "src/rust/distribute_offsets_four_records.rs",
+    "config": "gcc13@-Oz"
+   },
+   {
+    "addr": "0x082b8a94",
+    "entry": "state_byte_transition__082b8a94",
+    "source": "src/rust/state_byte_transition__082b8a94.rs",
+    "config": "gcc13@-Oz"
+   },
+   {
+    "addr": "0x082b8f64",
+    "entry": "fn_082b8f64",
+    "source": "src/rust/fn_082b8f64.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082bba18",
+    "entry": "test_and_set_bit__082bba18",
+    "source": "src/rust/test_and_set_bit__082bba18.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082bef30",
+    "entry": "fn_082bef30",
+    "source": "src/rust/fn_082bef30.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082c2ca4",
+    "entry": "fn_082c2ca4",
+    "source": "src/rust/fn_082c2ca4.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082c5d40",
+    "entry": "state_byte_step__082c5d40",
+    "source": "src/rust/state_byte_step__082c5d40.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082d17e0",
+    "entry": "claim_object_init_fields__082d17e0",
+    "source": "src/rust/claim_object_init_fields__082d17e0.rs",
+    "config": "gcc13@-Oz"
+   },
+   {
+    "addr": "0x082d4914",
+    "entry": "fn_082d4914",
+    "source": "src/rust/fn_082d4914.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082d4994",
+    "entry": "fn_082d4994",
+    "source": "src/rust/fn_082d4994.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082d4d18",
+    "entry": "init_fixed_struct_links__082d4d18",
+    "source": "src/rust/init_fixed_struct_links__082d4d18.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082d5760",
+    "entry": "fn_082d5760",
+    "source": "src/rust/fn_082d5760.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082d591c",
+    "entry": "clamp_value__082d591c",
+    "source": "src/rust/clamp_value__082d591c.rs",
+    "config": "gcc13@-Oz"
+   },
+   {
+    "addr": "0x082dc4ec",
+    "entry": "fn_082dc4ec",
+    "source": "src/rust/fn_082dc4ec.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082ddb98",
+    "entry": "enable_six_hw_channels__082ddb98",
+    "source": "src/rust/enable_six_hw_channels__082ddb98.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082dde84",
+    "entry": "init_hw_limit_registers__082dde84",
+    "source": "src/rust/init_hw_limit_registers__082dde84.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082ddf38",
+    "entry": "init_pointer_table_slots__082ddf38",
+    "source": "src/rust/init_pointer_table_slots__082ddf38.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082de19c",
+    "entry": "fn_082de19c",
+    "source": "src/rust/fn_082de19c.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082eb4f2",
+    "entry": "fn_082eb4f2",
+    "source": "src/rust/fn_082eb4f2.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082ee9f8",
+    "entry": "init_buffer_descriptor__082ee9f8",
+    "source": "src/rust/init_buffer_descriptor__082ee9f8.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x082fbd28",
+    "entry": "fn_082fbd28",
+    "source": "src/rust/fn_082fbd28.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x08303694",
+    "entry": "init_register_block__08303694",
+    "source": "src/rust/init_register_block__08303694.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x0833d9ee",
+    "entry": "fn_0833d9ee",
+    "source": "src/rust/fn_0833d9ee.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x0833f324",
+    "entry": "fn_0833f324",
+    "source": "src/rust/fn_0833f324.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x083439e0",
+    "entry": "fn_083439e0",
+    "source": "src/rust/fn_083439e0.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x083445d8",
+    "entry": "ring_buffer_push_word__083445d8",
+    "source": "src/rust/ring_buffer_push_word__083445d8.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x0834460e",
+    "entry": "ring_buffer_advance_count__0834460e",
+    "source": "src/rust/ring_buffer_advance_count__0834460e.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x08346da8",
+    "entry": "update_counter__08346da8",
+    "source": "src/rust/update_counter__08346da8.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x083484c0",
+    "entry": "fn_083484c0",
+    "source": "src/rust/fn_083484c0.rs",
+    "config": "gcc13@-Oz"
+   },
+   {
+    "addr": "0x083555cc",
+    "entry": "fn_083555cc",
+    "source": "src/rust/fn_083555cc.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x0835b94c",
+    "entry": "register_value_two_slot_table__0835b94c",
+    "source": "src/rust/register_value_two_slot_table__0835b94c.rs",
+    "config": "gcc13@-Oz"
+   },
+   {
+    "addr": "0x0835e978",
+    "entry": "hw_timestamp_read_add__0835e978",
+    "source": "src/rust/hw_timestamp_read_add__0835e978.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x0835ead4",
+    "entry": "hw_field_table_select__0835ead4",
+    "source": "src/rust/hw_field_table_select__0835ead4.rs",
+    "config": "gcc13@-Oz"
+   },
+   {
+    "addr": "0x0836248c",
+    "entry": "fn_0836248c",
+    "source": "src/rust/fn_0836248c.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x0836341c",
+    "entry": "fn_0836341c",
+    "source": "src/rust/fn_0836341c.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x083635d8",
+    "entry": "round_robin_dispatch_40__083635d8",
+    "source": "src/rust/round_robin_dispatch_40__083635d8.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x08364062",
+    "entry": "first_set_bit",
+    "source": "src/rust/first_set_bit.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x083644d0",
+    "entry": "indexed_entry_flag_check__083644d0",
+    "source": "src/rust/indexed_entry_flag_check__083644d0.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x083652c8",
+    "entry": "fn_083652c8",
+    "source": "src/rust/fn_083652c8.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x08365c28",
+    "entry": "fn_08365c28",
+    "source": "src/rust/fn_08365c28.rs",
+    "config": "gcc13@-Oz"
+   },
+   {
+    "addr": "0x08365cf4",
+    "entry": "fn_08365cf4",
+    "source": "src/rust/fn_08365cf4.rs",
+    "config": "gcc13@-Os"
+   }
+  ],
+  "refused": [
+   {
+    "addr": "0x081ca518",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ca76c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ca9c8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ca9d8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ca9e8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ca9fc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081caa10",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081caa24",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081caa38",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cae68",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cb170",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cb500",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cbe10",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cbec0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cbee4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cbf6c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cc058",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cc06c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cc0c6",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cc1a4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cc1d4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cc1e6",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cc200",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cc21c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cc254",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cc2ac",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cc354",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cc444",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cc46c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cc4c0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cc4e8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cc5f4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cc65c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cc7f0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cc95c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cc984",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cc9ac",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ccab8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ccc78",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ccce0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cccfc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ccd18",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ccd40",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ccd6c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ccd94",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ccdbc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cce6c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ccf70",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cd0ec",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cd35c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cd36a",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cd370",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cd37e",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cd39c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cd3e4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cd444",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cd7ec",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cd7f0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cd8ac",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cd8ec",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ce384",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ce3d0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ce434",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ce4a0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ce4c4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ce4d0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ce4e4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ce4f4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ce50c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ce548",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ce5cc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ce5e4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ce5f4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ce640",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ce838",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ce868",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ce8a0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ce970",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ce9c4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cea18",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cea64",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cea98",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ceac8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ceb68",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cebb4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ceca8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cedb0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cee40",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cee80",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cef04",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cf04c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081cffcc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081d0004",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081d003c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081d00fc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081d0134",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081d014c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081d053c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081d1138",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081d11ec",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081d26bc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081d4440",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081d4768",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081d5808",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081d5cf0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081d6a90",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081d6d98",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081d7460",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081d7d6e",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081d895c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081d8d58",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081d9e5c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081dab64",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081dc1c0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081dc5ec",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081dd528",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081dd85c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ddc9c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081de474",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081dec34",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081dece0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081df6e0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081e4fc8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081e5378",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081e5678",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081e6128",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081e6378",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081e7abc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081e7d04",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081e95cc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081e9ff8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081eaea8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081eb1b8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ec024",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ec070",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ecfe8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ed7f0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081efe60",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081f05d4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081f061c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081f0b4c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081f3aa4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081f4618",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081f46e4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081f470c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081f67d4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081f7560",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081f8d70",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081f9894",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081faf6c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081fb3b6",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081fb48a",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081fcb3c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081fcf2c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081fd3f4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081fdbc8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081fea6c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x081ff6d4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082006a4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08201074",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08202eb8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08202fd0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082030dc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082045e0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08204fc4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082075e8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082091d8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082096c0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08209fbc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0820c2ec",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0820c358",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0820c6c8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0820e358",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0820e3c4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0820e544",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0820ebcc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0820ecd4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08210a60",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08210f54",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082114b8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082115cc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082124a4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0821283c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082128a4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08212e28",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08214188",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0821480c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082155ec",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082156e4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08217338",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08218d80",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08218f68",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0821a27a",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0821ab20",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0821abdc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0821c274",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0821c3a8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0821d744",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0821e0c0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0821e90c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0821fd24",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082201ac",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082207cc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08220810",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082221b4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08225fa0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08226340",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082263f0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08226c14",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08228ea0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08228f20",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08228f34",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0822a578",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0822ba44",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0822d1fc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0822f010",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08230c26",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08233944",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082350c4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08236162",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082369f8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08236a6c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08236f38",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08236fe4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08237e78",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08237ea0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08238dbc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0823920c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08239dc0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0823ba54",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0823c6e2",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0823ca1c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0823cb08",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0823cce8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0823d220",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0823e438",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0823ed18",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0823ee18",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0823f23c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0823ff24",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08240064",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08240b68",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08240c60",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08243124",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082431ae",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082433ca",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082434b8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08244bec",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08245044",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0824511c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082454dc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08245a30",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08245aa4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08245b18",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08246fb4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08248f90",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08249c34",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0824b828",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08251160",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08251c2c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0825319c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08254a44",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08255668",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08255fd8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0825644c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08257594",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08257b20",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08258c10",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08258c5c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0825a02c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0825a0fc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0825a4d0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0825c210",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0825d288",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0825d514",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0825ef5c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0825f67c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0825fa00",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082603a0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082609b8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08262d04",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08263814",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08264bd4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08264e64",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08265370",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0826537c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08265674",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08265d38",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08266534",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08266a08",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0826c8e8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0826eba0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0826ef6c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0826f5b0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082704d0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08270758",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08271cdc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08274d3c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08275d20",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082777dc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08277cc4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0827923c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08279960",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0827ab5c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0827abbc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0827acc0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0827b290",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0827cbd8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0827d4c0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0827eeb0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08281f64",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082827a8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08283940",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082840a4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082867b0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082883bc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08288a30",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08288e00",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08288ee0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828b230",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828b590",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828b604",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828bc5c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828be3c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828bf00",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828d694",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828d6b4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828d720",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828d860",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828dad4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828dbe8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828dc48",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828e2a0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828e328",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828e358",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828e364",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828e3a0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828e3dc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828e428",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828e460",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828e4c8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828f154",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828f1a8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828f208",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828f258",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828f28c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828f584",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828f5bc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828f63c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828f65c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828f67c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0828f704",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08290f52",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082925a4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08294340",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08294a64",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08294bc0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082954dc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082969e8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08296b54",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08297efc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08298d18",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08299468",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0829b89c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0829bda2",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0829cbf8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0829cc48",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0829cfa8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0829ed10",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0829f4e8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0829f638",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0829fe1c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082a026c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082a0c48",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082a0d20",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082a0fe0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082a13e4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082a1484",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082a2608",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082a2698",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082a5498",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082a56b0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082a5ab0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082a5d48",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082a60ea",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082a6a00",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082a6a94",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082a6ea4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082a7b70",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082a8278",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082a9d28",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082abfb8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082aeb40",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082afc58",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082b0c40",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082b2024",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082b3e56",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082b4a98",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082b7c4c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082b8484",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082b8adc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082ba988",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082c3820",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082c7ce8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082c84b0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082cac18",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082cc010",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082cd3b8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082ce82c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082cf578",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082d057c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082d09dc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082d0d90",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082d1942",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082d1e44",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082d2250",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082d2da8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082d49f8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082d4a34",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082d4b00",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082d4cc8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082d52e8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082d5528",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082d5550",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082d5f30",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082d890c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082d901c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082dc472",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082de130",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082de568",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082de898",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082deafc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082dec90",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082e28c4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082e4570",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082e5cb0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082e5e74",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082e6690",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082e6840",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082e8370",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082e8c66",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082ec2de",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082edba0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082edcaa",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082f7d78",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082f7db4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082f7fec",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082fcbe4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082fcedc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x082fd580",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08306348",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08309870",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08339684",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0833a06c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0833b188",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0833bed8",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0833cab0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0833cfc4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0833e464",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0834615c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08346874",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08346e0c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0834a2cc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0834ab7c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0834ae68",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0834b6d0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08353534",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x083536a4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08355214",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08355554",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0835833c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08358b58",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08359d14",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0835b994",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0835c4fc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0835e2b0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0835ea44",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0835f558",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08360c94",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x083610fc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08361334",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x083616c0",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0836173c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08361ab4",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08361c0c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0836258c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08362708",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08363000",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x0836382c",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x083638dc",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x083639ac",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08364e20",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x08365380",
+    "reason": "not in the Task JV4 cleared in-span set (--rust-allowlist): no validated in-span placement for this generation"
+   },
+   {
+    "addr": "0x81cef2c",
+    "reason": "audited span would displace promoted entry 0x81cf064"
+   },
+   {
+    "addr": "0x81e4da8",
+    "reason": "audited span would displace promoted entry 0x81e4e00"
+   },
+   {
+    "addr": "0x82110e0",
+    "reason": "audited span would displace promoted entry 0x82111b0"
+   },
+   {
+    "addr": "0x82bb9d0",
+    "reason": "audited span would displace promoted entry 0x82bba18"
+   },
+   {
+    "addr": "0x81cc874",
+    "reason": "contained-entry guard: audited span contains census entry 0x81cc8e0 (referenced from outside the span at 0x81ccb1c)"
+   },
+   {
+    "addr": "0x81cc9d4",
+    "reason": "contained-entry guard: audited span contains census entry 0x81cca40 (referenced from outside the span at 0x81ccb60)"
+   },
+   {
+    "addr": "0x81cf064",
+    "reason": "contained-entry guard: audited span contains census entry 0x81cf068 (referenced from outside the span at 0x81cf0be (+4 more))"
+   },
+   {
+    "addr": "0x81dbc1c",
+    "reason": "contained-entry guard: audited span contains census entry 0x81dbc70 (referenced from outside the span at 0x81dc072)"
+   },
+   {
+    "addr": "0x81dbf6c",
+    "reason": "contained-entry guard: audited span contains census entry 0x81dbfdc (referenced from outside the span at 0x81dae58); 0x81dbff0 (referenced from outside the span at 0x81dae5e); 0x81dbff4 (referenced from outside the span at 0x81dae18)"
+   },
+   {
+    "addr": "0x81e4fa0",
+    "reason": "contained-entry guard: audited span contains census entry 0x81e4fc4 (referenced from outside the span at 0x8269408 (+14 more))"
+   },
+   {
+    "addr": "0x81e61a8",
+    "reason": "contained-entry guard: audited span contains census entry 0x81e61f0 (referenced from outside the span at 0x81e6aac (+33 more))"
+   },
+   {
+    "addr": "0x81f41bc",
+    "reason": "contained-entry guard: audited span contains census entry 0x81f4214 (referenced from outside the span at 0x81ee9ae (+103 more))"
+   },
+   {
+    "addr": "0x81f4838",
+    "reason": "contained-entry guard: audited span contains census entry 0x81f4884 (referenced from outside the span at 0x81f48c2)"
+   },
+   {
+    "addr": "0x81fc234",
+    "reason": "contained-entry guard: audited span contains census entry 0x81fc270 (referenced from outside the span at 0x8288d20 (+17 more))"
+   },
+   {
+    "addr": "0x820f2dc",
+    "reason": "contained-entry guard: audited span contains census entry 0x820f348 (referenced from outside the span at 0x820ea9e (+1 more))"
+   },
+   {
+    "addr": "0x820fc80",
+    "reason": "contained-entry guard: audited span contains census entry 0x820fcd0 (referenced from outside the span at 0x820fd24)"
+   },
+   {
+    "addr": "0x82131d4",
+    "reason": "contained-entry guard: audited span contains census entry 0x8213220 (referenced from outside the span at 0x8213590 (+1 more))"
+   },
+   {
+    "addr": "0x8222f38",
+    "reason": "contained-entry guard: audited span contains census entry 0x8222f9c (referenced from outside the span at 0x8224e5c); 0x8222fa0 (referenced from outside the span at 0x8225680)"
+   },
+   {
+    "addr": "0x823d668",
+    "reason": "contained-entry guard: audited span contains census entry 0x823d6bc (referenced from outside the span at 0x823d9a6)"
+   },
+   {
+    "addr": "0x82476bc",
+    "reason": "contained-entry guard: audited span contains census entry 0x824771c (referenced from outside the span at 0x82443a4 (+3 more)); 0x8247754 (referenced from outside the span at 0x82616b6 (+2 more))"
+   },
+   {
+    "addr": "0x8254a7c",
+    "reason": "contained-entry guard: audited span contains census entry 0x8254ad0 (referenced from outside the span at 0x8254dbe (+1 more))"
+   },
+   {
+    "addr": "0x8256e44",
+    "reason": "contained-entry guard: audited span contains census entry 0x8256e70 (referenced from outside the span at 0x82564a4 (+1 more))"
+   },
+   {
+    "addr": "0x825b18a",
+    "reason": "contained-entry guard: audited span contains census entry 0x825b1b8 (referenced from outside the span at 0x81f9d7e (+1 more))"
+   },
+   {
+    "addr": "0x825e02c",
+    "reason": "contained-entry guard: audited span contains census entry 0x825e05c (referenced from outside the span at 0x825e2f4 (+5 more))"
+   },
+   {
+    "addr": "0x825e0ec",
+    "reason": "contained-entry guard: audited span contains census entry 0x825e1dc (referenced from outside the span at 0x825e2d4 (+6 more)); 0x825e21c (referenced from outside the span at 0x825e728 (+2 more))"
+   },
+   {
+    "addr": "0x825e8fc",
+    "reason": "contained-entry guard: audited span contains census entry 0x825e94c (referenced from outside the span at 0x81f9a30 (+3 more)); 0x825e958 (referenced from outside the span at 0x825ad64 (+1 more))"
+   },
+   {
+    "addr": "0x8267e78",
+    "reason": "contained-entry guard: audited span contains census entry 0x8267ebc (referenced from outside the span at 0x826788a (+2 more))"
+   },
+   {
+    "addr": "0x82864c4",
+    "reason": "contained-entry guard: audited span contains census entry 0x82864fc (referenced from outside the span at 0x8285aae (+2 more))"
+   },
+   {
+    "addr": "0x8288f1c",
+    "reason": "contained-entry guard: audited span contains census entry 0x8288f74 (referenced from outside the span at 0x832d70c)"
+   },
+   {
+    "addr": "0x828b0ec",
+    "reason": "contained-entry guard: audited span contains census entry 0x828b130 (referenced from outside the span at 0x8288ab2 (+2 more))"
+   },
+   {
+    "addr": "0x828be94",
+    "reason": "contained-entry guard: audited span contains census entry 0x828bed0 (referenced from outside the span at 0x828c520)"
+   },
+   {
+    "addr": "0x829afd0",
+    "reason": "contained-entry guard: audited span contains census entry 0x829b198 (referenced from outside the span at 0x829b53e)"
+   },
+   {
+    "addr": "0x829d42c",
+    "reason": "contained-entry guard: audited span contains census entry 0x829d4a0 (referenced from outside the span at 0x82b9186 (+1 more))"
+   },
+   {
+    "addr": "0x82ac034",
+    "reason": "contained-entry guard: audited span contains census entry 0x82ac05e (referenced from outside the span at 0x82bebee)"
+   },
+   {
+    "addr": "0x82afe70",
+    "reason": "contained-entry guard: audited span contains census entry 0x82afec6 (referenced from outside the span at 0x82b7b62 (+3 more))"
+   },
+   {
+    "addr": "0x82b08f8",
+    "reason": "contained-entry guard: audited span contains census entry 0x82b0938 (referenced from outside the span at 0x82b10e2)"
+   },
+   {
+    "addr": "0x82b09b8",
+    "reason": "contained-entry guard: audited span contains census entry 0x82b09e8 (referenced from outside the span at 0x82b0d5c)"
+   },
+   {
+    "addr": "0x82b109c",
+    "reason": "contained-entry guard: audited span contains census entry 0x82b1100 (referenced from outside the span at 0x8330814)"
+   },
+   {
+    "addr": "0x82b30e2",
+    "reason": "contained-entry guard: audited span contains census entry 0x82b3138 (referenced from outside the span at 0x82b3ad6 (+1 more))"
+   },
+   {
+    "addr": "0x82b54c4",
+    "reason": "contained-entry guard: audited span contains census entry 0x82b5518 (referenced from outside the span at 0x82b599a)"
+   },
+   {
+    "addr": "0x82b99c8",
+    "reason": "contained-entry guard: audited span contains census entry 0x82b9a88 (referenced from outside the span at 0x82ba00c)"
+   },
+   {
+    "addr": "0x82bd16c",
+    "reason": "contained-entry guard: audited span contains census entry 0x82bd1f4 (referenced from outside the span at 0x829f2e0)"
+   },
+   {
+    "addr": "0x82c0948",
+    "reason": "contained-entry guard: audited span contains census entry 0x82c0a04 (referenced from outside the span at 0x82c0a8a (+1 more))"
+   },
+   {
+    "addr": "0x82c2154",
+    "reason": "contained-entry guard: audited span contains census entry 0x82c2220 (referenced from outside the span at 0x829f970 (+6 more))"
+   },
+   {
+    "addr": "0x82cab84",
+    "reason": "contained-entry guard: audited span contains census entry 0x82cabae (referenced from outside the span at 0x82cad9e)"
+   },
+   {
+    "addr": "0x82cacec",
+    "reason": "contained-entry guard: audited span contains census entry 0x82cad48 (no findable reference sites, fail-closed)"
+   },
+   {
+    "addr": "0x82d4e24",
+    "reason": "contained-entry guard: audited span contains census entry 0x82d4e5c (referenced from outside the span at 0x82ddd40)"
+   },
+   {
+    "addr": "0x82dd6a0",
+    "reason": "contained-entry guard: audited span contains census entry 0x82dd7d0 (referenced from outside the span at 0x82ddb42)"
+   },
+   {
+    "addr": "0x82eb60e",
+    "reason": "contained-entry guard: audited span contains census entry 0x82eb660 (referenced from outside the span at 0x82e8ed4 (+2 more)); 0x82eb67c (referenced from outside the span at 0x82eacfa)"
+   },
+   {
+    "addr": "0x82ec204",
+    "reason": "contained-entry guard: audited span contains census entry 0x82ec28e (referenced from outside the span at 0x82ec37e (+1 more))"
+   },
+   {
+    "addr": "0x82f3108",
+    "reason": "contained-entry guard: audited span contains census entry 0x82f3290 (referenced from outside the span at 0x82ef156)"
+   },
+   {
+    "addr": "0x8308ad0",
+    "reason": "contained-entry guard: audited span contains census entry 0x8308b44 (referenced from outside the span at 0x830795e); 0x8308b50 (referenced from outside the span at 0x830797a (+1 more)); 0x8308b5c (referenced from outside the span at 0x8342418)"
+   },
+   {
+    "addr": "0x833fa28",
+    "reason": "contained-entry guard: audited span contains census entry 0x833fa60 (no findable reference sites, fail-closed)"
+   },
+   {
+    "addr": "0x8357fac",
+    "reason": "contained-entry guard: audited span contains census entry 0x835802c (referenced from outside the span at 0x834df9e)"
+   },
+   {
+    "addr": "0x835be7c",
+    "reason": "contained-entry guard: audited span contains census entry 0x835beb0 (referenced from outside the span at 0x834c5ea)"
+   },
+   {
+    "addr": "0x8361df4",
+    "reason": "contained-entry guard: audited span contains census entry 0x8361e30 (referenced from outside the span at 0x8357a80 (+1 more))"
+   }
+  ],
+  "truncated_placements": [
+   {
+    "addr": "0x828b2fc",
+    "audited_span": 14,
+    "placed_span": 4,
+    "victim": "0x828b300",
+    "proof": "objdump-verified: G is an instruction boundary; no fallthrough into G; no head branch target in [G,S); no head literal-load target >= G; no head literal word into (G,S); no relocation site >= G; no TBB/TBH in the compiled section"
+   },
+   {
+    "addr": "0x828ca60",
+    "audited_span": 14,
+    "placed_span": 4,
+    "victim": "0x828ca64",
+    "proof": "objdump-verified: G is an instruction boundary; no fallthrough into G; no head branch target in [G,S); no head literal-load target >= G; no head literal word into (G,S); no relocation site >= G; no TBB/TBH in the compiled section"
+   },
+   {
+    "addr": "0x8294d14",
+    "audited_span": 14,
+    "placed_span": 4,
+    "victim": "0x8294d18",
+    "proof": "objdump-verified: G is an instruction boundary; no fallthrough into G; no head branch target in [G,S); no head literal-load target >= G; no head literal word into (G,S); no relocation site >= G; no TBB/TBH in the compiled section"
+   },
+   {
+    "addr": "0x82abf16",
+    "audited_span": 66,
+    "placed_span": 54,
+    "victim": "0x82abf4c",
+    "proof": "objdump-verified: G is an instruction boundary; no fallthrough into G; no head branch target in [G,S); no head literal-load target >= G; no head literal word into (G,S); no relocation site >= G; no TBB/TBH in the compiled section"
+   },
+   {
+    "addr": "0x82ddb98",
+    "audited_span": 52,
+    "placed_span": 44,
+    "victim": "0x82ddbc4",
+    "proof": "objdump-verified: G is an instruction boundary; no fallthrough into G; no head branch target in [G,S); no head literal-load target >= G; no head literal word into (G,S); no relocation site >= G; no TBB/TBH in the compiled section"
+   },
+   {
+    "addr": "0x833d9ee",
+    "audited_span": 98,
+    "placed_span": 46,
+    "victim": "0x833da1c",
+    "proof": "objdump-verified: G is an instruction boundary; no fallthrough into G; no head branch target in [G,S); no head literal-load target >= G; no head literal word into (G,S); no relocation site >= G; no TBB/TBH in the compiled section"
+   },
+   {
+    "addr": "0x83555cc",
+    "audited_span": 148,
+    "placed_span": 116,
+    "victim": "0x8355640",
+    "proof": "objdump-verified: G is an instruction boundary; no fallthrough into G; no head branch target in [G,S); no head literal-load target >= G; no head literal word into (G,S); no relocation site >= G; no TBB/TBH in the compiled section"
+   },
+   {
+    "addr": "0x835e978",
+    "audited_span": 74,
+    "placed_span": 64,
+    "victim": "0x835e9b8",
+    "proof": "objdump-verified: G is an instruction boundary; no fallthrough into G; no head branch target in [G,S); no head literal-load target >= G; no head literal word into (G,S); no relocation site >= G; no TBB/TBH in the compiled section"
+   },
+   {
+    "addr": "0x8364062",
+    "audited_span": 108,
+    "placed_span": 50,
+    "victim": "0x8364094",
+    "proof": "objdump-verified: G is an instruction boundary; no fallthrough into G; no head branch target in [G,S); no head literal-load target >= G; no head literal word into (G,S); no relocation site >= G; no TBB/TBH in the compiled section"
+   }
+  ],
+  "short_sections": [
+   {
+    "addr": "0x81cc090",
+    "audited_span": 18,
+    "census_span": 24
+   },
+   {
+    "addr": "0x81cc494",
+    "audited_span": 38,
+    "census_span": 40
+   },
+   {
+    "addr": "0x81cc568",
+    "audited_span": 104,
+    "census_span": 134
+   },
+   {
+    "addr": "0x81cd3d0",
+    "audited_span": 14,
+    "census_span": 20
+   },
+   {
+    "addr": "0x81d1738",
+    "audited_span": 44,
+    "census_span": 76
+   },
+   {
+    "addr": "0x81d7508",
+    "audited_span": 52,
+    "census_span": 54
+   },
+   {
+    "addr": "0x81e31bc",
+    "audited_span": 30,
+    "census_span": 48
+   },
+   {
+    "addr": "0x81ed070",
+    "audited_span": 34,
+    "census_span": 42
+   },
+   {
+    "addr": "0x823abf4",
+    "audited_span": 62,
+    "census_span": 64
+   },
+   {
+    "addr": "0x8245604",
+    "audited_span": 60,
+    "census_span": 74
+   },
+   {
+    "addr": "0x8262a68",
+    "audited_span": 58,
+    "census_span": 62
+   },
+   {
+    "addr": "0x827902c",
+    "audited_span": 170,
+    "census_span": 178
+   },
+   {
+    "addr": "0x828b2fc",
+    "audited_span": 4,
+    "census_span": 5912
+   },
+   {
+    "addr": "0x828ca60",
+    "audited_span": 4,
+    "census_span": 3120
+   },
+   {
+    "addr": "0x8294d14",
+    "audited_span": 4,
+    "census_span": 976
+   },
+   {
+    "addr": "0x82a32d0",
+    "audited_span": 76,
+    "census_span": 80
+   },
+   {
+    "addr": "0x82abea4",
+    "audited_span": 34,
+    "census_span": 44
+   },
+   {
+    "addr": "0x82abfe4",
+    "audited_span": 36,
+    "census_span": 40
+   },
+   {
+    "addr": "0x82ade88",
+    "audited_span": 102,
+    "census_span": 124
+   },
+   {
+    "addr": "0x82b5b2c",
+    "audited_span": 56,
+    "census_span": 60
+   },
+   {
+    "addr": "0x82b5eee",
+    "audited_span": 60,
+    "census_span": 70
+   },
+   {
+    "addr": "0x82bef30",
+    "audited_span": 146,
+    "census_span": 152
+   },
+   {
+    "addr": "0x82c2ca4",
+    "audited_span": 120,
+    "census_span": 174
+   },
+   {
+    "addr": "0x82d4d18",
+    "audited_span": 38,
+    "census_span": 42
+   },
+   {
+    "addr": "0x82d5760",
+    "audited_span": 78,
+    "census_span": 110
+   },
+   {
+    "addr": "0x82dc4ec",
+    "audited_span": 236,
+    "census_span": 238
+   },
+   {
+    "addr": "0x82dde84",
+    "audited_span": 62,
+    "census_span": 66
+   },
+   {
+    "addr": "0x82ddf38",
+    "audited_span": 46,
+    "census_span": 52
+   },
+   {
+    "addr": "0x82de19c",
+    "audited_span": 140,
+    "census_span": 146
+   },
+   {
+    "addr": "0x82ee9f8",
+    "audited_span": 50,
+    "census_span": 64
+   },
+   {
+    "addr": "0x82fbd28",
+    "audited_span": 134,
+    "census_span": 136
+   },
+   {
+    "addr": "0x8303694",
+    "audited_span": 58,
+    "census_span": 80
+   },
+   {
+    "addr": "0x8327c8c",
+    "audited_span": 44,
+    "census_span": 46
+   },
+   {
+    "addr": "0x8335c70",
+    "audited_span": 38,
+    "census_span": 44
+   },
+   {
+    "addr": "0x83439e0",
+    "audited_span": 138,
+    "census_span": 140
+   },
+   {
+    "addr": "0x83445d8",
+    "audited_span": 42,
+    "census_span": 54
+   },
+   {
+    "addr": "0x834460e",
+    "audited_span": 44,
+    "census_span": 58
+   },
+   {
+    "addr": "0x8346da8",
+    "audited_span": 64,
+    "census_span": 72
+   },
+   {
+    "addr": "0x83635d8",
+    "audited_span": 56,
+    "census_span": 60
+   },
+   {
+    "addr": "0x83644d0",
+    "audited_span": 48,
+    "census_span": 50
+   }
+  ]
+ }
+}

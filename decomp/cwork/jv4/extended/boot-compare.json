@@ -1,0 +1,41 @@
+{
+ "a": {
+  "instructions": 24002696,
+  "cycles": 50000000,
+  "reason": "budget",
+  "pc": "0x4000920",
+  "sp": "0x14241180",
+  "ipsr": 5,
+  "faultEvents": [
+   {
+    "cycle": 6938003,
+    "exc": 5,
+    "addr": 471905800,
+    "info": "Read from unmapped address 0x1c20b608",
+    "pc": 136206978
+   }
+  ],
+  "dspMailboxWrites": 0
+ },
+ "b": {
+  "instructions": 24002696,
+  "cycles": 50000000,
+  "reason": "budget",
+  "pc": "0x4000920",
+  "sp": "0x14241180",
+  "ipsr": 5,
+  "faultEvents": [
+   {
+    "cycle": 6938003,
+    "exc": 5,
+    "addr": 471905800,
+    "info": "Read from unmapped address 0x1c20b608",
+    "pc": 136206978
+   }
+  ],
+  "dspMailboxWrites": 0
+ },
+ "delta_instructions": 0,
+ "delta_cycles": 0,
+ "identical_in_full": true
+}

@@ -310,3 +310,28 @@ local --check, as JV3's was.)
   in decomp/cwork/jv4/package/. GENERATION_TREES["865"]
   pin to the candidate-landing commit follows in the
   pin commit (named in the commit after it lands).
+- P5 DONE 2026-12-31: artefact B (extended variant of v7)
+  built + full acceptance on its own bytes. Extended
+  segment sha 28310fdb… (1,691,780 B = 0x19D000 + 132;
+  oa-rescue-jv4-ext 55 placed / 0 refused; placed total
+  171 = 116 in-span + 55 relocated). Finding: Tier-2
+  record's snapshot6 rs o3 layout needs 140 B > cave
+  132 B — pinned standing in extended/recipes-ext.json
+  (Phase 3b mechanism; OA's validated 132 B layout at
+  0x8367000). Package B:
+  decomp/cwork/jv4/extended/V310.1.865.10_custom_fota_v7-extended.bin,
+  sha256 7cc5594498354df9…, 1,621,504 B; TLV 0x0012 CM4
+  mover length 0x19D000 → 0x19D084. Acceptance all PASS:
+  presence (packaged CM4 == 28310fdb…), round-trip exact
+  under extended bounds, confinement 0 outside (22,304 B
+  common-length + 132 B Tier-2 tail; B vs A = thunk 4 B +
+  extension only), boot identical in full to A
+  (24,002,696 / 50,000,000 / 0x4000920, fault cycle
+  6,938,003), bindiff vs stock .10 0 unattributed (TLV
+  0x0012 3 B classified explicitly; NVDM/ROFS/DSP0
+  segments byte-identical to A's), install-over stock→B
+  and v5→B PASS (FC06 = v7), MP harness standalone on
+  B's module 93/93. B NOT in manifest.json (both copies
+  byte-identical to Phase 4's); A byte-untouched; ledger
+  untouched. Record: RESULTS-EXTENDED-JV4.md, artefacts
+  in decomp/cwork/jv4/extended/.

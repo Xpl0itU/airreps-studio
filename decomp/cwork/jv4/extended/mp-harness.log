@@ -1,0 +1,110 @@
+== crypto vectors (module code vs independent reference) ==
+  [PASS] KDF1 ratchet x5
+  [PASS] KDF2 SIV key
+  [PASS] KDF3 link key
+  [PASS] AES-SIV encrypt len=0
+  [PASS] AES-SIV decrypt len=0
+  [PASS] AES-SIV encrypt len=1
+  [PASS] AES-SIV decrypt len=1
+  [PASS] AES-SIV encrypt len=15
+  [PASS] AES-SIV decrypt len=15
+  [PASS] AES-SIV encrypt len=16
+  [PASS] AES-SIV decrypt len=16
+  [PASS] AES-SIV encrypt len=38
+  [PASS] AES-SIV decrypt len=38
+  [PASS] AES-SIV encrypt len=64
+  [PASS] AES-SIV decrypt len=64
+  [PASS] AES-SIV encrypt len=80
+  [PASS] AES-SIV decrypt len=80
+  [PASS] BLE RPA (LE_AH)
+== AES-SIV beyond the 80-byte staging buffer (F5, expect: fixed) ==
+  [PASS] AES-SIV encrypt len=100 matches RFC 5297 reference
+  [PASS] AES-SIV encrypt len=200 matches RFC 5297 reference
+== provisioning + CID 0x0030 handshake ==
+  [PASS] init created NV record
+  [PASS] init identity is per-unit random (non-zero)
+  [PASS] init registered RPA
+  [PASS] init RPA matches ah(IRK, prand)
+  [PASS] SendKeys handled
+  [PASS] SendKeys stored cloud key+hint, ratchet=1
+  [PASS] SendKeys synced record to partner (AWS 0x5A)
+  [PASS] RequestKeys returns per-unit IRK/EncKey/ratchet
+  [PASS] Msg1 elicited Msg2 on CID 0x0030
+  [PASS] Msg2 is the 69-byte TLV-structured form (v1.5.0 format)
+  [PASS] Msg2 SIV verifies; echoes host rand + own BD_ADDR
+  [PASS] Msg3 accepted -> status SUCCESS
+  [PASS] ratchet committed to NV after Msg3
+  [PASS] gap_get_link_key returns KDF3 key, type 0x05
+== (S) stem-swipe volume memory (§15.4; §14.4 as corrected) ==
+  [PASS] getter before any tracked read returns stock value
+  [PASS] read hook passes the stock result through
+  [PASS] stored level = value + 1 after a qualifying read
+  [PASS] getter returns stored level - 1 while the host tag matches
+  [PASS] stored level updates on the next qualifying read
+  [PASS] getter for a different address returns stock value (host-tag mismatch)
+  [PASS] getter bounded by the stock maximum level
+  [PASS] selector != 0 read does not retrack
+  [PASS] record-present read does not retrack
+  [PASS] value above the stock count byte does not track
+  [PASS] non-Apple DID vendor is not tracked
+  [PASS] DeleteKeys clears counter + checksum with the cache
+  [PASS] getter after DeleteKeys returns stock value
+  [PASS] re-provisioned for later tests
+== any-device provisioning (Task T: P1/P2/P3 + scoped DeleteKeys) ==
+  [PASS] P1 key-only packet: key stored, ratchet reset, NOT provisioned
+  [PASS] P1 half-provisioned: Msg1 -> KEY_NOT_FOUND
+  [PASS] P1 hint-only packet completes provisioning
+  [PASS] P1 split-provisioned handshake succeeds
+  [PASS] P2 key+hint+ratchet TLV: ratchet adopted, key as sent
+  [PASS] P2 handshake at adopted ratchet 7
+  [PASS] P2 ratchet-only TLV: stored key ratcheted, ratchet=9
+  [PASS] P2 backwards ratchet-only TLV ignored
+  [PASS] P2 over-cap ratchet-only TLV ignored
+  [PASS] P2 handshake after AACP ratchet to 9
+  [PASS] P3 Ping -> status SUCCESS
+  [PASS] P3 unknown opcode -> status INVALID_PARAMETERS (not silence)
+  [PASS] P3 Ratchet message -> SUCCESS
+  [PASS] P3 Ratchet message ratcheted stored key to 12
+  [PASS] P3 Ratchet message no-op at current value
+  [PASS] P3 Ratchet message over-cap -> KEY_NOT_FOUND, state kept
+  [PASS] P3 state unchanged after over-cap Ratchet
+  [PASS] P3 handshake after Ratchet message to 12
+  [PASS] RequestKeys mask 0x0018 returns held accKey+accHint
+  [PASS] RequestKeys guest-only mask falls back to identity set
+  [PASS] Scoped delete (hint): hint gone, key/ratchet/identity kept
+  [PASS] Scoped delete: hint re-supply restores provisioning
+  [PASS] Scoped delete (key): key gone, ratchet reset, hint kept
+  [PASS] Re-provisioned (combined packet) for later tests
+== charging case sounds (case-analysis D3/B1) ==
+  [PASS] defaults at init: INIT+ENABLED flags set, volume 100
+  [PASS] push = keys packet, 0x31 config (on), 0x40 volume (100)
+  [PASS] 0x31 write off: handled, echoed, persisted
+  [PASS] 0x31 write on: handled, echoed, persisted
+  [PASS] 0x40 write 150: clamped to 100 in echo and record
+  [PASS] 0x40 write 55: echoed and persisted
+  [PASS] 0x09 write for identifier 0x1F: NOT claimed
+  [PASS] 12 3A off: handled, 0x31 config (off) returned, persisted
+  [PASS] 12 3A on: handled, 0x31 config (on) returned, persisted
+  [PASS] push after writes: 0x31 (off), 0x40 (55)
+== BLE advertisement encryption ==
+  [PASS] adv payload tail = AES-ECB(EncKey, probe)
+== DeleteKeys semantics (expect: fixed) ==
+  [PASS] DeleteKeys clears cloud keys + ratchet
+  [PASS] F3 (fixed): IRK/EncKey regenerated, non-zero
+  [PASS] F3 (fixed): fc IRK + master addr cleared
+== ATCI stub + F8 table entries ==
+  [PASS] mp_atci_stub returns 1 (success)
+  (no table image supplied: table-entry check skipped —
+   the entries are a property of a patched CM4; for rebuilt
+   modules pass the CM4 the build script produced from the
+   same link via --atci-cm4)
+== shipped-format record migration (P1) ==
+  [PASS] migration set both provisioning bits
+  [PASS] migration kept key/hint/ratchet/identity
+  [PASS] same-key-only packet keeps provisioned state
+  [PASS] handshake on migrated record @ ratchet 5
+== pre-case-sounds record migration (D3/B1) ==
+  [PASS] migration set INIT+ENABLED and volume 100
+  [PASS] migration kept identity material
+
+RESULT: all checks passed

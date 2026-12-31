@@ -1,0 +1,12 @@
+
+ RUN  v3.2.7 /home/hatch/workspace/airreps/jv4-wt
+
+ ✓ decomp/cwork/jv4/extended/install-over-ext.test.ts (2 tests) 47784ms
+   ✓ JV4 Phase 5 install-over B (S865, emulator flasher) > stock .10 -> v7  23958ms
+   ✓ JV4 Phase 5 install-over B (S865, emulator flasher) > v5 -> v7  23825ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  18:34:23
+   Duration  50.17s (transform 4.25s, setup 1.63s, collect 194ms, tests 47.78s, environment 0ms, prepare 98ms)
+
