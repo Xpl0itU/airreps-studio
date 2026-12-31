@@ -1,0 +1,92 @@
+stub disassembly (self-check):
+  0x040052a4: ldr.w ip, [pc, #8]
+  0x040052a8: stm.w ip!, {r0, r1, r2, r3}
+  0x040052ac: bx lr
+  0x040052ae: nop 
+  literal at 0x040052B0: 0x04006000
+record: {"size": 56, "build": "gcc13@-Os", "rs_symbol": "lookup_code__082d4e24", "rs_src": "src/rust/lookup_code__082d4e24.rs", "c_src": "src/app/082d/app_fn_082d4e24.c"}
+candidate disassembly (tail form check):
+ [C]
+  0x082d4e24: subs r0, #1
+  0x082d4e26: cmp r0, #3
+  0x082d4e28: push {r4}
+  0x082d4e2a: mov r4, r1
+  0x082d4e2c: bhi #0x82d4e62
+  0x082d4e2e: cmp r0, #1
+  0x082d4e30: beq #0x82d4e44
+  0x082d4e32: cmp r0, #2
+  0x082d4e34: beq #0x82d4e54
+  0x082d4e36: cbz r0, #0x82d4e5e
+  0x082d4e38: cmp r1, #3
+  0x082d4e3a: ite lo
+  0x082d4e3c: movlo r1, #4
+  0x082d4e3e: movhs r1, #6
+  0x082d4e40: lsrs r2, r4, #0x10
+  0x082d4e42: b #0x82d4e4c
+  0x082d4e44: cmp r1, #1
+  0x082d4e46: ite hi
+  0x082d4e48: movhi r1, #0xe
+  0x082d4e4a: movls r1, #0xc
+  0x082d4e4c: pop {r4}
+  0x082d4e4e: mov r0, r1
+  0x082d4e50: b.w #0x8309900
+  0x082d4e54: cmp r1, #1
+  0x082d4e56: ite hi
+  0x082d4e58: movhi r1, #0xa
+  0x082d4e5a: movls r1, #8
+  0x082d4e5c: b #0x82d4e4c
+  0x082d4e5e: movs r1, #3
+  0x082d4e60: b #0x82d4e4c
+  0x082d4e62: pop {r4}
+  0x082d4e64: bx lr
+ [RS]
+  0x082d4e24: push {r7, lr}
+  0x082d4e26: mov r7, sp
+  0x082d4e28: subs r0, #1
+  0x082d4e2a: cmp r0, #3
+  0x082d4e2c: it hi
+  0x082d4e2e: pophi {r7, pc}
+  0x082d4e30: cbz r0, #0x82d4e4e
+  0x082d4e32: cmp r0, #1
+  0x082d4e34: beq #0x82d4e44
+  0x082d4e36: cmp r0, #2
+  0x082d4e38: bne #0x82d4e52
+  0x082d4e3a: movs r0, #0xa
+  0x082d4e3c: cmp r1, #2
+  0x082d4e3e: it lo
+  0x082d4e40: movlo r0, #8
+  0x082d4e42: b #0x82d4e5c
+  0x082d4e44: movs r0, #0xe
+  0x082d4e46: cmp r1, #2
+  0x082d4e48: it lo
+  0x082d4e4a: movlo r0, #0xc
+  0x082d4e4c: b #0x82d4e5c
+  0x082d4e4e: movs r0, #3
+  0x082d4e50: b #0x82d4e5c
+  0x082d4e52: movs r0, #6
+  0x082d4e54: cmp r1, #3
+  0x082d4e56: it lo
+  0x082d4e58: movlo r0, #4
+  0x082d4e5a: lsrs r2, r1, #0x10
+  0x082d4e5c: mov r1, r0
+  0x082d4e5e: pop.w {r7, lr}
+  0x082d4e62: b.w #0x8309900
+base regs r0..r3: ['0x30003800', '0x30003c00', '0x30004000', '0x30004400']
+{"case": "repro-a0=4,a1=0", "a0": 4, "a1": 0, "a2": 2728567458, "a3": 2745410467, "expected_stock_tail_r0_r1_r2_r3": [6, 6, 2728567458, 2745410467], "c_status": "fail", "c_detail": "r0 differs", "r_status": "fail", "r_detail": "r0 differs"}
+{"case": "sweep-a0=4,a1=0x0", "a0": 4, "a1": 0, "a2": 3735928559, "a3": 3237998080, "expected_stock_tail_r0_r1_r2_r3": [6, 6, 3735928559, 3237998080], "c_status": "fail", "c_detail": "r0 differs", "r_status": "fail", "r_detail": "r0 differs"}
+{"case": "sweep-a0=4,a1=0x1", "a0": 4, "a1": 1, "a2": 1, "a3": 3237998081, "expected_stock_tail_r0_r1_r2_r3": [4, 4, 1, 3237998081], "c_status": "fail", "c_detail": "memory writes differ (['win_04000000'])", "r_status": "fail", "r_detail": "memory writes differ (['win_04000000'])"}
+{"case": "sweep-a0=4,a1=0x2", "a0": 4, "a1": 2, "a2": 305419896, "a3": 3237998082, "expected_stock_tail_r0_r1_r2_r3": [4, 4, 305419896, 3237998082], "c_status": "fail", "c_detail": "memory writes differ (['win_04000000'])", "r_status": "fail", "r_detail": "memory writes differ (['win_04000000'])"}
+{"case": "sweep-a0=4,a1=0x3", "a0": 4, "a1": 3, "a2": 131075, "a3": 3237998083, "expected_stock_tail_r0_r1_r2_r3": [6, 6, 131075, 3237998083], "c_status": "fail", "c_detail": "memory writes differ (['win_04000000'])", "r_status": "fail", "r_detail": "memory writes differ (['win_04000000'])"}
+{"case": "sweep-a0=4,a1=0x4", "a0": 4, "a1": 4, "a2": 4294967295, "a3": 3237998084, "expected_stock_tail_r0_r1_r2_r3": [6, 6, 4294967295, 3237998084], "c_status": "fail", "c_detail": "memory writes differ (['win_04000000'])", "r_status": "fail", "r_detail": "memory writes differ (['win_04000000'])"}
+{"case": "sweep-a0=4,a1=0x10000", "a0": 4, "a1": 65536, "a2": 65535, "a3": 3237998085, "expected_stock_tail_r0_r1_r2_r3": [6, 6, 65535, 3237998085], "c_status": "fail", "c_detail": "memory writes differ (['win_04000000'])", "r_status": "fail", "r_detail": "memory writes differ (['win_04000000'])"}
+{"case": "sweep-a0=4,a1=0x1ffff", "a0": 4, "a1": 131071, "a2": 2882400001, "a3": 3237998086, "expected_stock_tail_r0_r1_r2_r3": [6, 6, 2882400001, 3237998086], "c_status": "fail", "c_detail": "memory writes differ (['win_04000000'])", "r_status": "fail", "r_detail": "memory writes differ (['win_04000000'])"}
+{"case": "sweep-a0=4,a1=0xffffffff", "a0": 4, "a1": 4294967295, "a2": 1431655765, "a3": 3237998087, "expected_stock_tail_r0_r1_r2_r3": [6, 6, 1431655765, 3237998087], "c_status": "fail", "c_detail": "memory writes differ (['win_04000000'])", "r_status": "fail", "r_detail": "memory writes differ (['win_04000000'])"}
+{"case": "sanity-a0=1,a1=0", "a0": 1, "a1": 0, "a2": 195948557, "a3": 219540062, "expected_stock_tail_r0_r1_r2_r3": [3, 3, 195948557, 219540062], "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+{"case": "sanity-a0=1,a1=2", "a0": 1, "a1": 2, "a2": 195948557, "a3": 219540062, "expected_stock_tail_r0_r1_r2_r3": [3, 3, 195948557, 219540062], "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+{"case": "sanity-a0=2,a1=1", "a0": 2, "a1": 1, "a2": 195948557, "a3": 219540062, "expected_stock_tail_r0_r1_r2_r3": [12, 12, 195948557, 219540062], "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+{"case": "sanity-a0=2,a1=5", "a0": 2, "a1": 5, "a2": 195948557, "a3": 219540062, "expected_stock_tail_r0_r1_r2_r3": [14, 14, 195948557, 219540062], "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+{"case": "sanity-a0=3,a1=0", "a0": 3, "a1": 0, "a2": 195948557, "a3": 219540062, "expected_stock_tail_r0_r1_r2_r3": [8, 8, 195948557, 219540062], "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+{"case": "sanity-a0=3,a1=2", "a0": 3, "a1": 2, "a2": 195948557, "a3": 219540062, "expected_stock_tail_r0_r1_r2_r3": [10, 10, 195948557, 219540062], "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+{"case": "sanity-a0=0,a1=0", "a0": 0, "a1": 0, "a2": 195948557, "a3": 219540062, "expected_stock_tail_r0_r1_r2_r3": null, "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+{"case": "sanity-a0=5,a1=1", "a0": 5, "a1": 1, "a2": 195948557, "a3": 219540062, "expected_stock_tail_r0_r1_r2_r3": null, "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+SUMMARY: cases 17  C pass 8  RS pass 8
