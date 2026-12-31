@@ -1,0 +1,349 @@
+{
+ "ledger_total": 11650,
+ "dissolved": 422,
+ "active": 11228,
+ "c_in": 7446,
+ "asm_only": 3782,
+ "rust_ported_active": 666,
+ "rust_ledger_ref": 665,
+ "snap6_rows": 666,
+ "both": 666,
+ "ported_without_c": [],
+ "c_only": 6780,
+ "neither": 3782,
+ "boot_total": 154,
+ "boot_c": 134,
+ "boot_asm": 20,
+ "boot_forms": {
+  "asm": 20,
+  "C-semantic": 125,
+  "C-byte": 9
+ },
+ "forms_active": {
+  "asm": 3782,
+  "C-semantic": 7424,
+  "C-byte": 17,
+  "C-semantic (out-of-census)": 5
+ },
+ "banks": {
+  "bank 0x081c": [
+   236,
+   172,
+   108
+  ],
+  "bank 0x081d": [
+   525,
+   425,
+   35
+  ],
+  "bank 0x081e": [
+   540,
+   373,
+   24
+  ],
+  "bank 0x081f": [
+   558,
+   393,
+   27
+  ],
+  "bank 0x0820": [
+   420,
+   329,
+   23
+  ],
+  "bank 0x0821": [
+   427,
+   314,
+   30
+  ],
+  "bank 0x0822": [
+   295,
+   202,
+   17
+  ],
+  "bank 0x0823": [
+   446,
+   317,
+   29
+  ],
+  "bank 0x0824": [
+   457,
+   333,
+   23
+  ],
+  "bank 0x0825": [
+   546,
+   382,
+   31
+  ],
+  "bank 0x0826": [
+   422,
+   301,
+   20
+  ],
+  "bank 0x0827": [
+   430,
+   317,
+   19
+  ],
+  "bank 0x0828": [
+   546,
+   438,
+   59
+  ],
+  "bank 0x0829": [
+   471,
+   392,
+   25
+  ],
+  "bank 0x082a": [
+   521,
+   285,
+   31
+  ],
+  "bank 0x082b": [
+   443,
+   266,
+   24
+  ],
+  "bank 0x082c": [
+   290,
+   180,
+   14
+  ],
+  "bank 0x082d": [
+   401,
+   281,
+   36
+  ],
+  "bank 0x082e": [
+   226,
+   166,
+   15
+  ],
+  "bank 0x082f": [
+   119,
+   60,
+   8
+  ],
+  "bank 0x0830": [
+   721,
+   466,
+   4
+  ],
+  "bank 0x0831": [
+   448,
+   27,
+   0
+  ],
+  "bank 0x0832": [
+   289,
+   10,
+   0
+  ],
+  "bank 0x0833": [
+   322,
+   208,
+   10
+  ],
+  "bank 0x0834": [
+   411,
+   258,
+   12
+  ],
+  "bank 0x0835": [
+   333,
+   216,
+   18
+  ],
+  "bank 0x0836": [
+   385,
+   335,
+   24
+  ]
+ },
+ "val_pool": {
+  "VALIDATED (NX)": 505,
+  "VALIDATED-WITH-RESIDUE (NX)": 35,
+  "FAILED (NX)": 17,
+  "VALIDATED (NX-OA)": 40,
+  "VALIDATED (NX-2)": 44,
+  "VALIDATED-WITH-NAMED-RESIDUE (NX-2)": 15,
+  "NOT VALIDATED (NX-OA)": 3,
+  "not recorded": 1,
+  "VALIDATED (NX-OI, supersedes NX-OA)": 5,
+  "VALIDATED (OE fix, OE-CHECK re-validation; NX-2 had convicted it)": 1
+ },
+ "nx_class": {
+  "VALIDATED": 553,
+  "VALIDATED-WITH-RESIDUE": 35,
+  "FAILED": 77
+ },
+ "oc_status": {
+  "": 589,
+  "pulled-by-oc": 16,
+  "oc-source-changed": 60,
+  "oc-pending-decision": 1
+ },
+ "placed": {
+  "no": 495,
+  "A in-span": 116,
+  "A relocated": 54,
+  "B only": 1
+ },
+ "unplaced46_in_ported": [
+  "0x081cc874",
+  "0x081cc9d4",
+  "0x081cef2c",
+  "0x081dbc1c",
+  "0x081dbf6c",
+  "0x081e4da8",
+  "0x081e61a8",
+  "0x081f41bc",
+  "0x081f4838",
+  "0x081fc234",
+  "0x0820f2dc",
+  "0x0820fc80",
+  "0x082110e0",
+  "0x082131d4",
+  "0x08222f38",
+  "0x0823d668",
+  "0x082476bc",
+  "0x08254a7c",
+  "0x08256e44",
+  "0x0825e0ec",
+  "0x0825e8fc",
+  "0x08267e78",
+  "0x082864c4",
+  "0x08288f1c",
+  "0x0828b0ec",
+  "0x0829afd0",
+  "0x0829d42c",
+  "0x082afe70",
+  "0x082b08f8",
+  "0x082b109c",
+  "0x082b30e2",
+  "0x082b54c4",
+  "0x082b99c8",
+  "0x082bb9d0",
+  "0x082bd16c",
+  "0x082c0948",
+  "0x082c2154",
+  "0x082cacec",
+  "0x082dd6a0",
+  "0x082eb60e",
+  "0x082ec204",
+  "0x082f3108",
+  "0x08308ad0",
+  "0x0833fa28",
+  "0x0834615c",
+  "0x08357fac",
+  "0x08361df4"
+ ],
+ "v5_placed": 150,
+ "v5_only": 54,
+ "areas": {
+  "system/internal \u2014 area not recorded": [
+   11088,
+   7333,
+   577
+  ],
+  "audio DSP link": [
+   17,
+   13,
+   10
+  ],
+  "audio control": [
+   100,
+   83,
+   67
+  ],
+  "Bluetooth connection handling (handover/role)": [
+   5,
+   5,
+   3
+  ],
+  "microphone input": [
+   7,
+   4,
+   4
+  ],
+  "audio codec": [
+   7,
+   6,
+   5
+  ],
+  "audio output": [
+   3,
+   2,
+   0
+  ],
+  "noise cancelling (ANC)": [
+   1,
+   0,
+   0
+  ]
+ },
+ "area_placed": {
+  "system/internal \u2014 area not recorded": {
+   "no": 10936,
+   "A in-span": 100,
+   "A relocated": 51,
+   "B only": 1
+  },
+  "audio DSP link": {
+   "no": 16,
+   "A relocated": 1
+  },
+  "audio control": {
+   "no": 84,
+   "A in-span": 14,
+   "A relocated": 2
+  },
+  "Bluetooth connection handling (handover/role)": {
+   "no": 4,
+   "A in-span": 1
+  },
+  "microphone input": {
+   "no": 7
+  },
+  "audio codec": {
+   "A in-span": 1,
+   "no": 6
+  },
+  "audio output": {
+   "no": 3
+  },
+  "noise cancelling (ANC)": {
+   "no": 1
+  }
+ },
+ "perf_all": {
+  "n": 588,
+  "c_before": 115072111,
+  "c_after": 60933783,
+  "rs_before": 57288990,
+  "rs_after": 16763016
+ },
+ "perf_framezero": {
+  "n": 85,
+  "c_before": 36025836,
+  "c_after": 18704280,
+  "rs_before": 148317,
+  "rs_after": 122985
+ },
+ "perf_ordinary": {
+  "n": 503,
+  "c_before": 79046275,
+  "c_after": 42229503,
+  "rs_before": 57140673,
+  "rs_after": 16640031
+ },
+ "perf_audio": {
+  "n": 77,
+  "c_before": 31485403,
+  "c_after": 16442596,
+  "rs_before": 971579,
+  "rs_after": 341764
+ }
+}
