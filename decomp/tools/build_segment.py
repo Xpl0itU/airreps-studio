@@ -127,6 +127,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import struct
 import subprocess
 import sys
@@ -713,9 +714,112 @@ def build_fp_module(model, tcfg, link_order, module_len, fpwork):
 # the IR pipeline's recorded rustc config (RESULTS-IR §1) and audited
 # before placement; nothing here runs unless --rust-ports is passed.
 RUSTC = str(Path.home() / ".cargo" / "bin" / "rustc")
+CARGO = str(Path.home() / ".cargo" / "bin" / "cargo")
 RUST_OPT_MAP = {"-Os": "s", "-O2": "2", "-O1": "1", "-O0": "0", "-Oz": "z"}
 # z only: LLVM's machine outliner emits OUTLINED_FUNCTION_* symbols the build audit refuses; inert where nothing was outlined (MT-C byte-identity proof, RESULTS-MT2).
 RUST_Z_NO_OUTLINER = ["-C", "llvm-args=-enable-machine-outliner=never"]
+
+# ---- Task JV4 per-record recipes (--jv4-recipes, default OFF) -------
+# recipes.json: {"0xADDR": {"rs": "json"|"o3"|"standing", ...}}.
+# Absent flag = JV4_RECIPES None = every record standing, byte-for-
+# byte the pre-JV4 build. "o3" replaces the record's standing
+# opt-level with 3. "json" is NY's custom-target route: the
+# committed target JSON (decomp/tools/jv4/jv4-eabi[hf].json,
+# "frame-pointer": "may-omit", otherwise the built-in thumbv7em
+# spec) with core/compiler_builtins from a -Z build-std sysroot
+# built once per build work dir (see _jv4_json_sysroot), invoked
+# exactly as NY's driver hook did: RUSTC_BOOTSTRAP=1, -Z
+# unstable-options, --extern core/compiler_builtins, -L dependency.
+JV4_RECIPES = None
+
+
+def _jv4_rs_recipe(addr):
+    if not JV4_RECIPES:
+        return "standing"
+    row = JV4_RECIPES.get(f"{addr:#010x}") or {}
+    return row.get("rs") or "standing"
+
+
+def _jv4_json_sysroot(work, kind):
+    """Build-std sysroot for one target kind ("jv4-eabi" /
+    "jv4-eabihf") under the build work dir; core compiles once
+    per kind per work dir and is shared by every json record."""
+    import glob as _glob
+    root = work / "jv4-json-sysroot"
+    deps = root / f"{kind}-deps"
+    if _glob.glob(str(deps / "libcore-*.rlib")):
+        return root
+    root.mkdir(parents=True, exist_ok=True)
+    deps.mkdir(parents=True, exist_ok=True)
+    shutil.copy(HERE / "jv4" / f"{kind}.json", root / f"{kind}.json")
+    proj = root / "proj"
+    (proj / "src").mkdir(parents=True, exist_ok=True)
+    (proj / "Cargo.toml").write_text(
+        '[package]\nname = "nycore"\nversion = "0.1.0"\n'
+        'edition = "2021"\n\n[lib]\nname = "nycore"\n'
+        'path = "src/lib.rs"\n\n[profile.release]\n'
+        'opt-level = "s"\npanic = "abort"\ncodegen-units = 1\n'
+        'debug = false\nlto = false\noverflow-checks = false\n')
+    (proj / "src" / "lib.rs").write_text(
+        "#![no_std]\npub fn dummy(x: u32) -> u32 "
+        "{ x.wrapping_add(1) }\n")
+    env = dict(os.environ)
+    env["RUSTC_BOOTSTRAP"] = "1"
+    env["RUSTFLAGS"] = "-C target-cpu=cortex-m4"
+    r = subprocess.run(
+        [CARGO, "build", "--release", "-Z",
+         "build-std=core,compiler_builtins", "-Z",
+         "json-target-spec", "--target", str(root / f"{kind}.json"),
+         "--target-dir", str(proj / "target")],
+        capture_output=True, text=True, cwd=proj, env=env)
+    if r.returncode != 0:
+        raise SystemExit(
+            f"JV4 json sysroot build failed for {kind}: "
+            f"{(r.stderr or '')[-400:]}")
+    for crate in ("core", "compiler_builtins"):
+        hits = _glob.glob(str(
+            proj / "target" / kind / "release" / "build" / crate
+            / "*" / "out" / f"lib{crate}-*.rlib"))
+        if not hits:
+            raise SystemExit(
+                f"JV4 json sysroot: lib{crate} rlib missing "
+                f"for {kind}")
+        shutil.copy(hits[0], deps / Path(hits[0]).name)
+    return root
+
+
+def _jv4_env(addr):
+    """RUSTC_BOOTSTRAP=1 only for json-recipe compiles (the
+    -Z flags need it); None = inherit the ambient env exactly."""
+    if _jv4_rs_recipe(addr) == "json":
+        return dict(os.environ, RUSTC_BOOTSTRAP="1")
+    return None
+
+
+def _jv4_rs_cmd(cmd, addr, target, src_text, work):
+    """Apply the record's JV4 rs recipe to a standing rustc
+    command (which must not yet carry the source/-o tail).
+    standing = cmd untouched. o3 is applied by the caller via
+    the effective opt (see rust_port_entries). json rewrites
+    the target to the committed JSON + build-std externs, NY's
+    exact invocation shape."""
+    if _jv4_rs_recipe(addr) != "json":
+        return cmd
+    import glob as _glob
+    kind = ("jv4-eabihf" if re.search(r"\bf32\b|\bf64\b", src_text)
+            else "jv4-eabi")
+    root = _jv4_json_sysroot(work, kind)
+    deps = root / f"{kind}-deps"
+    core = _glob.glob(str(deps / "libcore-*.rlib"))
+    builtins = _glob.glob(str(deps / "libcompiler_builtins-*.rlib"))
+    if not core or not builtins:
+        raise SystemExit(f"JV4 json sysroot incomplete for {kind}")
+    cmd = [cmd[0], "-Z", "unstable-options"] + cmd[1:]
+    cmd[cmd.index("--target") + 1] = str(root / f"{kind}.json")
+    cmd += ["--extern", f"core={core[0]}",
+            "--extern", f"compiler_builtins={builtins[0]}",
+            "-L", f"dependency={deps}"]
+    return cmd
 
 
 # ---- contained-entry guard helpers (Task LW) ------------------------
@@ -1047,6 +1151,8 @@ def rust_port_entries(work, subset=None, allowlist=None):
                   else "thumbv7em-none-eabi")
         cfg = cc.get("probe_semantic_build") or "gcc13@-Os"
         opt = RUST_OPT_MAP[cfg.split("@")[-1]] if "@" in cfg else "s"
+        if _jv4_rs_recipe(addr) == "o3":
+            opt = "3"
         obj = work / "obj" / (re.sub(r"[^A-Za-z0-9]+", "_", rel) + ".o")
         cmd = [RUSTC, "--edition", "2021", "--crate-type", "lib",
                "--emit", "obj", "--target", target,
@@ -1055,8 +1161,10 @@ def rust_port_entries(work, subset=None, allowlist=None):
                "-C", "debuginfo=0", "-C", "target-cpu=cortex-m4"]
         if opt == "z":
             cmd += RUST_Z_NO_OUTLINER
+        cmd = _jv4_rs_cmd(cmd, addr, target, text, work)
         cmd += [str(src), "-o", str(obj)]
-        r = subprocess.run(cmd, capture_output=True, text=True)
+        r = subprocess.run(cmd, capture_output=True, text=True,
+                           env=_jv4_env(addr))
         if r.returncode != 0:
             refused.append({"addr": key, "reason": "rustc failed: " +
                             (r.stderr.strip().splitlines() or [""])[-1][:160]})
@@ -1184,6 +1292,8 @@ def oa_rescue_entries(work, records):
                   else "thumbv7em-none-eabi")
         cfg = cc.get("probe_semantic_build") or "gcc13@-Os"
         opt = RUST_OPT_MAP[cfg.split("@")[-1]] if "@" in cfg else "s"
+        if _jv4_rs_recipe(addr) == "o3":
+            opt = "3"
         obj = work / "obj" / (re.sub(r"[^A-Za-z0-9]+", "_", rel)
                               + ".oa.o")
         cmd = [RUSTC, "--edition", "2021", "--crate-type", "lib",
@@ -1193,8 +1303,10 @@ def oa_rescue_entries(work, records):
                "-C", "debuginfo=0", "-C", "target-cpu=cortex-m4"]
         if opt == "z":
             cmd += RUST_Z_NO_OUTLINER
+        cmd = _jv4_rs_cmd(cmd, addr, target, text_src, work)
         cmd += [str(src), "-o", str(obj)]
-        r = subprocess.run(cmd, capture_output=True, text=True)
+        r = subprocess.run(cmd, capture_output=True, text=True,
+                           env=_jv4_env(addr))
         if r.returncode != 0:
             refused.append({"addr": key, "reason": "rustc failed: " +
                             (r.stderr.strip().splitlines()
@@ -1323,6 +1435,15 @@ def main():
                          "module in its ATCI carve slot and redirect "
                          "the carved handlers' table entries to "
                          "fp_atci_stub (Task JZ)")
+    ap.add_argument("--jv4-recipes", default=None,
+                    help="Task JV4 Phase 3a: JSON file of per-"
+                         "record recipes ({addr: {rs: json|o3|"
+                         "standing, c: ...}}); rust_port_entries "
+                         "and oa_rescue_entries compile each "
+                         "record at its rs recipe. Default OFF: "
+                         "absent = standing behaviour byte-for-"
+                         "byte. Never changes which records are "
+                         "attempted (allowlist/rescue govern).")
     ap.add_argument("--oa-rescue", default=None,
                     help="Task OA: JSON file of {entry, cave, "
                          "cave_len} records to rescue by entry "
@@ -1334,6 +1455,9 @@ def main():
                          "must reproduce the standing segment "
                          "byte-for-byte")
     args = ap.parse_args()
+    if args.jv4_recipes:
+        global JV4_RECIPES
+        JV4_RECIPES = json.loads(Path(args.jv4_recipes).read_text())
     if args.oa_rescue and (args.model != "865"
                            or args.baseline != "custom"):
         raise SystemExit("--oa-rescue is S865/custom only (the "
@@ -2313,6 +2437,12 @@ def main():
         report["fast_pair_detail"] = fp_report
     if oa_report is not None:
         report["oa_rescue"] = oa_report
+    if JV4_RECIPES is not None:
+        from collections import Counter
+        report["jv4_recipes"] = {
+            "file": str(args.jv4_recipes),
+            "rs_counts": dict(Counter(
+                _jv4_rs_recipe(int(a, 16)) for a in JV4_RECIPES))}
     if rust_report is not None:
         live = {p["addr"] for p in promoted
                 if p.get("cls") == "source-rust"}

@@ -385,7 +385,10 @@ def run_segment_build(model, rust_ports=False, seg_root=None):
                         "inspan-allowlist.json"),
                     "--oa-rescue",
                     str(base / "decomp" / "tools" / "jv4" /
-                        "oa-rescue-44.json")]
+                        "oa-rescue-44.json"),
+                    "--jv4-recipes",
+                    str(base / "decomp" / "tools" / "jv4" /
+                        "recipes.json")]
     proc = subprocess.run(cmd, capture_output=True, text=True)
     if proc.returncode != 0:
         raise SystemExit(f"segment build failed for {model}:\n"

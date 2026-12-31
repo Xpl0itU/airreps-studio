@@ -1,0 +1,475 @@
+{
+ "model": "S865",
+ "baseline": "custom",
+ "segment_base": "0x81ca000",
+ "segment_len": 1691648,
+ "promoted_functions": 1002,
+ "promoted_source_bytes": 313858,
+ "promoted_pct": 18.553,
+ "residue_chunks": 681,
+ "residue_bytes": 1377790,
+ "residue_pct": 81.447,
+ "provenance_bytes": {
+  "residue": 1377790,
+  "source": 305442,
+  "source-hook": 28,
+  "source-pointer": 12,
+  "module-c-source": 8064,
+  "source-native": 300,
+  "source-data": 12
+ },
+ "provenance_pct": {
+  "module-c-source": 0.477,
+  "residue": 81.447,
+  "source": 18.056,
+  "source-data": 0.001,
+  "source-hook": 0.002,
+  "source-native": 0.018,
+  "source-pointer": 0.001
+ },
+ "skipped_manifest_entries": [
+  [
+   "0x81e64c0",
+   "semantically-verified-only"
+  ]
+ ],
+ "contained_alternate_entries_not_placed": [
+  "0x8218500",
+  "0x82d4838",
+  "0x82d483c",
+  "0x830c4a0",
+  "0x830c4ae",
+  "0x8322306",
+  "0x8341e10",
+  "0x8341e12",
+  "0x8341e14",
+  "0x8341e16",
+  "0x834312a"
+ ],
+ "native_forms_swapped_in": [
+  "apple_mode_gate__08263b0c.S",
+  "popup_is_enabled__0825cdb4.S",
+  "popup_mode_is_conditional__0825ce28.S",
+  "volume_swipe_prompts__0824fe24.S"
+ ],
+ "placed_ultra_sites": [
+  {
+   "addr": "0x822f300",
+   "span": 8064,
+   "section": ".mp_module",
+   "class": "module-c-source",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x825aa72",
+   "span": 4,
+   "section": ".mp_hook_0825aa72",
+   "class": "source-hook",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x825bae0",
+   "span": 4,
+   "section": ".mp_hook_0825bae0",
+   "class": "source-hook",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x825f67c",
+   "span": 4,
+   "section": ".mp_hook_0825f67c",
+   "class": "source-hook",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x825ae30",
+   "span": 4,
+   "section": ".mp_hook_0825ae30",
+   "class": "source-hook",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x825afc8",
+   "span": 4,
+   "section": ".mp_hook_0825afc8",
+   "class": "source-hook",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x827b5f0",
+   "span": 4,
+   "section": ".mp_hook_0827b5f0",
+   "class": "source-hook",
+   "realised": "in-span-variant",
+   "host_section": ".text.bt_l2cap_signal_handle"
+  },
+  {
+   "addr": "0x8219038",
+   "span": 4,
+   "section": ".mp_hook_08219038",
+   "class": "source-hook",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x8219246",
+   "span": 4,
+   "section": ".mp_hook_08219246",
+   "class": "source-hook",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x821e724",
+   "span": 4,
+   "section": ".mp_ptr_0821e724",
+   "class": "source-pointer",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x83118d0",
+   "span": 4,
+   "section": ".mp_ptr_083118d0",
+   "class": "source-pointer",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x8311950",
+   "span": 4,
+   "section": ".mp_ptr_08311950",
+   "class": "source-pointer",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x831788c",
+   "span": 12,
+   "section": ".rodata.bt_name",
+   "class": "source-data",
+   "realised": "placed-section"
+  }
+ ],
+ "promoted_superseded_by_module": [
+  "0x8230b68",
+  "0x8230d84"
+ ],
+ "did_apple_vendor": false,
+ "fast_pair": false,
+ "span_adjustments_census_to_section": [
+  [
+   "0x81ca180",
+   14,
+   16
+  ]
+ ],
+ "built_len": 1691648,
+ "built_sha256": "f920b27bdd8e0cc145253fe722cff72fb917abe042ad99e55c62de328bcdf1af",
+ "baseline_sha256": "cc95be57057c00970c665756c29eb94c9d071a2f4734bdf1f289ededecb10f20",
+ "byte_identical_to_baseline": false,
+ "diff_ranges": [
+  [
+   "0x81fa542",
+   1
+  ],
+  [
+   "0x81fa54a",
+   99
+  ],
+  [
+   "0x81fa5ae",
+   19
+  ],
+  [
+   "0x81fa5c4",
+   4
+  ],
+  [
+   "0x81fab26",
+   42
+  ],
+  [
+   "0x81fab64",
+   11
+  ],
+  [
+   "0x81fab70",
+   1
+  ],
+  [
+   "0x81fab76",
+   1
+  ],
+  [
+   "0x81fab78",
+   1
+  ],
+  [
+   "0x81fab7a",
+   1
+  ],
+  [
+   "0x81fab7c",
+   1
+  ],
+  [
+   "0x81fab7e",
+   33
+  ],
+  [
+   "0x81faba0",
+   19
+  ],
+  [
+   "0x81fabb4",
+   11
+  ],
+  [
+   "0x81fabca",
+   1
+  ],
+  [
+   "0x81fabd4",
+   1
+  ],
+  [
+   "0x81fabda",
+   1
+  ],
+  [
+   "0x81fabdc",
+   1
+  ],
+  [
+   "0x81fabde",
+   15
+  ],
+  [
+   "0x81fabee",
+   188
+  ],
+  [
+   "0x81facb8",
+   1
+  ],
+  [
+   "0x81facba",
+   1
+  ],
+  [
+   "0x81facbc",
+   1
+  ],
+  [
+   "0x81facc4",
+   1
+  ],
+  [
+   "0x81facc6",
+   28
+  ],
+  [
+   "0x81fad02",
+   1
+  ],
+  [
+   "0x81fad04",
+   1
+  ],
+  [
+   "0x81fad08",
+   1
+  ],
+  [
+   "0x81fad10",
+   1
+  ],
+  [
+   "0x81fad12",
+   1
+  ],
+  [
+   "0x81fad14",
+   1
+  ],
+  [
+   "0x81fad16",
+   117
+  ],
+  [
+   "0x81fad8c",
+   25
+  ],
+  [
+   "0x81fada6",
+   4
+  ],
+  [
+   "0x81fadac",
+   34
+  ],
+  [
+   "0x81fadd0",
+   6
+  ],
+  [
+   "0x81fadd8",
+   1
+  ],
+  [
+   "0x81faddc",
+   6
+  ],
+  [
+   "0x81fade4",
+   16
+  ],
+  [
+   "0x81fae04",
+   4
+  ],
+  [
+   "0x8219038",
+   4
+  ],
+  [
+   "0x8219246",
+   4
+  ],
+  [
+   "0x821e724",
+   3
+  ],
+  [
+   "0x822f300",
+   3
+  ],
+  [
+   "0x822f304",
+   28
+  ],
+  [
+   "0x822f321",
+   114
+  ],
+  [
+   "0x822f394",
+   25
+  ],
+  [
+   "0x822f3ae",
+   69
+  ],
+  [
+   "0x822f3f4",
+   125
+  ],
+  [
+   "0x822f472",
+   219
+  ]
+ ],
+ "diff_range_count": 193,
+ "diff_bytes_total": 8714,
+ "gate2": null,
+ "change_set": [
+  {
+   "addr": "0x81fa540",
+   "span": 136,
+   "class": "source-nr-divergent"
+  },
+  {
+   "addr": "0x81fab14",
+   "span": 756,
+   "class": "source-nr-divergent"
+  },
+  {
+   "addr": "0x8219038",
+   "span": 4,
+   "class": "source-hook"
+  },
+  {
+   "addr": "0x8219246",
+   "span": 4,
+   "class": "source-hook"
+  },
+  {
+   "addr": "0x821e724",
+   "span": 4,
+   "class": "source-pointer"
+  },
+  {
+   "addr": "0x822f300",
+   "span": 8064,
+   "class": "module-c-source"
+  },
+  {
+   "addr": "0x824fe24",
+   "span": 92,
+   "class": "source-native"
+  },
+  {
+   "addr": "0x825aa72",
+   "span": 4,
+   "class": "source-hook"
+  },
+  {
+   "addr": "0x825ae30",
+   "span": 4,
+   "class": "source-hook"
+  },
+  {
+   "addr": "0x825afc8",
+   "span": 4,
+   "class": "source-hook"
+  },
+  {
+   "addr": "0x825bae0",
+   "span": 4,
+   "class": "source-hook"
+  },
+  {
+   "addr": "0x825cdb4",
+   "span": 116,
+   "class": "source-native"
+  },
+  {
+   "addr": "0x825ce28",
+   "span": 88,
+   "class": "source-native"
+  },
+  {
+   "addr": "0x825f67c",
+   "span": 4,
+   "class": "source-hook"
+  },
+  {
+   "addr": "0x8263b0c",
+   "span": 4,
+   "class": "source-native"
+  },
+  {
+   "addr": "0x827b5f0",
+   "span": 4,
+   "class": "source-hook"
+  },
+  {
+   "addr": "0x83118d0",
+   "span": 4,
+   "class": "source-pointer"
+  },
+  {
+   "addr": "0x8311950",
+   "span": 4,
+   "class": "source-pointer"
+  },
+  {
+   "addr": "0x831788c",
+   "span": 12,
+   "class": "source-data"
+  }
+ ],
+ "stock_confinement": {
+  "declared_regions": 19,
+  "diff_bytes_total": 8714,
+  "diff_bytes_inside_change_set": 8714,
+  "diff_ranges_outside_change_set": [],
+  "confinement_pass": true
+ }
+}
