@@ -9,7 +9,9 @@ rejected the candidate binary, so the switch did not take
 effect anywhere. No fallback was taken, no record was
 adjudicated by the candidate, and the gate was not modified,
 tuned or bypassed. Worktree: ok-wt, branch ok-adopt on
-origin/main `2e444ad9a` (unchanged by this task). No firmware
+origin/main `2e444ad9a`; the only commit this task added to
+main is this report — main's daemon pin and resolver are
+byte-unchanged from OH. No firmware
 files or packages touched, nothing flashed, ledger.json
 untouched. Task JV4's tree, branch and daemon pins were not
 touched; no shared-state interaction was found (JV4 pins its
@@ -124,8 +126,8 @@ itself.
 
 ## State left behind
 
-- **origin/main: unchanged** (`2e444ad9a`). Production
-  resolves exactly as Task OH left it: Blood `49a1eb8e…` by
+- **origin/main: production configuration unchanged.**
+  Production resolves exactly as Task OH left it: Blood `49a1eb8e…` by
   default, Rust only via `AE2RUN_DAEMON=rust`, no silent
   fallback. The outgoing binary's admission was re-proven
   warm in this task's control run (ADMITTED, exit 0).
