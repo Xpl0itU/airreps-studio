@@ -57,3 +57,28 @@ test vectors = FTAB's 8 verified DGSTs + openssl cross-check).
 bud segment — its own encoding is the DSP image format, separate question).
 (d) B2P ids: not looked yet. (e) CLHE retest: literal regions only so far —
 CLHE/Cstr/Cver/Cmbx/Crg8 absent in CT literal text (consistent with PF §2.2).
+
+## Update 2027-01-01 (worker run 1, final)
+- RESULTS-PG-PF1.md written: verdict = token grammar NOT cracked, unpack NOT
+  delivered; minimized blocker = the 13-byte MANB token section
+  `e7 07 00 00 80 07 1e ff ff ff ff ff ff` (phyb->rkof) with known plain block.
+- Key new findings (all in RESULTS §2): block structure [token section]
+  [literal section] with bundle-dependent split points (P2 vs P3 chunks);
+  token sections bit-packed with identical cores across bundles; MANB unary
+  1-run lengths 43,42,41,48,47,46,45,44 per transition (= 48-((idx+3) mod 8),
+  acib idx 0) — strongest grammar clue; table token pairs (len,src?) with
+  src bytes 0x6f-0x7f pointing at zero-rich plain offsets; cluster blobs =
+  bit-front + u16LE tail (blob3 pairs (18,933)(12,956)(20,107)(34,10) if
+  leading 11 is a header word).
+- Tool built: decomp/tools/ctab-tool (Rust, std-only, no unsafe):
+  selftest PASS (SHA-384 FIPS + hashlib cross-check; K[38] typo found via
+  prime-cube-root recomputation and fixed), verify = 10/10 DGST MATCH
+  (upgrades PF 8/10: rkos via real entry, sbd2 = SHA384("")), scan = CLHE
+  family absent. Build: cargo build --release --offline in that dir.
+- (d) B2P numeric ids: UNKNOWN (no B2P_CMD strings in any literal byte).
+- (e) PE A1: NO MATCH in literal bytes of CTAB/BAPP/STFW (bounded: CTAB
+  token-covered spans cannot be excluded pre-unpack).
+- (c) SPEC-sbd-thresholds.md: blocked note, no values (none found).
+- Successor's next step: attack the 13-byte MANB section with the op list
+  in RESULTS §3 (copies 54/6/19 at dist 137 + the mod-8 run law), or get a
+  third bundle phase sample (Gen 3 6F21 / another build).
