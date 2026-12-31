@@ -1,0 +1,170 @@
+[
+ {
+  "kind": "pair",
+  "key": "1000|805320704,805310720,805322752,805323776,0,0,0,0,0,0,0,0,0|ffe8c3c3b0e48cd1",
+  "status": "skip",
+  "detail": "did not return (instruction cap or wild branch)",
+  "o_insns": null,
+  "c_insns": null
+ },
+ {
+  "kind": "pair",
+  "key": "1001|805320704,805310720,805322752,805323776,0,0,0,0,0,0,0,0,0|ffe8c3c3b0e48cd1",
+  "status": "skip",
+  "detail": "did not return (instruction cap or wild branch)",
+  "o_insns": null,
+  "c_insns": null
+ },
+ {
+  "kind": "pair",
+  "key": "1002|805320704,805310720,805322752,805323776,0,0,0,0,0,0,0,0,0|ffe8c3c3b0e48cd1",
+  "status": "skip",
+  "detail": "did not return (instruction cap or wild branch)",
+  "o_insns": null,
+  "c_insns": null
+ },
+ {
+  "kind": "pair",
+  "key": "1003|805320704,805310720,805322752,805323776,0,0,0,0,0,0,0,0,0|ffe8c3c3b0e48cd1",
+  "status": "skip",
+  "detail": "did not return (instruction cap or wild branch)",
+  "o_insns": null,
+  "c_insns": null
+ },
+ {
+  "kind": "pair",
+  "key": "1004|805320704,805310720,805322752,805323776,0,0,0,0,0,0,0,0,0|ffe8c3c3b0e48cd1",
+  "status": "skip",
+  "detail": "did not return (instruction cap or wild branch)",
+  "o_insns": null,
+  "c_insns": null
+ },
+ {
+  "kind": "pair",
+  "key": "1005|805320704,805310720,805322752,805323776,0,0,0,0,0,0,0,0,0|ffe8c3c3b0e48cd1",
+  "status": "skip",
+  "detail": "did not return (instruction cap or wild branch)",
+  "o_insns": null,
+  "c_insns": null
+ },
+ {
+  "kind": "pair",
+  "key": "1006|805320704,805310720,805322752,805323776,0,0,0,0,0,0,0,0,0|07a094d9641c422d",
+  "status": "skip",
+  "detail": "did not return (instruction cap or wild branch)",
+  "o_insns": null,
+  "c_insns": null
+ },
+ {
+  "kind": "pair",
+  "key": "1007|805320704,805310720,0,805323776,0,0,0,0,0,0,0,0,0|ffe8c3c3b0e48cd1",
+  "status": "pass",
+  "detail": "",
+  "o_insns": 9,
+  "c_insns": 5
+ },
+ {
+  "kind": "pair",
+  "key": "1008|805320704,805310720,1,805323776,0,0,0,0,0,0,0,0,0|ffe8c3c3b0e48cd1",
+  "status": "pass",
+  "detail": "",
+  "o_insns": 9,
+  "c_insns": 5
+ },
+ {
+  "kind": "pair",
+  "key": "1009|805320704,805310720,2,805323776,0,0,0,0,0,0,0,0,0|ffe8c3c3b0e48cd1",
+  "status": "pass",
+  "detail": "",
+  "o_insns": 17,
+  "c_insns": 23
+ },
+ {
+  "kind": "pair",
+  "key": "1010|805320704,805310720,3,805323776,0,0,0,0,0,0,0,0,0|ffe8c3c3b0e48cd1",
+  "status": "pass",
+  "detail": "",
+  "o_insns": 17,
+  "c_insns": 23
+ },
+ {
+  "kind": "pair",
+  "key": "1011|805320704,805310720,5,805323776,0,0,0,0,0,0,0,0,0|ffe8c3c3b0e48cd1",
+  "status": "pass",
+  "detail": "",
+  "o_insns": 25,
+  "c_insns": 30
+ },
+ {
+  "kind": "pair",
+  "key": "1012|805320704,805310720,8,805323776,0,0,0,0,0,0,0,0,0|ffe8c3c3b0e48cd1",
+  "status": "pass",
+  "detail": "",
+  "o_insns": 41,
+  "c_insns": 42
+ },
+ {
+  "kind": "pair",
+  "key": "1013|805320704,805310720,16,805323776,0,0,0,0,0,0,0,0,0|ffe8c3c3b0e48cd1",
+  "status": "pass",
+  "detail": "",
+  "o_insns": 73,
+  "c_insns": 64
+ },
+ {
+  "kind": "pair",
+  "key": "1014|805320704,805310720,805322752,0,0,0,0,0,0,0,0,0,0|ffe8c3c3b0e48cd1",
+  "status": "skip",
+  "detail": "did not return (instruction cap or wild branch)",
+  "o_insns": null,
+  "c_insns": null
+ },
+ {
+  "kind": "pair",
+  "key": "1015|805320704,805310720,805322752,1,0,0,0,0,0,0,0,0,0|ffe8c3c3b0e48cd1",
+  "status": "skip",
+  "detail": "did not return (instruction cap or wild branch)",
+  "o_insns": null,
+  "c_insns": null
+ },
+ {
+  "kind": "pair",
+  "key": "1016|805320704,805310720,805322752,2,0,0,0,0,0,0,0,0,0|ffe8c3c3b0e48cd1",
+  "status": "skip",
+  "detail": "did not return (instruction cap or wild branch)",
+  "o_insns": null,
+  "c_insns": null
+ },
+ {
+  "kind": "pair",
+  "key": "1017|805320704,805310720,805322752,3,0,0,0,0,0,0,0,0,0|ffe8c3c3b0e48cd1",
+  "status": "skip",
+  "detail": "did not return (instruction cap or wild branch)",
+  "o_insns": null,
+  "c_insns": null
+ },
+ {
+  "kind": "pair",
+  "key": "1018|805320704,805310720,805322752,5,0,0,0,0,0,0,0,0,0|ffe8c3c3b0e48cd1",
+  "status": "skip",
+  "detail": "did not return (instruction cap or wild branch)",
+  "o_insns": null,
+  "c_insns": null
+ },
+ {
+  "kind": "pair",
+  "key": "1019|805320704,805310720,805322752,8,0,0,0,0,0,0,0,0,0|ffe8c3c3b0e48cd1",
+  "status": "skip",
+  "detail": "did not return (instruction cap or wild branch)",
+  "o_insns": null,
+  "c_insns": null
+ },
+ {
+  "kind": "pair",
+  "key": "1020|805320704,805310720,805322752,16,0,0,0,0,0,0,0,0,0|ffe8c3c3b0e48cd1",
+  "status": "skip",
+  "detail": "did not return (instruction cap or wild branch)",
+  "o_insns": null,
+  "c_insns": null
+ }
+]

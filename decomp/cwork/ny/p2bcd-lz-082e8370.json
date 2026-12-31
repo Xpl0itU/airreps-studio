@@ -1,0 +1,35 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x082e8370",
+   "corpora": {
+    "a": {
+     "cases": 50,
+     "comparable": 50,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 92,
+     "comparable": 89,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 176,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082e8370.c",
+    "rs_src": "src/rust/pack_byte_fields__082e8370.rs",
+    "rs_symbol": "pack_byte_fields__082e8370"
+   },
+   "comparable_total": 139,
+   "verdict": "IDENTICAL",
+   "secs": 9.2
+  }
+ ]
+}

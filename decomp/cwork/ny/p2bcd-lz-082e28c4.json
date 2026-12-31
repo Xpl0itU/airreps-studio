@@ -1,0 +1,35 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x082e28c4",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 80,
+     "comparable": 80,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 54,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082e28c4.c",
+    "rs_src": "src/rust/drain_callbacks__082e28c4.rs",
+    "rs_symbol": "drain_callbacks__082e28c4"
+   },
+   "comparable_total": 108,
+   "verdict": "IDENTICAL",
+   "secs": 7.3
+  }
+ ]
+}

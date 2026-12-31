@@ -1,0 +1,35 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x082d1942",
+   "corpora": {
+    "a": {
+     "cases": 29,
+     "comparable": 29,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 69,
+     "comparable": 68,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 72,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/082d/app_fn_082d1942.c",
+    "rs_src": "src/rust/fn_082d1942.rs",
+    "rs_symbol": "fn_082d1942"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 7.2
+  }
+ ]
+}
