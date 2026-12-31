@@ -31,6 +31,7 @@ extern "C" {
     fn ext_081fc2e4(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_0826be5c(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_082832d0(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_082832ec(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
@@ -39,5 +40,9 @@ pub extern "C" fn fn_08294340(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
     let h = read_halfword_wide(a0 - 2);
     unsafe { ext_081fc2e4(0x0830F7C8, 0x0602A89D, 1, h) };
     let h2 = read_halfword_wide(a0 - 2);
-    unsafe { ext_0826be5c(a0 - h2, 0x0602A89D, 1, h) }
+    // Task OI: stock calls 0x0826be5c, then tail-branches
+    // to 0x082832ec with (result, 0x0602A89D, 1, h); the
+    // port tail-called 0x0826be5c itself. See the C twin.
+    let v = unsafe { ext_0826be5c(a0 - h2, 0x0602A89D, 1, h) };
+    unsafe { ext_082832ec(v, 0x0602A89D, 1, h) }
 }

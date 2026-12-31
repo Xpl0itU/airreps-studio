@@ -16,6 +16,7 @@
 
 extern "C" {
     fn ext_082cf634(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_082d11a0(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309de0(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
@@ -46,5 +47,8 @@ pub extern "C" fn fn_082b3e56(buf: u32, src_rec: u32, word_val: u32, _unused3: u
         let tail = core::ptr::read_volatile(src_rec.wrapping_add(102) as *const u16);
         core::ptr::write_volatile(end.wrapping_add(6) as *mut u16, tail);
     }
-    buf
+    // Task OI: stock exits through the submit tail
+    // (buf, 2, 5, len) to 0x082d11a0; the port returned
+    // the buffer. See the C twin.
+    unsafe { ext_082d11a0(buf, 2, 5, len) }
 }
