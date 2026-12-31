@@ -220,11 +220,6 @@
   "cave_len": 570
  },
  {
-  "entry": "0x081cb184",
-  "cave": "0x83267e8",
-  "cave_len": 52
- },
- {
   "entry": "0x081cf064",
   "cave": "0x8325b4e",
   "cave_len": 40
@@ -233,26 +228,6 @@
   "entry": "0x081e4fa0",
   "cave": "0x832686c",
   "cave_len": 50
- },
- {
-  "entry": "0x08206cd0",
-  "cave": "0x8366d54",
-  "cave_len": 76
- },
- {
-  "entry": "0x082097c8",
-  "cave": "0x832661a",
-  "cave_len": 62
- },
- {
-  "entry": "0x08217578",
-  "cave": "0x8322cdc",
-  "cave_len": 70
- },
- {
-  "entry": "0x0823abf4",
-  "cave": "0x83265d8",
-  "cave_len": 62
  },
  {
   "entry": "0x0825b18a",
@@ -265,29 +240,9 @@
   "cave_len": 54
  },
  {
-  "entry": "0x0828b2fc",
-  "cave": "0x832681c",
-  "cave_len": 10
- },
- {
   "entry": "0x0828be94",
   "cave": "0x8340ab2",
   "cave_len": 70
- },
- {
-  "entry": "0x0828ca60",
-  "cave": "0x832685e",
-  "cave_len": 10
- },
- {
-  "entry": "0x08294d14",
-  "cave": "0x832689e",
-  "cave_len": 10
- },
- {
-  "entry": "0x082abf16",
-  "cave": "0x83266e0",
-  "cave_len": 60
  },
  {
   "entry": "0x082ac034",
@@ -298,11 +253,6 @@
   "entry": "0x082b09b8",
   "cave": "0x8326764",
   "cave_len": 56
- },
- {
-  "entry": "0x082b2c50",
-  "cave": "0x8326380",
-  "cave_len": 112
  },
  {
   "entry": "0x082cab84",

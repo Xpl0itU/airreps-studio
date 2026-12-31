@@ -1,10 +1,11 @@
 {
  "0x081cb184": {
-  "rs": "o3",
+  "rs": "standing",
   "c": "o2",
   "rs_provenance": "snapshot6",
   "c_provenance": "snapshot6",
-  "group": "inspan"
+  "group": "inspan",
+  "rs_3c_fallback": "JV4 Phase 3c: shipped standing \u2014 in-span at standing (Phase 3b standing control placed it) "
  },
  "0x081cb26c": {
   "rs": "o3",
@@ -308,7 +309,7 @@
   "rs_provenance": "snapshot6",
   "c_provenance": "snapshot6",
   "group": "inspan",
-  "rs_3c_fallback": "JV4 Phase 3c: relocated at cave only at standing (recipe blob fits no cave); relocated gate + LZ IDENTICAL at standing"
+  "rs_3c_fallback": "JV4 Phase 3c: shipped standing \u2014 in-span at standing (Phase 3b standing control placed it) "
  },
  "0x082091d8": {
   "rs": "json",
@@ -323,7 +324,7 @@
   "rs_provenance": "snapshot6",
   "c_provenance": "snapshot6",
   "group": "inspan",
-  "rs_3c_fallback": "JV4 Phase 3c: relocated at cave only at standing (recipe blob fits no cave); relocated gate + LZ IDENTICAL at standing"
+  "rs_3c_fallback": "JV4 Phase 3c: shipped standing \u2014 in-span at standing (Phase 3b standing control placed it) "
  },
  "0x0820ebcc": {
   "rs": "json",
@@ -401,7 +402,7 @@
   "rs_provenance": "snapshot6",
   "c_provenance": "snapshot6",
   "group": "inspan",
-  "rs_3c_fallback": "JV4 Phase 3c: relocated at cave only at standing (recipe blob fits no cave); relocated gate + LZ IDENTICAL at standing"
+  "rs_3c_fallback": "JV4 Phase 3c: shipped standing \u2014 in-span at standing (Phase 3b standing control placed it) "
  },
  "0x08218c38": {
   "rs": "json",
@@ -480,7 +481,7 @@
   "rs_provenance": "snapshot6",
   "c_provenance": "snapshot6",
   "group": "inspan",
-  "rs_3c_fallback": "JV4 Phase 3c: relocated at cave only at standing (recipe blob fits no cave); relocated gate + LZ IDENTICAL at standing"
+  "rs_3c_fallback": "JV4 Phase 3c: shipped standing \u2014 in-span at standing (Phase 3b standing control placed it) "
  },
  "0x0823d668": {
   "rs": "o3",
@@ -744,11 +745,12 @@
   "group": "inspan"
  },
  "0x0828b2fc": {
-  "rs": "json",
+  "rs": "standing",
   "c": "o2",
   "rs_provenance": "snapshot6",
   "c_provenance": "snapshot6",
-  "group": "inspan"
+  "group": "inspan",
+  "rs_3c_fallback": "JV4 Phase 3c: shipped standing \u2014 in-span at standing (Phase 3b standing control placed it) "
  },
  "0x0828bc80": {
   "rs": "json",
@@ -765,11 +767,12 @@
   "group": "inspan"
  },
  "0x0828ca60": {
-  "rs": "json",
+  "rs": "standing",
   "c": "o2",
   "rs_provenance": "snapshot6",
   "c_provenance": "derived",
-  "group": "inspan"
+  "group": "inspan",
+  "rs_3c_fallback": "JV4 Phase 3c: shipped standing \u2014 in-span at standing (Phase 3b standing control placed it) "
  },
  "0x0828d724": {
   "rs": "json",
@@ -828,11 +831,12 @@
   "group": "inspan"
  },
  "0x08294d14": {
-  "rs": "json",
+  "rs": "standing",
   "c": "o2",
   "rs_provenance": "snapshot6",
   "c_provenance": "derived",
-  "group": "inspan"
+  "group": "inspan",
+  "rs_3c_fallback": "JV4 Phase 3c: shipped standing \u2014 in-span at standing (Phase 3b standing control placed it) "
  },
  "0x08294ecc": {
   "rs": "json",
@@ -933,11 +937,12 @@
   "group": "inspan"
  },
  "0x082abf16": {
-  "rs": "json",
+  "rs": "standing",
   "c": "o2",
   "rs_provenance": "snapshot6",
   "c_provenance": "snapshot6",
-  "group": "inspan"
+  "group": "inspan",
+  "rs_3c_fallback": "JV4 Phase 3c: shipped standing \u2014 in-span at standing (Phase 3b standing control placed it) "
  },
  "0x082abfb8": {
   "rs": "json",
@@ -1022,7 +1027,7 @@
   "rs_provenance": "snapshot6",
   "c_provenance": "snapshot6",
   "group": "inspan",
-  "rs_3c_fallback": "JV4 Phase 3c: relocated at cave only at standing (recipe blob fits no cave); relocated gate + LZ IDENTICAL at standing"
+  "rs_3c_fallback": "JV4 Phase 3c: shipped standing \u2014 in-span at standing (Phase 3b standing control placed it) "
  },
  "0x082b30e2": {
   "rs": "o3",
