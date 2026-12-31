@@ -10,8 +10,8 @@ Source dossier: branch `pf-apple2` tip `333d93e9d`, `decomp/cwork/pf/` (RESULTS-
 
 ## Status
 - [x] Seeding + dossier read (RESULTS-PF §§PF-1/PF-3, SPEC-case-system §1, SPEC-im4m §§1–6, SPEC-bud-case-pair §§1–2).
-- [ ] PF-1 worker running.
-- [ ] PF-3 worker running.
+- [x] PF-1 worker running (pg-wt / pg-tranche; shard RESULTS-PG-PF1.md).
+- [x] PF-3 worker running (pg3-wt / pg-pf3; shard RESULTS-PG-PF3.md).
 - [ ] Integration: merge pg-pf3 → pg-tranche; RESULTS-PG.md; push; verify by content.
 
 ## Key ground (do not re-derive)
