@@ -20,6 +20,7 @@
 
 extern "C" {
     fn ext_08240890(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_082409c8(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_0825b42c(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_0825b850(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309850(_: u32, _: u32, _: u32, _: u32) -> u32;
@@ -38,15 +39,18 @@ fn read_u32(addr: u32) -> u32 {
 #[no_mangle]
 pub extern "C" fn fn_08240a0c(lead: u32, ctx1: u32, ctx2: u32, ctx3: u32) -> u32 {
     // FFI calls: each is its own scoped block.
-    let first = unsafe { ext_0825b850(lead, ctx1, ctx2, ctx3) };
-    if first != 0 {
-        return first;
+    let mut result = unsafe { ext_0825b850(lead, ctx1, ctx2, ctx3) };
+    if result == 0 {
+        result = unsafe { ext_0825b42c(0, ctx1, ctx2, ctx3) };
+        if result == 0 {
+            unsafe { ext_08240890(1, ctx1, ctx2, ctx3) };
+            let word = read_u32(FIXED_CELL);
+            let sent = unsafe { ext_08309850(word, 4, 0x96, result) };
+            // Stock calls the 0x08309850 veneer with a plain
+            // bl; the barrier keeps the compiled form a call,
+            // not a sibcall into the veneer.
+            return core::hint::black_box(sent);
+        }
     }
-    let second = unsafe { ext_0825b42c(0, ctx1, ctx2, ctx3) };
-    if second != 0 {
-        return second;
-    }
-    unsafe { ext_08240890(1, ctx1, ctx2, ctx3) };
-    let word = read_u32(FIXED_CELL);
-    unsafe { ext_08309850(word, 4, 0x96, second) }
+    unsafe { ext_082409c8(result, ctx1, ctx2, ctx3) }
 }

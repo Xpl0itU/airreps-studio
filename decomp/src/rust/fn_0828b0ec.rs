@@ -19,15 +19,20 @@ use shared::read_byte;
 
 extern "C" {
     fn ext_081fc2e4(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08285acc(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08285cd8(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
 pub extern "C" fn fn_0828b0ec(a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
     // SAFETY: FFI call to the chain-bound callee.
     let res = unsafe { ext_081fc2e4(0x0832D44F, 0x06030186, 2, a0) };
-    if read_byte(a0 + 88) == 0 {
+    let flag = read_byte(a0 + 88);
+    if flag == 0 {
         res
+    } else if flag <= 3 {
+        unsafe { ext_08285acc(a0, 0x06030186, 2, a0) }
     } else {
-        a0
+        unsafe { ext_08285cd8(a0, 0x06030186, 2, a0) }
     }
 }

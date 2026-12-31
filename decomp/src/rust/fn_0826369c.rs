@@ -20,6 +20,7 @@
 
 extern "C" {
     fn ext_0824079c(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08263658(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
@@ -27,6 +28,8 @@ extern "C" {
 const WORD_CELL: u32 = 0x142404B8;
 /// The byte cell set on a match.
 const BYTE_CELL: u32 = 0x142404AE;
+/// The flag byte cell read after the second callee.
+const FLAG_CELL: u32 = 0x142404AF;
 
 /// Volatile word read at a raw address (the fixed cells
 /// are raw memory).
@@ -41,6 +44,12 @@ fn write_u8(addr: u32, value: u8) {
     unsafe { core::ptr::write_volatile(addr as *mut u8, value) }
 }
 
+/// Volatile byte read at a raw address.
+#[inline(always)]
+fn read_u8(addr: u32) -> u32 {
+    unsafe { core::ptr::read_volatile(addr as *const u8) as u32 }
+}
+
 #[no_mangle]
 pub extern "C" fn fn_0826369c(value: u32, _unused1: u32, _unused2: u32, _unused3: u32) -> u32 {
     let logged = unsafe { ext_08309260(0x08338C18, 0x060BFFD3, 2, value) };
@@ -48,5 +57,9 @@ pub extern "C" fn fn_0826369c(value: u32, _unused1: u32, _unused2: u32, _unused3
         return logged;
     }
     write_u8(BYTE_CELL, 1);
-    unsafe { ext_0824079c(0, 4, 1, 0x14) }
+    let second = unsafe { ext_0824079c(0, 4, 1, 0x14) };
+    if read_u8(FLAG_CELL) != 1 {
+        return second;
+    }
+    unsafe { ext_08263658(second, 4, 1, 0x14) }
 }

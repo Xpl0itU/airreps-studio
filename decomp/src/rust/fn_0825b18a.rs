@@ -18,6 +18,7 @@
 #![no_std]
 
 extern "C" {
+    fn ext_0825a3ac(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_0825a3ec(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
@@ -37,6 +38,6 @@ pub extern "C" fn fn_0825b18a(code: u32, _unused1: u32, fwd2: u32, fwd3: u32) ->
     if low_nibble > 2 {
         result
     } else {
-        0
+        unsafe { ext_0825a3ac(0, low_nibble, fwd2, fwd3) }
     }
 }

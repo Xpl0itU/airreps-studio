@@ -23,6 +23,7 @@
 #![no_std]
 
 extern "C" {
+    fn ext_0828210c(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_0828216c(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
@@ -65,7 +66,7 @@ pub extern "C" fn fn_082821ec(index: u32, key_limit: u32, a2: u32, _a3: u32) -> 
     }
     let b = unsafe { read_byte(COUNT_BYTE) } as u32;
     if b == 4 {
-        return index;
+        return unsafe { ext_0828210c(index, key_limit, a2, b) };
     }
     unsafe { ext_0828216c(index, key_limit, a2, b) };
     let w = unsafe { read_word(sel) };

@@ -17,6 +17,7 @@ mod shared;
 
 extern "C" {
     fn ext_081fc2e4(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_0828298c(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_0828380c(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
@@ -29,5 +30,6 @@ pub extern "C" fn hfp_channel_clear__0828be94(a0: u32, _a1: u32, _a2: u32, a3: u
     }
     // SAFETY: FFI call to the chain-bound callee.
     unsafe { ext_0828380c(a0, 0, 0x68, a3) };
-    8
+    // SAFETY: FFI tail call to the chain-bound callee.
+    unsafe { ext_0828298c(8, a0, 0x0832DAFB, 0x144) }
 }

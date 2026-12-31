@@ -26,6 +26,7 @@
 #include <stddef.h>
 
 uint32_t ext_0825d514(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_0825dc38(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_08309920(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t fn_0825e02c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
@@ -66,7 +67,5 @@ L0825e02c:
     r3 = 0x1423B308u;
     *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r3 + 64)) = (uint32_t)r0;
     r0 = ext_0825d514(r0, r1, r2, r3);
-    lr_ = *(volatile uint32_t *)((_frame + 1020));
-    return r0;
-    return r0;
+    return ext_0825dc38(r0, r1, r2, r3);
 }

@@ -19,11 +19,12 @@
 // The chain binds each ext_ name to the stock callee at
 // the address in its name.
 extern "C" {
+    fn ext_08254b50(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
-pub extern "C" fn fn_082551bc(a0: u32, a1: u32, _a2: u32, _a3: u32) -> u32 {
+pub extern "C" fn fn_082551bc(a0: u32, a1: u32, a2: u32, _a3: u32) -> u32 {
     let t = unsafe { ext_08309260(0x08339008, 0x060B042C, 3, a0) };
     if a0.wrapping_sub(2) > 1 {
         return t;
@@ -31,5 +32,5 @@ pub extern "C" fn fn_082551bc(a0: u32, a1: u32, _a2: u32, _a3: u32) -> u32 {
     if a1 != 0xB {
         return t;
     }
-    0
+    unsafe { ext_08254b50(0, 6, a2, a0) }
 }

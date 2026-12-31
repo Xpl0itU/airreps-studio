@@ -30,6 +30,7 @@
 #include <stddef.h>
 
 uint32_t ext_081fc2e4(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_0828298c(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_0828380c(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t hfp_channel_clear__0828be94(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
@@ -40,5 +41,6 @@ uint32_t hfp_channel_clear__0828be94(uint32_t a0, uint32_t a1, uint32_t a2, uint
         return c1;
     }
     c2 = ext_0828380c(a0, 0x00000000u, 0x00000068u, a3);
-    return 0x00000008u;
+    (void)c2;
+    return ext_0828298c(0x00000008u, a0, 0x0832DAFBu, 0x00000144u);
 }
