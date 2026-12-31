@@ -25,17 +25,27 @@ use shared::{read_halfword_wide, write_byte};
 // The chain binds each ext_ name to the stock callee at
 // the address in its name.
 extern "C" {
+    fn ext_0835ee90(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_0836240c(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08366848(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
 pub extern "C" fn append_byte_pair_at_offset__08361df4(a0: u32, _a1: u32, _a2: u32, a3: u32) -> u32 {
     let p = unsafe { ext_0836240c(0xFF, 0, 2, a3) };
     if p == 0 {
-        return 0x0832E881;
+        // OC fix (NX R3 F19): the null path tail-calls
+        // thunk 0x08366848 with the logger arguments
+        // (0x0832E881, 0x0833158E, 0x86B, a3); the
+        // logger's result is the return, not its first
+        // argument.
+        return unsafe { ext_08366848(0x0832E881, 0x0833158E, 0x86B, a3) };
     }
     let n = read_halfword_wide(p);
     write_byte(p + n, 0x18);
     write_byte(p + n + 1, a0 as u8);
-    p
+    // OC fix (NX R3 F19): the success path tail-calls
+    // 0x0835EE90 (p, 7, length halfword, a3); its result
+    // is the return.
+    unsafe { ext_0835ee90(p, 7, n, a3) }
 }

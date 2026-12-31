@@ -21,6 +21,7 @@
 
 extern "C" {
     fn ext_08309010(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309de0(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309fc0(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
@@ -70,6 +71,19 @@ pub extern "C" fn grow_buffer__08308ad0(ctx0: u32, desc: u32, fwd2: u32, _unused
         if new_data == 0 {
             return 0xFFFFFFFF;
         }
+        // OC fix (NX R3 F12): stock calls thunk 0x08309DE0
+        // (new + size, new, size, inline_target) between
+        // the realloc call and the descriptor stores,
+        // copying the first half into the grown second
+        // half. FFI call: the unsafe boundary.
+        unsafe {
+            ext_08309de0(
+                new_data.wrapping_add(size),
+                new_data,
+                size,
+                inline_target,
+            )
+        };
         write_u32(desc.wrapping_add(DATA_OFF_52), new_data);
         write_u32(desc.wrapping_add(SIZE_OFF_56), size << 1);
         write_u32(desc, new_data.wrapping_add(size));

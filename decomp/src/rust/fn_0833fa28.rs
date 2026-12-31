@@ -18,7 +18,8 @@
 #![no_std]
 
 extern "C" {
-    fn ext_0833f950(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_0833bce4(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_0833f950(_: u32, _: u32, _: u32, _: u32, _: f32) -> u32;
 }
 
 /// The cell holding the block pointer.
@@ -49,11 +50,19 @@ pub extern "C" fn fn_0833fa28(passthrough: u32, _unused1: u32, _unused2: u32, _u
     let block = read_u32(BLOCK_PTR_CELL);
     write_u32(block.wrapping_add(WORD_OFF_20), 1);
     let gate = read_u32(GATE_CELL);
+    // OC fix (NX R3 F15a): both exits tail-call
+    // 0x0833BCE4 at 0x0833FA50. On the gate-zero exit the
+    // registers are (passthrough, 0, 1, GATE_CELL).
     if gate == 0 {
-        return passthrough;
+        return unsafe { ext_0833bce4(passthrough, 0, 1, GATE_CELL) };
     }
     write_u32(GATE_CELL, 0);
-    let _discarded = read_u32(DISCARDED_CELL);
-    // FFI call: the unsafe boundary.
-    unsafe { ext_0833f950(0x3E8, 1, 1, DISCARDED_CELL) }
+    // OC fix (NX R3 F15b): stock loads s0 from the float
+    // cell at 0x14206DA0 before the call; the callee
+    // multiplies s0. The f32 parameter carries it
+    // (hard-float ABI: first FP argument lands in s0).
+    let fv = unsafe { core::ptr::read_volatile(DISCARDED_CELL as *const f32) };
+    // FFI calls: the unsafe boundary.
+    let r = unsafe { ext_0833f950(0x3E8, 1, 1, DISCARDED_CELL, fv) };
+    unsafe { ext_0833bce4(r, 1, 1, DISCARDED_CELL) }
 }

@@ -29,6 +29,7 @@
 // the address in its name.
 extern "C" {
     fn ext_0835e6c4(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08363d10(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08366168(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
@@ -69,10 +70,11 @@ pub extern "C" fn fn_08357fac(params: u32, factor: u32, state: u32, _unused3: u3
     let word128 = read_word(state.wrapping_add(128));
     let inner = read_word(state.wrapping_add(16));
     let product = word128.wrapping_mul(factor);
-    // The discarded side computation, kept with its
-    // volatile reads (the C computes it on both arms and
-    // discards it).
-    let _discarded: u32 = if factor == 0 {
+    // The side computation, kept with its volatile
+    // reads: OC fix (NX R3 F16) — stock carries this
+    // value (r5) into the exit tail call, it is not
+    // discarded.
+    let r5v: u32 = if factor == 0 {
         factor
     } else {
         let half8 = read_halfword(params.wrapping_add(8));
@@ -97,11 +99,18 @@ pub extern "C" fn fn_08357fac(params: u32, factor: u32, state: u32, _unused3: u3
         );
     } else {
         let word1 = read_unaligned_word(params.wrapping_add(1));
-        unsafe { ext_0835e6c4(word1, state.wrapping_add(0x38), state.wrapping_add(0x38), gate) };
+        // OC fix (NX R3 F25): stock's 4th argument is
+        // gate << 31, exactly 0 on this gate-clear path.
+        unsafe { ext_0835e6c4(word1, state.wrapping_add(0x38), state.wrapping_add(0x38), 0) };
     }
     let byte0 = read_byte(state);
     unsafe { ext_08366168(1, 0x060CD8A2, 1, byte0) };
     let half8 = read_halfword(params.wrapping_add(8));
     write_word(state.wrapping_add(128), half8);
-    state
+    // OC fix (NX R3 F16): the converged exit tail-calls
+    // 0x08363D10(state, r5v, log_call_r2, half8); r2 at
+    // the tail is the log callee's leftover, carried
+    // here as its pre-call value 1. The tail callee's
+    // result is the return.
+    unsafe { ext_08363d10(state, r5v, 1, half8) }
 }

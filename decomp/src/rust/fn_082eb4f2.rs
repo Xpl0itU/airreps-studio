@@ -33,16 +33,21 @@ fn write_u32(addr: u32, value: u32) {
     unsafe { core::ptr::write_volatile(addr as *mut u32, value) }
 }
 
+extern "C" {
+    fn ext_082eb490(_: u32, _: u32, _: u32, _: u32) -> u32;
+}
+
 #[no_mangle]
 pub extern "C" fn fn_082eb4f2(state: u32, sub_a: u32, sub_b: u32, divisor: u32) -> u32 {
     let word28 = read_u32(state.wrapping_add(WORD_OFF_28));
     let quotient = if divisor != 0 { word28 / divisor } else { 0 };
     if sub_a == 0 {
-        write_u32(
-            state.wrapping_add(WORD_OFF_28),
-            word28.wrapping_sub(quotient.wrapping_mul(divisor.wrapping_sub(sub_b))),
-        );
-        return state;
+        let new28 = word28.wrapping_sub(quotient.wrapping_mul(divisor.wrapping_sub(sub_b)));
+        write_u32(state.wrapping_add(WORD_OFF_28), new28);
+        // OC fix (NX R3 F11): stock tail-calls 0x082EB490
+        // (state, sub_a, new word28, divisor) on both
+        // paths; its result is the return.
+        return unsafe { ext_082eb490(state, sub_a, new28, divisor) };
     }
     let word32 = read_u32(state.wrapping_add(WORD_OFF_32));
     write_u32(
@@ -51,9 +56,7 @@ pub extern "C" fn fn_082eb4f2(state: u32, sub_a: u32, sub_b: u32, divisor: u32) 
             .wrapping_add(word28)
             .wrapping_sub(quotient.wrapping_mul(divisor.wrapping_sub(sub_a))),
     );
-    write_u32(
-        state.wrapping_add(WORD_OFF_28),
-        quotient.wrapping_mul(sub_b.wrapping_sub(sub_a)),
-    );
-    state
+    let new28 = quotient.wrapping_mul(sub_b.wrapping_sub(sub_a));
+    write_u32(state.wrapping_add(WORD_OFF_28), new28);
+    unsafe { ext_082eb490(state, sub_a, new28, divisor) }
 }
