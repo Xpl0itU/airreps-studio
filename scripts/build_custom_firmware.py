@@ -102,7 +102,7 @@ Usage:
               segment build's --rust-ports path, Task JC2/JU)
               and record the placed set in the manifest's
               per-model rustPorts block. The 865 package built
-              with this flag is the v5 generation. Without it the
+              with this flag is the v7 generation (JV4 tree). Without it the
               build is byte-identical to the v4 generation's.
 """
 import argparse
@@ -127,7 +127,7 @@ import nvdm_assemble as nv  # noqa: E402
 import rofs_build as rb  # noqa: E402
 import unpack_tb  # noqa: E402
 
-TAG_SUFFIX = ".CUSTOM.v5"
+TAG_SUFFIX = ".CUSTOM.v7"
 CHIP = "AB1571AM_Earbuds"
 STATUS_LINE = "Emulator-verified — not tested on real hardware."
 
@@ -149,7 +149,7 @@ MODELS = {
         "model_name": "S865",
         "model_id": "pro3-v7-tb",
         "entry_id": "s865-865.10-custom",
-        "tag_suffix": ".CUSTOM.v5",
+        "tag_suffix": ".CUSTOM.v7",
         "nvdm_records": 320,
     },
     "705": {
@@ -178,17 +178,17 @@ CHANGES = [
     {
         "title": "Built from source in this repo",
         "items": [
-            "The CM4 application segment is compiled and linked by the whole-segment source build (decomp/tools/build_segment.py, baseline \"custom\") from the STOCK firmware image and the decompiled source tree — promoted functions as source, the feature changes as native source forms of the functions they modify, and MagicPairing compiled from C. It is not a stock or ULTRA binary with patches applied, and no ULTRA package is opened at any point in the build.",
+            "The CM4 application segment is compiled and linked by the whole-segment source build (decomp/tools/build_segment.py, baseline \"custom\") from the STOCK firmware image and the decompiled source tree — promoted functions as source, the feature changes as native source forms of the functions they modify, and MagicPairing compiled from Rust (the NT port of the C module; the C module remains the build's control path when the Rust placements are off). It is not a stock or ULTRA binary with patches applied, and no ULTRA package is opened at any point in the build.",
             "Bytes the decompilation has not promoted yet are carried as byte-exact residue from the stock image (S865: the full-census conversion programme is landed — 7,238 of its 11,228 active functions are in C as source, the readability-rewrite programme included, the rest is residue; S705: the four feature functions are source, the rest is residue — its census of 11,493 functions is landed, its promotion tranche has not run; S605: the four feature functions are source, the rest is residue — its census of 11,631 functions is landed, its promotion tranche has not run). Residue is identical to stock by construction, and the build's provenance report accounts for every byte.",
             "DSP0 is byte-identical to stock. NVDM and ROFS are assembled by our own builders (decomp/tools/nvdm_assemble.py, decomp/tools/rofs_build.py) from the stock segments plus source-defined data and the adopted ULTRA chime data — see the chime/prompt section below.",
         ],
     },
     {
-        "title": "Rust in the build — the v5 generation (S865 only)",
+        "title": "Rust in the build — the v6 generation (S865 only)",
         "items": [
-            "150 functions in this package are compiled from Rust: 13,530 bytes of the CM4 segment are placed from the Rust sources in decomp/src/rust/ by the segment build's --rust-ports path (149 placed spans; one further placed entry is a contained alternate whose address carries its containing entry's bytes). Each is a record the conversion programme first proved in C and then ported to Rust under per-record exact-hold gates (identical behaviour over the formed case corpus in emulation); v5 is the first package that places them. This manifest's per-model rustPorts record lists every placed section by address, size and source file.",
-            "Placement is fail-closed. A port is placed only if its compiled object passes the build's audits — exactly one defined text symbol, undefined symbols only in the address-binding shapes the segment link resolves, and no allocated section besides its own .text (a .bss static or a .rodata table has no home in a flash segment image) — and only where its audited span displaces no other placed entry. 330 ports are refused by name in the rustPorts record, each a named record whose compiled form does not fit its neighbours or whose object fails an audit; none is silently built from another source.",
-            "Measured against the same tree built without --rust-ports, every byte the Rust build changes lies inside the placed Rust spans (653 diff ranges, 12,754 bytes) and no proven C byte moved; the without-Rust build reproduces the v4 segment byte-for-byte. The full proof and the with/without benchmarks are in decomp/cwork/RESULTS-JV2.md. Emulator-verified only, like the rest of this firmware: the Rust content has not been tested on real hardware.",
+            "189 functions in this package are compiled from Rust: 16,244 bytes of the CM4 segment are placed from the Rust sources in decomp/src/rust/ by the segment build's --rust-ports path (186 placed spans; the remaining placed entries are contained alternates whose addresses carry their containing entry's bytes). The pool is the conversion programme's full 666 ports — the v5 generation's 480 plus the audio set, the overnight keeps and the handover keeps landed since — each first proved in C and then ported to Rust under per-record exact-hold gates (identical behaviour over the formed case corpus in emulation). The MagicPairing module in this package is also the Rust build (the NT port), linked into its cave by the same flag. This manifest's per-model rustPorts record lists every placed section by address, size and source file.",
+            "Placement is fail-closed. A port is placed only if its compiled object passes the build's audits — exactly one defined text symbol, undefined symbols only in the address-binding shapes the segment link resolves, and no allocated section besides its own .text (a .bss static or a .rodata table has no home in a flash segment image) — and only where its audited span displaces no other placed entry. 477 ports are refused by name in the rustPorts record, each a named record whose compiled form does not fit its neighbours (the contained-entry guard and the displacement guard) or whose object fails an audit; none is silently built from another source.",
+            "Measured against stock, every byte this build changes lies inside the declared change set — the placed Rust spans, the C change set and the MagicPairing module slot and sites (23,352 diff bytes, 0 outside; the stock-confinement gate in the segment build is the proof). The same tree built without --rust-ports reproduces the C-module segment byte-for-byte. The full proof and the placed-set benchmarks are in decomp/cwork/RESULTS-JV3.md. Emulator-verified only, like the rest of this firmware: the Rust content has not been tested on real hardware.",
         ],
     },
     {
@@ -327,8 +327,16 @@ def diff_ranges(a, b):
 # while packaging and the audits stay in this builder (the
 # combination Task NA proved reproduces the v5 package byte-exact).
 # A future package build records its own generation commit here.
+# JV3 (2026-12-30): the pin below is the v6 generation — the
+# candidate-landing commit on branch jv3 (RESULTS-JV3); it
+# supersedes the v5 pin 743bb2bd00ddf6de4e82c37adcdae032aed93e55
+# (Programme JV2), which remains the generation of record for the
+# shipped v5 package in git history and RESULTS-JV2. The v6
+# candidate is BUILT-BUT-UNPUBLISHED pending Task NX clearance;
+# the pin is set now so the branch --check witness reproduces the
+# candidate from its recorded generation.
 GENERATION_TREES = {
-    "865": "743bb2bd00ddf6de4e82c37adcdae032aed93e55",
+    "865": "90e581575a8f28a82cc87917f9db9d463ac20c71",
 }
 
 
@@ -366,6 +374,18 @@ def run_segment_build(model, rust_ports=False, seg_root=None):
            "--model", model, "--baseline", "custom"]
     if rust_ports:
         cmd.append("--rust-ports")
+        if model == "865":
+            # Task JV4: the v7 generation places exactly its
+            # cleared in-span set (allowlist) plus the validated
+            # OA entry-thunk rescue set. Both config files live
+            # under decomp/tools/jv4/ so the pinned generation
+            # extraction carries them.
+            cmd += ["--rust-allowlist",
+                    str(base / "decomp" / "tools" / "jv4" /
+                        "inspan-allowlist.json"),
+                    "--oa-rescue",
+                    str(base / "decomp" / "tools" / "jv4" /
+                        "oa-rescue-44.json")]
     proc = subprocess.run(cmd, capture_output=True, text=True)
     if proc.returncode != 0:
         raise SystemExit(f"segment build failed for {model}:\n"
@@ -634,9 +654,39 @@ def build_model(model, out_dir, work_dir, do_boot, rust_ports=False,
                     f"stock and is neither ours nor adopted")
     require(n_adopted == len(adopted_hashes),
             "not every adopted chime is in the packaged ROFS")
-    audit["rofsFiles"] = len(packaged_inv)
-    audit["rofsOurFiles"] = n_ours
-    audit["rofsAdoptedFiles"] = n_adopted
+    # Manifest counts follow the shipped-ROFS parse convention
+    # (NS audit, NW runner): distinct files by name, classified by
+    # content with stock-equality winning ties, then equality with
+    # the adoption source package's entry of the same name, else
+    # ours. (The inventory count above is entry records: ui.lz4
+    # ships under two rids with identical content, 35 records over
+    # 34 distinct files; the provenance-set count above reads 28
+    # adopted / 3 ours because it cannot see the tables' ULTRA
+    # equality or the stock-identical adopted files.)
+    # The adoption source is the S865 ULTRA package for every
+    # model (the same adopted set ships in all three ROFS
+    # images), so it is always unpacked and sliced with the
+    # 865 bounds, never the built model's.
+    ultra_bounds = fp.MODELS["865"]["bounds"]
+    ultra_raw = fp.unpack(
+        (CORPUS / prov["adopted_from"]["package"]).read_bytes(),
+        kv, ultra_bounds)
+    ultra_contents = {name.decode(): content
+                      for _entry, content in
+                      rb.rofs_entries(
+                          ultra_raw[ultra_bounds[3]:ultra_bounds[4]])
+                      for _rid, name in [rb.entry_key(_entry)]}
+    cnt_stock = cnt_adopted = cnt_ours = 0
+    for name, data in contents.items():
+        if name in stock_contents and data == stock_contents[name]:
+            cnt_stock += 1
+        elif name in ultra_contents and data == ultra_contents[name]:
+            cnt_adopted += 1
+        else:
+            cnt_ours += 1
+    audit["rofsFiles"] = len(contents)
+    audit["rofsOurFiles"] = cnt_ours
+    audit["rofsAdoptedFiles"] = cnt_adopted
     audit["rofsAdoptionSource"] = prov["adopted_from"]["package"]
 
     # Functional proof 1: the harness battery on the module this
@@ -647,11 +697,19 @@ def build_model(model, out_dir, work_dir, do_boot, rust_ports=False,
     # Functional proof 2: the emulator's boot trace for this
     # package matches the stock package's. Without Rust ports
     # the trace must be identical in full. With Rust ports
-    # (v5, S865) the accepted profile is identical-or-explained
-    # (Programme MS/MT boot legs, RESULTS-JV2): same stop
-    # reason and end PC, the same single stock fault event,
-    # and the measured +74-instruction / +1-cycle delta of the
-    # 150-record placed set. Any other delta fails.
+    # (S865) the accepted profile is identical-or-explained,
+    # per generation (Programme MS/MT boot legs, RESULTS-JV2
+    # and RESULTS-JV3): same stop reason ("budget"), the same
+    # single stock fault event, and the generation's measured
+    # delta pinned below. v5: end PC == stock's, +74 insns /
+    # +1 cycle (the 150-record placed set). v6: end PC
+    # 0x826934c, -3,785,742 insns / 0 cycles — the placed audio
+    # class executes its boot-path renders in fewer
+    # instructions (identical output, per-record gates), so
+    # the boot reaches its idle phase earlier; reverting the
+    # 23 placed audio records returns the trace to stock +80
+    # insns (RESULTS-JV3 attribution boots). Any other delta
+    # fails.
     if do_boot:
         custom_trace = boot_trace(pkg_path, raw_path)
         stock_trace = boot_trace(CORPUS / cfg["stock_pkg"],
@@ -664,23 +722,29 @@ def build_model(model, out_dir, work_dir, do_boot, rust_ports=False,
             d_ins = (custom_trace["instructions"]
                      - stock_trace["instructions"])
             d_cyc = custom_trace["cycles"] - stock_trace["cycles"]
-            explained = (
+            base_ok = (
                 custom_trace["reason"] == stock_trace["reason"]
                 == "budget"
-                and custom_trace["pc"] == stock_trace["pc"]
-                and d_ins == 74 and d_cyc == 1
                 and len(custom_trace["faultEvents"]) == 1
                 and len(stock_trace["faultEvents"]) == 1
                 and all(custom_trace["faultEvents"][0][k]
                         == stock_trace["faultEvents"][0][k]
                         for k in ("exc", "addr", "info", "pc")))
+            explained = base_ok and (
+                (custom_trace["pc"] == stock_trace["pc"]
+                 and d_ins == 74 and d_cyc == 1)
+                or (meta["tag_suffix"] == ".CUSTOM.v6"
+                    and custom_trace["pc"] == "0x826934c"
+                    and d_ins == -3785742 and d_cyc == 0))
             if explained:
                 audit["bootTraceDelta"] = {
                     "instructions": d_ins, "cycles": d_cyc,
-                    "note": "identical-or-explained: +74 insns "
+                    "note": "identical-or-explained: the delta "
                             "is the placed set's measured boot-"
-                            "path delta (RESULTS-MSF §7, "
-                            "RESULTS-MSG §5, RESULTS-JV2)"}
+                            "path delta for this generation "
+                            "(v5: RESULTS-MSF §7, RESULTS-MSG "
+                            "§5, RESULTS-JV2; v6: RESULTS-JV3 "
+                            "attribution boots)"}
         require(same or explained,
                 f"boot trace differs from stock: custom "
                 f"{trace_summary(custom_trace)} vs stock "
@@ -698,13 +762,25 @@ def build_model(model, out_dir, work_dir, do_boot, rust_ports=False,
     # a refused port is simply not in the package, and the
     # refusal is recorded here with its reason.
     rust_block = None
+    rescue_block = None
     if rust_ports:
         rp = report.get("rust_ports")
         require(rp is not None,
                 "segment build produced no rust_ports report")
+        # Task JV4: the OA rescue placements also land in the
+        # change set as source-rust regions, but at their cave
+        # addresses; they reconcile against the report's
+        # oa_rescue block, not the in-span placed list.
+        rescue = report.get("oa_rescue") or {"placed": [],
+                                              "refused": []}
+        rescue_regions = set()
+        for rec in rescue["placed"]:
+            for _sec, a, _n in rec["layout"]:
+                rescue_regions.add(int(a, 16))
         spans = {int(c["addr"], 16): c["span"]
                  for c in report["change_set"]
-                 if c["class"] == "source-rust"}
+                 if c["class"] == "source-rust"
+                 and int(c["addr"], 16) not in rescue_regions}
         placed, alternates = [], []
         for p in rp["placed"]:
             item = {"addr": p["addr"], "entry": p["entry"],
@@ -732,6 +808,20 @@ def build_model(model, out_dir, work_dir, do_boot, rust_ports=False,
         }
         audit["rustPortsPlaced"] = len(placed)
         audit["rustPortsRefused"] = len(rp["refused"])
+        if rescue["placed"] or rescue["refused"]:
+            rescue_block = {
+                "placedCount": len(rescue["placed"]),
+                "placedBytes": sum(n for rec in rescue["placed"]
+                                   for _s, _a, n in rec["layout"]),
+                "placed": [
+                    {"addr": rec["addr"], "entry": rec["entry"],
+                     "source": rec["source"], "cave": rec["cave"],
+                     "layout": rec["layout"]}
+                    for rec in rescue["placed"]],
+                "refused": rescue["refused"],
+            }
+            audit["oaRescuePlaced"] = len(rescue["placed"])
+            audit["oaRescueRefused"] = len(rescue["refused"])
 
     result = {
         "model": meta["model_name"],
@@ -758,6 +848,8 @@ def build_model(model, out_dir, work_dir, do_boot, rust_ports=False,
     }
     if rust_block is not None:
         result["rustPorts"] = rust_block
+    if rescue_block is not None:
+        result["oaRescue"] = rescue_block
     return result
 
 
@@ -823,7 +915,7 @@ def main():
                     help="S865 only: place the ledger's "
                          "Rust-sourced records into the segment "
                          "and record them in the manifest "
-                         "(the v5 generation)")
+                         "(the v7 generation)")
     args = ap.parse_args()
     models = ["865", "705", "605"] if args.model == "all" \
         else [args.model]
