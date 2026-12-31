@@ -1,0 +1,248 @@
+{
+ "syntheticFactoryState": false,
+ "reason": "fault",
+ "cycles": 3466562,
+ "instructions": 1824332,
+ "microsecondsAtClock": 16666.16346153846,
+ "clockHz": 208000000,
+ "pc": "0x40011d2",
+ "sp": "0x14241224",
+ "ipsr": 3,
+ "faultInfo": "LOCKUP: fault inside HardFault handler: Read from unmapped address 0xbdf00f04",
+ "faultEvents": [
+  {
+   "cycle": 1830459,
+   "exc": 5,
+   "addr": 3186626308,
+   "info": "Read from unmapped address 0xbdf00f04",
+   "pc": 67113426
+  },
+  {
+   "cycle": 1836575,
+   "exc": 5,
+   "addr": 3186626308,
+   "info": "Read from unmapped address 0xbdf00f04",
+   "pc": 67113426
+  },
+  {
+   "cycle": 1836575,
+   "exc": 3,
+   "addr": 3186626308,
+   "info": "escalated from exception 5",
+   "pc": 67113426
+  }
+ ],
+ "mmioFirstTouch": [
+  {
+   "addr": "0xa2090000",
+   "count": 7,
+   "write": true
+  },
+  {
+   "addr": "0xa2090004",
+   "count": 3,
+   "write": true
+  },
+  {
+   "addr": "0xa2090084",
+   "count": 3,
+   "write": true
+  },
+  {
+   "addr": "0xa209000c",
+   "count": 5,
+   "write": true
+  },
+  {
+   "addr": "0xa2090030",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xe0180000",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xe0180004",
+   "count": 2,
+   "write": true
+  },
+  {
+   "addr": "0xe0190000",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xe0190040",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xe018002c",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xe0181000",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xe0181004",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xe0181008",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xe018100c",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xe000ed88",
+   "count": 4,
+   "write": false
+  },
+  {
+   "addr": "0xe000ed08",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xe000ed14",
+   "count": 6,
+   "write": false
+  },
+  {
+   "addr": "0xa2030b10",
+   "count": 8,
+   "write": false
+  },
+  {
+   "addr": "0xa2030b40",
+   "count": 18,
+   "write": false
+  },
+  {
+   "addr": "0xa2030b50",
+   "count": 14,
+   "write": false
+  },
+  {
+   "addr": "0xa2030b70",
+   "count": 20,
+   "write": false
+  },
+  {
+   "addr": "0xa2030b80",
+   "count": 24,
+   "write": false
+  },
+  {
+   "addr": "0xa2220310",
+   "count": 18,
+   "write": false
+  },
+  {
+   "addr": "0xa2220320",
+   "count": 2,
+   "write": false
+  },
+  {
+   "addr": "0xa2220350",
+   "count": 2,
+   "write": false
+  },
+  {
+   "addr": "0xa2220380",
+   "count": 2,
+   "write": false
+  },
+  {
+   "addr": "0xe000e180",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xe000e280",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xe000e100",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xa2040200",
+   "count": 2,
+   "write": false
+  },
+  {
+   "addr": "0xa2080048",
+   "count": 2,
+   "write": true
+  },
+  {
+   "addr": "0xa2080074",
+   "count": 71,
+   "write": false
+  },
+  {
+   "addr": "0xa2030b30",
+   "count": 2,
+   "write": false
+  },
+  {
+   "addr": "0xa2130208",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xa2130200",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xa2130218",
+   "count": 147904,
+   "write": false
+  },
+  {
+   "addr": "0xa2080098",
+   "count": 6,
+   "write": false
+  },
+  {
+   "addr": "0xa2090014",
+   "count": 6,
+   "write": true
+  },
+  {
+   "addr": "0xa2130408",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xa2130400",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xa2130418",
+   "count": 4,
+   "write": false
+  },
+  {
+   "addr": "0xa209001c",
+   "count": 2,
+   "write": true
+  }
+ ],
+ "dspMailboxWrites": 0
+}

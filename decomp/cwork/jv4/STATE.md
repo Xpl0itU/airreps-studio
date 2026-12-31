@@ -221,6 +221,27 @@ local --check, as JV3's was.)
   [a:35 b:62] fresh on it. Flag-off proof of 875b11ad7 stands
   (no build_segment change). Record:
   decomp/cwork/jv4/RESULTS-RECIPES-JV4.md.
+- P3b DONE-WITH-FINDING 2026-12-31: artefact-A segment built
+  (recipe sha 8ba85548…, standing control 2477edf4…, flag-off
+  f920b27b… reproduced). Gate 2 PASS via the authorized
+  recipes-3b.json fallback (4 rescue records pinned standing:
+  0x0821a27a, 0x082431ae, 0x081fcb3c, 0x08244bec; rescue
+  44/0). Gate 3 PASS (recipe confinement 21,393 B / 213
+  regions, 0 outside; recipe-vs-standing diff 815 ranges /
+  15,394 B, 0 unclassified). Gate 4: recipe boot 24,002,686
+  insns (+91 vs stock), fully attributed to the ring-buffer
+  trio 0x083439e0 / 0x083445d8 / 0x0834460e at rs json (joint
+  revert = stock exactly; audio-class revert = no change).
+  GATE 1 FAIL (finding): placed in-span = 106 of 172 at
+  recipes, 131 of 172 standing — the tree's MS-F generalised
+  contained-entry guard (post-JV3, from main) refuses 41
+  allowlist records even at standing and 66 at recipes (62
+  contained-entry + 4 displacement; per-record sizes/reasons
+  in RESULTS-SEGMENT-JV4 §1). Placed total as built = 150,
+  not 216. Phase 4 must not pin this population without a
+  coordinator decision on the 66. Record:
+  decomp/cwork/jv4/RESULTS-SEGMENT-JV4.md, artefacts in
+  decomp/cwork/jv4/segment/.
 - P1 DONE 2026-12-31: tree assembled (imports: 4 OC batch patches
   restricted to decomp/src + cwork/lz; OE twin blobs from 93f87788b;
   OI's 16 src files from eaa49492e; NR C sources from jv3;

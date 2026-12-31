@@ -1,0 +1,97 @@
+{
+ "0x82ddf38": {
+  "kind": "in",
+  "delta_after_single_revert": 91,
+  "contribution": 0
+ },
+ "0x82de19c": {
+  "kind": "in",
+  "delta_after_single_revert": 91,
+  "contribution": 0
+ },
+ "0x82e8c66": {
+  "kind": "res",
+  "delta_after_single_revert": 91,
+  "contribution": 0
+ },
+ "0x82eb4f2": {
+  "kind": "in",
+  "delta_after_single_revert": 91,
+  "contribution": 0
+ },
+ "0x82ee9f8": {
+  "kind": "in",
+  "delta_after_single_revert": 91,
+  "contribution": 0
+ },
+ "0x82fbd28": {
+  "kind": "in",
+  "delta_after_single_revert": 91,
+  "contribution": 0
+ },
+ "0x8303694": {
+  "kind": "in",
+  "delta_after_single_revert": 91,
+  "contribution": 0
+ },
+ "0x833d9ee": {
+  "kind": "in",
+  "delta_after_single_revert": 91,
+  "contribution": 0
+ },
+ "0x833f324": {
+  "kind": "in",
+  "delta_after_single_revert": 91,
+  "contribution": 0
+ },
+ "0x83439e0": {
+  "kind": "in",
+  "delta_after_single_revert": -11,
+  "contribution": 102
+ },
+ "0x83445d8": {
+  "kind": "in",
+  "delta_after_single_revert": 106,
+  "contribution": -15
+ },
+ "0x834460e": {
+  "kind": "in",
+  "delta_after_single_revert": 86,
+  "contribution": 5
+ },
+ "0x8346da8": {
+  "kind": "in",
+  "delta_after_single_revert": 91,
+  "contribution": 0
+ },
+ "0x83484c0": {
+  "kind": "in",
+  "delta_after_single_revert": 91,
+  "contribution": 0
+ },
+ "0x834a2cc": {
+  "kind": "res",
+  "delta_after_single_revert": 91,
+  "contribution": 0
+ },
+ "0x834b6d0": {
+  "kind": "res",
+  "delta_after_single_revert": 91,
+  "contribution": 0
+ },
+ "0x83555cc": {
+  "kind": "in",
+  "delta_after_single_revert": 91,
+  "contribution": 0
+ },
+ "0x835b94c": {
+  "kind": "in",
+  "delta_after_single_revert": 91,
+  "contribution": 0
+ },
+ "0x835e978": {
+  "kind": "in",
+  "delta_after_single_revert": 91,
+  "contribution": 0
+ }
+}
