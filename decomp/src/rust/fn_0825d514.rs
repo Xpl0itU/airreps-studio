@@ -21,8 +21,14 @@ use shared::write_word;
 
 const CONFIG_FLAG_WORD: u32 = 0x1423B380;
 
+extern "C" {
+    fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
+}
+
 #[no_mangle]
 pub extern "C" fn fn_0825d514(_a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
     write_word(CONFIG_FLAG_WORD + 4, 1);
-    0x08339008
+    // Task OY-B: re-applied OC P1B fix (was reverted) — stock
+    // tail-calls the log veneer 0x08309260 with these registers.
+    unsafe { ext_08309260(0x08339008, 0x060B906F, 0, CONFIG_FLAG_WORD) }
 }

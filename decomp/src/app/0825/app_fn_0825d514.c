@@ -19,6 +19,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
+uint32_t ext_08309260(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t fn_0825d514(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
@@ -50,6 +51,7 @@ L0825d514:
     r2 = 0x00000000u;
     _res = r2;
     fN = (int)(_res >> 31); fZ = (_res == 0);
-    return r0;
-    return r0;
+    /* Task OY-B: re-applied OC P1B fix (was reverted) — stock
+       tail-calls the log veneer 0x08309260 with (r0, r1, 0, r3). */
+    return ext_08309260(r0, r1, 0u, r3);
 }

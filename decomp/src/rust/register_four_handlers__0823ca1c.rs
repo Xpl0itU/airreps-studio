@@ -18,6 +18,7 @@
 extern "C" {
     fn ext_081d1078(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_0823c74c(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
@@ -28,7 +29,9 @@ pub extern "C" fn register_four_handlers__0823ca1c(_a0: u32, _a1: u32, _a2: u32,
     unsafe { ext_081d1078(0x04, 0x0823CCE5, 0, 0x01) };
     let v = unsafe { ext_0823c74c(0x0823C965, 0x0823CCE5, 0, 0x01) };
     if v != 0 {
-        return 0x08339238;
+        // Task OY-B: re-applied OC P1B fix (was reverted) — stock
+        // tail-calls the log veneer 0x08309260 on this path.
+        return unsafe { ext_08309260(0x08339238, 0x0609D290, 0, 1) };
     }
     0
 }
