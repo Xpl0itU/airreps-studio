@@ -15,6 +15,7 @@
  * Web Bluetooth from an iPhone or iPad (Bluefy). See `"ble-ios"` below.
  */
 
+import type { BatterySnapshot } from "./battery";
 import type { HostOs } from "./connectGuidance";
 import { FlashError } from "./flashText";
 import type { FlyccOtaCheckResult } from "./otaClient";
@@ -54,7 +55,15 @@ export type YfyFlashRefusal =
   /** A build that is deliberately not offered until it is confirmed on hardware. */
   | "withheld-build"
   /** A tester build, or another one with `startVersions`, on a device that runs none of those. */
-  | "tester-other-version";
+  | "tester-other-version"
+  /** Readiness preflight: the package does not advance past the version the buds already run. */
+  | "offer-not-newer"
+  /** Readiness preflight: a resumable pending session holds a different version than the package. */
+  | "pending-version-conflict"
+  /** Readiness preflight: a bud's charge is below the configured floor. */
+  | "charge-too-low"
+  /** Readiness preflight: a battery snapshot was supplied but no bud level could be read from it. */
+  | "charge-unknown";
 
 export interface YfyFlashPlanInput {
   /** Project the connected device reports, or null when it could not be read. */
@@ -77,6 +86,75 @@ export interface YfyFlashPlanInput {
   transport?: "webserial" | "webbluetooth" | "bridge" | "demo" | "emulator" | null;
   /** The host the page runs on (`detectHostOs()`). Left out when unknown. */
   hostOs?: HostOs | null;
+  /** Readiness preflight: version the connected buds report running. Left out = leg skipped. */
+  deviceVersion?: string | null;
+  /**
+   * Readiness preflight: version of a resumable pending session (the staged package a
+   * `fotaResume` continuation would finish), or null when none is pending. Left out = leg skipped.
+   */
+  pendingVersion?: string | null;
+  /**
+   * Readiness preflight: latest battery snapshot. Left out = charge leg skipped; supplied
+   * with no readable bud level = `charge-unknown`.
+   */
+  battery?: Pick<
+    BatterySnapshot,
+    "batteryLeft" | "batteryRight" | "batteryAgent" | "batteryPartner"
+  > | null;
+  /** Readiness preflight: charge floor in percent. Defaults to `DEFAULT_MIN_FLASH_CHARGE_PERCENT`. */
+  minChargePercent?: number;
+}
+
+/**
+ * Charge floor for the readiness preflight, in percent. A chosen Studio default:
+ * update readiness is charge-dependent (the case firmware gates its own update offers
+ * on charging state), but no TB number is evidenced, so this is Studio's own
+ * conservative pick, configurable per plan via `minChargePercent`.
+ */
+export const DEFAULT_MIN_FLASH_CHARGE_PERCENT = 50;
+
+/** Leading dotted-numeric part plus the suffix after it (`.ULTRA`, `.CUSTOM.v5`, …). */
+function splitVersion(version: string | null | undefined): { parts: number[]; suffix: string } | null {
+  const m = /^\s*V?(\d+(?:\.\d+)*)(.*)$/i.exec(version ?? "");
+  if (!m) return null;
+  return { parts: m[1].split(".").map(Number), suffix: m[2].trim().toLowerCase() };
+}
+
+/**
+ * -1/0/1 by dotted-numeric parts (missing parts count as 0), or null when either side
+ * has no readable number. Equal numbers with different suffixes are different builds
+ * of the same base (a `.CUSTOM` package over the stock build of the same number):
+ * `sameBuild` is what tells them apart.
+ */
+function compareVersions(
+  a: string | null | undefined,
+  b: string | null | undefined,
+): { order: number; sameBuild: boolean } | null {
+  const va = splitVersion(a);
+  const vb = splitVersion(b);
+  if (!va || !vb) return null;
+  const len = Math.max(va.parts.length, vb.parts.length);
+  for (let i = 0; i < len; i++) {
+    const d = (va.parts[i] ?? 0) - (vb.parts[i] ?? 0);
+    if (d !== 0) return { order: Math.sign(d), sameBuild: false };
+  }
+  return { order: 0, sameBuild: va.suffix === vb.suffix };
+}
+
+/** Lowest readable bud level in a snapshot: left/right when known, else agent/partner. */
+function lowestBudCharge(
+  battery: YfyFlashPlanInput["battery"],
+): number | null {
+  if (!battery) return null;
+  const levels = [battery.batteryLeft, battery.batteryRight].filter(
+    (n): n is number => n !== null && n !== undefined,
+  );
+  const fallback = levels.length
+    ? levels
+    : [battery.batteryAgent, battery.batteryPartner].filter(
+        (n): n is number => n !== null && n !== undefined,
+      );
+  return fallback.length ? Math.min(...fallback) : null;
 }
 
 export type YfyFlashPlan =
@@ -124,6 +202,34 @@ export function planYfyFlash(input: YfyFlashPlanInput): YfyFlashPlan {
       dualCup,
     };
   }
+  // Readiness preflight (PF-3): refusal-only, in front of the routes below. Each leg
+  // runs only when its input was supplied, so existing callers keep their behaviour.
+  // A pending session for a different version blocks a new offer; a pending session
+  // for this package is the resume case and passes.
+  if (input.pendingVersion !== undefined && input.pkg?.version) {
+    const vsPending = compareVersions(input.pkg.version, input.pendingVersion);
+    if (vsPending && !vsPending.sameBuild) {
+      return { ok: false, refusal: "pending-version-conflict", dualCup };
+    }
+  }
+  // An offer that does not advance past what the buds already run is denied, not
+  // written again. Unreadable versions skip the leg: some buds report none, and the
+  // tester eligibility refusal above already covers the builds that name a base.
+  if (input.deviceVersion !== undefined && input.pkg?.version) {
+    const vsCurrent = compareVersions(input.pkg.version, input.deviceVersion);
+    if (vsCurrent && (vsCurrent.order < 0 || vsCurrent.sameBuild)) {
+      return { ok: false, refusal: "offer-not-newer", dualCup };
+    }
+  }
+  if (input.battery !== undefined) {
+    const lowest = lowestBudCharge(input.battery);
+    if (lowest === null) {
+      return { ok: false, refusal: "charge-unknown", dualCup };
+    }
+    if (lowest < (input.minChargePercent ?? DEFAULT_MIN_FLASH_CHARGE_PERCENT)) {
+      return { ok: false, refusal: "charge-too-low", dualCup };
+    }
+  }
   if (dualCup && !input.hasLeftRightPair) {
     return {
       ok: false,
@@ -166,6 +272,11 @@ export function planYfyFlash(input: YfyFlashPlanInput): YfyFlashPlan {
     if (input.partnerLinked) {
       return { ok: true, route: "same-image-both-buds", dualCup };
     }
+  }
+  // The unified image is mirrored to both buds, so an unlinked partner here would
+  // leave one bud behind — the same refusal the pair and AB156x routes already give.
+  if (!input.partnerLinked) {
+    return { ok: false, refusal: "pair-needs-partner", dualCup };
   }
   return { ok: true, route: "tws", dualCup };
 }

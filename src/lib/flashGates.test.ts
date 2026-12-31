@@ -2,6 +2,7 @@ import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   assignLeftRightImages,
+  DEFAULT_MIN_FLASH_CHARGE_PERCENT,
   deviceProjectForChipCheck,
   isBleFlashOnIos,
   isDualCupProject,
@@ -216,6 +217,15 @@ describe("TigerBuilder flash routing gates", () => {
     ).toMatchObject({ ok: false, refusal: "pair-needs-partner" });
   });
 
+  it("refuses the unified AB157x image when the partner bud is not linked", () => {
+    // The tws route mirrors one image to both buds; the pair and AB156x routes
+    // already refused this, the fallback did not.
+    expect(planYfyFlash({ ...base, partnerLinked: false })).toMatchObject({
+      ok: false,
+      refusal: "pair-needs-partner",
+    });
+  });
+
   it("never guesses which bud is left or right", () => {
     const pair = { left: "L-image", right: "R-image" };
     expect(() => assignLeftRightImages(null, pair)).toThrow(/which earbud is connected/i);
@@ -231,6 +241,103 @@ describe("TigerBuilder flash routing gates", () => {
       agentSide: "right",
       partnerSide: "left",
     });
+  });
+});
+
+describe("FOTA readiness preflight (PF-3)", () => {
+  const snap = (
+    left: number | null,
+    right: number | null,
+    agent: number | null = left,
+    partner: number | null = right,
+  ) => ({ batteryLeft: left, batteryRight: right, batteryAgent: agent, batteryPartner: partner });
+
+  it("passes the all-green path: advancing offer, matching pending, charged buds", () => {
+    expect(
+      planYfyFlash({
+        ...base,
+        deviceVersion: "V310.1.865.8",
+        pendingVersion: "V310.1.865.10.ULTRA",
+        battery: snap(80, 90),
+      }),
+    ).toEqual({ ok: true, route: "tws", dualCup: false });
+  });
+
+  it("denies an offer that does not advance past the running version", () => {
+    // Same build the buds already run.
+    expect(
+      planYfyFlash({ ...base, deviceVersion: "V310.1.865.10.ULTRA" }),
+    ).toMatchObject({ ok: false, refusal: "offer-not-newer" });
+    // Older than what the buds run.
+    expect(
+      planYfyFlash({ ...base, deviceVersion: "V310.1.865.11" }),
+    ).toMatchObject({ ok: false, refusal: "offer-not-newer" });
+    // Same number, different build: a .CUSTOM package over the stock build of the
+    // same number is a different offer, not a repeat.
+    expect(
+      planYfyFlash({
+        ...base,
+        deviceVersion: "V310.1.865.10",
+        pkg: { version: "V310.1.865.10.CUSTOM.v5", targetBoard: null },
+      }),
+    ).toMatchObject({ ok: true });
+    // A bud that reports no readable version skips the leg (the tester refusal
+    // still covers builds that name a base version).
+    expect(planYfyFlash({ ...base, deviceVersion: null })).toMatchObject({ ok: true });
+    expect(planYfyFlash({ ...base, deviceVersion: "version_string" })).toMatchObject({ ok: true });
+  });
+
+  it("denies an offer that conflicts with a pending session, and allows its resume", () => {
+    expect(
+      planYfyFlash({ ...base, pendingVersion: "V310.1.865.9" }),
+    ).toMatchObject({ ok: false, refusal: "pending-version-conflict" });
+    // The pending session is this package: continuing it is the resume case.
+    expect(
+      planYfyFlash({ ...base, pendingVersion: "V310.1.865.10.ULTRA" }),
+    ).toMatchObject({ ok: true });
+    // No pending session.
+    expect(planYfyFlash({ ...base, pendingVersion: null })).toMatchObject({ ok: true });
+  });
+
+  it("gates on the lowest bud charge against the floor", () => {
+    expect(DEFAULT_MIN_FLASH_CHARGE_PERCENT).toBe(50);
+    // Below the floor, on either bud.
+    expect(planYfyFlash({ ...base, battery: snap(49, 90) })).toMatchObject({
+      ok: false,
+      refusal: "charge-too-low",
+    });
+    expect(planYfyFlash({ ...base, battery: snap(90, 20) })).toMatchObject({
+      ok: false,
+      refusal: "charge-too-low",
+    });
+    // At and above the floor pass.
+    expect(planYfyFlash({ ...base, battery: snap(50, 50) })).toMatchObject({ ok: true });
+    expect(planYfyFlash({ ...base, battery: snap(100, 75) })).toMatchObject({ ok: true });
+    // The floor is a Studio setting: a lower one admits 40%, a higher one refuses 80%.
+    expect(
+      planYfyFlash({ ...base, battery: snap(40, 40), minChargePercent: 30 }),
+    ).toMatchObject({ ok: true });
+    expect(
+      planYfyFlash({ ...base, battery: snap(80, 80), minChargePercent: 90 }),
+    ).toMatchObject({ ok: false, refusal: "charge-too-low" });
+    // Role readings stand in when left/right are unknown.
+    expect(planYfyFlash({ ...base, battery: snap(null, null, 20, 90) })).toMatchObject({
+      ok: false,
+      refusal: "charge-too-low",
+    });
+  });
+
+  it("refuses when a supplied snapshot has no readable bud level", () => {
+    expect(planYfyFlash({ ...base, battery: snap(null, null, null, null) })).toMatchObject({
+      ok: false,
+      refusal: "charge-unknown",
+    });
+    expect(planYfyFlash({ ...base, battery: null })).toMatchObject({
+      ok: false,
+      refusal: "charge-unknown",
+    });
+    // No snapshot supplied at all: the leg is skipped, as before PF-3.
+    expect(planYfyFlash(base)).toMatchObject({ ok: true });
   });
 });
 
