@@ -43,6 +43,12 @@ rtk truncates long output, do NOT extract dossier text via rtk):
   unconverted, no TB sleep/wake registry, caps blob replay unconverted,
   NVKEY free-space grade = source absence, 0x004D honoured = unknown).
 - B: implementation, three workers, disjoint file ownership per map
+  — RUNNING (2026-12-31): branches pb-b1 / pb-b2 / pb-b3 in worktrees
+  pb-b1-wt / pb-b2-wt / pb-b3-wt, all off a0f8d9983. NVKEY allocation:
+  PA-1 slots 0xFC23..0xFC26, PA-15 wake-cause 0xFC27 (B1 verifies
+  against the NVDM registry dump before any id lands in code).
+  Coordinator merges B1 -> B2 -> B3 into pb-tranche1 and reviews the
+  combined build_segment.py diff.
 - C: gate/review + RESULTS-PB.md (coordinator)
 
 ## Known wrinkle — RESOLVED by Phase A (sources win)
