@@ -247,6 +247,7 @@ describe("the whole way", () => {
   it.each([
     { version: 128, connected: 0 },
     { version: 29, connected: 1 },
+    { version: 27, connected: 1 },
   ] as const)("brings .$version to the test version and the chimes back, earbud $connected connected", async ({ version, connected }) => {
     const buds = new TestBuds(SOUNDS, { version });
     buds.connected = connected;
@@ -538,11 +539,16 @@ describe("the pair of the first volunteer", () => {
 });
 
 describe("what the earbuds have noted", () => {
-  it("counts the last note of the maker's app as finished", async () => {
-    const buds = new TestBuds(SOUNDS);
-    for (const bud of BUDS) buds.note(bud, 0x0311, 0x0101, 0x0322);
+  it.each([
+    ["both together", 128, [0x0311, 0x0101, 0x0322]],
+    // How the first pair on .27 answered (AR-GVK3X4).
+    ["each on its own", 27, [0x0211, 0x0101, 0x0222]],
+  ])("counts the last note of the maker's app as finished, for %s", async (_, version, notes) => {
+    const buds = new TestBuds(SOUNDS, { version, updateStart: [0x138000, 0x138000] });
+    buds.connected = 1;
+    for (const bud of BUDS) buds.note(bud, ...notes);
     const owner = await ready(buds);
-    expect(states(owner)).toEqual([0x0322, 0x0322]);
+    expect(states(owner)).toEqual([notes.at(-1), notes.at(-1)]);
     expect(await owner.install(), owner.problem() ?? "").toBe(true);
     await goOn(owner);
     expectFinished(buds);
@@ -1087,9 +1093,9 @@ describe("earbuds the test version must not go on", () => {
     }
   });
 
-  it("with a note that the chimes were put back, but without the chimes", async () => {
+  it.each([[0x0322], [0x0222]])("with the note %i that the chimes were put back, but without the chimes", async (note) => {
     const buds = silentPair();
-    buds.note(1, 0x0311, 0x0101, 0x0322);
+    buds.note(1, 0x0101, note);
     expect(await refused(buds)).toEqual({ failed: ["state"], step: "check" });
   });
 

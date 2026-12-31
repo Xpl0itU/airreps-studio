@@ -2143,7 +2143,7 @@ export const DE: Dictionary = {
   "s52.check.title.model": "Beide sind S52-Kopfhörer mit der Speicheraufteilung, die wir kennen",
   "s52.check.title.sides": "Es ist klar, welcher Kopfhörer links und welcher rechts ist",
   "s52.check.title.version":
-    "Beide haben eine Version, für die die Testversion gemacht ist (.11, .29 oder .128)",
+    "Beide haben eine Version, für die die Testversion gemacht ist (.11, .27, .29 oder .128)",
   "s52.check.title.state": "Auf ihnen wartet kein anderes Update",
   "s52.check.title.space": "Der Platz für das Update ist dort, wo wir ihn erwarten",
   "s52.check.title.sounds": "Studio kann danach die richtigen Hinweistöne aufspielen",
@@ -2219,7 +2219,7 @@ export const DE: Dictionary = {
   "s52.agree.noBegun":
     "Du musst nicht weitermachen und nichts erklären. Geh einfach von der Seite runter. Die gelöschten Hinweistöne bleiben weg, bis du wiederkommst.",
   "s52.agree.tried":
-    "Bei drei echten Paaren hat das geklappt, zwei mit Version .128 und eines mit .11. Drei Paare sind kein Beweis, dass es bei deinem klappt. Von .29 aus hat’s noch niemand gemacht.",
+    "Bei drei echten Paaren hat das geklappt, zwei mit Version .128 und eines mit .11. Drei Paare sind kein Beweis, dass es bei deinem klappt. Von .27 oder .29 aus hat’s noch niemand gemacht.",
   "s52.agree.first":
     "Deine Kopfhörer haben Version {from}, und von {from} aus hat’s noch niemand gemacht. Du wärst die erste Person. Geklappt hat es bei drei echten Paaren, aber von .128 und .11 aus.",
   "s52.agree.worst":
@@ -2357,7 +2357,7 @@ export const DE: Dictionary = {
     "Die Updates des Herstellers löschen die Hinweistöne dieser Kopfhörer, deshalb installiert Studio keines davon.",
   "s52.offer.title": "Für iPhones mit iOS 27",
   "s52.offer.body":
-    "Studio hat eine Testversion, mit der sich ein iPhone mit iOS 27 wieder mit diesen Kopfhörern koppeln lässt. Beim Installieren werden auch die Hinweistöne gelöscht, und Studio spielt sie danach wieder auf. Bisher hat das bei drei echten Paaren geklappt, zwei mit Version .128 und eines mit .11. Von .29 aus hat’s noch niemand gemacht.",
+    "Studio hat eine Testversion, mit der sich ein iPhone mit iOS 27 wieder mit diesen Kopfhörern koppeln lässt. Beim Installieren werden auch die Hinweistöne gelöscht, und Studio spielt sie danach wieder auf. Bisher hat das bei drei echten Paaren geklappt, zwei mit Version .128 und eines mit .11. Von .27 oder .29 aus hat’s noch niemand gemacht.",
   "s52.offer.open": "So läuft’s ab",
   "s52.offer.instead": "Für iPhones mit iOS 27 gibt’s eine Testversion unter „{list}“.",
   "s52.wait.title": "Für deine Kopfhörer sind noch Schritte offen",
@@ -3743,7 +3743,7 @@ export const DE: Dictionary = {
   "help.ios.dependsHrNumber":
     "In HR-Kopfhörern stecken verschiedene Platinen, und diese Nummer verrät nicht, welche in deinen steckt. Studio liest die Platine beim Verbinden aus.",
   "help.ios.dependsS52":
-    "Dieses Modell gibt’s mit einer von zwei Platinen. Die meisten Paare haben keine bekannten Probleme mit neueren iPhones. Fängt deine Nummer mit 130.6.52 an, kann iOS 27 deine Kopfhörer ablehnen. Für 130.6.52.11, 130.6.52.29 und 130.6.52.128 gibt’s eine Testversion. Tipp deine Nummer ein oder verbinde die Kopfhörer.",
+    "Dieses Modell gibt’s mit einer von zwei Platinen. Die meisten Paare haben keine bekannten Probleme mit neueren iPhones. Fängt deine Nummer mit 130.6.52 an, kann iOS 27 deine Kopfhörer ablehnen. Für 130.6.52.11, 130.6.52.27, 130.6.52.29 und 130.6.52.128 gibt’s eine Testversion. Tipp deine Nummer ein oder verbinde die Kopfhörer.",
   "help.ios.dependsUnread":
     "Studio kam nicht dran, welche Platine in deinen Kopfhörern steckt, und kann deshalb nicht sagen, ob’s einen Fix für sie gibt. Trenne die Verbindung, verbinde neu und schau hier noch mal nach. Ändert sich nichts, meld es.",
   "help.ios.notListedHr": "Du hast eine andere Platine? Dafür gibt’s noch nichts.",
@@ -4955,6 +4955,8 @@ export const DE: Dictionary = {
   "reports2.model.unlisted": "Nicht in dieser Liste",
   "reports2.model.need": "Wähle deine Kopfhörer oder „Ich bin nicht sicher“.",
   "reports2.model.shopName": "Wie hießen sie im Shop?",
+  "reports2.model.otherBrand":
+    "Studio verbindet sich nur mit AirPods-Replicas mit bestimmten Chips. Für Kopfhörer einer anderen Marke gibt’s meist eine App vom Hersteller.",
   "reports2.shot.add": "Screenshot oder Foto hinzufügen",
   "reports2.shot.drop": "Bild hier ablegen",
   "reports2.shot.paste": "Du kannst ein Bild auch einfügen oder hier ablegen.",

@@ -35,7 +35,7 @@ export const S52_EN = {
   "s52.check.sendWhy": "If you stop here, please send us the result, so we can see what is in the way.",
   "s52.check.title.model": "Both are S52 earbuds with the memory layout we know",
   "s52.check.title.sides": "It is clear which earbud is left and which is right",
-  "s52.check.title.version": "Both run a version the test version is made for (.11, .29 or .128)",
+  "s52.check.title.version": "Both run a version the test version is made for (.11, .27, .29 or .128)",
   "s52.check.title.state": "No other update is waiting on them",
   "s52.check.title.space": "The space for the update is where we expect it",
   "s52.check.title.sounds": "Studio can put the right chimes on them afterwards",
@@ -113,7 +113,7 @@ export const S52_EN = {
   "s52.agree.noBegun":
     "You don’t have to go on, and you don’t have to explain it. Just leave this page. The chimes that are erased stay away until you come back.",
   "s52.agree.tried":
-    "This has worked on three real pairs, two from version .128 and one from .11. Three pairs are no proof that it works on yours. Nobody has started from .29 yet.",
+    "This has worked on three real pairs, two from version .128 and one from .11. Three pairs are no proof that it works on yours. Nobody has started from .27 or .29 yet.",
   "s52.agree.first":
     "Your earbuds have version {from}, and nobody has started from {from} yet. You would be the first. It has worked on three real pairs, but from versions .128 and .11.",
   "s52.agree.worst":
@@ -255,7 +255,7 @@ export const S52_EN = {
     "The maker’s updates erase the chimes of these earbuds, so Studio installs none of them.",
   "s52.offer.title": "For iPhones with iOS 27",
   "s52.offer.body":
-    "Studio has a test version that lets an iPhone with iOS 27 pair with these earbuds again. Installing it erases the chimes too, and Studio puts them back afterwards. It has worked on three real pairs so far, two from version .128 and one from .11. Nobody has started from .29 yet.",
+    "Studio has a test version that lets an iPhone with iOS 27 pair with these earbuds again. Installing it erases the chimes too, and Studio puts them back afterwards. It has worked on three real pairs so far, two from version .128 and one from .11. Nobody has started from .27 or .29 yet.",
   "s52.offer.open": "See how it works",
   "s52.offer.instead": "For iPhones with iOS 27 there is a test version under “{list}”.",
 

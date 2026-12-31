@@ -361,8 +361,14 @@ export function ReportForm({
                   disabled={sending}
                   autoComplete="off"
                   spellCheck={false}
+                  aria-describedby={model === MODEL_UNLISTED ? "report-other-brand" : undefined}
                   onChange={(e) => patch({ shopName: e.target.value })}
                 />
+                {model === MODEL_UNLISTED && (
+                  <p id="report-other-brand" className="report-hint">
+                    {t("reports2.model.otherBrand")}
+                  </p>
+                )}
               </div>
             )}
 

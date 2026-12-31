@@ -177,7 +177,7 @@ describe("earbuds that lose their sounds to an update", () => {
   });
 
   it("are offered the build for iOS 27 and the check for their chimes when they are an S52 it was made for", async () => {
-    for (const version of ["130.6.52.11", "130.6.52.29", "130.6.52.128"]) {
+    for (const version of ["130.6.52.11", "130.6.52.27", "130.6.52.29", "130.6.52.128"]) {
       const html = page(await board(version));
       expect(html).toContain(en["s52.offer.why"]);
       expect(html).toContain(en["s52.offer.body"]);
@@ -226,7 +226,7 @@ describe("the build with a page of its own", () => {
   const offers = async (info: Partial<YfySession["info"]>) => buildsForPair(await earbuds(info)).filter((b) => b.guide).map((b) => b.id);
 
   it("is in the list of these versions and of no others", async () => {
-    for (const firmwareVersion of ["130.6.52.11", "130.6.52.29", "130.6.52.128", "V130.6.52.128"]) {
+    for (const firmwareVersion of ["130.6.52.11", "130.6.52.27", "130.6.52.29", "130.6.52.128", "V130.6.52.128"]) {
       const all = buildsForPair(await earbuds({ firmwareVersion, fotaCompany: "S52_cc pro" }));
       expect(all.map((b) => b.id), firmwareVersion).toEqual([BUILD_ID]);
     }

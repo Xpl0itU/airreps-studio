@@ -91,6 +91,8 @@ export const REPORTS2_ZH: Record<keyof typeof REPORTS2_EN, string> = {
   "reports2.model.unlisted": "不在此列表中",
   "reports2.model.need": "请选择你的耳机，或选“我不确定”。",
   "reports2.model.shopName": "商店里叫什么名字？",
+  "reports2.model.otherBrand":
+    "Studio 只能连接使用特定芯片的 AirPods 复刻耳机。其他品牌的耳机，请使用厂家自己的 App。",
 
   "reports2.shot.add": "添加截图或照片",
   "reports2.shot.drop": "把图片拖到这里",

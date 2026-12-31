@@ -2173,7 +2173,7 @@ export const IT: Dictionary = {
     "Entrambi sono auricolari S52 con la struttura di memoria che conosciamo",
   "s52.check.title.sides": "È chiaro qual è il sinistro e qual è il destro",
   "s52.check.title.version":
-    "Entrambi hanno una versione per cui la versione di test è fatta (.11, .29 o .128)",
+    "Entrambi hanno una versione per cui la versione di test è fatta (.11, .27, .29 o .128)",
   "s52.check.title.state": "Non ci sono altri aggiornamenti in attesa",
   "s52.check.title.space": "Lo spazio per l’aggiornamento è dove ce lo aspettiamo",
   "s52.check.title.sounds": "Dopo, Studio può metterci gli avvisi sonori giusti",
@@ -2249,7 +2249,7 @@ export const IT: Dictionary = {
   "s52.agree.noBegun":
     "Non devi continuare e non devi spiegare il motivo. Ti basta lasciare questa pagina. Gli avvisi sonori cancellati non tornano finché non riprendi da qui.",
   "s52.agree.tried":
-    "Ha funzionato su tre paia reali, due partendo dalla versione .128 e uno dalla .11. Tre paia non dimostrano che funzioni sul tuo. Nessuno è ancora partito dalla .29.",
+    "Ha funzionato su tre paia reali, due partendo dalla versione .128 e uno dalla .11. Tre paia non dimostrano che funzioni sul tuo. Nessuno è ancora partito dalla .27 o dalla .29.",
   "s52.agree.first":
     "I tuoi auricolari hanno la versione {from} e nessuno è ancora partito dalla {from}. Il tuo paio sarebbe il primo. Ha funzionato su tre paia reali, ma partendo dalle versioni .128 e .11.",
   "s52.agree.worst":
@@ -2386,7 +2386,7 @@ export const IT: Dictionary = {
     "Gli aggiornamenti del produttore cancellano gli avvisi sonori di questi auricolari, quindi Studio non ne installa nessuno.",
   "s52.offer.title": "Per iPhone con iOS 27",
   "s52.offer.body":
-    "Studio ha una versione di test con cui un iPhone con iOS 27 si abbina di nuovo a questi auricolari. Anche questa installazione cancella gli avvisi sonori, e Studio li ripristina subito dopo. Finora ha funzionato su tre paia reali, due partendo dalla versione .128 e uno dalla .11. Nessuno è ancora partito dalla .29.",
+    "Studio ha una versione di test con cui un iPhone con iOS 27 si abbina di nuovo a questi auricolari. Anche questa installazione cancella gli avvisi sonori, e Studio li ripristina subito dopo. Finora ha funzionato su tre paia reali, due partendo dalla versione .128 e uno dalla .11. Nessuno è ancora partito dalla .27 o dalla .29.",
   "s52.offer.open": "Guarda come funziona",
   "s52.offer.instead": "Per gli iPhone con iOS 27 c’è una versione di test in “{list}”.",
   "s52.wait.title": "Ci sono ancora passaggi da fare per i tuoi auricolari",
@@ -3789,7 +3789,7 @@ export const IT: Dictionary = {
   "help.ios.dependsHrNumber":
     "Gli auricolari HR hanno schede interne diverse, e questo numero non dice quale c’è nei tuoi. Studio legge la scheda quando li connetti.",
   "help.ios.dependsS52":
-    "Di questo modello esistono due varianti, con schede interne diverse. La maggior parte delle paia non ha problemi noti con gli iPhone più recenti. Se il tuo numero inizia con 130.6.52, iOS 27 potrebbe rifiutare i tuoi auricolari. Per la 130.6.52.11, la 130.6.52.29 e la 130.6.52.128 c’è una versione di test. Digita il tuo numero, o connetti gli auricolari.",
+    "Di questo modello esistono due varianti, con schede interne diverse. La maggior parte delle paia non ha problemi noti con gli iPhone più recenti. Se il tuo numero inizia con 130.6.52, iOS 27 potrebbe rifiutare i tuoi auricolari. Per la 130.6.52.11, la 130.6.52.27, la 130.6.52.29 e la 130.6.52.128 c’è una versione di test. Digita il tuo numero, o connetti gli auricolari.",
   "help.ios.dependsUnread":
     "Studio non è riuscito a leggere quale scheda interna c’è nei tuoi auricolari, quindi non può dire se per loro c’è una correzione. Disconnettili, riconnettili e torna a guardare qui. Se non cambia nulla, segnalalo.",
   "help.ios.notListedHr": "Hai un’altra scheda interna? Per quella non c’è ancora nulla.",
@@ -5003,6 +5003,8 @@ export const IT: Dictionary = {
   "reports2.model.unlisted": "Non sono in questo elenco",
   "reports2.model.need": "Scegli i tuoi auricolari oppure “Non lo so”.",
   "reports2.model.shopName": "Come si chiamavano nel negozio?",
+  "reports2.model.otherBrand":
+    "Studio si collega solo a repliche di AirPods con determinati chip. Se i tuoi auricolari sono di un’altra marca, usa l’app del produttore.",
   "reports2.shot.add": "Aggiungi uno screenshot o una foto",
   "reports2.shot.drop": "Rilascia qui l’immagine",
   "reports2.shot.paste": "Puoi anche incollare un’immagine o trascinarla qui.",

@@ -2177,7 +2177,7 @@ export const ES: Dictionary = {
     "Los dos son auriculares S52 con la distribución de memoria que conocemos",
   "s52.check.title.sides": "Está claro cuál es el izquierdo y cuál es el derecho",
   "s52.check.title.version":
-    "Los dos tienen una versión para la que está hecha la versión de prueba (.11, .29 o .128)",
+    "Los dos tienen una versión para la que está hecha la versión de prueba (.11, .27, .29 o .128)",
   "s52.check.title.state": "No hay otra actualización pendiente en ellos",
   "s52.check.title.space": "El espacio para la actualización está donde lo esperamos",
   "s52.check.title.sounds": "Studio puede ponerles después los tonos de aviso correctos",
@@ -2252,7 +2252,7 @@ export const ES: Dictionary = {
   "s52.agree.noBegun":
     "No tienes que seguir ni explicarlo. Solo sal de esta página. Los tonos de aviso borrados no vuelven hasta que regreses.",
   "s52.agree.tried":
-    "Ha funcionado en tres pares reales, dos desde la versión .128 y uno desde la .11. Tres pares no demuestran que funcione en el tuyo. Nadie ha empezado todavía desde la .29.",
+    "Ha funcionado en tres pares reales, dos desde la versión .128 y uno desde la .11. Tres pares no demuestran que funcione en el tuyo. Nadie ha empezado todavía desde la .27 ni desde la .29.",
   "s52.agree.first":
     "Tus auriculares tienen la versión {from}, y nadie ha empezado todavía desde la {from}. Tu par sería el primero. Ha funcionado en tres pares reales, pero desde las versiones .128 y .11.",
   "s52.agree.worst":
@@ -2389,7 +2389,7 @@ export const ES: Dictionary = {
     "Las actualizaciones del fabricante borran los tonos de aviso de estos auriculares, así que Studio no instala ninguna.",
   "s52.offer.title": "Para iPhone con iOS 27",
   "s52.offer.body":
-    "Studio tiene una versión de prueba con la que un iPhone con iOS 27 vuelve a emparejarse con estos auriculares. Al instalarla también se borran los tonos de aviso, y Studio los restaura después. Hasta ahora ha funcionado en tres pares reales, dos desde la versión .128 y uno desde la .11. Nadie ha empezado todavía desde la .29.",
+    "Studio tiene una versión de prueba con la que un iPhone con iOS 27 vuelve a emparejarse con estos auriculares. Al instalarla también se borran los tonos de aviso, y Studio los restaura después. Hasta ahora ha funcionado en tres pares reales, dos desde la versión .128 y uno desde la .11. Nadie ha empezado todavía desde la .27 ni desde la .29.",
   "s52.offer.open": "Ver cómo funciona",
   "s52.offer.instead": "Para los iPhone con iOS 27 hay una versión de prueba en “{list}”.",
   "s52.wait.title": "Quedan pasos pendientes para tus auriculares",
@@ -3789,7 +3789,7 @@ export const ES: Dictionary = {
   "help.ios.dependsHrNumber":
     "Los auriculares HR llevan placas distintas por dentro, y este número no dice cuál llevan los tuyos. Studio lee la placa cuando los conectas.",
   "help.ios.dependsS52":
-    "Este modelo existe con dos placas distintas. En la mayoría de los casos no se conocen problemas con los iPhone más nuevos. Si tu número empieza con 130.6.52, puede que iOS 27 rechace tus auriculares. Para la 130.6.52.11, la 130.6.52.29 y la 130.6.52.128 hay una versión de prueba. Escribe tu número o conéctalos.",
+    "Este modelo existe con dos placas distintas. En la mayoría de los casos no se conocen problemas con los iPhone más nuevos. Si tu número empieza con 130.6.52, puede que iOS 27 rechace tus auriculares. Para la 130.6.52.11, la 130.6.52.27, la 130.6.52.29 y la 130.6.52.128 hay una versión de prueba. Escribe tu número o conéctalos.",
   "help.ios.dependsUnread":
     "Studio no pudo leer qué placa llevan dentro tus auriculares, así que no puede decir si hay una solución para ellos. Desconéctalos, vuelve a conectarlos y mira aquí otra vez. Si no cambia nada, informa del problema.",
   "help.ios.notListedHr": "¿Tus auriculares llevan otra placa? Todavía no hay nada para ella.",
@@ -5001,6 +5001,8 @@ export const ES: Dictionary = {
   "reports2.model.unlisted": "No están en esta lista",
   "reports2.model.need": "Elige tus auriculares o “No lo sé”.",
   "reports2.model.shopName": "¿Cómo se llamaban en la tienda?",
+  "reports2.model.otherBrand":
+    "Studio solo se conecta a réplicas de AirPods con ciertos chips. Si tus auriculares son de otra marca, usa la app de su fabricante.",
   "reports2.shot.add": "Añadir captura de pantalla o foto",
   "reports2.shot.drop": "Suelta la imagen aquí",
   "reports2.shot.paste": "También puedes pegar una imagen o arrastrarla aquí.",

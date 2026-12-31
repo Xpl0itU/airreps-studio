@@ -589,6 +589,16 @@ describe.concurrent("the offline copy", { timeout: 3 * PATIENCE_MS }, () => {
     });
   const savedReleases = (page: Page, count: number) => until(() => releases(page), count);
   const controlled = (page: Page) => until(() => page.evaluate(() => !!navigator.serviceWorker.controller), true);
+  /** No worker is on its way in. Once, a page that loaded while one took over got no answer (v2.7.0 checks). */
+  const settled = (page: Page) =>
+    until(
+      () =>
+        page.evaluate(async () => {
+          const all = await navigator.serviceWorker.getRegistrations();
+          return all.length === 1 && !all[0].installing && !all[0].waiting && all[0].active?.state === "activated";
+        }),
+      true,
+    );
   const nothingLeft = (page: Page) =>
     until(
       () => page.evaluate(async () => [(await navigator.serviceWorker.getRegistrations()).length, (await caches.keys()).length]),
@@ -769,6 +779,7 @@ describe.concurrent("the offline copy", { timeout: 3 * PATIENCE_MS }, () => {
     await page.goto(`${server.base}/?tab=eq&reset=1`);
     await page.getByText("Studio was reset").waitFor();
     await savedReleases(page, 1);
+    await settled(page);
     await controlled(page);
     await server.stop();
     await page.goto(server.base);

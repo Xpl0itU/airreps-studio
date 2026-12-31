@@ -25,6 +25,7 @@ import {
   S52_SOUND_IMAGE,
   SOUND_END,
   SOUND_START,
+  SOUNDS_PUT_BACK,
   withOurDamage,
   type EarbudSounds,
   type SoundRestoreError,
@@ -61,19 +62,18 @@ const INSTALLED = 0x0101;
 const FAILED = 0x0102;
 /** A complete copy of an update. The start-up program may install it when the earbud restarts. */
 export const COPY_COMPLETE = 0x0311;
-/** The very last note of the maker's app, once it has put the chimes back. */
-const CHIMES_BACK = 0x0322;
 
 /** `rest`: nothing is left to do. `chimesBack`: only when they are not there after all. */
 export type Note = "rest" | "copied" | "failed" | "chimesBack" | "unknown";
 
 export function noteOf({ updateState, found }: EarbudSounds): Note {
+  if (updateState !== null && SOUNDS_PUT_BACK.includes(updateState)) {
+    return found === "present" ? "rest" : "chimesBack";
+  }
   switch (updateState) {
     case NO_UPDATE:
     case INSTALLED:
       return "rest";
-    case CHIMES_BACK:
-      return found === "present" ? "rest" : "chimesBack";
     case COPY_COMPLETE:
       return "copied";
     case FAILED:
