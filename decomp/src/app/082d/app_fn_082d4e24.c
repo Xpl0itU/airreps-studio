@@ -5,10 +5,18 @@
  * gen_band register-machine render: frame save/restore and
  * flag bookkeeping dropped as scaffolding; behaviour
  * transcribed block by block. The ITE pairs are the
- * unsigned (a1 <= 1) tests; case 3 tests (a1 - 1) <= 1,
- * i.e. a1 <= 2. Out-of-range returns a0 - 1, as rendered.
+ * unsigned (a1 <= 1) tests; case 3 tests (a1 - 1) <= 1
+ * unsigned, i.e. a1 in {1, 2} (a1 == 0 wraps, so it takes
+ * the 6 arm). Out-of-range returns a0 - 1, as rendered.
  * Proof is the fw-opt adjudication of this source (see
  * RESULTS-IJ3 / adjudication-ij3.json).
+ *
+ * Task OE fix (NX-2 conviction): the dispatch is a TBB
+ * whose table bytes at 0x082d4e2e (0a 0c 11 02) were
+ * misread as an executed `lsrs r2, r1, #0x10`; stock never
+ * writes r2 on any arm, so the tail passes entry a2, and
+ * the a0 == 4 arm is the (a1 - 1) <= 1 test above, not
+ * a1 <= 2.
  */
 #include <stdint.h>
 #include <stddef.h>
@@ -32,8 +40,8 @@ uint32_t fn_082d4e24(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
         code = (a1 <= 1u) ? 8u : 0xAu;
         break;
     default:
-        code = (a1 <= 2u) ? 4u : 6u;
+        code = (a1 == 1u || a1 == 2u) ? 4u : 6u;
         break;
     }
-    return ext_08309900(code, code, (d == 3u) ? (a1 >> 16) : a2, a3);
+    return ext_08309900(code, code, a2, a3);
 }

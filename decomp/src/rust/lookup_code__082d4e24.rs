@@ -24,9 +24,13 @@ pub extern "C" fn lookup_code__082d4e24(selector: u32, level: u32, a2: u32, a3: 
         0 => 3,
         1 => if level <= 1 { 0xC } else { 0xE },
         2 => if level <= 1 { 8 } else { 0xA },
-        _ => if level <= 2 { 4 } else { 6 },
+        // Stock a0=4 arm: (level - 1) <= 1 unsigned, i.e.
+        // level in {1, 2}; level 0 wraps and takes 6.
+        _ => if level == 1 || level == 2 { 4 } else { 6 },
     };
-    let r2 = if d == 3 { level >> 16 } else { a2 };
+    // Stock never writes r2 (the TBB table bytes were
+    // misread as an executed `lsrs r2, level, #0x10`):
+    // the tail passes entry a2 on every arm.
     // SAFETY: FFI call to the chain-bound callee (stock's exit tail call).
-    unsafe { ext_08309900(code, code, r2, a3) }
+    unsafe { ext_08309900(code, code, a2, a3) }
 }
