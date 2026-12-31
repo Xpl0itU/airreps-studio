@@ -47,6 +47,30 @@ Scratch: ~/workspace/airreps/pk-scratch/w1/ (evidence), w2/ (grammar).
   verify still 10/10, DGSTs "NOT FOUND" as literals).
 - All four constraint sets relayed to W2 (submission 732ef12e).
 
+## Update 2027-01-01 (W2 returned; W3 dispatched)
+- W2 DONE: pk-scratch/w2/RESULTS-PK-W2.md + 20 prototype files.
+  Grammar NOT cracked: 0/16 MANB samples decode under any family tested.
+- New hard facts from W2: exact op lists for all samples collapse to 4 forms
+  (C56 L4 C6 L4 C19 L48 ×4; C55 L5 C6 L4 C19 L48; C59 L1 C9 L1 C19 L48 ×2;
+  C57 L3 C7 L3 C19 L48; all copies @137). PG's unary sawtooth = boundary
+  artefact: LSB-first, every P3 token has a 1-run of exactly 48 (the L48 DGST
+  literal run); phase advances exactly +1 bit/transition; code is
+  stateful/phase-carrying, not per-block stateless.
+- PARTIAL GRAMMAR (falsifiable): literal runs are unary in ones (L→that many
+  1-bits, in op order, all 5 phase-locked P3 tokens). Copy ops occupy
+  zero-heavy segments between literal runs, ~16 bits/op incl. dist 137;
+  lengths are not 1-runs or byte fields at any rotation.
+- Exhaustive refutation grid (flag × {gamma,gamma-inv,delta,unary,Rice1-3,
+  fixed6/8} × dist modes × bit orders × reversals × head-skip 0-8): 0 parses,
+  best prefix 7 bits = chance. Header ±1 field = raw byte-aligned 8-bit value
+  ×2 (count 54 P3 / 55 P2, referent unidentified).
+- W3 DISPATCHED (final focused attack): controlled comparison — extract exact
+  copy-op bit segments via the unary-literal segmentation; diff first-copy
+  segments at lengths 55/56/57/59 @137 (identical dist/position) to isolate
+  the length field's footprint; C19 op as phase-model control; test W2's
+  uncovered combination (quotient-unary on dist≫3 + short len code) and
+  neighbours. Deliverable: pk-scratch/w3/RESULTS-PK-W3.md + segment table.
+
 ## Next step on worker return
 Fold W1 constraints into W2's grammar test; implement winning grammar in
 ctab-tool on pk-decoder; run full unpack + verify; write RESULTS-PK.md.
