@@ -1,0 +1,33 @@
+{
+ "tool": "oy_fndiff[proto]",
+ "worktree": "/home/hatch/workspace/airreps/pc-wt",
+ "results": [
+  {
+   "address": "0x082aeb40",
+   "corpora": {
+    "a": {
+     "cases": 80,
+     "comparable": 80,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "record": {
+    "size": 50,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/082a/index_code_table_write.c",
+    "rs_src": "src/rust/index_code_table_write.rs",
+    "rs_symbol": "index_code_table_write"
+   },
+   "comparable_total": 210,
+   "verdict": "IDENTICAL",
+   "secs": 235.3
+  }
+ ]
+}
