@@ -108,6 +108,27 @@ def byte_filter(s, lang, recipe_name):
     return out
 
 
+def run_capped(argv, env, timeout=3600):
+    """subprocess.run with a hard cap: on timeout kill the
+    whole process group (ny_run's daemon grandchildren
+    otherwise orphan and keep eating the box)."""
+    import signal
+    proc = subprocess.Popen(argv, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, text=True,
+                            cwd=WT, env=env, start_new_session=True)
+    try:
+        out, err = proc.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        os.killpg(proc.pid, signal.SIGKILL)
+        out, err = proc.communicate()
+        out = (out or "") + f"\nTIMEOUT {timeout}s: killed\n"
+    class R:
+        pass
+    r = R()
+    r.stdout, r.stderr, r.returncode = out, err, proc.returncode
+    return r
+
+
 def run_legs(s, tag_suffix, env_extra, legs, addr):
     """One ny_run invocation for a single record."""
     out = NY / f"p2{s}-run-{tag_suffix}.jsonl"
@@ -119,10 +140,9 @@ def run_legs(s, tag_suffix, env_extra, legs, addr):
     env["NY_DAEMON"] = str(DAEMON)
     env["NY_SUFFIX"] = f"-p2{s}-{tag_suffix}"
     env.update(env_extra)
-    p = subprocess.run([str(PY), str(TOOLS / "ny_run.py"),
-                        "--sel", str(sel_path(s)), "--out", str(out),
-                        "--legs", ",".join(legs), "--only", addr],
-                       capture_output=True, text=True, cwd=WT, env=env)
+    p = run_capped([str(PY), str(TOOLS / "ny_run.py"),
+                    "--sel", str(sel_path(s)), "--out", str(out),
+                    "--legs", ",".join(legs), "--only", addr], env)
     (NY / f"p2{s}-run-{tag_suffix}.log").write_text(
         (p.stdout or "")[-8000:] + "\nSTDERR\n" + (p.stderr or "")[-2000:])
     return out
@@ -150,9 +170,8 @@ def run_lz(addr, env_extra):
             del env[k]
     env["AE2RUN_BIN"] = str(DAEMON)
     env.update(env_extra)
-    p = subprocess.run([str(PY), str(TOOLS / "fn_diff_test.py"), addr,
-                        "--out", str(outp)],
-                       capture_output=True, text=True, cwd=WT, env=env)
+    p = run_capped([str(PY), str(TOOLS / "fn_diff_test.py"), addr,
+                    "--out", str(outp)], env)
     if not outp.exists():
         return "UNTESTABLE", {"reason": "fn_diff produced no output: " +
                               (p.stderr or p.stdout or "")[-300:]}
