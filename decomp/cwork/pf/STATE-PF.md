@@ -1,6 +1,13 @@
 # STATE-PF — checkpoint, Task PF (Apple firmware, second material drop)
 
-Updated: 2026-12-31, end of Phase 1. Deliverables on this branch (`pf-apple2`): `decomp/cwork/pf/RESULTS-PF-P0.md`, `RESULTS-PF-P1.md`, `SPEC-case-system.md`, `SPEC-im4m.md`, `SPEC-bud-openlegs.md`, `SPEC-bud-case-pair.md`.
+Updated: 2026-12-31, end of Phase 2 (task complete). Deliverables on this branch (`pf-apple2`): `decomp/cwork/pf/RESULTS-PF-P0.md`, `RESULTS-PF-P1.md`, `SPEC-case-system.md`, `SPEC-im4m.md`, `SPEC-bud-openlegs.md`, `SPEC-bud-case-pair.md`, `RESULTS-PF.md` (Phase 2 dossier).
+
+## Phase 2 outcome (RESULTS-PF.md)
+
+- 4 new candidates: PF-1 dedup decoder (tooling), PF-2 per-class case-tone gating (bud, extends MagicPairing-Rust), PF-3 Studio FOTA readiness preflight (extends flashGates.ts), PF-4 per-client watchdog registry (investigation-led). First tranche: PF-1 + PF-3.
+- PA moves: PA-1 NO CHANGE (stays retired per PD; same 9B47 build, srvn is packaging only, dspControls comparison unchanged); PA-2/PA-4/PA-14/PA-15 strengthened, PA-6 strengthened + isPrimary correction, PA-9 blocker sharpened (= PF-1), PA-18 recommended RETIRED (TMAP premise invalid); all others NO CHANGE. PA-3 not resurrected.
+- PE: A1 bound refined (CTAB token regions), A3 narrowed (APMU format resolved), B1/B2 strengthened; rest NO CHANGE.
+- Non-transfer list refreshed: PA's 7 stand + 12 case-side items (§4 of RESULTS-PF.md). Open items carried forward: 10, each with unblocker (§5).
 
 ## Phase 0 outcome (one line each)
 
