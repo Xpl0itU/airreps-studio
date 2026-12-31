@@ -1,0 +1,169 @@
+{
+ "build_mode": "standing",
+ "struct_args": {
+  "0": {
+   "extent": 36,
+   "dyn": false
+  }
+ },
+ "struct_fields": {
+  "0+32": {
+   "width": 4,
+   "pointer": true,
+   "scalar": true
+  }
+ },
+ "struct_globals": [],
+ "comparable": 29,
+ "blocks_total": 8,
+ "blocks_covered": 8,
+ "fail_detail": null,
+ "n_cases": 29,
+ "cases": [
+  {
+   "case": "all-zero",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "all-one",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "count2",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "count4",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "count8",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "field-index",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "null-first-ptr",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "string",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "arg1=0x0",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "arg1=0x1",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "arg1=0x2",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "arg1=0x3",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "arg1=0x5",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "arg1=0x8",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "arg1=0x10",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "arg2=0x0",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "arg2=0x1",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "arg2=0x2",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "arg2=0x3",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "arg2=0x5",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "arg2=0x8",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "arg2=0x10",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "arg3=0x0",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "arg3=0x1",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "arg3=0x2",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "arg3=0x3",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "arg3=0x5",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "arg3=0x8",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "case": "arg3=0x10",
+   "status": "pass",
+   "detail": ""
+  }
+ ]
+}
