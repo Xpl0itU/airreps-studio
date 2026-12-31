@@ -37,9 +37,20 @@ rtk truncates long output, do NOT extract dossier text via rtk):
 
 ## Phases
 - A: integration recon -> decomp/cwork/pb/INTEGRATION-MAP.md (worker PB-A)
+  — DONE (2026-12-31). Key results: NVKEY discrepancy resolved for the
+  target (see below); ownership tables + serial order for shared files
+  in INTEGRATION-MAP.md §8; five named gaps in §9 (anc_control sender
+  unconverted, no TB sleep/wake registry, caps blob replay unconverted,
+  NVKEY free-space grade = source absence, 0x004D honoured = unknown).
 - B: implementation, three workers, disjoint file ownership per map
 - C: gate/review + RESULTS-PB.md (coordinator)
 
-## Known wrinkle
-RESULTS-PA.md says PEQ NVKEY at 0xE42C..; SPEC-anc T1 says PEQ slots
-0xF27C+slot. Phase A resolves from repo sources; sources win.
+## Known wrinkle — RESOLVED by Phase A (sources win)
+Both numbers are real, for different chip families. Target S865 =
+AB1571AM (AB157x): PEQ custom slots are 0xE42C..0xE42F (preset base
+0xE410 + 28, 4 slots) — RESULTS-PA correct (src/lib/peq.ts:333-363).
+0xF27C.. is the AB1562 legacy family (peq.ts:346-356); SPEC-anc T1
+used the wrong family and "10 slots" (10 = bands/record, 4 slots per
+family). decomp/src/include/nvkey.h:28-31 carries the same stale
+0xF27C/10 defines — flagged in INTEGRATION-MAP.md §0, correction
+assigned to Phase B worker B1 (shared-file serial order §8).
