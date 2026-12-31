@@ -57,22 +57,6 @@
  * include/magicpairing.h (docs/icloud-connect-analysis.md §2.1). */
 #define NVKEY_MAGICPAIRING     0xFC20
 
-/* PA-1 ANC tuning delta records (Task PB): four 16-byte
- * versioned records in the programme's own FC block, mirroring
- * the four PEQ custom slots; layout, caps and checksum in
- * decomp/src/rust/anc_delta.rs. The PA-13 seal/occlusion
- * model-version byte rides inside this record layout (byte 5).
- * Registry confirmation (2026-12-31): 0xFC23..0xFC27 do not
- * appear in the stock NVDM registry table (102 entries at
- * segment raw 0x15EA38, S865 stock image) — runtime-created
- * items, like the PEQ custom slots. */
-#define NVKEY_ANC_DELTA_SLOT0  0xFC23
-#define NVKEY_ANC_DELTA_SLOT1  0xFC24
-#define NVKEY_ANC_DELTA_SLOT2  0xFC25
-#define NVKEY_ANC_DELTA_SLOT3  0xFC26
-#define NVKEY_ANC_DELTA_BASE   NVKEY_ANC_DELTA_SLOT0
-#define NVKEY_ANC_DELTA_COUNT  4
-
 /* PA-15 wake-cause record (Task PB, worker B2's define, landed
  * here in the single Phase B nvkey.h edit): one byte recording
  * the last wake cause, written by the sleep/wake logging shim

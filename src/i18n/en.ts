@@ -599,18 +599,6 @@ export const EN = {
   "dsp.transGain": "Transparency",
   "dsp.ancGain": "ANC",
   "dsp.gainFailed": "The fine level was not saved",
-  "ancDelta.title": "ANC tuning delta",
-  "ancDelta.desc":
-    "A versioned tuning offset stored on the earbuds (NVKEY 0xFC23). It shifts the ANC and Transparency gains within the safe caps and only takes effect with firmware that applies it.",
-  "ancDelta.slot": "Slot",
-  "ancDelta.anc": "ANC delta",
-  "ancDelta.passthru": "Transparency delta",
-  "ancDelta.sealVersion": "Seal model version",
-  "ancDelta.enabled": "Enabled",
-  "ancDelta.save": "Save delta",
-  "ancDelta.saved": "Delta saved",
-  "ancDelta.failed": "The ANC delta was not saved",
-  "ancDelta.absent": "No delta record stored yet. Saving creates it.",
   "dsp.latencyTitle": "Sound delay",
   "dsp.latencyDesc":
     "How long the earbuds wait before they play. A shorter delay suits games and videos. The sound can then break up sooner when your phone is far away. Pause and play again to hear a change.",

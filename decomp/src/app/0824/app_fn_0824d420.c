@@ -30,23 +30,6 @@ uint32_t ext_081fe100(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_0825576c(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_082fd8ae(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_0830a300(uint32_t, uint32_t, uint32_t, uint32_t);
-#ifdef PB_ANC_DELTA_HOOK
-/* Task PB-B1 (PA-1): ANC-delta adjust entry of the Rust module
- * decomp/src/rust/anc_delta.rs. Compiled only when a build
- * defines PB_ANC_DELTA_HOOK and links that module; the default
- * build is byte-for-byte the stock conversion. The adjusted
- * copy (r9) feeds the two gain copies this function owns — the
- * queued event 0x6B frame and the state+8 store — while the
- * direct call to fn_082fd8ae keeps the ORIGINAL gain: that
- * function applies the same adjust at its own entry, so the
- * delta lands exactly once on every path. Mode evidence: the
- * RACE 0x0E06/0x0F selector byte ([pkt+0xE]) does not reach
- * this function (the parser calls it with (ctx, gain) only),
- * so no ANC-vs-PassThru selection is visible here; the ANC
- * delta is the defensible one (this is the ANC apply fn).
- * See decomp/cwork/pb/b1/NOTES-B1.md. */
-int32_t anc_delta_adjust_anc(int32_t);
-#endif
 
 static int _shc;
 static inline __attribute__((always_inline)) uint32_t sh_lsl(uint32_t v, uint32_t n)
@@ -125,9 +108,6 @@ L0824d43c:
     r8 = *(uint32_t *)(_frame + 1016);
     return r0;
 L0824d442:
-#ifdef PB_ANC_DELTA_HOOK
-    r9 = (uint32_t)anc_delta_adjust_anc((int32_t)(int16_t)r5);
-#endif
     r0 = ext_081fdb00(r0, r1, r2, r3);
     r8 = r0;
     r0 = ext_081fe100(r0, r1, r2, r3);
@@ -158,19 +138,11 @@ L0824d454:
     r1 = r3;
     r0 = r4;
     *(volatile uint32_t *)((_frame + 992)) = (uint32_t)r7;
-#ifdef PB_ANC_DELTA_HOOK
-    *(volatile uint16_t *)((_frame + 996)) = (uint16_t)r9;
-#else
     *(volatile uint16_t *)((_frame + 996)) = (uint16_t)r5;
-#endif
     r0 = ext_0825576c(r0, r1, r2, r3);
     r0 = r4;
 L0824d474:
-#ifdef PB_ANC_DELTA_HOOK
-    *(volatile uint16_t *)(((uint8_t *)(uintptr_t)r6 + 8)) = (uint16_t)r9;
-#else
     *(volatile uint16_t *)(((uint8_t *)(uintptr_t)r6 + 8)) = (uint16_t)r5;
-#endif
     goto L0824d484;
 L0824d478:
     r1 = r7;
