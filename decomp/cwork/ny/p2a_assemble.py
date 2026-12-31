@@ -103,7 +103,7 @@ def main():
             for tag, leg in (("cb", "c_before"), ("ca", "c_after"),
                              ("rb", "rs_before"), ("ra", "rs_after")):
                 m = cap_map(addr, tag + sfx)
-                if m is not None:
+                if m:  # skip missing AND empty (failed-leg) caps
                     caps.setdefault(leg + sfx, m)
         # unified intersection over all distinct legs present
         # (dedupe: cb_A and cb_B are the same leg type; keep
@@ -180,6 +180,14 @@ def main():
 
         cc = choose(cands_c, "o2")
         cr = choose(cands_r, "json")
+        # a byte-identical winning recipe is a noop: the
+        # standing build stands, whatever the tie-break said
+        if cc[0] in ("o2", "o3") and \
+                byt[f"c-{cc[0]}"].get(addr, {}).get("identical"):
+            cc = ("standing", cc[1], True)
+        if cr[0] in ("o3", "json") and \
+                byt[f"rs-{cr[0]}"].get(addr, {}).get("identical"):
+            cr = ("standing", cr[1], True)
         row["c_after"] = cc[1] if cc[1] is not None else cb
         row["c_recipe"] = cc[0]
         row["c_gate"] = "pass" if cc[2] and cc[0] != "standing" \
