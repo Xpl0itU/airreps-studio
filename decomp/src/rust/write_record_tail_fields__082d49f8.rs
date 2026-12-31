@@ -20,6 +20,7 @@
 
 extern "C" {
     fn ext_081fd344(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_082d11a0(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 /// One volatile halfword read (the record's head
@@ -51,5 +52,8 @@ pub extern "C" fn write_record_tail_fields__082d49f8(a0: u32, field_byte: u32, r
     unsafe { write_byte(p.wrapping_add(7), 0) };
     unsafe { write_byte(p.wrapping_add(2), 9) };
     unsafe { write_byte(p.wrapping_add(3), 0) };
-    record
+    // Task OI: stock exits through the submit tail
+    // (record, 6, 9, 0) to 0x082d11a0; the port returned
+    // the record. See the C twin.
+    unsafe { ext_082d11a0(record, 6, 9, 0) }
 }
