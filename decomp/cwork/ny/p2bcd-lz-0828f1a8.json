@@ -1,0 +1,18 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x0828f1a8",
+   "corpora": {},
+   "record": {
+    "size": 80,
+    "build": "gcc13@-Os",
+    "c_src": null,
+    "rs_src": "src/rust/fn_0828f1a8.rs",
+    "rs_symbol": "fn_0828f1a8"
+   },
+   "verdict": "UNTESTABLE",
+   "reason": "no C counterpart in the tree or in git history"
+  }
+ ]
+}
