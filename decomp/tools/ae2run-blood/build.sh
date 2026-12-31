@@ -39,10 +39,10 @@ vendor_ok() {
 }
 if ! vendor_ok; then
   echo "=== harvesting vendored Unicorn (x86-64-v2 set) ==="
-  OUT=$(find ../ae2run/target-v2 -type d -path '*unicorn-engine-sys-*/out/build' 2>/dev/null | head -1)
+  OUT=$(find ../ae2run/target-v2 -type d -path '*unicorn-engine-sys/*/out/build' 2>/dev/null | head -1)
   if [ -z "$OUT" ] || [ ! -f "$OUT/libunicorn_static.a" ]; then
     (cd ../ae2run && ./build.sh --v2)
-    OUT=$(find ../ae2run/target-v2 -type d -path '*unicorn-engine-sys-*/out/build' | head -1)
+    OUT=$(find ../ae2run/target-v2 -type d -path '*unicorn-engine-sys/*/out/build' | head -1)
   fi
   mkdir -p vendor/lib
   # Blood refuses symlinked libs: copy as regular files.
