@@ -80,3 +80,91 @@ E1 (0x082827a8 tallies) + E2 (formed_parity batch tallies on
 the two records) — both one mechanism, both documented;
 no unexplained flip anywhere; admission gate fully proven.
 Proceeding to RESULTS-OS Phase 1 commit, then Phase 2.
+
+PHASE 2 START: cherry-picked ok-adopt 38fd4b4a4 (476095fd9)
+but its main.blood (a17d337c) LACKS the OJ tail-exec hunks —
+OK's commit was content-wrong (its worktree check verified
+oj-wt's file, not the committed one). Corrected: main.blood
+now = oj-blood-candaddr's committed source, md5 840c6bb6 =
+OJ's built source (oj-wt agrees). Build.sh pin 3244bc5e in
+place. Fail-closed note: the stale copy would have failed
+the pin check at build time.
+
+PHASE 2 WORKER E START (2026-12-31): tree verified — branch
+os-work HEAD 48e27b562, main.blood md5 840c6bb6 (OJ built
+source), build.sh pin 3244bc5e, OJ binary 3244bc5e/1,996,480 B
+in ok-wt. os-wt crate fresh: no target-blood, no admitted.json.
+Vendored Unicorn seeded from oh-wt harvest (hashes match
+build.sh pins a331cde7/0e029d5c/96824a90; build.sh re-verifies).
+Step 1 build running.
+
+WORKER E: BLOCKED at Step 1. build.sh REFUSED its output:
+built 49a1eb8e (pristine) vs pin 3244bc5e — not installed,
+nothing admitted, no target-blood/admitted.json in os-wt.
+Root cause: the Phase 2 correction commit is STILL wrong.
+os-wt main.blood 840c6bb6 = PRISTINE OH source (0 cand_addr
+refs); oj-blood-candaddr never committed the patched source
+as main.blood (patch file only). OJ's built source =
+oj-scratch/verify/main.blood md5 a17d337c. Proof in /tmp:
+applying blood-candaddr.patch to current main.blood yields
+a17d337c exactly. FIX (coordinator): set main.blood to
+a17d337c source, re-dispatch E from Step 1. Deliverables:
+os/E/SUMMARY-E.md, os/E/PHASE2-RECORD.md, os/E/build.log.
+
+E BLOCKED at build: 840c6bb6 source builds 49a1eb8e — it is
+the PRISTINE OH source; the coordinator's "correction" was
+itself wrong and the ok-adopt commit (a17d337c) was right.
+Fixed: OJ patch (oj-blood-candaddr:decomp/cwork/oj/
+blood-candaddr.patch) applied to pristine source ->
+main.blood a17d337c, 13 cand_addr refs, COMMITTED BLOB md5
+verified = a17d337c. Re-dispatching E from Step 1.
+
+WORKER E2 START (2026-12-31): corrected tree verified — HEAD
+1d942fd00, main.blood md5 a17d337c (13 cand_addr), build.sh pin
+3244bc5e, OJ binary 3244bc5e/1,996,480 B in ok-wt, os-wt fresh
+(no target-blood, no stamp, no admitted.json). Step 1 build running.
+
+E2 STEP 1 DONE: build.sh exit 0 (42.4 s), installed binary md5
+3244bc5e, 1,996,480 B, cmp CLEAN vs OJ binary in ok-wt, stamp v2
+hostsig ce3fd0536697590d. Step 2 admission next.
+
+E2 STEP 2 DONE: fresh-process ensure_binary() ADMITTED + served
+os-wt target-blood binary md5 3244bc5e, hostsig ce3fd0536697590d,
+588.4 s cold (gv_admit inside; load avg ~5). admitted.json: absent
+before -> one entry (3244bc5e, ce3fd053, v2, 2026-12-31T16:08:08Z).
+Step 3 proofs running.
+
+E2 PROOFS: (a) PASS warm serve 0.019 s md5 3244bc5e + run_case_rs
+smoke 0x0828e88e pass. (b) PASS fn_diff 0x0834615c IDENTICAL [a:35]
+via production resolver (no pin; brief's AE2RUN_CHAIN=0 note =
+Python GT mode, not the daemon path — deviation recorded in E2
+summary). (c) PASS NZ nz5 5/5 raw-identical, RESULT: ALL EQUAL vs
+composed Rust 44506103 (OH figure identical). (d) shadow running.
+
+E2 PROOF (d) PASS: fresh shadow 94/94 ALL EQUAL (compare exit 0,
+0 DIFF; llvm-nm-23 shim on PATH for both sides, probe jobs equal).
+(e) relocated gates running.
+
+E2 PROOF (e) PASS: OJ conviction-leg config (oa-wt manifest/driver,
+daemon=os-wt production binary via AE2RUN_BIN, outputs in E2/gates):
+validated 4/4 pass at OJ tallies; convicted 0x0821283c FAIL 79/24
+and 0x08298d18 FAIL 0/18, §3 details exact; control IDENTICAL.
+First attempt with nxoa-wt as WT used OI fixed twins (all pass,
+= OJ's gates-nxoifix leg) — recorded, not counted. nxoa-wt/oa-wt
+tracked files clean. (f) self-heal running.
+
+E2 COMPLETE: ADOPTED. Build byte-identical (cmp clean vs OJ),
+admission ADMITTED (parity 8/8, fail probe 36/0), proofs
+(a)-(f) all PASS incl. shadow 94/94 ALL EQUAL, convicted
+0x0821283c FAIL 79/24 + 0x08298d18 FAIL 0/18 through the
+production daemon, self-heal 179.4 s re-serving 3244bc5e.
+Deliverables: os/E2/SUMMARY-E2.md, os/E2/PHASE2-RECORD.md.
+Not committed/pushed.
+
+E2 DONE: ADOPTED. Build 3244bc5e byte-identical to OJ's;
+admission ADMITTED (parity 8/8, fail probe 36/0); proofs
+(a)-(f) all PASS (control IDENTICAL; NZ 5/5 ALL EQUAL;
+shadow 94/94; relocated: 4 validated pass, 0x0821283c FAIL
+79/24 + 0x08298d18 FAIL 0/18 at NXOA tallies; self-heal
+179.4 s byte-identical). Phase 2 record folded into
+RESULTS-OS.md. Landing to origin/main.

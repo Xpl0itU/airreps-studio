@@ -1,0 +1,69 @@
+[
+ {
+  "entry": "0x081ddc9c",
+  "cave": "0x832641e",
+  "verdict": "C-semantic",
+  "comparable": 35,
+  "failures": 0,
+  "blocks": "5/5",
+  "fail_detail": null
+ },
+ {
+  "entry": "0x081ecfe8",
+  "cave": "0x8326512",
+  "verdict": "C-semantic",
+  "comparable": 29,
+  "failures": 0,
+  "blocks": "11/11",
+  "fail_detail": null
+ },
+ {
+  "entry": "0x08202fd0",
+  "cave": "0x8326554",
+  "verdict": "C-semantic",
+  "comparable": 103,
+  "failures": 0,
+  "blocks": "4/4",
+  "fail_detail": null
+ },
+ {
+  "entry": "0x0820ebcc",
+  "cave": "0x8326462",
+  "verdict": "C-semantic",
+  "comparable": 87,
+  "failures": 0,
+  "blocks": "5/5",
+  "fail_detail": null
+ },
+ {
+  "entry": "0x0821283c",
+  "cave": "0x8327930",
+  "verdict": "C-semantic",
+  "comparable": 103,
+  "failures": 0,
+  "blocks": "5/5",
+  "fail_detail": null
+ },
+ {
+  "entry": "0x08298d18",
+  "cave": "0x8323f4a",
+  "verdict": "C-semantic",
+  "comparable": 18,
+  "failures": 0,
+  "blocks": "3/3",
+  "fail_detail": null
+ },
+ {
+  "entry": "0x0834615c",
+  "verdict": "IDENTICAL",
+  "comparable_total": 35,
+  "corpora": {
+   "a": {
+    "cases": 35,
+    "comparable": 35,
+    "divergent": 0,
+    "joint_fail": 0
+   }
+  }
+ }
+]
