@@ -53,6 +53,14 @@
  *   0x081fa5a8  b #0x81fa56c
  *   0x081fa5aa  ldr r4, [pc, #0x18]
  *   0x081fa5ac  b #0x81fa56c
+ *
+ * Task NR addendum (2026-12-29): the conversion proof above
+ * covers the stock-faithful source as converted by Task CP.
+ * This file now additionally carries the maintainer-approved
+ * deliberate divergence recorded in INVESTIGATION-T1 §10
+ * (role-adoption fix: no finalisation while no AWS link
+ * exists), gated separately under Task NR; the proof above
+ * is NOT restated for the modified source.
  */
 #include <stdint.h>
 #include <stddef.h>
@@ -139,6 +147,20 @@ L081fa580:
     fN = (int)(_res >> 31); fZ = (_res == 0);
     if (!fZ) goto L081fa5aa;
 L081fa58e:
+    /* Task NR (2026-12-29): deliberate divergence, maintainer-
+       approved 2026-12-29 21:51 — defer finalisation while no
+       AWS link exists. The AWS link byte (0x1424193C + 8) reads
+       0x40 only after the partner-fed sync sequence has run
+       (INVESTIGATION-T1 §§7-8), so != 0x40 at this point means
+       the adoption came from the local mirror with no partner
+       behind it: skip the finalising effects below ([ctx+7]
+       set, retry-budget seed, subscriber fan-out) and return
+       this function's existing precondition-failure code. The
+       [ctx+6] write above still stands, exactly as on this
+       function's other non-finalising exits. See
+       INVESTIGATION-T1 §10. */
+    r3 = *(uint8_t *)(uintptr_t)0x14241944u;
+    if (r3 != 0x40u) goto L081fa56a;
     r3 = 0x00000001u;
     _res = r3;
     fN = (int)(_res >> 31); fZ = (_res == 0);
