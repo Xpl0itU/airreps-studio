@@ -467,7 +467,7 @@ exactly (80/0, blocks 9/9, C-semantic).
   RESCUED true. This leg is execution evidence inside
   the ae2run/Unicorn harness.
 
-### Step 4 (PACK + BOOT) — pack PASS; boot BLOCKED (environment)
+### Step 4 (PACK + BOOT) — pack PASS; boot PASS (completed 2026-12-31)
 
 Pack (`boot_leg.py`, `pack-leg.json`): probe-local
 wrapper — extended bounds (0, 0xA8000, 0x245084,
@@ -482,52 +482,54 @@ asserted through fota_pack's own header/mover SHA
 checks — **pass**. Package `probe-fota.bin` (1,576,192 B)
 and `probe-raw.bin` are in the probe directory.
 
-Boot: **not completed — environment, not format.** The
-pilot-pattern emulator boot (vite-node, generation tree,
-50M-cycle budget; the pilot's stock summary is 24,002,595
-instructions / 50,000,001 cycles) was attempted three
-times on this box on 2026-12-30 evening:
+Boot: **PASS — probe boot summary identical in full to
+stock** (`boot-compare.json`). Completed 2026-12-31 by
+the split runner after the 2026-12-30 attempts recorded
+in the previous revision of this section (OOM kill, VM
+restart, contention abandonment — all environment, no
+emulator error). This run: `boot_one.py stock` finished
+in ~32 min wall under load average ~11-30 and persisted
+`boot-stock.json`; the probe boot then needed three
+further attempts (first exited non-zero with empty
+stderr under load ~20-30, second killed by a VM restart
+at ~50 min, third — direct vite-node CLI invocation
+with stdout/stderr/exit captured to
+`boot-probe-retry2.out/.err/.exit` — exited 0 after
+~20 min). The captured stdout is the probe trace,
+persisted as `boot-probe.json`; `boot_one.py compare`
+produced `boot-compare.json`:
 
-1. Killed by the kernel OOM killer while the ae2run
-   build competed for the shared 6 GB / 8 GB.
-2. Killed by a service/VM restart (SIGTERM) after
-   40 min / ~27 CPU-min, before either summary was
-   persisted (the pilot-pattern script writes only at
-   the end).
-3. Re-run split (`boot_one.py`, each summary persisted
-   immediately): the **stock boot alone** was still
-   unfinished after 45 min elapsed / ~27 CPU-min at
-   load average 23-27 (1.5 shared CPUs, other agents'
-   tranches running); the attempt was abandoned at the
-   landing of this section, still executing, no error
-   from the emulator itself.
+- stock: 24,002,595 instructions, 50,000,001 cycles,
+  reason `budget`, pc 0x4000920, sp 0x14241180,
+  ipsr 5, DSP mailbox writes 0.
+- probe: 24,002,595 instructions, 50,000,001 cycles,
+  reason `budget`, pc 0x4000920, sp 0x14241180,
+  ipsr 5, DSP mailbox writes 0.
+- delta instructions 0, delta cycles 0;
+  same_reason_pc_sp_ipsr true; fault events equal
+  (single event, both boots: cycle 6,938,006, exc 5,
+  addr 471905800, "Read from unmapped address
+  0x1c20b608", pc 136206978 — present in the stock
+  boot itself; the probe adds none);
+  identical_in_full **true**.
 
-No boot error, divergence or fault was observed in any
-attempt — the leg produced no verdict either way. What
-unblocks it: one uninterrupted window at low contention
-(load < ~5) long enough for two 50M-cycle emulator boots
-at the observed throughput (order >25 CPU-min each), or
-a quieter host; then `boot_one.py stock`,
-`boot_one.py probe`, `boot_one.py compare` completes
-the leg from the already-landed artefacts. Even a passed
-boot would not by itself prove the block is entered
-during boot (the pilot's boots never entered any rescued
-record either); the gate leg above is the per-record
-behaviour evidence.
+The stock summary also matches the pilot's stock
+summary field for field. Even a passed boot does not
+by itself prove the block is entered during boot (the
+pilot's boots never entered any rescued record either);
+the gate leg above is the per-record behaviour
+evidence.
 
-### Verdict — (b) BLOCKED, at the boot leg only
+### Verdict — (a) VIABLE in emulator, all legs
 
-Every leg that could execute in this environment
-passes: extended segment assembles with exact
-confinement, the record exact-holds and fn_diff-matches
-**at the beyond-segment address 0x08367000**, and the
-extended package packs and round-trips under extended
-bounds with the mover table rewritten. The single
-missing leg is the stock-vs-probe boot comparison,
-blocked by box contention and service restarts, not by
-any property of the extended format. Until that leg
-runs, the Tier 2 verdict is NOT "viable in emulator" —
-it is "viable on every leg except boot, boot unrun".
+Every leg passes: extended segment assembles with
+exact confinement, the record exact-holds and
+fn_diff-matches **at the beyond-segment address
+0x08367000**, the extended package packs and
+round-trips under extended bounds with the mover
+table rewritten, and the extended package boots in
+the Studio emulator with a summary identical in full
+to stock.
 
 Tooling a full 278-record block build needs (from the
 legs that did run): (i) build_segment gains a seg_len
