@@ -66,7 +66,18 @@ FALLBACKS = {"count": 0, "reasons": []}
 
 
 def _spawn():
-    p = subprocess.Popen([str(BIN)], stdin=subprocess.PIPE,
+    # Task OH: the default (unpinned) probe daemon resolves
+    # through the production resolver like every other shim
+    # (previously this module spawned the canonical path
+    # directly, bypassing stamp + admission — the one
+    # split-brain point in the chain). An explicitly pinned
+    # BIN (AE2RUN_BIN env or assignment) still spawns as-is.
+    if BIN == _BIN and not os.environ.get("AE2RUN_HOST_OFF"):
+        import ae2run_client
+        path = ae2run_client._resolve_bin()
+    else:
+        path = BIN
+    p = subprocess.Popen([str(path)], stdin=subprocess.PIPE,
                          stdout=subprocess.PIPE, text=True)
     try:
         p.stdin.write(json.dumps(

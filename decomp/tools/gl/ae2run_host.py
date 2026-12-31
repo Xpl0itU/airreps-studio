@@ -32,6 +32,20 @@ AE2RUN_HOST_OFF=1 disables all of this (build.sh's PGO
 training step and the gate harnesses use it to spawn an
 explicitly chosen binary). Binaries without a stamp are
 harness property and are never resolved through here.
+
+Task OH (2026-12-31, the maintainer's decision): the
+production daemon is the Blood port (tools/ae2run-blood,
+binary at tools/ae2run/target-blood/release/ae2run,
+stamped "v2" — its Unicorn is the chain's x86-64-v2 set).
+By default ensure_binary() serves ONLY the Blood binary:
+usable + admitted, else an on-host rebuild via
+ae2run-blood/build.sh (which hash-pins its output), else
+RuntimeError. There is no silent fallback to Rust. The
+Rust daemon remains intact as the verifier and as the
+deliberate rollback: AE2RUN_DAEMON=rust selects the
+original native -> v2 -> rebuild resolution below. That
+env var is the only flavour switch, and setting it is a
+deliberate operator act, documented in RESULTS-OH.md.
 """
 import fcntl
 import hashlib
@@ -47,6 +61,8 @@ DECOMP = HERE.parent.parent
 CRATE = DECOMP / "tools" / "ae2run"
 NATIVE_BIN = CRATE / "target" / "release" / "ae2run"
 V2_BIN = CRATE / "target-v2" / "release" / "ae2run"
+BLOOD_BIN = CRATE / "target-blood" / "release" / "ae2run"
+BLOOD_CRATE = DECOMP / "tools" / "ae2run-blood"
 ADMITTED = CRATE / "admitted.json"
 LOCK = CRATE / ".recover.lock"
 
@@ -178,13 +194,83 @@ def _build(mode):
             + "\n".join((r.stdout + r.stderr).splitlines()[-5:]))
 
 
+def _build_blood():
+    r = subprocess.run(["./build.sh"], cwd=BLOOD_CRATE,
+                       capture_output=True, text=True,
+                       timeout=7200)
+    if r.returncode != 0:
+        raise RuntimeError(
+            "ae2run-blood rebuild failed: "
+            + "\n".join((r.stdout + r.stderr).splitlines()[-5:]))
+
+
+def flavour():
+    """Daemon flavour: "blood" (production default, Task OH)
+    or "rust" (deliberate rollback/verifier selection via
+    AE2RUN_DAEMON=rust). Anything else is a configuration
+    error and fails loud."""
+    f = os.environ.get("AE2RUN_DAEMON", "blood").lower()
+    if f not in ("blood", "rust"):
+        raise RuntimeError(
+            f"AE2RUN_DAEMON={f!r}: expected 'blood' or 'rust'")
+    return f
+
+
+def _ensure_blood():
+    """Resolve the Blood daemon, recovering automatically.
+    Blood only: no Rust candidate is ever substituted."""
+    admitted = _admitted_md5s()
+    ok, why = usable(BLOOD_BIN)
+    if ok and _md5(BLOOD_BIN) in admitted:
+        return BLOOD_BIN
+    with open(LOCK, "w") as lf:
+        fcntl.flock(lf, fcntl.LOCK_EX)
+        admitted = _admitted_md5s()
+        problems = []
+        ok, why = usable(BLOOD_BIN)
+        if not ok:
+            problems.append(f"{BLOOD_BIN}: {why}")
+        elif _md5(BLOOD_BIN) in admitted:
+            return BLOOD_BIN
+        else:
+            ok, tail = admit(BLOOD_BIN)
+            if ok:
+                return BLOOD_BIN
+            problems.append(
+                f"{BLOOD_BIN}: admission gate failed {tail}")
+        try:
+            _build_blood()
+        except RuntimeError as e:
+            problems.append(str(e))
+        else:
+            ok, why = usable(BLOOD_BIN)
+            if not ok:
+                problems.append(f"rebuilt {BLOOD_BIN}: {why}")
+            else:
+                ok, tail = admit(BLOOD_BIN)
+                if ok:
+                    return BLOOD_BIN
+                problems.append(
+                    f"rebuilt {BLOOD_BIN}: gate failed {tail}")
+        raise RuntimeError(
+            "ae2run Blood daemon unavailable on this host "
+            f"(hostsig {hostsig()}): " + "; ".join(problems)
+            + ". No fallback was taken: the Rust daemon is "
+              "reachable only via the deliberate "
+              "AE2RUN_DAEMON=rust switch (Task OH); Python "
+              "adjudication is banned (Task GV); no record "
+              "was adjudicated.")
+
+
 def ensure_binary():
     """Resolve the daemon binary for this host, recovering
     automatically. Raises RuntimeError if no daemon can be
     made available — the caller must fail loud, never fall
     back to Python adjudication."""
     if os.environ.get("AE2RUN_HOST_OFF"):
-        return NATIVE_BIN
+        return BLOOD_BIN if flavour() == "blood" else NATIVE_BIN
+    if flavour() == "blood":
+        return _ensure_blood()
     admitted = _admitted_md5s()
     for cand in (NATIVE_BIN, V2_BIN):
         ok, why = usable(cand)

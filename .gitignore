@@ -20,6 +20,10 @@ decomp/build/
 dsp-emu/census/raw/
 dsp-emu/census/ghidra_proj_*/
 decomp/tools/ae2run/target/
+decomp/tools/ae2run/target-v2/
+decomp/tools/ae2run/target-blood/
+decomp/tools/ae2run/admitted.json
+decomp/tools/ae2run/.recover.lock
 decomp/tools/xtensa-rs/target/
 decomp/tools/xtensa-rs/target-v2/
 decomp/tools/xtensa-rs/admitted.json

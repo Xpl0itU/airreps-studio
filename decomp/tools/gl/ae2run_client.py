@@ -7,16 +7,13 @@ the native ae2run daemon (decomp/tools/ae2run), which ports
 _run_vma + the compare rules behaviour-identically (A/B parity
 evidence: decomp/tools/gl/parity-results.json, RESULTS-GL.md).
 
-Task GV (host-proofing): when the binary is the canonical
-chain binary, it is resolved through ae2run_host.
-ensure_binary() — host-signature gate, prebuilt-variant
-dispatch, self-healing on-host rebuild with an automatic
-admission gate. A daemon that dies mid-job is respawned
-(through the same resolver) and the job retried once; a
-second death raises, so no verdict is ever taken from a
-killed run and no adjudication degrades to Python. Gate
-harnesses may pin a scratch binary via the AE2RUN_BIN env
-or by assigning BIN; pinned binaries spawn as-is.
+Task OH (2026-12-31): the canonical chain binary is the
+Blood port (tools/ae2run/target-blood/release/ae2run);
+ae2run_host.ensure_binary() serves it by default and the
+Rust daemon only under the deliberate AE2RUN_DAEMON=rust
+switch. _CANONICAL_BIN below is that Blood path — the
+managed-vs-pinned test compares against it, so it must
+match ae2run_host.BLOOD_BIN.
 """
 import json
 import os
@@ -33,7 +30,7 @@ import cprobe  # noqa: E402
 import gen_band  # noqa: E402
 import itstate_fix  # noqa: E402
 
-_CANONICAL_BIN = (DECOMP / "tools" / "ae2run" / "target"
+_CANONICAL_BIN = (DECOMP / "tools" / "ae2run" / "target-blood"
                   / "release" / "ae2run")
 BIN = Path(os.environ.get("AE2RUN_BIN", str(_CANONICAL_BIN)))
 _daemon = None
