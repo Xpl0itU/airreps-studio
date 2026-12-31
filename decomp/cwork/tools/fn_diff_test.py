@@ -116,31 +116,48 @@ def git(*args):
                           capture_output=True, text=True)
 
 
-def recover_c_source(addr):
+def recover_c_source(addr, ent=None):
     """C counterpart for a record: in-tree path, else the
     blob from git history (ports that kept had their C
     source of record removed — IR4 onward). Returns a
-    DECOMP-relative path or None."""
+    DECOMP-relative path or None.
+
+    Resolution order (PC repair, 2026-12-31): in-tree
+    canonical path, in-tree named-clean path (registry
+    clean_name, e.g. src/app/082a/index_code_table_write.c
+    for 0x082aeb40), git history, and only then the lz
+    cache. The cache is a write-through of git history,
+    never an authority: the old order let a stale cache
+    file (the unfixed IJ4 text of app_fn_082aeb40.c) win
+    over the fixed in-tree source, and never looked for
+    named-clean files at all (Task OY-A s4)."""
     bank = f"{addr >> 16:04x}"
-    rel = f"src/app/{bank}/app_fn_{addr:08x}.c"
-    if (DECOMP / rel).exists():
-        return rel
+    rels = [f"src/app/{bank}/app_fn_{addr:08x}.c"]
+    clean = (ent or {}).get("clean_name")
+    if clean:
+        named = f"src/app/{bank}/{clean}.c"
+        if named not in rels:
+            rels.append(named)
+    for rel in rels:
+        if (DECOMP / rel).exists():
+            return rel
     CSRC_CACHE.mkdir(parents=True, exist_ok=True)
     cache = CSRC_CACHE / f"app_fn_{addr:08x}.c"
+    for rel in rels:
+        # last commit that touched the path (deletion or not)
+        log = git("log", "--all", "--format=%H", "-1", "--",
+                  f"decomp/{rel}")
+        rev = log.stdout.strip()
+        if rev:
+            # if the file was deleted at rev, take its parent
+            show = git("show", f"{rev}:decomp/{rel}")
+            if show.returncode != 0:
+                show = git("show", f"{rev}^:decomp/{rel}")
+            if show.returncode == 0 and show.stdout:
+                cache.write_text(show.stdout)
+                return f"cwork/lz/csrc/app_fn_{addr:08x}.c"
     if cache.exists():
         return f"cwork/lz/csrc/app_fn_{addr:08x}.c"
-    # last commit that touched the path (deletion or not)
-    log = git("log", "--all", "--format=%H", "-1", "--",
-              f"decomp/{rel}")
-    rev = log.stdout.strip()
-    if rev:
-        # if the file was deleted at rev, take its parent
-        show = git("show", f"{rev}:decomp/{rel}")
-        if show.returncode != 0:
-            show = git("show", f"{rev}^:decomp/{rel}")
-        if show.returncode == 0 and show.stdout:
-            cache.write_text(show.stdout)
-            return f"cwork/lz/csrc/app_fn_{addr:08x}.c"
     return None
 
 
@@ -178,7 +195,7 @@ def resolve_record(addr, reg, led):
     if str(ent.get("source", "")).endswith(".c"):
         c_src = ent["source"]
     else:
-        c_src = recover_c_source(addr)
+        c_src = recover_c_source(addr, ent)
     out["c_src"] = c_src
     return out
 
