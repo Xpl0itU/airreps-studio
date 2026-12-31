@@ -1,0 +1,8 @@
+{
+ "tag": "v7b",
+ "package": "/home/hatch/workspace/airreps/jv4-wt/decomp/cwork/jv4/extended/V310.1.865.10_custom_fota_v7-extended.bin",
+ "package_sha256": "7cc5594498354df92c0d055a4e81f7c6ae018384cf5f850e81998b36529f8429",
+ "raw_sha256": "b21049cecdd4d949f4b58cfd38801cb0cd605944031494a1140a490f825ac9b9",
+ "segment_sha256": "28310fdbab68af1e03dbe43c9a882a3fee10e2a519be9f05f3a6c92d803166a1",
+ "segment_len": 1691780
+}

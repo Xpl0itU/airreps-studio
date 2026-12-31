@@ -1,0 +1,8 @@
+{
+ "tag": "v5",
+ "package": "/home/hatch/workspace/airreps/fork-rewrite/public/firmware/custom/V310.1.865.10_custom_fota.bin",
+ "package_sha256": "2bf34988bfe18fe7eb3493b12a6f743690f71e137e62f1e88da06ed856df46ee",
+ "raw_sha256": "0f1889e77f13a21e5df311b7695d3ee89346e5fadd86ba3aa025187d6d760b5e",
+ "segment_sha256": "d9d0707a7b60b87029ae48136a8e2d1937250707a14063ad541688c2272e9343",
+ "segment_len": 1691648
+}

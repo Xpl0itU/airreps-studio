@@ -1,0 +1,6 @@
+{
+ "tag": "stock",
+ "extracted_sha256": "a19c524fb7c1d1dcfc80f85d2043de32301b419c472812dd3aaf4ca07f00d829",
+ "extracted_md5": "a101c3fad7c0aed00222bf20f512e4bf",
+ "verdict": "module absent (stock): slot holds stock bytes, no build module exists to bind"
+}

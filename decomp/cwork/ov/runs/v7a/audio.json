@@ -1,0 +1,2616 @@
+{
+ "0x081cffcc": {
+  "addr": "0x081cffcc",
+  "class": "DSP-IPC",
+  "size": 42,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x081d0004": {
+  "addr": "0x081d0004",
+  "class": "DSP-IPC",
+  "size": 50,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x081d003c": {
+  "addr": "0x081d003c",
+  "class": "DSP-IPC",
+  "size": 50,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x081d0074": {
+  "addr": "0x081d0074",
+  "class": "DSP-IPC",
+  "size": 116,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x081d00fc": {
+  "addr": "0x081d00fc",
+  "class": "DSP-IPC",
+  "size": 52,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x081d0134": {
+  "addr": "0x081d0134",
+  "class": "DSP-IPC",
+  "size": 24,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x081d014c": {
+  "addr": "0x081d014c",
+  "class": "DSP-IPC",
+  "size": 18,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x081d053c": {
+  "addr": "0x081d053c",
+  "class": "DSP-IPC",
+  "size": 38,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x081d895c": {
+  "addr": "0x081d895c",
+  "class": "CONTROL",
+  "size": 228,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x081d92f8": {
+  "addr": "0x081d92f8",
+  "class": "DSP-IPC",
+  "size": 266,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x081da06c": {
+  "addr": "0x081da06c",
+  "class": "DSP-IPC",
+  "size": 1478,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x081e4fa0": {
+  "addr": "0x081e4fa0",
+  "class": "DSP-IPC",
+  "size": 26,
+  "placed_v7": false,
+  "relocated_v7": true,
+  "diff_ranges": [
+   [
+    "0x81e4fa0",
+    4
+   ]
+  ],
+  "diff_outside_declared": [],
+  "cave": "0x832686c",
+  "rows": [
+   {
+    "profile": "all-zero",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "all-one",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count2",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count4",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count8",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "field-index",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   }
+  ],
+  "verdict": "identical-formed"
+ },
+ "0x081f915c": {
+  "addr": "0x081f915c",
+  "class": "CONTROL",
+  "size": 106,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x081f9176": {
+  "addr": "0x081f9176",
+  "class": "CONTROL",
+  "size": 348,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x081f91ec": {
+  "addr": "0x081f91ec",
+  "class": "CONTROL",
+  "size": 146,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0820e544": {
+  "addr": "0x0820e544",
+  "class": "MIC-IN",
+  "size": 56,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08210424": {
+  "addr": "0x08210424",
+  "class": "MIC-IN",
+  "size": 372,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082111b0": {
+  "addr": "0x082111b0",
+  "class": "CONTROL",
+  "size": 22,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "diff_ranges": [
+   [
+    "0x82111b0",
+    1
+   ],
+   [
+    "0x82111b2",
+    20
+   ]
+  ],
+  "diff_outside_declared": [],
+  "placed_span": 46,
+  "rows": [
+   {
+    "profile": "all-zero",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "all-one",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count2",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count4",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count8",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "field-index",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   }
+  ],
+  "verdict": "identical-formed"
+ },
+ "0x082115cc": {
+  "addr": "0x082115cc",
+  "class": "CONTROL",
+  "size": 160,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082221b4": {
+  "addr": "0x082221b4",
+  "class": "MIC-IN",
+  "size": 96,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08225fa0": {
+  "addr": "0x08225fa0",
+  "class": "CONTROL",
+  "size": 96,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0822600c": {
+  "addr": "0x0822600c",
+  "class": "CONTROL",
+  "size": 476,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08226340": {
+  "addr": "0x08226340",
+  "class": "CONTROL",
+  "size": 62,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08228ea0": {
+  "addr": "0x08228ea0",
+  "class": "CONTROL",
+  "size": 102,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08228f20": {
+  "addr": "0x08228f20",
+  "class": "CONTROL",
+  "size": 14,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08228f34": {
+  "addr": "0x08228f34",
+  "class": "CONTROL",
+  "size": 20,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0822a578": {
+  "addr": "0x0822a578",
+  "class": "CONTROL",
+  "size": 6,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0822f0e0": {
+  "addr": "0x0822f0e0",
+  "class": "CONTROL",
+  "size": 6734,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "diff_ranges": [
+   [
+    "0x822f300",
+    21
+   ],
+   [
+    "0x822f316",
+    1
+   ],
+   [
+    "0x822f318",
+    53
+   ],
+   [
+    "0x822f34e",
+    63
+   ],
+   [
+    "0x822f38e",
+    12
+   ],
+   [
+    "0x822f39b",
+    48
+   ],
+   [
+    "0x822f3cc",
+    32
+   ],
+   [
+    "0x822f3ed",
+    6
+   ],
+   [
+    "0x822f3f4",
+    131
+   ],
+   [
+    "0x822f478",
+    4
+   ],
+   [
+    "0x822f47d",
+    7
+   ],
+   [
+    "0x822f485",
+    15
+   ],
+   [
+    "0x822f495",
+    31
+   ],
+   [
+    "0x822f4b5",
+    59
+   ],
+   [
+    "0x822f4f1",
+    18
+   ],
+   [
+    "0x822f504",
+    250
+   ],
+   [
+    "0x822f5ff",
+    30
+   ],
+   [
+    "0x822f61f",
+    55
+   ],
+   [
+    "0x822f657",
+    30
+   ],
+   [
+    "0x822f676",
+    129
+   ],
+   [
+    "0x822f6f8",
+    200
+   ],
+   [
+    "0x822f7c1",
+    13
+   ],
+   [
+    "0x822f7cf",
+    30
+   ],
+   [
+    "0x822f7ee",
+    1
+   ],
+   [
+    "0x822f7f0",
+    47
+   ],
+   [
+    "0x822f820",
+    21
+   ],
+   [
+    "0x822f836",
+    110
+   ],
+   [
+    "0x822f8a5",
+    170
+   ],
+   [
+    "0x822f950",
+    47
+   ],
+   [
+    "0x822f980",
+    5
+   ],
+   [
+    "0x822f986",
+    6
+   ],
+   [
+    "0x822f98d",
+    12
+   ],
+   [
+    "0x822f99a",
+    27
+   ],
+   [
+    "0x822f9b6",
+    220
+   ],
+   [
+    "0x822fa93",
+    35
+   ],
+   [
+    "0x822fab7",
+    94
+   ],
+   [
+    "0x822fb16",
+    37
+   ],
+   [
+    "0x822fb3d",
+    20
+   ],
+   [
+    "0x822fb52",
+    46
+   ],
+   [
+    "0x822fb81",
+    43
+   ],
+   [
+    "0x822fbad",
+    7
+   ],
+   [
+    "0x822fbb5",
+    65
+   ],
+   [
+    "0x822fbf7",
+    25
+   ],
+   [
+    "0x822fc11",
+    61
+   ],
+   [
+    "0x822fc4f",
+    30
+   ],
+   [
+    "0x822fc6e",
+    1
+   ],
+   [
+    "0x822fc70",
+    127
+   ],
+   [
+    "0x822fcf0",
+    27
+   ],
+   [
+    "0x822fd0c",
+    13
+   ],
+   [
+    "0x822fd1a",
+    40
+   ],
+   [
+    "0x822fd43",
+    57
+   ],
+   [
+    "0x822fd7d",
+    9
+   ],
+   [
+    "0x822fd87",
+    80
+   ],
+   [
+    "0x822fdd8",
+    73
+   ],
+   [
+    "0x822fe22",
+    27
+   ],
+   [
+    "0x822fe3e",
+    66
+   ],
+   [
+    "0x822fe81",
+    30
+   ],
+   [
+    "0x822fea0",
+    138
+   ],
+   [
+    "0x822ff2b",
+    60
+   ],
+   [
+    "0x822ff68",
+    19
+   ],
+   [
+    "0x822ff7c",
+    182
+   ],
+   [
+    "0x8230033",
+    7
+   ],
+   [
+    "0x823003b",
+    56
+   ],
+   [
+    "0x8230074",
+    3
+   ],
+   [
+    "0x8230078",
+    33
+   ],
+   [
+    "0x823009a",
+    25
+   ],
+   [
+    "0x82300b4",
+    39
+   ],
+   [
+    "0x82300dc",
+    34
+   ],
+   [
+    "0x82300ff",
+    22
+   ],
+   [
+    "0x8230116",
+    44
+   ],
+   [
+    "0x8230144",
+    246
+   ],
+   [
+    "0x823023b",
+    25
+   ],
+   [
+    "0x8230255",
+    6
+   ],
+   [
+    "0x823025c",
+    48
+   ],
+   [
+    "0x823028d",
+    63
+   ],
+   [
+    "0x82302cd",
+    10
+   ],
+   [
+    "0x82302d8",
+    67
+   ],
+   [
+    "0x823031c",
+    99
+   ],
+   [
+    "0x8230380",
+    53
+   ],
+   [
+    "0x82303b6",
+    4
+   ],
+   [
+    "0x82303bb",
+    333
+   ],
+   [
+    "0x8230509",
+    40
+   ],
+   [
+    "0x8230532",
+    41
+   ],
+   [
+    "0x823055c",
+    111
+   ],
+   [
+    "0x82305cc",
+    27
+   ],
+   [
+    "0x82305e8",
+    3
+   ],
+   [
+    "0x82305ec",
+    11
+   ],
+   [
+    "0x82305f8",
+    28
+   ],
+   [
+    "0x8230616",
+    25
+   ],
+   [
+    "0x8230630",
+    46
+   ],
+   [
+    "0x823065f",
+    103
+   ],
+   [
+    "0x82306c7",
+    14
+   ],
+   [
+    "0x82306d6",
+    19
+   ],
+   [
+    "0x82306ea",
+    44
+   ],
+   [
+    "0x8230717",
+    60
+   ],
+   [
+    "0x8230754",
+    1
+   ],
+   [
+    "0x8230756",
+    35
+   ],
+   [
+    "0x823077a",
+    1
+   ],
+   [
+    "0x823077c",
+    13
+   ],
+   [
+    "0x823078a",
+    44
+   ],
+   [
+    "0x82307b7",
+    25
+   ],
+   [
+    "0x82307d2",
+    1
+   ],
+   [
+    "0x82307d4",
+    44
+   ],
+   [
+    "0x8230801",
+    43
+   ],
+   [
+    "0x823082d",
+    9
+   ],
+   [
+    "0x8230837",
+    12
+   ],
+   [
+    "0x8230844",
+    106
+   ],
+   [
+    "0x82308af",
+    5
+   ],
+   [
+    "0x82308b5",
+    73
+   ],
+   [
+    "0x8230900",
+    186
+   ],
+   [
+    "0x82309bb",
+    36
+   ],
+   [
+    "0x82309e0",
+    67
+   ],
+   [
+    "0x8230a24",
+    85
+   ],
+   [
+    "0x8230a7a",
+    39
+   ],
+   [
+    "0x8230aa2",
+    7
+   ],
+   [
+    "0x8230aaa",
+    27
+   ],
+   [
+    "0x8230ac6",
+    49
+   ],
+   [
+    "0x8230af8",
+    35
+   ],
+   [
+    "0x8230b1c",
+    18
+   ]
+  ],
+  "diff_outside_declared": [],
+  "verdict": "attributed-contained"
+ },
+ "0x082327bc": {
+  "addr": "0x082327bc",
+  "class": "DSP-IPC",
+  "size": 1974,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08232fb0": {
+  "addr": "0x08232fb0",
+  "class": "DSP-IPC",
+  "size": 254,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082350c4": {
+  "addr": "0x082350c4",
+  "class": "DSP-IPC",
+  "size": 50,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082350fc": {
+  "addr": "0x082350fc",
+  "class": "DSP-IPC",
+  "size": 696,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08236f38": {
+  "addr": "0x08236f38",
+  "class": "CONTROL",
+  "size": 146,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08236fe4": {
+  "addr": "0x08236fe4",
+  "class": "CONTROL",
+  "size": 262,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0823710c": {
+  "addr": "0x0823710c",
+  "class": "CONTROL",
+  "size": 104,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08237188": {
+  "addr": "0x08237188",
+  "class": "CONTROL",
+  "size": 168,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08237e78": {
+  "addr": "0x08237e78",
+  "class": "MIC-IN",
+  "size": 36,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08237ea0": {
+  "addr": "0x08237ea0",
+  "class": "MIC-IN",
+  "size": 162,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08238024": {
+  "addr": "0x08238024",
+  "class": "MIC-IN",
+  "size": 92,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08239030": {
+  "addr": "0x08239030",
+  "class": "CODEC",
+  "size": 104,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "diff_ranges": [
+   [
+    "0x8239030",
+    15
+   ],
+   [
+    "0x8239040",
+    1
+   ],
+   [
+    "0x8239042",
+    1
+   ],
+   [
+    "0x8239044",
+    2
+   ],
+   [
+    "0x8239048",
+    26
+   ],
+   [
+    "0x8239066",
+    15
+   ],
+   [
+    "0x8239076",
+    34
+   ]
+  ],
+  "diff_outside_declared": [],
+  "placed_span": 106,
+  "rows": [
+   {
+    "profile": "all-zero",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "all-one",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count2",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count4",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count8",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "field-index",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   }
+  ],
+  "verdict": "identical-formed"
+ },
+ "0x08239884": {
+  "addr": "0x08239884",
+  "class": "CODEC",
+  "size": 360,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082512ac": {
+  "addr": "0x082512ac",
+  "class": "OUTPUT",
+  "size": 228,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0825d514": {
+  "addr": "0x0825d514",
+  "class": "CONTROL",
+  "size": 16,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0825dc38": {
+  "addr": "0x0825dc38",
+  "class": "CONTROL",
+  "size": 30,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "diff_ranges": [
+   [
+    "0x825dc38",
+    1
+   ],
+   [
+    "0x825dc3e",
+    20
+   ],
+   [
+    "0x825dc53",
+    3
+   ]
+  ],
+  "diff_outside_declared": [],
+  "placed_span": 42,
+  "rows": [
+   {
+    "profile": "all-zero",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "all-one",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count2",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count4",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count8",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "field-index",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   }
+  ],
+  "verdict": "identical-formed"
+ },
+ "0x0825e02c": {
+  "addr": "0x0825e02c",
+  "class": "CONTROL",
+  "size": 36,
+  "placed_v7": false,
+  "relocated_v7": true,
+  "diff_ranges": [
+   [
+    "0x825e02c",
+    4
+   ]
+  ],
+  "diff_outside_declared": [],
+  "cave": "0x83267a6",
+  "rows": [
+   {
+    "profile": "all-zero",
+    "control": "pass",
+    "control_detail": "",
+    "status": "nonreturn",
+    "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "profile": "all-one",
+    "control": "pass",
+    "control_detail": "",
+    "status": "nonreturn",
+    "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "profile": "count2",
+    "control": "pass",
+    "control_detail": "",
+    "status": "nonreturn",
+    "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "profile": "count4",
+    "control": "pass",
+    "control_detail": "",
+    "status": "nonreturn",
+    "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "profile": "count8",
+    "control": "pass",
+    "control_detail": "",
+    "status": "nonreturn",
+    "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "profile": "field-index",
+    "control": "pass",
+    "control_detail": "",
+    "status": "nonreturn",
+    "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   }
+  ],
+  "verdict": "attributed-contained-relocated",
+  "note": "cave body not formed-executable at stock address (PC-relative calls are cave-based); diff fully contained in declared change set"
+ },
+ "0x08260c08": {
+  "addr": "0x08260c08",
+  "class": "MIC-IN",
+  "size": 394,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082647b4": {
+  "addr": "0x082647b4",
+  "class": "CODEC",
+  "size": 152,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08265370": {
+  "addr": "0x08265370",
+  "class": "CODEC",
+  "size": 6,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0826537c": {
+  "addr": "0x0826537c",
+  "class": "CODEC",
+  "size": 6,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08288a30": {
+  "addr": "0x08288a30",
+  "class": "CONTROL",
+  "size": 204,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08288c94": {
+  "addr": "0x08288c94",
+  "class": "CONTROL",
+  "size": 158,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08288e00": {
+  "addr": "0x08288e00",
+  "class": "CONTROL",
+  "size": 64,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08288ee0": {
+  "addr": "0x08288ee0",
+  "class": "CONTROL",
+  "size": 52,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08288f1c": {
+  "addr": "0x08288f1c",
+  "class": "CONTROL",
+  "size": 70,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08289248": {
+  "addr": "0x08289248",
+  "class": "CONTROL",
+  "size": 244,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08289596": {
+  "addr": "0x08289596",
+  "class": "CONTROL",
+  "size": 120,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08289610": {
+  "addr": "0x08289610",
+  "class": "CONTROL",
+  "size": 1106,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08289b0c": {
+  "addr": "0x08289b0c",
+  "class": "CONTROL",
+  "size": 614,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828b074": {
+  "addr": "0x0828b074",
+  "class": "CONTROL",
+  "size": 36,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828b0ec": {
+  "addr": "0x0828b0ec",
+  "class": "CONTROL",
+  "size": 58,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828b2fc": {
+  "addr": "0x0828b2fc",
+  "class": "CONTROL",
+  "size": 5912,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "diff_ranges": [
+   [
+    "0x828b2fc",
+    4
+   ],
+   [
+    "0x828be94",
+    4
+   ]
+  ],
+  "diff_outside_declared": [],
+  "verdict": "attributed-contained"
+ },
+ "0x0828b590": {
+  "addr": "0x0828b590",
+  "class": "CONTROL",
+  "size": 96,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828bc24": {
+  "addr": "0x0828bc24",
+  "class": "CONTROL",
+  "size": 34,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828bc5c": {
+  "addr": "0x0828bc5c",
+  "class": "CONTROL",
+  "size": 32,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828bc80": {
+  "addr": "0x0828bc80",
+  "class": "CONTROL",
+  "size": 48,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828be3c": {
+  "addr": "0x0828be3c",
+  "class": "CONTROL",
+  "size": 68,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828be94": {
+  "addr": "0x0828be94",
+  "class": "CONTROL",
+  "size": 48,
+  "placed_v7": false,
+  "relocated_v7": true,
+  "diff_ranges": [
+   [
+    "0x828be94",
+    4
+   ]
+  ],
+  "diff_outside_declared": [],
+  "cave": "0x8340ab2",
+  "rows": [
+   {
+    "profile": "all-zero",
+    "control": "pass",
+    "control_detail": "",
+    "status": "nonreturn",
+    "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "profile": "all-one",
+    "control": "pass",
+    "control_detail": "",
+    "status": "nonreturn",
+    "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "profile": "count2",
+    "control": "pass",
+    "control_detail": "",
+    "status": "nonreturn",
+    "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "profile": "count4",
+    "control": "pass",
+    "control_detail": "",
+    "status": "nonreturn",
+    "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "profile": "count8",
+    "control": "pass",
+    "control_detail": "",
+    "status": "nonreturn",
+    "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "profile": "field-index",
+    "control": "pass",
+    "control_detail": "",
+    "status": "nonreturn",
+    "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   }
+  ],
+  "verdict": "attributed-contained-relocated",
+  "note": "cave body not formed-executable at stock address (PC-relative calls are cave-based); diff fully contained in declared change set"
+ },
+ "0x0828c0f8": {
+  "addr": "0x0828c0f8",
+  "class": "CONTROL",
+  "size": 324,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828d694": {
+  "addr": "0x0828d694",
+  "class": "CONTROL",
+  "size": 26,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828d6b4": {
+  "addr": "0x0828d6b4",
+  "class": "CONTROL",
+  "size": 82,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828d720": {
+  "addr": "0x0828d720",
+  "class": "CONTROL",
+  "size": 15748,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "diff_ranges": [
+   [
+    "0x828d724",
+    1
+   ],
+   [
+    "0x828d726",
+    17
+   ],
+   [
+    "0x828d738",
+    68
+   ],
+   [
+    "0x828d7de",
+    1
+   ],
+   [
+    "0x828d7e0",
+    50
+   ],
+   [
+    "0x828d8ca",
+    7
+   ],
+   [
+    "0x828d8d2",
+    1
+   ],
+   [
+    "0x828d8d4",
+    13
+   ],
+   [
+    "0x828d8e2",
+    115
+   ],
+   [
+    "0x828d956",
+    27
+   ],
+   [
+    "0x828d975",
+    11
+   ],
+   [
+    "0x828e2e8",
+    54
+   ],
+   [
+    "0x828e4fc",
+    1
+   ],
+   [
+    "0x828e4fe",
+    30
+   ],
+   [
+    "0x828e51e",
+    5
+   ],
+   [
+    "0x828e524",
+    56
+   ],
+   [
+    "0x828e55e",
+    1
+   ],
+   [
+    "0x828e560",
+    23
+   ],
+   [
+    "0x828e578",
+    11
+   ],
+   [
+    "0x828e584",
+    108
+   ],
+   [
+    "0x828f16c",
+    12
+   ],
+   [
+    "0x828f2d0",
+    1
+   ],
+   [
+    "0x828f2d2",
+    54
+   ],
+   [
+    "0x828f5a4",
+    26
+   ]
+  ],
+  "diff_outside_declared": [],
+  "verdict": "attributed-contained"
+ },
+ "0x0828d724": {
+  "addr": "0x0828d724",
+  "class": "CONTROL",
+  "size": 72,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "diff_ranges": [
+   [
+    "0x828d724",
+    1
+   ],
+   [
+    "0x828d726",
+    17
+   ],
+   [
+    "0x828d738",
+    52
+   ]
+  ],
+  "diff_outside_declared": [],
+  "placed_span": 88,
+  "rows": [
+   {
+    "profile": "all-zero",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "all-one",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count2",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count4",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count8",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "field-index",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   }
+  ],
+  "verdict": "identical-formed"
+ },
+ "0x0828d77c": {
+  "addr": "0x0828d77c",
+  "class": "CONTROL",
+  "size": 94,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828d7dc": {
+  "addr": "0x0828d7dc",
+  "class": "CONTROL",
+  "size": 36,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "diff_ranges": [
+   [
+    "0x828d7de",
+    1
+   ],
+   [
+    "0x828d7e0",
+    32
+   ]
+  ],
+  "diff_outside_declared": [],
+  "placed_span": 54,
+  "rows": [
+   {
+    "profile": "all-zero",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "all-one",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count2",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count4",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count8",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "field-index",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   }
+  ],
+  "verdict": "identical-formed"
+ },
+ "0x0828d860": {
+  "addr": "0x0828d860",
+  "class": "CONTROL",
+  "size": 26,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828d87c": {
+  "addr": "0x0828d87c",
+  "class": "CONTROL",
+  "size": 60,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828d8c8": {
+  "addr": "0x0828d8c8",
+  "class": "CONTROL",
+  "size": 110,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "diff_ranges": [
+   [
+    "0x828d8ca",
+    7
+   ],
+   [
+    "0x828d8d2",
+    1
+   ],
+   [
+    "0x828d8d4",
+    13
+   ],
+   [
+    "0x828d8e2",
+    84
+   ]
+  ],
+  "diff_outside_declared": [],
+  "placed_span": 184,
+  "rows": [
+   {
+    "profile": "all-zero",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "all-one",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count2",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count4",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count8",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "field-index",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   }
+  ],
+  "verdict": "identical-formed"
+ },
+ "0x0828dad4": {
+  "addr": "0x0828dad4",
+  "class": "CONTROL",
+  "size": 94,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828db40": {
+  "addr": "0x0828db40",
+  "class": "CONTROL",
+  "size": 150,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828dbe8": {
+  "addr": "0x0828dbe8",
+  "class": "CONTROL",
+  "size": 78,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828dc48": {
+  "addr": "0x0828dc48",
+  "class": "CONTROL",
+  "size": 84,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828dce0": {
+  "addr": "0x0828dce0",
+  "class": "CONTROL",
+  "size": 118,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828dd64": {
+  "addr": "0x0828dd64",
+  "class": "CONTROL",
+  "size": 110,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828de10": {
+  "addr": "0x0828de10",
+  "class": "CONTROL",
+  "size": 766,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828e124": {
+  "addr": "0x0828e124",
+  "class": "CONTROL",
+  "size": 334,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828e2a0": {
+  "addr": "0x0828e2a0",
+  "class": "CONTROL",
+  "size": 56,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828e2e8": {
+  "addr": "0x0828e2e8",
+  "class": "CONTROL",
+  "size": 48,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "diff_ranges": [
+   [
+    "0x828e2e8",
+    48
+   ]
+  ],
+  "diff_outside_declared": [],
+  "placed_span": 54,
+  "rows": [
+   {
+    "profile": "all-zero",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "all-one",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count2",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count4",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count8",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "field-index",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   }
+  ],
+  "verdict": "identical-formed"
+ },
+ "0x0828e328": {
+  "addr": "0x0828e328",
+  "class": "CONTROL",
+  "size": 30,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828e358": {
+  "addr": "0x0828e358",
+  "class": "CONTROL",
+  "size": 6,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828e364": {
+  "addr": "0x0828e364",
+  "class": "CONTROL",
+  "size": 38,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828e3a0": {
+  "addr": "0x0828e3a0",
+  "class": "CONTROL",
+  "size": 38,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828e3dc": {
+  "addr": "0x0828e3dc",
+  "class": "CONTROL",
+  "size": 64,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828e428": {
+  "addr": "0x0828e428",
+  "class": "CONTROL",
+  "size": 46,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828e460": {
+  "addr": "0x0828e460",
+  "class": "CONTROL",
+  "size": 86,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828e4c8": {
+  "addr": "0x0828e4c8",
+  "class": "CONTROL",
+  "size": 40,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828e4fc": {
+  "addr": "0x0828e4fc",
+  "class": "CONTROL",
+  "size": 172,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "diff_ranges": [
+   [
+    "0x828e4fc",
+    1
+   ],
+   [
+    "0x828e4fe",
+    30
+   ],
+   [
+    "0x828e51e",
+    5
+   ],
+   [
+    "0x828e524",
+    56
+   ],
+   [
+    "0x828e55e",
+    1
+   ],
+   [
+    "0x828e560",
+    23
+   ],
+   [
+    "0x828e578",
+    11
+   ],
+   [
+    "0x828e584",
+    36
+   ]
+  ],
+  "diff_outside_declared": [],
+  "placed_span": 244,
+  "rows": [
+   {
+    "profile": "all-zero",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "all-one",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count2",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count4",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count8",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "field-index",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   }
+  ],
+  "verdict": "identical-formed"
+ },
+ "0x0828f146": {
+  "addr": "0x0828f146",
+  "class": "CONTROL",
+  "size": 8,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828f14e": {
+  "addr": "0x0828f14e",
+  "class": "CONTROL",
+  "size": 6,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828f154": {
+  "addr": "0x0828f154",
+  "class": "CONTROL",
+  "size": 20,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828f16c": {
+  "addr": "0x0828f16c",
+  "class": "CONTROL",
+  "size": 6,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "diff_ranges": [
+   [
+    "0x828f16c",
+    6
+   ]
+  ],
+  "diff_outside_declared": [],
+  "placed_span": 12,
+  "rows": [
+   {
+    "profile": "all-zero",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "all-one",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count2",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count4",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count8",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "field-index",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   }
+  ],
+  "verdict": "identical-formed"
+ },
+ "0x0828f1a8": {
+  "addr": "0x0828f1a8",
+  "class": "CONTROL",
+  "size": 80,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828f208": {
+  "addr": "0x0828f208",
+  "class": "CONTROL",
+  "size": 62,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828f258": {
+  "addr": "0x0828f258",
+  "class": "CONTROL",
+  "size": 38,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828f28c": {
+  "addr": "0x0828f28c",
+  "class": "CONTROL",
+  "size": 60,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828f2d0": {
+  "addr": "0x0828f2d0",
+  "class": "CONTROL",
+  "size": 52,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "diff_ranges": [
+   [
+    "0x828f2d0",
+    1
+   ],
+   [
+    "0x828f2d2",
+    50
+   ]
+  ],
+  "diff_outside_declared": [],
+  "placed_span": 56,
+  "rows": [
+   {
+    "profile": "all-zero",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "all-one",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count2",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count4",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count8",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "field-index",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   }
+  ],
+  "verdict": "identical-formed"
+ },
+ "0x0828f584": {
+  "addr": "0x0828f584",
+  "class": "CONTROL",
+  "size": 32,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828f5a4": {
+  "addr": "0x0828f5a4",
+  "class": "CONTROL",
+  "size": 22,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "diff_ranges": [
+   [
+    "0x828f5a4",
+    22
+   ]
+  ],
+  "diff_outside_declared": [],
+  "placed_span": 26,
+  "rows": [
+   {
+    "profile": "all-zero",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "all-one",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count2",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count4",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count8",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "field-index",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   }
+  ],
+  "verdict": "identical-formed"
+ },
+ "0x0828f5bc": {
+  "addr": "0x0828f5bc",
+  "class": "CONTROL",
+  "size": 116,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "diff_ranges": [
+   [
+    "0x828f5bc",
+    2
+   ]
+  ],
+  "diff_outside_declared": [],
+  "verdict": "attributed-contained"
+ },
+ "0x0828f63c": {
+  "addr": "0x0828f63c",
+  "class": "CONTROL",
+  "size": 32,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828f65c": {
+  "addr": "0x0828f65c",
+  "class": "CONTROL",
+  "size": 30,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082adf1c": {
+  "addr": "0x082adf1c",
+  "class": "CONTROL",
+  "size": 70,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "diff_ranges": [
+   [
+    "0x82adf1c",
+    70
+   ]
+  ],
+  "diff_outside_declared": [],
+  "placed_span": 144,
+  "rows": [
+   {
+    "profile": "all-zero",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "all-one",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count2",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count4",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count8",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "field-index",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   }
+  ],
+  "verdict": "identical-formed"
+ },
+ "0x082d1942": {
+  "addr": "0x082d1942",
+  "class": "CONTROL",
+  "size": 72,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082d5528": {
+  "addr": "0x082d5528",
+  "class": "CODEC",
+  "size": 26,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082d5550": {
+  "addr": "0x082d5550",
+  "class": "CODEC",
+  "size": 26,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082f7d78": {
+  "addr": "0x082f7d78",
+  "class": "CONTROL",
+  "size": 54,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082f7db4": {
+  "addr": "0x082f7db4",
+  "class": "CONTROL",
+  "size": 104,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082f85f8": {
+  "addr": "0x082f85f8",
+  "class": "OUTPUT",
+  "size": 86,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082f87ec": {
+  "addr": "0x082f87ec",
+  "class": "OUTPUT",
+  "size": 200,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082fbd28": {
+  "addr": "0x082fbd28",
+  "class": "CONTROL",
+  "size": 136,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "diff_ranges": [
+   [
+    "0x82fbd28",
+    1
+   ],
+   [
+    "0x82fbd2a",
+    102
+   ],
+   [
+    "0x82fbd91",
+    17
+   ],
+   [
+    "0x82fbda3",
+    11
+   ]
+  ],
+  "diff_outside_declared": [],
+  "placed_span": 134,
+  "rows": [
+   {
+    "profile": "all-zero",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "all-one",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count2",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count4",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "count8",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "profile": "field-index",
+    "control": "pass",
+    "control_detail": "",
+    "status": "pass",
+    "detail": ""
+   }
+  ],
+  "verdict": "identical-formed"
+ },
+ "0x082fbf0c": {
+  "addr": "0x082fbf0c",
+  "class": "DSP-IPC",
+  "size": 154,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082fbfb0": {
+  "addr": "0x082fbfb0",
+  "class": "ANC-MIC",
+  "size": 458,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082fc6d0": {
+  "addr": "0x082fc6d0",
+  "class": "CONTROL",
+  "size": 486,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082fc8c0": {
+  "addr": "0x082fc8c0",
+  "class": "CONTROL",
+  "size": 392,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082fcbe4": {
+  "addr": "0x082fcbe4",
+  "class": "CONTROL",
+  "size": 78,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082fdc7c": {
+  "addr": "0x082fdc7c",
+  "class": "CONTROL",
+  "size": 6320,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082ff52c": {
+  "addr": "0x082ff52c",
+  "class": "CONTROL",
+  "size": 1576,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08309870": {
+  "addr": "0x08309870",
+  "class": "DSP-IPC",
+  "size": 10,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08355af0": {
+  "addr": "0x08355af0",
+  "class": "CONTROL",
+  "size": 188,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08355bf4": {
+  "addr": "0x08355bf4",
+  "class": "CONTROL",
+  "size": 152,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0835df20": {
+  "addr": "0x0835df20",
+  "class": "CONTROL",
+  "size": 184,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x083637c4": {
+  "addr": "0x083637c4",
+  "class": "CONTROL",
+  "size": 46,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x083637f8": {
+  "addr": "0x083637f8",
+  "class": "CONTROL",
+  "size": 46,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0836382c": {
+  "addr": "0x0836382c",
+  "class": "CONTROL",
+  "size": 170,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x083638dc": {
+  "addr": "0x083638dc",
+  "class": "CONTROL",
+  "size": 202,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x083639ac": {
+  "addr": "0x083639ac",
+  "class": "CONTROL",
+  "size": 298,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ }
+}

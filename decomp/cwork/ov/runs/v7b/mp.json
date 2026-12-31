@@ -1,0 +1,12 @@
+{
+ "tag": "v7b",
+ "extracted_sha256": "1b8615f43b43d0f2571cb59cadd1abf045ca6e8951f33a2ad9e32104f10d93a6",
+ "extracted_md5": "95ab7cc6feabe2e6ef8f2d7e7ba0a3c0",
+ "build_module_sha256": "1b8615f43b43d0f2571cb59cadd1abf045ca6e8951f33a2ad9e32104f10d93a6",
+ "byte_bind": true,
+ "harness_rc": 0,
+ "pass": 93,
+ "fail": 0,
+ "fail_lines": [],
+ "all_passed": true
+}

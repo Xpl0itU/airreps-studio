@@ -1,0 +1,8 @@
+{
+ "tag": "stock",
+ "package": "/home/hatch/workspace/airreps/firmware/V310.1.865.10_fota.bin",
+ "package_sha256": "47e72be03d235be7607bf3ec632df9a8120a7c6a1815623709a33dbfcad44615",
+ "raw_sha256": "a4ab6f29af32f2b10731a91a9842b73d3f11a4526329fbd8be611afada2378f5",
+ "segment_sha256": "cc95be57057c00970c665756c29eb94c9d071a2f4734bdf1f289ededecb10f20",
+ "segment_len": 1691648
+}

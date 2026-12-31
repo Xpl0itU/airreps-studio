@@ -1,0 +1,8 @@
+{
+ "tag": "v7a",
+ "package": "/home/hatch/workspace/airreps/jv4-wt/public/firmware/custom/V310.1.865.10_custom_fota.bin",
+ "package_sha256": "ceb2786692f056dfa6b84ff805bac95475301c494d770c692ce9770e2652c471",
+ "raw_sha256": "49ca7e4858ec98c963b0bb06113e056f953c6372e8e33a665206064a1773ee0c",
+ "segment_sha256": "815cd3b5b921d645c70d3e0e6cd1e65bd0a302f478e3cc993e786cbb4c9ac348",
+ "segment_len": 1691648
+}

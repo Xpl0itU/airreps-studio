@@ -1,0 +1,1082 @@
+{
+ "0x081cffcc": {
+  "addr": "0x081cffcc",
+  "class": "DSP-IPC",
+  "size": 42,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x081d0004": {
+  "addr": "0x081d0004",
+  "class": "DSP-IPC",
+  "size": 50,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x081d003c": {
+  "addr": "0x081d003c",
+  "class": "DSP-IPC",
+  "size": 50,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x081d0074": {
+  "addr": "0x081d0074",
+  "class": "DSP-IPC",
+  "size": 116,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x081d00fc": {
+  "addr": "0x081d00fc",
+  "class": "DSP-IPC",
+  "size": 52,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x081d0134": {
+  "addr": "0x081d0134",
+  "class": "DSP-IPC",
+  "size": 24,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x081d014c": {
+  "addr": "0x081d014c",
+  "class": "DSP-IPC",
+  "size": 18,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x081d053c": {
+  "addr": "0x081d053c",
+  "class": "DSP-IPC",
+  "size": 38,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x081d895c": {
+  "addr": "0x081d895c",
+  "class": "CONTROL",
+  "size": 228,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x081d92f8": {
+  "addr": "0x081d92f8",
+  "class": "DSP-IPC",
+  "size": 266,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x081da06c": {
+  "addr": "0x081da06c",
+  "class": "DSP-IPC",
+  "size": 1478,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x081e4fa0": {
+  "addr": "0x081e4fa0",
+  "class": "DSP-IPC",
+  "size": 26,
+  "placed_v7": false,
+  "relocated_v7": true,
+  "verdict": "identical-bytes"
+ },
+ "0x081f915c": {
+  "addr": "0x081f915c",
+  "class": "CONTROL",
+  "size": 106,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x081f9176": {
+  "addr": "0x081f9176",
+  "class": "CONTROL",
+  "size": 348,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x081f91ec": {
+  "addr": "0x081f91ec",
+  "class": "CONTROL",
+  "size": 146,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0820e544": {
+  "addr": "0x0820e544",
+  "class": "MIC-IN",
+  "size": 56,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08210424": {
+  "addr": "0x08210424",
+  "class": "MIC-IN",
+  "size": 372,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082111b0": {
+  "addr": "0x082111b0",
+  "class": "CONTROL",
+  "size": 22,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082115cc": {
+  "addr": "0x082115cc",
+  "class": "CONTROL",
+  "size": 160,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082221b4": {
+  "addr": "0x082221b4",
+  "class": "MIC-IN",
+  "size": 96,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08225fa0": {
+  "addr": "0x08225fa0",
+  "class": "CONTROL",
+  "size": 96,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0822600c": {
+  "addr": "0x0822600c",
+  "class": "CONTROL",
+  "size": 476,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08226340": {
+  "addr": "0x08226340",
+  "class": "CONTROL",
+  "size": 62,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08228ea0": {
+  "addr": "0x08228ea0",
+  "class": "CONTROL",
+  "size": 102,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08228f20": {
+  "addr": "0x08228f20",
+  "class": "CONTROL",
+  "size": 14,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08228f34": {
+  "addr": "0x08228f34",
+  "class": "CONTROL",
+  "size": 20,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0822a578": {
+  "addr": "0x0822a578",
+  "class": "CONTROL",
+  "size": 6,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0822f0e0": {
+  "addr": "0x0822f0e0",
+  "class": "CONTROL",
+  "size": 6734,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082327bc": {
+  "addr": "0x082327bc",
+  "class": "DSP-IPC",
+  "size": 1974,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08232fb0": {
+  "addr": "0x08232fb0",
+  "class": "DSP-IPC",
+  "size": 254,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082350c4": {
+  "addr": "0x082350c4",
+  "class": "DSP-IPC",
+  "size": 50,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082350fc": {
+  "addr": "0x082350fc",
+  "class": "DSP-IPC",
+  "size": 696,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08236f38": {
+  "addr": "0x08236f38",
+  "class": "CONTROL",
+  "size": 146,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08236fe4": {
+  "addr": "0x08236fe4",
+  "class": "CONTROL",
+  "size": 262,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0823710c": {
+  "addr": "0x0823710c",
+  "class": "CONTROL",
+  "size": 104,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08237188": {
+  "addr": "0x08237188",
+  "class": "CONTROL",
+  "size": 168,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08237e78": {
+  "addr": "0x08237e78",
+  "class": "MIC-IN",
+  "size": 36,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08237ea0": {
+  "addr": "0x08237ea0",
+  "class": "MIC-IN",
+  "size": 162,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08238024": {
+  "addr": "0x08238024",
+  "class": "MIC-IN",
+  "size": 92,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08239030": {
+  "addr": "0x08239030",
+  "class": "CODEC",
+  "size": 104,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08239884": {
+  "addr": "0x08239884",
+  "class": "CODEC",
+  "size": 360,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082512ac": {
+  "addr": "0x082512ac",
+  "class": "OUTPUT",
+  "size": 228,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0825d514": {
+  "addr": "0x0825d514",
+  "class": "CONTROL",
+  "size": 16,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0825dc38": {
+  "addr": "0x0825dc38",
+  "class": "CONTROL",
+  "size": 30,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0825e02c": {
+  "addr": "0x0825e02c",
+  "class": "CONTROL",
+  "size": 36,
+  "placed_v7": false,
+  "relocated_v7": true,
+  "verdict": "identical-bytes"
+ },
+ "0x08260c08": {
+  "addr": "0x08260c08",
+  "class": "MIC-IN",
+  "size": 394,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082647b4": {
+  "addr": "0x082647b4",
+  "class": "CODEC",
+  "size": 152,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08265370": {
+  "addr": "0x08265370",
+  "class": "CODEC",
+  "size": 6,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0826537c": {
+  "addr": "0x0826537c",
+  "class": "CODEC",
+  "size": 6,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08288a30": {
+  "addr": "0x08288a30",
+  "class": "CONTROL",
+  "size": 204,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08288c94": {
+  "addr": "0x08288c94",
+  "class": "CONTROL",
+  "size": 158,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08288e00": {
+  "addr": "0x08288e00",
+  "class": "CONTROL",
+  "size": 64,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08288ee0": {
+  "addr": "0x08288ee0",
+  "class": "CONTROL",
+  "size": 52,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08288f1c": {
+  "addr": "0x08288f1c",
+  "class": "CONTROL",
+  "size": 70,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08289248": {
+  "addr": "0x08289248",
+  "class": "CONTROL",
+  "size": 244,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08289596": {
+  "addr": "0x08289596",
+  "class": "CONTROL",
+  "size": 120,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08289610": {
+  "addr": "0x08289610",
+  "class": "CONTROL",
+  "size": 1106,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08289b0c": {
+  "addr": "0x08289b0c",
+  "class": "CONTROL",
+  "size": 614,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828b074": {
+  "addr": "0x0828b074",
+  "class": "CONTROL",
+  "size": 36,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828b0ec": {
+  "addr": "0x0828b0ec",
+  "class": "CONTROL",
+  "size": 58,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828b2fc": {
+  "addr": "0x0828b2fc",
+  "class": "CONTROL",
+  "size": 5912,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828b590": {
+  "addr": "0x0828b590",
+  "class": "CONTROL",
+  "size": 96,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828bc24": {
+  "addr": "0x0828bc24",
+  "class": "CONTROL",
+  "size": 34,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828bc5c": {
+  "addr": "0x0828bc5c",
+  "class": "CONTROL",
+  "size": 32,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828bc80": {
+  "addr": "0x0828bc80",
+  "class": "CONTROL",
+  "size": 48,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828be3c": {
+  "addr": "0x0828be3c",
+  "class": "CONTROL",
+  "size": 68,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828be94": {
+  "addr": "0x0828be94",
+  "class": "CONTROL",
+  "size": 48,
+  "placed_v7": false,
+  "relocated_v7": true,
+  "verdict": "identical-bytes"
+ },
+ "0x0828c0f8": {
+  "addr": "0x0828c0f8",
+  "class": "CONTROL",
+  "size": 324,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828d694": {
+  "addr": "0x0828d694",
+  "class": "CONTROL",
+  "size": 26,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828d6b4": {
+  "addr": "0x0828d6b4",
+  "class": "CONTROL",
+  "size": 82,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828d720": {
+  "addr": "0x0828d720",
+  "class": "CONTROL",
+  "size": 15748,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828d724": {
+  "addr": "0x0828d724",
+  "class": "CONTROL",
+  "size": 72,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828d77c": {
+  "addr": "0x0828d77c",
+  "class": "CONTROL",
+  "size": 94,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828d7dc": {
+  "addr": "0x0828d7dc",
+  "class": "CONTROL",
+  "size": 36,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828d860": {
+  "addr": "0x0828d860",
+  "class": "CONTROL",
+  "size": 26,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828d87c": {
+  "addr": "0x0828d87c",
+  "class": "CONTROL",
+  "size": 60,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828d8c8": {
+  "addr": "0x0828d8c8",
+  "class": "CONTROL",
+  "size": 110,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828dad4": {
+  "addr": "0x0828dad4",
+  "class": "CONTROL",
+  "size": 94,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828db40": {
+  "addr": "0x0828db40",
+  "class": "CONTROL",
+  "size": 150,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828dbe8": {
+  "addr": "0x0828dbe8",
+  "class": "CONTROL",
+  "size": 78,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828dc48": {
+  "addr": "0x0828dc48",
+  "class": "CONTROL",
+  "size": 84,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828dce0": {
+  "addr": "0x0828dce0",
+  "class": "CONTROL",
+  "size": 118,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828dd64": {
+  "addr": "0x0828dd64",
+  "class": "CONTROL",
+  "size": 110,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828de10": {
+  "addr": "0x0828de10",
+  "class": "CONTROL",
+  "size": 766,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828e124": {
+  "addr": "0x0828e124",
+  "class": "CONTROL",
+  "size": 334,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828e2a0": {
+  "addr": "0x0828e2a0",
+  "class": "CONTROL",
+  "size": 56,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828e2e8": {
+  "addr": "0x0828e2e8",
+  "class": "CONTROL",
+  "size": 48,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828e328": {
+  "addr": "0x0828e328",
+  "class": "CONTROL",
+  "size": 30,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828e358": {
+  "addr": "0x0828e358",
+  "class": "CONTROL",
+  "size": 6,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828e364": {
+  "addr": "0x0828e364",
+  "class": "CONTROL",
+  "size": 38,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828e3a0": {
+  "addr": "0x0828e3a0",
+  "class": "CONTROL",
+  "size": 38,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828e3dc": {
+  "addr": "0x0828e3dc",
+  "class": "CONTROL",
+  "size": 64,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828e428": {
+  "addr": "0x0828e428",
+  "class": "CONTROL",
+  "size": 46,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828e460": {
+  "addr": "0x0828e460",
+  "class": "CONTROL",
+  "size": 86,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828e4c8": {
+  "addr": "0x0828e4c8",
+  "class": "CONTROL",
+  "size": 40,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828e4fc": {
+  "addr": "0x0828e4fc",
+  "class": "CONTROL",
+  "size": 172,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828f146": {
+  "addr": "0x0828f146",
+  "class": "CONTROL",
+  "size": 8,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828f14e": {
+  "addr": "0x0828f14e",
+  "class": "CONTROL",
+  "size": 6,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828f154": {
+  "addr": "0x0828f154",
+  "class": "CONTROL",
+  "size": 20,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828f16c": {
+  "addr": "0x0828f16c",
+  "class": "CONTROL",
+  "size": 6,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828f1a8": {
+  "addr": "0x0828f1a8",
+  "class": "CONTROL",
+  "size": 80,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828f208": {
+  "addr": "0x0828f208",
+  "class": "CONTROL",
+  "size": 62,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828f258": {
+  "addr": "0x0828f258",
+  "class": "CONTROL",
+  "size": 38,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828f28c": {
+  "addr": "0x0828f28c",
+  "class": "CONTROL",
+  "size": 60,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828f2d0": {
+  "addr": "0x0828f2d0",
+  "class": "CONTROL",
+  "size": 52,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828f584": {
+  "addr": "0x0828f584",
+  "class": "CONTROL",
+  "size": 32,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828f5a4": {
+  "addr": "0x0828f5a4",
+  "class": "CONTROL",
+  "size": 22,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828f5bc": {
+  "addr": "0x0828f5bc",
+  "class": "CONTROL",
+  "size": 116,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828f63c": {
+  "addr": "0x0828f63c",
+  "class": "CONTROL",
+  "size": 32,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0828f65c": {
+  "addr": "0x0828f65c",
+  "class": "CONTROL",
+  "size": 30,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082adf1c": {
+  "addr": "0x082adf1c",
+  "class": "CONTROL",
+  "size": 70,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082d1942": {
+  "addr": "0x082d1942",
+  "class": "CONTROL",
+  "size": 72,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082d5528": {
+  "addr": "0x082d5528",
+  "class": "CODEC",
+  "size": 26,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082d5550": {
+  "addr": "0x082d5550",
+  "class": "CODEC",
+  "size": 26,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082f7d78": {
+  "addr": "0x082f7d78",
+  "class": "CONTROL",
+  "size": 54,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082f7db4": {
+  "addr": "0x082f7db4",
+  "class": "CONTROL",
+  "size": 104,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082f85f8": {
+  "addr": "0x082f85f8",
+  "class": "OUTPUT",
+  "size": 86,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082f87ec": {
+  "addr": "0x082f87ec",
+  "class": "OUTPUT",
+  "size": 200,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082fbd28": {
+  "addr": "0x082fbd28",
+  "class": "CONTROL",
+  "size": 136,
+  "placed_v7": true,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082fbf0c": {
+  "addr": "0x082fbf0c",
+  "class": "DSP-IPC",
+  "size": 154,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082fbfb0": {
+  "addr": "0x082fbfb0",
+  "class": "ANC-MIC",
+  "size": 458,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082fc6d0": {
+  "addr": "0x082fc6d0",
+  "class": "CONTROL",
+  "size": 486,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082fc8c0": {
+  "addr": "0x082fc8c0",
+  "class": "CONTROL",
+  "size": 392,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082fcbe4": {
+  "addr": "0x082fcbe4",
+  "class": "CONTROL",
+  "size": 78,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082fdc7c": {
+  "addr": "0x082fdc7c",
+  "class": "CONTROL",
+  "size": 6320,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x082ff52c": {
+  "addr": "0x082ff52c",
+  "class": "CONTROL",
+  "size": 1576,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08309870": {
+  "addr": "0x08309870",
+  "class": "DSP-IPC",
+  "size": 10,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08355af0": {
+  "addr": "0x08355af0",
+  "class": "CONTROL",
+  "size": 188,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x08355bf4": {
+  "addr": "0x08355bf4",
+  "class": "CONTROL",
+  "size": 152,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0835df20": {
+  "addr": "0x0835df20",
+  "class": "CONTROL",
+  "size": 184,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x083637c4": {
+  "addr": "0x083637c4",
+  "class": "CONTROL",
+  "size": 46,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x083637f8": {
+  "addr": "0x083637f8",
+  "class": "CONTROL",
+  "size": 46,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x0836382c": {
+  "addr": "0x0836382c",
+  "class": "CONTROL",
+  "size": 170,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x083638dc": {
+  "addr": "0x083638dc",
+  "class": "CONTROL",
+  "size": 202,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ },
+ "0x083639ac": {
+  "addr": "0x083639ac",
+  "class": "CONTROL",
+  "size": 298,
+  "placed_v7": false,
+  "relocated_v7": false,
+  "verdict": "identical-bytes"
+ }
+}

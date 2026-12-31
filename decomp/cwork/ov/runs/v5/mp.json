@@ -1,0 +1,12 @@
+{
+ "tag": "v5",
+ "extracted_sha256": "c6ad51bcf2050196db197694b369225ee2c876249e303bf7d75660b530e5f2aa",
+ "extracted_md5": "ec0e6885f8a7a651531a97da9e1a9970",
+ "build_module_sha256": "c6ad51bcf2050196db197694b369225ee2c876249e303bf7d75660b530e5f2aa",
+ "byte_bind": true,
+ "harness_rc": 0,
+ "pass": 93,
+ "fail": 0,
+ "fail_lines": [],
+ "all_passed": true
+}
