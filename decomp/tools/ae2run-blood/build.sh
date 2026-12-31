@@ -19,10 +19,17 @@
 #   to OD's canonical binary). The built binary must hash to
 #   EXPECTED_MD5; anything else is input drift and is NOT
 #   installed or stamped.
+# - Pin history: 49a1eb8e… (Task OH, OD's canonical binary)
+#   superseded by 3244bc5e… (Task OK, 2026-12-31): the OJ
+#   build adds cand_addr + OC's tail-exec repair to the port
+#   (decomp/cwork/oj/blood-candaddr.patch, proven equivalent
+#   to the composed audit daemon in RESULTS-OJ) and the
+#   maintainer adopted it as the production pin. Reverting
+#   this pin (and main.blood) restores the OH binary exactly.
 set -e
 cd "$(dirname "$0")"
 BLOOD="${BLOOD:-$HOME/workspace/tools/blood-0.0.28/blood}"
-EXPECTED_MD5=49a1eb8e8a109655f680bd8d696bbef8
+EXPECTED_MD5=3244bc5e4d067de62ddc5fd1552c4347
 A_STATIC=a331cde7246345a2ccd9b43e035a60c4   # libunicorn_static.a
 A_ARM=0e029d5cf12396585de0f244b287fcf1       # libarm-softmmu.a
 A_COMMON=96824a90db4968dfe1416363e547ed20    # libunicorn-common.a
