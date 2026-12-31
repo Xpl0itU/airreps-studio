@@ -49,6 +49,7 @@ import { bothSides, noiseModes, onOff, options } from "./options";
 import { PopupBelow } from "./PopupPreview";
 import { SwitchSetup } from "./SwitchSetup";
 import { ChimeVolume, FineLevel, FitTest, OutsideNoise, SoundDelay, chimeVolumeHolding } from "./tigerBuilderExpert";
+import { AncDeltaEditor } from "./AncDeltaEditor";
 import { choice, labelOf, type ControlGroupId, type ControlItem } from "./types";
 import { pressRefused, yfyWriter, type ControlsApi } from "./writers";
 
@@ -887,6 +888,15 @@ export function yfyItems(api: ControlsApi, session: YfySession): ControlItem[] {
         keywordsKey: "controls2.find.fineLevel",
         tech: "NVKEY 0xE1E0",
         body: <FineLevel key={session.id} session={session} />,
+      }),
+      expert({
+        id: "ancDelta",
+        icon: SlidersHorizontal,
+        titleKey: "ancDelta.title",
+        help: t("ancDelta.desc"),
+        keywordsKey: "controls2.find.fineLevel",
+        tech: "NVKEY 0xFC23",
+        body: <AncDeltaEditor key={session.id} session={session} />,
       }),
       expert({
         id: "soundDelay",
