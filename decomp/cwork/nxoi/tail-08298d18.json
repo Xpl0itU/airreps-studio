@@ -1,0 +1,20 @@
+{
+ "entry": "0x08298d18",
+ "span": 44,
+ "cases": 128,
+ "tail_targets": {
+  "0x081fd13c": {
+   "arrivals": 72,
+   "first_cases": [
+    0,
+    2,
+    3,
+    7,
+    9
+   ]
+  }
+ },
+ "all_out_of_span_arrivals": {
+  "0x081fd13c": 72
+ }
+}
