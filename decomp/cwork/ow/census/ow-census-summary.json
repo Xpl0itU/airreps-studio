@@ -1,0 +1,134 @@
+{
+ "total": 11650,
+ "states": {
+  "asm": 3782,
+  "C": 7441,
+  "dissolved": 422,
+  "C-ooc": 5
+ },
+ "active": 11228,
+ "blockers": {
+  "no-candidate": 117,
+  "coverage-partial": 1939,
+  "demoted-recert-fail": 26,
+  "fragment-of-unit": 329,
+  "unit-member-head-asm": 547,
+  "no-standalone-extent": 35,
+  "divergence-convicted": 41,
+  "thin-comparable-below-bar": 24,
+  "extended-inconclusive": 26,
+  "tooling-error-rerun-owed": 3,
+  "no-comparable-cases": 469,
+  "divergence-unconvicted": 11,
+  "unit-member-head-converted": 21,
+  "unit-head-asm": 64,
+  "candidate-invalid": 13,
+  "callee-blocked": 1,
+  "probe-timeout": 10,
+  "candidate-nontermination": 51,
+  "generator-unsupported": 4,
+  "probe-stay": 6,
+  "tooling-limit-timeout": 3,
+  "other": 3,
+  "no-byte-identical-build": 1,
+  "non-function-dissolution-candidate": 28,
+  "extent-undecodable": 10
+ },
+ "asm_size_stats": {
+  "n": 3782,
+  "min": 0,
+  "median": 130.0,
+  "p90": 488,
+  "max": 272110,
+  "total": 1527290
+ },
+ "asm_hist": {
+  "<=16": 257,
+  "17-32": 223,
+  "33-64": 478,
+  "65-128": 927,
+  "129-256": 888,
+  "257-1024": 875,
+  ">1024": 134
+ },
+ "asm_bytes": 1527290,
+ "active_bytes": 2330886,
+ "pure_runs": 1501,
+ "top_runs": [
+  {
+   "start": "0x082f59d4",
+   "end": "0x082f77e2",
+   "records": 4,
+   "sum_bytes": 7688,
+   "span_bytes": 7694
+  },
+  {
+   "start": "0x082f2d80",
+   "end": "0x082f4946",
+   "records": 9,
+   "sum_bytes": 7074,
+   "span_bytes": 7110
+  },
+  {
+   "start": "0x082fdab0",
+   "end": "0x082ff52c",
+   "records": 3,
+   "sum_bytes": 6430,
+   "span_bytes": 6780
+  },
+  {
+   "start": "0x08308a5c",
+   "end": "0x0830a40a",
+   "records": 364,
+   "sum_bytes": 3886,
+   "span_bytes": 6574
+  },
+  {
+   "start": "0x082db0b4",
+   "end": "0x082dc8be",
+   "records": 16,
+   "sum_bytes": 4292,
+   "span_bytes": 6154
+  },
+  {
+   "start": "0x082694a4",
+   "end": "0x0826a7c2",
+   "records": 1,
+   "sum_bytes": 4894,
+   "span_bytes": 4894
+  },
+  {
+   "start": "0x0821cd68",
+   "end": "0x0821e07e",
+   "records": 9,
+   "sum_bytes": 2916,
+   "span_bytes": 4886
+  },
+  {
+   "start": "0x08270930",
+   "end": "0x08271ae4",
+   "records": 34,
+   "sum_bytes": 4098,
+   "span_bytes": 4532
+  },
+  {
+   "start": "0x08283c54",
+   "end": "0x08284dd6",
+   "records": 14,
+   "sum_bytes": 682,
+   "span_bytes": 4482
+  },
+  {
+   "start": "0x08299468",
+   "end": "0x0829a388",
+   "records": 11,
+   "sum_bytes": 3628,
+   "span_bytes": 3872
+  }
+ ],
+ "union_active": 1455938,
+ "union_c": 714446,
+ "union_asm_spans": 983074,
+ "asm_bytes_not_under_c": 741492,
+ "coverage_partial_with_block_fraction": 202
+}

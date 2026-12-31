@@ -1,0 +1,251 @@
+{
+ "0x081fc000": [
+  {
+   "addr": "0x081fc114",
+   "size": 158,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x081fc4fc",
+   "size": 144,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x081fc5c8",
+   "size": 60,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x081fc8d0",
+   "size": 304,
+   "blocker": "no-comparable-cases"
+  },
+  {
+   "addr": "0x081fca3c",
+   "size": 32,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x081fcc28",
+   "size": 222,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x081fcd20",
+   "size": 204,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x081fcfac",
+   "size": 178,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x081fd0d4",
+   "size": 78,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x081fd440",
+   "size": 144,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x081fd8d8",
+   "size": 104,
+   "blocker": "tooling-error-rerun-owed"
+  },
+  {
+   "addr": "0x081fdd20",
+   "size": 282,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x081fde74",
+   "size": 342,
+   "blocker": "coverage-partial"
+  }
+ ],
+ "0x08202000": [
+  {
+   "addr": "0x082022bc",
+   "size": 914,
+   "blocker": "generator-unsupported"
+  },
+  {
+   "addr": "0x08203194",
+   "size": 360,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x08203998",
+   "size": 154,
+   "blocker": "coverage-partial"
+  }
+ ],
+ "0x0820c000": [
+  {
+   "addr": "0x0820c0cc",
+   "size": 58,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x0820c808",
+   "size": 62,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x0820ca18",
+   "size": 314,
+   "blocker": "no-comparable-cases"
+  },
+  {
+   "addr": "0x0820cdbc",
+   "size": 3828,
+   "blocker": "coverage-partial"
+  }
+ ],
+ "0x08282000": [
+  {
+   "addr": "0x08282810",
+   "size": 116,
+   "blocker": "tooling-limit-timeout"
+  },
+  {
+   "addr": "0x08282a38",
+   "size": 192,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x08282bf4",
+   "size": 144,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x08283a08",
+   "size": 260,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x08283bac",
+   "size": 150,
+   "blocker": "thin-comparable-below-bar"
+  }
+ ],
+ "0x08296000": [
+  {
+   "addr": "0x08296654",
+   "size": 40,
+   "blocker": "demoted-recert-fail"
+  },
+  {
+   "addr": "0x08296680",
+   "size": 52,
+   "blocker": "demoted-recert-fail"
+  },
+  {
+   "addr": "0x0829693c",
+   "size": 128,
+   "blocker": "probe-stay"
+  },
+  {
+   "addr": "0x08296abc",
+   "size": 144,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x08296bfc",
+   "size": 248,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x08296d30",
+   "size": 392,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x08296f9c",
+   "size": 180,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x08297070",
+   "size": 130,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x08297580",
+   "size": 256,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x08297b3c",
+   "size": 78,
+   "blocker": "no-comparable-cases"
+  },
+  {
+   "addr": "0x08297ba8",
+   "size": 410,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x08297d98",
+   "size": 232,
+   "blocker": "coverage-partial"
+  }
+ ],
+ "0x082dc000": [
+  {
+   "addr": "0x082dc8e0",
+   "size": 1080,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x082dce6c",
+   "size": 658,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x082ddaf8",
+   "size": 142,
+   "blocker": "coverage-partial"
+  }
+ ],
+ "0x08308000": [
+  {
+   "addr": "0x083080ca",
+   "size": 160,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x08308220",
+   "size": 490,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x083084d4",
+   "size": 248,
+   "blocker": "no-candidate"
+  },
+  {
+   "addr": "0x0830869e",
+   "size": 74,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x083086fc",
+   "size": 22,
+   "blocker": "no-comparable-cases"
+  },
+  {
+   "addr": "0x083087c4",
+   "size": 172,
+   "blocker": "coverage-partial"
+  },
+  {
+   "addr": "0x08308874",
+   "size": 470,
+   "blocker": "no-comparable-cases"
+  }
+ ]
+}

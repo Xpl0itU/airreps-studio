@@ -1,0 +1,352 @@
+[
+ {
+  "addr": "0x082f2278",
+  "size": 2822,
+  "left_c": 1,
+  "right_c": 9,
+  "merged_span": 11466
+ },
+ {
+  "addr": "0x082e8c90",
+  "size": 9116,
+  "left_c": 1,
+  "right_c": 2,
+  "merged_span": 9240
+ },
+ {
+  "addr": "0x082ff52c",
+  "size": 1576,
+  "left_c": 3,
+  "right_c": 1,
+  "merged_span": 8788
+ },
+ {
+  "addr": "0x082f4948",
+  "size": 198,
+  "left_c": 9,
+  "right_c": 2,
+  "merged_span": 8296
+ },
+ {
+  "addr": "0x082f74fa",
+  "size": 744,
+  "left_c": 4,
+  "right_c": 3,
+  "merged_span": 7800
+ },
+ {
+  "addr": "0x082dc8e0",
+  "size": 1080,
+  "left_c": 16,
+  "right_c": 4,
+  "merged_span": 7566
+ },
+ {
+  "addr": "0x082dad6c",
+  "size": 840,
+  "left_c": 2,
+  "right_c": 16,
+  "merged_span": 7430
+ },
+ {
+  "addr": "0x0822f0e0",
+  "size": 6734,
+  "left_c": 2,
+  "right_c": 7,
+  "merged_span": 7328
+ },
+ {
+  "addr": "0x081fff24",
+  "size": 1082,
+  "left_c": 10,
+  "right_c": 15,
+  "merged_span": 7078
+ },
+ {
+  "addr": "0x08201284",
+  "size": 410,
+  "left_c": 15,
+  "right_c": 6,
+  "merged_span": 6792
+ },
+ {
+  "addr": "0x0821e084",
+  "size": 46,
+  "left_c": 9,
+  "right_c": 15,
+  "merged_span": 6626
+ },
+ {
+  "addr": "0x0821c87c",
+  "size": 400,
+  "left_c": 2,
+  "right_c": 9,
+  "merged_span": 6262
+ },
+ {
+  "addr": "0x0829a3b0",
+  "size": 174,
+  "left_c": 11,
+  "right_c": 3,
+  "merged_span": 6204
+ },
+ {
+  "addr": "0x081d2aa8",
+  "size": 808,
+  "left_c": 9,
+  "right_c": 15,
+  "merged_span": 6046
+ },
+ {
+  "addr": "0x08270826",
+  "size": 76,
+  "left_c": 13,
+  "right_c": 34,
+  "merged_span": 5804
+ },
+ {
+  "addr": "0x082cce0c",
+  "size": 1386,
+  "left_c": 3,
+  "right_c": 5,
+  "merged_span": 5698
+ },
+ {
+  "addr": "0x082e0c64",
+  "size": 410,
+  "left_c": 6,
+  "right_c": 4,
+  "merged_span": 5688
+ },
+ {
+  "addr": "0x0820cdbc",
+  "size": 3828,
+  "left_c": 5,
+  "right_c": 7,
+  "merged_span": 5592
+ },
+ {
+  "addr": "0x082929fc",
+  "size": 44,
+  "left_c": 6,
+  "right_c": 12,
+  "merged_span": 5488
+ },
+ {
+  "addr": "0x082c71d0",
+  "size": 496,
+  "left_c": 4,
+  "right_c": 3,
+  "merged_span": 5444
+ },
+ {
+  "addr": "0x0829925c",
+  "size": 496,
+  "left_c": 6,
+  "right_c": 11,
+  "merged_span": 5260
+ },
+ {
+  "addr": "0x0826943c",
+  "size": 94,
+  "left_c": 5,
+  "right_c": 1,
+  "merged_span": 5178
+ },
+ {
+  "addr": "0x08271b04",
+  "size": 422,
+  "left_c": 34,
+  "right_c": 1,
+  "merged_span": 5104
+ },
+ {
+  "addr": "0x08203194",
+  "size": 360,
+  "left_c": 35,
+  "right_c": 14,
+  "merged_span": 4910
+ },
+ {
+  "addr": "0x0826d700",
+  "size": 154,
+  "left_c": 3,
+  "right_c": 3,
+  "merged_span": 4868
+ },
+ {
+  "addr": "0x08300802",
+  "size": 1354,
+  "left_c": 1,
+  "right_c": 3,
+  "merged_span": 4822
+ },
+ {
+  "addr": "0x0835ab8c",
+  "size": 358,
+  "left_c": 6,
+  "right_c": 5,
+  "merged_span": 4788
+ },
+ {
+  "addr": "0x08283bac",
+  "size": 150,
+  "left_c": 2,
+  "right_c": 14,
+  "merged_span": 4762
+ },
+ {
+  "addr": "0x0828d338",
+  "size": 326,
+  "left_c": 16,
+  "right_c": 22,
+  "merged_span": 4738
+ },
+ {
+  "addr": "0x082e752c",
+  "size": 1010,
+  "left_c": 18,
+  "right_c": 2,
+  "merged_span": 4678
+ },
+ {
+  "addr": "0x082022bc",
+  "size": 914,
+  "left_c": 6,
+  "right_c": 35,
+  "merged_span": 4394
+ },
+ {
+  "addr": "0x082e31bc",
+  "size": 2466,
+  "left_c": 4,
+  "right_c": 6,
+  "merged_span": 4314
+ },
+ {
+  "addr": "0x082ddaf8",
+  "size": 142,
+  "left_c": 8,
+  "right_c": 13,
+  "merged_span": 4294
+ },
+ {
+  "addr": "0x083011c0",
+  "size": 3236,
+  "left_c": 4,
+  "right_c": 1,
+  "merged_span": 4150
+ },
+ {
+  "addr": "0x08204934",
+  "size": 96,
+  "left_c": 14,
+  "right_c": 12,
+  "merged_span": 4148
+ },
+ {
+  "addr": "0x082a033c",
+  "size": 156,
+  "left_c": 27,
+  "right_c": 3,
+  "merged_span": 4106
+ },
+ {
+  "addr": "0x081f2320",
+  "size": 112,
+  "left_c": 7,
+  "right_c": 11,
+  "merged_span": 4024
+ },
+ {
+  "addr": "0x08213548",
+  "size": 838,
+  "left_c": 1,
+  "right_c": 15,
+  "merged_span": 4008
+ },
+ {
+  "addr": "0x08292340",
+  "size": 492,
+  "left_c": 13,
+  "right_c": 6,
+  "merged_span": 3992
+ },
+ {
+  "addr": "0x08272dc8",
+  "size": 112,
+  "left_c": 4,
+  "right_c": 5,
+  "merged_span": 3960
+ },
+ {
+  "addr": "0x08283a08",
+  "size": 260,
+  "left_c": 53,
+  "right_c": 2,
+  "merged_span": 3846
+ },
+ {
+  "addr": "0x081ce440",
+  "size": 88,
+  "left_c": 10,
+  "right_c": 11,
+  "merged_span": 3828
+ },
+ {
+  "addr": "0x08282bf4",
+  "size": 144,
+  "left_c": 4,
+  "right_c": 53,
+  "merged_span": 3808
+ },
+ {
+  "addr": "0x08204110",
+  "size": 84,
+  "left_c": 16,
+  "right_c": 14,
+  "merged_span": 3786
+ },
+ {
+  "addr": "0x082e66ec",
+  "size": 220,
+  "left_c": 1,
+  "right_c": 18,
+  "merged_span": 3738
+ },
+ {
+  "addr": "0x082ca640",
+  "size": 698,
+  "left_c": 3,
+  "right_c": 13,
+  "merged_span": 3710
+ },
+ {
+  "addr": "0x08273a44",
+  "size": 232,
+  "left_c": 5,
+  "right_c": 4,
+  "merged_span": 3692
+ },
+ {
+  "addr": "0x081d1ee0",
+  "size": 106,
+  "left_c": 6,
+  "right_c": 9,
+  "merged_span": 3682
+ },
+ {
+  "addr": "0x08232600",
+  "size": 408,
+  "left_c": 2,
+  "right_c": 13,
+  "merged_span": 3674
+ },
+ {
+  "addr": "0x0829f550",
+  "size": 94,
+  "left_c": 2,
+  "right_c": 27,
+  "merged_span": 3668
+ }
+]
