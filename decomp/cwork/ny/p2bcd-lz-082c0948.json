@@ -1,0 +1,97 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x082c0948",
+   "corpora": {
+    "a": {
+     "cases": 21,
+     "comparable": 21,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 74,
+     "comparable": 73,
+     "divergent": 10,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 184,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082c0948.c",
+    "rs_src": "src/rust/apply_base_record_bitmask__082c0948.rs",
+    "rs_symbol": "apply_base_record_bitmask__082c0948"
+   },
+   "comparable_total": 94,
+   "verdict": "DIVERGENT",
+   "divergent_cases": [
+    {
+     "corpus": "b",
+     "case": "b-arg1-0",
+     "reg": [
+      1,
+      0
+     ],
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "memory writes differ (['win_00000000'])"
+    },
+    {
+     "corpus": "b",
+     "case": "b-arg1-2",
+     "reg": [
+      1,
+      1
+     ],
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "memory writes differ (['win_00000000'])"
+    },
+    {
+     "corpus": "b",
+     "case": "b-arg1-3",
+     "reg": [
+      1,
+      3
+     ],
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "memory writes differ (['win_00000000'])"
+    },
+    {
+     "corpus": "b",
+     "case": "b-arg1-5",
+     "reg": [
+      1,
+      5
+     ],
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "memory writes differ (['win_00000000'])"
+    }
+   ],
+   "secs": 8.6
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x082d591c",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 60,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_082d591c.c",
+    "rs_src": "src/rust/clamp_value__082d591c.rs",
+    "rs_symbol": "clamp_value__082d591c"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 6.6
+  }
+ ]
+}

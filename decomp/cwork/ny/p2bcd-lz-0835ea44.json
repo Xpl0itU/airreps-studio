@@ -1,0 +1,35 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x0835ea44",
+   "corpora": {
+    "a": {
+     "cases": 14,
+     "comparable": 14,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 59,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 60,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0835ea44.c",
+    "rs_src": "src/rust/timestamp_pair_difference__0835ea44.rs",
+    "rs_symbol": "timestamp_pair_difference__0835ea44"
+   },
+   "comparable_total": 73,
+   "verdict": "IDENTICAL",
+   "secs": 5.9
+  }
+ ]
+}

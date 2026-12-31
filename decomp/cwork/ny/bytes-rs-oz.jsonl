@@ -1,0 +1,40 @@
+{"address": "0x081ca518", "lang": "rs", "status": "error", "error": "candidate fn_081ca518 calls into orphan section symbol OUTLINED_FUNCTION_1 (out-of-line helper clone dropped by extraction \u2014 Task DZ tripwire)"}
+{"address": "0x081cb26c", "lang": "rs", "before_len": 196, "after_len": 196, "before_sha": "0629da7ab125132b", "after_sha": "286dcc2b8ccce8de", "identical": false, "status": "done"}
+{"address": "0x081d1738", "lang": "rs", "before_len": 6, "after_len": 6, "before_sha": "f69e840ebe502434", "after_sha": "f69e840ebe502434", "identical": true, "status": "done"}
+{"address": "0x081d4768", "lang": "rs", "before_len": 110, "after_len": 108, "before_sha": "ef9965198fdedf21", "after_sha": "4bd8f0556471274b", "identical": false, "status": "done"}
+{"address": "0x081d7d6e", "lang": "rs", "before_len": 6, "after_len": 6, "before_sha": "f69e840ebe502434", "after_sha": "f69e840ebe502434", "identical": true, "status": "done"}
+{"address": "0x081d9e5c", "lang": "rs", "before_len": 16, "after_len": 18, "before_sha": "6c67604bdd686c51", "after_sha": "79577ce8f2b5ae7b", "identical": false, "status": "done"}
+{"address": "0x081df6e0", "lang": "rs", "before_len": 50, "after_len": 48, "before_sha": "e28272b12bb49b59", "after_sha": "5ca5caa8a16eb1e2", "identical": false, "status": "done"}
+{"address": "0x081e4da8", "lang": "rs", "before_len": 70, "after_len": 60, "before_sha": "5ceb9a9263913713", "after_sha": "037b581029984af3", "identical": false, "status": "done"}
+{"address": "0x081e672c", "lang": "rs", "before_len": 480, "after_len": 452, "before_sha": "41343aac657b9428", "after_sha": "d7aa99998e7486fb", "identical": false, "status": "done"}
+{"address": "0x081e9ff8", "lang": "rs", "before_len": 104, "after_len": 100, "before_sha": "ab298aabb0f74a4c", "after_sha": "52a0667b0a653d22", "identical": false, "status": "done"}
+{"address": "0x08202fd0", "lang": "rs", "before_len": 62, "after_len": 56, "before_sha": "c21f6fbcf97e7c85", "after_sha": "65ad6709a484d2c5", "identical": false, "status": "done"}
+{"address": "0x08204fc4", "lang": "rs", "status": "error", "error": "candidate fn_08204fc4 calls into orphan section symbol OUTLINED_FUNCTION_0 (out-of-line helper clone dropped by extraction \u2014 Task DZ tripwire)"}
+{"address": "0x08206cd0", "lang": "rs", "before_len": 76, "after_len": 72, "before_sha": "374adb8d3c831739", "after_sha": "056a5444dfd428b4", "identical": false, "status": "done"}
+{"address": "0x08210a60", "lang": "rs", "before_len": 98, "after_len": 88, "before_sha": "66b5454fedf9fa36", "after_sha": "a5a21978bb48f3ad", "identical": false, "status": "done"}
+{"address": "0x082111b0", "lang": "rs", "before_len": 56, "after_len": 52, "before_sha": "0de78eb20e56281b", "after_sha": "f6b1b4013cad69c2", "identical": false, "status": "done"}
+{"address": "0x082115cc", "lang": "rs", "status": "error", "error": "candidate hf_event_dispatch__082115cc calls into orphan section symbol OUTLINED_FUNCTION_7 (out-of-line helper clone dropped by extraction \u2014 Task DZ tripwire)"}
+{"address": "0x082131d4", "lang": "rs", "before_len": 62, "after_len": 60, "before_sha": "83d5d7861eb7f306", "after_sha": "927a6ae307ca1788", "identical": false, "status": "done"}
+{"address": "0x0821480c", "lang": "rs", "before_len": 80, "after_len": 68, "before_sha": "69fab9e7019ecc79", "after_sha": "b7eb92d4671de57c", "identical": false, "status": "done"}
+{"address": "0x0821fd24", "lang": "rs", "before_len": 92, "after_len": 88, "before_sha": "c39ab149166631ab", "after_sha": "8c9ee825a3a0002e", "identical": false, "status": "done"}
+{"address": "0x08233944", "lang": "rs", "before_len": 160, "after_len": 156, "before_sha": "136a4981655e5ed4", "after_sha": "4e1efb475e3f51f2", "identical": false, "status": "done"}
+{"address": "0x0823abf4", "lang": "rs", "before_len": 62, "after_len": 52, "before_sha": "04e922509f4934ba", "after_sha": "45f721fb7f878019", "identical": false, "status": "done"}
+{"address": "0x0824b828", "lang": "rs", "before_len": 80, "after_len": 76, "before_sha": "f02fcb3bc34ea34e", "after_sha": "c9e50be958668985", "identical": false, "status": "done"}
+{"address": "0x08258c5c", "lang": "rs", "before_len": 80, "after_len": 68, "before_sha": "f18a0da3bb16727a", "after_sha": "9bf13b56c34f6c4f", "identical": false, "status": "done"}
+{"address": "0x08266534", "lang": "rs", "before_len": 142, "after_len": 140, "before_sha": "2276b6991930dc8d", "after_sha": "91e9d2d5c79d7db9", "identical": false, "status": "done"}
+{"address": "0x0828be3c", "lang": "rs", "before_len": 112, "after_len": 104, "before_sha": "2e4ad3c27d206d6d", "after_sha": "1423b2c8a066e4bb", "identical": false, "status": "done"}
+{"address": "0x0828ca60", "lang": "rs", "before_len": 14, "after_len": 12, "before_sha": "728dfa699d61b2b7", "after_sha": "1048651693428c3a", "identical": false, "status": "done"}
+{"address": "0x0828d724", "lang": "rs", "before_len": 94, "after_len": 92, "before_sha": "3c42592744219661", "after_sha": "4c52939ea530fc34", "identical": false, "status": "done"}
+{"address": "0x0828dbe8", "lang": "rs", "before_len": 156, "after_len": 148, "before_sha": "06c3b5f8d5d93bb8", "after_sha": "4fc2f01bf755c50a", "identical": false, "status": "done"}
+{"address": "0x08294d14", "lang": "rs", "before_len": 14, "after_len": 12, "before_sha": "48b69be82ad81a5d", "after_sha": "99d563df35f7c379", "identical": false, "status": "done"}
+{"address": "0x08294ecc", "lang": "rs", "before_len": 62, "after_len": 56, "before_sha": "cf9a3332503abc8d", "after_sha": "0f292269d79dca1d", "identical": false, "status": "done"}
+{"address": "0x08295d64", "lang": "rs", "before_len": 210, "after_len": 188, "before_sha": "16466c28b78d50bc", "after_sha": "29e9a016889bd273", "identical": false, "status": "done"}
+{"address": "0x082b54c4", "lang": "rs", "before_len": 68, "after_len": 68, "before_sha": "be8cd27db71c6f09", "after_sha": "47a1d7874530b3aa", "identical": false, "status": "done"}
+{"address": "0x082c7ce8", "lang": "rs", "before_len": 288, "after_len": 272, "before_sha": "af93cd1e350469e5", "after_sha": "fcc589aafa7e2543", "identical": false, "status": "done"}
+{"address": "0x082d5550", "lang": "rs", "before_len": 48, "after_len": 44, "before_sha": "546440cf5008ae97", "after_sha": "79e3c487607dc362", "identical": false, "status": "done"}
+{"address": "0x082d901c", "lang": "rs", "before_len": 46, "after_len": 44, "before_sha": "5b2ba91fc398715d", "after_sha": "5757f0103c0db9fc", "identical": false, "status": "done"}
+{"address": "0x082de19c", "lang": "rs", "before_len": 146, "after_len": 164, "before_sha": "d33c5e897ddf7440", "after_sha": "e86b74cb15aa6c04", "identical": false, "status": "done"}
+{"address": "0x0833e464", "lang": "rs", "before_len": 66, "after_len": 64, "before_sha": "9eb6ca4ba911200c", "after_sha": "72f5a5c27688f6ab", "identical": false, "status": "done"}
+{"address": "0x0834615c", "lang": "rs", "before_len": 84, "after_len": 82, "before_sha": "3306829e4c0b8363", "after_sha": "b6251cf113b321d8", "identical": false, "status": "done"}
+{"address": "0x08361c0c", "lang": "rs", "before_len": 64, "after_len": 56, "before_sha": "6566fe1326d0a3f3", "after_sha": "09a2ed68da843294", "identical": false, "status": "done"}
+{"address": "0x08364062", "lang": "rs", "before_len": 44, "after_len": 42, "before_sha": "d6b72fbf4f2783a3", "after_sha": "42a9285dfd894553", "identical": false, "status": "done"}

@@ -1,0 +1,1 @@
+[{"address": "0x081ca9c8", "size": 32, "build": "gcc13@-Os", "c_source": "src/app/081c/app_fn_081ca9c8.c", "c_symbol": "fn_081ca9c8", "rs_source": "src/rust/fn_081ca9c8.rs", "rs_symbol": "fn_081ca9c8", "origin": "nva"}]
