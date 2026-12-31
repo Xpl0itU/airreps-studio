@@ -30,6 +30,23 @@ Scratch: ~/workspace/airreps/pk-scratch/w1/ (evidence), w2/ (grammar).
 (d) B2P numeric ids if case code yields them (UNKNOWN stays UNKNOWN);
 (e) PE A1 CLHE retest over newly readable spans.
 
+## Update 2027-01-01 (W1 returned)
+- W1 DONE: pk-scratch/w1/RESULTS-PK-W1.md + manb_phase.json + plain_blocks.json.
+- Gen 3 6F21: NO packed bundle (definitive — only large binary is the plain FTAB,
+  no firmware.uarp; case.bin is a plain FTAB segment). Deciding evidence (1) does
+  not exist in programme holdings. PG evidence (2) partially landed (below).
+- MANB prefix bit-length diffs Pro3−Pro2: +16, +24, +16, 0, 0, 0, −1,
+  sbd1→sbd2 caveated (core starts 96 bits pre-DGST in P2 vs 88 in P3).
+  phyb→rkof core starts bit 13 both bundles, 155-bit core. Run law reproduced.
+- PG's (len,dist) u16-tail reading REFUTED with numbers — tails are not pairs
+  in either field order.
+- Blob boundaries pinned CT-side: blob1 CT 0x4DB382..0x4DB395, blob2
+  0x4DB3EA..0x4DB40B, blob3 0x4DB454..0x4DB47B (39 B; literal section starts
+  0x4DB47B). Plain-side start unpinned (needs token copy total).
+- Side-fact: Pro 2 sbd1/sbd2 DGSTs are bit-packed-covered in CTAB (ctab-tool
+  verify still 10/10, DGSTs "NOT FOUND" as literals).
+- All four constraint sets relayed to W2 (submission 732ef12e).
+
 ## Next step on worker return
 Fold W1 constraints into W2's grammar test; implement winning grammar in
 ctab-tool on pk-decoder; run full unpack + verify; write RESULTS-PK.md.
