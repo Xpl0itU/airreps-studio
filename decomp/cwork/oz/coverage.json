@@ -1,0 +1,49 @@
+{
+ "rows": 495,
+ "validation": {
+  "validated": 452,
+  "validated-with-residue": 22,
+  "failed-not-fixed": 17,
+  "fix-written-leg-owed": 3,
+  "no-verdict": 1
+ },
+ "jv4_disp": {
+  "never-gated": 448,
+  "no-cave-fit": 42,
+  "cleared-nothing-cave-too-small": 4,
+  "named-not-placed-0x0822f010": 1
+ },
+ "placed_v5_yes": 54,
+ "size_any": 329,
+ "size_standing": 329,
+ "size_recipe": 46,
+ "rs_before": 494,
+ "rs_after": 449,
+ "tail_present": 495,
+ "tail_affected_true": 76,
+ "tail_unknown_yes": 7,
+ "fits_inseg": {
+  "unknown": 166,
+  "no": 223,
+  "yes": 106
+ },
+ "fits_extended": {
+  "": 272,
+  "yes": 223
+ },
+ "blocked": {
+  "formed-state": 8,
+  "geometry": 2,
+  "corpus": 1,
+  "ram-callee": 9
+ },
+ "audio_yes": 68,
+ "frag_stats": {
+  "count": 177,
+  "bytes": 6775,
+  "largest": 118
+ },
+ "disagreements": [
+  "0x0820f2dc: standing size OA=140 vs JV4 guard-refused standing_audited=108"
+ ]
+}
