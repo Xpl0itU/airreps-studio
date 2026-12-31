@@ -1,0 +1,18 @@
+{
+ "addr": "0x082d5528",
+ "source": "src/rust/default_bt_a2dp_sink_vendor_frame_size_parser__082d5528.rs",
+ "symbol": "default_bt_a2dp_sink_vendor_frame_size_parser__082d5528",
+ "census_span": 26,
+ "chain_build": "gcc13@-Os",
+ "rs_recipe": "json",
+ "c_recipe": "o2",
+ "rs_after_insns": "1648",
+ "standing": {
+  "bytes": 48,
+  "secs": 0.08
+ },
+ "recipe": {
+  "bytes": 46,
+  "secs": 0.08
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "addr": "0x081cd37e",
+ "source": "src/rust/leaf_cbz_cmp_b_cmp__081cd37e.rs",
+ "symbol": "leaf_cbz_cmp_b_cmp__081cd37e",
+ "census_span": 28,
+ "chain_build": "gcc13@-Os",
+ "rs_recipe": "json",
+ "c_recipe": "o2",
+ "rs_after_insns": "150",
+ "standing": {
+  "bytes": 30,
+  "secs": 0.13
+ },
+ "recipe": {
+  "bytes": 26,
+  "secs": 0.11
+ }
+}

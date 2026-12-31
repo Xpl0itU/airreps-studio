@@ -1,0 +1,18 @@
+{
+ "addr": "0x082954dc",
+ "source": "src/rust/aws_mce_partner_state_update__082954dc.rs",
+ "symbol": "aws_mce_partner_state_update__082954dc",
+ "census_span": 66,
+ "chain_build": "gcc13@-Os",
+ "rs_recipe": "json",
+ "c_recipe": "o2",
+ "rs_after_insns": "3642",
+ "standing": {
+  "bytes": 114,
+  "secs": 0.12
+ },
+ "recipe": {
+  "bytes": 106,
+  "secs": 0.1
+ }
+}

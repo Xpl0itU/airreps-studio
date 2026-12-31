@@ -1,0 +1,18 @@
+{
+ "addr": "0x082115cc",
+ "source": "src/rust/hf_event_dispatch__082115cc.rs",
+ "symbol": "hf_event_dispatch__082115cc",
+ "census_span": 160,
+ "chain_build": "gcc13@-Os",
+ "rs_recipe": "o3",
+ "c_recipe": "o2",
+ "rs_after_insns": "8109",
+ "standing": {
+  "bytes": 3488,
+  "secs": 0.21
+ },
+ "recipe": {
+  "bytes": 4064,
+  "secs": 0.2
+ }
+}

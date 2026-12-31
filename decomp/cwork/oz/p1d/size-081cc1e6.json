@@ -1,0 +1,18 @@
+{
+ "addr": "0x081cc1e6",
+ "source": "src/rust/leaf_orr_orr_str_str__081cc1e6.rs",
+ "symbol": "leaf_orr_orr_str_str__081cc1e6",
+ "census_span": 26,
+ "chain_build": "gcc13@-Os",
+ "rs_recipe": "json",
+ "c_recipe": "o2",
+ "rs_after_insns": "280",
+ "standing": {
+  "bytes": 30,
+  "secs": 0.13
+ },
+ "recipe": {
+  "bytes": 26,
+  "secs": 0.18
+ }
+}

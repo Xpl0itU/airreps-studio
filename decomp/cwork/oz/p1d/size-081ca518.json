@@ -1,0 +1,18 @@
+{
+ "addr": "0x081ca518",
+ "source": "src/rust/fn_081ca518.rs",
+ "symbol": "fn_081ca518",
+ "census_span": 596,
+ "chain_build": "gcc13@-Os",
+ "rs_recipe": "o3",
+ "c_recipe": "o2",
+ "rs_after_insns": "68725",
+ "standing": {
+  "bytes": 1750,
+  "secs": 0.18
+ },
+ "recipe": {
+  "bytes": 2018,
+  "secs": 0.17
+ }
+}

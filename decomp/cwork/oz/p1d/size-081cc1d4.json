@@ -1,0 +1,18 @@
+{
+ "addr": "0x081cc1d4",
+ "source": "src/rust/struct_init_fields__081cc1d4.rs",
+ "symbol": "struct_init_fields__081cc1d4",
+ "census_span": 18,
+ "chain_build": "gcc13@-Os",
+ "rs_recipe": "json",
+ "c_recipe": "standing",
+ "rs_after_insns": "224",
+ "standing": {
+  "bytes": 22,
+  "secs": 0.18
+ },
+ "recipe": {
+  "bytes": 18,
+  "secs": 0.11
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "addr": "0x0828be3c",
+ "source": "src/rust/hfp_channel_register__0828be3c.rs",
+ "symbol": "hfp_channel_register__0828be3c",
+ "census_span": 68,
+ "chain_build": "gcc13@-Os",
+ "rs_recipe": "json",
+ "c_recipe": "o2",
+ "rs_after_insns": "3504",
+ "standing": {
+  "bytes": 112,
+  "secs": 0.1
+ },
+ "recipe": {
+  "bytes": 102,
+  "secs": 0.09
+ }
+}

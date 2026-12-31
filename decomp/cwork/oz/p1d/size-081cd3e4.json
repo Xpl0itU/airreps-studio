@@ -1,0 +1,18 @@
+{
+ "addr": "0x081cd3e4",
+ "source": "src/rust/fn_081cd3e4.rs",
+ "symbol": "fn_081cd3e4",
+ "census_span": 90,
+ "chain_build": "gcc13@-Os",
+ "rs_recipe": "o3",
+ "c_recipe": "o2",
+ "rs_after_insns": "15454",
+ "standing": {
+  "bytes": 194,
+  "secs": 0.11
+ },
+ "recipe": {
+  "bytes": 470,
+  "secs": 0.15
+ }
+}

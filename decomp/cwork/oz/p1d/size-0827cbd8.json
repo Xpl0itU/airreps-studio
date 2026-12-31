@@ -1,0 +1,18 @@
+{
+ "addr": "0x0827cbd8",
+ "source": "src/rust/bt_l2cap_rho_update_context_internal__0827cbd8.rs",
+ "symbol": "bt_l2cap_rho_update_context_internal__0827cbd8",
+ "census_span": 72,
+ "chain_build": "gcc13@-Os",
+ "rs_recipe": "json",
+ "c_recipe": "o2",
+ "rs_after_insns": "2839",
+ "standing": {
+  "bytes": 128,
+  "secs": 0.09
+ },
+ "recipe": {
+  "bytes": 122,
+  "secs": 0.09
+ }
+}

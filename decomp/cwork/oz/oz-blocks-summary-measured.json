@@ -1,0 +1,58 @@
+{
+ "block1": {
+  "n": 63,
+  "gain_insns": 4012712,
+  "audio": 21,
+  "packed": 63
+ },
+ "block2": {
+  "n": 11,
+  "gain_insns": 838027,
+  "audio": 2,
+  "packed": 11
+ },
+ "block3": {
+  "n": 0,
+  "gain_insns": 0,
+  "audio": 0,
+  "packed": 0
+ },
+ "block4": {
+  "n": 400,
+  "gain_insns": 48980603,
+  "audio": 42,
+  "packed": 0
+ },
+ "block5": {
+  "n": 0,
+  "gain_insns": 0,
+  "audio": 0,
+  "packed": 0
+ },
+ "block6": {
+  "n": 21,
+  "gain_insns": 1082081,
+  "audio": 3,
+  "packed": 0
+ },
+ "pool": {
+  "fragments": 145,
+  "bytes_left": 3629,
+  "after_b123_fragments": 169,
+  "after_b123_bytes": 6107,
+  "after_b123_largest": 62
+ },
+ "graduates": {
+  "measured": 148,
+  "packed_inseg": 64,
+  "by_block": {
+   "1": 56,
+   "2": 8,
+   "3": 0,
+   "4": 84,
+   "5": 0,
+   "6": 0
+  }
+ },
+ "total": 495
+}

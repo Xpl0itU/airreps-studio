@@ -1,0 +1,18 @@
+{
+ "addr": "0x082d5550",
+ "source": "src/rust/default_bt_a2dp_sink_vendor_audio_payload_parser__082d5550.rs",
+ "symbol": "default_bt_a2dp_sink_vendor_audio_payload_parser__082d5550",
+ "census_span": 26,
+ "chain_build": "gcc13@-Os",
+ "rs_recipe": "json",
+ "c_recipe": "o2",
+ "rs_after_insns": "1545",
+ "standing": {
+  "bytes": 48,
+  "secs": 0.1
+ },
+ "recipe": {
+  "bytes": 46,
+  "secs": 0.12
+ }
+}

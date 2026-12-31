@@ -1,0 +1,18 @@
+{
+ "addr": "0x081cb170",
+ "source": "src/rust/scan_loop_app__081cb170.rs",
+ "symbol": "scan_loop_app__081cb170",
+ "census_span": 20,
+ "chain_build": "gcc13@-Os",
+ "rs_recipe": "json",
+ "c_recipe": "standing",
+ "rs_after_insns": "145",
+ "standing": {
+  "bytes": 22,
+  "secs": 0.14
+ },
+ "recipe": {
+  "bytes": 18,
+  "secs": 0.1
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "addr": "0x08210a60",
+ "source": "src/rust/find_table_entry__08210a60.rs",
+ "symbol": "find_table_entry__08210a60",
+ "census_span": 74,
+ "chain_build": "gcc13@-Oz",
+ "rs_recipe": "o3",
+ "c_recipe": "o2",
+ "rs_after_insns": "3277",
+ "standing": {
+  "bytes": 88,
+  "secs": 0.1
+ },
+ "recipe": {
+  "bytes": 144,
+  "secs": 0.06
+ }
+}

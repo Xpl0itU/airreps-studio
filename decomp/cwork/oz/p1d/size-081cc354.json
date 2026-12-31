@@ -1,0 +1,18 @@
+{
+ "addr": "0x081cc354",
+ "source": "src/rust/field32_load_off0x50__081cc354.rs",
+ "symbol": "field32_load_off0x50__081cc354",
+ "census_span": 4,
+ "chain_build": "gcc13@-Os",
+ "rs_recipe": "json",
+ "c_recipe": "standing",
+ "rs_after_insns": "56",
+ "standing": {
+  "bytes": 8,
+  "secs": 0.1
+ },
+ "recipe": {
+  "bytes": 4,
+  "secs": 0.12
+ }
+}
