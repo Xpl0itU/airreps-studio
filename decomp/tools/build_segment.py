@@ -963,13 +963,19 @@ def truncate_proof(obj, entry, addr, G, work):
                      "in the compiled section"}
 
 
-def rust_port_entries(work, subset=None):
+def rust_port_entries(work, subset=None, allowlist=None):
     """(entries, placed, refused) for ledger Rust-sourced records.
 
     Task MS-D (additive, LO precedent): when subset is not None,
     only the named addresses are attempted; every other
     Rust-sourced record is refused BY NAME with the subset
     reason, before any compile. Default (None) is unchanged.
+
+    Task JV4 (additive): when allowlist is not None, the same
+    by-name refusal applies with the JV4 reason — the v7
+    generation places exactly its cleared in-span set, and a
+    record outside it is not attempted even if a guard would
+    admit it. Default (None) is unchanged.
 
     Audit, per candidate object: exactly one defined text symbol;
     every undefined symbol in an address-binding shape the segment
@@ -996,6 +1002,12 @@ def rust_port_entries(work, subset=None):
             refused.append({"addr": key, "reason":
                             "excluded by --rust-subset selection "
                             "(Task MS-D bisection)"})
+            continue
+        if allowlist is not None and addr not in allowlist:
+            refused.append({"addr": key, "reason":
+                            "not in the Task JV4 cleared in-span "
+                            "set (--rust-allowlist): no validated "
+                            "in-span placement for this generation"})
             continue
         # Task JV3: boot-convicted placements are refused BY NAME
         # here — no build guard catches them (their overshoot
@@ -1296,6 +1308,12 @@ def main():
                     help="Task MS-D: JSON file listing hex addresses; "
                          "with --rust-ports, attempt only these "
                          "Rust-sourced records (bisection subsets)")
+    ap.add_argument("--rust-allowlist", default=None,
+                    help="Task JV4: JSON file listing hex addresses; "
+                         "with --rust-ports, attempt only these "
+                         "Rust-sourced records and refuse every "
+                         "other by name (the generation's cleared "
+                         "in-span set)")
     ap.add_argument("--did-apple-vendor", action="store_true",
                     help="ultra150/custom only: place the DID legacy "
                          "vendor byte from "
@@ -1415,7 +1433,13 @@ def main():
         if args.rust_subset:
             subset = {int(a, 16) for a in
                       json.loads(Path(args.rust_subset).read_text())}
-        rentries, rplaced, rrefused = rust_port_entries(work, subset)
+        allowlist = None
+        if args.rust_allowlist:
+            allowlist = {int(a, 16) for a in
+                         json.loads(Path(args.rust_allowlist)
+                                    .read_text())}
+        rentries, rplaced, rrefused = rust_port_entries(
+            work, subset, allowlist)
         by_addr = {p["addr"]: p for p in promoted}
         # Task JV3: remember the byte-PASS entry each Rust entry
         # replaces. A replaced entry whose C form lives in a
