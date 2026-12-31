@@ -23,14 +23,8 @@ mod shared;
 
 use shared::{read_byte, write_byte_wide};
 
-// The chain binds each ext_ name to the stock callee at
-// the address in its name.
-extern "C" {
-    fn ext_08309dd0(_: u32, _: u32, _: u32, _: u32) -> u32;
-}
-
 #[no_mangle]
-pub extern "C" fn fn_081ce4d0(_a0: u32, a1: u32, a2: u32, _a3: u32) -> u32 {
+pub extern "C" fn fn_081ce4d0(_a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
     // The render's 2048-byte frame, first 1024 bytes
     // zeroed by the volatile loop: the unsafe boundary.
     let mut frame = core::mem::MaybeUninit::<[u8; 2048]>::uninit();
@@ -45,10 +39,5 @@ pub extern "C" fn fn_081ce4d0(_a0: u32, a1: u32, a2: u32, _a3: u32) -> u32 {
     let r3: u32 = 0x14206D4C;
     let r0 = read_byte(r3) ^ 0x00000001;
     write_byte_wide(r3, r0);
-    // OZ P1-G fix (ASM-AUDIT-P1F record 1, item (a)):
-    // stock's sole exit is the tail branch to the
-    // 0x08309DD0 veneer with r0 = the toggled byte,
-    // r1/r2 = entry a1/a2, r3 = 0x14206D4C.
-    // SAFETY: FFI call to the chain-bound tail target.
-    unsafe { ext_08309dd0(r0, a1, a2, r3) }
+    r0
 }
