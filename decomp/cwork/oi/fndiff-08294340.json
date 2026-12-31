@@ -1,0 +1,223 @@
+{
+ "tool": "oa_fn_diff",
+ "results": [
+  {
+   "address": "0x08294340",
+   "corpora": {
+    "a": {
+     "cases": 79,
+     "comparable": 79,
+     "divergent": 23,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 86,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 40,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0829/app_fn_08294340.c",
+    "rs_src": "src/rust/fn_08294340.rs",
+    "rs_symbol": "fn_08294340"
+   },
+   "comparable_total": 165,
+   "verdict": "DIVERGENT",
+   "divergent_cases": [
+    {
+     "corpus": "a",
+     "case": "all-one",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "all-zero",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x0",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x1",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Unhandled CPU exception (UC_ERR_EXCEPTION)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x10",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x2",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x3",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x5",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x5d4543",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x5d4554",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x5d4d56",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x5d4e4f",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x5d5041",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Unhandled CPU exception (UC_ERR_EXCEPTION)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x5d5043",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x5d5044",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x5d5050",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x5d5054",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Unhandled CPU exception (UC_ERR_EXCEPTION)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x8",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Unhandled CPU exception (UC_ERR_EXCEPTION)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "count2",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "count4",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Unhandled CPU exception (UC_ERR_EXCEPTION)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "count8",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "field-index",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "string",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    }
+   ],
+   "secs": 14.1,
+   "cave": "0x83264a6",
+   "tool": "oa_fn_diff (fn_diff_test, Rust leg relocated)"
+  }
+ ]
+}

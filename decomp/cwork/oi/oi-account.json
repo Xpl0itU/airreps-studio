@@ -1,0 +1,635 @@
+[
+ {
+  "entry": "0x082aeb40",
+  "cave": "0x8310430",
+  "baseline": {
+   "tier": "C-semantic",
+   "comparable": 80,
+   "failures": 0,
+   "blocks_covered": 9,
+   "blocks_total": 9
+  },
+  "gate": {
+   "address": "0x082aeb40",
+   "cave": "0x8310430",
+   "verdict": "coverage-partial",
+   "formed_verdict": "coverage-partial",
+   "byte_identical": false,
+   "comparable": 5,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 9,
+   "blocks_covered": 8,
+   "cand_blob_bytes": 57,
+   "orig_bytes": 50,
+   "secs": 7.5,
+   "secs_adjudicate": 7.1
+  },
+  "gate_attempts": 1,
+  "exact_hold": false,
+  "fndiff_attempts": 1,
+  "fndiff_verdict": "IDENTICAL",
+  "fndiff": {
+   "corpora": {
+    "a": {
+     "cases": 81,
+     "comparable": 5,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 6,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "comparable_total": 11,
+   "divergent_cases": null,
+   "joint_fail_total": 0,
+   "reason": null
+  },
+  "disposition": "NOT-PROVEN",
+  "reason": "exact_hold=False gate(comp=5 fail=0 blocks=8/9 verdict=coverage-partial) fndiff=IDENTICAL divergent=None joint_fail_total=0"
+ },
+ {
+  "entry": "0x0821283c",
+  "cave": "0x8327930",
+  "baseline": {
+   "tier": "C-semantic",
+   "comparable": 103,
+   "failures": 0,
+   "blocks_covered": 5,
+   "blocks_total": 5
+  },
+  "gate": {
+   "address": "0x0821283c",
+   "cave": "0x8327930",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 103,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "cand_blob_bytes": 84,
+   "orig_bytes": 48,
+   "secs": 6.6,
+   "secs_adjudicate": 6.5
+  },
+  "gate_attempts": 1,
+  "exact_hold": true,
+  "fndiff_attempts": 1,
+  "fndiff_verdict": "IDENTICAL",
+  "fndiff": {
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "comparable_total": 233,
+   "divergent_cases": null,
+   "joint_fail_total": 0,
+   "reason": null
+  },
+  "disposition": "FIXED-and-provable",
+  "reason": "exact-hold + fn_diff IDENTICAL, joint_fail 0"
+ },
+ {
+  "entry": "0x08298d18",
+  "cave": "0x8323f4a",
+  "baseline": {
+   "tier": "C-semantic",
+   "comparable": 18,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3
+  },
+  "gate": {
+   "address": "0x08298d18",
+   "cave": "0x8323f4a",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 18,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "cand_blob_bytes": 84,
+   "orig_bytes": 44,
+   "secs": 2.3,
+   "secs_adjudicate": 2.1
+  },
+  "gate_attempts": 1,
+  "exact_hold": true,
+  "fndiff_attempts": 1,
+  "fndiff_verdict": "IDENTICAL",
+  "fndiff": {
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 18,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 36,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "comparable_total": 54,
+   "divergent_cases": null,
+   "joint_fail_total": 0,
+   "reason": null
+  },
+  "disposition": "FIXED-and-provable",
+  "reason": "exact-hold + fn_diff IDENTICAL, joint_fail 0"
+ },
+ {
+  "entry": "0x082d49f8",
+  "cave": "0x8340ab2",
+  "baseline": {
+   "tier": "C-semantic",
+   "comparable": 21,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1
+  },
+  "gate": {
+   "address": "0x082d49f8",
+   "cave": "0x8340ab2",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 21,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "cand_blob_bytes": 78,
+   "orig_bytes": 56,
+   "secs": 1.5,
+   "secs_adjudicate": 1.4
+  },
+  "gate_attempts": 1,
+  "exact_hold": true,
+  "fndiff_attempts": 1,
+  "fndiff_verdict": "IDENTICAL",
+  "fndiff": {
+   "corpora": {
+    "a": {
+     "cases": 21,
+     "comparable": 21,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "comparable_total": 82,
+   "divergent_cases": null,
+   "joint_fail_total": 0,
+   "reason": null
+  },
+  "disposition": "FIXED-and-provable",
+  "reason": "exact-hold + fn_diff IDENTICAL, joint_fail 0"
+ },
+ {
+  "entry": "0x08294340",
+  "cave": "0x83264a6",
+  "baseline": {
+   "tier": "C-semantic",
+   "comparable": 79,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1
+  },
+  "gate": {
+   "address": "0x08294340",
+   "cave": "0x83264a6",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 56,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "cand_blob_bytes": 78,
+   "orig_bytes": 40,
+   "secs": 5.0,
+   "secs_adjudicate": 4.9
+  },
+  "gate_attempts": 1,
+  "exact_hold": false,
+  "fndiff_attempts": 1,
+  "fndiff_verdict": "DIVERGENT",
+  "fndiff": {
+   "corpora": {
+    "a": {
+     "cases": 79,
+     "comparable": 79,
+     "divergent": 23,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 86,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "comparable_total": 165,
+   "divergent_cases": [
+    {
+     "corpus": "a",
+     "case": "all-one",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "all-zero",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x0",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x1",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Unhandled CPU exception (UC_ERR_EXCEPTION)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x10",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x2",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x3",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x5",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x5d4543",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x5d4554",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x5d4d56",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x5d4e4f",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x5d5041",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Unhandled CPU exception (UC_ERR_EXCEPTION)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x5d5043",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x5d5044",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x5d5050",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x5d5054",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Unhandled CPU exception (UC_ERR_EXCEPTION)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x8",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Unhandled CPU exception (UC_ERR_EXCEPTION)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "count2",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "count4",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Unhandled CPU exception (UC_ERR_EXCEPTION)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "count8",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "field-index",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED)",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "string",
+     "c_status": "skip",
+     "r_status": "pass",
+     "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)",
+     "r_detail": ""
+    }
+   ],
+   "joint_fail_total": 0,
+   "reason": null
+  },
+  "disposition": "NOT-PROVEN",
+  "reason": "exact_hold=False gate(comp=56 fail=0 blocks=1/1 verdict=C-semantic) fndiff=DIVERGENT divergent=[{'corpus': 'a', 'case': 'all-one', 'c_status': 'skip', 'r_status': 'pass', 'c_detail': 'fault: Invalid instruction (UC_ERR_INSN_INVALID)', 'r_detail': ''}, {'corpus': 'a', 'case': 'all-zero', 'c_status': 'skip', 'r_status': 'pass', 'c_detail': 'fault: Invalid instruction (UC_ERR_INSN_INVALID)', 'r_detail': ''}, {'corpus': 'a', 'case': 'arg1=0x0', 'c_status': 'skip', 'r_status': 'pass', 'c_detail': 'fault: Invalid instruction (UC_ERR_INSN_INVALID)', 'r_detail': ''}, {'corpus': 'a', 'case': 'arg1=0x1', 'c_status': 'skip', 'r_status': 'pass', 'c_detail': 'fault: Unhandled CPU exception (UC_ERR_EXCEPTION)', 'r_detail': ''}, {'corpus': 'a', 'case': 'arg1=0x10', 'c_status': 'skip', 'r_status': 'pass', 'c_detail': 'fault: Invalid instruction (UC_ERR_INSN_INVALID)', 'r_detail': ''}, {'corpus': 'a', 'case': 'arg1=0x2', 'c_status': 'skip', 'r_status': 'pass', 'c_detail': 'fault: Invalid instruction (UC_ERR_INSN_INVALID)', 'r_detail': ''}, {'corpus': 'a', 'case': 'arg1=0x3', 'c_status': 'skip', 'r_status': 'pass', 'c_detail': 'fault: Invalid instruction (UC_ERR_INSN_INVALID)', 'r_detail': ''}, {'corpus': 'a', 'case': 'arg1=0x5', 'c_status': 'skip', 'r_status': 'pass', 'c_detail': 'fault: Invalid instruction (UC_ERR_INSN_INVALID)', 'r_detail': ''}, {'corpus': 'a', 'case': 'arg1=0x5d4543', 'c_status': 'skip', 'r_status': 'pass', 'c_detail': 'fault: Invalid instruction (UC_ERR_INSN_INVALID)', 'r_detail': ''}, {'corpus': 'a', 'case': 'arg1=0x5d4554', 'c_status': 'skip', 'r_status': 'pass', 'c_detail': 'fault: Invalid instruction (UC_ERR_INSN_INVALID)', 'r_detail': ''}, {'corpus': 'a', 'case': 'arg1=0x5d4d56', 'c_status': 'skip', 'r_status': 'pass', 'c_detail': 'fault: Invalid instruction (UC_ERR_INSN_INVALID)', 'r_detail': ''}, {'corpus': 'a', 'case': 'arg1=0x5d4e4f', 'c_status': 'skip', 'r_status': 'pass', 'c_detail': 'fault: Invalid instruction (UC_ERR_INSN_INVALID)', 'r_detail': ''}, {'corpus': 'a', 'case': 'arg1=0x5d5041', 'c_status': 'skip', 'r_status': 'pass', 'c_detail': 'fault: Unhandled CPU exception (UC_ERR_EXCEPTION)', 'r_detail': ''}, {'corpus': 'a', 'case': 'arg1=0x5d5043', 'c_status': 'skip', 'r_status': 'pass', 'c_detail': 'fault: Invalid instruction (UC_ERR_INSN_INVALID)', 'r_detail': ''}, {'corpus': 'a', 'case': 'arg1=0x5d5044', 'c_status': 'skip', 'r_status': 'pass', 'c_detail': 'fault: Invalid instruction (UC_ERR_INSN_INVALID)', 'r_detail': ''}, {'corpus': 'a', 'case': 'arg1=0x5d5050', 'c_status': 'skip', 'r_status': 'pass', 'c_detail': 'fault: Invalid instruction (UC_ERR_INSN_INVALID)', 'r_detail': ''}, {'corpus': 'a', 'case': 'arg1=0x5d5054', 'c_status': 'skip', 'r_status': 'pass', 'c_detail': 'fault: Unhandled CPU exception (UC_ERR_EXCEPTION)', 'r_detail': ''}, {'corpus': 'a', 'case': 'arg1=0x8', 'c_status': 'skip', 'r_status': 'pass', 'c_detail': 'fault: Unhandled CPU exception (UC_ERR_EXCEPTION)', 'r_detail': ''}, {'corpus': 'a', 'case': 'count2', 'c_status': 'skip', 'r_status': 'pass', 'c_detail': 'fault: Invalid instruction (UC_ERR_INSN_INVALID)', 'r_detail': ''}, {'corpus': 'a', 'case': 'count4', 'c_status': 'skip', 'r_status': 'pass', 'c_detail': 'fault: Unhandled CPU exception (UC_ERR_EXCEPTION)', 'r_detail': ''}, {'corpus': 'a', 'case': 'count8', 'c_status': 'skip', 'r_status': 'pass', 'c_detail': 'fault: Invalid instruction (UC_ERR_INSN_INVALID)', 'r_detail': ''}, {'corpus': 'a', 'case': 'field-index', 'c_status': 'skip', 'r_status': 'pass', 'c_detail': 'fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED)', 'r_detail': ''}, {'corpus': 'a', 'case': 'string', 'c_status': 'skip', 'r_status': 'pass', 'c_detail': 'fault: Invalid instruction (UC_ERR_INSN_INVALID)', 'r_detail': ''}] joint_fail_total=0"
+ },
+ {
+  "entry": "0x082b3e56",
+  "cave": "0x8322cdc",
+  "baseline": {
+   "tier": "C-semantic",
+   "comparable": 21,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1
+  },
+  "gate": {
+   "address": "0x082b3e56",
+   "cave": "0x8322cdc",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 21,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "cand_blob_bytes": 90,
+   "orig_bytes": 60,
+   "secs": 1.7,
+   "secs_adjudicate": 1.6
+  },
+  "gate_attempts": 1,
+  "exact_hold": true,
+  "fndiff_attempts": 1,
+  "fndiff_verdict": "IDENTICAL",
+  "fndiff": {
+   "corpora": {
+    "a": {
+     "cases": 21,
+     "comparable": 21,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "comparable_total": 82,
+   "divergent_cases": null,
+   "joint_fail_total": 0,
+   "reason": null
+  },
+  "disposition": "FIXED-and-provable",
+  "reason": "exact-hold + fn_diff IDENTICAL, joint_fail 0"
+ },
+ {
+  "entry": "0x081e6128",
+  "cave": "0x8326380",
+  "baseline": {
+   "tier": "C-semantic",
+   "comparable": 104,
+   "failures": 0,
+   "blocks_covered": 4,
+   "blocks_total": 4
+  },
+  "gate": {
+   "address": "0x081e6128",
+   "cave": "0x8326380",
+   "verdict": "coverage-partial",
+   "formed_verdict": "coverage-partial",
+   "byte_identical": false,
+   "comparable": 102,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 4,
+   "blocks_covered": 2,
+   "cand_blob_bytes": 100,
+   "orig_bytes": 50,
+   "secs": 6.8,
+   "secs_adjudicate": 6.7
+  },
+  "gate_attempts": 1,
+  "exact_hold": false,
+  "fndiff_attempts": 1,
+  "fndiff_verdict": "IDENTICAL",
+  "fndiff": {
+   "corpora": {
+    "a": {
+     "cases": 105,
+     "comparable": 102,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 129,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "comparable_total": 231,
+   "divergent_cases": null,
+   "joint_fail_total": 0,
+   "reason": null
+  },
+  "disposition": "NOT-PROVEN",
+  "reason": "exact_hold=False gate(comp=102 fail=0 blocks=2/4 verdict=coverage-partial) fndiff=IDENTICAL divergent=None joint_fail_total=0"
+ },
+ {
+  "entry": "0x0825644c",
+  "cave": "0x8366d54",
+  "baseline": {
+   "tier": "C-semantic",
+   "comparable": 103,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3
+  },
+  "gate": {
+   "address": "0x0825644c",
+   "cave": "0x8366d54",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 103,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "cand_blob_bytes": 116,
+   "orig_bytes": 52,
+   "secs": 6.3,
+   "secs_adjudicate": 6.1
+  },
+  "gate_attempts": 1,
+  "exact_hold": true,
+  "fndiff_attempts": 1,
+  "fndiff_verdict": "IDENTICAL",
+  "fndiff": {
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 129,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "comparable_total": 232,
+   "divergent_cases": null,
+   "joint_fail_total": 0,
+   "reason": null
+  },
+  "disposition": "FIXED-and-provable",
+  "reason": "exact-hold + fn_diff IDENTICAL, joint_fail 0"
+ }
+]
