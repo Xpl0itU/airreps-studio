@@ -1,0 +1,110 @@
+{
+ "shift": "0x800",
+ "stock_base": "0x08203db8",
+ "shifted_base": "0x082045b8",
+ "bindings": {
+  "ext_081fdb8e": {
+   "kind": "external-stock",
+   "stock": "0x081fdb8e",
+   "bound": "0x081fdb8e"
+  },
+  "ext_081ff2dc": {
+   "kind": "external-stock",
+   "stock": "0x081ff2dc",
+   "bound": "0x081ff2dc"
+  },
+  "ext_081ff350": {
+   "kind": "external-stock",
+   "stock": "0x081ff350",
+   "bound": "0x081ff350"
+  },
+  "ext_082030dc": {
+   "kind": "external-stock",
+   "stock": "0x082030dc",
+   "bound": "0x082030dc"
+  },
+  "ext_08203db8": {
+   "kind": "internal-recomputed",
+   "stock": "0x08203db8",
+   "bound": "0x082045b8"
+  },
+  "ext_08203dc8": {
+   "kind": "internal-recomputed",
+   "stock": "0x08203dc8",
+   "bound": "0x082045f8"
+  },
+  "ext_08203dd8": {
+   "kind": "internal-recomputed",
+   "stock": "0x08203dd8",
+   "bound": "0x08204626"
+  },
+  "ext_08221a30": {
+   "kind": "external-stock",
+   "stock": "0x08221a30",
+   "bound": "0x08221a30"
+  },
+  "ext_08221b84": {
+   "kind": "external-stock",
+   "stock": "0x08221b84",
+   "bound": "0x08221b84"
+  }
+ },
+ "df0_bl_targets_verified": [
+  "0x082030dc",
+  "0x082045b8",
+  "0x082045f8",
+  "0x08204626",
+  "0x08221b84"
+ ],
+ "records": [
+  {
+   "stock_addr": "0x08203db8",
+   "symbol": "fn_08203db8",
+   "source": "src/app/0820/app_fn_08203db8.c",
+   "shifted_addr": "0x082045b8",
+   "compiled_text_bytes": 64,
+   "blob_off": 0
+  },
+  {
+   "stock_addr": "0x08203dc8",
+   "symbol": "fn_08203dc8",
+   "source": "src/app/0820/app_fn_08203dc8.c",
+   "shifted_addr": "0x082045f8",
+   "compiled_text_bytes": 46,
+   "blob_off": 64
+  },
+  {
+   "stock_addr": "0x08203dd8",
+   "symbol": "fn_08203dd8",
+   "source": "src/app/0820/app_fn_08203dd8.c",
+   "shifted_addr": "0x08204626",
+   "compiled_text_bytes": 56,
+   "blob_off": 110
+  },
+  {
+   "stock_addr": "0x08203df0",
+   "symbol": "fn_08203df0",
+   "source": "src/app/0820/app_fn_08203df0.c",
+   "shifted_addr": "0x0820465e",
+   "compiled_text_bytes": 144,
+   "blob_off": 166
+  },
+  {
+   "stock_addr": "0x08203e40",
+   "symbol": "ret_const_0_app_20",
+   "source": "src/app/0820/ret_const_0_app_20.c",
+   "shifted_addr": "0x082046ee",
+   "compiled_text_bytes": 4,
+   "blob_off": 310
+  },
+  {
+   "stock_addr": "0x08203e44",
+   "symbol": "fn_08203e44",
+   "source": "src/app/0820/app_fn_08203e44.c",
+   "shifted_addr": "0x082046f4",
+   "compiled_text_bytes": 84,
+   "blob_off": 316
+  }
+ ],
+ "region_bin_bytes": 400
+}

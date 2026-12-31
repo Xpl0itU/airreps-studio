@@ -1,0 +1,12 @@
+{
+ "address": "0x08203e44",
+ "stock_layout": {
+  "verdict": "PASS",
+  "detail": "8 seeded input cases (24 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 8 case(s) (not gated, see model note)"
+ },
+ "shifted_layout": {
+  "cand_addr": "0x082046f4",
+  "verdict": "PASS",
+  "detail": "8 seeded input cases (24 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 8 case(s) (not gated, see model note)"
+ }
+}

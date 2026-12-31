@@ -1,0 +1,79 @@
+{
+ "rows": [
+  {
+   "stock_addr": "0x08203db8",
+   "shifted_addr": "0x082045b8",
+   "branch_to_stock_region": [],
+   "branch_to_shifted_region": [
+    "0x082045cc",
+    "0x082045f4"
+   ],
+   "word_in_stock_region": [],
+   "word_in_shifted_region": []
+  },
+  {
+   "stock_addr": "0x08203dc8",
+   "shifted_addr": "0x082045f8",
+   "branch_to_stock_region": [],
+   "branch_to_shifted_region": [
+    "0x08204606",
+    "0x08204622"
+   ],
+   "word_in_stock_region": [],
+   "word_in_shifted_region": []
+  },
+  {
+   "stock_addr": "0x08203dd8",
+   "shifted_addr": "0x08204626",
+   "branch_to_stock_region": [],
+   "branch_to_shifted_region": [
+    "0x08204634",
+    "0x0820465a"
+   ],
+   "word_in_stock_region": [],
+   "word_in_shifted_region": []
+  },
+  {
+   "stock_addr": "0x08203df0",
+   "shifted_addr": "0x0820465e",
+   "branch_to_stock_region": [],
+   "branch_to_shifted_region": [
+    "0x082045b8",
+    "0x082045f8",
+    "0x08204626",
+    "0x08204672",
+    "0x082046a0",
+    "0x082046a6",
+    "0x082046b2",
+    "0x082046b6",
+    "0x082046d0",
+    "0x082046de",
+    "0x082046e8"
+   ],
+   "word_in_stock_region": [],
+   "word_in_shifted_region": []
+  },
+  {
+   "stock_addr": "0x08203e40",
+   "shifted_addr": "0x082046ee",
+   "branch_to_stock_region": [],
+   "branch_to_shifted_region": [],
+   "word_in_stock_region": [],
+   "word_in_shifted_region": []
+  },
+  {
+   "stock_addr": "0x08203e44",
+   "shifted_addr": "0x082046f4",
+   "branch_to_stock_region": [],
+   "branch_to_shifted_region": [
+    "0x0820470a",
+    "0x0820471c",
+    "0x0820472c",
+    "0x0820473a"
+   ],
+   "word_in_stock_region": [],
+   "word_in_shifted_region": []
+  }
+ ],
+ "stock_region_refs_from_shifted_blobs": 0
+}

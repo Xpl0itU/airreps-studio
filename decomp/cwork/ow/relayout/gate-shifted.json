@@ -1,0 +1,74 @@
+[
+ {
+  "address": "0x08203db8",
+  "mode": "shifted",
+  "verdict": "C-semantic",
+  "comparable": 35,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 1,
+  "blocks_covered": 1,
+  "secs": 34.9,
+  "cand_addr": "0x082045b8"
+ },
+ {
+  "address": "0x08203dc8",
+  "mode": "shifted",
+  "verdict": "C-semantic",
+  "comparable": 35,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 1,
+  "blocks_covered": 1,
+  "secs": 35.2,
+  "cand_addr": "0x082045f8"
+ },
+ {
+  "address": "0x08203dd8",
+  "mode": "shifted",
+  "verdict": "C-semantic",
+  "comparable": 35,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 1,
+  "blocks_covered": 1,
+  "secs": 32.8,
+  "cand_addr": "0x08204626"
+ },
+ {
+  "address": "0x08203df0",
+  "mode": "shifted",
+  "verdict": "coverage-partial",
+  "comparable": 41,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 14,
+  "blocks_covered": 6,
+  "secs": 28.9,
+  "cand_addr": "0x0820465e"
+ },
+ {
+  "address": "0x08203e40",
+  "mode": "shifted",
+  "verdict": "C-semantic",
+  "comparable": 35,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 1,
+  "blocks_covered": 1,
+  "secs": 30.3,
+  "cand_addr": "0x082046ee"
+ },
+ {
+  "address": "0x08203e44",
+  "mode": "shifted",
+  "verdict": "no-comparable",
+  "comparable": 0,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 7,
+  "blocks_covered": 0,
+  "secs": 25.5,
+  "cand_addr": "0x082046f4"
+ }
+]
