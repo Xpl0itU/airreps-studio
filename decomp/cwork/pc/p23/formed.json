@@ -1,0 +1,60 @@
+{
+ "tool": "oy_fndiff[proto]",
+ "worktree": "/home/hatch/workspace/airreps/pc-wt",
+ "results": [
+  {
+   "address": "0x081d014c",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "record": {
+    "size": 18,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/081d/app_fn_081d014c.c",
+    "rs_src": "src/rust/fn_081d014c.rs",
+    "rs_symbol": "fn_081d014c"
+   },
+   "comparable_total": 97,
+   "verdict": "IDENTICAL",
+   "secs": 45.0
+  },
+  {
+   "address": "0x082aeb40",
+   "corpora": {
+    "a": {
+     "cases": 80,
+     "comparable": 80,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "record": {
+    "size": 50,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/082a/index_code_table_write.c",
+    "rs_src": "src/rust/index_code_table_write.rs",
+    "rs_symbol": "index_code_table_write"
+   },
+   "comparable_total": 210,
+   "verdict": "IDENTICAL",
+   "secs": 89.8
+  }
+ ]
+}

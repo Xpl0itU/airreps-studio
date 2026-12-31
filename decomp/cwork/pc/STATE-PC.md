@@ -31,3 +31,29 @@ Delivered (full detail: RESULTS-PC-P1.md in this directory):
 
 Cold restart: nothing pending in Phase 1. Phases 2–3 run on
 the landed oy tooling in decomp/cwork/oy/.
+
+# STATE-PC — Phases 2+3 (worker, branch pc-landing)
+
+Status: COMPLETE. Full detail: RESULTS-PC-P23.md in this
+directory; gate artefacts in p23/.
+
+- Job 1: 12/12 OY records re-validated on the landed tree
+  through the repaired resolution, production Blood daemon
+  pin md5 3244bc5e4d067de62ddc5fd1552c4347 — every tally
+  reproduces OY exactly (formed: 081d014c 97, 082aeb40 210;
+  RAM: 0823ca1c 234, 0825d514 233, 0823cce8 237 with the
+  same 1 corpus-a joint_fail, 082827a8 20 comparable
+  residue standing, 082d901c 92, 082deafc 84, 082dec90 84,
+  0833b188 97, 08309870 97, 08294340 205; all divergent 0).
+- Job 2: 0x081df6e0 gated IDENTICAL 234, 0/0 — LANDED as
+  commit b7005c4bc, pushed FF to origin/main, content
+  verified 2/2 EQUAL. 0x081cc2ac gated twice: IDENTICAL
+  headline, comparable 235, divergent 0, joint_fail 1
+  (corpus a) — fails the landing rule; fix reverted,
+  nothing landed, reported as a finding in RESULTS-PC-P23.
+- Standings: the 12 + 0x081df6e0 are in the next custom
+  build's population under the maintainer's 2026-12-31
+  automatic-inclusion rule; 0x081cc2ac is not.
+
+Cold restart: nothing pending in Phases 2+3. Open item for
+the coordinator: the 0x081cc2ac joint_fail-1 case.

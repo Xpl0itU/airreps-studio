@@ -1,0 +1,110 @@
+[
+ {
+  "address": "0x0823ca1c",
+  "corpora": {
+   "a": {
+    "cases": 104,
+    "comparable": 104,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 130,
+    "comparable": 130,
+    "divergent": 0,
+    "joint_fail": 0
+   }
+  },
+  "record": {
+   "size": 74,
+   "build": "gcc13@-Os",
+   "c_src": "src/app/0823/app_fn_0823ca1c.c",
+   "rs_src": "src/rust/register_four_handlers__0823ca1c.rs",
+   "rs_symbol": "register_four_handlers__0823ca1c"
+  },
+  "comparable_total": 234,
+  "verdict": "IDENTICAL",
+  "secs": 211.5
+ },
+ {
+  "address": "0x0825d514",
+  "corpora": {
+   "a": {
+    "cases": 103,
+    "comparable": 103,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 130,
+    "comparable": 130,
+    "divergent": 0,
+    "joint_fail": 0
+   }
+  },
+  "record": {
+   "size": 16,
+   "build": "gcc13@-Os",
+   "c_src": "src/app/0825/app_fn_0825d514.c",
+   "rs_src": "src/rust/fn_0825d514.rs",
+   "rs_symbol": "fn_0825d514"
+  },
+  "comparable_total": 233,
+  "verdict": "IDENTICAL",
+  "secs": 210.0
+ },
+ {
+  "address": "0x0823cce8",
+  "corpora": {
+   "a": {
+    "cases": 107,
+    "comparable": 107,
+    "divergent": 0,
+    "joint_fail": 1
+   },
+   "b": {
+    "cases": 130,
+    "comparable": 130,
+    "divergent": 0,
+    "joint_fail": 0
+   }
+  },
+  "record": {
+   "size": 132,
+   "build": "gcc13@-Oz",
+   "c_src": "cwork/lz/csrc/app_fn_0823cce8.c",
+   "rs_src": "src/rust/fn_0823cce8.rs",
+   "rs_symbol": "fn_0823cce8"
+  },
+  "comparable_total": 237,
+  "verdict": "IDENTICAL",
+  "secs": 133.0
+ },
+ {
+  "address": "0x082827a8",
+  "corpora": {
+   "a": {
+    "cases": 79,
+    "comparable": 7,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 136,
+    "comparable": 13,
+    "divergent": 0,
+    "joint_fail": 0
+   }
+  },
+  "record": {
+   "size": 90,
+   "build": "gcc13@-Os",
+   "c_src": "src/app/0828/app_fn_082827a8.c",
+   "rs_src": "src/rust/checked_end_pointer__082827a8.rs",
+   "rs_symbol": "checked_end_pointer__082827a8"
+  },
+  "comparable_total": 20,
+  "verdict": "IDENTICAL",
+  "secs": 101.0
+ }
+]

@@ -1,0 +1,33 @@
+{
+ "tool": "oy_fndiff[proto]",
+ "worktree": "/home/hatch/workspace/airreps/pc-wt",
+ "results": [
+  {
+   "address": "0x081cc2ac",
+   "corpora": {
+    "a": {
+     "cases": 107,
+     "comparable": 105,
+     "divergent": 0,
+     "joint_fail": 1
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "record": {
+    "size": 144,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/081c/app_fn_081cc2ac.c",
+    "rs_src": "src/rust/fn_081cc2ac.rs",
+    "rs_symbol": "fn_081cc2ac"
+   },
+   "comparable_total": 235,
+   "verdict": "IDENTICAL",
+   "secs": 103.4
+  }
+ ]
+}
