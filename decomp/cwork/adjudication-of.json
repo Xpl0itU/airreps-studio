@@ -1,0 +1,422 @@
+{
+ "0x081cf064": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 35 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_081cf064.rs"
+ },
+ "0x081d7508": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 28 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/bitmask_gated_byte_stores.rs"
+ },
+ "0x081dbf6c": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 113 / b 130, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_081dbf6c.rs"
+ },
+ "0x081e4fa0": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 104 / b 130, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_081e4fa0.rs"
+ },
+ "0x081f41bc": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 97 / b 142, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/record_type_accept_check__081f41bc.rs"
+ },
+ "0x081f4838": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 104 / b 130, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/init_record_ffff_fields__081f4838.rs"
+ },
+ "0x081f8a20": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 37 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_081f8a20.rs"
+ },
+ "0x08222f38": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): register-indirect exit tail (bx ip) restored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 35 / b 57, 0 divergent, 0 joint_fail; fuzz 200 cases, 178 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_08222f38.rs"
+ },
+ "0x0822f010": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): RS-side only (C twin untouched): asm barrier defeats the LLVM if-converted predicated load that faulted on the runner unmapped-read path; compiled form now matches the C twin; all six NX F2 minimised cases pass both legs. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 55 / b 129, 0 divergent, 0 joint_fail; fuzz 200 cases, 198 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_0822f010.rs"
+ },
+ "0x08240a0c": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail restored; compiled-form veneer class: sibcall form replaced by the plain call form stock uses (asm barrier in C, black_box in Rust), no source-semantics change. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 35 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_08240a0c.rs"
+ },
+ "0x08245604": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 28 / b 61, 0 divergent, 0 joint_fail; fuzz 200 cases, 199 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_08245604.rs"
+ },
+ "0x08254a7c": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail restored; compiled-form veneer class: sibcall form replaced by the plain call form stock uses, no source-semantics change. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 103 / b 130, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_08254a7c.rs"
+ },
+ "0x082551bc": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 104 / b 130, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_082551bc.rs"
+ },
+ "0x0825b18a": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 35 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_0825b18a.rs"
+ },
+ "0x0825e02c": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 103 / b 130, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_0825e02c.rs"
+ },
+ "0x0825e8fc": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 88 / b 128, 0 divergent, 0 joint_fail; fuzz 200 cases, 196 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_0825e8fc.rs"
+ },
+ "0x0826378c": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 125 / b 130, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_0826378c.rs"
+ },
+ "0x08267e78": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): both NX F6 defects fixed: state-1 tail restored; ext_08267818 now takes 6 args so w8/w12 land at [sp]/[sp+4] where the callee va-walk reads them. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 114 / b 130, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_08267e78.rs"
+ },
+ "0x082821ec": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 35 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_082821ec.rs"
+ },
+ "0x0828662c": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 103 / b 130, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/pack_two_fields_word__0828662c.rs"
+ },
+ "0x0828d7dc": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 103 / b 129, 0 divergent, 0 joint_fail; fuzz 200 cases, 198 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/bt_a2dp_remove_a2dp_node__0828d7dc.rs"
+ },
+ "0x0828f5a4": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 28 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_0828f5a4.rs"
+ },
+ "0x0829d42c": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 45 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_0829d42c.rs"
+ },
+ "0x082ac034": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 4 / b 50, 0 divergent, 0 joint_fail; fuzz 200 cases, 59 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/append_three_trailer_bytes__082ac034.rs"
+ },
+ "0x082b08f8": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 28 / b 61, 0 divergent, 0 joint_fail; fuzz 200 cases, 198 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/append_bytes_and_forward_block__082b08f8.rs"
+ },
+ "0x082b09b8": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 28 / b 61, 0 divergent, 0 joint_fail; fuzz 200 cases, 197 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/append_byte_and_forward_block__082b09b8.rs"
+ },
+ "0x082b54c4": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 28 / b 61, 0 divergent, 0 joint_fail; fuzz 200 cases, 198 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_082b54c4.rs"
+ },
+ "0x082b8f64": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 21 / b 61, 0 divergent, 0 joint_fail; fuzz 200 cases, 198 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_082b8f64.rs"
+ },
+ "0x082b99c8": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 36 / b 73, 0 divergent, 0 joint_fail; fuzz 200 cases, 198 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_082b99c8.rs"
+ },
+ "0x082bb9d0": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 37 / b 80, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_082bb9d0.rs"
+ },
+ "0x082bd16c": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 36 / b 68, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_082bd16c.rs"
+ },
+ "0x082c0948": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): branch-sense inversion on both signed tests flipped back to stock sense in C + RS; directed proof 8/8 both legs post-fix (pre-fix twins joint-fail 6/8). NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 21 / b 73, 0 divergent, 0 joint_fail; fuzz 200 cases, 196 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/apply_base_record_bitmask__082c0948.rs"
+ },
+ "0x082cab84": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 29 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 198 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/append_two_trailer_bytes__082cab84.rs"
+ },
+ "0x082d4914": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 22 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 198 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_082d4914.rs"
+ },
+ "0x082d4994": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 22 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 196 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_082d4994.rs"
+ },
+ "0x082de19c": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): arg mis-track at the ext_08308BD0 call fixed in C + RS (arg1 = byte[blk2+3], arg2 = byte[blk2+4]). NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 38 / b 61, 0 divergent, 0 joint_fail; fuzz 200 cases, 198 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_082de19c.rs"
+ },
+ "0x082eb60e": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch D, branch oc-p1d, commit 0c7993e9e; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): masked exit tail to 0x082EB59E restored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 25 / b 38, 0 divergent, 0 joint_fail; fuzz 200 cases, 115 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_082eb60e.rs"
+ },
+ "0x082ec204": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch D, branch oc-p1d, commit 0c7993e9e; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): all exits now tail-call 0x082EB51C with per-path r4/r2 from disassembly. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 7 / b 15, 0 divergent, 0 joint_fail; fuzz 200 cases, 38 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_082ec204.rs"
+ },
+ "0x082f3108": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch D, branch oc-p1d, commit 0c7993e9e; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): the two missing GAINS+0x50 output writes restored (dest+0x10 SMLAW-accumulate / dest+0x14 SMULW-store per disassembly). NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 55 / b 128, 0 divergent, 0 joint_fail; fuzz 200 cases, 195 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fixedpoint_transform3__082f3108.rs"
+ },
+ "0x0833f324": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch D, branch oc-p1d, commit 0c7993e9e; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): in-range exit tail calls to 0x0833BC24 restored with per-path args; BASEPRI clear (msr basepri, 0) restored on both countdown-zero exits. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 66 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_0833f324.rs"
+ },
+ "0x0835be7c": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch D, branch oc-p1d, commit 0c7993e9e; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 35 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/init_fixed_struct.rs"
+ },
+ "0x08361df4": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch D, branch oc-p1d, commit 0c7993e9e; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): success exit now tail-calls 0x0835EE90; null path tail-calls the logger thunk 0x08366848 instead of returning its first argument. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 103 / b 130, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/append_byte_pair_at_offset__08361df4.rs"
+ },
+ "0x0836248c": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch D, branch oc-p1d, commit 0c7993e9e; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 28 / b 54, 0 divergent, 0 joint_fail; fuzz 200 cases, 176 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_0836248c.rs"
+ },
+ "0x083652c8": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch D, branch oc-p1d, commit 0c7993e9e; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED): entry guards un-inverted to stock sense and call arg restored to x (was x-y); directed guard-bit evidence both legs. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 35 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources.",
+  "source": "src/rust/fn_083652c8.rs"
+ },
+ "0x081d1738": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): dropped exit tail call to 0x081d1608 restored per a0 arm (the 0x18-byte matched-entry clear and return-a0 arms per disassembly). NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 31 / b 55, 0 divergent, 0 joint_fail; fuzz 200 cases, 181 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): corpus-a 12/43 cases skip in both legs identically: tail-arm cases whose stock leg faults inside 0x081d1608 under formed entry state.",
+  "source": "src/rust/return_first_arg__081d1738.rs"
+ },
+ "0x081e31bc": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 28 / b 3, 0 divergent, 0 joint_fail; fuzz 200 cases, 103 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): corpus-b comparable low (3/68; both legs skip identically on formed descriptor/veneer faults); validation protocol requires one discarded warm-up adjudication per fresh daemon process (cold first-touch artefact, CONFIRMED - see contested section); fuzz flaky=2 is the same artefact.",
+  "source": "src/rust/advance_wrapping_cursor.rs"
+ },
+ "0x081e4da8": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 82 / b 101, 0 divergent, 0 joint_fail; fuzz 200 cases, 148 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): corpus-a 24/106 cases skip in both legs identically: cases reaching the 0x08267e20 handler crash path under formed state (OC RESULTS-OC-P1A note 4 class).",
+  "source": "src/rust/fn_081e4da8.rs"
+ },
+ "0x081e61a8": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 102 / b 129, 0 divergent, 0 joint_fail; fuzz 200 cases, 198 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): corpus-a 3/105 and corpus-b 1/130 cases skip in both legs identically: 0x08267e20 handler crash-path class.",
+  "source": "src/rust/fn_081e61a8.rs"
+ },
+ "0x081f2e9c": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 104 / b 130, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): N1 leftover-arg: stock r2/r3 at the tail are formally post-bl residue of 0x081f4214; twins pass the pre-call values (0xB, first-read key). Equivalence rests on the callee preserving r2/r3, exercised on all 104+130 gate cases and 200 fuzz cases with 0 divergences.",
+  "source": "src/rust/fn_081f2e9c.rs"
+ },
+ "0x0820fc80": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): register-indirect exit tail (bx r3) restored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 12 / b 31, 0 divergent, 0 joint_fail; fuzz 200 cases, 60 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): low comparable: corpus-a 12/103, corpus-b 31/130, fuzz 60/200 - formed descriptor-pointer sparsity; skips identical in both legs (stock faults on descriptors not formed).",
+  "source": "src/rust/fn_0820fc80.rs"
+ },
+ "0x082131d4": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch A, branch oc-p1a, commit aaa2ddaa8; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): dropped exit tail restored, including the 0x18-byte matched-entry clear. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 113 / b 130, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): N1 leftover-arg: stock r3 at the tail is formally post-bl residue of 0x08309260; twins pass entry+0x18. Equivalence rests on the callee register behaviour, exercised on all 113+130 gate cases and 200 fuzz cases with 0 divergences.",
+  "source": "src/rust/table_find_word_entry__082131d4.rs"
+ },
+ "0x0826369c": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): dropped exit tail restored; twin also gained the flag-byte read at 0x142404AF that stock performs. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 123 / b 130, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): tail r3: stock carries the re-read flag byte (==1 on the tail path, ldrb at 0x082636d4 after the call); twin carries the pre-call leftover 0x14. Callee 0x08263658 never reads entry r3 (writes it first / returns without using it) - verified from callee disassembly; gate and fuzz observe no difference..",
+  "source": "src/rust/fn_0826369c.rs"
+ },
+ "0x0828b0ec": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): dropped exit tail restored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 10 / b 133, 0 divergent, 0 joint_fail; fuzz 200 cases, 198 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): both tails r3: stock carries the byte re-read at a0+0x58 (1..3 for 0x08285acc, >3 for 0x08285cd8; ldrb at 0x0828b102 after the log call); twins carry a0. Both callees write r3 before any read - verified from callee disassembly; gate and fuzz observe no difference. Coverage note: corpus a only 10/87 comparable (stock-leg skips, identical for both legs)..",
+  "source": "src/rust/fn_0828b0ec.rs"
+ },
+ "0x0828be94": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch B, branch oc-p1b, commit 0408de318; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): dropped exit tail call restored in the C twin as a call carrying the register state stock holds at the exit branch; Rust port mirrored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 103 / b 129, 0 divergent, 0 joint_fail; fuzz 200 cases, 198 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): fixed tail exact. Residue is outside the fixed tail: mid-body call 0x0828380c arg r3 - twin passes entry a3; stock last record-placed r3 value is a0 (entry mov r3,r0; r3 then callee-clobbered by the log call, byte-exact value indeterminate). Unobserved by gate and fuzz..",
+  "source": "src/rust/hfp_channel_clear__0828be94.rs"
+ },
+ "0x082cacec": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch C, branch oc-p1c, commit 016c32f38; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): 5th stack argument (= 1) now forwarded to 0x082D31C8 via the established 5-arg ext_ AAPCS pattern in C + RS (callee call-abstracted in both legs; no regression on 214 comparable cases). NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 79 / b 135, 0 divergent, 0 joint_fail; fuzz 200 cases, 198 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): 5th stack arg downstream store not gate-observable under call abstraction; value+callee read verified from disassembly.",
+  "source": "src/rust/state_byte_transition__082cacec.rs"
+ },
+ "0x082eb4f2": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch D, branch oc-p1d, commit 0c7993e9e; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): exit tail to 0x082EB490 restored on both paths. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 0 / b 24, 0 divergent, 0 joint_fail; fuzz 200 cases, 101 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): corpus-a formed states unobservable: stock-side fault in tail-executed 0x082EB490, candidate-independent (fault_probe-proven, NX2-D landed); both tail paths observed by passing legs (path A a1!=0: corpus b 24 comparable; path B a1==0: directed leg 12 comparable).",
+  "source": "src/rust/fn_082eb4f2.rs"
+ },
+ "0x08308ad0": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch D, branch oc-p1d, commit 0c7993e9e; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): mid-body copy call ext_08309de0(n+sz, n, sz, tgt) restored. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 37 / b 67, 0 divergent, 0 joint_fail; fuzz 200 cases, 197 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): r3 at the mid-body copy call: stock carries the realloc callee's leftover; the twins carry tgt (the record's own last placement). Gate-unobservable: gate IDENTICAL and fuzz 197 comparable / 0 divergent with the difference present.",
+  "source": "src/rust/grow_buffer__08308ad0.rs"
+ },
+ "0x0833fa28": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch D, branch oc-p1d, commit 0c7993e9e; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): both exits now tail-call 0x0833BCE4; s0 carried via a fifth float/f32 parameter (hard-float ABI). NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 35 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 200 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): post-call r1-r3 at the 0x0833BCE4 tail = record's last placements (1, 1, 0x14206DA0) where stock carries 0x0833F950 callee leftovers. Gate-unobservable: gate IDENTICAL and fuzz 200 comparable / 0 divergent with the difference present.",
+  "source": "src/rust/fn_0833fa28.rs"
+ },
+ "0x08357fac": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration of the Task OC fix (batch D, branch oc-p1d, commit 0c7993e9e; fixed sources live on that branch, not merged to main) as re-validated by Task NX-2 (RESULTS-NX2 \u00a78, verdict VALIDATED-WITH-NAMED-RESIDUE): exit tail to 0x08363D10 restored with the kept r5 value; arg4 = 0. NX-2 fixed-runner fn_diff corpora a+b IDENTICAL: comparable a 22 / b 62, 0 divergent, 0 joint_fail; fuzz 200 cases, 197 comparable, 0 divergences, 0 joint_fail. Pre-fix twin was convicted by Task NX (RESULTS-NX) and the pre-fix standing is superseded; this row describes the fixed sources. Named residue (NX-2): r2 at the 0x08363D10 tail = record's last placement (1) where stock carries the 0x08366168 log callee's leftover. Gate-unobservable: gate IDENTICAL and fuzz 197 comparable / 0 divergent with the difference present.",
+  "source": "src/rust/fn_08357fac.rs"
+ },
+ "0x082d4e24": {
+  "by": "Task OF",
+  "date": "2026-12-31",
+  "form": "C-semantic",
+  "proof": "PROMOTE C-semantic: standing restated under Task OF integration. The Task OC batch-C fix for this record (branch oc-p1c, commit 016c32f38) was convicted by Task NX-2 (RESULTS-NX2 \u00a74: on the a0=4 arm the twins computed code 4 iff a1 <= 2 where stock computes code 4 iff a1 in {1,2} (a1=0 diverges), and passed tail r2 = a1>>16 where stock passes entry a2). Task OE fixed exactly that arm (branch oe-fix, commit 2136c08d1: code = (a1 == 1 || a1 == 2) ? 4 : 6; tail passes plain a2), and RESULTS-OE-CHECK (branch oe-check) independently re-validated it: fixed-runner fn_diff corpora a+b IDENTICAL, comparable a 32 / b 57 (89 total), 0 divergent, 0 joint_fail; directed leg 17/17 pass in both legs on the fixed twins while the pre-fix twins fail 9 of 17 (8/17 pass); extended a0=4 x a1 boundary sweep 19/19 pass both legs. Verdict VALIDATED; the fixed sources live on branch oe-fix, not merged to main. This row describes the OE-fixed sources.",
+  "source": "src/rust/lookup_code__082d4e24.rs"
+ }
+}
