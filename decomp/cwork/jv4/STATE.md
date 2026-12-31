@@ -284,3 +284,29 @@ local --check, as JV3's was.)
   stands, artefact superseded by this segment. Record:
   RESULTS-RELOCATION-JV4-ADDENDUM.md, artefacts in
   decomp/cwork/jv4/reloc3d/.
+- P4 DONE 2026-12-31: artefact A packaged as
+  V310.1.865.10.CUSTOM.v7, sha256 ceb2786692f056df…,
+  1,621,504 B. Builder wired to final inputs under
+  decomp/tools/jv4/ (oa-rescue-jv4.json 54 rows +
+  recipes-final.json byte-identical copy); direct
+  build_segment reproduced segment 815cd3b5… before
+  packaging. v7 boot branch pinned (PC 0x4000920, +101
+  insns / −1 cycle, Phase 3d attribution in comment);
+  CHANGES Rust items rewritten with v7 numbers (170
+  placed, recipe effect over 169 measured placed).
+  Acceptance on shipped bytes, all legs run: presence
+  (packaged CM4 == 815cd3b5…), confinement (22,300 B /
+  0 outside), boot (builder audit + independent cli
+  trace, both 24,002,696 / 50,000,000 / 0x4000920,
+  fault cycle 6,938,003), bindiff vs stock .10 (NS
+  method, 0 unattributed; NVDM changed exactly
+  {3901,F202,F203,FC06}; ROFS sha f4cca883…, 34 files
+  = 26 ULTRA / 7 stock / 1 ours), install-over
+  stock→A and v5→A PASS (FC06 read-back = v7),
+  MagicPairing harness 93/93. Manifest merged to
+  publication form (S865 = v7; S705 v3 / S605 v2
+  entries + packages byte-untouched; both copies
+  identical). Record: RESULTS-PACKAGE-JV4.md, artefacts
+  in decomp/cwork/jv4/package/. GENERATION_TREES["865"]
+  pin to the candidate-landing commit follows in the
+  pin commit (named in the commit after it lands).
