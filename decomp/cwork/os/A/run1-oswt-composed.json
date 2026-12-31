@@ -1,0 +1,123 @@
+{
+ "label": "run1-oswt-composed",
+ "root": "/home/hatch/workspace/airreps/os-wt",
+ "daemon": "/home/hatch/workspace/airreps/nxoa-daemon-src/target-v2/release/ae2run",
+ "sample_size": 8,
+ "records": [
+  {
+   "address": "0x0828e88e",
+   "cls": "byte",
+   "py": [
+    "PASS",
+    "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   ],
+   "rs": [
+    "PASS",
+    "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   ],
+   "equal": true,
+   "error": null
+  },
+  {
+   "address": "0x082ba8f8",
+   "cls": "byte",
+   "py": [
+    "PASS",
+    "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   ],
+   "rs": [
+    "PASS",
+    "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); stack bytes also identical"
+   ],
+   "equal": true,
+   "error": null
+  },
+  {
+   "address": "0x081cb500",
+   "cls": "sem",
+   "py": [
+    "FAIL",
+    "case 1: r0 differs (orig r0=0x0600048B cand r0=0x0000007A)"
+   ],
+   "rs": [
+    "FAIL",
+    "case 1: r0 differs (orig r0=0x0600048B cand r0=0x0000007A)"
+   ],
+   "equal": true,
+   "error": null
+  },
+  {
+   "address": "0x081cba16",
+   "cls": "sem",
+   "py": [
+    "PASS",
+    "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   ],
+   "rs": [
+    "PASS",
+    "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   ],
+   "equal": true,
+   "error": null
+  },
+  {
+   "address": "0x081cb512",
+   "cls": "partial",
+   "py": [
+    "PASS",
+    "112 seeded input cases (16 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 112 case(s) (not gated, see model note)"
+   ],
+   "rs": [
+    "PASS",
+    "112 seeded input cases (16 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 112 case(s) (not gated, see model note)"
+   ],
+   "equal": true,
+   "error": null
+  },
+  {
+   "address": "0x081cbca4",
+   "cls": "partial",
+   "py": [
+    "PASS",
+    "43 seeded input cases (85 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 43 case(s) (not gated, see model note)"
+   ],
+   "rs": [
+    "PASS",
+    "43 seeded input cases (85 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 43 case(s) (not gated, see model note)"
+   ],
+   "equal": true,
+   "error": null
+  },
+  {
+   "address": "0x081cb26c",
+   "cls": "nocomp",
+   "py": [
+    "PASS",
+    "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   ],
+   "rs": [
+    "PASS",
+    "128 seeded input cases (0 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 128 case(s) (not gated, see model note)"
+   ],
+   "equal": true,
+   "error": null
+  },
+  {
+   "address": "0x081cb2d4",
+   "cls": "nocomp",
+   "py": [
+    "PASS",
+    "62 seeded input cases (66 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 62 case(s) (not gated, see model note)"
+   ],
+   "rs": [
+    "PASS",
+    "62 seeded input cases (66 skipped): registers + non-stack memory writes identical (callee-stub model); frame-private stack bytes differed in 62 case(s) (not gated, see model note)"
+   ],
+   "equal": true,
+   "error": null
+  }
+ ],
+ "agree": 8,
+ "disagree": 0,
+ "errors": 0
+}

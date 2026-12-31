@@ -1,0 +1,417 @@
+[
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081d47cc A-rdiff A-default",
+  "old": {
+   "py": "('fail', 'r0 differs')",
+   "rs": "('skip', 'fault: Invalid instruction (UC_ERR_INSN_INVALID)')",
+   "mark": "MISMATCH"
+  },
+  "new": null,
+  "class": "tail-class-expected",
+  "census": "tail_exits=1 affected=True"
+ },
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081d47cc A-rdiff B-fy-gi",
+  "old": {
+   "py": "('fail', 'r0 differs')",
+   "rs": "('skip', 'fault: Invalid instruction (UC_ERR_INSN_INVALID)')",
+   "mark": "MISMATCH"
+  },
+  "new": null,
+  "class": "tail-class-expected",
+  "census": "tail_exits=1 affected=True"
+ },
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081d47cc B-spdiff A-default",
+  "old": {
+   "py": "('fail', 'sp differs')",
+   "rs": "('skip', 'fault: Invalid instruction (UC_ERR_INSN_INVALID)')",
+   "mark": "MISMATCH"
+  },
+  "new": null,
+  "class": "tail-class-expected",
+  "census": "tail_exits=1 affected=True"
+ },
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081d47cc B-spdiff B-fy-gi",
+  "old": {
+   "py": "('fail', 'sp differs')",
+   "rs": "('skip', 'fault: Invalid instruction (UC_ERR_INSN_INVALID)')",
+   "mark": "MISMATCH"
+  },
+  "new": null,
+  "class": "tail-class-expected",
+  "census": "tail_exits=1 affected=True"
+ },
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081d47cc C-memdiff A-default",
+  "old": {
+   "py": "('fail', \"memory writes differ (['scratch'])\")",
+   "rs": "('skip', 'fault: Invalid instruction (UC_ERR_INSN_INVALID)')",
+   "mark": "MISMATCH"
+  },
+  "new": null,
+  "class": "tail-class-expected",
+  "census": "tail_exits=1 affected=True"
+ },
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081d47cc C-memdiff B-fy-gi",
+  "old": {
+   "py": "('fail', \"memory writes differ (['scratch'])\")",
+   "rs": "('skip', 'fault: Invalid instruction (UC_ERR_INSN_INVALID)')",
+   "mark": "MISMATCH"
+  },
+  "new": null,
+  "class": "tail-class-expected",
+  "census": "tail_exits=1 affected=True"
+ },
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081e1c54 A-rdiff A-default",
+  "old": {
+   "py": "('fail', 'r0 differs')",
+   "rs": "('skip', 'fault: Invalid instruction (UC_ERR_INSN_INVALID)')",
+   "mark": "MISMATCH"
+  },
+  "new": null,
+  "class": "tail-class-expected",
+  "census": "tail_exits=1 affected=False"
+ },
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081e1c54 A-rdiff B-fy-gi",
+  "old": {
+   "py": "('fail', 'r0 differs')",
+   "rs": "('skip', 'fault: Invalid instruction (UC_ERR_INSN_INVALID)')",
+   "mark": "MISMATCH"
+  },
+  "new": null,
+  "class": "tail-class-expected",
+  "census": "tail_exits=1 affected=False"
+ },
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081e1c54 B-spdiff A-default",
+  "old": {
+   "py": "('fail', 'sp differs')",
+   "rs": "('skip', 'fault: Invalid instruction (UC_ERR_INSN_INVALID)')",
+   "mark": "MISMATCH"
+  },
+  "new": null,
+  "class": "tail-class-expected",
+  "census": "tail_exits=1 affected=False"
+ },
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081e1c54 B-spdiff B-fy-gi",
+  "old": {
+   "py": "('fail', 'sp differs')",
+   "rs": "('skip', 'fault: Invalid instruction (UC_ERR_INSN_INVALID)')",
+   "mark": "MISMATCH"
+  },
+  "new": null,
+  "class": "tail-class-expected",
+  "census": "tail_exits=1 affected=False"
+ },
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081e1c54 C-memdiff A-default",
+  "old": {
+   "py": "('fail', \"memory writes differ (['scratch'])\")",
+   "rs": "('skip', 'fault: Invalid instruction (UC_ERR_INSN_INVALID)')",
+   "mark": "MISMATCH"
+  },
+  "new": null,
+  "class": "tail-class-expected",
+  "census": "tail_exits=1 affected=False"
+ },
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081e1c54 C-memdiff B-fy-gi",
+  "old": {
+   "py": "('fail', \"memory writes differ (['scratch'])\")",
+   "rs": "('skip', 'fault: Invalid instruction (UC_ERR_INSN_INVALID)')",
+   "mark": "MISMATCH"
+  },
+  "new": null,
+  "class": "tail-class-expected",
+  "census": "tail_exits=1 affected=False"
+ },
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081e54ec B-spdiff A-default",
+  "old": {
+   "py": "('fail', 'sp differs')",
+   "rs": "('fail', 'r0 differs')",
+   "mark": "MISMATCH"
+  },
+  "new": {
+   "py": "('fail', 'sp differs')",
+   "rs": "('fail', 'sp differs')",
+   "mark": "MATCH"
+  },
+  "class": "tail-class-expected",
+  "census": "tail_exits=2 affected=True"
+ },
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081e54ec B-spdiff B-fy-gi",
+  "old": {
+   "py": "('fail', 'sp differs')",
+   "rs": "('fail', 'r0 differs')",
+   "mark": "MISMATCH"
+  },
+  "new": {
+   "py": "('fail', 'sp differs')",
+   "rs": "('fail', 'sp differs')",
+   "mark": "MATCH"
+  },
+  "class": "tail-class-expected",
+  "census": "tail_exits=2 affected=True"
+ },
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081e54ec C-memdiff A-default",
+  "old": {
+   "py": "('fail', \"memory writes differ (['scratch', 'win_04000000'])\")",
+   "rs": "('fail', 'r0 differs')",
+   "mark": "MISMATCH"
+  },
+  "new": {
+   "py": "('fail', \"memory writes differ (['scratch', 'win_04000000'])\")",
+   "rs": "('fail', \"memory writes differ (['scratch', 'win_04000000'])\")",
+   "mark": "MATCH"
+  },
+  "class": "tail-class-expected",
+  "census": "tail_exits=2 affected=True"
+ },
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081e54ec C-memdiff B-fy-gi",
+  "old": {
+   "py": "('fail', \"memory writes differ (['scratch', 'win_04000000'])\")",
+   "rs": "('fail', 'r0 differs')",
+   "mark": "MISMATCH"
+  },
+  "new": {
+   "py": "('fail', \"memory writes differ (['scratch', 'win_04000000'])\")",
+   "rs": "('fail', \"memory writes differ (['scratch', 'win_04000000'])\")",
+   "mark": "MATCH"
+  },
+  "class": "tail-class-expected",
+  "census": "tail_exits=2 affected=True"
+ },
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081ea41c A-rdiff A-default",
+  "old": null,
+  "new": {
+   "py": "('fail', 'r0 differs')",
+   "rs": "('fail', 'r0 differs')",
+   "mark": "MATCH"
+  },
+  "class": "composition-backfill (record itself tail-free; entered the 6-record sample only because tail records dropped out)",
+  "census": "tail_exits=0 affected=False"
+ },
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081ea41c A-rdiff B-fy-gi",
+  "old": null,
+  "new": {
+   "py": "('fail', 'r0 differs')",
+   "rs": "('fail', 'r0 differs')",
+   "mark": "MATCH"
+  },
+  "class": "composition-backfill (record itself tail-free; entered the 6-record sample only because tail records dropped out)",
+  "census": "tail_exits=0 affected=False"
+ },
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081ea41c B-spdiff A-default",
+  "old": null,
+  "new": {
+   "py": "('fail', 'sp differs')",
+   "rs": "('fail', 'sp differs')",
+   "mark": "MATCH"
+  },
+  "class": "composition-backfill (record itself tail-free; entered the 6-record sample only because tail records dropped out)",
+  "census": "tail_exits=0 affected=False"
+ },
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081ea41c B-spdiff B-fy-gi",
+  "old": null,
+  "new": {
+   "py": "('fail', 'sp differs')",
+   "rs": "('fail', 'sp differs')",
+   "mark": "MATCH"
+  },
+  "class": "composition-backfill (record itself tail-free; entered the 6-record sample only because tail records dropped out)",
+  "census": "tail_exits=0 affected=False"
+ },
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081ea41c C-memdiff A-default",
+  "old": null,
+  "new": {
+   "py": "('fail', \"memory writes differ (['scratch'])\")",
+   "rs": "('fail', \"memory writes differ (['scratch'])\")",
+   "mark": "MATCH"
+  },
+  "class": "composition-backfill (record itself tail-free; entered the 6-record sample only because tail records dropped out)",
+  "census": "tail_exits=0 affected=False"
+ },
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081ea41c C-memdiff B-fy-gi",
+  "old": null,
+  "new": {
+   "py": "('fail', \"memory writes differ (['scratch'])\")",
+   "rs": "('fail', \"memory writes differ (['scratch'])\")",
+   "mark": "MATCH"
+  },
+  "class": "composition-backfill (record itself tail-free; entered the 6-record sample only because tail records dropped out)",
+  "census": "tail_exits=0 affected=False"
+ },
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081eb1b8 A-rdiff A-default",
+  "old": null,
+  "new": {
+   "py": "('fail', 'r0 differs')",
+   "rs": "('fail', 'r0 differs')",
+   "mark": "MATCH"
+  },
+  "class": "composition-backfill (record itself tail-free; entered the 6-record sample only because tail records dropped out)",
+  "census": "tail_exits=0 affected=False"
+ },
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081eb1b8 A-rdiff B-fy-gi",
+  "old": null,
+  "new": {
+   "py": "('fail', 'r0 differs')",
+   "rs": "('fail', 'r0 differs')",
+   "mark": "MATCH"
+  },
+  "class": "composition-backfill (record itself tail-free; entered the 6-record sample only because tail records dropped out)",
+  "census": "tail_exits=0 affected=False"
+ },
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081eb1b8 B-spdiff A-default",
+  "old": null,
+  "new": {
+   "py": "('fail', 'sp differs')",
+   "rs": "('fail', 'sp differs')",
+   "mark": "MATCH"
+  },
+  "class": "composition-backfill (record itself tail-free; entered the 6-record sample only because tail records dropped out)",
+  "census": "tail_exits=0 affected=False"
+ },
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081eb1b8 B-spdiff B-fy-gi",
+  "old": null,
+  "new": {
+   "py": "('fail', 'sp differs')",
+   "rs": "('fail', 'sp differs')",
+   "mark": "MATCH"
+  },
+  "class": "composition-backfill (record itself tail-free; entered the 6-record sample only because tail records dropped out)",
+  "census": "tail_exits=0 affected=False"
+ },
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081eb1b8 C-memdiff A-default",
+  "old": null,
+  "new": {
+   "py": "('fail', \"memory writes differ (['scratch'])\")",
+   "rs": "('fail', \"memory writes differ (['scratch'])\")",
+   "mark": "MATCH"
+  },
+  "class": "composition-backfill (record itself tail-free; entered the 6-record sample only because tail records dropped out)",
+  "census": "tail_exits=0 affected=False"
+ },
+ {
+  "consumer": "formed_failprobe",
+  "key": "0x081eb1b8 C-memdiff B-fy-gi",
+  "old": null,
+  "new": {
+   "py": "('fail', \"memory writes differ (['scratch'])\")",
+   "rs": "('fail', \"memory writes differ (['scratch'])\")",
+   "mark": "MATCH"
+  },
+  "class": "composition-backfill (record itself tail-free; entered the 6-record sample only because tail records dropped out)",
+  "census": "tail_exits=0 affected=False"
+ },
+ {
+  "consumer": "formed_parity (time-boxed prefix)",
+  "key": "0x081d47cc",
+  "old": {
+   "comparisons": 206,
+   "mismatches": 40,
+   "by_status": {
+    "pass": 206
+   }
+  },
+  "new": {
+   "comparisons": 206,
+   "mismatches": 175,
+   "by_status": {
+    "skip": 200,
+    "pass": 4,
+    "fail": 2
+   }
+  },
+  "class": "tail-class-expected",
+  "census": "tail_exits=1 affected=True"
+ },
+ {
+  "consumer": "formed_parity (time-boxed prefix)",
+  "key": "0x081e1c54",
+  "old": {
+   "comparisons": 320,
+   "mismatches": 69,
+   "by_status": {
+    "nonreturn": 320
+   }
+  },
+  "new": {
+   "comparisons": 320,
+   "mismatches": 280,
+   "by_status": {
+    "skip": 310,
+    "nonreturn": 10
+   }
+  },
+  "class": "tail-class-expected",
+  "census": "tail_exits=1 affected=False"
+ },
+ {
+  "consumer": "formed_parity (time-boxed prefix)",
+  "key": "0x081e54ec",
+  "old": {
+   "comparisons": 70,
+   "mismatches": 70,
+   "by_status": {
+    "pass": 70
+   }
+  },
+  "new": {
+   "comparisons": 70,
+   "mismatches": 0,
+   "by_status": {
+    "fail": 70
+   }
+  },
+  "class": "tail-class-expected",
+  "census": "tail_exits=2 affected=True"
+ }
+]

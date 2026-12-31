@@ -1,0 +1,32 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x0820fc80",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 12,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 31,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "record": {
+    "size": 66,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0820fc80.c",
+    "rs_src": "src/rust/fn_0820fc80.rs",
+    "rs_symbol": "fn_0820fc80"
+   },
+   "comparable_total": 43,
+   "verdict": "IDENTICAL",
+   "secs": 107.9
+  }
+ ]
+}

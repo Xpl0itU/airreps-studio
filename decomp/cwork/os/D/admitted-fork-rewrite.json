@@ -1,0 +1,118 @@
+{
+ "entries": [
+  {
+   "md5": "d015dc6e1062168e7737ec9cae1b33eb",
+   "hostsig": "c9b9d56074ffdc1d",
+   "variant": "v2",
+   "at": "2026-12-25T15:36:18+0000"
+  },
+  {
+   "md5": "c3f1f8639d8f1547b05395fc48dbeba2",
+   "hostsig": "ce3fd0536697590d",
+   "variant": "native",
+   "at": "2026-12-25T16:15:56+0000"
+  },
+  {
+   "md5": "6d0a9e6d7e2109e363d725e344322559",
+   "hostsig": "ce3fd0536697590d",
+   "variant": "native",
+   "at": "2026-12-25T18:46:41+0000"
+  },
+  {
+   "md5": "75158b59877916d6dc357aa3d1a35349",
+   "hostsig": "ce3fd0536697590d",
+   "variant": "v2",
+   "at": "2026-12-25T19:43:54+0000"
+  },
+  {
+   "md5": "a0d463a596128109c371020bdde6d0f8",
+   "hostsig": "ce3fd0536697590d",
+   "variant": "native",
+   "at": "2026-12-25T19:57:07+0000"
+  },
+  {
+   "md5": "c15ef8849c04011ce4add38b9288fe87",
+   "hostsig": "45258db9ba7a15ef",
+   "variant": "v2",
+   "at": "2026-12-26T02:40:48+0000"
+  },
+  {
+   "md5": "26985db70490e6bc7097d4425b8850ac",
+   "hostsig": "ce3fd0536697590d",
+   "variant": "native",
+   "at": "2026-12-26T13:49:37+0000"
+  },
+  {
+   "md5": "4d540800c2a444c19228f54456305d0a",
+   "hostsig": "ce3fd0536697590d",
+   "variant": "native",
+   "at": "2026-12-26T15:10:45+0000"
+  },
+  {
+   "md5": "f5b1a1fff27ffa0687097121cde56c98",
+   "hostsig": "ce3fd0536697590d",
+   "variant": "native",
+   "at": "2026-12-26T15:52:16+0000"
+  },
+  {
+   "md5": "d7fd53901a55983023edd482287e3743",
+   "hostsig": "ce3fd0536697590d",
+   "variant": "native",
+   "at": "2026-12-26T16:02:51+0000"
+  },
+  {
+   "md5": "ac9ede75e4e0c828f13ee1fea5502ebf",
+   "hostsig": "ce3fd0536697590d",
+   "variant": "native",
+   "at": "2026-12-26T17:15:56+0000"
+  },
+  {
+   "md5": "4002fa613bef1db9cf2f463f53f167c1",
+   "hostsig": "ce3fd0536697590d",
+   "variant": "native",
+   "at": "2026-12-26T17:30:26+0000"
+  },
+  {
+   "md5": "7eecffa41e5389b740e3749682800ea5",
+   "hostsig": "ce3fd0536697590d",
+   "variant": "native",
+   "at": "2026-12-26T17:44:31+0000"
+  },
+  {
+   "md5": "173bb42c51d4b1cf0374df9f4251e7a4",
+   "hostsig": "c9b9d56074ffdc1d",
+   "variant": "v2",
+   "at": "2026-12-26T22:01:42+0000"
+  },
+  {
+   "md5": "f6f0b9fe7bd34d25811816c6ac137eef",
+   "hostsig": "c9b9d56074ffdc1d",
+   "variant": "native",
+   "at": "2026-12-27T01:54:53+0000"
+  },
+  {
+   "md5": "4066b9563117ed69be0962a789e97de6",
+   "hostsig": "45258db9ba7a15ef",
+   "variant": "v2",
+   "at": "2026-12-27T02:12:09+0000"
+  },
+  {
+   "md5": "84481385bed71fe41a947919e8447c1a",
+   "hostsig": "ce3fd0536697590d",
+   "variant": "native",
+   "at": "2026-12-27T12:37:42+0000"
+  },
+  {
+   "md5": "988af3544921611b5c2f1c3a3f1d69c3",
+   "hostsig": "ce3fd0536697590d",
+   "variant": "native",
+   "at": "2026-12-27T15:49:57+0000"
+  },
+  {
+   "md5": "7190f58f1375e406b00c16068eb6228b",
+   "hostsig": "c9b9d56074ffdc1d",
+   "variant": "v2",
+   "at": "2026-12-29T00:51:34+0000"
+  }
+ ]
+}

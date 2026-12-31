@@ -1,0 +1,62 @@
+[
+ {
+  "addr": "0x081cfc1c",
+  "src": "adjudication-gi.json",
+  "cases": 79,
+  "mismatches": 0,
+  "comparisons": 158,
+  "by_status": {
+   "pass": 158
+  },
+  "py_s": 119.72,
+  "rs_s": 13.41
+ },
+ {
+  "addr": "0x081d47cc",
+  "src": "adjudication-gi.json",
+  "cases": 103,
+  "mismatches": 40,
+  "comparisons": 206,
+  "by_status": {
+   "pass": 206
+  },
+  "py_s": 154.22,
+  "rs_s": 21.55
+ },
+ {
+  "addr": "0x081dbf6c",
+  "src": "adjudication-gi.json",
+  "cases": 103,
+  "mismatches": 0,
+  "comparisons": 412,
+  "by_status": {
+   "nonreturn": 412
+  },
+  "py_s": 340.57,
+  "rs_s": 52.32
+ },
+ {
+  "addr": "0x081e1c54",
+  "src": "adjudication-gi.json",
+  "cases": 80,
+  "mismatches": 69,
+  "comparisons": 320,
+  "by_status": {
+   "nonreturn": 320
+  },
+  "py_s": 236.21,
+  "rs_s": 44.22
+ },
+ {
+  "addr": "0x081e54ec",
+  "src": "adjudication-gi.json",
+  "cases": 35,
+  "mismatches": 70,
+  "comparisons": 70,
+  "by_status": {
+   "pass": 70
+  },
+  "py_s": 34.68,
+  "rs_s": 5.25
+ }
+]

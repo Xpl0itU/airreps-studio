@@ -1,0 +1,690 @@
+{
+ "0x081cc2ac": {
+  "rs": {
+   "verdict": "UNTESTABLE",
+   "corpora": {
+    "a": {
+     "cases": 206,
+     "comparable": 0,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 0,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "comparable_total": 0,
+   "secs": 68.0,
+   "untestable_reason": "no comparable case in any corpus"
+  },
+  "py": {
+   "verdict": "UNTESTABLE",
+   "corpora": {
+    "a": {
+     "cases": 206,
+     "comparable": 0,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 0,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "comparable_total": 0,
+   "secs": 171.3,
+   "untestable_reason": "no comparable case in any corpus"
+  },
+  "agree": true
+ },
+ "0x081cf064": {
+  "rs": {
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 35
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 62
+    }
+   },
+   "comparable_total": 97,
+   "secs": 23.7,
+   "untestable_reason": null
+  },
+  "py": {
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 35
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 62
+    }
+   },
+   "comparable_total": 97,
+   "secs": 117.5,
+   "untestable_reason": null
+  },
+  "agree": true
+ },
+ "0x081d9e5c": {
+  "rs": {
+   "verdict": "UNTESTABLE",
+   "corpora": {
+    "a": {
+     "cases": 206,
+     "comparable": 0,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 0,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "comparable_total": 0,
+   "secs": 97.5,
+   "untestable_reason": "no comparable case in any corpus"
+  },
+  "py": {
+   "verdict": "UNTESTABLE",
+   "corpora": {
+    "a": {
+     "cases": 206,
+     "comparable": 0,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 0,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "comparable_total": 0,
+   "secs": 754.3,
+   "untestable_reason": "no comparable case in any corpus"
+  },
+  "agree": true
+ },
+ "0x0820fc80": {
+  "rs": {
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 12,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 31,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "comparable_total": 43,
+   "secs": 39.4,
+   "untestable_reason": null
+  },
+  "py": {
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 12,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 31,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "comparable_total": 43,
+   "secs": 107.9,
+   "untestable_reason": null
+  },
+  "agree": true
+ },
+ "0x081cb500": {
+  "rs": {
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 28
+    },
+    "b": {
+     "cases": 68,
+     "comparable": 67,
+     "divergent": 0,
+     "joint_fail": 67
+    }
+   },
+   "comparable_total": 95,
+   "secs": 15.5,
+   "untestable_reason": null
+  },
+  "py": {
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 28
+    },
+    "b": {
+     "cases": 68,
+     "comparable": 67,
+     "divergent": 0,
+     "joint_fail": 67
+    }
+   },
+   "comparable_total": 95,
+   "secs": 76.2,
+   "untestable_reason": null
+  },
+  "agree": true
+ },
+ "0x081cd36a": {
+  "rs": {
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 35
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 62
+    }
+   },
+   "comparable_total": 97,
+   "secs": 25.7,
+   "untestable_reason": null
+  },
+  "py": {
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 35
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 62
+    }
+   },
+   "comparable_total": 97,
+   "secs": 162.3,
+   "untestable_reason": null
+  },
+  "agree": true
+ },
+ "0x081ce434": {
+  "rs": {
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 2
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 3
+    }
+   },
+   "comparable_total": 97,
+   "secs": 36.1,
+   "untestable_reason": null
+  },
+  "py": {
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 2
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 3
+    }
+   },
+   "comparable_total": 97,
+   "secs": 189.6,
+   "untestable_reason": null
+  },
+  "agree": true
+ },
+ "0x081cee80": {
+  "rs": {
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 1,
+     "divergent": 0,
+     "joint_fail": 1
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 2,
+     "divergent": 0,
+     "joint_fail": 2
+    }
+   },
+   "comparable_total": 3,
+   "secs": 38.6,
+   "untestable_reason": null
+  },
+  "py": {
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 1,
+     "divergent": 0,
+     "joint_fail": 1
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 2,
+     "divergent": 0,
+     "joint_fail": 2
+    }
+   },
+   "comparable_total": 3,
+   "secs": 752.1,
+   "untestable_reason": null
+  },
+  "agree": true
+ },
+ "0x081caa10": {
+  "rs": {
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "comparable_total": 97,
+   "secs": 75.7,
+   "untestable_reason": null
+  },
+  "py": {
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "comparable_total": 97,
+   "secs": 275.8,
+   "untestable_reason": null
+  },
+  "agree": true
+ },
+ "0x081caa38": {
+  "rs": {
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "comparable_total": 97,
+   "secs": 55.6,
+   "untestable_reason": null
+  },
+  "py": {
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "comparable_total": 97,
+   "secs": 242.8,
+   "untestable_reason": null
+  },
+  "agree": true
+ },
+ "0x081cae68": {
+  "rs": {
+   "verdict": "DIVERGENT",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 34,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 61,
+     "joint_fail": 0
+    }
+   },
+   "comparable_total": 97,
+   "secs": 30.9,
+   "untestable_reason": null
+  },
+  "py": {
+   "verdict": "DIVERGENT",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 34,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 61,
+     "joint_fail": 0
+    }
+   },
+   "comparable_total": 97,
+   "secs": 188.2,
+   "untestable_reason": null
+  },
+  "agree": true
+ },
+ "0x081cb170": {
+  "rs": {
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 21,
+     "comparable": 21,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 68,
+     "comparable": 66,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "comparable_total": 87,
+   "secs": 29.4,
+   "untestable_reason": null
+  },
+  "py": {
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 21,
+     "comparable": 21,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 68,
+     "comparable": 66,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "comparable_total": 87,
+   "secs": 353.2,
+   "untestable_reason": null
+  },
+  "agree": true
+ },
+ "0x081cbe10": {
+  "rs": {
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "comparable_total": 233,
+   "secs": 61.1,
+   "untestable_reason": null
+  },
+  "py": {
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "comparable_total": 233,
+   "secs": 393.7,
+   "untestable_reason": null
+  },
+  "agree": true
+ },
+ "0x081cc058": {
+  "rs": {
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "comparable_total": 90,
+   "secs": 22.7,
+   "untestable_reason": null
+  },
+  "py": {
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "comparable_total": 90,
+   "secs": 178.9,
+   "untestable_reason": null
+  },
+  "agree": true
+ },
+ "0x081cc1a4": {
+  "rs": {
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "comparable_total": 90,
+   "secs": 39.2,
+   "untestable_reason": null
+  },
+  "py": {
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "comparable_total": 90,
+   "secs": 234.4,
+   "untestable_reason": null
+  },
+  "agree": true
+ },
+ "0x081cc354": {
+  "rs": {
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "comparable_total": 90,
+   "secs": 39.1,
+   "untestable_reason": null
+  },
+  "py": {
+   "verdict": "IDENTICAL",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "comparable_total": 90,
+   "secs": 167.1,
+   "untestable_reason": null
+  },
+  "agree": true
+ }
+}

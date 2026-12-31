@@ -1,0 +1,32 @@
+{
+ "tool": "fn_diff_test",
+ "results": [
+  {
+   "address": "0x081cf78c",
+   "corpora": {
+    "a": {
+     "cases": 29,
+     "comparable": 29,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 64,
+     "comparable": 64,
+     "divergent": 0,
+     "joint_fail": 0
+    }
+   },
+   "record": {
+    "size": 68,
+    "build": "gcc13@-Oz",
+    "c_src": "cwork/lz/csrc/app_fn_081cf78c.c",
+    "rs_src": "src/rust/init_struct_fields.rs",
+    "rs_symbol": "init_struct_fields"
+   },
+   "comparable_total": 93,
+   "verdict": "IDENTICAL",
+   "secs": 71.9
+  }
+ ]
+}

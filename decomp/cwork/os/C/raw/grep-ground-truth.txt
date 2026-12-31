@@ -1,0 +1,57 @@
+/home/hatch/workspace/airreps/os-wt/decomp/tools/gl/ae2run_probe.py:29:AE2RUN_GROUND_TRUTH=1, in which mode the Python probe_fn
+/home/hatch/workspace/airreps/os-wt/decomp/tools/gl/ae2run_probe.py:131:    if os.environ.get("AE2RUN_GROUND_TRUTH") != "1":
+/home/hatch/workspace/airreps/os-wt/decomp/tools/gl/ae2run_probe.py:140:            "AE2RUN_GROUND_TRUTH=1.")
+/home/hatch/workspace/airreps/os-wt/decomp/tools/gl/gn_e2e.py:37:_os.environ.setdefault("AE2RUN_GROUND_TRUTH", "1")
+/home/hatch/workspace/airreps/os-wt/decomp/tools/gl/gv_admit.py:28:os.environ["AE2RUN_GROUND_TRUTH"] = "1"
+/home/hatch/workspace/airreps/os-wt/decomp/tools/gl/mutation_battery.py:48:_os.environ.setdefault("AE2RUN_GROUND_TRUTH", "1")
+/home/hatch/workspace/airreps/os-wt/decomp/tools/gm/cover_groundtruth.py:40:_os.environ.setdefault("AE2RUN_GROUND_TRUTH", "1")
+/home/hatch/workspace/airreps/os-wt/decomp/tools/gm/cover_parity.py:45:_os.environ.setdefault("AE2RUN_GROUND_TRUTH", "1")
+/home/hatch/workspace/airreps/os-wt/decomp/tools/gm/formed_failprobe.py:49:_os.environ.setdefault("AE2RUN_GROUND_TRUTH", "1")
+/home/hatch/workspace/airreps/os-wt/decomp/tools/gm/formed_parity.py:49:_os.environ.setdefault("AE2RUN_GROUND_TRUTH", "1")
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/fq_steer.py:31:(AE2RUN_CHAIN=0 with AE2RUN_GROUND_TRUTH=1).
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/fq_steer.py:79:            "AE2RUN_GROUND_TRUTH=1.")
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/ft_formed.py:1708:    # declares ground-truth mode (AE2RUN_GROUND_TRUTH=1).
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/ft_formed.py:1711:            _os.environ.get("AE2RUN_GROUND_TRUTH") != "1":
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/ft_formed.py:1719:            "AE2RUN_GROUND_TRUTH=1.")
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/gw_fail_dive.py:17:os.environ["AE2RUN_GROUND_TRUTH"] = "1"
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/gw_m1_check.py:199:            os.environ["AE2RUN_GROUND_TRUTH"] = "1"
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/gw_run.py:70:    env["AE2RUN_GROUND_TRUTH"] = "1"
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/gx_dive.py:4:gate harness: AE2RUN_GROUND_TRUTH=1; Python here is the
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/gx_dive.py:18:os.environ["AE2RUN_GROUND_TRUTH"] = "1"
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/he_convict.py:4:Self-declaring gate harness (AE2RUN_GROUND_TRUTH=1):
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/he_convict.py:40:os.environ["AE2RUN_GROUND_TRUTH"] = "1"
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/he_trace.py:6:Self-declaring gate harness (AE2RUN_GROUND_TRUTH=1):
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/he_trace.py:43:os.environ["AE2RUN_GROUND_TRUTH"] = "1"
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/hg_caseflip.py:18:os.environ["AE2RUN_GROUND_TRUTH"] = "1"
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/hg_debug.py:19:os.environ["AE2RUN_GROUND_TRUTH"] = "1"
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/hg_repro.py:5:harness: AE2RUN_GROUND_TRUTH=1 — the Python runs are
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/hg_repro.py:24:os.environ["AE2RUN_GROUND_TRUTH"] = "1"
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/hg_repro2.py:21:os.environ["AE2RUN_GROUND_TRUTH"] = "1"
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/hg_repro3.py:23:os.environ["AE2RUN_GROUND_TRUTH"] = "1"
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/hg_repro4.py:19:os.environ["AE2RUN_GROUND_TRUTH"] = "1"
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/hl_dbg3.py:3:os.environ["AE2RUN_CHAIN"]="0"; os.environ["AE2RUN_GROUND_TRUTH"]="1"
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/hl_dbg4.py:3:os.environ["AE2RUN_CHAIN"]="0"; os.environ["AE2RUN_GROUND_TRUTH"]="1"
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/hl_dbg5.py:3:os.environ["AE2RUN_CHAIN"]="0"; os.environ["AE2RUN_GROUND_TRUTH"]="1"
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/hl_dbg6.py:7:print("env CHAIN:", os.environ.get("AE2RUN_CHAIN"), "GT:", os.environ.get("AE2RUN_GROUND_TRUTH"))
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/hl_dbg8.py:3:os.environ["AE2RUN_CHAIN"]="0"; os.environ["AE2RUN_GROUND_TRUTH"]="1"
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/hl_exp1.py:5:Self-declaring gate harness (AE2RUN_GROUND_TRUTH=1):
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/hl_exp1.py:28:os.environ["AE2RUN_GROUND_TRUTH"] = "1"
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/hl_exp2.py:33:    os.environ["AE2RUN_GROUND_TRUTH"] = "1"
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/hl_exp2b.py:30:os.environ["AE2RUN_GROUND_TRUTH"] = "1"
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/hl_exp2c.py:22:os.environ["AE2RUN_GROUND_TRUTH"] = "1"
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/hl_exp2d.py:15:os.environ["AE2RUN_GROUND_TRUTH"] = "1"
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/hl_exp2e.py:15:os.environ["AE2RUN_GROUND_TRUTH"] = "1"
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/hl_exp3.py:5:Self-declaring gate harness (AE2RUN_GROUND_TRUTH=1):
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/hl_exp3.py:28:os.environ["AE2RUN_GROUND_TRUTH"] = "1"
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/ht_trace.py:7:Self-declaring gate harness (AE2RUN_GROUND_TRUTH=1):
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/ht_trace.py:31:os.environ["AE2RUN_GROUND_TRUTH"] = "1"
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/hx_trace.py:14:Self-declaring gate harness (AE2RUN_GROUND_TRUTH=1):
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/hx_trace.py:28:os.environ["AE2RUN_GROUND_TRUTH"] = "1"
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/test_jr.py:228:                  env_extra={"AE2RUN_GROUND_TRUTH": "1"})
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/test_jr.py:277:        "AE2RUN_CHAIN": "0", "AE2RUN_GROUND_TRUTH": "1"})
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/test_jr.py:336:                             "AE2RUN_GROUND_TRUTH": "1"})
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/verify_band.py:63:# declares ground-truth mode (AE2RUN_GROUND_TRUTH=1),
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/verify_band.py:70:        if _os.environ.get("AE2RUN_GROUND_TRUTH") == "1":
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/verify_band.py:79:            "AE2RUN_GROUND_TRUTH=1.")
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/verify_band.py:402:    # (AE2RUN_CHAIN=0 with AE2RUN_GROUND_TRUTH=1), where
+/home/hatch/workspace/airreps/os-wt/decomp/cwork/tools/verify_band.py:413:            "AE2RUN_GROUND_TRUTH=1.")
