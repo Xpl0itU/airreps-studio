@@ -10,9 +10,12 @@ Source dossier: branch `pf-apple2` tip `333d93e9d`, `decomp/cwork/pf/` (RESULTS-
 
 ## Status
 - [x] Seeding + dossier read (RESULTS-PF §§PF-1/PF-3, SPEC-case-system §1, SPEC-im4m §§1–6, SPEC-bud-case-pair §§1–2).
-- [x] PF-1 worker running (pg-wt / pg-tranche; shard RESULTS-PG-PF1.md).
-- [x] PF-3 worker running (pg3-wt / pg-pf3; shard RESULTS-PG-PF3.md).
-- [ ] Integration: merge pg-pf3 → pg-tranche; RESULTS-PG.md; push; verify by content.
+- [x] PF-1 worker complete — minimized blocker (token bit grammar); tool + 10/10 DGST verification landed. RESULTS-PG-PF1.md.
+- [x] PF-3 worker complete — preflight landed on pg-pf3. RESULTS-PG-PF3.md.
+- [x] Integration: pg-pf3 merged into pg-tranche (70a3d6a8e); RESULTS-PG.md written; coordinator reproductions done (ctab-tool verify 10/10, hashlib digest table identical, post-merge flashGates suite 20/20); pushed and verified by content read-back from origin.
+
+## Outcome
+- PF-3 DONE. PF-1 closed with minimized blocker (§3 of RESULTS-PG-PF1.md); open items in RESULTS-PG.md §3.
 
 ## Key ground (do not re-derive)
 - CTAB = FTAB-format bundle under substring-dedup packing; segment map recovered (SPEC-case-system §1.4); codecs ruled out: LZVN/LZ4/zstd/LZFSE/zlib.
