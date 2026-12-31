@@ -169,6 +169,14 @@ completed re-run).
 
 ## Job 3 — push verification
 
-PUSH_SECTION_PENDING
+Pushed fast-forward (never force): `git push origin
+pc-landing:main`, f17cbfc17..522143f77. origin/main ==
+pc-landing HEAD == 522143f77db807f016f65d7c80b3d1b03c499da6.
+Verified BY CONTENT after the push: `git show
+origin/main:<path>` sha256 compared against the landed
+hashes for a 28-path sample covering every record-group
+((a), (b), (c) P1B/P1C/P1D, 0x08294340, (d), Phase 4
+addendum), the OY tooling, the fn_diff repair and this
+report — **28/28 EQUAL** ("SAMPLE ALL EQUAL").
 
 Token-savers: rtk 4 calls, ctx 0 calls

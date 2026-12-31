@@ -1,11 +1,33 @@
-# STATE-PC — Phase 1 landing (worker, branch pc-landing, base f17cbfc17)
+# STATE-PC — Phase 1 landing (worker, branch pc-landing)
 
-Status: IN PROGRESS — inventory phase.
-Done: seeding read; RESULTS-OY + OY-A + OY-B read in full.
-Findings so far:
-- (a) 0x081d014c authoritative = oy-scratch/a/wt-p1afix files (C e3d5d581…, Rust bdb6e4e6…); main differs.
-- (b) 0x082aeb40 authoritative = branch oi-fix (= nxoi-validation): src/app/082a/index_code_table_write.c e4b2ef17…, src/rust/index_code_table_write.rs 0f29273b…; main carries unfixed a8e1bda8…/436923b9….
-- (c) 0x0823cce8: OC PULLED it, never edited (RESULTS-OC-P1B) — no OC fix text exists; GAP, land nothing.
-- (c) other RAM records: authoritative = oy-scratch/b/raw/fix-p1b/p1c/p1d-tracked.patch + raw/fixed-src/*.c (C twins for 0823ca1c, 082827a8, 082d901c, 082deafc, 082dec90).
-- Job 2 defect: fn_diff_test.py recover_c_source checks only src/app/<bank>/app_fn_<addr>.c, then stale lz cache, then git history. Named-clean C files (index_code_table_write.c) never reached; cache beats history.
-Next: hash inventory for (d) oi-fix records + 0x08294340 + (e) tooling; then land per record-group commits; then Job 2 repair + proof; then push + verify.
+Status: COMPLETE. All Phase 1 commits pushed fast-forward to
+origin/main; final main head at push-verification time:
+522143f77 (pc-landing == origin/main). A closing commit
+(report push-section + this state file) follows on pc-landing
+via the same FF route.
+
+Delivered (full detail: RESULTS-PC-P1.md in this directory):
+- Job 1: fix sources landed + sha256-verified for
+  0x081d014c, 0x082aeb40, 0x0823ca1c, 0x0825d514, 0x082827a8,
+  0x082d901c, 0x082deafc, 0x082dec90, 0x0833b188, 0x08309870,
+  0x08294340 (landed — main did NOT already carry OI sources),
+  0x0821283c, 0x0825644c, 0x082b3e56, 0x082d49f8, plus the
+  Phase 4 addendum 0x0825e02c, 0x0828be94 (residue named),
+  0x0828d7dc, 0x0828f5a4; OY tooling (oy_fndiff, handler_probe,
+  ram_model, ram_gate) landed byte-identical.
+- Not landed (named gaps): 0x0823cce8 (no OC fix exists —
+  OC pulled it unedited), 0x0828f5bc (real defect, no fix
+  exists), 0x0822f0e0 (no sources exist).
+- Job 2: fn_diff_test.py resolution repaired (named-clean
+  in-tree → git history → cache last). Proof: 0x082aeb40
+  re-resolves to src/app/082a/index_code_table_write.c
+  (e4b2ef17…), formed-model IDENTICAL 210/210 reproduced;
+  6 controls verdicts+tallies unchanged (ALL MATCH).
+  Artefacts: controls-baseline.json, controls-repaired.json,
+  082aeb40-repaired.json, 082aeb40-proto.json, before/after
+  hash lists — all in this directory.
+- Job 3: push FF f17cbfc17..522143f77; content verification
+  sample 28/28 EQUAL.
+
+Cold restart: nothing pending in Phase 1. Phases 2–3 run on
+the landed oy tooling in decomp/cwork/oy/.
