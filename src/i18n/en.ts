@@ -1051,6 +1051,14 @@ export const EN = {
     "The second ear cup does not answer. Both have to be connected, so that each gets its own file.",
   "firmware.gatePairNeedsPartner":
     "There is one file for each earbud, but the other earbud does not answer. Both have to be connected, so that each gets its own file.",
+  "firmware.gatePendingVersionConflict":
+    "An update of a different version was started on these earbuds and did not finish. Studio will not mix the two. Let the earlier update finish, or choose that version instead.",
+  "firmware.gateOfferNotNewer":
+    "The earbuds already run this version or a newer one, so there is nothing new to install. Choose a newer version for your model.",
+  "firmware.gateChargeTooLow":
+    "An earbud is below {min}%, the charge an update needs. Charge both earbuds, then try again.",
+  "firmware.gateChargeUnknown":
+    "Studio could not read the earbuds' charge, so it cannot tell whether they have enough for an update. Connect again, then choose this one once more.",
   "firmware.checkTesterVersion": "Has {version}, the version this one is made for",
   "firmware.gateTesterVersion":
     "This version only goes on earbuds that already run {version}. Install {name} first and connect again. Then choose this one once more.",

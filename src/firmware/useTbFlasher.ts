@@ -418,6 +418,10 @@ export function useTbFlasher() {
   const confirming = confirmationKey(sessionId, pkg?.headerSha256, dualSideData);
   const ack = ackFor === confirming;
   const testerAck = testerAckFor === confirming;
+  // Not a gate: the maker's own older version is a valid choice, but nobody should end up there
+  // without having read what it means. Defined before the flash plan, which defers to it.
+  const older = olderBase(info?.firmwareVersion, catalogEntry?.version ?? pkg?.version);
+  const olderAck = !older || olderAckFor === confirming;
   // Which flasher runs, or why none may: a single image must never stand in for a pair.
   const hostOs = detectHostOs();
   const flashPlan = planYfyFlash({
@@ -433,6 +437,19 @@ export function useTbFlasher() {
     testerBaseOk,
     transport: yfy?.kind ?? null,
     hostOs: detectHostOs(),
+    // PF-3 readiness preflight, wired: the buds' running version and the battery
+    // snapshot are both already on this screen (`info` is the BatterySnapshot).
+    // The charge floor is the screen's own MIN_BATTERY, not flashGates' default:
+    // wiring the leg must not silently change the policy the checks below show.
+    // An acknowledged older build defers to the `older` confirmation above: going
+    // back to the maker's version is a deliberate choice, not an oversight.
+    deviceVersion: olderAck ? undefined : (info?.firmwareVersion ?? null),
+    battery: info ?? null,
+    minChargePercent: MIN_BATTERY,
+    // `pendingVersion` deliberately left out: no caller-side source exists.
+    // fotaResume stores no version — a resumable staged copy is identified inside
+    // the flashers by its first page matching the loaded file's bytes, never by a
+    // version string — so the pending-version-conflict leg stays dormant here.
   });
   const bleOnIos = isBleFlashOnIos({
     transport: yfy?.kind ?? null,
@@ -446,6 +463,14 @@ export function useTbFlasher() {
       ? t("firmware.gateWithheldBuild")
       : flashPlan.refusal === "tester-other-version"
       ? testerVersionMessage
+      : flashPlan.refusal === "pending-version-conflict"
+      ? t("firmware.gatePendingVersionConflict")
+      : flashPlan.refusal === "offer-not-newer"
+      ? t("firmware.gateOfferNotNewer")
+      : flashPlan.refusal === "charge-too-low"
+      ? t("firmware.gateChargeTooLow", { min: MIN_BATTERY })
+      : flashPlan.refusal === "charge-unknown"
+      ? t("firmware.gateChargeUnknown")
       : flashPlan.refusal === "side-specific-file"
       ? t(
           flashPlan.side === "right"
@@ -507,16 +532,17 @@ export function useTbFlasher() {
     : pkg?.version && readBaseVersion(pkg.version)
       ? shortVersion(pkg.version)
       : (file?.name ?? "");
-  // Not a gate: the maker's own older version is a valid choice, but nobody should end up there
-  // without having read what it means.
-  const older = olderBase(info?.firmwareVersion, catalogEntry?.version ?? pkg?.version);
-  const olderAck = !older || olderAckFor === confirming;
 
   const waitingFor = (ready: boolean, ok: boolean) => (!ready ? "waiting" : ok ? "ok" : "failed");
   const charging = !isMaxHeadset && budsChargingInCase(info?.batteryCharging);
-  // These two refusals have a line of their own below.
+  // These refusals have a line of their own below.
+  const chargeRefusal =
+    !flashPlan.ok && (flashPlan.refusal === "charge-too-low" || flashPlan.refusal === "charge-unknown");
   const planIsAboutTheFile =
-    !flashPlan.ok && flashPlan.refusal !== "ble-ios" && flashPlan.refusal !== "tester-other-version";
+    !flashPlan.ok &&
+    flashPlan.refusal !== "ble-ios" &&
+    flashPlan.refusal !== "tester-other-version" &&
+    !chargeRefusal;
   /** Not firmware, or damaged: then nothing the file says about itself can be believed. */
   const unreadable = pkg !== null && !shaOk;
   /** Why the file is not for these earbuds, or that the owner vouched for it. */
@@ -548,7 +574,7 @@ export function useTbFlasher() {
       id: "battery",
       title: t("fw.check.battery", { min: MIN_BATTERY }),
       state: waitingFor(Boolean(yfy), batteryOk),
-      detail: yfy ? batteryDetail : undefined,
+      detail: yfy ? (chargeRefusal ? (flashPlanMessage ?? batteryDetail) : batteryDetail) : undefined,
     },
     {
       id: "model",
