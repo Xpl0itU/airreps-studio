@@ -1,0 +1,51 @@
+{
+ "segment_sha256": "cc95be57057c00970c665756c29eb94c9d071a2f4734bdf1f289ededecb10f20",
+ "census_records": 11646,
+ "headline_sites_total": 2113,
+ "pop_pc_separate": 6288,
+ "by_class": {
+  "BLX_REG": {
+   "sites": 574,
+   "exercised": 5
+  },
+  "BX_REG": {
+   "sites": 762,
+   "exercised": 49
+  },
+  "LDR_PC": {
+   "sites": 397,
+   "exercised": 19
+  },
+  "MOV_PC": {
+   "sites": 3,
+   "exercised": 0
+  },
+  "TBB": {
+   "sites": 281,
+   "exercised": 1
+  },
+  "TBH": {
+   "sites": 96,
+   "exercised": 0
+  }
+ },
+ "exercised_sites": 74,
+ "exercised_single_target": 68,
+ "exercised_multi_target": 6,
+ "target_class_counts_distinct_pairs": {
+  "census_entry": 8,
+  "ram": 52,
+  "census_interior": 27
+ },
+ "census_entries_reached_as_computed_target": 7,
+ "census_records_total": 11646,
+ "crosscheck_hist_vs_harvest_exercised_equal": true,
+ "crosscheck_hist_only": [],
+ "crosscheck_harvest_only": [],
+ "harvest_total_insns_260_chunks": 30744584,
+ "harvest_last_discovery_chunk": 180,
+ "hist_boot_path_insns": 21122284,
+ "hist_boot_path_chunks": 181,
+ "hist_run_distinct_pcs": 11359,
+ "harvest_distinct_pcs": 11359
+}
