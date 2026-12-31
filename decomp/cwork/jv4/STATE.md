@@ -124,3 +124,12 @@ local --check, as JV3's was.)
 
 - P0 DONE 2026-12-31: populations derived + reconciled
   (derive_populations.py, populations.json). Base 2e444ad9a.
+- P1 DONE 2026-12-31: tree assembled (imports: 4 OC batch patches
+  restricted to decomp/src + cwork/lz; OE twin blobs from 93f87788b;
+  OI's 16 src files from eaa49492e; NR C sources from jv3;
+  build_segment = main + JV3 changes + OA --oa-rescue (one union
+  conflict) + JV4 --rust-allowlist; builder = JV3 diff adapted to
+  v7 + JV4 segment-flag wiring + oaRescue manifest block).
+  GATE PASS: flag-off build on the assembled tree reproduces
+  3996c307f25244d30b1203a457f44abb0a5c29f3b6bf5d3087e59e3e681a2148,
+  confinement 8,012 B inside / 0 outside.
