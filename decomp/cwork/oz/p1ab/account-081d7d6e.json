@@ -1,0 +1,71 @@
+{
+ "addr": "0x081d7d6e",
+ "cave": "0x08327964",
+ "build_used": "NY rs=json c=o2",
+ "recipe_env": {
+  "RUSTC_BOOTSTRAP": "1",
+  "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+  "NY_C_OPT": "-O2"
+ },
+ "source": "src/rust/return_first_arg_2__081d7d6e.rs",
+ "symbol": "return_first_arg_2__081d7d6e",
+ "config": "gcc13@-Os",
+ "census_span": 1402,
+ "baseline": {
+  "comparable": 103,
+  "failures": 0,
+  "blocks_covered": 1,
+  "blocks_total": 1,
+  "tier": "C-semantic"
+ },
+ "gate_rc": 0,
+ "gate_secs": 15.0,
+ "gate": {
+  "address": "0x081d7d6e",
+  "cave": "0x08327964",
+  "verdict": "no-comparable",
+  "formed_verdict": "no-comparable",
+  "byte_identical": false,
+  "comparable": 0,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 1,
+  "blocks_covered": 0,
+  "cand_blob_bytes": 2,
+  "orig_bytes": 1402,
+  "secs": 14.3,
+  "secs_adjudicate": 14.2
+ },
+ "gate_exact_hold": false,
+ "fndiff_rc": 0,
+ "fndiff_secs": 47.7,
+ "fndiff": {
+  "verdict": "UNTESTABLE",
+  "comparable_total": 0,
+  "divergent_cases": null,
+  "joint_fail_ab": 0,
+  "corpora": {
+   "a": {
+    "cases": 206,
+    "comparable": 0,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 130,
+    "comparable": 0,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "verdict": "FAIL",
+ "classification": {
+  "class": "testability (artefact span: trivial entry inside a 1402 B census span)",
+  "evidence": "Candidate blob 2 B (return_first_arg trivial entry; worklist coverage_class ARTEFACT, recipe size 6 B) against census span 1402 B. Gate verdict no-comparable (0 comparable, 0 failures); fn_diff UNTESTABLE, 0 comparable in corpora a+b. No case could form, so no port behaviour was contradicted.",
+  "first_failing_case": "none - no comparable case formed (gate no-comparable; fn_diff UNTESTABLE)"
+ }
+}

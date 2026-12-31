@@ -31,7 +31,7 @@ def run_case_rs(orig, cand, addr, regs, image, pokes, case,
                 cap=40000, call_model=None, entry_apsr=None,
                 frame_relativize=False, call_model_cand=None,
                 callees=None, entry_regs_addr=None,
-                cand_sp_shift=0, lo=None):
+                cand_sp_shift=0, lo=None, cand_addr=None):
     """run_case twin: -> (status, detail). call_model_cand
     (Task GW): the candidate-side call model (per-callsite
     specs translated to the candidate's own callsites);
@@ -52,8 +52,14 @@ def run_case_rs(orig, cand, addr, regs, image, pokes, case,
         "scratch": bytes(image).hex(), "case": int(case),
         "cap": cap, "frame_relativize": bool(frame_relativize),
         "it_arms_orig": sorted(itstate_fix.it_arm_addresses(orig, addr)),
-        "it_arms_cand": sorted(itstate_fix.it_arm_addresses(cand, addr)),
+        "it_arms_cand": sorted(itstate_fix.it_arm_addresses(
+            cand, addr if cand_addr is None else cand_addr)),
     }
+    if cand_addr is not None:
+        # Task OA: candidate relocation — the candidate blob
+        # executes at its link VMA (cand_addr), the original
+        # at addr. Absent = in-place, as before.
+        job["cand_addr"] = int(cand_addr)
     if cand_sp_shift:
         job["cand_sp_shift"] = int(cand_sp_shift)
     if lo is not None:
@@ -89,7 +95,8 @@ def run_case_rs(orig, cand, addr, regs, image, pokes, case,
 def run_cases_rs(orig, cand, addr, case_list, cap=40000,
                  call_model=None, entry_apsr=None,
                  frame_relativize=False, call_model_cand=None,
-                 callees=None, entry_regs_addr=None, lo=None):
+                 callees=None, entry_regs_addr=None, lo=None,
+                 cand_addr=None):
     """Batched run_case twin (Task HF): case_list is a list
     of (regs, image, pokes, case) tuples sharing orig/cand/
     addr and the call options. One "pair_batch" daemon job;
@@ -110,9 +117,12 @@ def run_cases_rs(orig, cand, addr, case_list, cap=40000,
         "addr": addr, "cap": cap,
         "frame_relativize": bool(frame_relativize),
         "it_arms_orig": sorted(itstate_fix.it_arm_addresses(orig, addr)),
-        "it_arms_cand": sorted(itstate_fix.it_arm_addresses(cand, addr)),
+        "it_arms_cand": sorted(itstate_fix.it_arm_addresses(
+            cand, addr if cand_addr is None else cand_addr)),
         "cases": [],
     }
+    if cand_addr is not None:
+        job["cand_addr"] = int(cand_addr)
     for regs, image, pokes, case in case_list:
         entry = {"regs": [int(r) for r in regs],
                  "scratch": bytes(image).hex(), "case": int(case)}

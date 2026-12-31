@@ -1,0 +1,71 @@
+{
+ "addr": "0x081ec024",
+ "cave": "0x08341f16",
+ "build_used": "NY rs=json c=o2",
+ "recipe_env": {
+  "RUSTC_BOOTSTRAP": "1",
+  "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+  "NY_C_OPT": "-O2"
+ },
+ "source": "src/rust/list_find_node_by_probe__081ec024.rs",
+ "symbol": "list_find_node_by_probe__081ec024",
+ "config": "gcc13@-Os",
+ "census_span": 42,
+ "baseline": {
+  "comparable": 35,
+  "failures": 0,
+  "blocks_covered": 8,
+  "blocks_total": 8,
+  "tier": "C-semantic"
+ },
+ "gate_rc": 0,
+ "gate_secs": 11.9,
+ "gate": {
+  "address": "0x081ec024",
+  "cave": "0x08341f16",
+  "verdict": "C-semantic",
+  "formed_verdict": "C-semantic",
+  "byte_identical": false,
+  "comparable": 29,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 8,
+  "blocks_covered": 8,
+  "cand_blob_bytes": 58,
+  "orig_bytes": 42,
+  "secs": 10.3,
+  "secs_adjudicate": 10.1
+ },
+ "gate_exact_hold": false,
+ "fndiff_rc": 0,
+ "fndiff_secs": 102.0,
+ "fndiff": {
+  "verdict": "IDENTICAL",
+  "comparable_total": 92,
+  "divergent_cases": null,
+  "joint_fail_ab": 0,
+  "corpora": {
+   "a": {
+    "cases": 29,
+    "comparable": 29,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 63,
+    "comparable": 63,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "verdict": "FAIL",
+ "classification": {
+  "class": "testability (comparable shortfall vs stale ledger baseline; no failures)",
+  "evidence": "Relocated and in-place gates agree exactly: comparable 29, failures 0, blocks 8/8, verdict C-semantic, under both standing and recipe builds. Ledger baseline 35 comparable is not reproduced by the current chain for this record in any geometry; fn_diff corpus a also comparable 29, IDENTICAL, joint_fail 0. No divergent case exists.",
+  "first_failing_case": "none - 0 failures; shortfall is 6 cases non-comparable (35 baseline -> 29) in gate and fn_diff corpus a alike"
+ }
+}

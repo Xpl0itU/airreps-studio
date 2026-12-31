@@ -1,0 +1,71 @@
+{
+ "addr": "0x081d7460",
+ "cave": "0x08327d92",
+ "build_used": "NY rs=json c=o2",
+ "recipe_env": {
+  "RUSTC_BOOTSTRAP": "1",
+  "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+  "NY_C_OPT": "-O2"
+ },
+ "source": "src/rust/fn_081d7460.rs",
+ "symbol": "fn_081d7460",
+ "config": "gcc13@-Os",
+ "census_span": 54,
+ "baseline": {
+  "comparable": 35,
+  "failures": 0,
+  "blocks_covered": 1,
+  "blocks_total": 1,
+  "tier": "C-semantic"
+ },
+ "gate_rc": 0,
+ "gate_secs": 11.7,
+ "gate": {
+  "address": "0x081d7460",
+  "cave": "0x08327d92",
+  "verdict": "FAIL",
+  "formed_verdict": "FAIL",
+  "byte_identical": false,
+  "comparable": 0,
+  "failures": 35,
+  "fail_detail": "case all-zero: r0 differs",
+  "blocks_total": 1,
+  "blocks_covered": 0,
+  "cand_blob_bytes": 58,
+  "orig_bytes": 54,
+  "secs": 10.1,
+  "secs_adjudicate": 9.8
+ },
+ "gate_exact_hold": false,
+ "fndiff_rc": 0,
+ "fndiff_secs": 24.3,
+ "fndiff": {
+  "verdict": "IDENTICAL",
+  "comparable_total": 97,
+  "divergent_cases": null,
+  "joint_fail_ab": 97,
+  "corpora": {
+   "a": {
+    "cases": 35,
+    "comparable": 35,
+    "divergent": 0,
+    "joint_fail": 35
+   },
+   "b": {
+    "cases": 62,
+    "comparable": 62,
+    "divergent": 0,
+    "joint_fail": 62
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "verdict": "FAIL",
+ "classification": {
+  "class": "C defect (shared C-twin + Rust vs stock)",
+  "evidence": "In-place standing AND recipe gates FAIL identically (comparable 0, failures 35, first case all-zero r0 differs) - relocation and recipe excluded. fn_diff joint_fail a=35/35, b=62/62: C leg fails every comparable case vs stock identically.",
+  "first_failing_case": "case all-zero: r0 differs (gate fail_detail, identical in-place and relocated)"
+ }
+}

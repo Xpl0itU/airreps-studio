@@ -1,0 +1,526 @@
+[
+ {
+  "addr": "0x082704d0",
+  "block": "1",
+  "cave_pack": "0x8326380",
+  "fits_frag": "0x08326380",
+  "census_span": "50",
+  "size_standing": "118",
+  "size_recipe": "",
+  "rs_after": "114127",
+  "snap_row": {
+   "address": "0x082704d0",
+   "orig_insns": "1752",
+   "c_before_insns": "636541",
+   "c_after_insns": "319299",
+   "c_recipe": "o2",
+   "c_regate": "keep",
+   "c_lz": "IDENTICAL",
+   "rs_before_insns": "530968",
+   "rs_after_insns": "114127",
+   "rs_recipe": "o3",
+   "rs_regate": "keep",
+   "rs_lz": "IDENTICAL",
+   "verify_before_verdict": "",
+   "verify_before_class": "",
+   "verify_after_verdict": "CONFIRMED",
+   "oc_status": "",
+   "notes": ""
+  },
+  "ledger": {
+   "address": 136774864,
+   "c_conversion": {
+    "by": "Task IR6",
+    "date": "2026-12-28",
+    "form": "C-semantic",
+    "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 4/4, C candidate .text 108 B -> Rust candidate .text 118 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 4/4); entry symbol fn_082704d0; source is the Rust port of the IJ4 readability rewrite",
+    "source": "src/rust/fn_082704d0.rs"
+   },
+   "caller_count": 1,
+   "calls": [
+    136853400,
+    136855524
+   ],
+   "confidence": "probable",
+   "evidence": [
+    "call_target_p"
+   ],
+   "leaf": false,
+   "name": null,
+   "size": 50,
+   "tier": "identified/bounded"
+  }
+ },
+ {
+  "addr": "0x081faf6c",
+  "block": "1",
+  "cave_pack": "0x83264a6",
+  "fits_frag": "0x083264a6",
+  "census_span": "40",
+  "size_standing": "88",
+  "size_recipe": "",
+  "rs_after": "123105",
+  "snap_row": {
+   "address": "0x081faf6c",
+   "orig_insns": "934",
+   "c_before_insns": "696012",
+   "c_after_insns": "348424",
+   "c_recipe": "o2",
+   "c_regate": "keep",
+   "c_lz": "IDENTICAL",
+   "rs_before_insns": "464752",
+   "rs_after_insns": "123105",
+   "rs_recipe": "o3",
+   "rs_regate": "keep",
+   "rs_lz": "IDENTICAL",
+   "verify_before_verdict": "",
+   "verify_before_class": "",
+   "verify_after_verdict": "CONFIRMED",
+   "oc_status": "",
+   "notes": ""
+  },
+  "ledger": {
+   "address": 136294252,
+   "c_conversion": {
+    "by": "Task IV3",
+    "date": "2026-12-28",
+    "form": "C-semantic",
+    "proof": "PROMOTE C-semantic: standing restated under Task IV3 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 113 comparable, 0 failures, blocks 3/3, 98 B; variant C-semantic, 113 comparable, 0 failures, blocks 3/3, 88 B); unsafe blocks 5 -> 5, unsafe lines 11 -> 11; source is the Task IV3 v2 rewrite of the standing Rust port",
+    "source": "src/rust/post_table_record__081faf6c.rs"
+   },
+   "caller_count": 1,
+   "calls": [
+    136291796,
+    137403872
+   ],
+   "confidence": "confirmed",
+   "evidence": [
+    "call_target"
+   ],
+   "leaf": false,
+   "name": null,
+   "size": 40,
+   "tier": "identified/bounded"
+  }
+ },
+ {
+  "addr": "0x081f7560",
+  "block": "1",
+  "cave_pack": "0x8366d54",
+  "fits_frag": "0x08366d54",
+  "census_span": "50",
+  "size_standing": "78",
+  "size_recipe": "",
+  "rs_after": "38395",
+  "snap_row": {
+   "address": "0x081f7560",
+   "orig_insns": "630",
+   "c_before_insns": "216125",
+   "c_after_insns": "108500",
+   "c_recipe": "o2",
+   "c_regate": "keep",
+   "c_lz": "IDENTICAL",
+   "rs_before_insns": "144165",
+   "rs_after_insns": "38395",
+   "rs_recipe": "o3",
+   "rs_regate": "keep",
+   "rs_lz": "IDENTICAL",
+   "verify_before_verdict": "",
+   "verify_before_class": "",
+   "verify_after_verdict": "CONFIRMED",
+   "oc_status": "",
+   "notes": ""
+  },
+  "ledger": {
+   "address": 136279392,
+   "c_conversion": {
+    "by": "Task IV3",
+    "date": "2026-12-28",
+    "form": "C-semantic",
+    "proof": "PROMOTE C-semantic: standing restated under Task IV3 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 35 comparable, 0 failures, blocks 1/1, 78 B; variant C-semantic, 35 comparable, 0 failures, blocks 1/1, 78 B); unsafe blocks 5 -> 5, unsafe lines 11 -> 11; source is the Task IV3 v2 rewrite of the standing Rust port",
+    "source": "src/rust/pack_frame_record__081f7560.rs"
+   },
+   "caller_count": 1,
+   "calls": [
+    136279156
+   ],
+   "confidence": "probable",
+   "evidence": [
+    "call_target_h",
+    "call_target_p"
+   ],
+   "leaf": false,
+   "name": null,
+   "size": 50,
+   "tier": "identified/bounded"
+  }
+ },
+ {
+  "addr": "0x0823d220",
+  "block": "1",
+  "cave_pack": "0x8322cdc",
+  "fits_frag": "0x08322cdc",
+  "census_span": "44",
+  "size_standing": "70",
+  "size_recipe": "",
+  "rs_after": "3090",
+  "snap_row": {
+   "address": "0x0823d220",
+   "orig_insns": "1751",
+   "c_before_insns": "7004",
+   "c_after_insns": "2369",
+   "c_recipe": "o3",
+   "c_regate": "keep",
+   "c_lz": "IDENTICAL",
+   "rs_before_insns": "5665",
+   "rs_after_insns": "3090",
+   "rs_recipe": "o3",
+   "rs_regate": "keep",
+   "rs_lz": "IDENTICAL",
+   "verify_before_verdict": "",
+   "verify_before_class": "",
+   "verify_after_verdict": "CONFIRMED",
+   "oc_status": "",
+   "notes": ""
+  },
+  "ledger": {
+   "address": 136565280,
+   "c_conversion": {
+    "by": "Task IV4",
+    "date": "2026-12-28",
+    "form": "C-semantic",
+    "proof": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 103 comparable, 0 failures, blocks 1/1, 70 B; variant C-semantic, 103 comparable, 0 failures, blocks 1/1, 70 B); unsafe blocks 1 -> 5, unsafe lines 12 -> 11; source is the Task IV4 v2 rewrite of the standing Rust port",
+    "source": "src/rust/fn_0823d220.rs"
+   },
+   "caller_count": 1,
+   "calls": [
+    136135892,
+    137400928
+   ],
+   "confidence": "confirmed",
+   "evidence": [
+    "call_target",
+    "call_target_p"
+   ],
+   "leaf": false,
+   "name": null,
+   "size": 44,
+   "tier": "identified/bounded"
+  }
+ },
+ {
+  "addr": "0x082de130",
+  "block": "1",
+  "cave_pack": "0x8340ab2",
+  "fits_frag": "0x08322cdc",
+  "census_span": "52",
+  "size_standing": "66",
+  "size_recipe": "",
+  "rs_after": "754",
+  "snap_row": {
+   "address": "0x082de130",
+   "orig_insns": "696",
+   "c_before_insns": "783",
+   "c_after_insns": "870",
+   "c_recipe": "o2",
+   "c_regate": "keep",
+   "c_lz": "IDENTICAL",
+   "rs_before_insns": "812",
+   "rs_after_insns": "754",
+   "rs_recipe": "json",
+   "rs_regate": "keep",
+   "rs_lz": "IDENTICAL",
+   "verify_before_verdict": "",
+   "verify_before_class": "",
+   "verify_after_verdict": "",
+   "oc_status": "",
+   "notes": ""
+  },
+  "ledger": {
+   "address": 137224496,
+   "c_conversion": {
+    "by": "Task IV4",
+    "date": "2026-12-28",
+    "form": "C-semantic",
+    "proof": "PROMOTE C-semantic: standing restated under Task IV4 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 29 comparable, 0 failures, blocks 1/1, 66 B; variant C-semantic, 29 comparable, 0 failures, blocks 1/1, 66 B); unsafe blocks 1 -> 6, unsafe lines 26 -> 6; source is the Task IV4 v2 rewrite of the standing Rust port",
+    "source": "src/rust/fn_082de130.rs"
+   },
+   "caller_count": 0,
+   "calls": [],
+   "confidence": "probable",
+   "evidence": [
+    "pointer_target"
+   ],
+   "leaf": true,
+   "name": null,
+   "size": 52,
+   "tier": "identified/bounded"
+  }
+ },
+ {
+  "addr": "0x081ec024",
+  "block": "1",
+  "cave_pack": "0x8341f16",
+  "fits_frag": "0x08341f16",
+  "census_span": "42",
+  "size_standing": "64",
+  "size_recipe": "",
+  "rs_after": "667",
+  "snap_row": {
+   "address": "0x081ec024",
+   "orig_insns": "614",
+   "c_before_insns": "561",
+   "c_after_insns": "558",
+   "c_recipe": "o2",
+   "c_regate": "pass",
+   "c_lz": "IDENTICAL",
+   "rs_before_insns": "696",
+   "rs_after_insns": "667",
+   "rs_recipe": "json",
+   "rs_regate": "pass",
+   "rs_lz": "IDENTICAL",
+   "verify_before_verdict": "",
+   "verify_before_class": "",
+   "verify_after_verdict": "",
+   "oc_status": "",
+   "notes": ""
+  },
+  "ledger": {
+   "address": 136232996,
+   "c_conversion": {
+    "by": "Task IR6",
+    "date": "2026-12-28",
+    "form": "C-semantic",
+    "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 8/8, C candidate .text 42 B -> Rust candidate .text 64 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 8/8); entry symbol list_find_node_by_probe__081ec024; source is the Rust port of the IJ4 readability rewrite",
+    "source": "src/rust/list_find_node_by_probe__081ec024.rs"
+   },
+   "caller_count": 1,
+   "calls": [
+    136098160
+   ],
+   "confidence": "confirmed",
+   "evidence": [
+    "call_target",
+    "call_target_p"
+   ],
+   "leaf": false,
+   "name": null,
+   "size": 42,
+   "tier": "identified/bounded"
+  }
+ },
+ {
+  "addr": "0x082a1484",
+  "block": "1",
+  "cave_pack": "0x83265d8",
+  "fits_frag": "0x083265d8",
+  "census_span": "42",
+  "size_standing": "62",
+  "size_recipe": "",
+  "rs_after": "494",
+  "snap_row": {
+   "address": "0x082a1484",
+   "orig_insns": "406",
+   "c_before_insns": "549",
+   "c_after_insns": "521",
+   "c_recipe": "o2",
+   "c_regate": "keep",
+   "c_lz": "IDENTICAL",
+   "rs_before_insns": "581",
+   "rs_after_insns": "494",
+   "rs_recipe": "json",
+   "rs_regate": "keep",
+   "rs_lz": "IDENTICAL",
+   "verify_before_verdict": "",
+   "verify_before_class": "",
+   "verify_after_verdict": "",
+   "oc_status": "",
+   "notes": ""
+  },
+  "ledger": {
+   "address": 136975492,
+   "c_conversion": {
+    "by": "Task IV3",
+    "date": "2026-12-28",
+    "form": "C-semantic",
+    "proof": "PROMOTE C-semantic: standing restated under Task IV3 Rust idiom-standard-v2 rewrite (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): rewrite holds the current port's freshly measured standing exactly (baseline C-semantic, 29 comparable, 0 failures, blocks 4/4, 62 B; variant C-semantic, 29 comparable, 0 failures, blocks 4/4, 62 B); unsafe blocks 5 -> 5, unsafe lines 5 -> 5; source is the Task IV3 v2 rewrite of the standing Rust port",
+    "source": "src/rust/resolve_and_dispatch__082a1484.rs"
+   },
+   "caller_count": 0,
+   "calls": [
+    137169584,
+    137170320,
+    137400656
+   ],
+   "confidence": "probable",
+   "evidence": [
+    "pointer_target"
+   ],
+   "leaf": false,
+   "name": null,
+   "size": 42,
+   "tier": "identified/bounded"
+  }
+ },
+ {
+  "addr": "0x0825ef5c",
+  "block": "2",
+  "cave_pack": "0x8327930",
+  "fits_frag": "0x08327930",
+  "census_span": "40",
+  "size_standing": "52",
+  "size_recipe": "",
+  "rs_after": "2029",
+  "snap_row": {
+   "address": "0x0825ef5c",
+   "orig_insns": "1801",
+   "c_before_insns": "1801",
+   "c_after_insns": "1801",
+   "c_recipe": "o2",
+   "c_regate": "keep",
+   "c_lz": "IDENTICAL",
+   "rs_before_insns": "2142",
+   "rs_after_insns": "2029",
+   "rs_recipe": "json",
+   "rs_regate": "keep",
+   "rs_lz": "IDENTICAL",
+   "verify_before_verdict": "",
+   "verify_before_class": "",
+   "verify_after_verdict": "",
+   "oc_status": "",
+   "notes": ""
+  },
+  "ledger": {
+   "address": 136703836,
+   "c_conversion": {
+    "by": "Task IR9",
+    "date": "2026-12-29",
+    "form": "C-semantic",
+    "proof": "PROMOTE C-semantic: standing restated under Task IR9 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 113 comparable, 0 failures, blocks 4/4, C candidate .text 48 B -> Rust candidate .text 52 B; port holds the standing exactly (baseline 113 comparable, 0 failures, blocks 4/4); entry symbol update_cached_byte_if_changed__0825ef5c; source is the Rust port of the IJ4 readability rewrite",
+    "source": "src/rust/update_cached_byte_if_changed__0825ef5c.rs"
+   },
+   "caller_count": 1,
+   "calls": [
+    136692584,
+    137400928
+   ],
+   "confidence": "heuristic",
+   "evidence": [
+    "call_target_h"
+   ],
+   "leaf": false,
+   "name": null,
+   "size": 40,
+   "tier": "identified/bounded"
+  }
+ },
+ {
+  "addr": "0x081d7460",
+  "block": "2",
+  "cave_pack": "0x8327d92",
+  "fits_frag": "0x08327930",
+  "census_span": "54",
+  "size_standing": "60",
+  "size_recipe": "",
+  "rs_after": "770",
+  "snap_row": {
+   "address": "0x081d7460",
+   "orig_insns": "665",
+   "c_before_insns": "770",
+   "c_after_insns": "770",
+   "c_recipe": "o2",
+   "c_regate": "pass",
+   "c_lz": "IDENTICAL",
+   "rs_before_insns": "805",
+   "rs_after_insns": "770",
+   "rs_recipe": "json",
+   "rs_regate": "pass",
+   "rs_lz": "IDENTICAL",
+   "verify_before_verdict": "",
+   "verify_before_class": "",
+   "verify_after_verdict": "",
+   "oc_status": "",
+   "notes": ""
+  },
+  "ledger": {
+   "address": 136148064,
+   "c_conversion": {
+    "by": "Task IR6",
+    "date": "2026-12-28",
+    "form": "C-semantic",
+    "proof": "PROMOTE C-semantic: standing restated under Task IR6 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 35 comparable, 0 failures, blocks 1/1, C candidate .text 58 B -> Rust candidate .text 60 B; port holds the standing exactly (baseline 35 comparable, 0 failures, blocks 1/1); entry symbol fn_081d7460; source is the Rust port of the IJ readability rewrite",
+    "source": "src/rust/fn_081d7460.rs"
+   },
+   "caller_count": 1,
+   "calls": [
+    136156200,
+    136158124,
+    136158268,
+    136186924
+   ],
+   "confidence": "heuristic",
+   "evidence": [
+    "call_target_h"
+   ],
+   "leaf": false,
+   "name": null,
+   "size": 54,
+   "tier": "identified/bounded"
+  }
+ },
+ {
+  "addr": "0x081d7d6e",
+  "block": "2",
+  "cave_pack": "0x8327964",
+  "fits_frag": "0x08340b0c",
+  "census_span": "1402",
+  "size_standing": "6",
+  "size_recipe": "",
+  "rs_after": "103",
+  "snap_row": {
+   "address": "0x081d7d6e",
+   "orig_insns": "206",
+   "c_before_insns": "103",
+   "c_after_insns": "103",
+   "c_recipe": "o2",
+   "c_regate": "pass",
+   "c_lz": "IDENTICAL",
+   "rs_before_insns": "309",
+   "rs_after_insns": "103",
+   "rs_recipe": "json",
+   "rs_regate": "pass",
+   "rs_lz": "IDENTICAL",
+   "verify_before_verdict": "ARTEFACT",
+   "verify_before_class": "trivial-entry",
+   "verify_after_verdict": "CONFIRMED",
+   "oc_status": "",
+   "notes": ""
+  },
+  "ledger": {
+   "address": 136150382,
+   "c_conversion": {
+    "by": "Task IR7",
+    "date": "2026-12-28",
+    "form": "C-semantic",
+    "proof": "PROMOTE C-semantic: standing restated under Task IR7 Rust port (fw-opt route via fw_opt_driver_rs.py, chain recipe gcc13@-Os; candidate compiler rustc 1.100.1, target thumbv7em-none-eabi, opt-level=s, target-cpu=cortex-m4): verdict C-semantic, 103 comparable, 0 failures, blocks 1/1, C candidate .text 2 B -> Rust candidate .text 6 B; port holds the standing exactly (baseline 103 comparable, 0 failures, blocks 1/1); entry symbol return_first_arg_2__081d7d6e; source is the Rust port of the IJ readability rewrite",
+    "source": "src/rust/return_first_arg_2__081d7d6e.rs"
+   },
+   "caller_count": 0,
+   "calls": [
+    136112232,
+    136148968,
+    136734144,
+    137400928,
+    137403920
+   ],
+   "confidence": "probable",
+   "evidence": [
+    "pointer_target"
+   ],
+   "leaf": false,
+   "name": null,
+   "size": 1402,
+   "tier": "identified/bounded"
+  }
+ }
+]

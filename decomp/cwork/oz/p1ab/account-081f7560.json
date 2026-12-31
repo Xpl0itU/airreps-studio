@@ -1,0 +1,70 @@
+{
+ "addr": "0x081f7560",
+ "cave": "0x08366d54",
+ "build_used": "NY rs=o3 c=o2",
+ "recipe_env": {
+  "NY_RS_OPT": "3",
+  "NY_C_OPT": "-O2"
+ },
+ "source": "src/rust/pack_frame_record__081f7560.rs",
+ "symbol": "pack_frame_record__081f7560",
+ "config": "gcc13@-Os",
+ "census_span": 50,
+ "baseline": {
+  "comparable": 35,
+  "failures": 0,
+  "blocks_covered": 1,
+  "blocks_total": 1,
+  "tier": "C-semantic"
+ },
+ "gate_rc": 0,
+ "gate_secs": 10.7,
+ "gate": {
+  "address": "0x081f7560",
+  "cave": "0x08366d54",
+  "verdict": "FAIL",
+  "formed_verdict": "FAIL",
+  "byte_identical": false,
+  "comparable": 1,
+  "failures": 34,
+  "fail_detail": "case all-zero: r0 differs",
+  "blocks_total": 1,
+  "blocks_covered": 1,
+  "cand_blob_bytes": 342,
+  "orig_bytes": 50,
+  "secs": 9.6,
+  "secs_adjudicate": 8.3
+ },
+ "gate_exact_hold": false,
+ "fndiff_rc": 0,
+ "fndiff_secs": 44.1,
+ "fndiff": {
+  "verdict": "IDENTICAL",
+  "comparable_total": 97,
+  "divergent_cases": null,
+  "joint_fail_ab": 95,
+  "corpora": {
+   "a": {
+    "cases": 35,
+    "comparable": 35,
+    "divergent": 0,
+    "joint_fail": 34
+   },
+   "b": {
+    "cases": 62,
+    "comparable": 62,
+    "divergent": 0,
+    "joint_fail": 61
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "verdict": "FAIL",
+ "classification": {
+  "class": "C defect (shared C-twin + Rust vs stock; tail-class signature)",
+  "evidence": "In-place standing AND recipe gates FAIL identically (comparable 1, failures 34, first case all-zero r0 differs) - relocation and recipe excluded. fn_diff joint_fail a=34/35, b=61/62: C leg fails the same cases vs stock, so the Rust port mirrors a C-twin defect. Worklist tail_exits=7.",
+  "first_failing_case": "case all-zero: r0 differs (gate fail_detail, identical in-place and relocated)"
+ }
+}
