@@ -184,11 +184,13 @@ CHANGES = [
         ],
     },
     {
-        "title": "Rust in the build — the v6 generation (S865 only)",
+        "title": "Rust in the build — the v7 generation (S865 only)",
         "items": [
-            "189 functions in this package are compiled from Rust: 16,244 bytes of the CM4 segment are placed from the Rust sources in decomp/src/rust/ by the segment build's --rust-ports path (186 placed spans; the remaining placed entries are contained alternates whose addresses carry their containing entry's bytes). The pool is the conversion programme's full 666 ports — the v5 generation's 480 plus the audio set, the overnight keeps and the handover keeps landed since — each first proved in C and then ported to Rust under per-record exact-hold gates (identical behaviour over the formed case corpus in emulation). The MagicPairing module in this package is also the Rust build (the NT port), linked into its cave by the same flag. This manifest's per-model rustPorts record lists every placed section by address, size and source file.",
-            "Placement is fail-closed. A port is placed only if its compiled object passes the build's audits — exactly one defined text symbol, undefined symbols only in the address-binding shapes the segment link resolves, and no allocated section besides its own .text (a .bss static or a .rodata table has no home in a flash segment image) — and only where its audited span displaces no other placed entry. 477 ports are refused by name in the rustPorts record, each a named record whose compiled form does not fit its neighbours (the contained-entry guard and the displacement guard) or whose object fails an audit; none is silently built from another source.",
-            "Measured against stock, every byte this build changes lies inside the declared change set — the placed Rust spans, the C change set and the MagicPairing module slot and sites (23,352 diff bytes, 0 outside; the stock-confinement gate in the segment build is the proof). The same tree built without --rust-ports reproduces the C-module segment byte-for-byte. The full proof and the placed-set benchmarks are in decomp/cwork/RESULTS-JV3.md. Emulator-verified only, like the rest of this firmware: the Rust content has not been tested on real hardware.",
+            "170 functions in this package are compiled from Rust: 116 placed in-span (114 placed spans plus 2 contained alternates whose addresses carry their containing entry's bytes) and 54 relocated — compiled at their natural size into free segment caves, each reached by a 4-byte B.W thunk at its stock entry — for 14,476 bytes placed from the Rust sources in decomp/src/rust/ by the segment build's --rust-ports path (10,820 in-span span bytes, 3,440 cave bytes, 216 thunk bytes). The pool is the conversion programme's full 666 ports, each first proved in C and then ported to Rust under per-record exact-hold gates (identical behaviour over the formed case corpus in emulation); only records with a validated placement route are placed — the rest of the pool is refused by name in this manifest's rustPorts record. The MagicPairing module in this package is also the Rust build (the NT port), linked into its cave by the same flag. This manifest's per-model rustPorts and oaRescue records list every placed section by address, size and source file.",
+            "Placement is fail-closed. A port is placed only if its compiled object passes the build's audits — exactly one defined text symbol, undefined symbols only in the address-binding shapes the segment link resolves, and no allocated section besides its own .text (a .bss static or a .rodata table has no home in a flash segment image) — and only where its audited span displaces no other placed entry. Of the 216 records chartered for this generation, 46 are not placed: 42 had no cave large enough on the relocation route and 4 overflowed their compiled blob (named in decomp/cwork/jv4/RESULTS-RELOCATION-JV4.md); none is silently built from another source.",
+            "Per-record optimisation recipes (NY snapshot-6 policy, adopted for this generation) are applied to the placed set: over the 169 measured placed records (the one unmeasured placed record, 0x082eb4f2 — its formed gate yields 0 comparable cases on every leg — is excluded and ships standing), the placed Rust executes 2,887,769 instructions against standing's 3,902,701 (−26.0%; 0.01388 s vs 0.01876 s at 208 MHz, CPI 1.0) and the placed C twins 7,616,912 against 12,506,549 (−39.1%; 0.03662 s vs 0.06013 s) on the Phase 3a per-record leg-intersection case sets (decomp/cwork/jv4/recipes/classify.json and progress.json). A record ships its recipe build only where that build passed the full gate plus the LZ fn_diff IDENTICAL leg in this generation's population.",
+            "This generation carries exactly one deliberate divergence from stock behaviour: the NR double-connection fix (units 0x081fa540 and 0x081fab14, realised in byte form in the cluster source), which changes the role-state finalising writes in its proven in-class cases only — the scenario differential over 192 + 212 cases shows the in-class divergences are exactly those writes and every out-of-class case is identical to stock. It is recorded as the source-nr-divergent class in the segment build's change set, not hidden in the Rust set.",
+            "Measured against stock, every byte this build changes lies inside the declared change set — the placed Rust spans, caves and thunks, the C change set, the NR divergent spans and the MagicPairing module slot and sites (22,300 diff bytes, 0 outside; the stock-confinement gate in the segment build is the proof). The same tree built without --rust-ports reproduces the flag-off segment byte-for-byte. The full proof is in decomp/cwork/jv4/RESULTS-PACKAGE-JV4.md. Emulator-verified only, like the rest of this firmware: the Rust content has not been tested on real hardware.",
         ],
     },
     {
@@ -271,7 +273,7 @@ CHANGES = [
         "title": "Verification",
         "items": [
             "Stock-confinement: the built CM4 differs from stock only inside our declared change set (the native-form feature functions, the MagicPairing module slot and its hook/pointer sites, the name rodata) — checked mechanically by the segment build and re-checked independently at packaging time; zero ranges outside (per-model numbers are in this manifest's audit section).",
-            "Functional proofs on every build: the MagicPairing Unicorn harness battery (crypto vectors, provisioning/session flow, F3/F5 fixed behaviour, the P1–P6 any-device set, the D3 case-sounds set) passes against the module this build compiled, and the integrated emulator's boot trace for this package is identical in full to the stock package's (the boot path does not reach the changed code in the emulator's current model — the harness battery is the functional proof for the changed code itself).",
+            "Functional proofs on every build: the MagicPairing Unicorn harness battery (crypto vectors, provisioning/session flow, F3/F5 fixed behaviour, the P1–P6 any-device set, the D3 case-sounds set) passes against the module this build compiled, and the integrated emulator's boot trace for this package matches the stock package's except for the S865 Rust generation's pinned, fully attributed delta (see the boot audit in this manifest — the harness battery is the functional proof for the changed code itself).",
             "Package audit: header and per-segment SHA-256s recomputed and verified; pack/unpack round-trips exactly; NVDM record diff vs stock is exactly the name records plus the version record; the ROFS inventory is the stock inventory plus our Slide_Up file, and every ROFS content is accounted for — stock, our generated Slide_Up, our prompt tables, or an adopted chime matching its provenance hash. Any other ROFS divergence fails the audit.",
             "ULTRA code is never a build input: no byte of ULTRA code, and no ULTRA package, is opened by the build. ULTRA DATA — the chime set — is adopted under the maintainer's rule as committed in-tree files with recorded provenance, so the build runs with the ULTRA packages absent. Emulator-verified only: this firmware has not been tested on real hardware.",
         ],
@@ -385,10 +387,10 @@ def run_segment_build(model, rust_ports=False, seg_root=None):
                         "inspan-allowlist.json"),
                     "--oa-rescue",
                     str(base / "decomp" / "tools" / "jv4" /
-                        "oa-rescue-44.json"),
+                        "oa-rescue-jv4.json"),
                     "--jv4-recipes",
                     str(base / "decomp" / "tools" / "jv4" /
-                        "recipes.json")]
+                        "recipes-final.json")]
     proc = subprocess.run(cmd, capture_output=True, text=True)
     if proc.returncode != 0:
         raise SystemExit(f"segment build failed for {model}:\n"
@@ -711,8 +713,15 @@ def build_model(model, out_dir, work_dir, do_boot, rust_ports=False,
     # instructions (identical output, per-record gates), so
     # the boot reaches its idle phase earlier; reverting the
     # 23 placed audio records returns the trace to stock +80
-    # insns (RESULTS-JV3 attribution boots). Any other delta
-    # fails.
+    # insns (RESULTS-JV3 attribution boots). v7: end PC ==
+    # stock's (0x4000920), +101 insns / -1 cycle — the placed
+    # set's boot-path delta, fully attributed in JV4 Phase 3d
+    # (decomp/cwork/jv4/reloc3d/attribution.json): the
+    # ring-buffer trio (0x083439e0 / 0x083445d8 / 0x0834460e)
+    # contributes +91, the 19 records new in this generation
+    # +10, and 0x0828be94 contributes 0; reverting every placed
+    # record returns the trace to stock exactly. Any other
+    # delta fails.
     if do_boot:
         custom_trace = boot_trace(pkg_path, raw_path)
         stock_trace = boot_trace(CORPUS / cfg["stock_pkg"],
@@ -738,7 +747,10 @@ def build_model(model, out_dir, work_dir, do_boot, rust_ports=False,
                  and d_ins == 74 and d_cyc == 1)
                 or (meta["tag_suffix"] == ".CUSTOM.v6"
                     and custom_trace["pc"] == "0x826934c"
-                    and d_ins == -3785742 and d_cyc == 0))
+                    and d_ins == -3785742 and d_cyc == 0)
+                or (meta["tag_suffix"] == ".CUSTOM.v7"
+                    and custom_trace["pc"] == "0x4000920"
+                    and d_ins == 101 and d_cyc == -1))
             if explained:
                 audit["bootTraceDelta"] = {
                     "instructions": d_ins, "cycles": d_cyc,
@@ -747,6 +759,7 @@ def build_model(model, out_dir, work_dir, do_boot, rust_ports=False,
                             "path delta for this generation "
                             "(v5: RESULTS-MSF §7, RESULTS-MSG "
                             "§5, RESULTS-JV2; v6: RESULTS-JV3 "
+                            "attribution boots; v7: JV4 Phase 3d "
                             "attribution boots)"}
         require(same or explained,
                 f"boot trace differs from stock: custom "
