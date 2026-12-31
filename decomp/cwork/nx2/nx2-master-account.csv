@@ -1,0 +1,61 @@
+record,batch,review_verdict,tails_checked,gate_verdict,comp_a,comp_b,divergent,joint_fail,fuzz_cases,fuzz_comparable,fuzz_divergences,fuzz_joint_fail,verdict,residue_or_reason
+0x081cf064,A,PASS,"0x081cef64(a0,a1,a2,a3)",IDENTICAL,35,62,0,0,200,200,0,0,VALIDATED,
+0x081d1738,A,PASS,"0x081d1608 for a0 in {0,1,2,3,4,5,6,11} (a0,1,a1|1-if-a0=2,a3); return-a0 arms 7..10,>11",IDENTICAL,31,55,0,0,200,181,0,0,VALIDATED-WITH-NAMED-RESIDUE,corpus-a 12/43 cases skip in both legs identically: tail-arm cases whose stock leg faults inside 0x081d1608 under formed entry state
+0x081d7508,A,PASS,"0x081d9428(0x21,0,a0|(a1<<16),0)",IDENTICAL,28,62,0,0,200,200,0,0,VALIDATED,
+0x081dbf6c,A,PASS,"0x081dbaa0(0,byte[0x1420A7DC]<<15,0x1420A39D,a3) on byte==0 path",IDENTICAL,113,130,0,0,200,200,0,0,VALIDATED,
+0x081e31bc,A,PASS,"0x0830a170 veneer(a0,new_f56,f44,old_f56)",IDENTICAL,28,3,0,0,200,103,0,0,VALIDATED-WITH-NAMED-RESIDUE,"corpus-b comparable low (3/68; both legs skip identically on formed descriptor/veneer faults); validation protocol requires one discarded warm-up adjudication per fresh daemon process (cold first-touch artefact, CONFIRMED - see contested section); fuzz flaky=2 is the same artefact"
+0x081e4da8,A,PASS,"0x08267e20 lo (0x0601A241,0x0601A201,0x3D8,0); hi (0x0601A283,0x0601A243,0x3DD,a2)",IDENTICAL,82,101,0,0,200,148,0,0,VALIDATED-WITH-NAMED-RESIDUE,corpus-a 24/106 cases skip in both legs identically: cases reaching the 0x08267e20 handler crash path under formed state (OC RESULTS-OC-P1A note 4 class)
+0x081e4fa0,A,PASS,"0x0826774c(0x0830E56A,0,a2,a3-entry-restored)",IDENTICAL,104,130,0,0,200,200,0,0,VALIDATED,
+0x081e61a8,A,PASS,"0x08267e20(0x0601B4F4,0x0601B4BE,0x21A,0x14230360)",IDENTICAL,102,129,0,0,200,198,0,0,VALIDATED-WITH-NAMED-RESIDUE,corpus-a 3/105 and corpus-b 1/130 cases skip in both legs identically: 0x08267e20 handler crash-path class
+0x081f2e9c,A,PASS,"0x081ecd40(v,key_reread,0xB,key_first) [N1]",IDENTICAL,104,130,0,0,200,200,0,0,VALIDATED-WITH-NAMED-RESIDUE,"N1 leftover-arg: stock r2/r3 at the tail are formally post-bl residue of 0x081f4214; twins pass the pre-call values (0xB, first-read key). Equivalence rests on the callee preserving r2/r3, exercised on all 104+130 gate cases and 200 fuzz cases with 0 divergences"
+0x081f41bc,A,PASS,"0x081f4050(a0,a2,3,h) h=0x210; 0x081f3ff8(a0,a2,3,h) h=0x211",IDENTICAL,97,142,0,0,200,200,0,0,VALIDATED,
+0x081f4838,A,PASS,"0x081ebdfc(0xD,0x081F48A9,0xFFFF,block)",IDENTICAL,104,130,0,0,200,200,0,0,VALIDATED,
+0x081f8a20,A,PASS,"d=1..8: 0x081f85e8/8688/8778/88c0/8926/8978/89ba/89de (a0,a2,a2,d); d=0 log 0x08267e20",IDENTICAL,37,62,0,0,200,200,0,0,VALIDATED,
+0x0820fc80,A,PASS,"bx r3 = word[v+16] called (4,v,a1,word[v+16])",IDENTICAL,12,31,0,0,200,60,0,0,VALIDATED-WITH-NAMED-RESIDUE,"low comparable: corpus-a 12/103, corpus-b 31/130, fuzz 60/200 - formed descriptor-pointer sparsity; skips identical in both legs (stock faults on descriptors not formed)"
+0x082131d4,A,PASS,"0x0820e48e(entry,0,0x18,entry+0x18) [N1]",IDENTICAL,113,130,0,0,200,200,0,0,VALIDATED-WITH-NAMED-RESIDUE,"N1 leftover-arg: stock r3 at the tail is formally post-bl residue of 0x08309260; twins pass entry+0x18. Equivalence rests on the callee register behaviour, exercised on all 113+130 gate cases and 200 fuzz cases with 0 divergences"
+0x08222f38,A,PASS,"bx ip = word[node+0x24] called (sext_type_byte,1,0x81,0)",IDENTICAL,35,57,0,0,200,178,0,0,VALIDATED,
+0x0822f010,B,MATCH,0,IDENTICAL,55,129,0,0,200,198,0,0,VALIDATED,
+0x08240a0c,B,MATCH,2,IDENTICAL,35,62,0,0,200,200,0,0,VALIDATED,
+0x08245604,B,MATCH,1,IDENTICAL,28,61,0,0,200,199,0,0,VALIDATED,
+0x08254a7c,B,MATCH,1,IDENTICAL,103,130,0,0,200,200,0,0,VALIDATED,
+0x082551bc,B,MATCH,1,IDENTICAL,104,130,0,0,200,200,0,0,VALIDATED,
+0x0825b18a,B,MATCH,1,IDENTICAL,35,62,0,0,200,200,0,0,VALIDATED,
+0x0825e02c,B,MATCH,1,IDENTICAL,103,130,0,0,200,200,0,0,VALIDATED,
+0x0825e8fc,B,MATCH,2,IDENTICAL,88,128,0,0,200,196,0,0,VALIDATED,"formed corpora a/b and the 200-case fuzz do not isolate the ==2 tail path (as OC stated); the observing leg is NX2-B's directed case (raw/nx2_directed_0825e8fc.py): sel==2 forced via pokes - fixed C pass, fixed RS pass; pre-fix-behaviour mutant (return sel) FAILS the same case (r0 differs), proving the case discriminates."
+0x0826369c,B,MATCH-WITH-RESIDUE,1,IDENTICAL,123,130,0,0,200,200,0,0,VALIDATED-WITH-NAMED-RESIDUE,"tail r3: stock carries the re-read flag byte (==1 on the tail path, ldrb at 0x082636d4 after the call); twin carries the pre-call leftover 0x14. Callee 0x08263658 never reads entry r3 (writes it first / returns without using it) - verified from callee disassembly; gate and fuzz observe no difference."
+0x0826378c,B,MATCH,1,IDENTICAL,125,130,0,0,200,200,0,0,VALIDATED,
+0x08267e78,B,MATCH,1,IDENTICAL,114,130,0,0,200,200,0,0,VALIDATED,
+0x082821ec,B,MATCH,1,IDENTICAL,35,62,0,0,200,200,0,0,VALIDATED,
+0x0828662c,B,MATCH,1,IDENTICAL,103,130,0,0,200,200,0,0,VALIDATED,
+0x0828b0ec,B,MATCH-WITH-RESIDUE,2,IDENTICAL,10,133,0,0,200,198,0,0,VALIDATED-WITH-NAMED-RESIDUE,"both tails r3: stock carries the byte re-read at a0+0x58 (1..3 for 0x08285acc, >3 for 0x08285cd8; ldrb at 0x0828b102 after the log call); twins carry a0. Both callees write r3 before any read - verified from callee disassembly; gate and fuzz observe no difference. Coverage note: corpus a only 10/87 comparable (stock-leg skips, identical for both legs)."
+0x0828be94,B,MATCH-WITH-RESIDUE,1,IDENTICAL,103,129,0,0,200,198,0,0,VALIDATED-WITH-NAMED-RESIDUE,"fixed tail exact. Residue is outside the fixed tail: mid-body call 0x0828380c arg r3 - twin passes entry a3; stock last record-placed r3 value is a0 (entry mov r3,r0; r3 then callee-clobbered by the log call, byte-exact value indeterminate). Unobserved by gate and fuzz."
+0x0828d7dc,C,PASS,1,IDENTICAL,103,129,0,0,200,198,0,0,VALIDATED,
+0x0828f5a4,C,PASS,1,IDENTICAL,28,62,0,0,200,200,0,0,VALIDATED,
+0x0829d42c,C,PASS,1,IDENTICAL,45,62,0,0,200,200,0,0,VALIDATED,
+0x082ac034,C,PASS,1,IDENTICAL,4,50,0,0,200,59,0,0,VALIDATED,"corpus-a 24/28 both-leg skips, per-leg identical status+fault text (own re-run)"
+0x082b08f8,C,PASS,1,IDENTICAL,28,61,0,0,200,198,0,0,VALIDATED,
+0x082b09b8,C,PASS,1,IDENTICAL,28,61,0,0,200,197,0,0,VALIDATED,
+0x082b54c4,C,PASS,1,IDENTICAL,28,61,0,0,200,198,0,0,VALIDATED,
+0x082b8f64,C,PASS,1,IDENTICAL,21,61,0,0,200,198,0,0,VALIDATED,
+0x082b99c8,C,PASS,1,IDENTICAL,36,73,0,0,200,198,0,0,VALIDATED,
+0x082bb9d0,C,PASS,2,IDENTICAL,37,80,0,0,200,200,0,0,VALIDATED,
+0x082bd16c,C,PASS,3,IDENTICAL,36,68,0,0,200,200,0,0,VALIDATED,
+0x082c0948,C,PASS,0,IDENTICAL,21,73,0,0,200,196,0,0,VALIDATED,
+0x082cab84,C,PASS,1,IDENTICAL,29,62,0,0,200,198,0,0,VALIDATED,
+0x082cacec,C,PASS-WITH-RESIDUE,0,IDENTICAL,79,135,0,0,200,198,0,0,VALIDATED-WITH-NAMED-RESIDUE,5th stack arg downstream store not gate-observable under call abstraction; value+callee read verified from disassembly
+0x082d4914,C,PASS,1,IDENTICAL,22,62,0,0,200,198,0,0,VALIDATED,
+0x082d4994,C,PASS,1,IDENTICAL,22,62,0,0,200,196,0,0,VALIDATED,
+0x082d4e24,C,FAIL,1,IDENTICAL,32,57,0,0,200,196,0,0,NOT VALIDATED,"a0=4 path: twins code 4 iff a1<3 (stock: a1 in {1,2}; a1=0 diverges) and tail r2=a1>>16 (stock: entry a2); TBB table misread by OC; see review/finding-082d4e24.md"
+0x082de19c,C,PASS,0,IDENTICAL,38,61,0,0,200,198,0,0,VALIDATED,
+0x082eb4f2,D,clean,2/2,IDENTICAL,0,24,0,0,200,101,0,0,VALIDATED-WITH-NAMED-RESIDUE,"corpus-a formed states unobservable: stock-side fault in tail-executed 0x082EB490, candidate-independent (fault_probe-proven, NX2-D landed); both tail paths observed by passing legs (path A a1!=0: corpus b 24 comparable; path B a1==0: directed leg 12 comparable)"
+0x082eb60e,D,clean (r3 EXACT: callee chain 0x082EB490 preserves r3 via push/pop),all,IDENTICAL,25,38,0,0,200,115,0,0,VALIDATED,
+0x082ec204,D,clean,all,IDENTICAL,7,15,0,0,200,38,0,0,VALIDATED,
+0x082f3108,D,clean (SMLAW/SMULW g20 pair at dest+0x10/+0x14 verified),all,IDENTICAL,55,128,0,0,200,195,0,0,VALIDATED,fuzz joint_fail 0 on the FIXED record (NX saw joint-fails on the pre-fix record)
+0x08308ad0,D,clean-with-leftover-arg-note,all,IDENTICAL,37,67,0,0,200,197,0,0,VALIDATED-WITH-NAMED-RESIDUE,r3 at the mid-body copy call: stock carries the realloc callee's leftover; the twins carry tgt (the record's own last placement). Gate-unobservable: gate IDENTICAL and fuzz 197 comparable / 0 divergent with the difference present
+0x0833f324,D,clean (BASEPRI clear on shared countdown-zero path; msr basepri present in C obj @146 and RS obj @152),all,IDENTICAL,66,62,0,0,200,200,0,0,VALIDATED,
+0x0833fa28,D,clean-with-leftover-arg-note (5th float arg s0 hard-float ABI verified),all,IDENTICAL,35,62,0,0,200,200,0,0,VALIDATED-WITH-NAMED-RESIDUE,"post-call r1-r3 at the 0x0833BCE4 tail = record's last placements (1, 1, 0x14206DA0) where stock carries 0x0833F950 callee leftovers. Gate-unobservable: gate IDENTICAL and fuzz 200 comparable / 0 divergent with the difference present"
+0x08357fac,D,clean-with-leftover-arg-note,all,IDENTICAL,22,62,0,0,200,197,0,0,VALIDATED-WITH-NAMED-RESIDUE,r2 at the 0x08363D10 tail = record's last placement (1) where stock carries the 0x08366168 log callee's leftover. Gate-unobservable: gate IDENTICAL and fuzz 197 comparable / 0 divergent with the difference present
+0x0835be7c,D,clean,all,IDENTICAL,35,62,0,0,200,200,0,0,VALIDATED,
+0x08361df4,D,clean (r3 EXACT: record's own push/pop of entry a3),all,IDENTICAL,103,130,0,0,200,200,0,0,VALIDATED,
+0x0836248c,D,clean,all,IDENTICAL,28,54,0,0,200,176,0,0,VALIDATED,
+0x083652c8,D,clean (entry guards restored to stock sense; call arg x verified),all,IDENTICAL,35,62,0,0,200,200,0,0,VALIDATED,fuzz joint_fail 0 on the FIXED record (NX saw joint-fails on the pre-fix record)
