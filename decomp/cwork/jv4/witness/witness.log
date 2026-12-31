@@ -1,0 +1,8 @@
+JV4 Phase 6 witness run
+2026-12-31T18:38:22Z UTC
+2026-12-31 18:38:22 UTC local
+aa0ea4849bf7c8c57fdcca0904e429bc96941793
+jv4
+command: set -a; . ~/workspace/airreps/work/fota-keys.env; set +a; python3 scripts/build_custom_firmware.py --check
+check OK: rebuild matches the committed packages + manifest
+exit=0
