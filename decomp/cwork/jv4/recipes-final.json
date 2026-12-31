@@ -1,0 +1,1531 @@
+{
+ "0x081cb184": {
+  "rs": "o3",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x081cb26c": {
+  "rs": "o3",
+  "c": "o3",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x081cc090": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x081cc23c": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x081cc358": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x081cc494": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x081cc568": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x081cc874": {
+  "rs": "o3",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x081cc9d4": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x081ccc48": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x081cd39c": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "derived",
+  "group": "rescue"
+ },
+ "0x081cd3d0": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x081ce3d8": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x081ceac8": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x081cee8c": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x081cef2c": {
+  "rs": "o3",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x081cf064": {
+  "rs": "standing",
+  "c": "o2",
+  "rs_provenance": "derived",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs_3c_fallback": "JV4 Phase 3c: relocated at cave only at standing (recipe blob fits no cave); relocated gate + LZ IDENTICAL at standing"
+ },
+ "0x081cf78c": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x081d1738": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "derived",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x081d7228": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x081d7508": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "derived",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x081dbc1c": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x081dbf6c": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x081ddc9c": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x081e05d8": {
+  "rs": "o3",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x081e3044": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x081e31bc": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x081e4da8": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "derived",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x081e4fa0": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "derived",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x081e61a8": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "derived",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x081ecfe8": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x081ed070": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x081f05d4": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x081f2210": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x081f2e9c": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x081f41bc": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x081f4618": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x081f4838": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x081f7074": {
+  "rs": "json",
+  "c": "o3",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x081f8a20": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x081fc234": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x081fcb3c": {
+  "rs": "standing",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs_3b_fallback": "Phase 3b gate 2: recipe blob outgrew NXOI cave (see RESULTS-SEGMENT-JV4); pinned to standing, its NXOI-validated cave placement"
+ },
+ "0x08202fd0": {
+  "rs": "json",
+  "c": "o3",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x08206cd0": {
+  "rs": "standing",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs_3c_fallback": "JV4 Phase 3c: relocated at cave only at standing (recipe blob fits no cave); relocated gate + LZ IDENTICAL at standing"
+ },
+ "0x082091d8": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x082097c8": {
+  "rs": "standing",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs_3c_fallback": "JV4 Phase 3c: relocated at cave only at standing (recipe blob fits no cave); relocated gate + LZ IDENTICAL at standing"
+ },
+ "0x0820ebcc": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x0820ecd4": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x0820f2dc": {
+  "rs": "o3",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x0820fc80": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "derived",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x082110e0": {
+  "rs": "o3",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082111b0": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082124a4": {
+  "rs": "json",
+  "c": "o3",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x0821283c": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "rescue"
+ },
+ "0x082131d4": {
+  "rs": "o3",
+  "c": "o2",
+  "rs_provenance": "derived",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x08217338": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x08217578": {
+  "rs": "standing",
+  "c": "o3",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs_3c_fallback": "JV4 Phase 3c: relocated at cave only at standing (recipe blob fits no cave); relocated gate + LZ IDENTICAL at standing"
+ },
+ "0x08218c38": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x08219bf4": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x0821a27a": {
+  "rs": "standing",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs_3b_fallback": "Phase 3b gate 2: recipe blob outgrew NXOI cave (see RESULTS-SEGMENT-JV4); pinned to standing, its NXOI-validated cave placement"
+ },
+ "0x0821d744": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x0821e0c0": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x08220c20": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x08222f38": {
+  "rs": "o3",
+  "c": "o2",
+  "rs_provenance": "derived",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x08233574": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082383c8": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x08239030": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x0823abf4": {
+  "rs": "standing",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs_3c_fallback": "JV4 Phase 3c: relocated at cave only at standing (recipe blob fits no cave); relocated gate + LZ IDENTICAL at standing"
+ },
+ "0x0823d668": {
+  "rs": "o3",
+  "c": "o3",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x0823f23c": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x08240064": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x08240a0c": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x08243124": {
+  "rs": "o3",
+  "c": "o3",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x082431ae": {
+  "rs": "standing",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs_3b_fallback": "Phase 3b gate 2: recipe blob outgrew NXOI cave (see RESULTS-SEGMENT-JV4); pinned to standing, its NXOI-validated cave placement"
+ },
+ "0x08244bec": {
+  "rs": "standing",
+  "c": "o3",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs_3b_fallback": "Phase 3b gate 2: recipe blob outgrew NXOI cave (see RESULTS-SEGMENT-JV4); pinned to standing, its NXOI-validated cave placement"
+ },
+ "0x08245604": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x082476bc": {
+  "rs": "o3",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x08248088": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x0824b16c": {
+  "rs": "o3",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x0824b828": {
+  "rs": "json",
+  "c": "o3",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x082511b4": {
+  "rs": "o3",
+  "c": "standing",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x08251f08": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x08254a7c": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "derived",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x082551bc": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x0825644c": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "rescue"
+ },
+ "0x08256e44": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082596a4": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x0825b18a": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x0825dc38": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x0825e02c": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "derived",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x0825e0ec": {
+  "rs": "o3",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x0825e8fc": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "derived",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x08262a68": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x0826369c": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "derived",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x0826378c": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x08267e78": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x08270490": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x0827902c": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x0827de70": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x08281f64": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "derived",
+  "group": "rescue"
+ },
+ "0x082821ec": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x082864c4": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x0828662c": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x08288f1c": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x0828b0ec": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "derived",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x0828b2fc": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x0828bc80": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x0828be94": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "derived",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x0828ca60": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x0828d724": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x0828d7dc": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "derived",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x0828d8c8": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x0828e2e8": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x0828e4fc": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x0828f16c": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x0828f2d0": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x0828f5a4": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "derived",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x08294d14": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x08294ecc": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x08295d64": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x08298d18": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "rescue"
+ },
+ "0x0829afd0": {
+  "rs": "o3",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x0829b89c": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x0829cfa8": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x0829d42c": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x082a13e4": {
+  "rs": "o3",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "tier2"
+ },
+ "0x082a2608": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x082a32d0": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082a56b0": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x082a60ea": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x082a7b70": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x082abea4": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082abf16": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082abfb8": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x082abfe4": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082ac034": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x082ade88": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082adf1c": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082aeae2": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082afe70": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082b08f8": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x082b09b8": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x082b109c": {
+  "rs": "o3",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082b17f0": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x082b2c50": {
+  "rs": "standing",
+  "c": "o3",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs_3c_fallback": "JV4 Phase 3c: relocated at cave only at standing (recipe blob fits no cave); relocated gate + LZ IDENTICAL at standing"
+ },
+ "0x082b30e2": {
+  "rs": "o3",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082b3e56": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "rescue"
+ },
+ "0x082b4a98": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x082b54c4": {
+  "rs": "o3",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x082b5b2c": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082b5eee": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082b7c4c": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x082b8484": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x082b8a94": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082b8f64": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x082b99c8": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x082bb9d0": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x082bba18": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082bd16c": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x082bef30": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082c0948": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "derived",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x082c2154": {
+  "rs": "o3",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082c2ca4": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082c5d40": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082cab84": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x082cacec": {
+  "rs": "o3",
+  "c": "o2",
+  "rs_provenance": "derived",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x082cc010": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x082d057c": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x082d17e0": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082d4914": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x082d4994": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x082d49f8": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "rescue"
+ },
+ "0x082d4d18": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082d4e24": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "derived",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x082d5760": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082d591c": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082dc4ec": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082dd6a0": {
+  "rs": "o3",
+  "c": "o3",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082ddb98": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x082dde84": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082ddf38": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082de19c": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "derived",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x082e8c66": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x082eb4f2": {
+  "rs": "standing",
+  "c": "standing",
+  "rs_provenance": "fallback",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x082eb60e": {
+  "rs": "o3",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x082ec204": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x082ee9f8": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x082f3108": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "derived",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x082fbd28": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x08303694": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x08308ad0": {
+  "rs": "o3",
+  "c": "o2",
+  "rs_provenance": "derived",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x0833d9ee": {
+  "rs": "o3",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x0833f324": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "derived",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x0833fa28": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x083439e0": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x083445d8": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x0834460e": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x08346da8": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x083484c0": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x0834a2cc": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x0834b6d0": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x083555cc": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x08357fac": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x0835b94c": {
+  "rs": "standing",
+  "c": "standing",
+  "rs_provenance": "fallback",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x0835be7c": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "derived",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x0835e978": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x0835ead4": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x08361df4": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x0836248c": {
+  "rs": "json",
+  "c": "standing",
+  "rs_provenance": "derived",
+  "c_provenance": "fallback",
+  "group": "inspan"
+ },
+ "0x0836341c": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x083635d8": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x08364062": {
+  "rs": "o3",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x083644d0": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x08364e20": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "rescue"
+ },
+ "0x083652c8": {
+  "rs": "o3",
+  "c": "o2",
+  "rs_provenance": "derived",
+  "c_provenance": "derived",
+  "group": "inspan"
+ },
+ "0x08365c28": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ },
+ "0x08365cf4": {
+  "rs": "json",
+  "c": "o2",
+  "rs_provenance": "snapshot6",
+  "c_provenance": "snapshot6",
+  "group": "inspan"
+ }
+}

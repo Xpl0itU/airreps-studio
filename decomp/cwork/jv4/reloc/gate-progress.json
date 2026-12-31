@@ -1,0 +1,902 @@
+{
+ "0x081cb184": {
+  "assign": "recipe",
+  "cave": "0x83267e8",
+  "cave_len": 52,
+  "recipe": "o3",
+  "inspan": {
+   "comparable": 28,
+   "blocks": 3,
+   "verdict": "C-semantic"
+  },
+  "gate_raw": {
+   "verdict": "C-semantic",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_blob_bytes": 52
+  },
+  "gate_cmp": {
+   "keep": true,
+   "reasons": [],
+   "verdict": "C-semantic",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 3,
+   "base_comparable": 28,
+   "base_blocks": 3,
+   "base_verdict": "C-semantic"
+  },
+  "blob_ok": true,
+  "lz": {
+   "verdict": "IDENTICAL",
+   "joint_fail_ab": 0,
+   "comparable_total": 95
+  },
+  "verdict": "CLEARED",
+  "secs": 10.5
+ },
+ "0x081cf064": {
+  "assign": "standing",
+  "cave": "0x8325b4e",
+  "cave_len": 40,
+  "recipe": "standing",
+  "inspan": {
+   "comparable": 35,
+   "blocks": 1,
+   "verdict": "C-semantic"
+  },
+  "gate_raw": {
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_blob_bytes": 40
+  },
+  "gate_cmp": {
+   "keep": true,
+   "reasons": [],
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "base_comparable": 35,
+   "base_blocks": 1,
+   "base_verdict": "C-semantic"
+  },
+  "blob_ok": true,
+  "lz": {
+   "verdict": "IDENTICAL",
+   "joint_fail_ab": 0,
+   "comparable_total": 97
+  },
+  "verdict": "CLEARED",
+  "secs": 8.9
+ },
+ "0x081e4fa0": {
+  "assign": "recipe",
+  "cave": "0x832686c",
+  "cave_len": 50,
+  "recipe": "json",
+  "inspan": {
+   "comparable": 104,
+   "blocks": 3,
+   "verdict": "C-semantic"
+  },
+  "gate_raw": {
+   "verdict": "C-semantic",
+   "comparable": 104,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_blob_bytes": 50
+  },
+  "gate_cmp": {
+   "keep": true,
+   "reasons": [],
+   "verdict": "C-semantic",
+   "comparable": 104,
+   "failures": 0,
+   "blocks_covered": 3,
+   "base_comparable": 104,
+   "base_blocks": 3,
+   "base_verdict": "C-semantic"
+  },
+  "blob_ok": true,
+  "lz": {
+   "verdict": "IDENTICAL",
+   "joint_fail_ab": 0,
+   "comparable_total": 234
+  },
+  "verdict": "CLEARED",
+  "secs": 16.0
+ },
+ "0x081fc234": {
+  "assign": "standing",
+  "cave": "0x8327930",
+  "cave_len": 60,
+  "recipe": "standing",
+  "inspan": {
+   "comparable": 103,
+   "blocks": 6,
+   "verdict": "C-semantic"
+  },
+  "gate_raw": {
+   "verdict": "C-semantic",
+   "comparable": 103,
+   "failures": 0,
+   "blocks_covered": 6,
+   "blocks_total": 6,
+   "cand_blob_bytes": 86
+  },
+  "gate_cmp": {
+   "keep": false,
+   "reasons": [
+    "blob 86 > cave_len 60"
+   ],
+   "verdict": "C-semantic",
+   "comparable": 103,
+   "failures": 0,
+   "blocks_covered": 6,
+   "base_comparable": 103,
+   "base_blocks": 6,
+   "base_verdict": "C-semantic"
+  },
+  "blob_ok": false,
+  "verdict": "REFUSED-GATE",
+  "secs": 6.1
+ },
+ "0x08206cd0": {
+  "assign": "standing",
+  "cave": "0x8366d54",
+  "cave_len": 76,
+  "recipe": "standing",
+  "inspan": {
+   "comparable": 103,
+   "blocks": 6,
+   "verdict": "C-semantic"
+  },
+  "gate_raw": {
+   "verdict": "C-semantic",
+   "comparable": 103,
+   "failures": 0,
+   "blocks_covered": 6,
+   "blocks_total": 6,
+   "cand_blob_bytes": 76
+  },
+  "gate_cmp": {
+   "keep": true,
+   "reasons": [],
+   "verdict": "C-semantic",
+   "comparable": 103,
+   "failures": 0,
+   "blocks_covered": 6,
+   "base_comparable": 103,
+   "base_blocks": 6,
+   "base_verdict": "C-semantic"
+  },
+  "blob_ok": true,
+  "lz": {
+   "verdict": "IDENTICAL",
+   "joint_fail_ab": 0,
+   "comparable_total": 233
+  },
+  "verdict": "CLEARED",
+  "secs": 14.1
+ },
+ "0x082097c8": {
+  "assign": "standing",
+  "cave": "0x832661a",
+  "cave_len": 62,
+  "recipe": "standing",
+  "inspan": {
+   "comparable": 79,
+   "blocks": 6,
+   "verdict": "C-semantic"
+  },
+  "gate_raw": {
+   "verdict": "C-semantic",
+   "comparable": 79,
+   "failures": 0,
+   "blocks_covered": 6,
+   "blocks_total": 6,
+   "cand_blob_bytes": 62
+  },
+  "gate_cmp": {
+   "keep": true,
+   "reasons": [],
+   "verdict": "C-semantic",
+   "comparable": 79,
+   "failures": 0,
+   "blocks_covered": 6,
+   "base_comparable": 79,
+   "base_blocks": 6,
+   "base_verdict": "C-semantic"
+  },
+  "blob_ok": true,
+  "lz": {
+   "verdict": "IDENTICAL",
+   "joint_fail_ab": 0,
+   "comparable_total": 215
+  },
+  "verdict": "CLEARED",
+  "secs": 15.6
+ },
+ "0x08217578": {
+  "assign": "standing",
+  "cave": "0x8322cdc",
+  "cave_len": 70,
+  "recipe": "standing",
+  "inspan": {
+   "comparable": 103,
+   "blocks": 8,
+   "verdict": "C-semantic"
+  },
+  "gate_raw": {
+   "verdict": "C-semantic",
+   "comparable": 103,
+   "failures": 0,
+   "blocks_covered": 8,
+   "blocks_total": 8,
+   "cand_blob_bytes": 70
+  },
+  "gate_cmp": {
+   "keep": true,
+   "reasons": [],
+   "verdict": "C-semantic",
+   "comparable": 103,
+   "failures": 0,
+   "blocks_covered": 8,
+   "base_comparable": 103,
+   "base_blocks": 8,
+   "base_verdict": "C-semantic"
+  },
+  "blob_ok": true,
+  "lz": {
+   "verdict": "IDENTICAL",
+   "joint_fail_ab": 0,
+   "comparable_total": 233
+  },
+  "verdict": "CLEARED",
+  "secs": 15.0
+ },
+ "0x0823abf4": {
+  "assign": "standing",
+  "cave": "0x83265d8",
+  "cave_len": 62,
+  "recipe": "standing",
+  "inspan": {
+   "comparable": 103,
+   "blocks": 9,
+   "verdict": "C-semantic"
+  },
+  "gate_raw": {
+   "verdict": "C-semantic",
+   "comparable": 103,
+   "failures": 0,
+   "blocks_covered": 9,
+   "blocks_total": 9,
+   "cand_blob_bytes": 62
+  },
+  "gate_cmp": {
+   "keep": true,
+   "reasons": [],
+   "verdict": "C-semantic",
+   "comparable": 103,
+   "failures": 0,
+   "blocks_covered": 9,
+   "base_comparable": 103,
+   "base_blocks": 9,
+   "base_verdict": "C-semantic"
+  },
+  "blob_ok": true,
+  "lz": {
+   "verdict": "IDENTICAL",
+   "joint_fail_ab": 0,
+   "comparable_total": 233
+  },
+  "verdict": "CLEARED",
+  "secs": 15.8
+ },
+ "0x08256e44": {
+  "assign": "standing",
+  "cave": "0x8310430",
+  "cave_len": 44,
+  "recipe": "standing",
+  "inspan": {
+   "comparable": 28,
+   "blocks": 1,
+   "verdict": "C-semantic"
+  },
+  "gate_raw": {
+   "verdict": "C-semantic",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_blob_bytes": 70
+  },
+  "gate_cmp": {
+   "keep": false,
+   "reasons": [
+    "blob 70 > cave_len 44"
+   ],
+   "verdict": "C-semantic",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "base_comparable": 28,
+   "base_blocks": 1,
+   "base_verdict": "C-semantic"
+  },
+  "blob_ok": false,
+  "verdict": "REFUSED-GATE",
+  "secs": 1.9
+ },
+ "0x0825b18a": {
+  "assign": "recipe",
+  "cave": "0x832669e",
+  "cave_len": 60,
+  "recipe": "json",
+  "inspan": {
+   "comparable": 35,
+   "blocks": 6,
+   "verdict": "C-semantic"
+  },
+  "gate_raw": {
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 6,
+   "blocks_total": 6,
+   "cand_blob_bytes": 60
+  },
+  "gate_cmp": {
+   "keep": true,
+   "reasons": [],
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 6,
+   "base_comparable": 35,
+   "base_blocks": 6,
+   "base_verdict": "C-semantic"
+  },
+  "blob_ok": true,
+  "lz": {
+   "verdict": "IDENTICAL",
+   "joint_fail_ab": 0,
+   "comparable_total": 97
+  },
+  "verdict": "CLEARED",
+  "secs": 6.6
+ },
+ "0x0825e02c": {
+  "assign": "recipe",
+  "cave": "0x83267a6",
+  "cave_len": 54,
+  "recipe": "json",
+  "inspan": {
+   "comparable": 103,
+   "blocks": 1,
+   "verdict": "C-semantic"
+  },
+  "gate_raw": {
+   "verdict": "C-semantic",
+   "comparable": 103,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_blob_bytes": 54
+  },
+  "gate_cmp": {
+   "keep": true,
+   "reasons": [],
+   "verdict": "C-semantic",
+   "comparable": 103,
+   "failures": 0,
+   "blocks_covered": 1,
+   "base_comparable": 103,
+   "base_blocks": 1,
+   "base_verdict": "C-semantic"
+  },
+  "blob_ok": true,
+  "lz": {
+   "verdict": "IDENTICAL",
+   "joint_fail_ab": 0,
+   "comparable_total": 233
+  },
+  "verdict": "CLEARED",
+  "secs": 14.2
+ },
+ "0x082864c4": {
+  "assign": "standing",
+  "cave": "0x8327d92",
+  "cave_len": 56,
+  "recipe": "standing",
+  "inspan": {
+   "comparable": 21,
+   "blocks": 1,
+   "verdict": "C-semantic"
+  },
+  "gate_raw": {
+   "verdict": "C-semantic",
+   "comparable": 21,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_blob_bytes": 68
+  },
+  "gate_cmp": {
+   "keep": false,
+   "reasons": [
+    "blob 68 > cave_len 56"
+   ],
+   "verdict": "C-semantic",
+   "comparable": 21,
+   "failures": 0,
+   "blocks_covered": 1,
+   "base_comparable": 21,
+   "base_blocks": 1,
+   "base_verdict": "C-semantic"
+  },
+  "blob_ok": false,
+  "verdict": "REFUSED-GATE",
+  "secs": 2.9
+ },
+ "0x0828b2fc": {
+  "assign": "recipe",
+  "cave": "0x832681c",
+  "cave_len": 10,
+  "recipe": "json",
+  "inspan": {
+   "comparable": 79,
+   "blocks": 2,
+   "verdict": "C-semantic"
+  },
+  "gate_raw": {
+   "verdict": "C-semantic",
+   "comparable": 79,
+   "failures": 0,
+   "blocks_covered": 2,
+   "blocks_total": 2,
+   "cand_blob_bytes": 10
+  },
+  "gate_cmp": {
+   "keep": true,
+   "reasons": [],
+   "verdict": "C-semantic",
+   "comparable": 79,
+   "failures": 0,
+   "blocks_covered": 2,
+   "base_comparable": 79,
+   "base_blocks": 2,
+   "base_verdict": "C-semantic"
+  },
+  "blob_ok": true,
+  "lz": {
+   "verdict": "IDENTICAL",
+   "joint_fail_ab": 0,
+   "comparable_total": 209
+  },
+  "verdict": "CLEARED",
+  "secs": 13.3
+ },
+ "0x0828be94": {
+  "assign": "recipe",
+  "cave": "0x8340ab2",
+  "cave_len": 70,
+  "recipe": "json",
+  "inspan": {
+   "comparable": 103,
+   "blocks": 3,
+   "verdict": "C-semantic"
+  },
+  "gate_raw": {
+   "verdict": "C-semantic",
+   "comparable": 103,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_blob_bytes": 70
+  },
+  "gate_cmp": {
+   "keep": true,
+   "reasons": [],
+   "verdict": "C-semantic",
+   "comparable": 103,
+   "failures": 0,
+   "blocks_covered": 3,
+   "base_comparable": 103,
+   "base_blocks": 3,
+   "base_verdict": "C-semantic"
+  },
+  "blob_ok": true,
+  "lz": {
+   "verdict": "IDENTICAL",
+   "joint_fail_ab": 0,
+   "comparable_total": 232
+  },
+  "verdict": "CLEARED",
+  "secs": 16.0
+ },
+ "0x0828ca60": {
+  "assign": "recipe",
+  "cave": "0x832685e",
+  "cave_len": 10,
+  "recipe": "json",
+  "inspan": {
+   "comparable": 55,
+   "blocks": 2,
+   "verdict": "C-semantic"
+  },
+  "gate_raw": {
+   "verdict": "C-semantic",
+   "comparable": 55,
+   "failures": 0,
+   "blocks_covered": 2,
+   "blocks_total": 2,
+   "cand_blob_bytes": 10
+  },
+  "gate_cmp": {
+   "keep": true,
+   "reasons": [],
+   "verdict": "C-semantic",
+   "comparable": 55,
+   "failures": 0,
+   "blocks_covered": 2,
+   "base_comparable": 55,
+   "base_blocks": 2,
+   "base_verdict": "C-semantic"
+  },
+  "blob_ok": true,
+  "lz": {
+   "verdict": "IDENTICAL",
+   "joint_fail_ab": 0,
+   "comparable_total": 185
+  },
+  "verdict": "CLEARED",
+  "secs": 13.3
+ },
+ "0x08294d14": {
+  "assign": "recipe",
+  "cave": "0x832689e",
+  "cave_len": 10,
+  "recipe": "json",
+  "inspan": {
+   "comparable": 79,
+   "blocks": 2,
+   "verdict": "C-semantic"
+  },
+  "gate_raw": {
+   "verdict": "C-semantic",
+   "comparable": 79,
+   "failures": 0,
+   "blocks_covered": 2,
+   "blocks_total": 2,
+   "cand_blob_bytes": 10
+  },
+  "gate_cmp": {
+   "keep": true,
+   "reasons": [],
+   "verdict": "C-semantic",
+   "comparable": 79,
+   "failures": 0,
+   "blocks_covered": 2,
+   "base_comparable": 79,
+   "base_blocks": 2,
+   "base_verdict": "C-semantic"
+  },
+  "blob_ok": true,
+  "lz": {
+   "verdict": "IDENTICAL",
+   "joint_fail_ab": 0,
+   "comparable_total": 209
+  },
+  "verdict": "CLEARED",
+  "secs": 11.9
+ },
+ "0x082abf16": {
+  "assign": "recipe",
+  "cave": "0x83266e0",
+  "cave_len": 60,
+  "recipe": "json",
+  "inspan": {
+   "comparable": 35,
+   "blocks": 3,
+   "verdict": "C-semantic"
+  },
+  "gate_raw": {
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "cand_blob_bytes": 60
+  },
+  "gate_cmp": {
+   "keep": true,
+   "reasons": [],
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 3,
+   "base_comparable": 35,
+   "base_blocks": 3,
+   "base_verdict": "C-semantic"
+  },
+  "blob_ok": true,
+  "lz": {
+   "verdict": "IDENTICAL",
+   "joint_fail_ab": 0,
+   "comparable_total": 97
+  },
+  "verdict": "CLEARED",
+  "secs": 7.0
+ },
+ "0x082ac034": {
+  "assign": "recipe",
+  "cave": "0x83268ae",
+  "cave_len": 48,
+  "recipe": "json",
+  "inspan": {
+   "comparable": 4,
+   "blocks": 1,
+   "verdict": "C-semantic"
+  },
+  "gate_raw": {
+   "verdict": "C-semantic",
+   "comparable": 4,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_blob_bytes": 48
+  },
+  "gate_cmp": {
+   "keep": true,
+   "reasons": [],
+   "verdict": "C-semantic",
+   "comparable": 4,
+   "failures": 0,
+   "blocks_covered": 1,
+   "base_comparable": 4,
+   "base_blocks": 1,
+   "base_verdict": "C-semantic"
+  },
+  "blob_ok": true,
+  "lz": {
+   "verdict": "IDENTICAL",
+   "joint_fail_ab": 0,
+   "comparable_total": 54
+  },
+  "verdict": "CLEARED",
+  "secs": 6.8
+ },
+ "0x082afe70": {
+  "assign": "standing",
+  "cave": "0x83264a6",
+  "cave_len": 86,
+  "recipe": "standing",
+  "inspan": {
+   "comparable": 7,
+   "blocks": 6,
+   "verdict": "C-semantic"
+  },
+  "gate_raw": {
+   "verdict": "C-semantic",
+   "comparable": 7,
+   "failures": 0,
+   "blocks_covered": 6,
+   "blocks_total": 6,
+   "cand_blob_bytes": 136
+  },
+  "gate_cmp": {
+   "keep": false,
+   "reasons": [
+    "blob 136 > cave_len 86"
+   ],
+   "verdict": "C-semantic",
+   "comparable": 7,
+   "failures": 0,
+   "blocks_covered": 6,
+   "base_comparable": 7,
+   "base_blocks": 6,
+   "base_verdict": "C-semantic"
+  },
+  "blob_ok": false,
+  "verdict": "REFUSED-GATE",
+  "secs": 1.9
+ },
+ "0x082b09b8": {
+  "assign": "recipe",
+  "cave": "0x8326764",
+  "cave_len": 56,
+  "recipe": "json",
+  "inspan": {
+   "comparable": 28,
+   "blocks": 1,
+   "verdict": "C-semantic"
+  },
+  "gate_raw": {
+   "verdict": "C-semantic",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_blob_bytes": 56
+  },
+  "gate_cmp": {
+   "keep": true,
+   "reasons": [],
+   "verdict": "C-semantic",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "base_comparable": 28,
+   "base_blocks": 1,
+   "base_verdict": "C-semantic"
+  },
+  "blob_ok": true,
+  "lz": {
+   "verdict": "IDENTICAL",
+   "joint_fail_ab": 0,
+   "comparable_total": 89
+  },
+  "verdict": "CLEARED",
+  "secs": 5.9
+ },
+ "0x082b2c50": {
+  "assign": "standing",
+  "cave": "0x8326380",
+  "cave_len": 112,
+  "recipe": "standing",
+  "inspan": {
+   "comparable": 28,
+   "blocks": 7,
+   "verdict": "C-semantic"
+  },
+  "gate_raw": {
+   "verdict": "C-semantic",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 7,
+   "blocks_total": 7,
+   "cand_blob_bytes": 112
+  },
+  "gate_cmp": {
+   "keep": true,
+   "reasons": [],
+   "verdict": "C-semantic",
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 7,
+   "base_comparable": 28,
+   "base_blocks": 7,
+   "base_verdict": "C-semantic"
+  },
+  "blob_ok": true,
+  "lz": {
+   "verdict": "IDENTICAL",
+   "joint_fail_ab": 0,
+   "comparable_total": 95
+  },
+  "verdict": "CLEARED",
+  "secs": 6.2
+ },
+ "0x082cab84": {
+  "assign": "recipe",
+  "cave": "0x832682a",
+  "cave_len": 52,
+  "recipe": "json",
+  "inspan": {
+   "comparable": 29,
+   "blocks": 1,
+   "verdict": "C-semantic"
+  },
+  "gate_raw": {
+   "verdict": "C-semantic",
+   "comparable": 29,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_blob_bytes": 52
+  },
+  "gate_cmp": {
+   "keep": true,
+   "reasons": [],
+   "verdict": "C-semantic",
+   "comparable": 29,
+   "failures": 0,
+   "blocks_covered": 1,
+   "base_comparable": 29,
+   "base_blocks": 1,
+   "base_verdict": "C-semantic"
+  },
+  "blob_ok": true,
+  "lz": {
+   "verdict": "IDENTICAL",
+   "joint_fail_ab": 0,
+   "comparable_total": 91
+  },
+  "verdict": "CLEARED",
+  "secs": 5.8
+ },
+ "0x082d4e24": {
+  "assign": "recipe",
+  "cave": "0x8326722",
+  "cave_len": 60,
+  "recipe": "json",
+  "inspan": {
+   "comparable": 32,
+   "blocks": 2,
+   "verdict": "coverage-partial"
+  },
+  "gate_raw": {
+   "verdict": "coverage-partial",
+   "comparable": 32,
+   "failures": 0,
+   "blocks_covered": 2,
+   "blocks_total": 8,
+   "cand_blob_bytes": 60
+  },
+  "gate_cmp": {
+   "keep": true,
+   "reasons": [],
+   "verdict": "coverage-partial",
+   "comparable": 32,
+   "failures": 0,
+   "blocks_covered": 2,
+   "base_comparable": 32,
+   "base_blocks": 2,
+   "base_verdict": "coverage-partial"
+  },
+  "blob_ok": true,
+  "lz": {
+   "verdict": "IDENTICAL",
+   "joint_fail_ab": 0,
+   "comparable_total": 89
+  },
+  "verdict": "CLEARED",
+  "secs": 6.9
+ },
+ "0x0835be7c": {
+  "assign": "recipe",
+  "cave": "0x832665c",
+  "cave_len": 62,
+  "recipe": "json",
+  "inspan": {
+   "comparable": 35,
+   "blocks": 1,
+   "verdict": "C-semantic"
+  },
+  "gate_raw": {
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "cand_blob_bytes": 62
+  },
+  "gate_cmp": {
+   "keep": true,
+   "reasons": [],
+   "verdict": "C-semantic",
+   "comparable": 35,
+   "failures": 0,
+   "blocks_covered": 1,
+   "base_comparable": 35,
+   "base_blocks": 1,
+   "base_verdict": "C-semantic"
+  },
+  "blob_ok": true,
+  "lz": {
+   "verdict": "IDENTICAL",
+   "joint_fail_ab": 0,
+   "comparable_total": 97
+  },
+  "verdict": "CLEARED",
+  "secs": 6.6
+ }
+}
