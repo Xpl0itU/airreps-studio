@@ -1,0 +1,115 @@
+{
+ "addr": "0x081ce4d0",
+ "block": "2",
+ "cave": "0x08326f62",
+ "fit_build": "standing",
+ "build_used": "standing",
+ "recipe_env": {},
+ "fit_sizes": {
+  "standing_B": 48,
+  "recipe_B": 310
+ },
+ "source": "src/rust/fn_081ce4d0.rs",
+ "symbol": "fn_081ce4d0",
+ "config": "gcc13@-Os",
+ "census_span": 14,
+ "baseline": {
+  "comparable": 35,
+  "failures": 0,
+  "blocks_covered": 1,
+  "blocks_total": 1,
+  "tier": "C-semantic"
+ },
+ "tail_exits": "1",
+ "coverage_class": "",
+ "gate_rc": 0,
+ "gate_secs": 18.2,
+ "gate": {
+  "address": "0x081ce4d0",
+  "cave": "0x08326f62",
+  "verdict": "C-semantic",
+  "formed_verdict": "C-semantic",
+  "byte_identical": false,
+  "comparable": 4,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 1,
+  "blocks_covered": 1,
+  "cand_blob_bytes": 56,
+  "orig_bytes": 14,
+  "secs": 15.8,
+  "secs_adjudicate": 15.1
+ },
+ "gate_exact_hold": false,
+ "fndiff_rc": 0,
+ "fndiff_secs": 77.3,
+ "fndiff": {
+  "verdict": "IDENTICAL",
+  "comparable_total": 7,
+  "divergent_cases": null,
+  "joint_fail_ab": 0,
+  "corpora": {
+   "a": {
+    "cases": 35,
+    "comparable": 4,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 62,
+    "comparable": 3,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "verdict": "FAIL",
+ "diag_inplace": {
+  "standing": {
+   "address": "0x081ce4d0",
+   "verdict": "FAIL",
+   "formed_verdict": "FAIL",
+   "byte_identical": false,
+   "comparable": 1,
+   "failures": 3,
+   "fail_detail": "case arg0=0x3: r0 differs",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "cand_text_bytes": 48,
+   "orig_bytes": 14,
+   "secs": 7.2,
+   "secs_adjudicate": 6.2
+  },
+  "recipe": {
+   "address": "0x081ce4d0",
+   "verdict": "FAIL",
+   "formed_verdict": "FAIL",
+   "byte_identical": false,
+   "comparable": 1,
+   "failures": 3,
+   "fail_detail": "case arg0=0x3: r0 differs",
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "cand_text_bytes": 310,
+   "orig_bytes": 14,
+   "secs": 7.2,
+   "secs_adjudicate": 7.0
+  },
+  "fndiff_inplace": {
+   "verdict": "IDENTICAL",
+   "comparable_total": 7,
+   "joint_fail_ab": 5,
+   "n_divergent": 0,
+   "divergent_c_r_status_counts": {},
+   "first_divergent": null
+  }
+ },
+ "classification": {
+  "class": "testability (comparable shortfall vs stale ledger baseline; no divergent case in either geometry)",
+  "evidence": "Relocated: comparable 4 (baseline 35), failures 0, blocks 1/1, tier C-semantic; fn_diff IDENTICAL, comparable 7, joint_fail 0, 0 divergent. In-place is strictly worse, not better: gate comparable 1 with 3 failures (first case arg0=0x3: r0 differs) under standing AND recipe, and in-place fn_diff is IDENTICAL with 0 divergent cases but joint_fail(a+b)=5 - both legs fail the same formed-image cases jointly in-place, a formation property of the in-place geometry for this 14 B tail_exits=1 record, absent at the cave (joint 0). The ledger baseline of 35 comparable is reproduced in neither geometry; no case anywhere shows the Rust leg disagreeing with the C leg or with stock at the cave.",
+  "first_failing_case": "none at the cave - 0 failures, 0 divergent cases; shortfall is 31 cases non-comparable vs the ledger baseline (in-place first failure, for contrast: case arg0=0x3: r0 differs, joint to both legs)"
+ }
+}
