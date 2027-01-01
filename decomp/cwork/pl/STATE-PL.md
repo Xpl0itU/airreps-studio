@@ -1,6 +1,6 @@
 # STATE-PL — CTAB packing grammar, phase-slip + deciding-evidence hunt (Task PL)
 
-Status: STEPS 1 + 2(b) DONE 2027-01-01 (W1, W3 returned); step 2(a) in flight (W2). Branch `pl-decoder`, worktree ~/workspace/airreps/pl-wt
+Status: STEPS 1 + 2 DONE 2027-01-01 (all workers returned); step 3 in flight (coordinator). Branch `pl-decoder`, worktree ~/workspace/airreps/pl-wt
 (off `pk-decoder` tip 756bc9a3b). Scratch: ~/workspace/airreps/pl-scratch/{w1,w2,w3}.
 
 ## Inherited ground truth (PK/PG, proven — do not re-derive)
@@ -92,3 +92,28 @@ branches touched.
   token (zero hits) — the (07,7e/7f) pairs cover at most other ops; the
   constraint is at (len,dist) value level, not bit level. Remaining
   candidates are grid-periodic ({16,32,48,...}) and decide nothing.
+
+## Update 2027-01-01 (W2 returned — evidence (a) FOUND; distance law landed)
+- RESULTS: ~/workspace/airreps/pl-scratch/w2/RESULTS-PL-W2.md + alignment.json
+  + final_ops.json + scripts.
+- Eight content-unique copy spans in the Pro 3 rkof string cluster pin
+  (len, dist) uniquely (flanking literals byte-exact, occurrence count == 1
+  in the whole plain FTAB): blob1 (8,11) (18,32) (7,30); blob2 (4,11)
+  (4,317) (9,12); blob3 (5,18) (5,12).
+- **The token-section u16LE tail is a flat DISTANCE list in op order**:
+  blob1 tail == [11, 32, 30] exactly; blob2/blob3 tails contain the pinned
+  distances in order plus verified distances for content-ambiguous copies.
+  Tails carry distances ONLY, never lengths (blob2's stray 9 unexplained).
+  => Copy lengths live in the 18–24 B bit-front. This refines PG's
+  (len,dist)-pair reading and PK's tail refutation: pairs were wrong,
+  a dist-only list is right.
+- Correction to PK W1: blob1 token section is 24 B (CT 0x4DB382..0x4DB39A).
+- blob3 start 0x24F50B or 0x24F50C (1 B ambiguity); end 0x24F587 or
+  0x24F58E; blob1 start unpinned within 11 B. Internal pinned pairs
+  unaffected. blob3: 123–124 B plain, 71 B literal, copy total 52–53 B.
+- Hard encoder facts: 1-byte copies are FORCED (DP proof: no parse of
+  blob3 with min copy >= 2 exists); greedy-longest-match LZ77 reproduces
+  NO block's literal section (encoder is not greedy-longest).
+- Sweep of both bundles: 0 additional content-unique copy spans outside
+  the cluster. Pro 2 cluster: identical plain over 323 B, different
+  literal splits, same tail distances (20, 107, 34) in its blob3-equivalent.
