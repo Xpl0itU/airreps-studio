@@ -4,7 +4,16 @@
  *
  *   node emulator/cli.ts --pkg <fota.bin> --raw <unpacked.raw> [--cycles N]
  *                        [--break 0xADDR] [--clock HZ] [--json]
- *                        [--synthetic-factory-state]
+ *                        [--synthetic-factory-state] [--erased-boot-region]
+ *
+ * Boot mode runs the MAPPED boot configuration by default: the
+ * source-built boot region (decomp/tools/bootregion_build.py
+ * output, decomp/build/bootregion/bootregion.bin) is mapped at
+ * flash phys [0, 0x14000) via setBootRegion(), and every report
+ * declares this as `bootRegion`. --erased-boot-region is the
+ * explicit opt-in to the erased configuration (flash phys
+ * [0, 0x14000) reads as erased flash), the reference
+ * configuration of the pre-wiring endpoint.
  *   node emulator/cli.ts --bench crc8|nvdm_cksum|scatter_copy|siv|all
  *                        [--pkg ... --raw ...] [--raw150 ...]
  *
@@ -23,7 +32,7 @@
  * Node >= 22 runs this .ts directly (type stripping); only erasable
  * TypeScript syntax is used in the CLI/bench path.
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { Ab1571Machine, BootRejected } from "./machine";
 import { Ab1571Soc } from "./soc";
@@ -99,6 +108,22 @@ function main(): number {
     console.error(`LOAD FAILED: ${e instanceof Error ? e.message : String(e)}`);
     return 2;
   }
+  // Boot configuration (declared in the report as bootRegion):
+  // mapped source-built registry by default; erased only as the
+  // explicit opt-in. A missing build output is a hard stop, not
+  // a silent fall back to the erased configuration.
+  let bootRegion: string;
+  if (flag("erased-boot-region")) {
+    bootRegion = "erased (opt-in --erased-boot-region: flash phys [0, 0x14000) reads as erased flash)";
+  } else {
+    const brPath = resolve(process.cwd(), "decomp", "build", "bootregion", "bootregion.bin");
+    if (!existsSync(brPath)) {
+      console.error(`BOOT REGION MISSING: ${brPath} — run decomp/tools/bootregion_build.py first (the mapped boot configuration is the declared default; use --erased-boot-region to opt into the erased configuration explicitly)`);
+      return 2;
+    }
+    m.setBootRegion(new Uint8Array(readFileSync(brPath)));
+    bootRegion = "mapped (source-built boot region at flash phys [0, 0x14000): decomp/build/bootregion/bootregion.bin)";
+  }
   if (flag("synthetic-factory-state")) {
     // Exploration only: invented security-register contents so
     // the boot can pass the factory-config reader's wall. Any
@@ -126,6 +151,7 @@ function main(): number {
   }
   const c = m.core;
   const report = {
+    bootRegion,
     syntheticFactoryState: m.syntheticFactoryState,
     reason,
     cycles: c.cycles,
@@ -143,6 +169,7 @@ function main(): number {
   if (flag("json")) console.log(JSON.stringify(report, null, 2));
   else {
     if (report.syntheticFactoryState) console.log(`factory state: SYNTHETIC (exploration only — not genuine, not evidence)`);
+    console.log(`boot region : ${report.bootRegion}`);
     console.log(`stop reason : ${report.reason}`);
     console.log(`cycles      : ${report.cycles}  instructions: ${report.instructions}`);
     console.log(`modelled    : ${report.microsecondsAtClock.toFixed(1)} µs at ${clockHz / 1e6} MHz`);
