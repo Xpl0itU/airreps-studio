@@ -56,7 +56,7 @@ round. Campaign (PR/PU/PW) stays paused. Nothing flashed/published, no ledger.
       (parity 8/8, fail probe 36/0; corpora provisioned the standing
       way after a sample-size rejection), cap re-derived + proven,
       3-column before/after table in P2-W5-RESULTS.md.
-- [ ] RESULTS-PY.md synthesis
+- [x] RESULTS-PY.md synthesis (coordinator)
 
 ## Rules
 - Host controls v5: batch-run / fg-run wrappers on every long job.
