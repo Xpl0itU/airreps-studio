@@ -14,15 +14,31 @@
 //! Understanding: full — assembles the log payload in
 //! the static frame (the key halfword from the record
 //! at +4 at frame +1000, the payload word at +1004),
-//! logs the record's byte at +1, and accepts exactly
-//! the keys 0x200, 0x201, 0x20E, 0x20F, 0x220, 0x240
-//! and 0x250, returning the record pointer for an
-//! accepted key and 0 otherwise.
+//! logs the record's byte at +1, and dispatches on the
+//! key: for each accepted key (0x200, 0x201, 0x20E,
+//! 0x20F, 0x220, 0x240, 0x250) stock tears the frame
+//! down and tail-branches to that key's handler entry
+//! below the record with (r0, r1) = (record, payload),
+//! so the dispatcher's result is the handler's result;
+//! any other key returns 0. (Task OZ P1-L2 fix: the
+//! IJ2/IR6 render returned the record pointer for an
+//! accepted key and never reached any handler.)
 
 #![no_std]
 
 extern "C" {
     fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
+    // The seven key handlers below the record. Each is a
+    // full function entry taking (record, payload) in
+    // (r0, r1); r2/r3 are dead at entry (every handler
+    // overwrites both before any use), so 0 is passed.
+    fn ext_081f8a94(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_081f8afe(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_081f8bba(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_081f8bfa(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_081f8c54(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_081f8c94(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_081f8cc4(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 /// The C's function-local static frame.
@@ -64,7 +80,13 @@ pub extern "C" fn record_key_accept_check__081f8d70(record: u32, _a1: u32, paylo
     let logged = unsafe { read_byte(record.wrapping_add(1)) } as u32;
     unsafe { ext_08309260(0x083393DC, 0x06026258, 3, logged) };
     match key {
-        0x200 | 0x201 | 0x20E | 0x20F | 0x220 | 0x240 | 0x250 => record,
+        0x200 => unsafe { ext_081f8a94(record, payload, 0, 0) },
+        0x201 => unsafe { ext_081f8afe(record, payload, 0, 0) },
+        0x20E => unsafe { ext_081f8bba(record, payload, 0, 0) },
+        0x20F => unsafe { ext_081f8bfa(record, payload, 0, 0) },
+        0x220 => unsafe { ext_081f8c54(record, payload, 0, 0) },
+        0x240 => unsafe { ext_081f8c94(record, payload, 0, 0) },
+        0x250 => unsafe { ext_081f8cc4(record, payload, 0, 0) },
         _ => 0,
     }
 }
