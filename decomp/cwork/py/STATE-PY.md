@@ -26,10 +26,23 @@ round. Campaign (PR/PU/PW) stays paused. Nothing flashed/published, no ledger.
       per job shape cold vs 1.4 ms warm. Driver fixed cost ≈0.95 s/invocation.
       BIG: PX caps cost CPU — session40 daemon job-time 27.96 s (PX) vs
       7.85 s (prod), wall 42.46 vs 19.47 s, at 150 vs 699 MB RSS.
-- [ ] P1-W3 memo-cap A/B + retune, TB-cache bound, creep, page return (running)
-- [ ] P1-W4 warm persistent daemon + driver fixed-cost cut (running)
-      (d) fork REJECTED on P0 evidence; (h) cross-process TB cache PARKED —
-      both recorded in W4's report.
+- [x] P1-W3 (commit 531078f22/cd02d214f): A/B — wincache cap = 100% of PX's
+      3.6× CPU tax (35.2 s), ORIG_CACHE cap = 0.0 s. Caps < working set
+      (43–48 sets ≈ 576 MiB) thrash at any size 96–384 MiB. Pick: wincache
+      576 + ORIG 128 → session40 daemon CPU 8.69 s, peak 636,308 kB.
+      TB flush every 64 pooled runs kept (148,288→136,464 kB at PX caps,
+      CPU unchanged; bindings have flush only, no ctl_set_tb_cache).
+      malloc_trim kept (−12.4 MB peak-then-idle). Final binary md5
+      37e35d80…, pin py-scratch/ae2run-v2-py. Verdicts clean.
+- [x] P1-W4 (commits 8731377/8f4023b/feae4de): warm daemon built + isolation
+      PROVEN (byte-identical logs, interleave, kill-recovery) but ≈0 CPU
+      win at PX caps → re-measure after retune (P2). Compile cache landed
+      (driver CPU −14%, outputs byte-identical) → flip recommended.
+      (d) fork REJECTED on P0 evidence; (h) cross-process TB cache PARKED.
+      Probe daemon stays outside cap/warm; bare idle 5,368 kB.
+- [ ] P2-W5 (running): pressure-adaptive wincache cap (576 nominal / 48
+      under MemAvailable < 2 GiB), warm re-measure, ccache default flip,
+      full proof + admission, cap re-derived + proven, 3-column table.
 - [ ] P2 proof: control IDENTICAL, 40-job log diff empty, fresh admission,
       cap re-derived + proven, 3-column before/after table
 - [ ] RESULTS-PY.md synthesis
