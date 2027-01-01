@@ -1,0 +1,40 @@
+{
+ "camp": "rec190",
+ "addr": "0x0823ee18",
+ "cave": "0x838e568",
+ "env": {
+  "NY_RS_OPT": "3",
+  "NY_C_OPT": "-O3"
+ },
+ "ny": "-O3",
+ "declared": "gcc13@-Os",
+ "old_verdict": "IDENTICAL",
+ "old_joint": 0,
+ "form": "oa_fn_diff gate-form",
+ "secs": 48.8,
+ "rc": 1,
+ "timeout": false,
+ "new_verdict": "DIVERGENT",
+ "new_comparable": 99,
+ "new_divergent": 2,
+ "new_joint": 0,
+ "divergent_cases": [
+  {
+   "corpus": "a",
+   "case": "joint@0823ee44:ret0x830a0c0=0x0",
+   "c_status": "pass",
+   "r_status": "fail",
+   "c_detail": "",
+   "r_detail": "r0 differs"
+  },
+  {
+   "corpus": "a",
+   "case": "joint@0823ee50:ret0x8308e80=0x0,ret0x830a0c0=0x0",
+   "c_status": "pass",
+   "r_status": "absent",
+   "c_detail": "",
+   "r_detail": ""
+  }
+ ],
+ "flip": true
+}

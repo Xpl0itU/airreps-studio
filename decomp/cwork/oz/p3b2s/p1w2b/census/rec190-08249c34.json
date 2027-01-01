@@ -1,0 +1,128 @@
+{
+ "tool": "oa_fn_diff",
+ "results": [
+  {
+   "address": "0x08249c34",
+   "corpora": {
+    "a": {
+     "cases": 96,
+     "comparable": 83,
+     "divergent": 4,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 136,
+     "comparable": 102,
+     "divergent": 13,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 96,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0824/app_fn_08249c34.c",
+    "rs_src": "src/rust/fn_08249c34.rs",
+    "rs_symbol": "fn_08249c34"
+   },
+   "comparable_total": 185,
+   "verdict": "DIVERGENT",
+   "divergent_cases": [
+    {
+     "corpus": "a",
+     "case": "joint@08249c90:glob0x1423ae0e=0x2",
+     "c_status": "pass",
+     "r_status": "absent",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "steer-gscalar0x1423ae0e=1",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "did not return (instruction cap or wild branch)"
+    },
+    {
+     "corpus": "a",
+     "case": "steer-gscalar0x1423ae0e=2",
+     "c_status": "pass",
+     "r_status": "absent",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "steer-gscalar0x1423ae0e=4",
+     "c_status": "pass",
+     "r_status": "absent",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "b",
+     "case": "b-stackgrad-ptr",
+     "reg": null,
+     "n_overrides": 0,
+     "n_pokes": 8,
+     "image_fill": "pos",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "did not return (instruction cap or wild branch)"
+    },
+    {
+     "corpus": "b",
+     "case": "b-gradptr-a0-1",
+     "reg": [
+      0,
+      1
+     ],
+     "n_overrides": 0,
+     "n_pokes": 8,
+     "image_fill": "pos",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "did not return (instruction cap or wild branch)"
+    },
+    {
+     "corpus": "b",
+     "case": "b-gradptr-a1-1",
+     "reg": [
+      1,
+      1
+     ],
+     "n_overrides": 0,
+     "n_pokes": 8,
+     "image_fill": "pos",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "did not return (instruction cap or wild branch)"
+    },
+    {
+     "corpus": "b",
+     "case": "b-gradptr-a2-1",
+     "reg": [
+      2,
+      1
+     ],
+     "n_overrides": 0,
+     "n_pokes": 8,
+     "image_fill": "pos",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "did not return (instruction cap or wild branch)"
+    }
+   ],
+   "secs": 218.3,
+   "cave": "0x838f468",
+   "tool": "oa_fn_diff (fn_diff_test, Rust leg relocated)"
+  }
+ ]
+}

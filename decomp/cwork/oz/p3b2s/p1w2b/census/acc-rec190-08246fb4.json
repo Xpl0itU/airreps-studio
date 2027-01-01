@@ -1,0 +1,48 @@
+{
+ "camp": "rec190",
+ "addr": "0x08246fb4",
+ "cave": "0x8382b3c",
+ "env": {
+  "NY_RS_OPT": "3",
+  "NY_C_OPT": "-O2"
+ },
+ "ny": "-O2",
+ "declared": "gcc13@-Os",
+ "old_verdict": "IDENTICAL",
+ "old_joint": 0,
+ "form": "oa_fn_diff gate-form",
+ "secs": 82.4,
+ "rc": 1,
+ "timeout": false,
+ "new_verdict": "DIVERGENT",
+ "new_comparable": 129,
+ "new_divergent": 3,
+ "new_joint": 0,
+ "divergent_cases": [
+  {
+   "corpus": "a",
+   "case": "joint@08246fcc:ret0x81e63e0=0x0",
+   "c_status": "pass",
+   "r_status": "fail",
+   "c_detail": "",
+   "r_detail": "r0 differs"
+  },
+  {
+   "corpus": "a",
+   "case": "joint@08246fd6:glob0x1423ac10=0x2,ret0x81e63e0=0x0",
+   "c_status": "pass",
+   "r_status": "absent",
+   "c_detail": "",
+   "r_detail": ""
+  },
+  {
+   "corpus": "a",
+   "case": "joint@08246fde:glob0x1423ac10=0x2,glob0x1423ac11=0x2,ret0x81e63e0=0x0",
+   "c_status": "pass",
+   "r_status": "absent",
+   "c_detail": "",
+   "r_detail": ""
+  }
+ ],
+ "flip": true
+}

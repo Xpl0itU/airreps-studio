@@ -1,0 +1,55 @@
+{
+ "camp": "rec190",
+ "addr": "0x082131d4",
+ "cave": "0x83904a4",
+ "env": {
+  "NY_RS_OPT": "3",
+  "NY_C_OPT": "-O2"
+ },
+ "ny": "-O2",
+ "declared": "gcc13@-Os",
+ "old_verdict": "IDENTICAL",
+ "old_joint": 0,
+ "form": "oa_fn_diff gate-form",
+ "secs": 170.3,
+ "rc": 1,
+ "timeout": false,
+ "new_verdict": "DIVERGENT",
+ "new_comparable": 243,
+ "new_divergent": 3,
+ "new_joint": 0,
+ "divergent_cases": [
+  {
+   "corpus": "a",
+   "case": "arg0=0x2",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "joint@082131ee:glob0x14233028=0x30003800",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "b",
+   "case": "b-arg0-0",
+   "reg": [
+    0,
+    0
+   ],
+   "n_overrides": 0,
+   "n_pokes": 0,
+   "image_fill": null,
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  }
+ ],
+ "flip": true
+}

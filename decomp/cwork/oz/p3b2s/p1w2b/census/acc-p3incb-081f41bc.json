@@ -1,0 +1,41 @@
+{
+ "camp": "p3incb",
+ "addr": "0x081f41bc",
+ "cave": "0x83791a8",
+ "env": {
+  "RUSTC_BOOTSTRAP": "1",
+  "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+  "NY_C_OPT": "-O2"
+ },
+ "ny": "-O2",
+ "declared": "gcc13@-Os",
+ "old_verdict": "IDENTICAL",
+ "old_joint": 0,
+ "form": "oa_fn_diff gate-form",
+ "secs": 181.5,
+ "rc": 1,
+ "timeout": false,
+ "new_verdict": "DIVERGENT",
+ "new_comparable": 239,
+ "new_divergent": 2,
+ "new_joint": 0,
+ "divergent_cases": [
+  {
+   "corpus": "a",
+   "case": "joint@081f41f0:fld0:1=0x5a,fld0:4=0x210",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "joint@081f41fe:fld0:1=0x5a,fld0:4=0x211",
+   "c_status": "pass",
+   "r_status": "absent",
+   "c_detail": "",
+   "r_detail": ""
+  }
+ ],
+ "flip": true
+}

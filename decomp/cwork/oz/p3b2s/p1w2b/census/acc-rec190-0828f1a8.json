@@ -1,0 +1,117 @@
+{
+ "camp": "rec190",
+ "addr": "0x0828f1a8",
+ "cave": "0x839041c",
+ "env": {
+  "RUSTC_BOOTSTRAP": "1",
+  "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+  "NY_C_OPT": "-O3"
+ },
+ "ny": "-O3",
+ "declared": "gcc13@-Os",
+ "old_verdict": "IDENTICAL",
+ "old_joint": 0,
+ "form": "oa_fn_diff gate-form",
+ "secs": 194.4,
+ "rc": 1,
+ "timeout": false,
+ "new_verdict": "DIVERGENT",
+ "new_comparable": 135,
+ "new_divergent": 8,
+ "new_joint": 0,
+ "divergent_cases": [
+  {
+   "corpus": "a",
+   "case": "all-zero",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  },
+  {
+   "corpus": "a",
+   "case": "joint@0828f1be:glob0x14241908=0x0",
+   "c_status": "pass",
+   "r_status": "absent",
+   "c_detail": "",
+   "r_detail": ""
+  },
+  {
+   "corpus": "a",
+   "case": "joint@0828f1e6:glob0x14241908=0xffffffff,ret0x8281eba=0x0",
+   "c_status": "pass",
+   "r_status": "absent",
+   "c_detail": "",
+   "r_detail": ""
+  },
+  {
+   "corpus": "a",
+   "case": "steer-gscalar0x14241908=0",
+   "c_status": "pass",
+   "r_status": "absent",
+   "c_detail": "",
+   "r_detail": ""
+  },
+  {
+   "corpus": "b",
+   "case": "b-arg0-0",
+   "reg": [
+    0,
+    0
+   ],
+   "n_overrides": 0,
+   "n_pokes": 0,
+   "image_fill": null,
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  },
+  {
+   "corpus": "b",
+   "case": "b-arg0-1",
+   "reg": [
+    0,
+    1
+   ],
+   "n_overrides": 0,
+   "n_pokes": 0,
+   "image_fill": null,
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  },
+  {
+   "corpus": "b",
+   "case": "b-arg0-2",
+   "reg": [
+    0,
+    1
+   ],
+   "n_overrides": 0,
+   "n_pokes": 0,
+   "image_fill": null,
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  },
+  {
+   "corpus": "b",
+   "case": "b-arg0-3",
+   "reg": [
+    0,
+    1
+   ],
+   "n_overrides": 0,
+   "n_pokes": 0,
+   "image_fill": null,
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+  }
+ ],
+ "flip": true
+}

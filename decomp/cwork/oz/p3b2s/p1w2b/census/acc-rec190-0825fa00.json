@@ -1,0 +1,81 @@
+{
+ "camp": "rec190",
+ "addr": "0x0825fa00",
+ "cave": "0x8390220",
+ "env": {
+  "RUSTC_BOOTSTRAP": "1",
+  "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+  "NY_C_OPT": "-O2"
+ },
+ "ny": "-O2",
+ "declared": "gcc13@-Os",
+ "old_verdict": "IDENTICAL",
+ "old_joint": 0,
+ "form": "oa_fn_diff gate-form",
+ "secs": 233.0,
+ "rc": 1,
+ "timeout": false,
+ "new_verdict": "DIVERGENT",
+ "new_comparable": 258,
+ "new_divergent": 7,
+ "new_joint": 0,
+ "divergent_cases": [
+  {
+   "corpus": "a",
+   "case": "joint@0825fa0c:arg1=0x40,arg2=0x1",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "joint@0825fa12:arg1=0x40,arg2=0x1,ret0x825cdb4=0xffffffff",
+   "c_status": "pass",
+   "r_status": "absent",
+   "c_detail": "",
+   "r_detail": ""
+  },
+  {
+   "corpus": "a",
+   "case": "joint@0825fa22:arg1=0x40,arg2=0x1,glob0x1423b3de=0x1,ret0x825cdb4=0xffffffff",
+   "c_status": "pass",
+   "r_status": "absent",
+   "c_detail": "",
+   "r_detail": ""
+  },
+  {
+   "corpus": "a",
+   "case": "joint@0825fa2c:arg1=0x40,arg2=0x1,glob0x1423b3de=0x0,ret0x825cdb4=0xffffffff",
+   "c_status": "pass",
+   "r_status": "absent",
+   "c_detail": "",
+   "r_detail": ""
+  },
+  {
+   "corpus": "a",
+   "case": "joint@0825fa30:arg1=0x40,arg2=0x1,glob0x1423b3de=0x0,glob0x1423b3df=0x1,ret0x825cdb4=0xffffffff",
+   "c_status": "pass",
+   "r_status": "absent",
+   "c_detail": "",
+   "r_detail": ""
+  },
+  {
+   "corpus": "a",
+   "case": "joint@0825fa3a:arg1=0x40,arg2=0x1,glob0x1423b3de=0x0,glob0x1423b3df=0x0,ret0x825cdb4=0xffffffff",
+   "c_status": "pass",
+   "r_status": "absent",
+   "c_detail": "",
+   "r_detail": ""
+  },
+  {
+   "corpus": "a",
+   "case": "joint@0825fa50:arg1=0x40,arg2=0x1,glob0x1423b3de=0x0,glob0x1423b3df=0x0,ret0x824b548=0xffffffff,ret0x825cdb4=0xffffffff",
+   "c_status": "pass",
+   "r_status": "absent",
+   "c_detail": "",
+   "r_detail": ""
+  }
+ ],
+ "flip": true
+}

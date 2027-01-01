@@ -1,0 +1,24 @@
+{
+ "camp": "rec190",
+ "addr": "0x082609b8",
+ "cave": "0x838fb90",
+ "env": {
+  "RUSTC_BOOTSTRAP": "1",
+  "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+  "NY_C_OPT": "-O2"
+ },
+ "ny": "-O2",
+ "declared": "gcc13@-Os",
+ "old_verdict": "IDENTICAL",
+ "old_joint": 0,
+ "form": "oa_fn_diff gate-form",
+ "secs": 190.3,
+ "rc": 0,
+ "timeout": false,
+ "new_verdict": "IDENTICAL",
+ "new_comparable": 233,
+ "new_divergent": 0,
+ "new_joint": 0,
+ "divergent_cases": null,
+ "flip": false
+}

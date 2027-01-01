@@ -1,0 +1,47 @@
+{
+ "tool": "oa_fn_diff",
+ "results": [
+  {
+   "address": "0x0822d1fc",
+   "corpora": {
+    "a": {
+     "cases": 87,
+     "comparable": 87,
+     "divergent": 1,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 136,
+     "comparable": 136,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 454,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0822d1fc.c",
+    "rs_src": "src/rust/fn_0822d1fc.rs",
+    "rs_symbol": "fn_0822d1fc"
+   },
+   "comparable_total": 223,
+   "verdict": "DIVERGENT",
+   "divergent_cases": [
+    {
+     "corpus": "a",
+     "case": "joint@0822d35c:retobj0x83064d4@0x822d2e8+0=0x57,fld0:16=0x2,ret0x81cb184=0x13,ret0x8306434=0x0",
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "memory writes differ (['win_00000000'])"
+    }
+   ],
+   "secs": 130.2,
+   "cave": "0x8383024",
+   "tool": "oa_fn_diff (fn_diff_test, Rust leg relocated)"
+  }
+ ]
+}

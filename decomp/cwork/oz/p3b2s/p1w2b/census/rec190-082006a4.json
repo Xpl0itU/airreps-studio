@@ -1,0 +1,87 @@
+{
+ "tool": "oa_fn_diff",
+ "results": [
+  {
+   "address": "0x082006a4",
+   "corpora": {
+    "a": {
+     "cases": 83,
+     "comparable": 83,
+     "divergent": 6,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 148,
+     "comparable": 147,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 422,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082006a4.c",
+    "rs_src": "src/rust/fn_082006a4.rs",
+    "rs_symbol": "fn_082006a4"
+   },
+   "comparable_total": 230,
+   "verdict": "DIVERGENT",
+   "divergent_cases": [
+    {
+     "corpus": "a",
+     "case": "joint@08200786:fld0:18=0x3,fld0:24=0xffffffff,fld0:48=0xffffffff,fld1:4=0x8001,ret0x81fecdc=0x0,ret0x8277440=0x10000003",
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "memory writes differ (['scratch'])"
+    },
+    {
+     "corpus": "a",
+     "case": "joint@082007b0:fld0:18=0x3,fld0:24=0xffffffff,fld0:48=0xffffffff,fld1:4=0x8001,ret0x81fecdc=0x0,ret0x821f954=0xffffffff,ret0x8277440=0x10000003",
+     "c_status": "pass",
+     "r_status": "absent",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "joint@082007dc:fld1:4=0x8000,ret0x81fecdc=0xffffffff",
+     "c_status": "pass",
+     "r_status": "absent",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "joint@082007f2:fld1:4=0x8000,ret0x81fecdc=0xffffffff,ret0x8221b84=0x3f",
+     "c_status": "pass",
+     "r_status": "absent",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "joint@08200822:fld1:4=0x8000,ret0x81fecdc=0xffffffff,ret0x820c214=0xffffffff,ret0x8221b84=0x3f",
+     "c_status": "pass",
+     "r_status": "absent",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "joint@0820082e:fld1:4=0x8000,ret0x81fecdc=0xffffffff,ret0x81ff3a4=0x4,ret0x820c214=0xffffffff,ret0x8221b84=0x3f",
+     "c_status": "pass",
+     "r_status": "absent",
+     "c_detail": "",
+     "r_detail": ""
+    }
+   ],
+   "secs": 307.1,
+   "cave": "0x838d44c",
+   "tool": "oa_fn_diff (fn_diff_test, Rust leg relocated)"
+  }
+ ]
+}

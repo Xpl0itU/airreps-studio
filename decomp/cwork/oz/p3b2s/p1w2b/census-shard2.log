@@ -1,1 +1,71 @@
 shard 2/5: 53 of 263 legs
+rec190 0x081ca9c8 IDENTICAL -> IDENTICAL 
+rec190 0x081cbf6c IDENTICAL -> DIVERGENT flip
+rec190 0x081ccab8 IDENTICAL -> IDENTICAL 
+rec190 0x081ccd94 IDENTICAL -> IDENTICAL 
+rec190 0x081cd444 IDENTICAL -> None 
+rec190 0x081ce50c IDENTICAL -> IDENTICAL 
+rec190 0x081ce8a0 IDENTICAL -> IDENTICAL 
+rec190 0x081cea98 IDENTICAL -> IDENTICAL 
+rec190 0x081d26bc IDENTICAL -> DIVERGENT flip
+rec190 0x081dd528 IDENTICAL -> IDENTICAL 
+rec190 0x081e7d04 IDENTICAL -> IDENTICAL 
+rec190 0x081f67d4 IDENTICAL -> IDENTICAL 
+rec190 0x081fdbc8 IDENTICAL -> IDENTICAL 
+rec190 0x082045e0 IDENTICAL -> IDENTICAL 
+rec190 0x08210a60 IDENTICAL -> IDENTICAL 
+rec190 0x082131d4 IDENTICAL -> DIVERGENT flip
+rec190 0x0821fd24 IDENTICAL -> DIVERGENT flip
+rec190 0x08222f38 IDENTICAL -> IDENTICAL 
+rec190 0x08230c26 IDENTICAL -> IDENTICAL 
+rec190 0x08238dbc IDENTICAL -> DIVERGENT flip
+rec190 0x0823ed18 IDENTICAL -> DIVERGENT flip
+rec190 0x08245044 IDENTICAL -> IDENTICAL 
+rec190 0x08251160 IDENTICAL -> IDENTICAL 
+rec190 0x08258c10 IDENTICAL -> IDENTICAL 
+rec190 0x0825f67c IDENTICAL -> IDENTICAL 
+rec190 0x08263814 IDENTICAL -> IDENTICAL 
+rec190 0x0826ef6c IDENTICAL -> IDENTICAL 
+rec190 0x08275d20 IDENTICAL -> IDENTICAL 
+rec190 0x0827b290 IDENTICAL -> IDENTICAL 
+rec190 0x0828b230 IDENTICAL -> IDENTICAL 
+rec190 0x0828f67c IDENTICAL -> IDENTICAL 
+rec190 0x08297efc IDENTICAL -> IDENTICAL 
+skip rec190 0x082cac18
+rec190 0x082d4a34 IDENTICAL -> DIVERGENT flip
+skip rec190 0x082f7fec
+skip rec190 0x0833bed8
+rec190 0x083536a4 IDENTICAL -> IDENTICAL 
+skip rec190 0x083639ac
+skip regate_build 0x081cc4c0
+regate_build 0x081cd37e IDENTICAL -> DIVERGENT flip
+skip regate_build 0x0822f010
+skip regate_build 0x0828b2fc
+regate_build 0x0828e358 IDENTICAL -> IDENTICAL 
+skip regate_build 0x082c0948
+skip regate_build 0x083555cc
+regate_build_rust 0x081cc444 IDENTICAL -> IDENTICAL 
+skip regate_build_rust 0x081cc9ac
+skip p3incb 0x081dbf6c
+skip p3incb 0x08222f38
+p3incb 0x0829d42c IDENTICAL -> DIVERGENT flip
+skip p3incb 0x082bd16c
+skip p3incb 0x082f3108
+Traceback (most recent call last):
+  File "/home/hatch/workspace/airreps/oz-wt/decomp/cwork/oz/p3b2s/p1w2b/census.py", line 144, in <module>
+    main()
+  File "/home/hatch/workspace/airreps/oz-wt/decomp/cwork/oz/p3b2s/p1w2b/census.py", line 137, in main
+    acc = run_leg(leg)
+          ^^^^^^^^^^^^
+  File "/home/hatch/workspace/airreps/oz-wt/decomp/cwork/oz/p3b2s/p1w2b/census.py", line 101, in run_leg
+    r = subprocess.run(cmd, cwd=DECOMP, env=e, stdout=lf,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1885, in _execute_child
+    self.pid = _fork_exec(
+               ^^^^^^^^^^^
+TypeError: expected str, bytes or os.PathLike object, not NoneType

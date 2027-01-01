@@ -1,0 +1,47 @@
+{
+ "tool": "oa_fn_diff",
+ "results": [
+  {
+   "address": "0x081dbf6c",
+   "corpora": {
+    "a": {
+     "cases": 113,
+     "comparable": 113,
+     "divergent": 1,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 86,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/081d/app_fn_081dbf6c.c",
+    "rs_src": "src/rust/fn_081dbf6c.rs",
+    "rs_symbol": "fn_081dbf6c"
+   },
+   "comparable_total": 243,
+   "verdict": "DIVERGENT",
+   "divergent_cases": [
+    {
+     "corpus": "a",
+     "case": "joint@081dbfb6:glob0x1420a39d=0x0,glob0x1420a7db=0x1f",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "did not return (instruction cap or wild branch)"
+    }
+   ],
+   "secs": 155.3,
+   "cave": "0x8378dc4",
+   "tool": "oa_fn_diff (fn_diff_test, Rust leg relocated)"
+  }
+ ]
+}

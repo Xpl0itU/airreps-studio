@@ -1,0 +1,79 @@
+{
+ "tool": "oa_fn_diff",
+ "results": [
+  {
+   "address": "0x0827d4c0",
+   "corpora": {
+    "a": {
+     "cases": 94,
+     "comparable": 94,
+     "divergent": 5,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 138,
+     "comparable": 138,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 356,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_0827d4c0.c",
+    "rs_src": "src/rust/fn_0827d4c0.rs",
+    "rs_symbol": "fn_0827d4c0"
+   },
+   "comparable_total": 232,
+   "verdict": "DIVERGENT",
+   "divergent_cases": [
+    {
+     "corpus": "a",
+     "case": "joint@0827d528:ptr(fld0:52)+0=0x30008000,ptr(fld0:56)+0=0x0,ret0x8281b4c=0x0",
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "r0 differs"
+    },
+    {
+     "corpus": "a",
+     "case": "joint@0827d58a:ptr(fld0:52)+0=0x30008000,ptr(fld0:56)+0=0x0,ret0x8281af0=0xffffffff,ret0x8281b4c=0xffffffff",
+     "c_status": "pass",
+     "r_status": "absent",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "joint@0827d5d6:ptr(fld0:52)+0=0x30008000,ptr(fld0:56)+0=0x0,ret0x827c2b0=0xffffffff,ret0x8281af0=0xffffffff,ret0x8281b4c=0xffffffff",
+     "c_status": "pass",
+     "r_status": "absent",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "joint@0827d5dc:ptr(fld0:52)+0=0x30008000,ptr(fld0:56)+0=0x0,ret0x827c2b0=0x3fffff2,ret0x8281af0=0xffffffff,ret0x8281b4c=0xffffffff",
+     "c_status": "pass",
+     "r_status": "absent",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "joint@0827d620:ptr(fld0:56)+0=0x30008400,ret0x827c2b0=0x3fffff2",
+     "c_status": "pass",
+     "r_status": "absent",
+     "c_detail": "",
+     "r_detail": ""
+    }
+   ],
+   "secs": 136.8,
+   "cave": "0x837d608",
+   "tool": "oa_fn_diff (fn_diff_test, Rust leg relocated)"
+  }
+ ]
+}

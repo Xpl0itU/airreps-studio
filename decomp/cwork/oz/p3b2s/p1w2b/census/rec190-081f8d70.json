@@ -1,0 +1,87 @@
+{
+ "tool": "oa_fn_diff",
+ "results": [
+  {
+   "address": "0x081f8d70",
+   "corpora": {
+    "a": {
+     "cases": 94,
+     "comparable": 93,
+     "divergent": 6,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 136,
+     "comparable": 136,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 184,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/081f/app_fn_081f8d70.c",
+    "rs_src": "src/rust/record_key_accept_check__081f8d70.rs",
+    "rs_symbol": "record_key_accept_check__081f8d70"
+   },
+   "comparable_total": 229,
+   "verdict": "DIVERGENT",
+   "divergent_cases": [
+    {
+     "corpus": "a",
+     "case": "joint@081f8dc6:fld0:4=0x220",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "did not return (instruction cap or wild branch)"
+    },
+    {
+     "corpus": "a",
+     "case": "joint@081f8dd4:fld0:4=0x200",
+     "c_status": "pass",
+     "r_status": "absent",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "joint@081f8de2:fld0:4=0x201",
+     "c_status": "pass",
+     "r_status": "absent",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "joint@081f8df0:fld0:4=0x20e",
+     "c_status": "pass",
+     "r_status": "absent",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "joint@081f8dfe:fld0:4=0x20f",
+     "c_status": "pass",
+     "r_status": "absent",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "joint@081f8e0c:fld0:4=0x240",
+     "c_status": "pass",
+     "r_status": "absent",
+     "c_detail": "",
+     "r_detail": ""
+    }
+   ],
+   "secs": 272.9,
+   "cave": "0x837d9fc",
+   "tool": "oa_fn_diff (fn_diff_test, Rust leg relocated)"
+  }
+ ]
+}

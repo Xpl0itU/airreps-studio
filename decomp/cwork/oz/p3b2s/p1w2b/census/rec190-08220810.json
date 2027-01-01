@@ -1,0 +1,55 @@
+{
+ "tool": "oa_fn_diff",
+ "results": [
+  {
+   "address": "0x08220810",
+   "corpora": {
+    "a": {
+     "cases": 105,
+     "comparable": 105,
+     "divergent": 2,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 202,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_08220810.c",
+    "rs_src": "src/rust/fn_08220810.rs",
+    "rs_symbol": "fn_08220810"
+   },
+   "comparable_total": 235,
+   "verdict": "DIVERGENT",
+   "divergent_cases": [
+    {
+     "corpus": "a",
+     "case": "joint@08220874:ret0x8309830=0x0",
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "r0 differs"
+    },
+    {
+     "corpus": "a",
+     "case": "joint@08220898:ret0x82207cc=0x0,ret0x8309830=0xffffffff",
+     "c_status": "pass",
+     "r_status": "absent",
+     "c_detail": "",
+     "r_detail": ""
+    }
+   ],
+   "secs": 132.1,
+   "cave": "0x838bf5c",
+   "tool": "oa_fn_diff (fn_diff_test, Rust leg relocated)"
+  }
+ ]
+}

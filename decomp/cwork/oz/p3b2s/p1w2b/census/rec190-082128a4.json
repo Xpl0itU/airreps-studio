@@ -1,0 +1,79 @@
+{
+ "tool": "oa_fn_diff",
+ "results": [
+  {
+   "address": "0x082128a4",
+   "corpora": {
+    "a": {
+     "cases": 108,
+     "comparable": 108,
+     "divergent": 5,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 104,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082128a4.c",
+    "rs_src": "src/rust/fn_082128a4.rs",
+    "rs_symbol": "fn_082128a4"
+   },
+   "comparable_total": 238,
+   "verdict": "DIVERGENT",
+   "divergent_cases": [
+    {
+     "corpus": "a",
+     "case": "joint@082128c6:ret0x82114b8=0xffffffff,ret0x8211f48=0xffffffff,ret0x82124a4=0x0",
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "r0 differs"
+    },
+    {
+     "corpus": "a",
+     "case": "joint@082128cc:retobj0x82114b8@0x82128b4+14=0x1d,ret0x82114b8=0xffffffff,ret0x8211f48=0xffffffff,ret0x82124a4=0x0",
+     "c_status": "pass",
+     "r_status": "absent",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "joint@082128f2:retobj0x82114b8@0x82128b4+14=0x1d,ret0x81fcb20=0xffffffff,ret0x82114b8=0xffffffff,ret0x8211f48=0xffffffff,ret0x82124a4=0x0",
+     "c_status": "pass",
+     "r_status": "absent",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "joint@082128f8:retobj0x82114b8@0x82128b4+14=0x1d,ret0x81fcb20=0x0,ret0x82114b8=0xffffffff,ret0x8211f48=0xffffffff,ret0x82124a4=0x0",
+     "c_status": "pass",
+     "r_status": "absent",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "joint@082128fa:retobj0x82114b8@0x82128b4+14=0x1d,arg0=0xffffffff,ret0x81fcb20=0x0,ret0x82114b8=0xffffffff,ret0x8211f48=0xffffffff,ret0x82124a4=0x0",
+     "c_status": "pass",
+     "r_status": "absent",
+     "c_detail": "",
+     "r_detail": ""
+    }
+   ],
+   "secs": 153.2,
+   "cave": "0x837c348",
+   "tool": "oa_fn_diff (fn_diff_test, Rust leg relocated)"
+  }
+ ]
+}

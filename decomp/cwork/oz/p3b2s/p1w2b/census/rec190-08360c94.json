@@ -1,0 +1,55 @@
+{
+ "tool": "oa_fn_diff",
+ "results": [
+  {
+   "address": "0x08360c94",
+   "corpora": {
+    "a": {
+     "cases": 25,
+     "comparable": 25,
+     "divergent": 2,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 69,
+     "comparable": 67,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 244,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_08360c94.c",
+    "rs_src": "src/rust/fn_08360c94.rs",
+    "rs_symbol": "fn_08360c94"
+   },
+   "comparable_total": 92,
+   "verdict": "DIVERGENT",
+   "divergent_cases": [
+    {
+     "corpus": "a",
+     "case": "joint@08360cd6:ret0x835e764=0x3bfc3",
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "memory writes differ (['scratch'])"
+    },
+    {
+     "corpus": "a",
+     "case": "joint@08360d3e:ret0x835e764=0x3bfc4",
+     "c_status": "pass",
+     "r_status": "absent",
+     "c_detail": "",
+     "r_detail": ""
+    }
+   ],
+   "secs": 58.7,
+   "cave": "0x838b094",
+   "tool": "oa_fn_diff (fn_diff_test, Rust leg relocated)"
+  }
+ ]
+}

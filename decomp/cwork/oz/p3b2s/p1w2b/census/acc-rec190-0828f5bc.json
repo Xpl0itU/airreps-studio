@@ -1,0 +1,33 @@
+{
+ "camp": "rec190",
+ "addr": "0x0828f5bc",
+ "cave": "0x838fc08",
+ "env": {
+  "RUSTC_BOOTSTRAP": "1",
+  "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+  "NY_C_OPT": "-O2"
+ },
+ "ny": "-O2",
+ "declared": "gcc13@-Os",
+ "old_verdict": "DIVERGENT",
+ "old_joint": 0,
+ "form": "oa_fn_diff gate-form",
+ "secs": 175.1,
+ "rc": 1,
+ "timeout": false,
+ "new_verdict": "DIVERGENT",
+ "new_comparable": 237,
+ "new_divergent": 1,
+ "new_joint": 0,
+ "divergent_cases": [
+  {
+   "corpus": "a",
+   "case": "joint@0828f620:arg0=0xffffffff,arg1=0x60,fld2:140=0x0,fld2:41=0x1,ret0x828f5a4=0x0",
+   "c_status": "pass",
+   "r_status": "fail",
+   "c_detail": "",
+   "r_detail": "r0 differs"
+  }
+ ],
+ "flip": false
+}

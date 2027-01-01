@@ -1,0 +1,23 @@
+{
+ "camp": "rec190",
+ "addr": "0x081cd8ac",
+ "cave": "0x83899f8",
+ "env": {
+  "NY_RS_OPT": "3",
+  "NY_C_OPT": "-O2"
+ },
+ "ny": "-O2",
+ "declared": "gcc13@-Os",
+ "old_verdict": "IDENTICAL",
+ "old_joint": 0,
+ "form": "oa_fn_diff gate-form",
+ "secs": 907.5,
+ "rc": 0,
+ "timeout": false,
+ "new_verdict": "IDENTICAL",
+ "new_comparable": 97,
+ "new_divergent": 0,
+ "new_joint": 0,
+ "divergent_cases": null,
+ "flip": false
+}

@@ -1,0 +1,25 @@
+{
+ "camp": "regate_build",
+ "addr": "0x081cc95c",
+ "cave": "0x8326dd6",
+ "env": {
+  "RUSTC_BOOTSTRAP": "1",
+  "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+  "NY_C_OPT": "-O2"
+ },
+ "ny": "-O2",
+ "declared": "gcc13@-Os",
+ "old_verdict": "IDENTICAL",
+ "old_joint": 0,
+ "form": "blob_fn_diff build-form",
+ "blob": "/home/hatch/workspace/airreps/oz-wt/decomp/cwork/oz/p3b2s/blobs/081cc95c.bin",
+ "secs": 55.4,
+ "rc": 0,
+ "timeout": false,
+ "new_verdict": "IDENTICAL",
+ "new_comparable": 90,
+ "new_divergent": 0,
+ "new_joint": 0,
+ "divergent_cases": null,
+ "flip": false
+}

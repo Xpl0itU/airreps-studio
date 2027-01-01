@@ -1,0 +1,40 @@
+{
+ "camp": "rec190",
+ "addr": "0x0823ed18",
+ "cave": "0x837e5a8",
+ "env": {
+  "NY_RS_OPT": "3",
+  "NY_C_OPT": "-O2"
+ },
+ "ny": "-O2",
+ "declared": "gcc13@-Os",
+ "old_verdict": "IDENTICAL",
+ "old_joint": 0,
+ "form": "oa_fn_diff gate-form",
+ "secs": 225.8,
+ "rc": 1,
+ "timeout": false,
+ "new_verdict": "DIVERGENT",
+ "new_comparable": 244,
+ "new_divergent": 2,
+ "new_joint": 0,
+ "divergent_cases": [
+  {
+   "corpus": "a",
+   "case": "joint@0823ed46:glob0x14239fe8=0xffffffff,ret0x8309850=0x1",
+   "c_status": "pass",
+   "r_status": "fail",
+   "c_detail": "",
+   "r_detail": "memory writes differ (['win_04000000'])"
+  },
+  {
+   "corpus": "a",
+   "case": "joint@0823eda8:arg0=0xffffffff,glob0x14239fe8=0x0,ret0x823ecc4=0x0",
+   "c_status": "pass",
+   "r_status": "absent",
+   "c_detail": "",
+   "r_detail": ""
+  }
+ ],
+ "flip": true
+}
