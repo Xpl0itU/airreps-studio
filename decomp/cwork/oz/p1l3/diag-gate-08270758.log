@@ -1,0 +1,1 @@
+{"address": "0x08270758", "verdict": "C-semantic", "formed_verdict": "C-semantic", "byte_identical": false, "comparable": 60, "failures": 0, "fail_detail": null, "blocks_total": 6, "blocks_covered": 6, "cand_text_bytes": 822, "orig_bytes": 120, "secs": 11.0, "secs_adjudicate": 10.8}

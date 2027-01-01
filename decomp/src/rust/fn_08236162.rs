@@ -34,11 +34,15 @@ unsafe fn write_word(addr: u32, value: u32) {
     core::ptr::write_volatile(addr as *mut u32, value)
 }
 
+/// One volatile word read from the frame (the
+/// anti-sibling-call reload, OZ P1-L form).
+#[inline(always)]
+unsafe fn read_frame_word(frame: *const u8, offset: usize) -> u32 {
+    core::ptr::read_volatile(frame.add(offset) as *const u32)
+}
+
 #[no_mangle]
 pub extern "C" fn fn_08236162(a0: u32, _a1: u32, _a2: u32, a3: u32) -> u32 {
-    if a0 == 0 {
-        return unsafe { ext_082360ec(1, 0, 1, a3) };
-    }
     // The C's frame: 2048 bytes, the first 1024 zeroed
     // by its volatile prelude. The frame address escapes
     // only as integer FFI arguments.
@@ -50,6 +54,17 @@ pub extern "C" fn fn_08236162(a0: u32, _a1: u32, _a2: u32, a3: u32) -> u32 {
         }
     }
     let frame_addr = frame as u32;
+    if a0 == 0 {
+        // Stock calls ext_082360ec with BL and returns
+        // (0x0823616e, then the epilogue at 0x08236172).
+        // The result is bound and the frame word reloaded
+        // after the call so the frame stays live across
+        // it and LLVM cannot sibling-call the site
+        // (OZ P1-L3, ASM-AUDIT-P1K2 §3; P1-L form).
+        let res = unsafe { ext_082360ec(1, 0, 1, a3) };
+        let _ = unsafe { read_frame_word(frame, 984) };
+        return res;
+    }
 
     unsafe { ext_082360ec(1, 0, 0, a3) };
     unsafe { write_word(frame_addr.wrapping_add(956), 3) };

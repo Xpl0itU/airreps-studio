@@ -26,11 +26,14 @@
 //! record build from the sub-record halfword, runs a setup
 //! callee on sub-record + 0x44, conditionally calls another
 //! callee when bit 0 of the object + 36 halfword is set,
-//! and sends with the 0x20160000 tag. Code 3 only performs
-//! two volatile halfword reads through the pointer at
-//! message + 8 (kept from the C; their values are unused)
-//! and returns the tracked result. Arguments 2 and 3 are
-//! unused.
+//! and sends with the 0x20160000 tag. Code 3 (stock
+//! 0x0827080e-74, restored in OZ P1-L3) builds two structs
+//! (frame + 732 and frame + 856) through two calls, sets
+//! and later clears the flag byte at 0x14241420, fills a
+//! third struct at frame + 788, and returns the last
+//! callee's result. Code 0 with a null object returns 0
+//! (stock 0x08270872), not the tracked result. Arguments
+//! 2 and 3 are unused.
 
 #![no_std]
 
@@ -41,7 +44,9 @@ extern "C" {
     fn ext_081fc7fc(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_081fd558(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_082665c0(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_0826e820(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_082706a4(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309de0(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08279f18(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_0827a028(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
@@ -76,6 +81,16 @@ fn read_halfword_raw(addr: u32) -> u16 {
 #[inline(always)]
 fn write_halfword(addr: u32, value: u16) {
     unsafe { core::ptr::write_volatile(addr as *mut u16, value) }
+}
+
+#[inline(always)]
+fn write_byte(addr: u32, value: u8) {
+    unsafe { core::ptr::write_volatile(addr as *mut u8, value) }
+}
+
+#[inline(always)]
+fn write_frame_byte(frame: *mut u8, offset: usize, value: u8) {
+    unsafe { core::ptr::write_volatile(frame.add(offset), value) }
 }
 
 #[inline(always)]
@@ -121,8 +136,11 @@ pub extern "C" fn fn_08270758(obj: u32, msg: u32, _unused2: u32, _unused3: u32) 
     }
     match code {
         0 => {
+            // Stock branches to 0x08270872 (mov r0, r4):
+            // a null object returns 0, not the tracked
+            // result (OZ P1-L3, ASM-AUDIT-P1K2 §2).
             if obj == 0 {
-                return tracked_result;
+                return 0;
             }
             unsafe { ext_08279f18(obj, 0, tracked_arg2, code) };
             0
@@ -172,12 +190,41 @@ pub extern "C" fn fn_08270758(obj: u32, msg: u32, _unused2: u32, _unused3: u32) 
             0
         }
         _ => {
-            // The C's two reads whose values are discarded
-            // (kept: they are observable).
+            // Code 3: the full stock arm at 0x0827080e-74,
+            // restored in OZ P1-L3 (ASM-AUDIT-P1K2 §2: both
+            // sources previously rendered it as a two-load
+            // stub returning the tracked result). Frame
+            // offsets are stock sp offsets + 720, as in
+            // codes 1/2. The second ext_082665c0 call's
+            // fourth argument is caller-saved leftover in
+            // stock (last set to 1 before the first call);
+            // 1 is passed.
             let inner = read_word(msg.wrapping_add(8));
-            let _ = read_halfword(inner.wrapping_add(6));
-            let _ = read_halfword(inner.wrapping_add(4));
-            tracked_result
+            let h6 = read_halfword(inner.wrapping_add(6));
+            let h4 = read_halfword(inner.wrapping_add(4));
+            let diff = h4.wrapping_sub(h6) & 0xFFFF;
+            write_byte(0x14241420, 1);
+            unsafe { ext_082665c0(frame_addr.wrapping_add(732), 0, 0x7C, 1) };
+            unsafe { ext_082665c0(frame_addr.wrapping_add(856), 0, 0x84, 1) };
+            write_frame_byte(frame_ptr, 984, 0x10);
+            let sub_half = read_halfword(sub.wrapping_add(22));
+            write_frame_halfword(frame_ptr, 736, sub_half as u16);
+            unsafe {
+                ext_08309de0(
+                    frame_addr.wrapping_add(788),
+                    sub.wrapping_add(0x44),
+                    0x29,
+                    sub_half,
+                )
+            };
+            write_frame_halfword(frame_ptr, 793, read_halfword_raw(obj.wrapping_add(26)));
+            write_frame_byte(frame_ptr, 757, 6);
+            write_frame_word(frame_ptr, 740, frame_addr.wrapping_add(856));
+            let res = unsafe {
+                ext_0826e820(frame_addr.wrapping_add(732), inner.wrapping_add(h6), diff, 6)
+            };
+            write_byte(0x14241420, 0);
+            res
         }
     }
 }

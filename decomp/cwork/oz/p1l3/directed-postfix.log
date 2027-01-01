@@ -1,0 +1,5 @@
+record: {"size": 120, "build": "gcc13@-Os", "rs_symbol": "fn_08270758", "rs_src": "src/rust/fn_08270758.rs", "c_src": "src/app/0827/app_fn_08270758.c"}
+{"case": "code3 arm", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+{"case": "code0 a0==0", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+{"case": "code0 a0 live (sanity)", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+SUMMARY: cases 3  C pass 3  RS pass 3
