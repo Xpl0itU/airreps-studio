@@ -369,3 +369,25 @@ Item 3 itself (B-immediate tail-exit callee declaration in
 ft_formed.py) landed on origin/main @ 19162d99c, verdict-
 neutral on its 15-record control — harness runs pick it up
 on next pull; record which declaration each run used.
+
+## R3 REPRODUCTION — DONE (W3, RESULTS-P1-W3.md on oz-v8 @ 6ef5cb833)
+Fault class reproduces FULLY on the new production binary
+(04d1e038…, admitted in oz-wt via the pin symlink; md5 verified
+before/mid/after; control 0x0834615c IDENTICAL 97 joint 0).
+18/18 adjudicated records still FAIL with numbers IDENTICAL to
+the PQ-era run (all joint 0): set (b) 7/7, set (c) 11/11.
+R1 DISCHARGED (0x0825ef5c both legs, 0x0828e328 fn_diff leg —
+complete, still FAIL). R2 CLEARED: 0x081cebb4 and 0x08274d3c
+PASS at outgoing numbers — their W1B FAILs were timeout
+artefacts, never adjudications.
+Signature families among the 18: nonreturn UC_ERR_EXCEPTION
+(0x081d4440 div 124, 0x0825ef5c div 116); UC_ERR_INSN_INVALID
+(0x0828d694 div 39, 0x0828e328 div 107); total gate-coverage
+collapse 0/N (0x082603a0, 0x0822ba44, 0x08255fd8, 0x082d5f30
++ the INSN_INVALID pair); small divergences div 1–7
+(0x081ce5f4, 0x082156e4, 0x081e7abc, 0x0826c8e8, 0x082a0d20,
+0x081d5cf0, 0x08257b20, 0x081fea6c, 0x081cd37e).
+NEXT: R3 root-cause (runner tail-exec seam is the named
+suspect; W2C's split-callsite callee-return finding and PU
+P2's tail-exit environment-model attribution are adjacent
+evidence). No rebuild, no widened re-gate until it closes.
