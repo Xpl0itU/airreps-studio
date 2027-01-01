@@ -1,0 +1,176 @@
+{
+ "segment_sha256": "28023c1bc644a62ff5b060a4e43c05ecaa31e0714b3dbbe66ad13969483b7e61",
+ "placed_total": 3,
+ "in_span": 3,
+ "relocated": 0,
+ "nonplaced_census_entries_checked": 11647,
+ "placed_rows": [
+  {
+   "record": "0x826378c",
+   "kind": "in-span",
+   "census_span": 114,
+   "audited_span": 132,
+   "overrun_B": 18,
+   "census_entries_inside_written_span": [],
+   "entry_hw_pkg": "f0b5"
+  },
+  {
+   "record": "0x828f5a4",
+   "kind": "in-span",
+   "census_span": 22,
+   "audited_span": 22,
+   "overrun_B": 0,
+   "census_entries_inside_written_span": [],
+   "entry_hw_pkg": "80b5"
+  },
+  {
+   "record": "0x82aeae2",
+   "kind": "in-span",
+   "census_span": 92,
+   "audited_span": 122,
+   "overrun_B": 30,
+   "census_entries_inside_written_span": [
+    "0x82aeb40"
+   ],
+   "entry_hw_pkg": "f0b5"
+  }
+ ],
+ "affected": [
+  {
+   "record": "0x82aeb40",
+   "class": "inside-in-span-written-span",
+   "owner": "0x82aeae2",
+   "owner_audited_span": 122,
+   "owner_census_span": 92
+  },
+  {
+   "record": "0x8230b68",
+   "class": "entry-bytes-differ-inside-foreign-region",
+   "owner": "0x822f300",
+   "owner_class": "module-c-source",
+   "owner_span": 8064,
+   "pkg_entry4": "ffffffff",
+   "stock_entry4": "4ff0ff30"
+  },
+  {
+   "record": "0x8230b6e",
+   "class": "entry-bytes-differ-inside-foreign-region",
+   "owner": "0x822f300",
+   "owner_class": "module-c-source",
+   "owner_span": 8064,
+   "pkg_entry4": "ffffffff",
+   "stock_entry4": "70b50446"
+  },
+  {
+   "record": "0x8230bc2",
+   "class": "entry-bytes-differ-inside-foreign-region",
+   "owner": "0x822f300",
+   "owner_class": "module-c-source",
+   "owner_span": 8064,
+   "pkg_entry4": "ffffffff",
+   "stock_entry4": "30b5421e"
+  },
+  {
+   "record": "0x8230bf4",
+   "class": "entry-bytes-differ-inside-foreign-region",
+   "owner": "0x822f300",
+   "owner_class": "module-c-source",
+   "owner_span": 8064,
+   "pkg_entry4": "ffffffff",
+   "stock_entry4": "10b50446"
+  },
+  {
+   "record": "0x8230c26",
+   "class": "entry-bytes-differ-inside-foreign-region",
+   "owner": "0x822f300",
+   "owner_class": "module-c-source",
+   "owner_span": 8064,
+   "pkg_entry4": "ffffffff",
+   "stock_entry4": "30b500eb"
+  },
+  {
+   "record": "0x8230c5c",
+   "class": "entry-bytes-differ-inside-foreign-region",
+   "owner": "0x822f300",
+   "owner_class": "module-c-source",
+   "owner_span": 8064,
+   "pkg_entry4": "ffffffff",
+   "stock_entry4": "704738b5"
+  },
+  {
+   "record": "0x8230c5e",
+   "class": "entry-bytes-differ-inside-foreign-region",
+   "owner": "0x822f300",
+   "owner_class": "module-c-source",
+   "owner_span": 8064,
+   "pkg_entry4": "ffffffff",
+   "stock_entry4": "38b51446"
+  },
+  {
+   "record": "0x8230cb0",
+   "class": "entry-bytes-differ-inside-foreign-region",
+   "owner": "0x822f300",
+   "owner_class": "module-c-source",
+   "owner_span": 8064,
+   "pkg_entry4": "ffffffff",
+   "stock_entry4": "2de9f047"
+  },
+  {
+   "record": "0x8230d84",
+   "class": "entry-bytes-differ-inside-foreign-region",
+   "owner": "0x822f300",
+   "owner_class": "module-c-source",
+   "owner_span": 8064,
+   "pkg_entry4": "ffffffff",
+   "stock_entry4": "2de9f041"
+  },
+  {
+   "record": "0x82aeb40",
+   "class": "entry-bytes-differ-inside-foreign-region",
+   "owner": "0x82aeae2",
+   "owner_class": "source-rust",
+   "owner_span": 122,
+   "pkg_entry4": "06f8012b",
+   "stock_entry4": "042811d8"
+  }
+ ],
+ "attributed_notes": [
+  {
+   "record": "0x825aa72",
+   "class": "own-region-start:source-hook",
+   "pkg": "d5f713be",
+   "stock": "00935249"
+  },
+  {
+   "record": "0x825bae0",
+   "class": "own-region-start:source-hook",
+   "pkg": "d4f7ecbd",
+   "stock": "70b50d46"
+  },
+  {
+   "record": "0x825f67c",
+   "class": "own-region-start:source-hook",
+   "pkg": "d0f7d4bf",
+   "stock": "70b50023"
+  },
+  {
+   "record": "0x8263b0c",
+   "class": "own-region-start:source-native",
+   "pkg": "01207047",
+   "stock": "73b5114c"
+  }
+ ]
+}
+AFFECTED total: 11
+   {"record": "0x82aeb40", "class": "inside-in-span-written-span", "owner": "0x82aeae2", "owner_audited_span": 122, "owner_census_span": 92}
+   {"record": "0x8230b68", "class": "entry-bytes-differ-inside-foreign-region", "owner": "0x822f300", "owner_class": "module-c-source", "owner_span": 8064, "pkg_entry4": "ffffffff", "stock_entry4": "4ff0ff30"}
+   {"record": "0x8230b6e", "class": "entry-bytes-differ-inside-foreign-region", "owner": "0x822f300", "owner_class": "module-c-source", "owner_span": 8064, "pkg_entry4": "ffffffff", "stock_entry4": "70b50446"}
+   {"record": "0x8230bc2", "class": "entry-bytes-differ-inside-foreign-region", "owner": "0x822f300", "owner_class": "module-c-source", "owner_span": 8064, "pkg_entry4": "ffffffff", "stock_entry4": "30b5421e"}
+   {"record": "0x8230bf4", "class": "entry-bytes-differ-inside-foreign-region", "owner": "0x822f300", "owner_class": "module-c-source", "owner_span": 8064, "pkg_entry4": "ffffffff", "stock_entry4": "10b50446"}
+   {"record": "0x8230c26", "class": "entry-bytes-differ-inside-foreign-region", "owner": "0x822f300", "owner_class": "module-c-source", "owner_span": 8064, "pkg_entry4": "ffffffff", "stock_entry4": "30b500eb"}
+   {"record": "0x8230c5c", "class": "entry-bytes-differ-inside-foreign-region", "owner": "0x822f300", "owner_class": "module-c-source", "owner_span": 8064, "pkg_entry4": "ffffffff", "stock_entry4": "704738b5"}
+   {"record": "0x8230c5e", "class": "entry-bytes-differ-inside-foreign-region", "owner": "0x822f300", "owner_class": "module-c-source", "owner_span": 8064, "pkg_entry4": "ffffffff", "stock_entry4": "38b51446"}
+   {"record": "0x8230cb0", "class": "entry-bytes-differ-inside-foreign-region", "owner": "0x822f300", "owner_class": "module-c-source", "owner_span": 8064, "pkg_entry4": "ffffffff", "stock_entry4": "2de9f047"}
+   {"record": "0x8230d84", "class": "entry-bytes-differ-inside-foreign-region", "owner": "0x822f300", "owner_class": "module-c-source", "owner_span": 8064, "pkg_entry4": "ffffffff", "stock_entry4": "2de9f041"}
+   {"record": "0x82aeb40", "class": "entry-bytes-differ-inside-foreign-region", "owner": "0x82aeae2", "owner_class": "source-rust", "owner_span": 122, "pkg_entry4": "06f8012b", "stock_entry4": "042811d8"}
+CLASS-1 (PH guard-gap class): 2

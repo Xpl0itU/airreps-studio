@@ -1,0 +1,10 @@
+== prefix: 0 inadmissible (entry,victim) pairs over JV4 in-span 116
+== fixed: 3 inadmissible (entry,victim) pairs over JV4 in-span 116
+   owner 0x826378c victim 0x8263814 victim_rust=True victim_attempted_jv4=False sites=1 outside=['0x8264b30']
+   owner 0x828f5a4 victim 0x828f5bc victim_rust=True victim_attempted_jv4=False sites=1 outside=['0x8290068']
+   owner 0x82aeae2 victim 0x82aeb40 victim_rust=True victim_attempted_jv4=False sites=2 outside=['0x829c0f6', '0x82a707e']
+== DELTA (fixed-only, non-attempted Rust victims): 3 pairs
+   owner 0x826378c -> victim 0x8263814
+   owner 0x828f5a4 -> victim 0x828f5bc
+   owner 0x82aeae2 -> victim 0x82aeb40
+delta owners: ['0x826378c', '0x828f5a4', '0x82aeae2']

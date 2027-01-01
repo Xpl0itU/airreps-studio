@@ -1,0 +1,3152 @@
+{
+ "model": "S865",
+ "baseline": "custom",
+ "segment_base": "0x81ca000",
+ "segment_len": 1691648,
+ "promoted_functions": 1004,
+ "promoted_source_bytes": 314012,
+ "promoted_pct": 18.562,
+ "residue_chunks": 683,
+ "residue_bytes": 1377636,
+ "residue_pct": 81.438,
+ "provenance_bytes": {
+  "residue": 1377636,
+  "source": 305442,
+  "source-hook": 28,
+  "source-pointer": 12,
+  "module-c-source": 8064,
+  "source-native": 300,
+  "source-rust": 154,
+  "source-data": 12
+ },
+ "provenance_pct": {
+  "module-c-source": 0.477,
+  "residue": 81.438,
+  "source": 18.056,
+  "source-data": 0.001,
+  "source-hook": 0.002,
+  "source-native": 0.018,
+  "source-pointer": 0.001,
+  "source-rust": 0.009
+ },
+ "skipped_manifest_entries": [
+  [
+   "0x81e64c0",
+   "semantically-verified-only"
+  ]
+ ],
+ "contained_alternate_entries_not_placed": [
+  "0x8218500",
+  "0x82d4838",
+  "0x82d483c",
+  "0x830c4a0",
+  "0x830c4ae",
+  "0x8322306",
+  "0x8341e10",
+  "0x8341e12",
+  "0x8341e14",
+  "0x8341e16",
+  "0x834312a"
+ ],
+ "native_forms_swapped_in": [
+  "apple_mode_gate__08263b0c.S",
+  "popup_is_enabled__0825cdb4.S",
+  "popup_mode_is_conditional__0825ce28.S",
+  "volume_swipe_prompts__0824fe24.S"
+ ],
+ "placed_ultra_sites": [
+  {
+   "addr": "0x822f300",
+   "span": 8064,
+   "section": ".mp_module",
+   "class": "module-c-source",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x825aa72",
+   "span": 4,
+   "section": ".mp_hook_0825aa72",
+   "class": "source-hook",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x825bae0",
+   "span": 4,
+   "section": ".mp_hook_0825bae0",
+   "class": "source-hook",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x825f67c",
+   "span": 4,
+   "section": ".mp_hook_0825f67c",
+   "class": "source-hook",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x825ae30",
+   "span": 4,
+   "section": ".mp_hook_0825ae30",
+   "class": "source-hook",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x825afc8",
+   "span": 4,
+   "section": ".mp_hook_0825afc8",
+   "class": "source-hook",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x827b5f0",
+   "span": 4,
+   "section": ".mp_hook_0827b5f0",
+   "class": "source-hook",
+   "realised": "in-span-variant",
+   "host_section": ".text.bt_l2cap_signal_handle"
+  },
+  {
+   "addr": "0x8219038",
+   "span": 4,
+   "section": ".mp_hook_08219038",
+   "class": "source-hook",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x8219246",
+   "span": 4,
+   "section": ".mp_hook_08219246",
+   "class": "source-hook",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x821e724",
+   "span": 4,
+   "section": ".mp_ptr_0821e724",
+   "class": "source-pointer",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x83118d0",
+   "span": 4,
+   "section": ".mp_ptr_083118d0",
+   "class": "source-pointer",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x8311950",
+   "span": 4,
+   "section": ".mp_ptr_08311950",
+   "class": "source-pointer",
+   "realised": "placed-section"
+  },
+  {
+   "addr": "0x831788c",
+   "span": 12,
+   "section": ".rodata.bt_name",
+   "class": "source-data",
+   "realised": "placed-section"
+  }
+ ],
+ "promoted_superseded_by_module": [
+  "0x8230b68",
+  "0x8230d84"
+ ],
+ "did_apple_vendor": false,
+ "fast_pair": false,
+ "span_adjustments_census_to_section": [
+  [
+   "0x81ca180",
+   14,
+   16
+  ],
+  [
+   "0x826378c",
+   114,
+   132
+  ]
+ ],
+ "built_len": 1691648,
+ "built_sha256": "bc830280f0487e4d96a0bedc959970cbc6c9e52d6174ff3fec467eca80a30faf",
+ "baseline_sha256": "cc95be57057c00970c665756c29eb94c9d071a2f4734bdf1f289ededecb10f20",
+ "byte_identical_to_baseline": false,
+ "diff_ranges": [
+  [
+   "0x8219038",
+   4
+  ],
+  [
+   "0x8219246",
+   4
+  ],
+  [
+   "0x821e724",
+   3
+  ],
+  [
+   "0x822f300",
+   3
+  ],
+  [
+   "0x822f304",
+   28
+  ],
+  [
+   "0x822f321",
+   114
+  ],
+  [
+   "0x822f394",
+   25
+  ],
+  [
+   "0x822f3ae",
+   69
+  ],
+  [
+   "0x822f3f4",
+   125
+  ],
+  [
+   "0x822f472",
+   219
+  ],
+  [
+   "0x822f54e",
+   9
+  ],
+  [
+   "0x822f558",
+   49
+  ],
+  [
+   "0x822f58a",
+   174
+  ],
+  [
+   "0x822f639",
+   11
+  ],
+  [
+   "0x822f645",
+   56
+  ],
+  [
+   "0x822f67e",
+   29
+  ],
+  [
+   "0x822f69c",
+   14
+  ],
+  [
+   "0x822f6ac",
+   1
+  ],
+  [
+   "0x822f6ae",
+   22
+  ],
+  [
+   "0x822f6c5",
+   3
+  ],
+  [
+   "0x822f6c9",
+   113
+  ],
+  [
+   "0x822f73b",
+   79
+  ],
+  [
+   "0x822f78b",
+   42
+  ],
+  [
+   "0x822f7b6",
+   12
+  ],
+  [
+   "0x822f7c3",
+   8
+  ],
+  [
+   "0x822f7cc",
+   13
+  ],
+  [
+   "0x822f7da",
+   67
+  ],
+  [
+   "0x822f81e",
+   57
+  ],
+  [
+   "0x822f858",
+   156
+  ],
+  [
+   "0x822f8f5",
+   102
+  ],
+  [
+   "0x822f95c",
+   59
+  ],
+  [
+   "0x822f998",
+   251
+  ],
+  [
+   "0x822fa94",
+   157
+  ],
+  [
+   "0x822fb32",
+   38
+  ],
+  [
+   "0x822fb59",
+   21
+  ],
+  [
+   "0x822fb6f",
+   28
+  ],
+  [
+   "0x822fb8c",
+   9
+  ],
+  [
+   "0x822fb96",
+   28
+  ],
+  [
+   "0x822fbb3",
+   25
+  ],
+  [
+   "0x822fbcd",
+   41
+  ],
+  [
+   "0x822fbf7",
+   10
+  ],
+  [
+   "0x822fc02",
+   14
+  ],
+  [
+   "0x822fc11",
+   12
+  ],
+  [
+   "0x822fc1e",
+   107
+  ],
+  [
+   "0x822fc8a",
+   57
+  ],
+  [
+   "0x822fcc4",
+   20
+  ],
+  [
+   "0x822fcd9",
+   8
+  ],
+  [
+   "0x822fce2",
+   1
+  ],
+  [
+   "0x822fce4",
+   188
+  ],
+  [
+   "0x822fda1",
+   43
+  ]
+ ],
+ "diff_range_count": 160,
+ "diff_bytes_total": 8160,
+ "gate2": null,
+ "change_set": [
+  {
+   "addr": "0x8219038",
+   "span": 4,
+   "class": "source-hook"
+  },
+  {
+   "addr": "0x8219246",
+   "span": 4,
+   "class": "source-hook"
+  },
+  {
+   "addr": "0x821e724",
+   "span": 4,
+   "class": "source-pointer"
+  },
+  {
+   "addr": "0x822f300",
+   "span": 8064,
+   "class": "module-c-source"
+  },
+  {
+   "addr": "0x824fe24",
+   "span": 92,
+   "class": "source-native"
+  },
+  {
+   "addr": "0x825aa72",
+   "span": 4,
+   "class": "source-hook"
+  },
+  {
+   "addr": "0x825ae30",
+   "span": 4,
+   "class": "source-hook"
+  },
+  {
+   "addr": "0x825afc8",
+   "span": 4,
+   "class": "source-hook"
+  },
+  {
+   "addr": "0x825bae0",
+   "span": 4,
+   "class": "source-hook"
+  },
+  {
+   "addr": "0x825cdb4",
+   "span": 116,
+   "class": "source-native"
+  },
+  {
+   "addr": "0x825ce28",
+   "span": 88,
+   "class": "source-native"
+  },
+  {
+   "addr": "0x825f67c",
+   "span": 4,
+   "class": "source-hook"
+  },
+  {
+   "addr": "0x826378c",
+   "span": 132,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x8263b0c",
+   "span": 4,
+   "class": "source-native"
+  },
+  {
+   "addr": "0x827b5f0",
+   "span": 4,
+   "class": "source-hook"
+  },
+  {
+   "addr": "0x828f5a4",
+   "span": 22,
+   "class": "source-rust"
+  },
+  {
+   "addr": "0x83118d0",
+   "span": 4,
+   "class": "source-pointer"
+  },
+  {
+   "addr": "0x8311950",
+   "span": 4,
+   "class": "source-pointer"
+  },
+  {
+   "addr": "0x831788c",
+   "span": 12,
+   "class": "source-data"
+  }
+ ],
+ "stock_confinement": {
+  "declared_regions": 19,
+  "diff_bytes_total": 8160,
+  "diff_bytes_inside_change_set": 8160,
+  "diff_ranges_outside_change_set": [],
+  "confinement_pass": true
+ },
+ "rust_ports": {
+  "placed": [
+   {
+    "addr": "0x0826378c",
+    "entry": "fn_0826378c",
+    "source": "src/rust/fn_0826378c.rs",
+    "config": "gcc13@-Os"
+   },
+   {
+    "addr": "0x0828f5a4",
+    "entry": "fn_0828f5a4",
+    "source": "src/rust/fn_0828f5a4.rs",
+    "config": "gcc13@-Os"
+   }
+  ],
+  "refused": [
+   {
+    "addr": "0x081ca518",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ca76c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ca9c8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ca9d8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ca9e8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ca9fc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081caa10",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081caa24",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081caa38",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cae68",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cb170",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cb184",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cb26c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cb500",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cbe10",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cbec0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cbee4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cbf6c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc058",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc06c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc090",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc0c6",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc1a4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc1d4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc1e6",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc200",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc21c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc23c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc254",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc2ac",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc354",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc358",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc444",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc46c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc494",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc4c0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc4e8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc568",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc5f4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc65c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc7f0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc874",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc95c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc984",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc9ac",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cc9d4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ccab8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ccc48",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ccc78",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ccce0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cccfc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ccd18",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ccd40",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ccd6c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ccd94",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ccdbc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cce6c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ccf70",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cd0ec",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cd35c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cd36a",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cd370",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cd37e",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cd39c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cd3d0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cd3e4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cd444",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cd7ec",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cd7f0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cd8ac",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cd8ec",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ce384",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ce3d0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ce3d8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ce434",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ce4a0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ce4c4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ce4d0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ce4e4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ce4f4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ce50c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ce548",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ce5cc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ce5e4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ce5f4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ce640",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ce838",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ce868",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ce8a0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ce970",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ce9c4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cea18",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cea64",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cea98",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ceac8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ceb68",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cebb4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ceca8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cedb0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cee40",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cee80",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cee8c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cef04",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cef2c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cf04c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cf064",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cf78c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081cffcc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081d0004",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081d003c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081d00fc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081d0134",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081d014c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081d053c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081d1138",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081d11ec",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081d1738",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081d26bc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081d4440",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081d4768",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081d5808",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081d5cf0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081d6a90",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081d6d98",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081d7228",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081d7460",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081d7508",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081d7d6e",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081d895c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081d8d58",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081d9e5c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081dab64",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081dbc1c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081dbf6c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081dc1c0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081dc5ec",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081dd528",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081dd85c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ddc9c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081de474",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081dec34",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081dece0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081df6e0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081e05d8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081e3044",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081e31bc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081e4da8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081e4fa0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081e4fc8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081e5378",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081e5678",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081e6128",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081e61a8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081e6378",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081e7abc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081e7d04",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081e95cc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081e9ff8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081eaea8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081eb1b8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ec024",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ec070",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ecfe8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ed070",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ed7f0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081efe60",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081f05d4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081f061c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081f0b4c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081f2210",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081f2e9c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081f3aa4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081f41bc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081f4618",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081f46e4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081f470c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081f4838",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081f67d4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081f7074",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081f7560",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081f8a20",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081f8d70",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081f9894",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081faf6c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081fb3b6",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081fb48a",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081fc234",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081fcb3c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081fcf2c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081fd3f4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081fdbc8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081fea6c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x081ff6d4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082006a4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08201074",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08202eb8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08202fd0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082030dc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082045e0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08204fc4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08206cd0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082075e8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082091d8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082096c0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082097c8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08209fbc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0820c2ec",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0820c358",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0820c6c8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0820e358",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0820e3c4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0820e544",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0820ebcc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0820ecd4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0820f2dc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0820fc80",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08210a60",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08210f54",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082110e0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082111b0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082114b8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082115cc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082124a4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0821283c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082128a4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08212e28",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082131d4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08214188",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0821480c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082155ec",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082156e4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08217338",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08217578",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08218c38",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08218d80",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08218f68",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08219bf4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0821a27a",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0821ab20",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0821abdc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0821c274",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0821c3a8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0821d744",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0821e0c0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0821e90c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0821fd24",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082201ac",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082207cc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08220810",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08220c20",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082221b4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08222f38",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08225fa0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08226340",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082263f0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08226c14",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08228ea0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08228f20",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08228f34",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0822a578",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0822ba44",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0822d1fc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0822f010",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08230c26",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08233574",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08233944",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082350c4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08236162",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082369f8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08236a6c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08236f38",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08236fe4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08237e78",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08237ea0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082383c8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08238dbc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08239030",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0823920c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08239dc0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0823abf4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0823ba54",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0823c6e2",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0823ca1c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0823cb08",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0823cce8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0823d220",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0823d668",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0823e438",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0823ed18",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0823ee18",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0823f23c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0823ff24",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08240064",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08240a0c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08240b68",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08240c60",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08243124",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082431ae",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082433ca",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082434b8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08244bec",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08245044",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0824511c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082454dc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08245604",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08245a30",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08245aa4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08245b18",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08246fb4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082476bc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08248088",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08248f90",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08249c34",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0824b16c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0824b828",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08251160",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082511b4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08251c2c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08251f08",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0825319c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08254a44",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08254a7c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082551bc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08255668",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08255fd8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0825644c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08256e44",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08257594",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08257b20",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08258c10",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08258c5c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082596a4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0825a02c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0825a0fc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0825a4d0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0825b18a",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0825c210",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0825d288",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0825d514",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0825dc38",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0825e02c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0825e0ec",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0825e8fc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0825ef5c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0825f67c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0825fa00",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082603a0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082609b8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08262a68",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08262d04",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0826369c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08263814",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08264bd4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08264e64",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08265370",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0826537c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08265674",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08265d38",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08266534",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08266a08",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08267e78",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0826c8e8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0826eba0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0826ef6c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0826f5b0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08270490",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082704d0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08270758",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08271cdc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08274d3c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08275d20",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082777dc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08277cc4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0827902c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0827923c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08279960",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0827ab5c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0827abbc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0827acc0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0827b290",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0827cbd8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0827d4c0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0827de70",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0827eeb0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08281f64",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082821ec",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082827a8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08283940",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082840a4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082864c4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828662c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082867b0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082883bc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08288a30",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08288e00",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08288ee0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08288f1c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828b0ec",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828b230",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828b2fc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828b590",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828b604",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828bc5c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828bc80",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828be3c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828be94",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828bf00",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828ca60",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828d694",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828d6b4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828d720",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828d724",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828d7dc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828d860",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828d8c8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828dad4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828dbe8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828dc48",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828e2a0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828e2e8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828e328",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828e358",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828e364",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828e3a0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828e3dc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828e428",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828e460",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828e4c8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828e4fc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828f154",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828f16c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828f1a8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828f208",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828f258",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828f28c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828f2d0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828f584",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828f5bc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828f63c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828f65c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828f67c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0828f704",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08290f52",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082925a4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08294340",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08294a64",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08294bc0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08294d14",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08294ecc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082954dc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08295d64",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082969e8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08296b54",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08297efc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08298d18",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08299468",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0829afd0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0829b89c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0829bda2",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0829cbf8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0829cc48",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0829cfa8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0829d42c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0829ed10",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0829f4e8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0829f638",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0829fe1c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082a026c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082a0c48",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082a0d20",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082a0fe0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082a13e4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082a1484",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082a2608",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082a2698",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082a32d0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082a5498",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082a56b0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082a5ab0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082a5d48",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082a60ea",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082a6a00",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082a6a94",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082a6ea4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082a7b70",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082a8278",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082a9d28",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082abea4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082abf16",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082abfb8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082abfe4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082ac034",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082ade88",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082adf1c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082aeb40",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082afc58",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082afe70",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082b08f8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082b09b8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082b0c40",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082b109c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082b17f0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082b2024",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082b2c50",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082b30e2",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082b3e56",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082b4a98",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082b54c4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082b5b2c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082b5eee",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082b7c4c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082b8484",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082b8a94",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082b8adc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082b8f64",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082b99c8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082ba988",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082bb9d0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082bba18",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082bd16c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082bef30",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082c0948",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082c2154",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082c2ca4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082c3820",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082c5d40",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082c7ce8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082c84b0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082cab84",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082cac18",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082cacec",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082cc010",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082cd3b8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082ce82c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082cf578",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082d057c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082d09dc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082d0d90",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082d17e0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082d1942",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082d1e44",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082d2250",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082d2da8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082d4914",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082d4994",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082d49f8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082d4a34",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082d4b00",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082d4cc8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082d4d18",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082d4e24",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082d52e8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082d5528",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082d5550",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082d5760",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082d591c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082d5f30",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082d890c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082d901c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082dc472",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082dc4ec",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082dd6a0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082ddb98",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082dde84",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082ddf38",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082de130",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082de19c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082de568",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082de898",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082deafc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082dec90",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082e28c4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082e4570",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082e5cb0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082e5e74",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082e6690",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082e6840",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082e8370",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082e8c66",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082eb4f2",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082eb60e",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082ec204",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082ec2de",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082edba0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082edcaa",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082ee9f8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082f3108",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082f7d78",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082f7db4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082f7fec",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082fbd28",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082fcbe4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082fcedc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x082fd580",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08303694",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08306348",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08308ad0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08309870",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08339684",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0833a06c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0833b188",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0833bed8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0833cab0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0833cfc4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0833d9ee",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0833e464",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0833f324",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0833fa28",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x083439e0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x083445d8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0834460e",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0834615c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08346874",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08346da8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08346e0c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x083484c0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0834a2cc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0834ab7c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0834ae68",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0834b6d0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08353534",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x083536a4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08355214",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08355554",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x083555cc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08357fac",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0835833c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08358b58",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08359d14",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0835b94c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0835b994",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0835be7c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0835c4fc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0835e2b0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0835e978",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0835ea44",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0835ead4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0835f558",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08360c94",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x083610fc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08361334",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x083616c0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0836173c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08361ab4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08361c0c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08361df4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0836248c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0836258c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08362708",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08363000",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0836341c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x083635d8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x0836382c",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x083638dc",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x083639ac",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08364062",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x083644d0",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08364e20",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x083652c8",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08365380",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08365c28",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x08365cf4",
+    "reason": "excluded by --rust-subset selection (Task MS-D bisection)"
+   },
+   {
+    "addr": "0x82aeae2",
+    "reason": "contained-entry guard: audited span contains census entry 0x82aeb40 (referenced from outside the span at 0x829c0f6 (+1 more))"
+   }
+  ]
+ }
+}
