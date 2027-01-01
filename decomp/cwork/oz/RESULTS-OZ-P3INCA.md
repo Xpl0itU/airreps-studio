@@ -65,4 +65,5 @@ P1-J5's FAIL for this record was measured on the pre-fix source and is supersede
 Ledger untouched. Nothing published, nothing flashed.
 
 Evidence: `decomp/cwork/oz/p3inca/` (account.json, run_p3inca.py, incorporated.diff, gate/fndiff
-logs and JSON for both env variants).
+JSON for both env variants; the raw .log files are gitignored by repo convention and remain in the
+worktree only — every tally they contain is carried in account.json and the JSON outputs).
