@@ -48,4 +48,4 @@ is inert with respect to the fix, so legs 2–3 prove non-regression,
 and leg 1 proves the fix itself is the proven oz-v8 bytes.
 Risk: none beyond that named leg.
 
-Token-savers: rtk 2 calls, ctx 0 calls
+Token-savers: rtk 8 calls, ctx 0 calls
