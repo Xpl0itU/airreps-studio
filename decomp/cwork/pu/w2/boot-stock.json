@@ -1,0 +1,325 @@
+{
+ "bootRegion": "mapped (source-built boot region at flash phys [0, 0x14000): decomp/build/bootregion/bootregion.bin)",
+ "syntheticFactoryState": false,
+ "reason": "budget",
+ "cycles": 50000001,
+ "instructions": 23129684,
+ "microsecondsAtClock": 240384.6201923077,
+ "clockHz": 208000000,
+ "pc": "0x4000a6a",
+ "sp": "0x14240e90",
+ "ipsr": 6,
+ "faultInfo": "",
+ "faultEvents": [
+  {
+   "cycle": 37198443,
+   "exc": 6,
+   "addr": 4294967281,
+   "info": "Unaligned 32-bit write at 0xfffffff1 (UNALIGN_TRP set)",
+   "pc": 136740450
+  }
+ ],
+ "mmioFirstTouch": [
+  {
+   "addr": "0xa2090000",
+   "count": 4,
+   "write": true
+  },
+  {
+   "addr": "0xa2090004",
+   "count": 2,
+   "write": true
+  },
+  {
+   "addr": "0xa2090084",
+   "count": 2,
+   "write": true
+  },
+  {
+   "addr": "0xa209000c",
+   "count": 5,
+   "write": true
+  },
+  {
+   "addr": "0xa2090030",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xe0180000",
+   "count": 106,
+   "write": true
+  },
+  {
+   "addr": "0xe0180004",
+   "count": 10,
+   "write": true
+  },
+  {
+   "addr": "0xe0190000",
+   "count": 103,
+   "write": true
+  },
+  {
+   "addr": "0xe0190040",
+   "count": 100,
+   "write": true
+  },
+  {
+   "addr": "0xe018002c",
+   "count": 1586,
+   "write": true
+  },
+  {
+   "addr": "0xe0181000",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xe0181004",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xe0181008",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xe018100c",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xe000ed88",
+   "count": 4,
+   "write": false
+  },
+  {
+   "addr": "0xe000ed08",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xe000ed14",
+   "count": 6,
+   "write": false
+  },
+  {
+   "addr": "0xa2030b10",
+   "count": 8,
+   "write": false
+  },
+  {
+   "addr": "0xa2030b40",
+   "count": 18,
+   "write": false
+  },
+  {
+   "addr": "0xa2030b50",
+   "count": 16,
+   "write": false
+  },
+  {
+   "addr": "0xa2030b70",
+   "count": 22,
+   "write": false
+  },
+  {
+   "addr": "0xa2030b80",
+   "count": 26,
+   "write": false
+  },
+  {
+   "addr": "0xa2220310",
+   "count": 20,
+   "write": false
+  },
+  {
+   "addr": "0xa2220320",
+   "count": 6,
+   "write": false
+  },
+  {
+   "addr": "0xa2220350",
+   "count": 2,
+   "write": false
+  },
+  {
+   "addr": "0xa2220380",
+   "count": 2,
+   "write": false
+  },
+  {
+   "addr": "0xe000e180",
+   "count": 2,
+   "write": true
+  },
+  {
+   "addr": "0xe000e280",
+   "count": 4,
+   "write": true
+  },
+  {
+   "addr": "0xe000e100",
+   "count": 4,
+   "write": true
+  },
+  {
+   "addr": "0xa2040200",
+   "count": 36,
+   "write": false
+  },
+  {
+   "addr": "0xa2020404",
+   "count": 189,
+   "write": false
+  },
+  {
+   "addr": "0xa2020224",
+   "count": 21,
+   "write": true
+  },
+  {
+   "addr": "0xa2020400",
+   "count": 42,
+   "write": false
+  },
+  {
+   "addr": "0xa2030b30",
+   "count": 43,
+   "write": false
+  },
+  {
+   "addr": "0xa2130208",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xa2130200",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xa2130218",
+   "count": 3111098,
+   "write": false
+  },
+  {
+   "addr": "0xa202040c",
+   "count": 21,
+   "write": false
+  },
+  {
+   "addr": "0xa2130408",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xa2130400",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xa2130418",
+   "count": 1256,
+   "write": false
+  },
+  {
+   "addr": "0xa2130300",
+   "count": 8,
+   "write": false
+  },
+  {
+   "addr": "0xa213030c",
+   "count": 2,
+   "write": true
+  },
+  {
+   "addr": "0xa2130308",
+   "count": 2,
+   "write": true
+  },
+  {
+   "addr": "0xa213031c",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xa2130c24",
+   "count": 1,
+   "write": false
+  },
+  {
+   "addr": "0xa2130314",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xa2130304",
+   "count": 1,
+   "write": true
+  },
+  {
+   "addr": "0xa2130c20",
+   "count": 1,
+   "write": false
+  },
+  {
+   "addr": "0xa2130c04",
+   "count": 2,
+   "write": false
+  },
+  {
+   "addr": "0xa2130c14",
+   "count": 2,
+   "write": false
+  },
+  {
+   "addr": "0xa21e0008",
+   "count": 18,
+   "write": true
+  },
+  {
+   "addr": "0xa21e0050",
+   "count": 19,
+   "write": true
+  },
+  {
+   "addr": "0xa21e0014",
+   "count": 36,
+   "write": true
+  },
+  {
+   "addr": "0xa21e0034",
+   "count": 2,
+   "write": true
+  },
+  {
+   "addr": "0xa21e0030",
+   "count": 4,
+   "write": true
+  },
+  {
+   "addr": "0xa21e0038",
+   "count": 266,
+   "write": false
+  },
+  {
+   "addr": "0xa21e000c",
+   "count": 51,
+   "write": true
+  },
+  {
+   "addr": "0xa21e0048",
+   "count": 17,
+   "write": true
+  },
+  {
+   "addr": "0xa21e0000",
+   "count": 68,
+   "write": true
+  }
+ ],
+ "dspMailboxWrites": 0
+}
