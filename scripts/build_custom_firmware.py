@@ -328,7 +328,7 @@ def diff_ranges(a, b):
 # combination Task NA proved reproduces the v5 package byte-exact).
 # A future package build records its own generation commit here.
 GENERATION_TREES = {
-    "865": "743bb2bd00ddf6de4e82c37adcdae032aed93e55",
+    "865": "8dd81799e8a5d2c1ffbfdd4d0e2beac121b4cd49",
 }
 
 
