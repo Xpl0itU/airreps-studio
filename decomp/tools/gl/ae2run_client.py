@@ -7,21 +7,16 @@ the native ae2run daemon (decomp/tools/ae2run), which ports
 _run_vma + the compare rules behaviour-identically (A/B parity
 evidence: decomp/tools/gl/parity-results.json, RESULTS-GL.md).
 
-Task OH (2026-12-31): the canonical chain binary is the
-Blood port (tools/ae2run/target-blood/release/ae2run);
-ae2run_host.ensure_binary() serves it by default and the
-Rust daemon only under the deliberate AE2RUN_DAEMON=rust
-switch. _CANONICAL_BIN below is that Blood path — the
-managed-vs-pinned test compares against it, so it must
-match ae2run_host.BLOOD_BIN.
+Task PQ (2027-01-01): production is the Rust daemon;
+the canonical chain binary is the tail-exec x86-64-v2
+Rust build (tools/ae2run/target-v2/release/ae2run),
+which ae2run_host.ensure_binary() serves.
 
-Task PQ (2027-01-01): production reverts to the Rust
-daemon; the canonical chain binary is the tail-exec
-x86-64-v2 Rust build (tools/ae2run/target-v2/release/
-ae2run), which ae2run_host.ensure_binary() serves by
-default. _CANONICAL_BIN below is that Rust v2 path — the
-managed-vs-pinned test compares against it, so it must
-match ae2run_host.V2_BIN.
+Task PV (2027-01-01): the retired daemon port and its
+flavour route are removed; the Rust daemon is the only
+daemon the resolver serves. _CANONICAL_BIN below is
+that Rust v2 path — the managed-vs-pinned test compares
+against it, so it must match ae2run_host.V2_BIN.
 """
 import json
 import os
