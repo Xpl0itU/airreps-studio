@@ -1,6 +1,6 @@
 # STATE-PL — CTAB packing grammar, phase-slip + deciding-evidence hunt (Task PL)
 
-Status: STARTED 2027-01-01. Branch `pl-decoder`, worktree ~/workspace/airreps/pl-wt
+Status: STEP 1 DONE 2027-01-01 (W1 returned); steps 2–3 in flight. Branch `pl-decoder`, worktree ~/workspace/airreps/pl-wt
 (off `pk-decoder` tip 756bc9a3b). Scratch: ~/workspace/airreps/pl-scratch/{w1,w2,w3}.
 
 ## Inherited ground truth (PK/PG, proven — do not re-derive)
@@ -44,3 +44,26 @@ segment reads 0^11 (= 0^3 + 8) in lpda/bver tokens too.
 Apple material local only; decoded content is specification/evidence only.
 Nothing flashed, no package built, no ledger standings changed, no other
 branches touched.
+
+## Update 2027-01-01 (W1 returned — phase-slip test DONE)
+- RESULTS: ~/workspace/airreps/pl-scratch/w1/RESULTS-PL-W1.md + pl_w1.py +
+  pl_w1_segments.json.
+- Forms (i) within-region and (ii) between-block CONTRADICTED as stated.
+  Surviving form (iii) — the φ-law: φ(token) = pre48 mod 8 is slip-invariant
+  and advances exactly +1 per MANB transition in both bundles (all 15
+  extracted tokens, anchored φ(phyb→rkof)=0). C3 seg = 0^3 iff φ∈{0..3},
+  0^11 iff φ∈{4..7} — 12/12 exact on W3-parsed tokens + P2 aopf final run.
+  Killed predictors: lead, bundle, op values, absolute pre48.
+- Two manifestations verdicted separately: M1 region-conserved (P3
+  sbd1→sbd2 only: C2 zeros borrowed by C3, region 36, litB −8); M2
+  region-expanded (P2 bver, P2 lpda, P3 lpda: +8 additive after litB,
+  region +8, token 14 B in P2). P2 aopf: partial member (final 0^11 as
+  predicted, Z +8, no C2/litB boundary).
+- Patched decoder (pl_w1.py): 10/16 MANB byte-exact (baseline 7); all 7
+  prior passes preserved; exactly 3 flips, all FAIL→PASS; zero reversals.
+  Bonus: W3's byte-check hardcoded gap[13:] literals — M2 tokens are
+  14 bytes, literals at gap offset 14 (verified byte-for-byte).
+- Remaining MANB fails: P3 lpda (litA 2≠5 only; Z+litA=23 conserved; head
+  anomaly unexplained), 3 rotation-unparsed, P2 aopf 3-run, 3 unextractable.
+- Caveat: φ and transition identity are collinear on this data; separation
+  needs a sample with a transition at a different φ.
