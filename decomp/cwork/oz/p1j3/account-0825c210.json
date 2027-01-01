@@ -1,0 +1,65 @@
+{
+ "addr": "0x0825c210",
+ "cave": "0x8370964",
+ "build_used": "NY rs=o3 c=o3",
+ "recipe_env": {
+  "NY_RS_OPT": "3",
+  "NY_C_OPT": "-O3"
+ },
+ "source": "src/rust/build_and_send_two_messages__0825c210.rs",
+ "symbol": "build_and_send_two_messages__0825c210",
+ "config": "gcc13@-Os",
+ "census_span": 272,
+ "baseline": {
+  "comparable": 103,
+  "failures": 0,
+  "blocks_covered": 6,
+  "blocks_total": 6,
+  "tier": "C-semantic"
+ },
+ "gate_rc": 0,
+ "gate_secs": 13.0,
+ "gate": {
+  "address": "0x0825c210",
+  "cave": "0x8370964",
+  "verdict": "coverage-partial",
+  "formed_verdict": "coverage-partial",
+  "byte_identical": false,
+  "comparable": 103,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 6,
+  "blocks_covered": 5,
+  "cand_blob_bytes": 422,
+  "orig_bytes": 272,
+  "secs": 12.6,
+  "secs_adjudicate": 12.5
+ },
+ "gate_exact_hold": false,
+ "fndiff_rc": 0,
+ "fndiff_secs": 43.8,
+ "fndiff": {
+  "verdict": "IDENTICAL",
+  "comparable_total": 234,
+  "divergent_cases": null,
+  "joint_fail_ab": 2,
+  "corpora": {
+   "a": {
+    "cases": 104,
+    "comparable": 104,
+    "divergent": 0,
+    "joint_fail": 1
+   },
+   "b": {
+    "cases": 130,
+    "comparable": 130,
+    "divergent": 0,
+    "joint_fail": 1
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "verdict": "FAIL"
+}

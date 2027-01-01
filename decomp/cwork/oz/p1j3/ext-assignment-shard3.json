@@ -1,0 +1,422 @@
+[
+ {
+  "entry": "0x081ce548",
+  "cave": "0x836e5b8",
+  "cave_len": 190,
+  "size": 190,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x081cae68",
+  "cave": "0x836e678",
+  "cave_len": 136,
+  "size": 136,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x081cc4e8",
+  "cave": "0x836e700",
+  "cave_len": 130,
+  "size": 130,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x0824511c",
+  "cave": "0x836e784",
+  "cave_len": 128,
+  "size": 128,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x082f7d78",
+  "cave": "0x836e804",
+  "cave_len": 112,
+  "size": 112,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x081ca9c8",
+  "cave": "0x836e874",
+  "cave_len": 72,
+  "size": 72,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x081cd8ac",
+  "cave": "0x836e8bc",
+  "cave_len": 120,
+  "size": 120,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x081fb3b6",
+  "cave": "0x836e934",
+  "cave_len": 96,
+  "size": 96,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x081ce50c",
+  "cave": "0x836e994",
+  "cave_len": 98,
+  "size": 98,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x081cbf6c",
+  "cave": "0x836e9f8",
+  "cave_len": 80,
+  "size": 80,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x08306348",
+  "cave": "0x836ea48",
+  "cave_len": 86,
+  "size": 86,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x0827b290",
+  "cave": "0x836eaa0",
+  "cave_len": 104,
+  "size": 104,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x082883bc",
+  "cave": "0x836eb08",
+  "cave_len": 102,
+  "size": 102,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x082434b8",
+  "cave": "0x836eb70",
+  "cave_len": 98,
+  "size": 98,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x081cef04",
+  "cave": "0x836ebd4",
+  "cave_len": 64,
+  "size": 64,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x081ceca8",
+  "cave": "0x836ec14",
+  "cave_len": 88,
+  "size": 88,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x081ce4a0",
+  "cave": "0x836ec6c",
+  "cave_len": 66,
+  "size": 66,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x081cea64",
+  "cave": "0x836ecb0",
+  "cave_len": 74,
+  "size": 74,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x081cd0ec",
+  "cave": "0x836ecfc",
+  "cave_len": 324,
+  "size": 324,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x08360c94",
+  "cave": "0x836ee40",
+  "cave_len": 304,
+  "size": 304,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x0821c274",
+  "cave": "0x836ef70",
+  "cave_len": 186,
+  "size": 186,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x081ce868",
+  "cave": "0x836f02c",
+  "cave_len": 76,
+  "size": 76,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x082f7fec",
+  "cave": "0x836f078",
+  "cave_len": 220,
+  "size": 220,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x081cc1a4",
+  "cave": "0x836f154",
+  "cave_len": 118,
+  "size": 118,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x081cccfc",
+  "cave": "0x836f1cc",
+  "cave_len": 74,
+  "size": 74,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x0833cfc4",
+  "cave": "0x836f218",
+  "cave_len": 120,
+  "size": 120,
+  "build": "NY rs=json c=o2"
+ },
+ {
+  "entry": "0x081fb48a",
+  "cave": "0x836f290",
+  "cave_len": 452,
+  "size": 452,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x081d1138",
+  "cave": "0x836f454",
+  "cave_len": 102,
+  "size": 102,
+  "build": "NY rs=o3 c=standing"
+ },
+ {
+  "entry": "0x081cd3e4",
+  "cave": "0x836f4bc",
+  "cave_len": 194,
+  "size": 194,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x08220810",
+  "cave": "0x836f580",
+  "cave_len": 330,
+  "size": 330,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x081fc234",
+  "cave": "0x836f6cc",
+  "cave_len": 78,
+  "size": 78,
+  "build": "NY rs=json c=o2"
+ },
+ {
+  "entry": "0x083610fc",
+  "cave": "0x836f71c",
+  "cave_len": 310,
+  "size": 310,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x082006a4",
+  "cave": "0x836f854",
+  "cave_len": 694,
+  "size": 694,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x082115cc",
+  "cave": "0x836fb0c",
+  "cave_len": 3488,
+  "size": 3488,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x0820c358",
+  "cave": "0x83708ac",
+  "cave_len": 182,
+  "size": 182,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x0825c210",
+  "cave": "0x8370964",
+  "cave_len": 366,
+  "size": 366,
+  "build": "NY rs=o3 c=o3"
+ },
+ {
+  "entry": "0x082c3820",
+  "cave": "0x8370ad4",
+  "cave_len": 106,
+  "size": 106,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x0828e428",
+  "cave": "0x8370b40",
+  "cave_len": 84,
+  "size": 84,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x08258c5c",
+  "cave": "0x8370b94",
+  "cave_len": 80,
+  "size": 80,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x0827eeb0",
+  "cave": "0x8370be4",
+  "cave_len": 202,
+  "size": 202,
+  "build": "NY rs=o3 c=o3"
+ },
+ {
+  "entry": "0x081d8d58",
+  "cave": "0x8370cb0",
+  "cave_len": 132,
+  "size": 132,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x082cd3b8",
+  "cave": "0x8370d34",
+  "cave_len": 420,
+  "size": 420,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x081dd85c",
+  "cave": "0x8370ed8",
+  "cave_len": 292,
+  "size": 292,
+  "build": "NY rs=json c=o2"
+ },
+ {
+  "entry": "0x081de474",
+  "cave": "0x8370ffc",
+  "cave_len": 354,
+  "size": 354,
+  "build": "NY rs=json c=standing"
+ },
+ {
+  "entry": "0x083639ac",
+  "cave": "0x8371160",
+  "cave_len": 378,
+  "size": 378,
+  "build": "NY rs=json c=o2"
+ },
+ {
+  "entry": "0x081eb1b8",
+  "cave": "0x83712dc",
+  "cave_len": 148,
+  "size": 148,
+  "build": "NY rs=o3 c=standing"
+ },
+ {
+  "entry": "0x08236f38",
+  "cave": "0x8371370",
+  "cave_len": 232,
+  "size": 232,
+  "build": "NY rs=o3 c=o3"
+ },
+ {
+  "entry": "0x082e5cb0",
+  "cave": "0x8371458",
+  "cave_len": 354,
+  "size": 354,
+  "build": "NY rs=json c=o2"
+ },
+ {
+  "entry": "0x082045e0",
+  "cave": "0x83715bc",
+  "cave_len": 140,
+  "size": 140,
+  "build": "NY rs=o3 c=o3"
+ },
+ {
+  "entry": "0x081eaea8",
+  "cave": "0x8371648",
+  "cave_len": 114,
+  "size": 114,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x082201ac",
+  "cave": "0x83716bc",
+  "cave_len": 270,
+  "size": 270,
+  "build": "NY rs=json c=o2"
+ },
+ {
+  "entry": "0x08209fbc",
+  "cave": "0x83717cc",
+  "cave_len": 312,
+  "size": 312,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x083616c0",
+  "cave": "0x8371904",
+  "cave_len": 186,
+  "size": 186,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x082925a4",
+  "cave": "0x83719c0",
+  "cave_len": 450,
+  "size": 450,
+  "build": "NY rs=json c=o2"
+ },
+ {
+  "entry": "0x082dd6a0",
+  "cave": "0x8371b84",
+  "cave_len": 514,
+  "size": 514,
+  "build": "NY rs=o3 c=o3"
+ },
+ {
+  "entry": "0x08262d04",
+  "cave": "0x8371d88",
+  "cave_len": 244,
+  "size": 244,
+  "build": "NY rs=o3 c=o2"
+ },
+ {
+  "entry": "0x08299468",
+  "cave": "0x8371e7c",
+  "cave_len": 468,
+  "size": 468,
+  "build": "NY rs=json c=o2"
+ },
+ {
+  "entry": "0x082114b8",
+  "cave": "0x8372050",
+  "cave_len": 94,
+  "size": 94,
+  "build": "NY rs=o3 c=o3"
+ },
+ {
+  "entry": "0x081efe60",
+  "cave": "0x83720b0",
+  "cave_len": 110,
+  "size": 110,
+  "build": "NY rs=o3 c=o3"
+ },
+ {
+  "entry": "0x0821e90c",
+  "cave": "0x8372120",
+  "cave_len": 166,
+  "size": 166,
+  "build": "NY rs=json c=o2"
+ }
+]

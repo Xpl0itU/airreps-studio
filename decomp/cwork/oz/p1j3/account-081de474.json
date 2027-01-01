@@ -1,0 +1,43 @@
+{
+ "addr": "0x081de474",
+ "cave": "0x8370ffc",
+ "build_used": "NY rs=json c=standing",
+ "recipe_env": {
+  "RUSTC_BOOTSTRAP": "1",
+  "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch"
+ },
+ "source": "src/rust/fn_081de474.rs",
+ "symbol": "fn_081de474",
+ "config": "gcc13@-Os",
+ "census_span": 194,
+ "baseline": {
+  "comparable": 103,
+  "failures": 0,
+  "blocks_covered": 5,
+  "blocks_total": 5,
+  "tier": "C-semantic"
+ },
+ "gate_rc": 0,
+ "gate_secs": 916.9,
+ "gate": {
+  "address": "0x081de474",
+  "cave": "0x8370ffc",
+  "verdict": "coverage-partial",
+  "formed_verdict": "coverage-partial",
+  "byte_identical": false,
+  "comparable": 26,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 5,
+  "blocks_covered": 4,
+  "cand_blob_bytes": 310,
+  "orig_bytes": 194,
+  "secs": 916.5,
+  "secs_adjudicate": 915.0
+ },
+ "gate_exact_hold": false,
+ "fndiff_rc": -15,
+ "fndiff_secs": 1548.1,
+ "fndiff_error": "[Errno 2] No such file or directory: '/home/hatch/workspace/airreps/oz-wt/decomp/cwork/oz/p1j3/fndiff-081de474.json'",
+ "verdict": "FAIL"
+}

@@ -1,0 +1,65 @@
+{
+ "addr": "0x081cea64",
+ "cave": "0x836ecb0",
+ "build_used": "NY rs=o3 c=o2",
+ "recipe_env": {
+  "NY_RS_OPT": "3",
+  "NY_C_OPT": "-O2"
+ },
+ "source": "src/rust/fn_081cea64.rs",
+ "symbol": "fn_081cea64",
+ "config": "gcc13@-Os",
+ "census_span": 48,
+ "baseline": {
+  "comparable": 35,
+  "failures": 0,
+  "blocks_covered": 9,
+  "blocks_total": 9,
+  "tier": "C-semantic"
+ },
+ "gate_rc": 0,
+ "gate_secs": 4.7,
+ "gate": {
+  "address": "0x081cea64",
+  "cave": "0x836ecb0",
+  "verdict": "C-semantic",
+  "formed_verdict": "C-semantic",
+  "byte_identical": false,
+  "comparable": 35,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 9,
+  "blocks_covered": 9,
+  "cand_blob_bytes": 360,
+  "orig_bytes": 48,
+  "secs": 4.3,
+  "secs_adjudicate": 4.2
+ },
+ "gate_exact_hold": true,
+ "fndiff_rc": 0,
+ "fndiff_secs": 17.6,
+ "fndiff": {
+  "verdict": "IDENTICAL",
+  "comparable_total": 97,
+  "divergent_cases": null,
+  "joint_fail_ab": 0,
+  "corpora": {
+   "a": {
+    "cases": 35,
+    "comparable": 35,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 62,
+    "comparable": 62,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "verdict": "PASS"
+}
