@@ -1,0 +1,7078 @@
+{
+ "build_outcomes": {
+  "in_span": 124,
+  "joint_build_refusals": {
+   "0x081cb170": "layout needs 22 B > cave 18 B at 0x831125e",
+   "0x081cb500": "layout needs 88 B > cave 62 B at 0x832706a",
+   "0x081cc1d4": "layout needs 22 B > cave 18 B at 0x830c05a",
+   "0x081cc1e6": "layout needs 30 B > cave 26 B at 0x83111ce",
+   "0x081cc200": "layout needs 30 B > cave 26 B at 0x83111aa",
+   "0x081cc354": "layout needs 8 B > cave 4 B at 0x830c0d8",
+   "0x081cc7f0": "layout needs 42 B > cave 40 B at 0x83260de",
+   "0x081ccce0": "layout needs 34 B > cave 31 B at 0x831135a",
+   "0x081cd36a": "layout needs 42 B > cave 32 B at 0x83163e0",
+   "0x081cd37e": "layout needs 30 B > cave 26 B at 0x83111f2",
+   "0x081d053c": "layout needs 64 B > cave 62 B at 0x8326ede",
+   "0x081d7460": "layout needs 68 B > cave 60 B at 0x8327d92",
+   "0x08228f20": "layout needs 24 B > cave 20 B at 0x830a58c",
+   "0x08228f34": "layout needs 30 B > cave 26 B at 0x8311162",
+   "0x0822a578": "layout needs 16 B > cave 14 B at 0x8326aee",
+   "0x08265370": "layout needs 16 B > cave 15 B at 0x8340b0c",
+   "0x0828f154": "layout needs 28 B > cave 26 B at 0x8311186"
+  },
+  "placed_in_segment": 204,
+  "relocated": 80,
+  "segment_sha256": "e764f21c92c0ad1b2f934cd5c3dcce99fd863ba4e040fa78cc9232a748f7f70d"
+ },
+ "by_route": {
+  "extended": 378,
+  "in-segment-relocated": 125,
+  "in-span": 116,
+  "validated-no-cave": 12
+ },
+ "check": 666,
+ "incb_partial_out": [
+  "0x081e4da8",
+  "0x081e61a8",
+  "0x08254a7c",
+  "0x0825e8fc",
+  "0x0828b0ec",
+  "0x082bd16c",
+  "0x082eb60e",
+  "0x082ec204",
+  "0x08361df4"
+ ],
+ "jv4_vs_block4_overlap": {
+  "0x081cb500": [
+   {
+    "cave": "0x0832706a",
+    "route": "in-segment-relocated",
+    "set": "p1g"
+   }
+  ],
+  "0x081cd36a": [
+   {
+    "cave": "0x083163e0",
+    "route": "in-segment-relocated",
+    "set": "p1g"
+   }
+  ],
+  "0x081cd7ec": [
+   {
+    "cave": "0x083164a4",
+    "route": "in-segment-relocated",
+    "set": "p1g"
+   }
+  ],
+  "0x081ce434": [
+   {
+    "cave": "0x08322b9c",
+    "route": "in-segment-relocated",
+    "set": "p1g"
+   }
+  ],
+  "0x081d0134": [
+   {
+    "cave": "0x08327130",
+    "route": "in-segment-relocated",
+    "set": "p1g"
+   }
+  ],
+  "0x0821fd24": [
+   {
+    "cave": "0x83754b0",
+    "route": "extended",
+    "set": "p1l6"
+   }
+  ],
+  "0x0825ef5c": [
+   {
+    "cave": "0x08327930",
+    "route": "in-segment-relocated",
+    "set": "p1c"
+   }
+  ],
+  "0x0825fa00": [
+   {
+    "cave": "0x8377d18",
+    "route": "extended",
+    "set": "p1l7"
+   }
+  ],
+  "0x0828d694": [
+   {
+    "cave": "0x083271f6",
+    "route": "in-segment-relocated",
+    "set": "p1g"
+   }
+  ],
+  "0x082de898": [
+   {
+    "cave": "0x8373098",
+    "route": "extended",
+    "set": "p1l5b"
+   }
+  ]
+ },
+ "label": "v8 (OZ P3-B1 population; segment-level, packaging is B2)",
+ "modules": [
+  "MagicPairing (Rust module, carried as JV4)",
+  "NR double-connection fix (cluster .S byte-form, carried as JV4)"
+ ],
+ "out_count": 35,
+ "out_with_blocker": [
+  {
+   "address": "0x081cc2ac",
+   "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "failed-not-fixed"
+  },
+  {
+   "address": "0x081cd7f0",
+   "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081cee80",
+   "blocker": "formed-data termination (table walk does not terminate in formed corpora; P2A s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081d7d6e",
+   "blocker": "DISSOLVED into parent 0x081d7ba0 by P3-LEDGER \u2014 no longer a record",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081d9e5c",
+   "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "failed-not-fixed"
+  },
+  {
+   "address": "0x081de474",
+   "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081dec34",
+   "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "failed-not-fixed"
+  },
+  {
+   "address": "0x081df6e0",
+   "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "failed-not-fixed"
+  },
+  {
+   "address": "0x081e4da8",
+   "blocker": "P3-INC-B coverage-partial (RESULTS-OZ-P3INCB.md)",
+   "worklist_state": "validated-with-residue"
+  },
+  {
+   "address": "0x081e6128",
+   "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "fix-written-leg-owed"
+  },
+  {
+   "address": "0x081e61a8",
+   "blocker": "P3-INC-B coverage-partial (RESULTS-OZ-P3INCB.md)",
+   "worklist_state": "validated-with-residue"
+  },
+  {
+   "address": "0x081e672c",
+   "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "no-verdict"
+  },
+  {
+   "address": "0x082096c0",
+   "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0821e90c",
+   "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08226c14",
+   "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "failed-not-fixed"
+  },
+  {
+   "address": "0x08254a7c",
+   "blocker": "P3-INC-B coverage-partial (RESULTS-OZ-P3INCB.md)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0825c210",
+   "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0825e8fc",
+   "blocker": "P3-INC-B coverage-partial (RESULTS-OZ-P3INCB.md)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0827eeb0",
+   "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "validated-with-residue"
+  },
+  {
+   "address": "0x0828b0ec",
+   "blocker": "P3-INC-B coverage-partial (RESULTS-OZ-P3INCB.md)",
+   "worklist_state": "validated-with-residue"
+  },
+  {
+   "address": "0x08299468",
+   "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082bd16c",
+   "blocker": "P3-INC-B coverage-partial (RESULTS-OZ-P3INCB.md)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082d1e44",
+   "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082d4b00",
+   "blocker": "fail-closed blocker (corpus comparable 0; P2A s4 veneer chain)",
+   "worklist_state": "failed-not-fixed"
+  },
+  {
+   "address": "0x082d5550",
+   "blocker": "coverage class (task charter; not cleared in any RESULTS)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082e6690",
+   "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082eb60e",
+   "blocker": "P3-INC-B coverage-partial (RESULTS-OZ-P3INCB.md)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082ec204",
+   "blocker": "P3-INC-B coverage-partial (RESULTS-OZ-P3INCB.md)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082fcbe4",
+   "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "validated-with-residue"
+  },
+  {
+   "address": "0x0834615c",
+   "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08353534",
+   "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0835833c",
+   "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x083616c0",
+   "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "validated-with-residue"
+  },
+  {
+   "address": "0x08361c0c",
+   "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "failed-not-fixed"
+  },
+  {
+   "address": "0x08361df4",
+   "blocker": "P3-INC-B coverage-partial (RESULTS-OZ-P3INCB.md)",
+   "worklist_state": "validated"
+  }
+ ],
+ "p2_validated_no_cave": [
+  "0x081d014c",
+  "0x0823ca1c",
+  "0x0823cce8",
+  "0x0825d514",
+  "0x082827a8",
+  "0x08294340",
+  "0x082aeb40",
+  "0x082d901c",
+  "0x082deafc",
+  "0x082dec90",
+  "0x08309870",
+  "0x0833b188"
+ ],
+ "placed_population_count": 631,
+ "pool_derivation": "170 JV4 placed-a + 1 B-only (0x082a13e4) + 495 oz-worklist rows",
+ "pool_total": 666,
+ "records": [
+  {
+   "address": "0x081ca518",
+   "cave": "0x836cf00",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081ca518.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ca76c",
+   "cave": "0x836c120",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081ca76c.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ca9c8",
+   "cave": "0x836e874",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081ca9c8.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ca9d8",
+   "cave": "0x083267e8",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ca9d8.json",
+   "recipe": "standing",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081ca9e8",
+   "cave": "0x0832686c",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ca9e8.json",
+   "recipe": "standing",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ca9fc",
+   "cave": "0x083268ae",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ca9fc.json",
+   "recipe": "standing",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081caa10",
+   "cave": "0x083268f0",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081caa10.json",
+   "recipe": "standing",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081caa24",
+   "cave": "0x08326932",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081caa24.json",
+   "recipe": "standing",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081caa38",
+   "cave": "0x08326974",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081caa38.json",
+   "recipe": "standing",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081cae68",
+   "cave": "0x836e678",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l4/verify-081cae68.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cb170",
+   "cave": "0x0831125e",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cb170.json",
+   "recipe": "NY recipe (rs=json c=standing)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "refused-joint-build: layout needs 22 B > cave 18 B at 0x831125e"
+  },
+  {
+   "address": "0x081cb184",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "standing"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x081cb26c",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o3",
+    "rs": "o3"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x081cb500",
+   "also_cleared_by": [
+    {
+     "cave": "0x0832706a",
+     "route": "in-segment-relocated",
+     "set": "p1g"
+    }
+   ],
+   "cave": "0x0832706a",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cb500.json",
+   "recipe": "standing",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "refused-joint-build: layout needs 88 B > cave 62 B at 0x832706a"
+  },
+  {
+   "address": "0x081cbe10",
+   "cave": "0x8369784",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081cbe10.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cbec0",
+   "cave": "0x836a5f4",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081cbec0.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cbee4",
+   "cave": "0x836cdcc",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081cbee4.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cbf6c",
+   "cave": "0x836e9f8",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081cbf6c.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cc058",
+   "cave": "0x083269f8",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cc058.json",
+   "recipe": "standing",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081cc06c",
+   "cave": "0x8369b04",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081cc06c.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cc090",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x081cc0c6",
+   "cave": "0x0830e3c4",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cc0c6.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081cc1a4",
+   "cave": "0x836f154",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081cc1a4.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cc1d4",
+   "cave": "0x0830c05a",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cc1d4.json",
+   "recipe": "NY recipe (rs=json c=standing)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "refused-joint-build: layout needs 22 B > cave 18 B at 0x830c05a"
+  },
+  {
+   "address": "0x081cc1e6",
+   "cave": "0x083111ce",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cc1e6.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "refused-joint-build: layout needs 30 B > cave 26 B at 0x83111ce"
+  },
+  {
+   "address": "0x081cc200",
+   "cave": "0x083111aa",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cc200.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "refused-joint-build: layout needs 30 B > cave 26 B at 0x83111aa"
+  },
+  {
+   "address": "0x081cc21c",
+   "cave": "0x0830f6b8",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cc21c.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081cc23c",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x081cc254",
+   "cave": "0x83785dc",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-081cc254.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cc354",
+   "cave": "0x0830c0d8",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cc354.json",
+   "recipe": "NY recipe (rs=json c=standing)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "refused-joint-build: layout needs 8 B > cave 4 B at 0x830c0d8"
+  },
+  {
+   "address": "0x081cc358",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x081cc444",
+   "cave": "0x08326e9c",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cc444.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081cc46c",
+   "cave": "0x08326c4a",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cc46c.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081cc494",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x081cc4c0",
+   "cave": "0x08326c8c",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cc4c0.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081cc4e8",
+   "cave": "0x836e700",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081cc4e8.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cc568",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x081cc5f4",
+   "cave": "0x83789c4",
+   "evidence": "RESULTS-OZ-P1J7.md + decomp/cwork/oz/p1j7/account-081cc5f4.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j7",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cc65c",
+   "cave": "0x836e154",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081cc65c.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cc7f0",
+   "cave": "0x083260de",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cc7f0.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "refused-joint-build: layout needs 42 B > cave 40 B at 0x83260de"
+  },
+  {
+   "address": "0x081cc874",
+   "cave": "0x83723f8",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-081cc874.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cc95c",
+   "cave": "0x08326dd6",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cc95c.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081cc984",
+   "cave": "0x08326e18",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cc984.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081cc9ac",
+   "cave": "0x08326e5a",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cc9ac.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081cc9d4",
+   "cave": "0x8377bb0",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-081cc9d4.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ccab8",
+   "cave": "0x836804c",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081ccab8.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ccc48",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x081ccc78",
+   "cave": "0x08326c08",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ccc78.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081ccce0",
+   "cave": "0x0831135a",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ccce0.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "refused-joint-build: layout needs 34 B > cave 31 B at 0x831135a"
+  },
+  {
+   "address": "0x081cccfc",
+   "cave": "0x836f1cc",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081cccfc.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ccd18",
+   "cave": "0x836ba14",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081ccd18.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ccd40",
+   "cave": "0x836a63c",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081ccd40.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ccd6c",
+   "cave": "0x836a694",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081ccd6c.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ccd94",
+   "cave": "0x836b9b8",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081ccd94.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ccdbc",
+   "cave": "0x836ba60",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081ccdbc.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cce6c",
+   "cave": "0x83699e0",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081cce6c.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ccf70",
+   "cave": "0x83780ac",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-081ccf70.json",
+   "recipe": "NY rs=json c=standing",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cd0ec",
+   "cave": "0x836ecfc",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081cd0ec.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cd35c",
+   "cave": "0x08326722",
+   "evidence": "RESULTS-OZ-P1H.md + decomp/cwork/oz/p1h/verify-081cd35c.json",
+   "recipe": "see verify file",
+   "route": "in-segment-relocated",
+   "set": "p1h",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cd36a",
+   "also_cleared_by": [
+    {
+     "cave": "0x083163e0",
+     "route": "in-segment-relocated",
+     "set": "p1g"
+    }
+   ],
+   "cave": "0x083163e0",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cd36a.json",
+   "recipe": "standing",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "refused-joint-build: layout needs 42 B > cave 32 B at 0x83163e0"
+  },
+  {
+   "address": "0x081cd370",
+   "cave": "0x0832665c",
+   "evidence": "RESULTS-OZ-P1H.md + decomp/cwork/oz/p1h/verify-081cd370.json",
+   "recipe": "see verify file",
+   "route": "in-segment-relocated",
+   "set": "p1h",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cd37e",
+   "cave": "0x083111f2",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cd37e.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "refused-joint-build: layout needs 30 B > cave 26 B at 0x83111f2"
+  },
+  {
+   "address": "0x081cd39c",
+   "cave": "0x08325d08",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081cd3d0",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x081cd3e4",
+   "cave": "0x836f4bc",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081cd3e4.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cd444",
+   "cave": "0x8368e78",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081cd444.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cd7ec",
+   "also_cleared_by": [
+    {
+     "cave": "0x083164a4",
+     "route": "in-segment-relocated",
+     "set": "p1g"
+    }
+   ],
+   "cave": "0x083164a4",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cd7ec.json",
+   "recipe": "standing",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cd8ac",
+   "cave": "0x836e8bc",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081cd8ac.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cd8ec",
+   "cave": "0x8367084",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l/verify-081cd8ec.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ce384",
+   "cave": "0x8368aa8",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081ce384.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ce3d0",
+   "cave": "0x08325b4e",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ce3d0.json",
+   "recipe": "standing",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ce3d8",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x081ce434",
+   "also_cleared_by": [
+    {
+     "cave": "0x08322b9c",
+     "route": "in-segment-relocated",
+     "set": "p1g"
+    }
+   ],
+   "cave": "0x08322b9c",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ce434.json",
+   "recipe": "standing",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ce4a0",
+   "cave": "0x836ec6c",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081ce4a0.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ce4c4",
+   "cave": "0x083269b6",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ce4c4.json",
+   "recipe": "standing",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081ce4d0",
+   "cave": "0x08326f62",
+   "evidence": "RESULTS-OZ-P2A.md s2 (RAM model exact-hold, cave per p2a/oagate log)",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "in-segment-relocated",
+   "set": "p2a",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ce4e4",
+   "cave": "0x083267a6",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ce4e4.json",
+   "recipe": "standing",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ce4f4",
+   "cave": "0x08326764",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ce4f4.json",
+   "recipe": "standing",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ce50c",
+   "cave": "0x836e994",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081ce50c.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ce548",
+   "cave": "0x836e5b8",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l4/verify-081ce548.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ce5cc",
+   "cave": "0x0832669e",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ce5cc.json",
+   "recipe": "standing",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ce5e4",
+   "cave": "0x0832682a",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ce5e4.json",
+   "recipe": "standing",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ce5f4",
+   "cave": "0x8369710",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081ce5f4.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ce640",
+   "cave": "0x83695c8",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081ce640.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ce838",
+   "cave": "0x836e518",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081ce838.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ce868",
+   "cave": "0x836f02c",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081ce868.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ce8a0",
+   "cave": "0x836e568",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081ce8a0.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ce970",
+   "cave": "0x836b720",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081ce970.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ce9c4",
+   "cave": "0x836b7ac",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081ce9c4.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cea18",
+   "cave": "0x836b698",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081cea18.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cea64",
+   "cave": "0x836ecb0",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081cea64.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cea98",
+   "cave": "0x836ad98",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081cea98.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ceac8",
+   "cave": "0x08325d52",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081ceb68",
+   "cave": "0x836a338",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081ceb68.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cebb4",
+   "cave": "0x836bdbc",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081cebb4.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ceca8",
+   "cave": "0x836ec14",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081ceca8.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cedb0",
+   "cave": "0x083266e0",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cedb0.json",
+   "recipe": "standing",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081cee40",
+   "cave": "0x08310430",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cee40.json",
+   "recipe": "standing",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081cee8c",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x081cef04",
+   "cave": "0x836ebd4",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l4/verify-081cef04.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cef2c",
+   "cave": "0x836ac20",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081cef2c.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081cf04c",
+   "cave": "0x0832661a",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cf04c.json",
+   "recipe": "standing",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081cf064",
+   "cave": "0x08325b4e",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "standing"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x081cf78c",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x081cffcc",
+   "cave": "0x8377870",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-081cffcc.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081d0004",
+   "cave": "0x08326b84",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081d0004.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081d003c",
+   "cave": "0x08326bc6",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081d003c.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081d00fc",
+   "cave": "0x8377e54",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-081d00fc.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081d0134",
+   "also_cleared_by": [
+    {
+     "cave": "0x08327130",
+     "route": "in-segment-relocated",
+     "set": "p1g"
+    }
+   ],
+   "cave": "0x08327130",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081d0134.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081d014c",
+   "cave": null,
+   "evidence": "RESULTS-OZ-P2A.md s4 formed-state validated IDENTICAL 97/97 (OY); no cave in OZ files",
+   "recipe": null,
+   "route": "validated-no-cave",
+   "set": "p2ab-nocave",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081d053c",
+   "cave": "0x08326ede",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081d053c.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "refused-joint-build: layout needs 64 B > cave 62 B at 0x8326ede"
+  },
+  {
+   "address": "0x081d1138",
+   "cave": "0x836f454",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081d1138.json",
+   "recipe": "NY rs=o3 c=standing",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081d11ec",
+   "cave": "0x8374368",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-081d11ec.json",
+   "recipe": "NY rs=o3 c=o3",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081d1738",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x081d26bc",
+   "cave": "0x8367b64",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081d26bc.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081d4440",
+   "cave": "0x8372564",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l5a/verify-081d4440.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l5a",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081d4768",
+   "cave": "0x83762b0",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l6/verify-081d4768.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081d5808",
+   "cave": "0x836d678",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081d5808.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081d5cf0",
+   "cave": "0x836be24",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081d5cf0.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081d6a90",
+   "cave": "0x8372d5c",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l5a/verify-081d6a90.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l5a",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081d6d98",
+   "cave": "0x836b8b8",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081d6d98.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081d7228",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x081d7460",
+   "cave": "0x08327d92",
+   "evidence": "RESULTS-OZ-P1C.md + decomp/cwork/oz/p1c/account-081d7460.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "in-segment-relocated",
+   "set": "p1c",
+   "v8_segment": "refused-joint-build: layout needs 68 B > cave 60 B at 0x8327d92"
+  },
+  {
+   "address": "0x081d7508",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x081d895c",
+   "cave": "0x837534c",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-081d895c.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081d8d58",
+   "cave": "0x8370cb0",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081d8d58.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081dab64",
+   "cave": "0x8377288",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-081dab64.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081dbc1c",
+   "cave": "0x8376fbc",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-081dbc1c.json",
+   "recipe": "NY rs=json c=standing",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081dbf6c",
+   "cave": "0x8378dc4",
+   "evidence": "RESULTS-OZ-P3INCB.md + decomp/cwork/oz/p3incb/account-081dbf6c.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p3incb",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081dc1c0",
+   "cave": "0x8372aa0",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l5b/verify-081dc1c0.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l5b",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081dc5ec",
+   "cave": "0x8372c58",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-081dc5ec.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081dd528",
+   "cave": "0x836a760",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l/verify-081dd528.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081dd85c",
+   "cave": "0x8370ed8",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081dd85c.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ddc9c",
+   "cave": "0x0832641e",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081dece0",
+   "cave": "0x8372b1c",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-081dece0.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081e05d8",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "o3"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x081e3044",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x081e31bc",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "standing",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x081e4fa0",
+   "cave": "0x0832686c",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x081e4fc8",
+   "cave": "0x83694b4",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081e4fc8.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081e5378",
+   "cave": "0x836d5d8",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081e5378.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081e5678",
+   "cave": "0x8368138",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081e5678.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081e6378",
+   "cave": "0x83743dc",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-081e6378.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081e7abc",
+   "cave": "0x836c058",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081e7abc.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081e7d04",
+   "cave": "0x8378038",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-081e7d04.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081e95cc",
+   "cave": "0x8377db4",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-081e95cc.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081e9ff8",
+   "cave": "0x8375fb0",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-081e9ff8.json",
+   "recipe": "NY rs=json c=standing",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081eaea8",
+   "cave": "0x8371648",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081eaea8.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081eb1b8",
+   "cave": "0x83712dc",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081eb1b8.json",
+   "recipe": "NY rs=o3 c=standing",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ec024",
+   "cave": "0x08341f16",
+   "evidence": "RESULTS-OZ-P3LEDGER.md (restated baseline 29, unconditional exact-hold)",
+   "recipe": "NY rs=json c=o2",
+   "route": "in-segment-relocated",
+   "set": "p3ledger",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081ec070",
+   "cave": "0x83786b4",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l8/verify-081ec070.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l8",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ecfe8",
+   "cave": "0x08326512",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081ed070",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x081ed7f0",
+   "cave": "0x8369408",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081ed7f0.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081efe60",
+   "cave": "0x83720b0",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081efe60.json",
+   "recipe": "NY rs=o3 c=o3",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081f05d4",
+   "cave": "0x08366f90",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081f061c",
+   "cave": "0x83779b0",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-081f061c.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081f0b4c",
+   "cave": "0x836ca64",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081f0b4c.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081f2210",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x081f2e9c",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "standing",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x081f3aa4",
+   "cave": "0x836d97c",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081f3aa4.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081f41bc",
+   "cave": "0x83791a8",
+   "evidence": "RESULTS-OZ-P3INCB.md + decomp/cwork/oz/p3incb/account-081f41bc.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p3incb",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081f4618",
+   "cave": "0x0832629c",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081f46e4",
+   "cave": "0x8377a0c",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-081f46e4.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081f470c",
+   "cave": "0x83737d8",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-081f470c.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081f4838",
+   "cave": "0x8378eac",
+   "evidence": "RESULTS-OZ-P3INCB.md + decomp/cwork/oz/p3incb/account-081f4838.json",
+   "recipe": "NY rs=json c=recipe-noop",
+   "route": "extended",
+   "set": "p3incb",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081f67d4",
+   "cave": "0x836dcb8",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081f67d4.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081f7074",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o3",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x081f7560",
+   "cave": "0x08366d54",
+   "evidence": "RESULTS-OZ-P1C.md + decomp/cwork/oz/p1c/account-081f7560.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "in-segment-relocated",
+   "set": "p1c",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081f8a20",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "standing",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x081f8d70",
+   "cave": "0x8368b38",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l2/verify-081f8d70.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081f9894",
+   "cave": "0x8376934",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-081f9894.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081faf6c",
+   "cave": "0x083264a6",
+   "evidence": "RESULTS-OZ-P1AB-gates.md + decomp/cwork/oz/p1ab/account-081faf6c.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "in-segment-relocated",
+   "set": "p1ab",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081fb3b6",
+   "cave": "0x836e934",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081fb3b6.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081fb48a",
+   "cave": "0x836f290",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081fb48a.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081fc234",
+   "cave": "0x836f6cc",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081fc234.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081fcb3c",
+   "cave": "0x083262e8",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "standing"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x081fcf2c",
+   "cave": "0x8376e1c",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-081fcf2c.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081fd3f4",
+   "cave": "0x836a5a0",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l/verify-081fd3f4.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081fdbc8",
+   "cave": "0x836a224",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081fdbc8.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081fea6c",
+   "cave": "0x83690b8",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081fea6c.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x081ff6d4",
+   "cave": "0x8369940",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081ff6d4.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082006a4",
+   "cave": "0x836f854",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-082006a4.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08201074",
+   "cave": "0x8369fec",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08201074.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08202eb8",
+   "cave": "0x8374678",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l5a/verify-08202eb8.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l5a",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08202fd0",
+   "cave": "0x08326554",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o3",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x082030dc",
+   "cave": "0x8372f9c",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-082030dc.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082045e0",
+   "cave": "0x83715bc",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-082045e0.json",
+   "recipe": "NY rs=o3 c=o3",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08204fc4",
+   "cave": "0x83741f4",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l5a/verify-08204fc4.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l5a",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08206cd0",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "standing"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082075e8",
+   "cave": "0x8373244",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l5b/verify-082075e8.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l5b",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082091d8",
+   "cave": "0x08322d22",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x082097c8",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "standing"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x08209fbc",
+   "cave": "0x83717cc",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-08209fbc.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0820c2ec",
+   "cave": "0x8375778",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-0820c2ec.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0820c358",
+   "cave": "0x83708ac",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-0820c358.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0820c6c8",
+   "cave": "0x8367f9c",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-0820c6c8.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0820e358",
+   "cave": "0x8375158",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-0820e358.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0820e3c4",
+   "cave": "0x837411c",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-0820e3c4.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0820e544",
+   "cave": "0x8374f9c",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-0820e544.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0820ebcc",
+   "cave": "0x08326462",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x0820ecd4",
+   "cave": "0x08323df6",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x0820f2dc",
+   "cave": "0x8373d5c",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-0820f2dc.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0820fc80",
+   "cave": "0x8379898",
+   "evidence": "RESULTS-OZ-P3INCB.md + decomp/cwork/oz/p3incb/account-0820fc80.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p3incb",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08210a60",
+   "cave": "0x83726e4",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-08210a60.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08210f54",
+   "cave": "0x836a8d0",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08210f54.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082110e0",
+   "cave": "0x836a3cc",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-082110e0.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082111b0",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082114b8",
+   "cave": "0x8372050",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-082114b8.json",
+   "recipe": "NY rs=o3 c=o3",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082115cc",
+   "cave": "0x836fb0c",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-082115cc.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082124a4",
+   "cave": "0x08328340",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o3",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x0821283c",
+   "cave": "0x083240f4",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "standing",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x082128a4",
+   "cave": "0x8367de0",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-082128a4.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08212e28",
+   "cave": "0x8375ec8",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-08212e28.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082131d4",
+   "cave": "0x8378e5c",
+   "evidence": "RESULTS-OZ-P3INCB.md + decomp/cwork/oz/p3incb/account-082131d4.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p3incb",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08214188",
+   "cave": "0x8372be4",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-08214188.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0821480c",
+   "cave": "0x8373dec",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-0821480c.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082155ec",
+   "cave": "0x8374194",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-082155ec.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082156e4",
+   "cave": "0x836a0ac",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-082156e4.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08217338",
+   "cave": "0x08325d9c",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x08217578",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o3",
+    "rs": "standing"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x08218c38",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "standing",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x08218d80",
+   "cave": "0x836bc0c",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-08218d80.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08218f68",
+   "cave": "0x836d804",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-08218f68.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08219bf4",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0821a27a",
+   "cave": "0x08327b84",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "standing"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x0821ab20",
+   "cave": "0x836d784",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0821ab20.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0821abdc",
+   "cave": "0x8376f54",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-0821abdc.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0821c274",
+   "cave": "0x836ef70",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-0821c274.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0821c3a8",
+   "cave": "0x837768c",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-0821c3a8.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0821d744",
+   "cave": "0x08366ee8",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x0821e0c0",
+   "cave": "0x08327972",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x0821fd24",
+   "also_cleared_by": [
+    {
+     "cave": "0x83754b0",
+     "route": "extended",
+     "set": "p1l6"
+    }
+   ],
+   "cave": "0x83754b0",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-0821fd24.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082201ac",
+   "cave": "0x83716bc",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-082201ac.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082207cc",
+   "cave": "0x836abac",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-082207cc.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08220810",
+   "cave": "0x836f580",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-08220810.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08220c20",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082221b4",
+   "cave": "0x837296c",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-082221b4.json",
+   "recipe": "NY rs=o3 c=o3",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08222f38",
+   "cave": "0x8379794",
+   "evidence": "RESULTS-OZ-P3INCB.md + decomp/cwork/oz/p3incb/account-08222f38.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p3incb",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08225fa0",
+   "cave": "0x8376ce8",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-08225fa0.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08226340",
+   "cave": "0x83745c0",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-08226340.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082263f0",
+   "cave": "0x8377750",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l7/verify-082263f0.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l7",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08228ea0",
+   "cave": "0x8368ddc",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08228ea0.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08228f20",
+   "cave": "0x0830a58c",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-08228f20.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "refused-joint-build: layout needs 24 B > cave 20 B at 0x830a58c"
+  },
+  {
+   "address": "0x08228f34",
+   "cave": "0x08311162",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-08228f34.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "refused-joint-build: layout needs 30 B > cave 26 B at 0x8311162"
+  },
+  {
+   "address": "0x0822a578",
+   "cave": "0x08326aee",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-0822a578.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "refused-joint-build: layout needs 16 B > cave 14 B at 0x8326aee"
+  },
+  {
+   "address": "0x0822ba44",
+   "cave": "0x8373b38",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l5a/verify-0822ba44.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l5a",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0822d1fc",
+   "cave": "0x836adf8",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0822d1fc.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0822f010",
+   "cave": "0x8378b74",
+   "evidence": "RESULTS-OZ-P3INCB.md + decomp/cwork/oz/p3incb/account-0822f010.json",
+   "recipe": "NY rs=recipe-rejected c=o2",
+   "route": "extended",
+   "set": "p3incb",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08230c26",
+   "cave": "0x8378468",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-08230c26.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08233574",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x08233944",
+   "cave": "0x8375d24",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-08233944.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082350c4",
+   "cave": "0x8377828",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-082350c4.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08236162",
+   "cave": "0x836dc38",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l3/verify-08236162.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082369f8",
+   "cave": "0x83684f8",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-082369f8.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08236a6c",
+   "cave": "0x8368440",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08236a6c.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08236f38",
+   "cave": "0x8371370",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-08236f38.json",
+   "recipe": "NY rs=o3 c=o3",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08236fe4",
+   "cave": "0x8372800",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-08236fe4.json",
+   "recipe": "NY rs=json c=o3",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08237e78",
+   "cave": "0x08326f20",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-08237e78.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x08237ea0",
+   "cave": "0x8375920",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-08237ea0.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082383c8",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x08238dbc",
+   "cave": "0x8376518",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l6/verify-08238dbc.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08239030",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0823920c",
+   "cave": "0x836e22c",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0823920c.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08239dc0",
+   "cave": "0x8378714",
+   "evidence": "RESULTS-OZ-P1J7.md + decomp/cwork/oz/p1j7/account-08239dc0.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j7",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0823abf4",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "standing"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0823ba54",
+   "cave": "0x836e324",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0823ba54.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0823c6e2",
+   "cave": "0x836d6f4",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0823c6e2.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0823ca1c",
+   "cave": null,
+   "evidence": "RESULTS-OZ-P2A.md s3 FIXED-population (RAM model IDENTICAL 234); no relocated-gate cave on file",
+   "recipe": null,
+   "route": "validated-no-cave",
+   "set": "p2ab-nocave",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0823cb08",
+   "cave": "0x8368680",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-0823cb08.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0823cce8",
+   "cave": null,
+   "evidence": "RESULTS-OZ-P2A.md s3 validated-with-residue (1 joint-fail corpus a); no cave",
+   "recipe": null,
+   "route": "validated-no-cave",
+   "set": "p2ab-nocave",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0823d220",
+   "cave": "0x08322cdc",
+   "evidence": "RESULTS-OZ-P1AB-gates.md + decomp/cwork/oz/p1ab/account-0823d220.json",
+   "recipe": "NY rs=o3 c=o3",
+   "route": "in-segment-relocated",
+   "set": "p1ab",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0823d668",
+   "cave": "0x83721c8",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-0823d668.json",
+   "recipe": "NY rs=o3 c=o3",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0823e438",
+   "cave": "0x8367ec8",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-0823e438.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0823ed18",
+   "cave": "0x8368bbc",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-0823ed18.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0823ee18",
+   "cave": "0x837354c",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-0823ee18.json",
+   "recipe": "NY rs=o3 c=o3",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0823f23c",
+   "cave": "0x08325c78",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x0823ff24",
+   "cave": "0x836dd40",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0823ff24.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08240064",
+   "cave": "0x08340a70",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x08240a0c",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "standing",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x08240b68",
+   "cave": "0x836d928",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-08240b68.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08240c60",
+   "cave": "0x83682d8",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08240c60.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08243124",
+   "cave": "0x08325de6",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o3",
+    "rs": "o3"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x082431ae",
+   "cave": "0x08326208",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "standing"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x082433ca",
+   "cave": "0x836db84",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-082433ca.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082434b8",
+   "cave": "0x836eb70",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-082434b8.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08244bec",
+   "cave": "0x08366f3c",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o3",
+    "rs": "standing"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x08245044",
+   "cave": "0x836e2c4",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-08245044.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0824511c",
+   "cave": "0x836e784",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l4/verify-0824511c.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082454dc",
+   "cave": "0x83735cc",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-082454dc.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08245604",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "standing",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x08245a30",
+   "cave": "0x837504c",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-08245a30.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08245aa4",
+   "cave": "0x8374d50",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-08245aa4.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08245b18",
+   "cave": "0x8375a50",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-08245b18.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08246fb4",
+   "cave": "0x836b3c0",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-08246fb4.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082476bc",
+   "cave": "0x8377f7c",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-082476bc.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08248088",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x08248f90",
+   "cave": "0x836a97c",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08248f90.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08249c34",
+   "cave": "0x83760a8",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l6/verify-08249c34.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0824b16c",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "o3"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0824b828",
+   "cave": "0x08366d04",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o3",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x08251160",
+   "cave": "0x836ab34",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-08251160.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082511b4",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "standing",
+    "rs": "o3"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x08251c2c",
+   "cave": "0x836a9f8",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08251c2c.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08251f08",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0825319c",
+   "cave": "0x8373454",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-0825319c.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08254a44",
+   "cave": "0x8373838",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-08254a44.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082551bc",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "standing",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x08255668",
+   "cave": "0x8369210",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08255668.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08255fd8",
+   "cave": "0x83742fc",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l5a/verify-08255fd8.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l5a",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0825644c",
+   "cave": "0x08323b5c",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "standing",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x08256e44",
+   "cave": "0x8378514",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-08256e44.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08257594",
+   "cave": "0x8373780",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-08257594.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08257b20",
+   "cave": "0x836b2a8",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-08257b20.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08258c10",
+   "cave": "0x8369f78",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08258c10.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08258c5c",
+   "cave": "0x8370b94",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-08258c5c.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082596a4",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0825a02c",
+   "cave": "0x8372248",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-0825a02c.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0825a0fc",
+   "cave": "0x8369eec",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l/verify-0825a0fc.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0825a4d0",
+   "cave": "0x83687f8",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-0825a4d0.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0825b18a",
+   "cave": "0x0832669e",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "standing",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0825d288",
+   "cave": "0x8373680",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l5a/verify-0825d288.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l5a",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0825d514",
+   "cave": null,
+   "evidence": "RESULTS-OZ-P2A.md s3 FIXED-population (RAM model IDENTICAL 233); no relocated-gate cave on file",
+   "recipe": null,
+   "route": "validated-no-cave",
+   "set": "p2ab-nocave",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0825dc38",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0825e02c",
+   "cave": "0x083267a6",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0825e0ec",
+   "cave": "0x8369d40",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-0825e0ec.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0825ef5c",
+   "also_cleared_by": [
+    {
+     "cave": "0x08327930",
+     "route": "in-segment-relocated",
+     "set": "p1c"
+    }
+   ],
+   "cave": "0x08327930",
+   "evidence": "RESULTS-OZ-P1AB-gates.md + decomp/cwork/oz/p1ab/account-0825ef5c.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "in-segment-relocated",
+   "set": "p1ab",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x0825f67c",
+   "cave": "0x8368380",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-0825f67c.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0825fa00",
+   "also_cleared_by": [
+    {
+     "cave": "0x8377d18",
+     "route": "extended",
+     "set": "p1l7"
+    }
+   ],
+   "cave": "0x8377d18",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-0825fa00.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082603a0",
+   "cave": "0x8373cec",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l5a/verify-082603a0.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l5a",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082609b8",
+   "cave": "0x8374a68",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l6/verify-082609b8.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08262a68",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x08262d04",
+   "cave": "0x8371d88",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-08262d04.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0826369c",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0826378c",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "standing",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x08263814",
+   "cave": "0x8369300",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08263814.json",
+   "recipe": "NY rs=o3 c=o3",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08264bd4",
+   "cave": "0x8377228",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-08264bd4.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08264e64",
+   "cave": "0x836b154",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-08264e64.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08265370",
+   "cave": "0x08340b0c",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-08265370.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "refused-joint-build: layout needs 16 B > cave 15 B at 0x8340b0c"
+  },
+  {
+   "address": "0x0826537c",
+   "cave": "0x0830c0cc",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-0826537c.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x08265674",
+   "cave": "0x8368f60",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08265674.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08265d38",
+   "cave": "0x8368738",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08265d38.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08266534",
+   "cave": "0x8377140",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l7/verify-08266534.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l7",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08266a08",
+   "cave": "0x8368ee4",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08266a08.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08267e78",
+   "cave": "0x83790e0",
+   "evidence": "RESULTS-OZ-P3INCB.md + decomp/cwork/oz/p3incb/account-08267e78.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p3incb",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0826c8e8",
+   "cave": "0x8372ee8",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l5b/verify-0826c8e8.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l5b",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0826eba0",
+   "cave": "0x836b5c4",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0826eba0.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0826ef6c",
+   "cave": "0x83769a4",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-0826ef6c.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0826f5b0",
+   "cave": "0x8376138",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-0826f5b0.json",
+   "recipe": "NY rs=o3 c=o3",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08270490",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082704d0",
+   "cave": "0x08326380",
+   "evidence": "RESULTS-OZ-P1AB-gates.md + decomp/cwork/oz/p1ab/account-082704d0.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "in-segment-relocated",
+   "set": "p1ab",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08270758",
+   "cave": "0x836cb90",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l3/verify-08270758.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08271cdc",
+   "cave": "0x8369b80",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08271cdc.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08274d3c",
+   "cave": "0x8368ce0",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08274d3c.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08275d20",
+   "cave": "0x8369c0c",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08275d20.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082777dc",
+   "cave": "0x8369a70",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-082777dc.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08277cc4",
+   "cave": "0x836a1c0",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08277cc4.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0827902c",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0827923c",
+   "cave": "0x8374ddc",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-0827923c.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08279960",
+   "cave": "0x83772e4",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l7/verify-08279960.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l7",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0827ab5c",
+   "cave": "0x836b534",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0827ab5c.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0827abbc",
+   "cave": "0x836a6e8",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-0827abbc.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0827acc0",
+   "cave": "0x836ccd4",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0827acc0.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0827b290",
+   "cave": "0x836eaa0",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-0827b290.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0827cbd8",
+   "cave": "0x83740a0",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-0827cbd8.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0827d4c0",
+   "cave": "0x8368854",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-0827d4c0.json",
+   "recipe": "NY rs=o3 c=o3",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0827de70",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x08281f64",
+   "cave": "0x08322c96",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x082821ec",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "standing",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082827a8",
+   "cave": null,
+   "evidence": "RESULTS-OZ-P2B.md FIXED with named residue (comparable 20/215); no relocated-gate cave on file",
+   "recipe": null,
+   "route": "validated-no-cave",
+   "set": "p2ab-nocave",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08283940",
+   "cave": "0x83763e8",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-08283940.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082840a4",
+   "cave": "0x836baa8",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-082840a4.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082864c4",
+   "cave": "0x83787a8",
+   "evidence": "RESULTS-OZ-P1J7.md + decomp/cwork/oz/p1j7/account-082864c4.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j7",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0828662c",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "standing",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082867b0",
+   "cave": "0x8373e9c",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l5a/verify-082867b0.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l5a",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082883bc",
+   "cave": "0x836eb08",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l4/verify-082883bc.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08288a30",
+   "cave": "0x837399c",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-08288a30.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08288e00",
+   "cave": "0x8374d00",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-08288e00.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08288ee0",
+   "cave": "0x83763a8",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-08288ee0.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08288f1c",
+   "cave": "0x8376b10",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-08288f1c.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0828b230",
+   "cave": "0x836aaa8",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0828b230.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0828b2fc",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "standing"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0828b590",
+   "cave": "0x8376a7c",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-0828b590.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0828b604",
+   "cave": "0x8368fc4",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-0828b604.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0828bc5c",
+   "cave": "0x08326b42",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-0828bc5c.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x0828bc80",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0828be3c",
+   "cave": "0x83733ec",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-0828be3c.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0828be94",
+   "cave": "0x08340ab2",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0828bf00",
+   "cave": "0x83729f8",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-0828bf00.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0828ca60",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "standing"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0828d694",
+   "also_cleared_by": [
+    {
+     "cave": "0x083271f6",
+     "route": "in-segment-relocated",
+     "set": "p1g"
+    }
+   ],
+   "cave": "0x083271f6",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-0828d694.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x0828d6b4",
+   "cave": "0x8374c7c",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-0828d6b4.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0828d720",
+   "cave": "0x08326756",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-0828d720.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0828d724",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0828d7dc",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0828d860",
+   "cave": "0x08326d94",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-0828d860.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x0828d8c8",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0828dad4",
+   "cave": "0x83734bc",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-0828dad4.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0828dbe8",
+   "cave": "0x8374940",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-0828dbe8.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0828dc48",
+   "cave": "0x83749d4",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-0828dc48.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0828e2a0",
+   "cave": "0x8377f38",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-0828e2a0.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0828e2e8",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0828e328",
+   "cave": "0x08326abe",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-0828e328.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x0828e358",
+   "cave": "0x0830c104",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-0828e358.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x0828e364",
+   "cave": "0x83750d0",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-0828e364.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0828e3a0",
+   "cave": "0x8375114",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-0828e3a0.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0828e3dc",
+   "cave": "0x8373f84",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-0828e3dc.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0828e428",
+   "cave": "0x8370b40",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-0828e428.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0828e460",
+   "cave": "0x83751e0",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-0828e460.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0828e4c8",
+   "cave": "0x08326b00",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-0828e4c8.json",
+   "recipe": "standing",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x0828e4fc",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0828f154",
+   "cave": "0x08311186",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-0828f154.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "refused-joint-build: layout needs 28 B > cave 26 B at 0x8311186"
+  },
+  {
+   "address": "0x0828f16c",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0828f1a8",
+   "cave": "0x8378b08",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l8/verify-0828f1a8.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l8",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0828f208",
+   "cave": "0x83776f4",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-0828f208.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0828f258",
+   "cave": "0x8375a10",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-0828f258.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0828f28c",
+   "cave": "0x8373f34",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-0828f28c.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0828f2d0",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0828f584",
+   "cave": "0x08326cce",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-0828f584.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x0828f5a4",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0828f5bc",
+   "cave": "0x8375260",
+   "evidence": "RESULTS-OZ-P3INCA.md + p3inca/account.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p3inca",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0828f63c",
+   "cave": "0x08326d10",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-0828f63c.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x0828f65c",
+   "cave": "0x08326d52",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-0828f65c.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x0828f67c",
+   "cave": "0x836b1f4",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0828f67c.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0828f704",
+   "cave": "0x836b838",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0828f704.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08290f52",
+   "cave": "0x837250c",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-08290f52.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082925a4",
+   "cave": "0x83719c0",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-082925a4.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08294340",
+   "cave": null,
+   "evidence": "RESULTS-OZ-P2A.md s4 formed-state validated (RAM model 205 comparable); no cave in OZ files",
+   "recipe": null,
+   "route": "validated-no-cave",
+   "set": "p2ab-nocave",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08294a64",
+   "cave": "0x836b424",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-08294a64.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08294bc0",
+   "cave": "0x836bb24",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-08294bc0.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08294d14",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "standing"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x08294ecc",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082954dc",
+   "cave": "0x8372e7c",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l5a/verify-082954dc.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l5a",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08295d64",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082969e8",
+   "cave": "0x8369894",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-082969e8.json",
+   "recipe": "NY rs=o3 c=o3",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08296b54",
+   "cave": "0x8374608",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-08296b54.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08297efc",
+   "cave": "0x836bb98",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-08297efc.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08298d18",
+   "cave": "0x08323f4a",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "standing",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x0829afd0",
+   "cave": "0x836ddcc",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0829afd0.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0829b89c",
+   "cave": "0x083279b4",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x0829bda2",
+   "cave": "0x8378598",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l7/verify-0829bda2.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l7",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0829cbf8",
+   "cave": "0x8376edc",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-0829cbf8.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0829cc48",
+   "cave": "0x8376c6c",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-0829cc48.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0829cfa8",
+   "cave": "0x08366e44",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x0829d42c",
+   "cave": "0x8379128",
+   "evidence": "RESULTS-OZ-P3INCB.md + decomp/cwork/oz/p3incb/account-0829d42c.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p3incb",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0829ed10",
+   "cave": "0x8374f1c",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-0829ed10.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0829f4e8",
+   "cave": "0x83736e0",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-0829f4e8.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0829f638",
+   "cave": "0x83746dc",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-0829f638.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0829fe1c",
+   "cave": "0x837474c",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-0829fe1c.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082a026c",
+   "cave": "0x83766c4",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-082a026c.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082a0c48",
+   "cave": "0x8378558",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-082a0c48.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082a0d20",
+   "cave": "0x8377074",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-082a0d20.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082a0fe0",
+   "cave": "0x8377c48",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-082a0fe0.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082a13e4",
+   "cave": "0x08367000",
+   "evidence": "RESULTS-JV4.md artefact B (Tier-2 0x082a13e4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "standing"
+   },
+   "route": "extended",
+   "set": "jv4-v7-Bonly",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082a1484",
+   "cave": "0x083265d8",
+   "evidence": "RESULTS-OZ-P1AB-gates.md + decomp/cwork/oz/p1ab/account-082a1484.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "in-segment-relocated",
+   "set": "p1ab",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x082a2608",
+   "cave": "0x08366e96",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x082a2698",
+   "cave": "0x8377a68",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-082a2698.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082a32d0",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082a5498",
+   "cave": "0x8373c0c",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-082a5498.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082a56b0",
+   "cave": "0x08326334",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x082a5ab0",
+   "cave": "0x8377404",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-082a5ab0.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082a5d48",
+   "cave": "0x8375bd8",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-082a5d48.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082a60ea",
+   "cave": "0x08325cc0",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x082a6a00",
+   "cave": "0x83771d0",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-082a6a00.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082a6a94",
+   "cave": "0x8373388",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-082a6a94.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082a6ea4",
+   "cave": "0x8377954",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-082a6ea4.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082a7b70",
+   "cave": "0x08366da4",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x082a8278",
+   "cave": "0x8377634",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-082a8278.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082a9d28",
+   "cave": "0x8376d58",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-082a9d28.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082abea4",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082abf16",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "standing"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082abfb8",
+   "cave": "0x08335c70",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x082abfe4",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082ac034",
+   "cave": "0x083268ae",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "standing",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082ade88",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082adf1c",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082aeae2",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082aeb40",
+   "cave": null,
+   "evidence": "RESULTS-OZ-P2A.md s4 formed-state validated IDENTICAL 210/210 (OY); no cave in OZ files",
+   "recipe": null,
+   "route": "validated-no-cave",
+   "set": "p2ab-nocave",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082afc58",
+   "cave": "0x8372340",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-082afc58.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082afe70",
+   "cave": "0x8378a84",
+   "evidence": "RESULTS-OZ-P1J7.md + decomp/cwork/oz/p1j7/account-082afe70.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j7",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082b08f8",
+   "cave": "0x8379698",
+   "evidence": "RESULTS-OZ-P3INCB.md + decomp/cwork/oz/p3incb/account-082b08f8.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p3incb",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082b09b8",
+   "cave": "0x08326764",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "standing",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082b0c40",
+   "cave": "0x8378218",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-082b0c40.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082b109c",
+   "cave": "0x8376658",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-082b109c.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082b17f0",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082b2024",
+   "cave": "0x8378638",
+   "evidence": "RESULTS-OZ-P1J7.md + decomp/cwork/oz/p1j7/account-082b2024.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j7",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082b2c50",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o3",
+    "rs": "standing"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082b30e2",
+   "cave": "0x8376dbc",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-082b30e2.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082b3e56",
+   "cave": "0x08366c84",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "standing",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x082b4a98",
+   "cave": "0x08327d50",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x082b54c4",
+   "cave": "0x837924c",
+   "evidence": "RESULTS-OZ-P3INCB.md + decomp/cwork/oz/p3incb/account-082b54c4.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p3incb",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082b5b2c",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082b5eee",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082b7c4c",
+   "cave": "0x08327bc6",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x082b8484",
+   "cave": "0x08341e98",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x082b8a94",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082b8adc",
+   "cave": "0x837550c",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-082b8adc.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082b8f64",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "standing",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082b99c8",
+   "cave": "0x8378fb4",
+   "evidence": "RESULTS-OZ-P3INCB.md + decomp/cwork/oz/p3incb/account-082b99c8.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p3incb",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082ba988",
+   "cave": "0x8378360",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-082ba988.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082bb9d0",
+   "cave": "0x83796e0",
+   "evidence": "RESULTS-OZ-P3INCB.md + decomp/cwork/oz/p3incb/account-082bb9d0.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p3incb",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082bba18",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082bef30",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082c0948",
+   "cave": "0x8379298",
+   "evidence": "RESULTS-OZ-P3INCB.md + decomp/cwork/oz/p3incb/account-082c0948.json",
+   "recipe": "NY rs=recipe-rejected c=o2",
+   "route": "extended",
+   "set": "p3incb",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082c2154",
+   "cave": "0x8373894",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-082c2154.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082c2ca4",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082c3820",
+   "cave": "0x8370ad4",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-082c3820.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082c5d40",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082c7ce8",
+   "cave": "0x8376190",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-082c7ce8.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082c84b0",
+   "cave": "0x83765f0",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-082c84b0.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082cab84",
+   "cave": "0x0832682a",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "standing",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082cac18",
+   "cave": "0x836bc98",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-082cac18.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082cacec",
+   "cave": "0x8379370",
+   "evidence": "RESULTS-OZ-P3INCB.md + decomp/cwork/oz/p3incb/account-082cacec.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p3incb",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082cc010",
+   "cave": "0x083276e0",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x082cd3b8",
+   "cave": "0x8370d34",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-082cd3b8.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082ce82c",
+   "cave": "0x8375800",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-082ce82c.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082cf578",
+   "cave": "0x8377508",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-082cf578.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082d057c",
+   "cave": "0x08366df4",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x082d09dc",
+   "cave": "0x8372638",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l5b/verify-082d09dc.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l5b",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082d0d90",
+   "cave": "0x83747bc",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l6/verify-082d0d90.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082d17e0",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082d1942",
+   "cave": "0x83784b0",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l7/verify-082d1942.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l7",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082d2250",
+   "cave": "0x83778bc",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-082d2250.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082d2da8",
+   "cave": "0x8372cd0",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-082d2da8.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082d4914",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "standing",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082d4994",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "standing",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082d49f8",
+   "cave": "0x08340652",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "standing",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x082d4a34",
+   "cave": "0x83782fc",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l7/verify-082d4a34.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l7",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082d4cc8",
+   "cave": "0x8373bb0",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-082d4cc8.json",
+   "recipe": "NY rs=o3 c=o3",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082d4d18",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082d4e24",
+   "cave": "0x08326722",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082d52e8",
+   "cave": "0x8377b60",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-082d52e8.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082d5528",
+   "cave": "0x08326a3a",
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-082d5528.json",
+   "recipe": "NY recipe (rs=json c=o2)",
+   "route": "in-segment-relocated",
+   "set": "p1e",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x082d5760",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082d591c",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082d5f30",
+   "cave": "0x8376750",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l6/verify-082d5f30.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082d890c",
+   "cave": "0x83775bc",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-082d890c.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082d901c",
+   "cave": null,
+   "evidence": "RESULTS-OZ-P2B.md FIXED (IDENTICAL); no relocated-gate cave on file",
+   "recipe": null,
+   "route": "validated-no-cave",
+   "set": "p2ab-nocave",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082dc472",
+   "cave": "0x83777a0",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-082dc472.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082dc4ec",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082dd6a0",
+   "cave": "0x8371b84",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-082dd6a0.json",
+   "recipe": "NY rs=o3 c=o3",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082ddb98",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082dde84",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082ddf38",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082de130",
+   "cave": "0x08340ab2",
+   "evidence": "RESULTS-OZ-P1AB-gates.md + decomp/cwork/oz/p1ab/account-082de130.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "in-segment-relocated",
+   "set": "p1ab",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082de19c",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082de568",
+   "cave": "0x83767e0",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l6/verify-082de568.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082de898",
+   "also_cleared_by": [
+    {
+     "cave": "0x8373098",
+     "route": "extended",
+     "set": "p1l5b"
+    }
+   ],
+   "cave": "0x8373098",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-082de898.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082deafc",
+   "cave": null,
+   "evidence": "RESULTS-OZ-P2B.md FIXED (IDENTICAL); no relocated-gate cave on file",
+   "recipe": null,
+   "route": "validated-no-cave",
+   "set": "p2ab-nocave",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082dec90",
+   "cave": null,
+   "evidence": "RESULTS-OZ-P2B.md FIXED (IDENTICAL); no relocated-gate cave on file",
+   "recipe": null,
+   "route": "validated-no-cave",
+   "set": "p2ab-nocave",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082e28c4",
+   "cave": "0x8377cbc",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-082e28c4.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082e4570",
+   "cave": "0x8374ad0",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-082e4570.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082e5cb0",
+   "cave": "0x8371458",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-082e5cb0.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082e5e74",
+   "cave": "0x8376320",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-082e5e74.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082e6840",
+   "cave": "0x8378a34",
+   "evidence": "RESULTS-OZ-P1J7.md + decomp/cwork/oz/p1j7/account-082e6840.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j7",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082e8370",
+   "cave": "0x8374884",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-082e8370.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082e8c66",
+   "cave": "0x08327c4a",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x082eb4f2",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "standing",
+    "rs": "standing"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082ec2de",
+   "cave": "0x8375c60",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-082ec2de.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082edba0",
+   "cave": "0x8374480",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-082edba0.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082edcaa",
+   "cave": "0x8376018",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-082edcaa.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082ee9f8",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082f3108",
+   "cave": "0x8378c38",
+   "evidence": "RESULTS-OZ-P3INCB.md + decomp/cwork/oz/p3incb/account-082f3108.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p3incb",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082f7d78",
+   "cave": "0x836e804",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-082f7d78.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082f7db4",
+   "cave": "0x837563c",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-082f7db4.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082f7fec",
+   "cave": "0x836f078",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-082f7fec.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082fbd28",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x082fcedc",
+   "cave": "0x8374fec",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-082fcedc.json",
+   "recipe": "NY rs=o3 c=o3",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x082fd580",
+   "cave": "0x836ce80",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-082fd580.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08303694",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x08306348",
+   "cave": "0x836ea48",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-08306348.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08308ad0",
+   "cave": "0x83795c8",
+   "evidence": "RESULTS-OZ-P3INCB.md + decomp/cwork/oz/p3incb/account-08308ad0.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p3incb",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08309870",
+   "cave": null,
+   "evidence": "RESULTS-OZ-P2B.md FIXED (IDENTICAL); no relocated-gate cave on file",
+   "recipe": null,
+   "route": "validated-no-cave",
+   "set": "p2ab-nocave",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08339684",
+   "cave": "0x8378850",
+   "evidence": "RESULTS-OZ-P1J7.md + decomp/cwork/oz/p1j7/account-08339684.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j7",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0833a06c",
+   "cave": "0x836e3bc",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0833a06c.json",
+   "recipe": "NY rs=o3 c=o3",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0833b188",
+   "cave": null,
+   "evidence": "RESULTS-OZ-P2B.md FIXED (IDENTICAL); no relocated-gate cave on file",
+   "recipe": null,
+   "route": "validated-no-cave",
+   "set": "p2ab-nocave",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0833bed8",
+   "cave": "0x8369cb8",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-0833bed8.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0833cab0",
+   "cave": "0x8376bf0",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-0833cab0.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0833cfc4",
+   "cave": "0x836f218",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-0833cfc4.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0833d9ee",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "o3"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0833e464",
+   "cave": "0x8378764",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l8/verify-0833e464.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l8",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0833f324",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0833fa28",
+   "cave": "0x837974c",
+   "evidence": "RESULTS-OZ-P3INCB.md + decomp/cwork/oz/p3incb/account-0833fa28.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p3incb",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x083439e0",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x083445d8",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0834460e",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x08346874",
+   "cave": "0x83685a8",
+   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08346874.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08346da8",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x08346e0c",
+   "cave": "0x8377ae4",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-08346e0c.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x083484c0",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0834a2cc",
+   "cave": "0x08327c8c",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x0834ab7c",
+   "cave": "0x836db00",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0834ab7c.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0834ae68",
+   "cave": "0x836e4b4",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0834ae68.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0834b6d0",
+   "cave": "0x08326596",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x083536a4",
+   "cave": "0x836bedc",
+   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-083536a4.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j2",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08355214",
+   "cave": "0x8377460",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-08355214.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08355554",
+   "cave": "0x83756c4",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-08355554.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x083555cc",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x08357fac",
+   "cave": "0x837953c",
+   "evidence": "RESULTS-OZ-P3INCB.md + decomp/cwork/oz/p3incb/account-08357fac.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p3incb",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08358b58",
+   "cave": "0x8378428",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-08358b58.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08359d14",
+   "cave": "0x83781d4",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-08359d14.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0835b94c",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "standing",
+    "rs": "standing"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0835b994",
+   "cave": "0x8374e44",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-0835b994.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0835be7c",
+   "cave": "0x0832665c",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0835c4fc",
+   "cave": "0x8377560",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-0835c4fc.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0835e2b0",
+   "cave": "0x83764a4",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l6/verify-0835e2b0.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0835e978",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0835ea44",
+   "cave": "0x83787ec",
+   "evidence": "RESULTS-OZ-P1J7.md + decomp/cwork/oz/p1j7/account-0835ea44.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j7",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0835ead4",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0835f558",
+   "cave": "0x8377e98",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-0835f558.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08360c94",
+   "cave": "0x836ee40",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-08360c94.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x083610fc",
+   "cave": "0x836f71c",
+   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-083610fc.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j3",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08361334",
+   "cave": "0x837273c",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-08361334.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0836173c",
+   "cave": "0x8373e3c",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l5a/verify-0836173c.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l5a",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08361ab4",
+   "cave": "0x83732c8",
+   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-08361ab4.json",
+   "recipe": "NY rs=o3 c=o2",
+   "route": "extended",
+   "set": "p1j4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0836248c",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "standing",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0836258c",
+   "cave": "0x8377018",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-0836258c.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08362708",
+   "cave": "0x8376b6c",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-08362708.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08363000",
+   "cave": "0x8375dc4",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-08363000.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x0836341c",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x083635d8",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x0836382c",
+   "cave": "0x8376878",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-0836382c.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x083638dc",
+   "cave": "0x8375af0",
+   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-083638dc.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j5",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x083639ac",
+   "cave": "0x8371160",
+   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l4/verify-083639ac.json",
+   "recipe": "see verify file",
+   "route": "extended",
+   "set": "p1l4",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08364062",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "o3"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x083644d0",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x08364e20",
+   "cave": "0x08326252",
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-segment-relocated",
+   "set": "jv4-v7",
+   "v8_segment": "placed-relocated"
+  },
+  {
+   "address": "0x083652c8",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "o3"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08365380",
+   "cave": "0x8378170",
+   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-08365380.json",
+   "recipe": "NY rs=json c=o2",
+   "route": "extended",
+   "set": "p1j6",
+   "v8_segment": "not-in-this-segment"
+  },
+  {
+   "address": "0x08365c28",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  },
+  {
+   "address": "0x08365cf4",
+   "cave": null,
+   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
+   "recipe": {
+    "c": "o2",
+    "rs": "json"
+   },
+   "route": "in-span",
+   "set": "jv4-v7",
+   "v8_segment": "placed-in-span"
+  }
+ ],
+ "worklist_states": {
+  "0x081ca518": "validated",
+  "0x081ca76c": "validated",
+  "0x081ca9c8": "validated",
+  "0x081ca9d8": "validated",
+  "0x081ca9e8": "validated",
+  "0x081ca9fc": "validated",
+  "0x081caa10": "validated",
+  "0x081caa24": "validated",
+  "0x081caa38": "validated",
+  "0x081cae68": "validated",
+  "0x081cb170": "validated",
+  "0x081cb500": "validated",
+  "0x081cbe10": "validated",
+  "0x081cbec0": "validated",
+  "0x081cbee4": "validated",
+  "0x081cbf6c": "validated-with-residue",
+  "0x081cc058": "validated",
+  "0x081cc06c": "validated",
+  "0x081cc0c6": "validated",
+  "0x081cc1a4": "validated",
+  "0x081cc1d4": "validated",
+  "0x081cc1e6": "validated",
+  "0x081cc200": "validated",
+  "0x081cc21c": "validated",
+  "0x081cc254": "validated",
+  "0x081cc2ac": "failed-not-fixed",
+  "0x081cc354": "validated",
+  "0x081cc444": "validated",
+  "0x081cc46c": "validated",
+  "0x081cc4c0": "validated",
+  "0x081cc4e8": "validated",
+  "0x081cc5f4": "validated",
+  "0x081cc65c": "validated",
+  "0x081cc7f0": "validated",
+  "0x081cc874": "validated",
+  "0x081cc95c": "validated",
+  "0x081cc984": "validated",
+  "0x081cc9ac": "validated",
+  "0x081cc9d4": "validated",
+  "0x081ccab8": "validated",
+  "0x081ccc78": "validated",
+  "0x081ccce0": "validated",
+  "0x081cccfc": "validated",
+  "0x081ccd18": "validated",
+  "0x081ccd40": "validated",
+  "0x081ccd6c": "validated",
+  "0x081ccd94": "validated",
+  "0x081ccdbc": "validated",
+  "0x081cce6c": "validated",
+  "0x081ccf70": "validated",
+  "0x081cd0ec": "validated",
+  "0x081cd35c": "validated",
+  "0x081cd36a": "validated",
+  "0x081cd370": "validated",
+  "0x081cd37e": "validated",
+  "0x081cd3e4": "validated",
+  "0x081cd444": "validated",
+  "0x081cd7ec": "validated",
+  "0x081cd7f0": "validated",
+  "0x081cd8ac": "validated",
+  "0x081cd8ec": "validated",
+  "0x081ce384": "validated",
+  "0x081ce3d0": "validated",
+  "0x081ce434": "validated",
+  "0x081ce4a0": "validated",
+  "0x081ce4c4": "validated",
+  "0x081ce4d0": "validated",
+  "0x081ce4e4": "validated",
+  "0x081ce4f4": "validated",
+  "0x081ce50c": "validated",
+  "0x081ce548": "validated",
+  "0x081ce5cc": "validated",
+  "0x081ce5e4": "validated",
+  "0x081ce5f4": "validated",
+  "0x081ce640": "validated",
+  "0x081ce838": "validated",
+  "0x081ce868": "validated",
+  "0x081ce8a0": "validated",
+  "0x081ce970": "validated",
+  "0x081ce9c4": "validated",
+  "0x081cea18": "validated",
+  "0x081cea64": "validated",
+  "0x081cea98": "validated",
+  "0x081ceb68": "validated",
+  "0x081cebb4": "validated",
+  "0x081ceca8": "validated",
+  "0x081cedb0": "validated",
+  "0x081cee40": "validated",
+  "0x081cee80": "validated",
+  "0x081cef04": "validated",
+  "0x081cef2c": "validated",
+  "0x081cf04c": "validated",
+  "0x081cffcc": "validated",
+  "0x081d0004": "validated",
+  "0x081d003c": "validated",
+  "0x081d00fc": "validated",
+  "0x081d0134": "validated",
+  "0x081d014c": "failed-not-fixed",
+  "0x081d053c": "validated",
+  "0x081d1138": "validated",
+  "0x081d11ec": "validated",
+  "0x081d26bc": "validated",
+  "0x081d4440": "validated",
+  "0x081d4768": "validated",
+  "0x081d5808": "validated",
+  "0x081d5cf0": "validated",
+  "0x081d6a90": "validated",
+  "0x081d6d98": "validated",
+  "0x081d7460": "validated",
+  "0x081d7d6e": "validated",
+  "0x081d895c": "validated",
+  "0x081d8d58": "validated",
+  "0x081d9e5c": "failed-not-fixed",
+  "0x081dab64": "validated",
+  "0x081dbc1c": "validated",
+  "0x081dbf6c": "validated",
+  "0x081dc1c0": "validated",
+  "0x081dc5ec": "validated",
+  "0x081dd528": "validated",
+  "0x081dd85c": "validated",
+  "0x081de474": "validated",
+  "0x081dec34": "failed-not-fixed",
+  "0x081dece0": "validated",
+  "0x081df6e0": "failed-not-fixed",
+  "0x081e4da8": "validated-with-residue",
+  "0x081e4fc8": "validated",
+  "0x081e5378": "validated",
+  "0x081e5678": "validated",
+  "0x081e6128": "fix-written-leg-owed",
+  "0x081e61a8": "validated-with-residue",
+  "0x081e6378": "validated",
+  "0x081e672c": "no-verdict",
+  "0x081e7abc": "validated",
+  "0x081e7d04": "validated",
+  "0x081e95cc": "validated",
+  "0x081e9ff8": "validated",
+  "0x081eaea8": "validated",
+  "0x081eb1b8": "validated",
+  "0x081ec024": "validated",
+  "0x081ec070": "validated",
+  "0x081ed7f0": "validated",
+  "0x081efe60": "validated",
+  "0x081f061c": "validated",
+  "0x081f0b4c": "validated",
+  "0x081f3aa4": "validated",
+  "0x081f41bc": "validated",
+  "0x081f46e4": "validated",
+  "0x081f470c": "validated",
+  "0x081f4838": "validated",
+  "0x081f67d4": "validated",
+  "0x081f7560": "validated",
+  "0x081f8d70": "validated",
+  "0x081f9894": "validated",
+  "0x081faf6c": "validated",
+  "0x081fb3b6": "validated",
+  "0x081fb48a": "validated",
+  "0x081fc234": "validated",
+  "0x081fcf2c": "validated",
+  "0x081fd3f4": "validated",
+  "0x081fdbc8": "validated",
+  "0x081fea6c": "validated",
+  "0x081ff6d4": "validated",
+  "0x082006a4": "validated",
+  "0x08201074": "validated",
+  "0x08202eb8": "validated",
+  "0x082030dc": "validated",
+  "0x082045e0": "validated",
+  "0x08204fc4": "validated",
+  "0x082075e8": "validated",
+  "0x082096c0": "validated",
+  "0x08209fbc": "validated",
+  "0x0820c2ec": "validated",
+  "0x0820c358": "validated",
+  "0x0820c6c8": "validated",
+  "0x0820e358": "validated",
+  "0x0820e3c4": "validated",
+  "0x0820e544": "validated",
+  "0x0820f2dc": "validated",
+  "0x0820fc80": "validated-with-residue",
+  "0x08210a60": "validated",
+  "0x08210f54": "validated",
+  "0x082110e0": "validated",
+  "0x082114b8": "validated",
+  "0x082115cc": "validated",
+  "0x082128a4": "validated",
+  "0x08212e28": "validated",
+  "0x082131d4": "validated-with-residue",
+  "0x08214188": "validated",
+  "0x0821480c": "validated",
+  "0x082155ec": "validated",
+  "0x082156e4": "validated",
+  "0x08218d80": "validated",
+  "0x08218f68": "validated",
+  "0x0821ab20": "validated",
+  "0x0821abdc": "validated",
+  "0x0821c274": "validated",
+  "0x0821c3a8": "validated",
+  "0x0821e90c": "validated",
+  "0x0821fd24": "validated",
+  "0x082201ac": "validated",
+  "0x082207cc": "validated",
+  "0x08220810": "validated",
+  "0x082221b4": "validated",
+  "0x08222f38": "validated",
+  "0x08225fa0": "validated",
+  "0x08226340": "validated",
+  "0x082263f0": "validated",
+  "0x08226c14": "failed-not-fixed",
+  "0x08228ea0": "validated",
+  "0x08228f20": "validated",
+  "0x08228f34": "validated",
+  "0x0822a578": "validated",
+  "0x0822ba44": "validated",
+  "0x0822d1fc": "validated",
+  "0x0822f010": "validated",
+  "0x08230c26": "validated",
+  "0x08233944": "validated",
+  "0x082350c4": "validated",
+  "0x08236162": "validated",
+  "0x082369f8": "validated",
+  "0x08236a6c": "validated",
+  "0x08236f38": "validated",
+  "0x08236fe4": "validated",
+  "0x08237e78": "validated",
+  "0x08237ea0": "validated",
+  "0x08238dbc": "validated",
+  "0x0823920c": "validated",
+  "0x08239dc0": "validated",
+  "0x0823ba54": "validated",
+  "0x0823c6e2": "validated",
+  "0x0823ca1c": "failed-not-fixed",
+  "0x0823cb08": "validated",
+  "0x0823cce8": "failed-not-fixed",
+  "0x0823d220": "validated",
+  "0x0823d668": "validated",
+  "0x0823e438": "validated",
+  "0x0823ed18": "validated",
+  "0x0823ee18": "validated",
+  "0x0823ff24": "validated",
+  "0x08240b68": "validated",
+  "0x08240c60": "validated",
+  "0x082433ca": "validated",
+  "0x082434b8": "validated",
+  "0x08245044": "validated",
+  "0x0824511c": "validated",
+  "0x082454dc": "validated",
+  "0x08245a30": "validated",
+  "0x08245aa4": "validated",
+  "0x08245b18": "validated",
+  "0x08246fb4": "validated",
+  "0x082476bc": "validated",
+  "0x08248f90": "validated",
+  "0x08249c34": "validated",
+  "0x08251160": "validated",
+  "0x08251c2c": "validated",
+  "0x0825319c": "validated",
+  "0x08254a44": "validated",
+  "0x08254a7c": "validated",
+  "0x08255668": "validated",
+  "0x08255fd8": "validated",
+  "0x08256e44": "validated",
+  "0x08257594": "validated",
+  "0x08257b20": "validated",
+  "0x08258c10": "validated",
+  "0x08258c5c": "validated",
+  "0x0825a02c": "validated",
+  "0x0825a0fc": "validated",
+  "0x0825a4d0": "validated",
+  "0x0825c210": "validated",
+  "0x0825d288": "validated",
+  "0x0825d514": "failed-not-fixed",
+  "0x0825e0ec": "validated-with-residue",
+  "0x0825e8fc": "validated",
+  "0x0825ef5c": "validated",
+  "0x0825f67c": "validated",
+  "0x0825fa00": "validated",
+  "0x082603a0": "validated",
+  "0x082609b8": "validated",
+  "0x08262d04": "validated",
+  "0x08263814": "validated",
+  "0x08264bd4": "validated",
+  "0x08264e64": "validated",
+  "0x08265370": "validated",
+  "0x0826537c": "validated",
+  "0x08265674": "validated",
+  "0x08265d38": "validated",
+  "0x08266534": "validated",
+  "0x08266a08": "validated",
+  "0x08267e78": "validated",
+  "0x0826c8e8": "validated",
+  "0x0826eba0": "validated",
+  "0x0826ef6c": "validated",
+  "0x0826f5b0": "validated",
+  "0x082704d0": "validated",
+  "0x08270758": "validated",
+  "0x08271cdc": "validated",
+  "0x08274d3c": "validated",
+  "0x08275d20": "validated",
+  "0x082777dc": "validated",
+  "0x08277cc4": "validated",
+  "0x0827923c": "validated",
+  "0x08279960": "validated",
+  "0x0827ab5c": "validated",
+  "0x0827abbc": "validated",
+  "0x0827acc0": "validated",
+  "0x0827b290": "validated",
+  "0x0827cbd8": "validated",
+  "0x0827d4c0": "validated",
+  "0x0827eeb0": "validated-with-residue",
+  "0x082827a8": "failed-not-fixed",
+  "0x08283940": "validated",
+  "0x082840a4": "validated",
+  "0x082864c4": "validated",
+  "0x082867b0": "validated",
+  "0x082883bc": "validated",
+  "0x08288a30": "validated",
+  "0x08288e00": "validated",
+  "0x08288ee0": "validated",
+  "0x08288f1c": "validated-with-residue",
+  "0x0828b0ec": "validated-with-residue",
+  "0x0828b230": "validated",
+  "0x0828b590": "validated",
+  "0x0828b604": "validated",
+  "0x0828bc5c": "validated",
+  "0x0828be3c": "validated",
+  "0x0828bf00": "validated",
+  "0x0828d694": "validated",
+  "0x0828d6b4": "validated",
+  "0x0828d720": "validated",
+  "0x0828d860": "validated",
+  "0x0828dad4": "validated",
+  "0x0828dbe8": "validated",
+  "0x0828dc48": "validated",
+  "0x0828e2a0": "validated",
+  "0x0828e328": "validated",
+  "0x0828e358": "validated",
+  "0x0828e364": "validated",
+  "0x0828e3a0": "validated",
+  "0x0828e3dc": "validated",
+  "0x0828e428": "validated",
+  "0x0828e460": "validated",
+  "0x0828e4c8": "validated",
+  "0x0828f154": "validated",
+  "0x0828f1a8": "validated-with-residue",
+  "0x0828f208": "validated",
+  "0x0828f258": "validated",
+  "0x0828f28c": "validated",
+  "0x0828f584": "validated",
+  "0x0828f5bc": "validated",
+  "0x0828f63c": "validated",
+  "0x0828f65c": "validated",
+  "0x0828f67c": "validated",
+  "0x0828f704": "validated",
+  "0x08290f52": "validated",
+  "0x082925a4": "validated",
+  "0x08294340": "fix-written-leg-owed",
+  "0x08294a64": "validated",
+  "0x08294bc0": "validated",
+  "0x082954dc": "validated",
+  "0x082969e8": "validated",
+  "0x08296b54": "validated",
+  "0x08297efc": "validated",
+  "0x08299468": "validated",
+  "0x0829afd0": "validated-with-residue",
+  "0x0829bda2": "validated",
+  "0x0829cbf8": "validated",
+  "0x0829cc48": "validated",
+  "0x0829d42c": "validated",
+  "0x0829ed10": "validated",
+  "0x0829f4e8": "validated",
+  "0x0829f638": "validated",
+  "0x0829fe1c": "validated",
+  "0x082a026c": "validated",
+  "0x082a0c48": "validated",
+  "0x082a0d20": "validated",
+  "0x082a0fe0": "validated",
+  "0x082a1484": "validated",
+  "0x082a2698": "validated",
+  "0x082a5498": "validated",
+  "0x082a5ab0": "validated",
+  "0x082a5d48": "validated",
+  "0x082a6a00": "validated",
+  "0x082a6a94": "validated",
+  "0x082a6ea4": "validated",
+  "0x082a8278": "validated",
+  "0x082a9d28": "validated",
+  "0x082aeb40": "fix-written-leg-owed",
+  "0x082afc58": "validated",
+  "0x082afe70": "validated",
+  "0x082b08f8": "validated",
+  "0x082b0c40": "validated",
+  "0x082b109c": "validated-with-residue",
+  "0x082b2024": "validated",
+  "0x082b30e2": "validated",
+  "0x082b54c4": "validated",
+  "0x082b8adc": "validated",
+  "0x082b99c8": "validated",
+  "0x082ba988": "validated",
+  "0x082bb9d0": "validated",
+  "0x082bd16c": "validated",
+  "0x082c0948": "validated",
+  "0x082c2154": "validated-with-residue",
+  "0x082c3820": "validated",
+  "0x082c7ce8": "validated",
+  "0x082c84b0": "validated",
+  "0x082cac18": "validated",
+  "0x082cacec": "validated-with-residue",
+  "0x082cd3b8": "validated",
+  "0x082ce82c": "validated",
+  "0x082cf578": "validated",
+  "0x082d09dc": "validated",
+  "0x082d0d90": "validated",
+  "0x082d1942": "validated",
+  "0x082d1e44": "validated",
+  "0x082d2250": "validated",
+  "0x082d2da8": "validated",
+  "0x082d4a34": "validated",
+  "0x082d4b00": "failed-not-fixed",
+  "0x082d4cc8": "validated",
+  "0x082d52e8": "validated",
+  "0x082d5528": "validated",
+  "0x082d5550": "validated",
+  "0x082d5f30": "validated",
+  "0x082d890c": "validated",
+  "0x082d901c": "failed-not-fixed",
+  "0x082dc472": "validated",
+  "0x082dd6a0": "validated-with-residue",
+  "0x082de130": "validated",
+  "0x082de568": "validated",
+  "0x082de898": "validated",
+  "0x082deafc": "failed-not-fixed",
+  "0x082dec90": "failed-not-fixed",
+  "0x082e28c4": "validated",
+  "0x082e4570": "validated",
+  "0x082e5cb0": "validated",
+  "0x082e5e74": "validated",
+  "0x082e6690": "validated",
+  "0x082e6840": "validated",
+  "0x082e8370": "validated",
+  "0x082eb60e": "validated",
+  "0x082ec204": "validated",
+  "0x082ec2de": "validated",
+  "0x082edba0": "validated",
+  "0x082edcaa": "validated",
+  "0x082f3108": "validated",
+  "0x082f7d78": "validated",
+  "0x082f7db4": "validated",
+  "0x082f7fec": "validated",
+  "0x082fcbe4": "validated-with-residue",
+  "0x082fcedc": "validated",
+  "0x082fd580": "validated",
+  "0x08306348": "validated",
+  "0x08308ad0": "validated-with-residue",
+  "0x08309870": "failed-not-fixed",
+  "0x08339684": "validated",
+  "0x0833a06c": "validated",
+  "0x0833b188": "failed-not-fixed",
+  "0x0833bed8": "validated",
+  "0x0833cab0": "validated",
+  "0x0833cfc4": "validated",
+  "0x0833e464": "validated",
+  "0x0833fa28": "validated-with-residue",
+  "0x0834615c": "validated",
+  "0x08346874": "validated",
+  "0x08346e0c": "validated",
+  "0x0834ab7c": "validated",
+  "0x0834ae68": "validated-with-residue",
+  "0x08353534": "validated",
+  "0x083536a4": "validated",
+  "0x08355214": "validated",
+  "0x08355554": "validated",
+  "0x08357fac": "validated-with-residue",
+  "0x0835833c": "validated",
+  "0x08358b58": "validated",
+  "0x08359d14": "validated",
+  "0x0835b994": "validated",
+  "0x0835c4fc": "validated",
+  "0x0835e2b0": "validated",
+  "0x0835ea44": "validated",
+  "0x0835f558": "validated",
+  "0x08360c94": "validated",
+  "0x083610fc": "validated",
+  "0x08361334": "validated",
+  "0x083616c0": "validated-with-residue",
+  "0x0836173c": "validated-with-residue",
+  "0x08361ab4": "validated",
+  "0x08361c0c": "failed-not-fixed",
+  "0x08361df4": "validated",
+  "0x0836258c": "validated",
+  "0x08362708": "validated",
+  "0x08363000": "validated",
+  "0x0836382c": "validated",
+  "0x083638dc": "validated",
+  "0x083639ac": "validated",
+  "0x08365380": "validated"
+ }
+}

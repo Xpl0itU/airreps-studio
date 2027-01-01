@@ -1,0 +1,1145 @@
+{
+ "artefact": "B",
+ "package": "V310.1.865.10.CUSTOM.v7 extended variant",
+ "placed_total": 171,
+ "in_span": [
+  {
+   "addr": "0x081cb184",
+   "route": "in-span standing-pinned (Phase 3c relocation leg, recipes-final pin)",
+   "rs_recipe": "standing",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x081cb26c",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "o3",
+   "c_recipe": "o3"
+  },
+  {
+   "addr": "0x081cc090",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x081cc23c",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x081cc358",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x081cc494",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x081cc568",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x081ccc48",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x081cd3d0",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x081ce3d8",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x081cee8c",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x081cf78c",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x081d1738",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x081d7228",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x081d7508",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x081e05d8",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "o3",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x081e3044",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x081e31bc",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "standing"
+  },
+  {
+   "addr": "0x081ed070",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x081f2210",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x081f2e9c",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "standing"
+  },
+  {
+   "addr": "0x081f7074",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o3"
+  },
+  {
+   "addr": "0x081f8a20",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "standing"
+  },
+  {
+   "addr": "0x08206cd0",
+   "route": "in-span standing-pinned (Phase 3c relocation leg, recipes-final pin)",
+   "rs_recipe": "standing",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082097c8",
+   "route": "in-span standing-pinned (Phase 3c relocation leg, recipes-final pin)",
+   "rs_recipe": "standing",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082111b0",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x08217578",
+   "route": "in-span standing-pinned (Phase 3c relocation leg, recipes-final pin)",
+   "rs_recipe": "standing",
+   "c_recipe": "o3"
+  },
+  {
+   "addr": "0x08218c38",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "standing"
+  },
+  {
+   "addr": "0x08219bf4",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x08220c20",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x08233574",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082383c8",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x08239030",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0823abf4",
+   "route": "in-span standing-pinned (Phase 3c relocation leg, recipes-final pin)",
+   "rs_recipe": "standing",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x08240a0c",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "standing"
+  },
+  {
+   "addr": "0x08245604",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "standing"
+  },
+  {
+   "addr": "0x08248088",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0824b16c",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "o3",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082511b4",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "o3",
+   "c_recipe": "standing"
+  },
+  {
+   "addr": "0x08251f08",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082551bc",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "standing"
+  },
+  {
+   "addr": "0x082596a4",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0825dc38",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x08262a68",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0826369c",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0826378c",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "standing"
+  },
+  {
+   "addr": "0x08270490",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0827902c",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0827de70",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082821ec",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "standing"
+  },
+  {
+   "addr": "0x0828662c",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "standing"
+  },
+  {
+   "addr": "0x0828b2fc",
+   "route": "in-span standing-pinned (Phase 3c relocation leg, recipes-final pin)",
+   "rs_recipe": "standing",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0828bc80",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0828ca60",
+   "route": "in-span standing-pinned (Phase 3c relocation leg, recipes-final pin)",
+   "rs_recipe": "standing",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0828d724",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0828d7dc",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0828d8c8",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0828e2e8",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0828e4fc",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0828f16c",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0828f2d0",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0828f5a4",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x08294d14",
+   "route": "in-span standing-pinned (Phase 3c relocation leg, recipes-final pin)",
+   "rs_recipe": "standing",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x08294ecc",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x08295d64",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082a32d0",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082abea4",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082abf16",
+   "route": "in-span standing-pinned (Phase 3c relocation leg, recipes-final pin)",
+   "rs_recipe": "standing",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082abfe4",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082ade88",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082adf1c",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082aeae2",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082b17f0",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082b2c50",
+   "route": "in-span standing-pinned (Phase 3c relocation leg, recipes-final pin)",
+   "rs_recipe": "standing",
+   "c_recipe": "o3"
+  },
+  {
+   "addr": "0x082b5b2c",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082b5eee",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082b8a94",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082b8f64",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "standing"
+  },
+  {
+   "addr": "0x082bba18",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082bef30",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082c2ca4",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082c5d40",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082d17e0",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082d4914",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "standing"
+  },
+  {
+   "addr": "0x082d4994",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "standing"
+  },
+  {
+   "addr": "0x082d4d18",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082d5760",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082d591c",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082dc4ec",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082ddb98",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082dde84",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082ddf38",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082de19c",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082eb4f2",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "standing",
+   "c_recipe": "standing"
+  },
+  {
+   "addr": "0x082ee9f8",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082fbd28",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x08303694",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0833d9ee",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "o3",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0833f324",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x083439e0",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x083445d8",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0834460e",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x08346da8",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x083484c0",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x083555cc",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0835b94c",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "standing",
+   "c_recipe": "standing"
+  },
+  {
+   "addr": "0x0835e978",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0835ead4",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0836248c",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "standing"
+  },
+  {
+   "addr": "0x0836341c",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x083635d8",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x08364062",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "o3",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x083644d0",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x083652c8",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "o3",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x08365c28",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x08365cf4",
+   "route": "in-span at adopted recipe (Phase 3b/3c joint build)",
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  }
+ ],
+ "relocated": [
+  {
+   "addr": "0x082abfb8",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08335c70",
+   "cave_span": 38,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082b8484",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08341e98",
+   "cave_span": 46,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082cc010",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x083276e0",
+   "cave_span": 46,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0821a27a",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08327b84",
+   "cave_span": 52,
+   "rs_recipe": "standing",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082b7c4c",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08327bc6",
+   "cave_span": 50,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082e8c66",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08327c4a",
+   "cave_span": 44,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0834a2cc",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08327c8c",
+   "cave_span": 44,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082124a4",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08328340",
+   "cave_span": 52,
+   "rs_recipe": "json",
+   "c_recipe": "o3"
+  },
+  {
+   "addr": "0x0821e0c0",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08327972",
+   "cave_span": 58,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0829b89c",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x083279b4",
+   "cave_span": 50,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082b4a98",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08327d50",
+   "cave_span": 58,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x081ecfe8",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08326512",
+   "cave_span": 60,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x08202fd0",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08326554",
+   "cave_span": 60,
+   "rs_recipe": "json",
+   "c_recipe": "o3"
+  },
+  {
+   "addr": "0x0834b6d0",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08326596",
+   "cave_span": 52,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0820ecd4",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08323df6",
+   "cave_span": 54,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x08240064",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08340a70",
+   "cave_span": 64,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x081ddc9c",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x0832641e",
+   "cave_span": 58,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0820ebcc",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08326462",
+   "cave_span": 66,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x08281f64",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08322c96",
+   "cave_span": 62,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082091d8",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08322d22",
+   "cave_span": 62,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0823f23c",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08325c78",
+   "cave_span": 68,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082a60ea",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08325cc0",
+   "cave_span": 62,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x081cd39c",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08325d08",
+   "cave_span": 70,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x081ceac8",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08325d52",
+   "cave_span": 72,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x08217338",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08325d9c",
+   "cave_span": 68,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x08243124",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08325de6",
+   "cave_span": 104,
+   "rs_recipe": "o3",
+   "c_recipe": "o3"
+  },
+  {
+   "addr": "0x082431ae",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08326208",
+   "cave_span": 74,
+   "rs_recipe": "standing",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x08364e20",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08326252",
+   "cave_span": 64,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x081f4618",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x0832629c",
+   "cave_span": 70,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x081fcb3c",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x083262e8",
+   "cave_span": 76,
+   "rs_recipe": "standing",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082a56b0",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08326334",
+   "cave_span": 70,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0824b828",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08366d04",
+   "cave_span": 70,
+   "rs_recipe": "json",
+   "c_recipe": "o3"
+  },
+  {
+   "addr": "0x082a7b70",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08366da4",
+   "cave_span": 74,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082d057c",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08366df4",
+   "cave_span": 70,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0829cfa8",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08366e44",
+   "cave_span": 78,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082a2608",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08366e96",
+   "cave_span": 72,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0821d744",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08366ee8",
+   "cave_span": 78,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x08244bec",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08366f3c",
+   "cave_span": 84,
+   "rs_recipe": "standing",
+   "c_recipe": "o3"
+  },
+  {
+   "addr": "0x081f05d4",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08366f90",
+   "cave_span": 80,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x08298d18",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08323f4a",
+   "cave_span": 84,
+   "rs_recipe": "json",
+   "c_recipe": "standing"
+  },
+  {
+   "addr": "0x0821283c",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x083240f4",
+   "cave_span": 76,
+   "rs_recipe": "json",
+   "c_recipe": "standing"
+  },
+  {
+   "addr": "0x082d49f8",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08340652",
+   "cave_span": 66,
+   "rs_recipe": "json",
+   "c_recipe": "standing"
+  },
+  {
+   "addr": "0x082b3e56",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08366c84",
+   "cave_span": 80,
+   "rs_recipe": "json",
+   "c_recipe": "standing"
+  },
+  {
+   "addr": "0x0825644c",
+   "route": "relocated rescue-44 (NXOA/NXOI caves)",
+   "cave": "0x08323b5c",
+   "cave_span": 102,
+   "rs_recipe": "json",
+   "c_recipe": "standing"
+  },
+  {
+   "addr": "0x081cf064",
+   "route": "relocated from guard-refused pool (Phase 3c)",
+   "cave": "0x08325b4e",
+   "cave_span": 40,
+   "rs_recipe": "standing",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x081e4fa0",
+   "route": "relocated from guard-refused pool (Phase 3c)",
+   "cave": "0x0832686c",
+   "cave_span": 50,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0825b18a",
+   "route": "relocated from guard-refused pool (Phase 3c)",
+   "cave": "0x0832669e",
+   "cave_span": 60,
+   "rs_recipe": "json",
+   "c_recipe": "standing"
+  },
+  {
+   "addr": "0x0825e02c",
+   "route": "relocated from guard-refused pool (Phase 3c)",
+   "cave": "0x083267a6",
+   "cave_span": 54,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082ac034",
+   "route": "relocated from guard-refused pool (Phase 3c)",
+   "cave": "0x083268ae",
+   "cave_span": 48,
+   "rs_recipe": "json",
+   "c_recipe": "standing"
+  },
+  {
+   "addr": "0x082b09b8",
+   "route": "relocated from guard-refused pool (Phase 3c)",
+   "cave": "0x08326764",
+   "cave_span": 56,
+   "rs_recipe": "json",
+   "c_recipe": "standing"
+  },
+  {
+   "addr": "0x082cab84",
+   "route": "relocated from guard-refused pool (Phase 3c)",
+   "cave": "0x0832682a",
+   "cave_span": 52,
+   "rs_recipe": "json",
+   "c_recipe": "standing"
+  },
+  {
+   "addr": "0x082d4e24",
+   "route": "relocated from guard-refused pool (Phase 3c)",
+   "cave": "0x08326722",
+   "cave_span": 60,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0835be7c",
+   "route": "relocated from guard-refused pool (Phase 3c)",
+   "cave": "0x0832665c",
+   "cave_span": 62,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x082a13e4",
+   "route": "relocated Tier-2 extended segment (Phase 5)",
+   "cave": "0x08367000",
+   "cave_span": 132,
+   "rs_recipe": "standing",
+   "c_recipe": "o2"
+  },
+  {
+   "addr": "0x0828be94",
+   "route": "relocated (Phase 3d twin-strip fix)",
+   "cave": "0x08340ab2",
+   "cave_span": 70,
+   "rs_recipe": "json",
+   "c_recipe": "o2"
+  }
+ ]
+}

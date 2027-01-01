@@ -127,6 +127,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import struct
 import subprocess
 import sys
@@ -713,9 +714,112 @@ def build_fp_module(model, tcfg, link_order, module_len, fpwork):
 # the IR pipeline's recorded rustc config (RESULTS-IR §1) and audited
 # before placement; nothing here runs unless --rust-ports is passed.
 RUSTC = str(Path.home() / ".cargo" / "bin" / "rustc")
+CARGO = str(Path.home() / ".cargo" / "bin" / "cargo")
 RUST_OPT_MAP = {"-Os": "s", "-O2": "2", "-O1": "1", "-O0": "0", "-Oz": "z"}
 # z only: LLVM's machine outliner emits OUTLINED_FUNCTION_* symbols the build audit refuses; inert where nothing was outlined (MT-C byte-identity proof, RESULTS-MT2).
 RUST_Z_NO_OUTLINER = ["-C", "llvm-args=-enable-machine-outliner=never"]
+
+# ---- Task JV4 per-record recipes (--jv4-recipes, default OFF) -------
+# recipes.json: {"0xADDR": {"rs": "json"|"o3"|"standing", ...}}.
+# Absent flag = JV4_RECIPES None = every record standing, byte-for-
+# byte the pre-JV4 build. "o3" replaces the record's standing
+# opt-level with 3. "json" is NY's custom-target route: the
+# committed target JSON (decomp/tools/jv4/jv4-eabi[hf].json,
+# "frame-pointer": "may-omit", otherwise the built-in thumbv7em
+# spec) with core/compiler_builtins from a -Z build-std sysroot
+# built once per build work dir (see _jv4_json_sysroot), invoked
+# exactly as NY's driver hook did: RUSTC_BOOTSTRAP=1, -Z
+# unstable-options, --extern core/compiler_builtins, -L dependency.
+JV4_RECIPES = None
+
+
+def _jv4_rs_recipe(addr):
+    if not JV4_RECIPES:
+        return "standing"
+    row = JV4_RECIPES.get(f"{addr:#010x}") or {}
+    return row.get("rs") or "standing"
+
+
+def _jv4_json_sysroot(work, kind):
+    """Build-std sysroot for one target kind ("jv4-eabi" /
+    "jv4-eabihf") under the build work dir; core compiles once
+    per kind per work dir and is shared by every json record."""
+    import glob as _glob
+    root = work / "jv4-json-sysroot"
+    deps = root / f"{kind}-deps"
+    if _glob.glob(str(deps / "libcore-*.rlib")):
+        return root
+    root.mkdir(parents=True, exist_ok=True)
+    deps.mkdir(parents=True, exist_ok=True)
+    shutil.copy(HERE / "jv4" / f"{kind}.json", root / f"{kind}.json")
+    proj = root / "proj"
+    (proj / "src").mkdir(parents=True, exist_ok=True)
+    (proj / "Cargo.toml").write_text(
+        '[package]\nname = "nycore"\nversion = "0.1.0"\n'
+        'edition = "2021"\n\n[lib]\nname = "nycore"\n'
+        'path = "src/lib.rs"\n\n[profile.release]\n'
+        'opt-level = "s"\npanic = "abort"\ncodegen-units = 1\n'
+        'debug = false\nlto = false\noverflow-checks = false\n')
+    (proj / "src" / "lib.rs").write_text(
+        "#![no_std]\npub fn dummy(x: u32) -> u32 "
+        "{ x.wrapping_add(1) }\n")
+    env = dict(os.environ)
+    env["RUSTC_BOOTSTRAP"] = "1"
+    env["RUSTFLAGS"] = "-C target-cpu=cortex-m4"
+    r = subprocess.run(
+        [CARGO, "build", "--release", "-Z",
+         "build-std=core,compiler_builtins", "-Z",
+         "json-target-spec", "--target", str(root / f"{kind}.json"),
+         "--target-dir", str(proj / "target")],
+        capture_output=True, text=True, cwd=proj, env=env)
+    if r.returncode != 0:
+        raise SystemExit(
+            f"JV4 json sysroot build failed for {kind}: "
+            f"{(r.stderr or '')[-400:]}")
+    for crate in ("core", "compiler_builtins"):
+        hits = _glob.glob(str(
+            proj / "target" / kind / "release" / "build" / crate
+            / "*" / "out" / f"lib{crate}-*.rlib"))
+        if not hits:
+            raise SystemExit(
+                f"JV4 json sysroot: lib{crate} rlib missing "
+                f"for {kind}")
+        shutil.copy(hits[0], deps / Path(hits[0]).name)
+    return root
+
+
+def _jv4_env(addr):
+    """RUSTC_BOOTSTRAP=1 only for json-recipe compiles (the
+    -Z flags need it); None = inherit the ambient env exactly."""
+    if _jv4_rs_recipe(addr) == "json":
+        return dict(os.environ, RUSTC_BOOTSTRAP="1")
+    return None
+
+
+def _jv4_rs_cmd(cmd, addr, target, src_text, work):
+    """Apply the record's JV4 rs recipe to a standing rustc
+    command (which must not yet carry the source/-o tail).
+    standing = cmd untouched. o3 is applied by the caller via
+    the effective opt (see rust_port_entries). json rewrites
+    the target to the committed JSON + build-std externs, NY's
+    exact invocation shape."""
+    if _jv4_rs_recipe(addr) != "json":
+        return cmd
+    import glob as _glob
+    kind = ("jv4-eabihf" if re.search(r"\bf32\b|\bf64\b", src_text)
+            else "jv4-eabi")
+    root = _jv4_json_sysroot(work, kind)
+    deps = root / f"{kind}-deps"
+    core = _glob.glob(str(deps / "libcore-*.rlib"))
+    builtins = _glob.glob(str(deps / "libcompiler_builtins-*.rlib"))
+    if not core or not builtins:
+        raise SystemExit(f"JV4 json sysroot incomplete for {kind}")
+    cmd = [cmd[0], "-Z", "unstable-options"] + cmd[1:]
+    cmd[cmd.index("--target") + 1] = str(root / f"{kind}.json")
+    cmd += ["--extern", f"core={core[0]}",
+            "--extern", f"compiler_builtins={builtins[0]}",
+            "-L", f"dependency={deps}"]
+    return cmd
 
 
 # ---- contained-entry guard helpers (Task LW) ------------------------
@@ -969,13 +1073,19 @@ def truncate_proof(obj, entry, addr, G, work):
                      "in the compiled section"}
 
 
-def rust_port_entries(work, subset=None):
+def rust_port_entries(work, subset=None, allowlist=None):
     """(entries, placed, refused) for ledger Rust-sourced records.
 
     Task MS-D (additive, LO precedent): when subset is not None,
     only the named addresses are attempted; every other
     Rust-sourced record is refused BY NAME with the subset
     reason, before any compile. Default (None) is unchanged.
+
+    Task JV4 (additive): when allowlist is not None, the same
+    by-name refusal applies with the JV4 reason — the v7
+    generation places exactly its cleared in-span set, and a
+    record outside it is not attempted even if a guard would
+    admit it. Default (None) is unchanged.
 
     Audit, per candidate object: exactly one defined text symbol;
     every undefined symbol in an address-binding shape the segment
@@ -1003,6 +1113,26 @@ def rust_port_entries(work, subset=None):
                             "excluded by --rust-subset selection "
                             "(Task MS-D bisection)"})
             continue
+        if allowlist is not None and addr not in allowlist:
+            refused.append({"addr": key, "reason":
+                            "not in the Task JV4 cleared in-span "
+                            "set (--rust-allowlist): no validated "
+                            "in-span placement for this generation"})
+            continue
+        # Task JV3: boot-convicted placements are refused BY NAME
+        # here — no build guard catches them (their overshoot
+        # region holds no census entry), so the boot evidence is
+        # the refusal. The ledger row carries the standing
+        # placement refusal with the full record.
+        if addr == 0x081CBF6C:
+            refused.append({"addr": key, "reason":
+                            "standing placement refusal (Task JV3 "
+                            "boot conviction: audited span 80 B vs "
+                            "30 B census span overshoots into "
+                            "unguarded residue; placed set faults "
+                            "the boot at 4,736,827 instructions, "
+                            "singleton revert boots clean)"})
+            continue
         src = DECOMP / rel
         if not src.exists():
             refused.append({"addr": key,
@@ -1027,6 +1157,8 @@ def rust_port_entries(work, subset=None):
                   else "thumbv7em-none-eabi")
         cfg = cc.get("probe_semantic_build") or "gcc13@-Os"
         opt = RUST_OPT_MAP[cfg.split("@")[-1]] if "@" in cfg else "s"
+        if _jv4_rs_recipe(addr) == "o3":
+            opt = "3"
         obj = work / "obj" / (re.sub(r"[^A-Za-z0-9]+", "_", rel) + ".o")
         cmd = [RUSTC, "--edition", "2021", "--crate-type", "lib",
                "--emit", "obj", "--target", target,
@@ -1035,8 +1167,10 @@ def rust_port_entries(work, subset=None):
                "-C", "debuginfo=0", "-C", "target-cpu=cortex-m4"]
         if opt == "z":
             cmd += RUST_Z_NO_OUTLINER
+        cmd = _jv4_rs_cmd(cmd, addr, target, text, work)
         cmd += [str(src), "-o", str(obj)]
-        r = subprocess.run(cmd, capture_output=True, text=True)
+        r = subprocess.run(cmd, capture_output=True, text=True,
+                           env=_jv4_env(addr))
         if r.returncode != 0:
             refused.append({"addr": key, "reason": "rustc failed: " +
                             (r.stderr.strip().splitlines() or [""])[-1][:160]})
@@ -1111,6 +1245,174 @@ def rust_port_entries(work, subset=None):
     return entries, placed, refused
 
 
+def oa_rescue_entries(work, records):
+    """Task OA: compile entry-thunk rescue ports and lay them
+    out at their cave addresses. records: [{"entry", "cave",
+    "cave_len"}] (hex strings + int). Per record the audit is
+    rust_port_entries' own, widened by exactly the OA route's
+    one new allowance: allocated sections are the entry's
+    .text plus any .rodata* (constants have a flash home —
+    the cave; .bss/.data have none and still refuse). A
+    standing placement refusal (Task MS-F) refuses outright,
+    as on every route. Layout: .text at the cave, each
+    .rodata section immediately after at its own alignment;
+    the whole layout must fit cave_len. Returns (entries,
+    placed, refused): entries are promoted-set rows — the
+    text/rodata rows at the cave (cls source-rust) and a
+    4-byte thunk row at the stock entry (cls source-oa-thunk,
+    an assembler section holding a B.W to the port's entry
+    symbol, the MagicPairing hook precedent)."""
+    ledger = json.loads(P.LEDGER.read_text())
+    census = {f["address"]: f
+              for f in json.loads(P.CENSUS.read_text())["functions"]}
+    objdump = str(P.TC_BIN / "arm-none-eabi-objdump")
+    entries, placed, refused = [], [], []
+    for rec in records:
+        addr = int(rec["entry"], 16)
+        cave = int(rec["cave"], 16)
+        cave_len = int(rec["cave_len"])
+        key = f"{addr:#010x}"
+        row = ledger.get(key) or {}
+        if standing_placement_refusal(row):
+            refused.append({"addr": key, "reason":
+                            "standing placement refusal on the "
+                            "ledger row (Task MS-F)"})
+            continue
+        cc = row.get("c_conversion") or {}
+        rel = cc.get("source") or ""
+        if not rel.endswith(".rs"):
+            refused.append({"addr": key, "reason":
+                            "not a Rust-sourced record"})
+            continue
+        src = DECOMP / rel
+        if not src.exists():
+            refused.append({"addr": key,
+                            "reason": "source missing on disk"})
+            continue
+        if addr not in census:
+            refused.append({"addr": key, "reason": "not in census"})
+            continue
+        text_src = src.read_text(errors="ignore")
+        target = ("thumbv7em-none-eabihf"
+                  if re.search(r"\bf32\b|\bf64\b", text_src)
+                  else "thumbv7em-none-eabi")
+        cfg = cc.get("probe_semantic_build") or "gcc13@-Os"
+        opt = RUST_OPT_MAP[cfg.split("@")[-1]] if "@" in cfg else "s"
+        if _jv4_rs_recipe(addr) == "o3":
+            opt = "3"
+        obj = work / "obj" / (re.sub(r"[^A-Za-z0-9]+", "_", rel)
+                              + ".oa.o")
+        cmd = [RUSTC, "--edition", "2021", "--crate-type", "lib",
+               "--emit", "obj", "--target", target,
+               "-C", f"opt-level={opt}", "-C", "codegen-units=1",
+               "-C", "panic=abort", "-C", "overflow-checks=off",
+               "-C", "debuginfo=0", "-C", "target-cpu=cortex-m4"]
+        if opt == "z":
+            cmd += RUST_Z_NO_OUTLINER
+        cmd = _jv4_rs_cmd(cmd, addr, target, text_src, work)
+        cmd += [str(src), "-o", str(obj)]
+        r = subprocess.run(cmd, capture_output=True, text=True,
+                           env=_jv4_env(addr))
+        if r.returncode != 0:
+            refused.append({"addr": key, "reason": "rustc failed: " +
+                            (r.stderr.strip().splitlines()
+                             or [""])[-1][:160]})
+            continue
+        for line in run([objdump, "-h", str(obj)]).splitlines():
+            p = line.split()
+            if len(p) >= 3 and (p[1].startswith(".ARM.exidx")
+                                or p[1].startswith(".ARM.extab")):
+                run([P.OBJCOPY, f"--remove-section={p[1]}", str(obj)])
+        defined, undef = [], set()
+        for line in run([P.NM, str(obj)]).splitlines():
+            parts = line.split()
+            if len(parts) == 2 and parts[0] == "U":
+                undef.add(parts[1])
+            elif len(parts) == 3 and parts[1] in "Tt":
+                defined.append(parts[2])
+        if len(defined) != 1:
+            refused.append({"addr": key, "reason":
+                            f"{len(defined)} defined text symbols"})
+            continue
+        entry = defined[0]
+        run([P.OBJCOPY, "--set-section-alignment",
+             f".text.{entry}=2", str(obj)])
+        bad = sorted(s for s in undef
+                     if not re.fullmatch(r"(?:ext|fn)_[0-9a-f]{8}", s)
+                     and not re.fullmatch(r".*__[0-9a-f]{8}", s))
+        if bad:
+            refused.append({"addr": key, "reason":
+                            f"undefined not address bindings: {bad}"})
+            continue
+        text_size = None
+        rodata = []
+        extra = []
+        for line in run([objdump, "-h", str(obj)]).splitlines():
+            p = line.split()
+            if len(p) >= 7 and p[1].startswith("."):
+                try:
+                    size = int(p[2], 16)
+                    algn = int(p[6].split("**")[1])
+                except (ValueError, IndexError):
+                    continue
+                if not size:
+                    continue
+                if p[1] == f".text.{entry}":
+                    text_size = size
+                elif p[1].startswith(".rodata"):
+                    rodata.append((p[1], size, algn))
+                elif p[1] in (".comment", ".ARM.attributes",
+                              ".symtab", ".strtab", ".shstrtab") \
+                        or p[1].startswith((".debug", ".note")):
+                    continue
+                else:
+                    extra.append(p[1])
+        if extra:
+            refused.append({"addr": key, "reason":
+                            f"allocated sections besides "
+                            f".text.{entry}/.rodata: {extra}"})
+            continue
+        if text_size is None:
+            refused.append({"addr": key, "reason":
+                            f"no .text.{entry} section"})
+            continue
+        cur = cave
+        layout = [(f".text.{entry}", cur, text_size)]
+        cur += text_size
+        for name, size, algn in rodata:
+            cur = (cur + (1 << algn) - 1) & ~((1 << algn) - 1)
+            layout.append((name, cur, size))
+            cur += size
+        if cur - cave > cave_len:
+            refused.append({"addr": key, "reason":
+                            f"layout needs {cur - cave} B > cave "
+                            f"{cave_len} B at {cave:#x}"})
+            continue
+        for name, at, size in layout:
+            entries.append({
+                "addr": at, "span": size,
+                "census_span": census[addr]["size"]
+                if name == f".text.{entry}" else size,
+                "audited_span": size,
+                "file": rel, "section": name,
+                "cls": "source-rust", "rust": True,
+                "obj": str(obj), "entry": entry,
+                "oa_entry": addr})
+        sec = f".oa_thunk_{addr:08x}"
+        entries.append({
+            "addr": addr, "span": 4, "file": str(work / "oa_sites.S"),
+            "section": sec, "cls": "source-oa-thunk",
+            "sym": entry,
+            "asm": [f'    .section {sec}, "ax", %progbits',
+                    f"    b.w {entry}"]})
+        placed.append({"addr": key, "entry": entry, "source": rel,
+                       "config": cfg, "cave": hex(cave),
+                       "cave_span": cur - cave,
+                       "layout": [[n, hex(a), s]
+                                  for n, a, s in layout]})
+    return entries, placed, refused
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", choices=["865", "705", "605"], required=True)
@@ -1124,6 +1426,12 @@ def main():
                     help="Task MS-D: JSON file listing hex addresses; "
                          "with --rust-ports, attempt only these "
                          "Rust-sourced records (bisection subsets)")
+    ap.add_argument("--rust-allowlist", default=None,
+                    help="Task JV4: JSON file listing hex addresses; "
+                         "with --rust-ports, attempt only these "
+                         "Rust-sourced records and refuse every "
+                         "other by name (the generation's cleared "
+                         "in-span set)")
     ap.add_argument("--did-apple-vendor", action="store_true",
                     help="ultra150/custom only: place the DID legacy "
                          "vendor byte from "
@@ -1133,13 +1441,50 @@ def main():
                          "module in its ATCI carve slot and redirect "
                          "the carved handlers' table entries to "
                          "fp_atci_stub (Task JZ)")
+    ap.add_argument("--jv4-recipes", default=None,
+                    help="Task JV4 Phase 3a: JSON file of per-"
+                         "record recipes ({addr: {rs: json|o3|"
+                         "standing, c: ...}}); rust_port_entries "
+                         "and oa_rescue_entries compile each "
+                         "record at its rs recipe. Default OFF: "
+                         "absent = standing behaviour byte-for-"
+                         "byte. Never changes which records are "
+                         "attempted (allowlist/rescue govern).")
+    ap.add_argument("--oa-rescue", default=None,
+                    help="Task OA: JSON file of {entry, cave, "
+                         "cave_len} records to rescue by entry "
+                         "thunk: each port is compiled at natural "
+                         "size and placed at its cave, the stock "
+                         "entry's first 4 bytes become a B.W thunk "
+                         "to it, every other span byte stays stock. "
+                         "S865/custom only. Off by default; off "
+                         "must reproduce the standing segment "
+                         "byte-for-byte")
     args = ap.parse_args()
+    if args.jv4_recipes:
+        global JV4_RECIPES
+        JV4_RECIPES = json.loads(Path(args.jv4_recipes).read_text())
+    if args.oa_rescue and (args.model != "865"
+                           or args.baseline != "custom"):
+        raise SystemExit("--oa-rescue is S865/custom only (the "
+                         "cave inventory and eligibility census "
+                         "are S865 stock facts)")
     if args.rust_ports and (args.model != "865"
                             or args.baseline != "custom"):
         raise SystemExit("--rust-ports is S865/custom only: the stock "
                          "baseline's byte-identity verdict and Gate "
                          "2's envelope have no room for Rust-placed "
                          "diffs")
+    if args.rust_ports and os.environ.get("MP_RUST") is None:
+        # Task JV3: a --rust-ports build is the Rust-bearing
+        # generation, so the MagicPairing module is built from
+        # its Rust port too (Task NT's MP_RUST switch). Selected
+        # here, from the flag, rather than left to the ambient
+        # environment, so a pinned generation tree reproduces
+        # the shipped segment under --check with no ambient
+        # state. The C-module control is the same tree built
+        # without --rust-ports.
+        os.environ["MP_RUST"] = "1"
     if args.fast_pair and args.baseline != "custom":
         raise SystemExit("--fast-pair requires the custom baseline: "
                          "its confinement verdict is the stock-"
@@ -1212,15 +1557,36 @@ def main():
     # unchanged. A byte-PASS record that is also Rust-sourced (none
     # exists today — see the JC2 census) is built from its .rs.
     rust_report = None
+    rust_twins = {}
     if args.rust_ports:
         subset = None
         if args.rust_subset:
             subset = {int(a, 16) for a in
                       json.loads(Path(args.rust_subset).read_text())}
-        rentries, rplaced, rrefused = rust_port_entries(work, subset)
+        allowlist = None
+        if args.rust_allowlist:
+            allowlist = {int(a, 16) for a in
+                         json.loads(Path(args.rust_allowlist)
+                                    .read_text())}
+        rentries, rplaced, rrefused = rust_port_entries(
+            work, subset, allowlist)
         by_addr = {p["addr"]: p for p in promoted}
+        # Task JV3: remember the byte-PASS entry each Rust entry
+        # replaces. A replaced entry whose C form lives in a
+        # shared cluster source (the app/bt cluster .S files hold
+        # many functions in one compilation unit) leaves its twin
+        # section in the compiled cluster object — the unit stays
+        # in the link for its unported siblings — and the link
+        # then sees the symbol twice. The compile stage strips
+        # exactly the replaced sections from their objects
+        # (search "JV3 twin strip" below).
+        rust_twins = {}
         for e in rentries:
             if e["addr"] in by_addr:
+                old = by_addr[e["addr"]]
+                if not old.get("rust"):
+                    rust_twins[e["addr"]] = (old["file"],
+                                             old["section"])
                 by_addr[e["addr"]].update(
                     {k: e[k] for k in ("file", "section", "cls",
                                        "rust", "obj", "entry",
@@ -1619,6 +1985,62 @@ def main():
             "atci_redirect_sites": len(ftcfg["pointers"]),
         }
 
+    # OA entry-thunk rescue (opt-in --oa-rescue, Task OA): the
+    # rescued ports join the promoted set as cave placements +
+    # thunk sections, AFTER every standing placement guard has
+    # run (the guards govern in-place placement; the OA route's
+    # own eligibility — oa-eligibility.json, fail-closed in
+    # Phase 0 — plus the per-record audit in oa_rescue_entries
+    # govern this one). The overlap audit below still applies:
+    # a cave or thunk span colliding with a live span is
+    # dropped there and the post-audit check fails the build.
+    oa_report = None
+    oa_twins = {}
+    if args.oa_rescue:
+        records = json.loads(Path(args.oa_rescue).read_text())
+        oentries, oplaced, orefused = oa_rescue_entries(
+            work, records)
+        # Task JV4 Phase 3d: OA entries get the same twin-strip
+        # treatment as rust_port_entries (JV3 twin strip). A
+        # rescued record whose byte-PASS C form lives in a shared
+        # cluster source leaves its twin section in the compiled
+        # cluster object — the unit stays in the link for its
+        # unported siblings — and the link then sees the symbol
+        # twice (convicted on 0x0828be94, RESULTS-RELOCATION-JV4
+        # §3). Record the twin (file, section) of each placed OA
+        # entry exactly as rust_twins does for in-span entries:
+        # only where a byte-PASS promoted entry exists for the
+        # record's stock address.
+        if oplaced:
+            c_twins = {p["addr"]: (p["file"], p["section"])
+                       for p in promoted_865()[0]}
+            for pl in oplaced:
+                addr = int(pl["addr"], 16)
+                if addr in c_twins:
+                    oa_twins[addr] = c_twins[addr]
+            # Same supersede as the in-span route: the twin's
+            # promoted entry drops out (the OA thunk row below
+            # takes its place at the stock entry; the rest of
+            # its span falls to residue, byte-identical since
+            # the twin is byte-PASS). Only an exact (file,
+            # section) match drops — a live Rust entry at the
+            # same address is not the twin.
+            if oa_twins:
+                promoted = [p for p in promoted
+                            if not (p["addr"] in oa_twins
+                                    and not p.get("rust")
+                                    and (p["file"], p["section"])
+                                    == oa_twins[p["addr"]])]
+        site_lines = ["    .thumb", "    .syntax unified"]
+        for e in oentries:
+            if "asm" in e:
+                site_lines += e["asm"]
+        (work / "oa_sites.S").write_text(
+            "\n".join(site_lines) + "\n")
+        promoted += oentries
+        promoted.sort(key=lambda p: p["addr"])
+        oa_report = {"placed": oplaced, "refused": orefused}
+
     # Overlap audit: the leaf tranche contains overlapping alternate
     # entries (individually byte-verified, e.g. 0x082184F8 contains
     # 0x08218500). A whole-segment link places each byte once, so
@@ -1628,12 +2050,31 @@ def main():
     promoted.sort(key=lambda p: (p["addr"], -p["span"]))
     kept, contained = [], []
     covered_end = 0
+    coverer = None
     for p in promoted:
         if p["addr"] < covered_end:
+            # Task JV4 Phase 3d: an OA thunk whose stock entry
+            # lies inside a Rust entry's CENSUS span but outside
+            # its AUDITED span is not contained by it — the
+            # census span overstates the port's placed extent
+            # (Task JU's audited-span rule, as in guard A), and
+            # the container's bytes never reach the thunk.
+            # Dropping the thunk would lose the rescue silently
+            # (its section would orphan-place at link). Keep it;
+            # covered_end is the container's and stays as-is.
+            if p.get("cls") == "source-oa-thunk" \
+                    and coverer is not None \
+                    and coverer.get("rust") \
+                    and coverer["addr"] + (coverer.get(
+                        "audited_span") or coverer["span"]) \
+                    <= p["addr"]:
+                kept.append(p)
+                continue
             contained.append(p)
             continue
         kept.append(p)
         covered_end = p["addr"] + p["span"]
+        coverer = p
     promoted = kept
     spans = [(p["addr"], p["addr"] + p["span"]) for p in promoted]
     if spans and (spans[0][0] < APP_BASE
@@ -1642,12 +2083,42 @@ def main():
 
     # ---- compile promoted sources first (section-size audit) ---------
     sources = sorted({p["file"] for p in promoted if not p.get("rust")})
-    objects = [Path(p["obj"]) for p in promoted if p.get("rust")]
+    # dict.fromkeys dedupes preserving order: an OA record's
+    # text and rodata rows share one object file.
+    objects = list(dict.fromkeys(
+        Path(p["obj"]) for p in promoted if p.get("rust")))
+    # Task JV3 twin strip: sections of byte-PASS entries that a
+    # live Rust entry replaced, grouped by the C source file that
+    # still compiles them (shared cluster units). Stripping is
+    # byte-safe even if a later guard refuses the Rust entry:
+    # a byte-PASS form is byte-identical to stock, so the span
+    # then falls to residue with identical bytes.
+    twin_strip = {}
+    for p in promoted:
+        if p.get("rust") and p["addr"] in rust_twins:
+            tfile, tsec = rust_twins[p["addr"]]
+            twin_strip.setdefault(tfile, []).append(tsec)
+        # Task JV4 Phase 3d: same strip for OA rescue entries —
+        # the OA text row sits at its cave, so it keys on the
+        # row's oa_entry (the record's stock address), not its
+        # own address.
+        if p.get("rust") and p.get("oa_entry") in oa_twins \
+                and p["section"] == f".text.{p['entry']}":
+            tfile, tsec = oa_twins[p["oa_entry"]]
+            if tsec not in twin_strip.get(tfile, []):
+                twin_strip.setdefault(tfile, []).append(tsec)
     for rel in sources:
         src = (SRC / rel).resolve()
         obj = work / "obj" / (re.sub(r"[^A-Za-z0-9]+", "_", rel) + ".o")
         run([P.CC, *P.CPU_FLAGS, "-I", str(work), "-c", str(src),
              "-o", str(obj)])
+        if rel in twin_strip:
+            strip_cmd = [P.OBJCOPY]
+            for tsec in twin_strip[rel]:
+                strip_cmd += [f"--remove-section={tsec}",
+                              f"--strip-symbol={tsec[len('.text.'):]}"]
+            strip_cmd.append(str(obj))
+            run(strip_cmd)
         objects.append(obj)
     # Actual section sizes win over census spans where they differ
     # (scatter_copy: census 14 B, registered/section 16 B). A larger
@@ -1738,6 +2209,18 @@ def main():
             raise SystemExit(f"placed Fast Pair sections were "
                              f"dropped by the overlap audit: "
                              f"{fp_missing}")
+        if oa_report is not None:
+            oa_missing = [pl["addr"] for pl in oa_report["placed"]
+                          if not any(
+                              p.get("oa_entry") == int(pl["addr"], 16)
+                              or (p["section"] ==
+                                  f".oa_thunk_"
+                                  f"{int(pl['addr'], 16):08x}")
+                              for p in promoted)]
+            if oa_missing:
+                raise SystemExit(f"OA rescue sections were "
+                                 f"dropped by the overlap audit: "
+                                 f"{oa_missing}")
 
     # ---- residue chunks ----------------------------------------------
     chunks = []
@@ -1939,7 +2422,7 @@ def main():
             if cls in ("source-native", "module-c-source",
                        "source-hook", "source-pointer", "source-data",
                        "source-rust", "module-fp-source",
-                       "source-fp-pointer"):
+                       "source-fp-pointer", "source-oa-thunk"):
                 declared.append((p["addr"], p["addr"] + p["span"], cls))
         for c in carve_all:
             if any(c["addr"] == a and c["cls"] == cl
@@ -1947,6 +2430,18 @@ def main():
                 continue
             declared.append((c["addr"], c["addr"] + c["span"],
                              c["cls"]))
+        # Task JV4: the NR role-adoption fix deliberately diverges
+        # inside two promoted cluster sections (byte-form .S
+        # realisation, RESULTS-NR-JV4). Their spans are declared
+        # from the generation's own config so confinement accounts
+        # them as the deliberate divergence they are. Trees
+        # without the config file are unaffected.
+        nr_decl = DECOMP / "tools" / "jv4" / "nr-divergent-spans.json"
+        if args.model == "865" and nr_decl.exists():
+            for row in json.loads(nr_decl.read_text()):
+                a = int(row["addr"], 16)
+                declared.append((a, a + int(row["span"]),
+                                 "source-nr-divergent"))
         declared.sort()
         change_set = [{"addr": hex(a), "span": e - a, "class": cl}
                       for a, e, cl in declared]
@@ -2007,6 +2502,14 @@ def main():
     }
     if fp_report is not None:
         report["fast_pair_detail"] = fp_report
+    if oa_report is not None:
+        report["oa_rescue"] = oa_report
+    if JV4_RECIPES is not None:
+        from collections import Counter
+        report["jv4_recipes"] = {
+            "file": str(args.jv4_recipes),
+            "rs_counts": dict(Counter(
+                _jv4_rs_recipe(int(a, 16)) for a in JV4_RECIPES))}
     if rust_report is not None:
         live = {p["addr"] for p in promoted
                 if p.get("cls") == "source-rust"}

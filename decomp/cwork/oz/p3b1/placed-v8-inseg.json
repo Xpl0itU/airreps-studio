@@ -1,0 +1,780 @@
+{
+ "artefact": "v8-inseg (OZ P3-B1)",
+ "in_span": [
+  {
+   "addr": "0x081cb184"
+  },
+  {
+   "addr": "0x081cb26c"
+  },
+  {
+   "addr": "0x081cc090"
+  },
+  {
+   "addr": "0x081cc23c"
+  },
+  {
+   "addr": "0x081cc358"
+  },
+  {
+   "addr": "0x081cc494"
+  },
+  {
+   "addr": "0x081cc568"
+  },
+  {
+   "addr": "0x081ccc48"
+  },
+  {
+   "addr": "0x081cd3d0"
+  },
+  {
+   "addr": "0x081ce3d8"
+  },
+  {
+   "addr": "0x081cee8c"
+  },
+  {
+   "addr": "0x081cf064"
+  },
+  {
+   "addr": "0x081cf78c"
+  },
+  {
+   "addr": "0x081d1738"
+  },
+  {
+   "addr": "0x081d7228"
+  },
+  {
+   "addr": "0x081d7508"
+  },
+  {
+   "addr": "0x081e05d8"
+  },
+  {
+   "addr": "0x081e3044"
+  },
+  {
+   "addr": "0x081e31bc"
+  },
+  {
+   "addr": "0x081e4fa0"
+  },
+  {
+   "addr": "0x081ed070"
+  },
+  {
+   "addr": "0x081f2210"
+  },
+  {
+   "addr": "0x081f2e9c"
+  },
+  {
+   "addr": "0x081f7074"
+  },
+  {
+   "addr": "0x081f8a20"
+  },
+  {
+   "addr": "0x08206cd0"
+  },
+  {
+   "addr": "0x082097c8"
+  },
+  {
+   "addr": "0x082111b0"
+  },
+  {
+   "addr": "0x08217578"
+  },
+  {
+   "addr": "0x08218c38"
+  },
+  {
+   "addr": "0x08219bf4"
+  },
+  {
+   "addr": "0x08220c20"
+  },
+  {
+   "addr": "0x08233574"
+  },
+  {
+   "addr": "0x082383c8"
+  },
+  {
+   "addr": "0x08239030"
+  },
+  {
+   "addr": "0x0823abf4"
+  },
+  {
+   "addr": "0x08240a0c"
+  },
+  {
+   "addr": "0x08245604"
+  },
+  {
+   "addr": "0x08248088"
+  },
+  {
+   "addr": "0x0824b16c"
+  },
+  {
+   "addr": "0x082511b4"
+  },
+  {
+   "addr": "0x08251f08"
+  },
+  {
+   "addr": "0x082551bc"
+  },
+  {
+   "addr": "0x082596a4"
+  },
+  {
+   "addr": "0x0825b18a"
+  },
+  {
+   "addr": "0x0825dc38"
+  },
+  {
+   "addr": "0x0825e02c"
+  },
+  {
+   "addr": "0x08262a68"
+  },
+  {
+   "addr": "0x0826369c"
+  },
+  {
+   "addr": "0x0826378c"
+  },
+  {
+   "addr": "0x08270490"
+  },
+  {
+   "addr": "0x0827902c"
+  },
+  {
+   "addr": "0x0827de70"
+  },
+  {
+   "addr": "0x082821ec"
+  },
+  {
+   "addr": "0x0828662c"
+  },
+  {
+   "addr": "0x0828b2fc"
+  },
+  {
+   "addr": "0x0828bc80"
+  },
+  {
+   "addr": "0x0828be94"
+  },
+  {
+   "addr": "0x0828ca60"
+  },
+  {
+   "addr": "0x0828d724"
+  },
+  {
+   "addr": "0x0828d7dc"
+  },
+  {
+   "addr": "0x0828d8c8"
+  },
+  {
+   "addr": "0x0828e2e8"
+  },
+  {
+   "addr": "0x0828e4fc"
+  },
+  {
+   "addr": "0x0828f16c"
+  },
+  {
+   "addr": "0x0828f2d0"
+  },
+  {
+   "addr": "0x0828f5a4"
+  },
+  {
+   "addr": "0x08294d14"
+  },
+  {
+   "addr": "0x08294ecc"
+  },
+  {
+   "addr": "0x08295d64"
+  },
+  {
+   "addr": "0x082a32d0"
+  },
+  {
+   "addr": "0x082abea4"
+  },
+  {
+   "addr": "0x082abf16"
+  },
+  {
+   "addr": "0x082abfe4"
+  },
+  {
+   "addr": "0x082ac034"
+  },
+  {
+   "addr": "0x082ade88"
+  },
+  {
+   "addr": "0x082adf1c"
+  },
+  {
+   "addr": "0x082b09b8"
+  },
+  {
+   "addr": "0x082b17f0"
+  },
+  {
+   "addr": "0x082b2c50"
+  },
+  {
+   "addr": "0x082b5b2c"
+  },
+  {
+   "addr": "0x082b5eee"
+  },
+  {
+   "addr": "0x082b8a94"
+  },
+  {
+   "addr": "0x082b8f64"
+  },
+  {
+   "addr": "0x082bba18"
+  },
+  {
+   "addr": "0x082bef30"
+  },
+  {
+   "addr": "0x082c2ca4"
+  },
+  {
+   "addr": "0x082c5d40"
+  },
+  {
+   "addr": "0x082cab84"
+  },
+  {
+   "addr": "0x082d17e0"
+  },
+  {
+   "addr": "0x082d4914"
+  },
+  {
+   "addr": "0x082d4994"
+  },
+  {
+   "addr": "0x082d4d18"
+  },
+  {
+   "addr": "0x082d4e24"
+  },
+  {
+   "addr": "0x082d5760"
+  },
+  {
+   "addr": "0x082d591c"
+  },
+  {
+   "addr": "0x082dc4ec"
+  },
+  {
+   "addr": "0x082ddb98"
+  },
+  {
+   "addr": "0x082dde84"
+  },
+  {
+   "addr": "0x082ddf38"
+  },
+  {
+   "addr": "0x082de19c"
+  },
+  {
+   "addr": "0x082eb4f2"
+  },
+  {
+   "addr": "0x082ee9f8"
+  },
+  {
+   "addr": "0x082fbd28"
+  },
+  {
+   "addr": "0x08303694"
+  },
+  {
+   "addr": "0x0833d9ee"
+  },
+  {
+   "addr": "0x0833f324"
+  },
+  {
+   "addr": "0x083439e0"
+  },
+  {
+   "addr": "0x083445d8"
+  },
+  {
+   "addr": "0x0834460e"
+  },
+  {
+   "addr": "0x08346da8"
+  },
+  {
+   "addr": "0x083484c0"
+  },
+  {
+   "addr": "0x083555cc"
+  },
+  {
+   "addr": "0x0835b94c"
+  },
+  {
+   "addr": "0x0835be7c"
+  },
+  {
+   "addr": "0x0835e978"
+  },
+  {
+   "addr": "0x0835ead4"
+  },
+  {
+   "addr": "0x0836248c"
+  },
+  {
+   "addr": "0x0836341c"
+  },
+  {
+   "addr": "0x083635d8"
+  },
+  {
+   "addr": "0x08364062"
+  },
+  {
+   "addr": "0x083644d0"
+  },
+  {
+   "addr": "0x08365c28"
+  },
+  {
+   "addr": "0x08365cf4"
+  }
+ ],
+ "relocated": [
+  {
+   "addr": "0x082abfb8",
+   "cave": "0x8335c70",
+   "cave_span": 38
+  },
+  {
+   "addr": "0x082b8484",
+   "cave": "0x8341e98",
+   "cave_span": 46
+  },
+  {
+   "addr": "0x082cc010",
+   "cave": "0x83276e0",
+   "cave_span": 46
+  },
+  {
+   "addr": "0x0821a27a",
+   "cave": "0x8327b84",
+   "cave_span": 52
+  },
+  {
+   "addr": "0x082b7c4c",
+   "cave": "0x8327bc6",
+   "cave_span": 50
+  },
+  {
+   "addr": "0x082e8c66",
+   "cave": "0x8327c4a",
+   "cave_span": 44
+  },
+  {
+   "addr": "0x0834a2cc",
+   "cave": "0x8327c8c",
+   "cave_span": 44
+  },
+  {
+   "addr": "0x082124a4",
+   "cave": "0x8328340",
+   "cave_span": 52
+  },
+  {
+   "addr": "0x0821e0c0",
+   "cave": "0x8327972",
+   "cave_span": 58
+  },
+  {
+   "addr": "0x0829b89c",
+   "cave": "0x83279b4",
+   "cave_span": 50
+  },
+  {
+   "addr": "0x082b4a98",
+   "cave": "0x8327d50",
+   "cave_span": 58
+  },
+  {
+   "addr": "0x081ecfe8",
+   "cave": "0x8326512",
+   "cave_span": 60
+  },
+  {
+   "addr": "0x08202fd0",
+   "cave": "0x8326554",
+   "cave_span": 60
+  },
+  {
+   "addr": "0x0834b6d0",
+   "cave": "0x8326596",
+   "cave_span": 52
+  },
+  {
+   "addr": "0x0820ecd4",
+   "cave": "0x8323df6",
+   "cave_span": 54
+  },
+  {
+   "addr": "0x08240064",
+   "cave": "0x8340a70",
+   "cave_span": 64
+  },
+  {
+   "addr": "0x081ddc9c",
+   "cave": "0x832641e",
+   "cave_span": 58
+  },
+  {
+   "addr": "0x0820ebcc",
+   "cave": "0x8326462",
+   "cave_span": 66
+  },
+  {
+   "addr": "0x08281f64",
+   "cave": "0x8322c96",
+   "cave_span": 62
+  },
+  {
+   "addr": "0x082091d8",
+   "cave": "0x8322d22",
+   "cave_span": 62
+  },
+  {
+   "addr": "0x0823f23c",
+   "cave": "0x8325c78",
+   "cave_span": 68
+  },
+  {
+   "addr": "0x082a60ea",
+   "cave": "0x8325cc0",
+   "cave_span": 62
+  },
+  {
+   "addr": "0x081cd39c",
+   "cave": "0x8325d08",
+   "cave_span": 70
+  },
+  {
+   "addr": "0x081ceac8",
+   "cave": "0x8325d52",
+   "cave_span": 72
+  },
+  {
+   "addr": "0x08217338",
+   "cave": "0x8325d9c",
+   "cave_span": 68
+  },
+  {
+   "addr": "0x08243124",
+   "cave": "0x8325de6",
+   "cave_span": 104
+  },
+  {
+   "addr": "0x082431ae",
+   "cave": "0x8326208",
+   "cave_span": 74
+  },
+  {
+   "addr": "0x08364e20",
+   "cave": "0x8326252",
+   "cave_span": 64
+  },
+  {
+   "addr": "0x081f4618",
+   "cave": "0x832629c",
+   "cave_span": 70
+  },
+  {
+   "addr": "0x081fcb3c",
+   "cave": "0x83262e8",
+   "cave_span": 76
+  },
+  {
+   "addr": "0x082a56b0",
+   "cave": "0x8326334",
+   "cave_span": 70
+  },
+  {
+   "addr": "0x0824b828",
+   "cave": "0x8366d04",
+   "cave_span": 70
+  },
+  {
+   "addr": "0x082a7b70",
+   "cave": "0x8366da4",
+   "cave_span": 74
+  },
+  {
+   "addr": "0x082d057c",
+   "cave": "0x8366df4",
+   "cave_span": 70
+  },
+  {
+   "addr": "0x0829cfa8",
+   "cave": "0x8366e44",
+   "cave_span": 78
+  },
+  {
+   "addr": "0x082a2608",
+   "cave": "0x8366e96",
+   "cave_span": 72
+  },
+  {
+   "addr": "0x0821d744",
+   "cave": "0x8366ee8",
+   "cave_span": 78
+  },
+  {
+   "addr": "0x08244bec",
+   "cave": "0x8366f3c",
+   "cave_span": 84
+  },
+  {
+   "addr": "0x081f05d4",
+   "cave": "0x8366f90",
+   "cave_span": 80
+  },
+  {
+   "addr": "0x08298d18",
+   "cave": "0x8323f4a",
+   "cave_span": 60
+  },
+  {
+   "addr": "0x0821283c",
+   "cave": "0x83240f4",
+   "cave_span": 56
+  },
+  {
+   "addr": "0x082d49f8",
+   "cave": "0x8340652",
+   "cave_span": 54
+  },
+  {
+   "addr": "0x082b3e56",
+   "cave": "0x8366c84",
+   "cave_span": 62
+  },
+  {
+   "addr": "0x0825644c",
+   "cave": "0x8323b5c",
+   "cave_span": 78
+  },
+  {
+   "addr": "0x0828be94",
+   "cave": "0x8340ab2",
+   "cave_span": 52
+  },
+  {
+   "addr": "0x081ca9d8",
+   "cave": "0x83267e8",
+   "cave_span": 46
+  },
+  {
+   "addr": "0x081caa10",
+   "cave": "0x83268f0",
+   "cave_span": 44
+  },
+  {
+   "addr": "0x081caa24",
+   "cave": "0x8326932",
+   "cave_span": 44
+  },
+  {
+   "addr": "0x081caa38",
+   "cave": "0x8326974",
+   "cave_span": 44
+  },
+  {
+   "addr": "0x081cc058",
+   "cave": "0x83269f8",
+   "cave_span": 60
+  },
+  {
+   "addr": "0x081cc0c6",
+   "cave": "0x830e3c4",
+   "cave_span": 16
+  },
+  {
+   "addr": "0x081cc21c",
+   "cave": "0x830f6b8",
+   "cave_span": 16
+  },
+  {
+   "addr": "0x081cc444",
+   "cave": "0x8326e9c",
+   "cave_span": 44
+  },
+  {
+   "addr": "0x081cc46c",
+   "cave": "0x8326c4a",
+   "cave_span": 44
+  },
+  {
+   "addr": "0x081cc4c0",
+   "cave": "0x8326c8c",
+   "cave_span": 44
+  },
+  {
+   "addr": "0x081cc95c",
+   "cave": "0x8326dd6",
+   "cave_span": 60
+  },
+  {
+   "addr": "0x081cc984",
+   "cave": "0x8326e18",
+   "cave_span": 60
+  },
+  {
+   "addr": "0x081cc9ac",
+   "cave": "0x8326e5a",
+   "cave_span": 60
+  },
+  {
+   "addr": "0x081ccc78",
+   "cave": "0x8326c08",
+   "cave_span": 56
+  },
+  {
+   "addr": "0x081ce4c4",
+   "cave": "0x83269b6",
+   "cave_span": 42
+  },
+  {
+   "addr": "0x081cedb0",
+   "cave": "0x83266e0",
+   "cave_span": 58
+  },
+  {
+   "addr": "0x081cee40",
+   "cave": "0x8310430",
+   "cave_span": 48
+  },
+  {
+   "addr": "0x081cf04c",
+   "cave": "0x832661a",
+   "cave_span": 60
+  },
+  {
+   "addr": "0x081d0004",
+   "cave": "0x8326b84",
+   "cave_span": 62
+  },
+  {
+   "addr": "0x081d003c",
+   "cave": "0x8326bc6",
+   "cave_span": 62
+  },
+  {
+   "addr": "0x081ec024",
+   "cave": "0x8341f16",
+   "cave_span": 58
+  },
+  {
+   "addr": "0x08237e78",
+   "cave": "0x8326f20",
+   "cave_span": 50
+  },
+  {
+   "addr": "0x0825ef5c",
+   "cave": "0x8327930",
+   "cave_span": 60
+  },
+  {
+   "addr": "0x0826537c",
+   "cave": "0x830c0cc",
+   "cave_span": 16
+  },
+  {
+   "addr": "0x0828bc5c",
+   "cave": "0x8326b42",
+   "cave_span": 42
+  },
+  {
+   "addr": "0x0828d694",
+   "cave": "0x83271f6",
+   "cave_span": 56
+  },
+  {
+   "addr": "0x0828d860",
+   "cave": "0x8326d94",
+   "cave_span": 52
+  },
+  {
+   "addr": "0x0828e328",
+   "cave": "0x8326abe",
+   "cave_span": 50
+  },
+  {
+   "addr": "0x0828e358",
+   "cave": "0x830c104",
+   "cave_span": 16
+  },
+  {
+   "addr": "0x0828e4c8",
+   "cave": "0x8326b00",
+   "cave_span": 56
+  },
+  {
+   "addr": "0x0828f584",
+   "cave": "0x8326cce",
+   "cave_span": 42
+  },
+  {
+   "addr": "0x0828f63c",
+   "cave": "0x8326d10",
+   "cave_span": 42
+  },
+  {
+   "addr": "0x0828f65c",
+   "cave": "0x8326d52",
+   "cave_span": 40
+  },
+  {
+   "addr": "0x082a1484",
+   "cave": "0x83265d8",
+   "cave_span": 52
+  },
+  {
+   "addr": "0x082d5528",
+   "cave": "0x8326a3a",
+   "cave_span": 48
+  }
+ ],
+ "placed_total": 204
+}
