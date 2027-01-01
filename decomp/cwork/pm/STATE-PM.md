@@ -1,6 +1,15 @@
 # STATE-PM — CTAB grammar: table distances, head field, tail rule (Task PM)
 
-Status: RUNNING 2027-01-01. Branch `pm-decoder` (off `pl-decoder` tip
+Status: COMPLETE 2027-01-01. Deliverable: RESULTS-PM.md (this
+directory) + shards/. Ladder: job 4's end-to-end table decode NOT
+reached — table distances proven absent from head, front, tail,
+and adjacent CT; the blocker is reframed (op-model doubt +
+derivation fork) with three named deciding evidences (blob1
+encoder-true parse; Pro 2 cluster blob3-equivalent parse at CT
+0x437B7D; a different-build CTAB). Hard gains: blob2 encoder-true
+(152/152 bits), the −8 proven one mechanism across classes, the
+head eliminated as content, the case-asset route dead byte-proven.
+ctab-tool unchanged; sbd/B2P UNKNOWN; CLHE NO MATCH. Branch `pm-decoder` (off `pl-decoder` tip
 f2413f537), worktree ~/workspace/airreps/pm-wt. Scratch:
 ~/workspace/airreps/pm-scratch/{w1,w2,w3}. Blanket authorization
 (the maintainer, 2026-12-29): "I authorize everything, there are no
