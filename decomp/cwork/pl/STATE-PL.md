@@ -1,6 +1,6 @@
 # STATE-PL — CTAB packing grammar, phase-slip + deciding-evidence hunt (Task PL)
 
-Status: STEP 1 DONE 2027-01-01 (W1 returned); steps 2–3 in flight. Branch `pl-decoder`, worktree ~/workspace/airreps/pl-wt
+Status: STEPS 1 + 2(b) DONE 2027-01-01 (W1, W3 returned); step 2(a) in flight (W2). Branch `pl-decoder`, worktree ~/workspace/airreps/pl-wt
 (off `pk-decoder` tip 756bc9a3b). Scratch: ~/workspace/airreps/pl-scratch/{w1,w2,w3}.
 
 ## Inherited ground truth (PK/PG, proven — do not re-derive)
@@ -67,3 +67,28 @@ branches touched.
   anomaly unexplained), 3 rotation-unparsed, P2 aopf 3-run, 3 unextractable.
 - Caveat: φ and transition identity are collinear on this data; separation
   needs a sample with a transition at a different φ.
+
+## Update 2027-01-01 (W3 returned — evidence (b) FOUND)
+- RESULTS: ~/workspace/airreps/pl-scratch/w3/RESULTS-PL-W3.md + deletions.json
+  + adjudication.json + blocks.json + scripts.
+- Enumeration complete, both bundles: table region = plain FTAB
+  [0, first segment offset) — P3 [0,0x280) 37 entries, P2 [0,0x310) 46
+  entries; 5 blocks per bundle (header, sbd, ls, b3, b4). Completeness
+  exact (P3: 315 literal + 325 deleted = 640; P2: 404 + 380 = 784).
+  P3: 75 deletions (41 all-zero, 34 non-zero); P2: 96 (51 zero, 45 non-zero).
+  One candidate refuted as alignment artefact (P2 @0x107).
+- SIX decisive deletions (partition-robust pin test: every ≥3-byte sub-op
+  covering any non-zero byte, under every legal partition, has a unique
+  earlier occurrence at one common distance):
+  header block both bundles @0x5b `000000000061` dist 32, len 3–6;
+  P3 b3 @0x1d6 `7d0000` dist 16, len exactly 3;
+  b4 both bundles @0x235 (Lho0 off field) dist 16, len 3–4;
+  P3 b4 @0x278 `40`+11x00 dist 128, len 3–8.
+- Constraints: (len, offset-from-block-start) KILLED (dist-128 source at
+  plain 0x1f8 precedes its block's plain start 0x205); 8-bit absolute-offset
+  field KILLED (sources at 0x1c6/0x1f8 > 255); **(len, dist) SURVIVES all
+  pinned ops** (16/32/128 all fit 8 bits) — separates the reading PK left
+  inseparable. BUT: no decisive op appears as a phase-0 byte pair in its
+  token (zero hits) — the (07,7e/7f) pairs cover at most other ops; the
+  constraint is at (len,dist) value level, not bit level. Remaining
+  candidates are grid-periodic ({16,32,48,...}) and decide nothing.
