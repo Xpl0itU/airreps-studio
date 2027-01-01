@@ -242,13 +242,17 @@ key/IV from the gitignored `fota-keys.env` (values never
 recorded). Round-trip unpack == raw asserted in the
 pack run and re-verified in §6.
 
-Generation pins: candidate commit = the commit carrying
+Generation pins: candidate commit
+**8dd81799e8a5d2c1ffbfdd4d0e2beac121b4cd49** (carries
 this report, the package and the merged manifest on
-`oz-v8`; pin commit = the follow-up commit setting
+`oz-v8`); pin commit
+**858833d4cdae5a57406aa924ecd3634127e9e253** setting
 `GENERATION_TREES["865"]` in
 `scripts/build_custom_firmware.py` to the candidate
-commit (JV4 precedent; both hashes are named in the
-commit messages and in §7's read-back).
+commit (JV4 precedent). Read-back on origin/oz-v8
+verified by content: remote package sha db039284…,
+remote segment sha 0c9f3406…, pin value matches,
+population 401/265, both manifest copies identical.
 
 ## 6. Packaged-byte proofs (build-side legs; B3 re-runs the full suite)
 
