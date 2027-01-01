@@ -350,4 +350,4 @@ Skipped: no re-audit of the other 51 P1-K5 records
 (out of scope; P1-K5 cleared them); 0x0828f5bc and
 the testability pair untouched per the brief.
 
-Token-savers: rtk 12 calls, ctx 0 calls
+Token-savers: rtk 21 calls, ctx 0 calls
