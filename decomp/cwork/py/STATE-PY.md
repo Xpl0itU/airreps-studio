@@ -16,9 +16,20 @@ round. Campaign (PR/PU/PW) stays paused. Nothing flashed/published, no ledger.
   (ii) probe daemon outside cap, (iii) Python driver ~115 MB each.
 
 ## Phases
-- [ ] P0-W1 kernel idea mine → decomp/cwork/py/P0-W1-KERNEL.md
-- [ ] P0-W2 CPU profile → decomp/cwork/py/P0-W2-CPUPROFILE.md
-- [ ] P1 levers (a)–(h), each kept/rejected/parked with numbers
+- [x] P0-W1 kernel idea mine → decomp/cwork/py/P0-W1-KERNEL.md (commit 3f05a183e)
+      Linux 7.4.0 sparse tree at ~/workspace/tools/src/linux (READ ONLY, flagged).
+      14 mechanisms, 7 promising. Top: TB-cache ctl + bounded pools; shrinker
+      registry; mmap image (kill 5 to_vec copies); malloc_trim/MADV_FREE;
+      PSI-adaptive cap.
+- [x] P0-W2 CPU profile → decomp/cwork/py/P0-W2-CPUPROFILE.md (commit bbce6d576)
+      Startup 8 ms = 0.25% → fork/pre-spawn DEAD. Retranslation tax ≈35–55 ms
+      per job shape cold vs 1.4 ms warm. Driver fixed cost ≈0.95 s/invocation.
+      BIG: PX caps cost CPU — session40 daemon job-time 27.96 s (PX) vs
+      7.85 s (prod), wall 42.46 vs 19.47 s, at 150 vs 699 MB RSS.
+- [ ] P1-W3 memo-cap A/B + retune, TB-cache bound, creep, page return (running)
+- [ ] P1-W4 warm persistent daemon + driver fixed-cost cut (running)
+      (d) fork REJECTED on P0 evidence; (h) cross-process TB cache PARKED —
+      both recorded in W4's report.
 - [ ] P2 proof: control IDENTICAL, 40-job log diff empty, fresh admission,
       cap re-derived + proven, 3-column before/after table
 - [ ] RESULTS-PY.md synthesis
