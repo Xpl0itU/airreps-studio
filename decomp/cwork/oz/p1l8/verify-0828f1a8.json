@@ -1,0 +1,99 @@
+{
+ "addr": "0x0828f1a8",
+ "cave": "0x8378b08",
+ "baseline": {
+  "comparable": 4,
+  "failures": 0,
+  "blocks_covered": 6,
+  "blocks_total": 6,
+  "tier": "C-semantic"
+ },
+ "recipe_env": {
+  "RUSTC_BOOTSTRAP": "1",
+  "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+  "NY_C_OPT": "-O3"
+ },
+ "reloc_gate": {
+  "address": "0x0828f1a8",
+  "cave": "0x8378b08",
+  "verdict": "C-semantic",
+  "formed_verdict": "C-semantic",
+  "byte_identical": false,
+  "comparable": 4,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 6,
+  "blocks_covered": 6,
+  "cand_blob_bytes": 134,
+  "orig_bytes": 80,
+  "secs": 9.2,
+  "secs_adjudicate": 9.1
+ },
+ "reloc_gate_secs": 9.8,
+ "reloc_gate_exact_hold": true,
+ "reloc_fndiff": {
+  "verdict": "IDENTICAL",
+  "comparable_total": 134,
+  "joint_fail_ab": 0,
+  "n_divergent": 0,
+  "corpora": {
+   "a": {
+    "cases": 114,
+    "comparable": 4,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 130,
+    "comparable": 130,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "reloc_fndiff_secs": 43.6,
+ "inplace_gate": {
+  "address": "0x0828f1a8",
+  "verdict": "C-semantic",
+  "formed_verdict": "C-semantic",
+  "byte_identical": false,
+  "comparable": 4,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 6,
+  "blocks_covered": 6,
+  "cand_text_bytes": 134,
+  "orig_bytes": 80,
+  "secs": 9.1,
+  "secs_adjudicate": 8.9
+ },
+ "inplace_gate_secs": 9.5,
+ "inplace_fndiff": {
+  "verdict": "IDENTICAL",
+  "comparable_total": 134,
+  "joint_fail_ab": 0,
+  "n_divergent": 0,
+  "corpora": {
+   "a": {
+    "cases": 114,
+    "comparable": 4,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 130,
+    "comparable": 130,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "inplace_fndiff_secs": 43.6,
+ "acceptance": "PASS"
+}
