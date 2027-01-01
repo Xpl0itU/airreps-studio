@@ -18,7 +18,6 @@ extern "C" {
     fn ext_081ce4a0(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_081ce50c(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_082623a8(_: u32, _: u32, _: u32, _: u32) -> u32;
-    fn ext_08309b20(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
@@ -61,11 +60,5 @@ pub extern "C" fn fn_081ce548(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
     let hi = read_word(0xA2060000 + 32);
     let merged = ((lo & 0xFFFF) | 0x00000002);
     write_word(0xA2060000 + 32, (hi & !0x0000FFFFu32) | (merged & 0x0000FFFF));
-    // OZ P1-L4 fix (ASM-AUDIT-P1K3 §2, mirror of the C
-    // twin): stock exits by a tail call to the log
-    // veneer 0x08309B20 with r0 = 0xFF, r1 = 0x64,
-    // r2 = merged (stock's r2 at the tail) and r3 =
-    // the restored entry a3; the port plain-returned
-    // 0xFF and the veneer never executed.
-    unsafe { ext_08309b20(0x000000FF, 0x00000064, merged, a3) }
+    0x000000FF
 }
