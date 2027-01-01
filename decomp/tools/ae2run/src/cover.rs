@@ -109,6 +109,93 @@ pub(crate) mod wincache {
         })
     }
 
+    // Task PY W5: pressure-adaptive cap (kernel shrinker
+    // adaptation, P0-W1 #2/#9). Nominal cap is MAX_BYTES;
+    // when host MemAvailable drops under 2 GiB the
+    // effective cap drops to LOW_BYTES (the PX cap, whose
+    // CPU cost is the known trade). The cache is a pure
+    // memo -- shrinking it only forces deterministic
+    // regeneration, never different bytes.
+    // AE2RUN_WINCACHE_MODE=high|low|auto (default auto)
+    // forces a mode for measurement. An unreadable
+    // /proc/meminfo fails to HIGH and logs once: the
+    // pressure path must never wedge a job.
+    const LOW_BYTES: usize = 48 * 1024 * 1024;
+    const PRESSURE_MIN_AVAIL_KB: u64 = 2 * 1024 * 1024;
+
+    struct Adapt {
+        inserts: u64,
+        last: std::time::Instant,
+        cap: usize,
+        seen: bool,
+        logged_fail: bool,
+    }
+
+    static ADAPT: OnceLock<Mutex<Adapt>> = OnceLock::new();
+
+    fn mem_available_kb() -> Option<u64> {
+        let text = std::fs::read_to_string("/proc/meminfo").ok()?;
+        for line in text.lines() {
+            if let Some(rest) = line.strip_prefix("MemAvailable:") {
+                return rest
+                    .split_whitespace()
+                    .next()
+                    .and_then(|n| n.parse::<u64>().ok());
+            }
+        }
+        None
+    }
+
+    /// Effective byte cap for this insert. In auto mode the
+    /// pressure signal is re-read at most once per 1,024
+    /// inserts or 5 s, whichever comes first.
+    fn effective_cap() -> usize {
+        match std::env::var("AE2RUN_WINCACHE_MODE").ok().as_deref() {
+            Some("high") => return max_bytes(),
+            Some("low") => return LOW_BYTES.min(max_bytes()),
+            _ => {}
+        }
+        let st = ADAPT.get_or_init(|| {
+            Mutex::new(Adapt {
+                inserts: 0,
+                last: std::time::Instant::now(),
+                cap: max_bytes(),
+                seen: false,
+                logged_fail: false,
+            })
+        });
+        let mut st = st.lock().unwrap();
+        st.inserts += 1;
+        if st.seen && st.inserts < 1024 && st.last.elapsed().as_secs() < 5 {
+            return st.cap;
+        }
+        st.inserts = 0;
+        st.last = std::time::Instant::now();
+        let new = match mem_available_kb() {
+            Some(kb) if kb < PRESSURE_MIN_AVAIL_KB => LOW_BYTES.min(max_bytes()),
+            Some(_) => max_bytes(),
+            None => {
+                if !st.logged_fail {
+                    st.logged_fail = true;
+                    eprintln!(
+                        "[ae2run] wincache: /proc/meminfo unreadable, \
+                         pressure-adaptive cap failing to HIGH"
+                    );
+                }
+                max_bytes()
+            }
+        };
+        if !st.seen || new != st.cap {
+            eprintln!(
+                "[ae2run] wincache cap {} MiB (auto, MemAvailable check)",
+                new / (1024 * 1024)
+            );
+            st.cap = new;
+            st.seen = true;
+        }
+        st.cap
+    }
+
     fn touch(case: u32) {
         let ticks = USE_TICK.get_or_init(|| Mutex::new(HashMap::new()));
         let t = TICK.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
@@ -127,12 +214,13 @@ pub(crate) mod wincache {
             }
         }
         let v = Arc::new(seeded_window(wbase, wsize, case));
+        let cap = effective_cap();
         let mut map = cache.lock().unwrap();
         // Evict whole LRU sets (never the inserting case)
         // until the new fill fits under the byte cap.
         loop {
             let total: usize = map.values().map(|a| a.len()).sum();
-            if total + v.len() <= max_bytes() {
+            if total + v.len() <= cap {
                 break;
             }
             let sets: std::collections::HashSet<u32> =
