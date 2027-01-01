@@ -27,14 +27,25 @@ Branch: px-mem · Worktree: ~/workspace/airreps/px-wt · Base: origin/main.
       (3) thread-local pools ~49.4 MiB host floor/thread x <=4 threads,
       Unicorn TB cache unbounded by any ctl. Image file is only 2.59 MiB;
       file-backed RSS 1.8 MB — page cache/mmap theories exonerated.
-- [ ] Phase 1 — in flight (W3): byte-cap wincache (~48 MiB), ORIG_CACHE
-      2048 -> 128 entries; both are verdict-neutral memoisation caps.
-      Rebuild --v2 in px-wt, pin at px-scratch (non-canonical), regression:
-      control + W1's 40-job list, verdicts vs production binary must match
-      exactly; re-measure control peak + 40-job growth. If peak still
-      >300 MB, try Unicorn TB-cache ctl next and report.
-- [ ] Phase 2 — driver-enforced concurrency cap sized so AirReps total
-      <= ~2 GB with a protected build running; enforcement proven live.
+- [x] Phase 1 — DONE 2027-01-01 (shard P1-W3-RESULTS.md, code commit
+      eac28b7a2): wincache byte cap 48 MiB (cover.rs), ORIG_CACHE
+      2048 -> 128 clear-at-bound (runner.rs). New binary md5 8a6e785d…,
+      pinned ~/workspace/airreps/px-scratch/ae2run-v2-px (production
+      binary untouched). Control peak 487,716 -> 103,884 kB (target
+      <= ~300 MB MET). 40-job ceiling 700,048 -> 147,396 kB; residual
+      creep ~1-2 MB/job from per-record retention below the caches.
+      Verdicts: control fresh both binaries IDENTICAL [a:35]; 40-job log
+      diff vs production = empty (incl. the pre-existing DIVERGENT).
+      TB-ctl variant not attempted (decision rule: only if >300 MB).
+      OPEN: fresh admission rejected on tree-state sample size (2 < 4) —
+      px-wt lacks the untracked fp-band1/fv corpora; W4 provisions them
+      the standing way and re-runs admission (Part A).
+- [ ] Phase 2 — in flight (W4 Part B): flock slot semaphore in
+      ae2run_client.py _spawn, N=3 default (AE2RUN_MAX_DAEMONS override).
+      Arithmetic: 3 x (400 MB daemon allowance + 115 MB driver)
+      = 1,545 MB <= 2,000 MB. Proofs chartered: 6 concurrent drivers
+      (max daemons <= 3, summed RSS <= 2 GB, all verdicts IDENTICAL),
+      kill -9 slot-release. Probe daemon = named out-of-cap residual.
 
 ## Rules in force
 - No adjudication-semantics change. Any verdict delta = optimised build does
