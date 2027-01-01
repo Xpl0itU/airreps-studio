@@ -129,6 +129,52 @@ meaning, blob3 tail-region surplus, b3 D12 −8 anomaly.
   encoder-true front start; then parse the interleaved descriptor
   stream at CT 0x0–0x1C0+.
 
+## Update 2027-01-01 (W3 returned — blob2 encoder-true; −8 is one mechanism)
+- RESULTS: ~/workspace/airreps/pm-scratch/w3/RESULTS-PM-W3.md + scripts.
+- **blob2 parsed ENCODER-TRUE, bit-exact: front (after the same
+  32-bit head) consumes 152/152 bits, no field, no padding.**
+  PL's leftmost op lists were not encoder-true. Corrections:
+  blob2's "stray" tail 9 is a REAL distance (C6 `%c%c%c` d9) — tails
+  are pure op-order u16LE dist lists, lengths never leak. blob2 ends
+  with trailing C1 `t`; **blob3 starts at 0x24F50C exactly**.
+- Part A: **no inclusion rule** in (len, dist, occ count, source,
+  position, phase) reproduces all tails. Positive facts: every listed
+  copy uses its NEAREST occurrence; content-unique ⇒ listed (8/8);
+  no len ≤ 2 listed. Minimized counterexample: blob3 `case` (4,449)
+  unlisted vs `ead\0` (4,933) listed (same block/len/source class);
+  blob2 `\0btm_` (5,{11,22}) vs `tm_hci` (6,11) — exactly one owns
+  tail 11; blob2 `%02X` (4,{8,12,20}) vs blob3 `dock` (4,11).
+- Part B: blob3 surplus = **14 bits @ front 147–160
+  (`00000100000111`)**; W2/PL's L2 was an overcount (run is L1 ` `).
+  High 9 bits (152–160) LSB-first = **449 = `case`'s distance** —
+  named HYPOTHESIS (the field encodes the unlisted first copy's
+  dist, deferred), NOT proof; blob2's front has zero surplus, so it
+  cannot be the general mechanism. Two readings of the commands
+  region remain, each costing exactly one extra anomaly (named).
+- Part C: **TWO mechanisms, one shared.** The −8 run deficit is ONE
+  mechanism across string/table/MANB: at a long copy the front run
+  reads len−8 (deficits only ever 0/8/16; MANB φ-modulates to −16).
+  Attested: blob2 C9 len 9 run 1; blob3 commands copy; table b3 D12
+  len 12 run 4 (both bundles, dist 16); b4 P3 D9 len 9 run 1;
+  b4 P2 three consecutive −8s (lens 10/9/11); MANB C3 len 19 →
+  −8/−16 by φ; MANB C2 len 9 → −8 at φ=4 but full run at φ=1.
+  Threshold ≥ 9 (len-8 copies read full; run-0 would be invisible).
+  Gating in string/table NOT identified (no shared bit phase;
+  attested string cases have exactly one len ≥ 9 copy per blob).
+  blob3's 14-bit field is a SECOND mechanism — separating
+  counterexample: blob2 carries the −8 with a bit-exact field-free
+  front, so the −8 bits are not relocated into any field.
+- Limits: blob1 got NO encoder-true parse (run totals exact: lit
+  runs sum 80, run bits 112 after head; 3 DP grids timed out under
+  contention; Part A uses its 3 pins only). Pro 2 cluster parse did
+  not finish (token at CT 0x437B7D, tail [12, 819, 20, 107, 34,
+  4997, 10] — a FOURTH sample awaiting compute).
+- Coordinator note for job 4: with W2's head elimination + this,
+  table distances are in neither the head nor the front runs.
+  Remaining live candidates: token-section extents are wrong
+  (descriptor-stream / longer sections — W2's hypothesis), a
+  derivation rule, or bits outside blocks.json's windows.
+
 ## Deliverable
 RESULTS-PM.md in decomp/cwork/pm/ + shard reports in
 decomp/cwork/pm/shards/. If the distances still resist: a blocker
