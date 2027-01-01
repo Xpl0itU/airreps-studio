@@ -91,9 +91,17 @@ L081cae68:
     r0 = ext_081ca1a8(r0, r1, r2, r3);
     r0 = ext_081caa9c(r0, r1, r2, r3);
     r1 = r4;
-    r4 = *(uint32_t *)(_frame + 1008);
-    r6 = *(uint32_t *)(_frame + 1012);
-    r7 = *(uint32_t *)(_frame + 1016);
-    return r0;
+    /* OZ P1-L4 fix (ASM-AUDIT-P1K3 §4, C twin only): the
+     * post-call frame reloads are volatile (P1-H form),
+     * so the frame stays live across the final call and
+     * GCC cannot sibling-call it; the compiled blob
+     * sibcalled 0x081CAA9C and moved the r1 = r4 write
+     * before the branch, so the callee saw the wrong r1.
+     * Stock's final exit is bl 0x081CAA9C, mov r1, r4,
+     * pop {r4, r6, r7, pc}. The Rust port is clean and
+     * byte-untouched. */
+    r4 = *(volatile uint32_t *)(_frame + 1008);
+    r6 = *(volatile uint32_t *)(_frame + 1012);
+    r7 = *(volatile uint32_t *)(_frame + 1016);
     return r0;
 }

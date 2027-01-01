@@ -15,12 +15,24 @@
 //!
 //! Understanding: full (mechanics) — packs two bytes from
 //! clamped fields: the first from the low bits of the four
-//! arguments interleaved with the clamped stack byte at
-//! frame + 1024, the second from the clamped stack bytes
-//! at frame + 1028/+1032; both bytes are stored in the
+//! arguments interleaved with a clamped caller stack-passed
+//! byte, the second from two more clamped caller
+//! stack-passed bytes; both bytes are stored in the
 //! persistent frame and sent through two calls of the same
 //! callee under tags 0x53 and 0x54. What the fields mean
 //! is not established.
+//!
+//! OZ P1-L4 fix (ASM-AUDIT-P1K3 §3, mirror of the C twin):
+//! stock reads the three stack bytes at [sp+0x10/+0x14/
+//! +0x18] after its push — the AAPCS stack arguments in
+//! slots 5..7. The port (like the C twin) read them from
+//! the private static frame at +1024/+1028/+1032,
+//! permanently zero. They are now real parameters in
+//! slots 5..7, taken by their low bytes as stock's ldrb
+//! loads do. The final call also takes the P1-H form
+//! (bound result + volatile post-call frame reload) so
+//! it cannot become a sibling call; stock's final exit
+//! is BL + pop {r4, pc}.
 
 #![no_std]
 
@@ -30,13 +42,11 @@ extern "C" {
 
 /// Frame backing store (the C's function-local static).
 static mut FRAME: [u32; 512] = [0; 512];
-// Frame offsets: the two packed-byte slots and the
-// stack-passed bytes beyond the zeroed half.
+// Frame offsets: the two packed-byte slots. (The caller
+// stack-passed bytes are parameters now, not frame
+// slots — see the header's P1-L4 note.)
 const PACKED_OFF_1008: usize = 1008;
 const PACKED2_OFF_1012: usize = 1012;
-const STACK_OFF_1024: usize = 1024;
-const STACK_OFF_1028: usize = 1028;
-const STACK_OFF_1032: usize = 1032;
 /// Only the first 1024 bytes of the frame are zeroed,
 /// as in the C.
 const ZERO_LEN: usize = 1024;
@@ -55,12 +65,11 @@ fn write_u8(addr: *mut u8, value: u8) {
 }
 
 #[no_mangle]
-pub extern "C" fn pack_fields_and_send__0824511c(field0: u32, field1: u32, field2: u32, field3: u32) -> u32 {
+pub extern "C" fn pack_fields_and_send__0824511c(field0: u32, field1: u32, field2: u32, field3: u32, stack0: u32, stack1: u32, stack2: u32) -> u32 {
     let bp = core::ptr::addr_of_mut!(FRAME) as *mut u8;
     // Frame zeroing: one scoped block for the compound
     // raw operation (only the first 1024 bytes, as in
-    // the C; the stack bytes beyond are read but never
-    // zeroed).
+    // the C).
     unsafe {
         let mut zp = bp;
         while zp < bp.add(ZERO_LEN) {
@@ -68,24 +77,29 @@ pub extern "C" fn pack_fields_and_send__0824511c(field0: u32, field1: u32, field
             zp = zp.add(1);
         }
     }
-    let mut byte_1024 = read_u8(bp.wrapping_add(STACK_OFF_1024));
+    let mut byte_1024 = stack0 & 0xFF;
     if byte_1024 >= 3 {
         byte_1024 = 3;
     }
     let packed = ((field3 << 4) & 0x10) | (byte_1024 & 3) | ((field2 << 5) & 0x20) | ((field1 << 6) & 0x40) | (field0 << 7);
     write_u8(bp.wrapping_add(PACKED_OFF_1008), packed as u8);
-    let mut byte_1028 = read_u8(bp.wrapping_add(STACK_OFF_1028));
+    let mut byte_1028 = stack1 & 0xFF;
     if byte_1028 >= 0x1F {
         byte_1028 = 0x1F;
     }
-    let mut byte_1032 = read_u8(bp.wrapping_add(STACK_OFF_1032));
+    let mut byte_1032 = stack2 & 0xFF;
     if byte_1032 >= 7 {
         byte_1032 = 7;
     }
     let packed2 = (byte_1032 & 7) | (byte_1028 << 3);
     write_u8(bp.wrapping_add(PACKED2_OFF_1012), packed2 as u8);
     let fbase = bp as u32;
-    // FFI calls: each is its own scoped block.
+    // FFI calls: each is its own scoped block. The final
+    // call's result is bound and the packed frame word is
+    // volatile-reloaded after it (P1-H form), so the call
+    // cannot become a sibling call.
     unsafe { ext_08247060(0x53, fbase.wrapping_add(PACKED_OFF_1008 as u32), 1, packed2) };
-    unsafe { ext_08247060(0x54, fbase.wrapping_add(PACKED2_OFF_1012 as u32), 1, packed2) }
+    let res = unsafe { ext_08247060(0x54, fbase.wrapping_add(PACKED2_OFF_1012 as u32), 1, packed2) };
+    let _ = read_u8(bp.wrapping_add(PACKED_OFF_1008));
+    res
 }

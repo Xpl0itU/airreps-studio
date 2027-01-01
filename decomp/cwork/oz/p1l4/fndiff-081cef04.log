@@ -1,0 +1,32 @@
+{
+ "address": "0x081cef04",
+ "corpora": {
+  "a": {
+   "cases": 35,
+   "comparable": 34,
+   "divergent": 0,
+   "joint_fail": 0
+  },
+  "b": {
+   "cases": 62,
+   "comparable": 60,
+   "divergent": 0,
+   "joint_fail": 0
+  },
+  "c": {
+   "status": "untestable: no harvest file supplied"
+  }
+ },
+ "record": {
+  "size": 36,
+  "build": "gcc13@-Os",
+  "c_src": "src/app/081c/app_fn_081cef04.c",
+  "rs_src": "src/rust/fn_081cef04.rs",
+  "rs_symbol": "fn_081cef04"
+ },
+ "comparable_total": 94,
+ "verdict": "IDENTICAL",
+ "secs": 22.7,
+ "cave": "0x836ebd4",
+ "tool": "oa_fn_diff (fn_diff_test, Rust leg relocated)"
+}

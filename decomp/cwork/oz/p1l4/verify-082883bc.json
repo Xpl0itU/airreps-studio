@@ -1,0 +1,98 @@
+{
+ "addr": "0x082883bc",
+ "cave": "0x836eb08",
+ "baseline": {
+  "comparable": 35,
+  "failures": 0,
+  "blocks_covered": 3,
+  "blocks_total": 3,
+  "tier": "C-semantic"
+ },
+ "recipe_env": {
+  "NY_RS_OPT": "3",
+  "NY_C_OPT": "-O2"
+ },
+ "reloc_gate": {
+  "address": "0x082883bc",
+  "cave": "0x836eb08",
+  "verdict": "C-semantic",
+  "formed_verdict": "C-semantic",
+  "byte_identical": false,
+  "comparable": 35,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 3,
+  "blocks_covered": 3,
+  "cand_blob_bytes": 366,
+  "orig_bytes": 54,
+  "secs": 6.8,
+  "secs_adjudicate": 6.3
+ },
+ "reloc_gate_secs": 7.4,
+ "reloc_gate_exact_hold": true,
+ "reloc_fndiff": {
+  "verdict": "IDENTICAL",
+  "comparable_total": 97,
+  "joint_fail_ab": 0,
+  "n_divergent": 0,
+  "corpora": {
+   "a": {
+    "cases": 35,
+    "comparable": 35,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 62,
+    "comparable": 62,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "reloc_fndiff_secs": 23.9,
+ "inplace_gate": {
+  "address": "0x082883bc",
+  "verdict": "C-semantic",
+  "formed_verdict": "C-semantic",
+  "byte_identical": false,
+  "comparable": 35,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 3,
+  "blocks_covered": 3,
+  "cand_text_bytes": 366,
+  "orig_bytes": 54,
+  "secs": 5.9,
+  "secs_adjudicate": 5.8
+ },
+ "inplace_gate_secs": 6.5,
+ "inplace_fndiff": {
+  "verdict": "IDENTICAL",
+  "comparable_total": 97,
+  "joint_fail_ab": 0,
+  "n_divergent": 0,
+  "corpora": {
+   "a": {
+    "cases": 35,
+    "comparable": 35,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 62,
+    "comparable": 62,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "inplace_fndiff_secs": 23.9,
+ "acceptance": "PASS"
+}

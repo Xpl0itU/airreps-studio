@@ -167,12 +167,17 @@ L083639c2:
     _res = r2;
     fN = (int)(_res >> 31); fZ = (_res == 0);
     r0 = ext_08366168(r0, r1, r2, r3);
-    r4 = *(uint32_t *)(_frame + 996);
-    r5 = *(uint32_t *)(_frame + 1000);
-    r6 = *(uint32_t *)(_frame + 1004);
-    r7 = *(uint32_t *)(_frame + 1008);
-    r8 = *(uint32_t *)(_frame + 1012);
-    r9 = *(uint32_t *)(_frame + 1016);
-    return r0;
+    /* OZ P1-L4 fix (ASM-AUDIT-P1K3 §4): the post-call
+     * frame reloads are volatile (P1-H form), so the
+     * frame stays live across the final call and GCC
+     * cannot sibling-call it; stock's final exit is
+     * bl 0x08366168 + add sp + pop {.., pc}, and the
+     * compiled blob sibcalled it (SP restored + b.w). */
+    r4 = *(volatile uint32_t *)(_frame + 996);
+    r5 = *(volatile uint32_t *)(_frame + 1000);
+    r6 = *(volatile uint32_t *)(_frame + 1004);
+    r7 = *(volatile uint32_t *)(_frame + 1008);
+    r8 = *(volatile uint32_t *)(_frame + 1012);
+    r9 = *(volatile uint32_t *)(_frame + 1016);
     return r0;
 }

@@ -41,7 +41,8 @@
 mod shared;
 
 use shared::{
-    read_byte, read_halfword_wide, read_word, write_byte_wide, write_frame_word, write_word,
+    read_byte, read_frame_word, read_halfword_wide, read_word, write_byte_wide, write_frame_word,
+    write_word,
 };
 
 // The chain binds each ext_ name to the stock callee at
@@ -120,5 +121,12 @@ pub extern "C" fn fn_083639ac(a0: u32, _a1: u32, _a2: u32, a3: u32) -> u32 {
     write_frame_word(bp, 8, read_word(a0 + 16));
     write_frame_word(bp, 4, read_byte(MMIO_BASE + 0x100E));
     write_frame_word(bp, 0, read_byte(read_word(a0 + 28)));
-    unsafe { ext_08366168(1, 0x060D287A, 12, first) }
+    // OZ P1-L4 fix (ASM-AUDIT-P1K3 §4): bind the final
+    // call's result and take a volatile post-call frame
+    // reload (P1-H form), so the frame stays live across
+    // the call and it cannot become a sibling call;
+    // stock's final exit is bl 0x08366168 + epilogue.
+    let res = unsafe { ext_08366168(1, 0x060D287A, 12, first) };
+    let _ = read_frame_word(bp, 0);
+    res
 }
