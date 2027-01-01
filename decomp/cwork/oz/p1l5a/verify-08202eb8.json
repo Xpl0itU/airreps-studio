@@ -1,0 +1,99 @@
+{
+ "addr": "0x08202eb8",
+ "cave": "0x8374678",
+ "baseline": {
+  "comparable": 80,
+  "failures": 0,
+  "blocks_covered": 4,
+  "blocks_total": 4,
+  "tier": "C-semantic"
+ },
+ "recipe_env": {
+  "RUSTC_BOOTSTRAP": "1",
+  "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+  "NY_C_OPT": "-O2"
+ },
+ "reloc_gate": {
+  "address": "0x08202eb8",
+  "cave": "0x8374678",
+  "verdict": "C-semantic",
+  "formed_verdict": "C-semantic",
+  "byte_identical": false,
+  "comparable": 2,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 4,
+  "blocks_covered": 4,
+  "cand_blob_bytes": 92,
+  "orig_bytes": 56,
+  "secs": 6.3,
+  "secs_adjudicate": 6.2
+ },
+ "reloc_gate_secs": 6.8,
+ "reloc_gate_exact_hold": false,
+ "reloc_fndiff": {
+  "verdict": "IDENTICAL",
+  "comparable_total": 12,
+  "joint_fail_ab": 0,
+  "n_divergent": 0,
+  "corpora": {
+   "a": {
+    "cases": 80,
+    "comparable": 2,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 130,
+    "comparable": 10,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "reloc_fndiff_secs": 33.0,
+ "inplace_gate": {
+  "address": "0x08202eb8",
+  "verdict": "C-semantic",
+  "formed_verdict": "C-semantic",
+  "byte_identical": false,
+  "comparable": 2,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 4,
+  "blocks_covered": 4,
+  "cand_text_bytes": 92,
+  "orig_bytes": 56,
+  "secs": 9.0,
+  "secs_adjudicate": 8.8
+ },
+ "inplace_gate_secs": 9.7,
+ "inplace_fndiff": {
+  "verdict": "IDENTICAL",
+  "comparable_total": 12,
+  "joint_fail_ab": 0,
+  "n_divergent": 0,
+  "corpora": {
+   "a": {
+    "cases": 80,
+    "comparable": 2,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 130,
+    "comparable": 10,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "inplace_fndiff_secs": 44.7,
+ "acceptance": "FAIL"
+}

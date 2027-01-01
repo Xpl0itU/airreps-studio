@@ -1,0 +1,99 @@
+{
+ "addr": "0x082954dc",
+ "cave": "0x8372e7c",
+ "baseline": {
+  "comparable": 104,
+  "failures": 0,
+  "blocks_covered": 4,
+  "blocks_total": 4,
+  "tier": "C-semantic"
+ },
+ "recipe_env": {
+  "RUSTC_BOOTSTRAP": "1",
+  "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+  "NY_C_OPT": "-O2"
+ },
+ "reloc_gate": {
+  "address": "0x082954dc",
+  "cave": "0x8372e7c",
+  "verdict": "coverage-partial",
+  "formed_verdict": "coverage-partial",
+  "byte_identical": false,
+  "comparable": 3,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 4,
+  "blocks_covered": 3,
+  "cand_blob_bytes": 118,
+  "orig_bytes": 66,
+  "secs": 8.2,
+  "secs_adjudicate": 7.8
+ },
+ "reloc_gate_secs": 8.9,
+ "reloc_gate_exact_hold": false,
+ "reloc_fndiff": {
+  "verdict": "IDENTICAL",
+  "comparable_total": 9,
+  "joint_fail_ab": 0,
+  "n_divergent": 0,
+  "corpora": {
+   "a": {
+    "cases": 104,
+    "comparable": 3,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 130,
+    "comparable": 6,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "reloc_fndiff_secs": 34.1,
+ "inplace_gate": {
+  "address": "0x082954dc",
+  "verdict": "coverage-partial",
+  "formed_verdict": "coverage-partial",
+  "byte_identical": false,
+  "comparable": 3,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 4,
+  "blocks_covered": 3,
+  "cand_text_bytes": 118,
+  "orig_bytes": 66,
+  "secs": 8.1,
+  "secs_adjudicate": 7.7
+ },
+ "inplace_gate_secs": 8.6,
+ "inplace_fndiff": {
+  "verdict": "IDENTICAL",
+  "comparable_total": 9,
+  "joint_fail_ab": 0,
+  "n_divergent": 0,
+  "corpora": {
+   "a": {
+    "cases": 104,
+    "comparable": 3,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 130,
+    "comparable": 6,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "inplace_fndiff_secs": 33.8,
+ "acceptance": "FAIL"
+}
