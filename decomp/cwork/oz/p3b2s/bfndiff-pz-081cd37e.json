@@ -1,0 +1,123 @@
+{
+ "tool": "blob_fn_diff",
+ "results": [
+  {
+   "address": "0x081cd37e",
+   "corpora": {
+    "a": {
+     "cases": 35,
+     "comparable": 35,
+     "divergent": 3,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 4,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 28,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/081c/leaf_cbz_cmp_b_cmp.c",
+    "rs_src": "src/rust/leaf_cbz_cmp_b_cmp__081cd37e.rs",
+    "rs_symbol": "leaf_cbz_cmp_b_cmp__081cd37e"
+   },
+   "comparable_total": 97,
+   "verdict": "DIVERGENT",
+   "divergent_cases": [
+    {
+     "corpus": "a",
+     "case": "arg0=0x0",
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "r0 differs"
+    },
+    {
+     "corpus": "a",
+     "case": "arg0=0x1",
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "r0 differs"
+    },
+    {
+     "corpus": "a",
+     "case": "arg0=0x3",
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "r0 differs"
+    },
+    {
+     "corpus": "b",
+     "case": "b-arg0-0",
+     "reg": [
+      0,
+      0
+     ],
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "r0 differs"
+    },
+    {
+     "corpus": "b",
+     "case": "b-arg0-1",
+     "reg": [
+      0,
+      1
+     ],
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "r0 differs"
+    },
+    {
+     "corpus": "b",
+     "case": "b-arg0-3",
+     "reg": [
+      0,
+      1
+     ],
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "r0 differs"
+    },
+    {
+     "corpus": "b",
+     "case": "b-gradptr-a0-1",
+     "reg": [
+      0,
+      1
+     ],
+     "n_overrides": 0,
+     "n_pokes": 8,
+     "image_fill": "pos",
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "r0 differs"
+    }
+   ],
+   "secs": 17.3,
+   "cave": "0x837b210",
+   "tool": "blob_fn_diff (fn_diff_test, candidate = segment-extracted build-form bytes)"
+  }
+ ]
+}

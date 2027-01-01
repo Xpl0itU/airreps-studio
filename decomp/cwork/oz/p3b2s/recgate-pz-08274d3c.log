@@ -1,0 +1,5 @@
+[ae2run] wincache cap 576 MiB (auto, own_pop=961 MiB, avail=3232 MiB, budget_ok=true, floor_ok=true)
+[ae2run] wincache cap 48 MiB (auto, own_pop=1357 MiB, avail=2757 MiB, budget_ok=false, floor_ok=true)
+[ae2run] wincache cap 576 MiB (auto, own_pop=711 MiB, avail=3352 MiB, budget_ok=true, floor_ok=true)
+[ae2run] wincache cap 48 MiB (auto, own_pop=1456 MiB, avail=2475 MiB, budget_ok=false, floor_ok=true)
+{"address": "0x08274d3c", "cave": "0x837ec8c", "verdict": "C-semantic", "formed_verdict": "C-semantic", "byte_identical": false, "comparable": 113, "failures": 0, "fail_detail": null, "blocks_total": 10, "blocks_covered": 10, "cand_blob_bytes": 538, "orig_bytes": 162, "secs": 61.3, "secs_adjudicate": 60.7}

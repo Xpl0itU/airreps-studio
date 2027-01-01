@@ -1,0 +1,34 @@
+[ae2run] wincache cap 576 MiB (auto, own_pop=543 MiB, avail=1643 MiB, budget_ok=true, floor_ok=true)
+[ae2run] wincache cap 48 MiB (auto, own_pop=1433 MiB, avail=812 MiB, budget_ok=false, floor_ok=true)
+{
+ "address": "0x081cebb4",
+ "corpora": {
+  "a": {
+   "cases": 79,
+   "comparable": 79,
+   "divergent": 0,
+   "joint_fail": 0
+  },
+  "b": {
+   "cases": 130,
+   "comparable": 130,
+   "divergent": 0,
+   "joint_fail": 0
+  },
+  "c": {
+   "status": "untestable: no harvest file supplied"
+  }
+ },
+ "record": {
+  "size": 46,
+  "build": "gcc13@-Os",
+  "c_src": "src/app/081c/app_fn_081cebb4.c",
+  "rs_src": "src/rust/fn_081cebb4.rs",
+  "rs_symbol": "fn_081cebb4"
+ },
+ "comparable_total": 209,
+ "verdict": "IDENTICAL",
+ "secs": 40.3,
+ "cave": "0x8384c64",
+ "tool": "oa_fn_diff (fn_diff_test, Rust leg relocated)"
+}

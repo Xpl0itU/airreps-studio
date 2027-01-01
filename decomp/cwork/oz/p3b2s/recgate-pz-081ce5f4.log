@@ -1,0 +1,5 @@
+[ae2run] wincache cap 576 MiB (auto, own_pop=528 MiB, avail=2322 MiB, budget_ok=true, floor_ok=true)
+[ae2run] wincache cap 48 MiB (auto, own_pop=1399 MiB, avail=1432 MiB, budget_ok=false, floor_ok=true)
+[ae2run] wincache cap 576 MiB (auto, own_pop=1218 MiB, avail=1633 MiB, budget_ok=true, floor_ok=true)
+[ae2run] wincache cap 48 MiB (auto, own_pop=1636 MiB, avail=1133 MiB, budget_ok=false, floor_ok=true)
+{"address": "0x081ce5f4", "cave": "0x8380aec", "verdict": "FAIL", "formed_verdict": "FAIL", "byte_identical": false, "comparable": 103, "failures": 1, "fail_detail": "joint steering joint@081ce610:ret0x81e63e0=0x0: r0 differs", "blocks_total": 4, "blocks_covered": 3, "cand_blob_bytes": 388, "orig_bytes": 66, "secs": 17.3, "secs_adjudicate": 16.8}

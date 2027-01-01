@@ -1,0 +1,95 @@
+{
+ "addr": "0x082a0d20",
+ "cave": "0x83900b0",
+ "build_used": "NY rs=o3 c=o2",
+ "recipe_env": {
+  "NY_RS_OPT": "3",
+  "NY_C_OPT": "-O2"
+ },
+ "source": "src/rust/fn_082a0d20.rs",
+ "symbol": "fn_082a0d20",
+ "config": "gcc13@-Os",
+ "census_span": 142,
+ "baseline": {
+  "comparable": 40,
+  "failures": 0,
+  "blocks_covered": 9,
+  "blocks_total": 9,
+  "tier": "C-semantic"
+ },
+ "cave_len": 214,
+ "daemon": "rust production ae2run target-v2/release/ae2run",
+ "daemon_md5": "04d1e0385d22b83848f9284b2d49307e",
+ "gate_rc": 0,
+ "gate_secs": 5.5,
+ "gate_timeout": false,
+ "gate": {
+  "address": "0x082a0d20",
+  "cave": "0x83900b0",
+  "verdict": "FAIL",
+  "formed_verdict": "FAIL",
+  "byte_identical": false,
+  "comparable": 37,
+  "failures": 1,
+  "fail_detail": "joint steering joint@082a0d4e:ret0x82d2fdc=0x0: memory writes differ (['win_00000000'])",
+  "blocks_total": 9,
+  "blocks_covered": 3,
+  "cand_blob_bytes": 214,
+  "orig_bytes": 142,
+  "secs": 4.5,
+  "secs_adjudicate": 4.3
+ },
+ "gate_exact_hold": false,
+ "fndiff_rc": 1,
+ "fndiff_secs": 11.6,
+ "fndiff_timeout": false,
+ "fndiff": {
+  "verdict": "DIVERGENT",
+  "comparable_total": 101,
+  "divergent_cases": [
+   {
+    "corpus": "a",
+    "case": "joint@082a0d4e:ret0x82d2fdc=0x0",
+    "c_status": "pass",
+    "r_status": "fail",
+    "c_detail": "",
+    "r_detail": "memory writes differ (['win_00000000'])"
+   },
+   {
+    "corpus": "a",
+    "case": "joint@082a0d7e:glob0x14242e4f=0x1,ret0x82d2fdc=0x0",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "joint@082a0d8a:glob0x14242e4f=0x0,ret0x82d2fdc=0x0",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   }
+  ],
+  "joint_fail_ab": 0,
+  "corpora": {
+   "a": {
+    "cases": 40,
+    "comparable": 40,
+    "divergent": 3,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 62,
+    "comparable": 61,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "verdict": "FAIL"
+}

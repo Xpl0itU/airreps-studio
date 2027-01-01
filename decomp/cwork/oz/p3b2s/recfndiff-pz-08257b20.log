@@ -1,0 +1,73 @@
+[ae2run] wincache cap 576 MiB (auto, own_pop=1012 MiB, avail=1539 MiB, budget_ok=true, floor_ok=true)
+[ae2run] wincache cap 48 MiB (auto, own_pop=1371 MiB, avail=1093 MiB, budget_ok=false, floor_ok=true)
+[ae2run] wincache cap 576 MiB (auto, own_pop=599 MiB, avail=1849 MiB, budget_ok=true, floor_ok=true)
+[ae2run] wincache cap 48 MiB (auto, own_pop=1463 MiB, avail=1000 MiB, budget_ok=false, floor_ok=true)
+[ae2run] wincache cap 576 MiB (auto, own_pop=950 MiB, avail=1364 MiB, budget_ok=true, floor_ok=true)
+[ae2run] wincache cap 48 MiB (auto, own_pop=1387 MiB, avail=1019 MiB, budget_ok=false, floor_ok=true)
+[ae2run] wincache cap 576 MiB (auto, own_pop=1118 MiB, avail=1278 MiB, budget_ok=true, floor_ok=true)
+{
+ "address": "0x08257b20",
+ "corpora": {
+  "a": {
+   "cases": 83,
+   "comparable": 83,
+   "divergent": 4,
+   "joint_fail": 0
+  },
+  "b": {
+   "cases": 130,
+   "comparable": 129,
+   "divergent": 0,
+   "joint_fail": 0
+  },
+  "c": {
+   "status": "untestable: no harvest file supplied"
+  }
+ },
+ "record": {
+  "size": 180,
+  "build": "gcc13@-Os",
+  "c_src": "cwork/lz/csrc/app_fn_08257b20.c",
+  "rs_src": "src/rust/fn_08257b20.rs",
+  "rs_symbol": "fn_08257b20"
+ },
+ "comparable_total": 212,
+ "verdict": "DIVERGENT",
+ "divergent_cases": [
+  {
+   "corpus": "a",
+   "case": "joint@08257ba0:ret0x820c97c=0x3fffffa",
+   "c_status": "pass",
+   "r_status": "fail",
+   "c_detail": "",
+   "r_detail": "r0 differs"
+  },
+  {
+   "corpus": "a",
+   "case": "joint@08257bac:ret0x820c97c=0x0",
+   "c_status": "pass",
+   "r_status": "absent",
+   "c_detail": "",
+   "r_detail": ""
+  },
+  {
+   "corpus": "a",
+   "case": "joint@08257bba:ret0x820c97c=0x0,ret0x820e158=0x0",
+   "c_status": "pass",
+   "r_status": "absent",
+   "c_detail": "",
+   "r_detail": ""
+  },
+  {
+   "corpus": "a",
+   "case": "joint@08257bca:ret0x820c97c=0x0,ret0x820e158=0xffffffff",
+   "c_status": "pass",
+   "r_status": "absent",
+   "c_detail": "",
+   "r_detail": ""
+  }
+ ],
+ "secs": 43.2,
+ "cave": "0x83834a0",
+ "tool": "oa_fn_diff (fn_diff_test, Rust leg relocated)"
+}

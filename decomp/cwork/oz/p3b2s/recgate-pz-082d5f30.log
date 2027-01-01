@@ -1,0 +1,2 @@
+[ae2run] wincache cap 576 MiB (auto, own_pop=5 MiB, avail=5753 MiB, budget_ok=true, floor_ok=true)
+{"address": "0x082d5f30", "cave": "0x8390188", "verdict": "FAIL", "formed_verdict": "FAIL", "byte_identical": false, "comparable": 0, "failures": 0, "fail_detail": "candidate did not return at cap 300000 where the original completed (35 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))", "blocks_total": 8, "blocks_covered": 0, "cand_blob_bytes": 150, "orig_bytes": 88, "secs": 14.3, "secs_adjudicate": 14.1}

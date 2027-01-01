@@ -1,0 +1,63 @@
+{
+ "tool": "oa_fn_diff",
+ "results": [
+  {
+   "address": "0x082a0d20",
+   "corpora": {
+    "a": {
+     "cases": 40,
+     "comparable": 40,
+     "divergent": 3,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 142,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082a0d20.c",
+    "rs_src": "src/rust/fn_082a0d20.rs",
+    "rs_symbol": "fn_082a0d20"
+   },
+   "comparable_total": 101,
+   "verdict": "DIVERGENT",
+   "divergent_cases": [
+    {
+     "corpus": "a",
+     "case": "joint@082a0d4e:ret0x82d2fdc=0x0",
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "memory writes differ (['win_00000000'])"
+    },
+    {
+     "corpus": "a",
+     "case": "joint@082a0d7e:glob0x14242e4f=0x1,ret0x82d2fdc=0x0",
+     "c_status": "pass",
+     "r_status": "absent",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "joint@082a0d8a:glob0x14242e4f=0x0,ret0x82d2fdc=0x0",
+     "c_status": "pass",
+     "r_status": "absent",
+     "c_detail": "",
+     "r_detail": ""
+    }
+   ],
+   "secs": 10.8,
+   "cave": "0x83900b0",
+   "tool": "oa_fn_diff (fn_diff_test, Rust leg relocated)"
+  }
+ ]
+}

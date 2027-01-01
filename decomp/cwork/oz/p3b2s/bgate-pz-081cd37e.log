@@ -1,0 +1,2 @@
+[ae2run] wincache cap 576 MiB (auto, own_pop=611 MiB, avail=1453 MiB, budget_ok=true, floor_ok=true)
+{"address": "0x081cd37e", "cave": "0x837b210", "verdict": "FAIL", "formed_verdict": "FAIL", "byte_identical": false, "comparable": 32, "failures": 3, "fail_detail": "case arg0=0x0: r0 differs", "blocks_total": 7, "blocks_covered": 4, "cand_blob_bytes": 26, "orig_bytes": 28, "secs": 5.3, "secs_adjudicate": 5.3, "candidate_form": "segment-extracted build-form bytes"}

@@ -1,0 +1,2 @@
+[ae2run] wincache cap 576 MiB (auto, own_pop=782 MiB, avail=2595 MiB, budget_ok=true, floor_ok=true)
+{"address": "0x082156e4", "cave": "0x837f01c", "verdict": "FAIL", "formed_verdict": "FAIL", "byte_identical": false, "comparable": 81, "failures": 1, "fail_detail": "joint steering joint@082156f8:ret0x82186b8=0x0: memory writes differ (['win_00000000', 'page_06078000'])", "blocks_total": 6, "blocks_covered": 2, "cand_blob_bytes": 534, "orig_bytes": 170, "secs": 13.6, "secs_adjudicate": 13.3}

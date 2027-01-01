@@ -1,0 +1,50 @@
+[ae2run] wincache cap 576 MiB (auto, own_pop=1079 MiB, avail=1677 MiB, budget_ok=true, floor_ok=true)
+[ae2run] wincache cap 48 MiB (auto, own_pop=1373 MiB, avail=1296 MiB, budget_ok=false, floor_ok=true)
+[ae2run] wincache cap 576 MiB (auto, own_pop=931 MiB, avail=1607 MiB, budget_ok=true, floor_ok=true)
+[ae2run] wincache cap 48 MiB (auto, own_pop=1430 MiB, avail=1272 MiB, budget_ok=false, floor_ok=true)
+[ae2run] wincache cap 576 MiB (auto, own_pop=873 MiB, avail=1710 MiB, budget_ok=true, floor_ok=true)
+[ae2run] wincache cap 48 MiB (auto, own_pop=1370 MiB, avail=1253 MiB, budget_ok=false, floor_ok=true)
+[ae2run] wincache cap 576 MiB (auto, own_pop=1071 MiB, avail=1383 MiB, budget_ok=true, floor_ok=true)
+[ae2run] wincache cap 48 MiB (auto, own_pop=1426 MiB, avail=1128 MiB, budget_ok=false, floor_ok=true)
+{
+ "address": "0x081ce5f4",
+ "corpora": {
+  "a": {
+   "cases": 104,
+   "comparable": 104,
+   "divergent": 1,
+   "joint_fail": 0
+  },
+  "b": {
+   "cases": 130,
+   "comparable": 130,
+   "divergent": 0,
+   "joint_fail": 0
+  },
+  "c": {
+   "status": "untestable: no harvest file supplied"
+  }
+ },
+ "record": {
+  "size": 66,
+  "build": "gcc13@-Os",
+  "c_src": "cwork/lz/csrc/app_fn_081ce5f4.c",
+  "rs_src": "src/rust/fn_081ce5f4.rs",
+  "rs_symbol": "fn_081ce5f4"
+ },
+ "comparable_total": 234,
+ "verdict": "DIVERGENT",
+ "divergent_cases": [
+  {
+   "corpus": "a",
+   "case": "joint@081ce610:ret0x81e63e0=0x0",
+   "c_status": "pass",
+   "r_status": "fail",
+   "c_detail": "",
+   "r_detail": "r0 differs"
+  }
+ ],
+ "secs": 47.4,
+ "cave": "0x8380aec",
+ "tool": "oa_fn_diff (fn_diff_test, Rust leg relocated)"
+}

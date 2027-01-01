@@ -1,0 +1,9 @@
+[ae2run] wincache cap 576 MiB (auto, own_pop=1092 MiB, avail=3034 MiB, budget_ok=true, floor_ok=true)
+[ae2run] wincache cap 48 MiB (auto, own_pop=1441 MiB, avail=2693 MiB, budget_ok=false, floor_ok=true)
+[ae2run] wincache cap 576 MiB (auto, own_pop=737 MiB, avail=3280 MiB, budget_ok=true, floor_ok=true)
+[ae2run] wincache cap 48 MiB (auto, own_pop=1372 MiB, avail=2701 MiB, budget_ok=false, floor_ok=true)
+[ae2run] wincache cap 576 MiB (auto, own_pop=1267 MiB, avail=2790 MiB, budget_ok=true, floor_ok=true)
+[ae2run] wincache cap 48 MiB (auto, own_pop=1355 MiB, avail=2789 MiB, budget_ok=false, floor_ok=true)
+[ae2run] wincache cap 576 MiB (auto, own_pop=931 MiB, avail=2943 MiB, budget_ok=true, floor_ok=true)
+[ae2run] wincache cap 48 MiB (auto, own_pop=1588 MiB, avail=2319 MiB, budget_ok=false, floor_ok=true)
+{"address": "0x0825ef5c", "cave": "0x8327930", "verdict": "FAIL", "formed_verdict": "FAIL", "byte_identical": false, "comparable": 1, "failures": 0, "fail_detail": "candidate did not return at cap 300000 where the original completed (101 case(s); first: case all-zero: fault: Unhandled CPU exception (UC_ERR_EXCEPTION))", "blocks_total": 4, "blocks_covered": 3, "cand_blob_bytes": 60, "orig_bytes": 40, "secs": 46.3, "secs_adjudicate": 46.3, "candidate_form": "segment-extracted build-form bytes"}

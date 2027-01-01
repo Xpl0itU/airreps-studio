@@ -1,0 +1,4 @@
+[ae2run] wincache cap 576 MiB (auto, own_pop=5 MiB, avail=6104 MiB, budget_ok=true, floor_ok=true)
+[ae2run] wincache cap 48 MiB (auto, own_pop=1437 MiB, avail=4942 MiB, budget_ok=false, floor_ok=true)
+[ae2run] wincache cap 576 MiB (auto, own_pop=109 MiB, avail=6004 MiB, budget_ok=true, floor_ok=true)
+{"address": "0x082603a0", "cave": "0x838f734", "verdict": "FAIL", "formed_verdict": "FAIL", "byte_identical": false, "comparable": 0, "failures": 0, "fail_detail": "candidate did not return at cap 300000 where the original completed (103 case(s); first: case all-zero: did not return (instruction cap or wild branch))", "blocks_total": 3, "blocks_covered": 0, "cand_blob_bytes": 140, "orig_bytes": 72, "secs": 375.1, "secs_adjudicate": 373.4}

@@ -1,0 +1,55 @@
+{
+ "tool": "blob_fn_diff",
+ "results": [
+  {
+   "address": "0x0826c8e8",
+   "corpora": {
+    "a": {
+     "cases": 97,
+     "comparable": 97,
+     "divergent": 2,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 136,
+     "comparable": 135,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 100,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0826/app_fn_0826c8e8.c",
+    "rs_src": "src/rust/fn_0826c8e8.rs",
+    "rs_symbol": "fn_0826c8e8"
+   },
+   "comparable_total": 232,
+   "verdict": "DIVERGENT",
+   "divergent_cases": [
+    {
+     "corpus": "a",
+     "case": "joint@0826c902:glob0x1424142c=0x2",
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "r0 differs"
+    },
+    {
+     "corpus": "a",
+     "case": "joint@0826c936:fld0:0=0xc02,glob0x1424142c=0x2",
+     "c_status": "pass",
+     "r_status": "absent",
+     "c_detail": "",
+     "r_detail": ""
+    }
+   ],
+   "secs": 77.2,
+   "cave": "0x8372ee8",
+   "tool": "blob_fn_diff (fn_diff_test, candidate = segment-extracted build-form bytes)"
+  }
+ ]
+}

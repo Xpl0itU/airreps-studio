@@ -1,0 +1,79 @@
+{
+ "addr": "0x082156e4",
+ "cave": "0x837f01c",
+ "build_used": "NY rs=o3 c=o2",
+ "recipe_env": {
+  "NY_RS_OPT": "3",
+  "NY_C_OPT": "-O2"
+ },
+ "source": "src/rust/fn_082156e4.rs",
+ "symbol": "fn_082156e4",
+ "config": "gcc13@-Os",
+ "census_span": 170,
+ "baseline": {
+  "comparable": 82,
+  "failures": 0,
+  "blocks_covered": 6,
+  "blocks_total": 6,
+  "tier": "C-semantic"
+ },
+ "cave_len": 534,
+ "daemon": "rust production ae2run target-v2/release/ae2run",
+ "daemon_md5": "04d1e0385d22b83848f9284b2d49307e",
+ "gate_rc": 0,
+ "gate_secs": 15.4,
+ "gate_timeout": false,
+ "gate": {
+  "address": "0x082156e4",
+  "cave": "0x837f01c",
+  "verdict": "FAIL",
+  "formed_verdict": "FAIL",
+  "byte_identical": false,
+  "comparable": 81,
+  "failures": 1,
+  "fail_detail": "joint steering joint@082156f8:ret0x82186b8=0x0: memory writes differ (['win_00000000', 'page_06078000'])",
+  "blocks_total": 6,
+  "blocks_covered": 2,
+  "cand_blob_bytes": 534,
+  "orig_bytes": 170,
+  "secs": 13.6,
+  "secs_adjudicate": 13.3
+ },
+ "gate_exact_hold": false,
+ "fndiff_rc": 1,
+ "fndiff_secs": 90.4,
+ "fndiff_timeout": false,
+ "fndiff": {
+  "verdict": "DIVERGENT",
+  "comparable_total": 212,
+  "divergent_cases": [
+   {
+    "corpus": "a",
+    "case": "joint@082156f8:ret0x82186b8=0x0",
+    "c_status": "pass",
+    "r_status": "fail",
+    "c_detail": "",
+    "r_detail": "memory writes differ (['win_00000000', 'page_06078000'])"
+   }
+  ],
+  "joint_fail_ab": 0,
+  "corpora": {
+   "a": {
+    "cases": 82,
+    "comparable": 82,
+    "divergent": 1,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 131,
+    "comparable": 130,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "verdict": "FAIL"
+}

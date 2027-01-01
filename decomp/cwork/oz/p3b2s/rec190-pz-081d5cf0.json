@@ -1,0 +1,95 @@
+{
+ "addr": "0x081d5cf0",
+ "cave": "0x8385314",
+ "build_used": "NY rs=o3 c=o2",
+ "recipe_env": {
+  "NY_RS_OPT": "3",
+  "NY_C_OPT": "-O2"
+ },
+ "source": "src/rust/fn_081d5cf0.rs",
+ "symbol": "fn_081d5cf0",
+ "config": "gcc13@-Os",
+ "census_span": 126,
+ "baseline": {
+  "comparable": 56,
+  "failures": 0,
+  "blocks_covered": 5,
+  "blocks_total": 5,
+  "tier": "C-semantic"
+ },
+ "cave_len": 444,
+ "daemon": "rust production ae2run target-v2/release/ae2run",
+ "daemon_md5": "04d1e0385d22b83848f9284b2d49307e",
+ "gate_rc": 0,
+ "gate_secs": 24.4,
+ "gate_timeout": false,
+ "gate": {
+  "address": "0x081d5cf0",
+  "cave": "0x8385314",
+  "verdict": "FAIL",
+  "formed_verdict": "FAIL",
+  "byte_identical": false,
+  "comparable": 53,
+  "failures": 1,
+  "fail_detail": "joint steering joint@081d5d0e:ret0x81d4da8=0x1: r0 differs",
+  "blocks_total": 5,
+  "blocks_covered": 2,
+  "cand_blob_bytes": 444,
+  "orig_bytes": 126,
+  "secs": 22.0,
+  "secs_adjudicate": 19.0
+ },
+ "gate_exact_hold": false,
+ "fndiff_rc": 1,
+ "fndiff_secs": 82.1,
+ "fndiff_timeout": false,
+ "fndiff": {
+  "verdict": "DIVERGENT",
+  "comparable_total": 118,
+  "divergent_cases": [
+   {
+    "corpus": "a",
+    "case": "joint@081d5d0e:ret0x81d4da8=0x1",
+    "c_status": "pass",
+    "r_status": "fail",
+    "c_detail": "",
+    "r_detail": "r0 differs"
+   },
+   {
+    "corpus": "a",
+    "case": "joint@081d5d14:glob0x14209ef4=0x0,ret0x81d4da8=0x1",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "joint@081d5d58:glob0x14209ef4=0x1,ret0x81d4da8=0x1",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   }
+  ],
+  "joint_fail_ab": 0,
+  "corpora": {
+   "a": {
+    "cases": 56,
+    "comparable": 56,
+    "divergent": 3,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 62,
+    "comparable": 62,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "verdict": "FAIL"
+}

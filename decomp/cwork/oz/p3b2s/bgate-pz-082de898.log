@@ -1,0 +1,6 @@
+[ae2run] wincache cap 576 MiB (auto, own_pop=1150 MiB, avail=768 MiB, budget_ok=true, floor_ok=true)
+[ae2run] wincache cap 48 MiB (auto, own_pop=1368 MiB, avail=496 MiB, budget_ok=false, floor_ok=false)
+[ae2run] wincache cap 576 MiB (auto, own_pop=1267 MiB, avail=645 MiB, budget_ok=true, floor_ok=true)
+[ae2run] wincache cap 48 MiB (auto, own_pop=1609 MiB, avail=596 MiB, budget_ok=false, floor_ok=true)
+[ae2run] wincache cap 576 MiB (auto, own_pop=860 MiB, avail=1287 MiB, budget_ok=true, floor_ok=true)
+{"address": "0x082de898", "cave": "0x8373098", "verdict": "FAIL", "formed_verdict": "FAIL", "byte_identical": false, "comparable": 0, "failures": 0, "fail_detail": "candidate did not return at cap 300000 where the original completed (28 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))", "blocks_total": 1, "blocks_covered": 0, "cand_blob_bytes": 424, "orig_bytes": 314, "secs": 24.9, "secs_adjudicate": 24.9, "candidate_form": "segment-extracted build-form bytes"}
