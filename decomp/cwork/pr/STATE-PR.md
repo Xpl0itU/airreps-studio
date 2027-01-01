@@ -391,3 +391,53 @@ NEXT: R3 root-cause (runner tail-exec seam is the named
 suspect; W2C's split-callsite callee-return finding and PU
 P2's tail-exit environment-model attribution are adjacent
 evidence). No rebuild, no widened re-gate until it closes.
+
+## R3 ROOT-CAUSE — CLOSED (W4, RESULTS-P1-W4.md on oz-v8 @ 084038a)
+RUNNER CONVICTED — one mechanism, all four families. The
+production daemon's pair/pair_batch jobs silently ignored the
+job's cand_addr field (no occurrence of cand_addr in
+decomp/tools/ae2run/src/): the client sends it whenever
+ft.CAND_ADDR is set (OA relocated gate), but formed::run_pair
+ran the candidate at the ENTRY address always. A cave-linked
+candidate executed at entry lands every PC-relative branch
+leaving the blob shifted by (entry − cave): wild branch →
+UC_ERR_EXCEPTION (i), invalid instruction (ii), runaway /
+coverage collapse (iii), rare-case divergence (iv). The
+Python mirror's run_case has the same omission — which is why
+mirror replays agreed with the daemon and shadow legs passed.
+The tail-exec seam is EXONERATED (the candidate never reached
+it at its linked address).
+Proof: per-family representatives fault on the daemon and
+PASS at true cave geometry on the identical spec (captures in
+p1w4/capture-*.pkl). No candidate convicted; residue none.
+FIX (in-tree on oz-v8's ae2run sources): run_pair /
+run_pair_counted take a separate cand_addr; pair jobs parse
+cand_addr, default = addr (non-relocated jobs byte-identical
+in behaviour). Fixed binary md5 5414df0a9e4949219504ede17fd57ad7
+at ~/workspace/airreps/oz-w4-scratch/build/.../target-v2/release/ae2run;
+production pin 04d1e038… verified untouched. Proof package:
+gv_admit ADMITTED (mini-parity 8×128, GM fail probe 36/36);
+control 0x0834615c IDENTICAL 97; cargo arrival tests 4/4;
+ALL 18 flipped records re-run on the fixed binary: 18/18 PASS
+(exact-hold, fn_diff IDENTICAL, joint 0; accounts
+regate-w4-*/rec190-w4-*); PASS sample 26/26 set-(b) fn_diff
+legs IDENTICAL at unchanged comparable. Accounting note: 5
+records' pz-era fn_diff comparable was inflated (faulting
+leg's disjoint case names double-counted; names align 1:1
+post-fix) — the widened re-gate uses post-fix counting.
+RE-OPENED POPULATIONS (W4 §6): every verdict taken through
+pair/pair_batch with a RELOCATED candidate on the broken
+daemon — all OA relocated-gate verdicts, FAILs beyond the
+18, and any PASS whose placement-sensitive paths entry
+geometry happened not to exercise. In-place verdicts
+unaffected.
+BLOCKER FOR THE WIDENED RE-GATE: it must run on the FIXED
+binary as production. Landing 5414df0a… (port the fix to
+origin/main's ae2run, rebuild, admit, switch the pin —
+PZ-style) is owned outside this campaign per the W4 charter;
+the re-gate starts the moment it lands. Named re-checks
+after landing (consistent with this root, NOT re-adjudicated
+by W4): 0x0828f5bc (its residue was at a cave leg — plausibly
+this same class; Step 2's OUT stands until a clean standard-
+instrument PASS on the fixed binary) and 0x081cc2ac (PU P2's
+OUT stands on its own matrix until re-checked).
