@@ -111,17 +111,39 @@ pub(crate) mod wincache {
 
     // Task PY W5: pressure-adaptive cap (kernel shrinker
     // adaptation, P0-W1 #2/#9). Nominal cap is MAX_BYTES;
-    // when host MemAvailable drops under 2 GiB the
-    // effective cap drops to LOW_BYTES (the PX cap, whose
-    // CPU cost is the known trade). The cache is a pure
-    // memo -- shrinking it only forces deterministic
-    // regeneration, never different bytes.
+    // the effective cap drops to LOW_BYTES (the PX cap)
+    // under pressure. The cache is a pure memo -- shrinking
+    // it only forces deterministic regeneration, never
+    // different bytes.
     // AE2RUN_WINCACHE_MODE=high|low|auto (default auto)
-    // forces a mode for measurement. An unreadable
-    // /proc/meminfo fails to HIGH and logs once: the
-    // pressure path must never wedge a job.
+    // forces a mode for measurement.
+    //
+    // Task PZ S1: the auto signal is now AirReps' OWN
+    // headroom, not global pressure alone (the host sits
+    // chronically low on MemAvailable because of other
+    // tenants, so the PY signal rarely engaged HIGH even
+    // with AirReps idle). HIGH iff both hold:
+    //   own_pop_rss + DAEMON_ALLOWANCE <= TOTAL_BUDGET
+    //   MemAvailable >= AVAIL_FLOOR (emergency floor: a
+    //   genuine host collapse still forces LOW even when
+    //   our own population is small)
+    // Floor derivation: the N=2 low-gear footprint is
+    // 2 x (135 MB measured low session peak + 115 MB
+    // driver) = 500 MB; 512 MiB is that footprint rounded
+    // up -- below it the host cannot even guarantee the
+    // low gear's own working set, so LOW is mandatory.
+    // Fail-safe: if the own-population signal (or meminfo)
+    // is unreadable, fail to LOW and log once. This
+    // reverses PY's fail-HIGH for meminfo: for the OWN
+    // signal, uncertainty means we cannot prove headroom
+    // exists, and memory is the resource the cap protects
+    // (fail-closed for memory). AE2RUN_PROC_ROOT (default
+    // /proc) indirects the proc root so the fail-safe is
+    // exercisable in tests.
     const LOW_BYTES: usize = 48 * 1024 * 1024;
-    const PRESSURE_MIN_AVAIL_KB: u64 = 2 * 1024 * 1024;
+    const TOTAL_BUDGET_KB: u64 = 2_000 * 1024;
+    const DAEMON_ALLOWANCE_KB: u64 = 652 * 1024;
+    const AVAIL_FLOOR_KB: u64 = 512 * 1024;
 
     struct Adapt {
         inserts: u64,
@@ -133,8 +155,15 @@ pub(crate) mod wincache {
 
     static ADAPT: OnceLock<Mutex<Adapt>> = OnceLock::new();
 
-    fn mem_available_kb() -> Option<u64> {
-        let text = std::fs::read_to_string("/proc/meminfo").ok()?;
+    fn proc_root() -> String {
+        std::env::var("AE2RUN_PROC_ROOT")
+            .ok()
+            .filter(|s| !s.is_empty())
+            .unwrap_or_else(|| "/proc".to_string())
+    }
+
+    fn mem_available_kb(root: &str) -> Option<u64> {
+        let text = std::fs::read_to_string(format!("{root}/meminfo")).ok()?;
         for line in text.lines() {
             if let Some(rest) = line.strip_prefix("MemAvailable:") {
                 return rest
@@ -146,9 +175,61 @@ pub(crate) mod wincache {
         None
     }
 
+    /// AirReps' own population RSS (kB): daemon processes
+    /// (exe basename starts with "ae2run") plus client
+    /// driver processes (cmdline mentions fn_diff_test.py,
+    /// ae2run_client or capture.py). None iff the proc
+    /// root itself is unreadable; vanished processes
+    /// mid-scan are skipped, not failures. No cgroup
+    /// memory signal is used: this cell delegates no
+    /// memory controller (verified PZ survey: no
+    /// memory.current/max, empty cgroup.controllers).
+    fn own_population_kb(root: &str) -> Option<u64> {
+        let mut total: u64 = 0;
+        for entry in std::fs::read_dir(root).ok()? {
+            let Ok(entry) = entry else { continue };
+            let name = entry.file_name();
+            let Some(name) = name.to_str() else { continue };
+            if name.is_empty() || !name.bytes().all(|b| b.is_ascii_digit()) {
+                continue;
+            }
+            let dir = entry.path();
+            let is_daemon = std::fs::read_link(dir.join("exe"))
+                .ok()
+                .and_then(|p| p.file_name().and_then(|n| n.to_str()).map(|n| n.starts_with("ae2run")))
+                .unwrap_or(false);
+            let is_driver = if is_daemon {
+                false
+            } else {
+                std::fs::read(dir.join("cmdline"))
+                    .map(|c| {
+                        let c = String::from_utf8_lossy(&c);
+                        c.contains("fn_diff_test.py")
+                            || c.contains("ae2run_client")
+                            || c.contains("capture.py")
+                    })
+                    .unwrap_or(false)
+            };
+            if !is_daemon && !is_driver {
+                continue;
+            }
+            if let Ok(status) = std::fs::read_to_string(dir.join("status")) {
+                for line in status.lines() {
+                    if let Some(rest) = line.strip_prefix("VmRSS:") {
+                        if let Some(n) = rest.split_whitespace().next().and_then(|n| n.parse::<u64>().ok()) {
+                            total += n;
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+        Some(total)
+    }
+
     /// Effective byte cap for this insert. In auto mode the
-    /// pressure signal is re-read at most once per 1,024
-    /// inserts or 5 s, whichever comes first.
+    /// signals are re-read at most once per 1,024 inserts
+    /// or 5 s, whichever comes first.
     fn effective_cap() -> usize {
         match std::env::var("AE2RUN_WINCACHE_MODE").ok().as_deref() {
             Some("high") => return max_bytes(),
@@ -171,28 +252,42 @@ pub(crate) mod wincache {
         }
         st.inserts = 0;
         st.last = std::time::Instant::now();
-        let new = match mem_available_kb() {
-            Some(kb) if kb < PRESSURE_MIN_AVAIL_KB => LOW_BYTES.min(max_bytes()),
-            Some(_) => max_bytes(),
+        let root = proc_root();
+        let signal = own_population_kb(&root).zip(mem_available_kb(&root));
+        let new = match signal {
+            Some((own_kb, avail_kb)) => {
+                let budget_ok = own_kb + DAEMON_ALLOWANCE_KB <= TOTAL_BUDGET_KB;
+                let floor_ok = avail_kb >= AVAIL_FLOOR_KB;
+                let cap = if budget_ok && floor_ok {
+                    max_bytes()
+                } else {
+                    LOW_BYTES.min(max_bytes())
+                };
+                if !st.seen || cap != st.cap {
+                    eprintln!(
+                        "[ae2run] wincache cap {} MiB (auto, own_pop={} MiB, avail={} MiB, budget_ok={}, floor_ok={})",
+                        cap / (1024 * 1024),
+                        own_kb / 1024,
+                        avail_kb / 1024,
+                        budget_ok,
+                        floor_ok
+                    );
+                }
+                cap
+            }
             None => {
                 if !st.logged_fail {
                     st.logged_fail = true;
                     eprintln!(
-                        "[ae2run] wincache: /proc/meminfo unreadable, \
-                         pressure-adaptive cap failing to HIGH"
+                        "[ae2run] wincache cap {} MiB (auto, own-pop signal unreadable, failing to LOW)",
+                        LOW_BYTES.min(max_bytes()) / (1024 * 1024)
                     );
                 }
-                max_bytes()
+                LOW_BYTES.min(max_bytes())
             }
         };
-        if !st.seen || new != st.cap {
-            eprintln!(
-                "[ae2run] wincache cap {} MiB (auto, MemAvailable check)",
-                new / (1024 * 1024)
-            );
-            st.cap = new;
-            st.seen = true;
-        }
+        st.cap = new;
+        st.seen = true;
         st.cap
     }
 
