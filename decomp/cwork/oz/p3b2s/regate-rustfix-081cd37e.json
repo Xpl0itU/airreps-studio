@@ -1,0 +1,161 @@
+{
+ "addr": "0x081cd37e",
+ "route": "relocated",
+ "link": "0x837b210",
+ "why": "byte-differ",
+ "candidate_form": "segment-extracted build-form bytes",
+ "blob_len": 26,
+ "blob_sha256": "6715cb809a418f24ad59e47624cd4e30d13d6917d84839d860a636c9597bd833",
+ "source": "src/rust/leaf_cbz_cmp_b_cmp__081cd37e.rs",
+ "symbol": "leaf_cbz_cmp_b_cmp__081cd37e",
+ "config": "gcc13@-Os",
+ "census_span": 28,
+ "baseline": {
+  "comparable": 35,
+  "failures": 0,
+  "blocks_covered": 7,
+  "blocks_total": 7,
+  "tier": "C-semantic"
+ },
+ "recipe_env": {
+  "RUSTC_BOOTSTRAP": "1",
+  "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+  "NY_C_OPT": "-O2"
+ },
+ "daemon": "rust production ae2run target-v2/release/ae2run",
+ "daemon_md5": "32ef6f1f67b95a773cbee8759916a6a1",
+ "instrument": "fixed (bdcb04e42: blob_fn_diff pops NY_C_OPT/NY_C_EXTRA at startup)",
+ "gate_rc": 0,
+ "gate_secs": 15.6,
+ "gate_timeout": false,
+ "gate": {
+  "address": "0x081cd37e",
+  "cave": "0x837b210",
+  "verdict": "FAIL",
+  "formed_verdict": "FAIL",
+  "byte_identical": false,
+  "comparable": 32,
+  "failures": 3,
+  "fail_detail": "case arg0=0x0: r0 differs",
+  "blocks_total": 7,
+  "blocks_covered": 4,
+  "cand_blob_bytes": 26,
+  "orig_bytes": 28,
+  "secs": 12.0,
+  "secs_adjudicate": 12.0,
+  "candidate_form": "segment-extracted build-form bytes"
+ },
+ "gate_exact_hold": false,
+ "fndiff_rc": 1,
+ "fndiff_secs": 58.9,
+ "fndiff_timeout": false,
+ "fndiff": {
+  "verdict": "DIVERGENT",
+  "comparable_total": 97,
+  "divergent_cases": [
+   {
+    "corpus": "a",
+    "case": "arg0=0x0",
+    "c_status": "pass",
+    "r_status": "fail",
+    "c_detail": "",
+    "r_detail": "r0 differs"
+   },
+   {
+    "corpus": "a",
+    "case": "arg0=0x1",
+    "c_status": "pass",
+    "r_status": "fail",
+    "c_detail": "",
+    "r_detail": "r0 differs"
+   },
+   {
+    "corpus": "a",
+    "case": "arg0=0x3",
+    "c_status": "pass",
+    "r_status": "fail",
+    "c_detail": "",
+    "r_detail": "r0 differs"
+   },
+   {
+    "corpus": "b",
+    "case": "b-arg0-0",
+    "reg": [
+     0,
+     0
+    ],
+    "n_overrides": 0,
+    "n_pokes": 0,
+    "image_fill": null,
+    "c_status": "pass",
+    "r_status": "fail",
+    "c_detail": "",
+    "r_detail": "r0 differs"
+   },
+   {
+    "corpus": "b",
+    "case": "b-arg0-1",
+    "reg": [
+     0,
+     1
+    ],
+    "n_overrides": 0,
+    "n_pokes": 0,
+    "image_fill": null,
+    "c_status": "pass",
+    "r_status": "fail",
+    "c_detail": "",
+    "r_detail": "r0 differs"
+   },
+   {
+    "corpus": "b",
+    "case": "b-arg0-3",
+    "reg": [
+     0,
+     1
+    ],
+    "n_overrides": 0,
+    "n_pokes": 0,
+    "image_fill": null,
+    "c_status": "pass",
+    "r_status": "fail",
+    "c_detail": "",
+    "r_detail": "r0 differs"
+   },
+   {
+    "corpus": "b",
+    "case": "b-gradptr-a0-1",
+    "reg": [
+     0,
+     1
+    ],
+    "n_overrides": 0,
+    "n_pokes": 8,
+    "image_fill": "pos",
+    "c_status": "pass",
+    "r_status": "fail",
+    "c_detail": "",
+    "r_detail": "r0 differs"
+   }
+  ],
+  "joint_fail_ab": 0,
+  "corpora": {
+   "a": {
+    "cases": 35,
+    "comparable": 35,
+    "divergent": 3,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 62,
+    "comparable": 62,
+    "divergent": 4,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "verdict": "FAIL"
+}

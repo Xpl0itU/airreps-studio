@@ -1,0 +1,1 @@
+{"address": "0x082d1942", "cave": "0x838fd8c", "verdict": "coverage-partial", "formed_verdict": "coverage-partial", "byte_identical": false, "comparable": 33, "failures": 0, "fail_detail": null, "blocks_total": 5, "blocks_covered": 3, "cand_blob_bytes": 116, "orig_bytes": 72, "secs": 1.9, "secs_adjudicate": 1.8}

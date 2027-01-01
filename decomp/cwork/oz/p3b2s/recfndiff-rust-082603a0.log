@@ -1,0 +1,918 @@
+{
+ "address": "0x082603a0",
+ "corpora": {
+  "a": {
+   "cases": 206,
+   "comparable": 206,
+   "divergent": 103,
+   "joint_fail": 0
+  },
+  "b": {
+   "cases": 130,
+   "comparable": 130,
+   "divergent": 130,
+   "joint_fail": 0
+  },
+  "c": {
+   "status": "untestable: no harvest file supplied"
+  }
+ },
+ "record": {
+  "size": 72,
+  "build": "gcc13@-Os",
+  "c_src": "src/app/0826/app_fn_082603a0.c",
+  "rs_src": "src/rust/fn_082603a0.rs",
+  "rs_symbol": "fn_082603a0"
+ },
+ "comparable_total": 336,
+ "verdict": "DIVERGENT",
+ "divergent_cases": [
+  {
+   "corpus": "a",
+   "case": "all-one",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "all-zero",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg0=0x0",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg0=0x1",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg0=0x10",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg0=0x100",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg0=0x10000",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg0=0x1000000",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg0=0x1060bb8",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg0=0x138008",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg0=0x1858b2f",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg0=0x2",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg0=0x3",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg0=0x397114",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg0=0x480b49",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg0=0x481349",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg0=0x490848",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg0=0x5",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg0=0x72656d",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg0=0x8",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg0=0x831",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg0=0x83116",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg0=0x83143",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg0=0x83177",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg0=0xb12378",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg0=0xbd08b8",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg1=0x0",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg1=0x1",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg1=0x10",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg1=0x100",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg1=0x10000",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg1=0x1000000",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg1=0x1060bb8",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg1=0x138008",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg1=0x1858b2f",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg1=0x2",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg1=0x3",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg1=0x397114",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg1=0x480b49",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg1=0x481349",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg1=0x490848",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg1=0x5",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg1=0x72656d",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg1=0x8",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg1=0x831",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg1=0x83116",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg1=0x83143",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg1=0x83177",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg1=0xb12378",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg1=0xbd08b8",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg2=0x0",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg2=0x1",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg2=0x10",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg2=0x100",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg2=0x10000",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg2=0x1000000",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg2=0x1060bb8",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg2=0x138008",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg2=0x1858b2f",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg2=0x2",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg2=0x3",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg2=0x397114",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg2=0x480b49",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg2=0x481349",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg2=0x490848",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg2=0x5",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg2=0x72656d",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg2=0x8",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg2=0x831",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg2=0x83116",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg2=0x83143",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg2=0x83177",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg2=0xb12378",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg2=0xbd08b8",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg3=0x0",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg3=0x1",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg3=0x10",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg3=0x100",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg3=0x10000",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg3=0x1000000",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg3=0x1060bb8",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg3=0x138008",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg3=0x1858b2f",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg3=0x2",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg3=0x3",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg3=0x397114",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg3=0x480b49",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg3=0x481349",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg3=0x490848",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg3=0x5",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg3=0x72656d",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg3=0x8",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg3=0x831",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg3=0x83116",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg3=0x83143",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg3=0x83177",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg3=0xb12378",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "arg3=0xbd08b8",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "count2",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "count4",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "count8",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "field-index",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "a",
+   "case": "string",
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "b",
+   "case": "b-arg0-0",
+   "reg": [
+    0,
+    0
+   ],
+   "n_overrides": 0,
+   "n_pokes": 0,
+   "image_fill": null,
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "b",
+   "case": "b-arg0-1",
+   "reg": [
+    0,
+    1
+   ],
+   "n_overrides": 0,
+   "n_pokes": 0,
+   "image_fill": null,
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "b",
+   "case": "b-arg0-2",
+   "reg": [
+    0,
+    1
+   ],
+   "n_overrides": 0,
+   "n_pokes": 0,
+   "image_fill": null,
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  },
+  {
+   "corpus": "b",
+   "case": "b-arg0-3",
+   "reg": [
+    0,
+    1
+   ],
+   "n_overrides": 0,
+   "n_pokes": 0,
+   "image_fill": null,
+   "c_status": "pass",
+   "r_status": "nonreturn",
+   "c_detail": "",
+   "r_detail": "did not return (instruction cap or wild branch)"
+  }
+ ],
+ "secs": 57.6,
+ "cave": "0x838f734",
+ "tool": "oa_fn_diff (fn_diff_test, Rust leg relocated)"
+}

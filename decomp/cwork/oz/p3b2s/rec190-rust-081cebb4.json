@@ -1,0 +1,33 @@
+{
+ "addr": "0x081cebb4",
+ "cave": "0x8384c64",
+ "build_used": "NY rs=o3 c=o2",
+ "recipe_env": {
+  "NY_RS_OPT": "3",
+  "NY_C_OPT": "-O2"
+ },
+ "source": "src/rust/fn_081cebb4.rs",
+ "symbol": "fn_081cebb4",
+ "config": "gcc13@-Os",
+ "census_span": 46,
+ "baseline": {
+  "comparable": 79,
+  "failures": 0,
+  "blocks_covered": 4,
+  "blocks_total": 4,
+  "tier": "C-semantic"
+ },
+ "cave_len": 382,
+ "daemon": "rust production ae2run target-v2/release/ae2run",
+ "daemon_md5": "32ef6f1f67b95a773cbee8759916a6a1",
+ "gate_rc": -1,
+ "gate_secs": 1200.1,
+ "gate_timeout": true,
+ "gate_error": "Expecting value: line 1 column 1 (char 0)",
+ "gate": null,
+ "fndiff_rc": -1,
+ "fndiff_secs": 1200.0,
+ "fndiff_timeout": true,
+ "fndiff_error": "[Errno 2] No such file or directory: '/home/hatch/workspace/airreps/oz-wt/decomp/cwork/oz/p3b2s/recfndiff-rust-081cebb4.json'",
+ "verdict": "FAIL"
+}

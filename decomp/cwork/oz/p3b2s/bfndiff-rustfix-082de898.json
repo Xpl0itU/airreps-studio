@@ -1,0 +1,323 @@
+{
+ "tool": "blob_fn_diff",
+ "results": [
+  {
+   "address": "0x082de898",
+   "corpora": {
+    "a": {
+     "cases": 56,
+     "comparable": 56,
+     "divergent": 28,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 61,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 314,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/082d/app_fn_082de898.c",
+    "rs_src": "src/rust/fn_082de898.rs",
+    "rs_symbol": "fn_082de898"
+   },
+   "comparable_total": 117,
+   "verdict": "DIVERGENT",
+   "divergent_cases": [
+    {
+     "corpus": "a",
+     "case": "all-one",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "a",
+     "case": "all-zero",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x0",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x1",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x10",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x2",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x3",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x5",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x8",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x0",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x1",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x10",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x2",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x3",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x5",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x8",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x0",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x1",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x10",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x2",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x3",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x5",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x8",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "a",
+     "case": "count2",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "a",
+     "case": "count4",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "a",
+     "case": "count8",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "a",
+     "case": "field-index",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "a",
+     "case": "string",
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "b",
+     "case": "b-arg0-0",
+     "reg": [
+      0,
+      0
+     ],
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "b",
+     "case": "b-arg0-1",
+     "reg": [
+      0,
+      1
+     ],
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "b",
+     "case": "b-arg0-2",
+     "reg": [
+      0,
+      1
+     ],
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    },
+    {
+     "corpus": "b",
+     "case": "b-arg0-3",
+     "reg": [
+      0,
+      1
+     ],
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+    }
+   ],
+   "secs": 38.8,
+   "cave": "0x8373098",
+   "tool": "blob_fn_diff (fn_diff_test, candidate = segment-extracted build-form bytes)"
+  }
+ ]
+}

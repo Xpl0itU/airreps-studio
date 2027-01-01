@@ -1,0 +1,1 @@
+{"address": "0x081ce5f4", "cave": "0x8380aec", "verdict": "FAIL", "formed_verdict": "FAIL", "byte_identical": false, "comparable": 103, "failures": 1, "fail_detail": "joint steering joint@081ce610:ret0x81e63e0=0x0: r0 differs", "blocks_total": 4, "blocks_covered": 3, "cand_blob_bytes": 388, "orig_bytes": 66, "secs": 13.4, "secs_adjudicate": 12.9}

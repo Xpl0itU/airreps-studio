@@ -1,0 +1,1 @@
+{"address": "0x081f8d70", "cave": "0x837d9fc", "verdict": "FAIL", "formed_verdict": "FAIL", "byte_identical": false, "comparable": 87, "failures": 0, "fail_detail": "joint steering joint@081f8dc6:fld0:4=0x220: candidate did not return at cap 300000", "blocks_total": 16, "blocks_covered": 9, "cand_blob_bytes": 2456, "orig_bytes": 184, "secs": 41.7, "secs_adjudicate": 36.9}

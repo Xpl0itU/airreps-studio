@@ -1,0 +1,119 @@
+{
+ "addr": "0x081f8d70",
+ "cave": "0x837d9fc",
+ "build_used": "NY rs=o3 c=o2",
+ "recipe_env": {
+  "NY_RS_OPT": "3",
+  "NY_C_OPT": "-O2"
+ },
+ "source": "src/rust/record_key_accept_check__081f8d70.rs",
+ "symbol": "record_key_accept_check__081f8d70",
+ "config": "gcc13@-Os",
+ "census_span": 184,
+ "baseline": {
+  "comparable": 94,
+  "failures": 0,
+  "blocks_covered": 16,
+  "blocks_total": 16,
+  "tier": "C-semantic"
+ },
+ "cave_len": 2456,
+ "daemon": "rust production ae2run target-v2/release/ae2run",
+ "daemon_md5": "32ef6f1f67b95a773cbee8759916a6a1",
+ "gate_rc": 0,
+ "gate_secs": 47.7,
+ "gate_timeout": false,
+ "gate": {
+  "address": "0x081f8d70",
+  "cave": "0x837d9fc",
+  "verdict": "FAIL",
+  "formed_verdict": "FAIL",
+  "byte_identical": false,
+  "comparable": 87,
+  "failures": 0,
+  "fail_detail": "joint steering joint@081f8dc6:fld0:4=0x220: candidate did not return at cap 300000",
+  "blocks_total": 16,
+  "blocks_covered": 9,
+  "cand_blob_bytes": 2456,
+  "orig_bytes": 184,
+  "secs": 41.7,
+  "secs_adjudicate": 36.9
+ },
+ "gate_exact_hold": false,
+ "fndiff_rc": 1,
+ "fndiff_secs": 185.6,
+ "fndiff_timeout": false,
+ "fndiff": {
+  "verdict": "DIVERGENT",
+  "comparable_total": 229,
+  "divergent_cases": [
+   {
+    "corpus": "a",
+    "case": "joint@081f8dc6:fld0:4=0x220",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "did not return (instruction cap or wild branch)"
+   },
+   {
+    "corpus": "a",
+    "case": "joint@081f8dd4:fld0:4=0x200",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "joint@081f8de2:fld0:4=0x201",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "joint@081f8df0:fld0:4=0x20e",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "joint@081f8dfe:fld0:4=0x20f",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "joint@081f8e0c:fld0:4=0x240",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   }
+  ],
+  "joint_fail_ab": 0,
+  "corpora": {
+   "a": {
+    "cases": 94,
+    "comparable": 93,
+    "divergent": 6,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 136,
+    "comparable": 136,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "verdict": "FAIL"
+}

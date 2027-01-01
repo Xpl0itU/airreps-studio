@@ -1,0 +1,48 @@
+{
+ "addr": "0x08274d3c",
+ "cave": "0x837ec8c",
+ "build_used": "NY rs=o3 c=o2",
+ "recipe_env": {
+  "NY_RS_OPT": "3",
+  "NY_C_OPT": "-O2"
+ },
+ "source": "src/rust/fn_08274d3c.rs",
+ "symbol": "fn_08274d3c",
+ "config": "gcc13@-Os",
+ "census_span": 162,
+ "baseline": {
+  "comparable": 113,
+  "failures": 0,
+  "blocks_covered": 10,
+  "blocks_total": 10,
+  "tier": "C-semantic"
+ },
+ "cave_len": 538,
+ "daemon": "rust production ae2run target-v2/release/ae2run",
+ "daemon_md5": "32ef6f1f67b95a773cbee8759916a6a1",
+ "gate_rc": 0,
+ "gate_secs": 114.6,
+ "gate_timeout": false,
+ "gate": {
+  "address": "0x08274d3c",
+  "cave": "0x837ec8c",
+  "verdict": "C-semantic",
+  "formed_verdict": "C-semantic",
+  "byte_identical": false,
+  "comparable": 113,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 10,
+  "blocks_covered": 10,
+  "cand_blob_bytes": 538,
+  "orig_bytes": 162,
+  "secs": 109.6,
+  "secs_adjudicate": 103.3
+ },
+ "gate_exact_hold": true,
+ "fndiff_rc": -1,
+ "fndiff_secs": 1200.1,
+ "fndiff_timeout": true,
+ "fndiff_error": "[Errno 2] No such file or directory: '/home/hatch/workspace/airreps/oz-wt/decomp/cwork/oz/p3b2s/recfndiff-rust-08274d3c.json'",
+ "verdict": "FAIL"
+}

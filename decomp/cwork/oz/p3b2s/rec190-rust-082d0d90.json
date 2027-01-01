@@ -1,0 +1,808 @@
+{
+ "addr": "0x082d0d90",
+ "cave": "0x838fcb0",
+ "build_used": "NY rs=json c=o2",
+ "recipe_env": {
+  "RUSTC_BOOTSTRAP": "1",
+  "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+  "NY_C_OPT": "-O2"
+ },
+ "source": "src/rust/fn_082d0d90.rs",
+ "symbol": "fn_082d0d90",
+ "config": "gcc13@-Os",
+ "census_span": 138,
+ "baseline": {
+  "comparable": 87,
+  "failures": 0,
+  "blocks_covered": 15,
+  "blocks_total": 15,
+  "tier": "C-semantic"
+ },
+ "cave_len": 218,
+ "daemon": "rust production ae2run target-v2/release/ae2run",
+ "daemon_md5": "32ef6f1f67b95a773cbee8759916a6a1",
+ "gate_rc": 0,
+ "gate_secs": 21.6,
+ "gate_timeout": false,
+ "gate": {
+  "address": "0x082d0d90",
+  "cave": "0x838fcb0",
+  "verdict": "FAIL",
+  "formed_verdict": "FAIL",
+  "byte_identical": false,
+  "comparable": 0,
+  "failures": 0,
+  "fail_detail": "candidate did not return at cap 300000 where the original completed (55 case(s); first: case all-zero: fault: Invalid instruction (UC_ERR_INSN_INVALID))",
+  "blocks_total": 15,
+  "blocks_covered": 0,
+  "cand_blob_bytes": 218,
+  "orig_bytes": 138,
+  "secs": 20.7,
+  "secs_adjudicate": 20.1
+ },
+ "gate_exact_hold": false,
+ "fndiff_rc": 1,
+ "fndiff_secs": 36.9,
+ "fndiff_timeout": false,
+ "fndiff": {
+  "verdict": "DIVERGENT",
+  "comparable_total": 285,
+  "divergent_cases": [
+   {
+    "corpus": "a",
+    "case": "all-one",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "all-zero",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg1=0x0",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg1=0x1",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg1=0x10",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg1=0x1816500",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg1=0x2",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg1=0x2040148",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg1=0x2040160",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg1=0x2040181",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg1=0x2082d72",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg1=0x2082d7c",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg1=0x2082d85",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg1=0x217472",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg1=0x3",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg1=0x4018165",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg1=0x5",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg1=0x63",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg1=0x632e63",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg1=0x632e6c",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg1=0x632e72",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg1=0x632e74",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg1=0x6370",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg1=0x637044",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg1=0x8",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg1=0xf877bbf",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg3=0x0",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg3=0x1",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg3=0x10",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg3=0x1816500",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg3=0x2",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg3=0x2040148",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg3=0x2040160",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg3=0x2040181",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg3=0x2082d72",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg3=0x2082d7c",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg3=0x2082d85",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg3=0x217472",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg3=0x3",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg3=0x4018165",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg3=0x5",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg3=0x63",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg3=0x632e63",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg3=0x632e6c",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg3=0x632e72",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg3=0x632e74",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg3=0x6370",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg3=0x637044",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg3=0x8",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "arg3=0xf877bbf",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "count2",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "count4",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "count8",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "field-index",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "a",
+    "case": "joint@082d0dea:fld0:0=0x1,fld2:-8=0x6,ptr(arg0)+0=0x30000100",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "joint@082d0df0:fld0:0=0x1,fld2:-2=0x1,fld2:-8=0x6,ptr(arg0)+0=0x30000100",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "joint@082d0dfc:fld0:0=0x1,fld2:-2=0x0,fld2:-8=0x6,ptr(arg0)+0=0x30000100",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(0, 0)=0",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(0, 0)=1",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(0, 0)=16",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(0, 0)=3",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(0, 0)=32",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(0, 0)=5",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(0, 0)=8",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(0, 5)=0",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(0, 5)=1",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(0, 5)=16",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(0, 5)=3",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(0, 5)=32",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(0, 5)=5",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(0, 5)=8",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, -2)=0",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, -2)=1",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, -2)=16",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, -2)=3",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, -2)=32",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, -2)=5",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, -2)=8",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, -8)=0",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, -8)=1",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, -8)=16",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, -8)=3",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, -8)=32",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, -8)=5",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, -8)=8",
+    "c_status": "pass",
+    "r_status": "absent",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "string",
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "b",
+    "case": "b-field-a0-o0-0",
+    "reg": null,
+    "n_overrides": 0,
+    "n_pokes": 0,
+    "image_fill": null,
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "b",
+    "case": "b-field-a0-o0-1",
+    "reg": null,
+    "n_overrides": 0,
+    "n_pokes": 0,
+    "image_fill": null,
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "b",
+    "case": "b-field-a0-o0-2",
+    "reg": null,
+    "n_overrides": 0,
+    "n_pokes": 0,
+    "image_fill": null,
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   },
+   {
+    "corpus": "b",
+    "case": "b-field-a0-o0-255",
+    "reg": null,
+    "n_overrides": 0,
+    "n_pokes": 0,
+    "image_fill": null,
+    "c_status": "pass",
+    "r_status": "nonreturn",
+    "c_detail": "",
+    "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+   }
+  ],
+  "joint_fail_ab": 0,
+  "corpora": {
+   "a": {
+    "cases": 142,
+    "comparable": 141,
+    "divergent": 86,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 154,
+    "comparable": 144,
+    "divergent": 144,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "verdict": "FAIL"
+}

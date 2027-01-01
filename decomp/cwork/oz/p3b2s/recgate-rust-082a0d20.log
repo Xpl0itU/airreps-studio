@@ -1,0 +1,1 @@
+{"address": "0x082a0d20", "cave": "0x83900b0", "verdict": "FAIL", "formed_verdict": "FAIL", "byte_identical": false, "comparable": 37, "failures": 1, "fail_detail": "joint steering joint@082a0d4e:ret0x82d2fdc=0x0: memory writes differ (['win_00000000'])", "blocks_total": 9, "blocks_covered": 3, "cand_blob_bytes": 214, "orig_bytes": 142, "secs": 1.9, "secs_adjudicate": 1.8}
