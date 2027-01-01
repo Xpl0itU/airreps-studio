@@ -18,10 +18,12 @@ daemon the resolver serves. _CANONICAL_BIN below is
 that Rust v2 path — the managed-vs-pinned test compares
 against it, so it must match ae2run_host.V2_BIN.
 """
+import fcntl
 import json
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -39,6 +41,67 @@ BIN = Path(os.environ.get("AE2RUN_BIN", str(_CANONICAL_BIN)))
 _daemon = None
 _daemon_path = None  # binary the live daemon was spawned from
 
+# Task PX Phase 2: cross-process cap on live daemons. Each
+# driver holds one flock'ed slot file for its daemon's whole
+# lifetime; flock auto-releases if the driver dies, so no
+# stale cleanup is needed. ae2run_probe's separate daemon is
+# NOT covered by this cap.
+_SLOT_DIR = Path.home() / ".cache" / "ae2run-slots"
+_slot_file = None  # open slot file while a daemon is held
+
+
+def _max_daemons():
+    raw = os.environ.get("AE2RUN_MAX_DAEMONS")
+    if raw is None:
+        return 3
+    try:
+        n = int(raw)
+        if n < 1:
+            raise ValueError
+        return n
+    except ValueError:
+        print(f"ae2run_client: invalid AE2RUN_MAX_DAEMONS={raw!r}, "
+              "using default 3", file=sys.stderr, flush=True)
+        return 3
+
+
+def _acquire_slot():
+    global _slot_file
+    if _slot_file is not None:
+        return
+    n = _max_daemons()
+    _SLOT_DIR.mkdir(parents=True, exist_ok=True)
+    waited = 0.0
+    next_notice = 0.0
+    while True:
+        for i in range(n):
+            f = open(_SLOT_DIR / f"slot-{i}.lock", "a+")
+            try:
+                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                f.close()
+                continue
+            _slot_file = f
+            return
+        if waited >= next_notice:
+            print(f"ae2run_client: daemon cap reached "
+                  f"({n} live daemons max, AE2RUN_MAX_DAEMONS); "
+                  f"waiting for a free slot ({waited:.0f}s)",
+                  file=sys.stderr, flush=True)
+            next_notice += 30.0
+        time.sleep(2)
+        waited += 2.0
+
+
+def _release_slot():
+    global _slot_file
+    if _slot_file is not None:
+        try:
+            _slot_file.close()  # closing drops the flock
+        except Exception:
+            pass
+        _slot_file = None
+
 
 def _resolve_bin():
     if BIN != _CANONICAL_BIN or os.environ.get("AE2RUN_HOST_OFF"):
@@ -51,16 +114,21 @@ def _spawn():
     global _daemon_path
     path = _resolve_bin()
     _daemon_path = path
-    p = subprocess.Popen([str(path)], stdin=subprocess.PIPE,
-                         stdout=subprocess.PIPE, text=True)
+    _acquire_slot()
     try:
+        p = subprocess.Popen([str(path)], stdin=subprocess.PIPE,
+                             stdout=subprocess.PIPE, text=True)
         p.stdin.write(json.dumps(
             {"init_image_path": str(cprobe.IMAGE)}) + "\n")
         p.stdin.flush()
         if not p.stdout.readline():
             raise EOFError(f"ae2run daemon at {path} died at init")
     except Exception:
-        p.kill()
+        try:
+            p.kill()
+        except Exception:
+            pass
+        _release_slot()
         raise
     return p
 
@@ -73,6 +141,7 @@ def _drop_daemon():
         except Exception:
             pass
         _daemon = None
+    _release_slot()
 
 
 def _get_daemon():
