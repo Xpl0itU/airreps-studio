@@ -65,15 +65,28 @@ pub extern "C" fn fn_0828f5bc(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
         1
     } else {
         write_halfword_wide(a2 + 140, 0x102);
+        // Stock loads 0x102 into r3 to store it (0x0828f60c),
+        // so the initialiser's last argument is 0x102 on
+        // this path, not the value r3 held before.
+        arg3 = 0x102;
         0
     };
     let init = unsafe { ext_0828f5a4(a2, first, arg2, arg3) };
-    if init != 0 {
-        return init;
+    // Stock calls the initialiser with bl and tests the
+    // result afterwards (0x0828f618-0x0828f622); the call
+    // must stay a call — if it is emitted as an exit tail
+    // branch the runner executes the callee body instead
+    // of the call abstraction, which is a different
+    // behaviour. The unconditional re-read of the +140
+    // halfword below keeps the call out of tail position
+    // on every path (the compiler otherwise splits the
+    // call and tail-branches the already-nonzero path);
+    // the re-read is unobservable — the initialiser does
+    // not write +140, so it yields the value already in
+    // `existing`, and only writes are compared.
+    let after = read_halfword_wide(a2 + 140);
+    if init == 0 && had_halfword == 0 && after == 0x102 {
+        write_byte_wide(a2 + 142, 1);
     }
-    if had_halfword != 0 {
-        return init;
-    }
-    write_byte_wide(a2 + 142, 1);
     init
 }
