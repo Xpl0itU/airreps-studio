@@ -12,10 +12,11 @@ extern "C" {
     fn ext_08240e98(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_0825d1f0(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08244074(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
-pub extern "C" fn apply_mode_change__0825d288(new_mode: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
+pub extern "C" fn apply_mode_change__0825d288(new_mode: u32, _a1: u32, a2: u32, a3: u32) -> u32 {
     const MODE: u32 = 0x14207D1E;
     // FFI calls and the volatile mode-byte access: the
     // unsafe boundary.
@@ -32,6 +33,12 @@ pub extern "C" fn apply_mode_change__0825d288(new_mode: u32, _a1: u32, _a2: u32,
         ext_08240ac4(new_mode, 0x060B8FC6, 1, new_mode);
         ext_08240e98(new_mode, 0x060B8FC6, 1, new_mode);
         ext_0825d1f0(new_mode, 0x060B8FC6, 1, new_mode);
-        0
+        if new_mode == 0 {
+            return 0;
+        }
+        // P1-L5A: on the new_mode != 0 path stock exits by
+        // tail call to 0x8244074 with r0 = 0, r1 = 0 (r1 is
+        // live in the target; r2/r3 are dead there).
+        ext_08244074(0, 0, a2, a3)
     }
 }

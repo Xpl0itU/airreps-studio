@@ -33,6 +33,7 @@ extern "C" {
     fn ext_082832d0(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_082950f2(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_082954b4(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_082832ec(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 /// Log tag base used by every AWS log call in the cluster.
@@ -68,7 +69,13 @@ pub extern "C" fn aws_mce_partner_state_update__082954dc(
             ext_082954b4(1, fwd1, fwd2, fwd3);
         }
     }
-    // FFI call: the closing log; its result is the
-    // function's return, as in the C.
-    unsafe { ext_081fc310(LOG_TAG_BASE, LOG_ID, 1, code) }
+    // FFI call: the closing log.
+    let logged = unsafe { ext_081fc310(LOG_TAG_BASE, LOG_ID, 1, code) };
+    // P1-L5A: stock restores its frame and exits by tail
+    // call to 0x82832ec, the lock-state reader (which
+    // reads no entry register); the log call's register
+    // state is what stock carries into it. This
+    // supersedes the NE-T3 note above: the tail half of
+    // the lock pair is now called.
+    unsafe { ext_082832ec(logged, LOG_ID, 1, code) }
 }

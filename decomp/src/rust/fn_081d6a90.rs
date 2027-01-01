@@ -44,6 +44,7 @@ extern "C" {
     fn ext_081d5eb8(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_081d5fac(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_081d695c(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_081d6a4c(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
@@ -76,5 +77,7 @@ pub extern "C" fn fn_081d6a90(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
     v = unsafe { ext_081d5be8(v, a1, a2, a3) };
     v = unsafe { ext_081d5dac(v, a1, a2, a3) };
     v = unsafe { ext_081d5eb8(v, a1, a2, a3) };
-    v
+    // P1-L5A: stock exits by tail call to 0x81d6a4c with
+    // r0 = v, r1 = a1, r2 = a2, r3 = restored entry a3.
+    unsafe { ext_081d6a4c(v, a1, a2, a3) }
 }

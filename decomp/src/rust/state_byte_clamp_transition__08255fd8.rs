@@ -19,6 +19,8 @@ extern "C" {
     fn ext_08255d18(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08256fe4(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08255ca0(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08256e10(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
@@ -37,10 +39,15 @@ pub extern "C" fn state_byte_clamp_transition__08255fd8(ctx: u32, state_ptr: u32
         if state > 2 {
             core::ptr::write_volatile(state_ptr as *mut u8, 6);
             ext_08255d18(3, 0x060B1811, 1, 6);
-            return clamp_result;
+            // P1-L5A: stock exits by tail call to
+            // 0x8256e10 with r0 = clamp_result (the
+            // target reads r0 only).
+            return ext_08256e10(clamp_result, 0x060B1811, 1, 6);
         }
         ext_08256fe4(ctx, 0x060B1811, 1, state);
         ext_08255d18(1, 0x060B1811, 1, state);
-        0
+        // P1-L5A: stock exits by tail call to 0x8255ca0
+        // with r0 = 0, r1 = 0xC, r2 = 0 (r3 dead there).
+        ext_08255ca0(0, 0xC, 0, state)
     }
 }

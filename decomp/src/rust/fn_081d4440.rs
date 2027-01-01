@@ -31,6 +31,7 @@ extern "C" {
     fn ext_081d40b0(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_0830a300(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_081dd85c(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 // Scoped volatile helpers: one raw operation each,
@@ -72,7 +73,11 @@ pub extern "C" fn fn_081d4440(mode: u32, word1: u32, word2: u32, word3: u32) -> 
         if first != 0 {
             return result;
         }
-        return unsafe { ext_0830a300(0x08339318, 0x06007B29, first, half) };
+        let t = unsafe { ext_0830a300(0x08339318, 0x06007B29, first, half) };
+        // P1-L5A: stock exits by tail call to 0x81dd85c
+        // with r0 = t, r1 = 0x06007B29, r2 = first,
+        // r3 = half (all dead at the target).
+        return unsafe { ext_081dd85c(t, 0x06007B29, first, half) };
     }
     let shifted = mode.wrapping_sub(3);
     if shifted > 1 {

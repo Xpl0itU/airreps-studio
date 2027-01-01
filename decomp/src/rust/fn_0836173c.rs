@@ -64,7 +64,10 @@ pub extern "C" fn fn_0836173c(object: u32, _unused1: u32, _unused2: u32, _unused
     let list = read_u32(object.wrapping_add(LIST_PTR_OFF_564));
     let mut node = read_u32(list.wrapping_add(LIST_FIRST_NODE_OFF));
     let count = read_u8(list.wrapping_add(LIST_COUNT_BYTE_OFF));
-    let mut index = tag;
+    // P1-L5A: stock carries r3 = tag & 0x11 into the
+    // loop; on this path that mask is 0, so the walk
+    // starts at 0.
+    let mut index = tag & 0x11;
     let mut result = 1u32;
     loop {
         if count <= (index & 0xFF) {

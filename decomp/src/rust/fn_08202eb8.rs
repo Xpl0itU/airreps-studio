@@ -60,8 +60,18 @@ pub extern "C" fn fn_08202eb8(_unused0: u32, key_word: u32, fwd2: u32, fallback:
     if looked_up == 0 {
         return looked_up;
     }
-    if read_u32(looked_up.wrapping_add(WORD_OFF_20)) == 0 {
+    let target = read_u32(looked_up.wrapping_add(WORD_OFF_20));
+    if target == 0 {
         return looked_up;
     }
-    value
+    // P1-L5A: stock exits by register-indirect tail call
+    // bx r3, r3 = target, with r0 = value, r1 = 0, r3 = the
+    // target itself (r2 is dead post-call leftover; the last
+    // architectural value was 0). One scoped block for the
+    // transmuted indirect call, as in the 0x081cc874 port.
+    unsafe {
+        let f: extern "C" fn(u32, u32, u32, u32) -> u32 =
+            core::mem::transmute(target);
+        f(value, 0, 0, target)
+    }
 }

@@ -27,6 +27,7 @@ extern "C" {
     fn ext_081fc7fc(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08281eba(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08281ef2(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08286768(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 /// Offset of the tested field in the object.
@@ -61,5 +62,7 @@ pub extern "C" fn fn_082867b0(object: u32, _unused1: u32, _unused2: u32, _unused
         mid3 = 0xFC;
     }
     unsafe { ext_08281eba(lookup, 0, mid2, mid3) };
-    object
+    // P1-L5A: stock exits by tail call to 0x8286768 with
+    // r0 = object (the target reads r0 only).
+    unsafe { ext_08286768(object, 0, mid2, mid3) }
 }

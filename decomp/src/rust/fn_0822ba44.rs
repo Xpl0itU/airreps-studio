@@ -21,6 +21,7 @@ extern "C" {
     fn ext_0822b478(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_0822b99c(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_0822b738(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
@@ -29,7 +30,7 @@ pub extern "C" fn fn_0822ba44(word0: u32, word1: u32, word2: u32, word3: u32) ->
     // the call on the word2 == 0 arm is observable and
     // stays. FFI call: the unsafe boundary. The chain binds
     // each ext_ name to the stock callee.
-    let _saved = if word2 != 0 {
+    let saved = if word2 != 0 {
         2
     } else {
         unsafe { ext_081ecc76(word0, word1, word2, word3) }
@@ -63,5 +64,8 @@ pub extern "C" fn fn_0822ba44(word0: u32, word1: u32, word2: u32, word3: u32) ->
     unsafe {
         ext_08309260(0x08339024, 0x06091672, 2, tag);
     }
-    word0
+    // P1-L5A: stock exits by tail call to 0x822b738 with
+    // r0 = word0, r1 = saved, r2 = 2, r3 = tag (the target
+    // reads r0/r1 only).
+    unsafe { ext_0822b738(word0, saved, 2, tag) }
 }

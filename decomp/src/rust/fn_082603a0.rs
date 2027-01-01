@@ -33,7 +33,8 @@ extern "C" {
     fn ext_0825f724(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08267e20(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
-    fn ext_08309920(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309920(_: u32, _: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_081fa474(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 /// The result cell.
@@ -45,9 +46,13 @@ pub extern "C" fn fn_082603a0(a0: u32, _a1: u32, _a2: u32, a3: u32) -> u32 {
         unsafe { ext_08267e20(0x060BCDB6 + 0x5C, 0x060BCDB6, 0x4F9, a3) };
     }
     unsafe { ext_08309260(0x08339008, 0x060BCE18, 0, a3) };
-    let t = unsafe { ext_08309920(0x08317FDB, 0x1770, 0, 0) };
+    // P1-L5A: stock passes a fifth, stack argument
+    // 0x0825F9B1 (a code address) at [sp] to 0x8309920.
+    let t = unsafe { ext_08309920(0x08317FDB, 0x1770, 0, 0, 0x0825F9B1) };
     write_word(CELL, t);
     let u = unsafe { ext_082219fc(t, 0x1770, 0, CELL) };
     unsafe { ext_0825f724(u, 0x1770, 0, CELL) };
-    0x31
+    // P1-L5A: stock exits by tail call to 0x81fa474 with
+    // r0 = 0x31, r1 = 0x14208150 (r2/r3 dead at target).
+    unsafe { ext_081fa474(0x31, 0x14208150, 0, CELL) }
 }
