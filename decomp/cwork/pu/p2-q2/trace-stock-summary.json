@@ -1,0 +1,67 @@
+{
+ "pkg": "/home/hatch/workspace/airreps/firmware/V310.1.865.10_fota.bin",
+ "faultEvents": [],
+ "stopReason": "budget",
+ "cycles": 8000080,
+ "instructions": 3884165,
+ "endPc": "0x4000a72",
+ "ipsr": 0,
+ "breakHits240": [
+  {
+   "cycle": 6928960,
+   "instructions": 3388706,
+   "pc": 136114676,
+   "regs": [
+    0,
+    0,
+    7,
+    67257816,
+    8,
+    6,
+    67305448,
+    0,
+    0,
+    0,
+    0,
+    0,
+    136114677,
+    67305344,
+    337644687
+   ],
+   "msp": 67305344,
+   "psp": 0,
+   "ipsr": 0
+  },
+  {
+   "cycle": 7069005,
+   "instructions": 3462513,
+   "pc": 136114706,
+   "regs": [
+    0,
+    337679584,
+    337679932,
+    1,
+    0,
+    337669466,
+    67305448,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    67305328,
+    136114305
+   ],
+   "msp": 67305328,
+   "psp": 0,
+   "ipsr": 0
+  }
+ ],
+ "breakCounts": {
+  "0x240": 0,
+  "0x81cf1f4": 1,
+  "0x81cf212": 1
+ },
+ "note": "summary only: break hits at 0x240 / 0x081cf1f4 / 0x081cf212 over cycles 6,900,000..8,000,000 (mapped config)"
+}
