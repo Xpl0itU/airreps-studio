@@ -88,7 +88,10 @@ MD = fwr.MD
 ORIG_COMPILE = ft.compile_candidate
 
 # Task PY P1-W4 (lever (e)): cross-invocation candidate
-# compile cache, env-gated AE2RUN_CCACHE=1, default off.
+# compile cache. Task PY P2-W5: default ON (re-proven
+# byte-identical on the final binary: control cold/warm
+# cache + 40-record list vs uncached/production logs);
+# AE2RUN_CCACHE=0 is the opt-out.
 # compile_candidate is a pure function of the candidate
 # source bytes + the full build configuration (cfg incl.
 # the -include header's bytes, opt, symbol, addr, span and
@@ -146,7 +149,7 @@ def _compile_cached(kind, fn, cfg, src, opt, symbol, addr,
     return data
 
 
-_CCACHE_ON = os.environ.get("AE2RUN_CCACHE") == "1"
+_CCACHE_ON = os.environ.get("AE2RUN_CCACHE") != "0"
 
 
 def _cached_compile(cfg, src, opt, symbol, addr, span, tag):
