@@ -1,8 +1,23 @@
 # STATE-PU — tooling & emulator improvement programme
 
-Updated 2027-01-01 (Phase 1 tranche 1 complete).
+Updated 2027-01-01 (Phase 2 in progress — PAUSED by
+maintainer order 2027-01-01 20:41 CET; see PAUSE block).
 Cold-start: read this file, then RESULTS-PU-P1.md in
 the same directory (Phase 0: RESULTS-PU-P0.md).
+
+## PAUSE (2027-01-01 20:41 CET, maintainer's order)
+- ALL tooling-programme work is PAUSED: no new gate
+  runs, no new tranches, no new ae2run launches. The
+  only active AirReps workstream is the tooling memory
+  optimization (separately chartered). This programme
+  resumes only when the maintainer lifts the pause on
+  that workstream's reported numbers.
+- Reason (measured 20:39): AirReps ~4.0 GB of 8.0 GB
+  across 7 groups; five concurrent ae2run at
+  950/850/687/329/328 MB RSS (~3.1 GB) + ~0.7 GB Python
+  gate drivers; Cat Gallery Gradle build in 722 MB;
+  ~1.9 GB available. ae2run footprint/concurrency is
+  the problem being fixed first.
 
 ## Status
 - Phase 1 tranche 1 COMPLETE: backlog items 1 + 2.
@@ -12,11 +27,88 @@ the same directory (Phase 0: RESULTS-PU-P0.md).
   (engine hygiene). Branch pu-tooling, worktree
   ~/workspace/airreps/pu-wt. W3's branch pu-p1-hygiene
   is merged into pu-tooling.
-- Next tranche (recommended, not started): adjudicate
-  the two mapped-boot candidate faults (W2 §6 Q1/Q2 —
-  they decide PU-model vs PR-candidate ownership and
-  gate PR's successor acceptance), then backlog item 3
-  (tail-target callee declaration), item 7 behind it.
+- Phase 2 Q1 COMPLETE — verdict (b) candidate
+  trajectory defect. RESULTS-PU-P2-W1.md on pu-tooling
+  @ b01dda0fa; artefacts decomp/cwork/pu/p2-q1/.
+  Mechanism: placed in-span record 0x081CEE8C (census
+  span 24 B, placed form writes 28 B) overwrites the
+  4 B prologue of 0x081CEEA4 (flash-geometry
+  register-range fn); its table-build store never
+  happens, entry 0 stays (0,0); index query 0x08309160
+  returns −1; stock RAM walker 0x14200CB8 (byte-ident
+  stock RAM code) walks to RAM2 end → BusFault
+  {27,825,526, exc 5, 0x142C0000, pc 0x14200CDC}.
+  0x142C0000 = first byte past modelled RAM2
+  [0x14200000, 0x142C0000); stock never reads there;
+  stock probe re-run reproduced the pinned assert
+  endpoint exactly. NO model change. Covers v7 A + B.
+  For PR: record 0x081CEE8C, victim 0x081CEEA4; fix
+  route = fit/relocate + PH guard union (PR's).
+- Phase 2 Q2 COMPLETE — verdict (b) candidate
+  trajectory defect. RESULTS-PU-P2-W2.md on pu-tooling
+  @ c6fd53c79; artefacts decomp/cwork/pu/p2-q2/.
+  Mechanism: record 0x081CF064 (4 B) placed in v8 as
+  TRUNCATE in-span; stock's 4 B are a single
+  `bl 0x081CEF64` (a tail call; its C twin models a
+  full function); v8's bytes are the Rust port's first
+  4 B (`push {r7,lr}; mov r7,sp`) — call skipped,
+  frame never popped → caller 0x081CF1F4 returns with
+  SP 8 low (0x0402FF68 vs stock 0x0402FF70); its
+  `pop {r3,r4,r5,pc}` @ 0x081CF212 loads saved-r4 (=8)
+  as PC; execution NOP-slides 0x8→0x23E through the
+  registry and falls into erased 0x240 → UsageFault
+  {6,929,369, exc 6, 0x240}. NOT a computed jump.
+  Boot-region erased extent [576, 12288) re-verified
+  capture-backed (byte-identical to source build,
+  sha256 f0860892…) — model excluded, no model change.
+  Divergence point: v8 insn 3,389,023 @ 0x081CF064.
+  In v7 the record was RELOCATED (thunk in-span),
+  which is why v7 does not fault here. For PR: record
+  0x081CF064; TRUNCATE placement of a tail-call record
+  is the defect class.
+- Phase 2 item 3 IN PROGRESS — PAUSED mid-completion.
+  Implementation COMMITTED on branch pu-p2-item3
+  (worktree ~/workspace/airreps/pu-p2i3-wt) @ 7713ef0fb:
+  ft_formed.py +68/−8, declares B-immediate tail-exit
+  targets in the callee declaration (choice (i)).
+  Original worker errored on a runtime restart drain
+  (not a work failure); continuation worker W3b was
+  dispatched and is now PAUSED under the 20:41 order.
+  Disk state: ~/workspace/airreps/pu-scratch-p2i3/ —
+  before.json + before.log (control BEFORE, 15 records,
+  COMPLETE: 13 IDENTICAL; 0x08309870 DIVERGENT [a:35
+  b:53] 4 divergent; 0x081cc2ac UNTESTABLE [a:0 b:0]
+  via fn_diff), after.log (control AFTER, 12/15
+  records, through 0x081cc65c; after.json never
+  written), run_before.sh / run_after.sh (exact
+  invocations; after batch: AE2RUN_BIN=<oz-wt
+  target-v2 Rust daemon>, AE2RUN_HOST_OFF=1,
+  fn_diff_test.py --corpora a,b), probe_cc2ac.py,
+  admit_*.log (admission unresolved: retired port's
+  binary rejected "parity sample too small (2)"; one
+  Rust-daemon gv_admit attempt died mid-job, no
+  verdict taken). W3b's own checkpoint:
+  pu-scratch-p2i3/W3B-STATE.md (owed under the pause
+  order — check there first on resume).
+  REMAINING on resume, in order: (1) finish AFTER
+  control for 0x08226c14, 0x0834615c, 0x081cc2ac;
+  (2) adjudicate the one visible delta — 0x08309870
+  corpus-b comparable 53 → 62, divergent unchanged
+  at 4 (in-class if the record's own tail targets
+  are now declared; else the control FAILS on an
+  unexplained delta); (3) 0x081cc2ac full re-gate
+  via the formed path that produced PH's standing
+  (IDENTICAL, comparable 235, divergent 0,
+  joint_fail 1 pre-change); (4) fresh gv_admit record
+  for the production Rust daemon; (5) write
+  RESULTS-PU-P2-W3.md on pu-p2-item3 + commit.
+- Phase 2 synthesis RESULTS-PU-P2.md NOT written —
+  owed on resume, after item 3 closes. Q1/Q2 verdicts
+  above are final and citable by PR now.
+- Follow-on not started: backlog item 7 scoping
+  (per-access MMIO classification at the stock assert
+  wall) — only if Q1/Q2/item 3 close early and cleanly;
+  they did not (item 3 open), and the pause supersedes.
 
 ## Key facts a successor must not re-derive
 - THE FAULT PC IS 0x081E5A82. "0x081e50d2" is a
