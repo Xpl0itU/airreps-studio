@@ -1724,14 +1724,17 @@ L081cdc84:
     r1 = r5 + 0x000003E1u;
     r0 = r4;
     r0 = ext_08309260(r0, r1, r2, r3);
-    r4 = *(uint32_t *)(_frame + 988);
-    r5 = *(uint32_t *)(_frame + 992);
-    r6 = *(uint32_t *)(_frame + 996);
-    r7 = *(uint32_t *)(_frame + 1000);
-    r8 = *(uint32_t *)(_frame + 1004);
-    r9 = *(uint32_t *)(_frame + 1008);
-    r10 = *(uint32_t *)(_frame + 1012);
-    r11 = *(uint32_t *)(_frame + 1016);
+    /* volatile: the post-call frame reloads must complete after
+       the call returns, or GCC sibling-calls the final call
+       (OZ P1-L; same form as OZ P1-H). */
+    r4 = *(volatile uint32_t *)(_frame + 988);
+    r5 = *(volatile uint32_t *)(_frame + 992);
+    r6 = *(volatile uint32_t *)(_frame + 996);
+    r7 = *(volatile uint32_t *)(_frame + 1000);
+    r8 = *(volatile uint32_t *)(_frame + 1004);
+    r9 = *(volatile uint32_t *)(_frame + 1008);
+    r10 = *(volatile uint32_t *)(_frame + 1012);
+    r11 = *(volatile uint32_t *)(_frame + 1016);
     return r0;
     return r0;
 }

@@ -19,6 +19,13 @@
 //! fw_opt_driver_rs.py (see RESULTS-IR8 /
 //! adjudication-ir8.json).
 //!
+//! OZ P1-L (2027-01-01): the two early ext_081cd310 return
+//! sites gained a post-call volatile frame reload — LLVM
+//! had sibling-called their shared epilogue (b.w to the
+//! callee, which stock calls with BL), so the runner
+//! executed the real callee and r0 diverged on every case
+//! taking those paths. See RESULTS-OZ-P1L.
+//!
 //! Understanding: partial — the mechanics are traced (a
 //! per-index flag byte in the table at 0x1420A7CA
 //! toggles: clear means this call sets it and the final
@@ -76,7 +83,13 @@ pub extern "C" fn fn_081dd528(a0: u32, a1: u32, a2: u32, _a3: u32) -> u32 {
     let val = read_byte(TBL + idx);
     if val == 0 {
         write_byte(TBL + idx, 1);
-        return unsafe { ext_081cd310(read_word(PTR_TBL + (idx << 2)), v1, v2, PTR_TBL) };
+        let res = unsafe { ext_081cd310(read_word(PTR_TBL + (idx << 2)), v1, v2, PTR_TBL) };
+        // The volatile frame reload after the call keeps the
+        // frame live across it, so LLVM cannot sibling-call
+        // this site: stock calls it with BL and returns
+        // (OZ P1-L).
+        let _ = read_frame_word(frame, 996);
+        return res;
     }
     write_byte(TBL + idx, 0);
     let flag = read_byte(FLAG_CELL);
@@ -94,7 +107,11 @@ pub extern "C" fn fn_081dd528(a0: u32, a1: u32, a2: u32, _a3: u32) -> u32 {
         v1 = read_byte(REC + (idx << 3));
         v2 = read_word(ent + 4);
         unsafe { ext_081dcb14(read_byte(ent + 2), v1, v2, sh) };
-        return unsafe { ext_081cd310(read_word(PTR_TBL + (idx << 2)), v1, v2, PTR_TBL) };
+        let res = unsafe { ext_081cd310(read_word(PTR_TBL + (idx << 2)), v1, v2, PTR_TBL) };
+        // Same anti-sibling-call frame reload as the val == 0
+        // site above: stock calls this site with BL (OZ P1-L).
+        let _ = read_frame_word(frame, 996);
+        return res;
     }
     let v3 = if flag != 0 { sh } else { 0 };
     unsafe { ext_08309fb0(frame as u32 + 976 + 0x00000014, v1, v2, v3) };

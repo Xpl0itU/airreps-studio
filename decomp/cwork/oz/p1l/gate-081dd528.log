@@ -1,0 +1,1 @@
+{"address": "0x081dd528", "cave": "0x836a760", "verdict": "C-semantic", "formed_verdict": "C-semantic", "byte_identical": false, "comparable": 80, "failures": 0, "fail_detail": null, "blocks_total": 9, "blocks_covered": 9, "cand_blob_bytes": 634, "orig_bytes": 184, "secs": 18.0, "secs_adjudicate": 17.9}

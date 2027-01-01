@@ -1,0 +1,49 @@
+rec: {'size': 2030, 'build': 'gcc13@-Os', 'c_src': 'src/app/081c/app_fn_081cd8ec.c', 'rs_src': 'src/rust/fn_081cd8ec.rs'}
+== stock blob 2030B, 698 insns; last 14:
+  0x081ce0aa: ldr.w    r1, [r6, #0x284]
+  0x081ce0ae: ldr.w    r0, [r6, #0x284]
+  0x081ce0b2: and      r2, r2, #1
+  0x081ce0b6: ubfx     r1, r1, #8, #1
+  0x081ce0ba: ubfx     r0, r0, #0x10, #1
+  0x081ce0be: strd     r1, r0, [sp, #4]
+  0x081ce0c2: str      r2, [sp]
+  0x081ce0c4: and      r3, r3, #1
+  0x081ce0c8: movs     r2, #4
+  0x081ce0ca: addw     r1, r5, #0x3e1
+  0x081ce0ce: mov      r0, r4
+  0x081ce0d0: bl       #0x8309260
+  0x081ce0d4: add      sp, #0x34
+  0x081ce0d6: pop.w    {r4, r5, r6, r7, r8, sb, sl, fp, pc}
+  branch-insns: ['0x81cdc64:b #0x81cdc84']
+== C blob 2804B, 1138 insns; last 14:
+  0x081ce3c4: movs     r2, #0xce
+  0x081ce3c6: lsls     r0, r0, #0x18
+  0x081ce3c8: movs     r2, #0xfe
+  0x081ce3ca: lsls     r0, r0, #0x18
+  0x081ce3cc: movs     r3, #0x2e
+  0x081ce3ce: lsls     r0, r0, #0x18
+  0x081ce3d0: movs     r3, #0x5e
+  0x081ce3d2: lsls     r0, r0, #0x18
+  0x081ce3d4: movs     r3, #0x90
+  0x081ce3d6: lsls     r0, r0, #0x18
+  0x081ce3d8: movs     r3, #0xce
+  0x081ce3da: lsls     r0, r0, #0x18
+  0x081ce3dc: movs     r4, #0x11
+  0x081ce3de: lsls     r0, r0, #0x18
+  branch-insns: ['0x81cdc5e:b #0x81cdcc0', '0x81cdfea:b #0x81ce04c', '0x81ce370:b.w #0x81cd8fc']
+== Rust blob 2784B, 1058 insns; last 14:
+  0x081ce3aa: mov      r0, sb
+  0x081ce3ac: movs     r2, #4
+  0x081ce3ae: bl       #0x8309260
+  0x081ce3b2: ldr      r1, [sp, #0x3e0]
+  0x081ce3b4: ldr      r1, [sp, #0x3e4]
+  0x081ce3b6: ldr      r1, [sp, #0x3e8]
+  0x081ce3b8: ldr      r1, [sp, #0x3ec]
+  0x081ce3ba: ldr      r1, [sp, #0x3f0]
+  0x081ce3bc: ldr      r1, [sp, #0x3f4]
+  0x081ce3be: ldr      r1, [sp, #0x3f8]
+  0x081ce3c0: ldr      r1, [sp, #0x3fc]
+  0x081ce3c2: addw     sp, sp, #0x804
+  0x081ce3c6: pop.w    {r8, sb, sl, fp}
+  0x081ce3ca: pop      {r4, r5, r6, r7, pc}
+  branch-insns: []

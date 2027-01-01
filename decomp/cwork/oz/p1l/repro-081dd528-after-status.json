@@ -1,0 +1,33 @@
+{
+ "addr": "0x081dd528",
+ "case": "corpus-a all-zero",
+ "regs_in": [
+  805306624,
+  805321728,
+  805322752,
+  805323776,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "rec": {
+  "size": 184,
+  "build": "gcc13@-Os",
+  "c_src": "cwork/lz/csrc/app_fn_081dd528.c",
+  "rs_src": "src/rust/fn_081dd528.rs"
+ },
+ "C": {
+  "status": "pass",
+  "detail": ""
+ },
+ "R": {
+  "status": "pass",
+  "detail": ""
+ }
+}

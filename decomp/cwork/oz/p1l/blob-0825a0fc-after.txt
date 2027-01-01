@@ -1,0 +1,49 @@
+rec: {'size': 72, 'build': 'gcc13@-Os', 'c_src': 'src/app/0825/app_fn_0825a0fc.c', 'rs_src': 'src/rust/fn_0825a0fc.rs'}
+== stock blob 72B, 31 insns; last 14:
+  0x0825a122: cmp      r5, #1
+  0x0825a124: bne      #0x825a136
+  0x0825a126: mov      r0, r4
+  0x0825a128: bl       #0x8259cc0
+  0x0825a12c: cmp      r0, #1
+  0x0825a12e: itt      eq
+  0x0825a130: moveq    r3, #3
+  0x0825a132: strbeq.w r3, [sp, #0xb]
+  0x0825a136: movs     r2, #0xb
+  0x0825a138: add      r1, sp, #4
+  0x0825a13a: mov      r0, r4
+  0x0825a13c: bl       #0x8259ef4
+  0x0825a140: add      sp, #0x14
+  0x0825a142: pop      {r4, r5, pc}
+  branch-insns: []
+== C blob 164B, 63 insns; last 14:
+  0x0825a182: pop.w    {r3, r4, r5, r6, r7, r8, sb, pc}
+  0x0825a186: strb     r0, [r1]
+  0x0825a188: b        #0x825a10e
+  0x0825a18a: nop      
+  0x0825a18c: adr      r1, #0x280
+  0x0825a18e: lsrs     r5, r4, #0x20
+  0x0825a190: adr      r0, #0
+  0x0825a192: lsrs     r0, r6, #0x20
+  0x0825a194: adr      r5, #0x230
+  0x0825a196: lsrs     r5, r4, #0x20
+  0x0825a198: add      r4, sp, #0
+  0x0825a19a: lsrs     r0, r6, #0x20
+  0x0825a19c: adr      r5, #0x210
+  0x0825a19e: lsrs     r5, r4, #0x20
+  branch-insns: ['0x825a188:b #0x825a10e']
+== Rust blob 138B, 51 insns; last 14:
+  0x0825a15c: mov      r3, sl
+  0x0825a15e: bl       #0x8259cc0
+  0x0825a162: cmp      r0, #1
+  0x0825a164: itt      eq
+  0x0825a166: moveq.w  sl, #3
+  0x0825a16a: strbeq.w sl, [sp, #0x3eb]
+  0x0825a16e: add.w    r1, r5, #0x3e4
+  0x0825a172: mov      r0, r8
+  0x0825a174: movs     r2, #0xb
+  0x0825a176: mov      r3, sl
+  0x0825a178: bl       #0x8259ef4
+  0x0825a17c: add.w    sp, sp, #0x800
+  0x0825a180: pop.w    {r8, sb, sl}
+  0x0825a184: pop      {r4, r5, r6, r7, pc}
+  branch-insns: []

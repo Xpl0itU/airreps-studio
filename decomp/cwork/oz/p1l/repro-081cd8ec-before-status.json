@@ -1,0 +1,33 @@
+{
+ "addr": "0x081cd8ec",
+ "case": "corpus-a all-zero",
+ "regs_in": [
+  805320704,
+  805321728,
+  805322752,
+  805323776,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "rec": {
+  "size": 2030,
+  "build": "gcc13@-Os",
+  "c_src": "src/app/081c/app_fn_081cd8ec.c",
+  "rs_src": "src/rust/fn_081cd8ec.rs"
+ },
+ "C": {
+  "status": "nonreturn",
+  "detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"
+ },
+ "R": {
+  "status": "pass",
+  "detail": ""
+ }
+}
