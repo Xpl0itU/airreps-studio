@@ -32,10 +32,10 @@ throttle unchanged (1024 inserts / 5 s).
 
 ## Status
 - [x] survey
-- [ ] implement cover.rs
-- [ ] build + pin
-- [ ] proof HIGH (session40 auto, idle own-pop)
-- [ ] proof LOW (2 forced-high filler sessions -> fresh auto LOW)
-- [ ] proof fail-safe (AE2RUN_PROC_ROOT=/nonexistent -> LOW)
-- [ ] spot-check control 0x0834615c a -> IDENTICAL [a:35]
-- [ ] SHARD-PZ-S1.md + commit + push
+- [x] implement cover.rs (8772a6b89)
+- [x] build + pin (md5 04d1e0385d22b83848f9284b2d49307e)
+- [x] proof HIGH (session40 auto x2: CPU 14.68/15.04 s, peak 636,284/637,276 kB, 576 MiB line own_pop=115)
+- [x] proof LOW (fillers own 1,475,760 kB; fresh auto 48 MiB, own_pop=1353, budget_ok=false)
+- [x] proof fail-safe (AE2RUN_PROC_ROOT=/nonexistent-pz-proc -> 48 MiB LOW line, IDENTICAL)
+- [x] spot-check control 0x0834615c a -> IDENTICAL [a:35] (clean auto, HIGH line)
+- [x] SHARD-PZ-S1.md written; commit + push in progress
