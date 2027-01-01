@@ -46,6 +46,19 @@ deliberate rollback: AE2RUN_DAEMON=rust selects the
 original native -> v2 -> rebuild resolution below. That
 env var is the only flavour switch, and setting it is a
 deliberate operator act, documented in RESULTS-OH.md.
+
+Task PQ (2027-01-01, the maintainer's decision): the
+Blood line is scrapped; production reverts to the Rust
+daemon. flavour() now defaults to "rust": by default
+ensure_binary() serves ONLY the Rust daemon via the
+original native -> v2 -> rebuild resolution below, and
+the production binary is the tail-exec x86-64-v2 build
+(tools/ae2run/target-v2/release/ae2run; runner.rs carries
+the Task OC tail-arrival repair, landed on main by PQ —
+see RESULTS-PQ.md for the admission/control/shadow
+proofs). AE2RUN_DAEMON=blood remains as the deliberate
+selection of the outgoing daemon until the cleanup
+removes it; it is never a silent fallback.
 """
 import fcntl
 import hashlib
@@ -205,14 +218,14 @@ def _build_blood():
 
 
 def flavour():
-    """Daemon flavour: "blood" (production default, Task OH)
-    or "rust" (deliberate rollback/verifier selection via
-    AE2RUN_DAEMON=rust). Anything else is a configuration
-    error and fails loud."""
-    f = os.environ.get("AE2RUN_DAEMON", "blood").lower()
+    """Daemon flavour: "rust" (production default, Task PQ)
+    or "blood" (deliberate selection of the outgoing
+    daemon via AE2RUN_DAEMON=blood). Anything else is a
+    configuration error and fails loud."""
+    f = os.environ.get("AE2RUN_DAEMON", "rust").lower()
     if f not in ("blood", "rust"):
         raise RuntimeError(
-            f"AE2RUN_DAEMON={f!r}: expected 'blood' or 'rust'")
+            f"AE2RUN_DAEMON={f!r}: expected 'rust' or 'blood'")
     return f
 
 
