@@ -1,7 +1,7 @@
 # STATE-PN — CTAB grammar: blob1 parse, Pro 2 cluster, op-model (Task PN)
 
-Status: IN FLIGHT 2027-01-01. W1 COMPLETE (see update below);
-W2, W3 still running. Coordinator + 3 workers:
+Status: IN FLIGHT 2027-01-01. W1, W2 COMPLETE (see updates
+below); W3 still running. Coordinator + 3 workers:
 - W1 (agent cb27a878) — blob1's encoder-true parse: resumable,
   checkpointed DP over the known run sequence. Scratch:
   ~/workspace/airreps/pn-scratch/w1/. Deliverable:
@@ -111,3 +111,56 @@ committed on pn-decoder.
   run = len mod 8 question for W3's op-model section).
 - Ladder: (a) half-reached — blob1 done, Pro 2 verdict
   pending W2.
+
+## Update 2027-01-01 (W2 returned — Pro 2 parsed; field hypothesis DIES)
+- RESULTS: ~/workspace/airreps/pn-scratch/w2/RESULTS-PN-W2.md +
+  pn_parse2.py / pn_enum.py / result_flex.json / enum_stats.json.
+- **Layout corrections (byte-proven):** front CT
+  0x437B7D..0x437B90 (19 B) and tail [12, 819, 20, 107, 34,
+  4997, 10] verified exactly as PM read them. But the block's
+  plain is FTAB **0x542A08..0x542A88 (128 B)** — Pro 2 block
+  boundaries in the cluster are shifted +48 B vs Pro 3 — and
+  its literal section is ONE contiguous 68 B section after
+  the tail (CT 0x437BA4..0x437BEC). PM's "split literal
+  section" was wrong: the "before" bytes (CT
+  0x437B5F..0x437B7D) are the PREVIOUS block's literal tail.
+  dp_p2 timed out parsing the wrong span against wrong
+  literals; with the corrected span the DP finishes in 122
+  states. A 6 B gap at CT 0x437B9E..0x437BA4 is unassigned.
+- **Parse secured:** 28 ops, literals 68/68, tail 7/7 in op
+  order, rebuild byte-identical. Deficits used: 0 and 8.
+- **VERDICT: the deferred-field hypothesis DIES.** Achievable
+  end-bit set over ALL valid parses (split runs allowed,
+  deficits {0,8,16}) = exactly {152}: **152 = 32 head + 120
+  op runs + 0 surplus + 0 terminator.** Yet a FORCED unlisted
+  len ≥ 4 copy exists: C9 `commands\0` @rel47, run 1,
+  deficit 8, nearest distance **5749**, present in all 20,000
+  enumerated parses; its distance appears nowhere. Four-block
+  table: blob1 field-free, blob2 field-free, Pro 2 block
+  field-free, blob3 sole carrier — **blob3 stands alone
+  1 of 4.** If a deferred field exists at all it is
+  blob3-local, not the general route for unlisted distances.
+- First copy: C1 `c` @rel24, len 1; listed/unlisted genuinely
+  undecided (two constructed parses swap the d12 assignment
+  between `c` and `\0conv` @rel26, whose feasible set is the
+  singleton [12]; if unlisted, `c`'s nearest is 9). NOT a
+  len ≥ 4 unlisted first copy — the blob1/blob3 positional
+  pattern does not hold here.
+- This block's unlisted set (for the coordinator cross-check):
+  C9 `commands\0` (9, nearest 5749, forced); C4 `ers\0`
+  (nearest 9581), C4 `ing\0` (3392), C4 `ause` (3898);
+  C1 ×3 (33, 10, 1); and exactly one of {C1 `c`, C5 `\0conv`
+  (unique [12])} — the other owns tail value 12.
+- Caveat: this is the token's block, not a span-for-span
+  blob3 counterpart (boundaries shifted); the preceding
+  block (literals ending at CT 0x437B7D) is the next sample
+  if one is ever needed.
+- Ladder: (a) REACHED — blob1 encoder-true + the Pro 2
+  verdict (hypothesis dies). (b) still open on W3's op
+  model / a derivation rule surviving the four-sample
+  cross-check, which the coordinator now runs over: blob1
+  unlisted {C7 run0 (unique 10, first copy); C1 ×8}, blob2
+  unlisted {`\0btm_` (5,{11,22}), `%02X` (4,{8,12,20}),
+  C1 ×5}, blob3 unlisted {`case` (4,449, first copy, field-
+  carried), `ec` (2), `d` (1), `r` (1)}, Pro 2 unlisted
+  above; listed sets per the four reports.
