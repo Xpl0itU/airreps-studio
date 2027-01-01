@@ -277,4 +277,4 @@ only, per charter); probe-daemon coverage (probe-side
 change, W4); per-record PSS for prod/PX columns (PX P0
 smaps verdict PSS ≈ RSS reused instead).
 
-Token-savers: rtk 19 calls, ctx 0 calls
+Token-savers: rtk 18 calls, ctx 0 calls
