@@ -19,6 +19,10 @@ alone). No other files, no ledger, no packages, nothing flashed.
    blob `3543eb2c91bf1002cf136efa7d25f591b19e325b`, byte-identical
    to oz-v8's fixed file (`05f1ef5c3:decomp/tools/build_segment.py`
    = `33799fb2a:decomp/tools/build_segment.py` = `3543eb2c9…`).
+   Note: oz-v8's tip file has since diverged (blob `6105afbb4…`)
+   via `c76b8a064` (JV4 machinery port, +508 lines) — outside this
+   landing's scope; the landed bytes are the fix commit's file,
+   exactly the chartered diff, no more, no less.
    Before: main blob `27c6f834b368637a106fe9ae646b7daafcfb1e89`
    (unfixed: contained-entry guard skipped ledger Rust candidates;
    TRUNCATE victim set filtered `.rs`; guard A covered only
