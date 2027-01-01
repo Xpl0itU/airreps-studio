@@ -1,7 +1,25 @@
 # STATE-PN — CTAB grammar: blob1 parse, Pro 2 cluster, op-model (Task PN)
 
-Status: IN FLIGHT 2027-01-01. W1, W2 COMPLETE (see updates
-below); W3 still running. Coordinator + 3 workers:
+Status: COMPLETE 2027-01-01. Deliverable: RESULTS-PN.md
+(this directory) + shards/ (RESULTS-PN-W1/W2/W3 +
+crosscheck.py). Ladder: (a) REACHED — blob1 encoder-true
+(unique parse) + Pro 2 verdict (deferred-field hypothesis
+DIES; blob3 alone 1 of 4). (b) NOT reached as stated — the
+corrected op model is delivered (min copy length 1; sbd/ls/
+b3 parse in both bundles; header conditional at head 35;
+b4 unparsed), but the coordinator cross-check kills every
+candidate derivation/inclusion rule on named samples: the
+listing rule is unidentified on four encoder-true parses,
+and W3's deficit candidate is killed by the Pro 2 block's
+C9. (c)/(d) NOT reached — no table block decodes from its
+token alone; ctab-tool unchanged. (e) sbd/B2P UNKNOWN, CLHE
+NO MATCH. CLOSE: parked with named unblocker — a
+different-build CTAB / cross-revision differential (one
+encoder-true (len,dist) pair for a multi-feasible copy in a
+parsing block). In-holdings residuals named in RESULTS-PN
+§5 (Pro 2 preceding block, pro2 sbd post-front 5 B, header
+head-35, b4 front) are the first sweep for a future round
+that HAS new material, not a next round on this material.
 - W1 (agent cb27a878) — blob1's encoder-true parse: resumable,
   checkpointed DP over the known run sequence. Scratch:
   ~/workspace/airreps/pn-scratch/w1/. Deliverable:
