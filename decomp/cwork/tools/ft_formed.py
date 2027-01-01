@@ -1807,7 +1807,8 @@ def run_case(orig, cand, addr, regs, image, pokes, case, cap=40000,
                                callees=callees or None,
                                entry_regs_addr=er_addr,
                                cand_sp_shift=shift,
-                               lo=ulo)
+                               lo=ulo,
+                               cand_addr=CAND_ADDR)
         except RuntimeError as e:
             # Task GU: an oversize formed scratch image
             # (> the 64 KB modelled VMA_SCRATCH window)
@@ -1849,7 +1850,13 @@ def run_case(orig, cand, addr, regs, image, pokes, case, cap=40000,
     if model_cand is not None:
         kw = dict(kw)
         kw["call_model"] = model_cand
-    c, cerr, _ = ae2._run_vma(cand, addr, regs, image, case,
+    # Task PZ2 (mirror of the PR-P1-W4 daemon fix): the
+    # candidate side runs at CAND_ADDR when set (its link
+    # VMA), exactly as the daemon's pair jobs now do; the
+    # original side above always runs at the entry. Unset
+    # (None) = addr, byte-identical to before.
+    c, cerr, _ = ae2._run_vma(cand, addr if CAND_ADDR is None
+                              else CAND_ADDR, regs, image, case,
                               sp_shift=shift, **kw)
     if c is None:
         return "nonreturn", cerr
@@ -1910,6 +1917,16 @@ PREFIX_MOD4_2 = False
 #     are left as placeholders, corrupting any candidate
 #     that carries them.
 VMA_LINK = False
+#   CAND_ADDR (Task OA) — when set to an address, the
+#     candidate blob is executed at that address (its link
+#     VMA) instead of the function's entry: the relocated
+#     gate for entry-thunk rescue ports, whose compiled form
+#     lives in a cave. The original always runs at the
+#     entry. None (default) = the standing in-place gate,
+#     unchanged. Set only by the OA relocated-gate driver,
+#     together with a compile_candidate that links the
+#     candidate at CAND_ADDR.
+CAND_ADDR = None
 
 
 # Task HF: the pristine run_case, captured before any
@@ -1957,7 +1974,8 @@ def _run_cases(orig, cand, addr, case_list, cap, start_idx):
                        frame_relativize=FRAME_RELATIVIZE,
                        callees=callees or None,
                        entry_regs_addr=er_addr,
-                       lo=UNIT_LO_RECORDS.get(addr))
+                       lo=UNIT_LO_RECORDS.get(addr),
+                       cand_addr=CAND_ADDR)
     out = []
     for (st, detail), cs in zip(raw, case_list):
         if st == "error":

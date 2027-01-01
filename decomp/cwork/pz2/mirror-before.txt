@@ -1,0 +1,4 @@
+spec: case 1000 cap 40000 regs ['0x30003800', '0x30003c00', '0x30004000', '0x30004400', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0'] pokes {337884064: b'\x00P\x000', 337884076: b'\x00'} call_model None cand_addr 0x8327930 captured: R nonreturn fault: Unhandled CPU exception (UC_ERR_EXCEPTION)
+mirror identity: pass 
+mirror C pair: pass 
+mirror R pair: nonreturn fault: Unhandled CPU exception (UC_ERR_EXCEPTION)
