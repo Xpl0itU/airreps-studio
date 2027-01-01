@@ -1,6 +1,7 @@
 # STATE-PN — CTAB grammar: blob1 parse, Pro 2 cluster, op-model (Task PN)
 
-Status: IN FLIGHT 2027-01-01. Coordinator + 3 workers:
+Status: IN FLIGHT 2027-01-01. W1 COMPLETE (see update below);
+W2, W3 still running. Coordinator + 3 workers:
 - W1 (agent cb27a878) — blob1's encoder-true parse: resumable,
   checkpointed DP over the known run sequence. Scratch:
   ~/workspace/airreps/pn-scratch/w1/. Deliverable:
@@ -73,3 +74,40 @@ touched.
 RESULTS-PN.md in decomp/cwork/pn/ + shard reports in
 decomp/cwork/pn/shards/ (copied from pn-scratch/w{1,2,3}/),
 committed on pn-decoder.
+
+## Update 2027-01-01 (W1 returned — blob1 ENCODER-TRUE, unique)
+- RESULTS: ~/workspace/airreps/pn-scratch/w1/RESULTS-PN-W1.md +
+  search_blob1.py (checkpointed, resumable — proven: re-run
+  skipped all 12 starts) + state.json + verify_blob1.py.
+- **blob1 parsed encoder-true, uniquely: start 0x24F40C, span
+  128 B, ends 0x24F48C, 24 ops, front 144/144 bits (32 head +
+  112 runs, ZERO surplus), literal section 80/80, tail exactly
+  the 3 pins (8,11) (18,32) (7,30) in op order.** Independent
+  rebuild byte-identical 128/128. All 12 window starts searched;
+  exactly 1 complete parse; the other arithmetic survivor
+  0x24F404 dies at run 0, 5 more at run 0, 5 at run 1.
+  Arithmetic: span = 112 + Σdeficits → only 0x24F404 (+24) and
+  0x24F40C (+16) survived; the solution's Σdeficits = 16 from
+  ONE copy.
+- **DEFICIT CORRECTION (byte-proven, supersedes PM): blob1
+  run 12 has run 2, true len 18, dist 32 pinned — a deficit of
+  16 in a STRING blob.** String class now attests {0, 8, 16}.
+  The solution's sole deficit copy is the block's longest
+  (len 18) — same pattern as blob2 (len 9, −8) and table b3
+  D12 (len 12, −8). Runs satisfy run = len mod 8 in all
+  string/table samples (9→1, 12→4, 18→2); MANB C3 (len 19)
+  reads run 3 (= mod 8) at φ∈{0..3} but run 11 at φ∈{4..7}.
+- **Part A hardens:** blob1 run 0 = C7 `te\0FSM `, feasible
+  distance set exactly [10] (content 2× in whole FTAB),
+  UNLISTED, and it is the block's FIRST copy — matching blob3
+  `case` (first copy, unlisted). But blob1's front has NO
+  surplus field, so its first copy's distance is carried
+  nowhere — blob3's 449-field is now 1-of-3 Pro 3 blobs.
+  PM's "content-unique ⇒ listed (8/8)" is counterexemplified
+  under the preceding-history definition by this copy.
+  blob1's other 8 unlisted copies are all len 1.
+- Steering notes with these results sent to W2 and W3 in
+  flight (deficit branch {0,8,16}; first-copy/field pattern;
+  run = len mod 8 question for W3's op-model section).
+- Ladder: (a) half-reached — blob1 done, Pro 2 verdict
+  pending W2.
