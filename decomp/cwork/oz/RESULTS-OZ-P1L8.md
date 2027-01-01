@@ -220,6 +220,17 @@ this evidence; no leg was lowered.
 
 ## Landing
 
+- Concurrency note: while this phase ran, P1-L7
+  landed its two commits on top of 98267d77e; its
+  second commit (3adc0ae29, the PULLED-reverts commit)
+  swept all six of this phase's fixed sources into
+  itself (its stat names them). The committed content
+  is byte-identical to this phase's working tree
+  (verified: `git diff HEAD` empty for all six, and
+  the 0x0828f1a8 diff in that commit is exactly the
+  tail restoration). This phase's own commit adds the
+  RESULTS + `p1l8/` evidence on top; no source was
+  re-committed or altered.
 - Fixed sources (committed on `oz-expansion`):
   `decomp/src/app/081e/app_fn_081ec070.c` (restored
   in-tree), `decomp/src/rust/fn_081ec070.rs`,
