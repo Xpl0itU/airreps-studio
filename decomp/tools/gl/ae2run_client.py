@@ -19,8 +19,10 @@ that Rust v2 path — the managed-vs-pinned test compares
 against it, so it must match ae2run_host.V2_BIN.
 """
 import fcntl
+import hashlib
 import json
 import os
+import socket
 import subprocess
 import sys
 import time
@@ -147,18 +149,185 @@ def _drop_daemon():
 def _get_daemon():
     global _daemon
     if _daemon is None:
-        try:
-            _daemon = _spawn()
-        except Exception:
-            # A spawn failure on the managed path can mean
-            # the host moved under a previously resolved
-            # binary: re-resolve once (ae2run_host re-checks
-            # signatures and self-heals), then give up loud.
-            if BIN != _CANONICAL_BIN or \
-                    os.environ.get("AE2RUN_HOST_OFF"):
-                raise
-            _daemon = _spawn()
+        if _warm_enabled():
+            try:
+                _daemon = _warm_connect()
+            except Exception as e:
+                # A dead/crashed warm daemon must never
+                # wedge a driver: fall back to the private
+                # spawn path, loudly (Task PY P1-W4).
+                print(f"ae2run_client: warm daemon "
+                      f"unavailable ({e!r}); falling back "
+                      f"to a private daemon",
+                      file=sys.stderr, flush=True)
+                _daemon = None
+        if _daemon is None:
+            try:
+                _daemon = _spawn()
+            except Exception:
+                # A spawn failure on the managed path can mean
+                # the host moved under a previously resolved
+                # binary: re-resolve once (ae2run_host re-checks
+                # signatures and self-heals), then give up loud.
+                if BIN != _CANONICAL_BIN or \
+                        os.environ.get("AE2RUN_HOST_OFF"):
+                    raise
+                _daemon = _spawn()
     return _daemon
+
+
+# Task PY P1-W4: warm persistent daemon (lever (g)),
+# env-gated AE2RUN_WARM=1, default off. A detached server
+# process (this module run with --warm-server) holds ONE
+# flock slot and one daemon for its whole life and serves
+# sequential driver invocations over a unix socket, so the
+# daemon's translation/cache warmth survives driver churn.
+# The wire protocol is the daemon's own JSON-lines protocol,
+# forwarded verbatim; the server serialises connections
+# (one client at a time, one job at a time — exactly the
+# shape of one long driver session). The socket path is
+# keyed by (binary path, binary mtime+size, image path), so
+# a rebuilt binary never meets a stale warm daemon. Idle
+# timeout AE2RUN_WARM_IDLE_S (default 60 s) exits the
+# server, releasing the slot and the daemon's RSS.
+
+def _warm_enabled():
+    return os.environ.get("AE2RUN_WARM") == "1"
+
+
+def _warm_idle():
+    raw = os.environ.get("AE2RUN_WARM_IDLE_S")
+    if raw is None:
+        return 60.0
+    try:
+        v = float(raw)
+        if v < 5:
+            raise ValueError
+        return v
+    except ValueError:
+        print(f"ae2run_client: invalid "
+              f"AE2RUN_WARM_IDLE_S={raw!r}, using default 60",
+              file=sys.stderr, flush=True)
+        return 60.0
+
+
+def _warm_dir(binpath):
+    st = os.stat(binpath)
+    key = hashlib.sha256(
+        f"{binpath}|{st.st_mtime_ns}|{st.st_size}|"
+        f"{cprobe.IMAGE}".encode()).hexdigest()[:16]
+    return Path.home() / ".cache" / f"ae2run-warm-{key}"
+
+
+class _WarmConn:
+    """Duck-type of the Popen subset run_job uses (stdin /
+    stdout text streams + kill) over the warm socket.
+    kill() closes only our end; the server and its daemon
+    outlive the driver by design."""
+
+    def __init__(self, sock):
+        self._sock = sock
+        self.stdin = sock.makefile("w")
+        self.stdout = sock.makefile("r")
+
+    def kill(self):
+        try:
+            self._sock.close()
+        except Exception:
+            pass
+
+
+def _try_warm_connect(sock_path):
+    s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    s.settimeout(5)
+    s.connect(str(sock_path))
+    s.settimeout(None)
+    return _WarmConn(s)
+
+
+def _warm_connect():
+    path = _resolve_bin()
+    d = _warm_dir(path)
+    sock_path = d / "sock"
+    try:
+        return _try_warm_connect(sock_path)
+    except OSError:
+        pass
+    d.mkdir(parents=True, exist_ok=True)
+    log = open(d / "server.log", "ab")
+    env = dict(os.environ)
+    env.pop("AE2RUN_WARM", None)  # the server never recurses
+    subprocess.Popen(
+        [sys.executable, str(Path(__file__).resolve()),
+         "--warm-server", str(path), str(cprobe.IMAGE),
+         str(sock_path), str(_warm_idle())],
+        stdin=subprocess.DEVNULL, stdout=log, stderr=log,
+        start_new_session=True, env=env)
+    deadline = time.time() + 15
+    while time.time() < deadline:
+        try:
+            return _try_warm_connect(sock_path)
+        except OSError:
+            time.sleep(0.1)
+    raise RuntimeError(
+        f"warm server did not come up; see {d}/server.log")
+
+
+def _warm_server_main(argv):
+    binpath, image, sock_path, idle = \
+        argv[0], argv[1], argv[2], float(argv[3])
+    _acquire_slot()  # the warm daemon occupies a slot
+    p = subprocess.Popen([binpath], stdin=subprocess.PIPE,
+                         stdout=subprocess.PIPE, text=True)
+    p.stdin.write(json.dumps({"init_image_path": image}) + "\n")
+    p.stdin.flush()
+    if not p.stdout.readline():
+        return 1
+    srv = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    try:
+        os.unlink(sock_path)
+    except FileNotFoundError:
+        pass
+    try:
+        srv.bind(sock_path)
+    except OSError:
+        return 0  # another server won the race; it serves
+    srv.listen(4)
+    srv.settimeout(2.0)
+    deadline = time.time() + idle
+    while time.time() < deadline:
+        try:
+            conn, _ = srv.accept()
+        except socket.timeout:
+            continue
+        with conn:
+            r = conn.makefile("r")
+            w = conn.makefile("w")
+            for line in r:
+                if not line.endswith("\n"):
+                    line += "\n"
+                try:
+                    p.stdin.write(line)
+                    p.stdin.flush()
+                    resp = p.stdout.readline()
+                except Exception:
+                    return 1
+                if not resp:
+                    # Daemon died: exit so the slot frees
+                    # and clients fall back to private spawn.
+                    return 1
+                w.write(resp)
+                w.flush()
+        deadline = time.time() + idle
+    try:
+        p.kill()
+    except Exception:
+        pass
+    try:
+        os.unlink(sock_path)
+    except OSError:
+        pass
+    return 0
 
 
 def run_job(job):
@@ -229,3 +398,8 @@ def semantic_check_vma_rs(orig, cand, addr, cases=32,
         job["entry_regs_addr"] = gen_band.ENTRY_REGS_ADDR
     r = run_job(job)
     return r["verdict"], r["detail"]
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 \
+        and sys.argv[1] == "--warm-server":
+    sys.exit(_warm_server_main(sys.argv[2:]))
