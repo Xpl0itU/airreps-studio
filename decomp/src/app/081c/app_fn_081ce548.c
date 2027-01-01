@@ -20,6 +20,7 @@
 uint32_t ext_081ce4a0(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_081ce50c(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_082623a8(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_08309b20(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t fn_081ce548(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
@@ -102,6 +103,11 @@ L081ce548:
     r0 = 0x000000FFu;
     _res = r0;
     fN = (int)(_res >> 31); fZ = (_res == 0);
-    return r0;
-    return r0;
+    /* OZ P1-L4 fix (ASM-AUDIT-P1K3 §2): stock exits by a
+     * tail call to the log veneer 0x08309B20 after
+     * pop {r3, lr}, with r0 = 0xFF, r1 = 0x64, r2 = the
+     * last merged register value and r3 = the restored
+     * entry a3. The twin set the arguments and plain-
+     * returned; restore the tail call. */
+    return ext_08309b20(r0, r1, r2, r3);
 }

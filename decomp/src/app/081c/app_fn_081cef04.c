@@ -26,6 +26,7 @@
 #include <stddef.h>
 
 uint32_t ext_082665c0(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_081ceea4(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t fn_081cef04(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
@@ -71,6 +72,11 @@ L081cef04:
     r5 = *(uint32_t *)(_frame + 1012);
     r6 = *(uint32_t *)(_frame + 1016);
     lr_ = *(uint32_t *)(_frame + 1020);
-    return r0;
-    return r0;
+    /* OZ P1-L4 fix (ASM-AUDIT-P1K3 §2): stock exits by a
+     * tail call to 0x081CEEA4 after pop {r4, r5, r6, lr},
+     * with r0 = a0, r1 = a1, r2 = a2 and r3 = the pool
+     * word at 0x142094D0 dereferenced (NOT entry a3 --
+     * the P1-G2 lesson). The twin did the full argument
+     * setup and plain-returned r0; restore the tail. */
+    return ext_081ceea4(r0, r1, r2, r3);
 }
