@@ -101,6 +101,34 @@ meaning, blob3 tail-region surplus, b3 D12 −8 anomaly.
    (c) sbd thresholds / B2P ids / CLHE retest only as far as (b)
    honestly reaches (UNKNOWN stays UNKNOWN).
 
+## Update 2027-01-01 (W2 returned — head field ELIMINATED as content)
+- RESULTS: ~/workspace/airreps/pm-scratch/w2/RESULTS-PM-W2.md +
+  dataset.json (29 rows) + scripts.
+- **head32 is a function of block LABEL, not content**: for header,
+  ls, b3 the first 32 token bits are bit-identical across both
+  bundles while plains, op/copy counts, literal and deleted bytes
+  all differ; within P3, sbd and ls share head32 (lit 70 vs 57).
+  PL surplus (33/32/32/34/37) is likewise label-constant across
+  bundles while op counts differ (sbd 32 vs 23).
+- All candidate semantics killed with named counterexamples:
+  (a) counts in any window (0 held-out hits both directions);
+  (b) bitfield splits; (c) checksums CRC-32/Adler/FNV/sum/XOR (0/10);
+  (d) φ (MANB-only, no 32-bit head there); (f) self-delimiting
+  prefix; (g) plain-status bitmaps; (h) head-RLE; (i) deinterleave.
+- **(e) distances-in-head KILLED ARITHMETICALLY**: D-op counts
+  11–42/block need ≥44 bits at the minimum viable 4 bits/dist
+  (dist/16 scaling; the dist-128 pin kills 3-bit); budget ≤37.
+  Positional slot test 0 hits. => Job 4 must NOT look in the head
+  for per-op distances.
+- Surviving structural hypothesis: the "head" behaves like a
+  per-block constant descriptor — or is not a token field at all:
+  the header token at CT 0x17 sits inside a longer
+  `11 00 09 ff ff ff ff ff ff` structure and blocks.json starts
+  were pattern-chosen, so part of the "head" may be the preceding
+  segment-descriptor stream's tail. Next evidence: W1's
+  encoder-true front start; then parse the interleaved descriptor
+  stream at CT 0x0–0x1C0+.
+
 ## Deliverable
 RESULTS-PM.md in decomp/cwork/pm/ + shard reports in
 decomp/cwork/pm/shards/. If the distances still resist: a blocker
