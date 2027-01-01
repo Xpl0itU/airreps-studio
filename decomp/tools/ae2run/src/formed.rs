@@ -13,6 +13,17 @@
 //! pass/"" · fail/"r{i} differs"|"sp differs"|"memory
 //! writes differ (...)" · skip/{orig error} ·
 //! nonreturn/{cand error}.
+//!
+//! Task PR-P1-W4: run_pair takes a separate candidate
+//! address (`cand_addr`, the pair job's "cand_addr" field,
+//! Task OA): the candidate blob executes at its link VMA
+//! while the original executes at `addr`. Before this fix
+//! the field was silently dropped and a relocated
+//! candidate executed at the entry, so every PC-relative
+//! branch leaving the blob landed (entry - cand_addr)
+//! away from its linked target — the fault/nonreturn/
+//! under-coverage class convicted in RESULTS-P1-W4.
+//! Callers without relocation pass addr for both.
 
 use crate::compare::{err_text, frame_delta_explains, mem_entries, mem_equal, py_str_list};
 use crate::runner::{run_vma_counted, run_vma_filled, run_vma_orig_cached, RunOpts, Snap, RAM_WINDOWS};
@@ -24,11 +35,13 @@ pub struct PairResult {
 
 const CMP_REGS: [usize; 9] = [0, 4, 5, 6, 7, 8, 9, 10, 11];
 
+#[allow(clippy::too_many_arguments)]
 pub fn run_pair(
     image: &[u8],
     orig: &[u8],
     cand: &[u8],
     addr: u32,
+    cand_addr: u32,
     regs: &[u32; 13],
     scratch: &[u8],
     case: u32,
@@ -47,7 +60,7 @@ pub fn run_pair(
             }
         }
     };
-    let mut c = match run_vma_filled(image, cand, addr, regs, scratch, case, false, c_opts, Some(&fills)) {
+    let mut c = match run_vma_filled(image, cand, cand_addr, regs, scratch, case, false, c_opts, Some(&fills)) {
         Ok(s) => s,
         Err(e) => {
             return PairResult {
@@ -67,11 +80,13 @@ pub fn run_pair(
 /// so the snapshot — and the verdict — is identical).
 /// Counts are None for a side that produced no snapshot.
 #[allow(clippy::too_many_arguments)]
+#[allow(clippy::too_many_arguments)]
 pub fn run_pair_counted(
     image: &[u8],
     orig: &[u8],
     cand: &[u8],
     addr: u32,
+    cand_addr: u32,
     regs: &[u32; 13],
     scratch: &[u8],
     case: u32,
@@ -94,7 +109,7 @@ pub fn run_pair_counted(
             )
         }
     };
-    let (c, c_n) = match run_vma_counted(image, cand, addr, regs, scratch, case, false, c_opts, Some(&fills)) {
+    let (c, c_n) = match run_vma_counted(image, cand, cand_addr, regs, scratch, case, false, c_opts, Some(&fills)) {
         (Ok(s), n) => (s, n),
         (Err(e), _) => {
             return (

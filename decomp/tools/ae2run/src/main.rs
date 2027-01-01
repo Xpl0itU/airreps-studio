@@ -350,11 +350,19 @@ fn run_pair_job(image: &[u8], job: &Value) -> Value {
         .and_then(|v| v.as_bool())
         .unwrap_or(false);
     let case = job.get("case").and_then(|v| v.as_u64()).unwrap_or(0) as u32;
+    // Task OA / PR-P1-W4: the candidate's execution address
+    // ("cand_addr", its link VMA when relocated); absent =
+    // the entry, as before.
+    let cand_addr = job
+        .get("cand_addr")
+        .and_then(|v| v.as_u64())
+        .map(|x| x as u32)
+        .unwrap_or(addr);
     // Task IU: opt-in instruction counting ("count": true).
     // Absent/false = the production path, byte-identical.
     if job.get("count").and_then(|v| v.as_bool()).unwrap_or(false) {
         let (res, o_n, c_n) = formed::run_pair_counted(
-            image, &orig, &cand, addr, &regs, &scratch, case, &o_opts,
+            image, &orig, &cand, addr, cand_addr, &regs, &scratch, case, &o_opts,
             &c_opts, frame_relativize,
         );
         return json!({
@@ -371,6 +379,7 @@ fn run_pair_job(image: &[u8], job: &Value) -> Value {
         &orig,
         &cand,
         addr,
+        cand_addr,
         &regs,
         &scratch,
         case,
@@ -406,6 +415,13 @@ fn run_pair_batch_job(image: &[u8], job: &Value) -> Value {
         .get("frame_relativize")
         .and_then(|v| v.as_bool())
         .unwrap_or(false);
+    // Task OA / PR-P1-W4: candidate execution address, as
+    // in run_pair_job.
+    let cand_addr = job
+        .get("cand_addr")
+        .and_then(|v| v.as_u64())
+        .map(|x| x as u32)
+        .unwrap_or(addr);
     let empty: Vec<Value> = Vec::new();
     let cases = job.get("cases").and_then(|v| v.as_array()).unwrap_or(&empty);
     // Parse up front: (regs, scratch, case, per-case pokes)
@@ -442,14 +458,14 @@ fn run_pair_batch_job(image: &[u8], job: &Value) -> Value {
         };
         if count {
             let (res, o_n, c_n) = formed::run_pair_counted(
-                image, &orig, &cand, addr, regs, scratch, *case, &oo, &co,
+                image, &orig, &cand, addr, cand_addr, regs, scratch, *case, &oo, &co,
                 frame_relativize,
             );
             return json!({"status": res.status, "detail": res.detail,
                           "o_insns": o_n, "c_insns": c_n});
         }
         let res = formed::run_pair(
-            image, &orig, &cand, addr, regs, scratch, *case, &oo, &co,
+            image, &orig, &cand, addr, cand_addr, regs, scratch, *case, &oo, &co,
             frame_relativize,
         );
         json!({"status": res.status, "detail": res.detail})
