@@ -22,7 +22,7 @@
 #![no_std]
 
 extern "C" {
-    fn ext_081fd344(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_081fd344(_: u32, _: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08267dd4(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_082af5a8(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_082d40a4(_: u32, _: u32, _: u32, _: u32) -> u32;
@@ -75,5 +75,15 @@ pub extern "C" fn fn_082d09dc(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
     unsafe { write_word(slot.wrapping_add(4), a1) };
     unsafe { ext_082d40a4(a1, l1, l2, 1) };
     unsafe { ext_082af5a8(a0, a1, l2, 1) };
-    unsafe { ext_081fd344(0, 0x060CAD60, 2, a0) }
+    // OZ P1-L5B fix (ASM-AUDIT-P1K4 §4.3): stock stores
+    // a1 at [sp] as the final call's fifth, stack-passed
+    // argument (the callee loads it from the caller's
+    // [sp]) and calls by BL; the port dropped the stack
+    // argument and its tail expression compiled to a
+    // sibling call. Pass a1 as the fifth argument, bind
+    // the result and take a volatile post-call reload
+    // (P1-H form).
+    let res = unsafe { ext_081fd344(0, 0x060CAD60, 2, a0, a1) };
+    let _ = unsafe { read_byte(slot) };
+    res
 }

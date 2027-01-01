@@ -12,6 +12,7 @@
 
 extern "C" {
     fn ext_081fd344(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_082665c0(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08308dc0(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309200(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309a90(_: u32, _: u32, _: u32, _: u32) -> u32;
@@ -183,5 +184,17 @@ pub extern "C" fn fn_082de898(hdr_base: u32, fwd1: u32, fwd2: u32, fwd3: u32) ->
     );
     // FFI call in its own scoped block.
     unsafe { ext_08309200(hdr_base, 0, 0x100E, cnt.wrapping_add(1)) };
-    0x142453B4
+    // OZ P1-L5B fix (ASM-AUDIT-P1K4 §2.11): stock's final
+    // exit tail-calls the memset at 0x82665c0 with
+    // r0 = 0x142453B4, r1 = 0, r2 = 0x50 (r3 = cnt + 1,
+    // left by the log call above), filling the 0x50-byte
+    // live global at 0x142453B4 with 0 and returning it;
+    // the port returned the address without the fill.
+    // Restored as call-and-return with the exact
+    // tail-entry registers — the source form whose
+    // compiled exit reproduces stock's own tail form
+    // (the P1-C restoration shape), so the memset body
+    // executes on both sides of the runner. The fill is
+    // the callee's, never a slice fill.
+    unsafe { ext_082665c0(0x142453B4, 0, 0x50, cnt.wrapping_add(1)) }
 }

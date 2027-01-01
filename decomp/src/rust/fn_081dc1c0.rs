@@ -34,7 +34,7 @@ use shared::{read_byte, read_halfword_wide, write_byte, write_halfword, write_wo
 extern "C" {
     fn ext_081dbaf8(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_081dc0e0(_: u32, _: u32, _: u32, _: u32) -> u32;
-    fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309260(_: u32, _: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 const G: u32 = 0x1420A75C;
@@ -60,5 +60,14 @@ pub extern "C" fn fn_081dc1c0(_a0: u32, a1: u32, a2: u32, _a3: u32) -> u32 {
     let slot = G + (b1c << 1);
     write_halfword(slot + 6, q16 as u16);
     let b2 = read_byte(G + 2);
-    unsafe { ext_08309260(0x08338DBC, 0x0600F35F, 2, b2) }
+    // OZ P1-L5B fix (ASM-AUDIT-P1K4 §4.1): stock stores
+    // the packed q16 at [sp] as the log call's fifth,
+    // stack-passed argument and calls by BL; the port
+    // dropped the stack argument and its tail expression
+    // compiled to a sibling call of the veneer. Pass q16
+    // as the fifth argument, bind the result and take a
+    // volatile post-call reload (P1-H form).
+    let res = unsafe { ext_08309260(0x08338DBC, 0x0600F35F, 2, b2, q16) };
+    let _ = read_byte(G + 2);
+    res
 }

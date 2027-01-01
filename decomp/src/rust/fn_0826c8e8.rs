@@ -59,7 +59,14 @@ pub extern "C" fn fn_0826c8e8(pkt: u32, word1: u32, word2: u32, word3: u32) -> u
     if !main_path {
         let head = read_halfword(pkt) as u32;
         let logged = unsafe { ext_081fc33c(0x0830F7B1, 0x060425DF, 2, head) };
-        return unsafe { ext_082832ec(logged, 0x060425DF, 2, head) };
+        // OZ P1-L5B fix (ASM-AUDIT-P1K4 §4.2): stock makes
+        // the final call by BL + return; the tail
+        // expression compiled to a sibling call. Bind the
+        // result and take a volatile post-call reload
+        // (P1-H form).
+        let res = unsafe { ext_082832ec(logged, 0x060425DF, 2, head) };
+        let _ = read_word(0x1424142C);
+        return res;
     }
     let byte1 = read_byte(pkt.wrapping_add(1));
     let byte0 = read_byte(pkt);
@@ -87,5 +94,9 @@ pub extern "C" fn fn_0826c8e8(pkt: u32, word1: u32, word2: u32, word3: u32) -> u
     }
     let buf_addr = buf_ptr as u32;
     let produced = unsafe { ext_0826bfb0(buf_addr.wrapping_add(8), 0, 0, byte2) };
-    unsafe { ext_082832ec(produced, 0, 0, byte2) }
+    // OZ P1-L5B fix (ASM-AUDIT-P1K4 §4.2): same P1-H form
+    // on the main path's final call.
+    let res = unsafe { ext_082832ec(produced, 0, 0, byte2) };
+    let _ = read_word(0x1424142C);
+    res
 }
