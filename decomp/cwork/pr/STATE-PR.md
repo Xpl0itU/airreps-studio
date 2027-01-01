@@ -309,3 +309,37 @@ Supersedes the Step 2 census/residue unknowns above:
 6. RESULTS-PR-P1.md + this file updated; publish recommendation to
    the parent only on a full pass. Nothing published, nothing
    flashed — unchanged.
+
+---
+
+# PHASE 1 RESUMED — 2027-01-01 22:56 CET (maintainer's order)
+
+Pause LIFTED. Production switched (Task PZ, RESULTS-PZ.md on
+pz-land / origin/main): gate binary = round-2 optimised build,
+md5 04d1e0385d22b83848f9284b2d49307e, resolver-served from the
+main checkout's target-v2 pin, ADMITTED (parity 8/8, fail probe
+36/0, hostsig 45258db9ba7a15ef), control IDENTICAL, cap N=2,
+shrinker signal own-population-based. The PQ-era pin 32ef6f1f…
+is superseded; oz-wt's in-worktree build is still that old pin —
+no verdict may come from it (W3 brief enforces md5 checks).
+
+Step 2 is CLOSED by the W2C addendum (b7f5b3b09): 0x0828f5bc
+stays OUT (instrument-side mechanism proven by independent
+Unicorn ground truth; joins only on a clean standard-instrument
+PASS after an instrument-side fix — not chartered now).
+Population pre-rebuild therefore excludes it (578 base, before
+the widened re-gate restates it).
+
+Resume order (fixed): R3 reproduction on the new binary (the 7
+set-(b) + 11 set-(c) FAILs + R2 timeouts 0x081cebb4/0x08274d3c;
+R1's owed legs are inside the 7) → R3 root-cause if it
+reproduces → widened re-gate (all 33 set-(b) + full 186
+recovery + set (d), production binary) → census remainder
+(19 legs, RESULTS-P1-W2B.md §7) folded into the population
+account → Step 3 rebuild (PU P2 bindings: 0x081CEE8C fit or
+relocate; tail-call records never truncate-placed; both
+classes audited over the whole population pre-build) →
+Step 4 acceptance (boot leg re-pinned: stock endpoint cycle
+37,198,443 assert; PU P2 convicted both v7/v8 faults
+candidate-side, so the candidate must reach the stock
+endpoint class) → Step 5 PB placement → RESULTS-PR-P1.md.
