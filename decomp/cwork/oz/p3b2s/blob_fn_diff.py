@@ -16,6 +16,14 @@ DECOMP = HERE.parents[2]
 sys.path.insert(0, str(DECOMP / "cwork/tools"))
 sys.path.insert(0, str(DECOMP / "tools"))
 
+import os
+
+# PR-P1-W2B: same instrument fix as oa_fn_diff.py — drop the
+# caller's snapshot-6 recipe env so fn_diff's C reference leg
+# compiles at the record's declared build (see oa_fn_diff.py).
+os.environ.pop("NY_C_OPT", None)
+os.environ.pop("NY_C_EXTRA", None)
+
 import fn_diff_test as fdt  # noqa: E402
 import oa_reloc  # noqa: E402
 

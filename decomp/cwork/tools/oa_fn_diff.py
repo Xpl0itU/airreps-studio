@@ -34,6 +34,21 @@ DECOMP = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(DECOMP / "tools"))
 
+import os
+
+# Task PR-P1-W2B instrument fix: fn_diff's C leg is a reference
+# compiled at the record's declared build (fn_diff_test
+# resolve_record). The snapshot-6 recipe env a caller passes
+# (NY_C_OPT / NY_C_EXTRA, e.g. regate190 recipe_env) must never
+# move that reference: cprobe.compile_obj lets NY_C_OPT silently
+# override every C compile in the process, which is how
+# 0x0828f5bc's C reference was compiled -O2 instead of its
+# declared gcc13@-Os and diverged from stock on its own. The
+# gate driver's own recipe-env compile is by design and is a
+# different process; here the env is dropped at startup.
+os.environ.pop("NY_C_OPT", None)
+os.environ.pop("NY_C_EXTRA", None)
+
 import fn_diff_test as fdt  # noqa: E402
 import oa_reloc  # noqa: E402
 
