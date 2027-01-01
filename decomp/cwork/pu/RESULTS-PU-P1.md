@@ -157,8 +157,8 @@ Standing sample, before (untouched tree) vs after
 
 Engine exercised: the Python gate harness (fn_diff /
 ft_formed / pipeline) on the venv Unicorn binding, plus
-a source audit of the Rust runner. The Blood production
-daemon was not run (PQ's lane).
+a source audit of the Rust runner. The retired
+production daemon was not run (PQ's lane).
 
 (a) **Version pin: Unicorn native 2.1.4, runtime-
 verified on both paths.** Python: venv wheel 2.1.4,
