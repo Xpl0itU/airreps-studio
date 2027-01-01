@@ -1,0 +1,68 @@
+{
+ "addr": "0x081ec070",
+ "cave": "0x83786b4",
+ "build_used": "NY rs=json c=o2",
+ "recipe_env": {
+  "RUSTC_BOOTSTRAP": "1",
+  "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+  "NY_C_OPT": "-O2"
+ },
+ "source": "src/rust/fn_081ec070.rs",
+ "symbol": "fn_081ec070",
+ "config": "gcc13@-Os",
+ "census_span": 58,
+ "baseline": {
+  "comparable": 30,
+  "failures": 0,
+  "blocks_covered": 7,
+  "blocks_total": 7,
+  "tier": "C-semantic"
+ },
+ "gate_rc": 0,
+ "gate_secs": 3.0,
+ "gate_timeout": false,
+ "gate": {
+  "address": "0x081ec070",
+  "cave": "0x83786b4",
+  "verdict": "FAIL",
+  "formed_verdict": "FAIL",
+  "byte_identical": false,
+  "comparable": 1,
+  "failures": 1,
+  "fail_detail": "case arg2=0x0: r0 differs",
+  "blocks_total": 7,
+  "blocks_covered": 6,
+  "cand_blob_bytes": 90,
+  "orig_bytes": 58,
+  "secs": 2.6,
+  "secs_adjudicate": 2.5
+ },
+ "gate_exact_hold": false,
+ "fndiff_rc": 0,
+ "fndiff_secs": 14.8,
+ "fndiff_timeout": false,
+ "fndiff": {
+  "verdict": "IDENTICAL",
+  "comparable_total": 83,
+  "divergent_cases": null,
+  "joint_fail_ab": 77,
+  "corpora": {
+   "a": {
+    "cases": 35,
+    "comparable": 30,
+    "divergent": 0,
+    "joint_fail": 29
+   },
+   "b": {
+    "cases": 62,
+    "comparable": 53,
+    "divergent": 0,
+    "joint_fail": 48
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "verdict": "FAIL"
+}

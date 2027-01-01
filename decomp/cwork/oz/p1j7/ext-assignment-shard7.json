@@ -1,0 +1,79 @@
+[
+ {
+  "entry": "0x082b2024",
+  "cave": "0x8378638",
+  "cave_len": 122,
+  "size": 122,
+  "build": "NY rs=json c=o2"
+ },
+ {
+  "entry": "0x081ec070",
+  "cave": "0x83786b4",
+  "cave_len": 96,
+  "size": 96,
+  "build": "NY rs=json c=o2"
+ },
+ {
+  "entry": "0x08239dc0",
+  "cave": "0x8378714",
+  "cave_len": 78,
+  "size": 78,
+  "build": "NY rs=json c=o2"
+ },
+ {
+  "entry": "0x0833e464",
+  "cave": "0x8378764",
+  "cave_len": 66,
+  "size": 66,
+  "build": "NY rs=json c=o2"
+ },
+ {
+  "entry": "0x082864c4",
+  "cave": "0x83787a8",
+  "cave_len": 66,
+  "size": 66,
+  "build": "NY rs=json c=o2"
+ },
+ {
+  "entry": "0x0835ea44",
+  "cave": "0x83787ec",
+  "cave_len": 100,
+  "size": 100,
+  "build": "NY rs=json c=o2"
+ },
+ {
+  "entry": "0x08339684",
+  "cave": "0x8378850",
+  "cave_len": 370,
+  "size": 370,
+  "build": "NY rs=json c=o2"
+ },
+ {
+  "entry": "0x081cc5f4",
+  "cave": "0x83789c4",
+  "cave_len": 110,
+  "size": 110,
+  "build": "NY rs=json c=o2"
+ },
+ {
+  "entry": "0x082e6840",
+  "cave": "0x8378a34",
+  "cave_len": 78,
+  "size": 78,
+  "build": "NY rs=json c=o2"
+ },
+ {
+  "entry": "0x082afe70",
+  "cave": "0x8378a84",
+  "cave_len": 130,
+  "size": 130,
+  "build": "NY rs=json c=o2"
+ },
+ {
+  "entry": "0x0828f1a8",
+  "cave": "0x8378b08",
+  "cave_len": 108,
+  "size": 108,
+  "build": "NY rs=json c=o3"
+ }
+]
