@@ -1,0 +1,16 @@
+stub disassembly (self-check):
+  0x081f8a94: ldr.w ip, [pc, #8]
+  0x081f8a98: stm.w ip!, {r0, r1}
+  0x081f8a9c: bx lr
+  0x081f8a9e: nop 
+  literal: 0x04006000
+record: {"size": 184, "build": "gcc13@-Os", "rs_symbol": "record_key_accept_check__081f8d70", "rs_src": "src/rust/record_key_accept_check__081f8d70.rs", "c_src": "cwork/lz/csrc/app_fn_081f8d70.c"}
+{"case": "key=0x200->handler 0x081f8a94", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+{"case": "key=0x201->handler 0x081f8afe", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+{"case": "key=0x20e->handler 0x081f8bba", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+{"case": "key=0x20f->handler 0x081f8bfa", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+{"case": "key=0x220->handler 0x081f8c54", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+{"case": "key=0x240->handler 0x081f8c94", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+{"case": "key=0x250->handler 0x081f8cc4", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+{"case": "key=0x123 rejected (sanity)", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+SUMMARY: cases 8  C pass 8  RS pass 8
