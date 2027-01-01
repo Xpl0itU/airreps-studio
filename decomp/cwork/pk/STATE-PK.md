@@ -1,6 +1,8 @@
 # STATE-PK — CTAB/sbd packing decoder, continuation of PG item 1
 
-Status: STARTED 2027-01-01. Coordinator run; two workers dispatched.
+Status: COMPLETE 2027-01-01. RESULTS-PK.md written. General grammar NOT
+cracked; MANB sub-grammar decoded (structural form); blocker sharpened to
+one question + one copy-op segment. Shard reports in decomp/cwork/pk/shards/.
 Branch `pk-decoder`, worktree ~/workspace/airreps/pk-wt (off pg-tranche 6d0b3dd62).
 Scratch: ~/workspace/airreps/pk-scratch/w1/ (evidence), w2/ (grammar).
 
@@ -70,6 +72,25 @@ Scratch: ~/workspace/airreps/pk-scratch/w1/ (evidence), w2/ (grammar).
   the length field's footprint; C19 op as phase-model control; test W2's
   uncovered combination (quotient-unary on dist≫3 + short len code) and
   neighbours. Deliverable: pk-scratch/w3/RESULTS-PK-W3.md + segment table.
+
+## Final update 2027-01-01 (W3 returned; task closed)
+- W3 DONE: pk-scratch/w3/RESULTS-PK-W3.md + segments.json + pk_w3.py.
+- Canonical segmentation: [lead 0^a][head 11 bits][region][1^48][pad];
+  region = 0^Z 1^litA 0^c2 1^litB 0^3, exactly 36 bits in clean tokens.
+- C2 length = zeros-unary (0^len) in 7/8 locked tokens. C3 segment = 0^3
+  constant. C1 length NOT in its segment: Z = 33 − litA − C2 − litB slack;
+  C1 only from budget C1 = 70 − litA − C2 − litB. Candidates (a),(c),(d)
+  fail with named counterexamples.
+- Mechanical decode 7/16 byte-exact under partial grammar (structural
+  constants for C1/C3/L48/dist) — does not transfer to table/string blocks.
+- Smallest failing unit now ONE copy-op segment: P3 sbd1→sbd2 C9 —
+  expected 0^9, actual 0^1, litB displaced exactly 8 early, zero totals
+  conserved (1+11 = 9+3) → 8-bit phase slip at region end; C3 reads 0^11
+  in lpda/bver too. Successor's first test: phase model with 8-bit slips
+  at region boundaries.
+- Remaining unknown: copy-length encoding in blocks with no fixed budget
+  (table/string). Deciding evidence named in RESULTS-PK §4.
+- ctab-tool unchanged (landing the MANB-only prototype would overclaim).
 
 ## Next step on worker return
 Fold W1 constraints into W2's grammar test; implement winning grammar in

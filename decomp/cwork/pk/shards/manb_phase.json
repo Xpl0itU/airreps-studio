@@ -1,0 +1,300 @@
+[
+ {
+  "transition": "aopf->bver",
+  "pro2": {
+   "gap_start": 5895895,
+   "gap_len": 21,
+   "gap_hex": "93d9ca72fb030000c003e0ffffffffff1f62766572",
+   "ff_byte_range": [
+    11,
+    16
+   ]
+  },
+  "pro3": {
+   "gap_start": 6527961,
+   "gap_len": 21,
+   "gap_hex": "93d9ca7262766572fec00000e0ffffffffff1fe081",
+   "ff_byte_range": [
+    13,
+    18
+   ]
+  },
+  "core": {
+   "len_bits": 56,
+   "pro2_start_bit_in_gap": 80,
+   "pro3_start_bit_in_gap": 96,
+   "pro2_start_abs_bit": 47167240,
+   "pro3_start_abs_bit": 52223784,
+   "prefix_diff_bits_pro3_minus_pro2": 16,
+   "shift_pro3_minus_pro2": 16,
+   "core_bits_pro2": "11100000111111111111111111111111111111111111111100011111"
+  },
+  "byte_core": {
+   "len_bytes": 7,
+   "pro2_byte_in_gap": 10,
+   "pro3_byte_in_gap": 12,
+   "hex": "e0ffffffffff1f"
+  }
+ },
+ {
+  "transition": "bver->lpda",
+  "pro2": {
+   "gap_start": 5895964,
+   "gap_len": 22,
+   "gap_hex": "f7070000e08107c0ffffffffff3fe3c1c8616c706461",
+   "ff_byte_range": [
+    8,
+    13
+   ]
+  },
+  "pro3": {
+   "gap_start": 6528030,
+   "gap_len": 21,
+   "gap_hex": "e3c1c8616cfd81000007c0ffffffffff3fe0706461",
+   "ff_byte_range": [
+    11,
+    16
+   ]
+  },
+  "core": {
+   "len_bits": 70,
+   "pro2_start_bit_in_gap": 48,
+   "pro3_start_bit_in_gap": 72,
+   "pro2_start_abs_bit": 47167760,
+   "pro3_start_abs_bit": 52224312,
+   "prefix_diff_bits_pro3_minus_pro2": 24,
+   "shift_pro3_minus_pro2": 24,
+   "core_bits_pro2": "0000011111000000111111111111111111111111111111111111111100111111111000"
+  },
+  "byte_core": {
+   "len_bytes": 8,
+   "pro2_byte_in_gap": 6,
+   "pro3_byte_in_gap": 9,
+   "hex": "07c0ffffffffff3f"
+  }
+ },
+ {
+  "transition": "lpda->phyb",
+  "pro2": {
+   "gap_start": 5896034,
+   "gap_len": 23,
+   "gap_hex": "ee0f0000e0030f80ffffffffff7f8783a1f26270687962",
+   "ff_byte_range": [
+    8,
+    13
+   ]
+  },
+  "pro3": {
+   "gap_start": 6528099,
+   "gap_len": 22,
+   "gap_hex": "8783a1fb030000030f80ffffffffff7ff26270687962",
+   "ff_byte_range": [
+    10,
+    15
+   ]
+  },
+  "core": {
+   "len_bits": 78,
+   "pro2_start_bit_in_gap": 35,
+   "pro3_start_bit_in_gap": 51,
+   "pro2_start_abs_bit": 47168307,
+   "pro3_start_abs_bit": 52224843,
+   "prefix_diff_bits_pro3_minus_pro2": 16,
+   "shift_pro3_minus_pro2": 16,
+   "core_bits_pro2": "000000000001100001111100000001111111111111111111111111111111111111111011111111"
+  },
+  "byte_core": {
+   "len_bytes": 9,
+   "pro2_byte_in_gap": 5,
+   "pro3_byte_in_gap": 7,
+   "hex": "030f80ffffffffff7f"
+  }
+ },
+ {
+  "transition": "phyb->rkof",
+  "pro2": {
+   "gap_start": 5896105,
+   "gap_len": 21,
+   "gap_hex": "9c1f000080071effffffffffff93adde66726b6f66",
+   "ff_byte_range": [
+    7,
+    13
+   ]
+  },
+  "pro3": {
+   "gap_start": 6528169,
+   "gap_len": 21,
+   "gap_hex": "e707000080071effffffffffff93adde66726b6f66",
+   "ff_byte_range": [
+    7,
+    13
+   ]
+  },
+  "core": {
+   "len_bits": 155,
+   "pro2_start_bit_in_gap": 13,
+   "pro3_start_bit_in_gap": 13,
+   "pro2_start_abs_bit": 47168853,
+   "pro3_start_abs_bit": 52225365,
+   "prefix_diff_bits_pro3_minus_pro2": 0,
+   "shift_pro3_minus_pro2": 0,
+   "core_bits_pro2": "11100000000000000001000000000000111000111101111111111111111111111111111111111111111111111111001001110101101110111100110011001110010011010110110111101100110"
+  },
+  "byte_core": {
+   "len_bytes": 19,
+   "pro2_byte_in_gap": 2,
+   "pro3_byte_in_gap": 2,
+   "hex": "000080071effffffffffff93adde66726b6f66"
+  }
+ },
+ {
+  "transition": "rkof->rkos",
+  "pro2": {
+   "gap_start": 5896174,
+   "gap_len": 15,
+   "gap_hex": "307f00000820feffffffffff017373",
+   "ff_byte_range": [
+    7,
+    12
+   ]
+  },
+  "pro3": {
+   "gap_start": 6528238,
+   "gap_len": 15,
+   "gap_hex": "cc1f00000820feffffffffff017373",
+   "ff_byte_range": [
+    7,
+    12
+   ]
+  },
+  "core": {
+   "len_bits": 109,
+   "pro2_start_bit_in_gap": 11,
+   "pro3_start_bit_in_gap": 11,
+   "pro2_start_abs_bit": 47169403,
+   "pro3_start_abs_bit": 52225915,
+   "prefix_diff_bits_pro3_minus_pro2": 0,
+   "shift_pro3_minus_pro2": 0,
+   "core_bits_pro2": "1111100000000000000000000100000100000111111101111111111111111111111111111111111111111000000010111001101110011"
+  },
+  "byte_core": {
+   "len_bytes": 13,
+   "pro2_byte_in_gap": 2,
+   "pro3_byte_in_gap": 2,
+   "hex": "00000820feffffffffff017373"
+  }
+ },
+ {
+  "transition": "rkos->rtpf",
+  "pro2": {
+   "gap_start": 5896237,
+   "gap_len": 19,
+   "gap_hex": "60fe00001c70fcffffffffff03d1e066747066",
+   "ff_byte_range": [
+    7,
+    12
+   ]
+  },
+  "pro3": {
+   "gap_start": 6528301,
+   "gap_len": 19,
+   "gap_hex": "983f00001c70fcffffffffff03d1e066747066",
+   "ff_byte_range": [
+    7,
+    12
+   ]
+  },
+  "core": {
+   "len_bits": 136,
+   "pro2_start_bit_in_gap": 16,
+   "pro3_start_bit_in_gap": 16,
+   "pro2_start_abs_bit": 47169912,
+   "pro3_start_abs_bit": 52226424,
+   "prefix_diff_bits_pro3_minus_pro2": 0,
+   "shift_pro3_minus_pro2": 0,
+   "core_bits_pro2": "0000000000000000000111000111000011111100111111111111111111111111111111111111111100000011110100011110000001100110011101000111000001100110"
+  },
+  "byte_core": {
+   "len_bytes": 17,
+   "pro2_byte_in_gap": 2,
+   "pro3_byte_in_gap": 2,
+   "hex": "00001c70fcffffffffff03d1e066747066"
+  }
+ },
+ {
+  "transition": "rtpf->sbd1",
+  "pro2": {
+   "gap_start": 5896304,
+   "gap_len": 20,
+   "gap_hex": "c0fc00003cf0f8dfffffffff9b89c83173626431",
+   "ff_byte_range": [
+    8,
+    12
+   ]
+  },
+  "pro3": {
+   "gap_start": 6528368,
+   "gap_len": 21,
+   "gap_hex": "307f00003cf0f8ffffffffff079b89c83173626431",
+   "ff_byte_range": [
+    7,
+    12
+   ]
+  },
+  "core": {
+   "len_bits": 40,
+   "pro2_start_bit_in_gap": 59,
+   "pro3_start_bit_in_gap": 58,
+   "pro2_start_abs_bit": 47170491,
+   "pro3_start_abs_bit": 52227002,
+   "prefix_diff_bits_pro3_minus_pro2": -1,
+   "shift_pro3_minus_pro2": -1,
+   "core_bits_pro2": "1111111111111111111111111111111111111100"
+  },
+  "byte_core": {
+   "len_bytes": 8,
+   "pro2_byte_in_gap": 12,
+   "pro3_byte_in_gap": 13,
+   "hex": "9b89c83173626431"
+  },
+  "caveat": "Pro2 sbd1 DGST is NOT literal in CTAB (only first 8B literal at 0x59f884, rest bit-packed); gap end anchor = that literal start, which is the DGST's first literal byte in both bundles' stream terms. Pro2 ff-run reads df ff ff ff ff vs Pro3 ff ff ff ff ff 07: bit core aligns at shift -1."
+ },
+ {
+  "transition": "sbd1->sbd2",
+  "pro2": {
+   "gap_start": 5896372,
+   "gap_len": 13,
+   "gap_hex": "074001f0ffffffffd608533232",
+   "ff_byte_range": [
+    4,
+    8
+   ]
+  },
+  "pro3": {
+   "gap_start": 6528437,
+   "gap_len": 15,
+   "gap_hex": "a0fe00004001f0ffffffffff0f3232",
+   "ff_byte_range": [
+    7,
+    12
+   ]
+  },
+  "core": {
+   "len_bits": 58,
+   "pro2_start_bit_in_gap": 8,
+   "pro3_start_bit_in_gap": 32,
+   "pro2_start_abs_bit": 47170984,
+   "pro3_start_abs_bit": 52227528,
+   "prefix_diff_bits_pro3_minus_pro2": 24,
+   "shift_pro3_minus_pro2": 24,
+   "core_bits_pro2": "0100000000000001111100001111111111111111111111111111111111"
+  },
+  "byte_core": {
+   "len_bytes": 7,
+   "pro2_byte_in_gap": 1,
+   "pro3_byte_in_gap": 4,
+   "hex": "4001f0ffffffff"
+  },
+  "caveat": "Pro2 gap is NOT DGST-to-DGST: sbd1 DGST is bit-packed in Pro2 CTAB, so gap_start = nominal (sbd1 literal-8 start 0x59f884 + 48) = 0x59f8b4, inside the packed DGST span; prefix lengths for Pro2 are window-relative only. End-anchored comparison: shared byte core 40 01 f0 ff ff ff ff starts 12 B (96 bits) before sbd2 DGST literal start in Pro2 (core at 0x59f8b5, DGST at 0x59f8c1) vs 11 B (88 bits) in Pro3 (core at 0x639db9, DGST at 0x639dc4): Pro2 core sits 8 bits farther from the DGST anchor."
+ }
+]
