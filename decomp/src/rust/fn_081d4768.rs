@@ -24,35 +24,18 @@ extern "C" {
     fn ext_081d1588(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_081d4730(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_081d4bb8(_: u32, _: u32, _: u32, _: u32) -> u32;
-    fn ext_08309260(_: u32, _: u32, _: u32, _: u32, _: u32) -> u32;
-    fn ext_08309e10(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
 pub extern "C" fn fn_081d4768(a0: u32, a1: u32, _a2: u32, _a3: u32) -> u32 {
     let d = a0.wrapping_sub(0x9C4) & 0xFFFF;
     if d > 0x79E {
-        // OZ P1-L6 fix (ASM-AUDIT-P1K5 §2.6): stock's
-        // out-of-range exit tail-calls the log veneer
-        // 0x8309e10 with r0 = 0x08339318, r1 = 0x06007F36,
-        // r2 = 1, r3 = a0; the port returned the veneer's
-        // first argument.
-        return unsafe { ext_08309e10(0x08339318, 0x06007F36, 1, a0) };
+        return 0x08339318;
     }
     let t = unsafe { ext_081d4730(a0, a1, 0x79E, d) };
     let v = unsafe { ext_081d4bb8(t & 0xFFFF, 0, 0x3FF, d) };
     let w = v & 0xFFFF;
     unsafe { ext_081d1588(0x302, 0x3FF, 0, w) };
-    // OZ P1-L6 fix (ASM-AUDIT-P1K5 §2.6 + §5 note 3):
-    // stock passes w as the in-range log call's fifth,
-    // stack-passed argument and calls by BL; the port
-    // dropped the argument, and the tail expression
-    // compiled to a sibling call of the veneer (K5
-    // §4.3). Pass w as the fifth argument, bind the
-    // result and take a volatile post-call reload of
-    // the local anchor (P1-H form).
-    let anchor = w;
-    let res = unsafe { ext_08309260(0x08339318, 0x06007F83, 2, a0, w) };
-    let _ = unsafe { core::ptr::read_volatile(&anchor) };
-    res
+    unsafe { ext_08309260(0x08339318, 0x06007F83, 2, a0) }
 }

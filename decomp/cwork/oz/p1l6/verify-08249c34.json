@@ -1,0 +1,99 @@
+{
+ "addr": "0x08249c34",
+ "cave": "0x83760a8",
+ "baseline": {
+  "comparable": 83,
+  "failures": 0,
+  "blocks_covered": 9,
+  "blocks_total": 9,
+  "tier": "C-semantic"
+ },
+ "recipe_env": {
+  "RUSTC_BOOTSTRAP": "1",
+  "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+  "NY_C_OPT": "-O2"
+ },
+ "reloc_gate": {
+  "address": "0x08249c34",
+  "cave": "0x83760a8",
+  "verdict": "C-semantic",
+  "formed_verdict": "C-semantic",
+  "byte_identical": false,
+  "comparable": 83,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 9,
+  "blocks_covered": 9,
+  "cand_blob_bytes": 154,
+  "orig_bytes": 96,
+  "secs": 14.5,
+  "secs_adjudicate": 14.4
+ },
+ "reloc_gate_secs": 15.2,
+ "reloc_gate_exact_hold": true,
+ "reloc_fndiff": {
+  "verdict": "IDENTICAL",
+  "comparable_total": 185,
+  "joint_fail_ab": 0,
+  "n_divergent": 0,
+  "corpora": {
+   "a": {
+    "cases": 96,
+    "comparable": 83,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 136,
+    "comparable": 102,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "reloc_fndiff_secs": 52.7,
+ "inplace_gate": {
+  "address": "0x08249c34",
+  "verdict": "C-semantic",
+  "formed_verdict": "C-semantic",
+  "byte_identical": false,
+  "comparable": 83,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 9,
+  "blocks_covered": 9,
+  "cand_text_bytes": 154,
+  "orig_bytes": 96,
+  "secs": 15.1,
+  "secs_adjudicate": 14.9
+ },
+ "inplace_gate_secs": 15.7,
+ "inplace_fndiff": {
+  "verdict": "IDENTICAL",
+  "comparable_total": 185,
+  "joint_fail_ab": 0,
+  "n_divergent": 0,
+  "corpora": {
+   "a": {
+    "cases": 96,
+    "comparable": 83,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 136,
+    "comparable": 102,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "inplace_fndiff_secs": 54.3,
+ "acceptance": "PASS"
+}

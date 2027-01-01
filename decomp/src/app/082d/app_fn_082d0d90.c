@@ -43,7 +43,12 @@ uint32_t fn_082d0d90(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
             if (b2 != 0)
                 ext_08267dd4(0x0832E881u, 0x083306B4u, 0x779u, b2);
             ext_083090a0(a0 + 0x19Cu, a2, cnt, b2);
-            return ext_082d0830(a0, a2, cnt, b2);
+            /* On this subpath stock's 0x83090a0 call
+             * itself reuses the log call's r2 (movw r2,
+             * #0x779 @0x082d0df4, no reload before the
+             * call @0x082d0dcc), so r2 = 0x779 at the
+             * tail, not cnt. */
+            return ext_082d0830(a0, a2, 0x779u, b2);
         }
         ext_083090a0(a0 + 0x190u, a2, cnt, b8);
         return ext_082d0830(a0, a2, cnt, b8);

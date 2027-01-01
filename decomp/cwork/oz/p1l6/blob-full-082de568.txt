@@ -1,0 +1,128 @@
+=== 0x82de568 C blob 196 B ===
+0x82de568: push.w {r4, r5, r6, r7, r8, lr}
+0x82de56c: ldrh r4, [r0]
+0x82de56e: mov r5, r0
+0x82de570: uxtah r4, r0, r4
+0x82de574: movs r0, #9
+0x82de576: bl #0x8308bd0
+0x82de57a: ldr r2, [pc, #0x98]
+0x82de57c: ldr.w ip, [pc, #0x98]
+0x82de580: movs r1, #0
+0x82de582: strb.w r1, [r2, #0x25]
+0x82de586: mov r3, r0
+0x82de588: ldrb r0, [r4, #5]
+0x82de58a: uxtb r0, r0
+0x82de58c: strb.w r0, [r2, #0x26]
+0x82de590: ldrb r0, [r4, #6]
+0x82de592: uxtb r0, r0
+0x82de594: strb.w r0, [r2, #0x27]
+0x82de598: ldrb r0, [r4, #7]
+0x82de59a: uxtb r0, r0
+0x82de59c: strb.w r0, [r2, #0x28]
+0x82de5a0: ldrh r0, [r4, #8]
+0x82de5a2: ldrb r6, [r4, #0xc]
+0x82de5a4: uxth r0, r0
+0x82de5a6: uxtb r6, r6
+0x82de5a8: strb.w r6, [r2, #0x24]
+0x82de5ac: strh r0, [r2, #0x20]
+0x82de5ae: ldr r0, [pc, #0x6c]
+0x82de5b0: str.w r0, [ip, #0x350]
+0x82de5b4: ldrh r0, [r4, #0xa]
+0x82de5b6: ldr r6, [pc, #0x68]
+0x82de5b8: uxth r0, r0
+0x82de5ba: strh r0, [r2, #0x22]
+0x82de5bc: ldr r0, [pc, #0x64]
+0x82de5be: ldrb r2, [r4, #1]
+0x82de5c0: strb.w r2, [r0, #0xe9]
+0x82de5c4: movs r7, #1
+0x82de5c6: strb.w r7, [r0, #0x9c]
+0x82de5ca: ldrh r2, [r4, #2]
+0x82de5cc: uxth r2, r2
+0x82de5ce: str.w r2, [r6, #0xbe0]
+0x82de5d2: add r2, r3
+0x82de5d4: bic r2, r2, #0xf0000000
+0x82de5d8: str.w r2, [r6, #0xbe4]
+0x82de5dc: str.w r3, [ip, #0x738]
+0x82de5e0: strb.w r1, [r0, #0xe8]
+0x82de5e4: strh.w r1, [r0, #0xbe]
+0x82de5e8: ldrb r2, [r4, #4]
+0x82de5ea: add.w r3, r3, r2, lsl #12
+0x82de5ee: bic r3, r3, #0xf0000000
+0x82de5f2: mov.w r2, #0x10000
+0x82de5f6: str.w r3, [r6, #0xbb4]
+0x82de5fa: strh.w r7, [r0, #0xa2]
+0x82de5fe: str.w r2, [r6, #0xba4]
+0x82de602: strb.w r7, [r0, #0xa8]
+0x82de606: ldr r3, [pc, #0x20]
+0x82de608: mov r0, r5
+0x82de60a: pop.w {r4, r5, r6, r7, r8, lr}
+0x82de60e: b.w #0x8309200
+0x82de612: nop 
+0x82de614: strb r0, [r0, #0x1c]
+0x82de616: lsls r1, r5, #0x10
+0x82de618: strb r0, [r0]
+0x82de61a: lsls r1, r5, #0x10
+0x82de61c: strb r0, [r4, #0x1c]
+0x82de61e: lsls r1, r5, #0x10
+0x82de620: str r0, [r0, r0]
+0x82de622: lsls r2, r0, #0x10
+0x82de624: ldrh r0, [r0, r4]
+0x82de626: lsls r2, r0, #0x10
+0x82de628: ldrh r0, [r3, r6]
+0x82de62a: lsls r2, r0, #0x10
+=== 0x82de568 RS blob 162 B ===
+0x82de568: push {r4, r5, r7, lr}
+0x82de56a: add r7, sp, #8
+0x82de56c: mov r4, r0
+0x82de56e: ldrh r0, [r0]
+0x82de570: adds r5, r4, r0
+0x82de572: movs r0, #9
+0x82de574: bl #0x8308bd0
+0x82de578: movw r2, #0x7722
+0x82de57c: movt r2, #0x429
+0x82de580: mov.w ip, #0
+0x82de584: strb.w ip, [r2, #3]
+0x82de588: ldrb r3, [r5, #5]
+0x82de58a: mov.w lr, #1
+0x82de58e: strb r3, [r2, #4]
+0x82de590: ldrb r3, [r5, #6]
+0x82de592: strb r3, [r2, #5]
+0x82de594: ldrb r3, [r5, #7]
+0x82de596: strb r3, [r2, #6]
+0x82de598: ldrh r3, [r5, #8]
+0x82de59a: ldrb r1, [r5, #0xc]
+0x82de59c: strb r1, [r2, #2]
+0x82de59e: movw r1, #0x7720
+0x82de5a2: movt r1, #0x429
+0x82de5a6: strh r3, [r1]
+0x82de5a8: movw r3, #0xfc30
+0x82de5ac: movt r3, #0xffff
+0x82de5b0: str r1, [r1, r3]
+0x82de5b2: ldrh r1, [r5, #0xa]
+0x82de5b4: movw r3, #0x5b98
+0x82de5b8: strh r1, [r2]
+0x82de5ba: ldrb r1, [r5, #1]
+0x82de5bc: movt r3, #0x402
+0x82de5c0: strb.w r1, [r3, #0x51]
+0x82de5c4: strb.w lr, [r3, #4]
+0x82de5c8: ldrh r1, [r5, #2]
+0x82de5ca: str r1, [r3, #0x48]
+0x82de5cc: add r1, r0
+0x82de5ce: bic r1, r1, #0xf0000000
+0x82de5d2: str r1, [r3, #0x4c]
+0x82de5d4: str.w r0, [r2, #0x16]
+0x82de5d8: strb.w ip, [r3, #0x50]
+0x82de5dc: strh.w ip, [r3, #0x26]
+0x82de5e0: ldrb r1, [r5, #4]
+0x82de5e2: mov.w r2, #0x10000
+0x82de5e6: add.w r0, r0, r1, lsl #12
+0x82de5ea: bic r0, r0, #0xf0000000
+0x82de5ee: str r0, [r3, #0x1c]
+0x82de5f0: mov.w r0, #0x10000
+0x82de5f4: strh.w lr, [r3, #0xa]
+0x82de5f8: str r0, [r3, #0xc]
+0x82de5fa: mov r0, r4
+0x82de5fc: movs r1, #0
+0x82de5fe: strb.w lr, [r3, #0x10]
+0x82de602: pop.w {r4, r5, r7, lr}
+0x82de606: b.w #0x8309200

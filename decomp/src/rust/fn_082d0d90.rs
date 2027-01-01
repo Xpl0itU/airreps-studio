@@ -100,7 +100,11 @@ pub extern "C" fn fn_082d0d90(object: u32, stamp: u32, buffer: u32, fwd3: u32) -
                 unsafe { ext_08267dd4(0x0832E881, 0x083306B4, 0x779, byte_at_minus_2) };
             }
             unsafe { ext_083090a0(object.wrapping_add(HANDLER_OFF_0X19C), buffer, counter, byte_at_minus_2) };
-            return unsafe { ext_082d0830(object, buffer, counter, byte_at_minus_2) };
+            // On this subpath stock's 0x83090a0 call
+            // itself reuses the log call's r2 (0x779, no
+            // reload before the call), so r2 = 0x779 at
+            // the tail, not counter.
+            return unsafe { ext_082d0830(object, buffer, 0x779, byte_at_minus_2) };
         }
         unsafe { ext_083090a0(object.wrapping_add(HANDLER_OFF_0X190), buffer, counter, byte_at_minus_8) };
         return unsafe { ext_082d0830(object, buffer, counter, byte_at_minus_8) };

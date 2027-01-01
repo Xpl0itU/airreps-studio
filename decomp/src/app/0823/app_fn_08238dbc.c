@@ -20,7 +20,7 @@ uint32_t ext_081d7a14(uint32_t, uint32_t, uint32_t, uint32_t);
 
 uint32_t fn_08238dbc(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
-    (void)a2; (void)a3;
+    (void)a2;
     *(volatile uint32_t *)(uintptr_t)a1 = 0u;
     *(volatile uint32_t *)((uint8_t *)(uintptr_t)a1 + 4) = 4u;
     uint32_t w36 = *(volatile uint32_t *)((uint8_t *)(uintptr_t)a0 + 36);
@@ -80,9 +80,11 @@ uint32_t fn_08238dbc(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
      * linked-record exit tail-calls the copy routine
      * 0x81d7880 (pop.w, b.w @0x08238e84) with r0 = the
      * link word, r1 = a1 + 0x10, r2 = the word at
-     * a0 + 32, r3 = 0; the twin returned the link word.
-     * The copy routine reads r0/r1. */
+     * a0 + 32, r3 = the entry a3 (stock never reloads
+     * r3; the strd r3, r3 stores carry it); the twin
+     * returned the link word. The copy routine reads
+     * r0/r1. */
     if (w36 != 0)
-        return ext_081d7880(w36, a1 + 0x10u, w32, 0u);
+        return ext_081d7880(w36, a1 + 0x10u, w32, a3);
     return *(volatile uint32_t *)((uint8_t *)(uintptr_t)a0 + 36);
 }

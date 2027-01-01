@@ -60,7 +60,7 @@ fn write_u8(addr: u32, value: u8) {
 }
 
 #[no_mangle]
-pub extern "C" fn init_record_from__08238dbc(src: u32, dest: u32, _unused2: u32, _unused3: u32) -> u32 {
+pub extern "C" fn init_record_from__08238dbc(src: u32, dest: u32, _unused2: u32, fwd3: u32) -> u32 {
     write_u32(dest, 0);
     write_u32(dest.wrapping_add(4), 4);
     let w36 = read_u32(src.wrapping_add(36));
@@ -111,11 +111,11 @@ pub extern "C" fn init_record_from__08238dbc(src: u32, dest: u32, _unused2: u32,
     // OZ P1-L6 fix (ASM-AUDIT-P1K5 §2.7): stock's
     // linked-record exit tail-calls the copy routine
     // 0x81d7880 with r0 = the link word, r1 = dest +
-    // 0x10, r2 = the word at src + 32, r3 = 0; the port
-    // returned the link word. The copy routine reads
-    // r0/r1.
+    // 0x10, r2 = the word at src + 32, r3 = the entry
+    // fwd3 (stock never reloads r3); the port returned
+    // the link word. The copy routine reads r0/r1.
     if w36 != 0 {
-        return unsafe { ext_081d7880(w36, dest.wrapping_add(0x10), w32, 0) };
+        return unsafe { ext_081d7880(w36, dest.wrapping_add(0x10), w32, fwd3) };
     }
     read_u32(src.wrapping_add(36))
 }

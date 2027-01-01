@@ -1,0 +1,81 @@
+stub @0x082d0830 slot 0x04006000:
+  0x082d0830: ldr.w ip, [pc, #8]
+  0x082d0834: stm.w ip!, {r0, r1, r2, r3}
+  0x082d0838: bx lr
+  0x082d083a: nop 
+record: {"size": 138, "build": "gcc13@-Os", "rs_symbol": "fn_082d0d90", "rs_src": "src/rust/fn_082d0d90.rs", "c_src": "src/app/082d/app_fn_082d0d90.c"}
+{"case": "selector 0", "c_status": "fail", "c_detail": "memory writes differ (['win_04000000'])", "r_status": "fail", "r_detail": "memory writes differ (['win_04000000'])"}
+{"case": "selector 1, byte-8 == 6, byte-2 != 0 (log subpath)", "c_status": "fail", "c_detail": "memory writes differ (['win_04000000'])", "r_status": "fail", "r_detail": "memory writes differ (['win_04000000'])"}
+{"case": "selector 7 (log path)", "c_status": "fail", "c_detail": "memory writes differ (['win_04000000'])", "r_status": "fail", "r_detail": "memory writes differ (['win_04000000'])"}
+SUMMARY 082d0d90: cases 3  C pass 0  RS pass 0
+stub @0x0834bbe0 slot 0x04006000:
+  0x0834bbe0: ldr.w ip, [pc, #8]
+  0x0834bbe4: stm.w ip!, {r0, r1, r2, r3}
+  0x0834bbe8: bx lr
+  0x0834bbea: nop 
+record: {"size": 50, "build": "gcc13@-Os", "rs_symbol": "init_chain__0835e2b0", "rs_src": "src/rust/init_chain__0835e2b0.rs", "c_src": "src/app/0835/app_fn_0835e2b0.c"}
+{"case": "all zero", "c_status": "fail", "c_detail": "memory writes differ (['win_04000000'])", "r_status": "fail", "r_detail": "memory writes differ (['win_04000000'])"}
+{"case": "a1/a2/a3 distinct", "c_status": "fail", "c_detail": "memory writes differ (['win_04000000'])", "r_status": "fail", "r_detail": "memory writes differ (['win_04000000'])"}
+SUMMARY 0835e2b0: cases 2  C pass 0  RS pass 0
+stub @0x082d5efc slot 0x04006000:
+  0x082d5efc: ldr.w ip, [pc, #8]
+  0x082d5f00: stm.w ip!, {r0, r1, r2, r3}
+  0x082d5f04: bx lr
+  0x082d5f06: nop 
+record: {"size": 88, "build": "gcc13@-Os", "rs_symbol": "fn_082d5f30", "rs_src": "src/rust/fn_082d5f30.rs", "c_src": "src/app/082d/app_fn_082d5f30.c"}
+{"case": "formed chain, value 0, hw bits clear", "c_status": "fail", "c_detail": "memory writes differ (['win_04000000'])", "r_status": "fail", "r_detail": "memory writes differ (['win_04000000'])"}
+SUMMARY 082d5f30: cases 1  C pass 0  RS pass 0
+stub @0x08309200 slot 0x04006000:
+  0x08309200: ldr.w ip, [pc, #8]
+  0x08309204: stm.w ip!, {r0, r1, r2}
+  0x08309208: bx lr
+  0x0830920a: nop 
+record: {"size": 114, "build": "gcc13@-Os", "rs_symbol": "fn_082de568", "rs_src": "src/rust/fn_082de568.rs", "c_src": "src/app/082d/app_fn_082de568.c"}
+{"case": "a0=RAM, head halfword 0x10", "c_status": "fail", "c_detail": "memory writes differ (['win_04000000'])", "r_status": "fail", "r_detail": "memory writes differ (['win_04000000'])"}
+SUMMARY 082de568: cases 1  C pass 0  RS pass 0
+stub @0x081e640c slot 0x04006000:
+  0x081e640c: ldr.w ip, [pc, #8]
+  0x081e6410: stm.w ip!, {r0, r1, r2, r3}
+  0x081e6414: bx lr
+  0x081e6416: nop 
+record: {"size": 96, "build": "gcc13@-Os", "rs_symbol": "fn_08249c34", "rs_src": "src/rust/fn_08249c34.rs", "c_src": "src/app/0824/app_fn_08249c34.c"}
+{"case": "change path: cur 5, stored 3, table entry 0", "c_status": "fail", "c_detail": "memory writes differ (['win_04000000'])", "r_status": "fail", "r_detail": "memory writes differ (['win_04000000'])"}
+SUMMARY 08249c34: cases 1  C pass 0  RS pass 0
+stub @0x08309e10 slot 0x04006000:
+  0x08309e10: ldr.w ip, [pc, #0x10]
+  0x08309e14: stm.w ip!, {r0, r1, r2, r3}
+  0x08309e18: ldr r0, [sp]
+stub @0x08309260 slot 0x04006040:
+  0x08309260: ldr.w ip, [pc, #0x10]
+  0x08309264: stm.w ip!, {r0, r1, r2, r3}
+  0x08309268: ldr r0, [sp]
+record: {"size": 88, "build": "gcc13@-Os", "rs_symbol": "fn_081d4768", "rs_src": "src/rust/fn_081d4768.rs", "c_src": "src/app/081d/app_fn_081d4768.c"}
+{"case": "out of range (a0=0)", "c_status": "fail", "c_detail": "r0 differs", "r_status": "fail", "r_detail": "r0 differs"}
+{"case": "in range (a0=0x9C4, cap5 log call)", "c_status": "fail", "c_detail": "r0 differs", "r_status": "fail", "r_detail": "r0 differs"}
+SUMMARY 081d4768: cases 2  C pass 0  RS pass 0
+stub @0x081d7880 slot 0x04006000:
+  0x081d7880: ldr.w ip, [pc, #8]
+  0x081d7884: stm.w ip!, {r0, r1, r2, r3}
+  0x081d7888: bx lr
+  0x081d788a: nop 
+record: {"size": 206, "build": "gcc13@-Os", "rs_symbol": "init_record_from__08238dbc", "rs_src": "src/rust/init_record_from__08238dbc.rs", "c_src": "src/app/0823/app_fn_08238dbc.c"}
+{"case": "linked record: link word nonzero", "c_status": "fail", "c_detail": "memory writes differ (['win_04000000'])", "r_status": "fail", "r_detail": "memory writes differ (['win_04000000'])"}
+{"case": "unlinked record: link word 0 (sanity)", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+SUMMARY 08238dbc: cases 2  C pass 1  RS pass 1
+stub @0x08309260 slot 0x04006000:
+  0x08309260: ldr.w ip, [pc, #0x10]
+  0x08309264: stm.w ip!, {r0, r1, r2, r3}
+  0x08309268: ldr r0, [sp]
+record: {"size": 70, "build": "gcc13@-Os", "rs_symbol": "set_or_clear_flag__082609b8", "rs_src": "src/rust/set_or_clear_flag__082609b8.rs", "c_src": "src/app/0826/app_fn_082609b8.c"}
+{"case": "a0=0, flag 0 (no change)", "c_status": "fail", "c_detail": "r0 differs", "r_status": "fail", "r_detail": "r0 differs"}
+{"case": "a0=1, flag 0 (change)", "c_status": "fail", "c_detail": "r0 differs", "r_status": "fail", "r_detail": "r0 differs"}
+SUMMARY 082609b8: cases 2  C pass 0  RS pass 0
+stub @0x0821fc88 slot 0x04006000:
+  0x0821fc88: ldr.w ip, [pc, #8]
+  0x0821fc8c: stm.w ip!, {r0, r1, r2, r3}
+  0x0821fc90: bx lr
+  0x0821fc92: nop 
+record: {"size": 68, "build": "gcc13@-Os", "rs_symbol": "call_table_handlers__0821fd24", "rs_src": "src/rust/call_table_handlers__0821fd24.rs", "c_src": "src/app/0821/app_fn_0821fd24.c"}
+{"case": "mode path (mode byte 2)", "c_status": "fail", "c_detail": "memory writes differ (['win_04000000'])", "r_status": "fail", "r_detail": "memory writes differ (['win_04000000'])"}
+{"case": "walk path (mode 0, table all zero)", "c_status": "fail", "c_detail": "memory writes differ (['win_04000000'])", "r_status": "fail", "r_detail": "memory writes differ (['win_04000000'])"}
+SUMMARY 0821fd24: cases 2  C pass 0  RS pass 0
