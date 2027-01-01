@@ -1,0 +1,21 @@
+{
+ "addr": "0x08266534",
+ "stock_gate": {
+  "address": "0x08266534",
+  "cave": "0x08266534",
+  "verdict": "FAIL",
+  "formed_verdict": "FAIL",
+  "byte_identical": false,
+  "comparable": 115,
+  "failures": 0,
+  "fail_detail": "joint steering joint@0826654e:arg0=0x4,arg1=0x0,arg2=0x2: candidate did not return at cap 300000",
+  "blocks_total": 12,
+  "blocks_covered": 11,
+  "cand_blob_bytes": 136,
+  "orig_bytes": 118,
+  "secs": 15.0,
+  "secs_adjudicate": 15.0
+ },
+ "secs": 15.8,
+ "timeout": false
+}

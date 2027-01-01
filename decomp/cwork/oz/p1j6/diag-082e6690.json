@@ -1,0 +1,21 @@
+{
+ "addr": "0x082e6690",
+ "stock_gate": {
+  "address": "0x082e6690",
+  "cave": "0x082e6690",
+  "verdict": "coverage-partial",
+  "formed_verdict": "coverage-partial",
+  "byte_identical": false,
+  "comparable": 3,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 4,
+  "blocks_covered": 3,
+  "cand_blob_bytes": 108,
+  "orig_bytes": 84,
+  "secs": 1.8,
+  "secs_adjudicate": 1.7
+ },
+ "secs": 2.1,
+ "timeout": false
+}
