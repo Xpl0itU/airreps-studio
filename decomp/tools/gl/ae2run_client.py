@@ -53,9 +53,14 @@ _slot_file = None  # open slot file while a daemon is held
 
 
 def _max_daemons():
+    # Task PY P2-W5: default re-derived for the 576 MiB
+    # wincache config. Per-daemon high-mode ceiling ~652 MB
+    # + ~115 MB driver: N=2 -> 1,534 MB <= 2,000 MB budget
+    # guaranteed; N=3 -> 2,301 MB is not (it would rely on
+    # the pressure-adaptive cap reacting in time).
     raw = os.environ.get("AE2RUN_MAX_DAEMONS")
     if raw is None:
-        return 3
+        return 2
     try:
         n = int(raw)
         if n < 1:
@@ -63,8 +68,8 @@ def _max_daemons():
         return n
     except ValueError:
         print(f"ae2run_client: invalid AE2RUN_MAX_DAEMONS={raw!r}, "
-              "using default 3", file=sys.stderr, flush=True)
-        return 3
+              "using default 2", file=sys.stderr, flush=True)
+        return 2
 
 
 def _acquire_slot():
