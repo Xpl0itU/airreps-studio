@@ -40,12 +40,14 @@ Branch: px-mem · Worktree: ~/workspace/airreps/px-wt · Base: origin/main.
       OPEN: fresh admission rejected on tree-state sample size (2 < 4) —
       px-wt lacks the untracked fp-band1/fv corpora; W4 provisions them
       the standing way and re-runs admission (Part A).
-- [ ] Phase 2 — in flight (W4 Part B): flock slot semaphore in
-      ae2run_client.py _spawn, N=3 default (AE2RUN_MAX_DAEMONS override).
-      Arithmetic: 3 x (400 MB daemon allowance + 115 MB driver)
-      = 1,545 MB <= 2,000 MB. Proofs chartered: 6 concurrent drivers
-      (max daemons <= 3, summed RSS <= 2 GB, all verdicts IDENTICAL),
-      kill -9 slot-release. Probe daemon = named out-of-cap residual.
+- [x] Phase 2 — DONE 2027-01-01 (shard P2-W4-RESULTS.md): admission
+      ADMITTED (parity 8/8, fail probe 36/36) after provisioning the
+      fp-band1/fv corpora into px-wt the standing way. Cap landed
+      (commit fe7a89afd): flock slots in ae2run_client.py, N=3.
+      Proof: 6 concurrent drivers -> max 3 daemons, max summed RSS
+      650,612 kB, all IDENTICAL; kill -9 release proven.
+      Final synthesis: RESULTS-PX.md. Campaign unpause = the
+      maintainer's call on these numbers.
 
 ## Rules in force
 - No adjudication-semantics change. Any verdict delta = optimised build does
