@@ -1,0 +1,21 @@
+{
+ "addr": "0x0828f5bc",
+ "stock_gate": {
+  "address": "0x0828f5bc",
+  "cave": "0x0828f5bc",
+  "verdict": "FAIL",
+  "formed_verdict": "FAIL",
+  "byte_identical": false,
+  "comparable": 78,
+  "failures": 1,
+  "fail_detail": "case all-one: r0 differs",
+  "blocks_total": 12,
+  "blocks_covered": 4,
+  "cand_blob_bytes": 154,
+  "orig_bytes": 116,
+  "secs": 9.2,
+  "secs_adjudicate": 9.1
+ },
+ "secs": 9.6,
+ "timeout": false
+}

@@ -1,0 +1,21 @@
+{
+ "addr": "0x08249c34",
+ "stock_gate": {
+  "address": "0x08249c34",
+  "cave": "0x08249c34",
+  "verdict": "FAIL",
+  "formed_verdict": "FAIL",
+  "byte_identical": false,
+  "comparable": 79,
+  "failures": 1,
+  "fail_detail": "steering steer-gscalar0x1423ae0e=1: r0 differs",
+  "blocks_total": 9,
+  "blocks_covered": 8,
+  "cand_blob_bytes": 134,
+  "orig_bytes": 96,
+  "secs": 9.7,
+  "secs_adjudicate": 9.6
+ },
+ "secs": 10.1,
+ "timeout": false
+}

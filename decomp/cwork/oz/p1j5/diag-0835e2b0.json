@@ -1,0 +1,21 @@
+{
+ "addr": "0x0835e2b0",
+ "stock_gate": {
+  "address": "0x0835e2b0",
+  "cave": "0x0835e2b0",
+  "verdict": "FAIL",
+  "formed_verdict": "FAIL",
+  "byte_identical": false,
+  "comparable": 0,
+  "failures": 35,
+  "fail_detail": "case all-zero: memory writes differ (['win_14000000'])",
+  "blocks_total": 1,
+  "blocks_covered": 0,
+  "cand_blob_bytes": 104,
+  "orig_bytes": 50,
+  "secs": 7.1,
+  "secs_adjudicate": 7.0
+ },
+ "secs": 7.5,
+ "timeout": false
+}

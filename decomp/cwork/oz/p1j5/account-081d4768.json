@@ -1,0 +1,68 @@
+{
+ "addr": "0x081d4768",
+ "cave": "0x83762b0",
+ "build_used": "NY rs=json c=o2",
+ "recipe_env": {
+  "RUSTC_BOOTSTRAP": "1",
+  "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+  "NY_C_OPT": "-O2"
+ },
+ "source": "src/rust/fn_081d4768.rs",
+ "symbol": "fn_081d4768",
+ "config": "gcc13@-Os",
+ "census_span": 88,
+ "baseline": {
+  "comparable": 104,
+  "failures": 0,
+  "blocks_covered": 3,
+  "blocks_total": 3,
+  "tier": "C-semantic"
+ },
+ "gate_rc": 0,
+ "gate_secs": 8.2,
+ "gate_timeout": false,
+ "gate": {
+  "address": "0x081d4768",
+  "cave": "0x83762b0",
+  "verdict": "FAIL",
+  "formed_verdict": "FAIL",
+  "byte_identical": false,
+  "comparable": 1,
+  "failures": 1,
+  "fail_detail": "case arg1=0x100: memory writes differ (['win_00000000'])",
+  "blocks_total": 3,
+  "blocks_covered": 2,
+  "cand_blob_bytes": 96,
+  "orig_bytes": 88,
+  "secs": 7.6,
+  "secs_adjudicate": 7.4
+ },
+ "gate_exact_hold": false,
+ "fndiff_rc": 0,
+ "fndiff_secs": 36.7,
+ "fndiff_timeout": false,
+ "fndiff": {
+  "verdict": "IDENTICAL",
+  "comparable_total": 9,
+  "divergent_cases": null,
+  "joint_fail_ab": 7,
+  "corpora": {
+   "a": {
+    "cases": 103,
+    "comparable": 2,
+    "divergent": 0,
+    "joint_fail": 1
+   },
+   "b": {
+    "cases": 130,
+    "comparable": 7,
+    "divergent": 0,
+    "joint_fail": 6
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "verdict": "FAIL"
+}

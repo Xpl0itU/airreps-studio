@@ -1,0 +1,54 @@
+{
+ "tool": "oa_fn_diff",
+ "results": [
+  {
+   "address": "0x082609b8",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 102
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 1,
+     "joint_fail": 128
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 70,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_082609b8.c",
+    "rs_src": "src/rust/set_or_clear_flag__082609b8.rs",
+    "rs_symbol": "set_or_clear_flag__082609b8"
+   },
+   "comparable_total": 233,
+   "verdict": "DIVERGENT",
+   "divergent_cases": [
+    {
+     "corpus": "b",
+     "case": "b-arg2-21",
+     "reg": [
+      2,
+      21
+     ],
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "pass",
+     "r_status": "nonreturn",
+     "c_detail": "",
+     "r_detail": "fault: Unhandled CPU exception (UC_ERR_EXCEPTION)"
+    }
+   ],
+   "secs": 31.6,
+   "cave": "0x082609b8",
+   "tool": "oa_fn_diff (fn_diff_test, Rust leg relocated)"
+  }
+ ]
+}
