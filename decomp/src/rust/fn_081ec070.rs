@@ -67,7 +67,16 @@ pub extern "C" fn fn_081ec070(key_word: u32, fwd1: u32, limit: u32, fwd3: u32) -
             result = unsafe { ext_081ebc0c(key_word, fwd1, limit, handler_word) };
         }
     } else {
+        // OZ P1-L8 fix (ASM-AUDIT-P1K7 §2): stock makes
+        // this call by BL and returns its result; the
+        // port's tail expression compiled to a sibling
+        // call, so the real 0x81ebc0c body ran with the
+        // entry SP. Bind the result and take a volatile
+        // post-call reload of a local anchor (P1-H form)
+        // so the frame stays live across the call.
+        let anchor = key_word;
         result = unsafe { ext_081ebc0c(key_word, fwd1, limit, fwd3) };
+        let _ = read_u32((&anchor as *const u32) as u32);
     }
     if record == 0 {
         return result;
