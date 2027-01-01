@@ -88,3 +88,155 @@ be named as such in any population claim.
 7. WS3: Phase-2 tail-queue campaign (~2,078 records) as capacity allows.
 
 Token-savers (Phase 0, coordinator + workers): rtk 27 calls, ctx 2 calls
+
+---
+
+# PHASE 1 STATE — PAUSED BY MAINTAINER ORDER 2027-01-01 20:41 CET
+
+**CAMPAIGN PAUSED.** No new gate runs, tranches, or ae2run launches
+until the maintainer lifts the pause (the tooling memory-optimisation
+workstream's reported numbers are the lift condition). This section
+is the cold-restart state for Phase 1. Coordinator: PR-P1 session
+2027-01-01. Workers' own checkpoints live in oz-wt (branch oz-v8,
+decomp/cwork/oz/p3b2s/RESULTS-P1-W*.md).
+
+## Daemon (settled, do not re-derive)
+- Production = Rust daemon, resolver default flipped on origin/main
+  8ab23b485; binary decomp/tools/ae2run/target-v2/release/ae2run
+  md5 32ef6f1f67b95a773cbee8759916a6a1; fresh admission PASS (parity
+  8/8 incl. 0x081cb500, fail probe 36/0); control IDENTICAL; shadow
+  vs the outgoing daemon (pin md5 3244bc5e…) 94/94 EQUAL. PQ's
+  diagnosis: the old Rust runner was tail-blind, the mirror was
+  right, the tail-exec repair is landed on main.
+- W0 (commit 31d1eb429 on oz-v8): PQ's tail-exec source + resolver
+  flip cherry-picked into oz-v8 (cf51fafcb + 79de54502, blob-
+  identical to main 8ab23b485); in-worktree build reproduces the pin
+  md5 exactly; resolver serves target-v2 with no env var; control
+  0x0834615c IDENTICAL 97 in oz-wt. Guard blob: oz-v8
+  build_segment.py = 6105afbb4…, a descendant of PT's landed fix
+  3543eb2c…; PH union verified from code (W0 report §5).
+
+## Step 1 — comparability ruling: OPEN, leaning DISAGREE
+OZ verdicts were all produced on the outgoing daemon (pin md5
+3244bc5e…). Spot re-gate on the production Rust daemon, W1B worker,
+oz-wt p3b2s/ accounts (regate-rust / rec190-rust):
+- Set (a) 9 in-span build-form FAILs: **9/9 FAIL — AGREE.**
+- Set (b) 33 relocated build-form PASSes: **26 PASS / 7 FAIL —
+  DISAGREE** (checkpoint commit 8d0d6785d). CONFOUND, unresolved:
+  W2B's instrument fix (below) landed mid-batch (bdcb04e42) between
+  W1B's driver commit (ea1a4a7b1) and the a+b runs; the 7 may be
+  instrument-caused, daemon-caused, or both. W1B was instructed
+  (2027-01-01 ~19:42) to separate the two per record (original-leg
+  env-affected? re-run pre/post-fix?) and re-run all 7 under the
+  FIXED instrument on the Rust daemon before writing the ruling.
+  That adjudication is MID-FLIGHT at the pause.
+- Set (c) sample of the 186 recovery PASSes: pre-registered (seed
+  20270101 over the sorted passer list, committed ea1a4a7b1 before
+  any set-(c) gate); the batch (33 records incl. set (d)) was
+  RUNNING at the pause (driver regate190_rust.py, accounts landing
+  from ~17:36). Completion count at pause: NOT YET REPORTED.
+- Set (d) 3 coverage-partial FAILs (0x081f8d70, 0x082d0d90,
+  0x082d1942): in the same running batch; at least 0x081f8d70's
+  rust accounts exist (rec190-rust-081f8d70.json, 17:40).
+- RULING RULE (fixed in advance): sample agrees everywhere →
+  population stands; ANY genuine disagreement → phase stops, no
+  rebuild on a mixed population, report names the widened re-gate.
+  The rebuild (Step 3) has NOT started and must not until the
+  ruling is written.
+
+## Step 2 — 0x0828f5bc instrument discrepancy: MECHANISM PROVEN,
+## record NOT cleared
+- Mechanism (W2, code-level; W2B controls): one fn_diff instrument;
+  "cleanenv" = same file without the caller's recipe env.
+  regate190.py:recipe_env() exports NY_C_OPT; cprobe.py compile_obj
+  lets NY_C_OPT override EVERY C compile; fn_diff_test declares
+  this record gcc13@-Os while its snapshot-6 C recipe is -O2 → the
+  fn_diff C-reference leg compiled -O2 instead of -Os. The
+  reference moved, not the record. All 17 B2S divergent cases were
+  corpus-a C-leg artefacts (1 real all-one C fail at -O2 + 16
+  absent-shadow cases).
+- FIX LANDED (commit bdcb04e42 on oz-v8): oa_fn_diff.py pops
+  NY_C_OPT/NY_C_EXTRA at startup; same pop in the blob_fn_diff
+  derivative. Controls (abe170660): identity control clean
+  post-fix even with NY_C_OPT=-O2 set; C-leg solo 95/95 post-fix
+  with NY_C_OPT set; PRE-FIX Rust form (md5 7941ec10…) still
+  DIVERGENT under the fixed instrument (fix is not a rubber stamp).
+- RE-GATE RESIDUE (adjudication owed, W2C): gate leg 94/95 with a
+  joint failure at 0x0828f620; fn_diff DIVERGENT with exactly 1
+  remaining r-leg case. Record stays OUT until both are taken to
+  ground truth and a confirmation re-run is fully clean.
+- CENSUS (blast radius): 263 legs launched by W2B (p1w2b/census/,
+  ~802 files at last check); completeness UNKNOWN at the pause —
+  W2B was killed by a runtime restart drain at 19:40 (errored, not
+  failed); continuation worker W2C was dispatched to finish the
+  census + adjudicate the residue, and is itself now PAUSED with
+  a checkpoint order. Census question: which records' original
+  fn_diff legs were env-affected (declared recipe ≠ NY_C_OPT) and
+  does any population verdict flip under the fixed instrument.
+- Fixed Rust source of the record: md5 763cb2f0…, identical in
+  oz-wt / ph-wt / origin/main; PH-gated IDENTICAL 237 standing.
+
+## Step 3 — rebuild: NOT STARTED (blocked on the Step 1 ruling)
+Inputs prepared in oz-wt decomp/cwork/oz/p3b2s/ (make_build_inputs.py
+→ rescue-b2s.json + allowlist-b2s.json; p3b2/ext_build.py invocation
+in RESULTS-OZ-P3B2S §5; pack_b2s.py, bindiff.py, run_ph_audit.py,
+closing_check.py, update_population.py — all prepared, none run).
+Pre-build population = 578 placed (401 + 186 recovery − 9 in-span),
+± Step 1/2 outcomes (579 only if 0x0828f5bc clears; fewer if the
+spot re-gate convicts). Guard precondition satisfied (see Daemon).
+
+## Step 4 — acceptance: NOT STARTED; boot leg re-pinned + blocked
+- PU Phase 1 re-pinned the boot leg: emulator boot mode maps the
+  source-built boot region by default (hard exit if
+  bootregion.bin missing; erased config only via explicit
+  --erased-boot-region). Pinned stock endpoint: cycle 37,198,443,
+  NVDM-scan assert crash {exc 6, addr 0xFFFFFFF1, pc 0x08267E62}.
+  Old erased-era deltas (+74/+101 insns) SUPERSEDED, do not use.
+  Old fault-PC discrepancy settled: transcription error; faulting
+  instruction is 0x081E5A82 (RESULTS-PU-P1-W2.md §6, branch
+  pu-tooling).
+- v7 A/B and v8 do NOT meet the re-pinned profile (v7 diverges at
+  cycle 27,825,526, unmapped read 0x142C0000; v8 faults at cycle
+  6,929,369, transfer to 0x240) — UNADJUDICATED; PU Phase 2 owns
+  model-gap vs candidate-defect. Step 4 boot leg = BLOCKED on PU
+  P2, not failed. All other acceptance legs (presence, confinement,
+  install-over, MagicPairing 93/93, NR image-level, span-correct
+  packaged audio fn_diff, bindiff 0 unattributed, PH audit
+  Class-1 = 0, all-model witness) run as chartered when Step 4
+  starts; if PU P2 convicts candidate-side mechanisms, they become
+  rebuild inputs (possible second rebuild).
+- Admission note (PU): a gate hitting an admission REFUSAL gets a
+  fresh admission re-run under the standing procedure, recorded —
+  never treated as a verdict. Hostsig may predate PU's change.
+
+## Step 5 — PB module placement: NOT STARTED
+teardown_log + aacp_caps only (anc_delta stays retired per PD).
+Per PB §6 (RESULTS-PB.md, pb-wt): slot allocation in the segment
+layout (MagicPairing targets.json is the precedent), shipped-form
+hook binding for the PA-2 call sites (several are cluster .S,
+untouched by PB), then confinement + boot re-proof. Runs after
+Step 4 acceptance, as its own mini-leg.
+
+## Host rules in force at the pause (all briefs carry them)
+- PSI supervisor v5: new long jobs ONLY under
+  ~/workspace/tools/supervisor/batch-run (batch) or fg-run
+  (priority); unlabelled = batch by default; frozen = PAUSED,
+  never a stall, never respawn duplicates; 2–3 concurrent
+  top-level batch drivers, ~3 GB budget.
+- Naming (parent steering 2027-01-01 ~17:00): new text names the
+  outgoing daemon descriptively + pin md5 only; no retired-line
+  name, source-home path, or repo identifiers.
+- Watchdog case 2027-01-01 ~19:15: the "silent worker" was a live
+  throttled batch (driver state SN, accounts landing), NOT frozen,
+  NOT wedged; recorded here so a successor does not re-litigate it.
+
+## Resume order (when the maintainer lifts the pause)
+1. W1B finishes the 7-record adjudication + sets (c)/(d); ruling
+   written. If DISAGREE stands: widened re-gate as the ruling names.
+2. W2C finishes the census + the 0x0828f5bc residue adjudication.
+3. Step 3 rebuild at the ruled population (p3b2s inputs, cold).
+4. Step 4 acceptance (boot leg only when PU P2 verdicts land).
+5. Step 5 PB placement mini-leg.
+6. RESULTS-PR-P1.md + this file updated; publish recommendation to
+   the parent only on a full pass. Nothing published, nothing
+   flashed — unchanged.
