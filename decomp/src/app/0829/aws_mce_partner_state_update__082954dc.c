@@ -41,7 +41,6 @@ uint32_t ext_08277480(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_082832d0(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_082950f2(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_082954b4(uint32_t, uint32_t, uint32_t, uint32_t);
-uint32_t ext_082832ec(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t aws_mce_partner_state_update__082954dc(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
@@ -111,9 +110,10 @@ L0829550a:
     _res = r2;
     fN = (int)(_res >> 31); fZ = (_res == 0);
     r0 = ext_081fc310(r0, r1, r2, r3);
-    /* P1-L5A: stock restores its frame and exits by tail
-     * call to 0x82832ec (the lock-state reader, which reads
-     * no entry register); the log call's register state is
-     * what stock carries into it. */
-    return ext_082832ec(r0, r1, r2, r3);
+    r3 = *(uint32_t *)(_frame + 1008);
+    r4 = *(uint32_t *)(_frame + 1012);
+    r5 = *(uint32_t *)(_frame + 1016);
+    lr_ = *(uint32_t *)(_frame + 1020);
+    return r0;
+    return r0;
 }

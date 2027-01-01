@@ -39,7 +39,6 @@ extern "C" {
     fn ext_08204ea8(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_0820c1fc(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
-    fn ext_081fa474(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 const FLAG: u32 = 0x14232515;
@@ -68,8 +67,5 @@ pub extern "C" fn fn_08204fc4(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
         let y = unsafe { ext_08204ea8(z, 0x00000210, f2, FLAG2) };
         unsafe { ext_08204cf8(y, 0x00000210, f2, FLAG2) };
     }
-    // P1-L5A: stock exits by tail call to 0x81fa474 with
-    // r0 = 0x13, r1 = 0x14207088 (r2/r3 dead at the target;
-    // r3 carries restored entry a3 in stock).
-    unsafe { ext_081fa474(0x00000013, 0x14207088, a2, a3) }
+    0x00000013
 }
