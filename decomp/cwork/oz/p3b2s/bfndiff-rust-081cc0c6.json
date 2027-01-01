@@ -1,0 +1,37 @@
+{
+ "tool": "blob_fn_diff",
+ "results": [
+  {
+   "address": "0x081cc0c6",
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 12,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/081c/struct_init_fields_app.c",
+    "rs_src": "src/rust/struct_init_fields_app__081cc0c6.rs",
+    "rs_symbol": "struct_init_fields_app__081cc0c6"
+   },
+   "comparable_total": 90,
+   "verdict": "IDENTICAL",
+   "secs": 17.9,
+   "cave": "0x830e3c4",
+   "tool": "blob_fn_diff (fn_diff_test, candidate = segment-extracted build-form bytes)"
+  }
+ ]
+}

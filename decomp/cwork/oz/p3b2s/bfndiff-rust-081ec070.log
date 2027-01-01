@@ -1,0 +1,32 @@
+{
+ "address": "0x081ec070",
+ "corpora": {
+  "a": {
+   "cases": 35,
+   "comparable": 30,
+   "divergent": 0,
+   "joint_fail": 0
+  },
+  "b": {
+   "cases": 62,
+   "comparable": 53,
+   "divergent": 0,
+   "joint_fail": 0
+  },
+  "c": {
+   "status": "untestable: no harvest file supplied"
+  }
+ },
+ "record": {
+  "size": 58,
+  "build": "gcc13@-Os",
+  "c_src": "src/app/081e/app_fn_081ec070.c",
+  "rs_src": "src/rust/fn_081ec070.rs",
+  "rs_symbol": "fn_081ec070"
+ },
+ "comparable_total": 83,
+ "verdict": "IDENTICAL",
+ "secs": 49.0,
+ "cave": "0x83786b4",
+ "tool": "blob_fn_diff (fn_diff_test, candidate = segment-extracted build-form bytes)"
+}
