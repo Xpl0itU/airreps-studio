@@ -72,7 +72,7 @@ vb = _load("verify_band", "verify_band.py")
 
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB, CS_MODE_MCLASS  # noqa: E402
 from capstone.arm import ARM_OP_REG, ARM_OP_IMM, ARM_OP_MEM  # noqa: E402
-from capstone.arm import ARM_INS_BL, ARM_INS_BLX  # noqa: E402
+from capstone.arm import ARM_INS_B, ARM_INS_BL, ARM_INS_BLX  # noqa: E402
 
 MD = Cs(CS_ARCH_ARM, CS_MODE_THUMB | CS_MODE_MCLASS)
 MD.detail = True
@@ -1422,10 +1422,12 @@ _callees_cache = {}
 
 
 def _callees_blockmap(orig, addr):
-    """Out-of-span direct call targets derived from
+    """Out-of-span direct transfer targets derived from
     gen_band's block map (Task HM item 4): the union of
     BL/BLX immediate targets over the instructions of
-    every block gen_band's CFG construction reaches.
+    every block gen_band's CFG construction reaches —
+    plus, since Task PU Phase 2 item 3, B immediate
+    targets (exit tail branches; see _callees_for).
     Returns (targets, in_block_addrs) or None when the
     Func construction fails at every span growth the
     adjudicate ladder uses. in_block_addrs is the set of
@@ -1445,7 +1447,8 @@ def _callees_blockmap(orig, addr):
     for blk in fn.blocks.values():
         for ins in blk:
             in_block.add(ins.address)
-            if ins.id in (ARM_INS_BL, ARM_INS_BLX) and \
+            if ins.id in (ARM_INS_BL, ARM_INS_BLX,
+                         ARM_INS_B) and \
                     ins.operands and \
                     ins.operands[0].type == ARM_OP_IMM:
                 t = ins.operands[0].imm
@@ -1454,9 +1457,40 @@ def _callees_blockmap(orig, addr):
     return out, in_block
 
 
+def _span_tail_callsites(code, addr):
+    """{target: [site addresses ascending]} for B
+    immediate branches in the span whose target lies
+    outside the span — the tail-exit twin of
+    _span_callsites (Task PU Phase 2 item 3), with the
+    same resync sweep. Kept separate from
+    _span_callsites: that dict also feeds
+    _translate_model's per-callsite call-model keys,
+    which name call instructions only."""
+    out = {}
+    lo, hi = addr, addr + len(code)
+    off = 0
+    n = len(code)
+    while off < n - 1:
+        progressed = False
+        for ins in MD.disasm(code[off:], addr + off):
+            progressed = True
+            if ins.id == ARM_INS_B and \
+                    ins.operands and \
+                    ins.operands[0].type == ARM_OP_IMM:
+                tgt = ins.operands[0].imm
+                if not (lo <= tgt < hi):
+                    out.setdefault(tgt, []).append(ins.address)
+            off = ins.address - addr + ins.size
+        if not progressed:
+            off += 2
+    return out
+
+
 def _callees_for(orig, addr):
-    """The original's out-of-span direct call targets
-    (sorted list), cached per (addr, span, bytes).
+    """The original's out-of-span direct transfer
+    targets (sorted list), cached per (addr, span,
+    bytes): BL/BLX call targets plus, since Task PU
+    Phase 2 item 3, B immediate tail-exit targets.
 
     Task HM item 4 (RESULTS-HL follow-up 4): the
     declaration is derived from gen_band's block map
@@ -1468,17 +1502,43 @@ def _callees_for(orig, addr):
     unconditionally (their callsites are block
     instructions by construction). When the Func
     construction fails, the declaration falls back to
-    the unguarded scan (the pre-HM behaviour)."""
+    the unguarded scan (the pre-HM behaviour).
+
+    PU P2 item 3 (the 0x081cc2ac class, RESULTS-PH
+    Item 3): a record whose exits are B/B.W tail
+    branches had those targets undeclared, so the
+    declaration named only its BL/BLX callees while
+    both runners treated the tail targets as
+    undeclared addresses. The extension is guarded
+    exactly as the call side is: a branch target is
+    declared only when it lies OUTSIDE the record's
+    span ([addr, addr+len(orig)) — the same lo/hi test
+    as BL/BLX), so internal branches (loop back-edges,
+    TBB dispatch arms, shared in-span tails) are never
+    declared, and a scan tail target is kept only
+    under the same in-block guard as a scan call
+    target. BX register-indirect exits carry no
+    immediate target and stay undeclared (the
+    register-indirect UNKNOWN class), as do
+    fallthrough exits. The declaration is derived
+    from the original's bytes only and is per-record:
+    declaring a target that is another record's entry
+    changes nothing for that record's own declaration
+    or standing."""
     key = (addr, len(orig), hash(bytes(orig)))
     got = _callees_cache.get(key)
     if got is None:
         scan = _span_callsites(orig, addr)
+        tail = _span_tail_callsites(orig, addr)
         bm = _callees_blockmap(orig, addr)
         if bm is None:
-            got = sorted(scan)
+            got = sorted(set(scan) | set(tail))
         else:
             out, in_block = bm
             for tgt, sites in scan.items():
+                if any(s in in_block for s in sites):
+                    out.add(tgt)
+            for tgt, sites in tail.items():
                 if any(s in in_block for s in sites):
                     out.add(tgt)
             got = sorted(out)
