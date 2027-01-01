@@ -36,6 +36,7 @@ use shared::{read_word, write_word};
 extern "C" {
     fn ext_082d193c(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_083091c0(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309150(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309d20(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_0830a250(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
@@ -56,9 +57,20 @@ pub extern "C" fn fn_082d1942(a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
     write_word(a0, 0);
     let mid = unsafe { ext_083091c0(first, head_field, 0, a3) };
     if !matched {
+        // OZ P1-L7 fix (ASM-AUDIT-P1K6 §4.3, port-only): the
+        // bare `return mid` put this call in tail position and
+        // the compiled blob sibcalled the veneer 0x83091c0,
+        // executing its RAM body with the entry SP; stock BLs
+        // the mid call with its frame live. P1-H form in Rust:
+        // bind the result (above) and take a volatile post-call
+        // reload so the call stays a true BL.
+        let _ = read_word(a0);
         return mid;
     }
     unsafe { ext_082d193c(link + 0x10, head_field, 0, a3) };
     unsafe { ext_08309d20(read_word(link + 12), head_field, 0, a3) };
-    link
+    // OZ P1-L7 fix (ASM-AUDIT-P1K6 §4.4, shared): stock's
+    // matched-path exit tail-calls the veneer 0x8309150 with
+    // r0 = link. See the C twin.
+    unsafe { ext_08309150(link, head_field, 0, a3) }
 }

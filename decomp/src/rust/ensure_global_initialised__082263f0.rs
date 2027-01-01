@@ -28,6 +28,7 @@ use shared::{read_word, write_word};
 extern "C" {
     fn ext_081e0c2c(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08226388(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_082263bc(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309760(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
@@ -42,5 +43,9 @@ pub extern "C" fn ensure_global_initialised__082263f0(a0: u32, a1: u32, a2: u32,
         write_word(GLOBAL, cur);
     }
     unsafe { ext_08226388(cur, a1, a2, a3) };
-    unsafe { ext_081e0c2c(a0, a1, a2, a3) }
+    // OZ P1-L7 fix (ASM-AUDIT-P1K6 §2.1): stock tail-calls the
+    // sibling initialiser 0x82263bc after the 0x81e0c2c call;
+    // its 0/-1 result is the return. See the C twin.
+    let res = unsafe { ext_081e0c2c(a0, a1, a2, a3) };
+    unsafe { ext_082263bc(res, a1, a2, a3) }
 }

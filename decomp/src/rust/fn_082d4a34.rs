@@ -23,6 +23,7 @@
 #![no_std]
 
 extern "C" {
+    fn ext_082d11a0(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309de0(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
@@ -65,5 +66,8 @@ pub extern "C" fn fn_082d4a34(block: u32, a1: u32, a2: u32, a3: u32) -> u32 {
             unsafe { ext_08309de0(p.wrapping_add(0x1A), src, 8, b) };
         }
     }
-    block
+    // OZ P1-L7 fix (ASM-AUDIT-P1K6 §2.2): stock's sole exit
+    // tail-calls the finaliser 0x82d11a0 (r0 = a0, r1 = 6);
+    // its result is the return. See the C twin.
+    unsafe { ext_082d11a0(block, 6, a2, a3) }
 }

@@ -36,6 +36,7 @@ extern "C" {
     fn ext_08282a20(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08282cb4(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08282d90(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08279918(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08283798(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
@@ -104,5 +105,8 @@ pub extern "C" fn bt_packet_fill_and_timer_arm__08279960(a0: u32, a1: u32, a2: u
             unsafe { ext_081fc7fc(0, 0x060D91ABu32.wrapping_add(0x4D), 0x060D91AB, 0x126) };
         }
     }
-    a0
+    // OZ P1-L7 fix (ASM-AUDIT-P1K6 §2.4): stock's main exit
+    // tail-calls the sibling handler 0x8279918 (r0 = a0,
+    // r1 = 5, r2 = buf + 9, r3 = h + 4). See the C twin.
+    unsafe { ext_08279918(a0, 5, buf.wrapping_add(9), h.wrapping_add(4)) }
 }

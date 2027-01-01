@@ -39,8 +39,8 @@ use shared::{read_byte, write_byte};
 // the address in its name.
 extern "C" {
     fn ext_0820c358(_: u32, _: u32, _: u32, _: u32) -> u32;
-    fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
-    fn ext_08309e10(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309260(_: u32, _: u32, _: u32, _: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309e10(_: u32, _: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 const BLOCK: u32 = 0x1424050A;
@@ -60,7 +60,19 @@ pub extern "C" fn fn_08266534(mode: u32, word1: u32, value_word: u32, _unused3: 
     let current = read_byte(BLOCK + 15);
     let value = value_word & 0xFF;
     if value == current || value > 100 {
-        return unsafe { ext_08309e10(0x08339008, 0x060C294D, 2, current) };
+        // OZ P1-L7 fix (ASM-AUDIT-P1K6 §3.1): stock BLs this
+        // log call with r3 = the stored byte and the input
+        // byte as the fifth, stack-passed argument, then
+        // returns; the bare return compiled to a sibling call
+        // of the veneer. Five-argument form plus the P1-H form
+        // (bind the result, volatile post-call reload of the
+        // stored byte) keeps the call a true BL. See the C
+        // twin. This fix supersedes the record's NV Phase-2
+        // optimisation keep, which was measured under the
+        // pre-repair tail-blind runner (K6 §3.2).
+        let out = unsafe { ext_08309e10(0x08339008, 0x060C294D, 2, current, value) };
+        let _ = read_byte(BLOCK + 15);
+        return out;
     }
     write_byte(BLOCK + 15, value as u8);
     let mut result = mode;
@@ -82,8 +94,14 @@ pub extern "C" fn fn_08266534(mode: u32, word1: u32, value_word: u32, _unused3: 
                 unsafe { ext_0820c358(half, value, third_arg, flag) };
                 // The C's reload of the slot halfword, kept: it is
                 // observable.
-                let _ = read_slot_halfword(slot);
-                result = unsafe { ext_08309260(0x08339008, 0x060C2997, 4, i) };
+                let reloaded = read_slot_halfword(slot);
+                // OZ P1-L7: stock passes this log call three
+                // stack arguments: the reloaded halfword at
+                // [sp], the input byte at [sp+4], the halfword
+                // at [sp+8] (K6 §5 note 4).
+                result = unsafe {
+                    ext_08309260(0x08339008, 0x060C2997, 4, i, reloaded, value, half)
+                };
                 third_arg = 4;
             }
         }

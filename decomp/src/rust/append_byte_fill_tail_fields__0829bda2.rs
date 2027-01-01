@@ -22,6 +22,7 @@
 extern "C" {
     fn ext_0829b5ce(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_082bb550(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_082d11a0(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 // Source field offsets (sparse layout, so the offsets
@@ -79,5 +80,8 @@ pub extern "C" fn append_byte_fill_tail_fields__0829bda2(src: u32, buf: u32, _a2
     write_u16(q.wrapping_add(TAIL_HALF_8), read_u16(src.wrapping_add(SRC_HALF_88)));
     write_u16(q.wrapping_add(TAIL_HALF_10), read_u16(src.wrapping_add(SRC_HALF_90)));
     write_u16(q.wrapping_add(TAIL_HALF_12), read_u16(src.wrapping_add(SRC_HALF_92)));
-    buf
+    // OZ P1-L7 fix (ASM-AUDIT-P1K6 §2.3): stock's sole exit
+    // tail-calls the finaliser 0x82d11a0 (r0 = buf, r1 = 0);
+    // its result is the return. See the C twin.
+    unsafe { ext_082d11a0(buf, 0, _a2, ctx) }
 }

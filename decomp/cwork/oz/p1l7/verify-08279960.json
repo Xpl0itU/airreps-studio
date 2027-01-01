@@ -1,0 +1,99 @@
+{
+ "addr": "0x08279960",
+ "cave": "0x83772e4",
+ "baseline": {
+  "comparable": 29,
+  "failures": 0,
+  "blocks_covered": 13,
+  "blocks_total": 13,
+  "tier": "C-semantic"
+ },
+ "recipe_env": {
+  "RUSTC_BOOTSTRAP": "1",
+  "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+  "NY_C_OPT": "-O2"
+ },
+ "reloc_gate": {
+  "address": "0x08279960",
+  "cave": "0x83772e4",
+  "verdict": "coverage-partial",
+  "formed_verdict": "coverage-partial",
+  "byte_identical": false,
+  "comparable": 23,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 13,
+  "blocks_covered": 7,
+  "cand_blob_bytes": 318,
+  "orig_bytes": 194,
+  "secs": 3.3,
+  "secs_adjudicate": 3.2
+ },
+ "reloc_gate_secs": 3.7,
+ "reloc_gate_exact_hold": false,
+ "reloc_fndiff": {
+  "verdict": "IDENTICAL",
+  "comparable_total": 85,
+  "joint_fail_ab": 0,
+  "n_divergent": 0,
+  "corpora": {
+   "a": {
+    "cases": 29,
+    "comparable": 23,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 62,
+    "comparable": 62,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "reloc_fndiff_secs": 15.2,
+ "inplace_gate": {
+  "address": "0x08279960",
+  "verdict": "coverage-partial",
+  "formed_verdict": "coverage-partial",
+  "byte_identical": false,
+  "comparable": 23,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 13,
+  "blocks_covered": 7,
+  "cand_text_bytes": 318,
+  "orig_bytes": 194,
+  "secs": 3.7,
+  "secs_adjudicate": 3.6
+ },
+ "inplace_gate_secs": 4.1,
+ "inplace_fndiff": {
+  "verdict": "IDENTICAL",
+  "comparable_total": 85,
+  "joint_fail_ab": 0,
+  "n_divergent": 0,
+  "corpora": {
+   "a": {
+    "cases": 29,
+    "comparable": 23,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 62,
+    "comparable": 62,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "inplace_fndiff_secs": 15.6,
+ "acceptance": "FAIL"
+}

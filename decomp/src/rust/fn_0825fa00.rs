@@ -24,6 +24,7 @@ extern "C" {
     fn ext_0825cdb4(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_0825f71a(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_0825f954(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_0824aa70(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
@@ -71,5 +72,8 @@ pub extern "C" fn fn_0825fa00(word0: u32, guard: u32, mode: u32, ctx: u32) -> u3
     if fin == 0 {
         return 0;
     }
-    1
+    // OZ P1-L7 fix (ASM-AUDIT-P1K6 §2.5): stock's success
+    // exit tail-calls the indexed dispatch 0x824aa70 with
+    // r0 = 1; returning 1 never dispatched. See the C twin.
+    unsafe { ext_0824aa70(1, 0x060BB93C, 0, ctx) }
 }

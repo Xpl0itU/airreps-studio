@@ -29,6 +29,7 @@
 
 uint32_t ext_082d193c(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_083091c0(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_08309150(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_08309d20(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t ext_0830a250(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t fn_082d1942(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
@@ -97,7 +98,14 @@ L082d1970:
     r5 = *(uint32_t *)(_frame + 1012);
     r6 = *(uint32_t *)(_frame + 1016);
     lr_ = *(uint32_t *)(_frame + 1020);
-    return r0;
+    /* OZ P1-L7 fix (ASM-AUDIT-P1K6 §4.4): stock's matched-path
+     * exit tail-calls the veneer 0x8309150 (mov r0, r4; pop.w;
+     * b.w @0x082d1984) with r0 = the link pointer; the twin
+     * returned the link without the call. r1/r2/r3 here are
+     * the mid call's register state (head field, 0, a3).
+     * Defect (i) only: the null-link sibcall in this blob is
+     * stock's own form and is untouched. */
+    return ext_08309150(r0, r1, r2, r3);
 L082d1988:
     r4 = *(uint32_t *)(_frame + 1008);
     r5 = *(uint32_t *)(_frame + 1012);
