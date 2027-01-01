@@ -1,0 +1,2099 @@
+[
+ {
+  "case": "all-one",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "all-zero",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg0=0x0",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg0=0x1",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg0=0x10",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg0=0x2",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg0=0x3",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg0=0x4",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg0=0x400",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg0=0x5",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg0=0x6",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg0=0x600",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg0=0x7",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg0=0x8",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg0=0x9",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg0=0xa",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg0=0xa00",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg0=0xa004",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg0=0xb",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg0=0xb00",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg0=0xc",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg0=0xd",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg0=0xd00",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg0=0xe",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg0=0xe00",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg0=0xf",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg1=0x0",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg1=0x1",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg1=0x10",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg1=0x2",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg1=0x3",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg1=0x4",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg1=0x400",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg1=0x5",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg1=0x6",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg1=0x600",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg1=0x7",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg1=0x8",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg1=0x9",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg1=0xa",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg1=0xa00",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg1=0xa004",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg1=0xb",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg1=0xb00",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg1=0xc",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg1=0xd",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg1=0xd00",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg1=0xe",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg1=0xe00",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg1=0xf",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg2=0x0",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg2=0x1",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg2=0x10",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg2=0x2",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg2=0x3",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg2=0x4",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg2=0x400",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg2=0x5",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg2=0x6",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg2=0x600",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg2=0x7",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg2=0x8",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg2=0x9",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg2=0xa",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg2=0xa00",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg2=0xa004",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg2=0xb",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg2=0xb00",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg2=0xc",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg2=0xd",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg2=0xd00",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg2=0xe",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg2=0xe00",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg2=0xf",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg3=0x0",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg3=0x1",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg3=0x10",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg3=0x2",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg3=0x3",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg3=0x4",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg3=0x400",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg3=0x5",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg3=0x6",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg3=0x600",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg3=0x7",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg3=0x8",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg3=0x9",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg3=0xa",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg3=0xa00",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg3=0xa004",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg3=0xb",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg3=0xb00",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg3=0xc",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg3=0xd",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg3=0xd00",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg3=0xe",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg3=0xe00",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "arg3=0xf",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "count2",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "count4",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "count8",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "field-index",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "string",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-0",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-1",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-2",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-3",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-4",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-5",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-6",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-7",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-8",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-9",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-10",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-11",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-12",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-13",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-14",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-15",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-16",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-20",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-21",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-32",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-1024",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-1536",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-2560",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-2816",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-3328",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-3584",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-40964",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-2147483647",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg0-4294967295",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-0",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-1",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-2",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-3",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-4",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-5",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-6",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-7",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-8",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-9",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-10",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-11",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-12",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-13",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-14",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-15",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-16",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-20",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-21",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-32",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-1024",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-1536",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-2560",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-2816",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-3328",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-3584",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-40964",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-2147483647",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg1-4294967295",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-0",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-1",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-2",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-3",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-4",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-5",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-6",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-7",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-8",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-9",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-10",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-11",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-12",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-13",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-14",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-15",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-16",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-20",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-21",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-32",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-1024",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-1536",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-2560",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-2816",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-3328",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-3584",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-40964",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-2147483647",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg2-4294967295",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-0",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-1",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-2",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-3",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-4",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-5",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-6",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-7",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-8",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-9",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-10",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-11",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-12",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-13",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-14",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-15",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-16",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-20",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-21",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-32",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-1024",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-1536",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-2560",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-2816",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-3328",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-3584",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-40964",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-2147483647",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-arg3-4294967295",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-stackgrad-self",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-stackgrad-ptr",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-gradptr-a0-1",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-gradptr-a1-1",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-gradptr-a2-1",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-gradptr-a3-1",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-gradptr-a0-4",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-gradptr-a1-4",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-gradptr-a2-4",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-gradptr-a3-4",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-gradptr-a0-20",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-gradptr-a1-20",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-gradptr-a2-20",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ },
+ {
+  "case": "b-gradptr-a3-20",
+  "comparable": true,
+  "c_status": "fail",
+  "r_status": "fail",
+  "c_detail": "r0 differs",
+  "r_detail": "r0 differs",
+  "joint_fail": true
+ }
+]

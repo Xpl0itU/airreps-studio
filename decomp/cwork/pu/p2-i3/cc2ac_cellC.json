@@ -1,0 +1,27 @@
+{
+ "address": "0x081cc2ac",
+ "corpora": {
+  "a": {
+   "cases": 103,
+   "comparable": 103,
+   "divergent": 0,
+   "joint_fail": 103
+  },
+  "b": {
+   "cases": 130,
+   "comparable": 130,
+   "divergent": 0,
+   "joint_fail": 130
+  }
+ },
+ "record": {
+  "size": 144,
+  "build": "gcc13@-Os",
+  "c_src": "src/app/081c/app_fn_081cc2ac.c",
+  "rs_src": "src/rust/fn_081cc2ac.rs",
+  "rs_symbol": "fn_081cc2ac"
+ },
+ "comparable_total": 233,
+ "verdict": "IDENTICAL",
+ "secs": 47.7
+}

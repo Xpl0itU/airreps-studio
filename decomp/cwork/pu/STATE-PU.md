@@ -1,23 +1,23 @@
 # STATE-PU — tooling & emulator improvement programme
 
-Updated 2027-01-01 (Phase 2 in progress — PAUSED by
-maintainer order 2027-01-01 20:41 CET; see PAUSE block).
-Cold-start: read this file, then RESULTS-PU-P1.md in
-the same directory (Phase 0: RESULTS-PU-P0.md).
+Updated 2027-01-01 (Phase 2 COMPLETE — resumed after the
+maintainer lifted the pause 2027-01-01 22:56 CET; see
+RESUME block). Cold-start: read this file, then
+RESULTS-PU-P2.md in the same directory (Phase 1:
+RESULTS-PU-P1.md; Phase 0: RESULTS-PU-P0.md).
 
-## PAUSE (2027-01-01 20:41 CET, maintainer's order)
-- ALL tooling-programme work is PAUSED: no new gate
-  runs, no new tranches, no new ae2run launches. The
-  only active AirReps workstream is the tooling memory
-  optimization (separately chartered). This programme
-  resumes only when the maintainer lifts the pause on
-  that workstream's reported numbers.
-- Reason (measured 20:39): AirReps ~4.0 GB of 8.0 GB
-  across 7 groups; five concurrent ae2run at
-  950/850/687/329/328 MB RSS (~3.1 GB) + ~0.7 GB Python
-  gate drivers; Cat Gallery Gradle build in 722 MB;
-  ~1.9 GB available. ae2run footprint/concurrency is
-  the problem being fixed first.
+## RESUME + COMPLETION (2027-01-01 22:56 CET)
+- The 20:41 pause was LIFTED by the maintainer's order
+  (2027-01-01 22:56 CET). Production had switched in the
+  interval: gate engine = the round-2 optimised build,
+  md5 04d1e0385d22b83848f9284b2d49307e, admitted on
+  origin/main by Task PZ (RESULTS-PZ.md), cap N=2.
+- Phase 2's owed legs ran in order (admission record →
+  0x081cc2ac re-gate + discriminating matrix → item-3
+  landing → write-ups). Phase 2 is COMPLETE.
+  RESULTS-PU-P2.md is the synthesis; RESULTS-PU-P2-W3.md
+  is the item-3 record. Backlog items 4+ NOT started —
+  the parent re-charters from the synthesis.
 
 ## Status
 - Phase 1 tranche 1 COMPLETE: backlog items 1 + 2.
@@ -66,76 +66,50 @@ the same directory (Phase 0: RESULTS-PU-P0.md).
   which is why v7 does not fault here. For PR: record
   0x081CF064; TRUNCATE placement of a tail-call record
   is the defect class.
-- Phase 2 item 3 IN PROGRESS — PAUSED mid-completion.
-  Implementation COMMITTED on branch pu-p2-item3
-  (worktree ~/workspace/airreps/pu-p2i3-wt) @ 7713ef0fb:
-  ft_formed.py +68/−8, declares B-immediate tail-exit
-  targets in the callee declaration (choice (i)).
-  Original worker errored on a runtime restart drain
-  (not a work failure); continuation worker W3b was
-  dispatched and is now PAUSED under the 20:41 order.
-  Disk state: ~/workspace/airreps/pu-scratch-p2i3/ —
-  before.json + before.log (control BEFORE, 15 records,
-  COMPLETE: 13 IDENTICAL; 0x08309870 DIVERGENT [a:35
-  b:53] 4 divergent; 0x081cc2ac UNTESTABLE [a:0 b:0]
-  via fn_diff), after.log (control AFTER, 12/15
-  records, through 0x081cc65c; after.json never
-  written), run_before.sh / run_after.sh (exact
-  invocations; after batch: AE2RUN_BIN=<oz-wt
-  target-v2 Rust daemon>, AE2RUN_HOST_OFF=1,
-  fn_diff_test.py --corpora a,b), probe_cc2ac.py,
-  admit_*.log (admission unresolved: retired port's
-  binary rejected "parity sample too small (2)"; one
-  Rust-daemon gv_admit attempt died mid-job, no
-  verdict taken). W3b's own checkpoint (READ FIRST on
-  resume): pu-scratch-p2i3/W3B-STATE.md — full state,
-  pointers, exact resume invocations per step.
-  W3b progress before the pause bit: AFTER control
-  DONE (full 15 re-run under batch-run, not a merge;
-  after.json + after.log in scratch; W3's partial log
-  preserved as after_partial_w3.log, matches on all
-  12 records it covered; result: 13 IDENTICAL exact-
-  matching BEFORE, 0x08309870 DIVERGENT (delta),
-  0x081cc2ac UNTESTABLE via fn_diff a 206/0 b 130/0).
-  The 0x08309870 delta is ADJUDICATED: out-of-class —
-  its declaration is [] before and after (its exit is
-  `bx ip` to RAM-resident 0x14201e24, the register-
-  indirect class the change does not declare); the
-  ONLY control record whose declaration changed is
-  0x081cc2ac (+8 tail targets, listed in W3B-STATE).
-  Mechanism: corpus-b comparability for this
-  RAM-veneer record is run-context unstable (isolated
-  corpus-b new code 53 comparable; old-_callees_for-
-  simulated single 61; new-code single 62; BEFORE
-  batch 53/14 joint; AFTER batch 62/0, twice) while
-  the verdict-relevant part (4 divergent, all corpus
-  a, same cases) is stable in every run. Report
-  write-up of this adjudication is still owed in
-  RESULTS-PU-P2-W3.md.
-  REMAINING on resume, in order: (1) 0x081cc2ac
-  formed-harness (OY proto) re-gate — prepared as
-  pu-scratch-p2i3/probe_cc2ac_proto.py, NOT run;
-  PH pre-change tallies: a 105 comparable/0 div/1
-  joint, b 130/130/0/0, IDENTICAL, 235 total;
-  (2) admission retry — last attempt (fork-rewrite
-  corpora, production binary md5 32ef6f1f…, the PQ
-  pin) reached parity 3/8 then the daemon died
-  mid-job (EOFError, exit 2) during host OOM kills;
-  retry invocation in W3B-STATE.md; note the gate
-  runs executed with AE2RUN_HOST_OFF=1 against the
-  binary directly, no resolver admission covered
-  them in-process; (3) write RESULTS-PU-P2-W3.md on
-  pu-p2-item3 + commit. Housekeeping: scratch
-  worktree pu-p2i3-pre-wt was created for an A/B
-  check, nothing ever ran in it — removable on
-  resume.
-- Phase 2 synthesis RESULTS-PU-P2.md NOT written —
-  owed on resume, after item 3 closes. Q1/Q2 verdicts
-  above are final and citable by PR now.
-- Follow-on not started: backlog item 7 scoping
-  (per-access MMIO classification at the stock assert
-  wall) — only if Q1/Q2/item 3 close early and cleanly;
-  they did not (item 3 open), and the pause supersedes.
+- Phase 2 item 3 COMPLETE — LANDED on origin/main @
+  19162d99c. Full record: RESULTS-PU-P2-W3.md.
+  Implementation: 7713ef0fb on pu-p2-item3 (ft_formed.py
+  +68/−8, B-immediate tail-exit targets declared,
+  choice (i)); cherry-picked clean onto origin/main
+  (file had not drifted), blob md5
+  4c26c3dcd117f784b9772f5a6a7618c5 verified by content.
+  Control (15 records, full BEFORE/AFTER): 13 IDENTICAL
+  exact-matching; 0x08309870 delta adjudicated
+  out-of-class with mechanism (declaration [] both
+  sides; RAM-veneer run-context instability; divergent
+  part stable); 0x081cc2ac UNTESTABLE via fn_diff both
+  sides (a 206/0, b 130/0).
+  Admission: control runs stand on PQ's admission of
+  the outgoing binary (HOST_OFF direct; not covered by
+  PZ's admission of the new binary — different binary).
+  New production binary 04d1e038… confirmed admitted
+  under current hostsig 45258db9ba7a15ef (PZ cached
+  admission served by the wrapper, ADMIT_OK True); the
+  formed re-gate ran under that cover.
+  0x081cc2ac formed re-gate + 2x2 discriminating
+  matrix (production/outgoing binary x item-3/
+  pre-change declaration): all four Rust-daemon cells
+  field-identical — IDENTICAL headline, comparable 233
+  (a 103, b 130), divergent 0, joint_fail 233, all rows
+  (fail, fail) "r0 differs" vs stock. Attribution:
+  NEITHER binary nor declaration nor interaction —
+  PH's profile (235 comparable, 1 joint) was an
+  artefact of the retired daemon port's tail
+  abstraction; that cell is unrecoverable, named not
+  chased. PR ruling input: 0x081cc2ac does NOT meet
+  the landing standard (joint_fail 233/233, standard
+  requires 0); faithful + divergent-clean, not
+  confirmable against stock by the formed model as
+  constituted. Routes left: OA relocation gate, or a
+  formed-model repair of the tail-target environment
+  (future backlog). Evidence: decomp/cwork/pu/p2-i3/
+  (cell JSONs + rows); shards pu-scratch-p2i3/
+  RESUME-W4.md + RESUME-W5.md.
+- Phase 2 synthesis RESULTS-PU-P2.md WRITTEN (this
+  resume). Q1/Q2 verdicts final (sections above).
+- Follow-on not started: backlog items 4+ — the
+  parent re-charters from the Phase 2 synthesis.
+  (Item 7 scoping was never started.)
 
 ## Key facts a successor must not re-derive
 - THE FAULT PC IS 0x081E5A82. "0x081e50d2" is a
@@ -160,9 +134,10 @@ the same directory (Phase 0: RESULTS-PU-P0.md).
 - Candidates under the mapped leg: v7 A/B fault @
   27,825,526 (RAM2 0x14200CDC reads unmapped
   0x142C0000, exc 5); v8 faults @ 6,929,369 (executes
-  erased bytes at 0x240, exc 6). Both unadjudicated —
-  W2 §6 Q1/Q2. v7/v8 do NOT meet the re-pinned profile
-  until answered.
+  erased bytes at 0x240, exc 6). BOTH ADJUDICATED in
+  Phase 2 (Q1/Q2, verdict (b) candidate defects — see
+  Status). v7/v8 do NOT meet the re-pinned profile;
+  the blockers are the named candidate-side fixes.
 - Controls: boot wiring moved no function-gate verdict
   (before/after byte-identical). Named limit: the
   fn_diff control sample currently returns UNTESTABLE
