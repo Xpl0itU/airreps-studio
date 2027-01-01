@@ -741,7 +741,17 @@ RUST_Z_NO_OUTLINER = ["-C", "llvm-args=-enable-machine-outliner=never"]
 # victim set could not see. The discriminator stays entry
 # independence (reference sites), never span size: alternate
 # entries whose sites are all internal remain admissible.
-# Other Rust candidates stay excluded — guard A covers them.
+# Task OZ-P30 extension (Task PH Item 2): Rust candidates are
+# victims too. Guard A covers only Rust entries ATTEMPTED in
+# this build (rentries); a Rust candidate refused by name
+# upstream (allowlist/subset) never enters rentries, so the
+# old exclusion left it protected by neither guard — JV4 v7
+# shipped three such corruptions (0x0828f5bc, 0x08263814,
+# 0x082aeb40). Attempted candidates are already refused by
+# guard A before this guard runs on the accepted set, so
+# including all Rust candidates here only adds the
+# non-attempted ones: the two guards' victim sets now union
+# to every census entry.
 
 def _sext(v, bits):
     return v - (1 << bits) if v & (1 << (bits - 1)) else v
@@ -822,16 +832,14 @@ def contained_entry_violations(entries, census, ledger, seg, base):
     guard. A victim is ANY census entry strictly inside an
     accepted Rust entry's audited span (Task MS-F: any form —
     converted, asm/STAY, or no ledger row; the converted-only
-    set missed MS-D's unconverted victims), except a victim that
-    is itself a Rust candidate (guard A's remit). A victim is
+    set missed MS-D's unconverted victims; Task OZ-P30: Rust
+    candidates included — guard A covers only the attempted
+    ones, so excluding all Rust candidates left the
+    non-attempted ones unprotected, Task PH Item 2). A victim is
     admissible only if at least one reference site exists in the
     stock image and every site lies inside the span. Returns a
     list of {"addr", "victim", "sites", "outside"} dicts (int
     addresses; sites/outside are sorted site-address lists)."""
-    by_addr = {int(k, 16): row for k, row in ledger.items()}
-    rust_cands = {a for a, row in by_addr.items()
-                  if ((row.get("c_conversion") or {})
-                      .get("source") or "").endswith(".rs")}
     census_addrs = sorted(census)
     pairs = []
     for e in entries:
@@ -839,8 +847,6 @@ def contained_entry_violations(entries, census, ledger, seg, base):
         lo, hi = e["addr"], e["addr"] + espan
         for v in census_addrs:
             if not lo < v < hi:
-                continue
-            if v in rust_cands:
                 continue
             pairs.append((e, v, lo, hi))
     if not pairs:
@@ -1313,12 +1319,13 @@ def main():
                 # converted victim — a truncated placement must
                 # leave stock bytes from the first contained
                 # census entry on, whatever its form.
+                # Task OZ-P30: Rust candidates count too — G must
+                # be set by the first contained census entry of
+                # ANY form, or a truncated placement would still
+                # overwrite a non-attempted Rust candidate past G.
                 all_victims = [
                     v for v in sorted(cg_census)
-                    if e["addr"] < v < e["addr"] + espan0
-                    and not str(((cg_ledger.get(f"{v:#010x}") or {})
-                                 .get("c_conversion") or {})
-                                .get("source") or "").endswith(".rs")]
+                    if e["addr"] < v < e["addr"] + espan0]
                 proof = None
                 # Task MS-F recovery gate: a standing placement
                 # refusal on the ledger row blocks every recovery
