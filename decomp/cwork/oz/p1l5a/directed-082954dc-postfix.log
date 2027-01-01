@@ -1,0 +1,11 @@
+stub @0x082832ec slot 0x04006000:
+  0x082832ec: ldr r3, [pc, #0xc]
+  0x082832ee: ldr r2, [r3]
+  0x082832f0: ldr r3, [pc, #0xc]
+  0x082832f2: ldr r1, [pc, #0x10]
+  0x082832f4: str r1, [r3]
+  0x082832f6: str r0, [r3, #4]
+record: {"size": 66, "build": "gcc13@-Os", "rs_symbol": "aws_mce_partner_state_update__082954dc", "rs_src": "src/rust/aws_mce_partner_state_update__082954dc.rs", "c_src": "src/app/0829/aws_mce_partner_state_update__082954dc.c"}
+{"case": "all zero", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+{"case": "code=0x34", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+SUMMARY 082954dc: cases 2  C pass 2  RS pass 2

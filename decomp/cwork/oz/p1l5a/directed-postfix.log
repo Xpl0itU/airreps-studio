@@ -1,0 +1,95 @@
+stub @0x081d6a4c slot 0x04006000:
+  0x081d6a4c: ldr.w ip, [pc, #8]
+  0x081d6a50: stm.w ip!, {r0, r1, r2, r3}
+  0x081d6a54: bx lr
+  0x081d6a56: nop 
+record: {"size": 118, "build": "gcc13@-Os", "rs_symbol": "fn_081d6a90", "rs_src": "src/rust/fn_081d6a90.rs", "c_src": "src/app/081d/app_fn_081d6a90.c"}
+{"case": "all zero", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+{"case": "a1/a2/a3 distinct", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+SUMMARY 081d6a90: cases 2  C pass 2  RS pass 2
+stub @0x081d6a4c slot 0x04006000:
+  0x081d6a4c: ldr.w ip, [pc, #8]
+  0x081d6a50: stm.w ip!, {r0, r1, r2, r3}
+  0x081d6a54: bx lr
+  0x081d6a56: nop 
+record: {"size": 56, "build": "gcc13@-Os", "rs_symbol": "fn_08202eb8", "rs_src": "src/rust/fn_08202eb8.rs", "c_src": "src/app/0820/app_fn_08202eb8.c"}
+{"case": "indirect tail via formed pointer", "c_status": "skip", "c_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)", "r_status": "skip", "r_detail": "fault: Invalid instruction (UC_ERR_INSN_INVALID)"}
+SUMMARY 08202eb8: cases 1  C pass 0  RS pass 0
+stub @0x081fa474 slot 0x04006000:
+  0x081fa474: ldr.w ip, [pc, #8]
+  0x081fa478: stm.w ip!, {r0, r1, r2, r3}
+  0x081fa47c: bx lr
+  0x081fa47e: nop 
+record: {"size": 144, "build": "gcc13@-Os", "rs_symbol": "fn_08204fc4", "rs_src": "src/rust/fn_08204fc4.rs", "c_src": "src/app/0820/app_fn_08204fc4.c"}
+{"case": "all zero (main path)", "c_status": "fail", "c_detail": "memory writes differ (['win_04000000'])", "r_status": "fail", "r_detail": "memory writes differ (['win_04000000'])"}
+SUMMARY 08204fc4: cases 1  C pass 0  RS pass 0
+stub @0x0822b738 slot 0x04006000:
+  0x0822b738: ldr.w ip, [pc, #8]
+  0x0822b73c: stm.w ip!, {r0, r1, r2, r3}
+  0x0822b740: bx lr
+  0x0822b742: nop 
+record: {"size": 82, "build": "gcc13@-Os", "rs_symbol": "fn_0822ba44", "rs_src": "src/rust/fn_0822ba44.rs", "c_src": "src/app/0822/app_fn_0822ba44.c"}
+{"case": "all zero", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+{"case": "a2=7 (saved=2 arm)", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+SUMMARY 0822ba44: cases 2  C pass 2  RS pass 2
+stub @0x08255ca0 slot 0x04006000:
+  0x08255ca0: ldr.w ip, [pc, #8]
+  0x08255ca4: stm.w ip!, {r0, r1, r2, r3}
+  0x08255ca8: bx lr
+  0x08255caa: nop 
+stub @0x08256e10 slot 0x04006040:
+  0x08256e10: ldr.w ip, [pc, #8]
+  0x08256e14: stm.w ip!, {r0, r1, r2, r3}
+  0x08256e18: bx lr
+  0x08256e1a: nop 
+record: {"size": 78, "build": "gcc13@-Os", "rs_symbol": "state_byte_clamp_transition__08255fd8", "rs_src": "src/rust/state_byte_clamp_transition__08255fd8.rs", "c_src": "src/app/0825/app_fn_08255fd8.c"}
+{"case": "state=1 (tail 0x8255ca0)", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+{"case": "state=4 (tail 0x8256e10)", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+{"case": "state=6 (plain return, sanity)", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+SUMMARY 08255fd8: cases 3  C pass 3  RS pass 3
+stub @0x08244074 slot 0x04006000:
+  0x08244074: ldr.w ip, [pc, #8]
+  0x08244078: stm.w ip!, {r0, r1, r2, r3}
+  0x0824407c: bx lr
+  0x0824407e: nop 
+record: {"size": 68, "build": "gcc13@-Os", "rs_symbol": "apply_mode_change__0825d288", "rs_src": "src/rust/apply_mode_change__0825d288.rs", "c_src": "src/app/0825/app_fn_0825d288.c"}
+{"case": "mode=2, a0=1 (tail; callee writes via capture)", "c_status": "fail", "c_detail": "memory writes differ (['win_04000000'])", "r_status": "fail", "r_detail": "memory writes differ (['win_04000000'])"}
+{"case": "mode=2, a0=0 (plain return, sanity)", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+SUMMARY 0825d288: cases 2  C pass 1  RS pass 1
+stub @0x081fa474 slot 0x04006000:
+  0x081fa474: ldr.w ip, [pc, #8]
+  0x081fa478: stm.w ip!, {r0, r1, r2, r3}
+  0x081fa47c: bx lr
+  0x081fa47e: nop 
+record: {"size": 72, "build": "gcc13@-Os", "rs_symbol": "fn_082603a0", "rs_src": "src/rust/fn_082603a0.rs", "c_src": "src/app/0826/app_fn_082603a0.c"}
+{"case": "all zero", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+SUMMARY 082603a0: cases 1  C pass 1  RS pass 1
+stub @0x08286768 slot 0x04006000:
+  0x08286768: ldr.w ip, [pc, #8]
+  0x0828676c: stm.w ip!, {r0, r1, r2, r3}
+  0x08286770: bx lr
+  0x08286772: nop 
+record: {"size": 98, "build": "gcc13@-Os", "rs_symbol": "fn_082867b0", "rs_src": "src/rust/fn_082867b0.rs", "c_src": "src/app/0828/app_fn_082867b0.c"}
+{"case": "a0=RAM, field=0", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+{"case": "a0=RAM, field=0x500 (callee chain differs)", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+SUMMARY 082867b0: cases 2  C pass 2  RS pass 2
+stub @0x082832ec slot 0x04006000:
+  0x082832ec: ldr.w ip, [pc, #8]
+  0x082832f0: stm.w ip!, {r0, r1, r2, r3}
+  0x082832f4: bx lr
+  0x082832f6: nop 
+record: {"size": 66, "build": "gcc13@-Os", "rs_symbol": "aws_mce_partner_state_update__082954dc", "rs_src": "src/rust/aws_mce_partner_state_update__082954dc.rs", "c_src": "src/app/0829/aws_mce_partner_state_update__082954dc.c"}
+{"case": "all zero", "c_status": "fail", "c_detail": "memory writes differ (['win_04000000'])", "r_status": "fail", "r_detail": "memory writes differ (['win_04000000'])"}
+{"case": "code=0x34", "c_status": "fail", "c_detail": "memory writes differ (['win_04000000'])", "r_status": "fail", "r_detail": "memory writes differ (['win_04000000'])"}
+SUMMARY 082954dc: cases 2  C pass 0  RS pass 0
+stub @0x081dd85c slot 0x04006000:
+  0x081dd85c: ldr.w ip, [pc, #8]
+  0x081dd860: stm.w ip!, {r0, r1, r2, r3}
+  0x081dd864: bx lr
+  0x081dd866: nop 
+record: {"size": 126, "build": "gcc13@-Os", "rs_symbol": "fn_081d4440", "rs_src": "src/rust/fn_081d4440.rs", "c_src": "src/app/081d/app_fn_081d4440.c"}
+{"case": "a0=5, guards on (the K4 joint case)", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+SUMMARY 081d4440: cases 1  C pass 1  RS pass 1
+record: {"size": 82, "build": "gcc13@-Os", "rs_symbol": "fn_0836173c", "rs_src": "src/rust/fn_0836173c.rs", "c_src": "src/app/0836/app_fn_0836173c.c"}
+{"case": "walk: tag=0x40, count=2, node2 flag even", "c_status": "pass", "c_detail": "", "r_status": "pass", "r_detail": ""}
+SUMMARY 0836173c: cases 1  C pass 1  RS pass 1

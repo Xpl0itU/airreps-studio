@@ -1,0 +1,1 @@
+{"address": "0x082954dc", "verdict": "coverage-partial", "formed_verdict": "coverage-partial", "byte_identical": false, "comparable": 3, "failures": 0, "fail_detail": null, "blocks_total": 4, "blocks_covered": 3, "cand_text_bytes": 118, "orig_bytes": 66, "secs": 8.1, "secs_adjudicate": 7.7}
