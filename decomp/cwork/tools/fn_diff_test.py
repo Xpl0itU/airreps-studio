@@ -43,8 +43,10 @@ Usage:
 Run with the decomp-tools venv python.
 """
 import argparse
+import hashlib
 import importlib.util
 import json
+import os
 import re
 import subprocess
 import sys
@@ -84,6 +86,79 @@ if _shifts.exists():
                         json.loads(_shifts.read_text()).items() if d}
 MD = fwr.MD
 ORIG_COMPILE = ft.compile_candidate
+
+# Task PY P1-W4 (lever (e)): cross-invocation candidate
+# compile cache, env-gated AE2RUN_CCACHE=1, default off.
+# compile_candidate is a pure function of the candidate
+# source bytes + the full build configuration (cfg incl.
+# the -include header's bytes, opt, symbol, addr, span and
+# the ft hook globals); its result is the extracted section
+# bytes. The cache key hashes every one of those inputs
+# (tag excluded: it only names build temp files), so a hit
+# returns exactly the bytes a fresh compile would produce.
+# On-disk, ~/.cache/fn-diff-ccache (FDT_CCACHE_DIR
+# override), bounded to 512 entries by mtime eviction.
+_CCACHE_MAX = 512
+
+
+def _ccache_dir():
+    d = Path(os.environ.get(
+        "FDT_CCACHE_DIR",
+        str(Path.home() / ".cache" / "fn-diff-ccache")))
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def _compile_cached(kind, fn, cfg, src, opt, symbol, addr,
+                    span, tag, extra_key=""):
+    src = Path(src)
+    h = hashlib.sha256()
+    h.update(kind.encode())
+    h.update(src.read_bytes())
+    h.update(json.dumps(cfg, sort_keys=True,
+                        default=str).encode())
+    for extra in cfg.get("extra", []):
+        if isinstance(extra, str) and extra.endswith(".h") \
+                and Path(extra).exists():
+            h.update(Path(extra).read_bytes())
+    h.update(json.dumps(
+        {"opt": opt, "symbol": symbol, "addr": addr,
+         "span": span, "cpu": cprobe.CPU_FLAGS,
+         "prefix": ft.PREFIX_MOD4_2, "vma": ft.VMA_LINK,
+         "build_extra": ft.BUILD_EXTRA_FLAGS,
+         "extra_key": extra_key},
+        sort_keys=True, default=str).encode())
+    f = _ccache_dir() / h.hexdigest()
+    if f.exists():
+        f.touch()
+        return f.read_bytes()
+    data = fn(cfg, src, opt, symbol, addr, span, tag)
+    tmp = f.with_suffix(f".tmp{os.getpid()}")
+    tmp.write_bytes(data)
+    tmp.rename(f)  # atomic: concurrent drivers never see half
+    entries = sorted(_ccache_dir().iterdir(),
+                     key=lambda p: p.stat().st_mtime)
+    for old in entries[:-_CCACHE_MAX]:
+        try:
+            old.unlink()
+        except OSError:
+            pass
+    return data
+
+
+_CCACHE_ON = os.environ.get("AE2RUN_CCACHE") == "1"
+
+
+def _cached_compile(cfg, src, opt, symbol, addr, span, tag):
+    return _compile_cached("c", ORIG_COMPILE_RAW, cfg, src,
+                           opt, symbol, addr, span, tag)
+
+
+if _CCACHE_ON:
+    ORIG_COMPILE_RAW = ft.compile_candidate
+    ORIG_COMPILE = _cached_compile
+    ft.compile_candidate = _cached_compile
+    gi_formed.compile_candidate = _cached_compile
 CSRC_CACHE = DECOMP / "cwork" / "lz" / "csrc"
 CASE0 = 700000  # case-id base for fn_diff_test cases
 
@@ -94,6 +169,26 @@ def _load_rs_driver():
         "fw_opt_driver_rs.py")
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
+    if _CCACHE_ON:
+        # The Rust leg is the same pure shape (source bytes
+        # + cfg + symbol -> section bytes); key it with the
+        # effective entry symbol and the rustc identity.
+        raw = m.rs_compile_candidate
+
+        def cached_rs(cfg, src, opt, symbol, addr, span,
+                      tag, _raw=raw, _m=m):
+            rustc = Path(_m.RUSTC)
+            try:
+                rst = rustc.stat()
+                rid = f"{rustc}|{rst.st_mtime_ns}|{rst.st_size}"
+            except OSError:
+                rid = str(rustc)
+            return _compile_cached(
+                "rs", _raw, cfg, src, opt, symbol, addr,
+                span, tag,
+                extra_key=f"{_m.RS_ENTRY_SYMBOL}|{rid}")
+
+        m.rs_compile_candidate = cached_rs
     return m
 
 
