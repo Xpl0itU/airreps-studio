@@ -116,7 +116,38 @@ decomp/cwork/oz/p3b2s/RESULTS-P1-W*.md).
   build_segment.py = 6105afbb4…, a descendant of PT's landed fix
   3543eb2c…; PH union verified from code (W0 report §5).
 
-## Step 1 — comparability ruling: OPEN, leaning DISAGREE
+## Step 1 — comparability ruling: **DISAGREE** (final, W1B
+## checkpoint ef6db55d8 on oz-v8, RESULTS-P1-W1B.md)
+- (a) 9/9 FAIL — AGREE, numbers identical per record.
+- (b) 26 PASS / 7 FAIL — DISAGREE. The 7: 0x081cd37e, 0x081d4440,
+  0x0825ef5c, 0x0826c8e8, 0x0828d694, 0x0828e328, 0x082de898.
+  Adjudication: instrument-caused = NONE, daemon-caused = ALL 7
+  (timing proof: all 7 re-runs executed post-fix; 0x081d4440 not
+  env-affected at all; fixed-instrument re-runs 5/7 complete,
+  number-identical FAILs; W2B census independently reproduced the
+  divergent counts). Signature: candidate-leg fault/nonreturn
+  (UC_ERR_EXCEPTION) against a passing C leg — the opposite
+  signature to the NY_C_OPT artefact.
+- (c) Pre-registered sample: 17 PASS / 13 FAIL vs outgoing 30/30
+  PASS. Two of the 13 are timeout accounts, not adjudications
+  (0x081cebb4 both legs at the 1,200 s cap; 0x08274d3c fn_diff at
+  cap) — re-runs owed (R2).
+- (d) Mode unchanged for 0x082d1942 only. 0x081f8d70 changed
+  (coverage-partial → gate FAIL 87/94 blocks 9/16, fn_diff
+  IDENTICAL→DIVERGENT 6); 0x082d0d90 changed (→ gate 0/87,
+  DIVERGENT 90).
+- CONSEQUENCE (ruling rule, applied): the OZ population verdicts
+  do NOT stand as a class on the production daemon. No rebuild
+  until R3: root-cause the candidate-leg fault class first, then
+  the widened re-gate (all 33 set-(b) under the fixed instrument +
+  the FULL 186 recovery population + set-(d); the (c) sample
+  cannot clear the remaining 156). Owed re-runs: R1 0x0825ef5c
+  (both legs timed out in rustfix) + 0x0828e328 (fn_diff leg
+  killed rc −15; gate leg FAIL 0/103 stands); R2 the two set-(c)
+  timeout records (exact commands in W1B §9). No admission
+  refusal was ever hit during Step 1.
+
+## Step 1 — comparability ruling: OPEN, leaning DISAGREE (superseded by the final ruling above)
 OZ verdicts were all produced on the outgoing daemon (pin md5
 3244bc5e…). Spot re-gate on the production Rust daemon, W1B worker,
 oz-wt p3b2s/ accounts (regate-rust / rec190-rust):
