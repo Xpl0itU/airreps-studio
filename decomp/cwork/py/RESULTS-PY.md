@@ -247,3 +247,14 @@ default, are the maintainer's calls on these numbers. The campaign
 
 Token-savers (task totals, worker reports + coordinator):
 rtk 92 calls, ctx 2 calls.
+
+## Addendum (coordinator, at push)
+
+The branch's first push was rejected by GitHub's 100 MB file limit:
+W2 had committed three captured-corpus artefacts (two at 295.52 MB,
+one at 18 MB) under decomp/cwork/py/p0w2/. The unpushed branch
+history was rewritten to drop exactly those three paths; a copy of
+the captured corpus is retained on disk at
+~/workspace/airreps/py-scratch/p0w2-artefacts/jobs.jsonl and the
+corpus is regenerable via the committed p0w2/capture.py. No source,
+report, or measurement file was touched by the rewrite.
