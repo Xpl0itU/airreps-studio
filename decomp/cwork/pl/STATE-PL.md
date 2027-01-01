@@ -1,6 +1,6 @@
 # STATE-PL — CTAB packing grammar, phase-slip + deciding-evidence hunt (Task PL)
 
-Status: STEPS 1 + 2 DONE 2027-01-01 (all workers returned); step 3 in flight (coordinator). Branch `pl-decoder`, worktree ~/workspace/airreps/pl-wt
+Status: COMPLETE 2027-01-01. Deliverable: RESULTS-PL.md (this directory). Ladder: (a) reached; (b) partial (string grammar identified, two named residuals; table length law confirmed, distances unlocated); (c)/(d) not reached. ctab-tool unchanged. Branch `pl-decoder`, worktree ~/workspace/airreps/pl-wt
 (off `pk-decoder` tip 756bc9a3b). Scratch: ~/workspace/airreps/pl-scratch/{w1,w2,w3}.
 
 ## Inherited ground truth (PK/PG, proven — do not re-derive)
@@ -117,3 +117,16 @@ branches touched.
 - Sweep of both bundles: 0 additional content-unique copy spans outside
   the cluster. Pro 2 cluster: identical plain over 323 B, different
   literal splits, same tail distances (20, 107, 34) in its blob3-equivalent.
+
+## Close-out 2027-01-01
+- RESULTS-PL.md written; shard reports + coordinator probes under
+  decomp/cwork/pl/shards/.
+- Grammar: lengths unary in the bit-front (0^len copies / 1^len
+  literals) in ALL block classes; string distances = u16LE tail in
+  op order (listed subset); MANB closed by the phi-law at 10/16.
+- Sharper blocker: table-block distances unlocated (no tail, not in
+  front runs); ~32-bit head field uninterpreted (all classes); tail
+  inclusion rule open; blob3 tail-region 4-6 surplus bits + b3 D12
+  -8 anomaly named.
+- Next deciding evidence: one encoder-true table op list (unique-
+  content table bundle or the PF case-bundle line).
