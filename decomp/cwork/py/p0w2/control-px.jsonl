@@ -1,0 +1,3 @@
+{"wall": 3.339983478000022, "driver_user": 0.7005739999999999, "driver_sys": 0.515832, "daemon_cpu_total": 2.77, "daemon_peak_rss_kb": 105888, "daemon_first_seen_s": 0.8722236600001452, "exit": 0, "tail": "0x0834615c IDENTICAL [a:35]", "label": "control-px"}
+{"wall": 3.0872057919998497, "driver_user": 0.6525569999999999, "driver_sys": 0.445685, "daemon_cpu_total": 2.66, "daemon_peak_rss_kb": 106084, "daemon_first_seen_s": 0.7831962549998934, "exit": 0, "tail": "0x0834615c IDENTICAL [a:35]", "label": "control-px"}
+{"wall": 3.2474431709999863, "driver_user": 0.673073, "driver_sys": 0.44879500000000005, "daemon_cpu_total": 2.7, "daemon_peak_rss_kb": 106144, "daemon_first_seen_s": 0.7859124310000425, "exit": 0, "tail": "0x0834615c IDENTICAL [a:35]", "label": "control-px"}

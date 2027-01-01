@@ -1,0 +1,1 @@
+{"wall": 20.14675295500001, "driver_user": 7.502957, "driver_sys": 4.851633, "daemon_cpu_total": 9.01, "daemon_peak_rss_kb": 699024, "daemon_first_seen_s": 0.7556185049998021, "exit": 1, "tail": "0x081cb184 IDENTICAL [a:28]", "label": "session40-prod"}

@@ -1,0 +1,9407 @@
+{
+ "spawn_s": 0.009110892999615317,
+ "jobs": [
+  {
+   "wall": 0.06135961000018142,
+   "verdict": null
+  },
+  {
+   "wall": 0.031738464000227395,
+   "verdict": null
+  },
+  {
+   "wall": 0.019107536999854347,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024527810001018224,
+   "verdict": null
+  },
+  {
+   "wall": 0.018536519999997836,
+   "verdict": null
+  },
+  {
+   "wall": 0.0021669020002264006,
+   "verdict": null
+  },
+  {
+   "wall": 0.01708873699999458,
+   "verdict": null
+  },
+  {
+   "wall": 0.002234403000329621,
+   "verdict": null
+  },
+  {
+   "wall": 0.015498641000249336,
+   "verdict": null
+  },
+  {
+   "wall": 0.002559150000251975,
+   "verdict": null
+  },
+  {
+   "wall": 0.049389255000278354,
+   "verdict": null
+  },
+  {
+   "wall": 0.002452340999752778,
+   "verdict": null
+  },
+  {
+   "wall": 0.013799569999719097,
+   "verdict": null
+  },
+  {
+   "wall": 0.002311078999809979,
+   "verdict": null
+  },
+  {
+   "wall": 0.013894573000015953,
+   "verdict": null
+  },
+  {
+   "wall": 0.002239811999970698,
+   "verdict": null
+  },
+  {
+   "wall": 0.01522214599981453,
+   "verdict": null
+  },
+  {
+   "wall": 0.002396286000021064,
+   "verdict": null
+  },
+  {
+   "wall": 0.04306232999988424,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022178590002113197,
+   "verdict": null
+  },
+  {
+   "wall": 0.01342840300003445,
+   "verdict": null
+  },
+  {
+   "wall": 0.002195776000007754,
+   "verdict": null
+  },
+  {
+   "wall": 0.010904395999659755,
+   "verdict": null
+  },
+  {
+   "wall": 0.002215003999936016,
+   "verdict": null
+  },
+  {
+   "wall": 0.011120039000161341,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022765560001971608,
+   "verdict": null
+  },
+  {
+   "wall": 0.045975750999787124,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024014939999688067,
+   "verdict": null
+  },
+  {
+   "wall": 0.010956242999782262,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023031059999993886,
+   "verdict": null
+  },
+  {
+   "wall": 0.010869723999803682,
+   "verdict": null
+  },
+  {
+   "wall": 0.00227881000000707,
+   "verdict": null
+  },
+  {
+   "wall": 0.013567011000304774,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022445989998232108,
+   "verdict": null
+  },
+  {
+   "wall": 0.05003749700017579,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022673130001749087,
+   "verdict": null
+  },
+  {
+   "wall": 0.016787724999630882,
+   "verdict": null
+  },
+  {
+   "wall": 0.003442586999881314,
+   "verdict": null
+  },
+  {
+   "wall": 0.019005643999662425,
+   "verdict": null
+  },
+  {
+   "wall": 0.04376652600012676,
+   "verdict": null
+  },
+  {
+   "wall": 0.018863831000089704,
+   "verdict": null
+  },
+  {
+   "wall": 0.0027192610000383866,
+   "verdict": null
+  },
+  {
+   "wall": 0.020631755000067642,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023637469998902816,
+   "verdict": null
+  },
+  {
+   "wall": 0.01660306900021169,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022335319999911007,
+   "verdict": null
+  },
+  {
+   "wall": 0.03302706800013766,
+   "verdict": null
+  },
+  {
+   "wall": 0.002202796000347007,
+   "verdict": null
+  },
+  {
+   "wall": 0.015035755999633693,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022469220002676593,
+   "verdict": null
+  },
+  {
+   "wall": 0.013381893999849126,
+   "verdict": null
+  },
+  {
+   "wall": 0.002293202000146266,
+   "verdict": null
+  },
+  {
+   "wall": 0.013547762999678525,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022240070002226275,
+   "verdict": null
+  },
+  {
+   "wall": 0.04934503799995582,
+   "verdict": null
+  },
+  {
+   "wall": 0.002173191000110819,
+   "verdict": null
+  },
+  {
+   "wall": 0.013599320000139414,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022851890003039443,
+   "verdict": null
+  },
+  {
+   "wall": 0.013448283999878186,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023086549999788986,
+   "verdict": null
+  },
+  {
+   "wall": 0.011747520999961125,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023791809999238467,
+   "verdict": null
+  },
+  {
+   "wall": 0.044697503999941546,
+   "verdict": null
+  },
+  {
+   "wall": 0.002279440999700455,
+   "verdict": null
+  },
+  {
+   "wall": 0.01150109100035479,
+   "verdict": null
+  },
+  {
+   "wall": 0.002383006999934878,
+   "verdict": null
+  },
+  {
+   "wall": 0.011715312999967864,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022427660001085314,
+   "verdict": null
+  },
+  {
+   "wall": 0.011816505000297184,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024280040001940506,
+   "verdict": null
+  },
+  {
+   "wall": 0.012786471000254096,
+   "verdict": null
+  },
+  {
+   "wall": 0.002753563000169379,
+   "verdict": null
+  },
+  {
+   "wall": 0.012646489999951882,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025651999999354302,
+   "verdict": null
+  },
+  {
+   "wall": 0.012843637000059971,
+   "verdict": null
+  },
+  {
+   "wall": 0.0029976490000080958,
+   "verdict": null
+  },
+  {
+   "wall": 0.012732288999814045,
+   "verdict": null
+  },
+  {
+   "wall": 0.002358229999572359,
+   "verdict": null
+  },
+  {
+   "wall": 0.013043816999925184,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023885750001682027,
+   "verdict": null
+  },
+  {
+   "wall": 0.04581958700009636,
+   "verdict": null
+  },
+  {
+   "wall": 0.002478538999639568,
+   "verdict": null
+  },
+  {
+   "wall": 0.013027882999722351,
+   "verdict": null
+  },
+  {
+   "wall": 0.002790017999814154,
+   "verdict": null
+  },
+  {
+   "wall": 0.012626571000055264,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022393910003302153,
+   "verdict": null
+  },
+  {
+   "wall": 0.05401074099972902,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022884850000082224,
+   "verdict": null
+  },
+  {
+   "wall": 0.01019420899956458,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023939130001053854,
+   "verdict": null
+  },
+  {
+   "wall": 0.010266257999774098,
+   "verdict": null
+  },
+  {
+   "wall": 0.002264378999825567,
+   "verdict": null
+  },
+  {
+   "wall": 0.010147349999897415,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022187300000950927,
+   "verdict": null
+  },
+  {
+   "wall": 0.015757079000195517,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024765370003478893,
+   "verdict": null
+  },
+  {
+   "wall": 0.03942579199974716,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022356949998538767,
+   "verdict": null
+  },
+  {
+   "wall": 0.010131535999789776,
+   "verdict": null
+  },
+  {
+   "wall": 0.002283035999880667,
+   "verdict": null
+  },
+  {
+   "wall": 0.00979939699982424,
+   "verdict": null
+  },
+  {
+   "wall": 0.002246310999908019,
+   "verdict": null
+  },
+  {
+   "wall": 0.010342512999613973,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022122099999251077,
+   "verdict": null
+  },
+  {
+   "wall": 0.05312079499981337,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022237079997466935,
+   "verdict": null
+  },
+  {
+   "wall": 0.00987669400001323,
+   "verdict": null
+  },
+  {
+   "wall": 0.002210957999977836,
+   "verdict": null
+  },
+  {
+   "wall": 0.010486488000424288,
+   "verdict": null
+  },
+  {
+   "wall": 0.0027632169999378675,
+   "verdict": null
+  },
+  {
+   "wall": 0.010579258000234404,
+   "verdict": null
+  },
+  {
+   "wall": 0.002288224000039918,
+   "verdict": null
+  },
+  {
+   "wall": 0.049190186000032554,
+   "verdict": null
+  },
+  {
+   "wall": 0.002220042000317335,
+   "verdict": null
+  },
+  {
+   "wall": 0.012992559000394976,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022028660000614764,
+   "verdict": null
+  },
+  {
+   "wall": 0.012418047000210208,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022198619999471703,
+   "verdict": null
+  },
+  {
+   "wall": 0.012534683000012592,
+   "verdict": null
+  },
+  {
+   "wall": 0.002195234000282653,
+   "verdict": null
+  },
+  {
+   "wall": 0.052618059999986144,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023373779999928956,
+   "verdict": null
+  },
+  {
+   "wall": 0.012578086999837979,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022208629998203833,
+   "verdict": null
+  },
+  {
+   "wall": 0.012444757000139361,
+   "verdict": null
+  },
+  {
+   "wall": 0.005970821999653708,
+   "verdict": null
+  },
+  {
+   "wall": 0.01320030199985922,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023356460001195956,
+   "verdict": null
+  },
+  {
+   "wall": 0.04368003599984149,
+   "verdict": null
+  },
+  {
+   "wall": 0.002366903000165621,
+   "verdict": null
+  },
+  {
+   "wall": 0.012669375000314176,
+   "verdict": null
+  },
+  {
+   "wall": 0.002291148000040266,
+   "verdict": null
+  },
+  {
+   "wall": 0.01272424700027841,
+   "verdict": null
+  },
+  {
+   "wall": 0.002308685000116384,
+   "verdict": null
+  },
+  {
+   "wall": 0.05592736700009482,
+   "verdict": null
+  },
+  {
+   "wall": 0.002350107999973261,
+   "verdict": null
+  },
+  {
+   "wall": 0.012740121000206273,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024851400003171875,
+   "verdict": null
+  },
+  {
+   "wall": 0.012601973000073485,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022631469996667875,
+   "verdict": null
+  },
+  {
+   "wall": 0.013024416999996902,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022510989997499564,
+   "verdict": null
+  },
+  {
+   "wall": 0.0128485529999125,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022393199997168267,
+   "verdict": null
+  },
+  {
+   "wall": 0.013304778000019724,
+   "verdict": null
+  },
+  {
+   "wall": 0.002312500999778422,
+   "verdict": null
+  },
+  {
+   "wall": 0.012806880999960413,
+   "verdict": null
+  },
+  {
+   "wall": 0.002521574999718723,
+   "verdict": null
+  },
+  {
+   "wall": 0.016607385000042996,
+   "verdict": null
+  },
+  {
+   "wall": 0.002651117999903363,
+   "verdict": null
+  },
+  {
+   "wall": 0.046142472000155976,
+   "verdict": null
+  },
+  {
+   "wall": 0.0031105380003282335,
+   "verdict": null
+  },
+  {
+   "wall": 0.013549095000144007,
+   "verdict": null
+  },
+  {
+   "wall": 0.002436917000068206,
+   "verdict": null
+  },
+  {
+   "wall": 0.013339711000298848,
+   "verdict": null
+  },
+  {
+   "wall": 0.002612129999761237,
+   "verdict": null
+  },
+  {
+   "wall": 0.050929076000102214,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023801419997653284,
+   "verdict": null
+  },
+  {
+   "wall": 0.017324511999959213,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023716289997537388,
+   "verdict": null
+  },
+  {
+   "wall": 0.015699962999860873,
+   "verdict": null
+  },
+  {
+   "wall": 0.00231799899984253,
+   "verdict": null
+  },
+  {
+   "wall": 0.01837563799972486,
+   "verdict": null
+  },
+  {
+   "wall": 0.002339612000014313,
+   "verdict": null
+  },
+  {
+   "wall": 0.04099914300013552,
+   "verdict": null
+  },
+  {
+   "wall": 0.002362925999932486,
+   "verdict": null
+  },
+  {
+   "wall": 0.01348292600005152,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025154549998660514,
+   "verdict": null
+  },
+  {
+   "wall": 0.010207530000116094,
+   "verdict": null
+  },
+  {
+   "wall": 0.002279992000239872,
+   "verdict": null
+  },
+  {
+   "wall": 0.016221655000208557,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022902069999872765,
+   "verdict": null
+  },
+  {
+   "wall": 0.04597204599986071,
+   "verdict": null
+  },
+  {
+   "wall": 0.002562145999945642,
+   "verdict": null
+  },
+  {
+   "wall": 0.01300789300012184,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023946639998939645,
+   "verdict": null
+  },
+  {
+   "wall": 0.013125448999744549,
+   "verdict": null
+  },
+  {
+   "wall": 0.002240953000182344,
+   "verdict": null
+  },
+  {
+   "wall": 0.052191460999893025,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023057099997458863,
+   "verdict": null
+  },
+  {
+   "wall": 0.012899639999886858,
+   "verdict": null
+  },
+  {
+   "wall": 0.002318578999620513,
+   "verdict": null
+  },
+  {
+   "wall": 0.012827813000058086,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022462010001618182,
+   "verdict": null
+  },
+  {
+   "wall": 0.013137897999968118,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023600520003128622,
+   "verdict": null
+  },
+  {
+   "wall": 0.05254179600024145,
+   "verdict": null
+  },
+  {
+   "wall": 0.002342675999898347,
+   "verdict": null
+  },
+  {
+   "wall": 0.013181933999931061,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023161169997365505,
+   "verdict": null
+  },
+  {
+   "wall": 0.012971218000075169,
+   "verdict": null
+  },
+  {
+   "wall": 0.002566280999872106,
+   "verdict": null
+  },
+  {
+   "wall": 0.012665960000049381,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023064510000949667,
+   "verdict": null
+  },
+  {
+   "wall": 0.042641456999717775,
+   "verdict": null
+  },
+  {
+   "wall": 0.002220072000000073,
+   "verdict": null
+  },
+  {
+   "wall": 0.009984015000100044,
+   "verdict": null
+  },
+  {
+   "wall": 0.002332099999875936,
+   "verdict": null
+  },
+  {
+   "wall": 0.0100235340000836,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023748739999973623,
+   "verdict": null
+  },
+  {
+   "wall": 0.010226218000298104,
+   "verdict": null
+  },
+  {
+   "wall": 0.002344368000194663,
+   "verdict": null
+  },
+  {
+   "wall": 0.05379559799985145,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023021050001261756,
+   "verdict": null
+  },
+  {
+   "wall": 0.010249663000195142,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023694159999649855,
+   "verdict": null
+  },
+  {
+   "wall": 0.010602353000194853,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023879539999143162,
+   "verdict": null
+  },
+  {
+   "wall": 0.010331735999898228,
+   "verdict": null
+  },
+  {
+   "wall": 0.002659631999904377,
+   "verdict": null
+  },
+  {
+   "wall": 0.013045167999734986,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023209130004033796,
+   "verdict": null
+  },
+  {
+   "wall": 0.01435966200006078,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022459910001089156,
+   "verdict": null
+  },
+  {
+   "wall": 0.012709715000255528,
+   "verdict": null
+  },
+  {
+   "wall": 0.002243717000055767,
+   "verdict": null
+  },
+  {
+   "wall": 0.012453110000024026,
+   "verdict": null
+  },
+  {
+   "wall": 0.00223147999986395,
+   "verdict": null
+  },
+  {
+   "wall": 0.012451497000256495,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023727110001345864,
+   "verdict": null
+  },
+  {
+   "wall": 0.05174522100014656,
+   "verdict": null
+  },
+  {
+   "wall": 0.002236367000023165,
+   "verdict": null
+  },
+  {
+   "wall": 0.012603665999904479,
+   "verdict": null
+  },
+  {
+   "wall": 0.002239640999960102,
+   "verdict": null
+  },
+  {
+   "wall": 0.01247548299988921,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023798820002411958,
+   "verdict": null
+  },
+  {
+   "wall": 0.012513099999978294,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023093859999789856,
+   "verdict": null
+  },
+  {
+   "wall": 0.04935480399990411,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023353649999080517,
+   "verdict": null
+  },
+  {
+   "wall": 0.015845922000153223,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023044389999995474,
+   "verdict": null
+  },
+  {
+   "wall": 0.018039574000340508,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023419650001414993,
+   "verdict": null
+  },
+  {
+   "wall": 0.0608546519997617,
+   "verdict": null
+  },
+  {
+   "wall": 0.002484178000031534,
+   "verdict": null
+  },
+  {
+   "wall": 0.010318606000055297,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024620750000394764,
+   "verdict": null
+  },
+  {
+   "wall": 0.01395562500010783,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022647089999736636,
+   "verdict": null
+  },
+  {
+   "wall": 0.009905986999910965,
+   "verdict": null
+  },
+  {
+   "wall": 0.0021888149999540474,
+   "verdict": null
+  },
+  {
+   "wall": 0.03641822800000227,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023093559998415003,
+   "verdict": null
+  },
+  {
+   "wall": 0.012710757000149897,
+   "verdict": null
+  },
+  {
+   "wall": 0.002331378999770095,
+   "verdict": null
+  },
+  {
+   "wall": 0.010315502000139531,
+   "verdict": null
+  },
+  {
+   "wall": 0.002331179000066186,
+   "verdict": null
+  },
+  {
+   "wall": 0.010103033000177675,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023350550000031944,
+   "verdict": null
+  },
+  {
+   "wall": 0.05147002800003975,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022964570002841356,
+   "verdict": null
+  },
+  {
+   "wall": 0.010588481000013417,
+   "verdict": null
+  },
+  {
+   "wall": 0.002336706999813032,
+   "verdict": null
+  },
+  {
+   "wall": 0.009661991000029957,
+   "verdict": null
+  },
+  {
+   "wall": 0.002293741999892518,
+   "verdict": null
+  },
+  {
+   "wall": 0.010087550000207557,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022506079999402573,
+   "verdict": null
+  },
+  {
+   "wall": 0.0496374479998849,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023021249999146676,
+   "verdict": null
+  },
+  {
+   "wall": 0.009702061000098183,
+   "verdict": null
+  },
+  {
+   "wall": 0.002212009999766451,
+   "verdict": null
+  },
+  {
+   "wall": 0.012736614999994345,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023259199997482938,
+   "verdict": null
+  },
+  {
+   "wall": 0.015240112000356021,
+   "verdict": null
+  },
+  {
+   "wall": 0.002360792999752448,
+   "verdict": null
+  },
+  {
+   "wall": 0.047964426999897114,
+   "verdict": null
+  },
+  {
+   "wall": 0.002421703999971214,
+   "verdict": null
+  },
+  {
+   "wall": 0.010258707000048162,
+   "verdict": null
+  },
+  {
+   "wall": 0.002269825999974273,
+   "verdict": null
+  },
+  {
+   "wall": 0.012604877999820019,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023473729997931514,
+   "verdict": null
+  },
+  {
+   "wall": 0.012755574000038905,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023098869996829308,
+   "verdict": null
+  },
+  {
+   "wall": 0.04915090699978464,
+   "verdict": null
+  },
+  {
+   "wall": 0.002492091000021901,
+   "verdict": null
+  },
+  {
+   "wall": 0.012673861000166653,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023905779999040533,
+   "verdict": null
+  },
+  {
+   "wall": 0.01454582099995605,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023031470000205445,
+   "verdict": null
+  },
+  {
+   "wall": 0.014002716000049986,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023659309999857214,
+   "verdict": null
+  },
+  {
+   "wall": 0.015123758000299858,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024194809998334676,
+   "verdict": null
+  },
+  {
+   "wall": 0.013843828000062786,
+   "verdict": null
+  },
+  {
+   "wall": 0.002292721000230813,
+   "verdict": null
+  },
+  {
+   "wall": 0.013868635000108043,
+   "verdict": null
+  },
+  {
+   "wall": 0.00238178399968092,
+   "verdict": null
+  },
+  {
+   "wall": 0.052118450999842025,
+   "verdict": null
+  },
+  {
+   "wall": 0.002354274000026635,
+   "verdict": null
+  },
+  {
+   "wall": 0.011748172000352497,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024146539999492234,
+   "verdict": null
+  },
+  {
+   "wall": 0.011239928999657423,
+   "verdict": null
+  },
+  {
+   "wall": 0.002343087000099331,
+   "verdict": null
+  },
+  {
+   "wall": 0.011338927999986481,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023105479999685485,
+   "verdict": null
+  },
+  {
+   "wall": 0.04588962200023161,
+   "verdict": null
+  },
+  {
+   "wall": 0.0028472140002122615,
+   "verdict": null
+  },
+  {
+   "wall": 0.013921062999997957,
+   "verdict": null
+  },
+  {
+   "wall": 0.002387232999808475,
+   "verdict": null
+  },
+  {
+   "wall": 0.013999900999806414,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023293250001188426,
+   "verdict": null
+  },
+  {
+   "wall": 0.01373808900007134,
+   "verdict": null
+  },
+  {
+   "wall": 0.002295634999882168,
+   "verdict": null
+  },
+  {
+   "wall": 0.04738496700019823,
+   "verdict": null
+  },
+  {
+   "wall": 0.002376015999743686,
+   "verdict": null
+  },
+  {
+   "wall": 0.010865376999845466,
+   "verdict": null
+  },
+  {
+   "wall": 0.002352891000100499,
+   "verdict": null
+  },
+  {
+   "wall": 0.011102703000233305,
+   "verdict": null
+  },
+  {
+   "wall": 0.002500271999906545,
+   "verdict": null
+  },
+  {
+   "wall": 0.011544856999989861,
+   "verdict": null
+  },
+  {
+   "wall": 0.002446461000090494,
+   "verdict": null
+  },
+  {
+   "wall": 0.05011923999973078,
+   "verdict": null
+  },
+  {
+   "wall": 0.0026599020002322504,
+   "verdict": null
+  },
+  {
+   "wall": 0.014146422000067105,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024222560000453086,
+   "verdict": null
+  },
+  {
+   "wall": 0.016456708000077924,
+   "verdict": null
+  },
+  {
+   "wall": 0.002471439000146347,
+   "verdict": null
+  },
+  {
+   "wall": 0.016803178999907686,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025873929998851963,
+   "verdict": null
+  },
+  {
+   "wall": 0.03621772600035911,
+   "verdict": null
+  },
+  {
+   "wall": 0.00274502999991455,
+   "verdict": null
+  },
+  {
+   "wall": 0.01552546099992469,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023547840000901488,
+   "verdict": null
+  },
+  {
+   "wall": 0.015562206999675254,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023486850000153936,
+   "verdict": null
+  },
+  {
+   "wall": 0.01419725699997798,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023681140000917367,
+   "verdict": null
+  },
+  {
+   "wall": 0.03639525300013702,
+   "verdict": null
+  },
+  {
+   "wall": 0.002407754000159912,
+   "verdict": null
+  },
+  {
+   "wall": 0.011084896000284061,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023695169998063648,
+   "verdict": null
+  },
+  {
+   "wall": 0.010898355999870546,
+   "verdict": null
+  },
+  {
+   "wall": 0.002317969000159792,
+   "verdict": null
+  },
+  {
+   "wall": 0.011927180999919074,
+   "verdict": null
+  },
+  {
+   "wall": 0.002334043000246311,
+   "verdict": null
+  },
+  {
+   "wall": 0.04816472699985752,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024504680000063672,
+   "verdict": null
+  },
+  {
+   "wall": 0.011350324999966688,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023634070003026864,
+   "verdict": null
+  },
+  {
+   "wall": 0.011652157999833435,
+   "verdict": null
+  },
+  {
+   "wall": 0.002383427000040683,
+   "verdict": null
+  },
+  {
+   "wall": 0.012407472000177222,
+   "verdict": null
+  },
+  {
+   "wall": 0.00251326199986579,
+   "verdict": null
+  },
+  {
+   "wall": 0.04806579800015243,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023843789999773435,
+   "verdict": null
+  },
+  {
+   "wall": 0.011067330000059883,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023692760000812996,
+   "verdict": null
+  },
+  {
+   "wall": 0.011199809000117966,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023714090002613375,
+   "verdict": null
+  },
+  {
+   "wall": 0.011286688999916805,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023856810003053397,
+   "verdict": null
+  },
+  {
+   "wall": 0.0495136019999336,
+   "verdict": null
+  },
+  {
+   "wall": 0.002315585000360443,
+   "verdict": null
+  },
+  {
+   "wall": 0.01097186699962549,
+   "verdict": null
+  },
+  {
+   "wall": 0.002240222000182257,
+   "verdict": null
+  },
+  {
+   "wall": 0.012520891000349366,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024080849998426856,
+   "verdict": null
+  },
+  {
+   "wall": 0.0113697140000113,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024954760001492104,
+   "verdict": null
+  },
+  {
+   "wall": 0.04909196900007373,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024979189997793583,
+   "verdict": null
+  },
+  {
+   "wall": 0.015840383999602636,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023765470000398636,
+   "verdict": null
+  },
+  {
+   "wall": 0.013763866999852326,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023519299998042698,
+   "verdict": null
+  },
+  {
+   "wall": 0.016070919999947364,
+   "verdict": null
+  },
+  {
+   "wall": 0.002458049000324536,
+   "verdict": null
+  },
+  {
+   "wall": 0.04380616599974019,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023978779995559307,
+   "verdict": null
+  },
+  {
+   "wall": 0.012334431999988738,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023467619998882583,
+   "verdict": null
+  },
+  {
+   "wall": 0.013847833999989234,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024670630000400706,
+   "verdict": null
+  },
+  {
+   "wall": 0.013329796000107308,
+   "verdict": null
+  },
+  {
+   "wall": 0.002356005999899935,
+   "verdict": null
+  },
+  {
+   "wall": 0.013136555000073713,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025039579995791428,
+   "verdict": null
+  },
+  {
+   "wall": 0.030083560000093712,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024060910000116564,
+   "verdict": null
+  },
+  {
+   "wall": 0.014859331000025122,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023781289996804844,
+   "verdict": null
+  },
+  {
+   "wall": 0.01316746200018315,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023567970001749927,
+   "verdict": null
+  },
+  {
+   "wall": 0.052917591000095854,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024097770001390018,
+   "verdict": null
+  },
+  {
+   "wall": 0.01685406500018871,
+   "verdict": null
+  },
+  {
+   "wall": 0.00250771299988628,
+   "verdict": null
+  },
+  {
+   "wall": 0.0161435279997022,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024645180001243716,
+   "verdict": null
+  },
+  {
+   "wall": 0.016145701999903395,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024926710002546315,
+   "verdict": null
+  },
+  {
+   "wall": 0.04296894900016923,
+   "verdict": null
+  },
+  {
+   "wall": 0.002454643999953987,
+   "verdict": null
+  },
+  {
+   "wall": 0.018073885999911,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023869430001468572,
+   "verdict": null
+  },
+  {
+   "wall": 0.010341511000206083,
+   "verdict": null
+  },
+  {
+   "wall": 0.002382205000230897,
+   "verdict": null
+  },
+  {
+   "wall": 0.011737585999981093,
+   "verdict": null
+  },
+  {
+   "wall": 0.002433772999665962,
+   "verdict": null
+  },
+  {
+   "wall": 0.039330006999989564,
+   "verdict": null
+  },
+  {
+   "wall": 0.0026109190002898686,
+   "verdict": null
+  },
+  {
+   "wall": 0.010643594000157464,
+   "verdict": null
+  },
+  {
+   "wall": 0.002494533999652049,
+   "verdict": null
+  },
+  {
+   "wall": 0.012704697999652126,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024752550002631324,
+   "verdict": null
+  },
+  {
+   "wall": 0.01057345900017026,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025159259998872585,
+   "verdict": null
+  },
+  {
+   "wall": 0.04461771400019643,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024816850000206614,
+   "verdict": null
+  },
+  {
+   "wall": 0.01086202200031039,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024623560002510203,
+   "verdict": null
+  },
+  {
+   "wall": 0.010510124000120413,
+   "verdict": null
+  },
+  {
+   "wall": 0.002481664999777422,
+   "verdict": null
+  },
+  {
+   "wall": 0.0108999090002726,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025008640000123705,
+   "verdict": null
+  },
+  {
+   "wall": 0.01672711400033222,
+   "verdict": null
+  },
+  {
+   "wall": 0.03252889999976105,
+   "verdict": null
+  },
+  {
+   "wall": 0.010581902000012633,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024036069999056053,
+   "verdict": null
+  },
+  {
+   "wall": 0.010652367000147933,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024248390000138897,
+   "verdict": null
+  },
+  {
+   "wall": 0.01045359899990217,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023933219999889843,
+   "verdict": null
+  },
+  {
+   "wall": 0.011137965999751032,
+   "verdict": null
+  },
+  {
+   "wall": 0.002480783999999403,
+   "verdict": null
+  },
+  {
+   "wall": 0.046357124999758526,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023075730000527983,
+   "verdict": null
+  },
+  {
+   "wall": 0.011077115000261983,
+   "verdict": null
+  },
+  {
+   "wall": 0.002476666999882582,
+   "verdict": null
+  },
+  {
+   "wall": 0.01096821099963563,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024729010001465213,
+   "verdict": null
+  },
+  {
+   "wall": 0.010656253999968612,
+   "verdict": null
+  },
+  {
+   "wall": 0.002536467000027187,
+   "verdict": null
+  },
+  {
+   "wall": 0.050160793000031845,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024027760000535636,
+   "verdict": null
+  },
+  {
+   "wall": 0.011599107999700209,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024351140000362648,
+   "verdict": null
+  },
+  {
+   "wall": 0.010830144999999902,
+   "verdict": null
+  },
+  {
+   "wall": 0.0027778390003732056,
+   "verdict": null
+  },
+  {
+   "wall": 0.011116353000033996,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024992110002131085,
+   "verdict": null
+  },
+  {
+   "wall": 0.05029952100039736,
+   "verdict": null
+  },
+  {
+   "wall": 0.002583287000106793,
+   "verdict": null
+  },
+  {
+   "wall": 0.011923494999791728,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023278039998331224,
+   "verdict": null
+  },
+  {
+   "wall": 0.010903414000040357,
+   "verdict": null
+  },
+  {
+   "wall": 0.00245417299993278,
+   "verdict": null
+  },
+  {
+   "wall": 0.010449743999743077,
+   "verdict": null
+  },
+  {
+   "wall": 0.002355574999910459,
+   "verdict": null
+  },
+  {
+   "wall": 0.048312938999970356,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024144240001078288,
+   "verdict": null
+  },
+  {
+   "wall": 0.010997514999871782,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024061409999376338,
+   "verdict": null
+  },
+  {
+   "wall": 0.010398186000202259,
+   "verdict": null
+  },
+  {
+   "wall": 0.002337577999696805,
+   "verdict": null
+  },
+  {
+   "wall": 0.01061270800028069,
+   "verdict": null
+  },
+  {
+   "wall": 0.002418950999981462,
+   "verdict": null
+  },
+  {
+   "wall": 0.04896405699992101,
+   "verdict": null
+  },
+  {
+   "wall": 0.002328023999780271,
+   "verdict": null
+  },
+  {
+   "wall": 0.010423633999835147,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023553749997518025,
+   "verdict": null
+  },
+  {
+   "wall": 0.011042191999877105,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024265619999823684,
+   "verdict": null
+  },
+  {
+   "wall": 0.013129233999734424,
+   "verdict": null
+  },
+  {
+   "wall": 0.002407924000181083,
+   "verdict": null
+  },
+  {
+   "wall": 0.012910627000110253,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023487450002903643,
+   "verdict": null
+  },
+  {
+   "wall": 0.014828134000254067,
+   "verdict": null
+  },
+  {
+   "wall": 0.002368053999816766,
+   "verdict": null
+  },
+  {
+   "wall": 0.013182714999857126,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024700369999663963,
+   "verdict": null
+  },
+  {
+   "wall": 0.015636507000181155,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023712990000603895,
+   "verdict": null
+  },
+  {
+   "wall": 0.05701306599985401,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023691259998486203,
+   "verdict": null
+  },
+  {
+   "wall": 0.013073251000150776,
+   "verdict": null
+  },
+  {
+   "wall": 0.00237135900033536,
+   "verdict": null
+  },
+  {
+   "wall": 0.013159119000192732,
+   "verdict": null
+  },
+  {
+   "wall": 0.002416636999896582,
+   "verdict": null
+  },
+  {
+   "wall": 0.05691850500033979,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023719199998595286,
+   "verdict": null
+  },
+  {
+   "wall": 0.01342626099994959,
+   "verdict": null
+  },
+  {
+   "wall": 0.002290267000262247,
+   "verdict": null
+  },
+  {
+   "wall": 0.012800912000329845,
+   "verdict": null
+  },
+  {
+   "wall": 0.002275224999721104,
+   "verdict": null
+  },
+  {
+   "wall": 0.01295579399993585,
+   "verdict": null
+  },
+  {
+   "wall": 0.002264518999709253,
+   "verdict": null
+  },
+  {
+   "wall": 0.05055436300017391,
+   "verdict": null
+  },
+  {
+   "wall": 0.002527813000142487,
+   "verdict": null
+  },
+  {
+   "wall": 0.010064424999654875,
+   "verdict": null
+  },
+  {
+   "wall": 0.0021981489999234327,
+   "verdict": null
+  },
+  {
+   "wall": 0.010398816999895644,
+   "verdict": null
+  },
+  {
+   "wall": 0.0027465319999464555,
+   "verdict": null
+  },
+  {
+   "wall": 0.011532738999903813,
+   "verdict": null
+  },
+  {
+   "wall": 0.002437958999962575,
+   "verdict": null
+  },
+  {
+   "wall": 0.046497474999796395,
+   "verdict": null
+  },
+  {
+   "wall": 0.002399381000032008,
+   "verdict": null
+  },
+  {
+   "wall": 0.012920019999910437,
+   "verdict": null
+  },
+  {
+   "wall": 0.002755545000127313,
+   "verdict": null
+  },
+  {
+   "wall": 0.01020872099979897,
+   "verdict": null
+  },
+  {
+   "wall": 0.002174502999878314,
+   "verdict": null
+  },
+  {
+   "wall": 0.013054051999915828,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024516290000065055,
+   "verdict": null
+  },
+  {
+   "wall": 0.0529707599998801,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023776380003255326,
+   "verdict": null
+  },
+  {
+   "wall": 0.013695635000203765,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022233159997995244,
+   "verdict": null
+  },
+  {
+   "wall": 0.01304222499993557,
+   "verdict": null
+  },
+  {
+   "wall": 0.002194102999965253,
+   "verdict": null
+  },
+  {
+   "wall": 0.013143136000053346,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023243979999278963,
+   "verdict": null
+  },
+  {
+   "wall": 0.045535602000200015,
+   "verdict": null
+  },
+  {
+   "wall": 0.002291728999807674,
+   "verdict": null
+  },
+  {
+   "wall": 0.012856605999786552,
+   "verdict": null
+  },
+  {
+   "wall": 0.00222769399988465,
+   "verdict": null
+  },
+  {
+   "wall": 0.012990325999908237,
+   "verdict": null
+  },
+  {
+   "wall": 0.002246311000362766,
+   "verdict": null
+  },
+  {
+   "wall": 0.01627728899984504,
+   "verdict": null
+  },
+  {
+   "wall": 0.03730612999970617,
+   "verdict": null
+  },
+  {
+   "wall": 0.01172184200004267,
+   "verdict": null
+  },
+  {
+   "wall": 0.002403147000222816,
+   "verdict": null
+  },
+  {
+   "wall": 0.010124915999767836,
+   "verdict": null
+  },
+  {
+   "wall": 0.002421754999886616,
+   "verdict": null
+  },
+  {
+   "wall": 0.013152699999864126,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023266120001608215,
+   "verdict": null
+  },
+  {
+   "wall": 0.010429322000163666,
+   "verdict": null
+  },
+  {
+   "wall": 0.002424037999844586,
+   "verdict": null
+  },
+  {
+   "wall": 0.04272732699973858,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024670319999131607,
+   "verdict": null
+  },
+  {
+   "wall": 0.010150134000014077,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023446290001629677,
+   "verdict": null
+  },
+  {
+   "wall": 0.010177744999964489,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022729610000169487,
+   "verdict": null
+  },
+  {
+   "wall": 0.014331808999941131,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023464310002054845,
+   "verdict": null
+  },
+  {
+   "wall": 0.009852666999904613,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023526009999841335,
+   "verdict": null
+  },
+  {
+   "wall": 0.03796125299959385,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022668520000479475,
+   "verdict": null
+  },
+  {
+   "wall": 0.010414509999918664,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022483150000880414,
+   "verdict": null
+  },
+  {
+   "wall": 0.018119383999874117,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023965669997778605,
+   "verdict": null
+  },
+  {
+   "wall": 0.00994133000040165,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022422349998123536,
+   "verdict": null
+  },
+  {
+   "wall": 0.04516677700030414,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023657910001020355,
+   "verdict": null
+  },
+  {
+   "wall": 0.011818067000149313,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022525899998981913,
+   "verdict": null
+  },
+  {
+   "wall": 0.012627371000235144,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022983700000622775,
+   "verdict": null
+  },
+  {
+   "wall": 0.012575054000080854,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022579989999940153,
+   "verdict": null
+  },
+  {
+   "wall": 0.05082190499979333,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022028960001989617,
+   "verdict": null
+  },
+  {
+   "wall": 0.012351738000234036,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023351650002041424,
+   "verdict": null
+  },
+  {
+   "wall": 0.011555893000149808,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023286650002773968,
+   "verdict": null
+  },
+  {
+   "wall": 0.011089333000199986,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023444280000148865,
+   "verdict": null
+  },
+  {
+   "wall": 0.0459052259998316,
+   "verdict": null
+  },
+  {
+   "wall": 0.00297779900029127,
+   "verdict": null
+  },
+  {
+   "wall": 0.013692409999748634,
+   "verdict": null
+  },
+  {
+   "wall": 0.002478028999576054,
+   "verdict": null
+  },
+  {
+   "wall": 0.013104648000080488,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024597920000815066,
+   "verdict": null
+  },
+  {
+   "wall": 0.01948272999970868,
+   "verdict": null
+  },
+  {
+   "wall": 0.037035613999705674,
+   "verdict": null
+  },
+  {
+   "wall": 0.016989889000342373,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025349249999635504,
+   "verdict": null
+  },
+  {
+   "wall": 0.012787721999757196,
+   "verdict": null
+  },
+  {
+   "wall": 0.0021366170003602747,
+   "verdict": null
+  },
+  {
+   "wall": 0.012573599999996077,
+   "verdict": null
+  },
+  {
+   "wall": 0.002358980000281008,
+   "verdict": null
+  },
+  {
+   "wall": 0.048747361000096134,
+   "verdict": null
+  },
+  {
+   "wall": 0.002239341000404238,
+   "verdict": null
+  },
+  {
+   "wall": 0.012651917999846773,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022336419997373014,
+   "verdict": null
+  },
+  {
+   "wall": 0.012578337999912037,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022496259998661117,
+   "verdict": null
+  },
+  {
+   "wall": 0.012527061000128015,
+   "verdict": null
+  },
+  {
+   "wall": 0.002813883000271744,
+   "verdict": null
+  },
+  {
+   "wall": 0.04981581499987442,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023100769999473414,
+   "verdict": null
+  },
+  {
+   "wall": 0.012573591000091255,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022173880001901125,
+   "verdict": null
+  },
+  {
+   "wall": 0.012698307999926328,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022596210001211148,
+   "verdict": null
+  },
+  {
+   "wall": 0.012754322000091634,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023540429997410683,
+   "verdict": null
+  },
+  {
+   "wall": 0.0477520170002208,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025998510000135866,
+   "verdict": null
+  },
+  {
+   "wall": 0.012621833000139304,
+   "verdict": null
+  },
+  {
+   "wall": 0.002355745999921055,
+   "verdict": null
+  },
+  {
+   "wall": 0.012692869999682443,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024163970001609414,
+   "verdict": null
+  },
+  {
+   "wall": 0.055966005000300356,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024179990000448015,
+   "verdict": null
+  },
+  {
+   "wall": 0.013570727000114857,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025651900000411842,
+   "verdict": null
+  },
+  {
+   "wall": 0.017998022000028868,
+   "verdict": null
+  },
+  {
+   "wall": 0.002394804000232398,
+   "verdict": null
+  },
+  {
+   "wall": 0.014258368999890081,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023434769996129035,
+   "verdict": null
+  },
+  {
+   "wall": 0.014252950999889435,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023791610001353547,
+   "verdict": null
+  },
+  {
+   "wall": 0.014227954000034515,
+   "verdict": null
+  },
+  {
+   "wall": 0.002456977999827359,
+   "verdict": null
+  },
+  {
+   "wall": 0.03318747899993468,
+   "verdict": null
+  },
+  {
+   "wall": 0.00254206499994325,
+   "verdict": null
+  },
+  {
+   "wall": 0.014033571999789274,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024182890001611668,
+   "verdict": null
+  },
+  {
+   "wall": 0.014402985999822704,
+   "verdict": null
+  },
+  {
+   "wall": 0.002619471999878442,
+   "verdict": null
+  },
+  {
+   "wall": 0.05218132500021966,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024814139997033635,
+   "verdict": null
+  },
+  {
+   "wall": 0.01202868300015325,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025433769997107447,
+   "verdict": null
+  },
+  {
+   "wall": 0.011701742000241211,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025823559999480494,
+   "verdict": null
+  },
+  {
+   "wall": 0.011623976000009861,
+   "verdict": null
+  },
+  {
+   "wall": 0.002489175999926374,
+   "verdict": null
+  },
+  {
+   "wall": 0.04739510199988217,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025601729998925293,
+   "verdict": null
+  },
+  {
+   "wall": 0.013520251000045391,
+   "verdict": null
+  },
+  {
+   "wall": 0.002716667000186135,
+   "verdict": null
+  },
+  {
+   "wall": 0.011423223999827314,
+   "verdict": null
+  },
+  {
+   "wall": 0.0026764869999169605,
+   "verdict": null
+  },
+  {
+   "wall": 0.012015494000024773,
+   "verdict": null
+  },
+  {
+   "wall": 0.002607592999993358,
+   "verdict": null
+  },
+  {
+   "wall": 0.04572818999986339,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025346040001750225,
+   "verdict": null
+  },
+  {
+   "wall": 0.012162223999894195,
+   "verdict": null
+  },
+  {
+   "wall": 0.0027030169999306963,
+   "verdict": null
+  },
+  {
+   "wall": 0.014391880000403035,
+   "verdict": null
+  },
+  {
+   "wall": 0.002559841999755008,
+   "verdict": null
+  },
+  {
+   "wall": 0.011652147999939189,
+   "verdict": null
+  },
+  {
+   "wall": 0.002617218000068533,
+   "verdict": null
+  },
+  {
+   "wall": 0.04515781400004926,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025836270001491357,
+   "verdict": null
+  },
+  {
+   "wall": 0.012100451000151224,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025868430002446985,
+   "verdict": null
+  },
+  {
+   "wall": 0.01140743099995234,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024829359999785083,
+   "verdict": null
+  },
+  {
+   "wall": 0.011313618999793107,
+   "verdict": null
+  },
+  {
+   "wall": 0.002437497999835614,
+   "verdict": null
+  },
+  {
+   "wall": 0.047267690999888146,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023841189999984636,
+   "verdict": null
+  },
+  {
+   "wall": 0.01911704100029965,
+   "verdict": null
+  },
+  {
+   "wall": 0.002534654000101,
+   "verdict": null
+  },
+  {
+   "wall": 0.01745818200015492,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025669830001788796,
+   "verdict": null
+  },
+  {
+   "wall": 0.017608337000183383,
+   "verdict": null
+  },
+  {
+   "wall": 0.002983476999816048,
+   "verdict": null
+  },
+  {
+   "wall": 0.037196194999978616,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025266319998991094,
+   "verdict": null
+  },
+  {
+   "wall": 0.014238559999739664,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023757750000186206,
+   "verdict": null
+  },
+  {
+   "wall": 0.013344476999918697,
+   "verdict": null
+  },
+  {
+   "wall": 0.002372842000113451,
+   "verdict": null
+  },
+  {
+   "wall": 0.052399823000087054,
+   "verdict": null
+  },
+  {
+   "wall": 0.002725900999848818,
+   "verdict": null
+  },
+  {
+   "wall": 0.014213631999609788,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025017049997586582,
+   "verdict": null
+  },
+  {
+   "wall": 0.012677076000272791,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023875229999248404,
+   "verdict": null
+  },
+  {
+   "wall": 0.013838700000178505,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025426960000913823,
+   "verdict": null
+  },
+  {
+   "wall": 0.042225564000091254,
+   "verdict": null
+  },
+  {
+   "wall": 0.0027350750001460256,
+   "verdict": null
+  },
+  {
+   "wall": 0.012932981000176369,
+   "verdict": null
+  },
+  {
+   "wall": 0.0026284850000592996,
+   "verdict": null
+  },
+  {
+   "wall": 0.01633661799996844,
+   "verdict": null
+  },
+  {
+   "wall": 0.0033002830000441463,
+   "verdict": null
+  },
+  {
+   "wall": 0.01460950699993191,
+   "verdict": null
+  },
+  {
+   "wall": 0.0035969579998891277,
+   "verdict": null
+  },
+  {
+   "wall": 0.042131312000037724,
+   "verdict": null
+  },
+  {
+   "wall": 0.002579542000148649,
+   "verdict": null
+  },
+  {
+   "wall": 0.012168392000148742,
+   "verdict": null
+  },
+  {
+   "wall": 0.002333692999854975,
+   "verdict": null
+  },
+  {
+   "wall": 0.012259939999694325,
+   "verdict": null
+  },
+  {
+   "wall": 0.002522505999877467,
+   "verdict": null
+  },
+  {
+   "wall": 0.018884712999806652,
+   "verdict": null
+  },
+  {
+   "wall": 0.03385812500027896,
+   "verdict": null
+  },
+  {
+   "wall": 0.011076122999838844,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022987910001575074,
+   "verdict": null
+  },
+  {
+   "wall": 0.011663365000003978,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024381190000895003,
+   "verdict": null
+  },
+  {
+   "wall": 0.011615243000051123,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024461110001539055,
+   "verdict": null
+  },
+  {
+   "wall": 0.012814353000067058,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024876640000002226,
+   "verdict": null
+  },
+  {
+   "wall": 0.04793324999991455,
+   "verdict": null
+  },
+  {
+   "wall": 0.002525379999951838,
+   "verdict": null
+  },
+  {
+   "wall": 0.01181809699983205,
+   "verdict": null
+  },
+  {
+   "wall": 0.013959339999928488,
+   "verdict": null
+  },
+  {
+   "wall": 0.01102761099991767,
+   "verdict": null
+  },
+  {
+   "wall": 0.0027745040001718735,
+   "verdict": null
+  },
+  {
+   "wall": 0.011125117000119644,
+   "verdict": null
+  },
+  {
+   "wall": 0.002830557999914163,
+   "verdict": null
+  },
+  {
+   "wall": 0.0111373250001634,
+   "verdict": null
+  },
+  {
+   "wall": 0.002673633000085829,
+   "verdict": null
+  },
+  {
+   "wall": 0.016751640999700612,
+   "verdict": null
+  },
+  {
+   "wall": 0.024025558000175806,
+   "verdict": null
+  },
+  {
+   "wall": 0.01107844699981797,
+   "verdict": null
+  },
+  {
+   "wall": 0.002546552000239899,
+   "verdict": null
+  },
+  {
+   "wall": 0.010792406999826198,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024883140004021698,
+   "verdict": null
+  },
+  {
+   "wall": 0.010896223000145255,
+   "verdict": null
+  },
+  {
+   "wall": 0.0027933220003433235,
+   "verdict": null
+  },
+  {
+   "wall": 0.01677713000026415,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025289249997513252,
+   "verdict": null
+  },
+  {
+   "wall": 0.041902118000052724,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025200430000040797,
+   "verdict": null
+  },
+  {
+   "wall": 0.013460042000133399,
+   "verdict": null
+  },
+  {
+   "wall": 0.002530346999719768,
+   "verdict": null
+  },
+  {
+   "wall": 0.013577117000295402,
+   "verdict": null
+  },
+  {
+   "wall": 0.002541153000038321,
+   "verdict": null
+  },
+  {
+   "wall": 0.05246064499988279,
+   "verdict": null
+  },
+  {
+   "wall": 0.0026294670001334453,
+   "verdict": null
+  },
+  {
+   "wall": 0.01092975400024443,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025978490002671606,
+   "verdict": null
+  },
+  {
+   "wall": 0.013023296000028495,
+   "verdict": null
+  },
+  {
+   "wall": 0.002585891000308038,
+   "verdict": null
+  },
+  {
+   "wall": 0.011207070000182284,
+   "verdict": null
+  },
+  {
+   "wall": 0.0027821650000987574,
+   "verdict": null
+  },
+  {
+   "wall": 0.046999677999792766,
+   "verdict": null
+  },
+  {
+   "wall": 0.0026257109998368833,
+   "verdict": null
+  },
+  {
+   "wall": 0.011506790000112233,
+   "verdict": null
+  },
+  {
+   "wall": 0.002871960999982548,
+   "verdict": null
+  },
+  {
+   "wall": 0.01395656600016082,
+   "verdict": null
+  },
+  {
+   "wall": 0.0028253000000404427,
+   "verdict": null
+  },
+  {
+   "wall": 0.013941644000169617,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025908179995894898,
+   "verdict": null
+  },
+  {
+   "wall": 0.05075409300025058,
+   "verdict": null
+  },
+  {
+   "wall": 0.0026948240001729573,
+   "verdict": null
+  },
+  {
+   "wall": 0.013927572999818949,
+   "verdict": null
+  },
+  {
+   "wall": 0.002554232999955275,
+   "verdict": null
+  },
+  {
+   "wall": 0.013769256000159658,
+   "verdict": null
+  },
+  {
+   "wall": 0.002525720999983605,
+   "verdict": null
+  },
+  {
+   "wall": 0.019407918000069913,
+   "verdict": null
+  },
+  {
+   "wall": 0.02718890599999213,
+   "verdict": null
+  },
+  {
+   "wall": 0.013827242000388651,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025146740003947343,
+   "verdict": null
+  },
+  {
+   "wall": 0.013490237000041816,
+   "verdict": null
+  },
+  {
+   "wall": 0.002513211999939813,
+   "verdict": null
+  },
+  {
+   "wall": 0.013467102000049636,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024940129997048643,
+   "verdict": null
+  },
+  {
+   "wall": 0.049800062000031176,
+   "verdict": null
+  },
+  {
+   "wall": 0.0026467930001672357,
+   "verdict": null
+  },
+  {
+   "wall": 0.011108122000223375,
+   "verdict": null
+  },
+  {
+   "wall": 0.00289846999976362,
+   "verdict": null
+  },
+  {
+   "wall": 0.011117285999716842,
+   "verdict": null
+  },
+  {
+   "wall": 0.002583927999694424,
+   "verdict": null
+  },
+  {
+   "wall": 0.013679951000085566,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025113790002251335,
+   "verdict": null
+  },
+  {
+   "wall": 0.04760496700009753,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025944840003830905,
+   "verdict": null
+  },
+  {
+   "wall": 0.013877417000003334,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025772779999897466,
+   "verdict": null
+  },
+  {
+   "wall": 0.013762574999873323,
+   "verdict": null
+  },
+  {
+   "wall": 0.002601295000204118,
+   "verdict": null
+  },
+  {
+   "wall": 0.011182602999724622,
+   "verdict": null
+  },
+  {
+   "wall": 0.002604699000130495,
+   "verdict": null
+  },
+  {
+   "wall": 0.04825690500001656,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025929419998647063,
+   "verdict": null
+  },
+  {
+   "wall": 0.013437197000257584,
+   "verdict": null
+  },
+  {
+   "wall": 0.0027431970001998707,
+   "verdict": null
+  },
+  {
+   "wall": 0.010666067999864026,
+   "verdict": null
+  },
+  {
+   "wall": 0.002347123000163265,
+   "verdict": null
+  },
+  {
+   "wall": 0.010332937999919523,
+   "verdict": null
+  },
+  {
+   "wall": 0.002284048000092298,
+   "verdict": null
+  },
+  {
+   "wall": 0.0485029339997709,
+   "verdict": null
+  },
+  {
+   "wall": 0.00239414299994678,
+   "verdict": null
+  },
+  {
+   "wall": 0.013593971999853238,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025833969998529938,
+   "verdict": null
+  },
+  {
+   "wall": 0.013333951999811688,
+   "verdict": null
+  },
+  {
+   "wall": 0.002499580999938189,
+   "verdict": null
+  },
+  {
+   "wall": 0.013836987000104273,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025154449999718054,
+   "verdict": null
+  },
+  {
+   "wall": 0.04433732300003612,
+   "verdict": null
+  },
+  {
+   "wall": 0.002564168999924732,
+   "verdict": null
+  },
+  {
+   "wall": 0.010545878000357334,
+   "verdict": null
+  },
+  {
+   "wall": 0.00240525900017019,
+   "verdict": null
+  },
+  {
+   "wall": 0.010638146000019333,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024248800000350457,
+   "verdict": null
+  },
+  {
+   "wall": 0.011088052000104653,
+   "verdict": null
+  },
+  {
+   "wall": 0.002364719000070181,
+   "verdict": null
+  },
+  {
+   "wall": 0.011822172999927716,
+   "verdict": null
+  },
+  {
+   "wall": 0.002320183000392717,
+   "verdict": null
+  },
+  {
+   "wall": 0.01103811599978144,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024091860000226006,
+   "verdict": null
+  },
+  {
+   "wall": 0.03982573199982653,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024652900001456146,
+   "verdict": null
+  },
+  {
+   "wall": 0.011001099999703001,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024056100000962033,
+   "verdict": null
+  },
+  {
+   "wall": 0.01097020400038673,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023092460000952997,
+   "verdict": null
+  },
+  {
+   "wall": 0.011300419999770384,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023712379997959943,
+   "verdict": null
+  },
+  {
+   "wall": 0.050173161999737204,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023320199998124735,
+   "verdict": null
+  },
+  {
+   "wall": 0.011147579999942536,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022200319999683416,
+   "verdict": null
+  },
+  {
+   "wall": 0.011116543999833084,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022540129998560587,
+   "verdict": null
+  },
+  {
+   "wall": 0.011092377999830205,
+   "verdict": null
+  },
+  {
+   "wall": 0.0021805430001222703,
+   "verdict": null
+  },
+  {
+   "wall": 0.016076628000064375,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023815740000827645,
+   "verdict": null
+  },
+  {
+   "wall": 0.03780789400025242,
+   "verdict": null
+  },
+  {
+   "wall": 0.002274273000239191,
+   "verdict": null
+  },
+  {
+   "wall": 0.011689234000186843,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024817049998091534,
+   "verdict": null
+  },
+  {
+   "wall": 0.01098160200035636,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023352649996013497,
+   "verdict": null
+  },
+  {
+   "wall": 0.010950423999929626,
+   "verdict": null
+  },
+  {
+   "wall": 0.002268204000301921,
+   "verdict": null
+  },
+  {
+   "wall": 0.05101730799970028,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023066519997883006,
+   "verdict": null
+  },
+  {
+   "wall": 0.014215875999980199,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022450999999819032,
+   "verdict": null
+  },
+  {
+   "wall": 0.014247122000142554,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022844589998385345,
+   "verdict": null
+  },
+  {
+   "wall": 0.01973558999998204,
+   "verdict": null
+  },
+  {
+   "wall": 0.02982633400006307,
+   "verdict": null
+  },
+  {
+   "wall": 0.013758548999703635,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022244090000640426,
+   "verdict": null
+  },
+  {
+   "wall": 0.013836125000125321,
+   "verdict": null
+  },
+  {
+   "wall": 0.002208865000284277,
+   "verdict": null
+  },
+  {
+   "wall": 0.01378252499989685,
+   "verdict": null
+  },
+  {
+   "wall": 0.002284709000377916,
+   "verdict": null
+  },
+  {
+   "wall": 0.05181885100000727,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022980789999564877,
+   "verdict": null
+  },
+  {
+   "wall": 0.011434812000061356,
+   "verdict": null
+  },
+  {
+   "wall": 0.002341714000067441,
+   "verdict": null
+  },
+  {
+   "wall": 0.011347010000008595,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023359359997812135,
+   "verdict": null
+  },
+  {
+   "wall": 0.013940652999735903,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023790109999026754,
+   "verdict": null
+  },
+  {
+   "wall": 0.04975641600003655,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023416939998242015,
+   "verdict": null
+  },
+  {
+   "wall": 0.011207661000298685,
+   "verdict": null
+  },
+  {
+   "wall": 0.0021881040001971996,
+   "verdict": null
+  },
+  {
+   "wall": 0.010902803000135464,
+   "verdict": null
+  },
+  {
+   "wall": 0.002219932000116387,
+   "verdict": null
+  },
+  {
+   "wall": 0.011082743000315531,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022010440002304676,
+   "verdict": null
+  },
+  {
+   "wall": 0.050421303999883094,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023911080002108065,
+   "verdict": null
+  },
+  {
+   "wall": 0.013914282999849092,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023494060001212347,
+   "verdict": null
+  },
+  {
+   "wall": 0.01379895000036413,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022785000001022127,
+   "verdict": null
+  },
+  {
+   "wall": 0.01369544399994993,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022865509999974165,
+   "verdict": null
+  },
+  {
+   "wall": 0.013796405999983108,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022912690001248848,
+   "verdict": null
+  },
+  {
+   "wall": 0.013849376000052871,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023147339998104144,
+   "verdict": null
+  },
+  {
+   "wall": 0.013026610999986588,
+   "verdict": null
+  },
+  {
+   "wall": 0.002287533000071562,
+   "verdict": null
+  },
+  {
+   "wall": 0.013017638000292209,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023212940000121307,
+   "verdict": null
+  },
+  {
+   "wall": 0.052807524999934685,
+   "verdict": null
+  },
+  {
+   "wall": 0.0026071729998875526,
+   "verdict": null
+  },
+  {
+   "wall": 0.012946520000241435,
+   "verdict": null
+  },
+  {
+   "wall": 0.002213021999978082,
+   "verdict": null
+  },
+  {
+   "wall": 0.013012349999826256,
+   "verdict": null
+  },
+  {
+   "wall": 0.002300492999893322,
+   "verdict": null
+  },
+  {
+   "wall": 0.013034972999776073,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023493660000895034,
+   "verdict": null
+  },
+  {
+   "wall": 0.05117399299979297,
+   "verdict": null
+  },
+  {
+   "wall": 0.002413012000033632,
+   "verdict": null
+  },
+  {
+   "wall": 0.013064878000022873,
+   "verdict": null
+  },
+  {
+   "wall": 0.002362185000038153,
+   "verdict": null
+  },
+  {
+   "wall": 0.013246129999970435,
+   "verdict": null
+  },
+  {
+   "wall": 0.002537587999995594,
+   "verdict": null
+  },
+  {
+   "wall": 0.010202712999671348,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023765660002936784,
+   "verdict": null
+  },
+  {
+   "wall": 0.045523041999786074,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022980989997449797,
+   "verdict": null
+  },
+  {
+   "wall": 0.010148901999855298,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022983389999353676,
+   "verdict": null
+  },
+  {
+   "wall": 0.012137005999647954,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023737629999232013,
+   "verdict": null
+  },
+  {
+   "wall": 0.010452086999976018,
+   "verdict": null
+  },
+  {
+   "wall": 0.002353100999698654,
+   "verdict": null
+  },
+  {
+   "wall": 0.05059510399996725,
+   "verdict": null
+  },
+  {
+   "wall": 0.002334233000055974,
+   "verdict": null
+  },
+  {
+   "wall": 0.01043458100002681,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022591000001739303,
+   "verdict": null
+  },
+  {
+   "wall": 0.010176512999805709,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022905179998815584,
+   "verdict": null
+  },
+  {
+   "wall": 0.010434859999804758,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023104379997676006,
+   "verdict": null
+  },
+  {
+   "wall": 0.047160349000023416,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023324010003307194,
+   "verdict": null
+  },
+  {
+   "wall": 0.01086266299989802,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025255209998249484,
+   "verdict": null
+  },
+  {
+   "wall": 0.018183220000082656,
+   "verdict": null
+  },
+  {
+   "wall": 0.0026601629997458076,
+   "verdict": null
+  },
+  {
+   "wall": 0.057212345999687386,
+   "verdict": null
+  },
+  {
+   "wall": 0.002350096999634843,
+   "verdict": null
+  },
+  {
+   "wall": 0.010161340999729873,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024706879999030207,
+   "verdict": null
+  },
+  {
+   "wall": 0.010112357000252814,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022283540001808433,
+   "verdict": null
+  },
+  {
+   "wall": 0.010402691999843228,
+   "verdict": null
+  },
+  {
+   "wall": 0.002266691999921022,
+   "verdict": null
+  },
+  {
+   "wall": 0.01629677900018578,
+   "verdict": null
+  },
+  {
+   "wall": 0.033772235999549594,
+   "verdict": null
+  },
+  {
+   "wall": 0.010434219999751804,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023423550001098192,
+   "verdict": null
+  },
+  {
+   "wall": 0.010154470000088622,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022096960001363186,
+   "verdict": null
+  },
+  {
+   "wall": 0.010368051000114065,
+   "verdict": null
+  },
+  {
+   "wall": 0.002372722000018257,
+   "verdict": null
+  },
+  {
+   "wall": 0.010205966999819793,
+   "verdict": null
+  },
+  {
+   "wall": 0.002258269999856566,
+   "verdict": null
+  },
+  {
+   "wall": 0.05382075599982272,
+   "verdict": null
+  },
+  {
+   "wall": 0.002277907999996387,
+   "verdict": null
+  },
+  {
+   "wall": 0.010159897999983514,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022270429999480257,
+   "verdict": null
+  },
+  {
+   "wall": 0.010164595000333065,
+   "verdict": null
+  },
+  {
+   "wall": 0.002483326999936253,
+   "verdict": null
+  },
+  {
+   "wall": 0.011158777000218834,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022763769998164207,
+   "verdict": null
+  },
+  {
+   "wall": 0.011121140999875934,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023266419998435595,
+   "verdict": null
+  },
+  {
+   "wall": 0.010991246000230603,
+   "verdict": null
+  },
+  {
+   "wall": 0.002234133000001748,
+   "verdict": null
+  },
+  {
+   "wall": 0.01630141600026036,
+   "verdict": null
+  },
+  {
+   "wall": 0.002227472999948077,
+   "verdict": null
+  },
+  {
+   "wall": 0.03704230400035158,
+   "verdict": null
+  },
+  {
+   "wall": 0.002291179000167176,
+   "verdict": null
+  },
+  {
+   "wall": 0.011467531000107556,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023496570001952932,
+   "verdict": null
+  },
+  {
+   "wall": 0.011308562000067468,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023048490002111066,
+   "verdict": null
+  },
+  {
+   "wall": 0.011183013999925606,
+   "verdict": null
+  },
+  {
+   "wall": 0.002295855999818741,
+   "verdict": null
+  },
+  {
+   "wall": 0.04973969100001341,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025101070000346226,
+   "verdict": null
+  },
+  {
+   "wall": 0.013143795999894792,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022998519998509437,
+   "verdict": null
+  },
+  {
+   "wall": 0.011394101000405499,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024047789997894142,
+   "verdict": null
+  },
+  {
+   "wall": 0.010980689999996684,
+   "verdict": null
+  },
+  {
+   "wall": 0.002263787999709166,
+   "verdict": null
+  },
+  {
+   "wall": 0.04900309599997854,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022654499998679967,
+   "verdict": null
+  },
+  {
+   "wall": 0.011058016000333737,
+   "verdict": null
+  },
+  {
+   "wall": 0.002248684999813122,
+   "verdict": null
+  },
+  {
+   "wall": 0.01090943300005165,
+   "verdict": null
+  },
+  {
+   "wall": 0.002213662000031036,
+   "verdict": null
+  },
+  {
+   "wall": 0.011039899000024889,
+   "verdict": null
+  },
+  {
+   "wall": 0.002214042999639787,
+   "verdict": null
+  },
+  {
+   "wall": 0.05082365700036462,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023058100000525883,
+   "verdict": null
+  },
+  {
+   "wall": 0.011169283000072028,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023099670002011408,
+   "verdict": null
+  },
+  {
+   "wall": 0.011398046000067552,
+   "verdict": null
+  },
+  {
+   "wall": 0.002295504999892728,
+   "verdict": null
+  },
+  {
+   "wall": 0.011153158999604784,
+   "verdict": null
+  },
+  {
+   "wall": 0.002436527000099886,
+   "verdict": null
+  },
+  {
+   "wall": 0.047811347000333626,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023344940000242786,
+   "verdict": null
+  },
+  {
+   "wall": 0.011157735999859142,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023325600000134727,
+   "verdict": null
+  },
+  {
+   "wall": 0.011107430000265595,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022698070001752058,
+   "verdict": null
+  },
+  {
+   "wall": 0.011076404000050388,
+   "verdict": null
+  },
+  {
+   "wall": 0.00232454900015,
+   "verdict": null
+  },
+  {
+   "wall": 0.049012710000170046,
+   "verdict": null
+  },
+  {
+   "wall": 0.002547904000039125,
+   "verdict": null
+  },
+  {
+   "wall": 0.014119151000159036,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022495759999401344,
+   "verdict": null
+  },
+  {
+   "wall": 0.013702113999897847,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022930909999558935,
+   "verdict": null
+  },
+  {
+   "wall": 0.01385729799994806,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022718000000168104,
+   "verdict": null
+  },
+  {
+   "wall": 0.048377706999872316,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024587399998381443,
+   "verdict": null
+  },
+  {
+   "wall": 0.014646781999999803,
+   "verdict": null
+  },
+  {
+   "wall": 0.002356125999995129,
+   "verdict": null
+  },
+  {
+   "wall": 0.014199370000369527,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022779089999858115,
+   "verdict": null
+  },
+  {
+   "wall": 0.020196992000364844,
+   "verdict": null
+  },
+  {
+   "wall": 0.02860597200015036,
+   "verdict": null
+  },
+  {
+   "wall": 0.013924478000262752,
+   "verdict": null
+  },
+  {
+   "wall": 0.00229736800019964,
+   "verdict": null
+  },
+  {
+   "wall": 0.014226962000066123,
+   "verdict": null
+  },
+  {
+   "wall": 0.002469786000347085,
+   "verdict": null
+  },
+  {
+   "wall": 0.014199751999967702,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024579690002610732,
+   "verdict": null
+  },
+  {
+   "wall": 0.01033265800015215,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023028260002320167,
+   "verdict": null
+  },
+  {
+   "wall": 0.010656313999788836,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024068319999059895,
+   "verdict": null
+  },
+  {
+   "wall": 0.011680640000122366,
+   "verdict": null
+  },
+  {
+   "wall": 0.002516687000024831,
+   "verdict": null
+  },
+  {
+   "wall": 0.010669933999906789,
+   "verdict": null
+  },
+  {
+   "wall": 0.002315265000106592,
+   "verdict": null
+  },
+  {
+   "wall": 0.01028366399987135,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023360559998764074,
+   "verdict": null
+  },
+  {
+   "wall": 0.048946810999950685,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023898969998299435,
+   "verdict": null
+  },
+  {
+   "wall": 0.01065332899997884,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025700369997139205,
+   "verdict": null
+  },
+  {
+   "wall": 0.010189531999913015,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025733419997777673,
+   "verdict": null
+  },
+  {
+   "wall": 0.010284233999755088,
+   "verdict": null
+  },
+  {
+   "wall": 0.002251127999898017,
+   "verdict": null
+  },
+  {
+   "wall": 0.01605325399987123,
+   "verdict": null
+  },
+  {
+   "wall": 0.00234530999978233,
+   "verdict": null
+  },
+  {
+   "wall": 0.04100565300041126,
+   "verdict": null
+  },
+  {
+   "wall": 0.00256950599987249,
+   "verdict": null
+  },
+  {
+   "wall": 0.01529049800001303,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023182800000540738,
+   "verdict": null
+  },
+  {
+   "wall": 0.013169655000183411,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022765570001865854,
+   "verdict": null
+  },
+  {
+   "wall": 0.05259965300001568,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022767370001020026,
+   "verdict": null
+  },
+  {
+   "wall": 0.013014532999932271,
+   "verdict": null
+  },
+  {
+   "wall": 0.002278309999837802,
+   "verdict": null
+  },
+  {
+   "wall": 0.012838468000154535,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022166969997670094,
+   "verdict": null
+  },
+  {
+   "wall": 0.012977066999610543,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022260010000536568,
+   "verdict": null
+  },
+  {
+   "wall": 0.05405995500041172,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023957949997566175,
+   "verdict": null
+  },
+  {
+   "wall": 0.016679883000051632,
+   "verdict": null
+  },
+  {
+   "wall": 0.002460161999806587,
+   "verdict": null
+  },
+  {
+   "wall": 0.01669308300006378,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023793309997017786,
+   "verdict": null
+  },
+  {
+   "wall": 0.017701406000014686,
+   "verdict": null
+  },
+  {
+   "wall": 0.0028530519998639647,
+   "verdict": null
+  },
+  {
+   "wall": 0.014752350999970076,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024669119998179667,
+   "verdict": null
+  },
+  {
+   "wall": 0.01364878399999725,
+   "verdict": null
+  },
+  {
+   "wall": 0.002365719999943394,
+   "verdict": null
+  },
+  {
+   "wall": 0.010142442999949708,
+   "verdict": null
+  },
+  {
+   "wall": 0.002346211999793013,
+   "verdict": null
+  },
+  {
+   "wall": 0.010234881000087626,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022588010001527437,
+   "verdict": null
+  },
+  {
+   "wall": 0.038844718999826,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022839270000076795,
+   "verdict": null
+  },
+  {
+   "wall": 0.010663554000075237,
+   "verdict": null
+  },
+  {
+   "wall": 0.002282795999690279,
+   "verdict": null
+  },
+  {
+   "wall": 0.01193136699976094,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022153650002110226,
+   "verdict": null
+  },
+  {
+   "wall": 0.011965438000061113,
+   "verdict": null
+  },
+  {
+   "wall": 0.0028776080002899107,
+   "verdict": null
+  },
+  {
+   "wall": 0.049154352999721596,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025587099999029306,
+   "verdict": null
+  },
+  {
+   "wall": 0.010146388000066509,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024207729998124705,
+   "verdict": null
+  },
+  {
+   "wall": 0.010075040999709017,
+   "verdict": null
+  },
+  {
+   "wall": 0.002321625000149652,
+   "verdict": null
+  },
+  {
+   "wall": 0.010413698999855114,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023370079998130677,
+   "verdict": null
+  },
+  {
+   "wall": 0.05141620700032945,
+   "verdict": null
+  },
+  {
+   "wall": 0.00229867899997771,
+   "verdict": null
+  },
+  {
+   "wall": 0.012464968000131194,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022903079998286557,
+   "verdict": null
+  },
+  {
+   "wall": 0.013949274999959016,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023205429997688043,
+   "verdict": null
+  },
+  {
+   "wall": 0.014191248000315682,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022366970001712616,
+   "verdict": null
+  },
+  {
+   "wall": 0.013915705000272283,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023465419999411097,
+   "verdict": null
+  },
+  {
+   "wall": 0.014140212000256724,
+   "verdict": null
+  },
+  {
+   "wall": 0.0021593810001832026,
+   "verdict": null
+  },
+  {
+   "wall": 0.04635364899968408,
+   "verdict": null
+  },
+  {
+   "wall": 0.0021047680002084235,
+   "verdict": null
+  },
+  {
+   "wall": 0.013768745000106719,
+   "verdict": null
+  },
+  {
+   "wall": 0.0020957259998795053,
+   "verdict": null
+  },
+  {
+   "wall": 0.013823316000070918,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022003429999131185,
+   "verdict": null
+  },
+  {
+   "wall": 0.012784917999852041,
+   "verdict": null
+  },
+  {
+   "wall": 0.002269545999752154,
+   "verdict": null
+  },
+  {
+   "wall": 0.048599429999740096,
+   "verdict": null
+  },
+  {
+   "wall": 0.002227902999948128,
+   "verdict": null
+  },
+  {
+   "wall": 0.011186518999693362,
+   "verdict": null
+  },
+  {
+   "wall": 0.002280863000123645,
+   "verdict": null
+  },
+  {
+   "wall": 0.012820040000406152,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023064010001689894,
+   "verdict": null
+  },
+  {
+   "wall": 0.011108032000265666,
+   "verdict": null
+  },
+  {
+   "wall": 0.002226671000244096,
+   "verdict": null
+  },
+  {
+   "wall": 0.0459948800003076,
+   "verdict": null
+  },
+  {
+   "wall": 0.002206751999892731,
+   "verdict": null
+  },
+  {
+   "wall": 0.011221311000099377,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022150539998619934,
+   "verdict": null
+  },
+  {
+   "wall": 0.01089253700001791,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022478129999399243,
+   "verdict": null
+  },
+  {
+   "wall": 0.011182812999777525,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024657210001350904,
+   "verdict": null
+  },
+  {
+   "wall": 0.048680451000109315,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023198120002234646,
+   "verdict": null
+  },
+  {
+   "wall": 0.01099576300020999,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022103969999989204,
+   "verdict": null
+  },
+  {
+   "wall": 0.01209080599983281,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023356050000984396,
+   "verdict": null
+  },
+  {
+   "wall": 0.011529744000199571,
+   "verdict": null
+  },
+  {
+   "wall": 0.0021220950002316386,
+   "verdict": null
+  },
+  {
+   "wall": 0.04726413499975024,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023132520000217482,
+   "verdict": null
+  },
+  {
+   "wall": 0.010932186999980331,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022277839998423588,
+   "verdict": null
+  },
+  {
+   "wall": 0.011229813999761973,
+   "verdict": null
+  },
+  {
+   "wall": 0.002227602999937517,
+   "verdict": null
+  },
+  {
+   "wall": 0.011183704999893962,
+   "verdict": null
+  },
+  {
+   "wall": 0.0021977380001771962,
+   "verdict": null
+  },
+  {
+   "wall": 0.01688511100019241,
+   "verdict": null
+  },
+  {
+   "wall": 0.002598260000013397,
+   "verdict": null
+  },
+  {
+   "wall": 0.011698887999955332,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024941729998317896,
+   "verdict": null
+  },
+  {
+   "wall": 0.01156782199996087,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023196619999907853,
+   "verdict": null
+  },
+  {
+   "wall": 0.01105126599986761,
+   "verdict": null
+  },
+  {
+   "wall": 0.002132020000317425,
+   "verdict": null
+  },
+  {
+   "wall": 0.010886798999763414,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022503069999402214,
+   "verdict": null
+  },
+  {
+   "wall": 0.042557572000077926,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022452600001088285,
+   "verdict": null
+  },
+  {
+   "wall": 0.011326860000281158,
+   "verdict": null
+  },
+  {
+   "wall": 0.002248054000119737,
+   "verdict": null
+  },
+  {
+   "wall": 0.011320229999910225,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023266120001608215,
+   "verdict": null
+  },
+  {
+   "wall": 0.01100611799984108,
+   "verdict": null
+  },
+  {
+   "wall": 0.002364868999848113,
+   "verdict": null
+  },
+  {
+   "wall": 0.048975824999615725,
+   "verdict": null
+  },
+  {
+   "wall": 0.002329896999981429,
+   "verdict": null
+  },
+  {
+   "wall": 0.01142069099978471,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022793309999542544,
+   "verdict": null
+  },
+  {
+   "wall": 0.01290040100002443,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023489350001000275,
+   "verdict": null
+  },
+  {
+   "wall": 0.010422532999655232,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022131310001896054,
+   "verdict": null
+  },
+  {
+   "wall": 0.010313809000308538,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023234370000864146,
+   "verdict": null
+  },
+  {
+   "wall": 0.013261734000025172,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022661309999421064,
+   "verdict": null
+  },
+  {
+   "wall": 0.010112896999999066,
+   "verdict": null
+  },
+  {
+   "wall": 0.00225615600038509,
+   "verdict": null
+  },
+  {
+   "wall": 0.010153269000056753,
+   "verdict": null
+  },
+  {
+   "wall": 0.00245816900041973,
+   "verdict": null
+  },
+  {
+   "wall": 0.04881055599980755,
+   "verdict": null
+  },
+  {
+   "wall": 0.002301343999988603,
+   "verdict": null
+  },
+  {
+   "wall": 0.010136643999885564,
+   "verdict": null
+  },
+  {
+   "wall": 0.002224319000106334,
+   "verdict": null
+  },
+  {
+   "wall": 0.010499698000330682,
+   "verdict": null
+  },
+  {
+   "wall": 0.002260402000047179,
+   "verdict": null
+  },
+  {
+   "wall": 0.010139867999896524,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023222359995997977,
+   "verdict": null
+  },
+  {
+   "wall": 0.04979965099983019,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022572580000996822,
+   "verdict": null
+  },
+  {
+   "wall": 0.01020739900013723,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022813430000496737,
+   "verdict": null
+  },
+  {
+   "wall": 0.014092180000261578,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022766870001760253,
+   "verdict": null
+  },
+  {
+   "wall": 0.013045099000009941,
+   "verdict": null
+  },
+  {
+   "wall": 0.002212220000274101,
+   "verdict": null
+  },
+  {
+   "wall": 0.04772534700032338,
+   "verdict": null
+  },
+  {
+   "wall": 0.002313492000212136,
+   "verdict": null
+  },
+  {
+   "wall": 0.014882695999858697,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023000520000096003,
+   "verdict": null
+  },
+  {
+   "wall": 0.013079589999961172,
+   "verdict": null
+  },
+  {
+   "wall": 0.002270677000069554,
+   "verdict": null
+  },
+  {
+   "wall": 0.013231158000053256,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022368170002664556,
+   "verdict": null
+  },
+  {
+   "wall": 0.04448973099988507,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023295969999708177,
+   "verdict": null
+  },
+  {
+   "wall": 0.010250094000184617,
+   "verdict": null
+  },
+  {
+   "wall": 0.00228609099985988,
+   "verdict": null
+  },
+  {
+   "wall": 0.010187610000230052,
+   "verdict": null
+  },
+  {
+   "wall": 0.002451639999890176,
+   "verdict": null
+  },
+  {
+   "wall": 0.01329979000001913,
+   "verdict": null
+  },
+  {
+   "wall": 0.0021888450000915327,
+   "verdict": null
+  },
+  {
+   "wall": 0.04957678600021609,
+   "verdict": null
+  },
+  {
+   "wall": 0.002312930999778473,
+   "verdict": null
+  },
+  {
+   "wall": 0.013315573999989283,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023845489999985148,
+   "verdict": null
+  },
+  {
+   "wall": 0.013142164999862871,
+   "verdict": null
+  },
+  {
+   "wall": 0.002492511000127706,
+   "verdict": null
+  },
+  {
+   "wall": 0.055447968000407855,
+   "verdict": null
+  },
+  {
+   "wall": 0.002351549999730196,
+   "verdict": null
+  },
+  {
+   "wall": 0.013279611000143632,
+   "verdict": null
+  },
+  {
+   "wall": 0.002330647999770008,
+   "verdict": null
+  },
+  {
+   "wall": 0.025395383999693877,
+   "verdict": null
+  },
+  {
+   "wall": 0.0028225060000295343,
+   "verdict": null
+  },
+  {
+   "wall": 0.02427152800009935,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023611940000591858,
+   "verdict": null
+  },
+  {
+   "wall": 0.02644272700035799,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023513590003858553,
+   "verdict": null
+  },
+  {
+   "wall": 0.013731317999827297,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022660509998786438,
+   "verdict": null
+  },
+  {
+   "wall": 0.010932327000318764,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022983500002737856,
+   "verdict": null
+  },
+  {
+   "wall": 0.010925967999810382,
+   "verdict": null
+  },
+  {
+   "wall": 0.002406212000096275,
+   "verdict": null
+  },
+  {
+   "wall": 0.04475932700006524,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024676129996805685,
+   "verdict": null
+  },
+  {
+   "wall": 0.014244477999909577,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024300469999616325,
+   "verdict": null
+  },
+  {
+   "wall": 0.011222052999983134,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023833569998714665,
+   "verdict": null
+  },
+  {
+   "wall": 0.013756806999936089,
+   "verdict": null
+  },
+  {
+   "wall": 0.002439641000364645,
+   "verdict": null
+  },
+  {
+   "wall": 0.013940772999831097,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022494660001939337,
+   "verdict": null
+  },
+  {
+   "wall": 0.013952701000107481,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022879339999235526,
+   "verdict": null
+  },
+  {
+   "wall": 0.05180254700007936,
+   "verdict": null
+  },
+  {
+   "wall": 0.002267673999995168,
+   "verdict": null
+  },
+  {
+   "wall": 0.01146576900009677,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023469829998248315,
+   "verdict": null
+  },
+  {
+   "wall": 0.011599197999657918,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023801320003258297,
+   "verdict": null
+  },
+  {
+   "wall": 0.011171987000125227,
+   "verdict": null
+  },
+  {
+   "wall": 0.00226390799980436,
+   "verdict": null
+  },
+  {
+   "wall": 0.049329435999879934,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023616640000909683,
+   "verdict": null
+  },
+  {
+   "wall": 0.013775914999769157,
+   "verdict": null
+  },
+  {
+   "wall": 0.002335575999950379,
+   "verdict": null
+  },
+  {
+   "wall": 0.013524157000119885,
+   "verdict": null
+  },
+  {
+   "wall": 0.002287192000039795,
+   "verdict": null
+  },
+  {
+   "wall": 0.013733721999869886,
+   "verdict": null
+  },
+  {
+   "wall": 0.002301873999840609,
+   "verdict": null
+  },
+  {
+   "wall": 0.049694283000008,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023624450000170327,
+   "verdict": null
+  },
+  {
+   "wall": 0.017048686999714846,
+   "verdict": null
+  },
+  {
+   "wall": 0.003469386999768176,
+   "verdict": null
+  },
+  {
+   "wall": 0.020964003000244702,
+   "verdict": null
+  },
+  {
+   "wall": 0.002575696000349126,
+   "verdict": null
+  },
+  {
+   "wall": 0.05143100899977071,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024185699999179633,
+   "verdict": null
+  },
+  {
+   "wall": 0.014168785000038042,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022701169996253157,
+   "verdict": null
+  },
+  {
+   "wall": 0.012219920000006823,
+   "verdict": null
+  },
+  {
+   "wall": 0.002246321000257012,
+   "verdict": null
+  },
+  {
+   "wall": 0.0519945450000705,
+   "verdict": null
+  },
+  {
+   "wall": 0.002483477000168932,
+   "verdict": null
+  },
+  {
+   "wall": 0.01396270600025673,
+   "verdict": null
+  },
+  {
+   "wall": 0.002341504000014538,
+   "verdict": null
+  },
+  {
+   "wall": 0.013932619999650342,
+   "verdict": null
+  },
+  {
+   "wall": 0.002300502999787568,
+   "verdict": null
+  },
+  {
+   "wall": 0.014896708000378567,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023863110000093,
+   "verdict": null
+  },
+  {
+   "wall": 0.046973619000254985,
+   "verdict": null
+  },
+  {
+   "wall": 0.0027652909998323594,
+   "verdict": null
+  },
+  {
+   "wall": 0.014190657999733958,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023642689998268906,
+   "verdict": null
+  },
+  {
+   "wall": 0.015392771999813704,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024935220003499126,
+   "verdict": null
+  },
+  {
+   "wall": 0.05036865400006718,
+   "verdict": null
+  },
+  {
+   "wall": 0.002391648999946483,
+   "verdict": null
+  },
+  {
+   "wall": 0.013867683000171382,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023360049999610055,
+   "verdict": null
+  },
+  {
+   "wall": 0.013319860000137851,
+   "verdict": null
+  },
+  {
+   "wall": 0.0021979490002195234,
+   "verdict": null
+  },
+  {
+   "wall": 0.013398279000284674,
+   "verdict": null
+  },
+  {
+   "wall": 0.002350167000258807,
+   "verdict": null
+  },
+  {
+   "wall": 0.04443528999991031,
+   "verdict": null
+  },
+  {
+   "wall": 0.002359341000101267,
+   "verdict": null
+  },
+  {
+   "wall": 0.013004827999793633,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023183899998002744,
+   "verdict": null
+  },
+  {
+   "wall": 0.013013421000323433,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024371479998990253,
+   "verdict": null
+  },
+  {
+   "wall": 0.012206469999910041,
+   "verdict": null
+  },
+  {
+   "wall": 0.00242618099991887,
+   "verdict": null
+  },
+  {
+   "wall": 0.049510286999975506,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025724909996824863,
+   "verdict": null
+  },
+  {
+   "wall": 0.014043246999790426,
+   "verdict": null
+  },
+  {
+   "wall": 0.002314974999990227,
+   "verdict": null
+  },
+  {
+   "wall": 0.013521463999950356,
+   "verdict": null
+  },
+  {
+   "wall": 0.002200332000029448,
+   "verdict": null
+  },
+  {
+   "wall": 0.013291197999933502,
+   "verdict": null
+  },
+  {
+   "wall": 0.002181994999773451,
+   "verdict": null
+  },
+  {
+   "wall": 0.013201763000324718,
+   "verdict": null
+  },
+  {
+   "wall": 0.002314474000286282,
+   "verdict": null
+  },
+  {
+   "wall": 0.03733216899991021,
+   "verdict": null
+  },
+  {
+   "wall": 0.002212990999851172,
+   "verdict": null
+  },
+  {
+   "wall": 0.013643166000292695,
+   "verdict": null
+  },
+  {
+   "wall": 0.002222105000328156,
+   "verdict": null
+  },
+  {
+   "wall": 0.013364538000132598,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022794610003984417,
+   "verdict": null
+  },
+  {
+   "wall": 0.016577971000060643,
+   "verdict": null
+  },
+  {
+   "wall": 0.002165699999750359,
+   "verdict": null
+  },
+  {
+   "wall": 0.04005389399981141,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022636980002062046,
+   "verdict": null
+  },
+  {
+   "wall": 0.010491735999949015,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022329109997372143,
+   "verdict": null
+  },
+  {
+   "wall": 0.013664388000051986,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024537819999750354,
+   "verdict": null
+  },
+  {
+   "wall": 0.010495821999938926,
+   "verdict": null
+  },
+  {
+   "wall": 0.002269224999963626,
+   "verdict": null
+  },
+  {
+   "wall": 0.047907421000218164,
+   "verdict": null
+  },
+  {
+   "wall": 0.002240092000192817,
+   "verdict": null
+  },
+  {
+   "wall": 0.010520048999751452,
+   "verdict": null
+  },
+  {
+   "wall": 0.00234241500038479,
+   "verdict": null
+  },
+  {
+   "wall": 0.010507109000172932,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022822149999228714,
+   "verdict": null
+  },
+  {
+   "wall": 0.013937026999883528,
+   "verdict": null
+  },
+  {
+   "wall": 0.002317267999842443,
+   "verdict": null
+  },
+  {
+   "wall": 0.05026941599999191,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022091760001785588,
+   "verdict": null
+  },
+  {
+   "wall": 0.010427839999920252,
+   "verdict": null
+  },
+  {
+   "wall": 0.002248093999696721,
+   "verdict": null
+  },
+  {
+   "wall": 0.010419477999676019,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022837379997326934,
+   "verdict": null
+  },
+  {
+   "wall": 0.010711095000260684,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023026660001050914,
+   "verdict": null
+  },
+  {
+   "wall": 0.04849728599992886,
+   "verdict": null
+  },
+  {
+   "wall": 0.002297998999893025,
+   "verdict": null
+  },
+  {
+   "wall": 0.010681071000362863,
+   "verdict": null
+  },
+  {
+   "wall": 0.002268925000407762,
+   "verdict": null
+  },
+  {
+   "wall": 0.010403112999938458,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022657800000160933,
+   "verdict": null
+  },
+  {
+   "wall": 0.010503374000109034,
+   "verdict": null
+  },
+  {
+   "wall": 0.002355194000301708,
+   "verdict": null
+  },
+  {
+   "wall": 0.015471850999801973,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023116490001484635,
+   "verdict": null
+  },
+  {
+   "wall": 0.039483849000134796,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024097170003187784,
+   "verdict": null
+  },
+  {
+   "wall": 0.014703066999572911,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023431969998455315,
+   "verdict": null
+  },
+  {
+   "wall": 0.012709604999599833,
+   "verdict": null
+  },
+  {
+   "wall": 0.002268714999900112,
+   "verdict": null
+  },
+  {
+   "wall": 0.05191287200022998,
+   "verdict": null
+  },
+  {
+   "wall": 0.002258810000057565,
+   "verdict": null
+  },
+  {
+   "wall": 0.012708813000244845,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024014340001485834,
+   "verdict": null
+  },
+  {
+   "wall": 0.0127993900000547,
+   "verdict": null
+  },
+  {
+   "wall": 0.00235537500020655,
+   "verdict": null
+  },
+  {
+   "wall": 0.0127263800000037,
+   "verdict": null
+  },
+  {
+   "wall": 0.002438120000078925,
+   "verdict": null
+  },
+  {
+   "wall": 0.05190805500023998,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022793110001657624,
+   "verdict": null
+  },
+  {
+   "wall": 0.012721462999707,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023376280000775296,
+   "verdict": null
+  },
+  {
+   "wall": 0.012782063000031485,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024288350000460923,
+   "verdict": null
+  },
+  {
+   "wall": 0.01293217900001764,
+   "verdict": null
+  },
+  {
+   "wall": 0.002436646999740333,
+   "verdict": null
+  },
+  {
+   "wall": 0.012212479000027088,
+   "verdict": null
+  },
+  {
+   "wall": 0.002129656000306568,
+   "verdict": null
+  },
+  {
+   "wall": 0.010935472000255686,
+   "verdict": null
+  },
+  {
+   "wall": 0.002099842000006902,
+   "verdict": null
+  },
+  {
+   "wall": 0.011177886000041326,
+   "verdict": null
+  },
+  {
+   "wall": 0.002261313999952108,
+   "verdict": null
+  },
+  {
+   "wall": 0.010999819000062416,
+   "verdict": null
+  },
+  {
+   "wall": 0.002314693999778683,
+   "verdict": null
+  },
+  {
+   "wall": 0.04474715800006379,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023982090001481993,
+   "verdict": null
+  },
+  {
+   "wall": 0.016424169999936566,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022594909996769275,
+   "verdict": null
+  },
+  {
+   "wall": 0.015603888999976334,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024520910001228913,
+   "verdict": null
+  },
+  {
+   "wall": 0.015379481999843847,
+   "verdict": null
+  },
+  {
+   "wall": 0.002250587999697018,
+   "verdict": null
+  },
+  {
+   "wall": 0.039702706999833026,
+   "verdict": null
+  },
+  {
+   "wall": 0.002497307999874465,
+   "verdict": null
+  },
+  {
+   "wall": 0.017235918000096717,
+   "verdict": null
+  },
+  {
+   "wall": 0.002220201999989513,
+   "verdict": null
+  },
+  {
+   "wall": 0.015657388999898103,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022721800000908843,
+   "verdict": null
+  },
+  {
+   "wall": 0.013800071000332537,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022748040000806213,
+   "verdict": null
+  },
+  {
+   "wall": 0.03309829499994521,
+   "verdict": null
+  },
+  {
+   "wall": 0.002320242000223516,
+   "verdict": null
+  },
+  {
+   "wall": 0.014637468999808334,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025061510000341514,
+   "verdict": null
+  },
+  {
+   "wall": 0.014437437999731628,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023482850001528277,
+   "verdict": null
+  },
+  {
+   "wall": 0.0551292300001478,
+   "verdict": null
+  },
+  {
+   "wall": 0.002317267999842443,
+   "verdict": null
+  },
+  {
+   "wall": 0.013906720999784739,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024184700000660087,
+   "verdict": null
+  },
+  {
+   "wall": 0.01381296099998508,
+   "verdict": null
+  },
+  {
+   "wall": 0.00220211499981815,
+   "verdict": null
+  },
+  {
+   "wall": 0.01484829399987575,
+   "verdict": null
+  },
+  {
+   "wall": 0.002359421999699407,
+   "verdict": null
+  },
+  {
+   "wall": 0.04864075200021034,
+   "verdict": null
+  },
+  {
+   "wall": 0.002514874999633321,
+   "verdict": null
+  },
+  {
+   "wall": 0.013885599999866827,
+   "verdict": null
+  },
+  {
+   "wall": 0.002239510999970662,
+   "verdict": null
+  },
+  {
+   "wall": 0.01386663099992802,
+   "verdict": null
+  },
+  {
+   "wall": 0.002209787000083452,
+   "verdict": null
+  },
+  {
+   "wall": 0.019798643999820342,
+   "verdict": null
+  },
+  {
+   "wall": 0.02767190099984873,
+   "verdict": null
+  },
+  {
+   "wall": 0.013918549000209168,
+   "verdict": null
+  },
+  {
+   "wall": 0.002522334999866871,
+   "verdict": null
+  },
+  {
+   "wall": 0.013803557000301225,
+   "verdict": null
+  },
+  {
+   "wall": 0.002216556000348646,
+   "verdict": null
+  },
+  {
+   "wall": 0.013740803000018786,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023493560001952574,
+   "verdict": null
+  },
+  {
+   "wall": 0.05207213099993169,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024961959998108796,
+   "verdict": null
+  },
+  {
+   "wall": 0.01283296999963568,
+   "verdict": null
+  },
+  {
+   "wall": 0.002345419999983278,
+   "verdict": null
+  },
+  {
+   "wall": 0.012250677000338328,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022572480002054363,
+   "verdict": null
+  },
+  {
+   "wall": 0.011085717000241857,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023101169999790727,
+   "verdict": null
+  },
+  {
+   "wall": 0.043836011000166764,
+   "verdict": null
+  },
+  {
+   "wall": 0.0021442679999381653,
+   "verdict": null
+  },
+  {
+   "wall": 0.011077755999849614,
+   "verdict": null
+  },
+  {
+   "wall": 0.002485909999904834,
+   "verdict": null
+  },
+  {
+   "wall": 0.011334370999975363,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022327210003822984,
+   "verdict": null
+  },
+  {
+   "wall": 0.011599939999996423,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022212639996723738,
+   "verdict": null
+  },
+  {
+   "wall": 0.05064357699984612,
+   "verdict": null
+  },
+  {
+   "wall": 0.002520012000331917,
+   "verdict": null
+  },
+  {
+   "wall": 0.013042304000009608,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025304179998784093,
+   "verdict": null
+  },
+  {
+   "wall": 0.013030907000029401,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022209439998732705,
+   "verdict": null
+  },
+  {
+   "wall": 0.011524226000346971,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022078130000409146,
+   "verdict": null
+  },
+  {
+   "wall": 0.04895181900019452,
+   "verdict": null
+  },
+  {
+   "wall": 0.002472620999924402,
+   "verdict": null
+  },
+  {
+   "wall": 0.010193458999765426,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022443890002250555,
+   "verdict": null
+  },
+  {
+   "wall": 0.009998957000334485,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022344829999383364,
+   "verdict": null
+  },
+  {
+   "wall": 0.01029688399967199,
+   "verdict": null
+  },
+  {
+   "wall": 0.002243007000288344,
+   "verdict": null
+  },
+  {
+   "wall": 0.011122772999897279,
+   "verdict": null
+  },
+  {
+   "wall": 0.002330306999738241,
+   "verdict": null
+  },
+  {
+   "wall": 0.046822582999993756,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022439379999923403,
+   "verdict": null
+  },
+  {
+   "wall": 0.013020352000239654,
+   "verdict": null
+  },
+  {
+   "wall": 0.002445359999910579,
+   "verdict": null
+  },
+  {
+   "wall": 0.013129985999967175,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022288550003395358,
+   "verdict": null
+  },
+  {
+   "wall": 0.05373902299970723,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025434270000914694,
+   "verdict": null
+  },
+  {
+   "wall": 0.013288504000229295,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025093260001085582,
+   "verdict": null
+  },
+  {
+   "wall": 0.013276245000270137,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022016449997863674,
+   "verdict": null
+  },
+  {
+   "wall": 0.013031748999765114,
+   "verdict": null
+  },
+  {
+   "wall": 0.002394623999862233,
+   "verdict": null
+  },
+  {
+   "wall": 0.0469497340000089,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023121100002754247,
+   "verdict": null
+  },
+  {
+   "wall": 0.010258215999783715,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024195910000344156,
+   "verdict": null
+  },
+  {
+   "wall": 0.012010364999696321,
+   "verdict": null
+  },
+  {
+   "wall": 0.0021791409999423195,
+   "verdict": null
+  },
+  {
+   "wall": 0.010155080999993515,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024245489998975245,
+   "verdict": null
+  },
+  {
+   "wall": 0.015834144000109518,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023019440000098257,
+   "verdict": null
+  },
+  {
+   "wall": 0.03853187999993679,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022880139999870153,
+   "verdict": null
+  },
+  {
+   "wall": 0.012563896000301611,
+   "verdict": null
+  },
+  {
+   "wall": 0.005309929000304692,
+   "verdict": null
+  },
+  {
+   "wall": 0.014988234999691485,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022886350002409017,
+   "verdict": null
+  },
+  {
+   "wall": 0.0524737539999478,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023963359999470413,
+   "verdict": null
+  },
+  {
+   "wall": 0.01044868199960547,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023597319996042643,
+   "verdict": null
+  },
+  {
+   "wall": 0.010424895999676664,
+   "verdict": null
+  },
+  {
+   "wall": 0.002261865000036778,
+   "verdict": null
+  },
+  {
+   "wall": 0.010145848000320257,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022203019998414675,
+   "verdict": null
+  },
+  {
+   "wall": 0.05291185200030668,
+   "verdict": null
+  },
+  {
+   "wall": 0.002421374000277865,
+   "verdict": null
+  },
+  {
+   "wall": 0.013365869999688584,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024097969999274937,
+   "verdict": null
+  },
+  {
+   "wall": 0.013062976000128401,
+   "verdict": null
+  },
+  {
+   "wall": 0.002308834999894316,
+   "verdict": null
+  },
+  {
+   "wall": 0.01291544299965608,
+   "verdict": null
+  },
+  {
+   "wall": 0.002332170000045153,
+   "verdict": null
+  },
+  {
+   "wall": 0.048599831000046834,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023284950002562255,
+   "verdict": null
+  },
+  {
+   "wall": 0.013072790000023815,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023519900000792404,
+   "verdict": null
+  },
+  {
+   "wall": 0.012776455000221176,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023925810000946512,
+   "verdict": null
+  },
+  {
+   "wall": 0.01412208500005363,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025807840002016746,
+   "verdict": null
+  },
+  {
+   "wall": 0.01399247999961517,
+   "verdict": null
+  },
+  {
+   "wall": 0.002348455000173999,
+   "verdict": null
+  },
+  {
+   "wall": 0.014436887000101706,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022584899998037145,
+   "verdict": null
+  },
+  {
+   "wall": 0.013879700999950728,
+   "verdict": null
+  },
+  {
+   "wall": 0.002278208999996423,
+   "verdict": null
+  },
+  {
+   "wall": 0.014021263999893563,
+   "verdict": null
+  },
+  {
+   "wall": 0.002341074000014487,
+   "verdict": null
+  },
+  {
+   "wall": 0.01616774500007523,
+   "verdict": null
+  },
+  {
+   "wall": 0.002354843999910372,
+   "verdict": null
+  },
+  {
+   "wall": 0.04419336699993437,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023806129997865355,
+   "verdict": null
+  },
+  {
+   "wall": 0.01370803400004661,
+   "verdict": null
+  },
+  {
+   "wall": 0.00227450400007001,
+   "verdict": null
+  },
+  {
+   "wall": 0.01087225799983571,
+   "verdict": null
+  },
+  {
+   "wall": 0.002327101999981096,
+   "verdict": null
+  },
+  {
+   "wall": 0.011633599999640865,
+   "verdict": null
+  },
+  {
+   "wall": 0.00258664199964187,
+   "verdict": null
+  },
+  {
+   "wall": 0.046867309999925055,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022950940001464915,
+   "verdict": null
+  },
+  {
+   "wall": 0.01107749499988131,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022493060000670084,
+   "verdict": null
+  },
+  {
+   "wall": 0.010898386000008031,
+   "verdict": null
+  },
+  {
+   "wall": 0.002178340000227763,
+   "verdict": null
+  },
+  {
+   "wall": 0.010941621000256418,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022490850001304352,
+   "verdict": null
+  },
+  {
+   "wall": 0.04649809600005028,
+   "verdict": null
+  },
+  {
+   "wall": 0.00232493900011832,
+   "verdict": null
+  },
+  {
+   "wall": 0.011721923000095558,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022329910002554243,
+   "verdict": null
+  },
+  {
+   "wall": 0.010953228999824205,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022420850000344217,
+   "verdict": null
+  },
+  {
+   "wall": 0.011873629999627155,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022985190003055322,
+   "verdict": null
+  },
+  {
+   "wall": 0.04990684099993814,
+   "verdict": null
+  },
+  {
+   "wall": 0.002383728000040719,
+   "verdict": null
+  },
+  {
+   "wall": 0.014345219999995606,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023746030001348117,
+   "verdict": null
+  },
+  {
+   "wall": 0.011256583999966097,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022447690002991294,
+   "verdict": null
+  },
+  {
+   "wall": 0.011192238000148791,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022921900003893825,
+   "verdict": null
+  },
+  {
+   "wall": 0.0498936720000529,
+   "verdict": null
+  },
+  {
+   "wall": 0.0029551349998655496,
+   "verdict": null
+  },
+  {
+   "wall": 0.011468892999801028,
+   "verdict": null
+  },
+  {
+   "wall": 0.0021683949998987373,
+   "verdict": null
+  },
+  {
+   "wall": 0.010827300000073592,
+   "verdict": null
+  },
+  {
+   "wall": 0.002175544999772683,
+   "verdict": null
+  },
+  {
+   "wall": 0.011024866000298061,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022321599999486352,
+   "verdict": null
+  },
+  {
+   "wall": 0.047828131999722245,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023347040000771813,
+   "verdict": null
+  },
+  {
+   "wall": 0.010898676999659074,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022225160000743927,
+   "verdict": null
+  },
+  {
+   "wall": 0.010936503999801062,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023366059999716526,
+   "verdict": null
+  },
+  {
+   "wall": 0.010996473999966838,
+   "verdict": null
+  },
+  {
+   "wall": 0.002303066999957082,
+   "verdict": null
+  },
+  {
+   "wall": 0.05186972799992873,
+   "verdict": null
+  },
+  {
+   "wall": 0.002304298999661114,
+   "verdict": null
+  },
+  {
+   "wall": 0.011019177999969543,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023792910001247947,
+   "verdict": null
+  },
+  {
+   "wall": 0.011099749000095471,
+   "verdict": null
+  },
+  {
+   "wall": 0.002257518000078562,
+   "verdict": null
+  },
+  {
+   "wall": 0.011031005999939225,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022977280000304745,
+   "verdict": null
+  },
+  {
+   "wall": 0.017056158000286814,
+   "verdict": null
+  },
+  {
+   "wall": 0.028550869999889983,
+   "verdict": null
+  },
+  {
+   "wall": 0.011057324999910634,
+   "verdict": null
+  },
+  {
+   "wall": 0.0026023460000033083,
+   "verdict": null
+  },
+  {
+   "wall": 0.01312293499995576,
+   "verdict": null
+  },
+  {
+   "wall": 0.002248203999897669,
+   "verdict": null
+  },
+  {
+   "wall": 0.01158351499998389,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023326209998231207,
+   "verdict": null
+  },
+  {
+   "wall": 0.010171696000270458,
+   "verdict": null
+  },
+  {
+   "wall": 0.002259842000057688,
+   "verdict": null
+  },
+  {
+   "wall": 0.02974540299965156,
+   "verdict": null
+  },
+  {
+   "wall": 0.0021502469999177265,
+   "verdict": null
+  },
+  {
+   "wall": 0.012979569999970408,
+   "verdict": null
+  },
+  {
+   "wall": 0.002291358999627846,
+   "verdict": null
+  },
+  {
+   "wall": 0.012964588000158983,
+   "verdict": null
+  },
+  {
+   "wall": 0.002285299000050145,
+   "verdict": null
+  },
+  {
+   "wall": 0.01831121199984409,
+   "verdict": null
+  },
+  {
+   "wall": 0.03481787499958955,
+   "verdict": null
+  },
+  {
+   "wall": 0.010698787000364973,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022985790001257556,
+   "verdict": null
+  },
+  {
+   "wall": 0.010236123000140651,
+   "verdict": null
+  },
+  {
+   "wall": 0.002283626999997068,
+   "verdict": null
+  },
+  {
+   "wall": 0.010153148999961559,
+   "verdict": null
+  },
+  {
+   "wall": 0.002253583000310755,
+   "verdict": null
+  },
+  {
+   "wall": 0.01291808799987848,
+   "verdict": null
+  },
+  {
+   "wall": 0.002496346000043559,
+   "verdict": null
+  },
+  {
+   "wall": 0.04962690199999997,
+   "verdict": null
+  },
+  {
+   "wall": 0.002308374000222102,
+   "verdict": null
+  },
+  {
+   "wall": 0.0186328049999247,
+   "verdict": null
+  },
+  {
+   "wall": 0.002444489000026806,
+   "verdict": null
+  },
+  {
+   "wall": 0.01870344999997542,
+   "verdict": null
+  },
+  {
+   "wall": 0.04183514800024568,
+   "verdict": null
+  },
+  {
+   "wall": 0.01679947299999185,
+   "verdict": null
+  },
+  {
+   "wall": 0.002362535999964166,
+   "verdict": null
+  },
+  {
+   "wall": 0.01572459999988496,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024062620000222523,
+   "verdict": null
+  },
+  {
+   "wall": 0.012824526999793306,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022279840000010154,
+   "verdict": null
+  },
+  {
+   "wall": 0.04327541900011056,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023129219998736517,
+   "verdict": null
+  },
+  {
+   "wall": 0.013321642999926553,
+   "verdict": null
+  },
+  {
+   "wall": 0.00227460299993254,
+   "verdict": null
+  },
+  {
+   "wall": 0.00999046399965664,
+   "verdict": null
+  },
+  {
+   "wall": 0.0021862309999960416,
+   "verdict": null
+  },
+  {
+   "wall": 0.010029383000073722,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023169279998001002,
+   "verdict": null
+  },
+  {
+   "wall": 0.04880918399976508,
+   "verdict": null
+  },
+  {
+   "wall": 0.002521665000131179,
+   "verdict": null
+  },
+  {
+   "wall": 0.010695561999909842,
+   "verdict": null
+  },
+  {
+   "wall": 0.002306071000020893,
+   "verdict": null
+  },
+  {
+   "wall": 0.01282427700016342,
+   "verdict": null
+  },
+  {
+   "wall": 0.002233061999959318,
+   "verdict": null
+  },
+  {
+   "wall": 0.012972258999980113,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023894259998087364,
+   "verdict": null
+  },
+  {
+   "wall": 0.047113940000144794,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023089349997462705,
+   "verdict": null
+  },
+  {
+   "wall": 0.010167329000069003,
+   "verdict": null
+  },
+  {
+   "wall": 0.002320132000022568,
+   "verdict": null
+  },
+  {
+   "wall": 0.010200017999977717,
+   "verdict": null
+  },
+  {
+   "wall": 0.002265791000354511,
+   "verdict": null
+  },
+  {
+   "wall": 0.010126227999990078,
+   "verdict": null
+  },
+  {
+   "wall": 0.002315394999641285,
+   "verdict": null
+  },
+  {
+   "wall": 0.05108281600041664,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023581890000059502,
+   "verdict": null
+  },
+  {
+   "wall": 0.013201172999742994,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023150539996095176,
+   "verdict": null
+  },
+  {
+   "wall": 0.012834162000217475,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022852800002510776,
+   "verdict": null
+  },
+  {
+   "wall": 0.012909365000268735,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023878239999248763,
+   "verdict": null
+  },
+  {
+   "wall": 0.049986682000053406,
+   "verdict": null
+  },
+  {
+   "wall": 0.002231359000234079,
+   "verdict": null
+  },
+  {
+   "wall": 0.012317375999828073,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023814739997760626,
+   "verdict": null
+  },
+  {
+   "wall": 0.010927681000339362,
+   "verdict": null
+  },
+  {
+   "wall": 0.002249145999940083,
+   "verdict": null
+  },
+  {
+   "wall": 0.01262556899973788,
+   "verdict": null
+  },
+  {
+   "wall": 0.0026013450001300953,
+   "verdict": null
+  },
+  {
+   "wall": 0.01151741600006062,
+   "verdict": null
+  },
+  {
+   "wall": 0.002245018999929016,
+   "verdict": null
+  },
+  {
+   "wall": 0.019674146999932418,
+   "verdict": null
+  },
+  {
+   "wall": 0.002246161000130087,
+   "verdict": null
+  },
+  {
+   "wall": 0.011050314999920374,
+   "verdict": null
+  },
+  {
+   "wall": 0.002323746999991272,
+   "verdict": null
+  },
+  {
+   "wall": 0.012356694999652973,
+   "verdict": null
+  },
+  {
+   "wall": 0.00225392299989835,
+   "verdict": null
+  },
+  {
+   "wall": 0.013728334000006726,
+   "verdict": null
+  },
+  {
+   "wall": 0.002234724000118149,
+   "verdict": null
+  },
+  {
+   "wall": 0.04948445799982437,
+   "verdict": null
+  },
+  {
+   "wall": 0.002289116000156355,
+   "verdict": null
+  },
+  {
+   "wall": 0.01369909999993979,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022238470000957022,
+   "verdict": null
+  },
+  {
+   "wall": 0.014077627999995457,
+   "verdict": null
+  },
+  {
+   "wall": 0.002125570999851334,
+   "verdict": null
+  },
+  {
+   "wall": 0.05462841799999296,
+   "verdict": null
+  },
+  {
+   "wall": 0.002263056999709079,
+   "verdict": null
+  },
+  {
+   "wall": 0.01427489500019874,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022944930001358443,
+   "verdict": null
+  },
+  {
+   "wall": 0.01362011099990923,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022735219999958645,
+   "verdict": null
+  },
+  {
+   "wall": 0.01375686700021106,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022147640002003754,
+   "verdict": null
+  },
+  {
+   "wall": 0.047864546999790036,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022927009999875736,
+   "verdict": null
+  },
+  {
+   "wall": 0.013930727999650117,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023047999998198065,
+   "verdict": null
+  },
+  {
+   "wall": 0.013841983999554941,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024783090002529207,
+   "verdict": null
+  },
+  {
+   "wall": 0.013823577000039222,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022017950000190467,
+   "verdict": null
+  },
+  {
+   "wall": 0.04453751300025033,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022507379999296973,
+   "verdict": null
+  },
+  {
+   "wall": 0.013939411000137625,
+   "verdict": null
+  },
+  {
+   "wall": 0.002351959999941755,
+   "verdict": null
+  },
+  {
+   "wall": 0.01367975099992691,
+   "verdict": null
+  },
+  {
+   "wall": 0.002192671000102564,
+   "verdict": null
+  },
+  {
+   "wall": 0.05328950900002383,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022482150002360868,
+   "verdict": null
+  },
+  {
+   "wall": 0.010974159999932454,
+   "verdict": null
+  },
+  {
+   "wall": 0.002331108000362292,
+   "verdict": null
+  },
+  {
+   "wall": 0.011411065999709535,
+   "verdict": null
+  },
+  {
+   "wall": 0.00234178399978191,
+   "verdict": null
+  },
+  {
+   "wall": 0.011191446999873733,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022824059997219592,
+   "verdict": null
+  },
+  {
+   "wall": 0.05004357699999673,
+   "verdict": null
+  },
+  {
+   "wall": 0.002313322000190965,
+   "verdict": null
+  },
+  {
+   "wall": 0.014014392999797565,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023439279998456186,
+   "verdict": null
+  },
+  {
+   "wall": 0.013922965999881853,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023625150001862494,
+   "verdict": null
+  },
+  {
+   "wall": 0.013769205000244256,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022356549998221453,
+   "verdict": null
+  },
+  {
+   "wall": 0.048882833999869035,
+   "verdict": null
+  },
+  {
+   "wall": 0.0021822749999955704,
+   "verdict": null
+  },
+  {
+   "wall": 0.013894093000089924,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022730820001015672,
+   "verdict": null
+  },
+  {
+   "wall": 0.014028304000021308,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022394719999283552,
+   "verdict": null
+  },
+  {
+   "wall": 0.02058459399995627,
+   "verdict": null
+  },
+  {
+   "wall": 0.02854748500021742,
+   "verdict": null
+  },
+  {
+   "wall": 0.014043297000171151,
+   "verdict": null
+  },
+  {
+   "wall": 0.002190368000356102,
+   "verdict": null
+  },
+  {
+   "wall": 0.013944658000127674,
+   "verdict": null
+  },
+  {
+   "wall": 0.002270838000185904,
+   "verdict": null
+  },
+  {
+   "wall": 0.020132955999997648,
+   "verdict": null
+  },
+  {
+   "wall": 0.0027644289998534077,
+   "verdict": null
+  },
+  {
+   "wall": 0.018439374000081443,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023765569999341096,
+   "verdict": null
+  },
+  {
+   "wall": 0.03263482900001691,
+   "verdict": null
+  },
+  {
+   "wall": 0.002203516999998101,
+   "verdict": null
+  },
+  {
+   "wall": 0.01448132399991664,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023300169996218756,
+   "verdict": null
+  },
+  {
+   "wall": 0.010948912000003475,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022596310000153608,
+   "verdict": null
+  },
+  {
+   "wall": 0.013613811999675818,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022289260000434297,
+   "verdict": null
+  },
+  {
+   "wall": 0.04666704999999638,
+   "verdict": null
+  },
+  {
+   "wall": 0.00228914600029384,
+   "verdict": null
+  },
+  {
+   "wall": 0.013849356000264379,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022830970001450623,
+   "verdict": null
+  },
+  {
+   "wall": 0.01370584999995117,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023517599997830985,
+   "verdict": null
+  },
+  {
+   "wall": 0.013768304000222997,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022059010002521973,
+   "verdict": null
+  },
+  {
+   "wall": 0.046805057000256056,
+   "verdict": null
+  },
+  {
+   "wall": 0.002466802000071766,
+   "verdict": null
+  },
+  {
+   "wall": 0.010999808000178746,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023208030002024316,
+   "verdict": null
+  },
+  {
+   "wall": 0.011488661999919714,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022829859999546898,
+   "verdict": null
+  },
+  {
+   "wall": 0.012957867999830341,
+   "verdict": null
+  },
+  {
+   "wall": 0.002384748999702424,
+   "verdict": null
+  },
+  {
+   "wall": 0.04753406999998333,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022243580001486407,
+   "verdict": null
+  },
+  {
+   "wall": 0.010981892000017979,
+   "verdict": null
+  },
+  {
+   "wall": 0.00224677200003498,
+   "verdict": null
+  },
+  {
+   "wall": 0.010883353999815881,
+   "verdict": null
+  },
+  {
+   "wall": 0.002312871000412997,
+   "verdict": null
+  },
+  {
+   "wall": 0.010985126999912609,
+   "verdict": null
+  },
+  {
+   "wall": 0.0021907079999436974,
+   "verdict": null
+  },
+  {
+   "wall": 0.046345877000021574,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023031669998090365,
+   "verdict": null
+  },
+  {
+   "wall": 0.011427801000081672,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022905380001247977,
+   "verdict": null
+  },
+  {
+   "wall": 0.012769073999606917,
+   "verdict": null
+  },
+  {
+   "wall": 0.002310897999905137,
+   "verdict": null
+  },
+  {
+   "wall": 0.013007853000090108,
+   "verdict": null
+  },
+  {
+   "wall": 0.002155655000024126,
+   "verdict": null
+  },
+  {
+   "wall": 0.04749941799991575,
+   "verdict": null
+  },
+  {
+   "wall": 0.002248684999813122,
+   "verdict": null
+  },
+  {
+   "wall": 0.01321589499957554,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022930420000193408,
+   "verdict": null
+  },
+  {
+   "wall": 0.013406189999841445,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023718789998383727,
+   "verdict": null
+  },
+  {
+   "wall": 0.012936045000060403,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022667419998469995,
+   "verdict": null
+  },
+  {
+   "wall": 0.04798235299995213,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022088149999035522,
+   "verdict": null
+  },
+  {
+   "wall": 0.010044645000107266,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023096260001693736,
+   "verdict": null
+  },
+  {
+   "wall": 0.010284415000114677,
+   "verdict": null
+  },
+  {
+   "wall": 0.002321473999927548,
+   "verdict": null
+  },
+  {
+   "wall": 0.010060209000130271,
+   "verdict": null
+  },
+  {
+   "wall": 0.002208274000167876,
+   "verdict": null
+  },
+  {
+   "wall": 0.04979323099996691,
+   "verdict": null
+  },
+  {
+   "wall": 0.002295203999892692,
+   "verdict": null
+  },
+  {
+   "wall": 0.014201674000105413,
+   "verdict": null
+  },
+  {
+   "wall": 0.00237784900036786,
+   "verdict": null
+  },
+  {
+   "wall": 0.013029965999976412,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023320000000239816,
+   "verdict": null
+  },
+  {
+   "wall": 0.012881182999990415,
+   "verdict": null
+  },
+  {
+   "wall": 0.002197166999849287,
+   "verdict": null
+  },
+  {
+   "wall": 0.04835161699975288,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022634580000158167,
+   "verdict": null
+  },
+  {
+   "wall": 0.014207563000127266,
+   "verdict": null
+  },
+  {
+   "wall": 0.002361193000069761,
+   "verdict": null
+  },
+  {
+   "wall": 0.015253333000146085,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023194109999167267,
+   "verdict": null
+  },
+  {
+   "wall": 0.014087774000017816,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022928109997337742,
+   "verdict": null
+  },
+  {
+   "wall": 0.031477292999625206,
+   "verdict": null
+  },
+  {
+   "wall": 0.002260222000131762,
+   "verdict": null
+  },
+  {
+   "wall": 0.013698419000320428,
+   "verdict": null
+  },
+  {
+   "wall": 0.002327763999801391,
+   "verdict": null
+  },
+  {
+   "wall": 0.0162404340003377,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023275839998859738,
+   "verdict": null
+  },
+  {
+   "wall": 0.05146983699978591,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022402629997486656,
+   "verdict": null
+  },
+  {
+   "wall": 0.013853862999894773,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022379990000445105,
+   "verdict": null
+  },
+  {
+   "wall": 0.01376115299990488,
+   "verdict": null
+  },
+  {
+   "wall": 0.002258979999623989,
+   "verdict": null
+  },
+  {
+   "wall": 0.013752900999861595,
+   "verdict": null
+  },
+  {
+   "wall": 0.002308204999735608,
+   "verdict": null
+  },
+  {
+   "wall": 0.0486069309999948,
+   "verdict": null
+  },
+  {
+   "wall": 0.002258829999846057,
+   "verdict": null
+  },
+  {
+   "wall": 0.015305129999887868,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024201019996326067,
+   "verdict": null
+  },
+  {
+   "wall": 0.012229424999986804,
+   "verdict": null
+  },
+  {
+   "wall": 0.0021965270002510806,
+   "verdict": null
+  },
+  {
+   "wall": 0.010952388000077917,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022765769999750773,
+   "verdict": null
+  },
+  {
+   "wall": 0.04410735700002988,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022118900001260045,
+   "verdict": null
+  },
+  {
+   "wall": 0.011298646999875928,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022358050000548246,
+   "verdict": null
+  },
+  {
+   "wall": 0.01083282900026461,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022420649997911823,
+   "verdict": null
+  },
+  {
+   "wall": 0.010873359000015625,
+   "verdict": null
+  },
+  {
+   "wall": 0.002297849000115093,
+   "verdict": null
+  },
+  {
+   "wall": 0.051326432999758254,
+   "verdict": null
+  },
+  {
+   "wall": 0.002184027999646787,
+   "verdict": null
+  },
+  {
+   "wall": 0.010854420999748982,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022363660000337404,
+   "verdict": null
+  },
+  {
+   "wall": 0.011447059999682097,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022887449999871023,
+   "verdict": null
+  },
+  {
+   "wall": 0.010855151999749069,
+   "verdict": null
+  },
+  {
+   "wall": 0.00225767799975074,
+   "verdict": null
+  },
+  {
+   "wall": 0.04835410099985893,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022353049998855568,
+   "verdict": null
+  },
+  {
+   "wall": 0.010964756000248599,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022909790000085195,
+   "verdict": null
+  },
+  {
+   "wall": 0.011322233000100823,
+   "verdict": null
+  },
+  {
+   "wall": 0.002317147999747249,
+   "verdict": null
+  },
+  {
+   "wall": 0.015642567000213603,
+   "verdict": null
+  },
+  {
+   "wall": 0.002231558999937988,
+   "verdict": null
+  },
+  {
+   "wall": 0.04652338400001099,
+   "verdict": null
+  },
+  {
+   "wall": 0.002170658000068215,
+   "verdict": null
+  },
+  {
+   "wall": 0.013838329000009253,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023318899998230336,
+   "verdict": null
+  },
+  {
+   "wall": 0.01376883499960968,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022991400001046713,
+   "verdict": null
+  },
+  {
+   "wall": 0.012830907000079605,
+   "verdict": null
+  },
+  {
+   "wall": 0.002265869999973802,
+   "verdict": null
+  },
+  {
+   "wall": 0.04760995499964338,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022531119998348004,
+   "verdict": null
+  },
+  {
+   "wall": 0.012571759000366,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024309279997396516,
+   "verdict": null
+  },
+  {
+   "wall": 0.010892526999668917,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023215839996737486,
+   "verdict": null
+  },
+  {
+   "wall": 0.010975773000154732,
+   "verdict": null
+  },
+  {
+   "wall": 0.002243106000150874,
+   "verdict": null
+  },
+  {
+   "wall": 0.04967692700029147,
+   "verdict": null
+  },
+  {
+   "wall": 0.0021627559999615187,
+   "verdict": null
+  },
+  {
+   "wall": 0.010076272999867797,
+   "verdict": null
+  },
+  {
+   "wall": 0.002247512999929313,
+   "verdict": null
+  },
+  {
+   "wall": 0.010054389999822888,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023385989998132573,
+   "verdict": null
+  },
+  {
+   "wall": 0.010138687000107893,
+   "verdict": null
+  },
+  {
+   "wall": 0.002257088000078511,
+   "verdict": null
+  },
+  {
+   "wall": 0.0101833940002507,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022088350001467916,
+   "verdict": null
+  },
+  {
+   "wall": 0.03984057400020902,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022203630001058627,
+   "verdict": null
+  },
+  {
+   "wall": 0.010149672999887116,
+   "verdict": null
+  },
+  {
+   "wall": 0.002284678000251006,
+   "verdict": null
+  },
+  {
+   "wall": 0.010068570999919757,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022293550000540563,
+   "verdict": null
+  },
+  {
+   "wall": 0.010001150000334746,
+   "verdict": null
+  },
+  {
+   "wall": 0.00217036799995185,
+   "verdict": null
+  },
+  {
+   "wall": 0.05428902799985735,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022265719999268185,
+   "verdict": null
+  },
+  {
+   "wall": 0.010047498999938398,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022354050001922587,
+   "verdict": null
+  },
+  {
+   "wall": 0.01277495300018927,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022717290003129165,
+   "verdict": null
+  },
+  {
+   "wall": 0.009974290000172914,
+   "verdict": null
+  },
+  {
+   "wall": 0.002240583000002516,
+   "verdict": null
+  },
+  {
+   "wall": 0.04675581299989062,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022935520000828546,
+   "verdict": null
+  },
+  {
+   "wall": 0.013781603999632352,
+   "verdict": null
+  },
+  {
+   "wall": 0.002378179000061209,
+   "verdict": null
+  },
+  {
+   "wall": 0.014462504999755765,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024657809999553137,
+   "verdict": null
+  },
+  {
+   "wall": 0.01307827799973893,
+   "verdict": null
+  },
+  {
+   "wall": 0.00232888600021397,
+   "verdict": null
+  },
+  {
+   "wall": 0.04929097699960039,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022414739996747812,
+   "verdict": null
+  },
+  {
+   "wall": 0.013248343000213936,
+   "verdict": null
+  },
+  {
+   "wall": 0.00225809899984597,
+   "verdict": null
+  },
+  {
+   "wall": 0.013693141000203468,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022753149996788125,
+   "verdict": null
+  },
+  {
+   "wall": 0.054877982000107295,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023278240000763617,
+   "verdict": null
+  },
+  {
+   "wall": 0.011094951999893965,
+   "verdict": null
+  },
+  {
+   "wall": 0.002466441999786184,
+   "verdict": null
+  },
+  {
+   "wall": 0.010452157000145235,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022928609996597515,
+   "verdict": null
+  },
+  {
+   "wall": 0.013315323999904649,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023441180001100292,
+   "verdict": null
+  },
+  {
+   "wall": 0.049124055999982374,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024011840000639495,
+   "verdict": null
+  },
+  {
+   "wall": 0.010414900999876409,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023384800001622352,
+   "verdict": null
+  },
+  {
+   "wall": 0.010241650999887497,
+   "verdict": null
+  },
+  {
+   "wall": 0.00227976199994373,
+   "verdict": null
+  },
+  {
+   "wall": 0.010753969999768742,
+   "verdict": null
+  },
+  {
+   "wall": 0.002389767000295251,
+   "verdict": null
+  },
+  {
+   "wall": 0.015757548999772553,
+   "verdict": null
+  },
+  {
+   "wall": 0.03252043700013019,
+   "verdict": null
+  },
+  {
+   "wall": 0.010544375000336004,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023736729999654926,
+   "verdict": null
+  },
+  {
+   "wall": 0.011190415000328358,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024316300000464253,
+   "verdict": null
+  },
+  {
+   "wall": 0.010743935000391502,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024350150001737347,
+   "verdict": null
+  },
+  {
+   "wall": 0.01031086500006495,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022582190003959113,
+   "verdict": null
+  },
+  {
+   "wall": 0.05042004199958683,
+   "verdict": null
+  },
+  {
+   "wall": 0.0027648499999486376,
+   "verdict": null
+  },
+  {
+   "wall": 0.01124542699972153,
+   "verdict": null
+  },
+  {
+   "wall": 0.002400461999968684,
+   "verdict": null
+  },
+  {
+   "wall": 0.013193451000006462,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023588100002598367,
+   "verdict": null
+  },
+  {
+   "wall": 0.010942172999875766,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022981889997026883,
+   "verdict": null
+  },
+  {
+   "wall": 0.011031405999801791,
+   "verdict": null
+  },
+  {
+   "wall": 0.004782016999797634,
+   "verdict": null
+  },
+  {
+   "wall": 0.014980904000367445,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022755850000066857,
+   "verdict": null
+  },
+  {
+   "wall": 0.013622945999941294,
+   "verdict": null
+  },
+  {
+   "wall": 0.002233392000107415,
+   "verdict": null
+  },
+  {
+   "wall": 0.04039746899979946,
+   "verdict": null
+  },
+  {
+   "wall": 0.002352511000026425,
+   "verdict": null
+  },
+  {
+   "wall": 0.011733769999864307,
+   "verdict": null
+  },
+  {
+   "wall": 0.002860213000076328,
+   "verdict": null
+  },
+  {
+   "wall": 0.013717969000026642,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023124800000005052,
+   "verdict": null
+  },
+  {
+   "wall": 0.019779646000188222,
+   "verdict": null
+  },
+  {
+   "wall": 0.03279108400010955,
+   "verdict": null
+  },
+  {
+   "wall": 0.013586972000211972,
+   "verdict": null
+  },
+  {
+   "wall": 0.0021982590001243807,
+   "verdict": null
+  },
+  {
+   "wall": 0.013644688000113092,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022736730002179684,
+   "verdict": null
+  },
+  {
+   "wall": 0.013391889000104129,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024297159998241113,
+   "verdict": null
+  },
+  {
+   "wall": 0.051539090999995096,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022826049998911913,
+   "verdict": null
+  },
+  {
+   "wall": 0.0135070920000544,
+   "verdict": null
+  },
+  {
+   "wall": 0.002490578000106325,
+   "verdict": null
+  },
+  {
+   "wall": 0.013629134999973758,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024017850000745966,
+   "verdict": null
+  },
+  {
+   "wall": 0.01363139900013266,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022917199999028526,
+   "verdict": null
+  },
+  {
+   "wall": 0.049162525000156165,
+   "verdict": null
+  },
+  {
+   "wall": 0.002686132000235375,
+   "verdict": null
+  },
+  {
+   "wall": 0.013576224999724218,
+   "verdict": null
+  },
+  {
+   "wall": 0.0021769170002698957,
+   "verdict": null
+  },
+  {
+   "wall": 0.014280883000083122,
+   "verdict": null
+  },
+  {
+   "wall": 0.0026463019999027892,
+   "verdict": null
+  },
+  {
+   "wall": 0.017699213000014424,
+   "verdict": null
+  },
+  {
+   "wall": 0.002288214000145672,
+   "verdict": null
+  },
+  {
+   "wall": 0.037415274000068166,
+   "verdict": null
+  },
+  {
+   "wall": 0.002739971999744739,
+   "verdict": null
+  },
+  {
+   "wall": 0.01089093500013405,
+   "verdict": null
+  },
+  {
+   "wall": 0.002296576999924582,
+   "verdict": null
+  },
+  {
+   "wall": 0.012712820000160718,
+   "verdict": null
+  },
+  {
+   "wall": 0.002288844999839057,
+   "verdict": null
+  },
+  {
+   "wall": 0.010716614000102709,
+   "verdict": null
+  },
+  {
+   "wall": 0.002211057999829791,
+   "verdict": null
+  },
+  {
+   "wall": 0.047601641999790445,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023467620003430056,
+   "verdict": null
+  },
+  {
+   "wall": 0.010880410000027041,
+   "verdict": null
+  },
+  {
+   "wall": 0.002266340999995009,
+   "verdict": null
+  },
+  {
+   "wall": 0.01098543799980689,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023057610001160356,
+   "verdict": null
+  },
+  {
+   "wall": 0.014296906999788916,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023193709998849954,
+   "verdict": null
+  },
+  {
+   "wall": 0.05002988699970956,
+   "verdict": null
+  },
+  {
+   "wall": 0.002561523999702331,
+   "verdict": null
+  },
+  {
+   "wall": 0.013597668000329577,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023953649997565662,
+   "verdict": null
+  },
+  {
+   "wall": 0.014029586000106065,
+   "verdict": null
+  },
+  {
+   "wall": 0.002337759000056394,
+   "verdict": null
+  },
+  {
+   "wall": 0.05337703000031979,
+   "verdict": null
+  },
+  {
+   "wall": 0.0029588809998131183,
+   "verdict": null
+  },
+  {
+   "wall": 0.0173902999999882,
+   "verdict": null
+  },
+  {
+   "wall": 0.002770888000213745,
+   "verdict": null
+  },
+  {
+   "wall": 0.017307555000115826,
+   "verdict": null
+  },
+  {
+   "wall": 0.002551940000103059,
+   "verdict": null
+  },
+  {
+   "wall": 0.017254847000003792,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024148740003511193,
+   "verdict": null
+  },
+  {
+   "wall": 0.03548627899999701,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024232569999185216,
+   "verdict": null
+  },
+  {
+   "wall": 0.017800936000185175,
+   "verdict": null
+  },
+  {
+   "wall": 0.002462716000081855,
+   "verdict": null
+  },
+  {
+   "wall": 0.017845974000010756,
+   "verdict": null
+  },
+  {
+   "wall": 0.002300262000062503,
+   "verdict": null
+  },
+  {
+   "wall": 0.016167023999969388,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024906080002438102,
+   "verdict": null
+  },
+  {
+   "wall": 0.02592190399991523,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023761170000398124,
+   "verdict": null
+  },
+  {
+   "wall": 0.017529889000343246,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022156749996611325,
+   "verdict": null
+  },
+  {
+   "wall": 0.012382574000184832,
+   "verdict": null
+  },
+  {
+   "wall": 0.0020912489999318495,
+   "verdict": null
+  },
+  {
+   "wall": 0.01256585900000573,
+   "verdict": null
+  },
+  {
+   "wall": 0.002172750000227097,
+   "verdict": null
+  },
+  {
+   "wall": 0.044244212999728916,
+   "verdict": null
+  },
+  {
+   "wall": 0.002368765000028361,
+   "verdict": null
+  },
+  {
+   "wall": 0.014534744000229693,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025037779996637255,
+   "verdict": null
+  },
+  {
+   "wall": 0.012565077999624918,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022636270000475633,
+   "verdict": null
+  },
+  {
+   "wall": 0.052406953999707184,
+   "verdict": null
+  },
+  {
+   "wall": 0.002350807999846438,
+   "verdict": null
+  },
+  {
+   "wall": 0.012604166000073747,
+   "verdict": null
+  },
+  {
+   "wall": 0.002322474999800761,
+   "verdict": null
+  },
+  {
+   "wall": 0.0127308159999302,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023408229999404284,
+   "verdict": null
+  },
+  {
+   "wall": 0.01248103199986872,
+   "verdict": null
+  },
+  {
+   "wall": 0.002230878999853303,
+   "verdict": null
+  },
+  {
+   "wall": 0.05078059300012683,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022544539997397806,
+   "verdict": null
+  },
+  {
+   "wall": 0.011698486999648594,
+   "verdict": null
+  },
+  {
+   "wall": 0.002318459999969491,
+   "verdict": null
+  },
+  {
+   "wall": 0.009731544999795005,
+   "verdict": null
+  },
+  {
+   "wall": 0.002259420999962458,
+   "verdict": null
+  },
+  {
+   "wall": 0.0096907239999382,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022338930002661073,
+   "verdict": null
+  },
+  {
+   "wall": 0.04867005500000232,
+   "verdict": null
+  },
+  {
+   "wall": 0.002329175999875588,
+   "verdict": null
+  },
+  {
+   "wall": 0.013517827999748988,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024704180000298948,
+   "verdict": null
+  },
+  {
+   "wall": 0.012821884000004502,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025124310000137484,
+   "verdict": null
+  },
+  {
+   "wall": 0.06205588500006343,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025154750001092907,
+   "verdict": null
+  },
+  {
+   "wall": 0.013046079999639915,
+   "verdict": null
+  },
+  {
+   "wall": 0.002335635000235925,
+   "verdict": null
+  },
+  {
+   "wall": 0.012976013999832503,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024155559999599063,
+   "verdict": null
+  },
+  {
+   "wall": 0.01937184400003389,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024370179999095853,
+   "verdict": null
+  },
+  {
+   "wall": 0.04752123100024619,
+   "verdict": null
+  },
+  {
+   "wall": 0.002296235999892815,
+   "verdict": null
+  },
+  {
+   "wall": 0.012573741000323935,
+   "verdict": null
+  },
+  {
+   "wall": 0.002912079999987327,
+   "verdict": null
+  },
+  {
+   "wall": 0.012895072999981494,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024314290003530914,
+   "verdict": null
+  },
+  {
+   "wall": 0.0547015580000334,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024186600003304193,
+   "verdict": null
+  },
+  {
+   "wall": 0.01356973600013589,
+   "verdict": null
+  },
+  {
+   "wall": 0.002480482999999367,
+   "verdict": null
+  },
+  {
+   "wall": 0.012773491000189097,
+   "verdict": null
+  },
+  {
+   "wall": 0.002678079999895999,
+   "verdict": null
+  },
+  {
+   "wall": 0.012752810000165482,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023821449999559263,
+   "verdict": null
+  },
+  {
+   "wall": 0.04852162199995291,
+   "verdict": null
+  },
+  {
+   "wall": 0.002425030000267725,
+   "verdict": null
+  },
+  {
+   "wall": 0.012744407999889518,
+   "verdict": null
+  },
+  {
+   "wall": 0.002374282999880961,
+   "verdict": null
+  },
+  {
+   "wall": 0.012947001000156888,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024219050001192954,
+   "verdict": null
+  },
+  {
+   "wall": 0.014211058000000776,
+   "verdict": null
+  },
+  {
+   "wall": 0.013966481999887037,
+   "verdict": null
+  },
+  {
+   "wall": 0.027206473000205733,
+   "verdict": null
+  },
+  {
+   "wall": 0.018817121999745723,
+   "verdict": null
+  },
+  {
+   "wall": 0.014144568999654439,
+   "verdict": null
+  },
+  {
+   "wall": 0.06395183099994028,
+   "verdict": null
+  },
+  {
+   "wall": 0.014672912000150973,
+   "verdict": null
+  },
+  {
+   "wall": 0.01387326199983363,
+   "verdict": null
+  },
+  {
+   "wall": 0.002425009000035061,
+   "verdict": null
+  },
+  {
+   "wall": 0.014381944999968255,
+   "verdict": null
+  },
+  {
+   "wall": 0.05644478399972286,
+   "verdict": null
+  },
+  {
+   "wall": 0.01405903099976058,
+   "verdict": null
+  },
+  {
+   "wall": 0.014086301000133972,
+   "verdict": null
+  },
+  {
+   "wall": 0.014128313999663078,
+   "verdict": null
+  },
+  {
+   "wall": 0.055277552000006835,
+   "verdict": null
+  },
+  {
+   "wall": 0.013861303999874508,
+   "verdict": null
+  },
+  {
+   "wall": 0.013917677999870648,
+   "verdict": null
+  },
+  {
+   "wall": 0.018827446000159398,
+   "verdict": null
+  },
+  {
+   "wall": 0.05076211499999772,
+   "verdict": null
+  },
+  {
+   "wall": 0.010971075000270503,
+   "verdict": null
+  },
+  {
+   "wall": 0.010828571999809355,
+   "verdict": null
+  },
+  {
+   "wall": 0.01105302899986782,
+   "verdict": null
+  },
+  {
+   "wall": 0.05942557800017312,
+   "verdict": null
+  },
+  {
+   "wall": 0.01091266799994628,
+   "verdict": null
+  },
+  {
+   "wall": 0.010938086000351177,
+   "verdict": null
+  },
+  {
+   "wall": 0.010980339000070671,
+   "verdict": null
+  },
+  {
+   "wall": 0.010939047999727336,
+   "verdict": null
+  },
+  {
+   "wall": 0.05300025399992592,
+   "verdict": null
+  },
+  {
+   "wall": 0.010964365999825532,
+   "verdict": null
+  },
+  {
+   "wall": 0.011452668999936577,
+   "verdict": null
+  },
+  {
+   "wall": 0.011246129000028304,
+   "verdict": null
+  },
+  {
+   "wall": 0.05797755399999005,
+   "verdict": null
+  },
+  {
+   "wall": 0.011141672000121616,
+   "verdict": null
+  },
+  {
+   "wall": 0.011296073000266915,
+   "verdict": null
+  },
+  {
+   "wall": 0.01619810000011057,
+   "verdict": null
+  },
+  {
+   "wall": 0.01647035899986804,
+   "verdict": null
+  },
+  {
+   "wall": 0.014653892999831442,
+   "verdict": null
+  },
+  {
+   "wall": 0.0027542439997887413,
+   "verdict": null
+  },
+  {
+   "wall": 0.01486335700019481,
+   "verdict": null
+  },
+  {
+   "wall": 0.002859411000372347,
+   "verdict": null
+  },
+  {
+   "wall": 0.01608187600004385,
+   "verdict": null
+  },
+  {
+   "wall": 0.002561104000051273,
+   "verdict": null
+  },
+  {
+   "wall": 0.04493840499981161,
+   "verdict": null
+  },
+  {
+   "wall": 0.002534684000238485,
+   "verdict": null
+  },
+  {
+   "wall": 0.01390434799986906,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025824660001489974,
+   "verdict": null
+  },
+  {
+   "wall": 0.016320555000220338,
+   "verdict": null
+  },
+  {
+   "wall": 0.002821896000114066,
+   "verdict": null
+  },
+  {
+   "wall": 0.0141336719998435,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024900670000533864,
+   "verdict": null
+  },
+  {
+   "wall": 0.04968274599968936,
+   "verdict": null
+  },
+  {
+   "wall": 0.002526110999951925,
+   "verdict": null
+  },
+  {
+   "wall": 0.01564178600028754,
+   "verdict": null
+  },
+  {
+   "wall": 0.002518149000025005,
+   "verdict": null
+  },
+  {
+   "wall": 0.014796928000123444,
+   "verdict": null
+  },
+  {
+   "wall": 0.0028754859999935434,
+   "verdict": null
+  },
+  {
+   "wall": 0.05469057199979943,
+   "verdict": null
+  },
+  {
+   "wall": 0.002436075999867171,
+   "verdict": null
+  },
+  {
+   "wall": 0.013832519999596116,
+   "verdict": null
+  },
+  {
+   "wall": 0.002384728999913932,
+   "verdict": null
+  },
+  {
+   "wall": 0.01425474400002713,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023119699999369914,
+   "verdict": null
+  },
+  {
+   "wall": 0.01933210400011376,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023559460000797117,
+   "verdict": null
+  },
+  {
+   "wall": 0.04131989400002567,
+   "verdict": null
+  },
+  {
+   "wall": 0.002354323999952612,
+   "verdict": null
+  },
+  {
+   "wall": 0.013717316999645845,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025634969997554435,
+   "verdict": null
+  },
+  {
+   "wall": 0.013906540999869321,
+   "verdict": null
+  },
+  {
+   "wall": 0.0029015439999966475,
+   "verdict": null
+  },
+  {
+   "wall": 0.052927104999980656,
+   "verdict": null
+  },
+  {
+   "wall": 0.0026927209996756574,
+   "verdict": null
+  },
+  {
+   "wall": 0.013145119000000705,
+   "verdict": null
+  },
+  {
+   "wall": 0.0027542339998944954,
+   "verdict": null
+  },
+  {
+   "wall": 0.01396443800013003,
+   "verdict": null
+  },
+  {
+   "wall": 0.0038043089998609503,
+   "verdict": null
+  },
+  {
+   "wall": 0.012040149999847927,
+   "verdict": null
+  },
+  {
+   "wall": 0.002450487999794859,
+   "verdict": null
+  },
+  {
+   "wall": 0.04468647699968642,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023765470000398636,
+   "verdict": null
+  },
+  {
+   "wall": 0.016218331000345643,
+   "verdict": null
+  },
+  {
+   "wall": 0.0035020559998883982,
+   "verdict": null
+  },
+  {
+   "wall": 0.01487671799986856,
+   "verdict": null
+  },
+  {
+   "wall": 0.0029220759997770074,
+   "verdict": null
+  },
+  {
+   "wall": 0.05575189399996816,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023327710000558,
+   "verdict": null
+  },
+  {
+   "wall": 0.013188573999741493,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023516589999417192,
+   "verdict": null
+  },
+  {
+   "wall": 0.01309852900021724,
+   "verdict": null
+  },
+  {
+   "wall": 0.002604709000024741,
+   "verdict": null
+  },
+  {
+   "wall": 0.0524907990002248,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025195009998242313,
+   "verdict": null
+  },
+  {
+   "wall": 0.013306531000125688,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024467119997098052,
+   "verdict": null
+  },
+  {
+   "wall": 0.012996035000014672,
+   "verdict": null
+  },
+  {
+   "wall": 0.002432701000088855,
+   "verdict": null
+  },
+  {
+   "wall": 0.01292978600031347,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024845790003382717,
+   "verdict": null
+  },
+  {
+   "wall": 0.04970951599989348,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025460920001023624,
+   "verdict": null
+  },
+  {
+   "wall": 0.012950035999892862,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024390110002059373,
+   "verdict": null
+  },
+  {
+   "wall": 0.013168234000204393,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023975379999683355,
+   "verdict": null
+  },
+  {
+   "wall": 0.017593465000118158,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024629870003991527,
+   "verdict": null
+  },
+  {
+   "wall": 0.013621092999983375,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025073329998122063,
+   "verdict": null
+  },
+  {
+   "wall": 0.013441933999729372,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022883350002302905,
+   "verdict": null
+  },
+  {
+   "wall": 0.01351824800030954,
+   "verdict": null
+  },
+  {
+   "wall": 0.002170637999824976,
+   "verdict": null
+  },
+  {
+   "wall": 0.051971169999887934,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023846090002734854,
+   "verdict": null
+  },
+  {
+   "wall": 0.014327663000130997,
+   "verdict": null
+  },
+  {
+   "wall": 0.002316537000297103,
+   "verdict": null
+  },
+  {
+   "wall": 0.013570185999924433,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022625460001108877,
+   "verdict": null
+  },
+  {
+   "wall": 0.05709098399984214,
+   "verdict": null
+  },
+  {
+   "wall": 0.002317297999979928,
+   "verdict": null
+  },
+  {
+   "wall": 0.01357363199986139,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024027559998103243,
+   "verdict": null
+  },
+  {
+   "wall": 0.01353985100013233,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023176479999165167,
+   "verdict": null
+  },
+  {
+   "wall": 0.058611035000012635,
+   "verdict": null
+  },
+  {
+   "wall": 0.00245051699994292,
+   "verdict": null
+  },
+  {
+   "wall": 0.013889987000311521,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023165560000961705,
+   "verdict": null
+  },
+  {
+   "wall": 0.01334465799982354,
+   "verdict": null
+  },
+  {
+   "wall": 0.002259680999941338,
+   "verdict": null
+  },
+  {
+   "wall": 0.011624235999988741,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022731109997948806,
+   "verdict": null
+  },
+  {
+   "wall": 0.045094249000158015,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022347330000229704,
+   "verdict": null
+  },
+  {
+   "wall": 0.010492267000245192,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023918700003378035,
+   "verdict": null
+  },
+  {
+   "wall": 0.010566749000190612,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023632870002074924,
+   "verdict": null
+  },
+  {
+   "wall": 0.010695743000269431,
+   "verdict": null
+  },
+  {
+   "wall": 0.002427252999950724,
+   "verdict": null
+  },
+  {
+   "wall": 0.05026138399989577,
+   "verdict": null
+  },
+  {
+   "wall": 0.002269256000090536,
+   "verdict": null
+  },
+  {
+   "wall": 0.01103830600004585,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022152449996610812,
+   "verdict": null
+  },
+  {
+   "wall": 0.010370835000230727,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022579289998247987,
+   "verdict": null
+  },
+  {
+   "wall": 0.01056371399999989,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022794709998379403,
+   "verdict": null
+  },
+  {
+   "wall": 0.013106310999773996,
+   "verdict": null
+  },
+  {
+   "wall": 0.002355534999878728,
+   "verdict": null
+  },
+  {
+   "wall": 0.012746600999889779,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023406530003740045,
+   "verdict": null
+  },
+  {
+   "wall": 0.013637316999847826,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025926609996531624,
+   "verdict": null
+  },
+  {
+   "wall": 0.0476932990000023,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023601619996043155,
+   "verdict": null
+  },
+  {
+   "wall": 0.014666261999991548,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022578590001103294,
+   "verdict": null
+  },
+  {
+   "wall": 0.01050246300019353,
+   "verdict": null
+  },
+  {
+   "wall": 0.002271438999741804,
+   "verdict": null
+  },
+  {
+   "wall": 0.010105045999807771,
+   "verdict": null
+  },
+  {
+   "wall": 0.002276385999721242,
+   "verdict": null
+  },
+  {
+   "wall": 0.047393911000199296,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023766270001033263,
+   "verdict": null
+  },
+  {
+   "wall": 0.010064154000247072,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022726910001438227,
+   "verdict": null
+  },
+  {
+   "wall": 0.012465238999993744,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022696259998156165,
+   "verdict": null
+  },
+  {
+   "wall": 0.009965236999960325,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022475829996437824,
+   "verdict": null
+  },
+  {
+   "wall": 0.010505788000045868,
+   "verdict": null
+  },
+  {
+   "wall": 0.002380211999934545,
+   "verdict": null
+  },
+  {
+   "wall": 0.0425167399998827,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022287150000011025,
+   "verdict": null
+  },
+  {
+   "wall": 0.009931295000114915,
+   "verdict": null
+  },
+  {
+   "wall": 0.002305159000115964,
+   "verdict": null
+  },
+  {
+   "wall": 0.009725636999974085,
+   "verdict": null
+  },
+  {
+   "wall": 0.002248133999728452,
+   "verdict": null
+  },
+  {
+   "wall": 0.009751335000146355,
+   "verdict": null
+  },
+  {
+   "wall": 0.002266701999815268,
+   "verdict": null
+  },
+  {
+   "wall": 0.05649859400000423,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022955250001359673,
+   "verdict": null
+  },
+  {
+   "wall": 0.014140982999833795,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022870230000080483,
+   "verdict": null
+  },
+  {
+   "wall": 0.014339200999984314,
+   "verdict": null
+  },
+  {
+   "wall": 0.002252770999803033,
+   "verdict": null
+  },
+  {
+   "wall": 0.013724077000006218,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022436680001192144,
+   "verdict": null
+  },
+  {
+   "wall": 0.03600503799998478,
+   "verdict": null
+  },
+  {
+   "wall": 0.00229939100017873,
+   "verdict": null
+  },
+  {
+   "wall": 0.01372225500017521,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023123999999370426,
+   "verdict": null
+  },
+  {
+   "wall": 0.013409395000053337,
+   "verdict": null
+  },
+  {
+   "wall": 0.002255825999782246,
+   "verdict": null
+  },
+  {
+   "wall": 0.014752932000192231,
+   "verdict": null
+  },
+  {
+   "wall": 0.002513793000161968,
+   "verdict": null
+  },
+  {
+   "wall": 0.011168300999997882,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023642279998057347,
+   "verdict": null
+  },
+  {
+   "wall": 0.010672318000160885,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023502680001001863,
+   "verdict": null
+  },
+  {
+   "wall": 0.010678897000161669,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022520300003634475,
+   "verdict": null
+  },
+  {
+   "wall": 0.04963551399987409,
+   "verdict": null
+  },
+  {
+   "wall": 0.0029775990001326136,
+   "verdict": null
+  },
+  {
+   "wall": 0.01378318599972772,
+   "verdict": null
+  },
+  {
+   "wall": 0.002138239000032627,
+   "verdict": null
+  },
+  {
+   "wall": 0.01374874400016779,
+   "verdict": null
+  },
+  {
+   "wall": 0.002290708000145969,
+   "verdict": null
+  },
+  {
+   "wall": 0.018554827000116347,
+   "verdict": null
+  },
+  {
+   "wall": 0.0026966469999933906,
+   "verdict": null
+  },
+  {
+   "wall": 0.04290471300009813,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025442379997002718,
+   "verdict": null
+  },
+  {
+   "wall": 0.010807440000007773,
+   "verdict": null
+  },
+  {
+   "wall": 0.002214012999957049,
+   "verdict": null
+  },
+  {
+   "wall": 0.01057033400002183,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023896960001366097,
+   "verdict": null
+  },
+  {
+   "wall": 0.010532998999678966,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024138329999914276,
+   "verdict": null
+  },
+  {
+   "wall": 0.046518477000063285,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023292759997275425,
+   "verdict": null
+  },
+  {
+   "wall": 0.010457004999807396,
+   "verdict": null
+  },
+  {
+   "wall": 0.002152991999992082,
+   "verdict": null
+  },
+  {
+   "wall": 0.010872688000290509,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023191309996946075,
+   "verdict": null
+  },
+  {
+   "wall": 0.010787310000068828,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023662210001020867,
+   "verdict": null
+  },
+  {
+   "wall": 0.053739363999739,
+   "verdict": null
+  },
+  {
+   "wall": 0.002354443999593059,
+   "verdict": null
+  },
+  {
+   "wall": 0.010503895000056218,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022604929999943124,
+   "verdict": null
+  },
+  {
+   "wall": 0.011204775999885896,
+   "verdict": null
+  },
+  {
+   "wall": 0.00230438900007357,
+   "verdict": null
+  },
+  {
+   "wall": 0.011267140000200015,
+   "verdict": null
+  },
+  {
+   "wall": 0.003371509999851696,
+   "verdict": null
+  },
+  {
+   "wall": 0.04899805800005197,
+   "verdict": null
+  },
+  {
+   "wall": 0.002362014999562234,
+   "verdict": null
+  },
+  {
+   "wall": 0.010880509999878996,
+   "verdict": null
+  },
+  {
+   "wall": 0.002338300000246818,
+   "verdict": null
+  },
+  {
+   "wall": 0.010933229000329447,
+   "verdict": null
+  },
+  {
+   "wall": 0.00250051299963161,
+   "verdict": null
+  },
+  {
+   "wall": 0.010559858000306122,
+   "verdict": null
+  },
+  {
+   "wall": 0.002273932999742101,
+   "verdict": null
+  },
+  {
+   "wall": 0.046244005000062316,
+   "verdict": null
+  },
+  {
+   "wall": 0.0027043489999414305,
+   "verdict": null
+  },
+  {
+   "wall": 0.012120921000132512,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024531220001335896,
+   "verdict": null
+  },
+  {
+   "wall": 0.012891929000033997,
+   "verdict": null
+  },
+  {
+   "wall": 0.0023516399996879045,
+   "verdict": null
+  },
+  {
+   "wall": 0.013344537999728345,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024030459999266895,
+   "verdict": null
+  },
+  {
+   "wall": 0.012963274999947316,
+   "verdict": null
+  },
+  {
+   "wall": 0.002485110000179702,
+   "verdict": null
+  },
+  {
+   "wall": 0.015197309000086534,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022652400002698414,
+   "verdict": null
+  },
+  {
+   "wall": 0.053028716999961034,
+   "verdict": null
+  },
+  {
+   "wall": 0.002453030999731709,
+   "verdict": null
+  },
+  {
+   "wall": 0.013110426999901392,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024417439999524504,
+   "verdict": null
+  },
+  {
+   "wall": 0.013004096999793546,
+   "verdict": null
+  },
+  {
+   "wall": 0.002269265999984782,
+   "verdict": null
+  },
+  {
+   "wall": 0.05572057700010191,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024239380004473787,
+   "verdict": null
+  },
+  {
+   "wall": 0.012979559999621415,
+   "verdict": null
+  },
+  {
+   "wall": 0.002439241000047332,
+   "verdict": null
+  },
+  {
+   "wall": 0.012782633999904647,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024411130002590653,
+   "verdict": null
+  },
+  {
+   "wall": 0.010959978999835585,
+   "verdict": null
+  },
+  {
+   "wall": 0.0025359149999530928,
+   "verdict": null
+  },
+  {
+   "wall": 0.050757678000081796,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024295270000038727,
+   "verdict": null
+  },
+  {
+   "wall": 0.010352746999615192,
+   "verdict": null
+  },
+  {
+   "wall": 0.0032330429999092303,
+   "verdict": null
+  },
+  {
+   "wall": 0.0110400890002893,
+   "verdict": null
+  },
+  {
+   "wall": 0.002443327000037243,
+   "verdict": null
+  },
+  {
+   "wall": 0.010404574999938632,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024488750000273285,
+   "verdict": null
+  },
+  {
+   "wall": 0.04492100900006335,
+   "verdict": null
+  },
+  {
+   "wall": 0.002388074999998935,
+   "verdict": null
+  },
+  {
+   "wall": 0.013368743999762955,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024348040001314075,
+   "verdict": null
+  },
+  {
+   "wall": 0.012782825000158482,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024135730000125477,
+   "verdict": null
+  },
+  {
+   "wall": 0.022563443999843003,
+   "verdict": null
+  },
+  {
+   "wall": 0.03579730599994946,
+   "verdict": null
+  },
+  {
+   "wall": 0.012721083000087674,
+   "verdict": null
+  },
+  {
+   "wall": 0.002177888999995048,
+   "verdict": null
+  },
+  {
+   "wall": 0.012902905000373721,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024743730000409414,
+   "verdict": null
+  },
+  {
+   "wall": 0.013042433999999048,
+   "verdict": null
+  },
+  {
+   "wall": 0.002487073000338569,
+   "verdict": null
+  },
+  {
+   "wall": 0.056859176000216394,
+   "verdict": null
+  },
+  {
+   "wall": 0.00268147399992813,
+   "verdict": null
+  },
+  {
+   "wall": 0.010996844000146666,
+   "verdict": null
+  },
+  {
+   "wall": 0.0022867819998282357,
+   "verdict": null
+  },
+  {
+   "wall": 0.012690236000253208,
+   "verdict": null
+  },
+  {
+   "wall": 0.0024191510001401184,
+   "verdict": null
+  },
+  {
+   "wall": 0.018130430999917735,
+   "verdict": null
+  },
+  {
+   "wall": 0.03592154199986908,
+   "verdict": null
+  },
+  {
+   "wall": 0.013235703999725956,
+   "verdict": null
+  },
+  {
+   "wall": 0.0026357159999861324,
+   "verdict": null
+  },
+  {
+   "wall": 0.013267402000110451,
+   "verdict": null
+  },
+  {
+   "wall": 0.0026952359999086184,
+   "verdict": null
+  }
+ ],
+ "exit": 1,
+ "total_wall": 41.004166411999904
+}
