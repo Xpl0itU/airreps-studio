@@ -17,6 +17,16 @@
 //! Subcommand `mt-check <vectors.json>` verifies the CPython
 //! MT19937 port against golden vectors and exits.
 
+// SAFETY: MiMalloc is the documented #[global_allocator] type of the
+// mimalloc crate (docs.rs mimalloc 3.7.3, "Usage"): a zero-sized type
+// whose GlobalAlloc impl forwards to the mimalloc C allocator, which
+// satisfies the GlobalAlloc contract (valid, aligned, non-overlapping
+// allocations; dealloc with the same layout). No other unsafe surface
+// is introduced by this integration; the static is the crate's own
+// intended use, exactly as its documentation prescribes.
+#[global_allocator]
+static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
+
 mod compare;
 mod cover;
 mod formed;

@@ -6,8 +6,8 @@ Boundaries: no Blood sources touched, no pin/resolver change, no ledger, no pack
 
 ## Phases
 - [x] Setup: skills read, RESULTS-OS read, build.sh/gv_admit/ae2run_host read.
-- [ ] 1 baseline build (build.sh --v2, scratch copy)
-- [ ] 2 mimalloc build
+- [x] 1 baseline build: 2371976 B md5 c5e6a0ff64a81e9cc23ff500632632c8
+- [x] 2 mimalloc build: 2635864 B md5 c773273a09f52bae71c906ef70ee0fa8, mimalloc 3.7.3 resolved
 - [ ] 3 admission gv_admit (candidate + baseline control)
 - [ ] 4 shadow vs production Blood
 - [ ] 5 benchmark baseline vs mimalloc x2 runs
