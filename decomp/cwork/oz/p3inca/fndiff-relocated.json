@@ -1,0 +1,175 @@
+{
+ "tool": "oa_fn_diff",
+ "results": [
+  {
+   "address": "0x0828f5bc",
+   "corpora": {
+    "a": {
+     "cases": 95,
+     "comparable": 95,
+     "divergent": 17,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 142,
+     "comparable": 142,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 116,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0828/app_fn_0828f5bc.c",
+    "rs_src": "src/rust/fn_0828f5bc.rs",
+    "rs_symbol": "fn_0828f5bc"
+   },
+   "comparable_total": 237,
+   "verdict": "DIVERGENT",
+   "divergent_cases": [
+    {
+     "corpus": "a",
+     "case": "all-one",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "joint@0828f60c:arg0=0xffffffff,arg1=0x60,fld2:140=0x0,fld2:41=0x1",
+     "c_status": "absent",
+     "r_status": "pass",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "joint@0828f620:arg0=0xffffffff,arg1=0x60,fld2:140=0x0,fld2:41=0x1,ret0x828f5a4=0x0",
+     "c_status": "absent",
+     "r_status": "pass",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "steer-scalar(2, 140)=0",
+     "c_status": "absent",
+     "r_status": "pass",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "steer-scalar(2, 140)=1",
+     "c_status": "absent",
+     "r_status": "pass",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "steer-scalar(2, 140)=16",
+     "c_status": "absent",
+     "r_status": "pass",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "steer-scalar(2, 140)=3",
+     "c_status": "absent",
+     "r_status": "pass",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "steer-scalar(2, 140)=32",
+     "c_status": "absent",
+     "r_status": "pass",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "steer-scalar(2, 140)=5",
+     "c_status": "absent",
+     "r_status": "pass",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "steer-scalar(2, 140)=8",
+     "c_status": "absent",
+     "r_status": "pass",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "steer-scalar(2, 41)=0",
+     "c_status": "absent",
+     "r_status": "pass",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "steer-scalar(2, 41)=1",
+     "c_status": "absent",
+     "r_status": "pass",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "steer-scalar(2, 41)=16",
+     "c_status": "absent",
+     "r_status": "pass",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "steer-scalar(2, 41)=3",
+     "c_status": "absent",
+     "r_status": "pass",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "steer-scalar(2, 41)=32",
+     "c_status": "absent",
+     "r_status": "pass",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "steer-scalar(2, 41)=5",
+     "c_status": "absent",
+     "r_status": "pass",
+     "c_detail": "",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "steer-scalar(2, 41)=8",
+     "c_status": "absent",
+     "r_status": "pass",
+     "c_detail": "",
+     "r_detail": ""
+    }
+   ],
+   "secs": 43.0,
+   "cave": "0x8375260",
+   "tool": "oa_fn_diff (fn_diff_test, Rust leg relocated)"
+  }
+ ]
+}

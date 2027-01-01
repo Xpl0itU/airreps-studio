@@ -1,0 +1,276 @@
+{
+ "addr": "0x0828f5bc",
+ "cave": "0x8375260",
+ "baseline": {
+  "comparable": 95,
+  "failures": 0,
+  "blocks_covered": 12,
+  "blocks_total": 12,
+  "tier": "C-semantic"
+ },
+ "recipe_env": {
+  "RUSTC_BOOTSTRAP": "1",
+  "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+  "NY_C_OPT": "-O2"
+ },
+ "inplace": {
+  "rc": 1,
+  "secs": 56.9,
+  "timeout": false,
+  "verdict": "DIVERGENT",
+  "comparable_total": 237,
+  "corpora": {
+   "a": {
+    "cases": 95,
+    "comparable": 95,
+    "divergent": 17,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 142,
+    "comparable": 142,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "gate_rc": 0,
+ "gate_secs": 13.6,
+ "gate_timeout": false,
+ "gate": {
+  "address": "0x0828f5bc",
+  "cave": "0x8375260",
+  "verdict": "C-semantic",
+  "formed_verdict": "C-semantic",
+  "byte_identical": false,
+  "comparable": 95,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 12,
+  "blocks_covered": 12,
+  "cand_blob_bytes": 166,
+  "orig_bytes": 116,
+  "secs": 12.8,
+  "secs_adjudicate": 12.7
+ },
+ "gate_exact_hold": true,
+ "fndiff_rc": 1,
+ "fndiff_secs": 43.5,
+ "fndiff_timeout": false,
+ "fndiff": {
+  "verdict": "DIVERGENT",
+  "comparable_total": 237,
+  "divergent_cases": [
+   {
+    "corpus": "a",
+    "case": "all-one",
+    "c_status": "fail",
+    "r_status": "pass",
+    "c_detail": "r0 differs",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "joint@0828f60c:arg0=0xffffffff,arg1=0x60,fld2:140=0x0,fld2:41=0x1",
+    "c_status": "absent",
+    "r_status": "pass",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "joint@0828f620:arg0=0xffffffff,arg1=0x60,fld2:140=0x0,fld2:41=0x1,ret0x828f5a4=0x0",
+    "c_status": "absent",
+    "r_status": "pass",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, 140)=0",
+    "c_status": "absent",
+    "r_status": "pass",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, 140)=1",
+    "c_status": "absent",
+    "r_status": "pass",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, 140)=16",
+    "c_status": "absent",
+    "r_status": "pass",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, 140)=3",
+    "c_status": "absent",
+    "r_status": "pass",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, 140)=32",
+    "c_status": "absent",
+    "r_status": "pass",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, 140)=5",
+    "c_status": "absent",
+    "r_status": "pass",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, 140)=8",
+    "c_status": "absent",
+    "r_status": "pass",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, 41)=0",
+    "c_status": "absent",
+    "r_status": "pass",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, 41)=1",
+    "c_status": "absent",
+    "r_status": "pass",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, 41)=16",
+    "c_status": "absent",
+    "r_status": "pass",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, 41)=3",
+    "c_status": "absent",
+    "r_status": "pass",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, 41)=32",
+    "c_status": "absent",
+    "r_status": "pass",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, 41)=5",
+    "c_status": "absent",
+    "r_status": "pass",
+    "c_detail": "",
+    "r_detail": ""
+   },
+   {
+    "corpus": "a",
+    "case": "steer-scalar(2, 41)=8",
+    "c_status": "absent",
+    "r_status": "pass",
+    "c_detail": "",
+    "r_detail": ""
+   }
+  ],
+  "joint_fail_ab": 0,
+  "corpora": {
+   "a": {
+    "cases": 95,
+    "comparable": 95,
+    "divergent": 17,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 142,
+    "comparable": 142,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "relocated_verdict": "FAIL",
+ "inplace_cleanenv": {
+  "verdict": "IDENTICAL",
+  "comparable_total": 237,
+  "corpora": {
+   "a": {
+    "cases": 95,
+    "comparable": 95,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 142,
+    "comparable": 142,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  },
+  "note": "standing config gcc13@-Os, no NY recipe env \u2014 PH's method; reproduces PH standing exactly"
+ },
+ "gate_cleanenv": {
+  "verdict": "C-semantic",
+  "comparable": 95,
+  "failures": 0,
+  "blocks_covered": 12,
+  "blocks_total": 12,
+  "cand_blob_bytes": 172
+ },
+ "fndiff_relocated_cleanenv": {
+  "verdict": "IDENTICAL",
+  "comparable_total": 237,
+  "joint_fail_ab": 0,
+  "corpora": {
+   "a": {
+    "comparable": 95,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "comparable": 142,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "recipe_env_fndiff_adjudication": "DIVERGENT 17 under NY recipe env (NY_C_OPT=-O2) is a C-leg build artefact: every divergent case is c_status fail/absent vs r_status pass (Rust passes all, incl. all-one); the C twin's standing config is gcc13@-Os and under it the C leg passes all 237. fn_diff record block itself declares build gcc13@-Os.",
+ "relocated_verdict_cleanenv": "PASS"
+}
