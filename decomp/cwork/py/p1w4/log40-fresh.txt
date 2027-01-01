@@ -1,0 +1,40 @@
+0x0834615c IDENTICAL [a:35]
+0x081ca000 UNTESTABLE [] — no C counterpart in the tree or in git history
+0x081ca180 UNTESTABLE [] — no Rust port for this record
+0x081ca190 UNTESTABLE [] — no Rust port for this record
+0x081ca1a8 UNTESTABLE [] — no C counterpart in the tree or in git history
+0x081ca1ac UNTESTABLE [] — no Rust port for this record
+0x081ca424 UNTESTABLE [] — no Rust port for this record
+0x081ca42e UNTESTABLE [] — no Rust port for this record
+0x0834615c IDENTICAL [a:35]
+0x081ca444 UNTESTABLE [] — no Rust port for this record
+0x081ca44e UNTESTABLE [] — no Rust port for this record
+0x081ca468 UNTESTABLE [] — no Rust port for this record
+0x081ca49a UNTESTABLE [] — no C counterpart in the tree or in git history
+0x081ca4b4 UNTESTABLE [] — no C counterpart in the tree or in git history
+0x081ca4c4 UNTESTABLE [] — no C counterpart in the tree or in git history
+0x081ca518 IDENTICAL [a:46]
+0x0834615c IDENTICAL [a:35]
+0x081ca6f4 UNTESTABLE [] — no C counterpart in the tree or in git history
+0x081ca76c IDENTICAL [a:46]
+0x081ca8da UNTESTABLE [] — no C counterpart in the tree or in git history
+0x081ca94c UNTESTABLE [] — no Rust port for this record
+0x081ca9c8 IDENTICAL [a:35]
+0x081ca9d8 IDENTICAL [a:35]
+0x081ca9e8 IDENTICAL [a:35]
+0x0834615c IDENTICAL [a:35]
+0x081ca9fc IDENTICAL [a:35]
+0x081caa10 IDENTICAL [a:35]
+0x081caa24 IDENTICAL [a:35]
+0x081caa38 IDENTICAL [a:35]
+0x081caa4c UNTESTABLE [] — no C counterpart in the tree or in git history
+0x081caa9c UNTESTABLE [] — no C counterpart in the tree or in git history
+0x081caadc UNTESTABLE [] — no C counterpart in the tree or in git history
+0x0834615c IDENTICAL [a:35]
+0x081cad0c UNTESTABLE [] — no C counterpart in the tree or in git history
+0x081cad98 UNTESTABLE [] — no C counterpart in the tree or in git history
+0x081cae38 UNTESTABLE [] — no C counterpart in the tree or in git history
+0x081cae68 DIVERGENT [a:35] — 34 divergent case(s)
+0x081caea8 UNTESTABLE [] — no C counterpart in the tree or in git history
+0x081cb170 IDENTICAL [a:21]
+0x081cb184 IDENTICAL [a:28]

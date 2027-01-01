@@ -1,0 +1,11 @@
+{"mode": "warm", "daemon_start": [null, 0.0, 0]}
+{"rep": 0, "wall": 8.53, "driver_user": 0.743, "driver_sys": 0.491, "exit": 0, "tail": "0x0834615c IDENTICAL [a:35]", "warm_daemon": [190138, 2.81, 102644], "stderr_tail": ""}
+{"rep": 1, "wall": 8.789, "driver_user": 0.869, "driver_sys": 0.571, "exit": 0, "tail": "0x0834615c IDENTICAL [a:35]", "warm_daemon": [190138, 5.34, 103164], "stderr_tail": ""}
+{"rep": 2, "wall": 8.997, "driver_user": 0.846, "driver_sys": 0.594, "exit": 0, "tail": "0x0834615c IDENTICAL [a:35]", "warm_daemon": [190138, 8.08, 103676], "stderr_tail": ""}
+{"rep": 3, "wall": 8.913, "driver_user": 0.892, "driver_sys": 0.591, "exit": 0, "tail": "0x0834615c IDENTICAL [a:35]", "warm_daemon": [190138, 10.65, 108280], "stderr_tail": ""}
+{"rep": 4, "wall": 8.563, "driver_user": 0.819, "driver_sys": 0.572, "exit": 0, "tail": "0x0834615c IDENTICAL [a:35]", "warm_daemon": [190138, 13.21, 108792], "stderr_tail": ""}
+{"rep": 5, "wall": 8.612, "driver_user": 0.82, "driver_sys": 0.544, "exit": 0, "tail": "0x0834615c IDENTICAL [a:35]", "warm_daemon": [190138, 15.79, 109300], "stderr_tail": ""}
+{"rep": 6, "wall": 8.724, "driver_user": 0.777, "driver_sys": 0.537, "exit": 0, "tail": "0x0834615c IDENTICAL [a:35]", "warm_daemon": [190138, 18.38, 109828], "stderr_tail": ""}
+{"rep": 7, "wall": 8.397, "driver_user": 0.797, "driver_sys": 0.547, "exit": 0, "tail": "0x0834615c IDENTICAL [a:35]", "warm_daemon": [190138, 20.96, 110336], "stderr_tail": ""}
+{"rep": 8, "wall": 8.885, "driver_user": 0.8, "driver_sys": 0.544, "exit": 0, "tail": "0x0834615c IDENTICAL [a:35]", "warm_daemon": [190138, 23.55, 112840], "stderr_tail": ""}
+{"rep": 9, "wall": 8.588, "driver_user": 0.742, "driver_sys": 0.482, "exit": 0, "tail": "0x0834615c IDENTICAL [a:35]", "warm_daemon": [190138, 26.14, 113116], "stderr_tail": ""}

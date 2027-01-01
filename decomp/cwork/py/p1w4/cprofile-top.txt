@@ -1,0 +1,32 @@
+Fri Jan  1 20:56:21 2027    /home/hatch/workspace/airreps/py-wt/decomp/cwork/py/p1w4/control.prof
+
+         186191 function calls (184919 primitive calls) in 6.889 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1159 to 22 due to restriction <22>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    105/1    0.001    0.000    6.890    6.890 {built-in method builtins.exec}
+        1    0.008    0.008    6.890    6.890 cwork/tools/fn_diff_test.py:1(<module>)
+        1    0.000    0.000    6.685    6.685 cwork/tools/fn_diff_test.py:672(main)
+        1    0.000    0.000    6.500    6.500 cwork/tools/fn_diff_test.py:561(test_record)
+        1    0.000    0.000    5.583    5.583 cwork/tools/fn_diff_test.py:235(corpus_a)
+        2    0.000    0.000    5.581    2.791 cwork/tools/fn_diff_test.py:222(adjudicate)
+        2    0.001    0.000    5.180    2.590 /home/hatch/workspace/airreps/py-wt/decomp/cwork/tools/gi_formed.py:112(adjudicate_sized)
+        2    0.002    0.001    4.710    2.355 /home/hatch/workspace/airreps/py-wt/decomp/cwork/tools/gi_formed.py:253(run_all)
+      140    0.004    0.000    4.572    0.033 /home/hatch/workspace/airreps/py-wt/decomp/tools/gl/ae2run_client.py:164(run_job)
+      141    4.235    0.030    4.236    0.030 {method 'readline' of '_io.TextIOWrapper' objects}
+       70    0.002    0.000    4.028    0.058 /home/hatch/workspace/airreps/py-wt/decomp/cwork/tools/ft_formed.py:1691(run_case)
+       70    0.001    0.000    4.003    0.057 /home/hatch/workspace/airreps/py-wt/decomp/tools/gl/ae2run_formed.py:30(run_case_rs)
+       15    0.000    0.000    1.273    0.085 /usr/lib/python3.12/subprocess.py:506(run)
+       15    0.000    0.000    1.261    0.084 /usr/lib/python3.12/subprocess.py:1165(communicate)
+       15    0.001    0.000    1.261    0.084 /usr/lib/python3.12/subprocess.py:2062(_communicate)
+       24    0.000    0.000    1.258    0.052 /usr/lib/python3.12/selectors.py:402(select)
+       24    1.258    0.052    1.258    0.052 {method 'poll' of 'select.poll' objects}
+        1    0.000    0.000    0.915    0.915 cwork/tools/fn_diff_test.py:164(resolve_record)
+        1    0.000    0.000    0.915    0.915 cwork/tools/fn_diff_test.py:119(recover_c_source)
+        3    0.000    0.000    0.906    0.302 cwork/tools/fn_diff_test.py:114(git)
+       70    0.001    0.000    0.681    0.010 /home/hatch/workspace/airreps/py-wt/decomp/cwork/tools/verify_band.py:209(_run_cov)
+       70    0.001    0.000    0.671    0.010 /home/hatch/workspace/airreps/py-wt/decomp/tools/gl/ae2run_cover.py:62(run_cov_rs)
+
+

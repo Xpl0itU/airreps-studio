@@ -1,0 +1,6 @@
+{"mode": "fresh", "daemon_start": [181286, 4.02, 109376]}
+{"rep": 0, "wall": 8.092, "driver_user": 0.803, "driver_sys": 0.615, "exit": 0, "tail": "0x0834615c IDENTICAL [a:35]", "warm_daemon": [181286, 4.02, 109376], "stderr_tail": ""}
+{"rep": 1, "wall": 8.192, "driver_user": 0.795, "driver_sys": 0.551, "exit": 0, "tail": "0x0834615c IDENTICAL [a:35]", "warm_daemon": [181286, 4.02, 109376], "stderr_tail": ""}
+{"rep": 2, "wall": 8.589, "driver_user": 0.865, "driver_sys": 0.543, "exit": 0, "tail": "0x0834615c IDENTICAL [a:35]", "warm_daemon": [181286, 4.02, 109376], "stderr_tail": ""}
+{"rep": 3, "wall": 8.487, "driver_user": 0.815, "driver_sys": 0.494, "exit": 0, "tail": "0x0834615c IDENTICAL [a:35]", "warm_daemon": [181286, 4.02, 109376], "stderr_tail": ""}
+{"rep": 4, "wall": 7.444, "driver_user": 0.796, "driver_sys": 0.528, "exit": 0, "tail": "0x0834615c IDENTICAL [a:35]", "warm_daemon": [null, 0.0, 0], "stderr_tail": ""}
