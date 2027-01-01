@@ -1,0 +1,44 @@
+{
+ "addr": "0x0834615c",
+ "cave": null,
+ "build_used": "NY rs=o3 c=o2",
+ "recipe_env": {
+  "NY_RS_OPT": "3",
+  "NY_C_OPT": "-O2"
+ },
+ "source": "src/rust/stage_frame_copy__0834615c.rs",
+ "symbol": "stage_frame_copy__0834615c",
+ "config": "gcc13@-Os",
+ "census_span": 58,
+ "baseline": {
+  "comparable": 35,
+  "failures": 0,
+  "blocks_covered": 6,
+  "blocks_total": 6,
+  "tier": "C-semantic"
+ },
+ "control_fn_diff_rc": 0,
+ "control_secs": 24.7,
+ "control_timeout": false,
+ "fndiff": {
+  "verdict": "IDENTICAL",
+  "comparable_total": 97,
+  "corpora": {
+   "a": {
+    "cases": 35,
+    "comparable": 35,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 62,
+    "comparable": 62,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ }
+}

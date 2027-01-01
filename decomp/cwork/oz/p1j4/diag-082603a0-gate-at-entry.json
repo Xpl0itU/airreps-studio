@@ -1,0 +1,23 @@
+{
+ "addr": "0x082603a0",
+ "diag": "oa_gate_driver at stock entry",
+ "rc": 0,
+ "secs": 7.7,
+ "timeout": false,
+ "gate": {
+  "address": "0x082603a0",
+  "cave": "0x082603a0",
+  "verdict": "FAIL",
+  "formed_verdict": "FAIL",
+  "byte_identical": false,
+  "comparable": 0,
+  "failures": 103,
+  "fail_detail": "case all-zero: r0 differs",
+  "blocks_total": 3,
+  "blocks_covered": 0,
+  "cand_blob_bytes": 108,
+  "orig_bytes": 72,
+  "secs": 7.3,
+  "secs_adjudicate": 7.1
+ }
+}
