@@ -1210,6 +1210,10 @@ impl VmaPool {
             .ctl_remove_cache(VMA_SENTINEL as u64, (VMA_SENTINEL + PAGE) as u64)
             .ok();
         self.runs += 1;
+        let tbfe = tb_flush_every();
+        if tbfe > 0 && self.runs % tbfe == 0 {
+            self.uc.ctl_flush_tb().ok();
+        }
         if broken || matches!(result, Err(RunErr::Fault(_))) || self.runs >= 8192 {
             self.dirty = true;
         }
@@ -1758,6 +1762,33 @@ static ORIG_CACHE: std::sync::OnceLock<
     std::sync::Mutex<std::collections::HashMap<u64, (Vec<u8>, Snap)>>,
 > = std::sync::OnceLock::new();
 
+fn orig_bound() -> usize {
+    static B: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
+    *B.get_or_init(|| {
+        std::env::var("AE2RUN_ORIG_CACHE")
+            .ok()
+            .and_then(|s| s.parse::<usize>().ok())
+            .filter(|n| *n > 0)
+            .unwrap_or(128)
+    })
+}
+
+/// Task PY W3: periodic Unicorn TB-cache flush interval
+/// (per pooled run, AE2RUN_TB_FLUSH_EVERY); default 64.
+/// The vendored unicorn-engine 2.1.5 bindings expose no
+/// TB-cache size ctl — ctl_flush_tb is the only bound.
+/// Measured: -12 MB session40 peak at no measurable CPU
+/// cost (P1-W3-RESULTS).
+pub fn tb_flush_every() -> u32 {
+    static B: std::sync::OnceLock<u32> = std::sync::OnceLock::new();
+    *B.get_or_init(|| {
+        std::env::var("AE2RUN_TB_FLUSH_EVERY")
+            .ok()
+            .and_then(|s| s.parse::<u32>().ok())
+            .unwrap_or(64)
+    })
+}
+
 /// run_vma with the original-side cache. Sound only for the
 /// ORIGINAL side of a differential (the candidate side is
 /// never cached: it is the thing being tested).
@@ -1792,7 +1823,9 @@ pub fn run_vma_orig_cached(
         // Task PX: clear-at-bound at 128 entries (was a
         // 2048-entry cliff, ~292 MiB worst). An evicted
         // entry is recomputed identically by run_vma_filled.
-        if map.len() >= 128 {
+        // Task PY W3: bound env-tunable for A/B measurement
+        // (AE2RUN_ORIG_CACHE); unset = 128.
+        if map.len() >= orig_bound() {
             map.clear();
         }
         map.insert(bucket, (key, snap.clone()));

@@ -621,6 +621,39 @@ fn mt_check(path: &str) -> i32 {
     }
 }
 
+extern "C" {
+    fn malloc_trim(pad: usize) -> std::ffi::c_int;
+}
+
+/// Task PY W3: return freed heap pages to the OS at job
+/// boundaries (AE2RUN_TRIM_EVERY jobs; default 64, 0 = off).
+/// Measured: -12.4 MB RSS after a control session at no
+/// measurable CPU cost (P1-W3-RESULTS). glibc malloc_trim
+/// only releases free memory at the top of the heap / free
+/// mmap chunks; it cannot move live data.
+fn maybe_trim() {
+    static EVERY: std::sync::OnceLock<u64> = std::sync::OnceLock::new();
+    static COUNT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    let every = *EVERY.get_or_init(|| {
+        std::env::var("AE2RUN_TRIM_EVERY")
+            .ok()
+            .and_then(|s| s.parse::<u64>().ok())
+            .unwrap_or(64)
+    });
+    if every == 0 {
+        return;
+    }
+    let n = COUNT.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1;
+    if n % every == 0 {
+        // SAFETY: malloc_trim(0) is a glibc allocator call with
+        // no pointer arguments and no preconditions beyond a
+        // live C allocator (LOCAL FACT: this process links
+        // glibc and all allocations go through it); it only
+        // releases pages the allocator itself marked free.
+        unsafe { malloc_trim(0) };
+    }
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     if args.len() >= 4 && args[1] == "bench" {
@@ -693,6 +726,7 @@ fn main() {
         };
         writeln!(out, "{resp}").unwrap();
         out.flush().unwrap();
+        maybe_trim();
     };
     if let Some(first) = pending {
         handle(&first, &mut out);

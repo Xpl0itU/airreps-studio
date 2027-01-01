@@ -82,13 +82,32 @@ pub(crate) mod wincache {
     /// LRU evicts only the coldest set; the bytes served
     /// are the same pure function of (wbase, case) either
     /// way.
-    /// Task PX: the bound is now total cached fill bytes
-    /// (48 MiB, ~4 sets of 12.02 MiB), not a set count —
-    /// the old 144-set bound allowed ~1.69 GiB worst case.
-    /// Eviction only forces deterministic regeneration.
+    /// Task PX: the bound is now total cached fill bytes,
+    /// not a set count — the old 144-set bound allowed
+    /// ~1.69 GiB worst case. Eviction only forces
+    /// deterministic regeneration. Task PY W3: the byte
+    /// cap is 576 MiB (working-set sized, see MAX_BYTES).
     static USE_TICK: OnceLock<Mutex<HashMap<u32, u64>>> = OnceLock::new();
     static TICK: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
-    const MAX_BYTES: usize = 48 * 1024 * 1024;
+    // Task PY W3: 48 MiB (PX) sat far below the session40
+    // working set (~48 sets x 12.02 MiB) and thrashed: any
+    // cap < ~576 MiB paid the full recompute cost. Sized to
+    // the measured working set; see P1-W3-RESULTS.
+    const MAX_BYTES: usize = 576 * 1024 * 1024;
+
+    /// Task PY W3: cap is env-tunable for A/B measurement
+    /// (AE2RUN_WINCACHE_MIB, MiB); unset = MAX_BYTES.
+    fn max_bytes() -> usize {
+        static CAP: OnceLock<usize> = OnceLock::new();
+        *CAP.get_or_init(|| {
+            std::env::var("AE2RUN_WINCACHE_MIB")
+                .ok()
+                .and_then(|s| s.parse::<usize>().ok())
+                .filter(|m| *m > 0)
+                .map(|m| m * 1024 * 1024)
+                .unwrap_or(MAX_BYTES)
+        })
+    }
 
     fn touch(case: u32) {
         let ticks = USE_TICK.get_or_init(|| Mutex::new(HashMap::new()));
@@ -113,7 +132,7 @@ pub(crate) mod wincache {
         // until the new fill fits under the byte cap.
         loop {
             let total: usize = map.values().map(|a| a.len()).sum();
-            if total + v.len() <= MAX_BYTES {
+            if total + v.len() <= max_bytes() {
                 break;
             }
             let sets: std::collections::HashSet<u32> =
@@ -465,6 +484,10 @@ impl CovPool {
             .ctl_remove_cache(VMA_SENTINEL as u64, (VMA_SENTINEL + PAGE) as u64)
             .ok();
         self.runs += 1;
+        let tbfe = crate::runner::tb_flush_every();
+        if tbfe > 0 && self.runs % tbfe == 0 {
+            self.uc.ctl_flush_tb().ok();
+        }
         if broken || emu_err || self.runs >= 8192 {
             self.dirty = true;
         }
