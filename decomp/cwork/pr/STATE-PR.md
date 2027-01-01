@@ -230,6 +230,44 @@ Step 4 acceptance, as its own mini-leg.
   throttled batch (driver state SN, accounts landing), NOT frozen,
   NOT wedged; recorded here so a successor does not re-litigate it.
 
+## ADDENDUM (2027-01-01 ~20:46, W2C checkpoint b7f5b3b09 on oz-v8)
+Supersedes the Step 2 census/residue unknowns above:
+- Census: 268 of 287 unique runnable legs have final verdicts
+  (scope correction: 299 enumerated = 287 unique + 11 duplicates +
+  the cave-less control). Remaining: 19 legs, all named in
+  RESULTS-P1-W2B.md §7 with the exact resume command
+  (census_solo.py, no args, skips completed legs). By camp:
+  rec190 184/188, regate_build 37/37, regate_build_rust 22/37,
+  p3incb 25/25.
+- **Census headline: 76 population-relevant verdict flips, ALL
+  losing (IDENTICAL→DIVERGENT) under the fixed instrument**
+  (pairs over the 268: 182 IDENTICAL→IDENTICAL, 76
+  IDENTICAL→DIVERGENT, 10 DIVERGENT→DIVERGENT, 0
+  DIVERGENT→IDENTICAL). Per-record adjudication of the 76 is NOT
+  done — successor step 3, and it bears directly on the Step 1
+  ruling (the 7 set-(b) disagreements may belong to this class).
+  Full per-leg census table not yet generated (successor step 2;
+  the counts are computed from the committed acc files).
+- Control under the fixed instrument with recipe env present:
+  0x0834615c IDENTICAL, comparable 97.
+- **0x0828f5bc: adjudication COMPLETE — record stays OUT,
+  population stays 578.** The residue is a remaining instrument
+  artefact, proven: independent Unicorn ground truth (call model
+  applied to both sides) shows the record fully equal; the
+  production daemon's per-target callee-return model reaches the
+  original side and the single-callsite C candidate but not the
+  Rust candidate's split-callsite form (two callsites, a shape
+  neither stock nor the C twin has). OUT per the no-special-casing
+  rule until an instrument-side fix lands and both legs re-run
+  fully clean (path in RESULTS-P1-W2B.md §8/§9). This closes
+  Step 2's question with verdict (B)-equivalent for the record:
+  the cleanenv clearing does not stand under the standard
+  instrument, and the remaining divergence is instrument-side,
+  not the record's.
+- W1B's own pause checkpoint is still owed at this writing (its
+  sets (c)/(d) + 7-record adjudication state); when it lands it
+  will be RESULTS-P1-W1B.md on oz-v8.
+
 ## Resume order (when the maintainer lifts the pause)
 1. W1B finishes the 7-record adjudication + sets (c)/(d); ruling
    written. If DISAGREE stands: widened re-gate as the ruling names.
