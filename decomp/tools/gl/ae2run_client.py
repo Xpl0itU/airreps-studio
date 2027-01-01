@@ -14,6 +14,14 @@ Rust daemon only under the deliberate AE2RUN_DAEMON=rust
 switch. _CANONICAL_BIN below is that Blood path — the
 managed-vs-pinned test compares against it, so it must
 match ae2run_host.BLOOD_BIN.
+
+Task PQ (2027-01-01): production reverts to the Rust
+daemon; the canonical chain binary is the tail-exec
+x86-64-v2 Rust build (tools/ae2run/target-v2/release/
+ae2run), which ae2run_host.ensure_binary() serves by
+default. _CANONICAL_BIN below is that Rust v2 path — the
+managed-vs-pinned test compares against it, so it must
+match ae2run_host.V2_BIN.
 """
 import json
 import os
@@ -30,7 +38,7 @@ import cprobe  # noqa: E402
 import gen_band  # noqa: E402
 import itstate_fix  # noqa: E402
 
-_CANONICAL_BIN = (DECOMP / "tools" / "ae2run" / "target-blood"
+_CANONICAL_BIN = (DECOMP / "tools" / "ae2run" / "target-v2"
                   / "release" / "ae2run")
 BIN = Path(os.environ.get("AE2RUN_BIN", str(_CANONICAL_BIN)))
 _daemon = None
