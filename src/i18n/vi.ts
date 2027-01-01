@@ -981,6 +981,14 @@ export const VI: Dictionary = {
     "Chụp tai thứ hai không phản hồi. Cả hai bên đều phải được kết nối để mỗi bên nhận đúng tệp của mình.",
   "firmware.gatePairNeedsPartner":
     "Mỗi bên tai nghe có một tệp riêng, nhưng tai nghe còn lại không phản hồi. Cả hai đều phải được kết nối để mỗi bên nhận đúng tệp của mình.",
+  "firmware.gatePendingVersionConflict":
+    "Trên tai nghe này, một bản cập nhật của phiên bản khác đã bắt đầu và chưa kết thúc. Studio sẽ không trộn lẫn hai bản. Hãy để bản cập nhật trước hoàn tất, hoặc chọn phiên bản đó thay thế.",
+  "firmware.gateOfferNotNewer":
+    "Tai nghe đã chạy phiên bản này hoặc mới hơn, nên không có gì mới để cài đặt. Hãy chọn một phiên bản mới hơn cho mẫu của bạn.",
+  "firmware.gateChargeTooLow":
+    "Một tai nghe đang dưới {min} %, mức pin mà một bản cập nhật cần. Hãy sạc cả hai tai nghe rồi thử lại.",
+  "firmware.gateChargeUnknown":
+    "Studio không đọc được mức pin của tai nghe, nên không thể biết pin có đủ cho một bản cập nhật hay không. Hãy kết nối lại rồi chọn lại phiên bản này.",
   "firmware.checkTesterVersion": "Đang chạy {version}, phiên bản cần có cho bản này",
   "firmware.gateTesterVersion":
     "Phiên bản này chỉ cài được vào tai nghe đang chạy {version}. Trước tiên, cài {name} rồi kết nối lại. Sau đó chọn lại phiên bản này.",

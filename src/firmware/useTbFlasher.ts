@@ -446,7 +446,9 @@ export function useTbFlasher() {
     // (`olderAck` alone is true for every non-older build, so the deferral has to
     // name the older build itself.)
     deviceVersion: older && olderAckFor === confirming ? undefined : (info?.firmwareVersion ?? null),
-    battery: info ?? null,
+    // Only once a package is loaded: with nothing chosen, the battery check below
+    // already owns the unread/low wording, and the plan has nothing to protect yet.
+    battery: pkg ? (info ?? null) : undefined,
     minChargePercent: MIN_BATTERY,
     // `pendingVersion` deliberately left out: no caller-side source exists.
     // fotaResume stores no version — a resumable staged copy is identified inside

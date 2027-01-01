@@ -998,6 +998,14 @@ export const IT: Dictionary = {
     "Il secondo padiglione non risponde. Devono essere connessi entrambi, così ciascuno riceve il proprio file.",
   "firmware.gatePairNeedsPartner":
     "C’è un file per ciascun auricolare, ma l’altro auricolare non risponde. Devono essere connessi entrambi, così ciascuno riceve il proprio file.",
+  "firmware.gatePendingVersionConflict":
+    "Su questi auricolari è stato avviato un aggiornamento di una versione diversa e non è terminato. Studio non mescolerà i due. Lasci terminare l’aggiornamento precedente, oppure scelga quella versione.",
+  "firmware.gateOfferNotNewer":
+    "Gli auricolari hanno già questa versione o una più recente, quindi non c’è nulla di nuovo da installare. Scelga una versione più recente per il suo modello.",
+  "firmware.gateChargeTooLow":
+    "Un auricolare è sotto il {min} %, la carica che serve a un aggiornamento. Carichi entrambi gli auricolari e riprovi.",
+  "firmware.gateChargeUnknown":
+    "Studio non è riuscito a leggere la carica degli auricolari, quindi non può sapere se basta per un aggiornamento. Li ricolleghi e scelga di nuovo questa versione.",
   "firmware.checkTesterVersion": "Hai {version}, quella per cui è fatta questa",
   "firmware.gateTesterVersion":
     "Questa versione si installa solo su auricolari che hanno già {version}. Prima installa {name} e riconnettili. Poi scegli di nuovo questa.",

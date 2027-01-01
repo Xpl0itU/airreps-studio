@@ -866,7 +866,7 @@ export const ZH: Record<MessageKey, string> = {
   "firmware.gateDualCupNeedsPartner": "第二个耳罩没有回应。两个耳罩都必须处于连接状态，才能各自装入对应的文件。",
   "firmware.gatePairNeedsPartner": "左右耳机各有一个文件，但另一只耳机没有回应。两只耳机都必须处于连接状态，才能各自装入对应的文件。",
   "firmware.gatePendingVersionConflict": "这些耳机上已经开始了一次不同版本的更新，但尚未完成。Studio 不会将两者混在一起。请让先前的更新完成，或改为选择那个版本。",
-  "firmware.gateOfferNotNewer": "耳机已经运行此版本或更新的版本，因此没有新内容可安装。请为您的型号选择更新的版本。",
+  "firmware.gateOfferNotNewer": "耳机已经运行此版本或更新的版本，因此没有新内容可安装。请选择适用于此型号的更新版本。",
   "firmware.gateChargeTooLow": "有一只耳机低于 {min}%，达不到更新所需的电量。请为两只耳机充电，然后重试。",
   "firmware.gateChargeUnknown": "Studio 无法读取耳机的电量，因此无法判断电量是否足够进行更新。请重新连接，然后再次选择此版本。",
   "firmware.checkTesterVersion": "正在运行 {version}，此版本正适用于它",

@@ -991,6 +991,14 @@ export const DE: Dictionary = {
     "Die zweite Hörmuschel antwortet nicht. Beide müssen verbunden sein, damit jede ihre eigene Datei kriegt.",
   "firmware.gatePairNeedsPartner":
     "Jeder Kopfhörer hat seine eigene Datei, aber der andere antwortet nicht. Beide müssen verbunden sein, damit jeder seine kriegt.",
+  "firmware.gatePendingVersionConflict":
+    "Auf diesen Ohrhörern wurde ein Update mit einer anderen Version begonnen und nicht beendet. Studio mischt die beiden nicht. Lassen Sie das frühere Update fertig werden, oder wählen Sie stattdessen jene Version.",
+  "firmware.gateOfferNotNewer":
+    "Die Ohrhörer laufen bereits mit dieser Version oder einer neueren, also gibt es nichts Neues zu installieren. Wählen Sie eine neuere Version für Ihr Modell.",
+  "firmware.gateChargeTooLow":
+    "Ein Ohrhörer liegt unter {min} %, der Ladung, die ein Update braucht. Laden Sie beide Ohrhörer auf und versuchen Sie es dann erneut.",
+  "firmware.gateChargeUnknown":
+    "Studio konnte den Ladestand der Ohrhörer nicht lesen und kann daher nicht sagen, ob er für ein Update reicht. Verbinden Sie sie erneut und wählen Sie diese Version dann noch einmal.",
   "firmware.checkTesterVersion": "Hat {version}, die Version, für die diese hier gemacht ist",
   "firmware.gateTesterVersion":
     "Diese Version kommt nur auf Kopfhörer, auf denen schon {version} läuft. Installier erst {name} und verbinde neu. Wähl sie danach noch mal aus.",
