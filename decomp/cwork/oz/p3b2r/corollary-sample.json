@@ -1,0 +1,227 @@
+[
+ {
+  "addr": "0x082abfb8",
+  "entry": "build_message__082abfb8",
+  "source": "src/rust/build_message__082abfb8.rs",
+  "config": "gcc13@-Os",
+  "cave": "0x8335c70",
+  "cave_span": 38,
+  "layout": [
+   [
+    ".text.build_message__082abfb8",
+    "0x8335c70",
+    38
+   ]
+  ]
+ },
+ {
+  "addr": "0x082b8484",
+  "entry": "fn_082b8484",
+  "source": "src/rust/fn_082b8484.rs",
+  "config": "gcc13@-Os",
+  "cave": "0x8341e98",
+  "cave_span": 46,
+  "layout": [
+   [
+    ".text.fn_082b8484",
+    "0x8341e98",
+    46
+   ]
+  ]
+ },
+ {
+  "addr": "0x082cc010",
+  "entry": "fn_082cc010",
+  "source": "src/rust/fn_082cc010.rs",
+  "config": "gcc13@-Os",
+  "cave": "0x83276e0",
+  "cave_span": 46,
+  "layout": [
+   [
+    ".text.fn_082cc010",
+    "0x83276e0",
+    46
+   ]
+  ]
+ },
+ {
+  "addr": "0x082b7c4c",
+  "entry": "record_field_product_sum__082b7c4c",
+  "source": "src/rust/record_field_product_sum__082b7c4c.rs",
+  "config": "gcc13@-Os",
+  "cave": "0x8327bc6",
+  "cave_span": 50,
+  "layout": [
+   [
+    ".text.record_field_product_sum__082b7c4c",
+    "0x8327bc6",
+    50
+   ]
+  ]
+ },
+ {
+  "addr": "0x082e8c66",
+  "entry": "copy_strided_word_pairs__082e8c66",
+  "source": "src/rust/copy_strided_word_pairs__082e8c66.rs",
+  "config": "gcc13@-Os",
+  "cave": "0x8327c4a",
+  "cave_span": 44,
+  "layout": [
+   [
+    ".text.copy_strided_word_pairs__082e8c66",
+    "0x8327c4a",
+    44
+   ]
+  ]
+ },
+ {
+  "addr": "0x08243124",
+  "entry": "indexed_byte_low_nibble_update__08243124",
+  "source": "src/rust/indexed_byte_low_nibble_update__08243124.rs",
+  "config": "gcc13@-Os",
+  "cave": "0x8325de6",
+  "cave_span": 104,
+  "layout": [
+   [
+    ".text.indexed_byte_low_nibble_update__08243124",
+    "0x8325de6",
+    104
+   ]
+  ]
+ },
+ {
+  "addr": "0x0825e0ec",
+  "entry": "fn_0825e0ec",
+  "source": "src/rust/fn_0825e0ec.rs",
+  "config": "gcc13@-Os",
+  "cave": "0x8369d40",
+  "cave_span": 428,
+  "layout": [
+   [
+    ".text.fn_0825e0ec",
+    "0x8369d40",
+    428
+   ]
+  ]
+ },
+ {
+  "addr": "0x082110e0",
+  "entry": "fn_082110e0",
+  "source": "src/rust/fn_082110e0.rs",
+  "config": "gcc13@-Os",
+  "cave": "0x836a3cc",
+  "cave_span": 468,
+  "layout": [
+   [
+    ".text.fn_082110e0",
+    "0x836a3cc",
+    468
+   ]
+  ]
+ },
+ {
+  "addr": "0x081cef2c",
+  "entry": "fn_081cef2c",
+  "source": "src/rust/fn_081cef2c.rs",
+  "config": "gcc13@-Os",
+  "cave": "0x836ac20",
+  "cave_span": 376,
+  "layout": [
+   [
+    ".text.fn_081cef2c",
+    "0x836ac20",
+    376
+   ]
+  ]
+ },
+ {
+  "addr": "0x0829afd0",
+  "entry": "fn_0829afd0",
+  "source": "src/rust/fn_0829afd0.rs",
+  "config": "gcc13@-Os",
+  "cave": "0x836ddcc",
+  "cave_span": 618,
+  "layout": [
+   [
+    ".text.fn_0829afd0",
+    "0x836ddcc",
+    618
+   ]
+  ]
+ },
+ {
+  "addr": "0x0821a27a",
+  "entry": "table_search_three_word_keys__0821a27a",
+  "source": "src/rust/table_search_three_word_keys__0821a27a.rs",
+  "config": "gcc13@-Os",
+  "cave": "0x8327b84",
+  "cave_span": 52,
+  "layout": [
+   [
+    ".text.table_search_three_word_keys__0821a27a",
+    "0x8327b84",
+    52
+   ]
+  ]
+ },
+ {
+  "addr": "0x082431ae",
+  "entry": "fn_082431ae",
+  "source": "src/rust/fn_082431ae.rs",
+  "config": "gcc13@-Os",
+  "cave": "0x8326208",
+  "cave_span": 74,
+  "layout": [
+   [
+    ".text.fn_082431ae",
+    "0x8326208",
+    74
+   ]
+  ]
+ },
+ {
+  "addr": "0x081fcb3c",
+  "entry": "find_nearest_entry_above__081fcb3c",
+  "source": "src/rust/find_nearest_entry_above__081fcb3c.rs",
+  "config": "gcc13@-Os",
+  "cave": "0x83262e8",
+  "cave_span": 76,
+  "layout": [
+   [
+    ".text.find_nearest_entry_above__081fcb3c",
+    "0x83262e8",
+    76
+   ]
+  ]
+ },
+ {
+  "addr": "0x08244bec",
+  "entry": "indexed_byte_bit7_update__08244bec",
+  "source": "src/rust/indexed_byte_bit7_update__08244bec.rs",
+  "config": "gcc13@-Os",
+  "cave": "0x8366f3c",
+  "cave_span": 84,
+  "layout": [
+   [
+    ".text.indexed_byte_bit7_update__08244bec",
+    "0x8366f3c",
+    84
+   ]
+  ]
+ },
+ {
+  "addr": "0x081ca9d8",
+  "entry": "fn_081ca9d8",
+  "source": "src/rust/fn_081ca9d8.rs",
+  "config": "gcc13@-Os",
+  "cave": "0x83267e8",
+  "cave_span": 46,
+  "layout": [
+   [
+    ".text.fn_081ca9d8",
+    "0x83267e8",
+    46
+   ]
+  ]
+ }
+]
