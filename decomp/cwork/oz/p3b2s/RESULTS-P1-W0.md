@@ -146,4 +146,4 @@ ae2run_formed.py divergence (named, left), Step 3
 segment build (later task; §5 is its precondition check
 only).
 
-Token-savers: rtk 6 calls, ctx 0 calls
+Token-savers: rtk 10 calls, ctx 0 calls
