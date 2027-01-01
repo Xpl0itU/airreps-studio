@@ -87,21 +87,48 @@ the same directory (Phase 0: RESULTS-PU-P0.md).
   admit_*.log (admission unresolved: retired port's
   binary rejected "parity sample too small (2)"; one
   Rust-daemon gv_admit attempt died mid-job, no
-  verdict taken). W3b's own checkpoint:
-  pu-scratch-p2i3/W3B-STATE.md (owed under the pause
-  order — check there first on resume).
-  REMAINING on resume, in order: (1) finish AFTER
-  control for 0x08226c14, 0x0834615c, 0x081cc2ac;
-  (2) adjudicate the one visible delta — 0x08309870
-  corpus-b comparable 53 → 62, divergent unchanged
-  at 4 (in-class if the record's own tail targets
-  are now declared; else the control FAILS on an
-  unexplained delta); (3) 0x081cc2ac full re-gate
-  via the formed path that produced PH's standing
-  (IDENTICAL, comparable 235, divergent 0,
-  joint_fail 1 pre-change); (4) fresh gv_admit record
-  for the production Rust daemon; (5) write
-  RESULTS-PU-P2-W3.md on pu-p2-item3 + commit.
+  verdict taken). W3b's own checkpoint (READ FIRST on
+  resume): pu-scratch-p2i3/W3B-STATE.md — full state,
+  pointers, exact resume invocations per step.
+  W3b progress before the pause bit: AFTER control
+  DONE (full 15 re-run under batch-run, not a merge;
+  after.json + after.log in scratch; W3's partial log
+  preserved as after_partial_w3.log, matches on all
+  12 records it covered; result: 13 IDENTICAL exact-
+  matching BEFORE, 0x08309870 DIVERGENT (delta),
+  0x081cc2ac UNTESTABLE via fn_diff a 206/0 b 130/0).
+  The 0x08309870 delta is ADJUDICATED: out-of-class —
+  its declaration is [] before and after (its exit is
+  `bx ip` to RAM-resident 0x14201e24, the register-
+  indirect class the change does not declare); the
+  ONLY control record whose declaration changed is
+  0x081cc2ac (+8 tail targets, listed in W3B-STATE).
+  Mechanism: corpus-b comparability for this
+  RAM-veneer record is run-context unstable (isolated
+  corpus-b new code 53 comparable; old-_callees_for-
+  simulated single 61; new-code single 62; BEFORE
+  batch 53/14 joint; AFTER batch 62/0, twice) while
+  the verdict-relevant part (4 divergent, all corpus
+  a, same cases) is stable in every run. Report
+  write-up of this adjudication is still owed in
+  RESULTS-PU-P2-W3.md.
+  REMAINING on resume, in order: (1) 0x081cc2ac
+  formed-harness (OY proto) re-gate — prepared as
+  pu-scratch-p2i3/probe_cc2ac_proto.py, NOT run;
+  PH pre-change tallies: a 105 comparable/0 div/1
+  joint, b 130/130/0/0, IDENTICAL, 235 total;
+  (2) admission retry — last attempt (fork-rewrite
+  corpora, production binary md5 32ef6f1f…, the PQ
+  pin) reached parity 3/8 then the daemon died
+  mid-job (EOFError, exit 2) during host OOM kills;
+  retry invocation in W3B-STATE.md; note the gate
+  runs executed with AE2RUN_HOST_OFF=1 against the
+  binary directly, no resolver admission covered
+  them in-process; (3) write RESULTS-PU-P2-W3.md on
+  pu-p2-item3 + commit. Housekeeping: scratch
+  worktree pu-p2i3-pre-wt was created for an A/B
+  check, nothing ever ran in it — removable on
+  resume.
 - Phase 2 synthesis RESULTS-PU-P2.md NOT written —
   owed on resume, after item 3 closes. Q1/Q2 verdicts
   above are final and citable by PR now.
