@@ -12,13 +12,27 @@ Branch: px-mem · Worktree: ~/workspace/airreps/px-wt · Base: origin/main.
   ~0.7 GB Python drivers, AirReps total ~4.0 GB of 8.0 GB.
 
 ## Phases
-- [ ] Phase 0 — profile: reference workload named; per-instance peak breakdown
-      (smaps_rollup, smaps by mapping, PSS vs RSS, Unicorn allocations, image
-      copies, buffers, growth-over-jobs curve, Python driver footprint).
-- [ ] Phase 1 — reduce per-instance peak to <= ~300 MB on the reference test
-      (or report measured floor). Regression sample: control 0x0834615c + >=20
-      records spanning identical/divergent/untestable, gated before/after,
-      verdicts must be IDENTICAL set. Fresh admission, x86-64-v2 stamp.
+- [x] Phase 0 — profile: DONE 2027-01-01 (shards P0-W1-PROFILE.md,
+      P0-W2-CODEAUDIT.md). Reference workload: fn_diff_test.py formed gate,
+      control 0x0834615c corpora a (IDENTICAL [a:35]).
+      Measured: idle daemon 22 MB; single-job peak 487,560 kB RSS, 99.3%
+      private anon, PSS ~= RSS (nothing shared). Growth: +212,500 kB over
+      40 jobs, no plateau (per-record retention). Foreign aged daemon:
+      1,609,224 kB RSS. Driver: ~115 MB RSS.
+      Convicted, ranked: (1) wincache seeded fills (cover.rs:81,93) —
+      process-global, <=144 case sets x 12.02 MiB = 1.69 GiB worst, pure
+      memoisation of deterministic fills; step +144,548 kB at job 16
+      ~= 12 new sets x 12.02 MiB. (2) ORIG_CACHE (runner.rs:1757) —
+      <=2048 entries x >=146 KiB ~= 292 MiB worst, cliff-clear only.
+      (3) thread-local pools ~49.4 MiB host floor/thread x <=4 threads,
+      Unicorn TB cache unbounded by any ctl. Image file is only 2.59 MiB;
+      file-backed RSS 1.8 MB — page cache/mmap theories exonerated.
+- [ ] Phase 1 — in flight (W3): byte-cap wincache (~48 MiB), ORIG_CACHE
+      2048 -> 128 entries; both are verdict-neutral memoisation caps.
+      Rebuild --v2 in px-wt, pin at px-scratch (non-canonical), regression:
+      control + W1's 40-job list, verdicts vs production binary must match
+      exactly; re-measure control peak + 40-job growth. If peak still
+      >300 MB, try Unicorn TB-cache ctl next and report.
 - [ ] Phase 2 — driver-enforced concurrency cap sized so AirReps total
       <= ~2 GB with a protected build running; enforcement proven live.
 
