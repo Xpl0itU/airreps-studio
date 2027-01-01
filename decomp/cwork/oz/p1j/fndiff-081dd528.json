@@ -1,0 +1,104 @@
+{
+ "tool": "oa_fn_diff",
+ "results": [
+  {
+   "address": "0x081dd528",
+   "corpora": {
+    "a": {
+     "cases": 80,
+     "comparable": 80,
+     "divergent": 1,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 131,
+     "comparable": 130,
+     "divergent": 89,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 184,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081dd528.c",
+    "rs_src": "src/rust/fn_081dd528.rs",
+    "rs_symbol": "fn_081dd528"
+   },
+   "comparable_total": 210,
+   "verdict": "DIVERGENT",
+   "divergent_cases": [
+    {
+     "corpus": "a",
+     "case": "all-zero",
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "r0 differs"
+    },
+    {
+     "corpus": "b",
+     "case": "b-null-a0-o0",
+     "reg": null,
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "r0 differs"
+    },
+    {
+     "corpus": "b",
+     "case": "b-arg1-0",
+     "reg": [
+      1,
+      0
+     ],
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "r0 differs"
+    },
+    {
+     "corpus": "b",
+     "case": "b-arg1-1",
+     "reg": [
+      1,
+      1
+     ],
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "r0 differs"
+    },
+    {
+     "corpus": "b",
+     "case": "b-arg1-2",
+     "reg": [
+      1,
+      1
+     ],
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "pass",
+     "r_status": "fail",
+     "c_detail": "",
+     "r_detail": "r0 differs"
+    }
+   ],
+   "secs": 52.5,
+   "cave": "0x836a760",
+   "tool": "oa_fn_diff (fn_diff_test, Rust leg relocated)"
+  }
+ ]
+}

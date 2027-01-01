@@ -1,0 +1,923 @@
+{
+ "tool": "oa_fn_diff",
+ "results": [
+  {
+   "address": "0x081fd3f4",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 103,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 130,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 48,
+    "build": "gcc13@-Os",
+    "c_src": "cwork/lz/csrc/app_fn_081fd3f4.c",
+    "rs_src": "src/rust/fn_081fd3f4.rs",
+    "rs_symbol": "fn_081fd3f4"
+   },
+   "comparable_total": 233,
+   "verdict": "DIVERGENT",
+   "divergent_cases": [
+    {
+     "corpus": "a",
+     "case": "all-one",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "all-zero",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg0=0x0",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg0=0x1",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg0=0x10",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg0=0x2",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg0=0x20656369",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg0=0x252d454c",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg0=0x2d41484f",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg0=0x2d534944",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg0=0x2e316e6f",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg0=0x3",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg0=0x302e31",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg0=0x302e316e",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg0=0x30320045",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg0=0x30383130",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg0=0x31303200",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg0=0x316e6f69",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg0=0x3200454c",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg0=0x323234",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg0=0x32323430",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg0=0x454c50",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg0=0x5",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg0=0x6e6f69",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg0=0x73253a",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg0=0x8",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x0",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x1",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x10",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x2",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x20656369",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x252d454c",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x2d41484f",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x2d534944",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x2e316e6f",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x3",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x302e31",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x302e316e",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x30320045",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x30383130",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x31303200",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x316e6f69",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x3200454c",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x323234",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x32323430",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x454c50",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x5",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x6e6f69",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x73253a",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg1=0x8",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x0",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x1",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x10",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x2",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x20656369",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x252d454c",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x2d41484f",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x2d534944",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x2e316e6f",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x3",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x302e31",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x302e316e",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x30320045",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x30383130",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x31303200",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x316e6f69",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x3200454c",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x323234",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x32323430",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x454c50",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x5",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x6e6f69",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x73253a",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg2=0x8",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x0",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x1",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x10",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x2",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x20656369",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x252d454c",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x2d41484f",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x2d534944",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x2e316e6f",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x3",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x302e31",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x302e316e",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x30320045",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x30383130",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x31303200",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x316e6f69",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x3200454c",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x323234",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x32323430",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x454c50",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x5",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x6e6f69",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x73253a",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "arg3=0x8",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "count2",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "count4",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "count8",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "field-index",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "a",
+     "case": "string",
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "b",
+     "case": "b-arg0-0",
+     "reg": [
+      0,
+      0
+     ],
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "b",
+     "case": "b-arg0-1",
+     "reg": [
+      0,
+      1
+     ],
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "b",
+     "case": "b-arg0-2",
+     "reg": [
+      0,
+      1
+     ],
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    },
+    {
+     "corpus": "b",
+     "case": "b-arg0-3",
+     "reg": [
+      0,
+      1
+     ],
+     "n_overrides": 0,
+     "n_pokes": 0,
+     "image_fill": null,
+     "c_status": "fail",
+     "r_status": "pass",
+     "c_detail": "r0 differs",
+     "r_detail": ""
+    }
+   ],
+   "secs": 80.4,
+   "cave": "0x836a5a0",
+   "tool": "oa_fn_diff (fn_diff_test, Rust leg relocated)"
+  }
+ ]
+}
