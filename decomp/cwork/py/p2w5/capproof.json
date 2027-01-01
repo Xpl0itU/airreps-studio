@@ -1,0 +1,23 @@
+{
+ "max_live_daemons": 2,
+ "max_summed_rss_kb": 1317104,
+ "killed_driver": 0,
+ "drivers": {
+  "0": {
+   "exit": -9,
+   "verdict": false
+  },
+  "1": {
+   "exit": 0,
+   "verdict": true
+  },
+  "2": {
+   "exit": 0,
+   "verdict": true
+  },
+  "3": {
+   "exit": 0,
+   "verdict": true
+  }
+ }
+}

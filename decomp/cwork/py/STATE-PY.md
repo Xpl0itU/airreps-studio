@@ -40,11 +40,22 @@ round. Campaign (PR/PU/PW) stays paused. Nothing flashed/published, no ledger.
       (driver CPU −14%, outputs byte-identical) → flip recommended.
       (d) fork REJECTED on P0 evidence; (h) cross-process TB cache PARKED.
       Probe daemon stays outside cap/warm; bare idle 5,368 kB.
-- [ ] P2-W5 (running): pressure-adaptive wincache cap (576 nominal / 48
-      under MemAvailable < 2 GiB), warm re-measure, ccache default flip,
-      full proof + admission, cap re-derived + proven, 3-column table.
-- [ ] P2 proof: control IDENTICAL, 40-job log diff empty, fresh admission,
-      cap re-derived + proven, 3-column before/after table
+- [x] P2-W5 (commits e68f525..d0ba56b + RESULTS): pressure-adaptive
+      wincache cap landed (576 nominal / 48 under MemAvailable < 2 GiB,
+      AE2RUN_WINCACHE_MODE=high|low|auto; forced ends reproduce static
+      ends, auto spent a full session40 in LOW under real pressure).
+      Warm re-measured: 0.40 s daemon CPU/repeat vs 1.95 fresh (-79%)
+      -> flip recommended, NOT flipped. Ccache re-proven + flipped
+      default ON (AE2RUN_CCACHE=0 opt-out). Final binary md5
+      50897a93..., pin py-scratch/ae2run-v2-py-final, ADMITTED.
+      Cap re-derived N=2 (2x(652+115)=1,534 <= 2,000; N=3=2,301 not
+      guaranteed), client default 3 -> 2, proven (max live 2, summed
+      RSS 1,317,104 kB, kill -9 recovery).
+- [x] P2 proof: control IDENTICAL [a:35], 40-job log diff EMPTY
+      (fresh + warm + ccache routes), fresh admission ADMITTED
+      (parity 8/8, fail probe 36/0; corpora provisioned the standing
+      way after a sample-size rejection), cap re-derived + proven,
+      3-column before/after table in P2-W5-RESULTS.md.
 - [ ] RESULTS-PY.md synthesis
 
 ## Rules
