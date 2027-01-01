@@ -1,0 +1,588 @@
+{
+ "0x081ca9e8": {
+  "cave_span": 308,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_081ca9e8",
+    "0x8440000",
+    308
+   ]
+  ],
+  "source": "src/rust/fn_081ca9e8.rs"
+ },
+ "0x081ca9fc": {
+  "cave_span": 308,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_081ca9fc",
+    "0x8450000",
+    308
+   ]
+  ],
+  "source": "src/rust/fn_081ca9fc.rs"
+ },
+ "0x081cb170": {
+  "cave_span": 18,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.scan_loop_app__081cb170",
+    "0x8570000",
+    18
+   ]
+  ],
+  "source": "src/rust/scan_loop_app__081cb170.rs"
+ },
+ "0x081cb500": {
+  "cave_span": 326,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_081cb500",
+    "0x8580000",
+    326
+   ]
+  ],
+  "source": "src/rust/fn_081cb500.rs"
+ },
+ "0x081cc1d4": {
+  "cave_span": 18,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.struct_init_fields__081cc1d4",
+    "0x8590000",
+    18
+   ]
+  ],
+  "source": "src/rust/struct_init_fields__081cc1d4.rs"
+ },
+ "0x081cc1e6": {
+  "cave_span": 26,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.leaf_orr_orr_str_str__081cc1e6",
+    "0x85a0000",
+    26
+   ]
+  ],
+  "source": "src/rust/leaf_orr_orr_str_str__081cc1e6.rs"
+ },
+ "0x081cc200": {
+  "cave_span": 26,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.leaf_movs_str_str_strb__081cc200",
+    "0x85b0000",
+    26
+   ]
+  ],
+  "source": "src/rust/leaf_movs_str_str_strb__081cc200.rs"
+ },
+ "0x081cc354": {
+  "cave_span": 4,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.field32_load_off0x50__081cc354",
+    "0x85c0000",
+    4
+   ]
+  ],
+  "source": "src/rust/field32_load_off0x50__081cc354.rs"
+ },
+ "0x081cc7f0": {
+  "cave_span": 38,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_081cc7f0",
+    "0x85d0000",
+    38
+   ]
+  ],
+  "source": "src/rust/fn_081cc7f0.rs"
+ },
+ "0x081ccce0": {
+  "cave_span": 30,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_081ccce0",
+    "0x85e0000",
+    30
+   ]
+  ],
+  "source": "src/rust/fn_081ccce0.rs"
+ },
+ "0x081cd35c": {
+  "cave_span": 316,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_081cd35c",
+    "0x8460000",
+    316
+   ]
+  ],
+  "source": "src/rust/fn_081cd35c.rs"
+ },
+ "0x081cd36a": {
+  "cave_span": 306,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_081cd36a",
+    "0x85f0000",
+    306
+   ]
+  ],
+  "source": "src/rust/fn_081cd36a.rs"
+ },
+ "0x081cd370": {
+  "cave_span": 318,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_081cd370",
+    "0x8470000",
+    318
+   ]
+  ],
+  "source": "src/rust/fn_081cd370.rs"
+ },
+ "0x081cd37e": {
+  "cave_span": 28,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.leaf_cbz_cmp_b_cmp__081cd37e",
+    "0x8600000",
+    18
+   ],
+   [
+    ".rodata.cst8",
+    "0x8600014",
+    8
+   ]
+  ],
+  "source": "src/rust/leaf_cbz_cmp_b_cmp__081cd37e.rs"
+ },
+ "0x081cd7ec": {
+  "cave_span": 304,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_081cd7ec",
+    "0x8480000",
+    304
+   ]
+  ],
+  "source": "src/rust/fn_081cd7ec.rs"
+ },
+ "0x081ce3d0": {
+  "cave_span": 302,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_081ce3d0",
+    "0x8490000",
+    302
+   ]
+  ],
+  "source": "src/rust/fn_081ce3d0.rs"
+ },
+ "0x081ce434": {
+  "cave_span": 310,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_081ce434",
+    "0x84a0000",
+    310
+   ]
+  ],
+  "source": "src/rust/fn_081ce434.rs"
+ },
+ "0x081ce4d0": {
+  "cave_span": 320,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_081ce4d0",
+    "0x84b0000",
+    320
+   ]
+  ],
+  "source": "src/rust/fn_081ce4d0.rs"
+ },
+ "0x081ce4e4": {
+  "cave_span": 310,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_081ce4e4",
+    "0x84c0000",
+    310
+   ]
+  ],
+  "source": "src/rust/fn_081ce4e4.rs"
+ },
+ "0x081ce4f4": {
+  "cave_span": 314,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_081ce4f4",
+    "0x84d0000",
+    314
+   ]
+  ],
+  "source": "src/rust/fn_081ce4f4.rs"
+ },
+ "0x081ce5cc": {
+  "cave_span": 318,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_081ce5cc",
+    "0x84e0000",
+    318
+   ]
+  ],
+  "source": "src/rust/fn_081ce5cc.rs"
+ },
+ "0x081ce5e4": {
+  "cave_span": 306,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_081ce5e4",
+    "0x84f0000",
+    306
+   ]
+  ],
+  "source": "src/rust/fn_081ce5e4.rs"
+ },
+ "0x081d0134": {
+  "cave_span": 46,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_081d0134",
+    "0x8500000",
+    46
+   ]
+  ],
+  "source": "src/rust/fn_081d0134.rs"
+ },
+ "0x081d014c": {
+  "cave_span": 22,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_081d014c",
+    "0x83b0000",
+    22
+   ]
+  ],
+  "source": "src/rust/fn_081d014c.rs"
+ },
+ "0x081d053c": {
+  "cave_span": 60,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_081d053c",
+    "0x8610000",
+    60
+   ]
+  ],
+  "source": "src/rust/fn_081d053c.rs"
+ },
+ "0x081d7460": {
+  "cave_span": 68,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_081d7460",
+    "0x8620000",
+    68
+   ]
+  ],
+  "source": "src/rust/fn_081d7460.rs"
+ },
+ "0x081f7560": {
+  "cave_span": 376,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.pack_frame_record__081f7560",
+    "0x8510000",
+    376
+   ]
+  ],
+  "source": "src/rust/pack_frame_record__081f7560.rs"
+ },
+ "0x081faf6c": {
+  "cave_span": 370,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.post_table_record__081faf6c",
+    "0x8520000",
+    370
+   ]
+  ],
+  "source": "src/rust/post_table_record__081faf6c.rs"
+ },
+ "0x08228f20": {
+  "cave_span": 20,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_08228f20",
+    "0x8630000",
+    20
+   ]
+  ],
+  "source": "src/rust/fn_08228f20.rs"
+ },
+ "0x08228f34": {
+  "cave_span": 26,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_08228f34",
+    "0x8640000",
+    26
+   ]
+  ],
+  "source": "src/rust/fn_08228f34.rs"
+ },
+ "0x0822a578": {
+  "cave_span": 12,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_0822a578",
+    "0x8650000",
+    12
+   ]
+  ],
+  "source": "src/rust/fn_0822a578.rs"
+ },
+ "0x0823ca1c": {
+  "cave_span": 98,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.register_four_handlers__0823ca1c",
+    "0x8380000",
+    98
+   ]
+  ],
+  "source": "src/rust/register_four_handlers__0823ca1c.rs"
+ },
+ "0x0823cce8": {
+  "cave_span": 148,
+  "config": "gcc13@-Oz",
+  "layout": [
+   [
+    ".text.fn_0823cce8",
+    "0x83a0000",
+    148
+   ]
+  ],
+  "source": "src/rust/fn_0823cce8.rs"
+ },
+ "0x0823d220": {
+  "cave_span": 92,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_0823d220",
+    "0x8530000",
+    92
+   ]
+  ],
+  "source": "src/rust/fn_0823d220.rs"
+ },
+ "0x0825d514": {
+  "cave_span": 22,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_0825d514",
+    "0x8390000",
+    22
+   ]
+  ],
+  "source": "src/rust/fn_0825d514.rs"
+ },
+ "0x08265370": {
+  "cave_span": 12,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_08265370",
+    "0x8660000",
+    12
+   ]
+  ],
+  "source": "src/rust/fn_08265370.rs"
+ },
+ "0x082704d0": {
+  "cave_span": 378,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_082704d0",
+    "0x8540000",
+    378
+   ]
+  ],
+  "source": "src/rust/fn_082704d0.rs"
+ },
+ "0x082827a8": {
+  "cave_span": 104,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.checked_end_pointer__082827a8",
+    "0x83e0000",
+    104
+   ]
+  ],
+  "source": "src/rust/checked_end_pointer__082827a8.rs"
+ },
+ "0x0828d720": {
+  "cave_span": 10,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_0828d720",
+    "0x8550000",
+    10
+   ]
+  ],
+  "source": "src/rust/fn_0828d720.rs"
+ },
+ "0x0828f154": {
+  "cave_span": 26,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_0828f154",
+    "0x8670000",
+    26
+   ]
+  ],
+  "source": "src/rust/fn_0828f154.rs"
+ },
+ "0x08294340": {
+  "cave_span": 58,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_08294340",
+    "0x83d0000",
+    58
+   ]
+  ],
+  "source": "src/rust/fn_08294340.rs"
+ },
+ "0x082aeb40": {
+  "cave_span": 37,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.index_code_table_write",
+    "0x83c0000",
+    32
+   ],
+   [
+    ".rodata..Lswitch.table.index_code_table_write",
+    "0x83c0020",
+    5
+   ]
+  ],
+  "source": "src/rust/index_code_table_write.rs"
+ },
+ "0x082d901c": {
+  "cave_span": 58,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_082d901c",
+    "0x83f0000",
+    58
+   ]
+  ],
+  "source": "src/rust/fn_082d901c.rs"
+ },
+ "0x082de130": {
+  "cave_span": 62,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_082de130",
+    "0x8560000",
+    62
+   ]
+  ],
+  "source": "src/rust/fn_082de130.rs"
+ },
+ "0x082deafc": {
+  "cave_span": 56,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_082deafc",
+    "0x8400000",
+    56
+   ]
+  ],
+  "source": "src/rust/fn_082deafc.rs"
+ },
+ "0x082dec90": {
+  "cave_span": 62,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.copy_halfwords_to_indexed_slot__082dec90",
+    "0x8410000",
+    62
+   ]
+  ],
+  "source": "src/rust/copy_halfwords_to_indexed_slot__082dec90.rs"
+ },
+ "0x08309870": {
+  "cave_span": 4,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_08309870",
+    "0x8420000",
+    4
+   ]
+  ],
+  "source": "src/rust/fn_08309870.rs"
+ },
+ "0x0833b188": {
+  "cave_span": 58,
+  "config": "gcc13@-Os",
+  "layout": [
+   [
+    ".text.fn_0833b188",
+    "0x8430000",
+    58
+   ]
+  ],
+  "source": "src/rust/fn_0833b188.rs"
+ }
+}

@@ -1,0 +1,3031 @@
+{
+ "0x081ca518": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081ca76c": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081ca9c8": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081ca9d8": {
+  "c": "standing",
+  "rs": "standing"
+ },
+ "0x081ca9e8": {
+  "c": "standing",
+  "rs": "standing"
+ },
+ "0x081ca9fc": {
+  "c": "standing",
+  "rs": "standing"
+ },
+ "0x081caa10": {
+  "c": "standing",
+  "rs": "standing"
+ },
+ "0x081caa24": {
+  "c": "standing",
+  "rs": "standing"
+ },
+ "0x081caa38": {
+  "c": "standing",
+  "rs": "standing"
+ },
+ "0x081cae68": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081cb170": {
+  "c": "standing)",
+  "rs": "standing"
+ },
+ "0x081cb184": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "standing",
+  "rs_3c_fallback": "JV4 Phase 3c: shipped standing \u2014 in-span at standing (Phase 3b standing control placed it) ",
+  "rs_provenance": "snapshot6"
+ },
+ "0x081cb26c": {
+  "c": "o3",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "o3",
+  "rs_provenance": "snapshot6"
+ },
+ "0x081cb500": {
+  "c": "standing",
+  "rs": "standing"
+ },
+ "0x081cbe10": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081cbec0": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081cbee4": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081cbf6c": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081cc058": {
+  "c": "standing",
+  "rs": "standing"
+ },
+ "0x081cc06c": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081cc090": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x081cc0c6": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x081cc1a4": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081cc1d4": {
+  "c": "standing)",
+  "rs": "standing"
+ },
+ "0x081cc1e6": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x081cc200": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x081cc21c": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x081cc23c": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x081cc254": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x081cc354": {
+  "c": "standing)",
+  "rs": "standing"
+ },
+ "0x081cc358": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x081cc444": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x081cc46c": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x081cc494": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x081cc4c0": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x081cc4e8": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081cc568": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x081cc5f4": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x081cc65c": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081cc7f0": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x081cc874": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081cc95c": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x081cc984": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x081cc9ac": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x081cc9d4": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x081ccab8": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081ccc48": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x081ccc78": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x081ccce0": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x081cccfc": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081ccd18": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081ccd40": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081ccd6c": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081ccd94": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081ccdbc": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081cce6c": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081ccf70": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x081cd0ec": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081cd35c": {
+  "c": "standing",
+  "rs": "standing"
+ },
+ "0x081cd36a": {
+  "c": "standing",
+  "rs": "standing"
+ },
+ "0x081cd370": {
+  "c": "standing",
+  "rs": "standing"
+ },
+ "0x081cd37e": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x081cd39c": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x081cd3d0": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x081cd3e4": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081cd444": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081cd7ec": {
+  "c": "standing",
+  "rs": "standing"
+ },
+ "0x081cd8ac": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081cd8ec": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081ce384": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081ce3d0": {
+  "c": "standing",
+  "rs": "standing"
+ },
+ "0x081ce3d8": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x081ce434": {
+  "c": "standing",
+  "rs": "standing"
+ },
+ "0x081ce4a0": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081ce4c4": {
+  "c": "standing",
+  "rs": "standing"
+ },
+ "0x081ce4d0": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081ce4e4": {
+  "c": "standing",
+  "rs": "standing"
+ },
+ "0x081ce4f4": {
+  "c": "standing",
+  "rs": "standing"
+ },
+ "0x081ce50c": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081ce5cc": {
+  "c": "standing",
+  "rs": "standing"
+ },
+ "0x081ce5e4": {
+  "c": "standing",
+  "rs": "standing"
+ },
+ "0x081ce5f4": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081ce640": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081ce838": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081ce868": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081ce8a0": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081ce970": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081ce9c4": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081cea18": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081cea64": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081cea98": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081ceac8": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x081ceb68": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081cebb4": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081ceca8": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081cedb0": {
+  "c": "standing",
+  "rs": "standing"
+ },
+ "0x081cee40": {
+  "c": "standing",
+  "rs": "standing"
+ },
+ "0x081cee8c": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x081cef2c": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081cf04c": {
+  "c": "standing",
+  "rs": "standing"
+ },
+ "0x081cf064": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "standing",
+  "rs_3c_fallback": "JV4 Phase 3c: relocated at cave only at standing (recipe blob fits no cave); relocated gate + LZ IDENTICAL at standing",
+  "rs_provenance": "derived"
+ },
+ "0x081cf78c": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x081cffcc": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x081d0004": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x081d003c": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x081d00fc": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x081d0134": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x081d053c": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x081d1138": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081d11ec": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081d1738": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x081d26bc": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081d4440": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x081d5808": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081d5cf0": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081d6a90": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x081d6d98": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081d7228": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x081d7460": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x081d7508": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x081d895c": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x081d8d58": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081dab64": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x081dbc1c": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x081dbf6c": {
+  "c": "standing",
+  "rs": "json"
+ },
+ "0x081dc1c0": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x081dc5ec": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x081dd528": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081dd85c": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x081ddc9c": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x081dece0": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081e05d8": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "o3",
+  "rs_provenance": "snapshot6"
+ },
+ "0x081e3044": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x081e31bc": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x081e4da8": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x081e4fa0": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x081e4fc8": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081e5378": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081e5678": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081e61a8": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x081e6378": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x081e7abc": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081e7d04": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081e95cc": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x081e9ff8": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x081eaea8": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081eb1b8": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081ec024": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x081ec070": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x081ecfe8": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x081ed070": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x081ed7f0": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081efe60": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081f05d4": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x081f061c": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x081f0b4c": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081f2210": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x081f2e9c": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x081f3aa4": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081f41bc": {
+  "c": "standing",
+  "rs": "json"
+ },
+ "0x081f4618": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x081f46e4": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x081f470c": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x081f4838": {
+  "c": "standing",
+  "rs": "json"
+ },
+ "0x081f67d4": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081f7074": {
+  "c": "o3",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x081f7560": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081f8a20": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x081f8d70": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081f9894": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x081faf6c": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081fb3b6": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081fb48a": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081fc234": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x081fcb3c": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "standing",
+  "rs_3b_fallback": "Phase 3b gate 2: recipe blob outgrew NXOI cave (see RESULTS-SEGMENT-JV4); pinned to standing, its NXOI-validated cave placement",
+  "rs_provenance": "snapshot6"
+ },
+ "0x081fcf2c": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x081fd3f4": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081fdbc8": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081fea6c": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x081ff6d4": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082006a4": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08201074": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08202fd0": {
+  "c": "o3",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082030dc": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082045e0": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08206cd0": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "standing",
+  "rs_3c_fallback": "JV4 Phase 3c: shipped standing \u2014 in-span at standing (Phase 3b standing control placed it) ",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082075e8": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082091d8": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082097c8": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "standing",
+  "rs_3c_fallback": "JV4 Phase 3c: shipped standing \u2014 in-span at standing (Phase 3b standing control placed it) ",
+  "rs_provenance": "snapshot6"
+ },
+ "0x08209fbc": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0820c2ec": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0820c358": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0820c6c8": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0820e358": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0820e3c4": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0820e544": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0820ebcc": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0820ecd4": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0820f2dc": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0820fc80": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x08210a60": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08210f54": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082110e0": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082111b0": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082114b8": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082115cc": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082124a4": {
+  "c": "o3",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0821283c": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x082128a4": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08212e28": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082131d4": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08214188": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0821480c": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082155ec": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082156e4": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08217338": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x08217578": {
+  "c": "o3",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "standing",
+  "rs_3c_fallback": "JV4 Phase 3c: shipped standing \u2014 in-span at standing (Phase 3b standing control placed it) ",
+  "rs_provenance": "snapshot6"
+ },
+ "0x08218c38": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x08218d80": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08218f68": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08219bf4": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0821a27a": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "standing",
+  "rs_3b_fallback": "Phase 3b gate 2: recipe blob outgrew NXOI cave (see RESULTS-SEGMENT-JV4); pinned to standing, its NXOI-validated cave placement",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0821ab20": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0821abdc": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0821c274": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0821c3a8": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0821d744": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0821e0c0": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0821fd24": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082201ac": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082207cc": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08220810": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08220c20": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082221b4": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08222f38": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08225fa0": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x08226340": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082263f0": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x08228ea0": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08228f20": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x08228f34": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x0822a578": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x0822ba44": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0822d1fc": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0822f010": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x08230c26": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08233574": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x08233944": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082350c4": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x08236162": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082369f8": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08236a6c": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08236f38": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08236fe4": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x08237e78": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x08237ea0": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082383c8": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x08238dbc": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x08239030": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0823920c": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08239dc0": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0823abf4": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "standing",
+  "rs_3c_fallback": "JV4 Phase 3c: shipped standing \u2014 in-span at standing (Phase 3b standing control placed it) ",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0823ba54": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0823c6e2": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0823cb08": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0823d220": {
+  "c": "o3",
+  "rs": "o3"
+ },
+ "0x0823d668": {
+  "c": "o3",
+  "rs": "o3"
+ },
+ "0x0823e438": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0823ed18": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0823ee18": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0823f23c": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0823ff24": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08240064": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x08240a0c": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x08240b68": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08240c60": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08243124": {
+  "c": "o3",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "o3",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082431ae": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "standing",
+  "rs_3b_fallback": "Phase 3b gate 2: recipe blob outgrew NXOI cave (see RESULTS-SEGMENT-JV4); pinned to standing, its NXOI-validated cave placement",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082433ca": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082434b8": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08244bec": {
+  "c": "o3",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "standing",
+  "rs_3b_fallback": "Phase 3b gate 2: recipe blob outgrew NXOI cave (see RESULTS-SEGMENT-JV4); pinned to standing, its NXOI-validated cave placement",
+  "rs_provenance": "snapshot6"
+ },
+ "0x08245044": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0824511c": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082454dc": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08245604": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x08245a30": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x08245aa4": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x08245b18": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x08246fb4": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082476bc": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08248088": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x08248f90": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08249c34": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0824b16c": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "o3",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0824b828": {
+  "c": "o3",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x08251160": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082511b4": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "inspan",
+  "rs": "o3",
+  "rs_provenance": "snapshot6"
+ },
+ "0x08251c2c": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08251f08": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0825319c": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x08254a44": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x08254a7c": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x082551bc": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x08255668": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08255fd8": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0825644c": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x08256e44": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x08257594": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x08257b20": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08258c10": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08258c5c": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082596a4": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0825a02c": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0825a0fc": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0825a4d0": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0825b18a": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x0825d288": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0825dc38": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0825e02c": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x0825e0ec": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0825e8fc": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x0825ef5c": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0825f67c": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0825fa00": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082603a0": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082609b8": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x08262a68": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x08262d04": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0826369c": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x0826378c": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x08263814": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08264bd4": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x08264e64": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08265370": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x0826537c": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x08265674": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08265d38": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08266a08": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08267e78": {
+  "c": "standing",
+  "rs": "json"
+ },
+ "0x0826c8e8": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0826eba0": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0826ef6c": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0826f5b0": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08270490": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082704d0": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08270758": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08271cdc": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08274d3c": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08275d20": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082777dc": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08277cc4": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0827902c": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0827923c": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0827ab5c": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0827abbc": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0827acc0": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0827b290": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0827cbd8": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0827d4c0": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0827de70": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x08281f64": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082821ec": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x08283940": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082840a4": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082864c4": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0828662c": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x082867b0": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082883bc": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08288a30": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x08288e00": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x08288ee0": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x08288f1c": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0828b0ec": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x0828b230": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0828b2fc": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "standing",
+  "rs_3c_fallback": "JV4 Phase 3c: shipped standing \u2014 in-span at standing (Phase 3b standing control placed it) ",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0828b590": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0828b604": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0828bc5c": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x0828bc80": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0828be3c": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0828be94": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x0828bf00": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0828ca60": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "standing",
+  "rs_3c_fallback": "JV4 Phase 3c: shipped standing \u2014 in-span at standing (Phase 3b standing control placed it) ",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0828d694": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x0828d6b4": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0828d720": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x0828d724": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0828d7dc": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x0828d860": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x0828d8c8": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0828dad4": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0828dbe8": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0828dc48": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0828e2a0": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0828e2e8": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0828e328": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x0828e358": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x0828e364": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0828e3a0": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0828e3dc": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0828e428": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0828e460": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0828e4c8": {
+  "c": "standing",
+  "rs": "standing"
+ },
+ "0x0828e4fc": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0828f154": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x0828f16c": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0828f1a8": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0828f208": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0828f258": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0828f28c": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0828f2d0": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0828f584": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x0828f5a4": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x0828f5bc": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0828f63c": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x0828f65c": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x0828f67c": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0828f704": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08290f52": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082925a4": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x08294a64": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08294bc0": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08294d14": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "standing",
+  "rs_3c_fallback": "JV4 Phase 3c: shipped standing \u2014 in-span at standing (Phase 3b standing control placed it) ",
+  "rs_provenance": "snapshot6"
+ },
+ "0x08294ecc": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x08295d64": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082969e8": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08296b54": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08297efc": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08298d18": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x0829afd0": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0829b89c": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0829bda2": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0829cbf8": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0829cc48": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0829cfa8": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0829d42c": {
+  "c": "standing",
+  "rs": "json"
+ },
+ "0x0829ed10": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0829f4e8": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0829f638": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0829fe1c": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082a026c": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082a0c48": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082a0d20": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082a0fe0": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082a13e4": {
+  "c": "o2",
+  "rs": "standing",
+  "rs_ext_fallback": "JV4 artefact B: o3 layout 140 B > Tier-2 cave 132 B; standing is the OA Tier-2 validated layout (132 B)"
+ },
+ "0x082a1484": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082a2608": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082a2698": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082a32d0": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082a5498": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082a56b0": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082a5ab0": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082a5d48": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082a60ea": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082a6a00": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082a6a94": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082a6ea4": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082a7b70": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082a8278": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082a9d28": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082abea4": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082abf16": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "standing",
+  "rs_3c_fallback": "JV4 Phase 3c: shipped standing \u2014 in-span at standing (Phase 3b standing control placed it) ",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082abfb8": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082abfe4": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082ac034": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x082ade88": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082adf1c": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082aeae2": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082afc58": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082afe70": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082b08f8": {
+  "c": "standing",
+  "rs": "json"
+ },
+ "0x082b09b8": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x082b0c40": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082b109c": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082b17f0": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082b2024": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082b2c50": {
+  "c": "o3",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "standing",
+  "rs_3c_fallback": "JV4 Phase 3c: shipped standing \u2014 in-span at standing (Phase 3b standing control placed it) ",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082b30e2": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082b3e56": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x082b4a98": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082b54c4": {
+  "c": "standing",
+  "rs": "o3"
+ },
+ "0x082b5b2c": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082b5eee": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082b7c4c": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082b8484": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082b8a94": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082b8adc": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082b8f64": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x082b99c8": {
+  "c": "standing",
+  "rs": "json"
+ },
+ "0x082ba988": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082bb9d0": {
+  "c": "standing",
+  "rs": "json"
+ },
+ "0x082bba18": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082bd16c": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x082bef30": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082c0948": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082c2154": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082c2ca4": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082c3820": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082c5d40": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082c7ce8": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082c84b0": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082cab84": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x082cac18": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082cacec": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082cc010": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082cd3b8": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082ce82c": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082cf578": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082d057c": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082d09dc": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082d0d90": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082d17e0": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082d1942": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082d2250": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082d2da8": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082d4914": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x082d4994": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x082d49f8": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x082d4a34": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082d4cc8": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082d4d18": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082d4e24": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x082d52e8": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082d5528": {
+  "c": "o2)",
+  "rs": "standing"
+ },
+ "0x082d5760": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082d591c": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082d5f30": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082d890c": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082dc472": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082dc4ec": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082dd6a0": {
+  "c": "o3",
+  "rs": "o3"
+ },
+ "0x082ddb98": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082dde84": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082ddf38": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082de130": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082de19c": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x082de898": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082e28c4": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082e4570": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082e5cb0": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082e5e74": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082e6840": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082e8370": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082e8c66": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082eb4f2": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "inspan",
+  "rs": "standing",
+  "rs_provenance": "fallback"
+ },
+ "0x082eb60e": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "inspan",
+  "rs": "o3",
+  "rs_provenance": "derived"
+ },
+ "0x082ec204": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x082ec2de": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082edba0": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082edcaa": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082ee9f8": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082f3108": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082f7d78": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082f7db4": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x082f7fec": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082fbd28": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x082fcedc": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x082fd580": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08303694": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x08306348": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08308ad0": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x08339684": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0833a06c": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0833bed8": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0833cab0": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0833cfc4": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0833d9ee": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "o3",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0833e464": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0833f324": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x0833fa28": {
+  "c": "standing",
+  "rs": "json"
+ },
+ "0x083439e0": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x083445d8": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0834460e": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x08346874": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08346da8": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x08346e0c": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x083484c0": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0834a2cc": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0834ab7c": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0834ae68": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x0834b6d0": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x083536a4": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08355214": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08355554": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x083555cc": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x08357fac": {
+  "c": "standing",
+  "rs": "json"
+ },
+ "0x08358b58": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x08359d14": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0835b94c": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "inspan",
+  "rs": "standing",
+  "rs_provenance": "fallback"
+ },
+ "0x0835b994": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0835be7c": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x0835c4fc": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0835e2b0": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0835e978": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0835ea44": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0835ead4": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0835f558": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x08360c94": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x083610fc": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08361334": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0836173c": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08361ab4": {
+  "c": "o2",
+  "rs": "o3"
+ },
+ "0x08361df4": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x0836248c": {
+  "c": "standing",
+  "c_provenance": "fallback",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "derived"
+ },
+ "0x0836258c": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x08362708": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x08363000": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x0836341c": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x083635d8": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x0836382c": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x083638dc": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x083639ac": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x08364062": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "o3",
+  "rs_provenance": "snapshot6"
+ },
+ "0x083644d0": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x08364e20": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "rescue",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x083652c8": {
+  "c": "o2",
+  "c_provenance": "derived",
+  "group": "inspan",
+  "rs": "o3",
+  "rs_provenance": "derived"
+ },
+ "0x08365380": {
+  "c": "o2",
+  "rs": "json"
+ },
+ "0x08365c28": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ },
+ "0x08365cf4": {
+  "c": "o2",
+  "c_provenance": "snapshot6",
+  "group": "inspan",
+  "rs": "json",
+  "rs_provenance": "snapshot6"
+ }
+}

@@ -512,6 +512,15 @@ rhos_schedule__081fa608:
  *
  * Promoted by the VMA-linked route (tools/gen_asm_vma.py); verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
+ *
+ * Task JV4 (2026-12-31): this section now carries the Task NR
+ * role-adoption fix in byte form (AWS link byte at 0x14241944):
+ * in the id-9 case, between the payload check and the [ctx+7]
+ * store, adopted == 0x40 with link != 0x40 returns 0, skipping
+ * the finalising block. Section size unchanged (756 B);
+ * several stock encodings were folded to make room (see
+ * decomp/cwork/jv4/nr/RESULTS-NR-JV4.md). The byte-identical
+ * claim above no longer holds for this section.
  */
     .section .text.rhos_event_handler__081fab14, "ax", %progbits
     .global rhos_event_handler__081fab14
@@ -528,24 +537,25 @@ rhos_event_handler__081fab14:
     sub sp, #0x1c
     mov r3, r0
     mov r6, r1
-    add.w r4, r0, #-0x50000000
+    mov r4, r2
     bls .L81fab34_081fab14
-    subs r2, r4, #6
+    subs r2, r4, #5
     cmp r2, #3
     bhi.w .L81fadb0_081fab14
 .L81fab34_081fab14:
-    ldr r5, [pc, #0x27c]
-    ldr r1, [pc, #0x280]
+    ldr r5, .Lpool_2a0_1fab14
+    ldr r1, .Lpool_2a4_1fab14
     ldrb r2, [r5, #7]
-    ldr r0, [pc, #0x280]
+    ldr r0, .Lpool_2a8_1fab14
     strd.w r6, r2, [sp]
     movs r2, #3
     bl ext_08309260
     ldr r3, [r5, #0xc]
     lsls r2, r3, #0x1d
     bpl .L81fab64_081fab14
-    ldr r0, [pc, #0x26c]
-    ldr r1, [pc, #0x270]
+    ldr r0, .Lpool_2a8_1fab14
+    ldr r1, .Lpool_2a4_1fab14
+    adds r1, #0x4f
     movs r2, #1
     bl ext_08309260
     ldr r3, [r5, #0xc]
@@ -554,11 +564,10 @@ rhos_event_handler__081fab14:
     str r3, [r5, #0xc]
     bl ext_081fa448
 .L81fab64_081fab14:
-    subs r4, #1
     cmp r4, #8
     bhi .L81fab86_081fab14
     tbh.w [pc, r4, lsl #1]
-    .byte 0x09, 0x00, 0x15, 0x00, 0x0c, 0x00, 0x0c, 0x00, 0x0c, 0x00, 0x3e, 0x00, 0x92, 0x00, 0xe3, 0x00, 0xed, 0x00  @ jump table +0x5a
+    .byte 0x09, 0x00, 0x15, 0x00, 0x0c, 0x00, 0x0c, 0x00, 0x0c, 0x00, 0x40, 0x00, 0x94, 0x00, 0xe5, 0x00, 0xef, 0x00  @ jump table (Task JV4: entries recomputed for the shifted case blocks)
     ldr r4, [r5, #8]
     orrs r4, r6
     beq .L81fab8a_081fab14
@@ -591,13 +600,14 @@ rhos_event_handler__081fab14:
     cmp r3, r2
     bne .L81fabdc_081fab14
     movs r4, #0
-    ldr r1, [pc, #0x204]
-    ldr r0, [pc, #0x1fc]
+    ldr r1, .Lpool_2a4_1fab14
+    adds r1, #0x9e
+    ldr r0, .Lpool_2a8_1fab14
     movs r2, #0
     bl ext_08309260
     movs r2, #6
     mov r1, r4
-    ldr r0, [pc, #0x1e8]
+    ldr r0, .Lpool_2a0_1fab14
     str r4, [r5, #8]
     strb r4, [r5, #0x14]
     bl ext_082665c0
@@ -606,11 +616,12 @@ rhos_event_handler__081fab14:
     bl ext_081fa1a8
     b .L81fabb2_081fab14
 .L81fabdc_081fab14:
-    ldr r1, [pc, #0x1e8]
+    ldr r1, .Lpool_2a4_1fab14
+    adds r1, #0xe0
     str r2, [sp]
     movs r2, #2
 .L81fabe2_081fab14:
-    ldr r0, [pc, #0x1d8]
+    ldr r0, .Lpool_2a8_1fab14
     bl ext_08309260
     b .L81fab86_081fab14
     ldr r3, [r7]
@@ -634,7 +645,7 @@ rhos_event_handler__081fab14:
     bne .L81fac8a_081fab14
     cmp r3, #0x40
     bne .L81fac7e_081fab14
-    ldr r0, [pc, #0x1a0]
+    ldr r0, .Lpool_2a0_1fab14
     bl ext_081fb0e8
 .L81fac18_081fab14:
     bl ext_081fa298
@@ -659,12 +670,12 @@ rhos_event_handler__081fab14:
     b .L81fab86_081fab14
 .L81fac4a_081fab14:
     str r2, [sp]
-    ldr r1, [pc, #0x17c]
+    ldr r1, .Lpool_2b8_1fab14
     movs r2, #2
     b .L81fabe2_081fab14
 .L81fac52_081fab14:
-    ldr r1, [pc, #0x17c]
-    ldr r0, [pc, #0x164]
+    ldr r1, .Lpool_2bc_1fab14
+    ldr r0, .Lpool_2a8_1fab14
     movs r2, #0
     bl ext_08309260
     b .L81fab86_081fab14
@@ -676,8 +687,8 @@ rhos_event_handler__081fab14:
     beq .L81fac0a_081fab14
 .L81fac68_081fab14:
     strd.w r2, r1, [sp]
-    ldr r0, [pc, #0x14c]
-    ldr r1, [pc, #0x164]
+    ldr r0, .Lpool_2a8_1fab14
+    ldr r1, .Lpool_2c0_1fab14
     movs r2, #3
     bl ext_08309e10
     cmp r6, #0
@@ -688,7 +699,7 @@ rhos_event_handler__081fab14:
 .L81fac7e_081fab14:
     ldrh r2, [r5, #0x34]
     ldr r1, [r5, #0x30]
-    ldr r0, [pc, #0x130]
+    ldr r0, .Lpool_2a0_1fab14
     bl ext_081fb0ec
     b .L81fac18_081fab14
 .L81fac8a_081fab14:
@@ -697,26 +708,27 @@ rhos_event_handler__081fab14:
     b .L81fab86_081fab14
     ldrb r4, [r5, #7]
     cbnz r4, .L81faca2_081fab14
-    ldr r1, [pc, #0x140]
-    ldr r0, [pc, #0x120]
+    ldr r1, .Lpool_2c4_1fab14
+    ldr r0, .Lpool_2a8_1fab14
     mov r2, r4
     bl ext_08309260
     b .L81fab92_081fab14
 .L81faca2_081fab14:
     cbnz r6, .L81facf2_081fab14
-    ldr r1, [pc, #0x134]
-    sub.w r0, r1, #0x36
+    ldr r1, .Lpool_2c8_1fab14
+    mov r0, r5
     bl ext_081faff0
     str r0, [sp, #0xc]
     bl ext_08265430
     ldr r3, [sp, #0xc]
     cmp r3, r0
     bls .L81faccc_081fab14
-    ldr r0, [pc, #0x100]
-    ldr r1, [pc, #0x120]
+    ldr r0, .Lpool_2a8_1fab14
+    ldr r1, .Lpool_2cc_1fab14
     movs r2, #1
     bl ext_08309260
-    ldr r0, [pc, #0x11c]
+    ldr r0, .Lpool_2d4_1fab14
+    subs r0, #5
 .L81facc6_081fab14:
     bl ext_081fa404
     b .L81fab86_081fab14
@@ -728,8 +740,8 @@ rhos_event_handler__081fab14:
     str r0, [r5, #0x30]
     mov r1, r0
     cbz r0, .L81fad1e_081fab14
-    ldr r2, [pc, #0xfc]
-    sub.w r0, r2, #0x36
+    ldr r2, .Lpool_2c8_1fab14
+    mov r0, r5
     bl ext_081fb03c
     ldr r1, [r5, #0x30]
     mov r2, r0
@@ -745,25 +757,26 @@ rhos_event_handler__081fab14:
 .L81facfe_081fab14:
     cmp r6, #0
     beq.w .L81fab86_081fab14
-    ldr r3, [pc, #0xe0]
+    ldr r3, .Lpool_2d4_1fab14
     cmp r6, r3
     bne .L81fac7a_081fab14
     ldr r4, [r5, #0x2c]
     subs r3, r4, #1
     str r3, [r5, #0x2c]
     cbz r4, .L81fad2c_081fab14
-    ldr r1, [pc, #0xd8]
-    ldr r0, [pc, #0xd8]
+    ldr r1, .Lpool_2d8_1fab14
+    ldr r0, .Lpool_2e8_1fab14
+    adds r0, #0x18
     movs r2, #0x64
 .L81fad18_081fab14:
     bl ext_081fa320
     b .L81fab86_081fab14
 .L81fad1e_081fab14:
-    ldr r0, [pc, #0x9c]
-    ldr r1, [pc, #0xd0]
+    ldr r0, .Lpool_2a8_1fab14
+    ldr r1, .Lpool_2e0_1fab14
     movs r2, #1
     bl ext_08309260
-    ldr r0, [pc, #0xcc]
+    ldr r0, .Lpool_2e4_1fab14
     b .L81facc6_081fab14
 .L81fad2c_081fab14:
     mov r0, r6
@@ -771,11 +784,11 @@ rhos_event_handler__081fab14:
     b .L81fab92_081fab14
     cmp r6, #0
     beq.w .L81fab86_081fab14
-    ldr r3, [pc, #0xac]
+    ldr r3, .Lpool_2d4_1fab14
     cmp r6, r3
     bne .L81fac7a_081fab14
-    ldr r1, [pc, #0xa8]
-    ldr r0, [pc, #0xb8]
+    ldr r1, .Lpool_2d8_1fab14
+    ldr r0, .Lpool_2e8_1fab14
     movs r2, #0x64
     b .L81fad18_081fab14
     bl ext_081fdb00
@@ -787,8 +800,16 @@ rhos_event_handler__081fab14:
     mov r1, r0
     cmp r0, #0
     beq.w .L81fab86_081fab14
+    ldrb r3, [r5, #6]
+    cmp r3, #0x40
+    bne .Lnr_id9_1fab14
+    ldr r3, .Lpool_link_1fab14
+    ldrb r3, [r3]
+    cmp r3, #0x40
+    bne.w .L81fab86_081fab14
+.Lnr_id9_1fab14:
     movs r2, #6
-    ldr r0, [pc, #0x4c]
+    ldr r0, .Lpool_2a0_1fab14
     movs r4, #1
     strb r4, [r5, #7]
     bl ext_08309de0
@@ -814,37 +835,49 @@ rhos_event_handler__081fab14:
     bl ext_081faa8c
     b .L81fab86_081fab14
 .L81fad9e_081fab14:
-    ldr r1, [pc, #0x60]
-    ldr r0, [pc, #0x18]
+    ldr r1, .Lpool_2ec_1fab14
+    ldr r0, .Lpool_2a8_1fab14
     mov r2, r4
     bl ext_08309260
-    ldr r0, [pc, #0x4c]
+    ldr r0, .Lpool_2e4_1fab14
     bl ext_081fa1a8
     b .L81fad96_081fab14
 .L81fadb0_081fab14:
-    ldr r4, [pc, #0x50]
+    ldr r4, .Lpool_2d4_1fab14
+    subs r4, #9
     b .L81fab92_081fab14
+.Lpool_2a0_1fab14:
     .word 0x142318b0  @ pool +0x2a0
+.Lpool_2a4_1fab14:
     .word 0x06027697  @ pool +0x2a4
+.Lpool_2a8_1fab14:
     .word 0x08338d4c  @ pool +0x2a8
-    .word 0x060276e6  @ pool +0x2ac
-    .word 0x06027735  @ pool +0x2b0
-    .word 0x06027777  @ pool +0x2b4
+.Lpool_2b8_1fab14:
     .word 0x060277c8  @ pool +0x2b8
+.Lpool_2bc_1fab14:
     .word 0x0602781b  @ pool +0x2bc
+.Lpool_2c0_1fab14:
     .word 0x0602785e  @ pool +0x2c0
+.Lpool_2c4_1fab14:
     .word 0x060278d0  @ pool +0x2c4
+.Lpool_2c8_1fab14:
     .word 0x142318e6  @ pool +0x2c8
+.Lpool_2cc_1fab14:
     .word 0x06027912  @ pool +0x2cc
-    .word 0x03fffff5  @ pool +0x2d0
+.Lpool_2d4_1fab14:
     .word 0x03fffffa  @ pool +0x2d4
+.Lpool_2d8_1fab14:
     .word 0x142318d8  @ pool +0x2d8
-    .word 0x0830f632  @ pool +0x2dc
+.Lpool_2e0_1fab14:
     .word 0x06027958  @ pool +0x2e0
+.Lpool_2e4_1fab14:
     .word 0x03fffff2  @ pool +0x2e4
+.Lpool_2e8_1fab14:
     .word 0x0830f61a  @ pool +0x2e8
+.Lpool_2ec_1fab14:
     .word 0x0602799f  @ pool +0x2ec
-    .word 0x03fffff1  @ pool +0x2f0
+.Lpool_link_1fab14:
+    .word 0x14241944  @ Task NR: AWS link byte
     .size rhos_event_handler__081fab14, .-rhos_event_handler__081fab14
 
 /*
@@ -2597,6 +2630,15 @@ app_fn_081fa448:
  * Task Y adjacent tranche promotion by the VMA-linked route (tools/tranche_vma.py over tools/gen_asm_vma.py, extent capped at the next known function start);
  * verified byte-identical over the full span by
  * tools/pipeline.py. See decomp/STYLE.md.
+ *
+ * Task JV4 (2026-12-31): this section now carries the Task NR
+ * role-adoption fix in byte form (AWS link byte at 0x14241944):
+ * at the [ctx+6]==0x40 compare, link != 0x40 branches to the
+ * 0xF8300002 epilogue, skipping the finalising writes. Section
+ * size unchanged (136 B); several stock encodings were folded
+ * to make room (see decomp/cwork/jv4/nr/RESULTS-NR-JV4.md).
+ * The byte-identical-to-stock claim above no longer holds for
+ * this section.
  */
     .section .text.app_fn_081fa540, "ax", %progbits
     .global fn_081fa540
@@ -2606,15 +2648,14 @@ fn_081fa540:
     .type app_fn_081fa540, %function
 app_fn_081fa540:
     push {r0, r1, r2, r4, r5, lr}
-    ldr r4, [pc, #0x6c]
+    ldr r4, .Lpool_070_1fa540
     bl ext_082832d0
     ldrb r3, [r4, #6]
-    str r3, [sp, #4]
     ldr r3, [r4, #8]
     str r3, [sp]
     ldrb r3, [r4, #7]
-    ldr r1, [pc, #0x60]
-    ldr r0, [pc, #0x60]
+    ldr r1, .Lpool_074_1fa540
+    ldr r0, .Lpool_078_1fa540
     movs r2, #3
     bl ext_08309260
     bl ext_081fdb00
@@ -2624,16 +2665,14 @@ app_fn_081fa540:
     ldr r0, [r4, #8]
     cbnz r0, .L81fa576_081fa540
 .L81fa56a_081fa540:
-    ldr r4, [pc, #0x50]
+    ldr r4, .Lpool_07c_1fa540
 .L81fa56c_081fa540:
     bl ext_082832ec
-    mov r0, r4
-    add sp, #0xc
-    pop {r4, r5, pc}
+    str r4, [sp]
+    pop {r0, r1, r2, r4, r5, pc}
 .L81fa576_081fa540:
     bl ext_08295e70
-    mov r1, r0
-    cmp r0, #0
+    movs r1, r0
     beq .L81fa56a_081fa540
     movs r2, #6
     mov r0, r4
@@ -2641,6 +2680,10 @@ app_fn_081fa540:
     ldrb r3, [r4, #6]
     cmp r3, #0x40
     bne .L81fa5aa_081fa540
+    ldr r3, .Lpool_link_1fa540
+    ldrb r3, [r3]
+    cmp r3, #0x40
+    bne .L81fa56a_081fa540
     movs r3, #1
     strb r3, [r4, #7]
     mov r1, r5
@@ -2652,18 +2695,23 @@ app_fn_081fa540:
     mov r4, r0
     b .L81fa56c_081fa540
 .L81fa5a6_081fa540:
-    ldr r4, [pc, #0x18]
+    ldr r4, .Lpool_07c_1fa540
+    subs r4, #1
     b .L81fa56c_081fa540
 .L81fa5aa_081fa540:
-    ldr r4, [pc, #0x18]
+    ldr r4, .Lpool_07c_1fa540
+    subs r4, #2
     b .L81fa56c_081fa540
-    nop
+.Lpool_070_1fa540:
     .word 0x142318b0  @ pool +0x70
+.Lpool_074_1fa540:
     .word 0x0602711b  @ pool +0x74
+.Lpool_078_1fa540:
     .word 0x08338d4c  @ pool +0x78
+.Lpool_07c_1fa540:
     .word 0xf8300002  @ pool +0x7c
-    .word 0xf8300001  @ pool +0x80
-    .word 0xf8300000  @ pool +0x84
+.Lpool_link_1fa540:
+    .word 0x14241944  @ Task NR: AWS link byte
     .size fn_081fa540, .-fn_081fa540
 
 /*

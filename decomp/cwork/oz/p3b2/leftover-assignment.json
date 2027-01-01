@@ -1,0 +1,386 @@
+[
+ {
+  "entry": "0x0823ca1c",
+  "cave": "0x83798f4",
+  "cave_len": 100,
+  "group": "a-nocave",
+  "gain": 3742,
+  "order": 0
+ },
+ {
+  "entry": "0x082827a8",
+  "cave": "0x8379958",
+  "cave_len": 104,
+  "group": "a-nocave",
+  "gain": 2370,
+  "order": 1
+ },
+ {
+  "entry": "0x0823cce8",
+  "cave": "0x83799c0",
+  "cave_len": 148,
+  "group": "a-nocave",
+  "gain": 2176,
+  "order": 2
+ },
+ {
+  "entry": "0x0825d514",
+  "cave": "0x8379a54",
+  "cave_len": 24,
+  "group": "a-nocave",
+  "gain": 927,
+  "order": 3
+ },
+ {
+  "entry": "0x0833b188",
+  "cave": "0x8379a6c",
+  "cave_len": 60,
+  "group": "a-nocave",
+  "gain": 595,
+  "order": 4
+ },
+ {
+  "entry": "0x082d901c",
+  "cave": "0x8379aa8",
+  "cave_len": 60,
+  "group": "a-nocave",
+  "gain": 435,
+  "order": 5
+ },
+ {
+  "entry": "0x082deafc",
+  "cave": "0x8379ae4",
+  "cave_len": 56,
+  "group": "a-nocave",
+  "gain": 406,
+  "order": 6
+ },
+ {
+  "entry": "0x082dec90",
+  "cave": "0x8379b1c",
+  "cave_len": 64,
+  "group": "a-nocave",
+  "gain": 406,
+  "order": 7
+ },
+ {
+  "entry": "0x081d014c",
+  "cave": "0x8379b5c",
+  "cave_len": 24,
+  "group": "a-nocave",
+  "gain": 315,
+  "order": 8
+ },
+ {
+  "entry": "0x08294340",
+  "cave": "0x8379b74",
+  "cave_len": 60,
+  "group": "a-nocave",
+  "gain": 237,
+  "order": 9
+ },
+ {
+  "entry": "0x08309870",
+  "cave": "0x8379bb0",
+  "cave_len": 4,
+  "group": "a-nocave",
+  "gain": 105,
+  "order": 10
+ },
+ {
+  "entry": "0x082aeb40",
+  "cave": "0x8379bb4",
+  "cave_len": 40,
+  "group": "a-nocave",
+  "gain": 10,
+  "order": 11
+ },
+ {
+  "entry": "0x082704d0",
+  "cave": "0x8379bdc",
+  "cave_len": 380,
+  "group": "b-joint-refusal",
+  "gain": 416841,
+  "order": 12
+ },
+ {
+  "entry": "0x081faf6c",
+  "cave": "0x8379d58",
+  "cave_len": 372,
+  "group": "b-joint-refusal",
+  "gain": 341647,
+  "order": 13
+ },
+ {
+  "entry": "0x081cd7ec",
+  "cave": "0x8379ecc",
+  "cave_len": 304,
+  "group": "b-joint-refusal",
+  "gain": 105805,
+  "order": 14
+ },
+ {
+  "entry": "0x081ce434",
+  "cave": "0x8379ffc",
+  "cave_len": 312,
+  "group": "b-joint-refusal",
+  "gain": 105805,
+  "order": 15
+ },
+ {
+  "entry": "0x081ce4e4",
+  "cave": "0x837a134",
+  "cave_len": 312,
+  "group": "b-joint-refusal",
+  "gain": 105805,
+  "order": 16
+ },
+ {
+  "entry": "0x081ce5cc",
+  "cave": "0x837a26c",
+  "cave_len": 320,
+  "group": "b-joint-refusal",
+  "gain": 105805,
+  "order": 17
+ },
+ {
+  "entry": "0x081cd36a",
+  "cave": "0x837a3ac",
+  "cave_len": 308,
+  "group": "b-joint-refusal",
+  "gain": 105805,
+  "order": 18
+ },
+ {
+  "entry": "0x081ca9e8",
+  "cave": "0x837a4e0",
+  "cave_len": 308,
+  "group": "b-joint-refusal",
+  "gain": 105770,
+  "order": 19
+ },
+ {
+  "entry": "0x081ca9fc",
+  "cave": "0x837a614",
+  "cave_len": 308,
+  "group": "b-joint-refusal",
+  "gain": 105770,
+  "order": 20
+ },
+ {
+  "entry": "0x081cd35c",
+  "cave": "0x837a748",
+  "cave_len": 316,
+  "group": "b-joint-refusal",
+  "gain": 105770,
+  "order": 21
+ },
+ {
+  "entry": "0x081cd370",
+  "cave": "0x837a884",
+  "cave_len": 320,
+  "group": "b-joint-refusal",
+  "gain": 105770,
+  "order": 22
+ },
+ {
+  "entry": "0x081ce3d0",
+  "cave": "0x837a9c4",
+  "cave_len": 304,
+  "group": "b-joint-refusal",
+  "gain": 105770,
+  "order": 23
+ },
+ {
+  "entry": "0x081ce4d0",
+  "cave": "0x837aaf4",
+  "cave_len": 320,
+  "group": "b-joint-refusal",
+  "gain": 105770,
+  "order": 24
+ },
+ {
+  "entry": "0x081ce4f4",
+  "cave": "0x837ac34",
+  "cave_len": 316,
+  "group": "b-joint-refusal",
+  "gain": 105770,
+  "order": 25
+ },
+ {
+  "entry": "0x081ce5e4",
+  "cave": "0x837ad70",
+  "cave_len": 308,
+  "group": "b-joint-refusal",
+  "gain": 105770,
+  "order": 26
+ },
+ {
+  "entry": "0x081f7560",
+  "cave": "0x837aea4",
+  "cave_len": 376,
+  "group": "b-joint-refusal",
+  "gain": 105770,
+  "order": 27
+ },
+ {
+  "entry": "0x081cb500",
+  "cave": "0x837b01c",
+  "cave_len": 328,
+  "group": "b-joint-refusal",
+  "gain": 84644,
+  "order": 28
+ },
+ {
+  "entry": "0x0823d220",
+  "cave": "0x837b164",
+  "cave_len": 92,
+  "group": "b-joint-refusal",
+  "gain": 2575,
+  "order": 29
+ },
+ {
+  "entry": "0x081cc7f0",
+  "cave": "0x837b1c0",
+  "cave_len": 40,
+  "group": "b-joint-refusal",
+  "gain": 206,
+  "order": 30
+ },
+ {
+  "entry": "0x0828d720",
+  "cave": "0x837b1e8",
+  "cave_len": 12,
+  "group": "b-joint-refusal",
+  "gain": 158,
+  "order": 31
+ },
+ {
+  "entry": "0x08228f34",
+  "cave": "0x837b1f4",
+  "cave_len": 28,
+  "group": "b-joint-refusal",
+  "gain": 90,
+  "order": 32
+ },
+ {
+  "entry": "0x081cd37e",
+  "cave": "0x837b210",
+  "cave_len": 28,
+  "group": "b-joint-refusal",
+  "gain": 70,
+  "order": 33
+ },
+ {
+  "entry": "0x081d053c",
+  "cave": "0x837b22c",
+  "cave_len": 60,
+  "group": "b-joint-refusal",
+  "gain": 70,
+  "order": 34
+ },
+ {
+  "entry": "0x08228f20",
+  "cave": "0x837b268",
+  "cave_len": 20,
+  "group": "b-joint-refusal",
+  "gain": 70,
+  "order": 35
+ },
+ {
+  "entry": "0x0822a578",
+  "cave": "0x837b27c",
+  "cave_len": 12,
+  "group": "b-joint-refusal",
+  "gain": 70,
+  "order": 36
+ },
+ {
+  "entry": "0x08265370",
+  "cave": "0x837b288",
+  "cave_len": 12,
+  "group": "b-joint-refusal",
+  "gain": 70,
+  "order": 37
+ },
+ {
+  "entry": "0x082de130",
+  "cave": "0x837b294",
+  "cave_len": 64,
+  "group": "b-joint-refusal",
+  "gain": 58,
+  "order": 38
+ },
+ {
+  "entry": "0x081cc1d4",
+  "cave": "0x837b2d4",
+  "cave_len": 20,
+  "group": "b-joint-refusal",
+  "gain": 56,
+  "order": 39
+ },
+ {
+  "entry": "0x081cc1e6",
+  "cave": "0x837b2e8",
+  "cave_len": 28,
+  "group": "b-joint-refusal",
+  "gain": 56,
+  "order": 40
+ },
+ {
+  "entry": "0x081cc200",
+  "cave": "0x837b304",
+  "cave_len": 28,
+  "group": "b-joint-refusal",
+  "gain": 56,
+  "order": 41
+ },
+ {
+  "entry": "0x081cc354",
+  "cave": "0x837b320",
+  "cave_len": 4,
+  "group": "b-joint-refusal",
+  "gain": 56,
+  "order": 42
+ },
+ {
+  "entry": "0x081cb170",
+  "cave": "0x837b324",
+  "cave_len": 20,
+  "group": "b-joint-refusal",
+  "gain": 42,
+  "order": 43
+ },
+ {
+  "entry": "0x081d0134",
+  "cave": "0x837b338",
+  "cave_len": 48,
+  "group": "b-joint-refusal",
+  "gain": 35,
+  "order": 44
+ },
+ {
+  "entry": "0x081d7460",
+  "cave": "0x837b368",
+  "cave_len": 68,
+  "group": "b-joint-refusal",
+  "gain": 35,
+  "order": 45
+ },
+ {
+  "entry": "0x0828f154",
+  "cave": "0x837b3ac",
+  "cave_len": 28,
+  "group": "b-joint-refusal",
+  "gain": 35,
+  "order": 46
+ },
+ {
+  "entry": "0x081ccce0",
+  "cave": "0x837b3c8",
+  "cave_len": 32,
+  "group": "b-joint-refusal",
+  "gain": 14,
+  "order": 47
+ }
+]

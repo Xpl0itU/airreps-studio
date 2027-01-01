@@ -1,0 +1,824 @@
+{
+ "layout": [
+  {
+   "addr": "0x081cd8ec",
+   "reason": "layout needs 3040 B > cave 2784 B at 0x8367084"
+  },
+  {
+   "addr": "0x081d26bc",
+   "reason": "layout needs 894 B > cave 634 B at 0x8367b64"
+  },
+  {
+   "addr": "0x082128a4",
+   "reason": "layout needs 518 B > cave 230 B at 0x8367de0"
+  },
+  {
+   "addr": "0x0823e438",
+   "reason": "layout needs 484 B > cave 210 B at 0x8367ec8"
+  },
+  {
+   "addr": "0x0820c6c8",
+   "reason": "layout needs 458 B > cave 176 B at 0x8367f9c"
+  },
+  {
+   "addr": "0x081ccab8",
+   "reason": "layout needs 488 B > cave 234 B at 0x836804c"
+  },
+  {
+   "addr": "0x081e5678",
+   "reason": "layout needs 670 B > cave 416 B at 0x8368138"
+  },
+  {
+   "addr": "0x0825f67c",
+   "reason": "layout needs 440 B > cave 192 B at 0x8368380"
+  },
+  {
+   "addr": "0x08236a6c",
+   "reason": "layout needs 450 B > cave 184 B at 0x8368440"
+  },
+  {
+   "addr": "0x082369f8",
+   "reason": "layout needs 446 B > cave 176 B at 0x83684f8"
+  },
+  {
+   "addr": "0x08346874",
+   "reason": "layout needs 478 B > cave 214 B at 0x83685a8"
+  },
+  {
+   "addr": "0x0825a4d0",
+   "reason": "layout needs 354 B > cave 90 B at 0x83687f8"
+  },
+  {
+   "addr": "0x0827d4c0",
+   "reason": "layout needs 1012 B > cave 594 B at 0x8368854"
+  },
+  {
+   "addr": "0x081ce384",
+   "reason": "layout needs 406 B > cave 142 B at 0x8368aa8"
+  },
+  {
+   "addr": "0x081f8d70",
+   "reason": "layout needs 2456 B > cave 130 B at 0x8368b38"
+  },
+  {
+   "addr": "0x0823ed18",
+   "reason": "layout needs 560 B > cave 290 B at 0x8368bbc"
+  },
+  {
+   "addr": "0x08274d3c",
+   "reason": "layout needs 538 B > cave 250 B at 0x8368ce0"
+  },
+  {
+   "addr": "0x08228ea0",
+   "reason": "layout needs 418 B > cave 156 B at 0x8368ddc"
+  },
+  {
+   "addr": "0x081cd444",
+   "reason": "layout needs 382 B > cave 106 B at 0x8368e78"
+  },
+  {
+   "addr": "0x08266a08",
+   "reason": "layout needs 398 B > cave 124 B at 0x8368ee4"
+  },
+  {
+   "addr": "0x08265674",
+   "reason": "layout needs 372 B > cave 98 B at 0x8368f60"
+  },
+  {
+   "addr": "0x0828b604",
+   "reason": "layout needs 530 B > cave 242 B at 0x8368fc4"
+  },
+  {
+   "addr": "0x081fea6c",
+   "reason": "layout needs 620 B > cave 342 B at 0x83690b8"
+  },
+  {
+   "addr": "0x08255668",
+   "reason": "layout needs 516 B > cave 238 B at 0x8369210"
+  },
+  {
+   "addr": "0x08263814",
+   "reason": "layout needs 522 B > cave 264 B at 0x8369300"
+  },
+  {
+   "addr": "0x081ed7f0",
+   "reason": "layout needs 448 B > cave 172 B at 0x8369408"
+  },
+  {
+   "addr": "0x081ce640",
+   "reason": "layout needs 380 B > cave 110 B at 0x83695c8"
+  },
+  {
+   "addr": "0x081ce5f4",
+   "reason": "layout needs 388 B > cave 116 B at 0x8369710"
+  },
+  {
+   "addr": "0x081cbe10",
+   "reason": "layout needs 494 B > cave 270 B at 0x8369784"
+  },
+  {
+   "addr": "0x081ff6d4",
+   "reason": "layout needs 486 B > cave 158 B at 0x8369940"
+  },
+  {
+   "addr": "0x081cce6c",
+   "reason": "layout needs 426 B > cave 144 B at 0x83699e0"
+  },
+  {
+   "addr": "0x082777dc",
+   "reason": "layout needs 408 B > cave 146 B at 0x8369a70"
+  },
+  {
+   "addr": "0x081cc06c",
+   "reason": "layout needs 346 B > cave 122 B at 0x8369b04"
+  },
+  {
+   "addr": "0x08271cdc",
+   "reason": "layout needs 402 B > cave 138 B at 0x8369b80"
+  },
+  {
+   "addr": "0x08275d20",
+   "reason": "layout needs 442 B > cave 172 B at 0x8369c0c"
+  },
+  {
+   "addr": "0x0833bed8",
+   "reason": "layout needs 394 B > cave 136 B at 0x8369cb8"
+  },
+  {
+   "addr": "0x0825a0fc",
+   "reason": "layout needs 398 B > cave 138 B at 0x8369eec"
+  },
+  {
+   "addr": "0x08258c10",
+   "reason": "layout needs 378 B > cave 114 B at 0x8369f78"
+  },
+  {
+   "addr": "0x08201074",
+   "reason": "layout needs 576 B > cave 192 B at 0x8369fec"
+  },
+  {
+   "addr": "0x082156e4",
+   "reason": "layout needs 534 B > cave 274 B at 0x836a0ac"
+  },
+  {
+   "addr": "0x08277cc4",
+   "reason": "layout needs 362 B > cave 100 B at 0x836a1c0"
+  },
+  {
+   "addr": "0x081fdbc8",
+   "reason": "layout needs 546 B > cave 274 B at 0x836a224"
+  },
+  {
+   "addr": "0x081ceb68",
+   "reason": "layout needs 432 B > cave 148 B at 0x836a338"
+  },
+  {
+   "addr": "0x081fd3f4",
+   "reason": "layout needs 340 B > cave 82 B at 0x836a5a0"
+  },
+  {
+   "addr": "0x081cbec0",
+   "reason": "layout needs 336 B > cave 72 B at 0x836a5f4"
+  },
+  {
+   "addr": "0x081ccd40",
+   "reason": "layout needs 362 B > cave 86 B at 0x836a63c"
+  },
+  {
+   "addr": "0x081ccd6c",
+   "reason": "layout needs 356 B > cave 82 B at 0x836a694"
+  },
+  {
+   "addr": "0x0827abbc",
+   "reason": "layout needs 380 B > cave 118 B at 0x836a6e8"
+  },
+  {
+   "addr": "0x081dd528",
+   "reason": "layout needs 634 B > cave 368 B at 0x836a760"
+  },
+  {
+   "addr": "0x08210f54",
+   "reason": "layout needs 430 B > cave 170 B at 0x836a8d0"
+  },
+  {
+   "addr": "0x08248f90",
+   "reason": "layout needs 388 B > cave 124 B at 0x836a97c"
+  },
+  {
+   "addr": "0x08251c2c",
+   "reason": "layout needs 440 B > cave 174 B at 0x836a9f8"
+  },
+  {
+   "addr": "0x0828b230",
+   "reason": "layout needs 400 B > cave 140 B at 0x836aaa8"
+  },
+  {
+   "addr": "0x08251160",
+   "reason": "layout needs 384 B > cave 120 B at 0x836ab34"
+  },
+  {
+   "addr": "0x082207cc",
+   "reason": "layout needs 378 B > cave 114 B at 0x836abac"
+  },
+  {
+   "addr": "0x081cea98",
+   "reason": "layout needs 368 B > cave 94 B at 0x836ad98"
+  },
+  {
+   "addr": "0x0822d1fc",
+   "reason": "layout needs 1146 B > cave 858 B at 0x836adf8"
+  },
+  {
+   "addr": "0x08264e64",
+   "reason": "layout needs 430 B > cave 158 B at 0x836b154"
+  },
+  {
+   "addr": "0x0828f67c",
+   "reason": "layout needs 452 B > cave 180 B at 0x836b1f4"
+  },
+  {
+   "addr": "0x08257b20",
+   "reason": "layout needs 568 B > cave 280 B at 0x836b2a8"
+  },
+  {
+   "addr": "0x08246fb4",
+   "reason": "layout needs 370 B > cave 100 B at 0x836b3c0"
+  },
+  {
+   "addr": "0x08294a64",
+   "reason": "layout needs 534 B > cave 272 B at 0x836b424"
+  },
+  {
+   "addr": "0x0827ab5c",
+   "reason": "layout needs 414 B > cave 144 B at 0x836b534"
+  },
+  {
+   "addr": "0x0826eba0",
+   "reason": "layout needs 484 B > cave 212 B at 0x836b5c4"
+  },
+  {
+   "addr": "0x081cea18",
+   "reason": "layout needs 412 B > cave 136 B at 0x836b698"
+  },
+  {
+   "addr": "0x081ce970",
+   "reason": "layout needs 420 B > cave 138 B at 0x836b720"
+  },
+  {
+   "addr": "0x081ce9c4",
+   "reason": "layout needs 420 B > cave 138 B at 0x836b7ac"
+  },
+  {
+   "addr": "0x0828f704",
+   "reason": "layout needs 394 B > cave 126 B at 0x836b838"
+  },
+  {
+   "addr": "0x081d6d98",
+   "reason": "layout needs 518 B > cave 256 B at 0x836b8b8"
+  },
+  {
+   "addr": "0x081ccd94",
+   "reason": "layout needs 366 B > cave 92 B at 0x836b9b8"
+  },
+  {
+   "addr": "0x081ccd18",
+   "reason": "layout needs 350 B > cave 74 B at 0x836ba14"
+  },
+  {
+   "addr": "0x081ccdbc",
+   "reason": "layout needs 346 B > cave 70 B at 0x836ba60"
+  },
+  {
+   "addr": "0x082840a4",
+   "reason": "layout needs 406 B > cave 124 B at 0x836baa8"
+  },
+  {
+   "addr": "0x08294bc0",
+   "reason": "layout needs 376 B > cave 114 B at 0x836bb24"
+  },
+  {
+   "addr": "0x08297efc",
+   "reason": "layout needs 378 B > cave 116 B at 0x836bb98"
+  },
+  {
+   "addr": "0x08218d80",
+   "reason": "layout needs 400 B > cave 138 B at 0x836bc0c"
+  },
+  {
+   "addr": "0x082cac18",
+   "reason": "layout needs 606 B > cave 292 B at 0x836bc98"
+  },
+  {
+   "addr": "0x081cebb4",
+   "reason": "layout needs 382 B > cave 104 B at 0x836bdbc"
+  },
+  {
+   "addr": "0x081d5cf0",
+   "reason": "layout needs 444 B > cave 184 B at 0x836be24"
+  },
+  {
+   "addr": "0x083536a4",
+   "reason": "layout needs 622 B > cave 378 B at 0x836bedc"
+  },
+  {
+   "addr": "0x081e7abc",
+   "reason": "layout needs 498 B > cave 198 B at 0x836c058"
+  },
+  {
+   "addr": "0x081ca76c",
+   "reason": "layout needs 2608 B > cave 2372 B at 0x836c120"
+  },
+  {
+   "addr": "0x08270758",
+   "reason": "layout needs 822 B > cave 322 B at 0x836cb90"
+  },
+  {
+   "addr": "0x081cbee4",
+   "reason": "layout needs 374 B > cave 178 B at 0x836cdcc"
+  },
+  {
+   "addr": "0x082fd580",
+   "reason": "layout needs 2324 B > cave 128 B at 0x836ce80"
+  },
+  {
+   "addr": "0x081ca518",
+   "reason": "layout needs 2018 B > cave 1750 B at 0x836cf00"
+  },
+  {
+   "addr": "0x081e5378",
+   "reason": "layout needs 442 B > cave 158 B at 0x836d5d8"
+  },
+  {
+   "addr": "0x081d5808",
+   "reason": "layout needs 386 B > cave 122 B at 0x836d678"
+  },
+  {
+   "addr": "0x0823c6e2",
+   "reason": "layout needs 402 B > cave 142 B at 0x836d6f4"
+  },
+  {
+   "addr": "0x08218f68",
+   "reason": "layout needs 434 B > cave 152 B at 0x836d804"
+  },
+  {
+   "addr": "0x081f3aa4",
+   "reason": "layout needs 966 B > cave 388 B at 0x836d97c"
+  },
+  {
+   "addr": "0x0834ab7c",
+   "reason": "layout needs 402 B > cave 132 B at 0x836db00"
+  },
+  {
+   "addr": "0x082433ca",
+   "reason": "layout needs 460 B > cave 180 B at 0x836db84"
+  },
+  {
+   "addr": "0x08236162",
+   "reason": "layout needs 402 B > cave 128 B at 0x836dc38"
+  },
+  {
+   "addr": "0x081f67d4",
+   "reason": "layout needs 404 B > cave 134 B at 0x836dcb8"
+  },
+  {
+   "addr": "0x0823ff24",
+   "reason": "layout needs 406 B > cave 140 B at 0x836dd40"
+  },
+  {
+   "addr": "0x081cc65c",
+   "reason": "layout needs 476 B > cave 214 B at 0x836e154"
+  },
+  {
+   "addr": "0x0823920c",
+   "reason": "layout needs 424 B > cave 152 B at 0x836e22c"
+  },
+  {
+   "addr": "0x08245044",
+   "reason": "layout needs 362 B > cave 96 B at 0x836e2c4"
+  },
+  {
+   "addr": "0x0823ba54",
+   "reason": "layout needs 416 B > cave 152 B at 0x836e324"
+  },
+  {
+   "addr": "0x0833a06c",
+   "reason": "layout needs 636 B > cave 248 B at 0x836e3bc"
+  },
+  {
+   "addr": "0x0834ae68",
+   "reason": "layout needs 376 B > cave 98 B at 0x836e4b4"
+  },
+  {
+   "addr": "0x081ce838",
+   "reason": "layout needs 348 B > cave 80 B at 0x836e518"
+  },
+  {
+   "addr": "0x081ce8a0",
+   "reason": "layout needs 348 B > cave 80 B at 0x836e568"
+  },
+  {
+   "addr": "0x081cae68",
+   "reason": "layout needs 398 B > cave 136 B at 0x836e678"
+  },
+  {
+   "addr": "0x081cc4e8",
+   "reason": "layout needs 398 B > cave 130 B at 0x836e700"
+  },
+  {
+   "addr": "0x082f7d78",
+   "reason": "layout needs 374 B > cave 112 B at 0x836e804"
+  },
+  {
+   "addr": "0x081ca9c8",
+   "reason": "layout needs 318 B > cave 72 B at 0x836e874"
+  },
+  {
+   "addr": "0x081cd8ac",
+   "reason": "layout needs 394 B > cave 120 B at 0x836e8bc"
+  },
+  {
+   "addr": "0x081fb3b6",
+   "reason": "layout needs 352 B > cave 96 B at 0x836e934"
+  },
+  {
+   "addr": "0x081ce50c",
+   "reason": "layout needs 360 B > cave 98 B at 0x836e994"
+  },
+  {
+   "addr": "0x081cbf6c",
+   "reason": "layout needs 338 B > cave 80 B at 0x836e9f8"
+  },
+  {
+   "addr": "0x08306348",
+   "reason": "layout needs 350 B > cave 86 B at 0x836ea48"
+  },
+  {
+   "addr": "0x0827b290",
+   "reason": "layout needs 368 B > cave 104 B at 0x836eaa0"
+  },
+  {
+   "addr": "0x082883bc",
+   "reason": "layout needs 366 B > cave 102 B at 0x836eb08"
+  },
+  {
+   "addr": "0x082434b8",
+   "reason": "layout needs 372 B > cave 98 B at 0x836eb70"
+  },
+  {
+   "addr": "0x081ceca8",
+   "reason": "layout needs 352 B > cave 88 B at 0x836ec14"
+  },
+  {
+   "addr": "0x081ce4a0",
+   "reason": "layout needs 330 B > cave 66 B at 0x836ec6c"
+  },
+  {
+   "addr": "0x081cea64",
+   "reason": "layout needs 360 B > cave 74 B at 0x836ecb0"
+  },
+  {
+   "addr": "0x081cd0ec",
+   "reason": "layout needs 660 B > cave 324 B at 0x836ecfc"
+  },
+  {
+   "addr": "0x08360c94",
+   "reason": "layout needs 574 B > cave 304 B at 0x836ee40"
+  },
+  {
+   "addr": "0x0821c274",
+   "reason": "layout needs 450 B > cave 186 B at 0x836ef70"
+  },
+  {
+   "addr": "0x081ce868",
+   "reason": "layout needs 350 B > cave 76 B at 0x836f02c"
+  },
+  {
+   "addr": "0x082f7fec",
+   "reason": "layout needs 510 B > cave 220 B at 0x836f078"
+  },
+  {
+   "addr": "0x081cc1a4",
+   "reason": "layout needs 344 B > cave 118 B at 0x836f154"
+  },
+  {
+   "addr": "0x081cccfc",
+   "reason": "layout needs 342 B > cave 74 B at 0x836f1cc"
+  },
+  {
+   "addr": "0x081fb48a",
+   "reason": "layout needs 730 B > cave 452 B at 0x836f290"
+  },
+  {
+   "addr": "0x081cd3e4",
+   "reason": "layout needs 470 B > cave 194 B at 0x836f4bc"
+  },
+  {
+   "addr": "0x08220810",
+   "reason": "layout needs 718 B > cave 330 B at 0x836f580"
+  },
+  {
+   "addr": "0x083610fc",
+   "reason": "layout needs 576 B > cave 310 B at 0x836f71c"
+  },
+  {
+   "addr": "0x082006a4",
+   "reason": "layout needs 932 B > cave 694 B at 0x836f854"
+  },
+  {
+   "addr": "0x082115cc",
+   "reason": "layout needs 4064 B > cave 3488 B at 0x836fb0c"
+  },
+  {
+   "addr": "0x0820c358",
+   "reason": "layout needs 264 B > cave 182 B at 0x83708ac"
+  },
+  {
+   "addr": "0x082c3820",
+   "reason": "layout needs 478 B > cave 106 B at 0x8370ad4"
+  },
+  {
+   "addr": "0x0828e428",
+   "reason": "layout needs 200 B > cave 84 B at 0x8370b40"
+  },
+  {
+   "addr": "0x08258c5c",
+   "reason": "layout needs 188 B > cave 80 B at 0x8370b94"
+  },
+  {
+   "addr": "0x081d8d58",
+   "reason": "layout needs 276 B > cave 132 B at 0x8370cb0"
+  },
+  {
+   "addr": "0x082cd3b8",
+   "reason": "layout needs 472 B > cave 420 B at 0x8370d34"
+  },
+  {
+   "addr": "0x083639ac",
+   "reason": "layout needs 380 B > cave 378 B at 0x8371160"
+  },
+  {
+   "addr": "0x081eb1b8",
+   "reason": "layout needs 250 B > cave 148 B at 0x83712dc"
+  },
+  {
+   "addr": "0x08236f38",
+   "reason": "layout needs 292 B > cave 232 B at 0x8371370"
+  },
+  {
+   "addr": "0x082045e0",
+   "reason": "layout needs 208 B > cave 140 B at 0x83715bc"
+  },
+  {
+   "addr": "0x081eaea8",
+   "reason": "layout needs 192 B > cave 114 B at 0x8371648"
+  },
+  {
+   "addr": "0x082201ac",
+   "reason": "layout needs 272 B > cave 270 B at 0x83716bc"
+  },
+  {
+   "addr": "0x08209fbc",
+   "reason": "layout needs 328 B > cave 312 B at 0x83717cc"
+  },
+  {
+   "addr": "0x08262d04",
+   "reason": "layout needs 254 B > cave 244 B at 0x8371d88"
+  },
+  {
+   "addr": "0x082114b8",
+   "reason": "layout needs 184 B > cave 94 B at 0x8372050"
+  },
+  {
+   "addr": "0x081efe60",
+   "reason": "layout needs 116 B > cave 110 B at 0x83720b0"
+  },
+  {
+   "addr": "0x08290f52",
+   "reason": "layout needs 232 B > cave 88 B at 0x837250c"
+  },
+  {
+   "addr": "0x082d09dc",
+   "reason": "layout needs 172 B > cave 170 B at 0x8372638"
+  },
+  {
+   "addr": "0x08210a60",
+   "reason": "layout needs 144 B > cave 88 B at 0x83726e4"
+  },
+  {
+   "addr": "0x082221b4",
+   "reason": "layout needs 186 B > cave 138 B at 0x837296c"
+  },
+  {
+   "addr": "0x081dece0",
+   "reason": "layout needs 266 B > cave 200 B at 0x8372b1c"
+  },
+  {
+   "addr": "0x08361ab4",
+   "reason": "layout needs 364 B > cave 190 B at 0x83732c8"
+  },
+  {
+   "addr": "0x0823ee18",
+   "reason": "layout needs 182 B > cave 126 B at 0x837354c"
+  },
+  {
+   "addr": "0x082454dc",
+   "reason": "layout needs 254 B > cave 180 B at 0x83735cc"
+  },
+  {
+   "addr": "0x0825d288",
+   "reason": "layout needs 122 B > cave 96 B at 0x8373680"
+  },
+  {
+   "addr": "0x0822ba44",
+   "reason": "layout needs 134 B > cave 120 B at 0x8373b38"
+  },
+  {
+   "addr": "0x082d4cc8",
+   "reason": "layout needs 200 B > cave 90 B at 0x8373bb0"
+  },
+  {
+   "addr": "0x082603a0",
+   "reason": "layout needs 140 B > cave 110 B at 0x8373cec"
+  },
+  {
+   "addr": "0x0836173c",
+   "reason": "layout needs 222 B > cave 94 B at 0x8373e3c"
+  },
+  {
+   "addr": "0x082867b0",
+   "reason": "layout needs 154 B > cave 150 B at 0x8373e9c"
+  },
+  {
+   "addr": "0x08255fd8",
+   "reason": "layout needs 122 B > cave 106 B at 0x83742fc"
+  },
+  {
+   "addr": "0x081d11ec",
+   "reason": "layout needs 126 B > cave 114 B at 0x8374368"
+  },
+  {
+   "addr": "0x082d0d90",
+   "reason": "layout needs 218 B > cave 198 B at 0x83747bc"
+  },
+  {
+   "addr": "0x082609b8",
+   "reason": "layout needs 120 B > cave 104 B at 0x8374a68"
+  },
+  {
+   "addr": "0x082e4570",
+   "reason": "layout needs 618 B > cave 428 B at 0x8374ad0"
+  },
+  {
+   "addr": "0x082fcedc",
+   "reason": "layout needs 122 B > cave 96 B at 0x8374fec"
+  },
+  {
+   "addr": "0x0828f5bc",
+   "reason": "layout needs 166 B > cave 154 B at 0x8375260"
+  },
+  {
+   "addr": "0x0821fd24",
+   "reason": "layout needs 124 B > cave 92 B at 0x83754b0"
+  },
+  {
+   "addr": "0x0820c2ec",
+   "reason": "layout needs 144 B > cave 134 B at 0x8375778"
+  },
+  {
+   "addr": "0x08249c34",
+   "reason": "layout needs 154 B > cave 142 B at 0x83760a8"
+  },
+  {
+   "addr": "0x0826f5b0",
+   "reason": "layout needs 100 B > cave 88 B at 0x8376138"
+  },
+  {
+   "addr": "0x0835e2b0",
+   "reason": "layout needs 116 B > cave 114 B at 0x83764a4"
+  },
+  {
+   "addr": "0x08238dbc",
+   "reason": "layout needs 238 B > cave 216 B at 0x8376518"
+  },
+  {
+   "addr": "0x082d5f30",
+   "reason": "layout needs 150 B > cave 142 B at 0x8376750"
+  },
+  {
+   "addr": "0x0826ef6c",
+   "reason": "layout needs 308 B > cave 216 B at 0x83769a4"
+  },
+  {
+   "addr": "0x082a0d20",
+   "reason": "layout needs 214 B > cave 204 B at 0x8377074"
+  },
+  {
+   "addr": "0x082263f0",
+   "reason": "layout needs 82 B > cave 80 B at 0x8377750"
+  },
+  {
+   "addr": "0x0825fa00",
+   "reason": "layout needs 168 B > cave 154 B at 0x8377d18"
+  },
+  {
+   "addr": "0x081e7d04",
+   "reason": "layout needs 126 B > cave 116 B at 0x8378038"
+  },
+  {
+   "addr": "0x082d4a34",
+   "reason": "layout needs 100 B > cave 98 B at 0x83782fc"
+  },
+  {
+   "addr": "0x08230c26",
+   "reason": "layout needs 340 B > cave 70 B at 0x8378468"
+  },
+  {
+   "addr": "0x082d1942",
+   "reason": "layout needs 116 B > cave 100 B at 0x83784b0"
+  },
+  {
+   "addr": "0x0829bda2",
+   "reason": "layout needs 76 B > cave 68 B at 0x8378598"
+  },
+  {
+   "addr": "0x0833e464",
+   "reason": "layout needs 88 B > cave 66 B at 0x8378764"
+  },
+  {
+   "addr": "0x0828f1a8",
+   "reason": "layout needs 134 B > cave 108 B at 0x8378b08"
+  },
+  {
+   "addr": "0x082131d4",
+   "reason": "layout needs 102 B > cave 78 B at 0x8378e5c"
+  },
+  {
+   "addr": "0x082b54c4",
+   "reason": "layout needs 86 B > cave 76 B at 0x837924c"
+  },
+  {
+   "addr": "0x08222f38",
+   "reason": "layout needs 148 B > cave 98 B at 0x8379794"
+  }
+ ],
+ "sections": [
+  {
+   "addr": "0x08240c60",
+   "reason": "allocated sections besides .text.fn_08240c60/.rodata: ['.bss._RNvCs2W1hmVqIh9V_11fn_08240c605FRAME']"
+  },
+  {
+   "addr": "0x0823cb08",
+   "reason": "allocated sections besides .text.fn_0823cb08/.rodata: ['.bss._RNvCscmInvk8BQaI_11fn_0823cb085FRAME']"
+  },
+  {
+   "addr": "0x08265d38",
+   "reason": "allocated sections besides .text.fn_08265d38/.rodata: ['.bss._RNvCskgQar2daW4l_11fn_08265d385FRAME']"
+  },
+  {
+   "addr": "0x082969e8",
+   "reason": "allocated sections besides .text.fn_082969e8/.rodata: ['.bss._RNvCs3FabQk2U993_11fn_082969e85FRAME']"
+  },
+  {
+   "addr": "0x081f0b4c",
+   "reason": "allocated sections besides .text.fn_081f0b4c/.rodata: ['.bss._RNvCs8ntPsE0g9Cd_11fn_081f0b4c5FRAME']"
+  },
+  {
+   "addr": "0x0827acc0",
+   "reason": "allocated sections besides .text.fn_0827acc0/.rodata: ['.bss._RNvCsaAGY9Ivs9Ft_11fn_0827acc05FRAME']"
+  },
+  {
+   "addr": "0x0821ab20",
+   "reason": "allocated sections besides .text.fn_0821ab20/.rodata: ['.bss._RNvCs6FTgvHtmZhn_11fn_0821ab205FRAME']"
+  },
+  {
+   "addr": "0x08240b68",
+   "reason": "allocated sections besides .text.fn_08240b68/.rodata: ['.bss._RNvCsgHkbIZHhQbR_11fn_08240b685FRAME']"
+  },
+  {
+   "addr": "0x0824511c",
+   "reason": "allocated sections besides .text.pack_fields_and_send__0824511c/.rodata: ['.bss._RNvCsltvVie6sSmg_30pack_fields_and_send__0824511c5FRAME']"
+  },
+  {
+   "addr": "0x081ccf70",
+   "reason": "allocated sections besides .text.set_bit_in_register__081ccf70/.rodata: ['.bss._RNvCs6xfGq8z77we_29set_bit_in_register__081ccf703SHC']"
+  }
+ ],
+ "standing": [
+  {
+   "addr": "0x081e4fc8",
+   "reason": "standing placement refusal on the ledger row (Task MS-F)"
+  },
+  {
+   "addr": "0x081d1138",
+   "reason": "standing placement refusal on the ledger row (Task MS-F)"
+  },
+  {
+   "addr": "0x081d6a90",
+   "reason": "standing placement refusal on the ledger row (Task MS-F)"
+  },
+  {
+   "addr": "0x08339684",
+   "reason": "standing placement refusal on the ledger row (Task MS-F)"
+  }
+ ]
+}

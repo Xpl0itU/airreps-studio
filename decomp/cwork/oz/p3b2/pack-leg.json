@@ -1,0 +1,72 @@
+{
+ "ext": 82920,
+ "ext_bounds": [
+  "0x0",
+  "0xa8000",
+  "0x2593e8",
+  "0x2793e8",
+  "0x2ab3e8"
+ ],
+ "stock_bounds": [
+  "0x0",
+  "0xa8000",
+  "0x245000",
+  "0x265000",
+  "0x297000"
+ ],
+ "base_pkg": "public/firmware/custom/V310.1.865.10_custom_fota.bin",
+ "base_pkg_sha256": "2bf34988bfe18fe7eb3493b12a6f743690f71e137e62f1e88da06ed856df46ee",
+ "base_pkg_bytes": 1618432,
+ "raw_len_base": 2715648,
+ "raw_len_v8": 2798568,
+ "segment_ext_sha256": "0c9f34064df2aa7f955ceb35a04fe046973000a1b32eae19299ff21ab619c499",
+ "segment_ext_len": 1774568,
+ "fc06_tag_replacements": 1,
+ "mover_table_before": [
+  [
+   4096,
+   688128,
+   81920
+  ],
+  [
+   692224,
+   1691648,
+   1875968
+  ],
+  [
+   2383872,
+   131072,
+   4227072
+  ],
+  [
+   2514944,
+   204800,
+   4648960
+  ]
+ ],
+ "mover_table_after": [
+  [
+   4096,
+   688128,
+   81920
+  ],
+  [
+   692224,
+   1774568,
+   1875968
+  ],
+  [
+   2466792,
+   131072,
+   4227072
+  ],
+  [
+   2597864,
+   204800,
+   4648960
+  ]
+ ],
+ "v8_pkg_sha256": "db039284ecb08f9644f03c2e6baab2143c08410274f692bf7531ccfeb627004b",
+ "v8_pkg_bytes": 1639680,
+ "roundtrip_unpack_equals_raw": true
+}

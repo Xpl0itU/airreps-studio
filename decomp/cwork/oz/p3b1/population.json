@@ -24,11 +24,23 @@
   "relocated": 80,
   "segment_sha256": "e764f21c92c0ad1b2f934cd5c3dcce99fd863ba4e040fa78cc9232a748f7f70d"
  },
+ "build_outcomes_b2": {
+  "confinement": {
+   "confinement_pass": true,
+   "declared_regions": 696,
+   "diff_bytes_inside_change_set": 53419,
+   "diff_bytes_total": 53419,
+   "diff_ranges_outside_change_set": []
+  },
+  "in_span_placed": 124,
+  "oa_placed": 277,
+  "oa_refused": 204,
+  "segment_sha256": "0c9f34064df2aa7f955ceb35a04fe046973000a1b32eae19299ff21ab619c499"
+ },
  "by_route": {
-  "extended": 378,
-  "in-segment-relocated": 125,
-  "in-span": 116,
-  "validated-no-cave": 12
+  "extended": 198,
+  "in-segment-relocated": 89,
+  "in-span": 114
  },
  "check": 666,
  "incb_partial_out": [
@@ -114,21 +126,285 @@
    }
   ]
  },
- "label": "v8 (OZ P3-B1 population; segment-level, packaging is B2)",
+ "label": "v8 (OZ P3-B2 amended population; see RESULTS-OZ-P3B2.md)",
  "modules": [
   "MagicPairing (Rust module, carried as JV4)",
   "NR double-connection fix (cluster .S byte-form, carried as JV4)"
  ],
- "out_count": 35,
+ "out_count": 265,
  "out_with_blocker": [
+  {
+   "address": "0x081ca518",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 2018 B > cave 1750 B at 0x836cf00 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081ca76c",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 2608 B > cave 2372 B at 0x836c120 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081ca9c8",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 318 B > cave 72 B at 0x836e874 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081cae68",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 398 B > cave 136 B at 0x836e678 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081cbe10",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 494 B > cave 270 B at 0x8369784 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081cbec0",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 336 B > cave 72 B at 0x836a5f4 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081cbee4",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 374 B > cave 178 B at 0x836cdcc (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081cbf6c",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 338 B > cave 80 B at 0x836e9f8 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated-with-residue"
+  },
+  {
+   "address": "0x081cc06c",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 346 B > cave 122 B at 0x8369b04 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081cc1a4",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 344 B > cave 118 B at 0x836f154 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
   {
    "address": "0x081cc2ac",
    "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
    "worklist_state": "failed-not-fixed"
   },
   {
+   "address": "0x081cc4e8",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 398 B > cave 130 B at 0x836e700 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081cc65c",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 476 B > cave 214 B at 0x836e154 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081ccab8",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 488 B > cave 234 B at 0x836804c (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081cccfc",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 342 B > cave 74 B at 0x836f1cc (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081ccd18",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 350 B > cave 74 B at 0x836ba14 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081ccd40",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 362 B > cave 86 B at 0x836a63c (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081ccd6c",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 356 B > cave 82 B at 0x836a694 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081ccd94",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 366 B > cave 92 B at 0x836b9b8 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081ccdbc",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 346 B > cave 70 B at 0x836ba60 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081cce6c",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 426 B > cave 144 B at 0x83699e0 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081ccf70",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: allocated sections besides .text.set_bit_in_register__081ccf70/.rodata: ['.bss._RNvCs6xfGq8z77we_29set_bit_in_register__081ccf703SHC'] (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081cd0ec",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 660 B > cave 324 B at 0x836ecfc (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081cd3e4",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 470 B > cave 194 B at 0x836f4bc (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081cd444",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 382 B > cave 106 B at 0x8368e78 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
    "address": "0x081cd7f0",
    "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081cd8ac",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 394 B > cave 120 B at 0x836e8bc (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081cd8ec",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 3040 B > cave 2784 B at 0x8367084 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081ce384",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 406 B > cave 142 B at 0x8368aa8 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081ce4a0",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 330 B > cave 66 B at 0x836ec6c (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081ce4d0",
+   "b2_former_route": "in-segment-relocated",
+   "blocker": "leftover relocated gate at 0x837aaf4: exact_hold False (comparable 4/35, failures 0); fn_diff IDENTICAL joint 0 (RESULTS-OZ-P3B2 s3)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081ce50c",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 360 B > cave 98 B at 0x836e994 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081ce548",
+   "b2_former_route": "extended",
+   "blocker": "PULLED (P1-L4/L5A/L6/L7): fix transcribed, sources reverted to pre-fix standing; verify acceptance FAIL, reloc_gate_exact_hold False \u2014 no gate evidence at placement standard (RESULTS-OZ-P3B2 s1, the \u03945 correction)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081ce5f4",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 388 B > cave 116 B at 0x8369710 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081ce640",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 380 B > cave 110 B at 0x83695c8 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081ce838",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 348 B > cave 80 B at 0x836e518 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081ce868",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 350 B > cave 76 B at 0x836f02c (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081ce8a0",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 348 B > cave 80 B at 0x836e568 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081ce970",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 420 B > cave 138 B at 0x836b720 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081ce9c4",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 420 B > cave 138 B at 0x836b7ac (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081cea18",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 412 B > cave 136 B at 0x836b698 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081cea64",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 360 B > cave 74 B at 0x836ecb0 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081cea98",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 368 B > cave 94 B at 0x836ad98 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081ceb68",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 432 B > cave 148 B at 0x836a338 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081cebb4",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 382 B > cave 104 B at 0x836bdbc (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081ceca8",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 352 B > cave 88 B at 0x836ec14 (RESULTS-OZ-P3B2 s2)",
    "worklist_state": "validated"
   },
   {
@@ -137,14 +413,86 @@
    "worklist_state": "validated"
   },
   {
+   "address": "0x081cef04",
+   "b2_former_route": "extended",
+   "blocker": "PULLED (P1-L4/L5A/L6/L7): fix transcribed, sources reverted to pre-fix standing; verify acceptance FAIL, reloc_gate_exact_hold False \u2014 no gate evidence at placement standard (RESULTS-OZ-P3B2 s1, the \u03945 correction)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081d014c",
+   "b2_former_route": "validated-no-cave",
+   "blocker": "leftover relocated gate at 0x8379b5c: exact_hold False (comparable 0/35, failures 0); fn_diff UNTESTABLE joint 0 (RESULTS-OZ-P3B2 s3)",
+   "worklist_state": "failed-not-fixed"
+  },
+  {
+   "address": "0x081d1138",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: standing placement refusal on the ledger row (Task MS-F) (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081d11ec",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 126 B > cave 114 B at 0x8374368 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081d26bc",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 894 B > cave 634 B at 0x8367b64 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081d4768",
+   "b2_former_route": "extended",
+   "blocker": "PULLED (P1-L4/L5A/L6/L7): fix transcribed, sources reverted to pre-fix standing; verify acceptance FAIL, reloc_gate_exact_hold False \u2014 no gate evidence at placement standard (RESULTS-OZ-P3B2 s1, the \u03945 correction)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081d5808",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 386 B > cave 122 B at 0x836d678 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081d5cf0",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 444 B > cave 184 B at 0x836be24 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081d6a90",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: standing placement refusal on the ledger row (Task MS-F) (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081d6d98",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 518 B > cave 256 B at 0x836b8b8 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
    "address": "0x081d7d6e",
    "blocker": "DISSOLVED into parent 0x081d7ba0 by P3-LEDGER \u2014 no longer a record",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081d8d58",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 276 B > cave 132 B at 0x8370cb0 (RESULTS-OZ-P3B2 s2)",
    "worklist_state": "validated"
   },
   {
    "address": "0x081d9e5c",
    "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
    "worklist_state": "failed-not-fixed"
+  },
+  {
+   "address": "0x081dd528",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 634 B > cave 368 B at 0x836a760 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
   },
   {
    "address": "0x081de474",
@@ -157,6 +505,12 @@
    "worklist_state": "failed-not-fixed"
   },
   {
+   "address": "0x081dece0",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 266 B > cave 200 B at 0x8372b1c (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
    "address": "0x081df6e0",
    "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
    "worklist_state": "failed-not-fixed"
@@ -165,6 +519,24 @@
    "address": "0x081e4da8",
    "blocker": "P3-INC-B coverage-partial (RESULTS-OZ-P3INCB.md)",
    "worklist_state": "validated-with-residue"
+  },
+  {
+   "address": "0x081e4fc8",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: standing placement refusal on the ledger row (Task MS-F) (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081e5378",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 442 B > cave 158 B at 0x836d5d8 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081e5678",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 670 B > cave 416 B at 0x8368138 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
   },
   {
    "address": "0x081e6128",
@@ -182,8 +554,224 @@
    "worklist_state": "no-verdict"
   },
   {
+   "address": "0x081e7abc",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 498 B > cave 198 B at 0x836c058 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081e7d04",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 126 B > cave 116 B at 0x8378038 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081eaea8",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 192 B > cave 114 B at 0x8371648 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081eb1b8",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 250 B > cave 148 B at 0x83712dc (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081ed7f0",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 448 B > cave 172 B at 0x8369408 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081efe60",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 116 B > cave 110 B at 0x83720b0 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081f0b4c",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: allocated sections besides .text.fn_081f0b4c/.rodata: ['.bss._RNvCs8ntPsE0g9Cd_11fn_081f0b4c5FRAME'] (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081f3aa4",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 966 B > cave 388 B at 0x836d97c (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081f67d4",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 404 B > cave 134 B at 0x836dcb8 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081f8d70",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 2456 B > cave 130 B at 0x8368b38 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081fb3b6",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 352 B > cave 96 B at 0x836e934 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081fb48a",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 730 B > cave 452 B at 0x836f290 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081fd3f4",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 340 B > cave 82 B at 0x836a5a0 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081fdbc8",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 546 B > cave 274 B at 0x836a224 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081fea6c",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 620 B > cave 342 B at 0x83690b8 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x081ff6d4",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 486 B > cave 158 B at 0x8369940 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082006a4",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 932 B > cave 694 B at 0x836f854 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08201074",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 576 B > cave 192 B at 0x8369fec (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08202eb8",
+   "b2_former_route": "extended",
+   "blocker": "PULLED (P1-L4/L5A/L6/L7): fix transcribed, sources reverted to pre-fix standing; verify acceptance FAIL, reloc_gate_exact_hold False \u2014 no gate evidence at placement standard (RESULTS-OZ-P3B2 s1, the \u03945 correction)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082045e0",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 208 B > cave 140 B at 0x83715bc (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08204fc4",
+   "b2_former_route": "extended",
+   "blocker": "PULLED (P1-L4/L5A/L6/L7): fix transcribed, sources reverted to pre-fix standing; verify acceptance FAIL, reloc_gate_exact_hold False \u2014 no gate evidence at placement standard (RESULTS-OZ-P3B2 s1, the \u03945 correction)",
+   "worklist_state": "validated"
+  },
+  {
    "address": "0x082096c0",
    "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08209fbc",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 328 B > cave 312 B at 0x83717cc (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0820c2ec",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 144 B > cave 134 B at 0x8375778 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0820c358",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 264 B > cave 182 B at 0x83708ac (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0820c6c8",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 458 B > cave 176 B at 0x8367f9c (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08210a60",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 144 B > cave 88 B at 0x83726e4 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08210f54",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 430 B > cave 170 B at 0x836a8d0 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082114b8",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 184 B > cave 94 B at 0x8372050 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082115cc",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 4064 B > cave 3488 B at 0x836fb0c (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082128a4",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 518 B > cave 230 B at 0x8367de0 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082131d4",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 102 B > cave 78 B at 0x8378e5c (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated-with-residue"
+  },
+  {
+   "address": "0x082156e4",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 534 B > cave 274 B at 0x836a0ac (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08218d80",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 400 B > cave 138 B at 0x836bc0c (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08218f68",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 434 B > cave 152 B at 0x836d804 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0821ab20",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: allocated sections besides .text.fn_0821ab20/.rodata: ['.bss._RNvCs6FTgvHtmZhn_11fn_0821ab205FRAME'] (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0821c274",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 450 B > cave 186 B at 0x836ef70 (RESULTS-OZ-P3B2 s2)",
    "worklist_state": "validated"
   },
   {
@@ -192,13 +780,283 @@
    "worklist_state": "validated"
   },
   {
+   "address": "0x0821fd24",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 124 B > cave 92 B at 0x83754b0 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082201ac",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 272 B > cave 270 B at 0x83716bc (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082207cc",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 378 B > cave 114 B at 0x836abac (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08220810",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 718 B > cave 330 B at 0x836f580 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082221b4",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 186 B > cave 138 B at 0x837296c (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08222f38",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 148 B > cave 98 B at 0x8379794 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082263f0",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 82 B > cave 80 B at 0x8377750 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
    "address": "0x08226c14",
    "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
    "worklist_state": "failed-not-fixed"
   },
   {
+   "address": "0x08228ea0",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 418 B > cave 156 B at 0x8368ddc (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0822ba44",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 134 B > cave 120 B at 0x8373b38 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0822d1fc",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 1146 B > cave 858 B at 0x836adf8 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08230c26",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 340 B > cave 70 B at 0x8378468 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08236162",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 402 B > cave 128 B at 0x836dc38 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082369f8",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 446 B > cave 176 B at 0x83684f8 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08236a6c",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 450 B > cave 184 B at 0x8368440 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08236f38",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 292 B > cave 232 B at 0x8371370 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08238dbc",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 238 B > cave 216 B at 0x8376518 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0823920c",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 424 B > cave 152 B at 0x836e22c (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0823ba54",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 416 B > cave 152 B at 0x836e324 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0823c6e2",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 402 B > cave 142 B at 0x836d6f4 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0823ca1c",
+   "b2_former_route": "validated-no-cave",
+   "blocker": "leftover relocated gate at 0x83798f4: exact_hold False (comparable 1/104, failures 4); fn_diff IDENTICAL joint 7 (RESULTS-OZ-P3B2 s3)",
+   "worklist_state": "failed-not-fixed"
+  },
+  {
+   "address": "0x0823cb08",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: allocated sections besides .text.fn_0823cb08/.rodata: ['.bss._RNvCscmInvk8BQaI_11fn_0823cb085FRAME'] (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0823cce8",
+   "b2_former_route": "validated-no-cave",
+   "blocker": "leftover relocated gate at 0x83799c0: exact_hold False (comparable 5/114, failures 1); fn_diff IDENTICAL joint 1 (RESULTS-OZ-P3B2 s3)",
+   "worklist_state": "failed-not-fixed"
+  },
+  {
+   "address": "0x0823e438",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 484 B > cave 210 B at 0x8367ec8 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0823ed18",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 560 B > cave 290 B at 0x8368bbc (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0823ee18",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 182 B > cave 126 B at 0x837354c (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0823ff24",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 406 B > cave 140 B at 0x836dd40 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08240b68",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: allocated sections besides .text.fn_08240b68/.rodata: ['.bss._RNvCsgHkbIZHhQbR_11fn_08240b685FRAME'] (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08240c60",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: allocated sections besides .text.fn_08240c60/.rodata: ['.bss._RNvCs2W1hmVqIh9V_11fn_08240c605FRAME'] (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082433ca",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 460 B > cave 180 B at 0x836db84 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082434b8",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 372 B > cave 98 B at 0x836eb70 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08245044",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 362 B > cave 96 B at 0x836e2c4 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0824511c",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: allocated sections besides .text.pack_fields_and_send__0824511c/.rodata: ['.bss._RNvCsltvVie6sSmg_30pack_fields_and_send__0824511c5FRAME'] (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082454dc",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 254 B > cave 180 B at 0x83735cc (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08246fb4",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 370 B > cave 100 B at 0x836b3c0 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08248f90",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 388 B > cave 124 B at 0x836a97c (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08249c34",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 154 B > cave 142 B at 0x83760a8 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08251160",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 384 B > cave 120 B at 0x836ab34 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08251c2c",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 440 B > cave 174 B at 0x836a9f8 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
    "address": "0x08254a7c",
    "blocker": "P3-INC-B coverage-partial (RESULTS-OZ-P3INCB.md)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08255668",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 516 B > cave 238 B at 0x8369210 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08255fd8",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 122 B > cave 106 B at 0x83742fc (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08257b20",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 568 B > cave 280 B at 0x836b2a8 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08258c10",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 378 B > cave 114 B at 0x8369f78 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08258c5c",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 188 B > cave 80 B at 0x8370b94 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0825a0fc",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 398 B > cave 138 B at 0x8369eec (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0825a4d0",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 354 B > cave 90 B at 0x83687f8 (RESULTS-OZ-P3B2 s2)",
    "worklist_state": "validated"
   },
   {
@@ -207,8 +1065,182 @@
    "worklist_state": "validated"
   },
   {
+   "address": "0x0825d288",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 122 B > cave 96 B at 0x8373680 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0825d514",
+   "b2_former_route": "validated-no-cave",
+   "blocker": "leftover relocated gate at 0x8379a54: exact_hold False (comparable 1/103, failures 4); fn_diff IDENTICAL joint 7 (RESULTS-OZ-P3B2 s3)",
+   "worklist_state": "failed-not-fixed"
+  },
+  {
    "address": "0x0825e8fc",
    "blocker": "P3-INC-B coverage-partial (RESULTS-OZ-P3INCB.md)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0825f67c",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 440 B > cave 192 B at 0x8368380 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0825fa00",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 168 B > cave 154 B at 0x8377d18 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082603a0",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 140 B > cave 110 B at 0x8373cec (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082609b8",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 120 B > cave 104 B at 0x8374a68 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08262d04",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 254 B > cave 244 B at 0x8371d88 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08263814",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 522 B > cave 264 B at 0x8369300 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08264e64",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 430 B > cave 158 B at 0x836b154 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08265674",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 372 B > cave 98 B at 0x8368f60 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08265d38",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: allocated sections besides .text.fn_08265d38/.rodata: ['.bss._RNvCskgQar2daW4l_11fn_08265d385FRAME'] (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08266534",
+   "b2_former_route": "extended",
+   "blocker": "PULLED (P1-L4/L5A/L6/L7): fix transcribed, sources reverted to pre-fix standing; verify acceptance FAIL, reloc_gate_exact_hold False \u2014 no gate evidence at placement standard (RESULTS-OZ-P3B2 s1, the \u03945 correction)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08266a08",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 398 B > cave 124 B at 0x8368ee4 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0826eba0",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 484 B > cave 212 B at 0x836b5c4 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0826ef6c",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 308 B > cave 216 B at 0x83769a4 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0826f5b0",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 100 B > cave 88 B at 0x8376138 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08270758",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 822 B > cave 322 B at 0x836cb90 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08271cdc",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 402 B > cave 138 B at 0x8369b80 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08274d3c",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 538 B > cave 250 B at 0x8368ce0 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08275d20",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 442 B > cave 172 B at 0x8369c0c (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082777dc",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 408 B > cave 146 B at 0x8369a70 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08277cc4",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 362 B > cave 100 B at 0x836a1c0 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08279960",
+   "b2_former_route": "extended",
+   "blocker": "PULLED (P1-L4/L5A/L6/L7): fix transcribed, sources reverted to pre-fix standing; verify acceptance FAIL, reloc_gate_exact_hold False \u2014 no gate evidence at placement standard (RESULTS-OZ-P3B2 s1, the \u03945 correction)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0827ab5c",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 414 B > cave 144 B at 0x836b534 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0827abbc",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 380 B > cave 118 B at 0x836a6e8 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0827acc0",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: allocated sections besides .text.fn_0827acc0/.rodata: ['.bss._RNvCsaAGY9Ivs9Ft_11fn_0827acc05FRAME'] (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0827b290",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 368 B > cave 104 B at 0x836eaa0 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0827cbd8",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: entry-thunk section orphaned to the segment end \u2014 the stock entry lies inside the hooked app cluster (0x08278000) span, so no thunk can be placed at the entry (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0827d4c0",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 1012 B > cave 594 B at 0x8368854 (RESULTS-OZ-P3B2 s2)",
    "worklist_state": "validated"
   },
   {
@@ -217,13 +1249,151 @@
    "worklist_state": "validated-with-residue"
   },
   {
+   "address": "0x082827a8",
+   "b2_former_route": "validated-no-cave",
+   "blocker": "leftover relocated gate at 0x8379958: exact_hold False (comparable 4/79, failures 2); fn_diff IDENTICAL joint 6 (RESULTS-OZ-P3B2 s3)",
+   "worklist_state": "failed-not-fixed"
+  },
+  {
+   "address": "0x082840a4",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 406 B > cave 124 B at 0x836baa8 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082867b0",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 154 B > cave 150 B at 0x8373e9c (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082883bc",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 366 B > cave 102 B at 0x836eb08 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
    "address": "0x0828b0ec",
    "blocker": "P3-INC-B coverage-partial (RESULTS-OZ-P3INCB.md)",
    "worklist_state": "validated-with-residue"
   },
   {
+   "address": "0x0828b230",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 400 B > cave 140 B at 0x836aaa8 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0828b604",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 530 B > cave 242 B at 0x8368fc4 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0828e428",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 200 B > cave 84 B at 0x8370b40 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0828f1a8",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 134 B > cave 108 B at 0x8378b08 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated-with-residue"
+  },
+  {
+   "address": "0x0828f5bc",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 166 B > cave 154 B at 0x8375260 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0828f67c",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 452 B > cave 180 B at 0x836b1f4 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0828f704",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 394 B > cave 126 B at 0x836b838 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08290f52",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 232 B > cave 88 B at 0x837250c (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08294340",
+   "b2_former_route": "validated-no-cave",
+   "blocker": "leftover relocated gate at 0x8379b74: exact_hold False (comparable 0/79, failures 3); fn_diff DIVERGENT joint 0 (RESULTS-OZ-P3B2 s3)",
+   "worklist_state": "fix-written-leg-owed"
+  },
+  {
+   "address": "0x08294a64",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 534 B > cave 272 B at 0x836b424 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08294bc0",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 376 B > cave 114 B at 0x836bb24 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082954dc",
+   "b2_former_route": "extended",
+   "blocker": "PULLED (P1-L4/L5A/L6/L7): fix transcribed, sources reverted to pre-fix standing; verify acceptance FAIL, reloc_gate_exact_hold False \u2014 no gate evidence at placement standard (RESULTS-OZ-P3B2 s1, the \u03945 correction)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082969e8",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: allocated sections besides .text.fn_082969e8/.rodata: ['.bss._RNvCs3FabQk2U993_11fn_082969e85FRAME'] (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08297efc",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 378 B > cave 116 B at 0x836bb98 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
    "address": "0x08299468",
    "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0829bda2",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 76 B > cave 68 B at 0x8378598 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082a0d20",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 214 B > cave 204 B at 0x8377074 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082aeae2",
+   "b2_former_route": "in-span",
+   "blocker": "contained-entry guard refusal on this tree (PH-fixed guard): audited span contains census entry 0x082aeb40, referenced from outside the span \u2014 refused in B1 s3 and again in the B2 build; TRUNCATE did not rescue (RESULTS-OZ-P3B1 s3, RESULTS-OZ-P3B2 s2)",
+   "worklist_state": null
+  },
+  {
+   "address": "0x082aeb40",
+   "b2_former_route": "validated-no-cave",
+   "blocker": "leftover relocated gate at 0x8379bb4: exact_hold False (comparable 5/80, failures 0); fn_diff IDENTICAL joint 0 (RESULTS-OZ-P3B2 s3)",
+   "worklist_state": "fix-written-leg-owed"
+  },
+  {
+   "address": "0x082b54c4",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 86 B > cave 76 B at 0x837924c (RESULTS-OZ-P3B2 s2)",
    "worklist_state": "validated"
   },
   {
@@ -232,8 +1402,50 @@
    "worklist_state": "validated"
   },
   {
+   "address": "0x082c3820",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 478 B > cave 106 B at 0x8370ad4 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082cac18",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 606 B > cave 292 B at 0x836bc98 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082cd3b8",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 472 B > cave 420 B at 0x8370d34 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082d09dc",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 172 B > cave 170 B at 0x8372638 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082d0d90",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 218 B > cave 198 B at 0x83747bc (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082d1942",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 116 B > cave 100 B at 0x83784b0 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
    "address": "0x082d1e44",
    "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082d4a34",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 100 B > cave 98 B at 0x83782fc (RESULTS-OZ-P3B2 s2)",
    "worklist_state": "validated"
   },
   {
@@ -242,8 +1454,50 @@
    "worklist_state": "failed-not-fixed"
   },
   {
+   "address": "0x082d4cc8",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 200 B > cave 90 B at 0x8373bb0 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
    "address": "0x082d5550",
    "blocker": "coverage class (task charter; not cleared in any RESULTS)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082d5f30",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 150 B > cave 142 B at 0x8376750 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082d901c",
+   "b2_former_route": "validated-no-cave",
+   "blocker": "leftover relocated gate at 0x8379aa8: exact_hold False (comparable 1/29, failures 0); fn_diff IDENTICAL joint 0 (RESULTS-OZ-P3B2 s3)",
+   "worklist_state": "failed-not-fixed"
+  },
+  {
+   "address": "0x082de568",
+   "b2_former_route": "extended",
+   "blocker": "PULLED (P1-L4/L5A/L6/L7): fix transcribed, sources reverted to pre-fix standing; verify acceptance FAIL, reloc_gate_exact_hold False \u2014 no gate evidence at placement standard (RESULTS-OZ-P3B2 s1, the \u03945 correction)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082deafc",
+   "b2_former_route": "validated-no-cave",
+   "blocker": "leftover relocated gate at 0x8379ae4: exact_hold False (comparable 2/29, failures 0); fn_diff IDENTICAL joint 0 (RESULTS-OZ-P3B2 s3)",
+   "worklist_state": "failed-not-fixed"
+  },
+  {
+   "address": "0x082dec90",
+   "b2_former_route": "validated-no-cave",
+   "blocker": "leftover gate leg hit the 1,200 s cap (RESULTS-OZ-P3B2 s3)",
+   "worklist_state": "failed-not-fixed"
+  },
+  {
+   "address": "0x082e4570",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 618 B > cave 428 B at 0x8374ad0 (RESULTS-OZ-P3B2 s2)",
    "worklist_state": "validated"
   },
   {
@@ -262,8 +1516,80 @@
    "worklist_state": "validated"
   },
   {
+   "address": "0x082f7d78",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 374 B > cave 112 B at 0x836e804 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082f7fec",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 510 B > cave 220 B at 0x836f078 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
    "address": "0x082fcbe4",
    "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "validated-with-residue"
+  },
+  {
+   "address": "0x082fcedc",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 122 B > cave 96 B at 0x8374fec (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x082fd580",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 2324 B > cave 128 B at 0x836ce80 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08306348",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 350 B > cave 86 B at 0x836ea48 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08309870",
+   "b2_former_route": "validated-no-cave",
+   "blocker": "leftover relocated gate at 0x8379bb0: exact_hold False (comparable 1/35, failures 0); fn_diff IDENTICAL joint 1 (RESULTS-OZ-P3B2 s3)",
+   "worklist_state": "failed-not-fixed"
+  },
+  {
+   "address": "0x08339684",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: standing placement refusal on the ledger row (Task MS-F) (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0833a06c",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 636 B > cave 248 B at 0x836e3bc (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0833b188",
+   "b2_former_route": "validated-no-cave",
+   "blocker": "leftover relocated gate at 0x8379a6c: exact_hold False (comparable 1/35, failures 0); fn_diff IDENTICAL joint 0 (RESULTS-OZ-P3B2 s3)",
+   "worklist_state": "failed-not-fixed"
+  },
+  {
+   "address": "0x0833bed8",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 394 B > cave 136 B at 0x8369cb8 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0833e464",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 88 B > cave 66 B at 0x8378764 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0833fa28",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: segment link fails \u2014 object uses VFP register arguments (eabihf, f32 in source) vs the segment's soft-float link (arm-none-eabi-ld error, RESULTS-OZ-P3B2 s2)",
    "worklist_state": "validated-with-residue"
   },
   {
@@ -272,8 +1598,32 @@
    "worklist_state": "validated"
   },
   {
+   "address": "0x08346874",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 478 B > cave 214 B at 0x83685a8 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0834ab7c",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 402 B > cave 132 B at 0x836db00 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x0834ae68",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 376 B > cave 98 B at 0x836e4b4 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated-with-residue"
+  },
+  {
    "address": "0x08353534",
    "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x083536a4",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 622 B > cave 378 B at 0x836bedc (RESULTS-OZ-P3B2 s2)",
    "worklist_state": "validated"
   },
   {
@@ -282,9 +1632,39 @@
    "worklist_state": "validated"
   },
   {
+   "address": "0x0835e2b0",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 116 B > cave 114 B at 0x83764a4 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x08360c94",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 574 B > cave 304 B at 0x836ee40 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x083610fc",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 576 B > cave 310 B at 0x836f71c (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
    "address": "0x083616c0",
    "blocker": "no clearing evidence in any RESULTS read by this assembly (worklist validation_state in population.json:worklist_states)",
    "worklist_state": "validated-with-residue"
+  },
+  {
+   "address": "0x0836173c",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 222 B > cave 94 B at 0x8373e3c (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated-with-residue"
+  },
+  {
+   "address": "0x08361ab4",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 364 B > cave 190 B at 0x83732c8 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
   },
   {
    "address": "0x08361c0c",
@@ -295,6 +1675,18 @@
    "address": "0x08361df4",
    "blocker": "P3-INC-B coverage-partial (RESULTS-OZ-P3INCB.md)",
    "worklist_state": "validated"
+  },
+  {
+   "address": "0x083639ac",
+   "b2_former_route": "extended",
+   "blocker": "extended block build refusal: layout needs 380 B > cave 378 B at 0x8371160 (RESULTS-OZ-P3B2 s2)",
+   "worklist_state": "validated"
+  },
+  {
+   "address": "0x083652c8",
+   "b2_former_route": "in-span",
+   "blocker": "contained-entry guard refusal on this tree: audited span contains census entry 0x08365380, referenced from outside at 0x8351006 \u2014 refused in B1 s3 and again in the B2 build (RESULTS-OZ-P3B1 s3, RESULTS-OZ-P3B2 s2)",
+   "worklist_state": null
   }
  ],
  "p2_validated_no_cave": [
@@ -311,37 +1703,10 @@
   "0x08309870",
   "0x0833b188"
  ],
- "placed_population_count": 631,
+ "placed_population_count": 401,
  "pool_derivation": "170 JV4 placed-a + 1 B-only (0x082a13e4) + 495 oz-worklist rows",
  "pool_total": 666,
  "records": [
-  {
-   "address": "0x081ca518",
-   "cave": "0x836cf00",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081ca518.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081ca76c",
-   "cave": "0x836c120",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081ca76c.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081ca9c8",
-   "cave": "0x836e874",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081ca9c8.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
-  },
   {
    "address": "0x081ca9d8",
    "cave": "0x083267e8",
@@ -353,21 +1718,23 @@
   },
   {
    "address": "0x081ca9e8",
-   "cave": "0x0832686c",
-   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ca9e8.json",
+   "cave": "0x837a4e0",
+   "cave_len": 308,
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ca9e8.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837a4e0, p3b2/account-081ca9e8.json)",
    "recipe": "standing",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1e",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081ca9fc",
-   "cave": "0x083268ae",
-   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ca9fc.json",
+   "cave": "0x837a614",
+   "cave_len": 308,
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ca9fc.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837a614, p3b2/account-081ca9fc.json)",
    "recipe": "standing",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1e",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081caa10",
@@ -397,22 +1764,14 @@
    "v8_segment": "placed-relocated"
   },
   {
-   "address": "0x081cae68",
-   "cave": "0x836e678",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l4/verify-081cae68.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l4",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x081cb170",
-   "cave": "0x0831125e",
-   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cb170.json",
+   "cave": "0x837b324",
+   "cave_len": 20,
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cb170.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837b324, p3b2/account-081cb170.json)",
    "recipe": "NY recipe (rs=json c=standing)",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1e",
-   "v8_segment": "refused-joint-build: layout needs 22 B > cave 18 B at 0x831125e"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081cb184",
@@ -447,48 +1806,13 @@
      "set": "p1g"
     }
    ],
-   "cave": "0x0832706a",
-   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cb500.json",
+   "cave": "0x837b01c",
+   "cave_len": 328,
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cb500.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837b01c, p3b2/account-081cb500.json)",
    "recipe": "standing",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1e",
-   "v8_segment": "refused-joint-build: layout needs 88 B > cave 62 B at 0x832706a"
-  },
-  {
-   "address": "0x081cbe10",
-   "cave": "0x8369784",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081cbe10.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081cbec0",
-   "cave": "0x836a5f4",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081cbec0.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081cbee4",
-   "cave": "0x836cdcc",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081cbee4.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081cbf6c",
-   "cave": "0x836e9f8",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081cbf6c.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081cc058",
@@ -498,15 +1822,6 @@
    "route": "in-segment-relocated",
    "set": "p1e",
    "v8_segment": "placed-relocated"
-  },
-  {
-   "address": "0x081cc06c",
-   "cave": "0x8369b04",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081cc06c.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
   },
   {
    "address": "0x081cc090",
@@ -530,40 +1845,34 @@
    "v8_segment": "placed-relocated"
   },
   {
-   "address": "0x081cc1a4",
-   "cave": "0x836f154",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081cc1a4.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x081cc1d4",
-   "cave": "0x0830c05a",
-   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cc1d4.json",
+   "cave": "0x837b2d4",
+   "cave_len": 20,
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cc1d4.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837b2d4, p3b2/account-081cc1d4.json)",
    "recipe": "NY recipe (rs=json c=standing)",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1e",
-   "v8_segment": "refused-joint-build: layout needs 22 B > cave 18 B at 0x830c05a"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081cc1e6",
-   "cave": "0x083111ce",
-   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cc1e6.json",
+   "cave": "0x837b2e8",
+   "cave_len": 28,
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cc1e6.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837b2e8, p3b2/account-081cc1e6.json)",
    "recipe": "NY recipe (rs=json c=o2)",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1e",
-   "v8_segment": "refused-joint-build: layout needs 30 B > cave 26 B at 0x83111ce"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081cc200",
-   "cave": "0x083111aa",
-   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cc200.json",
+   "cave": "0x837b304",
+   "cave_len": 28,
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cc200.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837b304, p3b2/account-081cc200.json)",
    "recipe": "NY recipe (rs=json c=o2)",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1e",
-   "v8_segment": "refused-joint-build: layout needs 30 B > cave 26 B at 0x83111aa"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081cc21c",
@@ -593,16 +1902,17 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081cc354",
-   "cave": "0x0830c0d8",
-   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cc354.json",
+   "cave": "0x837b320",
+   "cave_len": 4,
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cc354.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837b320, p3b2/account-081cc354.json)",
    "recipe": "NY recipe (rs=json c=standing)",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1e",
-   "v8_segment": "refused-joint-build: layout needs 8 B > cave 4 B at 0x830c0d8"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081cc358",
@@ -656,15 +1966,6 @@
    "v8_segment": "placed-relocated"
   },
   {
-   "address": "0x081cc4e8",
-   "cave": "0x836e700",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081cc4e8.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x081cc568",
    "cave": null,
    "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
@@ -683,25 +1984,17 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j7",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081cc65c",
-   "cave": "0x836e154",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081cc65c.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081cc7f0",
-   "cave": "0x083260de",
-   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cc7f0.json",
+   "cave": "0x837b1c0",
+   "cave_len": 40,
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cc7f0.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837b1c0, p3b2/account-081cc7f0.json)",
    "recipe": "NY recipe (rs=json c=o2)",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1e",
-   "v8_segment": "refused-joint-build: layout needs 42 B > cave 40 B at 0x83260de"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081cc874",
@@ -710,7 +2003,7 @@
    "recipe": "NY rs=o3 c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081cc95c",
@@ -746,16 +2039,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081ccab8",
-   "cave": "0x836804c",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081ccab8.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081ccc48",
@@ -780,102 +2064,23 @@
   },
   {
    "address": "0x081ccce0",
-   "cave": "0x0831135a",
-   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ccce0.json",
+   "cave": "0x837b3c8",
+   "cave_len": 32,
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ccce0.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837b3c8, p3b2/account-081ccce0.json)",
    "recipe": "NY recipe (rs=json c=o2)",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1e",
-   "v8_segment": "refused-joint-build: layout needs 34 B > cave 31 B at 0x831135a"
-  },
-  {
-   "address": "0x081cccfc",
-   "cave": "0x836f1cc",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081cccfc.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081ccd18",
-   "cave": "0x836ba14",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081ccd18.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081ccd40",
-   "cave": "0x836a63c",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081ccd40.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081ccd6c",
-   "cave": "0x836a694",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081ccd6c.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081ccd94",
-   "cave": "0x836b9b8",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081ccd94.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081ccdbc",
-   "cave": "0x836ba60",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081ccdbc.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081cce6c",
-   "cave": "0x83699e0",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081cce6c.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081ccf70",
-   "cave": "0x83780ac",
-   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-081ccf70.json",
-   "recipe": "NY rs=json c=standing",
-   "route": "extended",
-   "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081cd0ec",
-   "cave": "0x836ecfc",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081cd0ec.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081cd35c",
-   "cave": "0x08326722",
-   "evidence": "RESULTS-OZ-P1H.md + decomp/cwork/oz/p1h/verify-081cd35c.json",
+   "cave": "0x837a748",
+   "cave_len": 316,
+   "evidence": "RESULTS-OZ-P1H.md + decomp/cwork/oz/p1h/verify-081cd35c.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837a748, p3b2/account-081cd35c.json)",
    "recipe": "see verify file",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1h",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081cd36a",
@@ -886,30 +2091,33 @@
      "set": "p1g"
     }
    ],
-   "cave": "0x083163e0",
-   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cd36a.json",
+   "cave": "0x837a3ac",
+   "cave_len": 308,
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cd36a.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837a3ac, p3b2/account-081cd36a.json)",
    "recipe": "standing",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1e",
-   "v8_segment": "refused-joint-build: layout needs 42 B > cave 32 B at 0x83163e0"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081cd370",
-   "cave": "0x0832665c",
-   "evidence": "RESULTS-OZ-P1H.md + decomp/cwork/oz/p1h/verify-081cd370.json",
+   "cave": "0x837a884",
+   "cave_len": 320,
+   "evidence": "RESULTS-OZ-P1H.md + decomp/cwork/oz/p1h/verify-081cd370.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837a884, p3b2/account-081cd370.json)",
    "recipe": "see verify file",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1h",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081cd37e",
-   "cave": "0x083111f2",
-   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cd37e.json",
+   "cave": "0x837b210",
+   "cave_len": 28,
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cd37e.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837b210, p3b2/account-081cd37e.json)",
    "recipe": "NY recipe (rs=json c=o2)",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1e",
-   "v8_segment": "refused-joint-build: layout needs 30 B > cave 26 B at 0x83111f2"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081cd39c",
@@ -936,24 +2144,6 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x081cd3e4",
-   "cave": "0x836f4bc",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081cd3e4.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081cd444",
-   "cave": "0x8368e78",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081cd444.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x081cd7ec",
    "also_cleared_by": [
     {
@@ -962,48 +2152,23 @@
      "set": "p1g"
     }
    ],
-   "cave": "0x083164a4",
-   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cd7ec.json",
+   "cave": "0x8379ecc",
+   "cave_len": 304,
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081cd7ec.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x8379ecc, p3b2/account-081cd7ec.json)",
    "recipe": "standing",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1e",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081cd8ac",
-   "cave": "0x836e8bc",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081cd8ac.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081cd8ec",
-   "cave": "0x8367084",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l/verify-081cd8ec.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081ce384",
-   "cave": "0x8368aa8",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081ce384.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081ce3d0",
-   "cave": "0x08325b4e",
-   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ce3d0.json",
+   "cave": "0x837a9c4",
+   "cave_len": 304,
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ce3d0.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837a9c4, p3b2/account-081ce3d0.json)",
    "recipe": "standing",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1e",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081ce3d8",
@@ -1026,21 +2191,13 @@
      "set": "p1g"
     }
    ],
-   "cave": "0x08322b9c",
-   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ce434.json",
+   "cave": "0x8379ffc",
+   "cave_len": 312,
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ce434.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x8379ffc, p3b2/account-081ce434.json)",
    "recipe": "standing",
-   "route": "in-segment-relocated",
-   "set": "p1e",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081ce4a0",
-   "cave": "0x836ec6c",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081ce4a0.json",
-   "recipe": "NY rs=o3 c=o2",
    "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
+   "set": "p1e",
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081ce4c4",
@@ -1052,157 +2209,44 @@
    "v8_segment": "placed-relocated"
   },
   {
-   "address": "0x081ce4d0",
-   "cave": "0x08326f62",
-   "evidence": "RESULTS-OZ-P2A.md s2 (RAM model exact-hold, cave per p2a/oagate log)",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "in-segment-relocated",
-   "set": "p2a",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x081ce4e4",
-   "cave": "0x083267a6",
-   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ce4e4.json",
+   "cave": "0x837a134",
+   "cave_len": 312,
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ce4e4.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837a134, p3b2/account-081ce4e4.json)",
    "recipe": "standing",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1e",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081ce4f4",
-   "cave": "0x08326764",
-   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ce4f4.json",
+   "cave": "0x837ac34",
+   "cave_len": 316,
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ce4f4.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837ac34, p3b2/account-081ce4f4.json)",
    "recipe": "standing",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1e",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081ce50c",
-   "cave": "0x836e994",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081ce50c.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081ce548",
-   "cave": "0x836e5b8",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l4/verify-081ce548.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l4",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081ce5cc",
-   "cave": "0x0832669e",
-   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ce5cc.json",
+   "cave": "0x837a26c",
+   "cave_len": 320,
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ce5cc.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837a26c, p3b2/account-081ce5cc.json)",
    "recipe": "standing",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1e",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081ce5e4",
-   "cave": "0x0832682a",
-   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ce5e4.json",
+   "cave": "0x837ad70",
+   "cave_len": 308,
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081ce5e4.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837ad70, p3b2/account-081ce5e4.json)",
    "recipe": "standing",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1e",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081ce5f4",
-   "cave": "0x8369710",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081ce5f4.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081ce640",
-   "cave": "0x83695c8",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081ce640.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081ce838",
-   "cave": "0x836e518",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081ce838.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081ce868",
-   "cave": "0x836f02c",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081ce868.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081ce8a0",
-   "cave": "0x836e568",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081ce8a0.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081ce970",
-   "cave": "0x836b720",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081ce970.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081ce9c4",
-   "cave": "0x836b7ac",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081ce9c4.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081cea18",
-   "cave": "0x836b698",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081cea18.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081cea64",
-   "cave": "0x836ecb0",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081cea64.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081cea98",
-   "cave": "0x836ad98",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081cea98.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081ceac8",
@@ -1215,33 +2259,6 @@
    "route": "in-segment-relocated",
    "set": "jv4-v7",
    "v8_segment": "placed-relocated"
-  },
-  {
-   "address": "0x081ceb68",
-   "cave": "0x836a338",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081ceb68.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081cebb4",
-   "cave": "0x836bdbc",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081cebb4.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081ceca8",
-   "cave": "0x836ec14",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081ceca8.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
   },
   {
    "address": "0x081cedb0",
@@ -1274,22 +2291,13 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x081cef04",
-   "cave": "0x836ebd4",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l4/verify-081cef04.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l4",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x081cef2c",
    "cave": "0x836ac20",
    "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081cef2c.json",
    "recipe": "NY rs=o3 c=o2",
    "route": "extended",
    "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081cf04c",
@@ -1331,7 +2339,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081d0004",
@@ -1358,7 +2366,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081d0134",
@@ -1369,48 +2377,23 @@
      "set": "p1g"
     }
    ],
-   "cave": "0x08327130",
-   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081d0134.json",
+   "cave": "0x837b338",
+   "cave_len": 48,
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081d0134.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837b338, p3b2/account-081d0134.json)",
    "recipe": "NY recipe (rs=json c=o2)",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1e",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081d014c",
-   "cave": null,
-   "evidence": "RESULTS-OZ-P2A.md s4 formed-state validated IDENTICAL 97/97 (OY); no cave in OZ files",
-   "recipe": null,
-   "route": "validated-no-cave",
-   "set": "p2ab-nocave",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081d053c",
-   "cave": "0x08326ede",
-   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081d053c.json",
+   "cave": "0x837b22c",
+   "cave_len": 60,
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-081d053c.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837b22c, p3b2/account-081d053c.json)",
    "recipe": "NY recipe (rs=json c=o2)",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1e",
-   "v8_segment": "refused-joint-build: layout needs 64 B > cave 62 B at 0x8326ede"
-  },
-  {
-   "address": "0x081d1138",
-   "cave": "0x836f454",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081d1138.json",
-   "recipe": "NY rs=o3 c=standing",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081d11ec",
-   "cave": "0x8374368",
-   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-081d11ec.json",
-   "recipe": "NY rs=o3 c=o3",
-   "route": "extended",
-   "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081d1738",
@@ -1425,67 +2408,13 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x081d26bc",
-   "cave": "0x8367b64",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081d26bc.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x081d4440",
    "cave": "0x8372564",
    "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l5a/verify-081d4440.json",
    "recipe": "see verify file",
    "route": "extended",
    "set": "p1l5a",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081d4768",
-   "cave": "0x83762b0",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l6/verify-081d4768.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l6",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081d5808",
-   "cave": "0x836d678",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081d5808.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081d5cf0",
-   "cave": "0x836be24",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081d5cf0.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081d6a90",
-   "cave": "0x8372d5c",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l5a/verify-081d6a90.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l5a",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081d6d98",
-   "cave": "0x836b8b8",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081d6d98.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081d7228",
@@ -1501,12 +2430,13 @@
   },
   {
    "address": "0x081d7460",
-   "cave": "0x08327d92",
-   "evidence": "RESULTS-OZ-P1C.md + decomp/cwork/oz/p1c/account-081d7460.json",
+   "cave": "0x837b368",
+   "cave_len": 68,
+   "evidence": "RESULTS-OZ-P1C.md + decomp/cwork/oz/p1c/account-081d7460.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837b368, p3b2/account-081d7460.json)",
    "recipe": "NY rs=json c=o2",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1c",
-   "v8_segment": "refused-joint-build: layout needs 68 B > cave 60 B at 0x8327d92"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081d7508",
@@ -1527,16 +2457,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081d8d58",
-   "cave": "0x8370cb0",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081d8d58.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081dab64",
@@ -1545,7 +2466,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081dbc1c",
@@ -1554,7 +2475,7 @@
    "recipe": "NY rs=json c=standing",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081dbf6c",
@@ -1563,7 +2484,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p3incb",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081dc1c0",
@@ -1572,7 +2493,7 @@
    "recipe": "see verify file",
    "route": "extended",
    "set": "p1l5b",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081dc5ec",
@@ -1581,16 +2502,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081dd528",
-   "cave": "0x836a760",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l/verify-081dd528.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081dd85c",
@@ -1599,7 +2511,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081ddc9c",
@@ -1612,15 +2524,6 @@
    "route": "in-segment-relocated",
    "set": "jv4-v7",
    "v8_segment": "placed-relocated"
-  },
-  {
-   "address": "0x081dece0",
-   "cave": "0x8372b1c",
-   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-081dece0.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
   },
   {
    "address": "0x081e05d8",
@@ -1671,58 +2574,13 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x081e4fc8",
-   "cave": "0x83694b4",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081e4fc8.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081e5378",
-   "cave": "0x836d5d8",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081e5378.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081e5678",
-   "cave": "0x8368138",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081e5678.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x081e6378",
    "cave": "0x83743dc",
    "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-081e6378.json",
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081e7abc",
-   "cave": "0x836c058",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081e7abc.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081e7d04",
-   "cave": "0x8378038",
-   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-081e7d04.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081e95cc",
@@ -1731,7 +2589,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081e9ff8",
@@ -1740,25 +2598,7 @@
    "recipe": "NY rs=json c=standing",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081eaea8",
-   "cave": "0x8371648",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081eaea8.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081eb1b8",
-   "cave": "0x83712dc",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081eb1b8.json",
-   "recipe": "NY rs=o3 c=standing",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081ec024",
@@ -1776,7 +2616,7 @@
    "recipe": "see verify file",
    "route": "extended",
    "set": "p1l8",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081ecfe8",
@@ -1803,24 +2643,6 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x081ed7f0",
-   "cave": "0x8369408",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081ed7f0.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081efe60",
-   "cave": "0x83720b0",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081efe60.json",
-   "recipe": "NY rs=o3 c=o3",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x081f05d4",
    "cave": "0x08366f90",
    "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
@@ -1839,16 +2661,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081f0b4c",
-   "cave": "0x836ca64",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081f0b4c.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081f2210",
@@ -1875,22 +2688,13 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x081f3aa4",
-   "cave": "0x836d97c",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081f3aa4.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x081f41bc",
    "cave": "0x83791a8",
    "evidence": "RESULTS-OZ-P3INCB.md + decomp/cwork/oz/p3incb/account-081f41bc.json",
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p3incb",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081f4618",
@@ -1911,7 +2715,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081f470c",
@@ -1920,7 +2724,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081f4838",
@@ -1929,16 +2733,7 @@
    "recipe": "NY rs=json c=recipe-noop",
    "route": "extended",
    "set": "p3incb",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081f67d4",
-   "cave": "0x836dcb8",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-081f67d4.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081f7074",
@@ -1954,12 +2749,13 @@
   },
   {
    "address": "0x081f7560",
-   "cave": "0x08366d54",
-   "evidence": "RESULTS-OZ-P1C.md + decomp/cwork/oz/p1c/account-081f7560.json",
+   "cave": "0x837aea4",
+   "cave_len": 376,
+   "evidence": "RESULTS-OZ-P1C.md + decomp/cwork/oz/p1c/account-081f7560.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837aea4, p3b2/account-081f7560.json)",
    "recipe": "NY rs=o3 c=o2",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1c",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081f8a20",
@@ -1974,49 +2770,23 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x081f8d70",
-   "cave": "0x8368b38",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l2/verify-081f8d70.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x081f9894",
    "cave": "0x8376934",
    "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-081f9894.json",
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081faf6c",
-   "cave": "0x083264a6",
-   "evidence": "RESULTS-OZ-P1AB-gates.md + decomp/cwork/oz/p1ab/account-081faf6c.json",
+   "cave": "0x8379d58",
+   "cave_len": 372,
+   "evidence": "RESULTS-OZ-P1AB-gates.md + decomp/cwork/oz/p1ab/account-081faf6c.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x8379d58, p3b2/account-081faf6c.json)",
    "recipe": "NY rs=o3 c=o2",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1ab",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081fb3b6",
-   "cave": "0x836e934",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081fb3b6.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081fb48a",
-   "cave": "0x836f290",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-081fb48a.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081fc234",
@@ -2025,7 +2795,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x081fcb3c",
@@ -2046,70 +2816,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081fd3f4",
-   "cave": "0x836a5a0",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l/verify-081fd3f4.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081fdbc8",
-   "cave": "0x836a224",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081fdbc8.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081fea6c",
-   "cave": "0x83690b8",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081fea6c.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x081ff6d4",
-   "cave": "0x8369940",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-081ff6d4.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x082006a4",
-   "cave": "0x836f854",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-082006a4.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08201074",
-   "cave": "0x8369fec",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08201074.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08202eb8",
-   "cave": "0x8374678",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l5a/verify-08202eb8.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l5a",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08202fd0",
@@ -2130,25 +2837,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x082045e0",
-   "cave": "0x83715bc",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-082045e0.json",
-   "recipe": "NY rs=o3 c=o3",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08204fc4",
-   "cave": "0x83741f4",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l5a/verify-08204fc4.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l5a",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08206cd0",
@@ -2169,7 +2858,7 @@
    "recipe": "see verify file",
    "route": "extended",
    "set": "p1l5b",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082091d8",
@@ -2196,49 +2885,13 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x08209fbc",
-   "cave": "0x83717cc",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-08209fbc.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0820c2ec",
-   "cave": "0x8375778",
-   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-0820c2ec.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0820c358",
-   "cave": "0x83708ac",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-0820c358.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0820c6c8",
-   "cave": "0x8367f9c",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-0820c6c8.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x0820e358",
    "cave": "0x8375158",
    "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-0820e358.json",
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0820e3c4",
@@ -2247,7 +2900,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0820e544",
@@ -2256,7 +2909,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0820ebcc",
@@ -2289,7 +2942,7 @@
    "recipe": "NY rs=o3 c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0820fc80",
@@ -2298,25 +2951,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p3incb",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08210a60",
-   "cave": "0x83726e4",
-   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-08210a60.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08210f54",
-   "cave": "0x836a8d0",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08210f54.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082110e0",
@@ -2325,7 +2960,7 @@
    "recipe": "NY rs=o3 c=o2",
    "route": "extended",
    "set": "p1j",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082111b0",
@@ -2338,24 +2973,6 @@
    "route": "in-span",
    "set": "jv4-v7",
    "v8_segment": "placed-in-span"
-  },
-  {
-   "address": "0x082114b8",
-   "cave": "0x8372050",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-082114b8.json",
-   "recipe": "NY rs=o3 c=o3",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x082115cc",
-   "cave": "0x836fb0c",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-082115cc.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
   },
   {
    "address": "0x082124a4",
@@ -2382,31 +2999,13 @@
    "v8_segment": "placed-relocated"
   },
   {
-   "address": "0x082128a4",
-   "cave": "0x8367de0",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-082128a4.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x08212e28",
    "cave": "0x8375ec8",
    "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-08212e28.json",
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x082131d4",
-   "cave": "0x8378e5c",
-   "evidence": "RESULTS-OZ-P3INCB.md + decomp/cwork/oz/p3incb/account-082131d4.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p3incb",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08214188",
@@ -2415,7 +3014,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0821480c",
@@ -2424,7 +3023,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082155ec",
@@ -2433,16 +3032,7 @@
    "recipe": "NY rs=o3 c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x082156e4",
-   "cave": "0x836a0ac",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-082156e4.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08217338",
@@ -2481,24 +3071,6 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x08218d80",
-   "cave": "0x836bc0c",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-08218d80.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08218f68",
-   "cave": "0x836d804",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-08218f68.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x08219bf4",
    "cave": null,
    "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
@@ -2523,31 +3095,13 @@
    "v8_segment": "placed-relocated"
   },
   {
-   "address": "0x0821ab20",
-   "cave": "0x836d784",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0821ab20.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x0821abdc",
    "cave": "0x8376f54",
    "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-0821abdc.json",
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0821c274",
-   "cave": "0x836ef70",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-0821c274.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0821c3a8",
@@ -2556,7 +3110,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0821d744",
@@ -2583,49 +3137,6 @@
    "v8_segment": "placed-relocated"
   },
   {
-   "address": "0x0821fd24",
-   "also_cleared_by": [
-    {
-     "cave": "0x83754b0",
-     "route": "extended",
-     "set": "p1l6"
-    }
-   ],
-   "cave": "0x83754b0",
-   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-0821fd24.json",
-   "recipe": "NY rs=json c=o2",
-   "route": "extended",
-   "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x082201ac",
-   "cave": "0x83716bc",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-082201ac.json",
-   "recipe": "NY rs=json c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x082207cc",
-   "cave": "0x836abac",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-082207cc.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08220810",
-   "cave": "0x836f580",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-08220810.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x08220c20",
    "cave": null,
    "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
@@ -2638,31 +3149,13 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x082221b4",
-   "cave": "0x837296c",
-   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-082221b4.json",
-   "recipe": "NY rs=o3 c=o3",
-   "route": "extended",
-   "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08222f38",
-   "cave": "0x8379794",
-   "evidence": "RESULTS-OZ-P3INCB.md + decomp/cwork/oz/p3incb/account-08222f38.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p3incb",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x08225fa0",
    "cave": "0x8376ce8",
    "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-08225fa0.json",
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08226340",
@@ -2671,70 +3164,37 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x082263f0",
-   "cave": "0x8377750",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l7/verify-082263f0.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l7",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08228ea0",
-   "cave": "0x8368ddc",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08228ea0.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08228f20",
-   "cave": "0x0830a58c",
-   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-08228f20.json",
+   "cave": "0x837b268",
+   "cave_len": 20,
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-08228f20.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837b268, p3b2/account-08228f20.json)",
    "recipe": "NY recipe (rs=json c=o2)",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1e",
-   "v8_segment": "refused-joint-build: layout needs 24 B > cave 20 B at 0x830a58c"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08228f34",
-   "cave": "0x08311162",
-   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-08228f34.json",
+   "cave": "0x837b1f4",
+   "cave_len": 28,
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-08228f34.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837b1f4, p3b2/account-08228f34.json)",
    "recipe": "NY recipe (rs=json c=o2)",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1e",
-   "v8_segment": "refused-joint-build: layout needs 30 B > cave 26 B at 0x8311162"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0822a578",
-   "cave": "0x08326aee",
-   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-0822a578.json",
+   "cave": "0x837b27c",
+   "cave_len": 12,
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-0822a578.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837b27c, p3b2/account-0822a578.json)",
    "recipe": "NY recipe (rs=json c=o2)",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1e",
-   "v8_segment": "refused-joint-build: layout needs 16 B > cave 14 B at 0x8326aee"
-  },
-  {
-   "address": "0x0822ba44",
-   "cave": "0x8373b38",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l5a/verify-0822ba44.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l5a",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0822d1fc",
-   "cave": "0x836adf8",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0822d1fc.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0822f010",
@@ -2743,16 +3203,7 @@
    "recipe": "NY rs=recipe-rejected c=o2",
    "route": "extended",
    "set": "p3incb",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08230c26",
-   "cave": "0x8378468",
-   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-08230c26.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08233574",
@@ -2773,7 +3224,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082350c4",
@@ -2782,43 +3233,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08236162",
-   "cave": "0x836dc38",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l3/verify-08236162.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l3",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x082369f8",
-   "cave": "0x83684f8",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-082369f8.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08236a6c",
-   "cave": "0x8368440",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08236a6c.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08236f38",
-   "cave": "0x8371370",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-08236f38.json",
-   "recipe": "NY rs=o3 c=o3",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08236fe4",
@@ -2827,7 +3242,7 @@
    "recipe": "NY rs=json c=o3",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08237e78",
@@ -2845,7 +3260,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082383c8",
@@ -2860,15 +3275,6 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x08238dbc",
-   "cave": "0x8376518",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l6/verify-08238dbc.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l6",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x08239030",
    "cave": null,
    "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
@@ -2881,22 +3287,13 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x0823920c",
-   "cave": "0x836e22c",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0823920c.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x08239dc0",
    "cave": "0x8378714",
    "evidence": "RESULTS-OZ-P1J7.md + decomp/cwork/oz/p1j7/account-08239dc0.json",
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j7",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0823abf4",
@@ -2911,58 +3308,14 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x0823ba54",
-   "cave": "0x836e324",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0823ba54.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0823c6e2",
-   "cave": "0x836d6f4",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0823c6e2.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0823ca1c",
-   "cave": null,
-   "evidence": "RESULTS-OZ-P2A.md s3 FIXED-population (RAM model IDENTICAL 234); no relocated-gate cave on file",
-   "recipe": null,
-   "route": "validated-no-cave",
-   "set": "p2ab-nocave",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0823cb08",
-   "cave": "0x8368680",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-0823cb08.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0823cce8",
-   "cave": null,
-   "evidence": "RESULTS-OZ-P2A.md s3 validated-with-residue (1 joint-fail corpus a); no cave",
-   "recipe": null,
-   "route": "validated-no-cave",
-   "set": "p2ab-nocave",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x0823d220",
-   "cave": "0x08322cdc",
-   "evidence": "RESULTS-OZ-P1AB-gates.md + decomp/cwork/oz/p1ab/account-0823d220.json",
+   "cave": "0x837b164",
+   "cave_len": 92,
+   "evidence": "RESULTS-OZ-P1AB-gates.md + decomp/cwork/oz/p1ab/account-0823d220.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837b164, p3b2/account-0823d220.json)",
    "recipe": "NY rs=o3 c=o3",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1ab",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0823d668",
@@ -2971,34 +3324,7 @@
    "recipe": "NY rs=o3 c=o3",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0823e438",
-   "cave": "0x8367ec8",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-0823e438.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0823ed18",
-   "cave": "0x8368bbc",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-0823ed18.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0823ee18",
-   "cave": "0x837354c",
-   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-0823ee18.json",
-   "recipe": "NY rs=o3 c=o3",
-   "route": "extended",
-   "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0823f23c",
@@ -3011,15 +3337,6 @@
    "route": "in-segment-relocated",
    "set": "jv4-v7",
    "v8_segment": "placed-relocated"
-  },
-  {
-   "address": "0x0823ff24",
-   "cave": "0x836dd40",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0823ff24.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
   },
   {
    "address": "0x08240064",
@@ -3046,24 +3363,6 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x08240b68",
-   "cave": "0x836d928",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-08240b68.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08240c60",
-   "cave": "0x83682d8",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08240c60.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x08243124",
    "cave": "0x08325de6",
    "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
@@ -3088,24 +3387,6 @@
    "v8_segment": "placed-relocated"
   },
   {
-   "address": "0x082433ca",
-   "cave": "0x836db84",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-082433ca.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x082434b8",
-   "cave": "0x836eb70",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-082434b8.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x08244bec",
    "cave": "0x08366f3c",
    "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
@@ -3116,33 +3397,6 @@
    "route": "in-segment-relocated",
    "set": "jv4-v7",
    "v8_segment": "placed-relocated"
-  },
-  {
-   "address": "0x08245044",
-   "cave": "0x836e2c4",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-08245044.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0824511c",
-   "cave": "0x836e784",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l4/verify-0824511c.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l4",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x082454dc",
-   "cave": "0x83735cc",
-   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-082454dc.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
   },
   {
    "address": "0x08245604",
@@ -3163,7 +3417,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08245aa4",
@@ -3172,7 +3426,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08245b18",
@@ -3181,16 +3435,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08246fb4",
-   "cave": "0x836b3c0",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-08246fb4.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082476bc",
@@ -3199,7 +3444,7 @@
    "recipe": "NY rs=o3 c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08248088",
@@ -3212,24 +3457,6 @@
    "route": "in-span",
    "set": "jv4-v7",
    "v8_segment": "placed-in-span"
-  },
-  {
-   "address": "0x08248f90",
-   "cave": "0x836a97c",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08248f90.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08249c34",
-   "cave": "0x83760a8",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l6/verify-08249c34.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l6",
-   "v8_segment": "not-in-this-segment"
   },
   {
    "address": "0x0824b16c",
@@ -3256,15 +3483,6 @@
    "v8_segment": "placed-relocated"
   },
   {
-   "address": "0x08251160",
-   "cave": "0x836ab34",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-08251160.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x082511b4",
    "cave": null,
    "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
@@ -3275,15 +3493,6 @@
    "route": "in-span",
    "set": "jv4-v7",
    "v8_segment": "placed-in-span"
-  },
-  {
-   "address": "0x08251c2c",
-   "cave": "0x836a9f8",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08251c2c.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
   },
   {
    "address": "0x08251f08",
@@ -3304,7 +3513,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08254a44",
@@ -3313,7 +3522,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082551bc",
@@ -3326,24 +3535,6 @@
    "route": "in-span",
    "set": "jv4-v7",
    "v8_segment": "placed-in-span"
-  },
-  {
-   "address": "0x08255668",
-   "cave": "0x8369210",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08255668.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08255fd8",
-   "cave": "0x83742fc",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l5a/verify-08255fd8.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l5a",
-   "v8_segment": "not-in-this-segment"
   },
   {
    "address": "0x0825644c",
@@ -3364,7 +3555,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08257594",
@@ -3373,34 +3564,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08257b20",
-   "cave": "0x836b2a8",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-08257b20.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08258c10",
-   "cave": "0x8369f78",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08258c10.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08258c5c",
-   "cave": "0x8370b94",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-08258c5c.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082596a4",
@@ -3421,25 +3585,7 @@
    "recipe": "NY rs=o3 c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0825a0fc",
-   "cave": "0x8369eec",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l/verify-0825a0fc.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0825a4d0",
-   "cave": "0x83687f8",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-0825a4d0.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0825b18a",
@@ -3452,24 +3598,6 @@
    "route": "in-segment-relocated",
    "set": "jv4-v7",
    "v8_segment": "placed-in-span"
-  },
-  {
-   "address": "0x0825d288",
-   "cave": "0x8373680",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l5a/verify-0825d288.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l5a",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0825d514",
-   "cave": null,
-   "evidence": "RESULTS-OZ-P2A.md s3 FIXED-population (RAM model IDENTICAL 233); no relocated-gate cave on file",
-   "recipe": null,
-   "route": "validated-no-cave",
-   "set": "p2ab-nocave",
-   "v8_segment": "not-in-this-segment"
   },
   {
    "address": "0x0825dc38",
@@ -3502,7 +3630,7 @@
    "recipe": "NY rs=o3 c=o2",
    "route": "extended",
    "set": "p1j",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0825ef5c",
@@ -3521,49 +3649,6 @@
    "v8_segment": "placed-relocated"
   },
   {
-   "address": "0x0825f67c",
-   "cave": "0x8368380",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-0825f67c.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0825fa00",
-   "also_cleared_by": [
-    {
-     "cave": "0x8377d18",
-     "route": "extended",
-     "set": "p1l7"
-    }
-   ],
-   "cave": "0x8377d18",
-   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-0825fa00.json",
-   "recipe": "NY rs=json c=o2",
-   "route": "extended",
-   "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x082603a0",
-   "cave": "0x8373cec",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l5a/verify-082603a0.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l5a",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x082609b8",
-   "cave": "0x8374a68",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l6/verify-082609b8.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l6",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x08262a68",
    "cave": null,
    "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
@@ -3574,15 +3659,6 @@
    "route": "in-span",
    "set": "jv4-v7",
    "v8_segment": "placed-in-span"
-  },
-  {
-   "address": "0x08262d04",
-   "cave": "0x8371d88",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-08262d04.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
   },
   {
    "address": "0x0826369c",
@@ -3609,40 +3685,23 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x08263814",
-   "cave": "0x8369300",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08263814.json",
-   "recipe": "NY rs=o3 c=o3",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x08264bd4",
    "cave": "0x8377228",
    "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-08264bd4.json",
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08264e64",
-   "cave": "0x836b154",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-08264e64.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08265370",
-   "cave": "0x08340b0c",
-   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-08265370.json",
+   "cave": "0x837b288",
+   "cave_len": 12,
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-08265370.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837b288, p3b2/account-08265370.json)",
    "recipe": "NY recipe (rs=json c=o2)",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1e",
-   "v8_segment": "refused-joint-build: layout needs 16 B > cave 15 B at 0x8340b0c"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0826537c",
@@ -3654,49 +3713,13 @@
    "v8_segment": "placed-relocated"
   },
   {
-   "address": "0x08265674",
-   "cave": "0x8368f60",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08265674.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08265d38",
-   "cave": "0x8368738",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08265d38.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08266534",
-   "cave": "0x8377140",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l7/verify-08266534.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l7",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08266a08",
-   "cave": "0x8368ee4",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08266a08.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x08267e78",
    "cave": "0x83790e0",
    "evidence": "RESULTS-OZ-P3INCB.md + decomp/cwork/oz/p3incb/account-08267e78.json",
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p3incb",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0826c8e8",
@@ -3705,34 +3728,7 @@
    "recipe": "see verify file",
    "route": "extended",
    "set": "p1l5b",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0826eba0",
-   "cave": "0x836b5c4",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0826eba0.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0826ef6c",
-   "cave": "0x83769a4",
-   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-0826ef6c.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0826f5b0",
-   "cave": "0x8376138",
-   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-0826f5b0.json",
-   "recipe": "NY rs=o3 c=o3",
-   "route": "extended",
-   "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08270490",
@@ -3748,66 +3744,13 @@
   },
   {
    "address": "0x082704d0",
-   "cave": "0x08326380",
-   "evidence": "RESULTS-OZ-P1AB-gates.md + decomp/cwork/oz/p1ab/account-082704d0.json",
+   "cave": "0x8379bdc",
+   "cave_len": 380,
+   "evidence": "RESULTS-OZ-P1AB-gates.md + decomp/cwork/oz/p1ab/account-082704d0.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x8379bdc, p3b2/account-082704d0.json)",
    "recipe": "NY rs=o3 c=o2",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1ab",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08270758",
-   "cave": "0x836cb90",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l3/verify-08270758.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l3",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08271cdc",
-   "cave": "0x8369b80",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08271cdc.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08274d3c",
-   "cave": "0x8368ce0",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08274d3c.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08275d20",
-   "cave": "0x8369c0c",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08275d20.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x082777dc",
-   "cave": "0x8369a70",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-082777dc.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08277cc4",
-   "cave": "0x836a1c0",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08277cc4.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0827902c",
@@ -3828,70 +3771,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08279960",
-   "cave": "0x83772e4",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l7/verify-08279960.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l7",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0827ab5c",
-   "cave": "0x836b534",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0827ab5c.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0827abbc",
-   "cave": "0x836a6e8",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-0827abbc.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0827acc0",
-   "cave": "0x836ccd4",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0827acc0.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0827b290",
-   "cave": "0x836eaa0",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-0827b290.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0827cbd8",
-   "cave": "0x83740a0",
-   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-0827cbd8.json",
-   "recipe": "NY rs=json c=o2",
-   "route": "extended",
-   "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0827d4c0",
-   "cave": "0x8368854",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-0827d4c0.json",
-   "recipe": "NY rs=o3 c=o3",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0827de70",
@@ -3930,31 +3810,13 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x082827a8",
-   "cave": null,
-   "evidence": "RESULTS-OZ-P2B.md FIXED with named residue (comparable 20/215); no relocated-gate cave on file",
-   "recipe": null,
-   "route": "validated-no-cave",
-   "set": "p2ab-nocave",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x08283940",
    "cave": "0x83763e8",
    "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-08283940.json",
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x082840a4",
-   "cave": "0x836baa8",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-082840a4.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082864c4",
@@ -3963,7 +3825,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j7",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0828662c",
@@ -3978,31 +3840,13 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x082867b0",
-   "cave": "0x8373e9c",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l5a/verify-082867b0.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l5a",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x082883bc",
-   "cave": "0x836eb08",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l4/verify-082883bc.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l4",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x08288a30",
    "cave": "0x837399c",
    "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-08288a30.json",
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08288e00",
@@ -4011,7 +3855,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08288ee0",
@@ -4020,7 +3864,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08288f1c",
@@ -4029,16 +3873,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0828b230",
-   "cave": "0x836aaa8",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0828b230.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0828b2fc",
@@ -4059,16 +3894,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0828b604",
-   "cave": "0x8368fc4",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-0828b604.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0828bc5c",
@@ -4098,7 +3924,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0828be94",
@@ -4119,7 +3945,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0828ca60",
@@ -4156,16 +3982,17 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0828d720",
-   "cave": "0x08326756",
-   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-0828d720.json",
+   "cave": "0x837b1e8",
+   "cave_len": 12,
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-0828d720.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837b1e8, p3b2/account-0828d720.json)",
    "recipe": "NY recipe (rs=json c=o2)",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1e",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0828d724",
@@ -4219,7 +4046,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0828dbe8",
@@ -4228,7 +4055,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0828dc48",
@@ -4237,7 +4064,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0828e2a0",
@@ -4246,7 +4073,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0828e2e8",
@@ -4285,7 +4112,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0828e3a0",
@@ -4294,7 +4121,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0828e3dc",
@@ -4303,16 +4130,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0828e428",
-   "cave": "0x8370b40",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-0828e428.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0828e460",
@@ -4321,7 +4139,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0828e4c8",
@@ -4346,12 +4164,13 @@
   },
   {
    "address": "0x0828f154",
-   "cave": "0x08311186",
-   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-0828f154.json",
+   "cave": "0x837b3ac",
+   "cave_len": 28,
+   "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-0828f154.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837b3ac, p3b2/account-0828f154.json)",
    "recipe": "NY recipe (rs=json c=o2)",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1e",
-   "v8_segment": "refused-joint-build: layout needs 28 B > cave 26 B at 0x8311186"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0828f16c",
@@ -4366,22 +4185,13 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x0828f1a8",
-   "cave": "0x8378b08",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l8/verify-0828f1a8.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l8",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x0828f208",
    "cave": "0x83776f4",
    "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-0828f208.json",
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0828f258",
@@ -4390,7 +4200,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0828f28c",
@@ -4399,7 +4209,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0828f2d0",
@@ -4435,15 +4245,6 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x0828f5bc",
-   "cave": "0x8375260",
-   "evidence": "RESULTS-OZ-P3INCA.md + p3inca/account.json",
-   "recipe": "NY rs=json c=o2",
-   "route": "extended",
-   "set": "p3inca",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x0828f63c",
    "cave": "0x08326d10",
    "evidence": "RESULTS-OZ-P1E-gates.md + decomp/cwork/oz/p1e/account-0828f63c.json",
@@ -4462,67 +4263,13 @@
    "v8_segment": "placed-relocated"
   },
   {
-   "address": "0x0828f67c",
-   "cave": "0x836b1f4",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0828f67c.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0828f704",
-   "cave": "0x836b838",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0828f704.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08290f52",
-   "cave": "0x837250c",
-   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-08290f52.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x082925a4",
    "cave": "0x83719c0",
    "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-082925a4.json",
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08294340",
-   "cave": null,
-   "evidence": "RESULTS-OZ-P2A.md s4 formed-state validated (RAM model 205 comparable); no cave in OZ files",
-   "recipe": null,
-   "route": "validated-no-cave",
-   "set": "p2ab-nocave",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08294a64",
-   "cave": "0x836b424",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-08294a64.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08294bc0",
-   "cave": "0x836bb24",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-08294bc0.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08294d14",
@@ -4549,15 +4296,6 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x082954dc",
-   "cave": "0x8372e7c",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l5a/verify-082954dc.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l5a",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x08295d64",
    "cave": null,
    "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
@@ -4570,31 +4308,13 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x082969e8",
-   "cave": "0x8369894",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-082969e8.json",
-   "recipe": "NY rs=o3 c=o3",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x08296b54",
    "cave": "0x8374608",
    "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-08296b54.json",
    "recipe": "NY rs=o3 c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08297efc",
-   "cave": "0x836bb98",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-08297efc.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08298d18",
@@ -4615,7 +4335,7 @@
    "recipe": "NY rs=o3 c=o2",
    "route": "extended",
    "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0829b89c",
@@ -4630,22 +4350,13 @@
    "v8_segment": "placed-relocated"
   },
   {
-   "address": "0x0829bda2",
-   "cave": "0x8378598",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l7/verify-0829bda2.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l7",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x0829cbf8",
    "cave": "0x8376edc",
    "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-0829cbf8.json",
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0829cc48",
@@ -4654,7 +4365,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0829cfa8",
@@ -4675,7 +4386,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p3incb",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0829ed10",
@@ -4684,7 +4395,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0829f4e8",
@@ -4693,7 +4404,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0829f638",
@@ -4702,7 +4413,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0829fe1c",
@@ -4711,7 +4422,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082a026c",
@@ -4720,7 +4431,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082a0c48",
@@ -4729,16 +4440,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x082a0d20",
-   "cave": "0x8377074",
-   "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-082a0d20.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082a0fe0",
@@ -4747,7 +4449,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082a13e4",
@@ -4759,7 +4461,7 @@
    },
    "route": "extended",
    "set": "jv4-v7-Bonly",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082a1484",
@@ -4789,7 +4491,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082a32d0",
@@ -4810,7 +4512,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082a56b0",
@@ -4831,7 +4533,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082a5d48",
@@ -4840,7 +4542,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082a60ea",
@@ -4861,7 +4563,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082a6a94",
@@ -4870,7 +4572,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082a6ea4",
@@ -4879,7 +4581,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082a7b70",
@@ -4900,7 +4602,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082a9d28",
@@ -4909,7 +4611,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082abea4",
@@ -4996,34 +4698,13 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x082aeae2",
-   "cave": null,
-   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
-   "recipe": {
-    "c": "o2",
-    "rs": "json"
-   },
-   "route": "in-span",
-   "set": "jv4-v7",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x082aeb40",
-   "cave": null,
-   "evidence": "RESULTS-OZ-P2A.md s4 formed-state validated IDENTICAL 210/210 (OY); no cave in OZ files",
-   "recipe": null,
-   "route": "validated-no-cave",
-   "set": "p2ab-nocave",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x082afc58",
    "cave": "0x8372340",
    "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-082afc58.json",
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082afe70",
@@ -5032,7 +4713,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j7",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082b08f8",
@@ -5041,7 +4722,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p3incb",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082b09b8",
@@ -5062,7 +4743,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082b109c",
@@ -5071,7 +4752,7 @@
    "recipe": "NY rs=o3 c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082b17f0",
@@ -5092,7 +4773,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j7",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082b2c50",
@@ -5113,7 +4794,7 @@
    "recipe": "NY rs=o3 c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082b3e56",
@@ -5138,15 +4819,6 @@
    "route": "in-segment-relocated",
    "set": "jv4-v7",
    "v8_segment": "placed-relocated"
-  },
-  {
-   "address": "0x082b54c4",
-   "cave": "0x837924c",
-   "evidence": "RESULTS-OZ-P3INCB.md + decomp/cwork/oz/p3incb/account-082b54c4.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p3incb",
-   "v8_segment": "not-in-this-segment"
   },
   {
    "address": "0x082b5b2c",
@@ -5215,7 +4887,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082b8f64",
@@ -5236,7 +4908,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p3incb",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082ba988",
@@ -5245,7 +4917,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082bb9d0",
@@ -5254,7 +4926,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p3incb",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082bba18",
@@ -5287,7 +4959,7 @@
    "recipe": "NY rs=recipe-rejected c=o2",
    "route": "extended",
    "set": "p3incb",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082c2154",
@@ -5296,7 +4968,7 @@
    "recipe": "NY rs=o3 c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082c2ca4",
@@ -5309,15 +4981,6 @@
    "route": "in-span",
    "set": "jv4-v7",
    "v8_segment": "placed-in-span"
-  },
-  {
-   "address": "0x082c3820",
-   "cave": "0x8370ad4",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-082c3820.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
   },
   {
    "address": "0x082c5d40",
@@ -5338,7 +5001,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082c84b0",
@@ -5347,7 +5010,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082cab84",
@@ -5362,22 +5025,13 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x082cac18",
-   "cave": "0x836bc98",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-082cac18.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x082cacec",
    "cave": "0x8379370",
    "evidence": "RESULTS-OZ-P3INCB.md + decomp/cwork/oz/p3incb/account-082cacec.json",
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p3incb",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082cc010",
@@ -5392,22 +5046,13 @@
    "v8_segment": "placed-relocated"
   },
   {
-   "address": "0x082cd3b8",
-   "cave": "0x8370d34",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-082cd3b8.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x082ce82c",
    "cave": "0x8375800",
    "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-082ce82c.json",
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082cf578",
@@ -5416,7 +5061,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082d057c",
@@ -5431,24 +5076,6 @@
    "v8_segment": "placed-relocated"
   },
   {
-   "address": "0x082d09dc",
-   "cave": "0x8372638",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l5b/verify-082d09dc.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l5b",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x082d0d90",
-   "cave": "0x83747bc",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l6/verify-082d0d90.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l6",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x082d17e0",
    "cave": null,
    "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
@@ -5461,22 +5088,13 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x082d1942",
-   "cave": "0x83784b0",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l7/verify-082d1942.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l7",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x082d2250",
    "cave": "0x83778bc",
    "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-082d2250.json",
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082d2da8",
@@ -5485,7 +5103,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082d4914",
@@ -5524,24 +5142,6 @@
    "v8_segment": "placed-relocated"
   },
   {
-   "address": "0x082d4a34",
-   "cave": "0x83782fc",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l7/verify-082d4a34.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l7",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x082d4cc8",
-   "cave": "0x8373bb0",
-   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-082d4cc8.json",
-   "recipe": "NY rs=o3 c=o3",
-   "route": "extended",
-   "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x082d4d18",
    "cave": null,
    "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
@@ -5572,7 +5172,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082d5528",
@@ -5608,31 +5208,13 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x082d5f30",
-   "cave": "0x8376750",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l6/verify-082d5f30.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l6",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x082d890c",
    "cave": "0x83775bc",
    "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-082d890c.json",
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x082d901c",
-   "cave": null,
-   "evidence": "RESULTS-OZ-P2B.md FIXED (IDENTICAL); no relocated-gate cave on file",
-   "recipe": null,
-   "route": "validated-no-cave",
-   "set": "p2ab-nocave",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082dc472",
@@ -5641,7 +5223,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082dc4ec",
@@ -5662,7 +5244,7 @@
    "recipe": "NY rs=o3 c=o3",
    "route": "extended",
    "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082ddb98",
@@ -5702,12 +5284,13 @@
   },
   {
    "address": "0x082de130",
-   "cave": "0x08340ab2",
-   "evidence": "RESULTS-OZ-P1AB-gates.md + decomp/cwork/oz/p1ab/account-082de130.json",
+   "cave": "0x837b294",
+   "cave_len": 64,
+   "evidence": "RESULTS-OZ-P1AB-gates.md + decomp/cwork/oz/p1ab/account-082de130.json + RESULTS-OZ-P3B2 s3 (leftover gate PASS at 0x837b294, p3b2/account-082de130.json)",
    "recipe": "NY rs=json c=o2",
-   "route": "in-segment-relocated",
+   "route": "extended",
    "set": "p1ab",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082de19c",
@@ -5720,15 +5303,6 @@
    "route": "in-span",
    "set": "jv4-v7",
    "v8_segment": "placed-in-span"
-  },
-  {
-   "address": "0x082de568",
-   "cave": "0x83767e0",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l6/verify-082de568.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l6",
-   "v8_segment": "not-in-this-segment"
   },
   {
    "address": "0x082de898",
@@ -5744,25 +5318,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x082deafc",
-   "cave": null,
-   "evidence": "RESULTS-OZ-P2B.md FIXED (IDENTICAL); no relocated-gate cave on file",
-   "recipe": null,
-   "route": "validated-no-cave",
-   "set": "p2ab-nocave",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x082dec90",
-   "cave": null,
-   "evidence": "RESULTS-OZ-P2B.md FIXED (IDENTICAL); no relocated-gate cave on file",
-   "recipe": null,
-   "route": "validated-no-cave",
-   "set": "p2ab-nocave",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082e28c4",
@@ -5771,16 +5327,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x082e4570",
-   "cave": "0x8374ad0",
-   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-082e4570.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082e5cb0",
@@ -5789,7 +5336,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082e5e74",
@@ -5798,7 +5345,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082e6840",
@@ -5807,7 +5354,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j7",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082e8370",
@@ -5816,7 +5363,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082e8c66",
@@ -5849,7 +5396,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082edba0",
@@ -5858,7 +5405,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082edcaa",
@@ -5867,7 +5414,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082ee9f8",
@@ -5888,16 +5435,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p3incb",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x082f7d78",
-   "cave": "0x836e804",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-082f7d78.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082f7db4",
@@ -5906,16 +5444,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x082f7fec",
-   "cave": "0x836f078",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-082f7fec.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x082fbd28",
@@ -5930,24 +5459,6 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x082fcedc",
-   "cave": "0x8374fec",
-   "evidence": "RESULTS-OZ-P1J5.md + decomp/cwork/oz/p1j5/account-082fcedc.json",
-   "recipe": "NY rs=o3 c=o3",
-   "route": "extended",
-   "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x082fd580",
-   "cave": "0x836ce80",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-082fd580.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x08303694",
    "cave": null,
    "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
@@ -5960,67 +5471,13 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x08306348",
-   "cave": "0x836ea48",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-08306348.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x08308ad0",
    "cave": "0x83795c8",
    "evidence": "RESULTS-OZ-P3INCB.md + decomp/cwork/oz/p3incb/account-08308ad0.json",
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p3incb",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08309870",
-   "cave": null,
-   "evidence": "RESULTS-OZ-P2B.md FIXED (IDENTICAL); no relocated-gate cave on file",
-   "recipe": null,
-   "route": "validated-no-cave",
-   "set": "p2ab-nocave",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08339684",
-   "cave": "0x8378850",
-   "evidence": "RESULTS-OZ-P1J7.md + decomp/cwork/oz/p1j7/account-08339684.json",
-   "recipe": "NY rs=json c=o2",
-   "route": "extended",
-   "set": "p1j7",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0833a06c",
-   "cave": "0x836e3bc",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0833a06c.json",
-   "recipe": "NY rs=o3 c=o3",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0833b188",
-   "cave": null,
-   "evidence": "RESULTS-OZ-P2B.md FIXED (IDENTICAL); no relocated-gate cave on file",
-   "recipe": null,
-   "route": "validated-no-cave",
-   "set": "p2ab-nocave",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0833bed8",
-   "cave": "0x8369cb8",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-0833bed8.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0833cab0",
@@ -6029,7 +5486,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0833cfc4",
@@ -6038,7 +5495,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0833d9ee",
@@ -6053,15 +5510,6 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x0833e464",
-   "cave": "0x8378764",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l8/verify-0833e464.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l8",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x0833f324",
    "cave": null,
    "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
@@ -6072,15 +5520,6 @@
    "route": "in-span",
    "set": "jv4-v7",
    "v8_segment": "placed-in-span"
-  },
-  {
-   "address": "0x0833fa28",
-   "cave": "0x837974c",
-   "evidence": "RESULTS-OZ-P3INCB.md + decomp/cwork/oz/p3incb/account-0833fa28.json",
-   "recipe": "NY rs=json c=o2",
-   "route": "extended",
-   "set": "p3incb",
-   "v8_segment": "not-in-this-segment"
   },
   {
    "address": "0x083439e0",
@@ -6119,15 +5558,6 @@
    "v8_segment": "placed-in-span"
   },
   {
-   "address": "0x08346874",
-   "cave": "0x83685a8",
-   "evidence": "RESULTS-OZ-P1J.md + decomp/cwork/oz/p1j/account-08346874.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x08346da8",
    "cave": null,
    "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
@@ -6146,7 +5576,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x083484c0",
@@ -6173,24 +5603,6 @@
    "v8_segment": "placed-relocated"
   },
   {
-   "address": "0x0834ab7c",
-   "cave": "0x836db00",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0834ab7c.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0834ae68",
-   "cave": "0x836e4b4",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-0834ae68.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x0834b6d0",
    "cave": "0x08326596",
    "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
@@ -6203,22 +5615,13 @@
    "v8_segment": "placed-relocated"
   },
   {
-   "address": "0x083536a4",
-   "cave": "0x836bedc",
-   "evidence": "RESULTS-OZ-P1J2.md + decomp/cwork/oz/p1j2/account-083536a4.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j2",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x08355214",
    "cave": "0x8377460",
    "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-08355214.json",
    "recipe": "NY rs=o3 c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08355554",
@@ -6227,7 +5630,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x083555cc",
@@ -6248,7 +5651,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p3incb",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08358b58",
@@ -6257,7 +5660,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08359d14",
@@ -6266,7 +5669,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0835b94c",
@@ -6287,7 +5690,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0835be7c",
@@ -6308,16 +5711,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0835e2b0",
-   "cave": "0x83764a4",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l6/verify-0835e2b0.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0835e978",
@@ -6338,7 +5732,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j7",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0835ead4",
@@ -6359,25 +5753,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08360c94",
-   "cave": "0x836ee40",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-08360c94.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x083610fc",
-   "cave": "0x836f71c",
-   "evidence": "RESULTS-OZ-P1J3.md + decomp/cwork/oz/p1j3/account-083610fc.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j3",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08361334",
@@ -6386,25 +5762,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x0836173c",
-   "cave": "0x8373e3c",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l5a/verify-0836173c.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l5a",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x08361ab4",
-   "cave": "0x83732c8",
-   "evidence": "RESULTS-OZ-P1J4.md + decomp/cwork/oz/p1j4/account-08361ab4.json",
-   "recipe": "NY rs=o3 c=o2",
-   "route": "extended",
-   "set": "p1j4",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0836248c",
@@ -6425,7 +5783,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08362708",
@@ -6434,7 +5792,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08363000",
@@ -6443,7 +5801,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x0836341c",
@@ -6476,7 +5834,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x083638dc",
@@ -6485,16 +5843,7 @@
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j5",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
-   "address": "0x083639ac",
-   "cave": "0x8371160",
-   "evidence": "RESULTS-OZ-P1L* + decomp/cwork/oz/p1l4/verify-083639ac.json",
-   "recipe": "see verify file",
-   "route": "extended",
-   "set": "p1l4",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08364062",
@@ -6533,25 +5882,13 @@
    "v8_segment": "placed-relocated"
   },
   {
-   "address": "0x083652c8",
-   "cave": null,
-   "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)",
-   "recipe": {
-    "c": "o2",
-    "rs": "o3"
-   },
-   "route": "in-span",
-   "set": "jv4-v7",
-   "v8_segment": "not-in-this-segment"
-  },
-  {
    "address": "0x08365380",
    "cave": "0x8378170",
    "evidence": "RESULTS-OZ-P1J6.md + decomp/cwork/oz/p1j6/account-08365380.json",
    "recipe": "NY rs=json c=o2",
    "route": "extended",
    "set": "p1j6",
-   "v8_segment": "not-in-this-segment"
+   "v8_segment": "placed-extended"
   },
   {
    "address": "0x08365c28",
