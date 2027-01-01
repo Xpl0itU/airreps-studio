@@ -1,0 +1,572 @@
+{
+ "0x081cb26c": {
+  "addr": "0x081cb26c",
+  "gate_len": 536,
+  "seg_equal": true
+ },
+ "0x081cc090": {
+  "addr": "0x081cc090",
+  "gate_len": 18,
+  "seg_equal": true
+ },
+ "0x081cc494": {
+  "addr": "0x081cc494",
+  "gate_len": 38,
+  "seg_equal": true
+ },
+ "0x081cb184": {
+  "addr": "0x081cb184",
+  "gate_len": 24,
+  "seg_equal": true
+ },
+ "0x081cc358": {
+  "addr": "0x081cc358",
+  "gate_len": 44,
+  "seg_equal": true
+ },
+ "0x081cc23c": {
+  "addr": "0x081cc23c",
+  "gate_len": 20,
+  "seg_equal": true
+ },
+ "0x081ccc48": {
+  "addr": "0x081ccc48",
+  "gate_len": 46,
+  "seg_equal": true
+ },
+ "0x081cd3d0": {
+  "addr": "0x081cd3d0",
+  "gate_len": 14,
+  "seg_equal": true
+ },
+ "0x081cf78c": {
+  "addr": "0x081cf78c",
+  "gate_len": 80,
+  "seg_equal": true
+ },
+ "0x081cee8c": {
+  "addr": "0x081cee8c",
+  "gate_len": 28,
+  "seg_equal": true
+ },
+ "0x081cc568": {
+  "addr": "0x081cc568",
+  "gate_len": 104,
+  "seg_equal": true
+ },
+ "0x081ce3d8": {
+  "addr": "0x081ce3d8",
+  "gate_len": 86,
+  "seg_equal": true
+ },
+ "0x081d1738": {
+  "addr": "0x081d1738",
+  "gate_len": 2,
+  "seg_equal": true
+ },
+ "0x081d7228": {
+  "addr": "0x081d7228",
+  "gate_len": 40,
+  "seg_equal": true
+ },
+ "0x081d7508": {
+  "addr": "0x081d7508",
+  "gate_len": 42,
+  "seg_equal": true
+ },
+ "0x081e3044": {
+  "addr": "0x081e3044",
+  "gate_len": 68,
+  "seg_equal": true
+ },
+ "0x081ed070": {
+  "addr": "0x081ed070",
+  "gate_len": 34,
+  "seg_equal": true
+ },
+ "0x081e31bc": {
+  "addr": "0x081e31bc",
+  "gate_len": 28,
+  "seg_equal": true
+ },
+ "0x081f2210": {
+  "addr": "0x081f2210",
+  "gate_len": 72,
+  "seg_equal": true
+ },
+ "0x081e05d8": {
+  "addr": "0x081e05d8",
+  "gate_len": 652,
+  "seg_equal": true
+ },
+ "0x081f2e9c": {
+  "addr": "0x081f2e9c",
+  "gate_len": 82,
+  "seg_equal": true
+ },
+ "0x081f8a20": {
+  "addr": "0x081f8a20",
+  "gate_len": 50,
+  "seg_equal": true
+ },
+ "0x082111b0": {
+  "addr": "0x082111b0",
+  "gate_len": 46,
+  "seg_equal": true
+ },
+ "0x081f7074": {
+  "addr": "0x081f7074",
+  "gate_len": 58,
+  "seg_equal": true
+ },
+ "0x08206cd0": {
+  "addr": "0x08206cd0",
+  "gate_len": 76,
+  "seg_equal": true
+ },
+ "0x08217578": {
+  "addr": "0x08217578",
+  "gate_len": 70,
+  "seg_equal": true
+ },
+ "0x082097c8": {
+  "addr": "0x082097c8",
+  "gate_len": 62,
+  "seg_equal": true
+ },
+ "0x08219bf4": {
+  "addr": "0x08219bf4",
+  "gate_len": 68,
+  "seg_equal": true
+ },
+ "0x08218c38": {
+  "addr": "0x08218c38",
+  "gate_len": 100,
+  "seg_equal": true
+ },
+ "0x08220c20": {
+  "addr": "0x08220c20",
+  "gate_len": 56,
+  "seg_equal": true
+ },
+ "0x08233574": {
+  "addr": "0x08233574",
+  "gate_len": 54,
+  "seg_equal": true
+ },
+ "0x082383c8": {
+  "addr": "0x082383c8",
+  "gate_len": 56,
+  "seg_equal": true
+ },
+ "0x08239030": {
+  "addr": "0x08239030",
+  "gate_len": 106,
+  "seg_equal": true
+ },
+ "0x08240a0c": {
+  "addr": "0x08240a0c",
+  "gate_len": 66,
+  "seg_equal": true
+ },
+ "0x0823abf4": {
+  "addr": "0x0823abf4",
+  "gate_len": 62,
+  "seg_equal": true
+ },
+ "0x08245604": {
+  "addr": "0x08245604",
+  "gate_len": 48,
+  "seg_equal": true
+ },
+ "0x082511b4": {
+  "addr": "0x082511b4",
+  "gate_len": 204,
+  "seg_equal": true
+ },
+ "0x08251f08": {
+  "addr": "0x08251f08",
+  "gate_len": 94,
+  "seg_equal": true
+ },
+ "0x08248088": {
+  "addr": "0x08248088",
+  "gate_len": 80,
+  "seg_equal": true
+ },
+ "0x082551bc": {
+  "addr": "0x082551bc",
+  "gate_len": 50,
+  "seg_equal": true
+ },
+ "0x0824b16c": {
+  "addr": "0x0824b16c",
+  "gate_len": 412,
+  "seg_equal": true
+ },
+ "0x082596a4": {
+  "addr": "0x082596a4",
+  "gate_len": 84,
+  "seg_equal": true
+ },
+ "0x08262a68": {
+  "addr": "0x08262a68",
+  "gate_len": 58,
+  "seg_equal": true
+ },
+ "0x0825dc38": {
+  "addr": "0x0825dc38",
+  "gate_len": 42,
+  "seg_equal": true
+ },
+ "0x0826369c": {
+  "addr": "0x0826369c",
+  "gate_len": 66,
+  "seg_equal": true
+ },
+ "0x0826378c": {
+  "addr": "0x0826378c",
+  "gate_len": 120,
+  "seg_equal": true
+ },
+ "0x0827902c": {
+  "addr": "0x0827902c",
+  "gate_len": 170,
+  "seg_equal": true
+ },
+ "0x0827de70": {
+  "addr": "0x0827de70",
+  "gate_len": 190,
+  "seg_equal": true
+ },
+ "0x08270490": {
+  "addr": "0x08270490",
+  "gate_len": 60,
+  "seg_equal": true
+ },
+ "0x082821ec": {
+  "addr": "0x082821ec",
+  "gate_len": 90,
+  "seg_equal": true
+ },
+ "0x0828662c": {
+  "addr": "0x0828662c",
+  "gate_len": 48,
+  "seg_equal": true
+ },
+ "0x0828bc80": {
+  "addr": "0x0828bc80",
+  "gate_len": 74,
+  "seg_equal": false
+ },
+ "0x0828ca60": {
+  "addr": "0x0828ca60",
+  "gate_len": 14,
+  "seg_equal": false
+ },
+ "0x0828b2fc": {
+  "addr": "0x0828b2fc",
+  "gate_len": 14,
+  "seg_equal": false
+ },
+ "0x0828d7dc": {
+  "addr": "0x0828d7dc",
+  "gate_len": 36,
+  "seg_equal": true
+ },
+ "0x0828d724": {
+  "addr": "0x0828d724",
+  "gate_len": 88,
+  "seg_equal": true
+ },
+ "0x0828d8c8": {
+  "addr": "0x0828d8c8",
+  "gate_len": 184,
+  "seg_equal": true
+ },
+ "0x0828e2e8": {
+  "addr": "0x0828e2e8",
+  "gate_len": 54,
+  "seg_equal": true
+ },
+ "0x0828e4fc": {
+  "addr": "0x0828e4fc",
+  "gate_len": 244,
+  "seg_equal": true
+ },
+ "0x0828f16c": {
+  "addr": "0x0828f16c",
+  "gate_len": 12,
+  "seg_equal": true
+ },
+ "0x0828f5a4": {
+  "addr": "0x0828f5a4",
+  "gate_len": 18,
+  "seg_equal": true
+ },
+ "0x0828f2d0": {
+  "addr": "0x0828f2d0",
+  "gate_len": 56,
+  "seg_equal": true
+ },
+ "0x08294d14": {
+  "addr": "0x08294d14",
+  "gate_len": 14,
+  "seg_equal": false
+ },
+ "0x08294ecc": {
+  "addr": "0x08294ecc",
+  "gate_len": 56,
+  "seg_equal": false
+ },
+ "0x082a32d0": {
+  "addr": "0x082a32d0",
+  "gate_len": 76,
+  "seg_equal": true
+ },
+ "0x082abea4": {
+  "addr": "0x082abea4",
+  "gate_len": 34,
+  "seg_equal": true
+ },
+ "0x08295d64": {
+  "addr": "0x08295d64",
+  "gate_len": 198,
+  "seg_equal": true
+ },
+ "0x082abfe4": {
+  "addr": "0x082abfe4",
+  "gate_len": 36,
+  "seg_equal": true
+ },
+ "0x082ade88": {
+  "addr": "0x082ade88",
+  "gate_len": 102,
+  "seg_equal": true
+ },
+ "0x082adf1c": {
+  "addr": "0x082adf1c",
+  "gate_len": 144,
+  "seg_equal": true
+ },
+ "0x082abf16": {
+  "addr": "0x082abf16",
+  "gate_len": 66,
+  "seg_equal": false
+ },
+ "0x082b17f0": {
+  "addr": "0x082b17f0",
+  "gate_len": 44,
+  "seg_equal": true
+ },
+ "0x082b5b2c": {
+  "addr": "0x082b5b2c",
+  "gate_len": 56,
+  "seg_equal": true
+ },
+ "0x082b8a94": {
+  "addr": "0x082b8a94",
+  "gate_len": 68,
+  "seg_equal": true
+ },
+ "0x082b2c50": {
+  "addr": "0x082b2c50",
+  "gate_len": 112,
+  "seg_equal": true
+ },
+ "0x082b5eee": {
+  "addr": "0x082b5eee",
+  "gate_len": 60,
+  "seg_equal": true
+ },
+ "0x082b8f64": {
+  "addr": "0x082b8f64",
+  "gate_len": 70,
+  "seg_equal": true
+ },
+ "0x082bba18": {
+  "addr": "0x082bba18",
+  "gate_len": 42,
+  "seg_equal": true
+ },
+ "0x082c2ca4": {
+  "addr": "0x082c2ca4",
+  "gate_len": 120,
+  "seg_equal": true
+ },
+ "0x082d4994": {
+  "addr": "0x082d4994",
+  "gate_len": 90,
+  "seg_equal": true
+ },
+ "0x082d17e0": {
+  "addr": "0x082d17e0",
+  "gate_len": 124,
+  "seg_equal": true
+ },
+ "0x082bef30": {
+  "addr": "0x082bef30",
+  "gate_len": 146,
+  "seg_equal": true
+ },
+ "0x082d4914": {
+  "addr": "0x082d4914",
+  "gate_len": 116,
+  "seg_equal": true
+ },
+ "0x082c5d40": {
+  "addr": "0x082c5d40",
+  "gate_len": 160,
+  "seg_equal": true
+ },
+ "0x082d4d18": {
+  "addr": "0x082d4d18",
+  "gate_len": 38,
+  "seg_equal": true
+ },
+ "0x082ddb98": {
+  "addr": "0x082ddb98",
+  "gate_len": 52,
+  "seg_equal": false
+ },
+ "0x082d5760": {
+  "addr": "0x082d5760",
+  "gate_len": 78,
+  "seg_equal": true
+ },
+ "0x082dde84": {
+  "addr": "0x082dde84",
+  "gate_len": 62,
+  "seg_equal": true
+ },
+ "0x082d591c": {
+  "addr": "0x082d591c",
+  "gate_len": 68,
+  "seg_equal": true
+ },
+ "0x082dc4ec": {
+  "addr": "0x082dc4ec",
+  "gate_len": 236,
+  "seg_equal": true
+ },
+ "0x082ddf38": {
+  "addr": "0x082ddf38",
+  "gate_len": 46,
+  "seg_equal": true
+ },
+ "0x082de19c": {
+  "addr": "0x082de19c",
+  "gate_len": 140,
+  "seg_equal": true
+ },
+ "0x082ee9f8": {
+  "addr": "0x082ee9f8",
+  "gate_len": 50,
+  "seg_equal": true
+ },
+ "0x082eb4f2": {
+  "addr": "0x082eb4f2",
+  "gate_len": 52,
+  "seg_equal": true
+ },
+ "0x082fbd28": {
+  "addr": "0x082fbd28",
+  "gate_len": 134,
+  "seg_equal": true
+ },
+ "0x08303694": {
+  "addr": "0x08303694",
+  "gate_len": 58,
+  "seg_equal": true
+ },
+ "0x083445d8": {
+  "addr": "0x083445d8",
+  "gate_len": 42,
+  "seg_equal": true
+ },
+ "0x0833f324": {
+  "addr": "0x0833f324",
+  "gate_len": 142,
+  "seg_equal": true
+ },
+ "0x083439e0": {
+  "addr": "0x083439e0",
+  "gate_len": 138,
+  "seg_equal": true
+ },
+ "0x08346da8": {
+  "addr": "0x08346da8",
+  "gate_len": 64,
+  "seg_equal": true
+ },
+ "0x0833d9ee": {
+  "addr": "0x0833d9ee",
+  "gate_len": 98,
+  "seg_equal": false
+ },
+ "0x0834460e": {
+  "addr": "0x0834460e",
+  "gate_len": 44,
+  "seg_equal": true
+ },
+ "0x083484c0": {
+  "addr": "0x083484c0",
+  "gate_len": 104,
+  "seg_equal": true
+ },
+ "0x0835b94c": {
+  "addr": "0x0835b94c",
+  "gate_len": 72,
+  "seg_equal": true
+ },
+ "0x083555cc": {
+  "addr": "0x083555cc",
+  "gate_len": 148,
+  "seg_equal": false
+ },
+ "0x0835e978": {
+  "addr": "0x0835e978",
+  "gate_len": 74,
+  "seg_equal": false
+ },
+ "0x0836248c": {
+  "addr": "0x0836248c",
+  "gate_len": 42,
+  "seg_equal": true
+ },
+ "0x0835ead4": {
+  "addr": "0x0835ead4",
+  "gate_len": 64,
+  "seg_equal": true
+ },
+ "0x083635d8": {
+  "addr": "0x083635d8",
+  "gate_len": 56,
+  "seg_equal": true
+ },
+ "0x083644d0": {
+  "addr": "0x083644d0",
+  "gate_len": 48,
+  "seg_equal": true
+ },
+ "0x0836341c": {
+  "addr": "0x0836341c",
+  "gate_len": 388,
+  "seg_equal": true
+ },
+ "0x08365c28": {
+  "addr": "0x08365c28",
+  "gate_len": 196,
+  "seg_equal": true
+ },
+ "0x08364062": {
+  "addr": "0x08364062",
+  "gate_len": 108,
+  "seg_equal": false
+ },
+ "0x08365cf4": {
+  "addr": "0x08365cf4",
+  "gate_len": 146,
+  "seg_equal": true
+ }
+}

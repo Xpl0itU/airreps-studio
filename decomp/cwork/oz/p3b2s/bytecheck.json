@@ -1,0 +1,8821 @@
+[
+ {
+  "addr": "0x082abfb8",
+  "route": "relocated",
+  "link": "0x8335c70",
+  "layout_len": 38,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x082b8484",
+  "route": "relocated",
+  "link": "0x8341e98",
+  "layout_len": 46,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x082cc010",
+  "route": "relocated",
+  "link": "0x83276e0",
+  "layout_len": 46,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x0821a27a",
+  "route": "relocated",
+  "link": "0x8327b84",
+  "layout_len": 52,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x082b7c4c",
+  "route": "relocated",
+  "link": "0x8327bc6",
+  "layout_len": 50,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x082e8c66",
+  "route": "relocated",
+  "link": "0x8327c4a",
+  "layout_len": 44,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x0834a2cc",
+  "route": "relocated",
+  "link": "0x8327c8c",
+  "layout_len": 44,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x082124a4",
+  "route": "relocated",
+  "link": "0x8328340",
+  "layout_len": 52,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x0821e0c0",
+  "route": "relocated",
+  "link": "0x8327972",
+  "layout_len": 58,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x0829b89c",
+  "route": "relocated",
+  "link": "0x83279b4",
+  "layout_len": 50,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x082b4a98",
+  "route": "relocated",
+  "link": "0x8327d50",
+  "layout_len": 58,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x081ecfe8",
+  "route": "relocated",
+  "link": "0x8326512",
+  "layout_len": 60,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x08202fd0",
+  "route": "relocated",
+  "link": "0x8326554",
+  "layout_len": 60,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x0834b6d0",
+  "route": "relocated",
+  "link": "0x8326596",
+  "layout_len": 52,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x0820ecd4",
+  "route": "relocated",
+  "link": "0x8323df6",
+  "layout_len": 54,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x08240064",
+  "route": "relocated",
+  "link": "0x8340a70",
+  "layout_len": 64,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x081ddc9c",
+  "route": "relocated",
+  "link": "0x832641e",
+  "layout_len": 58,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x0820ebcc",
+  "route": "relocated",
+  "link": "0x8326462",
+  "layout_len": 66,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x08281f64",
+  "route": "relocated",
+  "link": "0x8322c96",
+  "layout_len": 62,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x082091d8",
+  "route": "relocated",
+  "link": "0x8322d22",
+  "layout_len": 62,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x0823f23c",
+  "route": "relocated",
+  "link": "0x8325c78",
+  "layout_len": 68,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x082a60ea",
+  "route": "relocated",
+  "link": "0x8325cc0",
+  "layout_len": 62,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x081cd39c",
+  "route": "relocated",
+  "link": "0x8325d08",
+  "layout_len": 70,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x081ceac8",
+  "route": "relocated",
+  "link": "0x8325d52",
+  "layout_len": 72,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x08217338",
+  "route": "relocated",
+  "link": "0x8325d9c",
+  "layout_len": 68,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x08243124",
+  "route": "relocated",
+  "link": "0x8325de6",
+  "layout_len": 104,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x082431ae",
+  "route": "relocated",
+  "link": "0x8326208",
+  "layout_len": 74,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x08364e20",
+  "route": "relocated",
+  "link": "0x8326252",
+  "layout_len": 64,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x081f4618",
+  "route": "relocated",
+  "link": "0x832629c",
+  "layout_len": 70,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x081fcb3c",
+  "route": "relocated",
+  "link": "0x83262e8",
+  "layout_len": 76,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x082a56b0",
+  "route": "relocated",
+  "link": "0x8326334",
+  "layout_len": 70,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x0824b828",
+  "route": "relocated",
+  "link": "0x8366d04",
+  "layout_len": 70,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x082a7b70",
+  "route": "relocated",
+  "link": "0x8366da4",
+  "layout_len": 74,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x082d057c",
+  "route": "relocated",
+  "link": "0x8366df4",
+  "layout_len": 70,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x0829cfa8",
+  "route": "relocated",
+  "link": "0x8366e44",
+  "layout_len": 78,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x082a2608",
+  "route": "relocated",
+  "link": "0x8366e96",
+  "layout_len": 72,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x0821d744",
+  "route": "relocated",
+  "link": "0x8366ee8",
+  "layout_len": 78,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x08244bec",
+  "route": "relocated",
+  "link": "0x8366f3c",
+  "layout_len": 84,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x081f05d4",
+  "route": "relocated",
+  "link": "0x8366f90",
+  "layout_len": 80,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x08298d18",
+  "route": "relocated",
+  "link": "0x8323f4a",
+  "layout_len": 60,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x0821283c",
+  "route": "relocated",
+  "link": "0x83240f4",
+  "layout_len": 56,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x082d49f8",
+  "route": "relocated",
+  "link": "0x8340652",
+  "layout_len": 54,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x082b3e56",
+  "route": "relocated",
+  "link": "0x8366c84",
+  "layout_len": 62,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x0825644c",
+  "route": "relocated",
+  "link": "0x8323b5c",
+  "layout_len": 78,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x081ca9d8",
+  "route": "relocated",
+  "link": "0x83267e8",
+  "layout_len": 46,
+  "account": {
+   "file": "p1e/account-081ca9d8.json",
+   "cave": "0x083267e8",
+   "cand": 46,
+   "recipe_env": {},
+   "build_used": "standing"
+  },
+  "form": "standing",
+  "account_cand": 46,
+  "result": {
+   "addr": "0x081ca9d8",
+   "gate_len": 46,
+   "seg_equal_gate_len": true,
+   "layout_len": 46,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081caa10",
+  "route": "relocated",
+  "link": "0x83268f0",
+  "layout_len": 44,
+  "account": {
+   "file": "p1e/account-081caa10.json",
+   "cave": "0x083268f0",
+   "cand": 44,
+   "recipe_env": {},
+   "build_used": "standing"
+  },
+  "form": "standing",
+  "account_cand": 44,
+  "result": {
+   "addr": "0x081caa10",
+   "gate_len": 44,
+   "seg_equal_gate_len": true,
+   "layout_len": 44,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081caa24",
+  "route": "relocated",
+  "link": "0x8326932",
+  "layout_len": 44,
+  "account": {
+   "file": "p1e/account-081caa24.json",
+   "cave": "0x08326932",
+   "cand": 44,
+   "recipe_env": {},
+   "build_used": "standing"
+  },
+  "form": "standing",
+  "account_cand": 44,
+  "result": {
+   "addr": "0x081caa24",
+   "gate_len": 44,
+   "seg_equal_gate_len": true,
+   "layout_len": 44,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081caa38",
+  "route": "relocated",
+  "link": "0x8326974",
+  "layout_len": 44,
+  "account": {
+   "file": "p1e/account-081caa38.json",
+   "cave": "0x08326974",
+   "cand": 44,
+   "recipe_env": {},
+   "build_used": "standing"
+  },
+  "form": "standing",
+  "account_cand": 44,
+  "result": {
+   "addr": "0x081caa38",
+   "gate_len": 44,
+   "seg_equal_gate_len": true,
+   "layout_len": 44,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cc058",
+  "route": "relocated",
+  "link": "0x83269f8",
+  "layout_len": 60,
+  "account": {
+   "file": "p1e/account-081cc058.json",
+   "cave": "0x083269f8",
+   "cand": 60,
+   "recipe_env": {},
+   "build_used": "standing"
+  },
+  "form": "standing",
+  "account_cand": 60,
+  "result": {
+   "addr": "0x081cc058",
+   "gate_len": 60,
+   "seg_equal_gate_len": true,
+   "layout_len": 60,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cc0c6",
+  "route": "relocated",
+  "link": "0x830e3c4",
+  "layout_len": 16,
+  "account": {
+   "file": "p1e/account-081cc0c6.json",
+   "cave": "0x0830e3c4",
+   "cand": 12,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY recipe (rs=json c=o2)"
+  },
+  "form": "json-ny",
+  "account_cand": 12,
+  "result": {
+   "addr": "0x081cc0c6",
+   "gate_len": 12,
+   "seg_equal_gate_len": false,
+   "layout_len": 16,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x081cc21c",
+  "route": "relocated",
+  "link": "0x830f6b8",
+  "layout_len": 16,
+  "account": {
+   "file": "p1e/account-081cc21c.json",
+   "cave": "0x0830f6b8",
+   "cand": 12,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY recipe (rs=json c=o2)"
+  },
+  "form": "json-ny",
+  "account_cand": 12,
+  "result": {
+   "addr": "0x081cc21c",
+   "gate_len": 12,
+   "seg_equal_gate_len": false,
+   "layout_len": 16,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x081cc444",
+  "route": "relocated",
+  "link": "0x8326e9c",
+  "layout_len": 44,
+  "account": {
+   "file": "p1e/account-081cc444.json",
+   "cave": "0x08326e9c",
+   "cand": 40,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY recipe (rs=json c=o2)"
+  },
+  "form": "json-ny",
+  "account_cand": 40,
+  "result": {
+   "addr": "0x081cc444",
+   "gate_len": 40,
+   "seg_equal_gate_len": false,
+   "layout_len": 44,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x081cc46c",
+  "route": "relocated",
+  "link": "0x8326c4a",
+  "layout_len": 44,
+  "account": {
+   "file": "p1e/account-081cc46c.json",
+   "cave": "0x08326c4a",
+   "cand": 40,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY recipe (rs=json c=o2)"
+  },
+  "form": "json-ny",
+  "account_cand": 40,
+  "result": {
+   "addr": "0x081cc46c",
+   "gate_len": 40,
+   "seg_equal_gate_len": false,
+   "layout_len": 44,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x081cc4c0",
+  "route": "relocated",
+  "link": "0x8326c8c",
+  "layout_len": 44,
+  "account": {
+   "file": "p1e/account-081cc4c0.json",
+   "cave": "0x08326c8c",
+   "cand": 40,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY recipe (rs=json c=o2)"
+  },
+  "form": "json-ny",
+  "account_cand": 40,
+  "result": {
+   "addr": "0x081cc4c0",
+   "gate_len": 40,
+   "seg_equal_gate_len": false,
+   "layout_len": 44,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x081cc95c",
+  "route": "relocated",
+  "link": "0x8326dd6",
+  "layout_len": 60,
+  "account": {
+   "file": "p1e/account-081cc95c.json",
+   "cave": "0x08326dd6",
+   "cand": 56,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY recipe (rs=json c=o2)"
+  },
+  "form": "json-ny",
+  "account_cand": 56,
+  "result": {
+   "addr": "0x081cc95c",
+   "gate_len": 56,
+   "seg_equal_gate_len": false,
+   "layout_len": 60,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x081cc984",
+  "route": "relocated",
+  "link": "0x8326e18",
+  "layout_len": 60,
+  "account": {
+   "file": "p1e/account-081cc984.json",
+   "cave": "0x08326e18",
+   "cand": 56,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY recipe (rs=json c=o2)"
+  },
+  "form": "json-ny",
+  "account_cand": 56,
+  "result": {
+   "addr": "0x081cc984",
+   "gate_len": 56,
+   "seg_equal_gate_len": false,
+   "layout_len": 60,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x081cc9ac",
+  "route": "relocated",
+  "link": "0x8326e5a",
+  "layout_len": 60,
+  "account": {
+   "file": "p1e/account-081cc9ac.json",
+   "cave": "0x08326e5a",
+   "cand": 56,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY recipe (rs=json c=o2)"
+  },
+  "form": "json-ny",
+  "account_cand": 56,
+  "result": {
+   "addr": "0x081cc9ac",
+   "gate_len": 56,
+   "seg_equal_gate_len": false,
+   "layout_len": 60,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x081ccc78",
+  "route": "relocated",
+  "link": "0x8326c08",
+  "layout_len": 56,
+  "account": {
+   "file": "p1e/account-081ccc78.json",
+   "cave": "0x08326c08",
+   "cand": 52,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY recipe (rs=json c=o2)"
+  },
+  "form": "json-ny",
+  "account_cand": 52,
+  "result": {
+   "addr": "0x081ccc78",
+   "gate_len": 52,
+   "seg_equal_gate_len": false,
+   "layout_len": 56,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x081ce4c4",
+  "route": "relocated",
+  "link": "0x83269b6",
+  "layout_len": 42,
+  "account": {
+   "file": "p1e/account-081ce4c4.json",
+   "cave": "0x083269b6",
+   "cand": 42,
+   "recipe_env": {},
+   "build_used": "standing"
+  },
+  "form": "standing",
+  "account_cand": 42,
+  "result": {
+   "addr": "0x081ce4c4",
+   "gate_len": 42,
+   "seg_equal_gate_len": true,
+   "layout_len": 42,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cedb0",
+  "route": "relocated",
+  "link": "0x83266e0",
+  "layout_len": 58,
+  "account": {
+   "file": "p1e/account-081cedb0.json",
+   "cave": "0x083266e0",
+   "cand": 58,
+   "recipe_env": {},
+   "build_used": "standing"
+  },
+  "form": "standing",
+  "account_cand": 58,
+  "result": {
+   "addr": "0x081cedb0",
+   "gate_len": 58,
+   "seg_equal_gate_len": true,
+   "layout_len": 58,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cee40",
+  "route": "relocated",
+  "link": "0x8310430",
+  "layout_len": 48,
+  "account": {
+   "file": "p1e/account-081cee40.json",
+   "cave": "0x08310430",
+   "cand": 48,
+   "recipe_env": {},
+   "build_used": "standing"
+  },
+  "form": "standing",
+  "account_cand": 48,
+  "result": {
+   "addr": "0x081cee40",
+   "gate_len": 48,
+   "seg_equal_gate_len": true,
+   "layout_len": 48,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cf04c",
+  "route": "relocated",
+  "link": "0x832661a",
+  "layout_len": 60,
+  "account": {
+   "file": "p1e/account-081cf04c.json",
+   "cave": "0x0832661a",
+   "cand": 60,
+   "recipe_env": {},
+   "build_used": "standing"
+  },
+  "form": "standing",
+  "account_cand": 60,
+  "result": {
+   "addr": "0x081cf04c",
+   "gate_len": 60,
+   "seg_equal_gate_len": true,
+   "layout_len": 60,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081d0004",
+  "route": "relocated",
+  "link": "0x8326b84",
+  "layout_len": 62,
+  "account": {
+   "file": "p1e/account-081d0004.json",
+   "cave": "0x08326b84",
+   "cand": 60,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY recipe (rs=json c=o2)"
+  },
+  "form": "json-ny",
+  "account_cand": 60,
+  "result": {
+   "addr": "0x081d0004",
+   "gate_len": 60,
+   "seg_equal_gate_len": false,
+   "layout_len": 62,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x081d003c",
+  "route": "relocated",
+  "link": "0x8326bc6",
+  "layout_len": 62,
+  "account": {
+   "file": "p1e/account-081d003c.json",
+   "cave": "0x08326bc6",
+   "cand": 60,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY recipe (rs=json c=o2)"
+  },
+  "form": "json-ny",
+  "account_cand": 60,
+  "result": {
+   "addr": "0x081d003c",
+   "gate_len": 60,
+   "seg_equal_gate_len": false,
+   "layout_len": 62,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x081ec024",
+  "route": "relocated",
+  "link": "0x8341f16",
+  "layout_len": 58,
+  "account": {
+   "file": "p1ab/account-081ec024.json",
+   "cave": "0x08341f16",
+   "cand": 58,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 58,
+  "result": {
+   "addr": "0x081ec024",
+   "gate_len": 58,
+   "seg_equal_gate_len": true,
+   "layout_len": 58,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08237e78",
+  "route": "relocated",
+  "link": "0x8326f20",
+  "layout_len": 50,
+  "account": {
+   "file": "p1e/account-08237e78.json",
+   "cave": "0x08326f20",
+   "cand": 40,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY recipe (rs=json c=o2)"
+  },
+  "form": "json-ny",
+  "account_cand": 40,
+  "result": {
+   "addr": "0x08237e78",
+   "gate_len": 40,
+   "seg_equal_gate_len": false,
+   "layout_len": 50,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x0825ef5c",
+  "route": "relocated",
+  "link": "0x8327930",
+  "layout_len": 60,
+  "account": {
+   "file": "p1ab/account-0825ef5c.json",
+   "cave": "0x08327930",
+   "cand": 50,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 50,
+  "result": {
+   "addr": "0x0825ef5c",
+   "gate_len": 60,
+   "seg_equal_gate_len": true,
+   "layout_len": 60,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0826537c",
+  "route": "relocated",
+  "link": "0x830c0cc",
+  "layout_len": 16,
+  "account": {
+   "file": "p1e/account-0826537c.json",
+   "cave": "0x0830c0cc",
+   "cand": 12,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY recipe (rs=json c=o2)"
+  },
+  "form": "json-ny",
+  "account_cand": 12,
+  "result": {
+   "addr": "0x0826537c",
+   "gate_len": 12,
+   "seg_equal_gate_len": false,
+   "layout_len": 16,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x0828bc5c",
+  "route": "relocated",
+  "link": "0x8326b42",
+  "layout_len": 42,
+  "account": {
+   "file": "p1e/account-0828bc5c.json",
+   "cave": "0x08326b42",
+   "cand": 38,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY recipe (rs=json c=o2)"
+  },
+  "form": "json-ny",
+  "account_cand": 38,
+  "result": {
+   "addr": "0x0828bc5c",
+   "gate_len": 38,
+   "seg_equal_gate_len": false,
+   "layout_len": 42,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x0828d694",
+  "route": "relocated",
+  "link": "0x83271f6",
+  "layout_len": 56,
+  "account": {
+   "file": "p1e/account-0828d694.json",
+   "cave": "0x083271f6",
+   "cand": 46,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY recipe (rs=json c=o2)"
+  },
+  "form": "json-ny",
+  "account_cand": 46,
+  "result": {
+   "addr": "0x0828d694",
+   "gate_len": 46,
+   "seg_equal_gate_len": false,
+   "layout_len": 56,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x0828d860",
+  "route": "relocated",
+  "link": "0x8326d94",
+  "layout_len": 52,
+  "account": {
+   "file": "p1e/account-0828d860.json",
+   "cave": "0x08326d94",
+   "cand": 42,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY recipe (rs=json c=o2)"
+  },
+  "form": "json-ny",
+  "account_cand": 42,
+  "result": {
+   "addr": "0x0828d860",
+   "gate_len": 42,
+   "seg_equal_gate_len": false,
+   "layout_len": 52,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x0828e328",
+  "route": "relocated",
+  "link": "0x8326abe",
+  "layout_len": 50,
+  "account": {
+   "file": "p1e/account-0828e328.json",
+   "cave": "0x08326abe",
+   "cand": 48,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY recipe (rs=json c=o2)"
+  },
+  "form": "json-ny",
+  "account_cand": 48,
+  "result": {
+   "addr": "0x0828e328",
+   "gate_len": 48,
+   "seg_equal_gate_len": false,
+   "layout_len": 50,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x0828e358",
+  "route": "relocated",
+  "link": "0x830c104",
+  "layout_len": 16,
+  "account": {
+   "file": "p1e/account-0828e358.json",
+   "cave": "0x0830c104",
+   "cand": 12,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY recipe (rs=json c=o2)"
+  },
+  "form": "json-ny",
+  "account_cand": 12,
+  "result": {
+   "addr": "0x0828e358",
+   "gate_len": 12,
+   "seg_equal_gate_len": false,
+   "layout_len": 16,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x0828e4c8",
+  "route": "relocated",
+  "link": "0x8326b00",
+  "layout_len": 56,
+  "account": {
+   "file": "p1e/account-0828e4c8.json",
+   "cave": "0x08326b00",
+   "cand": 56,
+   "recipe_env": {},
+   "build_used": "standing"
+  },
+  "form": "standing",
+  "account_cand": 56,
+  "result": {
+   "addr": "0x0828e4c8",
+   "gate_len": 56,
+   "seg_equal_gate_len": true,
+   "layout_len": 56,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0828f584",
+  "route": "relocated",
+  "link": "0x8326cce",
+  "layout_len": 42,
+  "account": {
+   "file": "p1e/account-0828f584.json",
+   "cave": "0x08326cce",
+   "cand": 40,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY recipe (rs=json c=o2)"
+  },
+  "form": "json-ny",
+  "account_cand": 40,
+  "result": {
+   "addr": "0x0828f584",
+   "gate_len": 40,
+   "seg_equal_gate_len": false,
+   "layout_len": 42,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x0828f63c",
+  "route": "relocated",
+  "link": "0x8326d10",
+  "layout_len": 42,
+  "account": {
+   "file": "p1e/account-0828f63c.json",
+   "cave": "0x08326d10",
+   "cand": 40,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY recipe (rs=json c=o2)"
+  },
+  "form": "json-ny",
+  "account_cand": 40,
+  "result": {
+   "addr": "0x0828f63c",
+   "gate_len": 40,
+   "seg_equal_gate_len": false,
+   "layout_len": 42,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x0828f65c",
+  "route": "relocated",
+  "link": "0x8326d52",
+  "layout_len": 40,
+  "account": {
+   "file": "p1e/account-0828f65c.json",
+   "cave": "0x08326d52",
+   "cand": 38,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY recipe (rs=json c=o2)"
+  },
+  "form": "json-ny",
+  "account_cand": 38,
+  "result": {
+   "addr": "0x0828f65c",
+   "gate_len": 38,
+   "seg_equal_gate_len": false,
+   "layout_len": 40,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x082a1484",
+  "route": "relocated",
+  "link": "0x83265d8",
+  "layout_len": 52,
+  "account": {
+   "file": "p1ab/account-082a1484.json",
+   "cave": "0x083265d8",
+   "cand": 52,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 52,
+  "result": {
+   "addr": "0x082a1484",
+   "gate_len": 52,
+   "seg_equal_gate_len": true,
+   "layout_len": 52,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082d5528",
+  "route": "relocated",
+  "link": "0x8326a3a",
+  "layout_len": 48,
+  "account": {
+   "file": "p1e/account-082d5528.json",
+   "cave": "0x08326a3a",
+   "cand": 46,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY recipe (rs=json c=o2)"
+  },
+  "form": "json-ny",
+  "account_cand": 46,
+  "result": {
+   "addr": "0x082d5528",
+   "gate_len": 46,
+   "seg_equal_gate_len": false,
+   "layout_len": 48,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x082a13e4",
+  "route": "relocated",
+  "link": "0x8367000",
+  "layout_len": 132,
+  "account": null,
+  "status": "no_gate_account"
+ },
+ {
+  "addr": "0x0825e0ec",
+  "route": "relocated",
+  "link": "0x8369d40",
+  "layout_len": 428,
+  "account": {
+   "file": "p1j/account-0825e0ec.json",
+   "cave": "0x8369d40",
+   "cand": 428,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 428,
+  "result": {
+   "addr": "0x0825e0ec",
+   "gate_len": 428,
+   "seg_equal_gate_len": true,
+   "layout_len": 428,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082110e0",
+  "route": "relocated",
+  "link": "0x836a3cc",
+  "layout_len": 468,
+  "account": {
+   "file": "p1j/account-082110e0.json",
+   "cave": "0x836a3cc",
+   "cand": 468,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 468,
+  "result": {
+   "addr": "0x082110e0",
+   "gate_len": 468,
+   "seg_equal_gate_len": true,
+   "layout_len": 468,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cef2c",
+  "route": "relocated",
+  "link": "0x836ac20",
+  "layout_len": 376,
+  "account": {
+   "file": "p1j2/account-081cef2c.json",
+   "cave": "0x836ac20",
+   "cand": 376,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 376,
+  "result": {
+   "addr": "0x081cef2c",
+   "gate_len": 376,
+   "seg_equal_gate_len": true,
+   "layout_len": 376,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0829afd0",
+  "route": "relocated",
+  "link": "0x836ddcc",
+  "layout_len": 618,
+  "account": {
+   "file": "p1j2/account-0829afd0.json",
+   "cave": "0x836ddcc",
+   "cand": 618,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 618,
+  "result": {
+   "addr": "0x0829afd0",
+   "gate_len": 618,
+   "seg_equal_gate_len": true,
+   "layout_len": 618,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0833cfc4",
+  "route": "relocated",
+  "link": "0x836f218",
+  "layout_len": 90,
+  "account": {
+   "file": "p1j3/account-0833cfc4.json",
+   "cave": "0x836f218",
+   "cand": 90,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 90,
+  "result": {
+   "addr": "0x0833cfc4",
+   "gate_len": 90,
+   "seg_equal_gate_len": true,
+   "layout_len": 90,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081fc234",
+  "route": "relocated",
+  "link": "0x836f6cc",
+  "layout_len": 78,
+  "account": {
+   "file": "p1j3/account-081fc234.json",
+   "cave": "0x836f6cc",
+   "cand": 78,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 78,
+  "result": {
+   "addr": "0x081fc234",
+   "gate_len": 78,
+   "seg_equal_gate_len": true,
+   "layout_len": 78,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081dd85c",
+  "route": "relocated",
+  "link": "0x8370ed8",
+  "layout_len": 282,
+  "account": {
+   "file": "p1j3/account-081dd85c.json",
+   "cave": "0x8370ed8",
+   "cand": 282,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 282,
+  "result": {
+   "addr": "0x081dd85c",
+   "gate_len": 282,
+   "seg_equal_gate_len": true,
+   "layout_len": 282,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082e5cb0",
+  "route": "relocated",
+  "link": "0x8371458",
+  "layout_len": 330,
+  "account": {
+   "file": "p1j3/account-082e5cb0.json",
+   "cave": "0x8371458",
+   "cand": 330,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 330,
+  "result": {
+   "addr": "0x082e5cb0",
+   "gate_len": 330,
+   "seg_equal_gate_len": true,
+   "layout_len": 330,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082925a4",
+  "route": "relocated",
+  "link": "0x83719c0",
+  "layout_len": 432,
+  "account": {
+   "file": "p1j3/account-082925a4.json",
+   "cave": "0x83719c0",
+   "cand": 432,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 432,
+  "result": {
+   "addr": "0x082925a4",
+   "gate_len": 432,
+   "seg_equal_gate_len": true,
+   "layout_len": 432,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082dd6a0",
+  "route": "relocated",
+  "link": "0x8371b84",
+  "layout_len": 514,
+  "account": {
+   "file": "p1j3/account-082dd6a0.json",
+   "cave": "0x8371b84",
+   "cand": 514,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O3"
+   },
+   "build_used": "NY rs=o3 c=o3"
+  },
+  "form": "o3",
+  "account_cand": 514,
+  "result": {
+   "addr": "0x082dd6a0",
+   "gate_len": 514,
+   "seg_equal_gate_len": true,
+   "layout_len": 514,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0823d668",
+  "route": "relocated",
+  "link": "0x83721c8",
+  "layout_len": 128,
+  "account": {
+   "file": "p1j4/account-0823d668.json",
+   "cave": "0x83721c8",
+   "cand": 128,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O3"
+   },
+   "build_used": "NY rs=o3 c=o3"
+  },
+  "form": "o3",
+  "account_cand": 128,
+  "result": {
+   "addr": "0x0823d668",
+   "gate_len": 128,
+   "seg_equal_gate_len": true,
+   "layout_len": 128,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0825a02c",
+  "route": "relocated",
+  "link": "0x8372248",
+  "layout_len": 228,
+  "account": {
+   "file": "p1j4/account-0825a02c.json",
+   "cave": "0x8372248",
+   "cand": 228,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 228,
+  "result": {
+   "addr": "0x0825a02c",
+   "gate_len": 228,
+   "seg_equal_gate_len": true,
+   "layout_len": 228,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082afc58",
+  "route": "relocated",
+  "link": "0x8372340",
+  "layout_len": 172,
+  "account": {
+   "file": "p1j4/account-082afc58.json",
+   "cave": "0x8372340",
+   "cand": 172,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 172,
+  "result": {
+   "addr": "0x082afc58",
+   "gate_len": 172,
+   "seg_equal_gate_len": true,
+   "layout_len": 172,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cc874",
+  "route": "relocated",
+  "link": "0x83723f8",
+  "layout_len": 274,
+  "account": {
+   "file": "p1j4/account-081cc874.json",
+   "cave": "0x83723f8",
+   "cand": 274,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 274,
+  "result": {
+   "addr": "0x081cc874",
+   "gate_len": 274,
+   "seg_equal_gate_len": true,
+   "layout_len": 274,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081d4440",
+  "route": "relocated",
+  "link": "0x8372564",
+  "layout_len": 212,
+  "account": {
+   "file": "p1j4/account-081d4440.json",
+   "cave": "0x8372564",
+   "cand": 202,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch"
+   },
+   "build_used": "NY rs=json c=standing"
+  },
+  "form": "json-ny",
+  "account_cand": 202,
+  "result": {
+   "addr": "0x081d4440",
+   "gate_len": 212,
+   "seg_equal_gate_len": true,
+   "layout_len": 212,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08361334",
+  "route": "relocated",
+  "link": "0x837273c",
+  "layout_len": 194,
+  "account": {
+   "file": "p1j4/account-08361334.json",
+   "cave": "0x837273c",
+   "cand": 194,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 194,
+  "result": {
+   "addr": "0x08361334",
+   "gate_len": 194,
+   "seg_equal_gate_len": true,
+   "layout_len": 194,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08236fe4",
+  "route": "relocated",
+  "link": "0x8372800",
+  "layout_len": 362,
+  "account": {
+   "file": "p1j4/account-08236fe4.json",
+   "cave": "0x8372800",
+   "cand": 362,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O3"
+   },
+   "build_used": "NY rs=json c=o3"
+  },
+  "form": "json-ny",
+  "account_cand": 362,
+  "result": {
+   "addr": "0x08236fe4",
+   "gate_len": 362,
+   "seg_equal_gate_len": true,
+   "layout_len": 362,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0828bf00",
+  "route": "relocated",
+  "link": "0x83729f8",
+  "layout_len": 162,
+  "account": {
+   "file": "p1j4/account-0828bf00.json",
+   "cave": "0x83729f8",
+   "cand": 162,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 162,
+  "result": {
+   "addr": "0x0828bf00",
+   "gate_len": 162,
+   "seg_equal_gate_len": true,
+   "layout_len": 162,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081dc1c0",
+  "route": "relocated",
+  "link": "0x8372aa0",
+  "layout_len": 120,
+  "account": {
+   "file": "p1j4/account-081dc1c0.json",
+   "cave": "0x8372aa0",
+   "cand": 114,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch"
+   },
+   "build_used": "NY rs=json c=standing"
+  },
+  "form": "json-ny",
+  "account_cand": 114,
+  "result": {
+   "addr": "0x081dc1c0",
+   "gate_len": 120,
+   "seg_equal_gate_len": true,
+   "layout_len": 120,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08214188",
+  "route": "relocated",
+  "link": "0x8372be4",
+  "layout_len": 112,
+  "account": {
+   "file": "p1j4/account-08214188.json",
+   "cave": "0x8372be4",
+   "cand": 112,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 112,
+  "result": {
+   "addr": "0x08214188",
+   "gate_len": 112,
+   "seg_equal_gate_len": true,
+   "layout_len": 112,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081dc5ec",
+  "route": "relocated",
+  "link": "0x8372c58",
+  "layout_len": 112,
+  "account": {
+   "file": "p1j4/account-081dc5ec.json",
+   "cave": "0x8372c58",
+   "cand": 112,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 112,
+  "result": {
+   "addr": "0x081dc5ec",
+   "gate_len": 112,
+   "seg_equal_gate_len": true,
+   "layout_len": 112,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082d2da8",
+  "route": "relocated",
+  "link": "0x8372cd0",
+  "layout_len": 134,
+  "account": {
+   "file": "p1j4/account-082d2da8.json",
+   "cave": "0x8372cd0",
+   "cand": 134,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 134,
+  "result": {
+   "addr": "0x082d2da8",
+   "gate_len": 134,
+   "seg_equal_gate_len": true,
+   "layout_len": 134,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0826c8e8",
+  "route": "relocated",
+  "link": "0x8372ee8",
+  "layout_len": 166,
+  "account": {
+   "file": "p1j4/account-0826c8e8.json",
+   "cave": "0x8372ee8",
+   "cand": 168,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 168,
+  "result": {
+   "addr": "0x0826c8e8",
+   "gate_len": 166,
+   "seg_equal_gate_len": true,
+   "layout_len": 166,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082030dc",
+  "route": "relocated",
+  "link": "0x8372f9c",
+  "layout_len": 228,
+  "account": {
+   "file": "p1j4/account-082030dc.json",
+   "cave": "0x8372f9c",
+   "cand": 228,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 228,
+  "result": {
+   "addr": "0x082030dc",
+   "gate_len": 228,
+   "seg_equal_gate_len": true,
+   "layout_len": 228,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082de898",
+  "route": "relocated",
+  "link": "0x8373098",
+  "layout_len": 424,
+  "account": {
+   "file": "p1j4/account-082de898.json",
+   "cave": "0x8373098",
+   "cand": 412,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 412,
+  "result": {
+   "addr": "0x082de898",
+   "gate_len": 424,
+   "seg_equal_gate_len": true,
+   "layout_len": 424,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082075e8",
+  "route": "relocated",
+  "link": "0x8373244",
+  "layout_len": 116,
+  "account": {
+   "file": "p1j4/account-082075e8.json",
+   "cave": "0x8373244",
+   "cand": 116,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 116,
+  "result": {
+   "addr": "0x082075e8",
+   "gate_len": 116,
+   "seg_equal_gate_len": true,
+   "layout_len": 116,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082a6a94",
+  "route": "relocated",
+  "link": "0x8373388",
+  "layout_len": 92,
+  "account": {
+   "file": "p1j4/account-082a6a94.json",
+   "cave": "0x8373388",
+   "cand": 92,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 92,
+  "result": {
+   "addr": "0x082a6a94",
+   "gate_len": 92,
+   "seg_equal_gate_len": true,
+   "layout_len": 92,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0828be3c",
+  "route": "relocated",
+  "link": "0x83733ec",
+  "layout_len": 102,
+  "account": {
+   "file": "p1j4/account-0828be3c.json",
+   "cave": "0x83733ec",
+   "cand": 102,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 102,
+  "result": {
+   "addr": "0x0828be3c",
+   "gate_len": 102,
+   "seg_equal_gate_len": true,
+   "layout_len": 102,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0825319c",
+  "route": "relocated",
+  "link": "0x8373454",
+  "layout_len": 96,
+  "account": {
+   "file": "p1j4/account-0825319c.json",
+   "cave": "0x8373454",
+   "cand": 96,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 96,
+  "result": {
+   "addr": "0x0825319c",
+   "gate_len": 96,
+   "seg_equal_gate_len": true,
+   "layout_len": 96,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0828dad4",
+  "route": "relocated",
+  "link": "0x83734bc",
+  "layout_len": 144,
+  "account": {
+   "file": "p1j4/account-0828dad4.json",
+   "cave": "0x83734bc",
+   "cand": 144,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 144,
+  "result": {
+   "addr": "0x0828dad4",
+   "gate_len": 144,
+   "seg_equal_gate_len": true,
+   "layout_len": 144,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0829f4e8",
+  "route": "relocated",
+  "link": "0x83736e0",
+  "layout_len": 154,
+  "account": {
+   "file": "p1j4/account-0829f4e8.json",
+   "cave": "0x83736e0",
+   "cand": 154,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 154,
+  "result": {
+   "addr": "0x0829f4e8",
+   "gate_len": 154,
+   "seg_equal_gate_len": true,
+   "layout_len": 154,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08257594",
+  "route": "relocated",
+  "link": "0x8373780",
+  "layout_len": 82,
+  "account": {
+   "file": "p1j4/account-08257594.json",
+   "cave": "0x8373780",
+   "cand": 82,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 82,
+  "result": {
+   "addr": "0x08257594",
+   "gate_len": 82,
+   "seg_equal_gate_len": true,
+   "layout_len": 82,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081f470c",
+  "route": "relocated",
+  "link": "0x83737d8",
+  "layout_len": 84,
+  "account": {
+   "file": "p1j4/account-081f470c.json",
+   "cave": "0x83737d8",
+   "cand": 84,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 84,
+  "result": {
+   "addr": "0x081f470c",
+   "gate_len": 84,
+   "seg_equal_gate_len": true,
+   "layout_len": 84,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08254a44",
+  "route": "relocated",
+  "link": "0x8373838",
+  "layout_len": 80,
+  "account": {
+   "file": "p1j4/account-08254a44.json",
+   "cave": "0x8373838",
+   "cand": 80,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 80,
+  "result": {
+   "addr": "0x08254a44",
+   "gate_len": 80,
+   "seg_equal_gate_len": true,
+   "layout_len": 80,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082c2154",
+  "route": "relocated",
+  "link": "0x8373894",
+  "layout_len": 264,
+  "account": {
+   "file": "p1j4/account-082c2154.json",
+   "cave": "0x8373894",
+   "cand": 264,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 264,
+  "result": {
+   "addr": "0x082c2154",
+   "gate_len": 264,
+   "seg_equal_gate_len": true,
+   "layout_len": 264,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08288a30",
+  "route": "relocated",
+  "link": "0x837399c",
+  "layout_len": 412,
+  "account": {
+   "file": "p1j4/account-08288a30.json",
+   "cave": "0x837399c",
+   "cand": 412,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 412,
+  "result": {
+   "addr": "0x08288a30",
+   "gate_len": 412,
+   "seg_equal_gate_len": true,
+   "layout_len": 412,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082a5498",
+  "route": "relocated",
+  "link": "0x8373c0c",
+  "layout_len": 210,
+  "account": {
+   "file": "p1j4/account-082a5498.json",
+   "cave": "0x8373c0c",
+   "cand": 210,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 210,
+  "result": {
+   "addr": "0x082a5498",
+   "gate_len": 210,
+   "seg_equal_gate_len": true,
+   "layout_len": 210,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0820f2dc",
+  "route": "relocated",
+  "link": "0x8373d5c",
+  "layout_len": 142,
+  "account": {
+   "file": "p1j4/account-0820f2dc.json",
+   "cave": "0x8373d5c",
+   "cand": 142,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 142,
+  "result": {
+   "addr": "0x0820f2dc",
+   "gate_len": 142,
+   "seg_equal_gate_len": true,
+   "layout_len": 142,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0821480c",
+  "route": "relocated",
+  "link": "0x8373dec",
+  "layout_len": 78,
+  "account": {
+   "file": "p1j4/account-0821480c.json",
+   "cave": "0x8373dec",
+   "cand": 78,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 78,
+  "result": {
+   "addr": "0x0821480c",
+   "gate_len": 78,
+   "seg_equal_gate_len": true,
+   "layout_len": 78,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0828f28c",
+  "route": "relocated",
+  "link": "0x8373f34",
+  "layout_len": 78,
+  "account": {
+   "file": "p1j4/account-0828f28c.json",
+   "cave": "0x8373f34",
+   "cand": 78,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 78,
+  "result": {
+   "addr": "0x0828f28c",
+   "gate_len": 78,
+   "seg_equal_gate_len": true,
+   "layout_len": 78,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0828e3dc",
+  "route": "relocated",
+  "link": "0x8373f84",
+  "layout_len": 96,
+  "account": {
+   "file": "p1j4/account-0828e3dc.json",
+   "cave": "0x8373f84",
+   "cand": 96,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 96,
+  "result": {
+   "addr": "0x0828e3dc",
+   "gate_len": 96,
+   "seg_equal_gate_len": true,
+   "layout_len": 96,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0820e3c4",
+  "route": "relocated",
+  "link": "0x837411c",
+  "layout_len": 102,
+  "account": {
+   "file": "p1j4/account-0820e3c4.json",
+   "cave": "0x837411c",
+   "cand": 102,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 102,
+  "result": {
+   "addr": "0x0820e3c4",
+   "gate_len": 102,
+   "seg_equal_gate_len": true,
+   "layout_len": 102,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082155ec",
+  "route": "relocated",
+  "link": "0x8374194",
+  "layout_len": 92,
+  "account": {
+   "file": "p1j4/account-082155ec.json",
+   "cave": "0x8374194",
+   "cand": 92,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 92,
+  "result": {
+   "addr": "0x082155ec",
+   "gate_len": 92,
+   "seg_equal_gate_len": true,
+   "layout_len": 92,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081e6378",
+  "route": "relocated",
+  "link": "0x83743dc",
+  "layout_len": 152,
+  "account": {
+   "file": "p1j4/account-081e6378.json",
+   "cave": "0x83743dc",
+   "cand": 152,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 152,
+  "result": {
+   "addr": "0x081e6378",
+   "gate_len": 152,
+   "seg_equal_gate_len": true,
+   "layout_len": 152,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082edba0",
+  "route": "relocated",
+  "link": "0x8374480",
+  "layout_len": 308,
+  "account": {
+   "file": "p1j4/account-082edba0.json",
+   "cave": "0x8374480",
+   "cand": 308,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 308,
+  "result": {
+   "addr": "0x082edba0",
+   "gate_len": 308,
+   "seg_equal_gate_len": true,
+   "layout_len": 308,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08226340",
+  "route": "relocated",
+  "link": "0x83745c0",
+  "layout_len": 72,
+  "account": {
+   "file": "p1j4/account-08226340.json",
+   "cave": "0x83745c0",
+   "cand": 72,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 72,
+  "result": {
+   "addr": "0x08226340",
+   "gate_len": 72,
+   "seg_equal_gate_len": true,
+   "layout_len": 72,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08296b54",
+  "route": "relocated",
+  "link": "0x8374608",
+  "layout_len": 104,
+  "account": {
+   "file": "p1j4/account-08296b54.json",
+   "cave": "0x8374608",
+   "cand": 104,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 104,
+  "result": {
+   "addr": "0x08296b54",
+   "gate_len": 104,
+   "seg_equal_gate_len": true,
+   "layout_len": 104,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0829f638",
+  "route": "relocated",
+  "link": "0x83746dc",
+  "layout_len": 102,
+  "account": {
+   "file": "p1j4/account-0829f638.json",
+   "cave": "0x83746dc",
+   "cand": 102,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 102,
+  "result": {
+   "addr": "0x0829f638",
+   "gate_len": 102,
+   "seg_equal_gate_len": true,
+   "layout_len": 102,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0829fe1c",
+  "route": "relocated",
+  "link": "0x837474c",
+  "layout_len": 102,
+  "account": {
+   "file": "p1j5/account-0829fe1c.json",
+   "cave": "0x837474c",
+   "cand": 102,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 102,
+  "result": {
+   "addr": "0x0829fe1c",
+   "gate_len": 102,
+   "seg_equal_gate_len": true,
+   "layout_len": 102,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082e8370",
+  "route": "relocated",
+  "link": "0x8374884",
+  "layout_len": 178,
+  "account": {
+   "file": "p1j5/account-082e8370.json",
+   "cave": "0x8374884",
+   "cand": 178,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 178,
+  "result": {
+   "addr": "0x082e8370",
+   "gate_len": 178,
+   "seg_equal_gate_len": true,
+   "layout_len": 178,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0828dbe8",
+  "route": "relocated",
+  "link": "0x8374940",
+  "layout_len": 148,
+  "account": {
+   "file": "p1j5/account-0828dbe8.json",
+   "cave": "0x8374940",
+   "cand": 148,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 148,
+  "result": {
+   "addr": "0x0828dbe8",
+   "gate_len": 148,
+   "seg_equal_gate_len": true,
+   "layout_len": 148,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0828dc48",
+  "route": "relocated",
+  "link": "0x83749d4",
+  "layout_len": 148,
+  "account": {
+   "file": "p1j5/account-0828dc48.json",
+   "cave": "0x83749d4",
+   "cand": 148,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 148,
+  "result": {
+   "addr": "0x0828dc48",
+   "gate_len": 148,
+   "seg_equal_gate_len": true,
+   "layout_len": 148,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0828d6b4",
+  "route": "relocated",
+  "link": "0x8374c7c",
+  "layout_len": 132,
+  "account": {
+   "file": "p1j5/account-0828d6b4.json",
+   "cave": "0x8374c7c",
+   "cand": 132,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 132,
+  "result": {
+   "addr": "0x0828d6b4",
+   "gate_len": 132,
+   "seg_equal_gate_len": true,
+   "layout_len": 132,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08288e00",
+  "route": "relocated",
+  "link": "0x8374d00",
+  "layout_len": 80,
+  "account": {
+   "file": "p1j5/account-08288e00.json",
+   "cave": "0x8374d00",
+   "cand": 80,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 80,
+  "result": {
+   "addr": "0x08288e00",
+   "gate_len": 80,
+   "seg_equal_gate_len": true,
+   "layout_len": 80,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08245aa4",
+  "route": "relocated",
+  "link": "0x8374d50",
+  "layout_len": 128,
+  "account": {
+   "file": "p1j5/account-08245aa4.json",
+   "cave": "0x8374d50",
+   "cand": 128,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 128,
+  "result": {
+   "addr": "0x08245aa4",
+   "gate_len": 128,
+   "seg_equal_gate_len": true,
+   "layout_len": 128,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0827923c",
+  "route": "relocated",
+  "link": "0x8374ddc",
+  "layout_len": 94,
+  "account": {
+   "file": "p1j5/account-0827923c.json",
+   "cave": "0x8374ddc",
+   "cand": 94,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 94,
+  "result": {
+   "addr": "0x0827923c",
+   "gate_len": 94,
+   "seg_equal_gate_len": true,
+   "layout_len": 94,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0835b994",
+  "route": "relocated",
+  "link": "0x8374e44",
+  "layout_len": 200,
+  "account": {
+   "file": "p1j5/account-0835b994.json",
+   "cave": "0x8374e44",
+   "cand": 200,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 200,
+  "result": {
+   "addr": "0x0835b994",
+   "gate_len": 200,
+   "seg_equal_gate_len": true,
+   "layout_len": 200,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0829ed10",
+  "route": "relocated",
+  "link": "0x8374f1c",
+  "layout_len": 120,
+  "account": {
+   "file": "p1j5/account-0829ed10.json",
+   "cave": "0x8374f1c",
+   "cand": 120,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 120,
+  "result": {
+   "addr": "0x0829ed10",
+   "gate_len": 120,
+   "seg_equal_gate_len": true,
+   "layout_len": 120,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0820e544",
+  "route": "relocated",
+  "link": "0x8374f9c",
+  "layout_len": 78,
+  "account": {
+   "file": "p1j5/account-0820e544.json",
+   "cave": "0x8374f9c",
+   "cand": 78,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 78,
+  "result": {
+   "addr": "0x0820e544",
+   "gate_len": 78,
+   "seg_equal_gate_len": true,
+   "layout_len": 78,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08245a30",
+  "route": "relocated",
+  "link": "0x837504c",
+  "layout_len": 122,
+  "account": {
+   "file": "p1j5/account-08245a30.json",
+   "cave": "0x837504c",
+   "cand": 122,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 122,
+  "result": {
+   "addr": "0x08245a30",
+   "gate_len": 122,
+   "seg_equal_gate_len": true,
+   "layout_len": 122,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0828e364",
+  "route": "relocated",
+  "link": "0x83750d0",
+  "layout_len": 68,
+  "account": {
+   "file": "p1j5/account-0828e364.json",
+   "cave": "0x83750d0",
+   "cand": 68,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 68,
+  "result": {
+   "addr": "0x0828e364",
+   "gate_len": 68,
+   "seg_equal_gate_len": true,
+   "layout_len": 68,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0828e3a0",
+  "route": "relocated",
+  "link": "0x8375114",
+  "layout_len": 68,
+  "account": {
+   "file": "p1j5/account-0828e3a0.json",
+   "cave": "0x8375114",
+   "cand": 68,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 68,
+  "result": {
+   "addr": "0x0828e3a0",
+   "gate_len": 68,
+   "seg_equal_gate_len": true,
+   "layout_len": 68,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0820e358",
+  "route": "relocated",
+  "link": "0x8375158",
+  "layout_len": 128,
+  "account": {
+   "file": "p1j5/account-0820e358.json",
+   "cave": "0x8375158",
+   "cand": 128,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 128,
+  "result": {
+   "addr": "0x0820e358",
+   "gate_len": 128,
+   "seg_equal_gate_len": true,
+   "layout_len": 128,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0828e460",
+  "route": "relocated",
+  "link": "0x83751e0",
+  "layout_len": 126,
+  "account": {
+   "file": "p1j5/account-0828e460.json",
+   "cave": "0x83751e0",
+   "cand": 126,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 126,
+  "result": {
+   "addr": "0x0828e460",
+   "gate_len": 126,
+   "seg_equal_gate_len": true,
+   "layout_len": 126,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081d895c",
+  "route": "relocated",
+  "link": "0x837534c",
+  "layout_len": 356,
+  "account": {
+   "file": "p1j5/account-081d895c.json",
+   "cave": "0x837534c",
+   "cand": 356,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 356,
+  "result": {
+   "addr": "0x081d895c",
+   "gate_len": 356,
+   "seg_equal_gate_len": true,
+   "layout_len": 356,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082b8adc",
+  "route": "relocated",
+  "link": "0x837550c",
+  "layout_len": 292,
+  "account": {
+   "file": "p1j5/account-082b8adc.json",
+   "cave": "0x837550c",
+   "cand": 292,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 292,
+  "result": {
+   "addr": "0x082b8adc",
+   "gate_len": 292,
+   "seg_equal_gate_len": true,
+   "layout_len": 292,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082f7db4",
+  "route": "relocated",
+  "link": "0x837563c",
+  "layout_len": 134,
+  "account": {
+   "file": "p1j5/account-082f7db4.json",
+   "cave": "0x837563c",
+   "cand": 134,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 134,
+  "result": {
+   "addr": "0x082f7db4",
+   "gate_len": 134,
+   "seg_equal_gate_len": true,
+   "layout_len": 134,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08355554",
+  "route": "relocated",
+  "link": "0x83756c4",
+  "layout_len": 174,
+  "account": {
+   "file": "p1j5/account-08355554.json",
+   "cave": "0x83756c4",
+   "cand": 174,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 174,
+  "result": {
+   "addr": "0x08355554",
+   "gate_len": 174,
+   "seg_equal_gate_len": true,
+   "layout_len": 174,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082ce82c",
+  "route": "relocated",
+  "link": "0x8375800",
+  "layout_len": 270,
+  "account": {
+   "file": "p1j5/account-082ce82c.json",
+   "cave": "0x8375800",
+   "cand": 270,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 270,
+  "result": {
+   "addr": "0x082ce82c",
+   "gate_len": 270,
+   "seg_equal_gate_len": true,
+   "layout_len": 270,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08237ea0",
+  "route": "relocated",
+  "link": "0x8375920",
+  "layout_len": 238,
+  "account": {
+   "file": "p1j5/account-08237ea0.json",
+   "cave": "0x8375920",
+   "cand": 238,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 238,
+  "result": {
+   "addr": "0x08237ea0",
+   "gate_len": 238,
+   "seg_equal_gate_len": true,
+   "layout_len": 238,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0828f258",
+  "route": "relocated",
+  "link": "0x8375a10",
+  "layout_len": 64,
+  "account": {
+   "file": "p1j5/account-0828f258.json",
+   "cave": "0x8375a10",
+   "cand": 64,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 64,
+  "result": {
+   "addr": "0x0828f258",
+   "gate_len": 64,
+   "seg_equal_gate_len": true,
+   "layout_len": 64,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08245b18",
+  "route": "relocated",
+  "link": "0x8375a50",
+  "layout_len": 152,
+  "account": {
+   "file": "p1j5/account-08245b18.json",
+   "cave": "0x8375a50",
+   "cand": 152,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 152,
+  "result": {
+   "addr": "0x08245b18",
+   "gate_len": 152,
+   "seg_equal_gate_len": true,
+   "layout_len": 152,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x083638dc",
+  "route": "relocated",
+  "link": "0x8375af0",
+  "layout_len": 230,
+  "account": {
+   "file": "p1j5/account-083638dc.json",
+   "cave": "0x8375af0",
+   "cand": 230,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 230,
+  "result": {
+   "addr": "0x083638dc",
+   "gate_len": 230,
+   "seg_equal_gate_len": true,
+   "layout_len": 230,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082a5d48",
+  "route": "relocated",
+  "link": "0x8375bd8",
+  "layout_len": 128,
+  "account": {
+   "file": "p1j5/account-082a5d48.json",
+   "cave": "0x8375bd8",
+   "cand": 128,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 128,
+  "result": {
+   "addr": "0x082a5d48",
+   "gate_len": 128,
+   "seg_equal_gate_len": true,
+   "layout_len": 128,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082ec2de",
+  "route": "relocated",
+  "link": "0x8375c60",
+  "layout_len": 194,
+  "account": {
+   "file": "p1j5/account-082ec2de.json",
+   "cave": "0x8375c60",
+   "cand": 194,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 194,
+  "result": {
+   "addr": "0x082ec2de",
+   "gate_len": 194,
+   "seg_equal_gate_len": true,
+   "layout_len": 194,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08233944",
+  "route": "relocated",
+  "link": "0x8375d24",
+  "layout_len": 150,
+  "account": {
+   "file": "p1j5/account-08233944.json",
+   "cave": "0x8375d24",
+   "cand": 150,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 150,
+  "result": {
+   "addr": "0x08233944",
+   "gate_len": 150,
+   "seg_equal_gate_len": true,
+   "layout_len": 150,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08363000",
+  "route": "relocated",
+  "link": "0x8375dc4",
+  "layout_len": 248,
+  "account": {
+   "file": "p1j5/account-08363000.json",
+   "cave": "0x8375dc4",
+   "cand": 248,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 248,
+  "result": {
+   "addr": "0x08363000",
+   "gate_len": 248,
+   "seg_equal_gate_len": true,
+   "layout_len": 248,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08212e28",
+  "route": "relocated",
+  "link": "0x8375ec8",
+  "layout_len": 68,
+  "account": {
+   "file": "p1j5/account-08212e28.json",
+   "cave": "0x8375ec8",
+   "cand": 68,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 68,
+  "result": {
+   "addr": "0x08212e28",
+   "gate_len": 68,
+   "seg_equal_gate_len": true,
+   "layout_len": 68,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081e9ff8",
+  "route": "relocated",
+  "link": "0x8375fb0",
+  "layout_len": 98,
+  "account": {
+   "file": "p1j5/account-081e9ff8.json",
+   "cave": "0x8375fb0",
+   "cand": 98,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch"
+   },
+   "build_used": "NY rs=json c=standing"
+  },
+  "form": "json-ny",
+  "account_cand": 98,
+  "result": {
+   "addr": "0x081e9ff8",
+   "gate_len": 98,
+   "seg_equal_gate_len": true,
+   "layout_len": 98,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082edcaa",
+  "route": "relocated",
+  "link": "0x8376018",
+  "layout_len": 138,
+  "account": {
+   "file": "p1j5/account-082edcaa.json",
+   "cave": "0x8376018",
+   "cand": 138,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 138,
+  "result": {
+   "addr": "0x082edcaa",
+   "gate_len": 138,
+   "seg_equal_gate_len": true,
+   "layout_len": 138,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082c7ce8",
+  "route": "relocated",
+  "link": "0x8376190",
+  "layout_len": 282,
+  "account": {
+   "file": "p1j5/account-082c7ce8.json",
+   "cave": "0x8376190",
+   "cand": 282,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 282,
+  "result": {
+   "addr": "0x082c7ce8",
+   "gate_len": 282,
+   "seg_equal_gate_len": true,
+   "layout_len": 282,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082e5e74",
+  "route": "relocated",
+  "link": "0x8376320",
+  "layout_len": 128,
+  "account": {
+   "file": "p1j5/account-082e5e74.json",
+   "cave": "0x8376320",
+   "cand": 128,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 128,
+  "result": {
+   "addr": "0x082e5e74",
+   "gate_len": 128,
+   "seg_equal_gate_len": true,
+   "layout_len": 128,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08288ee0",
+  "route": "relocated",
+  "link": "0x83763a8",
+  "layout_len": 64,
+  "account": {
+   "file": "p1j5/account-08288ee0.json",
+   "cave": "0x83763a8",
+   "cand": 64,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 64,
+  "result": {
+   "addr": "0x08288ee0",
+   "gate_len": 64,
+   "seg_equal_gate_len": true,
+   "layout_len": 64,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08283940",
+  "route": "relocated",
+  "link": "0x83763e8",
+  "layout_len": 178,
+  "account": {
+   "file": "p1j5/account-08283940.json",
+   "cave": "0x83763e8",
+   "cand": 178,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 178,
+  "result": {
+   "addr": "0x08283940",
+   "gate_len": 178,
+   "seg_equal_gate_len": true,
+   "layout_len": 178,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082c84b0",
+  "route": "relocated",
+  "link": "0x83765f0",
+  "layout_len": 102,
+  "account": {
+   "file": "p1j5/account-082c84b0.json",
+   "cave": "0x83765f0",
+   "cand": 102,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 102,
+  "result": {
+   "addr": "0x082c84b0",
+   "gate_len": 102,
+   "seg_equal_gate_len": true,
+   "layout_len": 102,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082b109c",
+  "route": "relocated",
+  "link": "0x8376658",
+  "layout_len": 108,
+  "account": {
+   "file": "p1j5/account-082b109c.json",
+   "cave": "0x8376658",
+   "cand": 108,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 108,
+  "result": {
+   "addr": "0x082b109c",
+   "gate_len": 108,
+   "seg_equal_gate_len": true,
+   "layout_len": 108,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082a026c",
+  "route": "relocated",
+  "link": "0x83766c4",
+  "layout_len": 134,
+  "account": {
+   "file": "p1j5/account-082a026c.json",
+   "cave": "0x83766c4",
+   "cand": 134,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 134,
+  "result": {
+   "addr": "0x082a026c",
+   "gate_len": 134,
+   "seg_equal_gate_len": true,
+   "layout_len": 134,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0836382c",
+  "route": "relocated",
+  "link": "0x8376878",
+  "layout_len": 184,
+  "account": {
+   "file": "p1j5/account-0836382c.json",
+   "cave": "0x8376878",
+   "cand": 184,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 184,
+  "result": {
+   "addr": "0x0836382c",
+   "gate_len": 184,
+   "seg_equal_gate_len": true,
+   "layout_len": 184,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081f9894",
+  "route": "relocated",
+  "link": "0x8376934",
+  "layout_len": 104,
+  "account": {
+   "file": "p1j5/account-081f9894.json",
+   "cave": "0x8376934",
+   "cand": 104,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 104,
+  "result": {
+   "addr": "0x081f9894",
+   "gate_len": 104,
+   "seg_equal_gate_len": true,
+   "layout_len": 104,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0828b590",
+  "route": "relocated",
+  "link": "0x8376a7c",
+  "layout_len": 146,
+  "account": {
+   "file": "p1j5/account-0828b590.json",
+   "cave": "0x8376a7c",
+   "cand": 146,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 146,
+  "result": {
+   "addr": "0x0828b590",
+   "gate_len": 146,
+   "seg_equal_gate_len": true,
+   "layout_len": 146,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08288f1c",
+  "route": "relocated",
+  "link": "0x8376b10",
+  "layout_len": 92,
+  "account": {
+   "file": "p1j5/account-08288f1c.json",
+   "cave": "0x8376b10",
+   "cand": 92,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 92,
+  "result": {
+   "addr": "0x08288f1c",
+   "gate_len": 92,
+   "seg_equal_gate_len": true,
+   "layout_len": 92,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08362708",
+  "route": "relocated",
+  "link": "0x8376b6c",
+  "layout_len": 120,
+  "account": {
+   "file": "p1j6/account-08362708.json",
+   "cave": "0x8376b6c",
+   "cand": 120,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 120,
+  "result": {
+   "addr": "0x08362708",
+   "gate_len": 120,
+   "seg_equal_gate_len": true,
+   "layout_len": 120,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0833cab0",
+  "route": "relocated",
+  "link": "0x8376bf0",
+  "layout_len": 122,
+  "account": {
+   "file": "p1j6/account-0833cab0.json",
+   "cave": "0x8376bf0",
+   "cand": 122,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 122,
+  "result": {
+   "addr": "0x0833cab0",
+   "gate_len": 122,
+   "seg_equal_gate_len": true,
+   "layout_len": 122,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0829cc48",
+  "route": "relocated",
+  "link": "0x8376c6c",
+  "layout_len": 114,
+  "account": {
+   "file": "p1j6/account-0829cc48.json",
+   "cave": "0x8376c6c",
+   "cand": 114,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 114,
+  "result": {
+   "addr": "0x0829cc48",
+   "gate_len": 114,
+   "seg_equal_gate_len": true,
+   "layout_len": 114,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08225fa0",
+  "route": "relocated",
+  "link": "0x8376ce8",
+  "layout_len": 112,
+  "account": {
+   "file": "p1j6/account-08225fa0.json",
+   "cave": "0x8376ce8",
+   "cand": 112,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 112,
+  "result": {
+   "addr": "0x08225fa0",
+   "gate_len": 112,
+   "seg_equal_gate_len": true,
+   "layout_len": 112,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082a9d28",
+  "route": "relocated",
+  "link": "0x8376d58",
+  "layout_len": 92,
+  "account": {
+   "file": "p1j6/account-082a9d28.json",
+   "cave": "0x8376d58",
+   "cand": 92,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 92,
+  "result": {
+   "addr": "0x082a9d28",
+   "gate_len": 92,
+   "seg_equal_gate_len": true,
+   "layout_len": 92,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082b30e2",
+  "route": "relocated",
+  "link": "0x8376dbc",
+  "layout_len": 96,
+  "account": {
+   "file": "p1j6/account-082b30e2.json",
+   "cave": "0x8376dbc",
+   "cand": 96,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 96,
+  "result": {
+   "addr": "0x082b30e2",
+   "gate_len": 96,
+   "seg_equal_gate_len": true,
+   "layout_len": 96,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081fcf2c",
+  "route": "relocated",
+  "link": "0x8376e1c",
+  "layout_len": 162,
+  "account": {
+   "file": "p1j6/account-081fcf2c.json",
+   "cave": "0x8376e1c",
+   "cand": 162,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 162,
+  "result": {
+   "addr": "0x081fcf2c",
+   "gate_len": 162,
+   "seg_equal_gate_len": true,
+   "layout_len": 162,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0829cbf8",
+  "route": "relocated",
+  "link": "0x8376edc",
+  "layout_len": 112,
+  "account": {
+   "file": "p1j6/account-0829cbf8.json",
+   "cave": "0x8376edc",
+   "cand": 112,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 112,
+  "result": {
+   "addr": "0x0829cbf8",
+   "gate_len": 112,
+   "seg_equal_gate_len": true,
+   "layout_len": 112,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0821abdc",
+  "route": "relocated",
+  "link": "0x8376f54",
+  "layout_len": 100,
+  "account": {
+   "file": "p1j6/account-0821abdc.json",
+   "cave": "0x8376f54",
+   "cand": 100,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 100,
+  "result": {
+   "addr": "0x0821abdc",
+   "gate_len": 100,
+   "seg_equal_gate_len": true,
+   "layout_len": 100,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081dbc1c",
+  "route": "relocated",
+  "link": "0x8376fbc",
+  "layout_len": 90,
+  "account": {
+   "file": "p1j6/account-081dbc1c.json",
+   "cave": "0x8376fbc",
+   "cand": 90,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch"
+   },
+   "build_used": "NY rs=json c=standing"
+  },
+  "form": "json-ny",
+  "account_cand": 90,
+  "result": {
+   "addr": "0x081dbc1c",
+   "gate_len": 90,
+   "seg_equal_gate_len": true,
+   "layout_len": 90,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0836258c",
+  "route": "relocated",
+  "link": "0x8377018",
+  "layout_len": 90,
+  "account": {
+   "file": "p1j6/account-0836258c.json",
+   "cave": "0x8377018",
+   "cand": 90,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 90,
+  "result": {
+   "addr": "0x0836258c",
+   "gate_len": 90,
+   "seg_equal_gate_len": true,
+   "layout_len": 90,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082a6a00",
+  "route": "relocated",
+  "link": "0x83771d0",
+  "layout_len": 80,
+  "account": {
+   "file": "p1j6/account-082a6a00.json",
+   "cave": "0x83771d0",
+   "cand": 80,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 80,
+  "result": {
+   "addr": "0x082a6a00",
+   "gate_len": 80,
+   "seg_equal_gate_len": true,
+   "layout_len": 80,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08264bd4",
+  "route": "relocated",
+  "link": "0x8377228",
+  "layout_len": 92,
+  "account": {
+   "file": "p1j6/account-08264bd4.json",
+   "cave": "0x8377228",
+   "cand": 92,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 92,
+  "result": {
+   "addr": "0x08264bd4",
+   "gate_len": 92,
+   "seg_equal_gate_len": true,
+   "layout_len": 92,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081dab64",
+  "route": "relocated",
+  "link": "0x8377288",
+  "layout_len": 82,
+  "account": {
+   "file": "p1j6/account-081dab64.json",
+   "cave": "0x8377288",
+   "cand": 82,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 82,
+  "result": {
+   "addr": "0x081dab64",
+   "gate_len": 82,
+   "seg_equal_gate_len": true,
+   "layout_len": 82,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082a5ab0",
+  "route": "relocated",
+  "link": "0x8377404",
+  "layout_len": 84,
+  "account": {
+   "file": "p1j6/account-082a5ab0.json",
+   "cave": "0x8377404",
+   "cand": 84,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 84,
+  "result": {
+   "addr": "0x082a5ab0",
+   "gate_len": 84,
+   "seg_equal_gate_len": true,
+   "layout_len": 84,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08355214",
+  "route": "relocated",
+  "link": "0x8377460",
+  "layout_len": 162,
+  "account": {
+   "file": "p1j6/account-08355214.json",
+   "cave": "0x8377460",
+   "cand": 162,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 162,
+  "result": {
+   "addr": "0x08355214",
+   "gate_len": 162,
+   "seg_equal_gate_len": true,
+   "layout_len": 162,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082cf578",
+  "route": "relocated",
+  "link": "0x8377508",
+  "layout_len": 80,
+  "account": {
+   "file": "p1j6/account-082cf578.json",
+   "cave": "0x8377508",
+   "cand": 80,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 80,
+  "result": {
+   "addr": "0x082cf578",
+   "gate_len": 80,
+   "seg_equal_gate_len": true,
+   "layout_len": 80,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0835c4fc",
+  "route": "relocated",
+  "link": "0x8377560",
+  "layout_len": 82,
+  "account": {
+   "file": "p1j6/account-0835c4fc.json",
+   "cave": "0x8377560",
+   "cand": 82,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 82,
+  "result": {
+   "addr": "0x0835c4fc",
+   "gate_len": 82,
+   "seg_equal_gate_len": true,
+   "layout_len": 82,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082d890c",
+  "route": "relocated",
+  "link": "0x83775bc",
+  "layout_len": 106,
+  "account": {
+   "file": "p1j6/account-082d890c.json",
+   "cave": "0x83775bc",
+   "cand": 106,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 106,
+  "result": {
+   "addr": "0x082d890c",
+   "gate_len": 106,
+   "seg_equal_gate_len": true,
+   "layout_len": 106,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082a8278",
+  "route": "relocated",
+  "link": "0x8377634",
+  "layout_len": 78,
+  "account": {
+   "file": "p1j6/account-082a8278.json",
+   "cave": "0x8377634",
+   "cand": 78,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 78,
+  "result": {
+   "addr": "0x082a8278",
+   "gate_len": 78,
+   "seg_equal_gate_len": true,
+   "layout_len": 78,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0821c3a8",
+  "route": "relocated",
+  "link": "0x837768c",
+  "layout_len": 94,
+  "account": {
+   "file": "p1j6/account-0821c3a8.json",
+   "cave": "0x837768c",
+   "cand": 94,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 94,
+  "result": {
+   "addr": "0x0821c3a8",
+   "gate_len": 94,
+   "seg_equal_gate_len": true,
+   "layout_len": 94,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0828f208",
+  "route": "relocated",
+  "link": "0x83776f4",
+  "layout_len": 90,
+  "account": {
+   "file": "p1j6/account-0828f208.json",
+   "cave": "0x83776f4",
+   "cand": 90,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 90,
+  "result": {
+   "addr": "0x0828f208",
+   "gate_len": 90,
+   "seg_equal_gate_len": true,
+   "layout_len": 90,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082dc472",
+  "route": "relocated",
+  "link": "0x83777a0",
+  "layout_len": 126,
+  "account": {
+   "file": "p1j6/account-082dc472.json",
+   "cave": "0x83777a0",
+   "cand": 126,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 126,
+  "result": {
+   "addr": "0x082dc472",
+   "gate_len": 126,
+   "seg_equal_gate_len": true,
+   "layout_len": 126,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082350c4",
+  "route": "relocated",
+  "link": "0x8377828",
+  "layout_len": 70,
+  "account": {
+   "file": "p1j6/account-082350c4.json",
+   "cave": "0x8377828",
+   "cand": 70,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 70,
+  "result": {
+   "addr": "0x082350c4",
+   "gate_len": 70,
+   "seg_equal_gate_len": true,
+   "layout_len": 70,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cffcc",
+  "route": "relocated",
+  "link": "0x8377870",
+  "layout_len": 74,
+  "account": {
+   "file": "p1j6/account-081cffcc.json",
+   "cave": "0x8377870",
+   "cand": 74,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 74,
+  "result": {
+   "addr": "0x081cffcc",
+   "gate_len": 74,
+   "seg_equal_gate_len": true,
+   "layout_len": 74,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082d2250",
+  "route": "relocated",
+  "link": "0x83778bc",
+  "layout_len": 144,
+  "account": {
+   "file": "p1j6/account-082d2250.json",
+   "cave": "0x83778bc",
+   "cand": 144,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 144,
+  "result": {
+   "addr": "0x082d2250",
+   "gate_len": 144,
+   "seg_equal_gate_len": true,
+   "layout_len": 144,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082a6ea4",
+  "route": "relocated",
+  "link": "0x8377954",
+  "layout_len": 84,
+  "account": {
+   "file": "p1j6/account-082a6ea4.json",
+   "cave": "0x8377954",
+   "cand": 84,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 84,
+  "result": {
+   "addr": "0x082a6ea4",
+   "gate_len": 84,
+   "seg_equal_gate_len": true,
+   "layout_len": 84,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081f061c",
+  "route": "relocated",
+  "link": "0x83779b0",
+  "layout_len": 88,
+  "account": {
+   "file": "p1j6/account-081f061c.json",
+   "cave": "0x83779b0",
+   "cand": 88,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 88,
+  "result": {
+   "addr": "0x081f061c",
+   "gate_len": 88,
+   "seg_equal_gate_len": true,
+   "layout_len": 88,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081f46e4",
+  "route": "relocated",
+  "link": "0x8377a0c",
+  "layout_len": 78,
+  "account": {
+   "file": "p1j6/account-081f46e4.json",
+   "cave": "0x8377a0c",
+   "cand": 78,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 78,
+  "result": {
+   "addr": "0x081f46e4",
+   "gate_len": 78,
+   "seg_equal_gate_len": true,
+   "layout_len": 78,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082a2698",
+  "route": "relocated",
+  "link": "0x8377a68",
+  "layout_len": 114,
+  "account": {
+   "file": "p1j6/account-082a2698.json",
+   "cave": "0x8377a68",
+   "cand": 114,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 114,
+  "result": {
+   "addr": "0x082a2698",
+   "gate_len": 114,
+   "seg_equal_gate_len": true,
+   "layout_len": 114,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08346e0c",
+  "route": "relocated",
+  "link": "0x8377ae4",
+  "layout_len": 122,
+  "account": {
+   "file": "p1j6/account-08346e0c.json",
+   "cave": "0x8377ae4",
+   "cand": 122,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 122,
+  "result": {
+   "addr": "0x08346e0c",
+   "gate_len": 122,
+   "seg_equal_gate_len": true,
+   "layout_len": 122,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082d52e8",
+  "route": "relocated",
+  "link": "0x8377b60",
+  "layout_len": 76,
+  "account": {
+   "file": "p1j6/account-082d52e8.json",
+   "cave": "0x8377b60",
+   "cand": 76,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 76,
+  "result": {
+   "addr": "0x082d52e8",
+   "gate_len": 76,
+   "seg_equal_gate_len": true,
+   "layout_len": 76,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cc9d4",
+  "route": "relocated",
+  "link": "0x8377bb0",
+  "layout_len": 150,
+  "account": {
+   "file": "p1j6/account-081cc9d4.json",
+   "cave": "0x8377bb0",
+   "cand": 150,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 150,
+  "result": {
+   "addr": "0x081cc9d4",
+   "gate_len": 150,
+   "seg_equal_gate_len": true,
+   "layout_len": 150,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082a0fe0",
+  "route": "relocated",
+  "link": "0x8377c48",
+  "layout_len": 106,
+  "account": {
+   "file": "p1j6/account-082a0fe0.json",
+   "cave": "0x8377c48",
+   "cand": 106,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 106,
+  "result": {
+   "addr": "0x082a0fe0",
+   "gate_len": 106,
+   "seg_equal_gate_len": true,
+   "layout_len": 106,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082e28c4",
+  "route": "relocated",
+  "link": "0x8377cbc",
+  "layout_len": 82,
+  "account": {
+   "file": "p1j6/account-082e28c4.json",
+   "cave": "0x8377cbc",
+   "cand": 82,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 82,
+  "result": {
+   "addr": "0x082e28c4",
+   "gate_len": 82,
+   "seg_equal_gate_len": true,
+   "layout_len": 82,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081e95cc",
+  "route": "relocated",
+  "link": "0x8377db4",
+  "layout_len": 146,
+  "account": {
+   "file": "p1j6/account-081e95cc.json",
+   "cave": "0x8377db4",
+   "cand": 146,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 146,
+  "result": {
+   "addr": "0x081e95cc",
+   "gate_len": 146,
+   "seg_equal_gate_len": true,
+   "layout_len": 146,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081d00fc",
+  "route": "relocated",
+  "link": "0x8377e54",
+  "layout_len": 66,
+  "account": {
+   "file": "p1j6/account-081d00fc.json",
+   "cave": "0x8377e54",
+   "cand": 66,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 66,
+  "result": {
+   "addr": "0x081d00fc",
+   "gate_len": 66,
+   "seg_equal_gate_len": true,
+   "layout_len": 66,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0835f558",
+  "route": "relocated",
+  "link": "0x8377e98",
+  "layout_len": 156,
+  "account": {
+   "file": "p1j6/account-0835f558.json",
+   "cave": "0x8377e98",
+   "cand": 156,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 156,
+  "result": {
+   "addr": "0x0835f558",
+   "gate_len": 156,
+   "seg_equal_gate_len": true,
+   "layout_len": 156,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0828e2a0",
+  "route": "relocated",
+  "link": "0x8377f38",
+  "layout_len": 68,
+  "account": {
+   "file": "p1j6/account-0828e2a0.json",
+   "cave": "0x8377f38",
+   "cand": 68,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 68,
+  "result": {
+   "addr": "0x0828e2a0",
+   "gate_len": 68,
+   "seg_equal_gate_len": true,
+   "layout_len": 68,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082476bc",
+  "route": "relocated",
+  "link": "0x8377f7c",
+  "layout_len": 186,
+  "account": {
+   "file": "p1j6/account-082476bc.json",
+   "cave": "0x8377f7c",
+   "cand": 186,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 186,
+  "result": {
+   "addr": "0x082476bc",
+   "gate_len": 186,
+   "seg_equal_gate_len": true,
+   "layout_len": 186,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08365380",
+  "route": "relocated",
+  "link": "0x8378170",
+  "layout_len": 86,
+  "account": {
+   "file": "p1j6/account-08365380.json",
+   "cave": "0x8378170",
+   "cand": 86,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 86,
+  "result": {
+   "addr": "0x08365380",
+   "gate_len": 86,
+   "seg_equal_gate_len": true,
+   "layout_len": 86,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08359d14",
+  "route": "relocated",
+  "link": "0x83781d4",
+  "layout_len": 58,
+  "account": {
+   "file": "p1j6/account-08359d14.json",
+   "cave": "0x83781d4",
+   "cand": 58,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 58,
+  "result": {
+   "addr": "0x08359d14",
+   "gate_len": 58,
+   "seg_equal_gate_len": true,
+   "layout_len": 58,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082b0c40",
+  "route": "relocated",
+  "link": "0x8378218",
+  "layout_len": 214,
+  "account": {
+   "file": "p1j6/account-082b0c40.json",
+   "cave": "0x8378218",
+   "cand": 214,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 214,
+  "result": {
+   "addr": "0x082b0c40",
+   "gate_len": 214,
+   "seg_equal_gate_len": true,
+   "layout_len": 214,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082ba988",
+  "route": "relocated",
+  "link": "0x8378360",
+  "layout_len": 84,
+  "account": {
+   "file": "p1j6/account-082ba988.json",
+   "cave": "0x8378360",
+   "cand": 84,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 84,
+  "result": {
+   "addr": "0x082ba988",
+   "gate_len": 84,
+   "seg_equal_gate_len": true,
+   "layout_len": 84,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08358b58",
+  "route": "relocated",
+  "link": "0x8378428",
+  "layout_len": 54,
+  "account": {
+   "file": "p1j6/account-08358b58.json",
+   "cave": "0x8378428",
+   "cand": 54,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 54,
+  "result": {
+   "addr": "0x08358b58",
+   "gate_len": 54,
+   "seg_equal_gate_len": true,
+   "layout_len": 54,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08256e44",
+  "route": "relocated",
+  "link": "0x8378514",
+  "layout_len": 68,
+  "account": {
+   "file": "p1j6/account-08256e44.json",
+   "cave": "0x8378514",
+   "cand": 68,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 68,
+  "result": {
+   "addr": "0x08256e44",
+   "gate_len": 68,
+   "seg_equal_gate_len": true,
+   "layout_len": 68,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082a0c48",
+  "route": "relocated",
+  "link": "0x8378558",
+  "layout_len": 62,
+  "account": {
+   "file": "p1j6/account-082a0c48.json",
+   "cave": "0x8378558",
+   "cand": 62,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 62,
+  "result": {
+   "addr": "0x082a0c48",
+   "gate_len": 62,
+   "seg_equal_gate_len": true,
+   "layout_len": 62,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cc254",
+  "route": "relocated",
+  "link": "0x83785dc",
+  "layout_len": 90,
+  "account": {
+   "file": "p1j6/account-081cc254.json",
+   "cave": "0x83785dc",
+   "cand": 90,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 90,
+  "result": {
+   "addr": "0x081cc254",
+   "gate_len": 90,
+   "seg_equal_gate_len": true,
+   "layout_len": 90,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082b2024",
+  "route": "relocated",
+  "link": "0x8378638",
+  "layout_len": 120,
+  "account": {
+   "file": "p1j7/account-082b2024.json",
+   "cave": "0x8378638",
+   "cand": 120,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 120,
+  "result": {
+   "addr": "0x082b2024",
+   "gate_len": 120,
+   "seg_equal_gate_len": true,
+   "layout_len": 120,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081ec070",
+  "route": "relocated",
+  "link": "0x83786b4",
+  "layout_len": 92,
+  "account": {
+   "file": "p1j7/account-081ec070.json",
+   "cave": "0x83786b4",
+   "cand": 90,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 90,
+  "result": {
+   "addr": "0x081ec070",
+   "gate_len": 92,
+   "seg_equal_gate_len": true,
+   "layout_len": 92,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08239dc0",
+  "route": "relocated",
+  "link": "0x8378714",
+  "layout_len": 76,
+  "account": {
+   "file": "p1j7/account-08239dc0.json",
+   "cave": "0x8378714",
+   "cand": 76,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 76,
+  "result": {
+   "addr": "0x08239dc0",
+   "gate_len": 76,
+   "seg_equal_gate_len": true,
+   "layout_len": 76,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082864c4",
+  "route": "relocated",
+  "link": "0x83787a8",
+  "layout_len": 66,
+  "account": {
+   "file": "p1j7/account-082864c4.json",
+   "cave": "0x83787a8",
+   "cand": 66,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 66,
+  "result": {
+   "addr": "0x082864c4",
+   "gate_len": 66,
+   "seg_equal_gate_len": true,
+   "layout_len": 66,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0835ea44",
+  "route": "relocated",
+  "link": "0x83787ec",
+  "layout_len": 98,
+  "account": {
+   "file": "p1j7/account-0835ea44.json",
+   "cave": "0x83787ec",
+   "cand": 98,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 98,
+  "result": {
+   "addr": "0x0835ea44",
+   "gate_len": 98,
+   "seg_equal_gate_len": true,
+   "layout_len": 98,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cc5f4",
+  "route": "relocated",
+  "link": "0x83789c4",
+  "layout_len": 110,
+  "account": {
+   "file": "p1j7/account-081cc5f4.json",
+   "cave": "0x83789c4",
+   "cand": 110,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 110,
+  "result": {
+   "addr": "0x081cc5f4",
+   "gate_len": 110,
+   "seg_equal_gate_len": true,
+   "layout_len": 110,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082e6840",
+  "route": "relocated",
+  "link": "0x8378a34",
+  "layout_len": 76,
+  "account": {
+   "file": "p1j7/account-082e6840.json",
+   "cave": "0x8378a34",
+   "cand": 76,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 76,
+  "result": {
+   "addr": "0x082e6840",
+   "gate_len": 76,
+   "seg_equal_gate_len": true,
+   "layout_len": 76,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082afe70",
+  "route": "relocated",
+  "link": "0x8378a84",
+  "layout_len": 130,
+  "account": {
+   "file": "p1j7/account-082afe70.json",
+   "cave": "0x8378a84",
+   "cand": 130,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 130,
+  "result": {
+   "addr": "0x082afe70",
+   "gate_len": 130,
+   "seg_equal_gate_len": true,
+   "layout_len": 130,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0822f010",
+  "route": "relocated",
+  "link": "0x8378b74",
+  "layout_len": 184,
+  "account": {
+   "file": "p3incb/account-0822f010.json",
+   "cave": "0x8378b74",
+   "cand": 194,
+   "recipe_env": {
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=recipe-rejected c=o2"
+  },
+  "form": "standing",
+  "account_cand": 194,
+  "result": {
+   "addr": "0x0822f010",
+   "gate_len": 194,
+   "seg_equal_gate_len": false,
+   "layout_len": 184,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x082f3108",
+  "route": "relocated",
+  "link": "0x8378c38",
+  "layout_len": 394,
+  "account": {
+   "file": "p3incb/account-082f3108.json",
+   "cave": "0x8378c38",
+   "cand": 394,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 394,
+  "result": {
+   "addr": "0x082f3108",
+   "gate_len": 394,
+   "seg_equal_gate_len": true,
+   "layout_len": 394,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081dbf6c",
+  "route": "relocated",
+  "link": "0x8378dc4",
+  "layout_len": 150,
+  "account": {
+   "file": "p3incb/account-081dbf6c.json",
+   "cave": "0x8378dc4",
+   "cand": 150,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 150,
+  "result": {
+   "addr": "0x081dbf6c",
+   "gate_len": 150,
+   "seg_equal_gate_len": true,
+   "layout_len": 150,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081f4838",
+  "route": "relocated",
+  "link": "0x8378eac",
+  "layout_len": 84,
+  "account": {
+   "file": "p3incb/account-081f4838.json",
+   "cave": "0x8378eac",
+   "cand": 84,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch"
+   },
+   "build_used": "NY rs=json c=recipe-noop"
+  },
+  "form": "json-ny",
+  "account_cand": 84,
+  "result": {
+   "addr": "0x081f4838",
+   "gate_len": 84,
+   "seg_equal_gate_len": true,
+   "layout_len": 84,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082b99c8",
+  "route": "relocated",
+  "link": "0x8378fb4",
+  "layout_len": 202,
+  "account": {
+   "file": "p3incb/account-082b99c8.json",
+   "cave": "0x8378fb4",
+   "cand": 202,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 202,
+  "result": {
+   "addr": "0x082b99c8",
+   "gate_len": 202,
+   "seg_equal_gate_len": true,
+   "layout_len": 202,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08267e78",
+  "route": "relocated",
+  "link": "0x83790e0",
+  "layout_len": 72,
+  "account": {
+   "file": "p3incb/account-08267e78.json",
+   "cave": "0x83790e0",
+   "cand": 72,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 72,
+  "result": {
+   "addr": "0x08267e78",
+   "gate_len": 72,
+   "seg_equal_gate_len": true,
+   "layout_len": 72,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0829d42c",
+  "route": "relocated",
+  "link": "0x8379128",
+  "layout_len": 128,
+  "account": {
+   "file": "p3incb/account-0829d42c.json",
+   "cave": "0x8379128",
+   "cand": 128,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 128,
+  "result": {
+   "addr": "0x0829d42c",
+   "gate_len": 128,
+   "seg_equal_gate_len": true,
+   "layout_len": 128,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081f41bc",
+  "route": "relocated",
+  "link": "0x83791a8",
+  "layout_len": 92,
+  "account": {
+   "file": "p3incb/account-081f41bc.json",
+   "cave": "0x83791a8",
+   "cand": 92,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 92,
+  "result": {
+   "addr": "0x081f41bc",
+   "gate_len": 92,
+   "seg_equal_gate_len": true,
+   "layout_len": 92,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082c0948",
+  "route": "relocated",
+  "link": "0x8379298",
+  "layout_len": 212,
+  "account": {
+   "file": "p3incb/account-082c0948.json",
+   "cave": "0x8379298",
+   "cand": 216,
+   "recipe_env": {
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=recipe-rejected c=o2"
+  },
+  "form": "standing",
+  "account_cand": 216,
+  "result": {
+   "addr": "0x082c0948",
+   "gate_len": 216,
+   "seg_equal_gate_len": false,
+   "layout_len": 212,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x082cacec",
+  "route": "relocated",
+  "link": "0x8379370",
+  "layout_len": 102,
+  "account": {
+   "file": "p3incb/account-082cacec.json",
+   "cave": "0x8379370",
+   "cand": 92,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 92,
+  "result": {
+   "addr": "0x082cacec",
+   "gate_len": 102,
+   "seg_equal_gate_len": true,
+   "layout_len": 102,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08357fac",
+  "route": "relocated",
+  "link": "0x837953c",
+  "layout_len": 138,
+  "account": {
+   "file": "p3incb/account-08357fac.json",
+   "cave": "0x837953c",
+   "cand": 138,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 138,
+  "result": {
+   "addr": "0x08357fac",
+   "gate_len": 138,
+   "seg_equal_gate_len": true,
+   "layout_len": 138,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08308ad0",
+  "route": "relocated",
+  "link": "0x83795c8",
+  "layout_len": 118,
+  "account": {
+   "file": "p3incb/account-08308ad0.json",
+   "cave": "0x83795c8",
+   "cand": 118,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 118,
+  "result": {
+   "addr": "0x08308ad0",
+   "gate_len": 118,
+   "seg_equal_gate_len": true,
+   "layout_len": 118,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082b08f8",
+  "route": "relocated",
+  "link": "0x8379698",
+  "layout_len": 72,
+  "account": {
+   "file": "p3incb/account-082b08f8.json",
+   "cave": "0x8379698",
+   "cand": 72,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 72,
+  "result": {
+   "addr": "0x082b08f8",
+   "gate_len": 72,
+   "seg_equal_gate_len": true,
+   "layout_len": 72,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082bb9d0",
+  "route": "relocated",
+  "link": "0x83796e0",
+  "layout_len": 106,
+  "account": {
+   "file": "p3incb/account-082bb9d0.json",
+   "cave": "0x83796e0",
+   "cand": 106,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 106,
+  "result": {
+   "addr": "0x082bb9d0",
+   "gate_len": 106,
+   "seg_equal_gate_len": true,
+   "layout_len": 106,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0820fc80",
+  "route": "relocated",
+  "link": "0x8379898",
+  "layout_len": 92,
+  "account": {
+   "file": "p3incb/account-0820fc80.json",
+   "cave": "0x8379898",
+   "cand": 84,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 84,
+  "result": {
+   "addr": "0x0820fc80",
+   "gate_len": 92,
+   "seg_equal_gate_len": true,
+   "layout_len": 92,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082704d0",
+  "route": "relocated",
+  "link": "0x8379bdc",
+  "layout_len": 378,
+  "account": {
+   "file": "p3b2/account-082704d0.json",
+   "cave": "0x8379bdc",
+   "cand": 378,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 378,
+  "result": {
+   "addr": "0x082704d0",
+   "gate_len": 378,
+   "seg_equal_gate_len": true,
+   "layout_len": 378,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081faf6c",
+  "route": "relocated",
+  "link": "0x8379d58",
+  "layout_len": 370,
+  "account": {
+   "file": "p3b2/account-081faf6c.json",
+   "cave": "0x8379d58",
+   "cand": 370,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 370,
+  "result": {
+   "addr": "0x081faf6c",
+   "gate_len": 370,
+   "seg_equal_gate_len": true,
+   "layout_len": 370,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cd7ec",
+  "route": "relocated",
+  "link": "0x8379ecc",
+  "layout_len": 304,
+  "account": {
+   "file": "p3b2/account-081cd7ec.json",
+   "cave": "0x8379ecc",
+   "cand": 304,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 304,
+  "result": {
+   "addr": "0x081cd7ec",
+   "gate_len": 304,
+   "seg_equal_gate_len": true,
+   "layout_len": 304,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081ce434",
+  "route": "relocated",
+  "link": "0x8379ffc",
+  "layout_len": 310,
+  "account": {
+   "file": "p3b2/account-081ce434.json",
+   "cave": "0x8379ffc",
+   "cand": 310,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 310,
+  "result": {
+   "addr": "0x081ce434",
+   "gate_len": 310,
+   "seg_equal_gate_len": true,
+   "layout_len": 310,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081ce4e4",
+  "route": "relocated",
+  "link": "0x837a134",
+  "layout_len": 310,
+  "account": {
+   "file": "p3b2/account-081ce4e4.json",
+   "cave": "0x837a134",
+   "cand": 310,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 310,
+  "result": {
+   "addr": "0x081ce4e4",
+   "gate_len": 310,
+   "seg_equal_gate_len": true,
+   "layout_len": 310,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081ce5cc",
+  "route": "relocated",
+  "link": "0x837a26c",
+  "layout_len": 318,
+  "account": {
+   "file": "p3b2/account-081ce5cc.json",
+   "cave": "0x837a26c",
+   "cand": 318,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 318,
+  "result": {
+   "addr": "0x081ce5cc",
+   "gate_len": 318,
+   "seg_equal_gate_len": true,
+   "layout_len": 318,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cd36a",
+  "route": "relocated",
+  "link": "0x837a3ac",
+  "layout_len": 306,
+  "account": {
+   "file": "p3b2/account-081cd36a.json",
+   "cave": "0x837a3ac",
+   "cand": 306,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 306,
+  "result": {
+   "addr": "0x081cd36a",
+   "gate_len": 306,
+   "seg_equal_gate_len": true,
+   "layout_len": 306,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081ca9e8",
+  "route": "relocated",
+  "link": "0x837a4e0",
+  "layout_len": 308,
+  "account": {
+   "file": "p3b2/account-081ca9e8.json",
+   "cave": "0x837a4e0",
+   "cand": 308,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 308,
+  "result": {
+   "addr": "0x081ca9e8",
+   "gate_len": 308,
+   "seg_equal_gate_len": true,
+   "layout_len": 308,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081ca9fc",
+  "route": "relocated",
+  "link": "0x837a614",
+  "layout_len": 308,
+  "account": {
+   "file": "p3b2/account-081ca9fc.json",
+   "cave": "0x837a614",
+   "cand": 308,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 308,
+  "result": {
+   "addr": "0x081ca9fc",
+   "gate_len": 308,
+   "seg_equal_gate_len": true,
+   "layout_len": 308,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cd35c",
+  "route": "relocated",
+  "link": "0x837a748",
+  "layout_len": 316,
+  "account": {
+   "file": "p3b2/account-081cd35c.json",
+   "cave": "0x837a748",
+   "cand": 316,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 316,
+  "result": {
+   "addr": "0x081cd35c",
+   "gate_len": 316,
+   "seg_equal_gate_len": true,
+   "layout_len": 316,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cd370",
+  "route": "relocated",
+  "link": "0x837a884",
+  "layout_len": 318,
+  "account": {
+   "file": "p3b2/account-081cd370.json",
+   "cave": "0x837a884",
+   "cand": 318,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 318,
+  "result": {
+   "addr": "0x081cd370",
+   "gate_len": 318,
+   "seg_equal_gate_len": true,
+   "layout_len": 318,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081ce3d0",
+  "route": "relocated",
+  "link": "0x837a9c4",
+  "layout_len": 302,
+  "account": {
+   "file": "p3b2/account-081ce3d0.json",
+   "cave": "0x837a9c4",
+   "cand": 302,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 302,
+  "result": {
+   "addr": "0x081ce3d0",
+   "gate_len": 302,
+   "seg_equal_gate_len": true,
+   "layout_len": 302,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081ce4f4",
+  "route": "relocated",
+  "link": "0x837ac34",
+  "layout_len": 314,
+  "account": {
+   "file": "p3b2/account-081ce4f4.json",
+   "cave": "0x837ac34",
+   "cand": 314,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 314,
+  "result": {
+   "addr": "0x081ce4f4",
+   "gate_len": 314,
+   "seg_equal_gate_len": true,
+   "layout_len": 314,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081ce5e4",
+  "route": "relocated",
+  "link": "0x837ad70",
+  "layout_len": 306,
+  "account": {
+   "file": "p3b2/account-081ce5e4.json",
+   "cave": "0x837ad70",
+   "cand": 306,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 306,
+  "result": {
+   "addr": "0x081ce5e4",
+   "gate_len": 306,
+   "seg_equal_gate_len": true,
+   "layout_len": 306,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081f7560",
+  "route": "relocated",
+  "link": "0x837aea4",
+  "layout_len": 376,
+  "account": {
+   "file": "p3b2/account-081f7560.json",
+   "cave": "0x837aea4",
+   "cand": 376,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 376,
+  "result": {
+   "addr": "0x081f7560",
+   "gate_len": 376,
+   "seg_equal_gate_len": true,
+   "layout_len": 376,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cb500",
+  "route": "relocated",
+  "link": "0x837b01c",
+  "layout_len": 326,
+  "account": {
+   "file": "p3b2/account-081cb500.json",
+   "cave": "0x837b01c",
+   "cand": 326,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=o3 c=o2"
+  },
+  "form": "o3",
+  "account_cand": 326,
+  "result": {
+   "addr": "0x081cb500",
+   "gate_len": 326,
+   "seg_equal_gate_len": true,
+   "layout_len": 326,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0823d220",
+  "route": "relocated",
+  "link": "0x837b164",
+  "layout_len": 92,
+  "account": {
+   "file": "p3b2/account-0823d220.json",
+   "cave": "0x837b164",
+   "cand": 92,
+   "recipe_env": {
+    "NY_RS_OPT": "3",
+    "NY_C_OPT": "-O3"
+   },
+   "build_used": "NY rs=o3 c=o3"
+  },
+  "form": "o3",
+  "account_cand": 92,
+  "result": {
+   "addr": "0x0823d220",
+   "gate_len": 92,
+   "seg_equal_gate_len": true,
+   "layout_len": 92,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cc7f0",
+  "route": "relocated",
+  "link": "0x837b1c0",
+  "layout_len": 38,
+  "account": {
+   "file": "p3b2/account-081cc7f0.json",
+   "cave": "0x837b1c0",
+   "cand": 38,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 38,
+  "result": {
+   "addr": "0x081cc7f0",
+   "gate_len": 38,
+   "seg_equal_gate_len": true,
+   "layout_len": 38,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0828d720",
+  "route": "relocated",
+  "link": "0x837b1e8",
+  "layout_len": 10,
+  "account": {
+   "file": "p3b2/account-0828d720.json",
+   "cave": "0x837b1e8",
+   "cand": 10,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 10,
+  "result": {
+   "addr": "0x0828d720",
+   "gate_len": 10,
+   "seg_equal_gate_len": true,
+   "layout_len": 10,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08228f34",
+  "route": "relocated",
+  "link": "0x837b1f4",
+  "layout_len": 26,
+  "account": {
+   "file": "p3b2/account-08228f34.json",
+   "cave": "0x837b1f4",
+   "cand": 26,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 26,
+  "result": {
+   "addr": "0x08228f34",
+   "gate_len": 26,
+   "seg_equal_gate_len": true,
+   "layout_len": 26,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cd37e",
+  "route": "relocated",
+  "link": "0x837b210",
+  "layout_len": 26,
+  "account": {
+   "file": "p3b2/account-081cd37e.json",
+   "cave": "0x837b210",
+   "cand": 28,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 28,
+  "result": {
+   "addr": "0x081cd37e",
+   "gate_len": 28,
+   "seg_equal_gate_len": false,
+   "layout_len": 26,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x081d053c",
+  "route": "relocated",
+  "link": "0x837b22c",
+  "layout_len": 60,
+  "account": {
+   "file": "p3b2/account-081d053c.json",
+   "cave": "0x837b22c",
+   "cand": 60,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 60,
+  "result": {
+   "addr": "0x081d053c",
+   "gate_len": 60,
+   "seg_equal_gate_len": true,
+   "layout_len": 60,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08228f20",
+  "route": "relocated",
+  "link": "0x837b268",
+  "layout_len": 20,
+  "account": {
+   "file": "p3b2/account-08228f20.json",
+   "cave": "0x837b268",
+   "cand": 20,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 20,
+  "result": {
+   "addr": "0x08228f20",
+   "gate_len": 20,
+   "seg_equal_gate_len": true,
+   "layout_len": 20,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0822a578",
+  "route": "relocated",
+  "link": "0x837b27c",
+  "layout_len": 12,
+  "account": {
+   "file": "p3b2/account-0822a578.json",
+   "cave": "0x837b27c",
+   "cand": 12,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 12,
+  "result": {
+   "addr": "0x0822a578",
+   "gate_len": 12,
+   "seg_equal_gate_len": true,
+   "layout_len": 12,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08265370",
+  "route": "relocated",
+  "link": "0x837b288",
+  "layout_len": 12,
+  "account": {
+   "file": "p3b2/account-08265370.json",
+   "cave": "0x837b288",
+   "cand": 12,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 12,
+  "result": {
+   "addr": "0x08265370",
+   "gate_len": 12,
+   "seg_equal_gate_len": true,
+   "layout_len": 12,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082de130",
+  "route": "relocated",
+  "link": "0x837b294",
+  "layout_len": 62,
+  "account": {
+   "file": "p3b2/account-082de130.json",
+   "cave": "0x837b294",
+   "cand": 62,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 62,
+  "result": {
+   "addr": "0x082de130",
+   "gate_len": 62,
+   "seg_equal_gate_len": true,
+   "layout_len": 62,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cc1d4",
+  "route": "relocated",
+  "link": "0x837b2d4",
+  "layout_len": 18,
+  "account": {
+   "file": "p3b2/account-081cc1d4.json",
+   "cave": "0x837b2d4",
+   "cand": 18,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch"
+   },
+   "build_used": "NY rs=json c=standing"
+  },
+  "form": "json-ny",
+  "account_cand": 18,
+  "result": {
+   "addr": "0x081cc1d4",
+   "gate_len": 18,
+   "seg_equal_gate_len": true,
+   "layout_len": 18,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cc1e6",
+  "route": "relocated",
+  "link": "0x837b2e8",
+  "layout_len": 26,
+  "account": {
+   "file": "p3b2/account-081cc1e6.json",
+   "cave": "0x837b2e8",
+   "cand": 26,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 26,
+  "result": {
+   "addr": "0x081cc1e6",
+   "gate_len": 26,
+   "seg_equal_gate_len": true,
+   "layout_len": 26,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cc200",
+  "route": "relocated",
+  "link": "0x837b304",
+  "layout_len": 26,
+  "account": {
+   "file": "p3b2/account-081cc200.json",
+   "cave": "0x837b304",
+   "cand": 26,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 26,
+  "result": {
+   "addr": "0x081cc200",
+   "gate_len": 26,
+   "seg_equal_gate_len": true,
+   "layout_len": 26,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cc354",
+  "route": "relocated",
+  "link": "0x837b320",
+  "layout_len": 4,
+  "account": {
+   "file": "p3b2/account-081cc354.json",
+   "cave": "0x837b320",
+   "cand": 4,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch"
+   },
+   "build_used": "NY rs=json c=standing"
+  },
+  "form": "json-ny",
+  "account_cand": 4,
+  "result": {
+   "addr": "0x081cc354",
+   "gate_len": 4,
+   "seg_equal_gate_len": true,
+   "layout_len": 4,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cb170",
+  "route": "relocated",
+  "link": "0x837b324",
+  "layout_len": 18,
+  "account": {
+   "file": "p3b2/account-081cb170.json",
+   "cave": "0x837b324",
+   "cand": 18,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch"
+   },
+   "build_used": "NY rs=json c=standing"
+  },
+  "form": "json-ny",
+  "account_cand": 18,
+  "result": {
+   "addr": "0x081cb170",
+   "gate_len": 18,
+   "seg_equal_gate_len": true,
+   "layout_len": 18,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081d0134",
+  "route": "relocated",
+  "link": "0x837b338",
+  "layout_len": 46,
+  "account": {
+   "file": "p3b2/account-081d0134.json",
+   "cave": "0x837b338",
+   "cand": 46,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 46,
+  "result": {
+   "addr": "0x081d0134",
+   "gate_len": 46,
+   "seg_equal_gate_len": true,
+   "layout_len": 46,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081d7460",
+  "route": "relocated",
+  "link": "0x837b368",
+  "layout_len": 68,
+  "account": {
+   "file": "p3b2/account-081d7460.json",
+   "cave": "0x837b368",
+   "cand": 68,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 68,
+  "result": {
+   "addr": "0x081d7460",
+   "gate_len": 68,
+   "seg_equal_gate_len": true,
+   "layout_len": 68,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0828f154",
+  "route": "relocated",
+  "link": "0x837b3ac",
+  "layout_len": 26,
+  "account": {
+   "file": "p3b2/account-0828f154.json",
+   "cave": "0x837b3ac",
+   "cand": 26,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 26,
+  "result": {
+   "addr": "0x0828f154",
+   "gate_len": 26,
+   "seg_equal_gate_len": true,
+   "layout_len": 26,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081ccce0",
+  "route": "relocated",
+  "link": "0x837b3c8",
+  "layout_len": 30,
+  "account": {
+   "file": "p3b2/account-081ccce0.json",
+   "cave": "0x837b3c8",
+   "cand": 30,
+   "recipe_env": {
+    "RUSTC_BOOTSTRAP": "1",
+    "NY_RS_TARGET_DIR": "/home/hatch/workspace/airreps/ny-json-scratch",
+    "NY_C_OPT": "-O2"
+   },
+   "build_used": "NY rs=json c=o2"
+  },
+  "form": "json-ny",
+  "account_cand": 30,
+  "result": {
+   "addr": "0x081ccce0",
+   "gate_len": 30,
+   "seg_equal_gate_len": true,
+   "layout_len": 30,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cb184",
+  "route": "in-span",
+  "link": "0x081cb184",
+  "layout_len": 24,
+  "form": "standing",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x081cb184",
+   "gate_len": 24,
+   "seg_equal_gate_len": true,
+   "layout_len": 24,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cb26c",
+  "route": "in-span",
+  "link": "0x081cb26c",
+  "layout_len": 536,
+  "form": "o3",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x081cb26c",
+   "gate_len": 536,
+   "seg_equal_gate_len": true,
+   "layout_len": 536,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cc090",
+  "route": "in-span",
+  "link": "0x081cc090",
+  "layout_len": 18,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x081cc090",
+   "gate_len": 18,
+   "seg_equal_gate_len": true,
+   "layout_len": 18,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cc23c",
+  "route": "in-span",
+  "link": "0x081cc23c",
+  "layout_len": 20,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x081cc23c",
+   "gate_len": 20,
+   "seg_equal_gate_len": true,
+   "layout_len": 20,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cc358",
+  "route": "in-span",
+  "link": "0x081cc358",
+  "layout_len": 44,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x081cc358",
+   "gate_len": 44,
+   "seg_equal_gate_len": true,
+   "layout_len": 44,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cc494",
+  "route": "in-span",
+  "link": "0x081cc494",
+  "layout_len": 38,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x081cc494",
+   "gate_len": 38,
+   "seg_equal_gate_len": true,
+   "layout_len": 38,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cc568",
+  "route": "in-span",
+  "link": "0x081cc568",
+  "layout_len": 104,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x081cc568",
+   "gate_len": 104,
+   "seg_equal_gate_len": true,
+   "layout_len": 104,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081ccc48",
+  "route": "in-span",
+  "link": "0x081ccc48",
+  "layout_len": 46,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x081ccc48",
+   "gate_len": 46,
+   "seg_equal_gate_len": true,
+   "layout_len": 46,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cd3d0",
+  "route": "in-span",
+  "link": "0x081cd3d0",
+  "layout_len": 14,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x081cd3d0",
+   "gate_len": 14,
+   "seg_equal_gate_len": true,
+   "layout_len": 14,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081ce3d8",
+  "route": "in-span",
+  "link": "0x081ce3d8",
+  "layout_len": 86,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x081ce3d8",
+   "gate_len": 86,
+   "seg_equal_gate_len": true,
+   "layout_len": 86,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cee8c",
+  "route": "in-span",
+  "link": "0x081cee8c",
+  "layout_len": 28,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x081cee8c",
+   "gate_len": 28,
+   "seg_equal_gate_len": true,
+   "layout_len": 28,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081cf78c",
+  "route": "in-span",
+  "link": "0x081cf78c",
+  "layout_len": 80,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x081cf78c",
+   "gate_len": 80,
+   "seg_equal_gate_len": true,
+   "layout_len": 80,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081d1738",
+  "route": "in-span",
+  "link": "0x081d1738",
+  "layout_len": 2,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x081d1738",
+   "gate_len": 2,
+   "seg_equal_gate_len": true,
+   "layout_len": 2,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081d7228",
+  "route": "in-span",
+  "link": "0x081d7228",
+  "layout_len": 40,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x081d7228",
+   "gate_len": 40,
+   "seg_equal_gate_len": true,
+   "layout_len": 40,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081d7508",
+  "route": "in-span",
+  "link": "0x081d7508",
+  "layout_len": 42,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x081d7508",
+   "gate_len": 42,
+   "seg_equal_gate_len": true,
+   "layout_len": 42,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081e05d8",
+  "route": "in-span",
+  "link": "0x081e05d8",
+  "layout_len": 652,
+  "form": "o3",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x081e05d8",
+   "gate_len": 652,
+   "seg_equal_gate_len": true,
+   "layout_len": 652,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081e3044",
+  "route": "in-span",
+  "link": "0x081e3044",
+  "layout_len": 68,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x081e3044",
+   "gate_len": 68,
+   "seg_equal_gate_len": true,
+   "layout_len": 68,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081e31bc",
+  "route": "in-span",
+  "link": "0x081e31bc",
+  "layout_len": 28,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x081e31bc",
+   "gate_len": 28,
+   "seg_equal_gate_len": true,
+   "layout_len": 28,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081ed070",
+  "route": "in-span",
+  "link": "0x081ed070",
+  "layout_len": 34,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x081ed070",
+   "gate_len": 34,
+   "seg_equal_gate_len": true,
+   "layout_len": 34,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081f2210",
+  "route": "in-span",
+  "link": "0x081f2210",
+  "layout_len": 72,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x081f2210",
+   "gate_len": 72,
+   "seg_equal_gate_len": true,
+   "layout_len": 72,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081f2e9c",
+  "route": "in-span",
+  "link": "0x081f2e9c",
+  "layout_len": 82,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x081f2e9c",
+   "gate_len": 82,
+   "seg_equal_gate_len": true,
+   "layout_len": 82,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081f7074",
+  "route": "in-span",
+  "link": "0x081f7074",
+  "layout_len": 58,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x081f7074",
+   "gate_len": 58,
+   "seg_equal_gate_len": true,
+   "layout_len": 58,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x081f8a20",
+  "route": "in-span",
+  "link": "0x081f8a20",
+  "layout_len": 50,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x081f8a20",
+   "gate_len": 50,
+   "seg_equal_gate_len": true,
+   "layout_len": 50,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08206cd0",
+  "route": "in-span",
+  "link": "0x08206cd0",
+  "layout_len": 76,
+  "form": "standing",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x08206cd0",
+   "gate_len": 76,
+   "seg_equal_gate_len": true,
+   "layout_len": 76,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082097c8",
+  "route": "in-span",
+  "link": "0x082097c8",
+  "layout_len": 62,
+  "form": "standing",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082097c8",
+   "gate_len": 62,
+   "seg_equal_gate_len": true,
+   "layout_len": 62,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082111b0",
+  "route": "in-span",
+  "link": "0x082111b0",
+  "layout_len": 46,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082111b0",
+   "gate_len": 46,
+   "seg_equal_gate_len": true,
+   "layout_len": 46,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08217578",
+  "route": "in-span",
+  "link": "0x08217578",
+  "layout_len": 70,
+  "form": "standing",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x08217578",
+   "gate_len": 70,
+   "seg_equal_gate_len": true,
+   "layout_len": 70,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08218c38",
+  "route": "in-span",
+  "link": "0x08218c38",
+  "layout_len": 100,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x08218c38",
+   "gate_len": 100,
+   "seg_equal_gate_len": true,
+   "layout_len": 100,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08219bf4",
+  "route": "in-span",
+  "link": "0x08219bf4",
+  "layout_len": 68,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x08219bf4",
+   "gate_len": 68,
+   "seg_equal_gate_len": true,
+   "layout_len": 68,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08220c20",
+  "route": "in-span",
+  "link": "0x08220c20",
+  "layout_len": 56,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x08220c20",
+   "gate_len": 56,
+   "seg_equal_gate_len": true,
+   "layout_len": 56,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08233574",
+  "route": "in-span",
+  "link": "0x08233574",
+  "layout_len": 54,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x08233574",
+   "gate_len": 54,
+   "seg_equal_gate_len": true,
+   "layout_len": 54,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082383c8",
+  "route": "in-span",
+  "link": "0x082383c8",
+  "layout_len": 56,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082383c8",
+   "gate_len": 56,
+   "seg_equal_gate_len": true,
+   "layout_len": 56,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08239030",
+  "route": "in-span",
+  "link": "0x08239030",
+  "layout_len": 106,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x08239030",
+   "gate_len": 106,
+   "seg_equal_gate_len": true,
+   "layout_len": 106,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0823abf4",
+  "route": "in-span",
+  "link": "0x0823abf4",
+  "layout_len": 62,
+  "form": "standing",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x0823abf4",
+   "gate_len": 62,
+   "seg_equal_gate_len": true,
+   "layout_len": 62,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08240a0c",
+  "route": "in-span",
+  "link": "0x08240a0c",
+  "layout_len": 66,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x08240a0c",
+   "gate_len": 66,
+   "seg_equal_gate_len": true,
+   "layout_len": 66,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08245604",
+  "route": "in-span",
+  "link": "0x08245604",
+  "layout_len": 48,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x08245604",
+   "gate_len": 48,
+   "seg_equal_gate_len": true,
+   "layout_len": 48,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08248088",
+  "route": "in-span",
+  "link": "0x08248088",
+  "layout_len": 80,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x08248088",
+   "gate_len": 80,
+   "seg_equal_gate_len": true,
+   "layout_len": 80,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0824b16c",
+  "route": "in-span",
+  "link": "0x0824b16c",
+  "layout_len": 412,
+  "form": "o3",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x0824b16c",
+   "gate_len": 412,
+   "seg_equal_gate_len": true,
+   "layout_len": 412,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082511b4",
+  "route": "in-span",
+  "link": "0x082511b4",
+  "layout_len": 204,
+  "form": "o3",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082511b4",
+   "gate_len": 204,
+   "seg_equal_gate_len": true,
+   "layout_len": 204,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08251f08",
+  "route": "in-span",
+  "link": "0x08251f08",
+  "layout_len": 94,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x08251f08",
+   "gate_len": 94,
+   "seg_equal_gate_len": true,
+   "layout_len": 94,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082551bc",
+  "route": "in-span",
+  "link": "0x082551bc",
+  "layout_len": 50,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082551bc",
+   "gate_len": 50,
+   "seg_equal_gate_len": true,
+   "layout_len": 50,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082596a4",
+  "route": "in-span",
+  "link": "0x082596a4",
+  "layout_len": 84,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082596a4",
+   "gate_len": 84,
+   "seg_equal_gate_len": true,
+   "layout_len": 84,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0825dc38",
+  "route": "in-span",
+  "link": "0x0825dc38",
+  "layout_len": 42,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x0825dc38",
+   "gate_len": 42,
+   "seg_equal_gate_len": true,
+   "layout_len": 42,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08262a68",
+  "route": "in-span",
+  "link": "0x08262a68",
+  "layout_len": 58,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x08262a68",
+   "gate_len": 58,
+   "seg_equal_gate_len": true,
+   "layout_len": 58,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0826369c",
+  "route": "in-span",
+  "link": "0x0826369c",
+  "layout_len": 66,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x0826369c",
+   "gate_len": 66,
+   "seg_equal_gate_len": true,
+   "layout_len": 66,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0826378c",
+  "route": "in-span",
+  "link": "0x0826378c",
+  "layout_len": 120,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x0826378c",
+   "gate_len": 120,
+   "seg_equal_gate_len": true,
+   "layout_len": 120,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08270490",
+  "route": "in-span",
+  "link": "0x08270490",
+  "layout_len": 60,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x08270490",
+   "gate_len": 60,
+   "seg_equal_gate_len": true,
+   "layout_len": 60,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0827902c",
+  "route": "in-span",
+  "link": "0x0827902c",
+  "layout_len": 170,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x0827902c",
+   "gate_len": 170,
+   "seg_equal_gate_len": true,
+   "layout_len": 170,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0827de70",
+  "route": "in-span",
+  "link": "0x0827de70",
+  "layout_len": 190,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x0827de70",
+   "gate_len": 190,
+   "seg_equal_gate_len": true,
+   "layout_len": 190,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082821ec",
+  "route": "in-span",
+  "link": "0x082821ec",
+  "layout_len": 90,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082821ec",
+   "gate_len": 90,
+   "seg_equal_gate_len": true,
+   "layout_len": 90,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0828662c",
+  "route": "in-span",
+  "link": "0x0828662c",
+  "layout_len": 48,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x0828662c",
+   "gate_len": 48,
+   "seg_equal_gate_len": true,
+   "layout_len": 48,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0828b2fc",
+  "route": "in-span",
+  "link": "0x0828b2fc",
+  "layout_len": 4,
+  "form": "standing",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x0828b2fc",
+   "gate_len": 14,
+   "seg_equal_gate_len": false,
+   "layout_len": 4,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x0828bc80",
+  "route": "in-span",
+  "link": "0x0828bc80",
+  "layout_len": null,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x0828bc80",
+   "gate_len": 74,
+   "seg_equal_gate_len": false,
+   "layout_len": null,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x0828ca60",
+  "route": "in-span",
+  "link": "0x0828ca60",
+  "layout_len": 4,
+  "form": "standing",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x0828ca60",
+   "gate_len": 14,
+   "seg_equal_gate_len": false,
+   "layout_len": 4,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x0828d724",
+  "route": "in-span",
+  "link": "0x0828d724",
+  "layout_len": 88,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x0828d724",
+   "gate_len": 88,
+   "seg_equal_gate_len": true,
+   "layout_len": 88,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0828d7dc",
+  "route": "in-span",
+  "link": "0x0828d7dc",
+  "layout_len": 36,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x0828d7dc",
+   "gate_len": 36,
+   "seg_equal_gate_len": true,
+   "layout_len": 36,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0828d8c8",
+  "route": "in-span",
+  "link": "0x0828d8c8",
+  "layout_len": 184,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x0828d8c8",
+   "gate_len": 184,
+   "seg_equal_gate_len": true,
+   "layout_len": 184,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0828e2e8",
+  "route": "in-span",
+  "link": "0x0828e2e8",
+  "layout_len": 54,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x0828e2e8",
+   "gate_len": 54,
+   "seg_equal_gate_len": true,
+   "layout_len": 54,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0828e4fc",
+  "route": "in-span",
+  "link": "0x0828e4fc",
+  "layout_len": 244,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x0828e4fc",
+   "gate_len": 244,
+   "seg_equal_gate_len": true,
+   "layout_len": 244,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0828f16c",
+  "route": "in-span",
+  "link": "0x0828f16c",
+  "layout_len": 12,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x0828f16c",
+   "gate_len": 12,
+   "seg_equal_gate_len": true,
+   "layout_len": 12,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0828f2d0",
+  "route": "in-span",
+  "link": "0x0828f2d0",
+  "layout_len": 56,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x0828f2d0",
+   "gate_len": 56,
+   "seg_equal_gate_len": true,
+   "layout_len": 56,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0828f5a4",
+  "route": "in-span",
+  "link": "0x0828f5a4",
+  "layout_len": 18,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x0828f5a4",
+   "gate_len": 18,
+   "seg_equal_gate_len": true,
+   "layout_len": 18,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08294d14",
+  "route": "in-span",
+  "link": "0x08294d14",
+  "layout_len": 4,
+  "form": "standing",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x08294d14",
+   "gate_len": 14,
+   "seg_equal_gate_len": false,
+   "layout_len": 4,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x08294ecc",
+  "route": "in-span",
+  "link": "0x08294ecc",
+  "layout_len": null,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x08294ecc",
+   "gate_len": 56,
+   "seg_equal_gate_len": false,
+   "layout_len": null,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x08295d64",
+  "route": "in-span",
+  "link": "0x08295d64",
+  "layout_len": 198,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x08295d64",
+   "gate_len": 198,
+   "seg_equal_gate_len": true,
+   "layout_len": 198,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082a32d0",
+  "route": "in-span",
+  "link": "0x082a32d0",
+  "layout_len": 76,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082a32d0",
+   "gate_len": 76,
+   "seg_equal_gate_len": true,
+   "layout_len": 76,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082abea4",
+  "route": "in-span",
+  "link": "0x082abea4",
+  "layout_len": 34,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082abea4",
+   "gate_len": 34,
+   "seg_equal_gate_len": true,
+   "layout_len": 34,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082abf16",
+  "route": "in-span",
+  "link": "0x082abf16",
+  "layout_len": 54,
+  "form": "standing",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082abf16",
+   "gate_len": 66,
+   "seg_equal_gate_len": false,
+   "layout_len": 54,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x082abfe4",
+  "route": "in-span",
+  "link": "0x082abfe4",
+  "layout_len": 36,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082abfe4",
+   "gate_len": 36,
+   "seg_equal_gate_len": true,
+   "layout_len": 36,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082ade88",
+  "route": "in-span",
+  "link": "0x082ade88",
+  "layout_len": 102,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082ade88",
+   "gate_len": 102,
+   "seg_equal_gate_len": true,
+   "layout_len": 102,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082adf1c",
+  "route": "in-span",
+  "link": "0x082adf1c",
+  "layout_len": 144,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082adf1c",
+   "gate_len": 144,
+   "seg_equal_gate_len": true,
+   "layout_len": 144,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082b17f0",
+  "route": "in-span",
+  "link": "0x082b17f0",
+  "layout_len": 44,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082b17f0",
+   "gate_len": 44,
+   "seg_equal_gate_len": true,
+   "layout_len": 44,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082b2c50",
+  "route": "in-span",
+  "link": "0x082b2c50",
+  "layout_len": 112,
+  "form": "standing",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082b2c50",
+   "gate_len": 112,
+   "seg_equal_gate_len": true,
+   "layout_len": 112,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082b5b2c",
+  "route": "in-span",
+  "link": "0x082b5b2c",
+  "layout_len": 56,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082b5b2c",
+   "gate_len": 56,
+   "seg_equal_gate_len": true,
+   "layout_len": 56,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082b5eee",
+  "route": "in-span",
+  "link": "0x082b5eee",
+  "layout_len": 60,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082b5eee",
+   "gate_len": 60,
+   "seg_equal_gate_len": true,
+   "layout_len": 60,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082b8a94",
+  "route": "in-span",
+  "link": "0x082b8a94",
+  "layout_len": 68,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082b8a94",
+   "gate_len": 68,
+   "seg_equal_gate_len": true,
+   "layout_len": 68,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082b8f64",
+  "route": "in-span",
+  "link": "0x082b8f64",
+  "layout_len": 70,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082b8f64",
+   "gate_len": 70,
+   "seg_equal_gate_len": true,
+   "layout_len": 70,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082bba18",
+  "route": "in-span",
+  "link": "0x082bba18",
+  "layout_len": 42,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082bba18",
+   "gate_len": 42,
+   "seg_equal_gate_len": true,
+   "layout_len": 42,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082bef30",
+  "route": "in-span",
+  "link": "0x082bef30",
+  "layout_len": 146,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082bef30",
+   "gate_len": 146,
+   "seg_equal_gate_len": true,
+   "layout_len": 146,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082c2ca4",
+  "route": "in-span",
+  "link": "0x082c2ca4",
+  "layout_len": 120,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082c2ca4",
+   "gate_len": 120,
+   "seg_equal_gate_len": true,
+   "layout_len": 120,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082c5d40",
+  "route": "in-span",
+  "link": "0x082c5d40",
+  "layout_len": 160,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082c5d40",
+   "gate_len": 160,
+   "seg_equal_gate_len": true,
+   "layout_len": 160,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082d17e0",
+  "route": "in-span",
+  "link": "0x082d17e0",
+  "layout_len": 124,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082d17e0",
+   "gate_len": 124,
+   "seg_equal_gate_len": true,
+   "layout_len": 124,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082d4914",
+  "route": "in-span",
+  "link": "0x082d4914",
+  "layout_len": 116,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082d4914",
+   "gate_len": 116,
+   "seg_equal_gate_len": true,
+   "layout_len": 116,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082d4994",
+  "route": "in-span",
+  "link": "0x082d4994",
+  "layout_len": 90,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082d4994",
+   "gate_len": 90,
+   "seg_equal_gate_len": true,
+   "layout_len": 90,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082d4d18",
+  "route": "in-span",
+  "link": "0x082d4d18",
+  "layout_len": 38,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082d4d18",
+   "gate_len": 38,
+   "seg_equal_gate_len": true,
+   "layout_len": 38,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082d5760",
+  "route": "in-span",
+  "link": "0x082d5760",
+  "layout_len": 78,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082d5760",
+   "gate_len": 78,
+   "seg_equal_gate_len": true,
+   "layout_len": 78,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082d591c",
+  "route": "in-span",
+  "link": "0x082d591c",
+  "layout_len": 68,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082d591c",
+   "gate_len": 68,
+   "seg_equal_gate_len": true,
+   "layout_len": 68,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082dc4ec",
+  "route": "in-span",
+  "link": "0x082dc4ec",
+  "layout_len": 236,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082dc4ec",
+   "gate_len": 236,
+   "seg_equal_gate_len": true,
+   "layout_len": 236,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082ddb98",
+  "route": "in-span",
+  "link": "0x082ddb98",
+  "layout_len": 44,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082ddb98",
+   "gate_len": 52,
+   "seg_equal_gate_len": false,
+   "layout_len": 44,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x082dde84",
+  "route": "in-span",
+  "link": "0x082dde84",
+  "layout_len": 62,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082dde84",
+   "gate_len": 62,
+   "seg_equal_gate_len": true,
+   "layout_len": 62,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082ddf38",
+  "route": "in-span",
+  "link": "0x082ddf38",
+  "layout_len": 46,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082ddf38",
+   "gate_len": 46,
+   "seg_equal_gate_len": true,
+   "layout_len": 46,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082de19c",
+  "route": "in-span",
+  "link": "0x082de19c",
+  "layout_len": 140,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082de19c",
+   "gate_len": 140,
+   "seg_equal_gate_len": true,
+   "layout_len": 140,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082eb4f2",
+  "route": "in-span",
+  "link": "0x082eb4f2",
+  "layout_len": 52,
+  "form": "standing",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082eb4f2",
+   "gate_len": 52,
+   "seg_equal_gate_len": true,
+   "layout_len": 52,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082ee9f8",
+  "route": "in-span",
+  "link": "0x082ee9f8",
+  "layout_len": 50,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082ee9f8",
+   "gate_len": 50,
+   "seg_equal_gate_len": true,
+   "layout_len": 50,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x082fbd28",
+  "route": "in-span",
+  "link": "0x082fbd28",
+  "layout_len": 134,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x082fbd28",
+   "gate_len": 134,
+   "seg_equal_gate_len": true,
+   "layout_len": 134,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08303694",
+  "route": "in-span",
+  "link": "0x08303694",
+  "layout_len": 58,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x08303694",
+   "gate_len": 58,
+   "seg_equal_gate_len": true,
+   "layout_len": 58,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0833d9ee",
+  "route": "in-span",
+  "link": "0x0833d9ee",
+  "layout_len": 46,
+  "form": "o3",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x0833d9ee",
+   "gate_len": 98,
+   "seg_equal_gate_len": false,
+   "layout_len": 46,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x0833f324",
+  "route": "in-span",
+  "link": "0x0833f324",
+  "layout_len": 142,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x0833f324",
+   "gate_len": 142,
+   "seg_equal_gate_len": true,
+   "layout_len": 142,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x083439e0",
+  "route": "in-span",
+  "link": "0x083439e0",
+  "layout_len": 138,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x083439e0",
+   "gate_len": 138,
+   "seg_equal_gate_len": true,
+   "layout_len": 138,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x083445d8",
+  "route": "in-span",
+  "link": "0x083445d8",
+  "layout_len": 42,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x083445d8",
+   "gate_len": 42,
+   "seg_equal_gate_len": true,
+   "layout_len": 42,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0834460e",
+  "route": "in-span",
+  "link": "0x0834460e",
+  "layout_len": 44,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x0834460e",
+   "gate_len": 44,
+   "seg_equal_gate_len": true,
+   "layout_len": 44,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08346da8",
+  "route": "in-span",
+  "link": "0x08346da8",
+  "layout_len": 64,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x08346da8",
+   "gate_len": 64,
+   "seg_equal_gate_len": true,
+   "layout_len": 64,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x083484c0",
+  "route": "in-span",
+  "link": "0x083484c0",
+  "layout_len": 104,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x083484c0",
+   "gate_len": 104,
+   "seg_equal_gate_len": true,
+   "layout_len": 104,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x083555cc",
+  "route": "in-span",
+  "link": "0x083555cc",
+  "layout_len": 116,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x083555cc",
+   "gate_len": 148,
+   "seg_equal_gate_len": false,
+   "layout_len": 116,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x0835b94c",
+  "route": "in-span",
+  "link": "0x0835b94c",
+  "layout_len": 72,
+  "form": "standing",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x0835b94c",
+   "gate_len": 72,
+   "seg_equal_gate_len": true,
+   "layout_len": 72,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0835e978",
+  "route": "in-span",
+  "link": "0x0835e978",
+  "layout_len": 64,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x0835e978",
+   "gate_len": 74,
+   "seg_equal_gate_len": false,
+   "layout_len": 64,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x0835ead4",
+  "route": "in-span",
+  "link": "0x0835ead4",
+  "layout_len": 64,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x0835ead4",
+   "gate_len": 64,
+   "seg_equal_gate_len": true,
+   "layout_len": 64,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0836248c",
+  "route": "in-span",
+  "link": "0x0836248c",
+  "layout_len": 42,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x0836248c",
+   "gate_len": 42,
+   "seg_equal_gate_len": true,
+   "layout_len": 42,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x0836341c",
+  "route": "in-span",
+  "link": "0x0836341c",
+  "layout_len": 388,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x0836341c",
+   "gate_len": 388,
+   "seg_equal_gate_len": true,
+   "layout_len": 388,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x083635d8",
+  "route": "in-span",
+  "link": "0x083635d8",
+  "layout_len": 56,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x083635d8",
+   "gate_len": 56,
+   "seg_equal_gate_len": true,
+   "layout_len": 56,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08364062",
+  "route": "in-span",
+  "link": "0x08364062",
+  "layout_len": 50,
+  "form": "o3",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x08364062",
+   "gate_len": 108,
+   "seg_equal_gate_len": false,
+   "layout_len": 50,
+   "size_equal": false,
+   "differ": true
+  }
+ },
+ {
+  "addr": "0x083644d0",
+  "route": "in-span",
+  "link": "0x083644d0",
+  "layout_len": 48,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x083644d0",
+   "gate_len": 48,
+   "seg_equal_gate_len": true,
+   "layout_len": 48,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08365c28",
+  "route": "in-span",
+  "link": "0x08365c28",
+  "layout_len": 196,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x08365c28",
+   "gate_len": 196,
+   "seg_equal_gate_len": true,
+   "layout_len": 196,
+   "size_equal": true,
+   "differ": false
+  }
+ },
+ {
+  "addr": "0x08365cf4",
+  "route": "in-span",
+  "link": "0x08365cf4",
+  "layout_len": 146,
+  "form": "json-ny",
+  "account": {
+   "file": "jv4 recipes/lz accounts (branch jv4)",
+   "cand": null,
+   "recipe_env": {}
+  },
+  "result": {
+   "addr": "0x08365cf4",
+   "gate_len": 146,
+   "seg_equal_gate_len": true,
+   "layout_len": 146,
+   "size_equal": true,
+   "differ": false
+  }
+ }
+]

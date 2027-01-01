@@ -1,0 +1,79 @@
+{
+ "label": "OZ P3-B2S pre-build population accounting (steps 1-4 outcomes; population.json and the B2 package are UNCHANGED \u2014 step 5 rebuild HELD by parent instruction 2027-01-01, daemon-confirmation gate)",
+ "daemon_pin_all_gates": "ae2run-blood md5 3244bc5e4d067de62ddc5fd1552c4347 (production Blood port; control 0x0834615c IDENTICAL 97)",
+ "b2_placed": 401,
+ "b2_out": 265,
+ "step2_relocated_buildform_pass": 33,
+ "step2_inspan_buildform_fail_out": 9,
+ "step3_recovery_pass": 186,
+ "step3_recovery_fail_out": 4,
+ "step4_out_named": [
+  "0x0833fa28",
+  "0x0827cbd8"
+ ],
+ "would_be_placed_after_step5": 578,
+ "would_be_out_after_step5": 88,
+ "recovery_failers": {
+  "0x081f8d70": {
+   "cave": "0x837d9fc",
+   "gate_comparable": 93,
+   "baseline_comparable": 94,
+   "gate_failures": 0,
+   "gate_blocks": [
+    15,
+    16
+   ],
+   "gate_verdict": "coverage-partial",
+   "fndiff_verdict": "IDENTICAL",
+   "fndiff_joint_fail_ab": 0
+  },
+  "0x0828f5bc": {
+   "cave": "0x838fc08",
+   "gate_comparable": 95,
+   "baseline_comparable": 95,
+   "gate_failures": 0,
+   "gate_blocks": [
+    12,
+    12
+   ],
+   "gate_verdict": "C-semantic",
+   "fndiff_verdict": "DIVERGENT",
+   "fndiff_joint_fail_ab": 0
+  },
+  "0x082d0d90": {
+   "cave": "0x838fcb0",
+   "gate_comparable": 86,
+   "baseline_comparable": 87,
+   "gate_failures": 0,
+   "gate_blocks": [
+    14,
+    15
+   ],
+   "gate_verdict": "coverage-partial",
+   "fndiff_verdict": "IDENTICAL",
+   "fndiff_joint_fail_ab": 0
+  },
+  "0x082d1942": {
+   "cave": "0x838fd8c",
+   "gate_comparable": 33,
+   "baseline_comparable": 29,
+   "gate_failures": 0,
+   "gate_blocks": [
+    3,
+    5
+   ],
+   "gate_verdict": "coverage-partial",
+   "fndiff_verdict": "IDENTICAL",
+   "fndiff_joint_fail_ab": 0
+  }
+ },
+ "allocation": {
+  "start": "0x0837b3e8",
+  "end_all_190": "0x83905f8",
+  "span_bytes_all": 86544,
+  "layout_bytes_all": 86340,
+  "layout_bytes_passers": 83384,
+  "layout_bytes_failers": 2956,
+  "oa_erased_flash_figure_B": 660220
+ }
+}

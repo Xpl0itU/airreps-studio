@@ -1,0 +1,542 @@
+[
+ {
+  "addr": "0x082abfb8",
+  "cave": "0x8335c70",
+  "layout_len": 38,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x082b8484",
+  "cave": "0x8341e98",
+  "layout_len": 46,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x082cc010",
+  "cave": "0x83276e0",
+  "layout_len": 46,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x0821a27a",
+  "cave": "0x8327b84",
+  "layout_len": 52,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "standing"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x082b7c4c",
+  "cave": "0x8327bc6",
+  "layout_len": 50,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x082e8c66",
+  "cave": "0x8327c4a",
+  "layout_len": 44,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x0834a2cc",
+  "cave": "0x8327c8c",
+  "layout_len": 44,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x082124a4",
+  "cave": "0x8328340",
+  "layout_len": 52,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o3",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x0821e0c0",
+  "cave": "0x8327972",
+  "layout_len": 58,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x0829b89c",
+  "cave": "0x83279b4",
+  "layout_len": 50,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x082b4a98",
+  "cave": "0x8327d50",
+  "layout_len": 58,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x081ecfe8",
+  "cave": "0x8326512",
+  "layout_len": 60,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x08202fd0",
+  "cave": "0x8326554",
+  "layout_len": 60,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o3",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x0834b6d0",
+  "cave": "0x8326596",
+  "layout_len": 52,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x0820ecd4",
+  "cave": "0x8323df6",
+  "layout_len": 54,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x08240064",
+  "cave": "0x8340a70",
+  "layout_len": 64,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x081ddc9c",
+  "cave": "0x832641e",
+  "layout_len": 58,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x0820ebcc",
+  "cave": "0x8326462",
+  "layout_len": 66,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x08281f64",
+  "cave": "0x8322c96",
+  "layout_len": 62,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x082091d8",
+  "cave": "0x8322d22",
+  "layout_len": 62,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x0823f23c",
+  "cave": "0x8325c78",
+  "layout_len": 68,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x082a60ea",
+  "cave": "0x8325cc0",
+  "layout_len": 62,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x081cd39c",
+  "cave": "0x8325d08",
+  "layout_len": 70,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x081ceac8",
+  "cave": "0x8325d52",
+  "layout_len": 72,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x08217338",
+  "cave": "0x8325d9c",
+  "layout_len": 68,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x08243124",
+  "cave": "0x8325de6",
+  "layout_len": 104,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o3",
+   "rs": "o3"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x082431ae",
+  "cave": "0x8326208",
+  "layout_len": 74,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "standing"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x08364e20",
+  "cave": "0x8326252",
+  "layout_len": 64,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x081f4618",
+  "cave": "0x832629c",
+  "layout_len": 70,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x081fcb3c",
+  "cave": "0x83262e8",
+  "layout_len": 76,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "standing"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x082a56b0",
+  "cave": "0x8326334",
+  "layout_len": 70,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x0824b828",
+  "cave": "0x8366d04",
+  "layout_len": 70,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o3",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x082a7b70",
+  "cave": "0x8366da4",
+  "layout_len": 74,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x082d057c",
+  "cave": "0x8366df4",
+  "layout_len": 70,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x0829cfa8",
+  "cave": "0x8366e44",
+  "layout_len": 78,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x082a2608",
+  "cave": "0x8366e96",
+  "layout_len": 72,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x0821d744",
+  "cave": "0x8366ee8",
+  "layout_len": 78,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x08244bec",
+  "cave": "0x8366f3c",
+  "layout_len": 84,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o3",
+   "rs": "standing"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x081f05d4",
+  "cave": "0x8366f90",
+  "layout_len": 80,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "o2",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x08298d18",
+  "cave": "0x8323f4a",
+  "layout_len": 60,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "standing",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x0821283c",
+  "cave": "0x83240f4",
+  "layout_len": 56,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "standing",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x082d49f8",
+  "cave": "0x8340652",
+  "layout_len": 54,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "standing",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x082b3e56",
+  "cave": "0x8366c84",
+  "layout_len": 62,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "standing",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x0825644c",
+  "cave": "0x8323b5c",
+  "layout_len": 78,
+  "route": "in-segment-relocated",
+  "set": "jv4-v7",
+  "recipe": {
+   "c": "standing",
+   "rs": "json"
+  },
+  "evidence": "RESULTS-JV4.md / placed-a.json (branch jv4)"
+ },
+ {
+  "addr": "0x082a13e4",
+  "cave": "0x8367000",
+  "layout_len": 132,
+  "route": "extended",
+  "set": "jv4-v7-Bonly",
+  "recipe": {
+   "c": "o2",
+   "rs": "standing"
+  },
+  "evidence": "RESULTS-JV4.md artefact B (Tier-2 0x082a13e4)"
+ }
+]
