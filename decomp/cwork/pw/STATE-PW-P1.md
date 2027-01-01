@@ -7,6 +7,7 @@
 - Step 0 consistency re-gate: DONE, NO CHANGE. 0x081d1f6c: old UNTESTABLE-no-comparable-cases/0 -> new UNTESTABLE-no-comparable-cases/0 (Kuna 31.31 s, gate 21.47 s). 0x08274ef8: old DIVERGENT/34 -> new DIVERGENT/34 (Kuna 25.38 s, gate 15.0 s). Same fail_details.
 - Control 0x0834615c re-run: Kuna DIVERGENT/8 blocks 6/6 (fail "case all-zero: r0 differs", Kuna 46.7 s, gate 4.31 s); standing same-session IDENTICAL/35 blocks 6/6. Kuna worse than standing — reason analysis owed in shard.
 - Progress: 3/40 valid on new binary.
+- Batch B (remaining 9 controls) DONE: 12/40. All 9 Kuna worse than standing same-session (3 compile-fail, 4 no-comparable, 2 DIVERGENT with comparable 2 and 1 vs standing 104/162). Standing same-session verdicts: 2 IDENTICAL, 7 PASS-coverage-partial (not full IDENTICAL — same-session re-gate is authoritative per method). Candidate-quality reasons per control owed in shard (inspect cand/ Kuna raw for each).
 
 # STATE-PW-P1 — checkpoint at PAUSE (2027-01-01 20:41 CET)
 
