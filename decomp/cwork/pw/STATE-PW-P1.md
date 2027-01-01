@@ -1,3 +1,13 @@
+# STATE-PW-P1 — RESUMED 2027-01-01 23:28 CET
+
+## Resume / engine refresh (2027-01-01 23:28 CET)
+- Refreshed pw-wt gitignored paths from main checkout (~/workspace/airreps/fork-rewrite) at identical paths: decomp/tools/ae2run/target-v2/release/ae2run + ae2run.hostsig.json + decomp/tools/ae2run/admitted.json.
+- Verified: ae2run_host.ensure_binary() in pw-wt returns target-v2/release/ae2run, md5 04d1e0385d22b83848f9284b2d49307e, hostsig 45258db9ba7a15ef (current host). No fresh admission needed.
+- Pre-pause results (2 lines, gated on outgoing binary md5 32ef6f1f67b95a773cbee8759916a6a1) preserved verbatim in results-prepause.jsonl beside results.jsonl. results.jsonl emptied for re-gate.
+- Step 0 consistency re-gate: DONE, NO CHANGE. 0x081d1f6c: old UNTESTABLE-no-comparable-cases/0 -> new UNTESTABLE-no-comparable-cases/0 (Kuna 31.31 s, gate 21.47 s). 0x08274ef8: old DIVERGENT/34 -> new DIVERGENT/34 (Kuna 25.38 s, gate 15.0 s). Same fail_details.
+- Control 0x0834615c re-run: Kuna DIVERGENT/8 blocks 6/6 (fail "case all-zero: r0 differs", Kuna 46.7 s, gate 4.31 s); standing same-session IDENTICAL/35 blocks 6/6. Kuna worse than standing — reason analysis owed in shard.
+- Progress: 3/40 valid on new binary.
+
 # STATE-PW-P1 — checkpoint at PAUSE (2027-01-01 20:41 CET)
 
 PAUSED by the maintainer's order (2027-01-01 20:41 CET): no new gate
