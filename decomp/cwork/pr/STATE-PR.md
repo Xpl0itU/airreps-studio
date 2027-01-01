@@ -343,3 +343,29 @@ Step 4 acceptance (boot leg re-pinned: stock endpoint cycle
 37,198,443 assert; PU P2 convicted both v7/v8 faults
 candidate-side, so the candidate must reach the stock
 endpoint class) → Step 5 PB placement → RESULTS-PR-P1.md.
+
+## RULING INPUT — PU Phase 2 (2027-01-01 ~23:43, RESULTS-PU-P2.md +
+## RESULTS-PU-P2-W3.md, branch pu-tooling @ 26cf789d4)
+Record 0x081cc2ac does NOT meet the landing standard and stays
+OUT of the rebuild population. Formed re-gate under the item-3
+declaration on the production binary (04d1e038…): headline
+IDENTICAL by the divergent measure, comparable 233, divergent
+0, joint_fail 233/233 — the standard requires 0. A 2×2 matrix
+(production/outgoing binary × item-3/pre-change declaration,
+all md5-verified) is field-identical in all four cells: PH's
+earlier near-clean profile (235 comparable, 1 joint_fail) was
+an artefact of the retired daemon port's tail abstraction and
+reproduces on no Rust-daemon build. PU attribution: a shared
+environment-model mismatch at the record's tail-call exits,
+not a candidate divergence; the transcription is faithful and
+divergent-clean on all 233 comparable cases; fn_diff leg
+remains UNTESTABLE. Standing twins remain convicted 233/233 as
+a gate fact. Routes that could still form it: the OA
+relocation gate, or a formed-model repair of the tail-target
+environment (PU future backlog, not chartered).
+Population exclusions now standing: 0x0828f5bc (Step 2),
+0x081cc2ac (this ruling).
+Item 3 itself (B-immediate tail-exit callee declaration in
+ft_formed.py) landed on origin/main @ 19162d99c, verdict-
+neutral on its 15-record control — harness runs pick it up
+on next pull; record which declaration each run used.
