@@ -1,0 +1,2 @@
+LEG c build gcc13@-Os tally {'pass': 95}
+{"case": "all-one", "status": "pass", "detail": ""}
