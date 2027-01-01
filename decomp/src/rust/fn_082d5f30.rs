@@ -28,6 +28,7 @@ use shared::{read_halfword_wide as read_halfword, read_word, write_word};
 // The chain binds each ext_ name to the stock callee at
 // the address in its name.
 extern "C" {
+    fn ext_082d5efc(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08308f30(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309150(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_083091d0(_: u32, _: u32, _: u32, _: u32) -> u32;
@@ -71,5 +72,9 @@ pub extern "C" fn fn_082d5f30(_unused0: u32, slot: u32, _unused2: u32, _unused3:
         }
     }
     unsafe { ext_083091d0(head, slot1, slot2, hw) };
-    head
+    // OZ P1-L6 fix (ASM-AUDIT-P1K5 §2.3): stock's main
+    // exit tail-calls the finaliser 0x82d5efc with r0 =
+    // head and r1/r2/r3 = the closing call's arguments;
+    // the port returned head. The finaliser reads r0.
+    unsafe { ext_082d5efc(head, slot1, slot2, hw) }
 }

@@ -25,6 +25,7 @@
 
 extern "C" {
     fn ext_08267dd4(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_082d0830(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_082cc082(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_083090a0(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309150(_: u32, _: u32, _: u32, _: u32) -> u32;
@@ -83,7 +84,11 @@ pub extern "C" fn fn_082d0d90(object: u32, stamp: u32, buffer: u32, fwd3: u32) -
             unsafe { ext_082cc082(buffer, object.wrapping_add(HANDLER_OFF_0X324), counter, byte_at_5) };
         }
         unsafe { ext_083090a0(object.wrapping_add(HANDLER_OFF_0X334), buffer, counter, byte_at_5) };
-        return object;
+        // OZ P1-L6 fix (ASM-AUDIT-P1K5 §2.1): stock exits
+        // every path by tail call to 0x82d0830 with r0 =
+        // object, r1 = buffer, r2 = counter, r3 = the last
+        // selector byte; the port returned object.
+        return unsafe { ext_082d0830(object, buffer, counter, byte_at_5) };
     }
     if selector == 1 {
         // The buffer end is recomputed, as in the C.
@@ -95,11 +100,13 @@ pub extern "C" fn fn_082d0d90(object: u32, stamp: u32, buffer: u32, fwd3: u32) -
                 unsafe { ext_08267dd4(0x0832E881, 0x083306B4, 0x779, byte_at_minus_2) };
             }
             unsafe { ext_083090a0(object.wrapping_add(HANDLER_OFF_0X19C), buffer, counter, byte_at_minus_2) };
-            return object;
+            return unsafe { ext_082d0830(object, buffer, counter, byte_at_minus_2) };
         }
         unsafe { ext_083090a0(object.wrapping_add(HANDLER_OFF_0X190), buffer, counter, byte_at_minus_8) };
-        return object;
+        return unsafe { ext_082d0830(object, buffer, counter, byte_at_minus_8) };
     }
     unsafe { ext_08267dd4(0x0832E881, 0x083306B4, 0x781, selector) };
-    object
+    // Log path: r1 = the log call's pool argument and
+    // r2 = 0x781 survive the modelled call, as in stock.
+    unsafe { ext_082d0830(object, 0x083306B4, 0x781, selector) }
 }

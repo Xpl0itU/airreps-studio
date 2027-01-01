@@ -18,6 +18,7 @@
 #![no_std]
 
 extern "C" {
+    fn ext_081d7880(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_081d7a14(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
@@ -95,7 +96,8 @@ pub extern "C" fn init_record_from__08238dbc(src: u32, dest: u32, _unused2: u32,
     write_u32(dest.wrapping_add(24), read_u32(src.wrapping_add(20)));
     write_u32(dest.wrapping_add(96), read_u32(src.wrapping_add(24)));
     write_u32(dest.wrapping_add(28), read_u32(src.wrapping_add(28)));
-    write_u32(dest.wrapping_add(100), read_u32(src.wrapping_add(32)));
+    let w32 = read_u32(src.wrapping_add(32));
+    write_u32(dest.wrapping_add(100), w32);
     write_u32(dest.wrapping_add(32), 0);
     write_u32(dest.wrapping_add(36), 0);
     write_u32(dest.wrapping_add(40), 0);
@@ -106,5 +108,14 @@ pub extern "C" fn init_record_from__08238dbc(src: u32, dest: u32, _unused2: u32,
     write_u32(dest.wrapping_add(116), 0);
     write_u8(dest.wrapping_add(212), 0);
     write_u32(dest.wrapping_add(228), 1);
+    // OZ P1-L6 fix (ASM-AUDIT-P1K5 §2.7): stock's
+    // linked-record exit tail-calls the copy routine
+    // 0x81d7880 with r0 = the link word, r1 = dest +
+    // 0x10, r2 = the word at src + 32, r3 = 0; the port
+    // returned the link word. The copy routine reads
+    // r0/r1.
+    if w36 != 0 {
+        return unsafe { ext_081d7880(w36, dest.wrapping_add(0x10), w32, 0) };
+    }
     read_u32(src.wrapping_add(36))
 }

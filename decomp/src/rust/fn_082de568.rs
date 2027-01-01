@@ -22,6 +22,7 @@
 
 extern "C" {
     fn ext_08308bd0(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309200(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 /// The two fixed destination blocks and the slot the
@@ -97,5 +98,11 @@ pub extern "C" fn fn_082de568(rec: u32, a1: u32, a2: u32, a3: u32) -> u32 {
     unsafe { write_half(STATE_BLOCK.wrapping_add(10), 1) };
     unsafe { write_word(STATE_BLOCK.wrapping_add(12), 0x10000) };
     unsafe { write_byte(STATE_BLOCK.wrapping_add(16), 1) };
-    rec
+    // OZ P1-L6 fix (ASM-AUDIT-P1K5 §2.4): stock's sole
+    // exit tail-calls the log veneer 0x8309200 with r0 =
+    // rec, r1 = 0, r2 = 0x10000, r3 = the state-block
+    // base — the register state the copy sequence
+    // leaves; the port returned rec and contained no
+    // log call at all.
+    unsafe { ext_08309200(rec, 0, 0x10000, STATE_BLOCK) }
 }

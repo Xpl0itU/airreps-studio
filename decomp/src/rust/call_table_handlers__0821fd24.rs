@@ -20,6 +20,7 @@
 #![no_std]
 
 extern "C" {
+    fn ext_0821fc88(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
@@ -55,21 +56,35 @@ pub extern "C" fn call_table_handlers__0821fd24(_a0: u32, _a1: u32, _a2: u32, ct
     // The return value tracks the last indirect call's
     // result (the log call's when none runs), as in the C.
     let mut ret = unsafe { ext_08309260(0x08338C88, 0x06082FE4, 0, ctx) };
+    // OZ P1-L6 fix (ASM-AUDIT-P1K5 §2.8): stock's only
+    // exit tail-calls the follow-on handler dispatch
+    // 0x821fc88 with the register state the path leaves
+    // — tracked here exactly as stock leaves it (r1 =
+    // the log tag and r3 = ctx until a handler call
+    // zeroes r1/r2/r3, r2 = 2 after the state store, 4
+    // on the mode path); the port returned the walk
+    // result and never dispatched.
+    let mut r1v: u32 = 0x06082FE4;
+    let mut r2v: u32 = 2;
+    let mut r3v: u32 = ctx;
     let m = (read_u8(STATE_BLOCK + MODE_OFF_60) as u32) & 0x06;
     write_u8(STATE_BLOCK, 2);
     if m != 0 {
         write_u8(STATE_BLOCK + MODE_OFF_60, 4);
-        return ret;
+        return unsafe { ext_0821fc88(ret, r1v, 4, r3v) };
     }
     let mut p: u32 = STATE_BLOCK + TABLE_OFF_14;
     let mut i: u32 = 0;
     loop {
         if i == HANDLER_COUNT {
-            return ret;
+            return unsafe { ext_0821fc88(ret, r1v, r2v, r3v) };
         }
         let fword = read_u32(p);
         p = p.wrapping_add(4);
         if fword != 0 {
+            r1v = 0;
+            r2v = 0;
+            r3v = 0;
             // The C's indirect call through the stored
             // word, with its (3, 0, 0, 0) arguments: one
             // scoped block for the transmuted call.

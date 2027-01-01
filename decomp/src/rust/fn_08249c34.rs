@@ -29,8 +29,9 @@ use shared::{read_byte, read_word, write_byte_wide as write_byte};
 // The chain binds each ext_ name to the stock callee at
 // the address in its name.
 extern "C" {
+    fn ext_081e640c(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_0825380c(_: u32, _: u32, _: u32, _: u32) -> u32;
-    fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08309260(_: u32, _: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 const STATE_BYTE: u32 = 0x1423AE0E;
@@ -61,7 +62,12 @@ fn run_stage(index: u32, stage: u32, stored: u32) -> u32 {
 #[no_mangle]
 pub extern "C" fn fn_08249c34(current_ptr: u32, _unused1: u32, _unused2: u32, _unused3: u32) -> u32 {
     let current = read_byte(current_ptr);
-    let report = unsafe { ext_08309260(0x08339008, 0x060A4902, 2, current) };
+    // OZ P1-L6 fix (ASM-AUDIT-P1K5 §2.5 note): stock
+    // passes the stored byte as the entry log call's
+    // fifth, stack-passed argument (read before the
+    // call).
+    let stored0 = read_byte(STATE_BYTE);
+    let report = unsafe { ext_08309260(0x08339008, 0x060A4902, 2, current, stored0) };
     let stored = read_byte(STATE_BYTE);
     if stored == current {
         return report;
@@ -78,5 +84,11 @@ pub extern "C" fn fn_08249c34(current_ptr: u32, _unused1: u32, _unused2: u32, _u
     let reread = read_byte(STATE_BYTE);
     unsafe { ext_0825380c(reread, current, stored, tracked) };
     write_byte(STATE_BYTE, current);
-    0xF2EA
+    // OZ P1-L6 fix (ASM-AUDIT-P1K5 §2.5): stock's
+    // change-path exit tail-calls the registration
+    // routine 0x81e640c with r0 = 0xF2EA, r1 = the
+    // state-byte pointer, r2 = 1, r3 = the tracked
+    // table value; the port returned 0xF2EA and never
+    // registered.
+    unsafe { ext_081e640c(0xF2EA, STATE_BYTE, 1, tracked) }
 }

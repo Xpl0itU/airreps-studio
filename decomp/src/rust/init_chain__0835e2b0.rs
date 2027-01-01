@@ -17,6 +17,7 @@
 
 extern "C" {
     fn ext_0834b5e0(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_0834bbe0(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_0834bb7c(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_0834d450(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_0834e8bc(_: u32, _: u32, _: u32, _: u32) -> u32;
@@ -49,5 +50,11 @@ pub extern "C" fn init_chain__0835e2b0(seed: u32, fwd1: u32, fwd2: u32, fwd3: u3
     r = unsafe { ext_0834ee48(r, fwd1, fwd2, fwd3) };
     r = unsafe { ext_0834d450(r, fwd1, fwd2, fwd3) };
     r = unsafe { ext_0834bb7c(r, fwd1, fwd2, fwd3) };
-    read_u32(RESULT_CELL + RESULT_OFF_16)
+    // OZ P1-L6 fix (ASM-AUDIT-P1K5 §2.2): stock's sole
+    // exit tail-calls the ring-buffer push 0x834bbe0 with
+    // r0 = the register-block word; the port returned
+    // that word and never performed the push. r1/r2/r3
+    // at the tail are the entry arguments; the push
+    // reads r0.
+    unsafe { ext_0834bbe0(read_u32(RESULT_CELL + RESULT_OFF_16), fwd1, fwd2, fwd3) }
 }
