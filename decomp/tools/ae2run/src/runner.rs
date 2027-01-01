@@ -1789,7 +1789,10 @@ pub fn run_vma_orig_cached(
     if let Ok(snap) = &res {
         let cache = ORIG_CACHE.get_or_init(|| std::sync::Mutex::new(HashMap::new()));
         let mut map = cache.lock().unwrap();
-        if map.len() > 2048 {
+        // Task PX: clear-at-bound at 128 entries (was a
+        // 2048-entry cliff, ~292 MiB worst). An evicted
+        // entry is recomputed identically by run_vma_filled.
+        if map.len() >= 128 {
             map.clear();
         }
         map.insert(bucket, (key, snap.clone()));

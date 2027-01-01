@@ -69,9 +69,8 @@ pub(crate) mod wincache {
     /// a pure function of (wbase, case), and the tranche
     /// drivers sweep the same case indices for every record,
     /// so generated fills are kept in a daemon-lifetime
-    /// in-memory cache (bounded: clears itself past 144
-    /// case sets, ~1.8 GB worst case -- the same data the
-    /// old disk cache held, at memory speed). Cache or not,
+    /// in-memory cache (bounded by total cached fill
+    /// bytes, MAX_BYTES below -- Task PX). Cache or not,
     /// the bytes are the seeded_window bytes.
     ///
     /// Task GS item 2: the cache hands out Arc handles --
@@ -80,17 +79,16 @@ pub(crate) mod wincache {
     /// again inside the pools.
     static CACHE: OnceLock<Mutex<HashMap<(u32, u32), Arc<Vec<u8>>>>> = OnceLock::new();
     /// Task HF: per-case last-use ticks for LRU eviction.
-    /// The old policy cleared the WHOLE cache when a new
-    /// case arrived past MAX_SETS — a mixed session (std
-    /// cases 0..127 + formed cases 1000..1111 + retries at
-    /// 5000+) holds more sets than the bound, so it thrashed:
-    /// every clear cost a full regeneration of every set
-    /// still in use (~35 ms per 12 MB set). LRU evicts only
-    /// the coldest set; the bytes served are the same pure
-    /// function of (wbase, case) either way.
+    /// LRU evicts only the coldest set; the bytes served
+    /// are the same pure function of (wbase, case) either
+    /// way.
+    /// Task PX: the bound is now total cached fill bytes
+    /// (48 MiB, ~4 sets of 12.02 MiB), not a set count —
+    /// the old 144-set bound allowed ~1.69 GiB worst case.
+    /// Eviction only forces deterministic regeneration.
     static USE_TICK: OnceLock<Mutex<HashMap<u32, u64>>> = OnceLock::new();
     static TICK: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
-    const MAX_SETS: usize = 144;
+    const MAX_BYTES: usize = 48 * 1024 * 1024;
 
     fn touch(case: u32) {
         let ticks = USE_TICK.get_or_init(|| Mutex::new(HashMap::new()));
@@ -111,17 +109,28 @@ pub(crate) mod wincache {
         }
         let v = Arc::new(seeded_window(wbase, wsize, case));
         let mut map = cache.lock().unwrap();
-        let sets: std::collections::HashSet<u32> =
-            map.keys().map(|k| k.1).collect();
-        if sets.len() >= MAX_SETS && !sets.contains(&case) {
+        // Evict whole LRU sets (never the inserting case)
+        // until the new fill fits under the byte cap.
+        loop {
+            let total: usize = map.values().map(|a| a.len()).sum();
+            if total + v.len() <= MAX_BYTES {
+                break;
+            }
+            let sets: std::collections::HashSet<u32> =
+                map.keys().map(|k| k.1).filter(|c| *c != case).collect();
+            if sets.is_empty() {
+                break;
+            }
             let ticks = USE_TICK.get_or_init(|| Mutex::new(HashMap::new()));
             let ticks = ticks.lock().unwrap();
             let coldest = sets
                 .iter()
                 .min_by_key(|c| ticks.get(c).copied().unwrap_or(0))
                 .copied();
-            if let Some(cold) = coldest {
-                map.retain(|k, _| k.1 != cold);
+            drop(ticks);
+            match coldest {
+                Some(cold) => map.retain(|k, _| k.1 != cold),
+                None => break,
             }
         }
         map.insert((wbase, case), v.clone());
