@@ -268,14 +268,26 @@ struct Ctx {
     /// Task IU: instruction counting (only when RunOpts::
     /// count). insns increments once per code-hook firing
     /// that the hook itself classifies as an executed
-    /// in-span instruction (the branch that sets `prev`):
-    /// abstracted callee targets, the return sentinel and
-    /// out-of-span stub pages never reach that branch, so
-    /// the metric is exactly "instructions executed at
-    /// addresses inside [span_lo, span_hi)". Observational
-    /// only — the hook's behaviour is unchanged.
+    /// in-span instruction (the in-span branch that sets
+    /// `prev`): abstracted callee targets, the return
+    /// sentinel, out-of-span stub pages and tail-executed
+    /// bodies never reach that branch, so the metric is
+    /// exactly "instructions executed at addresses inside
+    /// [span_lo, span_hi)". Observational only.
     count: bool,
     insns: u64,
+    /// Task OC phase 0 (NX §1.1): true while the run is
+    /// executing an out-of-span body reached by a NON-call
+    /// arrival (tail branch / fallthrough span exit). The
+    /// pre-OC hook abstracted every out-of-span arrival —
+    /// call or tail — so a tail callee's real effects never
+    /// materialised and a candidate that simply returned
+    /// produced the same observable. While this is set,
+    /// out-of-span instructions execute from the image;
+    /// only CALL arrivals are still abstracted. Cleared
+    /// when execution returns into the span or reaches
+    /// the sentinel page; reset per run like `prev`.
+    tail_exec: bool,
 }
 
 /// Record the image-window pages covered by a host-side
@@ -343,6 +355,17 @@ fn is_call_arrival(uc: &mut Unicorn<Ctx>, prev: u32, address: u32) -> bool {
     };
     let hw1 = u16::from_le_bytes([raw[0], raw[1]]) as u32;
     let hw2 = u16::from_le_bytes([raw[2], raw[3]]) as u32;
+    call_arrival_decode(hw1, hw2, base, address)
+}
+
+/// The pure decode behind is_call_arrival (split out so the
+/// arrival classification is unit-testable without a
+/// Unicorn instance): true iff the instruction (hw1, hw2)
+/// at `base` is a call whose target is `address`. Tail
+/// forms — B.W / B / BX register — decode false, which is
+/// what lets the code hook execute them instead of
+/// abstracting them (Task OC phase 0, NX §1.1).
+fn call_arrival_decode(hw1: u32, hw2: u32, base: u32, address: u32) -> bool {
     if hw1 & 0xF800 == 0xF000 {
         let is_bl = hw2 & 0xF800 == 0xF800;
         let is_blx = hw2 & 0xF800 == 0xE800;
@@ -372,6 +395,45 @@ fn is_call_arrival(uc: &mut Unicorn<Ctx>, prev: u32, address: u32) -> bool {
         return address != base + 2;
     }
     false
+}
+
+#[cfg(test)]
+mod arrival_tests {
+    use super::call_arrival_decode;
+
+    // Real stock bytes (dossier-verified): BL at
+    // 0x082110e6 to 0x08212ec4 is a call arrival at its
+    // target, not at any other address.
+    #[test]
+    fn bl_wide_is_call_at_target_only() {
+        assert!(call_arrival_decode(0xF001, 0xFEED, 0x0821_10E6, 0x0821_2EC4));
+        assert!(!call_arrival_decode(0xF001, 0xFEED, 0x0821_10E6, 0x0821_2EC6));
+    }
+
+    // Real stock bytes: the B.W tail at 0x081dbfbe to
+    // 0x081dbaa0 (NX R1 F5's dropped callee) is NOT a
+    // call arrival — it must execute, not abstract.
+    #[test]
+    fn b_wide_is_not_call() {
+        assert!(!call_arrival_decode(0xF7FF, 0xBD6F, 0x081D_BFBE, 0x081D_BAA0));
+    }
+
+    // BLX r3 (0x4798): a call to anywhere but the
+    // fallthrough; BX r3 (0x4718): the tail form, not a
+    // call.
+    #[test]
+    fn blx_reg_is_call_bx_reg_is_tail() {
+        assert!(call_arrival_decode(0x4798, 0, 0x1000, 0x2000));
+        assert!(!call_arrival_decode(0x4798, 0, 0x1000, 0x1002));
+        assert!(!call_arrival_decode(0x4718, 0, 0x1000, 0x2000));
+    }
+
+    // An ordinary in-body instruction (movs r0, #0) is
+    // neither.
+    #[test]
+    fn plain_insn_is_not_call() {
+        assert!(!call_arrival_decode(0x2000, 0, 0x1000, 0x2000));
+    }
 }
 
 fn upsert_demand(ctx: &mut Ctx, page: u32, kind: u8) {
@@ -452,12 +514,43 @@ fn install_vma_hooks(uc: &mut Unicorn<Ctx>, with_env: bool) -> Result<(), RunErr
                 if uc.get_data().count {
                     uc.get_data_mut().insns += 1;
                 }
+                // Back in the span: any tail execution is
+                // over (Task OC phase 0).
+                uc.get_data_mut().tail_exec = false;
                 uc.get_data_mut().prev = Some(address);
                 return;
             }
         }
         if VMA_SENTINEL <= address && address < VMA_SENTINEL + PAGE {
+            uc.get_data_mut().tail_exec = false;
             return;
+        }
+        // Out-of-span arrival (Task OC phase 0, NX §1.1):
+        // classify by the last executed instruction. A CALL
+        // arrival (BL/BLX) falls through to the callee
+        // abstraction below, exactly as before — including
+        // from inside a tail-executed body, where the
+        // abstraction's PC=LR returns into that body (prev
+        // still names the call instruction there, and the
+        // return address does not decode as its target, so
+        // the next firing executes normally). A NON-call
+        // arrival (tail branch / fallthrough span exit)
+        // EXECUTES the target body from the image instead:
+        // set tail_exec and keep prev updated per
+        // instruction so nested arrivals classify the same
+        // way. No instruction counting here — the count
+        // stays in-span only.
+        {
+            let call_arrival = match uc.get_data().prev {
+                Some(p) => is_call_arrival(uc, p, address),
+                None => false,
+            };
+            if !call_arrival {
+                let d = uc.get_data_mut();
+                d.tail_exec = true;
+                d.prev = Some(address);
+                return;
+            }
         }
         // callee abstraction, with the optional call model.
         // Task GW (M1): a per-callsite entry (keyed by prev,
@@ -833,6 +926,7 @@ fn build_vma_pool(image: &[u8], with_env: bool, tag: u64) -> Option<VmaPool> {
         img_dirty: Vec::new(),
         count: false,
         insns: 0,
+        tail_exec: false,
     };
     let mut uc = Unicorn::new_with_data(Arch::ARM, Mode::THUMB | Mode::MCLASS, ctx).ok()?;
     install_vma_hooks(&mut uc, with_env).ok()?;
@@ -907,6 +1001,7 @@ impl VmaPool {
             d.img_dirty.clear();
             d.count = opts.count;
             d.insns = 0;
+            d.tail_exec = false;
         }
         // RAM windows (Task GS items 2+3): the buffers ARE
         // the guest windows. On a (case, zero_ram) change
@@ -1270,6 +1365,7 @@ fn run_vma_fresh(
         img_dirty: Vec::new(),
         count: opts.count,
         insns: 0,
+        tail_exec: false,
     };
     let mut uc = Unicorn::new_with_data(Arch::ARM, Mode::THUMB | Mode::MCLASS, ctx)
         .map_err(|e| RunErr::Fault(err_str(&e)))?;
