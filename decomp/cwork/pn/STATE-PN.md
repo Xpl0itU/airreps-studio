@@ -1,0 +1,75 @@
+# STATE-PN — CTAB grammar: blob1 parse, Pro 2 cluster, op-model (Task PN)
+
+Status: IN FLIGHT 2027-01-01. Coordinator + 3 workers:
+- W1 (agent cb27a878) — blob1's encoder-true parse: resumable,
+  checkpointed DP over the known run sequence. Scratch:
+  ~/workspace/airreps/pn-scratch/w1/. Deliverable:
+  pn-scratch/w1/RESULTS-PN-W1.md.
+- W2 (agent ae0c7b03) — Pro 2 cluster blob3-equivalent parse
+  (token at Pro 2 CT 0x437B7D, tail read [12, 819, 20, 107, 34,
+  4997, 10], literal section split around the token) + the
+  deferred-field hypothesis verdict (blob3's surplus high bits
+  read 449 = unlisted `case`'s distance; blob2 is the
+  surplus-free control). Scratch: pn-scratch/w2/.
+- W3 (agent c92f73d3) — table op-model: front-constrained DP
+  for header/sbd/ls/b4 (b3 = control) in both bundles;
+  min-copy-len ∈ {1,2,3}; corrected copy set vs difflib; the
+  six pins must survive; parse-dependent eliminations re-run
+  under the corrected parse only. Scratch: pn-scratch/w3/.
+
+Branch `pn-decoder` (off `pm-decoder` tip f11452c0f), worktree
+~/workspace/airreps/pn-wt. Blanket authorization (the
+maintainer, 2026-12-29): "I authorize everything, there are no
+execution risks at all." Apple material local only; decoded
+content is specification/evidence only. Nothing flashed, no
+package built, no ledger standings changed, no other branches
+touched.
+
+## Inherited ground truth (PG/PK/PL/PM, proven — see STATE-PM.md)
+- Lengths unary in the bit-front, ALL classes (`0^len` copies,
+  `1^len` literals), LSB-first per byte, front after a 32-bit
+  head. −8 mechanism: some copies with len ≥ 9 read run len−8
+  (deficits only 0/8/16; string class 0/8; gating unidentified).
+- String block = [front][literal section][u16LE dist tail,
+  listed subset, op order, distances only]. blob2 encoder-true
+  (152 front bits incl. head, 28 ops, plain 0x24F48C..0x24F50C);
+  blob3 walks ops 0–18 exact, surplus 14 bits @147–160 whose
+  high 9 bits = 449 (hypothesis). blob1: token CT
+  0x4DB382..0x4DB39A (24 B = front 18 B + tail 6 B), tail
+  [11, 32, 30], front run bits 112 after head, 1-runs sum 80 =
+  literal section, 0-runs sum 32, pins (8,11) (18,32) (7,30)
+  listed in op order, plain start unpinned [0x24F404,
+  0x24F40F], span ends 0x24F48C.
+- Table: distances in NONE of head / front runs / token tail /
+  adjacent CT / byte pairs / offset readings / block period
+  (PM §5.1, with numbers). b3 walks exactly under its difflib
+  list (29 exact + D12 def8 + 5 split, ends bit 149/160,
+  11-bit terminator); header/sbd/ls do NOT walk under theirs.
+  Six pins: header @0x5b d32 (len 3–6); b3 @0x1d6 (3,16) exact;
+  b4 @0x235 d16 (len 3–4); b4 P3 @0x278 d128 (len 3–8).
+- PM's load-bearing doubt: len 1–2 zero "deletions" in zero
+  runs of length 1–2 are uncoverable under min-len-3; the
+  difflib table parse is provably not the encoder's parse at
+  those bytes.
+
+## Coordinator synthesis owed when shards return
+1. Any candidate derivation rule (from W3, or the field
+   hypothesis from W2) must be tested against ALL FOUR
+   samples: blob1's unlisted set (W1), blob2's, blob3's, and
+   the six table pins. Name the sample that kills it, if any.
+2. Ladder: (a) blob1 encoder-true + Pro 2 verdict;
+   (b) derivation rule / corrected op model + rule reproducing
+   every unlisted set and pin; (c) one table block decoded
+   end-to-end from its token alone, DGST-verified;
+   (d) full CTAB unpack → only then ctab-tool gains the
+   decoder on this branch; (e) sbd thresholds / B2P ids /
+   CLHE retest only as far as (d) honestly reaches.
+3. If W1 and W2 both fail: PM's named close — the fork cannot
+   be resolved from 9B47 material alone; the unblocker is a
+   different-build CTAB the programme does not hold. Say so
+   plainly; do not spawn another round on the same material.
+
+## Deliverable
+RESULTS-PN.md in decomp/cwork/pn/ + shard reports in
+decomp/cwork/pn/shards/ (copied from pn-scratch/w{1,2,3}/),
+committed on pn-decoder.
