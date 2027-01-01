@@ -16,6 +16,7 @@
 extern "C" {
     fn ext_082eb394(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_082eb4f2(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_082eb59e(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 // ARM register-shift semantics for a byte shift amount
@@ -42,14 +43,19 @@ pub extern "C" fn fn_082eb60e(word0: u32, value: u32, count: u32, word3: u32) ->
     }
     let shift = level.wrapping_sub(8);
     let shifted = lsr32(value, shift);
-    // FFI tail call on the shifted path: the unsafe
-    // boundary.
-    unsafe {
-        ext_082eb4f2(
-            word0,
-            shifted,
-            shifted.wrapping_add(1),
-            lsr32(count_m1, shift).wrapping_add(1),
-        )
-    }
+    let shifted_count = lsr32(count_m1, shift).wrapping_add(1);
+    // FFI call on the shifted path: the unsafe boundary.
+    unsafe { ext_082eb4f2(word0, shifted, shifted.wrapping_add(1), shifted_count) };
+    // OC fix (NX R3 F9): stock then forms value masked to
+    // the low `shift` bits (register-shift semantics: a
+    // shift byte of 32 or more leaves value unmasked) and
+    // tail-calls 0x082EB59E(word0, masked, shift,
+    // shifted_count); its result is the return.
+    let shb = shift & 0xFF;
+    let masked = if shb >= 32 {
+        value
+    } else {
+        value & ((1u32 << shb) - 1)
+    };
+    unsafe { ext_082eb59e(word0, masked, shift, shifted_count) }
 }

@@ -20,7 +20,8 @@
 #![no_std]
 
 extern "C" {
-    fn ext_08267818(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_0826774c(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08267818(_: u32, _: u32, _: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 /// State block base.
@@ -42,19 +43,19 @@ fn read_u32(addr: u32) -> u32 {
 pub extern "C" fn fn_08267e78(value: u32, _unused1: u32, _unused2: u32, _unused3: u32) -> u32 {
     let state = read_u32(STATE);
     if state == 1 {
-        // The three discarded reads are observable and
-        // stay in the C's order.
-        let _ = read_u32(STATE.wrapping_add(WORD_OFF_8));
-        let _ = read_u32(STATE.wrapping_add(WORD_OFF_12));
-        let _ = read_u32(STATE.wrapping_add(WORD_OFF_4));
-        return 0x0832A20D;
+        // The three reads stay in the C's order; their
+        // values are the tail callee's arguments.
+        let word_at_8 = read_u32(STATE.wrapping_add(WORD_OFF_8));
+        let word_at_12 = read_u32(STATE.wrapping_add(WORD_OFF_12));
+        let word_at_4 = read_u32(STATE.wrapping_add(WORD_OFF_4));
+        return unsafe { ext_0826774c(0x0832A20D, word_at_4, word_at_8, word_at_12) };
     }
     if state != 2 && state != 3 {
         return value;
     }
-    let _ = read_u32(STATE.wrapping_add(WORD_OFF_12));
-    let _ = read_u32(STATE.wrapping_add(WORD_OFF_8));
+    let word_at_12 = read_u32(STATE.wrapping_add(WORD_OFF_12));
+    let word_at_8 = read_u32(STATE.wrapping_add(WORD_OFF_8));
     let word_at_4 = read_u32(STATE.wrapping_add(WORD_OFF_4));
     let word_at_16 = read_u32(STATE.wrapping_add(WORD_OFF_16));
-    unsafe { ext_08267818(0, word_at_16, 3, word_at_4) }
+    unsafe { ext_08267818(0, word_at_16, 3, word_at_4, word_at_8, word_at_12) }
 }

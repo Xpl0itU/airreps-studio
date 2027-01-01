@@ -17,6 +17,7 @@
 #![no_std]
 
 extern "C" {
+    fn ext_08267e20(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_083090b0(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309630(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309e10(_: u32, _: u32, _: u32, _: u32) -> u32;
@@ -45,5 +46,8 @@ pub extern "C" fn fn_081e61a8(ctx0: u32, ctx1: u32, ctx2: u32, ctx3: u32) -> u32
         return released;
     }
     unsafe { ext_08309e10(0x0833936C, 0x0601B480, released, WORD_CELL) };
-    0x0601B4BEu32.wrapping_add(0x36)
+    // OC Phase 1 (NX R1 F10): stock tail-branches to the
+    // error handler 0x08267e20 with (0x0601B4BE + 0x36,
+    // 0x0601B4BE, 0x21A, WORD_CELL).
+    unsafe { ext_08267e20(0x0601B4BEu32.wrapping_add(0x36), 0x0601B4BE, 0x21A, WORD_CELL) }
 }

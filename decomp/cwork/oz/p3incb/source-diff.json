@@ -1,0 +1,730 @@
+{
+ "0x0822f010": {
+  "rs_rel": "src/rust/fn_0822f010.rs",
+  "c_rel": "src/app/0822/app_fn_0822f010.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_0822f010.c",
+  "rs": {
+   "oz": "e99c33fb52b822ae9e82d98c93e2e442",
+   "oc-p1a": "e99c33fb52b822ae9e82d98c93e2e442",
+   "oc-p1b": "5f94e0ceed9a1b18a8423d5ef5d98555",
+   "oc-p1c": "e99c33fb52b822ae9e82d98c93e2e442",
+   "oc-p1d": "e99c33fb52b822ae9e82d98c93e2e442"
+  },
+  "c": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": "b60e099f91b798abf918290bee691dcd",
+   "oc-p1c": null,
+   "oc-p1d": null
+  }
+ },
+ "0x082f3108": {
+  "rs_rel": "src/rust/fixedpoint_transform3__082f3108.rs",
+  "c_rel": "src/app/082f/app_fn_082f3108.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_082f3108.c",
+  "rs": {
+   "oz": "2a7a44e716bb54e17372a5b31164d630",
+   "oc-p1a": "2a7a44e716bb54e17372a5b31164d630",
+   "oc-p1b": "2a7a44e716bb54e17372a5b31164d630",
+   "oc-p1c": "2a7a44e716bb54e17372a5b31164d630",
+   "oc-p1d": "dce7a61a237f31bf4a865ab409097ddb"
+  },
+  "c": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": "fe65cc48eac6bfde3bc3f97c533ad6bd"
+  }
+ },
+ "0x081dbf6c": {
+  "rs_rel": "src/rust/fn_081dbf6c.rs",
+  "c_rel": "src/app/081d/app_fn_081dbf6c.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_081dbf6c.c",
+  "rs": {
+   "oz": "2a42dea62bcacd38701c79e45844c8b0",
+   "oc-p1a": "b31bd686e9119b187d3d113b16879296",
+   "oc-p1b": "2a42dea62bcacd38701c79e45844c8b0",
+   "oc-p1c": "2a42dea62bcacd38701c79e45844c8b0",
+   "oc-p1d": "2a42dea62bcacd38701c79e45844c8b0"
+  },
+  "c": {
+   "oz": null,
+   "oc-p1a": "9d2bfcdde16f9020fcdf6f1ef7a4d6de",
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": "f4919277e5041ba6ead06d64feedefbc",
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  }
+ },
+ "0x082131d4": {
+  "rs_rel": "src/rust/table_find_word_entry__082131d4.rs",
+  "c_rel": "src/app/0821/app_fn_082131d4.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_082131d4.c",
+  "rs": {
+   "oz": "c2a20c9644caa9398b9ce43dedc09025",
+   "oc-p1a": "363803dee6fe8dbb3448e9324a55eadb",
+   "oc-p1b": "c2a20c9644caa9398b9ce43dedc09025",
+   "oc-p1c": "c2a20c9644caa9398b9ce43dedc09025",
+   "oc-p1d": "c2a20c9644caa9398b9ce43dedc09025"
+  },
+  "c": {
+   "oz": null,
+   "oc-p1a": "db1e6991cbb2b6100f11cae69fd2aebe",
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": "45bee7521a8b0559641159a197673359",
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  }
+ },
+ "0x081f4838": {
+  "rs_rel": "src/rust/init_record_ffff_fields__081f4838.rs",
+  "c_rel": "src/app/081f/app_fn_081f4838.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_081f4838.c",
+  "rs": {
+   "oz": "d7947ebab81243530558c703b773e0af",
+   "oc-p1a": "1705c24251b908a43e72b6e2b8248004",
+   "oc-p1b": "d7947ebab81243530558c703b773e0af",
+   "oc-p1c": "d7947ebab81243530558c703b773e0af",
+   "oc-p1d": "d7947ebab81243530558c703b773e0af"
+  },
+  "c": {
+   "oz": null,
+   "oc-p1a": "cc70f51b0232ef7eb2dbc11067eff735",
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": "04d6ab1b7be4ef8e46a0455522e760fc",
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  }
+ },
+ "0x081e4da8": {
+  "rs_rel": "src/rust/fn_081e4da8.rs",
+  "c_rel": "src/app/081e/app_fn_081e4da8.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_081e4da8.c",
+  "rs": {
+   "oz": "eb5dc7ab8be4f723ca9e4bf4e9c9fa6e",
+   "oc-p1a": "b404a622eaf4d5b899452a6243618737",
+   "oc-p1b": "eb5dc7ab8be4f723ca9e4bf4e9c9fa6e",
+   "oc-p1c": "eb5dc7ab8be4f723ca9e4bf4e9c9fa6e",
+   "oc-p1d": "eb5dc7ab8be4f723ca9e4bf4e9c9fa6e"
+  },
+  "c": {
+   "oz": null,
+   "oc-p1a": "2bc7bd28a4653e54114d34d9a779c61c",
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": "c99420e33a3cbaf3600a0fe475c9c0d8",
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  }
+ },
+ "0x08254a7c": {
+  "rs_rel": "src/rust/fn_08254a7c.rs",
+  "c_rel": "src/app/0825/app_fn_08254a7c.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_08254a7c.c",
+  "rs": {
+   "oz": "9d721c15298a5d2fb2a6bd805ac2e2f8",
+   "oc-p1a": "9d721c15298a5d2fb2a6bd805ac2e2f8",
+   "oc-p1b": "ca11429ac49f18f90d431e4b8333e2a4",
+   "oc-p1c": "9d721c15298a5d2fb2a6bd805ac2e2f8",
+   "oc-p1d": "9d721c15298a5d2fb2a6bd805ac2e2f8"
+  },
+  "c": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": "b5b7b154fdff614ee42ca885216ed7d2",
+   "oc-p1c": null,
+   "oc-p1d": null
+  }
+ },
+ "0x082b99c8": {
+  "rs_rel": "src/rust/fn_082b99c8.rs",
+  "c_rel": "src/app/082b/app_fn_082b99c8.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_082b99c8.c",
+  "rs": {
+   "oz": "2bf2a8e94e864919a410a200af8109cd",
+   "oc-p1a": "2bf2a8e94e864919a410a200af8109cd",
+   "oc-p1b": "2bf2a8e94e864919a410a200af8109cd",
+   "oc-p1c": "db9491f99dd22405b625073a77dc1569",
+   "oc-p1d": "2bf2a8e94e864919a410a200af8109cd"
+  },
+  "c": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": "348dd37fb9c63f353bf1c48d29354c8f",
+   "oc-p1d": null
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": "0d37e133bdeea83af180c86b93737e51",
+   "oc-p1d": null
+  }
+ },
+ "0x0825e8fc": {
+  "rs_rel": "src/rust/fn_0825e8fc.rs",
+  "c_rel": "src/app/0825/app_fn_0825e8fc.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_0825e8fc.c",
+  "rs": {
+   "oz": "8cd459c871a4cdaff634fc54a536206a",
+   "oc-p1a": "8cd459c871a4cdaff634fc54a536206a",
+   "oc-p1b": "0a20b32edbf36c67d123ec7811455eb2",
+   "oc-p1c": "8cd459c871a4cdaff634fc54a536206a",
+   "oc-p1d": "8cd459c871a4cdaff634fc54a536206a"
+  },
+  "c": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": "c4e9c7c176bdb91f9aaa69a8b32f9890",
+   "oc-p1c": null,
+   "oc-p1d": null
+  }
+ },
+ "0x08267e78": {
+  "rs_rel": "src/rust/fn_08267e78.rs",
+  "c_rel": "src/app/0826/app_fn_08267e78.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_08267e78.c",
+  "rs": {
+   "oz": "79e5d45cc1c500998b48e96e5ec36f84",
+   "oc-p1a": "79e5d45cc1c500998b48e96e5ec36f84",
+   "oc-p1b": "50d7eb0171a148160f6ed93fddddc2e0",
+   "oc-p1c": "79e5d45cc1c500998b48e96e5ec36f84",
+   "oc-p1d": "79e5d45cc1c500998b48e96e5ec36f84"
+  },
+  "c": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": "48db77bbba70ee4105effd2bf231260d",
+   "oc-p1c": null,
+   "oc-p1d": null
+  }
+ },
+ "0x0829d42c": {
+  "rs_rel": "src/rust/fn_0829d42c.rs",
+  "c_rel": "src/app/0829/app_fn_0829d42c.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_0829d42c.c",
+  "rs": {
+   "oz": "f4a90b436b351578ecf6c709f565c8f7",
+   "oc-p1a": "f4a90b436b351578ecf6c709f565c8f7",
+   "oc-p1b": "f4a90b436b351578ecf6c709f565c8f7",
+   "oc-p1c": "a90658d624497c803528c67b916bfcc2",
+   "oc-p1d": "f4a90b436b351578ecf6c709f565c8f7"
+  },
+  "c": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": "4dca04f6f60ea2c145c1741ae50d12f5",
+   "oc-p1d": null
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": "9433678cb1551655f8a36214a3d72cb0",
+   "oc-p1d": null
+  }
+ },
+ "0x081f41bc": {
+  "rs_rel": "src/rust/record_type_accept_check__081f41bc.rs",
+  "c_rel": "src/app/081f/app_fn_081f41bc.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_081f41bc.c",
+  "rs": {
+   "oz": "49c697328eb9ca59ccaa64f2d0ea4baf",
+   "oc-p1a": "1d41b38d259fc73cf3a13aee9674bd88",
+   "oc-p1b": "49c697328eb9ca59ccaa64f2d0ea4baf",
+   "oc-p1c": "49c697328eb9ca59ccaa64f2d0ea4baf",
+   "oc-p1d": "49c697328eb9ca59ccaa64f2d0ea4baf"
+  },
+  "c": {
+   "oz": null,
+   "oc-p1a": "ed70f298adc99a9ebd32fe271875340c",
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": "86e44aa7e8aeecdbd951516de42ab7bc",
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  }
+ },
+ "0x08361df4": {
+  "rs_rel": "src/rust/append_byte_pair_at_offset__08361df4.rs",
+  "c_rel": "src/app/0836/app_fn_08361df4.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_08361df4.c",
+  "rs": {
+   "oz": "835bbd898c860268a42c8cbd7172eb0a",
+   "oc-p1a": "835bbd898c860268a42c8cbd7172eb0a",
+   "oc-p1b": "835bbd898c860268a42c8cbd7172eb0a",
+   "oc-p1c": "835bbd898c860268a42c8cbd7172eb0a",
+   "oc-p1d": "a37707ba74fc047d9b3bce5dea49b8bd"
+  },
+  "c": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": "eb347671cc02abdb61e1d6350a7168ab"
+  }
+ },
+ "0x082b54c4": {
+  "rs_rel": "src/rust/fn_082b54c4.rs",
+  "c_rel": "src/app/082b/app_fn_082b54c4.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_082b54c4.c",
+  "rs": {
+   "oz": "2d2e94a025904bf5e5883b006735895a",
+   "oc-p1a": "2d2e94a025904bf5e5883b006735895a",
+   "oc-p1b": "2d2e94a025904bf5e5883b006735895a",
+   "oc-p1c": "4e348710fb14c8240cc99ff1bb6a893a",
+   "oc-p1d": "2d2e94a025904bf5e5883b006735895a"
+  },
+  "c": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": "e865f8b0769bac987bd32e702c9746de",
+   "oc-p1d": null
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": "00af7df9e2bb403e1aa4570aa2d6adda",
+   "oc-p1d": null
+  }
+ },
+ "0x082c0948": {
+  "rs_rel": "src/rust/apply_base_record_bitmask__082c0948.rs",
+  "c_rel": "src/app/082c/app_fn_082c0948.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_082c0948.c",
+  "rs": {
+   "oz": "039f3a1719275ed2c86a59cb837a58b2",
+   "oc-p1a": "039f3a1719275ed2c86a59cb837a58b2",
+   "oc-p1b": "039f3a1719275ed2c86a59cb837a58b2",
+   "oc-p1c": "560bbbd5dea28622d6a4ea4e4738c5c1",
+   "oc-p1d": "039f3a1719275ed2c86a59cb837a58b2"
+  },
+  "c": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": "3974805610bbedbd2cd8b492b18cd328",
+   "oc-p1d": null
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": "eb346814f5cf1339120984f67dfd4dbe",
+   "oc-p1d": null
+  }
+ },
+ "0x082cacec": {
+  "rs_rel": "src/rust/state_byte_transition__082cacec.rs",
+  "c_rel": "src/app/082c/app_fn_082cacec.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_082cacec.c",
+  "rs": {
+   "oz": "790de42201332d1e0543250267036d4c",
+   "oc-p1a": "790de42201332d1e0543250267036d4c",
+   "oc-p1b": "790de42201332d1e0543250267036d4c",
+   "oc-p1c": "939b6e5bd20a986d201b4b84708fa3ca",
+   "oc-p1d": "790de42201332d1e0543250267036d4c"
+  },
+  "c": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": "0df44a20914eccb1a22157ccb12b9aec",
+   "oc-p1d": null
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": "7324539fd70a802499b5e4612098362d",
+   "oc-p1d": null
+  }
+ },
+ "0x0828b0ec": {
+  "rs_rel": "src/rust/fn_0828b0ec.rs",
+  "c_rel": "src/app/0828/app_fn_0828b0ec.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_0828b0ec.c",
+  "rs": {
+   "oz": "5a56067793c3fac3a54d59c049ae4627",
+   "oc-p1a": "5a56067793c3fac3a54d59c049ae4627",
+   "oc-p1b": "ecf540497bec6e35a350fe11a23e1069",
+   "oc-p1c": "5a56067793c3fac3a54d59c049ae4627",
+   "oc-p1d": "5a56067793c3fac3a54d59c049ae4627"
+  },
+  "c": {
+   "oz": "f626534ebee6ca5c814d90eb866e5936",
+   "oc-p1a": "f626534ebee6ca5c814d90eb866e5936",
+   "oc-p1b": "d5ac3c1205a08b6bd54e831d88722263",
+   "oc-p1c": "f626534ebee6ca5c814d90eb866e5936",
+   "oc-p1d": "f626534ebee6ca5c814d90eb866e5936"
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  }
+ },
+ "0x082ec204": {
+  "rs_rel": "src/rust/fn_082ec204.rs",
+  "c_rel": "src/app/082e/app_fn_082ec204.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_082ec204.c",
+  "rs": {
+   "oz": "b95f9201c5bc73f5bb0d23c235714470",
+   "oc-p1a": "b95f9201c5bc73f5bb0d23c235714470",
+   "oc-p1b": "b95f9201c5bc73f5bb0d23c235714470",
+   "oc-p1c": "b95f9201c5bc73f5bb0d23c235714470",
+   "oc-p1d": "93c766d332ed2ebe446da8581c661d50"
+  },
+  "c": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": "460f9d97a8d2ae36c71e540648af604a"
+  }
+ },
+ "0x082eb60e": {
+  "rs_rel": "src/rust/fn_082eb60e.rs",
+  "c_rel": "src/app/082e/app_fn_082eb60e.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_082eb60e.c",
+  "rs": {
+   "oz": "23ce49f0efd984558e13cc5351b7f561",
+   "oc-p1a": "23ce49f0efd984558e13cc5351b7f561",
+   "oc-p1b": "23ce49f0efd984558e13cc5351b7f561",
+   "oc-p1c": "23ce49f0efd984558e13cc5351b7f561",
+   "oc-p1d": "2cf3062416782b64fe1688fe6eff72fc"
+  },
+  "c": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": "d9416e0fcb480072273bb514a92358e1"
+  }
+ },
+ "0x08357fac": {
+  "rs_rel": "src/rust/fn_08357fac.rs",
+  "c_rel": "src/app/0835/app_fn_08357fac.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_08357fac.c",
+  "rs": {
+   "oz": "46a406199c4a71b0bb68fac4a82f478e",
+   "oc-p1a": "46a406199c4a71b0bb68fac4a82f478e",
+   "oc-p1b": "46a406199c4a71b0bb68fac4a82f478e",
+   "oc-p1c": "46a406199c4a71b0bb68fac4a82f478e",
+   "oc-p1d": "ec033ebec4bb42bed6f9b92e2d933803"
+  },
+  "c": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": "bc7a6d757f764336390c47271715371d"
+  }
+ },
+ "0x08308ad0": {
+  "rs_rel": "src/rust/grow_buffer__08308ad0.rs",
+  "c_rel": "src/app/0830/app_fn_08308ad0.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_08308ad0.c",
+  "rs": {
+   "oz": "e9300049049fbdd6ecbd93461e453f47",
+   "oc-p1a": "e9300049049fbdd6ecbd93461e453f47",
+   "oc-p1b": "e9300049049fbdd6ecbd93461e453f47",
+   "oc-p1c": "e9300049049fbdd6ecbd93461e453f47",
+   "oc-p1d": "9fefe763ae6f9cc430195498c7f18b86"
+  },
+  "c": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": "93deeccfd07eb0695bde6744f389f70f"
+  }
+ },
+ "0x081e61a8": {
+  "rs_rel": "src/rust/fn_081e61a8.rs",
+  "c_rel": "src/app/081e/app_fn_081e61a8.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_081e61a8.c",
+  "rs": {
+   "oz": "74fe25bd2f9603b2bf97ea91445336dc",
+   "oc-p1a": "b27ddde77d8907c362b6a062a2d87362",
+   "oc-p1b": "74fe25bd2f9603b2bf97ea91445336dc",
+   "oc-p1c": "74fe25bd2f9603b2bf97ea91445336dc",
+   "oc-p1d": "74fe25bd2f9603b2bf97ea91445336dc"
+  },
+  "c": {
+   "oz": null,
+   "oc-p1a": "76c25d02e9c60037ee0712259eb93ce3",
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": "e5b47e1e8d6a583bd2058803eb5fc5b1",
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  }
+ },
+ "0x082b08f8": {
+  "rs_rel": "src/rust/append_bytes_and_forward_block__082b08f8.rs",
+  "c_rel": "src/app/082b/app_fn_082b08f8.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_082b08f8.c",
+  "rs": {
+   "oz": "36c6996f98dab88a3c2aa7cd90b5c728",
+   "oc-p1a": "36c6996f98dab88a3c2aa7cd90b5c728",
+   "oc-p1b": "36c6996f98dab88a3c2aa7cd90b5c728",
+   "oc-p1c": "de3c4cf90050f5d39035aac849bcc5c7",
+   "oc-p1d": "36c6996f98dab88a3c2aa7cd90b5c728"
+  },
+  "c": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": "7897f10ac2df465b9fe21cf8ada3f21c",
+   "oc-p1d": null
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": "bedc584d8070d633d865e76100c9dbae",
+   "oc-p1d": null
+  }
+ },
+ "0x082bb9d0": {
+  "rs_rel": "src/rust/fn_082bb9d0.rs",
+  "c_rel": "src/app/082b/app_fn_082bb9d0.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_082bb9d0.c",
+  "rs": {
+   "oz": "7300236ab54f9abbdca66a9e925faa13",
+   "oc-p1a": "7300236ab54f9abbdca66a9e925faa13",
+   "oc-p1b": "7300236ab54f9abbdca66a9e925faa13",
+   "oc-p1c": "df1fb627e4ad4629fa17cb5c9b821a5c",
+   "oc-p1d": "7300236ab54f9abbdca66a9e925faa13"
+  },
+  "c": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": "d2864d57b188da7a1517aa61297e493b",
+   "oc-p1d": null
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": "dd835c92e6830e4da2a2f8edfe536856",
+   "oc-p1d": null
+  }
+ },
+ "0x0833fa28": {
+  "rs_rel": "src/rust/fn_0833fa28.rs",
+  "c_rel": "src/app/0833/app_fn_0833fa28.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_0833fa28.c",
+  "rs": {
+   "oz": "f974a56950434d876749ff814c2bfbb3",
+   "oc-p1a": "f974a56950434d876749ff814c2bfbb3",
+   "oc-p1b": "f974a56950434d876749ff814c2bfbb3",
+   "oc-p1c": "f974a56950434d876749ff814c2bfbb3",
+   "oc-p1d": "291cd4a16774e676de605b278a643716"
+  },
+  "c": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": "ca6d49f2dd0fd12295c4871f03d3ab93"
+  }
+ },
+ "0x08222f38": {
+  "rs_rel": "src/rust/fn_08222f38.rs",
+  "c_rel": "src/app/0822/app_fn_08222f38.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_08222f38.c",
+  "rs": {
+   "oz": "2a9055858353ed068f25eeb23f5b4c9d",
+   "oc-p1a": "59def7ed14ef929d2f2403e615a7cb53",
+   "oc-p1b": "2a9055858353ed068f25eeb23f5b4c9d",
+   "oc-p1c": "2a9055858353ed068f25eeb23f5b4c9d",
+   "oc-p1d": "2a9055858353ed068f25eeb23f5b4c9d"
+  },
+  "c": {
+   "oz": null,
+   "oc-p1a": "decce0f9d932cffa8e99a1370f01a36e",
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": "8086ac1209f6b4518bb852ee96f1e827",
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  }
+ },
+ "0x082bd16c": {
+  "rs_rel": "src/rust/fn_082bd16c.rs",
+  "c_rel": "src/app/082b/app_fn_082bd16c.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_082bd16c.c",
+  "rs": {
+   "oz": "2bc044269c15405ec412836bbf41f987",
+   "oc-p1a": "2bc044269c15405ec412836bbf41f987",
+   "oc-p1b": "2bc044269c15405ec412836bbf41f987",
+   "oc-p1c": "73f2af70b3be90e2bad834b5aeac59f0",
+   "oc-p1d": "2bc044269c15405ec412836bbf41f987"
+  },
+  "c": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": "97b8e492e7d79bf6e9c6a7d13c12a0d6",
+   "oc-p1d": null
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": null,
+   "oc-p1b": null,
+   "oc-p1c": "e8079bf4817905f440f785115fc5f72a",
+   "oc-p1d": null
+  }
+ },
+ "0x0820fc80": {
+  "rs_rel": "src/rust/fn_0820fc80.rs",
+  "c_rel": "src/app/0820/app_fn_0820fc80.c",
+  "lz_rel": "cwork/lz/csrc/app_fn_0820fc80.c",
+  "rs": {
+   "oz": "f868942e5d612b8cc426565b9ac834a7",
+   "oc-p1a": "304b0217f5d765f8822fb4db6f532caf",
+   "oc-p1b": "f868942e5d612b8cc426565b9ac834a7",
+   "oc-p1c": "f868942e5d612b8cc426565b9ac834a7",
+   "oc-p1d": "f868942e5d612b8cc426565b9ac834a7"
+  },
+  "c": {
+   "oz": null,
+   "oc-p1a": "2f0f228f566cc32226e625a29f418103",
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  },
+  "lz": {
+   "oz": null,
+   "oc-p1a": "518eb13569e260384ea1f003ce9c1cf9",
+   "oc-p1b": null,
+   "oc-p1c": null,
+   "oc-p1d": null
+  }
+ }
+}

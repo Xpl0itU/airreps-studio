@@ -20,7 +20,7 @@
 
 extern "C" {
     fn ext_08267dd4(_: u32, _: u32, _: u32, _: u32) -> u32;
-    fn ext_082d31c8(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_082d31c8(_: u32, _: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_082d32dc(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
@@ -54,7 +54,7 @@ pub extern "C" fn state_byte_transition__082cacec(state_ptr: u32, _unused1: u32,
     let table = read_u32(TABLE_BASE_CELL).wrapping_add(TABLE_OFF);
     match state {
         1 => {
-            unsafe { ext_082d31c8(table, state_ptr, 0, 0x1E) };
+            unsafe { ext_082d31c8(table, state_ptr, 0, 0x1E, 1) };
             write_u8(state_ptr, 2);
             1
         }

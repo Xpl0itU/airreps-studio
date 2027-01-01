@@ -57,8 +57,8 @@ pub extern "C" fn apply_base_record_bitmask__082c0948(input_rec: u32, out_rec: u
     {
         unsafe { clear_byte_bits(out_rec, 0x04) };
     }
-    if (unsafe { read_byte(BASE_RECORD.wrapping_add(3)) } as i8) < 0
-        || (unsafe { read_byte(input_rec.wrapping_add(56)) } as i8) < 0
+    if (unsafe { read_byte(BASE_RECORD.wrapping_add(3)) } as i8) >= 0
+        || (unsafe { read_byte(input_rec.wrapping_add(56)) } as i8) >= 0
     {
         unsafe { clear_byte_bits(out_rec, 0x08) };
     }
@@ -82,8 +82,8 @@ pub extern "C" fn apply_base_record_bitmask__082c0948(input_rec: u32, out_rec: u
     {
         unsafe { clear_half_bits(out_rec, 0x0280) };
     }
-    if (unsafe { read_byte(BASE_RECORD.wrapping_add(5)) } as i8) < 0
-        || (unsafe { read_byte(input_rec.wrapping_add(58)) } as i8) < 0
+    if (unsafe { read_byte(BASE_RECORD.wrapping_add(5)) } as i8) >= 0
+        || (unsafe { read_byte(input_rec.wrapping_add(58)) } as i8) >= 0
     {
         unsafe { clear_byte_bits(out_rec.wrapping_add(1), 0x03) };
     }

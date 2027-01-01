@@ -1,0 +1,612 @@
+{
+ "0x0822f010": {
+  "fix_branch": "oc-p1b",
+  "files": [
+   {
+    "path": "src/rust/fn_0822f010.rs",
+    "kind": "rust",
+    "md5": "5f94e0ceed9a1b18a8423d5ef5d98555",
+    "from": "oc-p1b"
+   }
+  ],
+  "c_fixed_md5": "b60e099f91b798abf918290bee691dcd",
+  "c_source_on_fix_branch": "lz-cache",
+  "c_oz_prefix_md5": "b60e099f91b798abf918290bee691dcd",
+  "c_changed_vs_oz_prefix": false,
+  "c_action": "none \u2014 RS-side only fix (OC batch B); C twin unchanged, not copied"
+ },
+ "0x082f3108": {
+  "fix_branch": "oc-p1d",
+  "files": [
+   {
+    "path": "src/rust/fixedpoint_transform3__082f3108.rs",
+    "kind": "rust",
+    "md5": "dce7a61a237f31bf4a865ab409097ddb",
+    "from": "oc-p1d"
+   },
+   {
+    "path": "src/app/082f/app_fn_082f3108.c",
+    "kind": "c",
+    "md5": "fe65cc48eac6bfde3bc3f97c533ad6bd",
+    "from": "oc-p1d:lz-cache"
+   }
+  ],
+  "c_fixed_md5": "fe65cc48eac6bfde3bc3f97c533ad6bd",
+  "c_source_on_fix_branch": "lz-cache",
+  "c_oz_prefix_md5": "9acf76edd6b701f0ea63fde5681db608",
+  "c_changed_vs_oz_prefix": true,
+  "c_action": "restored at in-tree path fn_diff prefers, byte-identical to fix-branch lz-cache text"
+ },
+ "0x081dbf6c": {
+  "fix_branch": "oc-p1a",
+  "files": [
+   {
+    "path": "src/rust/fn_081dbf6c.rs",
+    "kind": "rust",
+    "md5": "b31bd686e9119b187d3d113b16879296",
+    "from": "oc-p1a"
+   },
+   {
+    "path": "src/app/081d/app_fn_081dbf6c.c",
+    "kind": "c",
+    "md5": "9d2bfcdde16f9020fcdf6f1ef7a4d6de",
+    "from": "oc-p1a:in-tree"
+   }
+  ],
+  "c_fixed_md5": "9d2bfcdde16f9020fcdf6f1ef7a4d6de",
+  "c_source_on_fix_branch": "in-tree",
+  "c_oz_prefix_md5": "f4919277e5041ba6ead06d64feedefbc",
+  "c_changed_vs_oz_prefix": true,
+  "c_action": "restored at in-tree path fn_diff prefers, byte-identical to fix-branch in-tree text"
+ },
+ "0x082131d4": {
+  "fix_branch": "oc-p1a",
+  "files": [
+   {
+    "path": "src/rust/table_find_word_entry__082131d4.rs",
+    "kind": "rust",
+    "md5": "363803dee6fe8dbb3448e9324a55eadb",
+    "from": "oc-p1a"
+   },
+   {
+    "path": "src/app/0821/app_fn_082131d4.c",
+    "kind": "c",
+    "md5": "db1e6991cbb2b6100f11cae69fd2aebe",
+    "from": "oc-p1a:in-tree"
+   }
+  ],
+  "c_fixed_md5": "db1e6991cbb2b6100f11cae69fd2aebe",
+  "c_source_on_fix_branch": "in-tree",
+  "c_oz_prefix_md5": "45bee7521a8b0559641159a197673359",
+  "c_changed_vs_oz_prefix": true,
+  "c_action": "restored at in-tree path fn_diff prefers, byte-identical to fix-branch in-tree text"
+ },
+ "0x081f4838": {
+  "fix_branch": "oc-p1a",
+  "files": [
+   {
+    "path": "src/rust/init_record_ffff_fields__081f4838.rs",
+    "kind": "rust",
+    "md5": "1705c24251b908a43e72b6e2b8248004",
+    "from": "oc-p1a"
+   },
+   {
+    "path": "src/app/081f/app_fn_081f4838.c",
+    "kind": "c",
+    "md5": "cc70f51b0232ef7eb2dbc11067eff735",
+    "from": "oc-p1a:in-tree"
+   }
+  ],
+  "c_fixed_md5": "cc70f51b0232ef7eb2dbc11067eff735",
+  "c_source_on_fix_branch": "in-tree",
+  "c_oz_prefix_md5": "04d6ab1b7be4ef8e46a0455522e760fc",
+  "c_changed_vs_oz_prefix": true,
+  "c_action": "restored at in-tree path fn_diff prefers, byte-identical to fix-branch in-tree text"
+ },
+ "0x081e4da8": {
+  "fix_branch": "oc-p1a",
+  "files": [
+   {
+    "path": "src/rust/fn_081e4da8.rs",
+    "kind": "rust",
+    "md5": "b404a622eaf4d5b899452a6243618737",
+    "from": "oc-p1a"
+   },
+   {
+    "path": "src/app/081e/app_fn_081e4da8.c",
+    "kind": "c",
+    "md5": "2bc7bd28a4653e54114d34d9a779c61c",
+    "from": "oc-p1a:in-tree"
+   }
+  ],
+  "c_fixed_md5": "2bc7bd28a4653e54114d34d9a779c61c",
+  "c_source_on_fix_branch": "in-tree",
+  "c_oz_prefix_md5": "c99420e33a3cbaf3600a0fe475c9c0d8",
+  "c_changed_vs_oz_prefix": true,
+  "c_action": "restored at in-tree path fn_diff prefers, byte-identical to fix-branch in-tree text"
+ },
+ "0x08254a7c": {
+  "fix_branch": "oc-p1b",
+  "files": [
+   {
+    "path": "src/rust/fn_08254a7c.rs",
+    "kind": "rust",
+    "md5": "ca11429ac49f18f90d431e4b8333e2a4",
+    "from": "oc-p1b"
+   },
+   {
+    "path": "src/app/0825/app_fn_08254a7c.c",
+    "kind": "c",
+    "md5": "b5b7b154fdff614ee42ca885216ed7d2",
+    "from": "oc-p1b:lz-cache"
+   }
+  ],
+  "c_fixed_md5": "b5b7b154fdff614ee42ca885216ed7d2",
+  "c_source_on_fix_branch": "lz-cache",
+  "c_oz_prefix_md5": "e45abfc55a4bb91d6d95829743fc983c",
+  "c_changed_vs_oz_prefix": true,
+  "c_action": "restored at in-tree path fn_diff prefers, byte-identical to fix-branch lz-cache text"
+ },
+ "0x082b99c8": {
+  "fix_branch": "oc-p1c",
+  "files": [
+   {
+    "path": "src/rust/fn_082b99c8.rs",
+    "kind": "rust",
+    "md5": "db9491f99dd22405b625073a77dc1569",
+    "from": "oc-p1c"
+   },
+   {
+    "path": "src/app/082b/app_fn_082b99c8.c",
+    "kind": "c",
+    "md5": "348dd37fb9c63f353bf1c48d29354c8f",
+    "from": "oc-p1c:in-tree"
+   }
+  ],
+  "c_fixed_md5": "348dd37fb9c63f353bf1c48d29354c8f",
+  "c_source_on_fix_branch": "in-tree",
+  "c_oz_prefix_md5": "0d37e133bdeea83af180c86b93737e51",
+  "c_changed_vs_oz_prefix": true,
+  "c_action": "restored at in-tree path fn_diff prefers, byte-identical to fix-branch in-tree text"
+ },
+ "0x0825e8fc": {
+  "fix_branch": "oc-p1b",
+  "files": [
+   {
+    "path": "src/rust/fn_0825e8fc.rs",
+    "kind": "rust",
+    "md5": "0a20b32edbf36c67d123ec7811455eb2",
+    "from": "oc-p1b"
+   },
+   {
+    "path": "src/app/0825/app_fn_0825e8fc.c",
+    "kind": "c",
+    "md5": "c4e9c7c176bdb91f9aaa69a8b32f9890",
+    "from": "oc-p1b:lz-cache"
+   }
+  ],
+  "c_fixed_md5": "c4e9c7c176bdb91f9aaa69a8b32f9890",
+  "c_source_on_fix_branch": "lz-cache",
+  "c_oz_prefix_md5": "77a611b298b1f767124a23b36f177580",
+  "c_changed_vs_oz_prefix": true,
+  "c_action": "restored at in-tree path fn_diff prefers, byte-identical to fix-branch lz-cache text"
+ },
+ "0x08267e78": {
+  "fix_branch": "oc-p1b",
+  "files": [
+   {
+    "path": "src/rust/fn_08267e78.rs",
+    "kind": "rust",
+    "md5": "50d7eb0171a148160f6ed93fddddc2e0",
+    "from": "oc-p1b"
+   },
+   {
+    "path": "src/app/0826/app_fn_08267e78.c",
+    "kind": "c",
+    "md5": "48db77bbba70ee4105effd2bf231260d",
+    "from": "oc-p1b:lz-cache"
+   }
+  ],
+  "c_fixed_md5": "48db77bbba70ee4105effd2bf231260d",
+  "c_source_on_fix_branch": "lz-cache",
+  "c_oz_prefix_md5": "64aab018bde87d9032dee23c55eedb4e",
+  "c_changed_vs_oz_prefix": true,
+  "c_action": "restored at in-tree path fn_diff prefers, byte-identical to fix-branch lz-cache text"
+ },
+ "0x0829d42c": {
+  "fix_branch": "oc-p1c",
+  "files": [
+   {
+    "path": "src/rust/fn_0829d42c.rs",
+    "kind": "rust",
+    "md5": "a90658d624497c803528c67b916bfcc2",
+    "from": "oc-p1c"
+   },
+   {
+    "path": "src/app/0829/app_fn_0829d42c.c",
+    "kind": "c",
+    "md5": "4dca04f6f60ea2c145c1741ae50d12f5",
+    "from": "oc-p1c:in-tree"
+   }
+  ],
+  "c_fixed_md5": "4dca04f6f60ea2c145c1741ae50d12f5",
+  "c_source_on_fix_branch": "in-tree",
+  "c_oz_prefix_md5": "9433678cb1551655f8a36214a3d72cb0",
+  "c_changed_vs_oz_prefix": true,
+  "c_action": "restored at in-tree path fn_diff prefers, byte-identical to fix-branch in-tree text"
+ },
+ "0x081f41bc": {
+  "fix_branch": "oc-p1a",
+  "files": [
+   {
+    "path": "src/rust/record_type_accept_check__081f41bc.rs",
+    "kind": "rust",
+    "md5": "1d41b38d259fc73cf3a13aee9674bd88",
+    "from": "oc-p1a"
+   },
+   {
+    "path": "src/app/081f/app_fn_081f41bc.c",
+    "kind": "c",
+    "md5": "ed70f298adc99a9ebd32fe271875340c",
+    "from": "oc-p1a:in-tree"
+   }
+  ],
+  "c_fixed_md5": "ed70f298adc99a9ebd32fe271875340c",
+  "c_source_on_fix_branch": "in-tree",
+  "c_oz_prefix_md5": "86e44aa7e8aeecdbd951516de42ab7bc",
+  "c_changed_vs_oz_prefix": true,
+  "c_action": "restored at in-tree path fn_diff prefers, byte-identical to fix-branch in-tree text"
+ },
+ "0x08361df4": {
+  "fix_branch": "oc-p1d",
+  "files": [
+   {
+    "path": "src/rust/append_byte_pair_at_offset__08361df4.rs",
+    "kind": "rust",
+    "md5": "a37707ba74fc047d9b3bce5dea49b8bd",
+    "from": "oc-p1d"
+   },
+   {
+    "path": "src/app/0836/app_fn_08361df4.c",
+    "kind": "c",
+    "md5": "eb347671cc02abdb61e1d6350a7168ab",
+    "from": "oc-p1d:lz-cache"
+   }
+  ],
+  "c_fixed_md5": "eb347671cc02abdb61e1d6350a7168ab",
+  "c_source_on_fix_branch": "lz-cache",
+  "c_oz_prefix_md5": "242e03fca2ec34aa541c319c900de64d",
+  "c_changed_vs_oz_prefix": true,
+  "c_action": "restored at in-tree path fn_diff prefers, byte-identical to fix-branch lz-cache text"
+ },
+ "0x082b54c4": {
+  "fix_branch": "oc-p1c",
+  "files": [
+   {
+    "path": "src/rust/fn_082b54c4.rs",
+    "kind": "rust",
+    "md5": "4e348710fb14c8240cc99ff1bb6a893a",
+    "from": "oc-p1c"
+   },
+   {
+    "path": "src/app/082b/app_fn_082b54c4.c",
+    "kind": "c",
+    "md5": "e865f8b0769bac987bd32e702c9746de",
+    "from": "oc-p1c:in-tree"
+   }
+  ],
+  "c_fixed_md5": "e865f8b0769bac987bd32e702c9746de",
+  "c_source_on_fix_branch": "in-tree",
+  "c_oz_prefix_md5": "00af7df9e2bb403e1aa4570aa2d6adda",
+  "c_changed_vs_oz_prefix": true,
+  "c_action": "restored at in-tree path fn_diff prefers, byte-identical to fix-branch in-tree text"
+ },
+ "0x082c0948": {
+  "fix_branch": "oc-p1c",
+  "files": [
+   {
+    "path": "src/rust/apply_base_record_bitmask__082c0948.rs",
+    "kind": "rust",
+    "md5": "560bbbd5dea28622d6a4ea4e4738c5c1",
+    "from": "oc-p1c"
+   },
+   {
+    "path": "src/app/082c/app_fn_082c0948.c",
+    "kind": "c",
+    "md5": "3974805610bbedbd2cd8b492b18cd328",
+    "from": "oc-p1c:in-tree"
+   }
+  ],
+  "c_fixed_md5": "3974805610bbedbd2cd8b492b18cd328",
+  "c_source_on_fix_branch": "in-tree",
+  "c_oz_prefix_md5": "eb346814f5cf1339120984f67dfd4dbe",
+  "c_changed_vs_oz_prefix": true,
+  "c_action": "restored at in-tree path fn_diff prefers, byte-identical to fix-branch in-tree text"
+ },
+ "0x082cacec": {
+  "fix_branch": "oc-p1c",
+  "files": [
+   {
+    "path": "src/rust/state_byte_transition__082cacec.rs",
+    "kind": "rust",
+    "md5": "939b6e5bd20a986d201b4b84708fa3ca",
+    "from": "oc-p1c"
+   },
+   {
+    "path": "src/app/082c/app_fn_082cacec.c",
+    "kind": "c",
+    "md5": "0df44a20914eccb1a22157ccb12b9aec",
+    "from": "oc-p1c:in-tree"
+   }
+  ],
+  "c_fixed_md5": "0df44a20914eccb1a22157ccb12b9aec",
+  "c_source_on_fix_branch": "in-tree",
+  "c_oz_prefix_md5": "7324539fd70a802499b5e4612098362d",
+  "c_changed_vs_oz_prefix": true,
+  "c_action": "restored at in-tree path fn_diff prefers, byte-identical to fix-branch in-tree text"
+ },
+ "0x0828b0ec": {
+  "fix_branch": "oc-p1b",
+  "files": [
+   {
+    "path": "src/rust/fn_0828b0ec.rs",
+    "kind": "rust",
+    "md5": "ecf540497bec6e35a350fe11a23e1069",
+    "from": "oc-p1b"
+   },
+   {
+    "path": "src/app/0828/app_fn_0828b0ec.c",
+    "kind": "c",
+    "md5": "d5ac3c1205a08b6bd54e831d88722263",
+    "from": "oc-p1b:in-tree"
+   }
+  ],
+  "c_fixed_md5": "d5ac3c1205a08b6bd54e831d88722263",
+  "c_source_on_fix_branch": "in-tree",
+  "c_oz_prefix_md5": "f626534ebee6ca5c814d90eb866e5936",
+  "c_changed_vs_oz_prefix": true,
+  "c_action": "restored at in-tree path fn_diff prefers, byte-identical to fix-branch in-tree text"
+ },
+ "0x082ec204": {
+  "fix_branch": "oc-p1d",
+  "files": [
+   {
+    "path": "src/rust/fn_082ec204.rs",
+    "kind": "rust",
+    "md5": "93c766d332ed2ebe446da8581c661d50",
+    "from": "oc-p1d"
+   },
+   {
+    "path": "src/app/082e/app_fn_082ec204.c",
+    "kind": "c",
+    "md5": "460f9d97a8d2ae36c71e540648af604a",
+    "from": "oc-p1d:lz-cache"
+   }
+  ],
+  "c_fixed_md5": "460f9d97a8d2ae36c71e540648af604a",
+  "c_source_on_fix_branch": "lz-cache",
+  "c_oz_prefix_md5": "b7c7d7c665a6cf95936f9e8954cc206f",
+  "c_changed_vs_oz_prefix": true,
+  "c_action": "restored at in-tree path fn_diff prefers, byte-identical to fix-branch lz-cache text"
+ },
+ "0x082eb60e": {
+  "fix_branch": "oc-p1d",
+  "files": [
+   {
+    "path": "src/rust/fn_082eb60e.rs",
+    "kind": "rust",
+    "md5": "2cf3062416782b64fe1688fe6eff72fc",
+    "from": "oc-p1d"
+   },
+   {
+    "path": "src/app/082e/app_fn_082eb60e.c",
+    "kind": "c",
+    "md5": "d9416e0fcb480072273bb514a92358e1",
+    "from": "oc-p1d:lz-cache"
+   }
+  ],
+  "c_fixed_md5": "d9416e0fcb480072273bb514a92358e1",
+  "c_source_on_fix_branch": "lz-cache",
+  "c_oz_prefix_md5": "08a1ee4fe7f4cd579bbc8c7d7ff6ce58",
+  "c_changed_vs_oz_prefix": true,
+  "c_action": "restored at in-tree path fn_diff prefers, byte-identical to fix-branch lz-cache text"
+ },
+ "0x08357fac": {
+  "fix_branch": "oc-p1d",
+  "files": [
+   {
+    "path": "src/rust/fn_08357fac.rs",
+    "kind": "rust",
+    "md5": "ec033ebec4bb42bed6f9b92e2d933803",
+    "from": "oc-p1d"
+   },
+   {
+    "path": "src/app/0835/app_fn_08357fac.c",
+    "kind": "c",
+    "md5": "bc7a6d757f764336390c47271715371d",
+    "from": "oc-p1d:lz-cache"
+   }
+  ],
+  "c_fixed_md5": "bc7a6d757f764336390c47271715371d",
+  "c_source_on_fix_branch": "lz-cache",
+  "c_oz_prefix_md5": "37bde70168b38e40d3052f08ac9a0d35",
+  "c_changed_vs_oz_prefix": true,
+  "c_action": "restored at in-tree path fn_diff prefers, byte-identical to fix-branch lz-cache text"
+ },
+ "0x08308ad0": {
+  "fix_branch": "oc-p1d",
+  "files": [
+   {
+    "path": "src/rust/grow_buffer__08308ad0.rs",
+    "kind": "rust",
+    "md5": "9fefe763ae6f9cc430195498c7f18b86",
+    "from": "oc-p1d"
+   },
+   {
+    "path": "src/app/0830/app_fn_08308ad0.c",
+    "kind": "c",
+    "md5": "93deeccfd07eb0695bde6744f389f70f",
+    "from": "oc-p1d:lz-cache"
+   }
+  ],
+  "c_fixed_md5": "93deeccfd07eb0695bde6744f389f70f",
+  "c_source_on_fix_branch": "lz-cache",
+  "c_oz_prefix_md5": "34aa52535c834581d47ab37e44965d90",
+  "c_changed_vs_oz_prefix": true,
+  "c_action": "restored at in-tree path fn_diff prefers, byte-identical to fix-branch lz-cache text"
+ },
+ "0x081e61a8": {
+  "fix_branch": "oc-p1a",
+  "files": [
+   {
+    "path": "src/rust/fn_081e61a8.rs",
+    "kind": "rust",
+    "md5": "b27ddde77d8907c362b6a062a2d87362",
+    "from": "oc-p1a"
+   },
+   {
+    "path": "src/app/081e/app_fn_081e61a8.c",
+    "kind": "c",
+    "md5": "76c25d02e9c60037ee0712259eb93ce3",
+    "from": "oc-p1a:in-tree"
+   }
+  ],
+  "c_fixed_md5": "76c25d02e9c60037ee0712259eb93ce3",
+  "c_source_on_fix_branch": "in-tree",
+  "c_oz_prefix_md5": "e5b47e1e8d6a583bd2058803eb5fc5b1",
+  "c_changed_vs_oz_prefix": true,
+  "c_action": "restored at in-tree path fn_diff prefers, byte-identical to fix-branch in-tree text"
+ },
+ "0x082b08f8": {
+  "fix_branch": "oc-p1c",
+  "files": [
+   {
+    "path": "src/rust/append_bytes_and_forward_block__082b08f8.rs",
+    "kind": "rust",
+    "md5": "de3c4cf90050f5d39035aac849bcc5c7",
+    "from": "oc-p1c"
+   },
+   {
+    "path": "src/app/082b/app_fn_082b08f8.c",
+    "kind": "c",
+    "md5": "7897f10ac2df465b9fe21cf8ada3f21c",
+    "from": "oc-p1c:in-tree"
+   }
+  ],
+  "c_fixed_md5": "7897f10ac2df465b9fe21cf8ada3f21c",
+  "c_source_on_fix_branch": "in-tree",
+  "c_oz_prefix_md5": "bedc584d8070d633d865e76100c9dbae",
+  "c_changed_vs_oz_prefix": true,
+  "c_action": "restored at in-tree path fn_diff prefers, byte-identical to fix-branch in-tree text"
+ },
+ "0x082bb9d0": {
+  "fix_branch": "oc-p1c",
+  "files": [
+   {
+    "path": "src/rust/fn_082bb9d0.rs",
+    "kind": "rust",
+    "md5": "df1fb627e4ad4629fa17cb5c9b821a5c",
+    "from": "oc-p1c"
+   },
+   {
+    "path": "src/app/082b/app_fn_082bb9d0.c",
+    "kind": "c",
+    "md5": "d2864d57b188da7a1517aa61297e493b",
+    "from": "oc-p1c:in-tree"
+   }
+  ],
+  "c_fixed_md5": "d2864d57b188da7a1517aa61297e493b",
+  "c_source_on_fix_branch": "in-tree",
+  "c_oz_prefix_md5": "dd835c92e6830e4da2a2f8edfe536856",
+  "c_changed_vs_oz_prefix": true,
+  "c_action": "restored at in-tree path fn_diff prefers, byte-identical to fix-branch in-tree text"
+ },
+ "0x0833fa28": {
+  "fix_branch": "oc-p1d",
+  "files": [
+   {
+    "path": "src/rust/fn_0833fa28.rs",
+    "kind": "rust",
+    "md5": "291cd4a16774e676de605b278a643716",
+    "from": "oc-p1d"
+   },
+   {
+    "path": "src/app/0833/app_fn_0833fa28.c",
+    "kind": "c",
+    "md5": "ca6d49f2dd0fd12295c4871f03d3ab93",
+    "from": "oc-p1d:lz-cache"
+   }
+  ],
+  "c_fixed_md5": "ca6d49f2dd0fd12295c4871f03d3ab93",
+  "c_source_on_fix_branch": "lz-cache",
+  "c_oz_prefix_md5": "d81dd8e9e33ab62b7cde527acf7052d6",
+  "c_changed_vs_oz_prefix": true,
+  "c_action": "restored at in-tree path fn_diff prefers, byte-identical to fix-branch lz-cache text"
+ },
+ "0x08222f38": {
+  "fix_branch": "oc-p1a",
+  "files": [
+   {
+    "path": "src/rust/fn_08222f38.rs",
+    "kind": "rust",
+    "md5": "59def7ed14ef929d2f2403e615a7cb53",
+    "from": "oc-p1a"
+   },
+   {
+    "path": "src/app/0822/app_fn_08222f38.c",
+    "kind": "c",
+    "md5": "decce0f9d932cffa8e99a1370f01a36e",
+    "from": "oc-p1a:in-tree"
+   }
+  ],
+  "c_fixed_md5": "decce0f9d932cffa8e99a1370f01a36e",
+  "c_source_on_fix_branch": "in-tree",
+  "c_oz_prefix_md5": "8086ac1209f6b4518bb852ee96f1e827",
+  "c_changed_vs_oz_prefix": true,
+  "c_action": "restored at in-tree path fn_diff prefers, byte-identical to fix-branch in-tree text"
+ },
+ "0x082bd16c": {
+  "fix_branch": "oc-p1c",
+  "files": [
+   {
+    "path": "src/rust/fn_082bd16c.rs",
+    "kind": "rust",
+    "md5": "73f2af70b3be90e2bad834b5aeac59f0",
+    "from": "oc-p1c"
+   },
+   {
+    "path": "src/app/082b/app_fn_082bd16c.c",
+    "kind": "c",
+    "md5": "97b8e492e7d79bf6e9c6a7d13c12a0d6",
+    "from": "oc-p1c:in-tree"
+   }
+  ],
+  "c_fixed_md5": "97b8e492e7d79bf6e9c6a7d13c12a0d6",
+  "c_source_on_fix_branch": "in-tree",
+  "c_oz_prefix_md5": "e8079bf4817905f440f785115fc5f72a",
+  "c_changed_vs_oz_prefix": true,
+  "c_action": "restored at in-tree path fn_diff prefers, byte-identical to fix-branch in-tree text"
+ },
+ "0x0820fc80": {
+  "fix_branch": "oc-p1a",
+  "files": [
+   {
+    "path": "src/rust/fn_0820fc80.rs",
+    "kind": "rust",
+    "md5": "304b0217f5d765f8822fb4db6f532caf",
+    "from": "oc-p1a"
+   },
+   {
+    "path": "src/app/0820/app_fn_0820fc80.c",
+    "kind": "c",
+    "md5": "2f0f228f566cc32226e625a29f418103",
+    "from": "oc-p1a:in-tree"
+   }
+  ],
+  "c_fixed_md5": "2f0f228f566cc32226e625a29f418103",
+  "c_source_on_fix_branch": "in-tree",
+  "c_oz_prefix_md5": "518eb13569e260384ea1f003ce9c1cf9",
+  "c_changed_vs_oz_prefix": true,
+  "c_action": "restored at in-tree path fn_diff prefers, byte-identical to fix-branch in-tree text"
+ }
+}

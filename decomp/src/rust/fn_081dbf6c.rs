@@ -20,6 +20,7 @@
 #![no_std]
 
 extern "C" {
+    fn ext_081dbaa0(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_081db8ac(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_081db9f0(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_081dba0c(_: u32, _: u32, _: u32, _: u32) -> u32;
@@ -54,10 +55,11 @@ pub extern "C" fn fn_081dbf6c(_unused0: u32, _unused1: u32, word2: u32, word3: u
     // boundary.
     let value = unsafe { core::ptr::read_volatile(0x1420A39D as *const u8) } as u32;
     if value == 0 {
-        // Load performed for its effect in the C; the
-        // value is discarded there too.
-        let _ = unsafe { core::ptr::read_volatile((0x1420A7DB + 1) as *const u8) };
-        return 0;
+        // OC Phase 1 (NX R1 F5): stock shifts this byte
+        // left 15 and tail-calls 0x081dbaa0 with
+        // (0, byte << 15, 0x1420A39D, entry word3).
+        let next = unsafe { core::ptr::read_volatile((0x1420A7DB + 1) as *const u8) } as u32;
+        return unsafe { ext_081dbaa0(0, next << 15, 0x1420A39D, word3) };
     }
     // Volatile read-modify-write of the word at
     // base + 76 through the fixed base pointer: the unsafe

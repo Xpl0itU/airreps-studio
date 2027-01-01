@@ -23,6 +23,7 @@
 
 extern "C" {
     fn ext_082cf634(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_082d11a0(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 /// Globals block base.
@@ -66,10 +67,13 @@ pub extern "C" fn fn_082b54c4(fwd0: u32, buffer: u32, _unused2: u32, _unused3: u
     // The source pointer is reloaded from the globals
     // block before each copy, exactly as the C renders
     // it.
+    let mut last = 0u32;
     for k in 0..4u32 {
         let src = read_u32(globals.wrapping_add(SRC_PTR_OFF));
         let value = read_u16(src.wrapping_add(2 + 2 * k));
         write_u16(dst.wrapping_add(1 + 2 * k), value);
+        last = value as u32;
     }
-    buffer
+    // SAFETY: FFI call to the chain-bound callee (stock's exit tail call).
+    unsafe { ext_082d11a0(buffer, 2, last, dst) }
 }

@@ -39,6 +39,8 @@
 #include <stddef.h>
 
 uint32_t ext_081fc2e4(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_08285acc(uint32_t, uint32_t, uint32_t, uint32_t);
+uint32_t ext_08285cd8(uint32_t, uint32_t, uint32_t, uint32_t);
 uint32_t fn_0828b0ec(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
@@ -84,13 +86,9 @@ L0828b108:
     r0 = r4;
     if ((!fC || fZ)) goto L0828b118;
 L0828b10e:
-    r4 = *(uint32_t *)(_frame + 1016);
-    lr_ = *(uint32_t *)(_frame + 1020);
-    return r0;
+    return ext_08285cd8(r4, r1, r2, r4);
 L0828b118:
-    r4 = *(uint32_t *)(_frame + 1016);
-    lr_ = *(uint32_t *)(_frame + 1020);
-    return r0;
+    return ext_08285acc(r4, r1, r2, r4);
 L0828b122:
     r4 = *(uint32_t *)(_frame + 1016);
     return r0;

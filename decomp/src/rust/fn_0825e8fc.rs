@@ -18,6 +18,7 @@
 
 extern "C" {
     fn ext_0825b088(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_0825e1dc(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_08309260(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
@@ -47,10 +48,15 @@ pub extern "C" fn fn_0825e8fc(src: u32, _unused1: u32, _unused2: u32, ctx: u32) 
     unsafe {
         ext_0825b088(report, 0x060BA0CF, byte, base);
     }
-    // Volatile re-read of the base and of the result byte:
-    // the unsafe boundary.
-    unsafe {
+    // Volatile re-read of the base and of the selector
+    // byte: the unsafe boundary.
+    let (base, sel) = unsafe {
         let base = core::ptr::read_volatile(0x1423B38C as *const u32);
-        core::ptr::read_volatile(base.wrapping_add(15) as *const u8) as u32
+        let sel = core::ptr::read_volatile(base.wrapping_add(15) as *const u8) as u32;
+        (base, sel)
+    };
+    if sel == 2 {
+        return unsafe { ext_0825e1dc(sel, 0x060BA0CF, byte, base) };
     }
+    sel
 }
