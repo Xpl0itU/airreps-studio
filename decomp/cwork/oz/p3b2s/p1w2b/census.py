@@ -92,7 +92,10 @@ def run_leg(leg):
                "--corpora", "a,b,c",
                "--out", str(OUT / f"{leg['camp']}-{tag}.json")]
     e = dict(os.environ)
-    e.pop("AE2RUN_BIN", None)
+    # PR-P1-W5a re-point: was pop AE2RUN_BIN (managed path); now pin the
+    # production binary directly, same as the gate drivers (W4 pattern).
+    e["AE2RUN_BIN"] = "/home/hatch/workspace/airreps/oz-wt/decomp/tools/ae2run/target-v2/release/ae2run"
+    e["AE2RUN_HOST_OFF"] = "1"
     e.pop("AE2RUN_DAEMON", None)
     e.update(leg["env"])
     t0 = time.time()

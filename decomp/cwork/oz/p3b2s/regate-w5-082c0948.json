@@ -1,0 +1,74 @@
+{
+ "addr": "0x082c0948",
+ "route": "relocated",
+ "link": "0x8379298",
+ "why": "byte-differ",
+ "candidate_form": "segment-extracted build-form bytes",
+ "blob_len": 212,
+ "blob_sha256": "fc1f973dcf5feeeed975cdc5df3c623e4b52a0d3adbf534ab8d6b217465c07e7",
+ "source": "src/rust/apply_base_record_bitmask__082c0948.rs",
+ "symbol": "apply_base_record_bitmask__082c0948",
+ "config": "gcc13@-Os",
+ "census_span": 184,
+ "baseline": {
+  "comparable": 21,
+  "failures": 0,
+  "blocks_covered": 25,
+  "blocks_total": 25,
+  "tier": "C-semantic"
+ },
+ "recipe_env": {
+  "NY_C_OPT": "-O2"
+ },
+ "daemon": "rust production ae2run target-v2/release/ae2run",
+ "daemon_md5": "e906c9c621c55534af184225483eb8ea",
+ "instrument": "fixed (bdcb04e42: blob_fn_diff pops NY_C_OPT/NY_C_EXTRA at startup)",
+ "gate_rc": 0,
+ "gate_secs": 2.1,
+ "gate_timeout": false,
+ "gate": {
+  "address": "0x082c0948",
+  "cave": "0x8379298",
+  "verdict": "C-semantic",
+  "formed_verdict": "C-semantic",
+  "byte_identical": false,
+  "comparable": 21,
+  "failures": 0,
+  "fail_detail": null,
+  "blocks_total": 25,
+  "blocks_covered": 25,
+  "cand_blob_bytes": 212,
+  "orig_bytes": 184,
+  "secs": 1.3,
+  "secs_adjudicate": 1.3,
+  "candidate_form": "segment-extracted build-form bytes"
+ },
+ "gate_exact_hold": true,
+ "fndiff_rc": 0,
+ "fndiff_secs": 9.7,
+ "fndiff_timeout": false,
+ "fndiff": {
+  "verdict": "IDENTICAL",
+  "comparable_total": 94,
+  "divergent_cases": null,
+  "joint_fail_ab": 0,
+  "corpora": {
+   "a": {
+    "cases": 21,
+    "comparable": 21,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "b": {
+    "cases": 74,
+    "comparable": 73,
+    "divergent": 0,
+    "joint_fail": 0
+   },
+   "c": {
+    "status": "untestable: no harvest file supplied"
+   }
+  }
+ },
+ "verdict": "PASS"
+}

@@ -1,0 +1,37 @@
+{
+ "tool": "blob_fn_diff",
+ "results": [
+  {
+   "address": "0x082d5528",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 26,
+    "build": "gcc13@-Os",
+    "c_src": "src/bt/lc/default_bt_a2dp_sink_vendor_frame_size_parser__082d5528.c",
+    "rs_src": "src/rust/default_bt_a2dp_sink_vendor_frame_size_parser__082d5528.rs",
+    "rs_symbol": "default_bt_a2dp_sink_vendor_frame_size_parser__082d5528"
+   },
+   "comparable_total": 233,
+   "verdict": "IDENTICAL",
+   "secs": 15.9,
+   "cave": "0x8326a3a",
+   "tool": "blob_fn_diff (fn_diff_test, candidate = segment-extracted build-form bytes)"
+  }
+ ]
+}

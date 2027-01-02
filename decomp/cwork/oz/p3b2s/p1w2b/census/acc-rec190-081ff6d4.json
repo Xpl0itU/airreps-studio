@@ -11,9 +11,13 @@
  "old_verdict": "IDENTICAL",
  "old_joint": 0,
  "form": "oa_fn_diff gate-form",
- "secs": 1200.1,
- "rc": -1,
- "timeout": true,
- "error": "[Errno 2] No such file or directory: '/home/hatch/workspace/airreps/oz-wt/decomp/cwork/oz/p3b2s/p1w2b/census/rec190-081ff6d4.json'",
+ "secs": 289.7,
+ "rc": 0,
+ "timeout": false,
+ "new_verdict": "IDENTICAL",
+ "new_comparable": 234,
+ "new_divergent": 0,
+ "new_joint": 0,
+ "divergent_cases": null,
  "flip": false
 }

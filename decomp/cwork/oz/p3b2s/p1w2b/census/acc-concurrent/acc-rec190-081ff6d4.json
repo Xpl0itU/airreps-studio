@@ -1,0 +1,19 @@
+{
+ "camp": "rec190",
+ "addr": "0x081ff6d4",
+ "cave": "0x8380fd8",
+ "env": {
+  "NY_RS_OPT": "3",
+  "NY_C_OPT": "-O2"
+ },
+ "ny": "-O2",
+ "declared": "gcc13@-Os",
+ "old_verdict": "IDENTICAL",
+ "old_joint": 0,
+ "form": "oa_fn_diff gate-form",
+ "secs": 1200.1,
+ "rc": -1,
+ "timeout": true,
+ "error": "[Errno 2] No such file or directory: '/home/hatch/workspace/airreps/oz-wt/decomp/cwork/oz/p3b2s/p1w2b/census/rec190-081ff6d4.json'",
+ "flip": false
+}
