@@ -453,7 +453,28 @@ evidence). No rebuild, no widened re-gate until it closes.
   2,030,920 B; confinement PASS (135,490 B inside / 0 out);
   PH Class-1 = 0; closing byte-check 570/573 (3 no-account:
   0x0828bc80, 0x0828be94, 0x08294ecc — Step 4 must dispose).
-- Step 4 acceptance (W8) dispatched on the shipped v9 bytes.
+- STEP 4 ACCEPTANCE (W8, oz-v8 @ 8fe52df08, RESULTS-P1-W8.md):
+  **FAIL — legs 2 + 8; the other 9 PASS.** Boot PASS (stock
+  endpoint reproduced exactly; v9 reaches the same endpoint
+  class, fault cycle 37,241,246; NEITHER the v7 0x081CEE8C
+  mechanism NOR the v8 0x081CF064 mechanism present).
+  Presence 573/573, confinement PASS, install-over PASS,
+  MagicPairing 93/93, NR PASS, bindiff 0 unattributed, PH
+  Class-1 = 0, witness PASS as labelled substitution
+  (deterministic rebuild; the --check route does not cover
+  the ext_build packaging — gap named). FAIL root (one):
+  v9's packaged build forms of 4 tail-class records carry
+  PRE-FIX sources — 0x0825e02c (joint 233/233), 0x0828be94
+  (gate 1/103, joint 230), 0x0828d7dc (joint 230), 0x0828f5a4
+  (joint 90/90) — the same 4 PC Phase 4 named in v7; their
+  fixed sources are landed on origin/main (PC) but the
+  oz-wt build tree resolved stale forms. Leg 2's other two
+  records (0x0828bc80, 0x08294ecc) blob-re-gated PASS.
+  0x0828f5bc clean in v9 (leg 8). W9 dispatched: diagnose the
+  resolution mechanism, population-wide source audit vs the
+  landed fixed sources, repair byte-verified, gate the fixed
+  forms, rebuild v10, generalised byte-account; then the
+  acceptance re-run.
 - NEXT (this session): W6 re-checks → Step 3 rebuild (pre-build
   audits: oversize-in-span class + tail-call truncate class
   over the whole population; 0x081CEE8C fit-or-relocate
