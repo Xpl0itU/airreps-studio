@@ -1,0 +1,33 @@
+{
+ "placed_total": 573,
+ "by_class": {
+  "HASH-MATCH": 573
+ },
+ "by_class_route": {
+  "HASH-MATCH|in-span": 99,
+  "HASH-MATCH|relocated": 474
+ },
+ "cross_tree_diff_records": 55,
+ "modules_diff": [
+  "decomp/src/rust/teardown_log.rs",
+  "decomp/src/rust/aacp_caps.rs",
+  "decomp/tools/jv4/nr-divergent-spans.json"
+ ],
+ "clusters_total": 28,
+ "clusters_diff": [
+  "decomp/src/app/cluster_081f8000.S"
+ ],
+ "machinery_diff": [
+  "decomp/tools/build_segment.py",
+  "decomp/cwork/oz/p3b2/ext_build.py",
+  "decomp/cwork/oz/p3b2/recipes-final-v8.json",
+  "decomp/cwork/oz/p3b2s/allowlist-b2s.json",
+  "decomp/cwork/oz/p3b2s/rescue-b2s.json",
+  "decomp/cwork/oz/p3b1/population.json",
+  "decomp/cwork/oz/p3b2s/placed-w9.json",
+  "decomp/ledger.json"
+ ],
+ "mismatch_addrs": [],
+ "no_verdict_addrs": [],
+ "verdict_only_addrs": []
+}
