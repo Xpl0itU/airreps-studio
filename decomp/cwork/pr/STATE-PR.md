@@ -438,9 +438,22 @@ evidence). No rebuild, no widened re-gate until it closes.
   0x081cc2ac: NO PU leg was relocated (artefact-proven: no
   CAND_ADDR anywhere in PU's tree/accounts; its formed path is
   single-address) — PU's OUT stands untouched, nothing re-run.
-- Step 3 (W7) dispatched at the 579 population with the three
-  pre-build audits (census cross-check, oversize-in-span,
-  tail-call truncate).
+- STEP 3 BUILD (W7, oz-v8 @ cd056373e, RESULTS-P1-W7.md):
+  guard union verified in the running code (blob 6105afbb4…).
+  Audit (a): 9 members with unsuperseded census DIVERGENTs all
+  re-gated PASS at build caves on e906c9c6…. Audit (b): 12
+  oversize violators — 9 relocated + gate-cleared (incl.
+  0x081CEE8C @ cave 0x83905f8, IDENTICAL 81), 3 OUT (0x081e05d8,
+  0x08240a0c, 0x082eb4f2). Audit (c): 1 lone tail-call record
+  (0x081CF064) — relocated gate FAIL joint 97/97 → OUT, not
+  truncate-placed. Build mechanics: 2 more OUT (0x0825f67c,
+  0x08230c26, orphan OA-thunk overlaps). FINAL: **573 placed /
+  93 out = 666**. v9 package V310.1.865.10_custom_fota_v9.bin
+  sha256 75f74e46…, 1,670,144 B; segment sha256 39017a4d…,
+  2,030,920 B; confinement PASS (135,490 B inside / 0 out);
+  PH Class-1 = 0; closing byte-check 570/573 (3 no-account:
+  0x0828bc80, 0x0828be94, 0x08294ecc — Step 4 must dispose).
+- Step 4 acceptance (W8) dispatched on the shipped v9 bytes.
 - NEXT (this session): W6 re-checks → Step 3 rebuild (pre-build
   audits: oversize-in-span class + tail-call truncate class
   over the whole population; 0x081CEE8C fit-or-relocate
