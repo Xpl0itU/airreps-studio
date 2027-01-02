@@ -392,6 +392,51 @@ suspect; W2C's split-callsite callee-return finding and PU
 P2's tail-exit environment-model attribution are adjacent
 evidence). No rebuild, no widened re-gate until it closes.
 
+## CONTINUATION (2027-01-02, coordinator session e42e391c) — PZ2 landed, widened re-gate DONE
+
+- PZ2 COMPLETE: cand_addr fix landed on origin/main @ a7a3c2fa5
+  (daemon + client plumbing + Python mirror — PZ2 found the
+  plumbing missing on main too: ft_formed had no CAND_ADDR,
+  ae2run_formed.py no cand_addr parameter; both ported from
+  oz-v8). Production pin = e906c9c621c55534af184225483eb8ea,
+  admitted, control IDENTICAL, cap N=2. RESULTS-PZ2.md in
+  decomp/cwork/pz2/ on origin/main.
+- WIDENED RE-GATE on e906c9c6… (W5a oz-v8 @ 393dc2726,
+  RESULTS-P1-W5A.md; W5b oz-v8 @ 32a260025, RESULTS-P1-W5B.md):
+  - Set-(b) 33 relocated build-form: **33 PASS / 0 FAIL** (gate
+    exact-hold, fn_diff IDENTICAL, joint 0). The 7 W1B FAILs all
+    PASS; 26 standing PASSes unmoved. Post-fix comparable
+    corrections: 0x0828d694 132→97, 0x0828e328 336→233,
+    0x082de898 117→89.
+  - Recovery 186: **186 PASS / 0 FAIL / 0 TIMEOUT.** No
+    comparable corrections vs step-3 accounts in either
+    direction.
+  - Set-(d) 3: **0 PASS / 3 FAIL** — gate exact-hold only,
+    fn_diff IDENTICAL joint 0 on all 3. Genuine coverage
+    shortfalls (0x081f8d70 93/94 blocks 15/16; 0x082d0d90 86/87
+    blocks 14/15; 0x082d1942 33/29 blocks 3/5). W1B's mode change
+    does NOT reproduce on the fixed daemon. They were already
+    OUT of the 578; no population change.
+  - Census: **287/287 complete** (19 remainder legs run on
+    e906c9c6…, 0 timeouts; 13 IDENTICAL / 6 DIVERGENT — the 6
+    are regate_build_rust legs of records already OUT via the
+    in-span FAIL set: 0x0828b2fc, 0x082abf16, 0x0833d9ee,
+    0x083555cc, 0x0835e978, 0x08364062; recorded, not
+    adjudicated — they do not touch the population).
+  - Pin md5 verified before/mid/after by both workers; control
+    IDENTICAL 97 both.
+- POPULATION (pre-Step-3, subject to W6 + the Step 3 pre-build
+  audits): **578 placed + 88 out = 666 stands** — every member
+  of the 578 now holds a PASS on the fixed production binary
+  (219 of them freshly re-gated: 33 + 186; the rest carry
+  in-place verdicts the cand_addr bug never touched, per W4
+  §6). 0x0828f5bc + 0x081cc2ac still OUT pending W6.
+- NEXT (this session): W6 re-checks → Step 3 rebuild (pre-build
+  audits: oversize-in-span class + tail-call truncate class
+  over the whole population; 0x081CEE8C fit-or-relocate
+  binding) → Step 4 acceptance → Step 5 PB placement →
+  RESULTS-PR-P1.md.
+
 ## R3 ROOT-CAUSE — CLOSED (W4, RESULTS-P1-W4.md on oz-v8 @ 084038a)
 RUNNER CONVICTED — one mechanism, all four families. The
 production daemon's pair/pair_batch jobs silently ignored the
