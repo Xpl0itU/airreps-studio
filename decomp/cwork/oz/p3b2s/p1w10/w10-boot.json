@@ -1,0 +1,42 @@
+{
+ "stock": {
+  "bootRegion": "mapped (source-built boot region at flash phys [0, 0x14000): decomp/build/bootregion/bootregion.bin)",
+  "reason": "budget",
+  "cycles": 50000001,
+  "instructions": 23129684,
+  "pc": "0x4000a6a",
+  "sp": "0x14240e90",
+  "ipsr": 6,
+  "faultInfo": "",
+  "faultEvents": [
+   {
+    "cycle": 37198443,
+    "exc": 6,
+    "addr": 4294967281,
+    "info": "Unaligned 32-bit write at 0xfffffff1 (UNALIGN_TRP set)",
+    "pc": 136740450
+   }
+  ],
+  "syntheticFactoryState": false
+ },
+ "v10": {
+  "bootRegion": "mapped (source-built boot region at flash phys [0, 0x14000): decomp/build/bootregion/bootregion.bin)",
+  "reason": "budget",
+  "cycles": 50000000,
+  "instructions": 23144529,
+  "pc": "0x4000a70",
+  "sp": "0x14240e90",
+  "ipsr": 6,
+  "faultInfo": "",
+  "faultEvents": [
+   {
+    "cycle": 37243982,
+    "exc": 6,
+    "addr": 4294967281,
+    "info": "Unaligned 32-bit write at 0xfffffff1 (UNALIGN_TRP set)",
+    "pc": 136740450
+   }
+  ],
+  "syntheticFactoryState": false
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "addr": "0x08238024",
+ "class": "MIC-IN",
+ "census_size": 92,
+ "verdict": "identical-bytes"
+}

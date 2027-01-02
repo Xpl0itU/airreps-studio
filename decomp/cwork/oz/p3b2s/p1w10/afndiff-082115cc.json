@@ -1,0 +1,37 @@
+{
+ "tool": "blob_fn_diff",
+ "results": [
+  {
+   "address": "0x082115cc",
+   "corpora": {
+    "a": {
+     "cases": 116,
+     "comparable": 116,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 160,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0821/hf_event_dispatch__082115cc.c",
+    "rs_src": "src/rust/hf_event_dispatch__082115cc.rs",
+    "rs_symbol": "hf_event_dispatch__082115cc"
+   },
+   "comparable_total": 246,
+   "verdict": "IDENTICAL",
+   "secs": 18.8,
+   "cave": "0x838c46c",
+   "tool": "blob_fn_diff (fn_diff_test, candidate = segment-extracted build-form bytes)"
+  }
+ ]
+}
