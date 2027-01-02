@@ -552,3 +552,23 @@ OUT stands on its own matrix until re-checked).
   run p1w9/pack_w9.py with keys sourced (values never
   recorded) + population route-count update; then W10 =
   full acceptance re-run on v10.
+
+- PHASE 1 CLOSE (2027-01-02, maintainer approval 11:22 CET for
+  the held content): W9b artefacts committed on oz-v8 @
+  64b415cf4, verified from origin (package 86b8de68…, 1,670,400 B).
+  W10 acceptance re-run on v10: 11/11 PASS on the shipped bytes
+  (RESULTS-P1-W10.md, oz-v8 @ 504284f2b) — presence 573/573,
+  confinement 135,645/0, boot endpoint class matched (v10 fault
+  cycle 37,243,982), install-over 2/2, MagicPairing 93/93, NR
+  PASS, audio 135 = 55 + 78 IDENTICAL + 2 attributed-contained +
+  0 divergent (the 4 v9-convicted all IDENTICAL joint 0), leg-2
+  pair cited PASS, bindiff 0 unattributed, PH Class-1 = 0,
+  witness PASS as labelled substitution.
+  W11 Step 5 (oz-v8 @ d7ebd2afa): teardown_log + aacp_caps both
+  PLACED-INERT in the separate v10pb artefact (aec3f13f…,
+  1,671,168 B); mini-leg PASS (confinement 136,890/0, boot same
+  class). Blockers named: chain module-entry bindings (teardown
+  call sites) + RAM-state assignment; capability replay-site
+  conversion (aacp_caps). Accepted v10 untouched.
+  RESULTS-PR-P1.md carries the publish recommendation for v10.
+  Phase 1 COMPLETE. WS1 tranche 1 not started (separate charter).
