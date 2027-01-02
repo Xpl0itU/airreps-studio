@@ -1,0 +1,37 @@
+{
+ "tool": "oa_fn_diff",
+ "results": [
+  {
+   "address": "0x08277cc4",
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 126,
+     "comparable": 126,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 52,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0827/app_fn_08277cc4.c",
+    "rs_src": "src/rust/fn_08277cc4.rs",
+    "rs_symbol": "fn_08277cc4"
+   },
+   "comparable_total": 229,
+   "verdict": "IDENTICAL",
+   "secs": 52.9,
+   "cave": "0x8381f14",
+   "tool": "oa_fn_diff (fn_diff_test, Rust leg relocated)"
+  }
+ ]
+}
