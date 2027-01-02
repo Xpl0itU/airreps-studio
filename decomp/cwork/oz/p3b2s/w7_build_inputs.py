@@ -21,7 +21,18 @@ asg = {a["entry"]: a for a in
 w7asg = {a["entry"]: a for a in
          json.loads((OUT / "w7-assignment.json").read_text())}
 
-OUT_ADDRS = {"0x081cf064", "0x081e05d8", "0x08240a0c", "0x082eb4f2"}
+OUT_ADDRS = {"0x081cf064", "0x081e05d8", "0x08240a0c", "0x082eb4f2",
+             # build-mechanics OUT (Step 3 finding): entry is an
+             # mp_hook site; the OA thunk entry is dropped by the
+             # overlap sweep and its orphan section breaks the
+             # link. B2 never oa-placed it either (layout refusal
+             # at its rescue-final cave).
+             "0x0825f67c",
+             # build-mechanics OUT (Step 3 finding, same class):
+             # OA thunk contained-dropped at its entry (a kept
+             # non-Rust entry covers it), orphan section breaks
+             # the link in the same way.
+             "0x08230c26"}
 RELOC = {}
 for a, it in w7asg.items():
     if it.get("w7") == "audit-b-relocate":

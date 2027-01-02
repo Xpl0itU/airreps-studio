@@ -1,0 +1,72 @@
+{
+ "ext": 339272,
+ "ext_bounds": [
+  "0x0",
+  "0xa8000",
+  "0x297d48",
+  "0x2b7d48",
+  "0x2e9d48"
+ ],
+ "stock_bounds": [
+  "0x0",
+  "0xa8000",
+  "0x245000",
+  "0x265000",
+  "0x297000"
+ ],
+ "base_pkg": "/home/hatch/workspace/airreps/fork-rewrite/public/firmware/custom/V310.1.865.10_custom_fota.bin",
+ "base_pkg_sha256": "2bf34988bfe18fe7eb3493b12a6f743690f71e137e62f1e88da06ed856df46ee",
+ "base_pkg_bytes": 1618432,
+ "raw_len_base": 2715648,
+ "raw_len_v9": 3054920,
+ "segment_ext_sha256": "39017a4decd740a44dfa46b00dda9c3848569310cae249edf2314508c1340d14",
+ "segment_ext_len": 2030920,
+ "fc06_tag_replacements": 1,
+ "mover_table_before": [
+  [
+   4096,
+   688128,
+   81920
+  ],
+  [
+   692224,
+   1691648,
+   1875968
+  ],
+  [
+   2383872,
+   131072,
+   4227072
+  ],
+  [
+   2514944,
+   204800,
+   4648960
+  ]
+ ],
+ "mover_table_after": [
+  [
+   4096,
+   688128,
+   81920
+  ],
+  [
+   692224,
+   2030920,
+   1875968
+  ],
+  [
+   2723144,
+   131072,
+   4227072
+  ],
+  [
+   2854216,
+   204800,
+   4648960
+  ]
+ ],
+ "v9_pkg_sha256": "75f74e46f5f8bbb9803a36dd657314396eb7eba01278180fa3aa312b8d100c23",
+ "v9_pkg_bytes": 1670144,
+ "roundtrip_unpack_equals_raw": true
+}

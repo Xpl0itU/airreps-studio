@@ -440,11 +440,6 @@
   "cave_len": 168
  },
  {
-  "entry": "0x0825f67c",
-  "cave": "0x837c900",
-  "cave_len": 440
- },
- {
   "entry": "0x08236a6c",
   "cave": "0x837d0f8",
   "cave_len": 450
@@ -2043,11 +2038,6 @@
   "entry": "0x08358b58",
   "cave": "0x8378428",
   "cave_len": 64
- },
- {
-  "entry": "0x08230c26",
-  "cave": "0x83902c8",
-  "cave_len": 340
  },
  {
   "entry": "0x08256e44",
