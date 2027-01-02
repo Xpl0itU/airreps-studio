@@ -1,0 +1,76 @@
+{
+ "package_sha256": "75f74e46f5f8bbb9803a36dd657314396eb7eba01278180fa3aa312b8d100c23",
+ "package_bytes": 1670144,
+ "stock_package_sha256": "47e72be03d235be7607bf3ec632df9a8120a7c6a1815623709a33dbfcad44615",
+ "ext": 339272,
+ "pkg_segment_sha256": "39017a4decd740a44dfa46b00dda9c3848569310cae249edf2314508c1340d14",
+ "pkg_segment_len": 2030920,
+ "segment_file_sha256": "39017a4decd740a44dfa46b00dda9c3848569310cae249edf2314508c1340d14",
+ "pkg_segment_equals_segment_file": true,
+ "stock_segment_sha256": "cc95be57057c00970c665756c29eb94c9d071a2f4734bdf1f289ededecb10f20",
+ "stock_segment_len": 1691648,
+ "leg1_presence": {
+  "in_span_present": 102,
+  "in_span_stock_bytes": [],
+  "relocated_ok": 471,
+  "relocated_bad": [],
+  "checked": 573
+ },
+ "leg2_three": {
+  "0x0828bc80": {
+   "addr": "0x0828bc80",
+   "pkg_entry_32B": "10b54df6b021c0f6320108203f22f6f731fe04464df24f404ff65d71c0f63200",
+   "stock_entry_32B": "10b50b493f220820f6f734fe0949044603460122084870f725fb3cb168220021",
+   "pkg_equals_stock_32B": false,
+   "in_report_rust_ports_placed": true,
+   "in_report_oa_placed": false,
+   "change_set_entries_at_addr": [
+    {
+     "addr": "0x828bc80",
+     "span": 74,
+     "class": "source-rust"
+    }
+   ]
+  },
+  "0x0828be94": {
+   "addr": "0x0828be94",
+   "pkg_entry_32B": "b0b505464df24f404ff6ed511c46c0f63200c0f2026101222b4670f719fa002d",
+   "stock_entry_32B": "10b5034604460a490a48012270f720fa6cb1682200212046f7f7aefc2146064a",
+   "pkg_equals_stock_32B": false,
+   "in_report_rust_ports_placed": true,
+   "in_report_oa_placed": false,
+   "change_set_entries_at_addr": [
+    {
+     "addr": "0x828be94",
+     "span": 52,
+     "class": "source-rust"
+    }
+   ]
+  },
+  "0x08294ecc": {
+   "addr": "0x08294ecc",
+   "pkg_entry_32B": "10b50a4a01460020f0f74efd044600b2084900ebc000002c18bf441c23460448",
+   "stock_entry_32B": "10b50146094a0020f0f74efd58b10923012413fb0044064906482346012267f7",
+   "pkg_equals_stock_32B": false,
+   "in_report_rust_ports_placed": true,
+   "in_report_oa_placed": false,
+   "change_set_entries_at_addr": [
+    {
+     "addr": "0x8294ecc",
+     "span": 56,
+     "class": "source-rust"
+    }
+   ]
+  }
+ },
+ "leg3_confinement": {
+  "diff_bytes_total": 21591,
+  "diff_ranges": 1540,
+  "ranges_outside_change_set": 0,
+  "bytes_outside_change_set": 0,
+  "outside_spans": [],
+  "tail_bytes": 339272,
+  "tail_bytes_non_ff": 113899,
+  "declared_regions": 1066
+ }
+}

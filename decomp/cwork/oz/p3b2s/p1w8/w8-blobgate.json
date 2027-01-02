@@ -1,0 +1,182 @@
+{
+ "0x0828bc80": {
+  "addr": "0x0828bc80",
+  "span_packaged": 74,
+  "blob_sha256": "926cfaa955dc7fba41bb49114977dc96274a513bfd7afbb82a486d33562d6332",
+  "baseline": {
+   "comparable": 103,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "tier": "C-semantic"
+  },
+  "config": "gcc13@-Os",
+  "build_used": "NY rs=json c=o2",
+  "gate_rc": 0,
+  "gate_secs": 4.2,
+  "gate": {
+   "address": "0x0828bc80",
+   "cave": "0x0828bc80",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 103,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "cand_blob_bytes": 74,
+   "orig_bytes": 48,
+   "secs": 3.6,
+   "secs_adjudicate": 3.6,
+   "candidate_form": "segment-extracted build-form bytes"
+  },
+  "gate_exact_hold": true,
+  "fndiff_rc": 0,
+  "fndiff_secs": 10.1,
+  "fndiff": {
+   "verdict": "IDENTICAL",
+   "comparable_total": 233,
+   "divergent_cases": null,
+   "joint_fail_ab": 0,
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   }
+  },
+  "verdict": "PASS"
+ },
+ "0x0828be94": {
+  "addr": "0x0828be94",
+  "span_packaged": 52,
+  "blob_sha256": "95574b26b8e631b24825e0c4d1905800f07169570add04aaa1f24ac538329694",
+  "baseline": {
+   "comparable": 103,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "tier": "C-semantic"
+  },
+  "config": "gcc13@-Os",
+  "build_used": "NY rs=json c=o2",
+  "gate_rc": 0,
+  "gate_secs": 3.6,
+  "gate": {
+   "address": "0x0828be94",
+   "cave": "0x0828be94",
+   "verdict": "FAIL",
+   "formed_verdict": "FAIL",
+   "byte_identical": false,
+   "comparable": 1,
+   "failures": 102,
+   "fail_detail": "case all-zero: r0 differs",
+   "blocks_total": 3,
+   "blocks_covered": 2,
+   "cand_blob_bytes": 52,
+   "orig_bytes": 48,
+   "secs": 3.3,
+   "secs_adjudicate": 3.3,
+   "candidate_form": "segment-extracted build-form bytes"
+  },
+  "gate_exact_hold": false,
+  "fndiff_rc": 0,
+  "fndiff_secs": 10.9,
+  "fndiff": {
+   "verdict": "IDENTICAL",
+   "comparable_total": 232,
+   "divergent_cases": null,
+   "joint_fail_ab": 230,
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 102
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 129,
+     "divergent": 0,
+     "joint_fail": 128
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   }
+  },
+  "verdict": "FAIL"
+ },
+ "0x08294ecc": {
+  "addr": "0x08294ecc",
+  "span_packaged": 56,
+  "blob_sha256": "7e93c4a10f9afdc664b9230f1a55bc79da075aaf0ea9431d9a627bc2bc4e7e79",
+  "baseline": {
+   "comparable": 104,
+   "failures": 0,
+   "blocks_covered": 4,
+   "blocks_total": 4,
+   "tier": "C-semantic"
+  },
+  "config": "gcc13@-Os",
+  "build_used": "NY rs=json c=recipe-noop",
+  "gate_rc": 0,
+  "gate_secs": 3.9,
+  "gate": {
+   "address": "0x08294ecc",
+   "cave": "0x08294ecc",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 104,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 4,
+   "blocks_covered": 4,
+   "cand_blob_bytes": 56,
+   "orig_bytes": 42,
+   "secs": 3.4,
+   "secs_adjudicate": 3.4,
+   "candidate_form": "segment-extracted build-form bytes"
+  },
+  "gate_exact_hold": true,
+  "fndiff_rc": 0,
+  "fndiff_secs": 12.4,
+  "fndiff": {
+   "verdict": "IDENTICAL",
+   "comparable_total": 234,
+   "divergent_cases": null,
+   "joint_fail_ab": 0,
+   "corpora": {
+    "a": {
+     "cases": 104,
+     "comparable": 104,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   }
+  },
+  "verdict": "PASS"
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "ship_sha256": "75f74e46f5f8bbb9803a36dd657314396eb7eba01278180fa3aa312b8d100c23",
+ "ship_bytes": 1670144,
+ "ext": 339272,
+ "header": {
+  "ranges": 8,
+  "bytes": 147,
+  "spans": [
+   [
+    "0x0",
+    32
+   ],
+   [
+    "0x10b",
+    2
+   ],
+   [
+    "0x121",
+    9
+   ],
+   [
+    "0x146",
+    3
+   ],
+   [
+    "0x14e",
+    3
+   ],
+   [
+    "0x15a",
+    3
+   ],
+   [
+    "0x18e",
+    24
+   ],
+   [
+    "0x1a7",
+    71
+   ]
+  ]
+ },
+ "DSP0": {
+  "sha256": "3fcca1fd8de11c177e28a04332443b83b675c987558b602074e00f131660b899",
+  "stock_sha256": "3fcca1fd8de11c177e28a04332443b83b675c987558b602074e00f131660b899",
+  "bytes_len": 688128,
+  "stock_bytes_len": 688128,
+  "ranges": 0,
+  "bytes": 0
+ },
+ "CM4": {
+  "sha256": "39017a4decd740a44dfa46b00dda9c3848569310cae249edf2314508c1340d14",
+  "stock_sha256": "cc95be57057c00970c665756c29eb94c9d071a2f4734bdf1f289ededecb10f20",
+  "bytes_len": 2030920,
+  "stock_bytes_len": 1691648,
+  "ranges": 1540,
+  "bytes": 21591,
+  "ranges_outside_change_set": 0,
+  "bytes_outside_change_set": 0,
+  "diff_bytes_by_covering_class": {
+   "source-oa-thunk": 1872,
+   "source-rust": 10757,
+   "source-nr-divergent": 702,
+   "source-hook": 31,
+   "source-pointer": 7,
+   "module-c-source": 7899,
+   "source-native": 32,
+   "seam-range inside merged change set": 280,
+   "source-data": 11
+  },
+  "extension_region": {
+   "bytes": 339272,
+   "bytes_differing_from_ff": 113899,
+   "bytes_outside_change_set": 0
+  }
+ },
+ "NVDM": {
+  "sha256": "0e1d4b32bc3b95318d4dd0c925ceca39e36086fc0bc5ad8283ee1c8f0490fc01",
+  "stock_sha256": "c53d6f5ca089f5f327b5ba6e95fbd3e25c04765a2b7c7513a1407df47a23203c",
+  "bytes_len": 131072,
+  "stock_bytes_len": 131072,
+  "ranges": 100,
+  "bytes": 1283
+ },
+ "ROFS": {
+  "sha256": "f4cca883c08e1e9a98e8a4f4a2039652d93a1a2c03e9d36257988a601cf596e7",
+  "stock_sha256": "2f7b8123263d8531f03c0a3aacbcbbdd48a3230a76eca56a428954ee5777dde1",
+  "bytes_len": 204800,
+  "stock_bytes_len": 204800,
+  "ranges": 2074,
+  "bytes": 193821
+ },
+ "nvdm": {
+  "records_stock": 320,
+  "records_custom": 320,
+  "changed_records": [
+   "AB15\u00003901\u0000",
+   "AB15\u0000F202\u0000",
+   "AB15\u0000F203\u0000",
+   "AB15\u0000FC06\u0000"
+  ],
+  "fc06": "V310.1.865.10.CUSTOM.v9"
+ },
+ "rofs": {
+  "files": 34,
+  "files_diff_vs_stock": 27
+ }
+}
