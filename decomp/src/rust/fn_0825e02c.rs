@@ -26,6 +26,7 @@ use shared::write_word;
 extern "C" {
     fn ext_08309920(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_0825d514(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_0825dc38(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 const CONFIG_STRUCT: u32 = 0x1423B308;
@@ -36,5 +37,6 @@ const DEFAULT_VALUE: u32 = 0x64;
 pub extern "C" fn fn_0825e02c(_a0: u32, _a1: u32, _a2: u32, _a3: u32) -> u32 {
     let value = unsafe { ext_08309920(KEY_STRING, DEFAULT_VALUE, 0, 0) };
     write_word(CONFIG_STRUCT + 64, value);
-    unsafe { ext_0825d514(value, DEFAULT_VALUE, 0, CONFIG_STRUCT) }
+    let flagged = unsafe { ext_0825d514(value, DEFAULT_VALUE, 0, CONFIG_STRUCT) };
+    unsafe { ext_0825dc38(flagged, DEFAULT_VALUE, 0, CONFIG_STRUCT) }
 }

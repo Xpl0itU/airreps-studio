@@ -31,6 +31,7 @@ use shared::{read_byte, read_halfword_wide, read_word};
 extern "C" {
     fn ext_0820e4b2(_: u32, _: u32, _: u32, _: u32) -> u32;
     fn ext_082124a4(_: u32, _: u32, _: u32, _: u32) -> u32;
+    fn ext_08288c94(_: u32, _: u32, _: u32, _: u32) -> u32;
 }
 
 #[no_mangle]
@@ -50,6 +51,9 @@ pub extern "C" fn fn_0821283c(_a0: u32, a1: u32, a2: u32, a3: u32) -> u32 {
         return p;
     }
     let w = read_word(p + 4);
-    unsafe { ext_0820e4b2(0x08310E46, a1, sh1, sh2) };
-    w
+    // Task OI: stock tail-branches to 0x08288c94 with
+    // (w, 0x08310E46, zero-extended report result, sh2);
+    // the port returned w. See the C twin.
+    let ret = unsafe { ext_0820e4b2(0x08310E46, a1, sh1, sh2) };
+    unsafe { ext_08288c94(w, 0x08310E46, ret & 0xFFFF, sh2) }
 }

@@ -19,6 +19,8 @@
 #include <stdint.h>
 #include <stddef.h>
 
+uint32_t ext_0828f420(uint32_t, uint32_t, uint32_t, uint32_t);
+
 uint32_t fn_0828f5a4(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     uint32_t r0 = a0, r1 = a1, r2 = a2, r3 = a3;
@@ -50,9 +52,5 @@ L0828f5a4:
     *(volatile uint16_t *)(((uint8_t *)(uintptr_t)r0 + 42)) = (uint16_t)r2;
     *(volatile uint32_t *)(((uint8_t *)(uintptr_t)r0 + 36)) = (uint32_t)r0;
     *(volatile uint8_t *)(((uint8_t *)(uintptr_t)r0 + 41)) = (uint8_t)r1;
-    r2 = 0x00000000u;
-    _res = r2;
-    fN = (int)(_res >> 31); fZ = (_res == 0);
-    return r0;
-    return r0;
+    return ext_0828f420(r0, 1u, 0u, r3);
 }
