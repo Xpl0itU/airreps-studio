@@ -1,0 +1,15 @@
+{
+ "addr": "0x081e4fa0",
+ "class": "DSP-IPC",
+ "census_size": 26,
+ "route": "in-span",
+ "span_used": 32,
+ "fndiff_rc": 0,
+ "fndiff": {
+  "verdict": "IDENTICAL",
+  "comparable_total": 234,
+  "divergent_cases": null,
+  "joint_fail_ab": 0
+ },
+ "verdict": "IDENTICAL"
+}

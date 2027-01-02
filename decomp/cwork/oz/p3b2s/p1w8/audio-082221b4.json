@@ -1,0 +1,16 @@
+{
+ "addr": "0x082221b4",
+ "class": "MIC-IN",
+ "census_size": 96,
+ "route": "relocated",
+ "cave": "0x838ee58",
+ "span_used": 186,
+ "fndiff_rc": 0,
+ "fndiff": {
+  "verdict": "IDENTICAL",
+  "comparable_total": 233,
+  "divergent_cases": null,
+  "joint_fail_ab": 0
+ },
+ "verdict": "IDENTICAL"
+}

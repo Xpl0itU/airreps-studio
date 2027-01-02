@@ -1,0 +1,9 @@
+{
+ "addr": "0x0828b2fc",
+ "class": "CONTROL",
+ "census_size": 5912,
+ "route": "not-placed",
+ "diff_bytes": 140,
+ "diff_bytes_outside_change_set": 0,
+ "verdict": "attributed-contained"
+}

@@ -1,0 +1,37 @@
+{
+ "tool": "blob_fn_diff",
+ "results": [
+  {
+   "address": "0x08236fe4",
+   "corpora": {
+    "a": {
+     "cases": 117,
+     "comparable": 117,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 148,
+     "comparable": 147,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   },
+   "record": {
+    "size": 262,
+    "build": "gcc13@-Os",
+    "c_src": "src/app/0823/app_fn_08236fe4.c",
+    "rs_src": "src/rust/fn_08236fe4.rs",
+    "rs_symbol": "fn_08236fe4"
+   },
+   "comparable_total": 264,
+   "verdict": "IDENTICAL",
+   "secs": 10.8,
+   "cave": "0x8372800",
+   "tool": "blob_fn_diff (fn_diff_test, candidate = segment-extracted build-form bytes)"
+  }
+ ]
+}

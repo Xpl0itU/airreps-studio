@@ -1,0 +1,6 @@
+{
+ "addr": "0x08309870",
+ "class": "DSP-IPC",
+ "census_size": 10,
+ "verdict": "identical-bytes"
+}

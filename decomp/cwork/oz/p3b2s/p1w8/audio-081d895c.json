@@ -1,0 +1,16 @@
+{
+ "addr": "0x081d895c",
+ "class": "CONTROL",
+ "census_size": 228,
+ "route": "relocated",
+ "cave": "0x837534c",
+ "span_used": 356,
+ "fndiff_rc": 0,
+ "fndiff": {
+  "verdict": "IDENTICAL",
+  "comparable_total": 243,
+  "divergent_cases": null,
+  "joint_fail_ab": 0
+ },
+ "verdict": "IDENTICAL"
+}
