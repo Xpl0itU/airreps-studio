@@ -49,3 +49,16 @@ oz-v8 @ d7ebd2afa (the v10 line). Nothing published, nothing flashed.
 - 2027-01-02 12:16 — charter, trees created, recon done (W11, PB
   INTEGRATION-MAP + RESULTS-PB §2/§3/§5/§6, NOTES-B2, NOTES-B3,
   STATE-PU read in full). Wave 1 spawning: D1, A1, B1, C2.
+- 2027-01-02 12:25 — **D1 COMPLETE** (qa-d1 @ 24b0ebf):
+  **573/573 placed records HASH-MATCH, 0 MISMATCH, 0 NO-VERDICT**
+  (8 via PC gate-landing hashes, 565 via the W9 source-audit layer;
+  VERDICT-ONLY 0). V9's eight re-verified 16/16 files. Named
+  assurance gap: original gate accounts record no source hash —
+  per-record account files exist for 417/573, 146 rest on the
+  population evidence string + W9 hash row. Cross-tree: 55/573
+  sources differ vs main = exactly W9's OZ-ONLY set, gated form =
+  build side for all 55 (standing re-divergence watch list). NR
+  cluster_081f8000.S divergence vs main is the gated/build side.
+  Machinery byte-identical to the v10 build. ADOPTED for WS-E:
+  re-run audit_qa_d1.py as a pre-build step for v11, and after any
+  merge from main. RESULTS-QA-D1.md + audit CSVs on qa-d1.
