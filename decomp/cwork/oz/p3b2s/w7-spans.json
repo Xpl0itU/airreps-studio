@@ -1,0 +1,580 @@
+{
+ "spans": {
+  "0x81cb184": {
+   "audited_span": 24,
+   "census_span": 16,
+   "oversize": true
+  },
+  "0x81cb26c": {
+   "audited_span": 196,
+   "census_span": 82,
+   "oversize": true
+  },
+  "0x81cc090": {
+   "audited_span": 26,
+   "census_span": 24,
+   "oversize": true
+  },
+  "0x81cc23c": {
+   "audited_span": 24,
+   "census_span": 16,
+   "oversize": true
+  },
+  "0x81cc358": {
+   "audited_span": 48,
+   "census_span": 44,
+   "oversize": true
+  },
+  "0x81cc494": {
+   "audited_span": 42,
+   "census_span": 40,
+   "oversize": true
+  },
+  "0x81cc568": {
+   "audited_span": 106,
+   "census_span": 134,
+   "oversize": false
+  },
+  "0x81ccc48": {
+   "audited_span": 48,
+   "census_span": 38,
+   "oversize": true
+  },
+  "0x81cd3d0": {
+   "audited_span": 18,
+   "census_span": 20,
+   "oversize": false
+  },
+  "0x81ce3d8": {
+   "audited_span": 88,
+   "census_span": 74,
+   "oversize": true
+  },
+  "0x81cee8c": {
+   "audited_span": 32,
+   "census_span": 24,
+   "oversize": true
+  },
+  "0x81cf064": {
+   "audited_span": 32,
+   "census_span": 4,
+   "oversize": true
+  },
+  "0x81cf78c": {
+   "audited_span": 84,
+   "census_span": 68,
+   "oversize": true
+  },
+  "0x81d1738": {
+   "audited_span": 6,
+   "census_span": 76,
+   "oversize": false
+  },
+  "0x81d7228": {
+   "audited_span": 44,
+   "census_span": 40,
+   "oversize": true
+  },
+  "0x81d7508": {
+   "audited_span": 46,
+   "census_span": 54,
+   "oversize": false
+  },
+  "0x81e05d8": {
+   "audited_span": 364,
+   "census_span": 230,
+   "oversize": true
+  },
+  "0x81e3044": {
+   "audited_span": 70,
+   "census_span": 68,
+   "oversize": true
+  },
+  "0x81e31bc": {
+   "audited_span": 32,
+   "census_span": 48,
+   "oversize": false
+  },
+  "0x81e4fa0": {
+   "audited_span": 34,
+   "census_span": 26,
+   "oversize": true
+  },
+  "0x81ed070": {
+   "audited_span": 36,
+   "census_span": 42,
+   "oversize": false
+  },
+  "0x81f2210": {
+   "audited_span": 76,
+   "census_span": 66,
+   "oversize": true
+  },
+  "0x81f2e9c": {
+   "audited_span": 84,
+   "census_span": 96,
+   "oversize": false
+  },
+  "0x81f7074": {
+   "audited_span": 58,
+   "census_span": 54,
+   "oversize": true
+  },
+  "0x81f8a20": {
+   "audited_span": 52,
+   "census_span": 112,
+   "oversize": false
+  },
+  "0x8206cd0": {
+   "audited_span": 76,
+   "census_span": 58,
+   "oversize": true
+  },
+  "0x82097c8": {
+   "audited_span": 62,
+   "census_span": 48,
+   "oversize": true
+  },
+  "0x82111b0": {
+   "audited_span": 56,
+   "census_span": 22,
+   "oversize": true
+  },
+  "0x8217578": {
+   "audited_span": 70,
+   "census_span": 62,
+   "oversize": true
+  },
+  "0x8218c38": {
+   "audited_span": 102,
+   "census_span": 94,
+   "oversize": true
+  },
+  "0x8219bf4": {
+   "audited_span": 70,
+   "census_span": 62,
+   "oversize": true
+  },
+  "0x8220c20": {
+   "audited_span": 58,
+   "census_span": 50,
+   "oversize": true
+  },
+  "0x8233574": {
+   "audited_span": 56,
+   "census_span": 50,
+   "oversize": true
+  },
+  "0x82383c8": {
+   "audited_span": 60,
+   "census_span": 56,
+   "oversize": true
+  },
+  "0x8239030": {
+   "audited_span": 114,
+   "census_span": 104,
+   "oversize": true
+  },
+  "0x823abf4": {
+   "audited_span": 62,
+   "census_span": 64,
+   "oversize": false
+  },
+  "0x8240a0c": {
+   "audited_span": 80,
+   "census_span": 52,
+   "oversize": true
+  },
+  "0x8245604": {
+   "audited_span": 50,
+   "census_span": 74,
+   "oversize": false
+  },
+  "0x8248088": {
+   "audited_span": 80,
+   "census_span": 66,
+   "oversize": true
+  },
+  "0x824b16c": {
+   "audited_span": 148,
+   "census_span": 74,
+   "oversize": true
+  },
+  "0x82511b4": {
+   "audited_span": 84,
+   "census_span": 74,
+   "oversize": true
+  },
+  "0x8251f08": {
+   "audited_span": 100,
+   "census_span": 88,
+   "oversize": true
+  },
+  "0x82551bc": {
+   "audited_span": 52,
+   "census_span": 54,
+   "oversize": false
+  },
+  "0x82596a4": {
+   "audited_span": 88,
+   "census_span": 70,
+   "oversize": true
+  },
+  "0x825b18a": {
+   "audited_span": 46,
+   "census_span": 44,
+   "oversize": true
+  },
+  "0x825dc38": {
+   "audited_span": 44,
+   "census_span": 30,
+   "oversize": true
+  },
+  "0x825e02c": {
+   "audited_span": 44,
+   "census_span": 36,
+   "oversize": true
+  },
+  "0x8262a68": {
+   "audited_span": 60,
+   "census_span": 62,
+   "oversize": false
+  },
+  "0x826369c": {
+   "audited_span": 68,
+   "census_span": 76,
+   "oversize": false
+  },
+  "0x826378c": {
+   "audited_span": 132,
+   "census_span": 114,
+   "oversize": true
+  },
+  "0x8270490": {
+   "audited_span": 64,
+   "census_span": 50,
+   "oversize": true
+  },
+  "0x827902c": {
+   "audited_span": 180,
+   "census_span": 178,
+   "oversize": true
+  },
+  "0x827de70": {
+   "audited_span": 206,
+   "census_span": 130,
+   "oversize": true
+  },
+  "0x82821ec": {
+   "audited_span": 98,
+   "census_span": 88,
+   "oversize": true
+  },
+  "0x828662c": {
+   "audited_span": 50,
+   "census_span": 54,
+   "oversize": false
+  },
+  "0x828bc80": {
+   "audited_span": 76,
+   "census_span": 48,
+   "oversize": true
+  },
+  "0x828be94": {
+   "audited_span": 54,
+   "census_span": 48,
+   "oversize": true
+  },
+  "0x828d724": {
+   "audited_span": 94,
+   "census_span": 72,
+   "oversize": true
+  },
+  "0x828d7dc": {
+   "audited_span": 38,
+   "census_span": 36,
+   "oversize": true
+  },
+  "0x828d8c8": {
+   "audited_span": 188,
+   "census_span": 110,
+   "oversize": true
+  },
+  "0x828e2e8": {
+   "audited_span": 62,
+   "census_span": 48,
+   "oversize": true
+  },
+  "0x828e4fc": {
+   "audited_span": 250,
+   "census_span": 172,
+   "oversize": true
+  },
+  "0x828f16c": {
+   "audited_span": 16,
+   "census_span": 6,
+   "oversize": true
+  },
+  "0x828f2d0": {
+   "audited_span": 58,
+   "census_span": 52,
+   "oversize": true
+  },
+  "0x828f5a4": {
+   "audited_span": 22,
+   "census_span": 22,
+   "oversize": false
+  },
+  "0x8294ecc": {
+   "audited_span": 56,
+   "census_span": 42,
+   "oversize": true
+  },
+  "0x8295d64": {
+   "audited_span": 210,
+   "census_span": 124,
+   "oversize": true
+  },
+  "0x82a32d0": {
+   "audited_span": 84,
+   "census_span": 80,
+   "oversize": true
+  },
+  "0x82abea4": {
+   "audited_span": 36,
+   "census_span": 44,
+   "oversize": false
+  },
+  "0x82abfe4": {
+   "audited_span": 38,
+   "census_span": 40,
+   "oversize": false
+  },
+  "0x82ac034": {
+   "audited_span": 40,
+   "census_span": 42,
+   "oversize": false
+  },
+  "0x82ade88": {
+   "audited_span": 104,
+   "census_span": 124,
+   "oversize": false
+  },
+  "0x82adf1c": {
+   "audited_span": 148,
+   "census_span": 70,
+   "oversize": true
+  },
+  "0x82b09b8": {
+   "audited_span": 44,
+   "census_span": 44,
+   "oversize": false
+  },
+  "0x82b17f0": {
+   "audited_span": 48,
+   "census_span": 40,
+   "oversize": true
+  },
+  "0x82b2c50": {
+   "audited_span": 112,
+   "census_span": 102,
+   "oversize": true
+  },
+  "0x82b5b2c": {
+   "audited_span": 58,
+   "census_span": 60,
+   "oversize": false
+  },
+  "0x82b5eee": {
+   "audited_span": 70,
+   "census_span": 70,
+   "oversize": false
+  },
+  "0x82b8a94": {
+   "audited_span": 68,
+   "census_span": 60,
+   "oversize": true
+  },
+  "0x82b8f64": {
+   "audited_span": 72,
+   "census_span": 78,
+   "oversize": false
+  },
+  "0x82bba18": {
+   "audited_span": 46,
+   "census_span": 42,
+   "oversize": true
+  },
+  "0x82bef30": {
+   "audited_span": 154,
+   "census_span": 152,
+   "oversize": true
+  },
+  "0x82c2ca4": {
+   "audited_span": 124,
+   "census_span": 174,
+   "oversize": false
+  },
+  "0x82c5d40": {
+   "audited_span": 162,
+   "census_span": 154,
+   "oversize": true
+  },
+  "0x82cab84": {
+   "audited_span": 38,
+   "census_span": 42,
+   "oversize": false
+  },
+  "0x82d17e0": {
+   "audited_span": 132,
+   "census_span": 82,
+   "oversize": true
+  },
+  "0x82d4914": {
+   "audited_span": 128,
+   "census_span": 124,
+   "oversize": true
+  },
+  "0x82d4994": {
+   "audited_span": 100,
+   "census_span": 94,
+   "oversize": true
+  },
+  "0x82d4d18": {
+   "audited_span": 42,
+   "census_span": 42,
+   "oversize": false
+  },
+  "0x82d4e24": {
+   "audited_span": 56,
+   "census_span": 56,
+   "oversize": false
+  },
+  "0x82d5760": {
+   "audited_span": 82,
+   "census_span": 110,
+   "oversize": false
+  },
+  "0x82d591c": {
+   "audited_span": 68,
+   "census_span": 60,
+   "oversize": true
+  },
+  "0x82dc4ec": {
+   "audited_span": 242,
+   "census_span": 238,
+   "oversize": true
+  },
+  "0x82dde84": {
+   "audited_span": 66,
+   "census_span": 66,
+   "oversize": false
+  },
+  "0x82ddf38": {
+   "audited_span": 50,
+   "census_span": 52,
+   "oversize": false
+  },
+  "0x82de19c": {
+   "audited_span": 146,
+   "census_span": 146,
+   "oversize": false
+  },
+  "0x82eb4f2": {
+   "audited_span": 52,
+   "census_span": 42,
+   "oversize": true
+  },
+  "0x82ee9f8": {
+   "audited_span": 58,
+   "census_span": 64,
+   "oversize": false
+  },
+  "0x82fbd28": {
+   "audited_span": 136,
+   "census_span": 136,
+   "oversize": false
+  },
+  "0x8303694": {
+   "audited_span": 62,
+   "census_span": 80,
+   "oversize": false
+  },
+  "0x833f324": {
+   "audited_span": 144,
+   "census_span": 122,
+   "oversize": true
+  },
+  "0x83439e0": {
+   "audited_span": 144,
+   "census_span": 140,
+   "oversize": true
+  },
+  "0x83445d8": {
+   "audited_span": 46,
+   "census_span": 54,
+   "oversize": false
+  },
+  "0x834460e": {
+   "audited_span": 52,
+   "census_span": 58,
+   "oversize": false
+  },
+  "0x8346da8": {
+   "audited_span": 68,
+   "census_span": 72,
+   "oversize": false
+  },
+  "0x83484c0": {
+   "audited_span": 116,
+   "census_span": 100,
+   "oversize": true
+  },
+  "0x835b94c": {
+   "audited_span": 72,
+   "census_span": 64,
+   "oversize": true
+  },
+  "0x835be7c": {
+   "audited_span": 46,
+   "census_span": 44,
+   "oversize": true
+  },
+  "0x835ead4": {
+   "audited_span": 68,
+   "census_span": 56,
+   "oversize": true
+  },
+  "0x836248c": {
+   "audited_span": 46,
+   "census_span": 40,
+   "oversize": true
+  },
+  "0x836341c": {
+   "audited_span": 394,
+   "census_span": 370,
+   "oversize": true
+  },
+  "0x83635d8": {
+   "audited_span": 54,
+   "census_span": 60,
+   "oversize": false
+  },
+  "0x83644d0": {
+   "audited_span": 52,
+   "census_span": 50,
+   "oversize": true
+  },
+  "0x8365c28": {
+   "audited_span": 204,
+   "census_span": 166,
+   "oversize": true
+  },
+  "0x8365cf4": {
+   "audited_span": 148,
+   "census_span": 120,
+   "oversize": true
+  }
+ },
+ "refused": {}
+}

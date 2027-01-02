@@ -1,0 +1,232 @@
+{
+ "0x081cc874": {
+  "addr": "0x081cc874",
+  "gate_len": 122,
+  "seg_equal": false
+ },
+ "0x081cc9d4": {
+  "addr": "0x081cc9d4",
+  "gate_len": 152,
+  "seg_equal": false
+ },
+ "0x081cef2c": {
+  "addr": "0x081cef2c",
+  "gate_len": 104,
+  "seg_equal": false
+ },
+ "0x081dbc1c": {
+  "addr": "0x081dbc1c",
+  "gate_len": 92,
+  "seg_equal": false
+ },
+ "0x081dbf6c": {
+  "addr": "0x081dbf6c",
+  "gate_len": 162,
+  "seg_equal": false
+ },
+ "0x081e4fa0": {
+  "addr": "0x081e4fa0",
+  "gate_len": 32,
+  "seg_equal": true
+ },
+ "0x081f41bc": {
+  "addr": "0x081f41bc",
+  "gate_len": 110,
+  "seg_equal": false
+ },
+ "0x081cf064": {
+  "addr": "0x081cf064",
+  "gate_len": 32,
+  "seg_equal": false
+ },
+ "0x082110e0": {
+  "addr": "0x082110e0",
+  "gate_len": 202,
+  "seg_equal": false
+ },
+ "0x082131d4": {
+  "addr": "0x082131d4",
+  "gate_len": 78,
+  "seg_equal": false
+ },
+ "0x081f4838": {
+  "addr": "0x081f4838",
+  "gate_len": 86,
+  "seg_equal": false
+ },
+ "0x081fc234": {
+  "addr": "0x081fc234",
+  "gate_len": 86,
+  "seg_equal": false
+ },
+ "0x0820f2dc": {
+  "addr": "0x0820f2dc",
+  "gate_len": 140,
+  "seg_equal": false
+ },
+ "0x0820fc80": {
+  "addr": "0x0820fc80",
+  "gate_len": 100,
+  "seg_equal": false
+ },
+ "0x08256e44": {
+  "addr": "0x08256e44",
+  "gate_len": 70,
+  "seg_equal": false
+ },
+ "0x08222f38": {
+  "addr": "0x08222f38",
+  "gate_len": 98,
+  "seg_equal": false
+ },
+ "0x0823d668": {
+  "addr": "0x0823d668",
+  "gate_len": 82,
+  "seg_equal": false
+ },
+ "0x0825b18a": {
+  "addr": "0x0825b18a",
+  "gate_len": 44,
+  "seg_equal": true
+ },
+ "0x082476bc": {
+  "addr": "0x082476bc",
+  "gate_len": 96,
+  "seg_equal": false
+ },
+ "0x0825e02c": {
+  "addr": "0x0825e02c",
+  "gate_len": 42,
+  "seg_equal": true
+ },
+ "0x08267e78": {
+  "addr": "0x08267e78",
+  "gate_len": 74,
+  "seg_equal": false
+ },
+ "0x082864c4": {
+  "addr": "0x082864c4",
+  "gate_len": 68,
+  "seg_equal": false
+ },
+ "0x0828be94": {
+  "addr": "0x0828be94",
+  "gate_len": 52,
+  "seg_equal": false
+ },
+ "0x08288f1c": {
+  "addr": "0x08288f1c",
+  "gate_len": 102,
+  "seg_equal": false
+ },
+ "0x0825e0ec": {
+  "addr": "0x0825e0ec",
+  "gate_len": 148,
+  "seg_equal": false
+ },
+ "0x0829afd0": {
+  "addr": "0x0829afd0",
+  "gate_len": 352,
+  "seg_equal": false
+ },
+ "0x082ac034": {
+  "addr": "0x082ac034",
+  "gate_len": 38,
+  "seg_equal": true
+ },
+ "0x0829d42c": {
+  "addr": "0x0829d42c",
+  "gate_len": 142,
+  "seg_equal": false
+ },
+ "0x082afe70": {
+  "addr": "0x082afe70",
+  "gate_len": 136,
+  "seg_equal": false
+ },
+ "0x082b08f8": {
+  "addr": "0x082b08f8",
+  "gate_len": 74,
+  "seg_equal": false
+ },
+ "0x082b09b8": {
+  "addr": "0x082b09b8",
+  "gate_len": 42,
+  "seg_equal": true
+ },
+ "0x082b109c": {
+  "addr": "0x082b109c",
+  "gate_len": 96,
+  "seg_equal": false
+ },
+ "0x082b54c4": {
+  "addr": "0x082b54c4",
+  "gate_len": 76,
+  "seg_equal": false
+ },
+ "0x082b99c8": {
+  "addr": "0x082b99c8",
+  "gate_len": 208,
+  "seg_equal": false
+ },
+ "0x082b30e2": {
+  "addr": "0x082b30e2",
+  "gate_len": 86,
+  "seg_equal": false
+ },
+ "0x082bb9d0": {
+  "addr": "0x082bb9d0",
+  "gate_len": 122,
+  "seg_equal": false
+ },
+ "0x082c0948": {
+  "addr": "0x082c0948",
+  "gate_len": 216,
+  "seg_equal": false
+ },
+ "0x082cab84": {
+  "addr": "0x082cab84",
+  "gate_len": 36,
+  "seg_equal": true
+ },
+ "0x082cacec": {
+  "addr": "0x082cacec",
+  "gate_len": 104,
+  "seg_equal": false
+ },
+ "0x082c2154": {
+  "addr": "0x082c2154",
+  "gate_len": 204,
+  "seg_equal": false
+ },
+ "0x082dd6a0": {
+  "addr": "0x082dd6a0",
+  "gate_len": 226,
+  "seg_equal": false
+ },
+ "0x082d4e24": {
+  "addr": "0x082d4e24",
+  "gate_len": 52,
+  "seg_equal": true
+ },
+ "0x08308ad0": {
+  "addr": "0x08308ad0",
+  "gate_len": 126,
+  "seg_equal": false
+ },
+ "0x082f3108": {
+  "addr": "0x082f3108",
+  "gate_len": 406,
+  "seg_equal": false
+ },
+ "0x0835be7c": {
+  "addr": "0x0835be7c",
+  "gate_len": 42,
+  "seg_equal": true
+ },
+ "0x08357fac": {
+  "addr": "0x08357fac",
+  "gate_len": 150,
+  "seg_equal": false
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "violators": [
+  {
+   "addr": "0x81cb26c",
+   "victim": "0x81cb310",
+   "prologue": "push",
+   "external_branch_sites": [
+    "0x81cb508",
+    "0x81cc2e2"
+   ]
+  },
+  {
+   "addr": "0x81cee8c",
+   "victim": "0x81ceea4",
+   "prologue": "stmdb",
+   "external_branch_sites": [
+    "0x81cef24"
+   ]
+  },
+  {
+   "addr": "0x81e05d8",
+   "victim": "0x81e06d8",
+   "prologue": "stmdb",
+   "external_branch_sites": [
+    "0x81e0c7e"
+   ]
+  },
+  {
+   "addr": "0x82111b0",
+   "victim": "0x82111d0",
+   "prologue": "push",
+   "external_branch_sites": [
+    "0x8212278"
+   ]
+  },
+  {
+   "addr": "0x8240a0c",
+   "victim": "0x8240a44",
+   "prologue": "push",
+   "external_branch_sites": [
+    "0x8240ace"
+   ]
+  },
+  {
+   "addr": "0x824b16c",
+   "victim": "0x824b1d0",
+   "prologue": "stmdb",
+   "external_branch_sites": [
+    "0x8249ab4"
+   ]
+  },
+  {
+   "addr": "0x827de70",
+   "victim": "0x827def8",
+   "prologue": "push",
+   "external_branch_sites": [
+    "0x827e098"
+   ]
+  },
+  {
+   "addr": "0x828d8c8",
+   "victim": "0x828d944",
+   "prologue": "stmdb",
+   "external_branch_sites": [
+    "0x8216d04"
+   ]
+  },
+  {
+   "addr": "0x828e4fc",
+   "victim": "0x828e5b8",
+   "prologue": "push",
+   "external_branch_sites": [
+    "0x828e72a"
+   ]
+  },
+  {
+   "addr": "0x8295d64",
+   "victim": "0x8295df8",
+   "prologue": "stmdb",
+   "external_branch_sites": [
+    "0x81facec"
+   ]
+  },
+  {
+   "addr": "0x82adf1c",
+   "victim": "0x82adf80",
+   "prologue": "push",
+   "external_branch_sites": [
+    "0x82ac342"
+   ]
+  },
+  {
+   "addr": "0x82eb4f2",
+   "victim": "0x82eb51c",
+   "prologue": "push",
+   "external_branch_sites": [
+    "0x82ec28a"
+   ]
+  }
+ ],
+ "guard_covered_census_victims": [
+  {
+   "addr": "0x81cb26c",
+   "victim": "0x81cb2d4",
+   "guard": "contained-entry"
+  },
+  {
+   "addr": "0x81cf064",
+   "victim": "0x81cf068",
+   "guard": "contained-entry"
+  },
+  {
+   "addr": "0x828d724",
+   "victim": "0x828d77c",
+   "guard": "contained-entry"
+  },
+  {
+   "addr": "0x836341c",
+   "victim": "0x83635a0",
+   "guard": "contained-entry"
+  }
+ ]
+}
