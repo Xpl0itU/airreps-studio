@@ -1,0 +1,30 @@
+{
+ "presence": {
+  "teardown_log": {
+   "base": "0x8394000",
+   "bytes": 1016,
+   "present": true
+  },
+  "aacp_caps": {
+   "base": "0x8394400",
+   "bytes": 236,
+   "present": true
+  }
+ },
+ "confinement": {
+  "common_diff_in": 21596,
+  "common_diff_out": 0,
+  "tail_nonff_in": 115294,
+  "tail_nonff_out": 0,
+  "pass": true
+ },
+ "bindiff": {
+  "segment_diff_bytes_vs_v10": 1245,
+  "segment_unattributed": 0,
+  "pkg11_sha256": "aec3f13f71458d97e9475f7dbc5bafe647f98a0a184c3f03458a4a81930e3e5a",
+  "pkg11_bytes": 1671168,
+  "raw_len_v10": 3054920,
+  "raw_len_v10pb": 3054920
+ },
+ "segment_w11_sha256": "fd9b351e48c6fcf73406f74cb2270a6421d368c0cf7b55ef5093846126b0542f"
+}
