@@ -530,3 +530,25 @@ by W4): 0x0828f5bc (its residue was at a cave leg — plausibly
 this same class; Step 2's OUT stands until a clean standard-
 instrument PASS on the fixed binary) and 0x081cc2ac (PU P2's
 OUT stands on its own matrix until re-checked).
+
+- W9 REPAIR (oz-v8 @ c8a389a47, RESULTS-P1-W9.md): mechanism =
+  BRANCH DIVERGENCE (oz-v8 branched at f17cbfc17, before PC's
+  landings; no cache in the build path — build_segment reads
+  ledger-named in-tree sources directly). Population audit:
+  63 sources differ oz-wt vs main; 8 STALE (the 4 convicted +
+  the OI quartet 0x0821283c, 0x0825644c, 0x082b3e56,
+  0x082d49f8), 55 oz-ahead (OZ's own gated landings, fine).
+  16 files synced from main, 16/16 sha-verified vs PC-P1.
+  Pre-build gates 8/8 PASS on e906c9c6…. 3 tail records'
+  fixed forms no longer fit in-span → relocated to fresh
+  caves 0x8393d48/0x8393e48/0x8393f48, gates 3/3 PASS
+  (rescue 488, allowlist 147). Population stays 573.
+  v10 SEGMENT built: sha256 5e09b923…, 2,030,920 B, 573
+  placed (99 in-span + 474 relocated), confinement PASS
+  (135,645 B), PH Class-1 = 0, byte-account 9/9, leg-2 pair
+  re-gated PASS on v10. PACK LEG was blocked: W9 missed
+  fota-keys.env — it EXISTS at ~/workspace/airreps/work/
+  fota-keys.env (coordinator-verified). W9b dispatched to
+  run p1w9/pack_w9.py with keys sourced (values never
+  recorded) + population route-count update; then W10 =
+  full acceptance re-run on v10.
