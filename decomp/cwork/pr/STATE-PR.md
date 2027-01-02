@@ -431,6 +431,16 @@ evidence). No rebuild, no widened re-gate until it closes.
   (219 of them freshly re-gated: 33 + 186; the rest carry
   in-place verdicts the cand_addr bug never touched, per W4
   §6). 0x0828f5bc + 0x081cc2ac still OUT pending W6.
+- W6 RE-CHECKS (oz-v8 @ a752058ad, RESULTS-P1-W6.md):
+  0x0828f5bc CLEARS (gate exact-hold TRUE 95/95 blocks 12/12,
+  fn_diff IDENTICAL 237 joint 0, cave 0x838fc08, production
+  binary) — JOINS the population: **579 placed + 87 out**.
+  0x081cc2ac: NO PU leg was relocated (artefact-proven: no
+  CAND_ADDR anywhere in PU's tree/accounts; its formed path is
+  single-address) — PU's OUT stands untouched, nothing re-run.
+- Step 3 (W7) dispatched at the 579 population with the three
+  pre-build audits (census cross-check, oversize-in-span,
+  tail-call truncate).
 - NEXT (this session): W6 re-checks → Step 3 rebuild (pre-build
   audits: oversize-in-span class + tail-call truncate class
   over the whole population; 0x081CEE8C fit-or-relocate
