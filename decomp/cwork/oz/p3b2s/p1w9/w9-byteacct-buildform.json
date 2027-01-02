@@ -1,0 +1,47 @@
+{
+ "0x0821283c": {
+  "form": "json-ny",
+  "len": 76,
+  "seg_equal": true
+ },
+ "0x0825644c": {
+  "form": "json-ny",
+  "len": 102,
+  "seg_equal": true
+ },
+ "0x0825e02c": {
+  "form": "json-ny",
+  "len": 54,
+  "seg_equal": true
+ },
+ "0x0828be94": {
+  "form": "json-ny",
+  "len": 70,
+  "seg_equal": true
+ },
+ "0x0828d7dc": {
+  "form": "json-ny",
+  "len": 54,
+  "seg_equal": true
+ },
+ "0x0828f5a4": {
+  "form": "json-ny",
+  "len": 26,
+  "seg_equal": true
+ },
+ "0x0828f5bc": {
+  "form": "json-ny",
+  "len": 166,
+  "seg_equal": true
+ },
+ "0x082b3e56": {
+  "form": "json-ny",
+  "len": 80,
+  "seg_equal": true
+ },
+ "0x082d49f8": {
+  "form": "json-ny",
+  "len": 66,
+  "seg_equal": true
+ }
+}
