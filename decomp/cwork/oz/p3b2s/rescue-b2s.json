@@ -2423,5 +2423,20 @@
   "entry": "0x082adf1c",
   "cave": "0x8393cb8",
   "cave_len": 144
+ },
+ {
+  "entry": "0x0825e02c",
+  "cave": "0x8393d48",
+  "cave_len": 64
+ },
+ {
+  "entry": "0x0828be94",
+  "cave": "0x8393e48",
+  "cave_len": 80
+ },
+ {
+  "entry": "0x0828f5a4",
+  "cave": "0x8393f48",
+  "cave_len": 32
  }
 ]

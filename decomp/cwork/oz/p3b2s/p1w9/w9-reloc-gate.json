@@ -1,0 +1,182 @@
+{
+ "0x0825e02c": {
+  "addr": "0x0825e02c",
+  "geometry": "relocated",
+  "cave": "0x8393d48",
+  "cave_len": 64,
+  "build_used": "NY rs=json c=o2",
+  "baseline_substitution": "NX-2 corpus-a comparable (ledger proof)",
+  "baseline": {
+   "comparable": 103,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "tier": "C-semantic"
+  },
+  "config": "gcc13@-Os",
+  "source": "src/rust/fn_0825e02c.rs",
+  "gate_rc": 0,
+  "gate": {
+   "address": "0x0825e02c",
+   "cave": "0x8393d48",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 103,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "cand_blob_bytes": 54,
+   "orig_bytes": 36,
+   "secs": 5.7,
+   "secs_adjudicate": 5.5
+  },
+  "gate_exact_hold": true,
+  "fndiff_rc": 0,
+  "fndiff": {
+   "verdict": "IDENTICAL",
+   "comparable_total": 233,
+   "divergent_cases": null,
+   "joint_fail_ab": 0,
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   }
+  },
+  "verdict": "PASS"
+ },
+ "0x0828be94": {
+  "addr": "0x0828be94",
+  "geometry": "relocated",
+  "cave": "0x8393e48",
+  "cave_len": 80,
+  "build_used": "NY rs=json c=o2",
+  "baseline_substitution": "NX-2 corpus-a comparable (ledger proof)",
+  "baseline": {
+   "comparable": 103,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "tier": "C-semantic"
+  },
+  "config": "gcc13@-Os",
+  "source": "src/rust/hfp_channel_clear__0828be94.rs",
+  "gate_rc": 0,
+  "gate": {
+   "address": "0x0828be94",
+   "cave": "0x8393e48",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 103,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "cand_blob_bytes": 70,
+   "orig_bytes": 48,
+   "secs": 5.3,
+   "secs_adjudicate": 5.2
+  },
+  "gate_exact_hold": true,
+  "fndiff_rc": 0,
+  "fndiff": {
+   "verdict": "IDENTICAL",
+   "comparable_total": 232,
+   "divergent_cases": null,
+   "joint_fail_ab": 0,
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 129,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   }
+  },
+  "verdict": "PASS"
+ },
+ "0x0828f5a4": {
+  "addr": "0x0828f5a4",
+  "geometry": "relocated",
+  "cave": "0x8393f48",
+  "cave_len": 32,
+  "build_used": "NY rs=json c=o2",
+  "baseline_substitution": "NX-2 corpus-a comparable (ledger proof)",
+  "baseline": {
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "tier": "C-semantic"
+  },
+  "config": "gcc13@-Os",
+  "source": "src/rust/fn_0828f5a4.rs",
+  "gate_rc": 0,
+  "gate": {
+   "address": "0x0828f5a4",
+   "cave": "0x8393f48",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 28,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "cand_blob_bytes": 26,
+   "orig_bytes": 22,
+   "secs": 1.4,
+   "secs_adjudicate": 1.4
+  },
+  "gate_exact_hold": true,
+  "fndiff_rc": 0,
+  "fndiff": {
+   "verdict": "IDENTICAL",
+   "comparable_total": 90,
+   "divergent_cases": null,
+   "joint_fail_ab": 0,
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   }
+  },
+  "verdict": "PASS"
+ }
+}
