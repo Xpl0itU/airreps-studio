@@ -1,0 +1,482 @@
+{
+ "0x0825e02c": {
+  "addr": "0x0825e02c",
+  "geometry": "in-span",
+  "form": "json-ny",
+  "build": "gcc13@-Os",
+  "blob_len": 54,
+  "blob_sha256": "b5bb8f6f58ae46e7779b84ad447b476d557536dc6f6833e72dbdd28fbad44819",
+  "baseline_substitution": "NX-2 corpus-a comparable (ledger proof)",
+  "baseline": {
+   "comparable": 103,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "tier": "C-semantic"
+  },
+  "config": "gcc13@-Os",
+  "gate_rc": 0,
+  "gate": {
+   "address": "0x0825e02c",
+   "cave": "0x0825e02c",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 103,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "cand_blob_bytes": 54,
+   "orig_bytes": 36,
+   "secs": 3.6,
+   "secs_adjudicate": 3.6,
+   "candidate_form": "segment-extracted build-form bytes"
+  },
+  "fndiff_rc": 0,
+  "fndiff": {
+   "verdict": "IDENTICAL",
+   "comparable_total": 233,
+   "divergent_cases": null,
+   "joint_fail_ab": 0,
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   }
+  },
+  "gate_exact_hold": true,
+  "verdict": "PASS"
+ },
+ "0x0828be94": {
+  "addr": "0x0828be94",
+  "geometry": "in-span",
+  "form": "json-ny",
+  "build": "gcc13@-Os",
+  "blob_len": 70,
+  "blob_sha256": "890b8fa177a5f1dcc3a54912cb25c4ceef7f886ffac6b8111579b74742e734aa",
+  "baseline_substitution": "NX-2 corpus-a comparable (ledger proof)",
+  "baseline": {
+   "comparable": 103,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "tier": "C-semantic"
+  },
+  "config": "gcc13@-Os",
+  "gate_rc": 0,
+  "gate": {
+   "address": "0x0828be94",
+   "cave": "0x0828be94",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 103,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "cand_blob_bytes": 70,
+   "orig_bytes": 48,
+   "secs": 3.5,
+   "secs_adjudicate": 3.5,
+   "candidate_form": "segment-extracted build-form bytes"
+  },
+  "fndiff_rc": 0,
+  "fndiff": {
+   "verdict": "IDENTICAL",
+   "comparable_total": 232,
+   "divergent_cases": null,
+   "joint_fail_ab": 0,
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 129,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   }
+  },
+  "gate_exact_hold": true,
+  "verdict": "PASS"
+ },
+ "0x0828d7dc": {
+  "addr": "0x0828d7dc",
+  "geometry": "in-span",
+  "form": "json-ny",
+  "build": "gcc13@-Os",
+  "blob_len": 54,
+  "blob_sha256": "5a2062bbdbdfb16ded4c3f6391b4a346ab7a266c0863e6d71f21740c44df7cb5",
+  "baseline_substitution": "NX-2 corpus-a comparable (ledger proof)",
+  "baseline": {
+   "comparable": 103,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "tier": "C-semantic"
+  },
+  "config": "gcc13@-Os",
+  "gate_rc": 0,
+  "gate": {
+   "address": "0x0828d7dc",
+   "cave": "0x0828d7dc",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 103,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "cand_blob_bytes": 54,
+   "orig_bytes": 36,
+   "secs": 3.6,
+   "secs_adjudicate": 3.6,
+   "candidate_form": "segment-extracted build-form bytes"
+  },
+  "fndiff_rc": 0,
+  "fndiff": {
+   "verdict": "IDENTICAL",
+   "comparable_total": 232,
+   "divergent_cases": null,
+   "joint_fail_ab": 0,
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 129,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   }
+  },
+  "gate_exact_hold": true,
+  "verdict": "PASS"
+ },
+ "0x0828f5a4": {
+  "addr": "0x0828f5a4",
+  "geometry": "in-span",
+  "form": "json-ny",
+  "build": "gcc13@-Os",
+  "blob_len": 26,
+  "blob_sha256": "340e60da45f7bccf5ba4b22395747054decbbdf0a6a500411c99995c8d6b28dd",
+  "baseline_substitution": "NX-2 corpus-a comparable (ledger proof)",
+  "baseline": {
+   "comparable": 28,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "tier": "C-semantic"
+  },
+  "config": "gcc13@-Os",
+  "gate_rc": 0,
+  "gate": {
+   "address": "0x0828f5a4",
+   "cave": "0x0828f5a4",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 28,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "cand_blob_bytes": 26,
+   "orig_bytes": 22,
+   "secs": 1.1,
+   "secs_adjudicate": 1.1,
+   "candidate_form": "segment-extracted build-form bytes"
+  },
+  "fndiff_rc": 0,
+  "fndiff": {
+   "verdict": "IDENTICAL",
+   "comparable_total": 90,
+   "divergent_cases": null,
+   "joint_fail_ab": 0,
+   "corpora": {
+    "a": {
+     "cases": 28,
+     "comparable": 28,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 62,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   }
+  },
+  "gate_exact_hold": true,
+  "verdict": "PASS"
+ },
+ "0x0821283c": {
+  "addr": "0x0821283c",
+  "geometry": "relocated",
+  "cave": "0x83240f4",
+  "cave_span": 56,
+  "build_used": "NY rs=o3 c=o2",
+  "baseline": {
+   "comparable": 103,
+   "failures": 0,
+   "blocks_covered": 5,
+   "blocks_total": 5,
+   "tier": "C-semantic"
+  },
+  "config": "gcc13@-Os",
+  "source": "src/rust/fn_0821283c.rs",
+  "gate_rc": 0,
+  "gate": {
+   "address": "0x0821283c",
+   "cave": "0x83240f4",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 103,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 5,
+   "blocks_covered": 5,
+   "cand_blob_bytes": 86,
+   "orig_bytes": 48,
+   "secs": 3.9,
+   "secs_adjudicate": 3.8
+  },
+  "fndiff_rc": 0,
+  "fndiff": {
+   "verdict": "IDENTICAL",
+   "comparable_total": 233,
+   "divergent_cases": null,
+   "joint_fail_ab": 0,
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 130,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   }
+  },
+  "gate_exact_hold": true,
+  "verdict": "PASS"
+ },
+ "0x0825644c": {
+  "addr": "0x0825644c",
+  "geometry": "relocated",
+  "cave": "0x8323b5c",
+  "cave_span": 78,
+  "build_used": "NY rs=json c=o2",
+  "baseline": {
+   "comparable": 103,
+   "failures": 0,
+   "blocks_covered": 3,
+   "blocks_total": 3,
+   "tier": "C-semantic"
+  },
+  "config": "gcc13@-Os",
+  "source": "src/rust/fn_0825644c.rs",
+  "gate_rc": 0,
+  "gate": {
+   "address": "0x0825644c",
+   "cave": "0x8323b5c",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 103,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 3,
+   "blocks_covered": 3,
+   "cand_blob_bytes": 102,
+   "orig_bytes": 52,
+   "secs": 3.7,
+   "secs_adjudicate": 3.6
+  },
+  "fndiff_rc": 0,
+  "fndiff": {
+   "verdict": "IDENTICAL",
+   "comparable_total": 232,
+   "divergent_cases": null,
+   "joint_fail_ab": 0,
+   "corpora": {
+    "a": {
+     "cases": 103,
+     "comparable": 103,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 130,
+     "comparable": 129,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   }
+  },
+  "gate_exact_hold": true,
+  "verdict": "PASS"
+ },
+ "0x082b3e56": {
+  "addr": "0x082b3e56",
+  "geometry": "relocated",
+  "cave": "0x8366c84",
+  "cave_span": 62,
+  "build_used": "NY rs=json c=o2",
+  "baseline": {
+   "comparable": 21,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "tier": "C-semantic"
+  },
+  "config": "gcc13@-Os",
+  "source": "src/rust/fn_082b3e56.rs",
+  "gate_rc": 0,
+  "gate": {
+   "address": "0x082b3e56",
+   "cave": "0x8366c84",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 21,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "cand_blob_bytes": 80,
+   "orig_bytes": 60,
+   "secs": 0.9,
+   "secs_adjudicate": 0.9
+  },
+  "fndiff_rc": 0,
+  "fndiff": {
+   "verdict": "IDENTICAL",
+   "comparable_total": 82,
+   "divergent_cases": null,
+   "joint_fail_ab": 0,
+   "corpora": {
+    "a": {
+     "cases": 21,
+     "comparable": 21,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   }
+  },
+  "gate_exact_hold": true,
+  "verdict": "PASS"
+ },
+ "0x082d49f8": {
+  "addr": "0x082d49f8",
+  "geometry": "relocated",
+  "cave": "0x8340652",
+  "cave_span": 54,
+  "build_used": "NY rs=json c=o2",
+  "baseline": {
+   "comparable": 21,
+   "failures": 0,
+   "blocks_covered": 1,
+   "blocks_total": 1,
+   "tier": "C-semantic"
+  },
+  "config": "gcc13@-Os",
+  "source": "src/rust/write_record_tail_fields__082d49f8.rs",
+  "gate_rc": 0,
+  "gate": {
+   "address": "0x082d49f8",
+   "cave": "0x8340652",
+   "verdict": "C-semantic",
+   "formed_verdict": "C-semantic",
+   "byte_identical": false,
+   "comparable": 21,
+   "failures": 0,
+   "fail_detail": null,
+   "blocks_total": 1,
+   "blocks_covered": 1,
+   "cand_blob_bytes": 66,
+   "orig_bytes": 56,
+   "secs": 1.1,
+   "secs_adjudicate": 0.9
+  },
+  "fndiff_rc": 0,
+  "fndiff": {
+   "verdict": "IDENTICAL",
+   "comparable_total": 82,
+   "divergent_cases": null,
+   "joint_fail_ab": 0,
+   "corpora": {
+    "a": {
+     "cases": 21,
+     "comparable": 21,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "b": {
+     "cases": 62,
+     "comparable": 61,
+     "divergent": 0,
+     "joint_fail": 0
+    },
+    "c": {
+     "status": "untestable: no harvest file supplied"
+    }
+   }
+  },
+  "gate_exact_hold": true,
+  "verdict": "PASS"
+ }
+}
