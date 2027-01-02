@@ -1,0 +1,14 @@
+{
+ "teardown_log": {
+  "base": "0x8394000",
+  "bytes": 1016,
+  "sha256": "0bb2b0a561d528cc5db6f45899039bb7fe65ad1c70764fd5042fc4d917472532",
+  "elf": "/home/hatch/workspace/airreps/oz-wt/decomp/cwork/oz/p3b2s/p1w11/modules/teardown_module.elf"
+ },
+ "aacp_caps": {
+  "base": "0x8394400",
+  "bytes": 236,
+  "sha256": "922f358dece84ba6bd5fcd58e65ff1e94fa1f87ca25c11c35f7ab4bfe5ced3f1",
+  "elf": "/home/hatch/workspace/airreps/oz-wt/decomp/cwork/oz/p3b2s/p1w11/modules/aacp_module.elf"
+ }
+}
